@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "types/BINKTEXTURESET.h"
 #include "types/MovieResource.h"
+#include "types/MoviePlayer.h"
 
 // @f4 0x140d1d3f0  game/misc/BGSMoviePlayer.cpp:38
 void MoviePlayer_StopCurrentMovie(char*);
@@ -19,8 +20,7 @@ void BGSMoviePlayer_Destroy()
     MoviePlayer_StopCurrentMovie(value1);
     char* value3 = pMoviePlayer;
     if (value3 != 0) {
-        char* value4 = *reinterpret_cast<char**>(value3);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value3))[0](value3, 1);
+        delete reinterpret_cast<MoviePlayer*>(value3);
     }
     pMoviePlayer = 0;
 }

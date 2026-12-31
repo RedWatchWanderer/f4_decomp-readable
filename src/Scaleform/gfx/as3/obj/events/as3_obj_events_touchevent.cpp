@@ -12,6 +12,7 @@
 #include "shared/RefCounted.h"
 #include "shared/ASStringManager.h"
 #include "shared/ASStringNode.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x14220b850  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PressAndTapGestureEvent_1 {
@@ -15224,7 +15225,6 @@ TraitsSub::~TraitsSub() {
 
 // @f4 0x14221a1b0  Scaleform/kernel/sf_autoptr.h:57
 namespace ns_Scaleform_AutoPtr_operator_assign_fl_events {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor(uint64_t);
 
@@ -15238,7 +15238,7 @@ int64_t * Scaleform_AutoPtr_operator_assign_fl_events(int64_t *self,int64_t p)
       *(uint8_t *)(self + 1) = 0;
       Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor((uint64_t)(value1 + 8));
       Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor((uint64_t)(value1));
-      ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value1));
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value1);
     }
     *self = p;
   }
@@ -16563,9 +16563,7 @@ EventDispatcher* Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_scalar_de
     if (flags & 1)
     {
         void* manager = Scaleform_Memory_pGlobalHeap;
-        void** vtbl = *(void***)manager;
-        typedef void (*FreeFn)(void*, void*);
-        ((FreeFn)vtbl[0x60 / 8])(manager, self);
+        ((Scaleform::MemoryHeap *)manager)->Free(self);
     }
 
     return self;

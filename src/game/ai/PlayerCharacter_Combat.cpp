@@ -41,6 +41,7 @@
 #include "enums/DEFAULT_OBJECT.h"
 #include "enums/GUN_STATE.h"
 #include "types/ActionInput.h"
+#include "types/ImageSpaceModifierInstanceDOF.h"
 
 // @f4 0x140efaff0  bsmain/BSModelDB.h:365
 TwoPointers* PlayerCharacter_Combat_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -1487,10 +1488,7 @@ extern "C" void PlayerCharacter_StopIronSightsImageSpace(PlayerCharacter* self)
         p = self->spIronsightsDOFInstance;
         if (p != nullptr) {
             self->spIronsightsDOFInstance = nullptr;
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                void** vt = *reinterpret_cast<void***>(p);
-                reinterpret_cast<void(*)(RefCounted*)>(vt[1])(p);
-            }
+            reinterpret_cast<ImageSpaceModifierInstanceDOF*>(p)->DecRefCount();
         }
     }
 }

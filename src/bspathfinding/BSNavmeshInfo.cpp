@@ -607,8 +607,7 @@ extern "C" bool BSPathingStreamRead_ReadNumericIDArray_BSScrapArrayAllocator(BSP
     if (isize > 0) {
         do {
             uint32_t* elem = arRetArray->data + i;
-            void** vtbl = self->vtable;
-            reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(vtbl[12])(self, elem);
+            reinterpret_cast< ::BSPathingStreamRead*>(self)->DoReadNumericID(*reinterpret_cast<unsigned int*>(elem));
             ++i;
         } while (i < isize);
     }
@@ -1054,8 +1053,7 @@ struct Cls_arg {
 extern "C" bool BSPathingStream_Trait_Read_BSPathingDoor(BSPathingStreamRead* self, Cls_arg* arRetVal)
 {
     uint32_t isize;
-    void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(void*, uint32_t*)>(vtbl[4])(self, &isize);
+    self->DoRead(isize);
     BSTArray_SetSize_BSPathingDoor(arRetVal, isize);
     uint32_t i = 0;
     if (isize > 0) {

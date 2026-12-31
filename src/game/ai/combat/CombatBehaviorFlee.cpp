@@ -361,11 +361,7 @@ static inline void AssignRef(void** slot, void* ptr)
         }
         *slot = ptr;
         if (old != nullptr) {
-            long val = _InterlockedDecrement(&reinterpret_cast<RefCounted*>(old)->refCount);
-            if (val == 0) {
-                void** vtbl = *reinterpret_cast<void***>(old);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(old);
-            }
+            reinterpret_cast<NiRefObject*>(old)->DecRefCount();
         }
     }
 }

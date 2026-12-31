@@ -28,6 +28,9 @@
 #include "types/OwnedCameraEffectController.h"
 #include "types/ActiveEffectReferenceEffectController.h"
 #include "enums/BSContainer.h"
+#include "Actor.h"
+#include "types/ActorMagicCaster.h"
+#include "types/OwnedController.h"
 
 // @f4 0x140c7ce20  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -766,8 +769,7 @@ char* OwnedController_GetAttachRoot(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x18));
     if (value1 == 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
-        char* result3 = (*reinterpret_cast<char* (***)(char*)>(self))[11](self);
+        char* result3 = reinterpret_cast<char*>(reinterpret_cast<OwnedController*>(self)->GetTargetReference());
         if (result3 != 0) {
             char* value4 = *reinterpret_cast<char**>(result3);
             return (*reinterpret_cast<char* (***)(char*)>(result3))[140](result3);
@@ -999,11 +1001,7 @@ void OwnedCameraEffectController_LoadGame(char* self, char* apLoadGameBuffer)
         }
         *reinterpret_cast<char**>((self + 0x18)) = value3;
         if (value4 != 0) {
-            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
-            if (interlockedDecrement == 0) {
-                char* value7 = *reinterpret_cast<char**>(value4);
-                (*reinterpret_cast<void (***)(char*)>(value4))[1](value4);
-            }
+            reinterpret_cast<NiAVObject*>(value4)->DecRefCount();
         }
     }
 }
@@ -2171,8 +2169,7 @@ private:
 
 NiAVObject* WeaponEnchantmentController::GetAttachRoot() const
 {
-    void** casterVt = *(void***)pCaster;
-    int source = ((int (*)(void*))casterVt[0xb0 / 8])(pCaster);
+    int source = ((ActorMagicCaster *)pCaster)->GetCastingSource();
 
     Actor* target = pTarget;
     const BGSEquipSlot* slot = target->GetMagicEquipSlot((MagicSystem::CastingSource)source);
@@ -2181,7 +2178,7 @@ NiAVObject* WeaponEnchantmentController::GetAttachRoot() const
     if (!pweapon || pweapon != pLastWeapon)
         ((WeaponEnchantmentController*)this)->pAttachRoot = 0;
 
-    bool firstPerson = (pTarget == TESObjectREFR_pPlayerRefr) && !((bool (*)(void*))(*(void***)pTarget)[0x470 / 8])(pTarget);
+    bool firstPerson = (pTarget == TESObjectREFR_pPlayerRefr) && !((::Actor *)pTarget)->Is3rdPersonVisible();
 
     if (!pAttachRoot || firstPerson != bFirstPerson)
         ((WeaponEnchantmentController*)this)->SetAttachRoot();

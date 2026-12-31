@@ -36,6 +36,7 @@
 #include "enums/BSVisit.h"
 #include "enums/Json.h"
 #include "types/BSShaderManager.h"
+#include "types/BSShaderTextureSet.h"
 
 // @f4 0x1427bd630  bsshader/BSShaderData.cpp:265
 namespace ns_BSShaderData_ctor {
@@ -595,8 +596,7 @@ extern "C" void BSShaderData_SetupTexturesSkyShader(BSShaderData* self, uint8_t*
 {
     void* ptr = self->spTextureSet;
     if (ptr != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(ptr);
-        const char* name = reinterpret_cast<const char* (*)(void*, int)>(vtbl[0x148 / 8])(ptr, 0);
+        const char* name = reinterpret_cast< ::BSShaderTextureSet*>(ptr)->GetTextureFilename(0);
         uint8_t buf[8];
         void* ret = BSFixedString_ctor_char(buf, name);
         BSFixedString_operator_assign(pSkyShaderProp + 0x98, ret);
@@ -2215,12 +2215,12 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
     uint8_t *this_01;
 
     if (((a1 != (uint8_t *)0x0) && (v1 = *(uint8_t **)(a1 + 0x138), v1 != (uint8_t *)0x0)) && (v3 = ((BSFixedString *)((uint8_t *)(v1 + 0x10)))->QLength(), v3 != 0)) {
-        v4 = (*(int (**)(uint8_t *))(*(int64_t *)v1 + 0x1b0))(v1);
+        v4 = ((BSShaderProperty *)v1)->QShader();
         this_00 = (uint8_t *)0x0;
         if (v4 == 8) {
             this_00 = v1;
         }
-        v4 = (*(int (**)(uint8_t *))(*(int64_t *)v1 + 0x1b0))(v1);
+        v4 = ((BSShaderProperty *)v1)->QShader();
         this_01 = (uint8_t *)0x0;
         if (v4 == 0) {
             this_01 = v1;
@@ -2231,10 +2231,10 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
                 ((BSShaderData *)(self))->SetupDataLightingShader((BSLightingShaderProperty *)(this_00));
                 ((BSShaderData *)(self))->SetupTexturesLightingShader((BSLightingShaderProperty *)(this_00));
                 ((BSLightingShaderProperty *)(this_00))->LoadTextureSet(0);
-                v5 = (uint8_t *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)a1 + 0x40))(a1);
+                v5 = (uint8_t *)((BSGeometry *)a1)->IsGeometry();
                 ((BSLightingShaderProperty *)(this_00))->MakeValidForRendering((BSGeometry *)(v5));
                 v2 = *(int64_t **)(this_00 + 0x58);
-                if ((v2 != (int64_t *)0x0) && (v4 = (*(int (**)(int64_t *))(*v2 + 0x28))(v2), v4 == 1)) {
+                if ((v2 != (int64_t *)0x0) && (v4 = ((BSShaderMaterial *)v2)->GetFeature(), v4 == 1)) {
                     if (self[0xa3] != (uint8_t)0x0) {
                         *(uint8_t *)((int64_t)v2 + 0xd4) = 1;
                     }

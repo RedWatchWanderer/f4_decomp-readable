@@ -62,6 +62,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/CameraStates.h"
 #include "enums/INPUT_EVENT_TYPE.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1412489b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerCamera_lambda_3917b636_operator_call {
@@ -4419,12 +4420,7 @@ extern "C" void PlayerCamera_RestoreCollidedActorFade(PlayerCamera* self)
     }
     if (ptr != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
 }
 }   // namespace ns_PlayerCamera_RestoreCollidedActorFade
@@ -4439,8 +4435,7 @@ extern "C" void* TaskQueueInterface_pInstance;
 
 extern "C" int PlayerCamera_SetReferenceCollisionGroupToCamera(void* self)
 {
-    void** vtbl = *reinterpret_cast<void***>(self);
-    void* preference3D = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(self);
+    void* preference3D = reinterpret_cast<TESObjectREFR*>(self)->Get3D();
     uint32_t edi = 0;
     uint32_t ebx = 0xFFFFFFFFU;
     if (preference3D != nullptr) {
@@ -5725,8 +5720,7 @@ static inline void HeapFree(void* ptr) {
 void* BSTSmartPointer_scalar_deleting_dtor_TESCameraState(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 16)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<BSInputEventUser*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);

@@ -5,6 +5,7 @@
 #include <atomic>
 #include <string.h>
 #include "shared/AllocInfo.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x14203e6d0  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_Thread {
@@ -938,8 +939,7 @@ MutexImpl* Scaleform_MutexImpl_scalar_deleting_dtor(MutexImpl* self, int flags)
     if (flags & 1)
     {
         void* manager = Scaleform_Memory_pGlobalHeap;
-        void** vtbl = *(void***)manager;
-        ((void (*)(void*, MutexImpl*))vtbl[0x60 / 8])(manager, self);
+        ((Scaleform::MemoryHeap *)manager)->Free(self);
     }
 
     return self;

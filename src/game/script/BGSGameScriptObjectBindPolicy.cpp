@@ -40,6 +40,8 @@
 #include "TESForm.h"
 #include "enums/BSContainer.h"
 #include "types/TESActorBaseData.h"
+#include "BSScript_IVirtualMachine.h"
+#include "types/BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x14131be20  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1706,8 +1708,7 @@ void BSScript_StructTypeInfo_GetVariable(__int64, __int64, __int64, unsigned cha
 
 static __forceinline void postError(void* obj, void* err)
 {
-    void** vt = *(void***)obj;
-    ((void(*)(void*, void*, int))vt[0x1e8 / 8])(obj, err, 1);
+    ((BSScript::IVirtualMachine *)obj)->PostCachedErrorToLogger(*(const BSScript::ICachedErrorMessage *)err, (BSScript::ErrorLogger::Severity)1);
 }
 
 int BGSGameScriptObjectBindPolicy_lambda_6431ab12_operator_call(__int64 self, __int64 asElementName, __int64 aElementValue)
@@ -6176,8 +6177,7 @@ uint32_t GameScript_RemoveDiskLoadedAliasFunctor_operator_call(char* arg0, char*
 {
     if (apkAlias != 0) {
         char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
-        char* value2 = *reinterpret_cast<char**>(value1);
-        char* halias = (*reinterpret_cast<char* (***)(char*, uint32_t, char*)>(value1))[7](value1, 0xA0, apkAlias);
+        char* halias = reinterpret_cast<char*>(reinterpret_cast<BSScript::IObjectHandlePolicy*>(value1)->GetHandleForObject(0xA0, apkAlias));
         char* value4 = *reinterpret_cast<char**>(arg0);
         BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo(value4, halias);
     }

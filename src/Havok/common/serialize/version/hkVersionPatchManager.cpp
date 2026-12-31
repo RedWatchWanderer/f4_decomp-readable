@@ -1345,7 +1345,6 @@ void hkSerializeMultiMap_dtor_uint64(BufferOwner* buffer)
 
 // @f4 0x1417f85b0  Havok/common/serialize/version/hkVersionPatchManager.h:230
 namespace ns_hkVersionPatchManager_UidFromClassVersion_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1354,7 +1353,7 @@ void hkVersionPatchManager_UidFromClassVersion_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x40));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x40);
   return;
 }
 }   // namespace ns_hkVersionPatchManager_UidFromClassVersion_operator_new
@@ -1406,7 +1405,6 @@ void hkVersionPatchManager_ClassWrapper_operator_delete(GameObject* object, uint
 
 // @f4 0x1417f8660  Havok/common/serialize/version/hkVersionPatchManager.h:230
 namespace ns_hkVersionPatchManager_UidFromClassVersion_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1416,7 +1414,7 @@ void hkVersionPatchManager_UidFromClassVersion_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x40));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x40);
   }
   return;
 }

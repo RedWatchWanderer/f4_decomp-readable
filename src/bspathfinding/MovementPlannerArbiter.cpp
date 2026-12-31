@@ -22,6 +22,7 @@
 #include "types/IMovementPlannerSetArbitration.h"
 #include "types/MovementPlannerAgent.h"
 #include "IMovementState.h"
+#include "shared/BSPathingStreamRead.h"
 
 // @f4 0x14253afe0  bspathfinding/MovementPlannerArbiter.cpp:115
 namespace ns_MovementPlannerArbiter_ctor {
@@ -777,12 +778,8 @@ void MovementPlannerArbiter_SaveGame(const MovementPlannerArbiter* object, BSPat
 extern "C" void MovementPlannerArbiter_LoadGame(void* self, void* obj)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void** vtable = *reinterpret_cast<void***>(obj);
-    typedef void (*Func50)(void*, void*);
-    reinterpret_cast<Func50>(vtable[0x50 / 8])(obj, p + 0x24);
-    void** vtable2 = *reinterpret_cast<void***>(obj);
-    typedef void (*Func8)(void*, void*);
-    reinterpret_cast<Func8>(vtable2[1])(obj, p + 0x20);
+    reinterpret_cast<BSPathingStreamRead*>(obj)->DoRead(*reinterpret_cast<bool*>(p + 0x24));
+    reinterpret_cast<BSPathingStreamRead*>(obj)->DoRead(*reinterpret_cast<float*>(p + 0x20));
 }
 
 // @f4 0x14253ccd0  bspathfinding/MovementPlannerArbiter.cpp:51

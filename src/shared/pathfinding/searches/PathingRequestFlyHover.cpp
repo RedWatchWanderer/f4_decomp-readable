@@ -18,6 +18,7 @@
 #include "types/BSPathingGoal.h"
 #include "BSPathingLocation.h"
 #include "enums/BSCRC32.h"
+#include "types/BSPathingStreamWrite.h"
 
 // @f4 0x140793d20  shared/pathfinding/searches/PathingRequestFlyHover.cpp:33
 namespace ns_PathingRequestFlyHover_ctor_2 {
@@ -417,8 +418,7 @@ extern "C" void BSPathingGoal_Write(void* elem, void* dst);
 uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingGoal_BSTArrayHeapAllocator(void* dst, uint8_t* arVal)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
-    typedef void (*ReserveFn)(void*, uint32_t);
-    (*reinterpret_cast<ReserveFn**>(dst))[32 / 8](dst, count);
+    reinterpret_cast<BSPathingStreamWrite*>(dst)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
@@ -1403,8 +1403,7 @@ extern "C" void BSPathingGoal_Write(void* elem, void* dst);
 uint8_t BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Write(void* arStream, uint8_t* arVal)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
-    typedef void (*ReserveFn)(void*, uint32_t);
-    (*reinterpret_cast<ReserveFn**>(arStream))[32 / 8](arStream, count);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;

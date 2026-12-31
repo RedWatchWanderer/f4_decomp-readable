@@ -240,10 +240,10 @@ void ActorMover::SetLookAtTarget(float afAngle, float afTolerance,
     float ft = afTolerance;
     if (afTolerance == real_00800000)
     {
-        void* p = ((void* (*)(Actor*))(*(void***)pActor)[145])(pActor);
+        void* p = ((::Actor *)pActor)->GetVisualsRace();
         if (p)
         {
-            void* q = ((void* (*)(Actor*))(*(void***)pActor)[145])(pActor);
+            void* q = ((::Actor *)pActor)->GetVisualsRace();
             ft = DEG_TO_RAD_ActorMover * *(float*)((char*)q + 0x1d4);
         }
         else

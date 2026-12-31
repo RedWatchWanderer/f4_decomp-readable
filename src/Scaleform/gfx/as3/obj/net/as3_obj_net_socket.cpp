@@ -14,6 +14,8 @@
 #include "shared/ScaleformHeap.h"
 #include "shared/CheckResult.h"
 #include "shared/ASStringNode.h"
+#include "types/Scaleform_GFx_SharedObjectVisitor.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1421ba950  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_30 {
@@ -17824,9 +17826,9 @@ bool Scaleform::GFx::AS3::Instances::fl_net::SharedObject::FlushImpl(Scaleform::
     visitor.f0 = 0;
     index = 0;
     visitor.f2 = a1;
-    (*(void (**)(uint8_t *))(*(int64_t *)a1 + 8))(a1);
+    ((::Scaleform::GFx::SharedObjectVisitor *)a1)->Begin();
     Scaleform_GFx_AS3_Instances_fl_net_SharedObject_FlushImpl_DataWriter_VisitMembers(&visitor.f0,v1);
-    (*(void (**)(uint8_t *))(*(int64_t *)a1 + 0x38))(a1);
+    ((::Scaleform::GFx::SharedObjectVisitor *)a1)->End();
     if (visitor.f0 != 0) {
         v2 = *(int64_t *)(visitor.f0 + 8) + 1;
         do {
@@ -17837,7 +17839,7 @@ bool Scaleform::GFx::AS3::Instances::fl_net::SharedObject::FlushImpl(Scaleform::
             v2 = v2 + -1;
         } while (v2 != 0);
         if (visitor.f0 != 0) {
-            (*(void (**)(int64_t *, int64_t))(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,visitor.f0);
+            ((::Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)visitor.f0);
         }
     }
     return true;

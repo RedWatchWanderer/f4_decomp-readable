@@ -9,6 +9,8 @@
 #include "shared/Matrix3x4.h"
 #include "shared/TableEntry.h"
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_MemoryHeap.h"
+#include "types/Scaleform_Render_MeshProvider.h"
 
 // @f4 0x14243bc70  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_MeshCacheItem {
@@ -2404,7 +2406,7 @@ uint8_t* Scaleform_Render_MeshCache_GenerateMesh(uint8_t* self, uint8_t* a1, uin
     *(uint32_t*)((uint8_t*)out + 0x38) = 6;
     *(__m128i*)((uint8_t*)out + 0x40) = _mm_setzero_si128();
     *(uint64_t*)((uint8_t*)out + 0x50) = (uint64_t)0;
-    ((void (*)(uint64_t, uint8_t*, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x18))(t0, mesh, ((uint8_t*)out), t1);
+    ((Scaleform::Render::MeshProvider *)t0)->GetData((Scaleform::Render::MeshBase *)mesh, (Scaleform::Render::VertexOutput *)out, t1);
     *(uint32_t*)(a1) = *(uint32_t*)((uint8_t*)out + 0x38);
     return a1;
 }
@@ -3632,14 +3634,13 @@ void Scaleform_Render_MeshStagingBuffer_UnpinMesh(uint64_t self, uint64_t pmesh)
 
 // @f4 0x14243e0d0  Scaleform/render/render_containers.h:1147
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_MeshCacheItem {
-typedef uint64_t (*Callback4R)(uint64_t, uint64_t, uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_MeshCacheItem(uint64_t self,uint64_t index,int64_t source,uint64_t size, int64_t allocSize)
 {
   int64_t value1;
 
-  value1 = ((Callback4R)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x70)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(self), (uint64_t)(allocSize * 8), (uint64_t)(0));
+  value1 = (uint64_t)((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->AllocAutoHeap((const void *)self, (uint64_t)(allocSize * 8), nullptr);
   if (value1 != 0) {
     if (index != 0) {
       memcpy((void *)(value1), (const void *)(source), (size_t)(index * 8));

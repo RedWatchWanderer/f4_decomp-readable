@@ -302,7 +302,6 @@ bool baseOrSameClass(const char* typeName, const char* topLevelClassName, const 
 
 // @f4 0x141940f70  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBlockFree_void {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -311,7 +310,7 @@ void hkMemHeapBlockFree_void(uint64_t t,uint32_t n)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(t), (uint64_t)(n));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)t, n);
   return;
 }
 }   // namespace ns_hkMemHeapBlockFree_void

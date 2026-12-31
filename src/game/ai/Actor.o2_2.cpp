@@ -100,6 +100,8 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "types/VATS.h"
+#include "MagicTarget.h"
+#include "types/BGSKeywordForm.h"
 
 // @f4 0x140dc9270  game/ai/Actor.cpp:19032
 namespace ns_Actor_lambda_0b9c2137_operator_call {
@@ -10666,8 +10668,7 @@ void BSTArray_ForEach_lambda_1f3cc53e(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void MagicTarget_ForEachActiveEffect_lambda_1f3cc53e(char* self, char* arFunc)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* plist = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
+    char* plist = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(self)->GetActiveEffectList());
     if (plist != 0) {
         *((plist + 0x18)) += 1;
         BSTArray_ForEach_lambda_1f3cc53e(plist, arFunc);
@@ -11586,7 +11587,7 @@ uint32_t Actor_ForEachAttackState_lambda_86b9eb0a(uint8_t* self, uint64_t arFunc
         if (state >= 9 && state <= 11) {
             t2 = *(uint64_t*)((uint8_t*)(uint8_t*)arFunctor);
             t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
-            r4 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x510))(t2);
+            r4 = (uint64_t)(&((Actor *)t2)->GetBiped());
             ((void (*)(uint64_t, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x768))(*(uint64_t*)((uint8_t*)(uint8_t*)arFunctor), r4, BGSEquipIndex_DEFAULT);
         }
         t5 = *(uint64_t*)((uint8_t*)l18 + 0x8);
@@ -15420,8 +15421,7 @@ extern "C" void BGSKeywordForm_ForEachKeyword_lambda_d9bb3bad(BGSKeywordForm* se
             ++i;
         } while (i < self->uiNumKeywords);
     }
-    void** vtbl = static_cast<void**>(self->vtable);
-    void* result = reinterpret_cast<void*(*)(BGSKeywordForm*)>(vtbl[7])(self);
+    void* result = reinterpret_cast< ::BGSKeywordForm*>(self)->GetDefaultKeyword();
     if (result != nullptr) {
         void* local = result;
         AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(*arFunc, &local);

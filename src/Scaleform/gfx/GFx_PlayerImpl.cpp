@@ -24,6 +24,10 @@
 #include "shared/TreeNode.h"
 #include "shared/Part.h"
 #include "enums/Scaleform_GFx.h"
+#include "types/Scaleform_GFx_ASMovieRootBase.h"
+#include "types/Scaleform_GFx_InteractiveObject.h"
+#include "types/Scaleform_MemoryHeap.h"
+#include "types/Scaleform_Render_ContextImpl_EntryData.h"
 
 // @f4 0x1420f4800  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageResource_ctor_GFx_PlayerImpl {
@@ -1671,8 +1675,7 @@ extern "C" void Scaleform_ArrayDataBase_dtor_FontDesc(Cls* self)
     }
     void* mgr = Scaleform_Memory_pGlobalHeap;
     void* ptr = self->unk00;
-    void** vtbl = *reinterpret_cast<void***>(mgr);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, ptr);
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(ptr);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_FontDesc
 
@@ -1720,8 +1723,7 @@ extern "C" void Scaleform_ArrayDataBase_dtor_IndirectTransPair(Cls* self)
     }
     void* obj = Scaleform_Memory_pGlobalHeap;
     void* arg = self->data;
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(obj, arg);
+    reinterpret_cast<Scaleform::MemoryHeap*>(obj)->Free(arg);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_IndirectTransPair
 
@@ -4198,8 +4200,7 @@ extern "C" RefCounted* Scaleform_WeakPtr_Scaleform_GFx_InteractiveObject_scalar_
     if (rc != nullptr) {
         if (--*rc == 0) {
             void* mgr = Scaleform_Memory_pGlobalHeap;
-            void** vtable = *reinterpret_cast<void***>(mgr);
-            reinterpret_cast<void(*)(void*, uint32_t*)>(vtable[0xC])(mgr, rc);
+            reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(rc);
         }
     }
     if (flags & 1) {
@@ -4518,8 +4519,7 @@ void* Scaleform_Render_TreeContainer_NodeData_scalar_deleting_dtor(NodeData* sel
         if (r == 0)
         {
             void* heap = Scaleform_Memory_pGlobalHeap;
-            void** vt = *(void***)heap;
-            ((void(*)(void*, void*))vt[12])(heap, obj);
+            ((Scaleform::MemoryHeap *)heap)->Free(obj);
         }
     }
     if (self->States_pInterface)
@@ -7809,7 +7809,7 @@ struct CountedObject {
 void Scaleform_Render_ContextImpl_ContextData_ImplMixin_Destroy_TreeContainer_TreeNode(CountedObject* self)
 {
     ++Scaleform_Render_ContextImpl_DestroyCalls;
-    reinterpret_cast<void(__fastcall*)(CountedObject*, int)>(self->vtable[0])(self, 0);
+    reinterpret_cast<Scaleform::Render::ContextImpl::EntryData*>(self)->~EntryData();
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_Destroy_TreeContainer_TreeNode
 
@@ -12136,14 +12136,13 @@ struct Self
 };
 
 // src: reasoned name
-typedef void (*VFunc)(void* self, void* a, void* b, void* c, va_list ap);
 
 // src: reasoned name — forwards the fixed arguments and the variadic list.
 void Scaleform_GFx_Movie_Invoke(Self* self, void* pmethodName, void* presult, void* pargFmt, ...)
 {
     va_list ap;
     va_start(ap, pargFmt);
-    ((VFunc*)*(void***)self->m_pObject)[58](self->m_pObject, pmethodName, presult, pargFmt, ap);
+    ((Scaleform::GFx::ASMovieRootBase *)self->m_pObject)->InvokeArgs((const char *)pmethodName, (Scaleform::GFx::Value *)presult, (const char *)pargFmt, (char *)ap);
     va_end(ap);
 }
 }   // namespace ns_Scaleform_GFx_Movie_Invoke
@@ -15128,8 +15127,6 @@ extern "C" void Scaleform_GFx_MovieImpl_ProcessStatus(MovieImpl* self, InputEven
 
 // @f4 0x142106700  Scaleform/gfx/GFx_PlayerImpl.cpp:5232
 namespace ns_Scaleform_GFx_MovieImpl_ProcessUnloadQueue {
-typedef void (*StoredCallback1)(uint64_t);
-typedef void (*StoredCallback2)(uint64_t, uint64_t);
 void Scaleform_RefCountNTSImpl_Release(uint64_t);
 
 void Scaleform_GFx_MovieImpl_ProcessUnloadQueue(int64_t self)
@@ -15144,10 +15141,10 @@ void Scaleform_GFx_MovieImpl_ProcessUnloadQueue(int64_t self)
     do {
       value1 = (int64_t *)value3[0x14];
       value3[0x14] = 0;
-      (*reinterpret_cast<const StoredCallback1*>((*value3 + 600)))((uint64_t)(value3));
+      reinterpret_cast<Scaleform::GFx::InteractiveObject*>(value3)->OnEventUnload();
       value2 = (int64_t *)value3[7];
       if (value2 != (int64_t *)0x0) {
-        (*reinterpret_cast<const StoredCallback2*>((*value2 + 0x3a8)))((uint64_t)(value2), (uint64_t)(value3));
+        reinterpret_cast<Scaleform::GFx::InteractiveObject*>(value2)->RemoveDisplayObject(reinterpret_cast<Scaleform::GFx::DisplayObjectBase*>(value3));
       }
       Scaleform_RefCountNTSImpl_Release((uint64_t)(value3));
       value3 = value1;

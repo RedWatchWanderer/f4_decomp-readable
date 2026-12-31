@@ -246,10 +246,8 @@ bool Actor::InitiateProceduralFlightCrashLanding()
         TESObjectCELL_GetWorldXandY(pcurrentCell, dest.x, dest.y);
     TES_GetLandHeight(tes_2, dest, dest.z);
 
-    typedef void (*ActorV800Fn)(Actor*);
     typedef void (*ActorV7D0Fn)(Actor*, TESPackage_Access*, bool, bool, bool);
-    void** vtbl = *reinterpret_cast<void***>(this);
-    reinterpret_cast<ActorV800Fn>(vtbl[0x800 / 8])(this);
+    reinterpret_cast<Actor*>(this)->StopCombat();
     AIProcess_SetIgnoringCombat(pprocess, true);
 
 

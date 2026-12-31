@@ -24,6 +24,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSReadWriteLock.h"
 #include "shared/RefObject.h"
+#include "types/BSFaceGenModel.h"
 
 // @f4 0x14067fe20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenModelMap_lambda_3917b636_operator_call {
@@ -697,9 +698,8 @@ struct NiPointer {
     ~NiPointer() throw()
     {
         NiRefObject* old = object;
-        if (old != 0 && _InterlockedDecrement(&old->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(old);
-            reinterpret_cast<void(__fastcall*)(NiRefObject*)>(vtbl[1])(old);
+        if (old != 0) {
+            reinterpret_cast<BSFaceGenModel*>(old)->DecRefCount();
         }
     }
 };

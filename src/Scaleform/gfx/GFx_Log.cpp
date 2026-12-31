@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdarg.h>
 #include "shared/ObjectSlot.h"
+#include "types/Scaleform_GFx_StateBag.h"
 
 // @f4 0x142129a50  Scaleform/kernel/SF_MsgFormat.h:1041
 namespace ns_Scaleform_MsgFormat_FormatD1_float {
@@ -323,7 +324,7 @@ uint8_t * Scaleform_GFx_StateBag_GetLog(uint8_t *self,uint8_t *a1)
     struct { int64_t v; } w_v1;
     int64_t v2;
 
-    w_v1.v = (*(int64_t (**)(uint8_t *, uint64_t))(*(int64_t *)self + 0x18))(self,2);
+    w_v1.v = (int64_t)((::Scaleform::GFx::StateBag *)self)->GetStateAddRef(2);
     v2 = *(int64_t *)(w_v1.v + 0x20);
     if (v2 == 0) {
         v2 = Scaleform_Log_GetGlobalLog();

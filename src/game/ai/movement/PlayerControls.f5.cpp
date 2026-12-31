@@ -41,7 +41,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fGamepadHeadingSensitivityDefault);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fGamepadHeadingSensitivityDefault);
     etMemContextS = prev;
     atexit_atonexit(atexit_fGamepadHeadingSensitivityDefault);
 }
@@ -140,7 +140,7 @@ void RegisterINIPrefSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INIPrefSettingCollection_pCollection[0])[1])(SettingT_INIPrefSettingCollection_pCollection, &fMouseHeadingSensitivity_G);
+    ((INIPrefSettingCollection *)SettingT_INIPrefSettingCollection_pCollection)->Add((Setting *)&fMouseHeadingSensitivity_G);
     etMemContextS = prev;
     atexit_atonexit(atexit_fMouseHeadingSensitivity_G);
 }

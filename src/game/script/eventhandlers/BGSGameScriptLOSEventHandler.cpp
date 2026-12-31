@@ -26,6 +26,7 @@
 #include "shared/FixedString.h"
 #include "types/BSStorage.h"
 #include "enums/BSContainer.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x14132fd00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call {
@@ -162,8 +163,7 @@ void GameScript_LOSEventHandler_dtor(char* self)
     if (value2 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value4 = *reinterpret_cast<char**>(value2);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value2))[0](value2, 1);
+            delete reinterpret_cast<BSScript::IVirtualMachine*>(value2);
         }
     }
     BSTSingletonSDMBase_pinstanceS_LOSEventHandler = 0;

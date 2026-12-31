@@ -630,7 +630,6 @@ public:
     virtual void ReservedSlot39() = 0;
     virtual uint64_t SetSceneGraphObject(uint32_t) = 0;
 };
-typedef uint64_t (*MemberCallback_30)(uint64_t, uint64_t);
 class DispatchInterface_3f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -680,9 +679,8 @@ uint32_t CellHfCollision_lambda_d499f39c_operator_call(uint64_t self, uint64_t p
 {
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
     reinterpret_cast<NiCollisionObject*>(pcolObj)->SetSceneGraphObject(0);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(pcolObj);
     const uint64_t value421 = *reinterpret_cast<const uint64_t*>(self);
-    (*reinterpret_cast<const MemberCallback_30*>(value391 + 0x170))(pcolObj, value421);
+    reinterpret_cast<bhkNPCollisionObject*>(pcolObj)->AddToWorld(*reinterpret_cast<bhkWorld*>(value421));
     reinterpret_cast<DispatchInterface_3f*>(pcolObj)->SetSceneGraphObject(value181);
     return BSContainer::Continue;
 }

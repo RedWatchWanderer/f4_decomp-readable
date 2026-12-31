@@ -74,6 +74,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "types/BGSProcedureRangeExecState.h"
+#include "NiAVObject.h"
 
 // @f4 0x140014a00  bsmain/BSModelDB.h:365
 namespace ns_BGSProcedureRange_lambda_3763db3e_ctor {
@@ -1775,12 +1776,7 @@ extern "C" int BGSProcedureRangeExecState_ProcessEvent(BGSProcedureRangeExecStat
             }
         }
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
     return Continue;
 }
@@ -6533,12 +6529,7 @@ static inline void Release(NiAVObject* o)
 {
     if (o)
     {
-        long r = _InterlockedDecrement(&o->m_uiRefCount);
-        if (!r)
-        {
-            void** vt = o->vtbl;
-            ((void (*)(NiAVObject*))vt[1])(o);
-        }
+        ((::NiAVObject *)o)->DecRefCount();
     }
 }
 
@@ -7396,7 +7387,6 @@ hkBaseObject* hkBaseObject_scalar_deleting_dtor(hkBaseObject* apArg1)
 
 // @f4 0x140021b50
 namespace ns_hknpClosestHitCollector_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkBaseObject_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -7408,7 +7398,7 @@ uint64_t * hknpClosestHitCollector_scalar_deleting_dtor(uint64_t *argument1,uint
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x90));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x90);
   }
   return argument1;
 }
@@ -7416,7 +7406,6 @@ uint64_t * hknpClosestHitCollector_scalar_deleting_dtor(uint64_t *argument1,uint
 
 // @f4 0x140021b90
 namespace ns_hknpCollisionQueryCollector_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkBaseObject_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -7428,7 +7417,7 @@ uint64_t * hknpCollisionQueryCollector_scalar_deleting_dtor(uint64_t *argument1,
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x20);
   }
   return argument1;
 }

@@ -41,6 +41,7 @@
 #include "types/BGSKeywordForm.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140171220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAttachTechniques_lambda_3917b636_operator_call {
@@ -1130,8 +1131,7 @@ extern "C" void BGSKeywordForm_ForEachKeyword(BGSKeywordForm* self, AttachTechni
     if (self->uiNumKeywords > 0) {
         do {
             void* item = self->pKeywordsA[i];
-            void** vtbl = *reinterpret_cast<void***>(item);
-            void* name = reinterpret_cast<void*(*)(void*)>(vtbl[0x3a])(item);
+            void* name = (void *)((BGSKeyword *)item)->GetFormEditorID();
             if (name != nullptr) {
                 if (strncmp(reinterpret_cast<const char*>(name), reinterpret_cast<const char*>(arFunc), arFunc->uiLen) == 0) {
                     arFunc->pResult = name;
@@ -1141,11 +1141,9 @@ extern "C" void BGSKeywordForm_ForEachKeyword(BGSKeywordForm* self, AttachTechni
             ++i;
         } while (i < self->uiNumKeywords);
     }
-    void** vtbl2 = *reinterpret_cast<void***>(self);
-    void* pdef = reinterpret_cast<void*(*)(void*)>(vtbl2[7])(self);
+    void* pdef = self->GetDefaultKeyword();
     if (pdef != nullptr) {
-        void** vtbl3 = *reinterpret_cast<void***>(pdef);
-        void* name2 = reinterpret_cast<void*(*)(void*)>(vtbl3[0x3a])(pdef);
+        void* name2 = (void *)((BGSKeyword *)pdef)->GetFormEditorID();
         if (name2 != nullptr) {
             if (strncmp(reinterpret_cast<const char*>(name2), reinterpret_cast<const char*>(arFunc), arFunc->uiLen) == 0) {
                 arFunc->pResult = name2;
@@ -1937,12 +1935,10 @@ BSVisit::BSVisitControl BGSParticleArrayAttach::AttachNodeVisitor::operator()(Ni
 
 // @f4 0x140173fe0  shared/misc/BGSAttachTechniques.cpp:144
 namespace ns_BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_operator_call {
-typedef uint64_t (*MemberCallback_13)(uint64_t);
 
 uint32_t BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_operator_call(uint64_t arg1, uint64_t apKeyword)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(apKeyword);
-    const uint64_t pname = (*reinterpret_cast<const MemberCallback_13*>(value101 + 0x1d0))(apKeyword);
+    const uint64_t pname = reinterpret_cast<uint64_t>(reinterpret_cast<BGSKeyword*>(apKeyword)->GetFormEditorID());
     if (!(pname == 0)) {
         const uint32_t value331 = *reinterpret_cast<const uint32_t*>(arg1 + 0x108);
         const uint32_t callResult461 = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(pname), reinterpret_cast<const char*>(arg1), static_cast<size_t>(value331)));
@@ -2174,9 +2170,8 @@ static inline void HeapFree(void* ptr) {
 
 void* NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<NiAVObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

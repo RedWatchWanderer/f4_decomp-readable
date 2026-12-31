@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
+#include "types/Scaleform_Heap_SegVisitor.h"
 
 // @f4 0x1422f46f0  Scaleform/kernel/sf_list.h:133
 namespace ns_Scaleform_List_ctor_Heap {
@@ -1258,7 +1259,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_VisitMem
 
 // @f4 0x1422f55f0  Scaleform/kernel/heappt/HeapPT_AllocEngine.cpp:1076
-typedef void (*Callback5V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_HeapPT_FreeBin_VisitUnused(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_HeapPT_AllocEngine_VisitSegments(int64_t self,int64_t *visitor)
@@ -1267,7 +1267,7 @@ void Scaleform_HeapPT_AllocEngine_VisitSegments(int64_t self,int64_t *visitor)
 
   for (value1 = *(int64_t *)(self + 0x660); value1 != self + 0x658;
       value1 = *(int64_t *)(value1 + 8)) {
-    ((Callback5V)(*(uint64_t *)(*visitor + 8)))((uint64_t)(visitor), (uint64_t)(5), (uint64_t)(*(uint64_t *)(value1 + 0x28)), (uint64_t)(*(uint64_t *)(value1 + 0x38)), (uint64_t)(*(int64_t *)(value1 + 0x30) + 0xfffU & 0xfffffffffffff000));
+    ((Scaleform::Heap::SegVisitor *)visitor)->Visit(5, (const Scaleform::MemoryHeap *)(*(uint64_t *)(value1 + 0x28)), (uint64_t)(*(uint64_t *)(value1 + 0x38)), (uint64_t)(*(int64_t *)(value1 + 0x30) + 0xfffU & 0xfffffffffffff000));
   }
   Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(self + 0x38), (uint64_t)(visitor), (uint64_t)(*(uint64_t *)(self + 0x28)), (uint64_t)(0x85));
   return;

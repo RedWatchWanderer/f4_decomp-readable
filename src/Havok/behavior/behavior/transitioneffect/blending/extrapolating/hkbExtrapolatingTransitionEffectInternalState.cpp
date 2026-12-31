@@ -8,7 +8,6 @@
 
 // @f4 0x141ed6da0  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffectInternalState.cpp:16
 namespace ns_hkbExtrapolatingTransitionEffect_createInternalState {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbExtrapolatingTransitionEffectInternalState_ctor(uint64_t);
@@ -18,7 +17,7 @@ void hkbExtrapolatingTransitionEffect_createInternalState(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x180));
+  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x180);
   if (value1 == 0) {
     return;
   }

@@ -9,6 +9,7 @@
 #include "shared/ObjectSlot.h"
 #include "shared/TreeNode.h"
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1421cc1a0  Scaleform/render/Render_Context.h:755
 namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer_NonlocalCloneArg {
@@ -4668,7 +4669,6 @@ namespace Scaleform { namespace Render
 
 // @f4 0x1421cfc10  Scaleform/render/Render_TreeNode.cpp:590
 namespace ns_Scaleform_Render_TreeNodeArray_allocByCapacity {
-typedef uint64_t (*Callback4R)(uint64_t, uint64_t, uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_TreeNodeArray_allocByCapacity(uint64_t self,unsigned __int64 capacity,uint64_t size)
@@ -4676,7 +4676,7 @@ void Scaleform_Render_TreeNodeArray_allocByCapacity(uint64_t self,unsigned __int
   uint32_t *value1;
 
   value1 = (uint32_t *)
-           ((Callback4R)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x70)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(self), (uint64_t)(capacity * 8 + 0x10), (uint64_t)(0));
+           ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->AllocAutoHeap((const void *)self, (uint64_t)(capacity * 8 + 0x10), nullptr);
   if (value1 != (uint32_t *)0x0) {
     *value1 = 1;
     *(uint64_t *)(value1 + 2) = size;

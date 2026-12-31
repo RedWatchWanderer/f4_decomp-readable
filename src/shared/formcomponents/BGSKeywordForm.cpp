@@ -116,8 +116,7 @@ void BGSKeywordForm_InitComponent()
 // @f4 0x1401412e0  shared/formcomponents/BGSKeywordForm.cpp:215
 inline void *QueryOptionalObject(void *object) {
   if (object) {
-    typedef void *(*Query)(void *);
-    return reinterpret_cast<Query>((*static_cast<void ***>(object))[1])(object);
+    return reinterpret_cast<TBO_InstanceData*>(object)->GetKeywordData();
   }
   return 0;
 }
@@ -398,7 +397,6 @@ struct Mod // src: PDB 1.10.155 (BGSMod::Property::Mod)
 typedef BGSKeywordForm *(*GetKeywordDataFn)(TBO_InstanceData *, const Mod *, const TESBoundObject *, __int64);
 typedef BGSKeywordForm *(*GetKeywordData1Fn)(TBO_InstanceData *);
 typedef void (*InstanceFn)(TBO_InstanceData *);
-typedef void (*CopyComponentFn)(BGSKeywordForm *, BaseFormComponent *);
 typedef BGSKeyword *(*GetDefaultKeywordFn)(BGSKeywordForm *);
 
 TESForm *BGSKeywordForm_GetFormAsKeywordFormConst(const TESBoundObject *apObj);
@@ -427,8 +425,7 @@ void BGSKeywordForm_ModKeywords(TBO_InstanceData& arData, const Mod *arMod, cons
     TESForm *source = BGSKeywordForm_GetFormAsKeywordFormConst(apObj);
     if (source != nullptr)
     {
-      void **formVtable = *(void ***)pkeywords;
-      ((CopyComponentFn)formVtable[6])(pkeywords, source);
+      ((::BGSKeywordForm *)pkeywords)->CopyComponent((BaseFormComponent *)source);
       if (apObj->cFormType == 45)
       {
         KeywordContainer *prace = apObj->keywordData;

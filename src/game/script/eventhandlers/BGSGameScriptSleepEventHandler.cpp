@@ -10,6 +10,7 @@
 #include "shared/Member20_Object.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x141353b60  game/script/eventhandlers/BGSGameScriptSleepEventHandler.cpp:35
 namespace ns_GameScript_SleepEventHandler_ctor {
@@ -102,8 +103,7 @@ extern "C" void GameScript_SleepEventHandler_dtor(uint8_t* self)
     RefCounted* ref = *reinterpret_cast<RefCounted**>(self + 0x18);
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            void** vt = ref->vtable;
-            reinterpret_cast<void(__fastcall*)(RefCounted*, int)>(vt[0])(ref, 1);
+            delete reinterpret_cast<BSScript::IVirtualMachine*>(ref);
         }
     }
     *reinterpret_cast<void**>(self + 8) = &BSTEventSink_TESSleepStopEvent_vftable;

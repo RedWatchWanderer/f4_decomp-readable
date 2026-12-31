@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/Container.h"
+#include "types/hkbInternal_hks_SimpleCompilerState.h"
 
 // @f4 0x141a5b430  Havok/script/vm/virtualmachine/profile/InstructionProfiler.cpp:54
 namespace ns_hkbInternal_hks_FrequencyProfiler_opcodeFrequency {
@@ -5826,14 +5827,13 @@ void settable_event(lua_State* s, HksObject table, const HksObject* key,
 
 // @f4 0x141a5cf10  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:224
 namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_signalError_hkbScriptInternal {
-typedef uint64_t (*Callback0R)(void);
 extern void hkbInternal_hks_SimpleCompilerState_signalError_CompilerToken(uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_Preprocessor_PreprocessorStateProxy_signalError_hkbScriptInternal(int64_t *self,uint64_t message)
 {
   uint64_t value1;
 
-  value1 = ((Callback0R)(*(uint64_t *)(*self + 0x38)))();
+  value1 = (uint64_t)(&((hkbInternal::hks::SimpleCompilerState *)self)->getCurrentToken());
   hkbInternal_hks_SimpleCompilerState_signalError_CompilerToken((uint64_t)(self), (uint64_t)(message), (uint64_t)(value1));
   return;
 }

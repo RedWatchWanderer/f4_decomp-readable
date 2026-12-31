@@ -79,10 +79,6 @@ extern "C" void Movement_TypeData_Write(TypeData* self, Vtbl** arStream)
 }
 
 // @f4 0x14255acb0  bspathfinding/MovementDefines.cpp:163
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
-typedef void (*StoredCallback2)(uint64_t, uint64_t);
-typedef void (*StoredCallback3)(uint64_t, uint64_t);
-typedef void (*StoredCallback4)(uint64_t, uint64_t);
 
 void Movement_TypeData_Read(int64_t self,int64_t *arStream)
 
@@ -94,7 +90,7 @@ void Movement_TypeData_Read(int64_t self,int64_t *arStream)
 
   int64_t value3;
 
-  (*reinterpret_cast<const StoredCallback1*>(*arStream))((uint64_t)(arStream), (uint64_t)(self));
+  reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<BSFixedString*>(self));
 
   value1 = self + 8;
 
@@ -106,7 +102,7 @@ void Movement_TypeData_Read(int64_t self,int64_t *arStream)
 
     do {
 
-      (*reinterpret_cast<const StoredCallback2*>((*arStream + 8)))((uint64_t)(arStream), (uint64_t)(value1));
+      reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<float*>(value1));
 
       value1 = value1 + 4;
 
@@ -118,9 +114,9 @@ void Movement_TypeData_Read(int64_t self,int64_t *arStream)
 
   } while (value2 != 0);
 
-  (*reinterpret_cast<const StoredCallback3*>((*arStream + 8)))((uint64_t)(arStream), (uint64_t)(self + 0x78));
+  reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<float*>(self + 0x78));
 
-  (*reinterpret_cast<const StoredCallback4*>((*arStream + 8)))((uint64_t)(arStream), (uint64_t)(self + 0x7c));
+  reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<float*>(self + 0x7c));
 
   return;
 

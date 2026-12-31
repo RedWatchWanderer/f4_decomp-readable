@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include <math.h>
+#include "types/Scaleform_LongFormatter.h"
 
 // @f4 0x14215b210  Scaleform/gfx/as3/obj/as3_obj_function.cpp:141
 namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_toStringProto {
@@ -47,7 +48,7 @@ void Scaleform_GFx_AS3_Instances_FunctionBase_toStringProto(uint8_t* ti, uint8_t
             s = (uint64_t)createConstStringNode;
             *(uint32_t*)(createConstStringNode + 0x18) = (*(uint32_t*)(createConstStringNode + 0x18) + 1);
             *(uint32_t*)(f + 0x30) = ((*(uint32_t*)(f + 0x30) & 0xfffffff0u) | 0x10);
-            ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(f) + 0x18))((f));
+            ((Scaleform::LongFormatter *)f)->Convert();
             v0 = 0xffffffffffffffffull;
             do {
                 v0 = (v0 + (uint64_t)1);
@@ -1919,7 +1920,7 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_Thunk_GetThunkName(uint8_t* self, uint
     *(uint64_t*)(a1) = (uint64_t)createConstStringNode;
     *(uint32_t*)(createConstStringNode + 0x18) = (*(uint32_t*)(createConstStringNode + 0x18) + 1);
     *(uint32_t*)(f + 0x30) = ((*(uint32_t*)(f + 0x30) & 0xfffffff0u) | 0x10);
-    ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(f) + 0x18))((f));
+    ((Scaleform::LongFormatter *)f)->Convert();
     v0 = 0xffffffffffffffffull;
     do {
         v0 = (v0 + (uint64_t)1);
@@ -1957,7 +1958,7 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName(uint8_t* se
     *(uint64_t*)(a1) = (uint64_t)createConstStringNode;
     *(uint32_t*)(createConstStringNode + 0x18) = (*(uint32_t*)(createConstStringNode + 0x18) + 1);
     *(uint32_t*)(l78 + 0x30) = ((*(uint32_t*)(l78 + 0x30) & 0xfffffff0u) | 0x10);
-    ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(l78) + 0x18))((l78));
+    ((Scaleform::LongFormatter *)l78)->Convert();
     v0 = 0xffffffffffffffffull;
     do {
         v0 = (v0 + (uint64_t)1);

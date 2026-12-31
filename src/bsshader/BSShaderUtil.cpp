@@ -2421,8 +2421,6 @@ void BSShaderUtil_UndoTintGeometry(BSGeometry* apGeom, void* unused)
 
 // @f4 0x142822640  bsshader/BSShaderUtil.cpp:4099
 namespace ns_BSShaderUtil_PrepareObjectWithNoLightingRecurse {
-typedef __int64 (*Callback)(void);
-typedef __int64 (*Callback2)(__int64);
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
 void BSGeometry_AttachProperty_NiShadeProperty(__int64, __int64);
@@ -2439,7 +2437,7 @@ void BSShaderUtil_PrepareObjectWithNoLightingRecurse(__int64 apObject)
     unsigned int index;
     __int64 value4;
     unsigned int value5;
-    __int64 ptr = ((Callback)*(__int64*)((char*)*(__int64*)apObject + 0x40))();
+    __int64 ptr = (__int64)((NiAVObject *)apObject)->IsGeometry();
     __int64 value = ptr;
     if (ptr != 0) {
         if (*(__int64*)(ptr + 0x138) == 0) {
@@ -2457,7 +2455,7 @@ void BSShaderUtil_PrepareObjectWithNoLightingRecurse(__int64 apObject)
             return;
         }
     }
-    __int64 ptr2 = ((Callback2)*(__int64*)((char*)*(__int64*)apObject + 0x20))(apObject);
+    __int64 ptr2 = (__int64)((NiAVObject *)apObject)->IsNode();
     __int64 ptr3 = ptr2;
     if (ptr2 != 0) {
         if (*(int*)(ptr2 + 0xbc) != 0) {

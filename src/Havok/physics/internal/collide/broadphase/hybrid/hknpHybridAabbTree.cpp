@@ -1391,7 +1391,6 @@ struct hkArray
 };
 
 // bufFree(allocator, data, byteCount) is vtable slot 4 (offset 0x20).
-typedef void (*BufFreeFn)(void* allocator, void* data, uint32_t byteCount);
 
 // Empties the node array and returns its backing buffer to the heap.
 template <>
@@ -1402,8 +1401,7 @@ void hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node,
     this->m_size = 0;
     if (capacityAndFlags >= 0)
     {
-        ((BufFreeFn*)hkContainerHeapAllocator_s_alloc.vtable)[4](&hkContainerHeapAllocator_s_alloc, this->m_data,
-                                              32u * (capacityAndFlags & 0x3FFFFFFF));
+        ((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufFree((void *)this->m_data, 32u * (capacityAndFlags & 0x3FFFFFFF));
         this->m_data = nullptr;
         this->m_capacityAndFlags = (int)0x80000000;
     }

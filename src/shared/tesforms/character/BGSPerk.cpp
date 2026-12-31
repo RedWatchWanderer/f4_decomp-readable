@@ -36,6 +36,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/PERK_ENTRY_TYPE.h"
+#include "types/BGSPerkEntry.h"
 
 // @f4 0x14056f1c0  bsmain/BSModelDB.h:365
 namespace ns_BGSPerk_lambda_3763db3e_ctor {
@@ -4369,8 +4370,6 @@ uint32_t AttachVisitor::ApplyPerkEntryPointsVisitor_operator_call(Node* apPerkEn
 }
 
 // @f4 0x140572ee0  shared/tesforms/character/BGSPerk.cpp:849
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
-typedef void (*StoredCallback2)(uint64_t, uint64_t);
 
 uint64_t ApplyPerkVisitor_operator_call(uint64_t *argument1,int64_t *apPerkEntry)
 
@@ -4380,7 +4379,7 @@ uint64_t ApplyPerkVisitor_operator_call(uint64_t *argument1,int64_t *apPerkEntry
 
     if (*(uint8_t *)(apPerkEntry + 1) + 1 == (uint32_t)*(uint8_t *)(argument1 + 1)) {
 
-      (*reinterpret_cast<const StoredCallback1*>((*apPerkEntry + 0x60)))((uint64_t)(apPerkEntry), (uint64_t)(*argument1));
+      reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->RemovePerkEntry(reinterpret_cast<Actor*>(*argument1));
 
       return 1;
 
@@ -4388,7 +4387,7 @@ uint64_t ApplyPerkVisitor_operator_call(uint64_t *argument1,int64_t *apPerkEntry
 
     if (*(uint8_t *)(apPerkEntry + 1) + 1 == (uint32_t)*(uint8_t *)((int64_t)argument1 + 9)) {
 
-      (*reinterpret_cast<const StoredCallback2*>((*apPerkEntry + 0x58)))((uint64_t)(apPerkEntry), (uint64_t)(*argument1));
+      reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->ApplyPerkEntry(reinterpret_cast<Actor*>(*argument1));
 
     }
 

@@ -10,6 +10,7 @@
 #include "shared/PoolOwner.h"
 #include "shared/ScatterEntry.h"
 #include "fields/PipboyThrottleManager.h"
+#include "shared/IPipboyThrottledValue.h"
 
 // @f4 0x140c46a80  game/interface/PipboyThrottleManager.cpp:17
 namespace ns_PipboyThrottleManager_ctor {
@@ -225,8 +226,7 @@ void PipboyThrottleManager::Update()  // src: PC_PDB_2019 0x140c46c30
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyThrottleManager_lambda_e0892cdc_operator_call(void* self, void* parameter0, char* registeredValue)
 {
-    char* value1 = *reinterpret_cast<char**>(registeredValue);
-    (*reinterpret_cast<void (***)(char*)>(registeredValue))[0](registeredValue);
+    reinterpret_cast<IPipboyThrottledValue*>(registeredValue)->Update();
     return 1;
 }
 
@@ -234,8 +234,7 @@ uint32_t PipboyThrottleManager_lambda_e0892cdc_operator_call(void* self, void* p
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyThrottleManager_lambda_e0892cdc_helper_func_cdecl(void* parameter0, char* registeredValue)
 {
-    char* value1 = *reinterpret_cast<char**>(registeredValue);
-    (*reinterpret_cast<void (***)(char*)>(registeredValue))[0](registeredValue);
+    reinterpret_cast<IPipboyThrottledValue*>(registeredValue)->Update();
     return 1;
 }
 

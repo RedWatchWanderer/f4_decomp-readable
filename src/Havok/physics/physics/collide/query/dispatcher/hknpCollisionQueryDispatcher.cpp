@@ -23,6 +23,8 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
+#include "types/hknpCollisionFilter.h"
+#include "types/hknpShape.h"
 
 // @f4 0x141578820  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.cpp:48
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2312,14 +2314,14 @@ void dispatchShapeCastQuery_hknpCollisionQueryDispatcher(int64_t a1,int64_t *a2,
         m_s98.f5 = a7[2];
         m_s98.f6 = *(uint32_t *)(a7 + 3);
         m_s98.f7 = a5;
-        v3 = (*(char (**)(int64_t *, uint64_t, bool, uint16_t *, uint16_t *))(*v2 + 0x28))(v2,2,a9 == '\0',m_s60.f0,m_s98.f0);
+        v3 = ((hknpCollisionFilter *)v2)->isCollisionEnabled(2, a9 == '\0', (void *)m_s60.f0, (void *)m_s98.f0);
         if (v3 == '\0') {
             return;
         }
     }
     v5 = (*(uint64_t (**)(int64_t *))(*(int64_t *)a3[4] + 0x20))((int64_t *)a3[4]);
     v1 = *(int *)(*a2 + (int64_t)(int)v5 * 4);
-    v4 = (*(int (**)(int64_t *))(*a5 + 0x20))(a5);
+    v4 = ((hknpShape *)a5)->getType();
     (*(void (**)(int64_t *, int64_t *, uint64_t *, int64_t *, uint16_t *, uint64_t *, uint64_t, char, uint64_t, uint64_t))(a1 + ((int64_t)*(int *)(*a2 + (int64_t)v4 * 4) + (int64_t)v1 * 0xb) * 8))(a2,a3,a4,a5,a6,a7,a8,a9,a10,a11);
     return;
 }

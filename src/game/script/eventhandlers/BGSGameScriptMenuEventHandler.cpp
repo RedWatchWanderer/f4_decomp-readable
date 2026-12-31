@@ -47,6 +47,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x141336580  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptMenuEventHandler_lambda_3917b636_operator_call {
@@ -2982,8 +2983,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 

@@ -4424,9 +4424,7 @@ public:
     ActorValueOwner m_avOwner;
 
     NiAVObject* Get3D() {
-        typedef NiAVObject* (*Get3DProc)(TESObjectREFR*);
-        void** vtable = *reinterpret_cast<void***>(this);
-        return reinterpret_cast<Get3DProc>(vtable[0x460 / 8])(this);
+        return reinterpret_cast<NiAVObject*>(reinterpret_cast< ::TESObjectREFR*>(this)->Get3D());
     }
 };
 

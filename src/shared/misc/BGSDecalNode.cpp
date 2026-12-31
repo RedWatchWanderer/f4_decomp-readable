@@ -366,7 +366,6 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* arCuller)
     uint8_t* v5;
     uint64_t v6;
     uint64_t t0;
-    uint64_t t1;
     uint64_t r2;
     if ((*(uint32_t *)&((fields::BGSDecalNode *)self)->m_kWorldBound_m_iRadiusAsInt != 0)) {
         v0 = (((((fields::BGSDecalNode *)self)->DecalA_iSize == 0)) ? (0) : ((*(uint64_t *)&((fields::BGSDecalNode *)self)->DecalA_pBuffer + ((uint64_t)(((fields::BGSDecalNode *)self)->DecalA_iSize + 0xffffffffu) * (uint64_t)8))));
@@ -383,8 +382,7 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* arCuller)
             v5 = arCuller;
             do {
                 t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v4);
-                t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-                r2 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x160))(t0);
+                r2 = (uint64_t)((BSTempEffect *)t0)->Get3D();
                 if ((r2 != (uint64_t)0)) {
                     NiAVObject_Cull((uint8_t*)r2, arCuller);
                 }
@@ -561,9 +559,7 @@ extern "C" void BGSDecalNode_FadeSkinnedDecalAtIndex(BGSDecalNode* self, uint32_
     if (obj == nullptr) {
         return;
     }
-    void** vtable = *reinterpret_cast<void***>(obj);
-    typedef void* (__fastcall *Fn)(void*);
-    void* result = reinterpret_cast<Fn>(vtable[2])(obj);
+    void* result = (void *)((BSTempEffect *)obj)->GetRTTI();
     if (result != &BSTempEffectGeometryDecal_ms_RTTI) {
         return;
     }

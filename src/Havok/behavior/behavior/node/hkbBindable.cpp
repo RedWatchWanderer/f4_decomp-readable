@@ -304,7 +304,6 @@ void hkbBindable_CacheBindablesCollector_operator_delete(void* p, uint64_t __for
 
 // @f4 0x1418bb030  Havok/behavior/behavior/node/hkbBindable.h:22
 namespace ns_hkbBindableCollector_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -314,7 +313,7 @@ void hkbBindableCollector_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -347,7 +346,6 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 
 // @f4 0x1418bb120
 namespace ns_hkbBindable_CacheBindablesCollector_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkbBindableCollector_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -359,7 +357,7 @@ uint64_t * hkbBindable_CacheBindablesCollector_scalar_deleting_dtor(uint64_t *ar
   *argument1 = reinterpret_cast<uint64_t>(hkbBindableCollector_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -367,7 +365,6 @@ uint64_t * hkbBindable_CacheBindablesCollector_scalar_deleting_dtor(uint64_t *ar
 
 // @f4 0x1418bb160
 namespace ns_hkbBindableCollector_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkbBindableCollector_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -379,7 +376,7 @@ uint64_t * hkbBindableCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_
   *argument1 = reinterpret_cast<uint64_t>(hkbBindableCollector_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }

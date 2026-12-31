@@ -73,7 +73,7 @@ void* hknpBodyManager_PropertyBuffer_construct(int propertySize, int capacity, v
     int ebx = r13d + 0x28 + propertySize * capacity + edi;
     void* rax = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* rcx = *(void**)((uint8_t*)rax + 0x58);
-    void* rsi = ((void*(*)(void*, int))(*(void***)rcx)[1])(rcx, ebx);
+    void* rsi = ((hkMemoryAllocator *)rcx)->blockAlloc(ebx);
     hkString_memSet(rsi, 0, ebx);
 
     *(int*)rsi = ebx;

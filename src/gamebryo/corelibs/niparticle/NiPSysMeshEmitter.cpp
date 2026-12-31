@@ -1229,12 +1229,7 @@ static inline void Release(BSTriShape* o)
 {
     if (o)
     {
-        long r = _InterlockedDecrement(&o->m_uiRefCount);
-        if (!r)
-        {
-            void** vt = o->vtbl;
-            ((void (*)(BSTriShape*))vt[1])(o);
-        }
+        ((::BSTriShape *)o)->DecRefCount();
     }
 }
 

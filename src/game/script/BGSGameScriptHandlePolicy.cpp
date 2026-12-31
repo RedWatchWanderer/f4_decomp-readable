@@ -43,6 +43,9 @@
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
 #include "enums/BSContainer.h"
+#include "types/BSScript_IObjectHandlePolicy.h"
+#include "types/GameScript_BaseHandleReaderWriter.h"
+#include "types/GameScript_HandlePolicy.h"
 
 // @f4 0x1412e1cc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptHandlePolicy_lambda_3917b636_operator_call {
@@ -553,8 +556,7 @@ uint64_t GameScript_HandlePolicy_EmptyHandle()
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void GameScript_HandlePolicy_HasParent(char* self, void* ahChildHandle)
 {
-    char* v1 = *reinterpret_cast<char**>(self);
-    (*reinterpret_cast<void (***)(char*, uint32_t, void*)>(self))[1](self, 0x40, ahChildHandle);
+    reinterpret_cast<GameScript::HandlePolicy*>(self)->HandleIsType(0x40, reinterpret_cast<unsigned __int64>(ahChildHandle));
 }
 
 // @f4 0x1412e2730  game/script/BGSGameScriptHandlePolicy.cpp:1014
@@ -1327,14 +1329,11 @@ struct BaseHandleReaderWriter {
 extern "C" bool GameScript_BaseHandleReaderWriter_ReadHandle(BaseHandleReaderWriter* self, void* aStorage, void** arObjHandle)
 {
     void* rcx = self->unk08;
-    void** vtbl = *reinterpret_cast<void***>(rcx);
-    void* emptyHandle = reinterpret_cast<void*(*)(void*)>(vtbl[6])(rcx);
-    void** selfVtbl = *reinterpret_cast<void***>(self);
+    void* emptyHandle = reinterpret_cast<void*>(reinterpret_cast<BSScript::IObjectHandlePolicy*>(rcx)->EmptyHandle());
     void* saveHandle = emptyHandle;
-    bool retVal = reinterpret_cast<bool(*)(void*, void*, void**)>(selfVtbl[4])(self, aStorage, &saveHandle);
+    bool retVal = reinterpret_cast<GameScript::BaseHandleReaderWriter*>(self)->ReadHandleNoRemap(*reinterpret_cast<const BSStorage*>(aStorage), *reinterpret_cast<unsigned __int64*>(&saveHandle));
     void* rcx2 = self->unk08;
-    void** vtbl2 = *reinterpret_cast<void***>(rcx2);
-    void* rax = reinterpret_cast<void*(*)(void*, void*)>(vtbl2[11])(rcx2, saveHandle);
+    void* rax = reinterpret_cast<void*>(reinterpret_cast<BSScript::IObjectHandlePolicy*>(rcx2)->GetSaveRemappedHandle(reinterpret_cast<unsigned __int64>(saveHandle)));
     *arObjHandle = rax;
     if (rax == emptyHandle) {
         *arObjHandle = saveHandle;

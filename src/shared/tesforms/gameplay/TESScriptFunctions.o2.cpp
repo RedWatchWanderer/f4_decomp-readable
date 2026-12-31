@@ -930,7 +930,6 @@ bool Script_ResetHealthFunction(void* apParameters, void* apCompiledParams, Stri
 
 // @f4 0x140503da0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13464
 namespace ns_Script_SetIgnoreFriendlyHitsFunction {
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
 uint64_t Script_ParseParameters(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void TESForm_SetIgnoreFriendlyHits(uint64_t, uint8_t);
 
@@ -949,7 +948,7 @@ Script_SetIgnoreFriendlyHitsFunction(uint64_t apParameters,uint64_t apCompiledPa
   }
   if (iindex[0] != 0xffffffff) {
     TESForm_SetIgnoreFriendlyHits((uint64_t)(apRefObject),(uint8_t)(iindex[0] != 0));
-    (*reinterpret_cast<const StoredCallback1*>((*apRefObject + 0x68)))((uint64_t)(apRefObject), (uint64_t)(1));
+    reinterpret_cast<TESObjectREFR*>(apRefObject)->AddChange(1);
   }
   return 1;
 }
@@ -2057,9 +2056,7 @@ bool ClearOptionalReferenceOwnership(void *apParameters, void *apCompiledParams,
     ExtraDataList *data = *reinterpret_cast<ExtraDataList **>(
         static_cast<uint8_t *>(apRefObject) + 0x100);
     RemoveOwnershipExtraData(data);
-    typedef void (*AddChange)(void *, uint32_t);
-    AddChange *methods = *static_cast<AddChange **>(apRefObject);
-    methods[13](apRefObject, 0x40);
+    ((TESObjectREFR *)apRefObject)->AddChange(0x40);
   }
   return true;
 }

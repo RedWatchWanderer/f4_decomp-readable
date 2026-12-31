@@ -44,6 +44,7 @@
 #include "types/FORM_GROUP.h"
 #include "enums/BSContainer.h"
 #include "enums/TES_RETURN_CODE.h"
+#include "types/NiFile.h"
 
 // @f4 0x14012d650  shared/fileio/TESFile.cpp:4365
 namespace ns_TESPageCache_ctor {
@@ -1089,9 +1090,8 @@ extern "C" void TESFile_StartGroup(TESFile* self, FORM* apNewGroupData)
     if (p == nullptr) {
         return;
     }
-    void** vtbl = *reinterpret_cast<void***>(p);
     void* pgroup = self->m_grouplist_m_item;
-    reinterpret_cast<void(*)(void*, void*, uint32_t)>(vtbl[7])(p, nullptr, NiFile_ms_iSeekEnd);
+    reinterpret_cast<NiFile*>(p)->Seek(reinterpret_cast<__int64>(nullptr), NiFile_ms_iSeekEnd);
     void* q = self->m_pFile;
     int32_t c = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(q) + 0x60);
     uint64_t rax;
@@ -3227,8 +3227,6 @@ TES_RETURN_CODE TESFile::AddChunk(CHUNK_ID aChunkID, void* apData, unsigned int 
 
 // @f4 0x140131ea0  shared/fileio/TESFile.cpp:2646
 namespace ns_TESFile_CloseForm {
-typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t NiFile_ms_iSeekSet;
 
 uint64_t TESFile_CloseForm(uint32_t *self)
@@ -3238,10 +3236,10 @@ uint64_t TESFile_CloseForm(uint32_t *self)
 
   self[0xcb] = self[0xcb] + 1;
   self[0xb4] = self[0xba];
-  ((Callback3V)(*(uint64_t *)(**(int64_t **)(self + 0x14) + 0x38)))((uint64_t)(*(int64_t **)(self + 0x14)), (uint64_t)(self[0xb9]), (uint64_t)(NiFile_ms_iSeekSet));
+  (*(NiFile **)(self + 0x14))->Seek((uint64_t)(self[0xb9]), NiFile_ms_iSeekSet);
   if (self + 0xb3 != (uint32_t *)0x0) {
     value1 = *(int64_t **)(self + 0x14);
-    value2 = ((Callback3R)(*(uint64_t *)(*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0xb3), (uint64_t)(0x18));
+    value2 = ((NiFile *)value1)->DoWrite((const void *)(self + 0xb3), (uint64_t)(0x18));
     value1[1] = value1[1] + value2;
     if (value2 < 0x18) {
       _errno();

@@ -9,6 +9,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413f0a40  game/script/bindings/BGSTESGlobalBindings.cpp:25
 namespace ns_GameScript_mem_GlobalVariable_SetValue {
@@ -48,7 +49,6 @@ extern "C" void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 extern "C" uint8_t str_Cannot_set_the_value_of_a_constant_Globa[];
 
 // Reports one error through the object's error virtual.  src: reasoned name
-typedef void (*ReportErrorFn)(void* pThis, void* pMessage, uint32_t uiId, uint32_t uiSeverity);
 
 inline bool HasError(const ValueObject* pValue)
 {
@@ -70,7 +70,7 @@ void GameScript_mem_GlobalVariable_SetValue(void* apVM, uint32_t auiStackID, Val
     BSFixedString* pString = (BSFixedString*)(kError + 0x10);
     BSFixedString_ctor(pString);
 
-    (*(ReportErrorFn*)((char*)*(void***)apVM + 0x1e0))(apVM, kError, auiStackID, 2);
+    ((BSScript::IVirtualMachine *)apVM)->PostCachedErrorToLogger(*(const BSScript::ICachedErrorMessage *)kError, auiStackID, (BSScript::ErrorLogger::Severity)2);
 
     pString->~BSFixedString();
     BSScript_ICachedErrorMessage_dtor(kError);

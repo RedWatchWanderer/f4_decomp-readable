@@ -126,6 +126,7 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x141195f20  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorSearch_lambda_3763db3e_ctor {
@@ -1155,16 +1156,12 @@ void CombatBehaviorSearchTakeCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBu
     int32_t interlockedDecrement;
     uint8_t* combatObjectSaveLoadManager2;
     uint64_t t4;
-    int32_t interlockedDecrement2;
     uint8_t* combatObjectSaveLoadManager3;
     uint64_t t7;
-    int32_t interlockedDecrement3;
     uint8_t* combatObjectSaveLoadManager4;
     uint64_t t10;
-    int32_t interlockedDecrement4;
     uint8_t* combatObjectSaveLoadManager5;
     uint64_t t13;
-    int32_t interlockedDecrement5;
     combatObjectSaveLoadManager = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     t1 = *(uint64_t*)(self);
     if ((t1 != (uint64_t)combatObjectSaveLoadManager)) {
@@ -1178,7 +1175,7 @@ void CombatBehaviorSearchTakeCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBu
         if ((t1 != (uint64_t)0)) {
             interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
             if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
+                ((CombatPath *)t1)->DeleteThis();
             }
         }
     }
@@ -1193,10 +1190,7 @@ void CombatBehaviorSearchTakeCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBu
         }
         *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spCoverSearch_m_pObject = (uint64_t)v1;
         if ((t4 != (uint64_t)0)) {
-            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
-            if ((interlockedDecrement2 == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4) + 0x8))();
-            }
+            ((NiRefObject *)t4)->DecRefCount();
         }
     }
     combatObjectSaveLoadManager3 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -1210,10 +1204,7 @@ void CombatBehaviorSearchTakeCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBu
         }
         *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spCoverSearchResult_m_pObject = (uint64_t)v2;
         if ((t7 != (uint64_t)0)) {
-            interlockedDecrement3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t7 + 0x8));
-            if ((interlockedDecrement3 == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t7) + 0x8))();
-            }
+            ((NiRefObject *)t7)->DecRefCount();
         }
     }
     combatObjectSaveLoadManager4 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -1227,10 +1218,7 @@ void CombatBehaviorSearchTakeCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBu
         }
         *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spCoverLocation_m_pObject = (uint64_t)v3;
         if ((t10 != (uint64_t)0)) {
-            interlockedDecrement4 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t10 + 0x8));
-            if ((interlockedDecrement4 == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t10) + 0x8))();
-            }
+            ((NiRefObject *)t10)->DecRefCount();
         }
     }
     combatObjectSaveLoadManager5 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -1244,10 +1232,7 @@ void CombatBehaviorSearchTakeCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBu
         }
         *(uint64_t *)&((fields::CombatBehaviorSearchTakeCover *)self)->spAimController_m_pObject = (uint64_t)v4;
         if ((t13 != (uint64_t)0)) {
-            interlockedDecrement5 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t13 + 0x8));
-            if ((interlockedDecrement5 == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t13) + 0x8))();
-            }
+            ((NiRefObject *)t13)->DecRefCount();
         }
     }
     AITimer_LoadGame((self + 0x28), apLoadGameBuffer);

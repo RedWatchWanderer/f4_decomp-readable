@@ -1884,7 +1884,6 @@ void hkPointerMap_dtor_hkgpIndexedMeshDefinitions_Vertex(void* apArg1)
 
 // @f4 0x14197b760  Havok/common/internal/geometryprocessing/indexedmesh/hkgpIndexedMesh.h:151
 namespace ns_hkgpIndexedMesh_IEdgeCollapse_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1894,7 +1893,7 @@ void hkgpIndexedMesh_IEdgeCollapse_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -1902,7 +1901,6 @@ void hkgpIndexedMesh_IEdgeCollapse_operator_delete(int64_t p)
 
 // @f4 0x14197b7a0  Havok/common/internal/geometryprocessing/indexedmesh/hkgpIndexedMesh.h:141
 namespace ns_hkgpIndexedMesh_ITriangleRemoval_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1912,7 +1910,7 @@ void hkgpIndexedMesh_ITriangleRemoval_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -1920,7 +1918,6 @@ void hkgpIndexedMesh_ITriangleRemoval_operator_delete(int64_t p)
 
 // @f4 0x14197b7e0  Havok/common/internal/geometryprocessing/indexedmesh/hkgpIndexedMesh.h:131
 namespace ns_hkgpIndexedMesh_IVertexRemoval_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1930,7 +1927,7 @@ void hkgpIndexedMesh_IVertexRemoval_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -1986,7 +1983,6 @@ bool hkgpIndexedMeshInternals_RingCollector_operator_call(PtrArrayOwner* owner, 
 
 // @f4 0x14197ba10
 namespace ns_hkgpIndexedMeshInternals_DefaultEdgeCollapseInterface_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkgpIndexedMesh_IVertexRemoval_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -1998,7 +1994,7 @@ uint64_t * hkgpIndexedMeshInternals_DefaultEdgeCollapseInterface_scalar_deleting
   *argument1 = reinterpret_cast<uint64_t>(hkgpIndexedMesh_IVertexRemoval_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -2006,7 +2002,6 @@ uint64_t * hkgpIndexedMeshInternals_DefaultEdgeCollapseInterface_scalar_deleting
 
 // @f4 0x14197ba50
 namespace ns_hkgpIndexedMesh_IEdgeCollapse_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkgpIndexedMesh_IVertexRemoval_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -2018,7 +2013,7 @@ uint64_t * hkgpIndexedMesh_IEdgeCollapse_scalar_deleting_dtor(uint64_t *argument
   *argument1 = reinterpret_cast<uint64_t>(hkgpIndexedMesh_IVertexRemoval_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -2026,7 +2021,6 @@ uint64_t * hkgpIndexedMesh_IEdgeCollapse_scalar_deleting_dtor(uint64_t *argument
 
 // @f4 0x14197ba90
 namespace ns_hkgpIndexedMesh_ITriangleRemoval_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkgpIndexedMesh_IVertexRemoval_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -2038,7 +2032,7 @@ uint64_t * hkgpIndexedMesh_ITriangleRemoval_scalar_deleting_dtor(uint64_t *argum
   *argument1 = reinterpret_cast<uint64_t>(hkgpIndexedMesh_IVertexRemoval_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -2046,7 +2040,6 @@ uint64_t * hkgpIndexedMesh_ITriangleRemoval_scalar_deleting_dtor(uint64_t *argum
 
 // @f4 0x14197bad0
 namespace ns_hkgpIndexedMesh_IVertexRemoval_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkgpIndexedMesh_IVertexRemoval_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -2058,7 +2051,7 @@ uint64_t * hkgpIndexedMesh_IVertexRemoval_scalar_deleting_dtor(uint64_t *argumen
   *argument1 = reinterpret_cast<uint64_t>(hkgpIndexedMesh_IVertexRemoval_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }

@@ -10,6 +10,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/RefCounted.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x1408223f0  shared/animation/WeaponAnimationGraphManagerHolder.cpp:26
 namespace ns_WeaponAnimationGraphManagerHolder_ctor {
@@ -328,8 +329,7 @@ extern "C" void WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl(Cls* s
 {
     void* spparentManager = nullptr;
     void* local38 = nullptr;
-    void** vtbl = other->vtbl;
-    if (reinterpret_cast<bool(*)(void*, void**)>(vtbl[4])(other, &spparentManager)) {
+    if (reinterpret_cast<IAnimationGraphManagerHolder*>(other)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&spparentManager))) {
         void** vtbl2 = self->vtbl;
         if (reinterpret_cast<bool(*)(void*, void**)>(vtbl2[4])(self, &local38)) {
             BSAnimationGraphManager_RemoveDependentManager(spparentManager, &local38);

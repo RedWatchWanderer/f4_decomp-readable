@@ -71,7 +71,7 @@ bool MagicCaster::FireProjectile(EffectItem* apEffect, const NiPoint3& arOrigin,
     float fx;
     if (pcasterActor) {
         pcc = pcasterActor->pCombatController;
-        fz = (*(float(**)(Actor*))(*(unsigned __int64*)pcasterActor + 0x638))(pcasterActor);
+        fz = pcasterActor->GetHeading();
         fx = Actor_GetLooking(pcasterActor);
     } else {
         fz = pcasterREFR->data.Angle.z;

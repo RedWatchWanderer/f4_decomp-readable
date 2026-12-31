@@ -3,6 +3,7 @@
 #include "fields/ImageSpaceEffectRefraction.h"
 #include "types/ImageSpaceTexture.h"
 #include "enums/BSGraphics.h"
+#include "types/ImageSpaceEffectRefraction.h"
 
 // @f4 0x1428d0320  bsshader/ImageSpaceEffectRefraction.cpp:32
 namespace ns_ImageSpaceEffectRefraction_ctor {
@@ -114,13 +115,11 @@ void ImageSpaceEffect_SetTexture(uint8_t*, int32_t, uint8_t*, int32_t);
 void ImageSpaceEffectRefraction_Render(uint8_t* self, uint8_t* apGeometry, uint8_t* apParam)
 {
     uint64_t v0;
-    uint64_t t0;
     uint64_t r1;
     uint64_t t2;
     uint64_t t3;
     if ((*(uint8_t *)&((fields::ImageSpaceEffectRefraction *)self)->bParamsChanged != (uint8_t)0x0)) {
-        t0 = *(uint64_t*)(self);
-        r1 = ((uint64_t (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x48))(self, apParam);
+        r1 = ((ImageSpaceEffectRefraction *)self)->UpdateParams((ImageSpaceEffectParam *)apParam);
         *(uint8_t *)&((fields::ImageSpaceEffectRefraction *)self)->bParamsChanged = (uint8_t)r1;
     }
     if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pEffectList_m_pBase) != (uint64_t)0)) {

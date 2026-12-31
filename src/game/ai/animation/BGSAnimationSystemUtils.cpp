@@ -59,6 +59,7 @@
 #include "types/BShkbAnimationGraphSwapData.h"
 #include "enums/BSContainer.h"
 #include "types/ActionInput.h"
+#include "types/TESActionData.h"
 
 // @f4 0x140f90250  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAnimationSystemUtils_lambda_3917b636_operator_call {
@@ -667,7 +668,7 @@ template <class T, class A, int N> class BSTObjectArena;
 struct BGSAnimationSubGraphDataSingleton { enum Role { R_DUMMY }; };
 class Actor {
 public:
-    TESRace* GetRace() const { return ((TESRace*(*)(const Actor*))(*(void***)this)[0x488 / 8])(this); }
+    TESRace* GetRace() const { return ((::Actor *)this)->GetVisualsRace(); }
 };
 typedef BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32> Arena;
 namespace BGSAnimationSystemUtils {
@@ -850,8 +851,7 @@ extern "C" bool BGSAnimationSystemUtils_IsIdleLoading(TESObjectREFR* arActorC, v
     RefCounted* rc = static_cast<RefCounted*>(spmanager);
     if (rc != nullptr) {
         if (_InterlockedDecrement(&rc->refCount) == 0) {
-            typedef void (*Dtor)(void*, int);
-            reinterpret_cast<Dtor>(*reinterpret_cast<void**>(rc->vtable))(rc, 1);
+            delete reinterpret_cast<BSAnimationGraphManager*>(rc);
         }
     }
     return result;
@@ -888,8 +888,7 @@ extern "C" bool BGSAnimationSystemUtils_CancelLoadingIdle(TESObjectREFR* arActor
     RefCounted* rc = static_cast<RefCounted*>(spmanager);
     if (rc != nullptr) {
         if (_InterlockedDecrement(&rc->refCount) == 0) {
-            typedef void (*Dtor)(void*, int);
-            reinterpret_cast<Dtor>(*reinterpret_cast<void**>(rc->vtable))(rc, 1);
+            delete reinterpret_cast<BSAnimationGraphManager*>(rc);
         }
     }
     return result;
@@ -1956,8 +1955,7 @@ namespace
                 }
                 else if (BSFixedString_QLength(&arDynamicAnimationFilenameC) == 0)
                 {
-                    uintptr_t* vtable = *(uintptr_t**)&arActionData;
-                    result = ((bool (__fastcall *)(TESActionData*))vtable[5])(&arActionData);
+                    result = ((::TESActionData *)&arActionData)->DoIt();
                 }
             }
         }

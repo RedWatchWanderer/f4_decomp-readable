@@ -8,6 +8,8 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "shared/ObjectSlot.h"
+#include "types/Scaleform_GFx_StateBag.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1420409b0  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -720,8 +722,7 @@ bool __fastcall Scaleform_GFx_URLBuilder_ExtractFilePath(String *ppath) {
     DataDesc *desc = (DataDesc *)(temp.___u0.HeapTypeBits & ~(unsigned __int64)3);
     if (_InterlockedDecrement(&desc->RefCount) == 0) {
       void *heapPtr = (void *)Scaleform_Memory_pGlobalHeap;
-      void **vtable = (void **)*(void **)heapPtr;
-      ((void(__fastcall **)(void *, void *))vtable)[0x60 / 8](heapPtr, desc);
+      ((Scaleform::MemoryHeap *)heapPtr)->Free(desc);
     }
   }
 done:
@@ -1283,7 +1284,7 @@ Scaleform::File * Scaleform::GFx::StateBag::OpenFileEx(char const * pfilename, S
     struct { int64_t *v; } w_v1;
     uint8_t *v2;
 
-    w_v1.v = (int64_t *)(*(uint64_t (**)(uint8_t *, uint64_t))(*(int64_t *)self + 0x18))(self,0xc);
+    w_v1.v = (int64_t *)((::Scaleform::GFx::StateBag *)self)->GetStateAddRef(0xc);
     if (w_v1.v == (int64_t *)0x0) {
         if (a2 != (uint8_t *)0x0) {
             Scaleform_Log_LogError(a2,"Loader failed to open '%s', FileOpener not installed",a1);

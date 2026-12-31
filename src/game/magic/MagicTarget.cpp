@@ -2129,9 +2129,7 @@ extern void BSTArray_ForEach_lambda_777eb10d(void *processor,
 bool RunCapturedProcessorQuery(void *owner, void *apCaster) {
   bool result = false;
   CapturedQueryArgument capture = {&result, &apCaster};
-  typedef void *(*GetProcessor)(void *);
-  GetProcessor *methods = *static_cast<GetProcessor **>(owner);
-  void *processor = methods[7](owner);
+  void *processor = ((MagicTarget *)owner)->GetActiveEffectList();
   if (processor) {
     uint8_t *depth = static_cast<uint8_t *>(processor) + 0x18;
     ++*depth;
@@ -2590,10 +2588,8 @@ struct Cls_c {
 
 extern "C" void MagicTarget_HandleTransferEffect(MagicTarget* self, Cls_b** arspEffect, Cls_b* arNewTarget)
 {
-    void** vtbl = *reinterpret_cast<void***>(self);
-    void* plistFrom = reinterpret_cast<void*(*)(MagicTarget*)>(vtbl[7])(self);
-    void** vtbl2 = *reinterpret_cast<void***>(arNewTarget);
-    void* plistTo = reinterpret_cast<void*(*)(Cls_b*)>(vtbl2[7])(arNewTarget);
+    void* plistFrom = reinterpret_cast< ::MagicTarget*>(self)->GetActiveEffectList();
+    void* plistTo = reinterpret_cast< ::MagicTarget*>(arNewTarget)->GetActiveEffectList();
     Cls_c* peffectToTransfer = *reinterpret_cast<Cls_c**>(arspEffect);
     if (plistFrom != nullptr && plistTo != nullptr && peffectToTransfer != nullptr) {
         peffectToTransfer->unk84 &= 0xbfffffffU;
@@ -3975,14 +3971,12 @@ unsigned __int64 MagicTarget::FindEffect(unsigned int aeID, bool abIncludeInacti
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t MagicTarget_GetMagicTargetFormID(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[3](self);
+    uint8_t result2 = reinterpret_cast<MagicTarget*>(self)->MagicTargetIsActor();
     if (result2 != 0) {
         uint32_t value6 = *reinterpret_cast<uint32_t*>((self - 0xFC));
         return value6;
     }
-    char* value3 = *reinterpret_cast<char**>(self);
-    char* result4 = (*reinterpret_cast<char* (***)(char*)>(self))[2](self);
+    char* result4 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(self)->GetTargetStatsObject());
     uint32_t value5 = *reinterpret_cast<uint32_t*>((result4 + 0x14));
     return value5;
 }
@@ -4048,9 +4042,8 @@ void BSTArray_ForEach_lambda_4204faf8(char*, uint64_t*);
 void MagicTarget_AdjustResistedEffects(char* self, uint64_t arAffectedAV)
 {
     uint64_t out1;
-    char* value1 = *reinterpret_cast<char**>(self);
     out1 = arAffectedAV;
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
+    char* result2 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(self)->GetActiveEffectList());
     if (result2 != 0) {
         *((result2 + 0x18)) += 1;
         BSTArray_ForEach_lambda_4204faf8(result2, &out1);
@@ -6279,16 +6272,13 @@ uint32_t MagicTarget_lambda_f674adc1_operator_call(ResultHolder* holder, TargetO
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GetTargetObjectReference(char* arMagicTarget)
 {
-    char* value1 = *reinterpret_cast<char**>(arMagicTarget);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arMagicTarget))[3](arMagicTarget);
+    uint8_t result2 = reinterpret_cast<MagicTarget*>(arMagicTarget)->MagicTargetIsActor();
     if (result2 != 0) {
         if ((arMagicTarget - 0x110) == 0) {
-            char* value3 = *reinterpret_cast<char**>(arMagicTarget);
             (*reinterpret_cast<void (***)(char*)>(arMagicTarget))[2](arMagicTarget);
         }
         return;
     }
-    char* value4 = *reinterpret_cast<char**>(arMagicTarget);
     (*reinterpret_cast<void (***)(char*)>(arMagicTarget))[2](arMagicTarget);
 }
 
@@ -12062,8 +12052,7 @@ uint32_t KeywordDispelFunctor_operator_call_BGSKeyword(char* arg0, char* apKeywo
             if (value3 != 0) {
                 *reinterpret_cast<char**>((arg0 + 0x8)) = apKeyword;
                 char* value4 = *reinterpret_cast<char**>((value2 + 0x58));
-                char* value5 = *reinterpret_cast<char**>(value4);
-                char* result6 = (*reinterpret_cast<char* (***)(char*)>(value4))[7](value4);
+                char* result6 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(value4)->GetActiveEffectList());
                 if (result6 != 0) {
                     *((result6 + 0x18)) += 1;
                     BSTArray_ForEach_KeywordDispelFunctor(result6, arg0);

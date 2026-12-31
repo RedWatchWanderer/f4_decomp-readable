@@ -27,6 +27,7 @@
 #include "types/LocalMapRenderer.h"
 #include "enums/BSContainer.h"
 #include "types/MapMarker.h"
+#include "types/BGSBaseAlias.h"
 
 // @f4 0x140b85990  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyMapMenu_lambda_3917b636_operator_call {
@@ -974,8 +975,7 @@ int PipboyMapMenu_lambda_e8367ac4_operator_call(void* self, Owner6* apAlias)
 uint32_t PipboyMapMenu_lambda_e8367ac4_helper_func_cdecl(char* apAlias)
 {
     if (apAlias != 0) {
-        char* value1 = *reinterpret_cast<char**>(apAlias);
-        (*reinterpret_cast<void (***)(char*)>(apAlias))[6](apAlias);
+        reinterpret_cast<BGSBaseAlias*>(apAlias)->UpdateFromExternalAlias();
     }
     return 1;
 }

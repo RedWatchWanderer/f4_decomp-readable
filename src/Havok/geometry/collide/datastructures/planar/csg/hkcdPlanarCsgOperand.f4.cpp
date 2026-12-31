@@ -335,8 +335,7 @@ void hkcdPlanarCsgOperand::simplifyFromBoundaries()
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* allocator = *(void**)((char*)tls + 0x58);
-    void** allocVt = *(void***)allocator;
-    void* mem = ((void*(__fastcall*)(void*, size_t))allocVt[1])(allocator, 0x40);
+    void* mem = ((hkMemoryAllocator *)allocator)->blockAlloc(0x40);
 
     hkcdPlanarGeometryPlanesCollection* planes = mem ? new (mem) hkcdPlanarGeometryPlanesCollection() : nullptr;
 

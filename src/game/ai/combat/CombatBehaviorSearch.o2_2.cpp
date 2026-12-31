@@ -39,6 +39,7 @@
 #include "types/CombatPathingGoalPolicySearch.h"
 #include "types/CombatPathingGoalPolicyInvestigateLocation.h"
 #include "enums/BSCRC32.h"
+#include "types/CombatCoverSearch.h"
 
 // @f4 0x1411b6760  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame {
@@ -2563,8 +2564,7 @@ extern "C" void CombatPathingGoalPolicyInvestigateLocation_SetData(CombatPathing
         self->ref = apCoverSearch;
         if (old != nullptr) {
             if (_InterlockedDecrement(&old->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(old);
-                reinterpret_cast<void(*)(CombatPathingGoalPolicyInvestigateLocation_SetData_Ref*)>(vtbl[1])(old);
+                reinterpret_cast<CombatCoverSearch*>(old)->DeleteThis();
             }
         }
     }

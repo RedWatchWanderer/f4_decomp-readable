@@ -81,6 +81,7 @@
 #include "enums/BSContainer.h"
 #include "enums/GUN_STATE.h"
 #include "enums/MagicSystem.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140dfc920  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_Combat_lambda_3917b636_operator_call {
@@ -647,8 +648,7 @@ void Actor_SetCombatStyle(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x100));
     ExtraDataList_SetCombatStyle(value1);
-    char* value3 = *reinterpret_cast<char**>(self);
-    (*reinterpret_cast<void (***)(char*, uint32_t)>(self))[13](self, 0x80000000);
+    reinterpret_cast<Actor*>(self)->AddChange(0x80000000);
     char* value5 = *reinterpret_cast<char**>((self + 0x328));
     if (value5 != 0) {
         CombatController_UpdateCurrentCombatStyle(value5);
@@ -1143,8 +1143,7 @@ void CombatGroup_IsInCombatWithGuard(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void Actor_IsInCombatWithGuard(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[242](self);
+    char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(self)->GetCombatGroup());
     if (result2 != 0) {
         CombatGroup_IsInCombatWithGuard(result2);
     }
@@ -1851,8 +1850,7 @@ bool CombatController_CheckValidTarget(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool Actor_CheckValidTarget(char* self, char* arRef)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[254](self);
+    uint8_t result2 = reinterpret_cast<Actor*>(self)->IsInCombat();
     if (result2 != 0) {
         char* value3 = *reinterpret_cast<char**>((self + 0x300));
         if (value3 != 0) {
@@ -2057,8 +2055,7 @@ void CombatGroup_IsTarget(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void Actor_IsInCombatWithActor(char* self, char* apActor)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[242](self);
+    char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(self)->GetCombatGroup());
     if (result2 != 0) {
         CombatGroup_IsTarget(result2, apActor);
     }
@@ -2304,8 +2301,7 @@ extern char* pDefaultUnarmedWeapon;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* Actor_GetUnarmedWeapon(char* arg0, char* arg1)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg0))[145](arg0);
+    char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(arg0)->GetVisualsRace());
     char* value3 = pDefaultUnarmedWeapon;
     char* value4 = *reinterpret_cast<char**>((result2 + 0x5F8));
     char* value5 = value4 != 0 ? value4 : value3;
@@ -2466,8 +2462,7 @@ struct Pair {
 extern "C" void* Actor_GetCurrentShield(Cls* self, void* dst)
 {
     BGSObjectInstance_ctor_TESForm(dst, 0, 0);
-    void** vtbl = *reinterpret_cast<void***>(self);
-    void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0xa2])(self);
+    void* r = (void *)(&((Actor *)self)->GetBiped());
     void* ptr = *reinterpret_cast<void**>(r);
     if (ptr != nullptr) {
         void* pobject = BipedAnim_GetShieldObject(ptr);
@@ -11321,12 +11316,7 @@ extern "C" char SweepAttackFunctor_operator_call(Cls* self, void* hrPotentialTar
     }
     if (rbx != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rbx) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
     return 1;
 }
@@ -11334,7 +11324,6 @@ extern "C" char SweepAttackFunctor_operator_call(Cls* self, void* hrPotentialTar
 
 // @f4 0x140e0d450
 namespace ns_hknpBSIgnorePoseBoundForActorsInFurnitureCollector_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkBaseObject_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -11346,7 +11335,7 @@ uint64_t * hknpBSIgnorePoseBoundForActorsInFurnitureCollector_scalar_deleting_dt
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0xa0));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0xa0);
   }
   return argument1;
 }

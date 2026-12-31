@@ -8257,9 +8257,8 @@ static inline void HeapFree(void* ptr) {
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSFadeNode(void** self, uint32_t flags) {
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(ref + 1)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<BSFadeNode*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

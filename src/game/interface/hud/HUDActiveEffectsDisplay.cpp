@@ -25,6 +25,7 @@
 #include "types/ScrapHeap.h"
 #include "types/PlayerActiveEffectIconsEvent.h"
 #include "enums/BSEventNotifyControl.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x140a06b60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDActiveEffectsDisplay_lambda_3917b636_operator_call {
@@ -1887,8 +1888,7 @@ void* Scaleform_GFx_MemberValue_scalar_deleting_dtor(void* pthis, unsigned int f
     if (!_InterlockedDecrement(&node->RefCount))
     {
         // The global allocator's release sits at vtable slot 0x60.
-        void** vt = *(void***)Scaleform_Memory_pGlobalHeap;
-        ((void (*)(void*, void*))vt[12])(Scaleform_Memory_pGlobalHeap, node);
+        ((::Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(node);
     }
 
     if ((flags & 1) != 0)

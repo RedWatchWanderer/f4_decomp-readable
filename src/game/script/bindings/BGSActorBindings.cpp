@@ -84,6 +84,7 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "enums/RESET_3D_FLAGS.h"
 #include "types/BGSKeyword.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x141386200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorBindings_lambda_3917b636_operator_call {
@@ -1720,7 +1721,6 @@ int32_t GameScript_mem_Actor_GetHighestRelationshipRank_Handler::GameScript_mem_
 namespace ns_GameScript_mem_Actor_GetKiller {
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(unsigned *handle, void **outPtr);
 
-typedef char (*VFn0)(void *, int);
 typedef void (*VFn1)(void *);
 
 struct RefObj {
@@ -1736,7 +1736,7 @@ __forceinline void dec_ref(RefObj *q) {
 
 void *GameScript_mem_Actor_GetKiller(void *apVM, void *auiStackID, void *obj) {
     void *p = obj;
-    if (((VFn0 *)*(void ***)p)[0x600 / 8](p, 0)) {
+    if (((Actor *)p)->IsDead(false)) {
         unsigned handle = *(unsigned *)((char *)p + 0x384);
         void *found = 0;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &found);
@@ -4135,8 +4135,7 @@ void GameScript_mem_Actor_SetOverrideVoiceType(void* apVM, void* auiStackID, cha
 {
     char* v1 = *reinterpret_cast<char**>((apSelf + 0x100));
     ExtraDataList_SetOverrideVoiceType(v1, arg1);
-    char* v3 = *reinterpret_cast<char**>(apSelf);
-    (*reinterpret_cast<void (***)(char*, uint32_t)>(apSelf))[13](apSelf, 0x80000000);
+    reinterpret_cast<Actor*>(apSelf)->AddChange(0x80000000);
 }
 }   // namespace ns_GameScript_mem_Actor_SetOverrideVoiceType
 
@@ -4322,8 +4321,7 @@ void GameScript_mem_Actor_StopCombat(char* apVM, char* auiStackID, char* apSelf)
     } else {
         char* value2 = TESObjectREFR_pPlayerRefr;
         if (apSelf == value2) {
-            char* value3 = *reinterpret_cast<char**>(apSelf);
-            (*reinterpret_cast<void (***)(char*)>(apSelf))[256](apSelf);
+            reinterpret_cast<Actor*>(apSelf)->StopCombat();
         }
     }
     char* value7 = *reinterpret_cast<char**>((apSelf + 0x100));
@@ -4342,8 +4340,7 @@ void GameScript_mem_Actor_StopCombatAlarm(void* apVM, void* auiStackID, char* ap
 {
     char* v1 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     ProcessLists_StopCombatandAlarmonActor(v1, apSelf, 0);
-    char* v3 = *reinterpret_cast<char**>(apSelf);
-    (*reinterpret_cast<void (***)(char*)>(apSelf))[256](apSelf);
+    reinterpret_cast<Actor*>(apSelf)->StopCombat();
     Actor_SetAngryAtPlayer(apSelf, 0);
 }
 }   // namespace ns_GameScript_mem_Actor_StopCombatAlarm
@@ -8350,8 +8347,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -8928,8 +8924,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -10084,8 +10079,7 @@ extern "C" void BSScript_IVirtualMachine_PostErrorToLogger_char(IVirtualMachine*
     obj.vftable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     obj.unk08 = rbx;
     BSFixedString_ctor(&obj.unk10);
-    void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(void*, CachedErrorMessage*, uint32_t, uint32_t)>(vtbl[0x3c])(self, &obj, aStackID, aSeverity);
+    reinterpret_cast<BSScript::IVirtualMachine*>(self)->PostCachedErrorToLogger(*reinterpret_cast<const BSScript::ICachedErrorMessage*>(&obj), aStackID, (BSScript::ErrorLogger::Severity)aSeverity);
     BSFixedString_dtor(&obj.unk10);
     BSScript_ICachedErrorMessage_dtor(&obj);
 }

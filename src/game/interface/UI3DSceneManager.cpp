@@ -1490,9 +1490,8 @@ static inline void HeapFree(void* ptr) {
 
 void* NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<ImageSpaceModifierInstance*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -2086,8 +2085,7 @@ void atexit_UI3DSceneManager_fBookLight2DiffuseColorR()
     UI3DSceneManager_fBookLight2DiffuseColorR = *(uint64_t*)&obj;
     SettingT_INISettingCollection_InitCollection();
     void** reg = SettingT_INISettingCollection_pCollection;
-    void** vt = (void**)reg[0];
-    ((void(__fastcall*)(void*, void*))vt[2])(reg, &UI3DSceneManager_fBookLight2DiffuseColorR);
+    ((INISettingCollection *)reg)->Remove((Setting *)&UI3DSceneManager_fBookLight2DiffuseColorR);
     Setting_dtor(&UI3DSceneManager_fBookLight2DiffuseColorR);
 }
 }   // namespace ns_atexit_UI3DSceneManager_fBookLight2DiffuseColorR

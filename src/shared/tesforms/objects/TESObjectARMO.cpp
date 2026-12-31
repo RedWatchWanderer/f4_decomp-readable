@@ -41,6 +41,8 @@
 #include "shared/BGSLocalizedString.h"
 #include "enums/BGSMod_Filter.h"
 #include "enums/BSContainer.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESBoundObject.h"
 
 // @f4 0x140330b60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectARMO_lambda_3917b636_operator_call {
@@ -782,9 +784,7 @@ struct InstanceData {
 
 extern "C" void TESObjectARMO_InstanceData_CreateBlockBashData(InstanceData* self)
 {
-    void** vtbl = *reinterpret_cast<void***>(self);
-    typedef void (*Fn28)(InstanceData*);
-    reinterpret_cast<Fn28>(vtbl[5])(self);
+    reinterpret_cast<TBO_InstanceData*>(self)->DeleteBlockBashData();
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -936,9 +936,7 @@ struct InstanceData {
 
 extern "C" void TESObjectARMO_InstanceData_CreateMaterialSwapArray(InstanceData* self)
 {
-    void** vt = *reinterpret_cast<void***>(self);
-    typedef void (*Fn)(InstanceData*);
-    reinterpret_cast<Fn>(vt[0x58 / 8])(self);
+    reinterpret_cast<TBO_InstanceData*>(self)->DeleteMaterialSwapArray();
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -1272,9 +1270,9 @@ void TESObjectARMO_dtor(TESObjectARMO* self)
     InstanceData* data = &self->instanceData;
     data->vftable = (void*)TESObjectARMO_InstanceData_vftable;
     ((void(*)(InstanceData*))TESObjectARMO_dtor_data)(data);
-    ((void(*)(InstanceData*))((void**)data->vftable)[8])(data);
-    ((void(*)(InstanceData*))((void**)data->vftable)[11])(data);
-    ((void(*)(InstanceData*))((void**)data->vftable)[2])(data);
+    ((TBO_InstanceData *)data)->DeleteEnchantmentArray();
+    ((TBO_InstanceData *)data)->DeleteMaterialSwapArray();
+    ((TBO_InstanceData *)data)->DeleteKeywordData();
     BGSTypedFormValuePair_Clear(&data->pDamageTypesA);
     BGSTypedFormValuePair_Clear(&data->pActorValuesA);
     TBO_InstanceData_dtor(data);
@@ -2552,9 +2550,7 @@ namespace ns_TESObjectARMO_GetDesirability {
 float GetArmorDesirability(const void *armor, void *apInstanceData,
                            const void *apUser) {
   if (apUser && *(static_cast<const uint8_t *>(apUser) + 0x1A) == 65) {
-    typedef float (*GetDesirability)(const void *, void *, const void *);
-    GetDesirability *methods = *static_cast<GetDesirability *const *>(apUser);
-    return methods[73](apUser, apInstanceData, armor);
+    return ((TESForm *)apUser)->GetDesirability((TBO_InstanceData *)apInstanceData, (const TESForm *)armor);
   }
   return static_cast<float>(*reinterpret_cast<const uint16_t *>(
       static_cast<const uint8_t *>(armor) + 0x2A4));
@@ -2580,9 +2576,7 @@ struct Cls {
 
 extern "C" void ModDamageTypes(Cls* arData, void* arMod, void* apObj, uint8_t acRank)
 {
-    void** vtbl = *reinterpret_cast<void***>(apObj);
-    typedef void* (__fastcall *Fn)(void*);
-    void* result = reinterpret_cast<Fn>(vtbl[0x2b8 / 8])(apObj);
+    void* result = (void *)((TESBoundObject *)apObj)->GetBaseInstanceData();
     void* r9 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 0x30);
     BGSTypedFormValuePair_ModValues(reinterpret_cast<uint8_t*>(arData) + 0x30, arMod, apObj, r9, acRank);
 }
@@ -2811,11 +2805,9 @@ extern "C" void ModfWeight(InstanceData* arData, void* arMod, void* apObj, uint8
 {
     float xmm2;
     if (apObj != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(apObj);
-        void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x2b8 / 8])(apObj);
+        void* r = (void *)((::TESBoundObject *)apObj)->GetBaseInstanceData();
         if (r != nullptr) {
-            void** vtbl2 = *reinterpret_cast<void***>(apObj);
-            void* r2 = reinterpret_cast<void*(*)(void*)>(vtbl2[0x2b8 / 8])(apObj);
+            void* r2 = (void *)((::TESBoundObject *)apObj)->GetBaseInstanceData();
             xmm2 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(r2) + 0x40);
         } else {
             xmm2 = 0.0f;
@@ -3203,8 +3195,6 @@ extern "C" uint8_t GetusRating(InstanceData* arData, Value* arDest)
 
 // @f4 0x140333380  shared/tesforms/objects/tesobjectarmobridge.cxx:140
 namespace ns_ModusIndex {
-typedef uint64_t (*StoredCallback1)(uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t);
 uint64_t BGSMod_Property_Mod_StepValue_int(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void ModusIndex(int64_t arData,uint64_t arMod,int64_t *apObj,uint8_t acRank)
@@ -3214,9 +3204,9 @@ void ModusIndex(int64_t arData,uint64_t arMod,int64_t *apObj,uint8_t acRank)
   int64_t value2;
 
   if (apObj != (int64_t *)0x0) {
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*apObj + 0x2b8)))((uint64_t)(apObj));
+    value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
     if (value2 != 0) {
-      value2 = (*reinterpret_cast<const StoredCallback2*>((*apObj + 0x2b8)))((uint64_t)(apObj));
+      value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
       value1 = *(uint16_t *)(value2 + 0x56);
       goto finish;
     }

@@ -127,7 +127,6 @@ void * hknpMinMaxQuadTree::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141e0a2b0  Havok/physics/physics/collide/shape/composite/heightfield/hknpMinMaxQuadTree.h:56
 namespace ns_hknpMinMaxQuadTree_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -137,7 +136,7 @@ void hknpMinMaxQuadTree_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x30));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x30);
   }
   return;
 }

@@ -1219,8 +1219,6 @@ namespace VATSUtils {
                             NiPointer<TESObjectREFR> const& aspTargetRef);
 }
 
-typedef void (*PathCheckFn)(Actor*, NiPoint3*, unsigned char);
-typedef void (*FinishFn)(Actor*, unsigned char);
 
 // src: PC_PDB_2019 0x140fe84c0
 void VATSUtils::MoveToPathPosition(
@@ -1237,8 +1235,7 @@ void VATSUtils::MoveToPathPosition(
     {
         if (aspVATSAttacker.m_pObject && aspTargetRef.m_pObject)
         {
-            ((PathCheckFn)(*(void***)aspVATSAttacker.m_pObject)[0x650 / 8])(
-                aspVATSAttacker.m_pObject, &VATSUtils_DeferredPathLoc, 1);
+            ((Actor *)aspVATSAttacker.m_pObject)->SetPosition(*(const NiPoint3 *)&VATSUtils_DeferredPathLoc, true);
             aspVATSAttacker.m_pObject->SetHeading(aspTargetRef.m_pObject);
             aspVATSAttacker.m_pObject->SettleActorAtLocation();
         }
@@ -1246,8 +1243,7 @@ void VATSUtils::MoveToPathPosition(
         VATSUtils_DeferredPathLoc = NiPoint3_INFINITY_POINT3;
     }
 
-    ((FinishFn)(*(void***)aspVATSAttacker.m_pObject)[0x280 / 8])(
-        aspVATSAttacker.m_pObject, 1);
+    ((Actor *)aspVATSAttacker.m_pObject)->Update3DPosition(true);
 }
 }   // namespace ns_VATSUtils_MoveToPathPosition
 

@@ -782,7 +782,7 @@ bool BSShaderAccumulator_RegisterObject_ScreenSplatter(int64_t apAccumulator,uin
   int64_t *value2;
 
   value2 = (int64_t *)
-           (*(uint64_t (**)(uint64_t,uint64_t,uint64_t,uint64_t))(*apShaderProp + 0x158))((uint64_t)(apShaderProp), (uint64_t)(apGeometry), (uint64_t)(*(uint32_t *)&((fields::BSShaderAccumulator *)apAccumulator)->eRenderMode), (uint64_t)(apAccumulator))
+           ((BSShaderProperty *)apShaderProp)->GetRenderPasses((BSGeometry *)apGeometry, *(uint32_t *)&((fields::BSShaderAccumulator *)apAccumulator)->eRenderMode, (BSShaderAccumulator *)apAccumulator)
   ;
   if ((value2 != (int64_t *)0x0) && (*value2 != 0)) {
     *(uint32_t *)(apShaderProp + 0xc) = BSShaderManager_St_uiFrameCount;
@@ -1166,11 +1166,11 @@ extern "C" char BSShaderManager_St_bEffectShaderVATSHighlight;
 bool BSShaderAccumulator::RegisterObject_VatsMask(BSShaderAccumulator* apAccumulator, BSGeometry* apGeometry, BSShaderProperty* apShaderProp)
 {
     bool bprepass = ((Accum*)apAccumulator)->eRenderMode == 0x23;
-    bool bhasSegments = apGeometry ? (((void* (*)(void*))(*(void***)apGeometry)[0x1d8/8])(apGeometry) != 0) : false;
+    bool bhasSegments = apGeometry ? (apGeometry->GetSegmentData() != 0) : false;
     bool bdrawAll = ((apShaderProp)->ulFlags & 0x0800000000000000ull) > 0;
-    if (!BSShaderManager_St_bEffectShaderVATSHighlight && ((int (*)(void*))(*(void***)apShaderProp)[0x1b0/8])(apShaderProp) == 0) return true;
+    if (!BSShaderManager_St_bEffectShaderVATSHighlight && apShaderProp->QShader() == 0) return true;
     if (!bhasSegments && !bdrawAll) return true;
-    BSRenderPass* ppass = ((BSRenderPass* (*)(void*, void*))(*(void***)apShaderProp)[0x170/8])(apShaderProp, apGeometry);
+    BSRenderPass* ppass = (BSRenderPass *)apShaderProp->CreateVatsMaskRenderPass(apGeometry);
     if (!ppass || ppass->field48 == -1) return true;
     __int64 idx = bprepass ? -1 : 0;
     void** groups = &((Accum*)apAccumulator)->normalGroup;

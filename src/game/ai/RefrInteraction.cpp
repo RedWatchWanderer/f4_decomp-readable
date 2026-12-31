@@ -38,6 +38,7 @@
 #include "shared/IBSTCreator.h"
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
+#include "types/RefrInteraction.h"
 
 // @f4 0x140f1c550  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RefrInteraction_lambda_3917b636_operator_call {
@@ -1293,7 +1294,7 @@ void RefrInteraction::Desync(TESObjectREFR const & arRef, bool aDeleting)
         spint = (int64_t *)0x0;
         v3 = TESObjectREFR_GetInteraction(a1,(uint8_t *)&spint);
         if (v3) {
-            (*(void (**)(int64_t *, uint64_t, bool))(*spint + 0x50))(spint,0,aDeleting);
+            ((::RefrInteraction *)spint)->DesyncImpl(false, aDeleting);
         }
         if (spint != (int64_t *)0x0) {
             v1 = spint + 1;

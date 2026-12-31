@@ -44,6 +44,7 @@
 #include "types/CombatState.h"
 #include "types/CombatGroup.h"
 #include "enums/BSContainer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409b5490  game/ai/combat/CombatTacticalUtilities.cpp:182
 uint64_t CombatObjectT_LoadGame_CombatSharedObject();
@@ -943,12 +944,7 @@ extern "C" int CombatTacticalUtilities_lambda_cb2e72ea_operator_call(Cls* self, 
             *slot = rbx;
         }
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rbx) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
     return BSContainer::Continue;
 }

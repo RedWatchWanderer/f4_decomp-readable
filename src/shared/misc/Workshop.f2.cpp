@@ -43,6 +43,7 @@
 #include "types/bhkWorld.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
+#include "ActorValueOwner.h"
 
 // @f4 0x1401ee770  shared/misc/Workshop.cpp:15339
 extern uint32_t Workshop_Budget_TriangleCount;
@@ -768,8 +769,7 @@ bool HasNonzeroRegistryScalar(void *arItem) {
   void *property = *reinterpret_cast<void **>(
       static_cast<uint8_t *>(registry) + 0x3F8);
   void *component = static_cast<uint8_t *>(arItem) + 0x58;
-  typedef float (*Query)(void *, void *);
-  float value = (*static_cast<Query **>(component))[1](component, property);
+  float value = reinterpret_cast<ActorValueOwner*>(component)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(property));
   if (value != 0.0f)
     return true;
   return false;

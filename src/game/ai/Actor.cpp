@@ -161,6 +161,7 @@
 #include "types/BGSEntryPoint.h"
 #include "types/BSShaderProperty.h"
 #include "types/hknpCharacterState.h"
+#include "types/TESFullName.h"
 
 // @f4 0x140d6d930  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_lambda_3917b636_operator_call {
@@ -1078,7 +1079,6 @@ void ActorSounds_PauseAwakeSound(uint8_t* arActor)
     float t0;
     uint64_t t1;
     bool bhasData;
-    uint64_t t3;
     t0 = real_3f800000;
     t1 = *(uint64_t*)(arActor + 0x100);
     *(uint32_t*)(l28) = 0xffffffffu;
@@ -1092,9 +1092,8 @@ void ActorSounds_PauseAwakeSound(uint8_t* arActor)
             BSSoundHandle_Pause(((uint8_t*)l28));
         }
     }
-    t3 = *(uint64_t*)(arActor);
     *(uint32_t*)((uint8_t*)l28 + 0x10) = 1;
-    ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x68))(arActor, 0x80000000u);
+    ((Actor *)arActor)->AddChange(0x80000000u);
     ExtraDataList_SetCreatureAwakeSound((uint8_t*)*(uint64_t*)(arActor + 0x100), ((uint8_t*)l28));
 }
 
@@ -2976,11 +2975,10 @@ void* TESRace_GetBodyPartData(void* p);
 
 BGSBodyPartData* Actor::GetBodyPartData() const
 {
-    typedef void* (*VirtFn)(const void*);
     void* g = BGSBodyPartData_pPlayerBodyPartData;
     void* sel = nullptr;
     if (g && (const void*)this == TESObjectREFR_pPlayerRefr) sel = g;
-    void* prace = ((VirtFn)(*(void***)this)[145])(this);
+    void* prace = ((Actor *)this)->GetVisualsRace();
     if (sel == nullptr) {
         sel = nullptr;
         if (prace != nullptr) sel = TESRace_GetBodyPartData(prace);
@@ -4892,9 +4890,8 @@ struct Cls_ret {
 extern "C" void* Actor_GetBloodDecalTexture(Actor* self, BGSImpactDataSet* pWeaponImpactDataSet, uint32_t aeDamagedLimb)
 {
     if (pWeaponImpactDataSet != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(self);
         LocalCls_ret* prace = static_cast<LocalCls_ret*>(
-            reinterpret_cast<void* (*)(Actor*)>(vtbl[0x488 / 8])(self));
+            (void *)self->GetVisualsRace());
         unsigned int v = prace->flags;
         if (((unsigned char)(v >> 0xe) & 1) == 0) {
             void* pmat = Actor_GetBloodImpactMaterial(self, aeDamagedLimb);
@@ -6887,8 +6884,6 @@ bool Actor::IsAllowedToSwim() const
 
 // @f4 0x140d72700  game/ai/Actor.cpp:37474
 namespace ns_Actor_ShouldSwimAtSurface {
-typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
 extern uint64_t KeywordActorTypeDogDO_SC_pForm;
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
@@ -6899,9 +6894,9 @@ uint8_t Actor_ShouldSwimAtSurface(int64_t self)
   int64_t instance;
 
   instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-  value1 = (char)((*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(self + 0x50) + 8)))((uint64_t)(self + 0x50), (uint64_t)(*(uint64_t *)(instance + 0x660)), (uint64_t)(0)));
+  value1 = (char)(reinterpret_cast<IKeywordFormBase*>(self + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x660)), nullptr));
   if (value1 == '\0') {
-    value1 = (char)((*reinterpret_cast<const StoredCallback2*>((*(int64_t *)(self + 0x50) + 8)))((uint64_t)(self + 0x50), (uint64_t)(KeywordActorTypeDogDO_SC_pForm), (uint64_t)(0)));
+    value1 = (char)(reinterpret_cast<IKeywordFormBase*>(self + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(KeywordActorTypeDogDO_SC_pForm), nullptr));
     if (value1 == '\0') {
       return 0;
     }
@@ -7147,9 +7142,7 @@ bool Actor::IsJumping()
     if (spactor != 0)
     {
         ReleaseObject* ref = (ReleaseObject*)((uint8_t*)spactor + 0x20);
-        long oldCount = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;
-        if ((oldCount & 0x3ff) == 0)
-            ((void (**)(ReleaseObject*))ref->vtable)[1](ref);
+        ((BSHandleRefObject *)ref)->DecRefCount();
     }
     return bJumping;
 }
@@ -8515,8 +8508,7 @@ bool Actor_CanDrawWeapon(__int64 actor)
         if ((invertedBit & invertedBit) == 0)
             goto fail;
     }
-    __int64 state = *(__int64*)((uint8_t*)actor + 0x128);
-    int result = ((int (*)(__int64))(*(__int64*)((uint8_t*)state + 0x120)))(actor + 296);
+    int result = ((ActorState *)(actor + 296))->DoGetSitSleepState();
     if (result == 0)
     {
         return true;
@@ -10204,10 +10196,10 @@ char* Actor_GetRaceFullName(char* self)
     char* value1 = *reinterpret_cast<char**>((self + 0x418));
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>((value1 + 0x20));
-        uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*)>((value1 + 0x20)))[7]((value1 + 0x20));
+        uint32_t result3 = reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullNameLength();
         if (result3 != 0) {
             char* value4 = *reinterpret_cast<char**>((value1 + 0x20));
-            return (*reinterpret_cast<char* (***)(char*)>((value1 + 0x20)))[8]((value1 + 0x20));
+            return (char *)((TESFullName *)(value1 + 0x20))->GetFullName();
         }
         return str_empty;
     }
@@ -10468,8 +10460,7 @@ extern "C" void Actor_GetLinearVelocity(Actor* self, void* arVelocity)
             void** vtbl = *reinterpret_cast<void***>(pcon);
             void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x40])(pcon);
             if (r != nullptr) {
-                void** selfVtbl = *reinterpret_cast<void***>(self);
-                bool b = reinterpret_cast<bool(*)(void*, uint8_t)>(selfVtbl[0xc0])(self, 1);
+                bool b = self->IsDead(true);
                 if (!b) {
                     *reinterpret_cast<uint32_t*>(arVelocity) = pcon->unk250;
                     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arVelocity) + 4) = pcon->unk254;
@@ -11588,7 +11579,7 @@ void Actor::ResetInventory(bool abLeveledOnly)
         ((AIProcess *)(this_00))->Set3DUpdateFlag((RESET_3D_FLAGS)(1));
     }
     else {
-        (*(void (**)(uint8_t *, uint64_t, bool))(*(int64_t *)self + 0x440))(self,0,true);
+        ((::Actor *)self)->Set3D(nullptr, true);
     }
     if (*(uint8_t **)(self + 0x300) != (uint8_t *)0x0) {
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearEquippedItems((Actor *)(self));
@@ -11598,7 +11589,7 @@ void Actor::ResetInventory(bool abLeveledOnly)
     if (v1) {
         ((Actor *)(self))->AddDeathItems();
     }
-    v3 = (*(int64_t (**)(uint8_t *))(*(int64_t *)self + 0x460))(self);
+    v3 = (int64_t)((::Actor *)self)->Get3D();
     if (v3 != 0) {
         v4 = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetActorPackageThatIsRunning()));
         ((TESObjectREFR *)((uint8_t *)self))->InitDefaultWorn(!(v4 != 0 && bit_21(*(uint32_t *)(v4 + 0x24))), true);
@@ -11666,7 +11657,6 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
     unsigned char v1067;
     unsigned int v1068;
     __int64 v1069;
-    __int64 v1083;
 
     __int64 v1085;
     unsigned int uistartID;
@@ -11713,10 +11703,9 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
             v1068 = (unsigned int)((unsigned int)0);
             v1069 = (__int64)(v1006);
             ((void (*)(__int64, int, unsigned char))(*(__int64*)((char*)(v1066) + 1088)))((__int64)(v1069), (int)((int)(v1068)), (unsigned char)(v1067));
-            v1083 = (__int64)(*(__int64*)((char*)(v1006)));
             v1084 = (__int64)(v1022);
             v1085 = (__int64)(v1006);
-            ((void (*)(__int64, __int64))(*(__int64*)((char*)(v1083) + 1360)))((__int64)(v1085), (__int64)(v1084));
+            ((Actor *)v1085)->SetObjectReference((TESBoundObject *)v1084);
             uistartID = (unsigned int)(*(int*)((char*)(v1005) + 20));
             v1100 = (unsigned int)((unsigned int)0);
             v1101 = (unsigned int)((unsigned int)0);
@@ -18233,7 +18222,7 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
                 }
                 v3 = ((TESPackage *)(v8))->IsInterruptPackage();
                 if (v3) {
-                    (*(void (**)(uint8_t *))(*(int64_t *)self + 0x7b0))(self);
+                    ((Actor *)self)->EndDialogue();
                 }
             }
         }
@@ -18268,7 +18257,7 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
             BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)&home_8, apFurniture);
         }
         AIProcess_SetFurniture(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess,self,&home_8);
-        (*(void (**)(uint8_t *, uint8_t *, uint64_t, bool, uint8_t))(*(int64_t *)self + 2000))(self,v8,0,true,0);
+        ((Actor *)self)->PutCreatedPackage((::TESPackage *)v8, false, true, false);
         ((Actor *)(apTarget))->InitiateDoNothingPackage();
         PackageTarget_dtor(s78);
         PackageLocation_dtor(loc);
@@ -20314,15 +20303,13 @@ extern float real_3f800000;
 uint32_t Actor_SetRestrained(char* self, bool abFlag)
 {
     if (abFlag != 0) {
-        char* value4 = *reinterpret_cast<char**>(self);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(self))[261](self, 6);
+        reinterpret_cast<Actor*>(self)->SetLifeState(6);
         float value6 = real_3f800000;
         return Actor_StopMoving(self, value6);
     }
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x130));
     uint32_t value2 = value1 & 0x1e0000;
     if (value2 == 0xC0000) {
-        char* value3 = *reinterpret_cast<char**>(self);
         return (*reinterpret_cast<uint32_t (***)(char*, uint32_t)>(self))[261](self, 0);
     }
     return value2;
@@ -20569,11 +20556,10 @@ unsigned char Actor_ShouldBeRagdolled(__int64 actor)
             goto doCall;
         return 1;
     doCall:
-        __int64 graph = *(__int64*)((char*)self + 0x48);
         __int64 graphThis = self + 0x48;
         __int64 outParam = (__int64)&bgraphWantsRagdoll;
         unsigned int request = 10;
-        unsigned char graphResult = ((unsigned char (*)(__int64, int, __int64))(*(__int64*)((char*)graph + 0x88)))(graphThis, (int)request, outParam);
+        unsigned char graphResult = ((IAnimationGraphManagerHolder *)graphThis)->GetGraphVariableImpl((int)request, *(bool *)outParam);
         if (graphResult != 0)
         {
             if (bgraphWantsRagdoll != 0)
@@ -20924,7 +20910,7 @@ void Actor::UpdateCommandState()
     }
     v6 = ((AIProcess *)(*(float ***)(self + 0x300)))->GetAwarePlayerTimer();
     if (v6 > 0.0f) {
-        v2 = (*(char (**)(uint8_t *))(*(int64_t *)self + 0x7f0))(self);
+        v2 = ((::Actor *)self)->IsInCombat();
         if (!((v2 == '\0') || (CVar3 = ((uint32_t)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->QCommandType())), CVar3 == 0))) {
             ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetAwarePlayerTimer(0.0f);
         }
@@ -20945,7 +20931,7 @@ void Actor::UpdateCommandState()
         }
     }
     CVar3 = ((uint32_t)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->QCommandType()));
-    if (((CVar3 == 4) && (v5 = (*(uint64_t (**)(uint8_t *))(*(int64_t *)pPlayer_2 + 0x7f0))(pPlayer_2), (char)v5 == '\0')) && (v2 = (*(char (**)(uint8_t *))(*(int64_t *)self + 0x7f0))(self), v2 == '\0')) {
+    if (((CVar3 == 4) && (v5 = (*(uint64_t (**)(uint8_t *))(*(int64_t *)pPlayer_2 + 0x7f0))(pPlayer_2), (char)v5 == '\0')) && (v2 = ((::Actor *)self)->IsInCombat(), v2 == '\0')) {
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetCommandType((COMMAND_TYPE)(0));
         return;
     }
@@ -22700,9 +22686,7 @@ extern "C" void BGSScene_EvaluateOutsideActorAction(void* self, void* obj, uint3
 extern "C" void Actor_CombatStateActiveChange(void* self, uint8_t flag)
 {
     if (flag) {
-        void** vtable = *reinterpret_cast<void***>(self);
-        typedef void* (*GetFn)(void*);
-        void* pscene = reinterpret_cast<GetFn>(vtable[0x2E0 / 8])(self);
+        void* pscene = reinterpret_cast<Actor*>(self)->GetCurrentScene();
         if (pscene != nullptr) {
             BGSScene_EvaluateOutsideActorAction(pscene, self, ACTOR_ACTION_COMBAT, 0);
         }
@@ -24958,9 +24942,7 @@ void Actor::InitiateFindWeaponorArrow(bool baArrow, int aiNumber) throw()
 
     AIProcess_ComputeLastTimeProcessed(pCurrentProcess);
 
-    void** vtable = *(void***)this;
-    ((void (__fastcall *)(Actor*, TESPackage*, unsigned char, unsigned char, unsigned char))vtable[0x7d0 / 8])(
-        this, package, 1, 1, 0);
+    ((::Actor *)this)->PutCreatedPackage(package, true, true, false);
 
     AIProcess_ResetSearchChatterTimer(pCurrentProcess);
 
@@ -26414,8 +26396,7 @@ extern char* TaskQueueInterface_pInstance;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void Actor_ApplyCriticalStage(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[140](self);
+    char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(self)->Get3D());
     if (result2 != 0) {
         char* value3 = TaskQueueInterface_pInstance;
         TaskQueueInterface_QueueActorApplyCriticalStage(value3, self);
@@ -27739,7 +27720,6 @@ void Actor::ExplodeLimb(BGSBodyPartDefs::LIMB_ENUM aeLimbIndex, NiAVObject* apOl
 
 // @f4 0x140d9e3b0  game/ai/Actor.cpp:22568
 namespace ns_Actor_HideDismemberedLimb {
-typedef __int64 (*Callback)(__int64);
 __int64 TESObjectREFR_Get3D();
 void BGSBodyPart_HideShowMeatcap(__int64, int, int, unsigned char, unsigned char);
 __int64 BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(__int64, int);
@@ -27796,7 +27776,7 @@ void Actor_HideDismemberedLimb(__int64 obj, int aeLimbIndex, __int64 apDismember
             if (ptr2 != 0) {
                 brefreshClothExtraDataCache.first = 0;
                 brefreshClothExtraDataCache.second = (unsigned char)((unsigned char)((unsigned char)(unsigned int)*(unsigned char*)((char*)ptr2 + 0x114) >> 4) & 1);
-                value4 = ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x408))(obj);
+                value4 = (__int64)((Actor *)obj)->GetFaceNodeSkinned();
                 sixth2 = brefreshClothExtraDataCache.sixth;
                 ninth2 = (__int64)&brefreshClothExtraDataCache.ninth;
                 value7 = value4;

@@ -1,5 +1,6 @@
 // Functions of Scaleform/gfx/GFx_StaticText in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/Scaleform_GFx_StaticTextCharacter.h"
 
 // @f4 0x1422ff830  Scaleform/gfx/GFx_StaticText.h:120
 namespace ns_Scaleform_GFx_StaticTextCharacter_GetBounds {
@@ -159,7 +160,7 @@ void Scaleform_GFx_StaticTextCharacter_SetFilters(uint8_t* self, uint8_t* filter
             v1 = 0;
             v2 = (uint64_t)0;
         }
-        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x2a8))(self, (l68));
+        ((Scaleform::GFx::StaticTextCharacter *)self)->SetTextFilters(*(const Scaleform::Render::Text::TextFilter *)l68);
         Scaleform_RefCountNTSImplCore_dtor((l68));
     }
 }

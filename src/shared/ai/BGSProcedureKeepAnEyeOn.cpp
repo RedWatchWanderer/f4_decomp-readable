@@ -26,6 +26,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/CustomActorPackageData.h"
 #include "enums/BSContainer.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x1406e6e70  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -712,9 +713,7 @@ void BGSProcedureKeepAnEyeOnExecState_dtor(void** apThis)
 
 // @f4 0x1406e7510  shared/ai/BGSProcedureKeepAnEyeOn.cpp:342
 namespace ns_BGSProcedureKeepAnEyeOnExecState_RecycleChildren {
-typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback3)(uint64_t);
 typedef void (*StoredCallback4)(uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_QInstance_IAIWorldLocation();
 uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
@@ -735,7 +734,7 @@ void BGSProcedureKeepAnEyeOnExecState_RecycleChildren(int64_t self)
 
   if (value1 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0xb8)))((uint64_t)(value1));
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
 
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
 
@@ -753,7 +752,7 @@ void BGSProcedureKeepAnEyeOnExecState_RecycleChildren(int64_t self)
 
   if (value1 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0xb8)))((uint64_t)(value1));
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
 
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
 

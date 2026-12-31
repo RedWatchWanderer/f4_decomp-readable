@@ -13,6 +13,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "MemoryManager.h"
 #include "types/QueuedPromoteQuestTask.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413b5900  shared/tesforms/character/BGSBaseAlias.h:166
 struct Owner6 {
@@ -190,8 +191,7 @@ void GameScript_mem_Scene_Stop(void*, void*, Arg2* apSelf)
 void GameScript_BindBGSSceneTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x7E, "Scene");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x7E, "Scene");
 }
 
 // @f4 0x1413b5a90  game/script/bindings/BGSBGSSceneBindings.cpp:69

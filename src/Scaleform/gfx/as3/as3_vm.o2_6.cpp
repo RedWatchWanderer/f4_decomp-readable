@@ -14,6 +14,8 @@
 #include "MemoryManager.h"
 #include "shared/WeakProxy.h"
 #include "shared/ASStringNode.h"
+#include "types/Scaleform_File.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1420bc880  Scaleform/gfx/as3/as3_movieroot.cpp:422
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
@@ -2065,12 +2067,11 @@ unsigned char Scaleform_File_PRead8(Scaleform::File* const object)
 }   // namespace ns_Scaleform_File_PRead8
 
 // @f4 0x1420bd2c0  Scaleform/kernel/SF_File.h:218
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_File_PWrite32(int64_t *self,uint32_t v)
 {
 
-  ((Callback3V)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(&v), (uint64_t)(4));
+  ((Scaleform::File *)self)->Write((const unsigned char *)&v, 4);
   return;
 }
 
@@ -14090,8 +14091,7 @@ void Scaleform_ArrayBase_RemoveAt_WeakPtr(PtrArray* array, uint64_t index)
         if (--*(int*)item == 0)
         {
             void* manager = (*&Scaleform_Memory_pGlobalHeap);
-            void** vtable = *(void***)manager;
-            ((void (*)(void*, void*))vtable[12])(manager, item);
+            ((Scaleform::MemoryHeap *)manager)->Free(item);
         }
     }
 
@@ -20457,7 +20457,6 @@ void ValueStack::Reserve(unsigned short n) {
 
 // @f4 0x1420c9840  Scaleform/kernel/sf_autoptr.h:74
 namespace ns_Scaleform_AutoPtr_Reset_Accelerometer {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_AutoPtr_Reset_Accelerometer(int64_t *self,uint64_t *p,char owner)
@@ -20468,8 +20467,8 @@ void Scaleform_AutoPtr_Reset_Accelerometer(int64_t *self,uint64_t *p,char owner)
   if (value1 != p) {
     if ((value1 != (uint64_t *)0x0) && ((char)self[1] != '\0')) {
       *(uint8_t *)(self + 1) = 0;
-      ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*value1));
-      ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value1));
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*value1);
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value1);
     }
     *self = (int64_t)p;
   }
@@ -20485,7 +20484,6 @@ void Scaleform_AutoPtr_Reset_Accelerometer(int64_t *self,uint64_t *p,char owner)
 
 // @f4 0x1420c98d0  Scaleform/kernel/sf_autoptr.h:74
 namespace ns_Scaleform_AutoPtr_Reset_fl_external {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_AutoPtr_Reset_fl_external(int64_t *self,uint64_t *p,char owner)
@@ -20496,8 +20494,8 @@ void Scaleform_AutoPtr_Reset_fl_external(int64_t *self,uint64_t *p,char owner)
   if (value1 != p) {
     if ((value1 != (uint64_t *)0x0) && ((char)self[1] != '\0')) {
       *(uint8_t *)(self + 1) = 0;
-      ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*value1));
-      ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value1));
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*value1);
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value1);
     }
     *self = (int64_t)p;
   }
@@ -20513,7 +20511,6 @@ void Scaleform_AutoPtr_Reset_fl_external(int64_t *self,uint64_t *p,char owner)
 
 // @f4 0x1420c9960  Scaleform/kernel/sf_autoptr.h:74
 namespace ns_Scaleform_AutoPtr_Reset_Geolocation {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_AutoPtr_Reset_Geolocation(int64_t *self,uint64_t *p,char owner)
@@ -20524,8 +20521,8 @@ void Scaleform_AutoPtr_Reset_Geolocation(int64_t *self,uint64_t *p,char owner)
   if (value1 != p) {
     if ((value1 != (uint64_t *)0x0) && ((char)self[1] != '\0')) {
       *(uint8_t *)(self + 1) = 0;
-      ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*value1));
-      ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value1));
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*value1);
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value1);
     }
     *self = (int64_t)p;
   }
@@ -20541,7 +20538,6 @@ void Scaleform_AutoPtr_Reset_Geolocation(int64_t *self,uint64_t *p,char owner)
 
 // @f4 0x1420c99f0  Scaleform/kernel/sf_autoptr.h:74
 namespace ns_Scaleform_AutoPtr_Reset_WeakPtr {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_ArrayDataBase_dtor_DisplayObject(uint64_t);
 
@@ -20554,7 +20550,7 @@ void Scaleform_AutoPtr_Reset_WeakPtr(int64_t *self,int64_t p,char owner)
     if ((value1 != 0) && ((char)self[1] != '\0')) {
       *(uint8_t *)(self + 1) = 0;
       Scaleform_ArrayDataBase_dtor_DisplayObject((uint64_t)(value1));
-      ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value1));
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value1);
     }
     *self = p;
   }
@@ -20805,13 +20801,12 @@ void Scaleform_AutoPtr_Scaleform_GFx_AS3_VTable_Reset(Object* apArg1, void* p, u
 }   // namespace ns_Scaleform_AutoPtr_Scaleform_GFx_AS3_VTable_Reset
 
 // @f4 0x1420c9c90  Scaleform/gfx/as3/as3_movieroot.cpp:4551
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_Collect(void);
 
 void Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_Reset(int64_t self,int64_t *heap)
 {
   Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_Collect();
-  ((Callback2V)(*(uint64_t *)(*heap + 0x30)))((uint64_t)(heap), (uint64_t)(0x20000));
+  ((Scaleform::MemoryHeap *)heap)->SetLimit((uint64_t)(0x20000));
   *(int64_t *)(self + 0x28) = heap[0xc];
   return;
 }

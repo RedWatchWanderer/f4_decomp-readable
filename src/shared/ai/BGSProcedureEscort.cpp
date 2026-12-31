@@ -1684,9 +1684,7 @@ void BGSProcedureEscortExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuff
         }
     }
     if (parentExecState) {
-        typedef void (*VFn)(void*, BGSLoadFormBuffer*);
-        VFn* vt = *(VFn**)parentExecState;
-        vt[0xd0 / 8](parentExecState, apLoadGameBuffer);
+        ((IAIWorldLocation *)parentExecState)->InitLoadGame((::BGSLoadFormBuffer *)apLoadGameBuffer);
     }
 }
 }   // namespace ns_BGSProcedureEscortExecState_InitLoadGame

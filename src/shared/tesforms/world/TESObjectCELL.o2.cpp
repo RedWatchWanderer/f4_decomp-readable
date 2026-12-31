@@ -80,6 +80,7 @@
 #include "types/BSShaderManager.h"
 #include "types/NiCamera.h"
 #include "enums/BSContainer.h"
+#include "types/BSMultiBoundNode.h"
 
 // @f4 0x1403cefd0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_756b4062 {
@@ -7673,9 +7674,8 @@ static inline void HeapFree(void* ptr) {
 void* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_BSMultiBoundNode(void** self, uint32_t flags) {
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<BSMultiBoundNode*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -8259,7 +8259,6 @@ void* TESObjectCELL_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1403d78e0
 namespace ns_hkSlot_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkSlot_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -8271,7 +8270,7 @@ uint64_t * hkSlot_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
   *argument1 = reinterpret_cast<uint64_t>(hkSlot_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x18));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;
 }

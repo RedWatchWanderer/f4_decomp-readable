@@ -9,6 +9,7 @@
 #include "shared/Resource.h"
 #include "shared/AllocInfo.h"
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1424728b0  Scaleform/kernel/sf_hash.h:383
 namespace ns_Scaleform_HashSetBase_GetAlt_GlyphParamHash {
@@ -2970,7 +2971,6 @@ struct Pool {
 };
 
 // Allocates through the service's allocation slot.  src: reasoned name
-typedef void* (*AllocateFn)(void* service, void* slot, uint32_t size, uint32_t* flags);
 
 // Hands out one 0x40-byte node, growing the block chain when the pool is full.
 // src: reasoned name
@@ -2990,8 +2990,7 @@ GlyphNode* Scaleform_ListAllocBase_allocate_GlyphNode(Pool* self)
 
     uint32_t flags = 0x4b;
     void* service = Scaleform_Memory_pGlobalHeap;
-    PoolBlock* block = (PoolBlock*)((AllocateFn)(*(void***)service)[14])(
-        service, self->allocatorSlot, 0x1fc8, &flags);
+    PoolBlock* block = (PoolBlock*)((Scaleform::MemoryHeap *)service)->AllocAutoHeap((const void *)self->allocatorSlot, 0x1fc8, (const Scaleform::AllocInfo *)&flags);
     block->next = NULL;
 
     if (self->last != NULL)

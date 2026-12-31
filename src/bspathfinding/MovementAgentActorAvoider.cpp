@@ -2414,7 +2414,6 @@ void SettingT_INISettingCollection_InitCollection();                 // initiali
 __int64 atexit_atonexit(__int64);       // register an atexit callback
 void atexit_bUseActorAvoidanceSC();                 // atexit destructor for the setting  // src: PDB 1.10.155
 
-typedef void (*AddSettingFn)(void* collection, void* setting);
 
 __int64 init_bUseActorAvoidanceSC()
 {
@@ -2423,8 +2422,7 @@ __int64 init_bUseActorAvoidanceSC()
 
     SettingT_INISettingCollection_InitCollection();
     void* collection = SettingT_INISettingCollection_pCollection;
-    AddSettingFn* vtable = *(AddSettingFn**)collection;
-    vtable[1](collection, bUseActorAvoidanceSC);
+    ((INISettingCollection *)collection)->Add((Setting *)bUseActorAvoidanceSC);
 
     __int64 destructor = (__int64)&atexit_bUseActorAvoidanceSC;
     etMemContextS = savedGuard;

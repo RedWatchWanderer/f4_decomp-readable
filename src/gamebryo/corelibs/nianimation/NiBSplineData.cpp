@@ -15,10 +15,6 @@
 
 // @f4 0x141c35240  gamebryo/corelibs/nianimation/NiBSplineData.cpp:210
 namespace ns_NiBSplineData_LoadBinary {
-typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback3)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback4)(uint64_t, uint64_t, uint64_t);
 void NiObject_LoadBinary();
 uint64_t NiMalloc_uint64(uint64_t);
 
@@ -31,23 +27,23 @@ void NiBSplineData_LoadBinary(int64_t self,int64_t kStream)
 
   NiObject_LoadBinary();
   value1 = *(int64_t **)(kStream + 0x398);
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x20), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x20), (uint64_t)(4));
   value1[1] = value1[1] + value2;
   if (((fields::NiBSplineData *)self)->m_uiControlPointCount != 0) {
     uint = NiMalloc_uint64((uint64_t)((uint64_t)((fields::NiBSplineData *)self)->m_uiControlPointCount << 2));
     *(uint64_t *)&((fields::NiBSplineData *)self)->m_pafControlPoints = uint;
     value1 = *(int64_t **)(kStream + 0x398);
-    value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(uint), (uint64_t)((uint64_t)((fields::NiBSplineData *)self)->m_uiControlPointCount << 2));
+    value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(uint), (uint64_t)((uint64_t)((fields::NiBSplineData *)self)->m_uiControlPointCount << 2));
     value1[1] = value1[1] + value2;
   }
   value1 = *(int64_t **)(kStream + 0x398);
-  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x24), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x24), (uint64_t)(4));
   value1[1] = value1[1] + value2;
   if (((fields::NiBSplineData *)self)->m_uiCompactControlPointCount != 0) {
     uint = NiMalloc_uint64((uint64_t)((uint64_t)((fields::NiBSplineData *)self)->m_uiCompactControlPointCount * 2));
     *(uint64_t *)&((fields::NiBSplineData *)self)->m_pasCompactControlPoints = uint;
     value1 = *(int64_t **)(kStream + 0x398);
-    value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(uint), (uint64_t)((uint64_t)((fields::NiBSplineData *)self)->m_uiCompactControlPointCount * 2));
+    value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(uint), (uint64_t)((uint64_t)((fields::NiBSplineData *)self)->m_uiCompactControlPointCount * 2));
     value1[1] = value1[1] + value2;
   }
   return;

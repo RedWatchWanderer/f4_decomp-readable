@@ -11,10 +11,10 @@
 #include "shared/hkStringMapOperations.h"
 #include "types/hkDataObjectImpl.h"
 #include "types/hkDataClassImpl.h"
+#include "types/hkDataArrayImpl.h"
 
 // @f4 0x1417e81b0  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:1158
 namespace ns_hkBinaryTagfileWriter_save {
-typedef void (*Callback1V)(uint64_t);
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern void Writer_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Writer_dtor(uint64_t);
@@ -28,7 +28,7 @@ uint32_t * hkBinaryTagfileWriter_save(uint64_t argument1,uint32_t *argument2,uin
 
   Writer_ctor((uint64_t)(writer), (uint64_t)(stream), (uint64_t)(userListener), (uint64_t)(options));
   Writer_writeObjectTree((uint64_t)(writer), (uint64_t)(buffer10), (uint64_t)(obj));
-  ((Callback1V)(*(uint64_t *)(*stream + 0x30)))((uint64_t)(stream));
+  ((hkStreamWriter *)stream)->flush();
   value1 = (char *)((Callback2R)(*(uint64_t *)(*stream + 0x20)))((uint64_t)(stream), (uint64_t)(buffer10));
   *argument2 = (uint32_t)(*value1 == '\0');
   Writer_dtor((uint64_t)(writer));
@@ -306,7 +306,6 @@ void* hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_operator_new()
 
 // @f4 0x1417e8e80  Havok/common/serialize/data/hkDataObject.h:111
 namespace ns_hkDataObject_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -315,7 +314,7 @@ void hkDataObject_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(8));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(8);
   return;
 }
 }   // namespace ns_hkDataObject_operator_new
@@ -382,7 +381,6 @@ void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_operator_delete(void* p,
 
 // @f4 0x1417e8f50  Havok/common/serialize/data/hkDataObject.h:111
 namespace ns_hkDataObject_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -392,7 +390,7 @@ void hkDataObject_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -803,13 +801,12 @@ HashSlot* hkArrayBase_Writer_TodoItem_reserve(HashTable* table, HashSlot* slot, 
 
 // @f4 0x1417e9e40  Havok/common/serialize/data/hkDataObject.inl:407
 namespace ns_hkDataArray_Value_asObject {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 
 int64_t * hkDataArray_Value_asObject(uint64_t *argument1,int64_t *argument2)
 {
   int64_t value1;
 
-  value1 = ((Callback2R)(*(uint64_t *)(*(int64_t *)*argument1 + 0xa8)))((uint64_t)((int64_t *)*argument1), (uint64_t)(*(uint32_t *)(argument1 + 1)));
+  value1 = (uint64_t)((hkDataArrayImpl *)*argument1)->asObject(*(uint32_t *)(argument1 + 1));
   *argument2 = value1;
   if (value1 != 0) {
     *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
@@ -821,13 +818,12 @@ int64_t * hkDataArray_Value_asObject(uint64_t *argument1,int64_t *argument2)
 
 // @f4 0x1417e9e70  Havok/common/serialize/data/hkDataObject.inl:233
 namespace ns_hkDataObject_Value_asObject {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 
 int64_t * hkDataObject_Value_asObject(uint64_t *argument1,int64_t *argument2)
 {
   int64_t value1;
 
-  value1 = ((Callback2R)(*(uint64_t *)(*(int64_t *)*argument1 + 0x68)))((uint64_t)((int64_t *)*argument1), (uint64_t)(argument1[1]));
+  value1 = (uint64_t)((hkDataObjectImpl *)*argument1)->asObject((const _hkDataObject_MemberHandle *)argument1[1]);
   *argument2 = value1;
   if (value1 != 0) {
     *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;

@@ -464,7 +464,7 @@ char BSCompanionService_PipboyCompanionService_ProcessConnection(CompanionServic
 
     ((void (**)(CompanionService*))thisPtr->vtable)[2](thisPtr);
     BSCompanionConnection* connection = thisPtr->pConnection;
-    ((void (**)(BSCompanionConnection*, CompanionService*))connection->vtable)[3](connection, thisPtr);
+    ((::BSCompanionConnection *)connection)->RegisterOnDisconnect(thisPtr);
 
     ReleaseSemaphore(thisPtr->ReceiveStartSemaphore, 1, nullptr);
     ReleaseSemaphore(thisPtr->SendStartSemaphore, 1, nullptr);

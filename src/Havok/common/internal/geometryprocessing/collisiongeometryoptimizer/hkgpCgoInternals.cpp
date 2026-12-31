@@ -1763,7 +1763,6 @@ ProcessConfig::~ProcessConfig()
 
 // @f4 0x1419f57d0  Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue.h:55
 namespace ns_hkgpJobQueue_Box_hkgpCgoInternal_UpdateJob_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1772,7 +1771,7 @@ void hkgpJobQueue_Box_hkgpCgoInternal_UpdateJob_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x58));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x58);
   return;
 }
 }   // namespace ns_hkgpJobQueue_Box_hkgpCgoInternal_UpdateJob_operator_new
@@ -1813,7 +1812,6 @@ void hkgpIndexedMesh::EdgeBarrier::operator delete(void* p, unsigned __int64 nby
 
 // @f4 0x1419f5840  Havok/common/internal/geometryprocessing/indexedmesh/hkgpIndexedMesh.h:122
 namespace ns_hkgpIndexedMesh_EdgeBarrier_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1823,7 +1821,7 @@ void hkgpIndexedMesh_EdgeBarrier_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -1996,7 +1994,6 @@ void* target(void* self, uint32_t flags) {
 
 // @f4 0x1419f5c10
 namespace ns_hkgpIndexedMesh_EdgeBarrier_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkgpIndexedMesh_EdgeBarrier_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -2008,7 +2005,7 @@ uint64_t * hkgpIndexedMesh_EdgeBarrier_scalar_deleting_dtor(uint64_t *argument1,
   *argument1 = reinterpret_cast<uint64_t>(hkgpIndexedMesh_EdgeBarrier_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -2016,7 +2013,6 @@ uint64_t * hkgpIndexedMesh_EdgeBarrier_scalar_deleting_dtor(uint64_t *argument1,
 
 // @f4 0x1419f5c50
 namespace ns_hkgpCgoInternal_ICollapse_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkgpIndexedMesh_IVertexRemoval_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -2028,7 +2024,7 @@ uint64_t * hkgpCgoInternal_ICollapse_scalar_deleting_dtor(uint64_t *argument1,ui
   *argument1 = reinterpret_cast<uint64_t>(hkgpIndexedMesh_IVertexRemoval_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x18));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;
 }

@@ -2395,13 +2395,12 @@ struct Container {
     BSTArrayBase base;
 };
 
-typedef bool (*ItemFn)(Item*);
 
 int GetItemCountFunctor_operator_call_TESForm(Container* self, Item* apFormListForm)
 {
     if (apFormListForm)
     {
-        if ((*(ItemFn**)apFormListForm)[0x170 / 8](apFormListForm))
+        if (((TESForm *)apFormListForm)->IsBoundObject())
         {
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)self);
             uint32_t idx = self->base.AddUninitialized(functor, self->capacity, 8);

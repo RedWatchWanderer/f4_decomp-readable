@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "shared/StringHandle.h"
 #include "shared/FixedString.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x142718050  bsscript/BSScriptArray.cpp:30
 namespace ns_BSScript_Array_dtor {
@@ -173,7 +174,6 @@ void Node::BSScript_Array_PreSave(SaveVisitor* visitor) {
 
 // @f4 0x142718340  bsscript/BSScriptArray.cpp:138
 namespace ns_BSScript_Array_SaveArray {
-typedef void (*Callback)(__int64, __int64, int);
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_vftable[];
 void BSFixedString_ctor(__int64);
 void BSFixedString_dtor(__int64);
@@ -222,7 +222,7 @@ int BSScript_Array_SaveArray(__int64 obj, __int64 arStorage, __int64 aSaveLoadIn
         uicurElement.fourth = sixth2;
         uicurElement.third = (__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_vftable;
         BSFixedString_ctor(fifth2);
-        ((Callback)*(__int64*)((char*)*(__int64*)aVM + 0x1e8))(aVM, (__int64)&uicurElement.third, 2);
+        ((BSScript::IVirtualMachine *)aVM)->PostCachedErrorToLogger(*(const BSScript::ICachedErrorMessage *)((__int64)&uicurElement.third), (BSScript::ErrorLogger::Severity)2);
         BSFixedString_dtor((__int64)&uicurElement.fifth);
         BSScript_ICachedErrorMessage_dtor((__int64)&uicurElement.third);
         done:

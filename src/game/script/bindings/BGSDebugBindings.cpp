@@ -26,6 +26,7 @@
 #include "types/Main.h"
 #include "enums/BSContainer.h"
 #include "enums/WARNING_TYPES.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413b8f60  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1063,7 +1064,6 @@ struct StringTemporary {
     void *field_00;
 };
 
-typedef void (*LogErrorFunction)(void *virtualMachine, CachedErrorMessage *message, uint32_t stackId, uint32_t category);
 
 int BSsprintf_char_uint64(char *buffer, size_t size, const char *format, ...);
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage *object);
@@ -1085,8 +1085,7 @@ void GameScript_st_Debug_Trace(void *apVM, uint32_t auiStackID, void *unused, co
             errorMessage.message = sbuffer;
             StringTemporary messageName;
             BSFixedString_ctor(&messageName);
-            void **vtable = *reinterpret_cast<void ***>(apVM);
-            reinterpret_cast<LogErrorFunction>(vtable[60])(apVM, &errorMessage, auiStackID, 2);
+            reinterpret_cast<BSScript::IVirtualMachine*>(apVM)->PostCachedErrorToLogger(*reinterpret_cast<const BSScript::ICachedErrorMessage*>(&errorMessage), auiStackID, (BSScript::ErrorLogger::Severity)2);
             BSFixedString_dtor(&messageName);
             BSScript_ICachedErrorMessage_dtor(&errorMessage);
         } else {

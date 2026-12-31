@@ -533,10 +533,7 @@ extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t auiHandle, void** 
                     }
                     *slot = newPtr;
                     if (oldPtr != nullptr) {
-                        if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(oldPtr)->refCount) == 0) {
-                            void** vtbl = *reinterpret_cast<void***>(oldPtr);
-                            reinterpret_cast<void(*)(void*)>(vtbl[1])(oldPtr);
-                        }
+                        reinterpret_cast<BSGeometry*>(oldPtr)->DecRefCount();
                     }
                 }
                 break;

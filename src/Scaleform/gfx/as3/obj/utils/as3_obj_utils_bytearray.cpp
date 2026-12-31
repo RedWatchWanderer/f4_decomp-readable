@@ -21,6 +21,7 @@
 #include "shared/CheckResult.h"
 #include "types/internal_state.h"
 #include "types/z_stream_s.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x14229bb50  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_4 {
@@ -6151,9 +6152,7 @@ Dictionary* Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_scalar_deleting_dtor
     if (flags & 1)
     {
         void* manager = Scaleform_Memory_pGlobalHeap;
-        void** vtbl = *(void***)manager;
-        typedef void (*FreeFn)(void*, void*);
-        ((FreeFn)vtbl[0x60 / 8])(manager, self);
+        ((Scaleform::MemoryHeap *)manager)->Free(self);
     }
 
     return self;
@@ -6330,8 +6329,7 @@ void *Scaleform_GFx_AS3_ClassTraits_fl_utils_IExternalizable_scalar_deleting_dto
     }
     Scaleform_GFx_AS3_Traits_dtor(thisptr);
     if ((flags & 1) != 0) {
-        void **vftable = *(void ***)Scaleform_Memory_pGlobalHeap;
-        ((void (*)(void *, void *))vftable[0x60 / 8])(Scaleform_Memory_pGlobalHeap, thisptr);
+        ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(thisptr);
     }
     return thisptr;
 }

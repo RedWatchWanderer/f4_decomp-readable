@@ -16,6 +16,7 @@
 #include "shared/MemoryHeap.h"
 #include "shared/Resource.h"
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142397c10  Scaleform/kernel/SF_RefCount.h:402
 namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle {
@@ -1225,8 +1226,7 @@ extern "C" void Scaleform_ArrayDataBase_dtor_ComplexPrimitiveBundle(Cls* self)
     }
     void* mgr = Scaleform_Memory_pGlobalHeap;
     void* data = self->begin;
-    void** vtbl = *reinterpret_cast<void***>(mgr);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, data);
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_ComplexPrimitiveBundle
 
@@ -1284,7 +1284,6 @@ void Scaleform_Render_BlendModeBundle_dtor(BlendModeBundle* self)
 
 // @f4 0x142398ec0  Scaleform/render/Render_Bundle.h:553
 namespace ns_Scaleform_Render_Bundle_dtor {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t Scaleform_Render_Bundle_vftable[];
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_RefCountNTSImplCore_dtor(uint64_t);
@@ -1292,7 +1291,7 @@ extern void Scaleform_RefCountNTSImplCore_dtor(uint64_t);
 void Scaleform_Render_Bundle_dtor(uint64_t *self)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_Bundle_vftable);
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(self[2]));
+  ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)self[2]);
   Scaleform_RefCountNTSImplCore_dtor((uint64_t)(self));
   return;
 }
@@ -1542,7 +1541,7 @@ void MaskBundle::Scaleform_Render_MaskBundle_dtor()
     prim.destroy();
     vftable = (void*)Scaleform_Render_Bundle_vftable;
     GlobalHeap* heap = (GlobalHeap*)Scaleform_Memory_pGlobalHeap;
-    ((void (**)(void*, void*))heap->vtable)[0x0c](heap, entriesData);
+    ((Scaleform::MemoryHeap *)heap)->Free((void *)entriesData);
     Scaleform_RefCountNTSImplCore_dtor(this);
 }
 }   // namespace ns_Scaleform_Render_MaskBundle_dtor
@@ -1735,8 +1734,7 @@ void DestroyAlternateManagedDisplayNode(void *object) {
   *reinterpret_cast<const void *const **>(data) = Scaleform_Render_Bundle_vftable;
   void *manager = Scaleform_Memory_pGlobalHeap;
   void *&resource = *reinterpret_cast<void **>(data + 0x10);
-  typedef void (*Release)(void *, void *);
-  reinterpret_cast<Release>((*static_cast<void ***>(manager))[12])(manager, resource);
+  reinterpret_cast<Scaleform::MemoryHeap*>(manager)->Free(resource);
   Scaleform_RefCountNTSImplCore_dtor(object);
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DBundle_dtor
@@ -2045,13 +2043,11 @@ extern "C" BlendModeBundle* Scaleform_Render_BlendModeBundle_scalar_deleting_dto
     std::atomic_signal_fence(std::memory_order_seq_cst);
     void* iface = Scaleform_Memory_pGlobalHeap;
     void* arg = self->Entries_Data_Data;
-    void** vt = *static_cast<void***>(iface);
-    reinterpret_cast<void(*)(void*, void*)>(vt[0xc])(iface, arg);
+    reinterpret_cast<Scaleform::MemoryHeap*>(iface)->Free(arg);
     Scaleform_RefCountNTSImplCore_dtor(self);
     if (flags & 1) {
         void* iface2 = Scaleform_Memory_pGlobalHeap;
-        void** vt2 = *static_cast<void***>(iface2);
-        reinterpret_cast<void(*)(void*, void*)>(vt2[0xc])(iface2, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(iface2)->Free(self);
     }
     return self;
 }
@@ -2091,7 +2087,6 @@ void* Scaleform_Render_BlendPrimitive_scalar_deleting_dtor(void* apThis, unsigne
 
 // @f4 0x142399800
 namespace ns_Scaleform_Render_Bundle_scalar_deleting_dtor {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t Scaleform_Render_Bundle_vftable[];
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_RefCountNTSImplCore_dtor(uint64_t);
@@ -2099,10 +2094,10 @@ extern void Scaleform_RefCountNTSImplCore_dtor(uint64_t);
 uint64_t * Scaleform_Render_Bundle_scalar_deleting_dtor(uint64_t *argument1,uint32_t argument2)
 {
   *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_Bundle_vftable);
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1[2]));
+  ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1[2]);
   Scaleform_RefCountNTSImplCore_dtor((uint64_t)(argument1));
   if ((argument2 & 1) != 0) {
-    ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1));
+    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1);
   }
   return argument1;
 }
@@ -2152,12 +2147,12 @@ ComplexPrimitiveBundle* ComplexPrimitiveBundle::Scaleform_Render_ComplexPrimitiv
     interfaceVftable = (void*)Scaleform_Render_RenderQueueItem_Interface_vftable;
     vftable = (void*)Scaleform_Render_Bundle_vftable;
     GlobalHeap* heap = (GlobalHeap*)Scaleform_Memory_pGlobalHeap;
-    ((void (**)(void*, void*))heap->vtable)[0x0c](heap, entriesData);
+    ((::Scaleform::MemoryHeap *)heap)->Free((void *)entriesData);
     Scaleform_RefCountNTSImplCore_dtor(this);
     if ((flags & 1) != 0)
     {
         GlobalHeap* ownerHeap = (GlobalHeap*)Scaleform_Memory_pGlobalHeap;
-        ((void (**)(void*, void*))ownerHeap->vtable)[0x0c](ownerHeap, this);
+        ((::Scaleform::MemoryHeap *)ownerHeap)->Free((void *)this);
     }
     return this;
 }
@@ -2167,7 +2162,6 @@ ComplexPrimitiveBundle* ComplexPrimitiveBundle::Scaleform_Render_ComplexPrimitiv
 
 // @f4 0x1423998e0
 namespace ns_Scaleform_Render_DrawableBundle_scalar_deleting_dtor {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t Scaleform_Render_Bundle_vftable[];
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_RefCountNTSImplCore_dtor(uint64_t);
@@ -2175,10 +2169,10 @@ extern void Scaleform_RefCountNTSImplCore_dtor(uint64_t);
 uint64_t * Scaleform_Render_DrawableBundle_scalar_deleting_dtor(uint64_t *argument1,uint32_t argument2)
 {
   *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_Bundle_vftable);
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1[2]));
+  ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1[2]);
   Scaleform_RefCountNTSImplCore_dtor((uint64_t)(argument1));
   if ((argument2 & 1) != 0) {
-    ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1));
+    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1);
   }
   return argument1;
 }
@@ -2400,12 +2394,12 @@ PrimitiveBundle* PrimitiveBundle::Scaleform_Render_PrimitiveBundle_scalar_deleti
     Scaleform_Render_Primitive_dtor(&prim);
     vftable = (void*)Scaleform_Render_Bundle_vftable;
     GlobalHeap* heap = (GlobalHeap*)Scaleform_Memory_pGlobalHeap;
-    ((void (**)(void*, void*))heap->vtable)[0x0c](heap, entriesData);
+    ((Scaleform::MemoryHeap *)heap)->Free((void *)entriesData);
     Scaleform_RefCountNTSImplCore_dtor(this);
     if ((flags & 1) != 0)
     {
         GlobalHeap* ownerHeap = (GlobalHeap*)Scaleform_Memory_pGlobalHeap;
-        ((void (**)(void*, void*))ownerHeap->vtable)[0x0c](ownerHeap, this);
+        ((Scaleform::MemoryHeap *)ownerHeap)->Free((void *)this);
     }
     return this;
 }
@@ -2683,7 +2677,6 @@ void** Scaleform_Render_SortKeyInterface_RefCountImpl_scalar_deleting_dtor(void*
 }   // namespace ns_Scaleform_Render_SortKeyInterface_RefCountImpl_scalar_deleting_dtor
 
 // @f4 0x142399ea0
-typedef void (*DeallocateFn)(void* allocator, void* block);
 
 extern "C" {
 void Scaleform_Render_UserDataBundle_dtor(void* self, uint32_t flags);
@@ -2696,7 +2689,7 @@ void* Scaleform_Render_UserDataBundle_scalar_deleting_dtor(void* self, uint32_t 
 {
     Scaleform_Render_UserDataBundle_dtor(self, flags);
     if (flags & 1u) {
-        ((DeallocateFn*)*(void**)Scaleform_Memory_pGlobalHeap)[12](Scaleform_Memory_pGlobalHeap, self);
+        ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(self);
     }
     return self;
 }

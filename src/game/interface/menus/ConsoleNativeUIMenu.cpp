@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/ConsoleNativeUIMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/UIMessage.h"
 
 // @f4 0x141263320  game/interface/menus/ConsoleNativeUIMenu.cpp:22
 namespace ns_ConsoleNativeUIMenu_ctor {
@@ -39,8 +40,7 @@ uint32_t ConsoleNativeUIMenu_ProcessMessage(char* self, char* arMessage)
     if (value1 == 5) {
         uint8_t value2 = *((self + 0xE0));
         if (value2 == 0) {
-            char* value3 = *reinterpret_cast<char**>(arMessage);
-            char* result4 = (*reinterpret_cast<char* (***)(char*)>(arMessage))[2](arMessage);
+            char* result4 = reinterpret_cast<char*>(reinterpret_cast<UIMessage*>(arMessage)->QData());
             char* value5 = *reinterpret_cast<char**>((result4 + 0x18));
             uint32_t value6 = *reinterpret_cast<uint32_t*>(value5);
             if (value6 == 6) {

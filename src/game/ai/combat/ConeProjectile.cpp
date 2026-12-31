@@ -335,7 +335,6 @@ void ConeProjectile_dtor(ConeProjectile* apArg1)
 
 // @f4 0x140fa79b0  game/ai/combat/ConeProjectile.cpp:108
 namespace ns_ConeProjectile_Process3D {
-typedef uint64_t (*StoredCallback1)();
 typedef uint64_t (*StoredCallback2)(uint64_t);
 typedef void (*StoredCallback3)(uint64_t, uint64_t);
 extern uint8_t NiNode_ms_RTTI[];
@@ -348,7 +347,7 @@ void ConeProjectile_Process3D(int64_t *self)
 
   int64_t value2;
 
-  value1 = (int64_t *)(*reinterpret_cast<const StoredCallback1*>((*self + 0x460)))();
+  value1 = (int64_t *)reinterpret_cast<ConeProjectile*>(self)->Get3D();
 
   if ((value1 != (int64_t *)0x0) && (value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x10)))((uint64_t)(value1)), value2 != 0)) {
 

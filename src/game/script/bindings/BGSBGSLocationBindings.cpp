@@ -22,6 +22,7 @@
 #include "types/BGSLocation.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSLocationRefType.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413aa5f0  game/script/bindings/BGSBGSLocationBindings.cpp:28
 namespace ns_GameScript_mem_Location_AddLinkedLocation {
@@ -58,8 +59,7 @@ void GameScript_mem_Location_AddLinkedLocation(ScriptVirtualMachine* apVM, uint3
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     message.text = "Cannot link to None Location";
     BSFixedString_ctor(&name);
-    void** machineTable = apVM->vtable;
-    reinterpret_cast<void (*)(ScriptVirtualMachine*, ErrorMessage*, uint32_t, uint32_t)>(machineTable[60])(apVM, &message, auiStackID, 2);
+    reinterpret_cast<BSScript::IVirtualMachine*>(apVM)->PostCachedErrorToLogger(*reinterpret_cast<const BSScript::ICachedErrorMessage*>(&message), auiStackID, (BSScript::ErrorLogger::Severity)2);
     BSFixedString_dtor(&name);
     BSScript_ICachedErrorMessage_dtor(&message);    } else if (!arg2) {
         BSScript_IVirtualMachine_PostErrorToLogger_char_40_uint(apVM, "Cannot link locations with None Keyword", auiStackID, 2);

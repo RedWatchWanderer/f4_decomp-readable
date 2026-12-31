@@ -36,7 +36,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fFadeSeconds);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fFadeSeconds);
     etMemContextS = prev;
     atexit_atonexit(atexit_fFadeSeconds);
 }

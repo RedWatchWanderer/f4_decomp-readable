@@ -1340,8 +1340,7 @@ extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, void* obj
         }
         void* pparent = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x28);
         if (pparent != nullptr) {
-            void** vtbl3 = *reinterpret_cast<void***>(pparent);
-            reinterpret_cast<void(*)(void*, void*)>(vtbl3[0x3d])(pparent, obj);
+            reinterpret_cast<NiNode*>(pparent)->DetachChild(reinterpret_cast<NiAVObject*>(obj));
         }
     }
     return BSContainer::Continue;

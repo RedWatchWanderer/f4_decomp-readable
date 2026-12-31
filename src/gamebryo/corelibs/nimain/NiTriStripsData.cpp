@@ -7,6 +7,7 @@
 #include <new>
 #include "shared/NiBinaryStream.h"
 #include "types/NiObjectGroup.h"
+#include "types/NiTriStripsData.h"
 
 // @f4 0x141bd65a0  gamebryo/corelibs/nimain/NiTriStripsData.cpp:254
 namespace ns_NiTriStripsData_LoadBinary {
@@ -797,8 +798,6 @@ void GetTriangleIndices(const NiTriStripsData* data, uint16_t i, uint16_t& i0, u
 
 // @f4 0x141bd7040  gamebryo/corelibs/nimain/NiTriStripsData.cpp:393
 namespace ns_NiTriStripsData_SetData {
-typedef uint64_t (*StoredCallback1)();
-typedef void (*StoredCallback2)(uint64_t, uint64_t);
 
 void NiTriStripsData_SetData(int64_t *self,uint16_t usStrips,int64_t pusStripLengths,int64_t pusStripLists)
 
@@ -806,11 +805,11 @@ void NiTriStripsData_SetData(int64_t *self,uint16_t usStrips,int64_t pusStripLen
 
   int64_t value1;
 
-  value1 = (*reinterpret_cast<const StoredCallback1*>((*self + 0x128)))();
+  value1 = reinterpret_cast<uint64_t>(reinterpret_cast<NiTriStripsData*>(self)->GetGroup());
 
   if (value1 != 0) {
 
-    (*reinterpret_cast<const StoredCallback2*>((*self + 0x130)))((uint64_t)(self), (uint64_t)(0));
+    reinterpret_cast<NiTriStripsData*>(self)->SetGroup(nullptr);
 
   }
 

@@ -718,8 +718,7 @@ extern "C" uint32_t MovementAvoidancePriority_MinPrioritySC_iTieBreaker;
 
 extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(const MovementAvoidanceManager* self, void* arActorC, uint32_t aFormIDC, float aHeightC, float aSpeedC, MovementAvoidancePriority& arRetPriority)
 {
-    void** vtbl = *reinterpret_cast<void***>(arActorC);
-    bool r = reinterpret_cast<bool(*)(void*, uint32_t)>(vtbl[0xc0])(arActorC, 0);
+    bool r = reinterpret_cast<Actor*>(arActorC)->IsDead(false);
     if (!r) {
         if (Actor_ShouldBeAvoided(arActorC)) {
             void* p = Actor_QMovementControllerNPC(arActorC);

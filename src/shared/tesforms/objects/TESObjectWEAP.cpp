@@ -93,6 +93,8 @@
 #include "enums/WEAPON_ATTACK_TYPE.h"
 #include "enums/WEAPON_TYPE.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSMod_Template_Items.h"
+#include "types/TESBoundObject.h"
 
 // @f4 0x140347f60  bsmain/BSModelDB.h:365
 namespace ns_TESObjectWEAP_lambda_3763db3e_ctor {
@@ -1072,8 +1074,7 @@ struct InstanceData {
 
 extern "C" void TESObjectWEAP_InstanceData_CreateEnchantmentArray(InstanceData* self)
 {
-    void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(void*)>(vtbl[8])(self);
+    reinterpret_cast<TBO_InstanceData*>(self)->DeleteEnchantmentArray();
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -2430,7 +2431,6 @@ public:
     TESObjectWEAP* pTemplate;
 };
 
-typedef void (*SlotFn)(void*, void*, void*);
 
 #define OFS(p, o) ((BaseFormComponent*)((p) ? (char*)(p) + (o) : 0))
 #define SUB(T, o) ((T*)((char*)this + (o)))
@@ -2449,7 +2449,7 @@ void TESObjectWEAP::CopyFromTemplate()
     SUB(TESDescription, 0x170)->TESDescription::CopyComponent(OFS(pTemplate, 0x170));
     SUB(BGSInstanceNamingRulesForm, 0x188)->BGSInstanceNamingRulesForm::CopyComponent(OFS(pTemplate, 0x188));
     void* sub = (char*)this + 0x30;
-    (*(SlotFn**)sub)[5](sub, pTemplate->vGetDesc(), this);
+    ((BGSMod::Template::Items *)sub)->CopyComponent((BaseFormComponent *)pTemplate->vGetDesc(), (TESForm *)this);
     CopyHelper(pTemplate);
 }
 }   // namespace ns_TESObjectWEAP_CopyFromTemplate
@@ -9185,11 +9185,9 @@ extern "C" void WeaponProperties_ModuiValue(InstanceData* arData, void* arMod, v
 {
     uint32_t r8d;
     if (apObj != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(apObj);
-        void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x2b8 / 8])(apObj);
+        void* rax = (void *)((::TESBoundObject *)apObj)->GetBaseInstanceData();
         if (rax != nullptr) {
-            void** vtbl2 = *reinterpret_cast<void***>(apObj);
-            void* rax2 = reinterpret_cast<void*(*)(void*)>(vtbl2[0x2b8 / 8])(apObj);
+            void* rax2 = (void *)((::TESBoundObject *)apObj)->GetBaseInstanceData();
             r8d = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax2) + 0x10c);
         } else {
             r8d = 0;
@@ -12370,8 +12368,6 @@ bool GetWeaponSoundLevelMultProperty(const TBO_InstanceData* arData, BGSModPrope
 
 // @f4 0x140352240  shared/tesforms/objects/tesobjectweapbridge.cxx:611
 namespace ns_WeaponProperties_ModcAccuracyBonus {
-typedef uint64_t (*StoredCallback1)(uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t);
 uint64_t BGSMod_Property_Mod_StepValue_int(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void WeaponProperties_ModcAccuracyBonus(int64_t arData,uint64_t arMod,int64_t *apObj,uint8_t acRank)
@@ -12381,9 +12377,9 @@ void WeaponProperties_ModcAccuracyBonus(int64_t arData,uint64_t arMod,int64_t *a
   int64_t value2;
 
   if (apObj != (int64_t *)0x0) {
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*apObj + 0x2b8)))((uint64_t)(apObj));
+    value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
     if (value2 != 0) {
-      value2 = (*reinterpret_cast<const StoredCallback2*>((*apObj + 0x2b8)))((uint64_t)(apObj));
+      value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
       value1 = *(uint8_t *)(value2 + 0x136);
       goto finish;
     }
@@ -12427,11 +12423,9 @@ extern "C" float WeaponProperties_ModfAttackSeconds(InstanceData* arData, void* 
 {
     float xmm2;
     if (apObj != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(apObj);
-        void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x57])(apObj);
+        void* r = (void *)((::TESBoundObject *)apObj)->GetBaseInstanceData();
         if (r != nullptr) {
-            void** vtbl2 = *reinterpret_cast<void***>(apObj);
-            void* r2 = reinterpret_cast<void*(*)(void*)>(vtbl2[0x57])(apObj);
+            void* r2 = (void *)((::TESBoundObject *)apObj)->GetBaseInstanceData();
             xmm2 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(r2) + 0xc0);
         } else {
             xmm2 = 0.0f;

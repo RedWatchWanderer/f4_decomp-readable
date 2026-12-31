@@ -13,6 +13,11 @@
 #include "shared/RefCounted.h"
 #include "types/BINKTEXTURESET.h"
 #include "enums/ProcessResult.h"
+#include "NiAVObject.h"
+#include "shared/QueuedFile.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BSCloneReserver.h"
+#include "types/BSTempEffect.h"
 
 // @f4 0x140d307b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_DeferredDeleter {
@@ -909,11 +914,7 @@ extern "C" bool TempEffectProcessPolicy_TempEffectQueuePolicy_ProcessItemImpl(vo
         }
         *arProcessedItem = newPtr;
         if (oldPtr != nullptr) {
-            long prev = _InterlockedExchangeAdd(&oldPtr->refCount, -1);
-            if (prev - 1 == 0) {
-                void** vtbl = *reinterpret_cast<void***>(oldPtr);
-                reinterpret_cast<void(*)(RefCounted*)>(vtbl[1])(oldPtr);
-            }
+            reinterpret_cast<BSTempEffect*>(oldPtr)->DecRefCount();
         }
     }
     return true;
@@ -1120,11 +1121,7 @@ uint32_t DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow(char* self, char* 
         }
         *reinterpret_cast<char**>(arProcessedItem) = value2;
         if (value1 != 0) {
-            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-            if (interlockedDecrement == 0) {
-                char* value5 = *reinterpret_cast<char**>(value1);
-                (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
-            }
+            reinterpret_cast<NiAVObject*>(value1)->DecRefCount();
         }
     }
     return 0;
@@ -1144,8 +1141,7 @@ uint32_t DoNothingProcessPolicy_AnimationQueuePolicy_ProcessNow(char* self, char
         if (value2 != 0) {
             long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
             if (interlockedDecrement == 0) {
-                char* value5 = *reinterpret_cast<char**>(value2);
-                (*reinterpret_cast<void (***)(char*, uint32_t)>(value2))[0](value2, 1);
+                delete reinterpret_cast<BSAnimationGraphManager*>(value2);
             }
         }
     }
@@ -1175,11 +1171,7 @@ uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* self, 
         }
         *reinterpret_cast<char**>(arProcessedItem) = value2;
         if (value1 != 0) {
-            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-            if (interlockedDecrement == 0) {
-                char* value5 = *reinterpret_cast<char**>(value1);
-                (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
-            }
+            reinterpret_cast<BSCloneReserver*>(value1)->DecRefCount();
         }
     }
     return 0;
@@ -1199,8 +1191,7 @@ uint32_t DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow(char* self, cha
         if (value1 != 0) {
             long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x30)));
             if (interlockedDecrement == 0) {
-                char* value5 = *reinterpret_cast<char**>(value1);
-                (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+                delete reinterpret_cast<QueuedFile*>(value1);
             }
         }
     }

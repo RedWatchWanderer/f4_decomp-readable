@@ -21804,7 +21804,7 @@ bool Script_GetDialogueTargetDistanceConditionFunction(uint8_t *arData,uint8_t *
     uint64_t home_8;
     uint8_t *sptar [2];
 
-    self = (uint8_t *)(*(uint64_t (**)(int64_t *))(**(int64_t **)arData + 0x2e0))(*(int64_t **)arData);
+    self = (uint8_t *)(*(TESObjectREFR **)arData)->GetCurrentScene();
     if (self != (uint8_t *)0x0) {
         lastTarget = BGSScene_GetLastTarget(self,(uint8_t *)(&home_8));
         sptar[0] = (uint8_t *)0x0;

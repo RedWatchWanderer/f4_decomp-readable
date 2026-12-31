@@ -2172,12 +2172,7 @@ extern "C" void TESObjectREFR_Events_SendEquip(Cls* ahActor, uint32_t auiBaseObj
     void* rcx = loc.ptr;
     if (rcx != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
 }
 }   // namespace ns_TESObjectREFR_Events_SendEquip
@@ -4203,12 +4198,7 @@ extern "C" void TESObjectREFR_Events_SendSellEvent(Cls* apSellerActor, uint32_t 
     void* rcx = arg.ptr;
     if (rcx != nullptr) {
         DecRef* rc = reinterpret_cast<DecRef*>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
 }
 }   // namespace ns_TESObjectREFR_Events_SendSellEvent
@@ -4455,12 +4445,7 @@ extern "C" void TESObjectREFR_Events_SendSpellCast(Cls* ahCaster, uint32_t auiSp
     void* rcx = arg.ptr;
     if (rcx != nullptr) {
         RefCountedDec* rc = reinterpret_cast<RefCountedDec*>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
 }
 }   // namespace ns_TESObjectREFR_Events_SendSpellCast
@@ -4674,12 +4659,7 @@ extern "C" void TESObjectREFR_Events_SendTranslationEvent(Cls* aspRef, uint32_t 
     void* rcx = arg.ptr;
     if (rcx != nullptr) {
         RefCountedDec* rc = reinterpret_cast<RefCountedDec*>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
 }
 }   // namespace ns_TESObjectREFR_Events_SendTranslationEvent

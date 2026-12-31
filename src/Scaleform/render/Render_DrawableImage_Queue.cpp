@@ -4,6 +4,8 @@
 #include <windows.h>
 #include <stdint.h>
 #include "shared/Matrix3x4.h"
+#include "types/Scaleform_Render_DICommand.h"
+#include "types/Scaleform_Render_ThreadCommandQueue.h"
 
 // @f4 0x1423f46c0  Scaleform/kernel/SF_RefCount.h:409
 struct Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_Render_DrawableImage_Queue_Object {
@@ -729,8 +731,7 @@ extern "C" void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(DICommand
     Scaleform_RefCountImpl_AddRef(self->ptr98);
     void* obj = self->ptr68;
     void* arg = self->ptr98;
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl[1])(obj, arg);
+    reinterpret_cast<Scaleform::Render::ThreadCommandQueue*>(obj)->PushThreadCommand(reinterpret_cast<Scaleform::Render::ThreadCommand*>(arg));
     void* p = self->ptr98;
     Scaleform_Event_Wait(reinterpret_cast<uint8_t*>(p) + 0x18, -1);
     Scaleform_Event_ResetEvent(reinterpret_cast<uint8_t*>(p) + 0x18);
@@ -796,7 +797,7 @@ void Scaleform::Render::DICommand::ExecuteRT(Scaleform::Render::DICommandContext
         v3 = ((Scaleform::Render::DrawableImage *)(*(uint8_t **)(self + 8)))->isMapped();
         if (!v3) {
             v1 = *(uint8_t **)(self + 8);
-            v5 = (*(uint32_t (**)(uint8_t *))(*(int64_t *)self + 0x18))(self);
+            v5 = ((::Scaleform::Render::DICommand *)self)->GetRenderCaps();
             v3 = ((Scaleform::Render::DrawableImage *)(v1))->mapTextureRT((bool)((uint8_t)(v5 >> 5) & 1));
             if (!v3) {
                 return;
@@ -808,8 +809,8 @@ void Scaleform::Render::DICommand::ExecuteRT(Scaleform::Render::DICommandContext
         ((Scaleform::Render::DICommandQueue *)(*(uint8_t **)(*(int64_t *)(self + 8) + 0x50)))->updateCPUModifiedImagesRT();
         v1 = *(uint8_t **)(self + 8);
         ((Scaleform::Render::DrawableImage *)(v1))->unmapTextureRT();
-        (*(void (**)(uint8_t *, uint8_t *))(*(int64_t *)self + 0x30))(self,a1);
-        v2 = (*(uint8_t (**)(uint8_t *))(*(int64_t *)self + 0x18))(self);
+        ((::Scaleform::Render::DICommand *)self)->ExecuteHW(*(::Scaleform::Render::DICommandContext *)a1);
+        v2 = ((::Scaleform::Render::DICommand *)self)->GetRenderCaps();
         if ((v2 & 10) == 2) {
             ((Scaleform::Render::DrawableImage *)(v1))->addToGPUModifiedListRT();
             return;

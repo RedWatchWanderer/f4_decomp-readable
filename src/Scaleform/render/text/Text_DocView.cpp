@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "shared/ObjectSlot.h"
 #include "shared/RefCounted.h"
+#include "types/Scaleform_MemoryHeap.h"
+#include "types/Scaleform_Render_Text_DocView.h"
 
 // @f4 0x1422815d0  Scaleform/kernel/sf_hash.h:383
 namespace ns_Scaleform_HashSetBase_GetAlt_TextFormat {
@@ -1713,7 +1715,6 @@ void Scaleform_Render_Text_ParagraphFormatter_dtor(ParagraphFormatter* apArg1)
 
 // @f4 0x142282dc0
 namespace ns_Scaleform_Render_Text_RightToLeftIterator_dtor {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 
@@ -1728,7 +1729,7 @@ void Scaleform_Render_Text_RightToLeftIterator_dtor(int64_t self)
     *value1 = *value1 + -1;
     if (*value1 == 0) {
       Scaleform_Render_Text_TextFormat_dtor((uint64_t)(value2));
-                     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value2));
+                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value2);
       return;
     }
   }
@@ -3337,8 +3338,7 @@ void Scaleform::Render::Text::DocView_284170::AppendText(char const* putf8Str, u
             (Scaleform::Render::Text::NewLinePolicy)((~(FlagsEx >> 3)) & 1));
     }
 
-    void** vtable = *(void***)this;
-    ((void (__fastcall *)(DocView_284170*, int))vtable[1])(this, 6);
+    ((::Scaleform::Render::Text::DocView *)this)->OnDocumentChanged(6);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_AppendText_char
 
@@ -12409,14 +12409,13 @@ void DocView::SetText()
 }   // namespace ns_Scaleform_Render_Text_DocView_SetText_wchar_t
 
 // @f4 0x14228dbf0  Scaleform/render/text/Text_DocView.cpp:166
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_Render_Text_StyledText_SetTextFormat(uint64_t);
 
 void Scaleform_Render_Text_DocView_SetTextFormat(int64_t *self)
 {
   *(uint8_t *)((int64_t)self + 0x14b) = *(uint8_t *)((int64_t)self + 0x14b) & 0xef;
   Scaleform_Render_Text_StyledText_SetTextFormat((uint64_t)(self[2]));
-                     ((Callback2V)(*(uint64_t *)(*self + 8)))((uint64_t)(self), (uint64_t)(1));
+                     ((Scaleform::Render::Text::DocView *)self)->OnDocumentChanged(1);
   return;
 }
 

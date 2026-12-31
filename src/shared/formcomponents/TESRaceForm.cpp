@@ -10,6 +10,8 @@
 #include "Setting.h"
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
+#include "TESForm.h"
+#include "types/TESRace.h"
 
 // @f4 0x140164c40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESRaceForm_lambda_3917b636_operator_call {
@@ -77,7 +79,6 @@ uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
-typedef uint64_t (*MemberCallback_73)(uint64_t);
 
 extern unsigned char TESRace_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
@@ -97,8 +98,7 @@ void TESRaceForm_InitComponent(uint64_t self, uint64_t apOwner)
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult901;
         if (!(callResult901 != 0)) {
             if (!(apOwner == 0)) {
-                const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(apOwner);
-                (*reinterpret_cast<const MemberCallback_73*>(value1091 + 0x1c8))(apOwner);
+                reinterpret_cast<TESForm*>(apOwner)->GetFormEditorIDLength();
             }
         }
     }
@@ -133,8 +133,7 @@ extern "C" void* TESRaceForm_GetFormRaceEditorID(TESForm* apForm)
     if (praceform != nullptr) {
         void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(praceform) + 8);
         if (q != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(q);
-            return reinterpret_cast<void*(*)(void*)>(vtbl[0x3a])(q);
+            return (void *)((TESRace *)q)->GetFormEditorID();
         }
     }
     return &str_empty;

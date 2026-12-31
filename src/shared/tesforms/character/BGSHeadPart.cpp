@@ -159,8 +159,7 @@ extern "C" void BGSHeadPart_InitializeData(Cls* self)
     self->unk90 = nullptr;
     self->unk158 = nullptr;
     self->unk160 = nullptr;
-    void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(self) + 0x98);
-    reinterpret_cast<void(*)(void*)>(vtbl[2])(reinterpret_cast<uint8_t*>(self) + 0x98);
+    reinterpret_cast<TESModel*>(reinterpret_cast<uint8_t*>(self) + 0x98)->InitializeDataComponent();
     uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 0xc8;
     uint8_t* rdi = rbx;
     uint64_t count = 3;

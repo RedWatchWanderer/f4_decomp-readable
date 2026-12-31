@@ -16,6 +16,8 @@
 #include "shared/Rect.h"
 #include "shared/ScaleformHeap.h"
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_MemoryHeap.h"
+#include "types/Scaleform_Render_MeshProvider.h"
 
 // @f4 0x1424688e0  Scaleform/kernel/sf_alg.h:401
 // addr: 0x1424688e0
@@ -130,9 +132,7 @@ TextMeshLayer::TextMeshLayer(TextMeshLayer const& __that)
     if (__that.pShape != 0) {
         void* shape = __that.pShape;
         void* base = (uint8_t*)shape + 0x10;
-        void** vtable = *(void***)base;
-        typedef void (*AddRefFn)(void*);
-        ((AddRefFn)vtable[1])(base);
+        ((::Scaleform::Render::MeshProvider *)base)->AddRef();
     }
     pShape = __that.pShape;
 
@@ -1479,8 +1479,7 @@ struct EntryArray {
             } while (count);
         }
         void* allocator = Scaleform_Memory_pGlobalHeap;
-        void** vt = *(void***)allocator;
-        ((void (*)(void*, void*))vt[12])(allocator, data);
+        ((::Scaleform::MemoryHeap *)allocator)->Free((void *)data);
         data = 0;
         size = 0;
         capacity = 0;
@@ -1514,8 +1513,7 @@ void TextMeshProvider::ClearEntries()
         } while (i < Notifiers.size);
     }
     void* allocator = Scaleform_Memory_pGlobalHeap;
-    void** vt = *(void***)allocator;
-    ((void (*)(void*, void*))vt[12])(allocator, Notifiers.data);
+    ((::Scaleform::MemoryHeap *)allocator)->Free((void *)Notifiers.data);
     Notifiers.data = 0;
     Notifiers.size = zero;
     Notifiers.capacity = zero;

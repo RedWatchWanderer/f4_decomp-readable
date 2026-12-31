@@ -1006,11 +1006,8 @@ int BGSProcedureUseWeaponExecState::ProcessEvent(WeaponFiredEvent* arEvt)
 
 // @f4 0x140711a40  shared/ai/BGSProcedureUseWeapon.cpp:1601
 namespace ns_BGSProcedureUseWeaponExecState_RecycleChildren {
-typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback3)(uint64_t);
 typedef void (*StoredCallback4)(uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback5)(uint64_t);
 typedef void (*StoredCallback6)(uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_QInstance_IAIWorldLocation();
 uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
@@ -1033,7 +1030,7 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t self)
 
   if (value1 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0xb8)))((uint64_t)(value1));
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
 
     value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
 
@@ -1053,7 +1050,7 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t self)
 
   if (value1 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0xb8)))((uint64_t)(value1));
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
 
     value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
 
@@ -1073,7 +1070,7 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t self)
 
   if (value1 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x28)))((uint64_t)(value1));
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<BGSProcedureTravelExecState*>(value1)->QType());
 
     value3 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 

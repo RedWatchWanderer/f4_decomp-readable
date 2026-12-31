@@ -44,6 +44,7 @@
 #include "types/ScrapHeap.h"
 #include "types/_D3DVECTOR.h"
 #include "enums/BSContainer.h"
+#include "shared/BSIAudioEffectParameters.h"
 
 // @f4 0x141afab40  bsaudio/xaudio2/BSXAudio2GameSound.cpp:83
 namespace ns_BSXAudio2GameSound_ctor {
@@ -1986,14 +1987,12 @@ struct Cls {
 
 extern "C" int BSXAudio2GameSound_lambda_f37815d3_operator_call(Cls* self, void* apParams)
 {
-    void** vtbl = *reinterpret_cast<void***>(apParams);
-    uint32_t id = reinterpret_cast<uint32_t(*)(void*)>(vtbl[1])(apParams);
+    uint32_t id = reinterpret_cast<BSIAudioEffectParameters*>(apParams)->GetKey();
     void* obj = BSXAudio2AudioEffects_GetEffect(id);
     if (obj != nullptr) {
         void** objVtbl = *reinterpret_cast<void***>(obj);
         int a = reinterpret_cast<int(*)(void*)>(objVtbl[0xf])(obj);
-        void** argVtbl = *reinterpret_cast<void***>(apParams);
-        int b = reinterpret_cast<int(*)(void*)>(argVtbl[1])(apParams);
+        int b = reinterpret_cast<BSIAudioEffectParameters*>(apParams)->GetKey();
         if (a == b) {
             void** objVtbl2 = *reinterpret_cast<void***>(obj);
             reinterpret_cast<void(*)(void*, void*)>(objVtbl2[0x12])(obj, apParams);
@@ -2814,8 +2813,7 @@ struct BSCXAPOWrapper {
 
 extern "C" void BSCXAPOWrapper_ApplyParams(BSCXAPOWrapper* self, void* arg)
 {
-    void** argVtable = *reinterpret_cast<void***>(arg);
-    uint32_t eax = reinterpret_cast<uint32_t(*)(void*)>(argVtable[1])(arg);
+    uint32_t eax = reinterpret_cast<BSIAudioEffectParameters*>(arg)->GetKey();
     void** selfVtable = self->vtable;
     uint32_t ebx = eax;
     uint32_t eax2 = reinterpret_cast<uint32_t(*)(void*)>(selfVtable[0x78 / 8])(self);

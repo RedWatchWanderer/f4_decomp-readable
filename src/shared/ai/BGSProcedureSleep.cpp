@@ -41,6 +41,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/PathingStreamLoadGame.h"
 #include "enums/BSContainer.h"
+#include "types/BGSProcedureActivateExecState.h"
 
 // @f4 0x1406febf0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1178,8 +1179,7 @@ extern "C" void BGSProcedureSitSleepExecState_SetExternalTarget(BGSProcedureSitS
             BGSProcedureActivateExecState_SetExternalTarget(rdi, apFurniture);
             return;
         }
-        void** vtbl = *reinterpret_cast<void***>(rdi);
-        void* rbx = reinterpret_cast<void*(*)(void*)>(vtbl[5])(rdi);
+        void* rbx = (void *)(&((BGSProcedureActivateExecState *)rdi)->QType());
         void* rax = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), rbx);
         if (rax != nullptr) {
             void** vtbl2 = *reinterpret_cast<void***>(rax);

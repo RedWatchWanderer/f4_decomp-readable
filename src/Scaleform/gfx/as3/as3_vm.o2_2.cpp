@@ -16,6 +16,8 @@
 #include "shared/HandleManager.h"
 #include "shared/WeakProxy.h"
 #include "shared/Extra.h"
+#include "types/Scaleform_MemoryHeap.h"
+#include "types/Scaleform_Render_MeshProvider.h"
 
 // @f4 0x1420755b0
 namespace ns_Scaleform_HashNode_scalar_deleting_dtor_Function {
@@ -582,8 +584,7 @@ extern "C" void* Scaleform_GFx_AS3_RefCountBaseGC_328_scalar_deleting_dtor(void*
     *reinterpret_cast<void**>(self) = &Scaleform_GFx_AS3_RefCountBaseGC_328_vftable;
     if (flags & 1) {
         void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vtable = *reinterpret_cast<void***>(mgr);
-        reinterpret_cast<void(*)(void*, void*)>(vtable[0xC])(mgr, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(self);
     }
     return self;
 }
@@ -2502,16 +2503,15 @@ void* Scaleform_GFx_AS3_Class_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142076aa0
 namespace ns_Scaleform_GFx_AS3_Abc_ClassInfo_scalar_deleting_dtor {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 uint64_t * Scaleform_GFx_AS3_Abc_ClassInfo_scalar_deleting_dtor(uint64_t *argument1,uint32_t argument2)
 {
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1[9]));
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1[6]));
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*argument1));
+  ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1[9]);
+  ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1[6]);
+  ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*argument1);
   if ((argument2 & 1) != 0) {
-    ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1));
+    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1);
   }
   return argument1;
 }
@@ -3107,7 +3107,6 @@ void* Scaleform_String_InitStruct_scalar_deleting_dtor(InitStruct* apArg1, unsig
 
 // @f4 0x142076f50
 namespace ns_Scaleform_GFx_AS3_Instance_scalar_deleting_dtor {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t Scaleform_GFx_AS3_Instance_vftable[];
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_GFx_AS3_Object_dtor(uint64_t);
@@ -3119,7 +3118,7 @@ uint64_t * Scaleform_GFx_AS3_Instance_scalar_deleting_dtor(uint64_t *argument1,u
   Scaleform_GFx_AS3_Traits_DestructTail((uint64_t)(argument1[5] & 0xfffffffffffffffe), (uint64_t)(argument1));
   Scaleform_GFx_AS3_Object_dtor((uint64_t)(argument1));
   if ((argument2 & 1) != 0) {
-    ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1));
+    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1);
   }
   return argument1;
 }
@@ -3415,14 +3414,13 @@ void* Scaleform_GFx_AS3_Abc_MetadataInfo_scalar_deleting_dtor(MetadataInfo* apAr
 
 // @f4 0x1420771c0
 namespace ns_Scaleform_GFx_AS3_MethodInfo_scalar_deleting_dtor {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void operator_delete_BGSAIWorldLocation(uint64_t);
 
 int64_t Scaleform_GFx_AS3_MethodInfo_scalar_deleting_dtor(int64_t argument1,uint32_t argument2)
 {
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*(uint64_t *)(argument1 + 0x20)));
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*(uint64_t *)(argument1 + 8)));
+  ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)(*(uint64_t *)(argument1 + 0x20)));
+  ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)(*(uint64_t *)(argument1 + 8)));
   if ((argument2 & 1) != 0) {
     operator_delete_BGSAIWorldLocation((uint64_t)(argument1));
   }
@@ -3655,7 +3653,6 @@ void* Scaleform_GFx_AS3_NamespaceSet_scalar_deleting_dtor(NamespaceSet* apArg1, 
 
 // @f4 0x142077420
 namespace ns_Scaleform_Render_TreeShape_NodeData_scalar_deleting_dtor {
-typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_TreeShape_NodeData_vftable[];
 extern void operator_delete_BGSAIWorldLocation(uint64_t);
 extern void Scaleform_Render_ContextImpl_EntryData_dtor(uint64_t);
@@ -3668,7 +3665,7 @@ uint64_t * Scaleform_Render_TreeShape_NodeData_scalar_deleting_dtor(uint64_t *ar
   *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_TreeShape_NodeData_vftable);
   value1 = argument1[0x12];
   if (value1 != 0) {
-    ((Callback1V)(*(uint64_t *)(*(int64_t *)(value1 + 0x10) + 0x10)))((uint64_t)(value1 + 0x10));
+    ((Scaleform::Render::MeshProvider *)(value1 + 0x10))->Release();
   }
   if (argument1[8] != 0) {
     Scaleform_Render_StateData_destroyBag_NotEmpty((uint64_t)(argument1 + 8));
@@ -4716,7 +4713,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_Traits_scalar_deleting_dtor(Traits* apArg
 
 // @f4 0x142077cb0
 namespace ns_Scaleform_GFx_AS3_Classes_UDBase_scalar_deleting_dtor {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t Scaleform_GFx_AS3_Classes_UDBase_vftable[];
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_GFx_AS3_Class_dtor(uint64_t);
@@ -4728,7 +4724,7 @@ uint64_t * Scaleform_GFx_AS3_Classes_UDBase_scalar_deleting_dtor(uint64_t *argum
   Scaleform_GFx_AS3_Traits_DestructTail((uint64_t)(argument1[5] & 0xfffffffffffffffe), (uint64_t)(argument1));
   Scaleform_GFx_AS3_Class_dtor((uint64_t)(argument1));
   if ((argument2 & 1) != 0) {
-    ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1));
+    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1);
   }
   return argument1;
 }
@@ -4914,8 +4910,7 @@ VMAppDomain* Scaleform_GFx_AS3_VMAppDomain_scalar_deleting_dtor(VMAppDomain* obj
     if (flags & 1)
     {
         void* manager = Scaleform_Memory_pGlobalHeap;
-        void** vtable = *reinterpret_cast<void***>(manager);
-        reinterpret_cast<void (*)(void*, VMAppDomain*)>(vtable[0x60 / 8])(manager, object);
+        reinterpret_cast<Scaleform::MemoryHeap*>(manager)->Free(object);
     }
     return object;
 }
@@ -4958,16 +4953,15 @@ void* Scaleform_GFx_AS3_VMFile_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142077ec0
 namespace ns_Scaleform_GFx_AS3_VTable_scalar_deleting_dtor {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(uint64_t, uint64_t);
 
 int64_t Scaleform_GFx_AS3_VTable_scalar_deleting_dtor(int64_t argument1,uint32_t argument2)
 {
   Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray((uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(*(uint64_t *)(argument1 + 0x10)));
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*(uint64_t *)(argument1 + 8)));
+  ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)(*(uint64_t *)(argument1 + 8)));
   if ((argument2 & 1) != 0) {
-    ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1));
+    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1);
   }
   return argument1;
 }
@@ -19148,8 +19142,7 @@ void Scaleform::GFx::AS3::TR::State::ConvertRegisterTo(
             RefCount* pRef = (RefCount*)v.Data;
             if (--pRef->count == 0)
             {
-                void** vt = *(void***)Scaleform_Memory_pGlobalHeap;
-                ((void (*)(void*, RefCount*))vt[12])(Scaleform_Memory_pGlobalHeap, pRef);
+                ((::Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(pRef);
             }
         }
         else

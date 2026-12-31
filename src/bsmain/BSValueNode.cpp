@@ -16,6 +16,7 @@
 #include "types/NiNode.h"
 #include "types/BSNiNode.h"
 #include "types/NiUpdateData.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cadff0  bsmain/BSValueNode.cpp:76
 namespace ns_BSValueNode_CreateClone {
@@ -781,8 +782,7 @@ void CreateNS_BSValueNode_Create(void)
 // @f4 0x141cae720  bsmain/BSValueNode.cpp:290
 extern "C" void* BSValueNode_lambda_314b56da_operator_call(void* self, void* obj)
 {
-    uint8_t* vtable = *reinterpret_cast<uint8_t**>(obj);
-    void* result = reinterpret_cast<void*(*)(void*)>(*reinterpret_cast<void**>(vtable + 0xA0))(obj);
+    void* result = reinterpret_cast<NiAVObject*>(obj)->IsLight();
     if (result != nullptr) {
         uint8_t* selfVtable = *reinterpret_cast<uint8_t**>(self);
         uint8_t* objVtable = *reinterpret_cast<uint8_t**>(obj);

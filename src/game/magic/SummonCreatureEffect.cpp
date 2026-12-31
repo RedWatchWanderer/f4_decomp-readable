@@ -38,6 +38,7 @@
 #include "types/NiCamera.h"
 #include "enums/BSContainer.h"
 #include "enums/EffectArchetypes.h"
+#include "MagicTarget.h"
 
 // @f4 0x140c85120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SummonCreatureEffect_lambda_3917b636_operator_call {
@@ -154,8 +155,7 @@ void SummonCreatureEffect_ClearTargetImpl(char* self)
     }
     char* value2 = *reinterpret_cast<char**>((self + 0x58));
     if (value2 != 0) {
-        char* value3 = *reinterpret_cast<char**>(value2);
-        (*reinterpret_cast<void (***)(char*, char*)>(value2))[5](value2, self);
+        reinterpret_cast<MagicTarget*>(value2)->InvalidateCommandedActorEffect(reinterpret_cast<ActiveEffect*>(self));
     }
     ActiveEffect_ClearTargetImpl(self);
 }
@@ -276,7 +276,6 @@ void SummonCreatureEffect_Finish(__int64 self)
     unsigned int v1038;
     __int64 v1039;
     unsigned int processLevel;
-    __int64 v1053;
     unsigned int v1054;
     __int64 v1055;
     unsigned char v1060;
@@ -290,7 +289,6 @@ void SummonCreatureEffect_Finish(__int64 self)
     __int64 v1102;
     __int64 v1116;
     __int64 v1117;
-    __int64 v1131;
     unsigned char v1132;
     __int64 v1133;
     __int64 v1147;
@@ -336,10 +334,9 @@ void SummonCreatureEffect_Finish(__int64 self)
                     v1039 = (__int64)(v1036);
                     processLevel = (int)Actor_GetProcessLevel((__int64)(v1039));
                     if (processLevel == (unsigned int)0) {
-                        v1053 = (__int64)(*(__int64*)((char*)(v1036)));
                         v1054 = (unsigned int)((unsigned int)0);
                         v1055 = (__int64)(v1036);
-                        v1060 = (unsigned char)((unsigned char (*)(__int64, int))(*(__int64*)((char*)(v1053) + 1536)))((__int64)(v1055), (int)((int)(v1054)));
+                        v1060 = (unsigned char)((Actor *)v1055)->IsDead((int)((int)(v1054)));
                         if (v1060 == (unsigned char)0) {
                             v1069 = (float)((float)0);
                             v1070 = (unsigned char)((unsigned char)1);
@@ -359,10 +356,9 @@ void SummonCreatureEffect_Finish(__int64 self)
                 v1116 = (__int64)(v1004);
                 v1117 = (__int64)(v1036);
                 Actor_CleanupCommandedActor((__int64)(v1117), (__int64)(v1116));
-                v1131 = (__int64)(*(__int64*)((char*)(v1036)));
                 v1132 = (unsigned char)((unsigned char)1);
                 v1133 = (__int64)(v1036);
-                ((void (*)(__int64, unsigned char))(*(__int64*)((char*)(v1131) + 320)))((__int64)(v1133), (unsigned char)(v1132));
+                ((Actor *)v1133)->SetDelete((unsigned char)(v1132));
                 v1147 = (__int64)((__int64)(*(__int64*)TaskQueueInterface_pInstance));
                 v1148 = (__int64)(v1036);
                 TaskQueueInterface_QueueSet3DNull((__int64)(v1147), (__int64)(v1148));

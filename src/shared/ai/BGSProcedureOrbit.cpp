@@ -898,9 +898,7 @@ extern "C" void BGSProcedureOrbitExecState_RecycleChildren(BGSProcedureOrbitExec
 {
     void* p = self->pTargetLocation;
     if (p != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(p);
-        typedef void* (*FnB8)(void*);
-        void* r = reinterpret_cast<FnB8>(vtable[0x17])(p);
+        void* r = (void *)(&((IAIWorldLocation *)p)->QType());
         void* a = BSTSingletonImplicit_QInstance_IAIWorldLocation();
         void* b = BSTFactoryManager_GetFactory_IAIWorldLocation(a, r);
         if (b != nullptr) {

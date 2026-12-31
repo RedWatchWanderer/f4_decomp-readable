@@ -720,8 +720,7 @@ struct BGSConstructedForms {
 extern "C" void BGSConstructedForms_AddFormData(BGSConstructedForms* self, void** arFormData)
 {
     void* obj = *arFormData;
-    void* vtable = *static_cast<void**>(obj);
-    void* result = reinterpret_cast<void*(*)(void*)>(*reinterpret_cast<void**>(static_cast<uint8_t*>(vtable) + 0x198))(obj);
+    void* result = reinterpret_cast<TESForm*>(obj)->IsReference();
     if (result != nullptr) {
         BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self->unk30, arFormData);
         return;

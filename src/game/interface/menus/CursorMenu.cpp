@@ -6,6 +6,7 @@
 #include "types/ControlMap.h"
 #include "types/IUIMessageData.h"
 #include "enums/UserEvents.h"
+#include "types/BSGFxShaderFXTarget.h"
 
 // @f4 0x14126ab10  game/interface/menus/CursorMenu.cpp:28
 namespace ns_CursorMenu_ctor {
@@ -150,8 +151,7 @@ void CursorMenu_dtor(char* self)
     }
     char* value4 = *reinterpret_cast<char**>((self + 0xE0));
     if (value4 != 0) {
-        char* value5 = *reinterpret_cast<char**>(value4);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value4))[0](value4, 1);
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(value4);
     }
     GameMenuBase_dtor(self);
 }

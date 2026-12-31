@@ -179,7 +179,6 @@ void NiFormArray_InsertFormAt(void*, int, void*);
 }
 
 typedef void (*SetPathFn)(void*, int, bool);
-typedef void (*LoadPathFn)(void*, const char*);
 
 void BGSCameraPathManager::CreateDefaultPath()
 {
@@ -203,8 +202,7 @@ void BGSCameraPathManager::CreateDefaultPath()
             void** vt = (void**)path->vtable;
             ((SetPathFn)vt[0x208 / 8])(path, 0x16, true);
             CameraPathObj* singleton = BGSCameraPathManager_pDefaultPath;
-            void** vt2 = (void**)singleton->vtable;
-            ((LoadPathFn)vt2[0x1d8 / 8])(singleton, "DefaultCameraPath");
+            ((BGSCameraPath *)singleton)->SetFormEditorID("DefaultCameraPath");
             NiFormArray_InsertFormAt(this, unk14, BGSCameraPathManager_pDefaultPath);
         }
     }

@@ -474,7 +474,7 @@ void hkbCharacter::deactivate(bool cleanupOutput)
             hkMemoryRouter_easyFree(*(uint8_t **)((int64_t)v4 + 0x58),v2);
         }
         v4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        (*(void (**)(int64_t *, uint64_t *, uint64_t))(**(int64_t **)((int64_t)v4 + 0x58) + 0x10))(*(int64_t **)((int64_t)v4 + 0x58),v1,0x10);
+        (*(hkMemoryAllocator **)((int64_t)v4 + 0x58))->blockFree(v1, 0x10);
         *(uint64_t *)(self + 0x30) = 0;
     }
     return;
@@ -2062,7 +2062,6 @@ void* hkbDockingDriver::operator new(unsigned __int64 nbytes)
 
 // @f4 0x1418804f0  Havok/behavior/behavior/event/hkbEventQueue.h:28
 namespace ns_hkbEventQueue_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -2071,7 +2070,7 @@ void hkbEventQueue_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x18));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
   return;
 }
 }   // namespace ns_hkbEventQueue_operator_new

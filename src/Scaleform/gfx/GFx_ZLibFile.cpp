@@ -3,6 +3,8 @@
 #include <math.h>
 #include <new>
 #include <stdint.h>
+#include "types/Scaleform_File.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1423ffbc0  Scaleform/gfx/GFx_ZLibFile.cpp:400
 namespace ns_Scaleform_GFx_ZLibFile_ctor {
@@ -30,7 +32,6 @@ uint64_t Scaleform_GFx_ZLibFile_ctor(uint8_t* self, uint8_t* psourceFile)
     uint8_t* v4;
     uint8_t* v5;
     uint8_t* v6;
-    uint64_t t0;
     uint64_t r1;
     uint64_t t2;
     uint64_t t3;
@@ -42,8 +43,7 @@ uint64_t Scaleform_GFx_ZLibFile_ctor(uint8_t* self, uint8_t* psourceFile)
     *(uint64_t*)(self + 0x10) = (uint64_t)0;
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ZLibFile_vftable;
     if (((uint64_t)psourceFile != (uint64_t)0)) {
-        t0 = *(uint64_t*)(psourceFile);
-        r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x10))(psourceFile);
+        r1 = ((Scaleform::File *)psourceFile)->IsValid();
         if (((uint8_t)r1 != (uint8_t)0x0)) {
             t2 = Scaleform_Memory_pGlobalHeap;
             h8 = 2;
@@ -290,8 +290,7 @@ extern "C" ZLibFileImpl* Scaleform_GFx_ZLibFileImpl_scalar_deleting_dtor(ZLibFil
     }
     if (flags & 1) {
         void* obj = Scaleform_Memory_pGlobalHeap;
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl[0xC])(obj, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(obj)->Free(self);
     }
     return self;
 }
@@ -382,8 +381,7 @@ extern "C" bool Scaleform_GFx_ZLibFile_Close(ZLibFile* self)
             Scaleform_RefCountImpl_Release(inner);
         }
         void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vtbl4 = *reinterpret_cast<void***>(mgr);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl4[0xc])(mgr, rdi2);
+        reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(rdi2);
     }
     self->pImpl = nullptr;
     return esi == 0;
@@ -848,14 +846,10 @@ extern "C" void Scaleform_GFx_ZLibFileImpl_RewindUnusedBytes(Scaleform_GFx_ZLibF
 {
     if (self->unk10 > 0) {
         void* obj = self->unk00;
-        void** vtable = *reinterpret_cast<void***>(obj);
-        typedef uint32_t (*Func20)(void*);
-        uint32_t result = reinterpret_cast<Func20>(vtable[4])(obj);
+        uint32_t result = reinterpret_cast<Scaleform::File*>(obj)->Tell();
         void* obj2 = self->unk00;
-        void** vtable2 = *reinterpret_cast<void***>(obj2);
         uint32_t arg = result - self->unk10;
-        typedef void (*Func70)(void*, uint32_t, uint32_t);
-        reinterpret_cast<Func70>(vtable2[14])(obj2, arg, 0);
+        reinterpret_cast<Scaleform::File*>(obj2)->Seek(arg, 0);
     }
 }
 

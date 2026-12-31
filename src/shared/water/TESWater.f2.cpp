@@ -8,6 +8,7 @@
 #include "types/TESWaterForm.h"
 #include "types/BSWaterShaderMaterial.h"
 #include "types/TESWaterDisplacement.h"
+#include "NiAVObject.h"
 
 // @f4 0x1407ddf30  shared/water/TESWater.cpp:2317
 struct WaterPosition {
@@ -239,7 +240,6 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
     __int64 v1023;
     __int64 v1037;
     __int64 v1038;
-    __int64 v1052;
     __int64 v1053;
     unsigned char v1054;
     __int64 v1068;
@@ -318,10 +318,9 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
                 }
             }
             if (v1021 != (__int64)0) {
-                v1052 = (__int64)(*(__int64*)((char*)(v1021)));
                 v1053 = (__int64)(v1021);
                 v1054 = (unsigned char)((unsigned char)(v1010) == (unsigned char)0);
-                ((void (*)(__int64, unsigned char))(*(__int64*)((char*)(v1052) + 360)))((__int64)(v1053), (unsigned char)(v1054));
+                ((NiAVObject *)v1053)->SetAppCulled((unsigned char)(v1054));
                 v1068 = (__int64)((__int64)&v_lh1);
                 v1069 = (__int64)(v1021);
                 v_lh1 = (float)(v1012);

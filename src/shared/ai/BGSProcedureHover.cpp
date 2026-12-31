@@ -31,6 +31,7 @@
 #include "Actor.h"
 #include "enums/BSContainer.h"
 #include "enums/FLY_STATE.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x1406e5060  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -656,9 +657,7 @@ extern "C" void BGSProcedureHoverExecState_RecycleChildren(BGSProcedureHoverExec
 {
     void* p = self->pTargetLocation;
     if (p != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(p);
-        typedef void* (*FnB8)(void*);
-        void* r = reinterpret_cast<FnB8>(vtable[0x17])(p);
+        void* r = (void *)(&((::IAIWorldLocation *)p)->QType());
         void* a = BSTSingletonImplicit_QInstance_IAIWorldLocation();
         void* b = BSTFactoryManager_GetFactory_IAIWorldLocation(a, r);
         if (b != nullptr) {

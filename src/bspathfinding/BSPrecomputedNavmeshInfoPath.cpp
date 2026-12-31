@@ -19,6 +19,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "types/BSNavmeshInfo.h"
 #include "enums/BSContainer.h"
+#include "types/BSPathingStreamWrite.h"
 
 // @f4 0x142515090  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:34
 namespace ns_BSPrecomputedNavmeshInfoPathMap_ctor {
@@ -1131,8 +1132,7 @@ struct Cls_arg {
 extern "C" bool BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(BSPathingStreamWrite* self, Cls_arg* arVal)
 {
     uint32_t count = arVal->count;
-    void** vtbl = self->vtable;
-    reinterpret_cast<void(*)(BSPathingStreamWrite*, uint32_t)>(vtbl[4])(self, count);
+    reinterpret_cast< ::BSPathingStreamWrite*>(self)->DoWrite(count);
     if (count != 0) {
         uint64_t offset = 0;
         uint64_t rsi = count;
@@ -1143,8 +1143,7 @@ extern "C" bool BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAl
             if (item != nullptr) {
                 value = *reinterpret_cast<uint32_t*>(item);
             }
-            void** selfVtbl = self->vtable;
-            reinterpret_cast<void(*)(BSPathingStreamWrite*, uint32_t)>(selfVtbl[11])(self, value);
+            reinterpret_cast< ::BSPathingStreamWrite*>(self)->DoWriteNumericID(value);
             offset += 8;
             --rsi;
         } while (rsi != 0);

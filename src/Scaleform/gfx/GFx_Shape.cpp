@@ -1,6 +1,7 @@
 // Functions of Scaleform/gfx/GFx_Shape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1421e3390  Scaleform/gfx/GFx_Shape.cpp:29
 struct Object;
@@ -341,7 +342,7 @@ uint8_t * Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape(uint8_t *self,uint
     struct { uint8_t *v; } w_home_8;
     struct { int64_t v; } w_home_10;
 
-    this_00 = (uint8_t *)(*(uint64_t (**)(int64_t *, uint64_t, uint64_t))(**(int64_t **)context + 0x50))(*(int64_t **)context,0xa0,0);
+    this_00 = (uint8_t *)(*(::Scaleform::MemoryHeap **)context)->Alloc(0xa0, nullptr);
     if (this_00 != (uint8_t *)0x0) {
         Scaleform_Render_TreeNode_NodeData_ctor_EntryData(this_00,3);
         *(uint8_t ***)this_00 = (uint8_t **)(&Scaleform_Render_TreeShape_NodeData_vftable);

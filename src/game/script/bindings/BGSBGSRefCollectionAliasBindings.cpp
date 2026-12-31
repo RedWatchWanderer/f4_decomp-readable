@@ -10,6 +10,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
 #include "types/BGSRefCollectionAlias.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413b2ef0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -251,8 +252,7 @@ void GameScript_mem_RefCollectionAlias_RemoveRef(char* apVM, uint32_t auiStackID
 void GameScript_BindBGSRefCollectionAliasTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0xA5, "RefCollectionAlias");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0xA5, "RefCollectionAlias");
 }
 
 // @f4 0x1413b31b0  game/script/bindings/BGSBGSRefCollectionAliasBindings.cpp:164

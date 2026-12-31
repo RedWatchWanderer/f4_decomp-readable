@@ -9,6 +9,8 @@
 #include <stddef.h>
 #include <new>
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_MemoryHeap.h"
+#include "types/Scaleform_Render_Image.h"
 
 // @f4 0x1423276e0  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_ctor_CacheAsBitmapFilter {
@@ -284,8 +286,7 @@ DisplacementMapFilter::DisplacementMapFilter(Image* mapBitmap, Point<float> mapP
     this->Frozen = false;
 
     if (mapBitmap) {
-        void** vt = *(void***)mapBitmap;
-        ((void (__fastcall *)(void*))vt[1])(mapBitmap);
+        ((::Scaleform::Render::Image *)mapBitmap)->AddRef();
     }
 
     float py = mapPoint.Y;
@@ -1332,7 +1333,6 @@ extern "C" char Scaleform_RefCountImplCore_vftable[];   // ??_7RefCountImplCore@
 extern "C" char Scaleform_Render_CacheAsBitmapFilter_vftable[];   // CacheAsBitmapFilter vtable
 
 typedef void* (__fastcall *AllocFn)(void* self, unsigned __int64 size, unsigned flags);
-typedef void* (__fastcall *GetHeapFn)(void* self, const void* filter);
 
 struct FilterLayout {
     void* vptr;
@@ -1351,7 +1351,7 @@ public:
 void* CacheAsBitmapFilter::Clone(void* pheap) const
 {
     if (!pheap)
-        pheap = ((GetHeapFn)(*(void***)Scaleform_Memory_pGlobalHeap)[15])(Scaleform_Memory_pGlobalHeap, this);
+        pheap = ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->GetAllocHeap((const void *)this);
     void* mem = ((AllocFn)(*(void***)pheap)[10])(pheap, sizeof(FilterLayout), 0);
     if (mem) {
         FilterLayout* p = (FilterLayout*)mem;

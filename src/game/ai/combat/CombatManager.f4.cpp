@@ -2178,7 +2178,7 @@ void CombatUpdateJob(void* apData)
     if (spactor._ptr)
     {
         // Actor::UpdateCombat
-        (*reinterpret_cast<void (**)(Actor*)>(*reinterpret_cast<void***>(spactor._ptr) + 0xff))(spactor._ptr);
+        reinterpret_cast<Actor*>(spactor._ptr)->UpdateCombat();
     }
 }
 }   // namespace ns_CombatUpdateJob

@@ -1,5 +1,6 @@
 // Functions of bshavok/bhkRagdollPenetrationUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/INISettingCollection.h"
 
 // @f4 0x142af8440  bshavok/bhkRagdollPenetrationUtil.cpp:51
 namespace ns_init_bhkRagdollPenetrationUtil_fDesiredVel {
@@ -16,7 +17,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &bhkRagdollPenetrationUtil_fDesiredVel);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&bhkRagdollPenetrationUtil_fDesiredVel);
     etMemContextS = prev;
     atexit_atonexit(atexit_bhkRagdollPenetrationUtil_fDesiredVel);
 }
@@ -37,7 +38,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec);
     etMemContextS = prev;
     atexit_atonexit(atexit_bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec);
 }
@@ -57,7 +58,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &bhkRagdollPenetrationUtil_fImpulseLimit);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&bhkRagdollPenetrationUtil_fImpulseLimit);
     etMemContextS = prev;
     atexit_atonexit(atexit_bhkRagdollPenetrationUtil_fImpulseLimit);
 }

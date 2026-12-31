@@ -383,7 +383,6 @@ bool hkbClipGenerator::isValid(const hkbCharacter* character, hkStringPtr& error
 
 // @f4 0x1418ab6a0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1301
 namespace ns_hkbClipGenerator_cloneNode {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbClipGenerator_ctor(uint64_t, uint64_t);
@@ -393,7 +392,7 @@ void hkbClipGenerator_cloneNode(uint64_t self)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x160));
+  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x160);
   if (value1 == 0) {
     return;
   }
@@ -3478,7 +3477,6 @@ void hkbClipGenerator_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x1418af690  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:34
 namespace ns_hkbClipTrigger_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -3488,7 +3486,7 @@ void hkbClipTrigger_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
   return;
 }

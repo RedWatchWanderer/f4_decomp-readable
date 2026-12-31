@@ -42,6 +42,7 @@
 #include "types/BSFixedStringCS.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/INPUT_DEVICE.h"
+#include "MagicTarget.h"
 
 // @f4 0x1412be2b0  game/interface/UIUtils.cpp:109
 namespace ns_UIUtils_PlayPipboySound {
@@ -2915,8 +2916,7 @@ void BSTArray_ForEach_UpdateHPGainFunctor(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void MagicTarget_ForEachActiveEffect_UpdateHPGainFunctor(char* self, char* arFunc)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* plist = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
+    char* plist = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(self)->GetActiveEffectList());
     if (plist != 0) {
         *((plist + 0x18)) += 1;
         BSTArray_ForEach_UpdateHPGainFunctor(plist, arFunc);

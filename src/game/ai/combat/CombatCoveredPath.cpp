@@ -113,6 +113,7 @@
 #include "types/CombatPathingRequestBuilder.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1408ab200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoveredPath_lambda_3917b636_operator_call {
@@ -1669,8 +1670,7 @@ struct CombatCoveredPath {
 
 extern "C" void CombatCoveredPath_Repath(CombatCoveredPath* self)
 {
-    void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(CombatCoveredPath*)>(vtbl[0x16])(self);
+    reinterpret_cast<CombatPath*>(self)->UpdateDestination();
     uint32_t edx = self->eState;
     if (edx == 6) {
         return;

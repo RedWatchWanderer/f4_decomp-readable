@@ -19,6 +19,7 @@
 #include "BSTArray_inst.h"
 #include "shared/StringHandle.h"
 #include "enums/BSContainer.h"
+#include "types/BSScript_ObjectTypeInfo.h"
 
 // @f4 0x142719c50  bsscript/BSScriptStructTypeInfo.cpp:17
 namespace ns_BSScript_StructTypeInfo_dtor {
@@ -49,7 +50,7 @@ extern "C" void BSScript_StructTypeInfo_dtor(StructTypeInfo* self)
     RefCounted* ref = *reinterpret_cast<RefCounted**>(reinterpret_cast<uint8_t*>(self) + 0x18);
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            reinterpret_cast<void(__fastcall*)(RefCounted*, int)>(ref->vtable[0])(ref, 1);
+            delete reinterpret_cast<BSScript::ObjectTypeInfo*>(ref);
         }
     }
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);

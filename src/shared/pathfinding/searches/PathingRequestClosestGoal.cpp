@@ -385,8 +385,7 @@ extern "C" void BSPathingLocation_Write(void* elem, void* dst);
 uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingLocation(void* dst, uint8_t* arVal)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 0x10);
-    typedef void (*ReserveFn)(void*, uint32_t);
-    (*reinterpret_cast<ReserveFn**>(dst))[0x20 / 8](dst, count);
+    reinterpret_cast<BSPathingStreamWrite*>(dst)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
@@ -1503,8 +1502,7 @@ extern "C" void BSPathingLocation_Write(void* elem, void* dst);
 uint8_t BSPathingStream_Trait_Write_BSPathingLocation(void* arStream, uint8_t* arVal)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
-    typedef void (*ReserveFn)(void*, uint32_t);
-    (*reinterpret_cast<ReserveFn**>(arStream))[32 / 8](arStream, count);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;

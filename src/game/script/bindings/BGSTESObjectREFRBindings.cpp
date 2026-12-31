@@ -481,8 +481,7 @@ void TESLeveledList_AddCalcedObject(char*, char*, uint32_t, uint32_t, char*, cha
 uint32_t BGSTESObjectREFRBindings_lambda_535f721e_operator_call(char* self, char* apForm)
 {
     if (apForm != 0) {
-        char* value1 = *reinterpret_cast<char**>(apForm);
-        uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(apForm))[46](apForm);
+        uint8_t result2 = reinterpret_cast<TESForm*>(apForm)->IsBoundObject();
         if (result2 != 0) {
             char* value3 = *reinterpret_cast<char**>((self + 0x8));
             uint32_t value4 = *reinterpret_cast<uint32_t*>(value3);
@@ -778,7 +777,7 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(uint8_t* self, u
                 v3 = t11;
             } else {
                 t12 = *(uint64_t*)(a1_in);
-                r13 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t12 + 0x170))(a1_in);
+                r13 = ((TESForm *)a1_in)->IsBoundObject();
                 t14 = *(uint8_t**)((uint8_t*)(uint8_t*)t12 + 0x170);
                 if (((uint8_t)r13 != (uint8_t)0x0)) {
                     AddUnique_TESForm_BSScrapArrayAllocator((uint8_t*)*(uint64_t*)(self + 0x8), (uint8_t*)&apForm);
@@ -7428,8 +7427,7 @@ void TESHavokUtilities_GetSceneGraphMass(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GameScript_mem_ObjectReference_GetMass(char* apVM, char* auiStackID, char* apSelf)
 {
-    char* value1 = *reinterpret_cast<char**>(apSelf);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(apSelf))[140](apSelf);
+    char* result2 = reinterpret_cast<char*>(reinterpret_cast<TESObjectREFR*>(apSelf)->Get3D());
     TESHavokUtilities_GetSceneGraphMass(result2);
 }
 
@@ -8472,8 +8470,7 @@ void TESForm_SetIgnoreFriendlyHits(char*, uint8_t);
 void GameScript_mem_ObjectReference_IgnoreFriendlyHits(void* apVM, void* auiStackID, char* apSelf, uint8_t arg1)
 {
     TESForm_SetIgnoreFriendlyHits(apSelf, arg1);
-    char* v2 = *reinterpret_cast<char**>(apSelf);
-    (*reinterpret_cast<void (***)(char*, uint32_t)>(apSelf))[13](apSelf, 1);
+    reinterpret_cast<TESObjectREFR*>(apSelf)->AddChange(1);
 }
 
 // @f4 0x141408b90  game/script/bindings/BGSTESObjectREFRBindings.cpp:6147
@@ -8482,8 +8479,7 @@ bool GameScript_mem_ObjectReference_Is3DLoaded(char* apVM, char* auiStackID, cha
 {
     char* value1 = *reinterpret_cast<char**>(apSelf);
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        char* result3 = (*reinterpret_cast<char* (***)(char*)>(value1))[140](value1);
+        char* result3 = reinterpret_cast<char*>(reinterpret_cast<TESObjectREFR*>(value1)->Get3D());
         bool value4 = result3 != 0;
         return value4;
     }
@@ -11391,8 +11387,7 @@ extern "C" void GameScript_mem_ObjectReference_SetLockLevel(void* apVM, void* au
         REFR_LOCK_SetLocked(plock, 0);
     }
     TESObjectREFR_AddLockChange(rbx);
-    void** vtbl = *reinterpret_cast<void***>(rbx);
-    reinterpret_cast<void(*)(void*, uint8_t)>(vtbl[0x29])(rbx, 1);
+    reinterpret_cast<TESObjectREFR*>(rbx)->SetAltered(true);
 }
 
 // @f4 0x14140f280  game/script/bindings/BGSTESObjectREFRBindings.cpp:8536
@@ -14518,8 +14513,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -14592,8 +14586,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -14740,8 +14733,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -14814,8 +14806,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -15014,8 +15005,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -15499,8 +15489,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -19687,8 +19676,7 @@ void GameScript_ModifyExtraData_lambda_c385c76f(char* aObj, char* aFunctor)
         char* value7 = *reinterpret_cast<char**>((aFunctor + 0x8));
         char* value8 = *reinterpret_cast<char**>(value7);
         if (value8 != 0) {
-            char* value9 = *reinterpret_cast<char**>(value8);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value8))[13](value8, 0x80000000);
+            reinterpret_cast<TESObjectREFR*>(value8)->AddChange(0x80000000);
         }
         return;
     }

@@ -24,6 +24,7 @@
 #include "shared/MemoryHeap.h"
 #include "shared/HandlerBaseA.h"
 #include "shared/HandlerBaseB.h"
+#include "types/Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter.h"
 
 // @f4 0x1423d7320  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_GlowFilter_2 {
@@ -12657,12 +12658,10 @@ struct Sub {
 
 extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleSet(BevelFilter* self, double result, double value)
 {
-    void** vtbl = *reinterpret_cast<void***>(self);
-    Sub* p = static_cast<Sub*>(reinterpret_cast<void*(*)(BevelFilter*)>(vtbl[0x14])(self));
+    Sub* p = static_cast<Sub*>((void *)((Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter *)self)->GetBevelFilterData());
     float f8 = p->unk3c;
     float f7 = static_cast<float>(static_cast<double>(static_cast<float>(value)) * real_400921fb54442d18 / real_4066800000000000);
-    void** vtbl2 = *reinterpret_cast<void***>(self);
-    Sub* q = static_cast<Sub*>(reinterpret_cast<void*(*)(BevelFilter*)>(vtbl2[0x14])(self));
+    Sub* q = static_cast<Sub*>((void *)((Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter *)self)->GetBevelFilterData());
     q->unk40 = f7;
     q->unk3c = f8;
     float c = cosf_2(f7) * f8;

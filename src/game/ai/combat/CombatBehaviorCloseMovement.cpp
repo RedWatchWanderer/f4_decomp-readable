@@ -120,6 +120,8 @@
 #include "types/CombatController.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/CombatObject.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1410f71a0  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorCloseMovement_lambda_3763db3e_ctor {
@@ -6520,8 +6522,7 @@ static inline void HeapFree(void* ptr) {
 void* CombatApproachTargetPathController_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[2]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+        reinterpret_cast<CombatObject*>(ref)->DeleteThis();
     }
     CombatObjectBase_dtor(self);
     if (flags & 1) {
@@ -6550,8 +6551,7 @@ static inline void HeapFree(void* ptr) {
 void* CombatBehaviorCircleDistant_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -6602,8 +6602,7 @@ static inline void HeapFree(void* ptr) {
 void* CombatBehaviorFallbackToRanged_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
     }
     if (flags & 1) {
         HeapFree(self);

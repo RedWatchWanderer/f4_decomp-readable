@@ -11,6 +11,7 @@
 #include "types/hkRootLevelContainer.h"
 #include "types/hkSimplePropertyValue.h"
 #include "types/hkbPhysicsInterface.h"
+#include "types/hkbRagdollInterface.h"
 
 // @f4 0x1418a7160  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:33
 namespace ns_hkbRagdollUtils_addCharacterPropertyToRagdollRigidBodies {
@@ -431,7 +432,7 @@ void* FUN_GetBones(void*); void hkbRagdollUtils_getApproxCurrentPoseWorldSpaceIn
 void FUN(void* physics, void* ragdoll, void* out, int outSize, float t);
 void FUN(void* physics, void* ragdoll, void* out, int outSize, float t)
 {
-    void** vt=*(void***)ragdoll; void* sk=((void*(*)(void*))vt[10])(ragdoll); short n=*(short*)((char*)sk+0x30);
+     void* sk=(void *)((hkbRagdollInterface *)ragdoll)->getSkeleton(); short n=*(short*)((char*)sk+0x30);
     for(int i=0;i<n;i++){ hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal(physics,ragdoll,i,(char*)out+i*0x30,t); }
 }
 

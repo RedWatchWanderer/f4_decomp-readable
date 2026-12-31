@@ -16,6 +16,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "enums/BSContainer.h"
+#include "types/BGSPerkEntry.h"
 
 // @f4 0x140560bf0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -629,10 +630,6 @@ bool BGSEntryPoint_lambda_64e18497_helper_func_cdecl(ManagedObject* const& aHand
 
 // @f4 0x140561220  shared/tesforms/character/BGSEntryPoint.cpp:254
 namespace ns_HandleEntryPointVisitor_operator_call {
-typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback3)(uint64_t);
-typedef uint64_t (*StoredCallback4)(uint64_t);
 void ConditionCheckParams_ctor_TESCondition(uint64_t);
 void BGSEntryPointFunction_ExecuteFunction(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -646,11 +643,11 @@ uint64_t HandleEntryPointVisitor_operator_call(int64_t argument1,int64_t *apPerk
 
   if (apPerkEntry != (int64_t *)0x0) {
     ConditionCheckParams_ctor_TESCondition((uint64_t)(params));
-    (*reinterpret_cast<const StoredCallback1*>((*apPerkEntry + 0x40)))((uint64_t)(apPerkEntry), (uint64_t)(params), (uint64_t)(*(uint64_t *)(argument1 + 0x18)));
-    value1 = (char)((*reinterpret_cast<const StoredCallback2*>(*apPerkEntry))((uint64_t)(apPerkEntry), (uint64_t)(*(uint8_t *)(argument1 + 0x28)), (uint64_t)(*(uint64_t *)(argument1 + 0x18)), (uint64_t)(params)));
+    reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->SetConditionParams(*reinterpret_cast<ConditionCheckParams*>(params), reinterpret_cast<BGSObjectInstance**>(*(uint64_t *)(argument1 + 0x18)));
+    value1 = (char)(reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->CheckConditionFilters(*(uint8_t *)(argument1 + 0x28), reinterpret_cast<BGSObjectInstance**>(*(uint64_t *)(argument1 + 0x18)), *reinterpret_cast<ConditionCheckParams*>(params)));
     if (value1 != '\0') {
-      value3 = (*reinterpret_cast<const StoredCallback3*>((*apPerkEntry + 0x10)))((uint64_t)(apPerkEntry));
-      value2 = (uint8_t)((*reinterpret_cast<const StoredCallback4*>((*apPerkEntry + 8)))((uint64_t)(apPerkEntry)));
+      value3 = reinterpret_cast<uint64_t>(reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->GetFunctionData());
+      value2 = (uint8_t)(reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->GetFunction());
       BGSEntryPointFunction_ExecuteFunction((uint64_t)(value2),(uint64_t)(*(uint64_t *)(argument1 + 8)),(uint64_t)(*(uint32_t *)(argument1 + 0x10)),(uint64_t)(
                     *(uint8_t *)(argument1 + 0x29)),(uint64_t)(*(uint64_t *)(argument1 + 0x20)),(uint64_t)(value3));
     }

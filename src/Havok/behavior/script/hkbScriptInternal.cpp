@@ -20,6 +20,7 @@
 #include "shared/LuaState.h"
 #include "enums/hkbInternal.h"
 #include "enums/hkbInternal_hks.h"
+#include "types/hkbInternal_hks_Debugger.h"
 
 // @f4 0x141a02b20  Havok/behavior/script/hkbscriptinit.cxx:38
 namespace ns_hkbLuaBase_openLua {
@@ -21665,14 +21666,13 @@ void hkbInternal_hks_DebugInstance_loadNamedString(int64_t self,uint64_t s,uint6
 }
 
 // @f4 0x141a11b30  Havok/script/vm/debugger/DebugInstance.cpp:104
-typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void hkbInternal_hks_DebugInstance_Tick(int64_t self,uint64_t s)
 {
   if (*(int *)(self + 0x20) == 0) {
     *(uint64_t *)(self + 8) = s;
     *(uint32_t *)(self + 0x20) = 1;
-    ((Callback2V)(*(uint64_t *)(**(int64_t **)(self + 0x18) + 0x18)))((uint64_t)(*(int64_t **)(self + 0x18)), (uint64_t)(self));
+    (*(hkbInternal::hks::Debugger **)(self + 0x18))->OnTick((hkbInternal::hks::DebugInstance *)self);
     *(int *)(self + 0x20) = *(int *)(self + 0x20) + -1;
     *(uint64_t *)(self + 8) = 0;
   }
@@ -21742,12 +21742,11 @@ void DebugInstance::MethodCreated(LuaState* s, Method* method)
 }   // namespace ns_hkbInternal_hks_DebugInstance_MethodCreated
 
 // @f4 0x141a11c00  Havok/script/vm/debugger/DebugInstance.cpp:327
-typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_DebugInstance_MethodReleased(int64_t self,uint64_t s,uint64_t method)
 {
   *(int *)(self + 0x20) = *(int *)(self + 0x20) + 1;
-  ((Callback4V)(*(uint64_t *)(**(int64_t **)(self + 0x18) + 0x70)))((uint64_t)(*(int64_t **)(self + 0x18)), (uint64_t)(self), (uint64_t)(s), (uint64_t)(method));
+  (*(hkbInternal::hks::Debugger **)(self + 0x18))->OnMethodReleased((hkbInternal::hks::DebugInstance *)self, (hkbInternal::lua_State *)s, (hkbInternal::hks::Method *)method);
   *(int *)(self + 0x20) = *(int *)(self + 0x20) + -1;
   return;
 }

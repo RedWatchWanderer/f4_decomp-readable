@@ -3483,12 +3483,7 @@ extern "C" int TESAudio_lambda_34daa4db_operator_call(Cls* self, void* aMarkerHn
         uint8_t* rax = self->unk00;
         RefrAudioUtils_ControlParentedMarkers(ptr, *rax, 0);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
     return BSContainer::Continue;
 }
@@ -3671,10 +3666,7 @@ int TESAudio_lambda_5856d309_operator_call(void* self, void* aMarkerRef) {
     if (m) {
         RefrAudioUtils_ControlParentedMarkers(m, 0, true);
         void** sub = (void**)&m->vtbl;
-        if (((_InterlockedExchangeAdd((long*)(sub + 1), -1) - 1) & 0x3ff) == 0) {
-            typedef void (*VFn)(void*);
-            ((VFn*)(*sub))[1](sub);
-        }
+        ((BSHandleRefObject *)sub)->DecRefCount();
     }
     return BSContainer::Continue;
 }
@@ -11219,8 +11211,7 @@ void TESAudio_DuckingMgmt_AttenInstancedIni_dtor(char* self)
     *reinterpret_cast<char**>((self + 0x8)) = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection(self);
     char* value2 = SettingT_INISettingCollection_pCollection;
-    char* value3 = *reinterpret_cast<char**>(value2);
-    (*reinterpret_cast<void (***)(char*, char*)>(value2))[2](value2, (self + 0x8));
+    reinterpret_cast<INISettingCollection*>(value2)->Remove(reinterpret_cast<Setting*>(self + 0x8));
     Setting_dtor((self + 0x8));
 }
 }   // namespace ns_TESAudio_DuckingMgmt_AttenInstancedIni_dtor
@@ -11316,8 +11307,7 @@ void TESAudio_DuckingMgmt_InstancedIni_dtor(char* self)
     *reinterpret_cast<char**>((self + 0x8)) = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection(self);
     char* value2 = SettingT_INISettingCollection_pCollection;
-    char* value3 = *reinterpret_cast<char**>(value2);
-    (*reinterpret_cast<void (***)(char*, char*)>(value2))[2](value2, (self + 0x8));
+    reinterpret_cast<INISettingCollection*>(value2)->Remove(reinterpret_cast<Setting*>(self + 0x8));
     Setting_dtor((self + 0x8));
 }
 }   // namespace ns_TESAudio_DuckingMgmt_InstancedIni_dtor
@@ -13002,8 +12992,7 @@ extern "C" bool NonDialogSubCategory_CategoryMute(NonDialogSubCategory* self)
     }
     void* obj = NonDialogSubCategory_pNonDialogVoiceCategory;
     if (obj != nullptr) {
-        typedef bool (*Func)(void*);
-        bool result = (*reinterpret_cast<Func**>(obj))[0x50 / 8](obj);
+        bool result = reinterpret_cast<BSISoundCategory*>(obj)->CategoryMute();
         if (result) {
             return true;
         }
@@ -13029,9 +13018,7 @@ extern "C" bool NonDialogSubCategory_CategoryPaused(NonDialogSubCategory* self)
     }
     void* obj = NonDialogSubCategory_pNonDialogVoiceCategory;
     if (obj != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(obj);
-        typedef bool (*Fn)(void*);
-        if (reinterpret_cast<Fn>(vtable[8])(obj)) {
+        if (reinterpret_cast<BSISoundCategory*>(obj)->CategoryPaused()) {
             return true;
         }
     }
@@ -13967,8 +13954,7 @@ bool NonDialogSubCategory_GetBlockSpeedChange()
 {
     char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        return (*reinterpret_cast<bool (***)(char*)>(value1))[13](value1);
+        return reinterpret_cast<BSISoundCategory*>(value1)->GetBlockSpeedChange();
     }
     return false;
 }
@@ -14089,8 +14075,7 @@ float NonDialogSubCategory_GetCategoryFrequency()
 {
     char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
     if (value1 != 0) {
-        char* value3 = *reinterpret_cast<char**>(value1);
-        return (*reinterpret_cast<float (***)(char*)>(value1))[4](value1);
+        return reinterpret_cast<BSISoundCategory*>(value1)->GetCategoryFrequency();
     }
     float value2 = real_3f800000;
     return value2;
@@ -14106,8 +14091,7 @@ float NonDialogSubCategory_GetCategoryVolume()
 {
     char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        return (*reinterpret_cast<float (***)(char*)>(value1))[2](value1);
+        return reinterpret_cast<BSISoundCategory*>(value1)->GetCategoryVolume();
     }
     return 0.0f;
 }
@@ -14230,8 +14214,7 @@ float NonDialogSubCategory_GetMinFrequencyMult()
 {
     char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
     if (value1 != 0) {
-        char* value3 = *reinterpret_cast<char**>(value1);
-        return (*reinterpret_cast<float (***)(char*)>(value1))[12](value1);
+        return reinterpret_cast<BSISoundCategory*>(value1)->GetMinFrequencyMult();
     }
     float value2 = real_3dcccccd;
     return value2;
@@ -14719,8 +14702,7 @@ bool NonDialogSubCategory_GetSkipOPMOverrides()
 {
     char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        return (*reinterpret_cast<bool (***)(char*)>(value1))[14](value1);
+        return reinterpret_cast<BSISoundCategory*>(value1)->GetSkipOPMOverrides();
     }
     return false;
 }

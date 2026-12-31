@@ -91,7 +91,6 @@ void* hkDataWorldDict_ctor(hkDataWorldDict* apArg1, hkMemoryAllocator* mall)
 
 // @f4 0x1417ca6f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3234
 namespace ns_hkDataWorldDict_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkBaseObject_vftable[];
 extern uint8_t hkDataWorldDict_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -109,7 +108,7 @@ void hkDataWorldDict_dtor(uint64_t *self)
   if (value1 != 0) {
     hkDataWorldDict_ObjectTracker_dtor((uint64_t)(value1));
     value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value2 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value2 + 0x58)), (uint64_t)(value1), (uint64_t)(0xb8));
+    (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)value1, 0xb8);
   }
   hkTypeManager_dtor((uint64_t)(self + 4));
   *self = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
@@ -12269,7 +12268,6 @@ int VecArrayImplementation_getClass(const VecArrayImplementation*)
 
 // @f4 0x1417d3fe0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1671
 namespace ns_ArrayOfTuplesImplementation_View_getClass {
-typedef uint64_t (*StoredCallback1)();
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t);
 uint64_t hkTypeManager_Type_getTypeName(uint64_t);
 
@@ -12280,7 +12278,7 @@ uint64_t ArrayOfTuplesImplementation_View_getClass(int64_t *self)
   int *destination2;
   uint64_t value3;
 
-  destination2 = (int *)(*reinterpret_cast<const StoredCallback1*>((*self + 8)))();
+  destination2 = (int *)reinterpret_cast<hkDataArrayImpl*>(self)->getType();
   if (*destination2 == 6) {
     value1 = **(int64_t **)(self[2] + 0x10);
     value3 = hkTypeManager_Type_getTypeName((uint64_t)(destination2));

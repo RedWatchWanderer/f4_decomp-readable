@@ -280,9 +280,7 @@ extern "C" void NiLookAtController_SaveBinary(Cls_141c3d440* self, Cls_141c3d440
     typedef uint64_t (*Fn30)(void*, uint64_t*, uint32_t);
     uint64_t result = reinterpret_cast<Fn30>(vtable[6])(rbx, &self->unk48, 2);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx) + 8) += result;
-    void** argVtable = *reinterpret_cast<void***>(arg);
-    typedef void (*Fn58)(void*, uint64_t);
-    reinterpret_cast<Fn58>(argVtable[11])(arg, self->unk50);
+    reinterpret_cast<NiStream*>(arg)->SaveLinkID(reinterpret_cast<const NiObject*>(self->unk50));
 }
 
 // @f4 0x141c3d4a0  gamebryo/corelibs/nianimation/NiLookAtController.cpp:205
@@ -530,7 +528,7 @@ struct NiTFlags_NiLookAtController;
 // NiBinaryStreamLoad<NiTFlags<unsigned short,NiLookAtController> > // src: PDB 1.10.155
 void __fastcall NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtController(NiBinaryStream *is, NiTFlags_NiLookAtController *apValue, uint32_t auiNumEls)
 {
-    is->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint64_t))((void **)is->vtbl)[0x28 / 8])(is, apValue, (uint64_t)auiNumEls * 2);
+    is->m_uiAbsoluteCurrentPos += ((::NiBinaryStream *)is)->DoRead(apValue, (uint64_t)auiNumEls * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtController
 

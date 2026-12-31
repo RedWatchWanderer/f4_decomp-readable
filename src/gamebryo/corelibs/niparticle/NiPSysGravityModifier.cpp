@@ -285,13 +285,6 @@ void NiPSysGravityModifier_RegisterStreamables(void)
 
 // @f4 0x141c5f170  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:386
 namespace ns_NiPSysGravityModifier_SaveBinary {
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback3)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback4)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback5)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback6)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback7)(uint64_t, uint64_t, uint64_t);
 void NiPSysModifier_SaveBinary();
 void NiPoint3_SaveBinary(uint64_t, uint64_t);
 
@@ -305,43 +298,43 @@ void NiPSysGravityModifier_SaveBinary(int64_t self,int64_t *kStream)
 
   NiPSysModifier_SaveBinary();
 
-  (*reinterpret_cast<const StoredCallback1*>((*kStream + 0x58)))((uint64_t)(kStream), (uint64_t)(*(uint64_t *)&((fields::NiPSysGravityModifier *)self)->m_pkGravityObj));
+  reinterpret_cast<NiStream*>(kStream)->SaveLinkID(reinterpret_cast<const NiObject*>(*(uint64_t *)&((fields::NiPSysGravityModifier *)self)->m_pkGravityObj));
 
   NiPoint3_SaveBinary((uint64_t)(self + 0x38),(uint64_t)(kStream));
 
   value1 = (int64_t *)kStream[0x74];
 
-  value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x44), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x44), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = (int64_t *)kStream[0x74];
 
-  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x48), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x48), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = (int64_t *)kStream[0x74];
 
-  value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x4c), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x4c), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = (int64_t *)kStream[0x74];
 
-  value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x50), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x50), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = (int64_t *)kStream[0x74];
 
-  value2 = (*reinterpret_cast<const StoredCallback6*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x54), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x54), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = (int64_t *)kStream[0x74];
 
-  value2 = (*reinterpret_cast<const StoredCallback7*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x58), (uint64_t)(1));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x58), (uint64_t)(1));
 
   value1[1] = value1[1] + value2;
 

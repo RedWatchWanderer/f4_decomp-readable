@@ -5,6 +5,7 @@
 #include <new>
 #include "shared/MemoryHeap.h"
 #include "shared/ScaleformHeap.h"
+#include "types/Scaleform_File.h"
 
 // @f4 0x14239d8a0  Scaleform/kernel/SF_File.cpp:46
 namespace ns_Scaleform_BufferedFile_ctor_SF_File {
@@ -209,13 +210,11 @@ ResourceOwner* Scaleform_BufferedFile_scalar_deleting_dtor(ResourceOwner* owner,
 
 // @f4 0x14239da70  Scaleform/kernel/SF_File.cpp:401
 namespace ns_Scaleform_BufferedFile_BytesAvailable {
-typedef int32_t (*Slot)(void *object);
 
 int32_t Scaleform_BufferedFile_BytesAvailable(void *object) {
   char *bytes = static_cast<char *>(object);
   void *nested = *reinterpret_cast<void **>(bytes + 0x10);
-  Slot *slots = *static_cast<Slot **>(nested);
-  int32_t result = slots[0x0c](nested);
+  int32_t result = ((Scaleform::File *)nested)->BytesAvailable();
   switch (*reinterpret_cast<int32_t *>(bytes + 0x20)) {
   case 1:
     return *reinterpret_cast<int32_t *>(bytes + 0x28) -

@@ -10,6 +10,7 @@
 #include "shared/TargetStruct.h"
 #include "shared/RefCounted.h"
 #include "shared/AllocInfo.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1422fd370  Scaleform/render/render_math2d.h:102
 // Reasoned: 2D distance between two points.
@@ -565,8 +566,7 @@ extern "C" void Scaleform_GFx_StaticTextDef_dtor(StaticTextDef* self)
     Scaleform_GFx_StaticTextRecordList_Clear(reinterpret_cast<uint8_t*>(self) + 0x50);
     void* obj = Scaleform_Memory_pGlobalHeap;
     void* arg = self->TextRecords_Records_Data_Data;
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl[0xC])(obj, arg);
+    reinterpret_cast<Scaleform::MemoryHeap*>(obj)->Free(arg);
     self->vtable = &Scaleform_GFx_Resource_vftable;
 }
 }   // namespace ns_Scaleform_GFx_StaticTextDef_dtor
@@ -804,13 +804,11 @@ extern "C" StaticTextDef* Scaleform_GFx_StaticTextDef_scalar_deleting_dtor(Stati
     Scaleform_GFx_StaticTextRecordList_Clear(&self->TextRecords_Records_Data_Data);
     void* mgr = Scaleform_Memory_pGlobalHeap;
     void* arg = self->TextRecords_Records_Data_Data;
-    void** vtbl = *reinterpret_cast<void***>(mgr);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, arg);
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(arg);
     self->vtable = &Scaleform_GFx_Resource_vftable;
     if (flags & 1) {
         void* mgr2 = Scaleform_Memory_pGlobalHeap;
-        void** vtbl2 = *reinterpret_cast<void***>(mgr2);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl2[0xc])(mgr2, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(mgr2)->Free(self);
     }
     return self;
 }
@@ -839,12 +837,10 @@ extern "C" StaticTextRecord* Scaleform_GFx_StaticTextRecord_scalar_deleting_dtor
     }
     void* mgr = Scaleform_Memory_pGlobalHeap;
     void* arg = self->Glyphs_Data_Data;
-    void** vtbl = *reinterpret_cast<void***>(mgr);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl[0xC])(mgr, arg);
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(arg);
     if (flags & 1) {
         void* mgr2 = Scaleform_Memory_pGlobalHeap;
-        void** vtbl2 = *reinterpret_cast<void***>(mgr2);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl2[0xC])(mgr2, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(mgr2)->Free(self);
     }
     return self;
 }
@@ -1274,8 +1270,7 @@ extern "C" void Scaleform_GFx_StaticTextRecordList_Clear(StaticTextRecordList* s
                 void** vtbl = *reinterpret_cast<void***>(mgr);
                 reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, *reinterpret_cast<void**>(elem));
                 void* mgr2 = Scaleform_Memory_pGlobalHeap;
-                void** vtbl2 = *reinterpret_cast<void***>(mgr2);
-                reinterpret_cast<void(*)(void*, void*)>(vtbl2[0xc])(mgr2, elem);
+                reinterpret_cast<Scaleform::MemoryHeap*>(mgr2)->Free(elem);
             }
             ++i;
         } while (i < count);
@@ -1406,7 +1401,6 @@ Point<float> ClosestPointOnRectangle(const Rect<float>& r, const Point<float>& p
 
 // @f4 0x1422ff380  Scaleform/gfx/GFx_StaticText.cpp:452
 namespace ns_Scaleform_GFx_StaticTextCharacter_CreateRenderNode {
-typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 void Scaleform_Render_TreeText_NodeData_ctor_2(uint64_t);
 uint64_t Scaleform_Render_ContextImpl_Context_createEntryHelper(uint64_t, uint64_t);
 void Scaleform_Render_ContextImpl_Entry_destroyHelper(uint64_t);
@@ -1419,7 +1413,7 @@ int64_t * Scaleform_GFx_StaticTextCharacter_CreateRenderNode(uint64_t argument1,
 
   int64_t value2;
 
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)*context + 0x50)))((uint64_t)((int64_t *)*context), (uint64_t)(0xb0), (uint64_t)(0));
+  value2 = reinterpret_cast<uint64_t>(reinterpret_cast<Scaleform::MemoryHeap*>(*context)->Alloc((uint64_t)(0xb0), nullptr));
 
   if (value2 != 0) {
 

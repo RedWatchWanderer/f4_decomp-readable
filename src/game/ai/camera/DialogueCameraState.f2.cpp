@@ -17,6 +17,7 @@
 #include "types/BGSCameraPath.h"
 #include "types/ImageSpaceModifierInstanceForm.h"
 #include "types/NiNode.h"
+#include "types/ButtonEvent.h"
 
 // @f4 0x14083a850  game/ai/camera/DialogueCameraState.cpp:1200
 extern unsigned char atexit_UserEvents_QForward_ForwardStr[];
@@ -48,7 +49,6 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
     unsigned int v1007;
     __int64 v1009;
     __int64 v1023;
-    __int64 v1037;
     __int64 v1038;
     __int64 v1043;
     __int64 v1052;
@@ -60,24 +60,20 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
     unsigned int v1073;
     __int64 v1075;
     __int64 v1089;
-    __int64 v1103;
     __int64 v1104;
     __int64 v1109;
     __int64 v1118;
     __int64 back;
-    __int64 v1132;
     __int64 v1133;
     __int64 v1134;
     __int64 v1139;
     __int64 v1148;
     __int64 strafeLeft;
-    __int64 v1162;
     __int64 v1163;
     __int64 v1164;
     __int64 v1169;
     __int64 v1178;
     __int64 strafeRight;
-    __int64 v1192;
     __int64 v1193;
     __int64 v1194;
     __int64 v1199;
@@ -108,9 +104,8 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
             v1023 = (__int64)((__int64)atexit_UserEvents_QTogglePOV_TogglePOVStr);
             atexit((void (*)())v1023);
         }
-        v1037 = (__int64)(*(__int64*)((char*)(v1004)));
         v1038 = (__int64)(v1004);
-        v1043 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1037) + 16)))((__int64)(v1038));
+        v1043 = (__int64)(__int64)(&((ButtonEvent *)v1038)->QUserEvent());
         v1052 = (__int64)((__int64)(*(__int64*)UserEvents_QTogglePOV_TogglePOVStr));
         if ((__int64)*(__int64*)((char*)(v1043)) == v1052) {
             v1053 = (float)((float)0);
@@ -138,30 +133,26 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
             v1089 = (__int64)((__int64)atexit_UserEvents_QForward_ForwardStr);
             atexit((void (*)())v1089);
         }
-        v1103 = (__int64)(*(__int64*)((char*)(v1004)));
         v1104 = (__int64)(v1004);
-        v1109 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1103) + 16)))((__int64)(v1104));
+        v1109 = (__int64)(__int64)(&((ButtonEvent *)v1104)->QUserEvent());
         v1118 = (__int64)((__int64)(*(__int64*)UserEvents_QForward_ForwardStr));
         if ((__int64)*(__int64*)((char*)(v1109)) != v1118) {
             back = (__int64)UserEvents_QBack((__int64)(v1118));
-            v1132 = (__int64)(*(__int64*)((char*)(v1004)));
             v1133 = (__int64)(v1004);
             v1134 = (__int64)(back);
-            v1139 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1132) + 16)))((__int64)(v1133));
+            v1139 = (__int64)(__int64)(&((ButtonEvent *)v1133)->QUserEvent());
             v1148 = (__int64)(*(__int64*)((char*)(v1134)));
             if ((__int64)*(__int64*)((char*)(v1139)) != v1148) {
                 strafeLeft = (__int64)UserEvents_QStrafeLeft((__int64)(v1148));
-                v1162 = (__int64)(*(__int64*)((char*)(v1004)));
                 v1163 = (__int64)(v1004);
                 v1164 = (__int64)(strafeLeft);
-                v1169 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1162) + 16)))((__int64)(v1163));
+                v1169 = (__int64)(__int64)(&((ButtonEvent *)v1163)->QUserEvent());
                 v1178 = (__int64)(*(__int64*)((char*)(v1164)));
                 if ((__int64)*(__int64*)((char*)(v1169)) != v1178) {
                     strafeRight = (__int64)UserEvents_QStrafeRight((__int64)(v1178));
-                    v1192 = (__int64)(*(__int64*)((char*)(v1004)));
                     v1193 = (__int64)(v1004);
                     v1194 = (__int64)(strafeRight);
-                    v1199 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1192) + 16)))((__int64)(v1193));
+                    v1199 = (__int64)(__int64)(&((ButtonEvent *)v1193)->QUserEvent());
                     v1208 = (__int64)(*(__int64*)((char*)(v1194)));
                     if ((__int64)*(__int64*)((char*)(v1199)) != v1208) goto LocalL;
                 }

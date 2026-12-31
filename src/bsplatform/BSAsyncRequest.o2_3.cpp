@@ -7,10 +7,10 @@
 #include "MemoryManager.h"
 #include <bitset>
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/BSStorage.h"
 
 // @f4 0x1425e6000  bsplatform/BSAsyncRequest.cpp:69
 namespace ns_BSPlatform_BSUploadRequest_operator_assign {
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
 void BSPlatform_BSAsyncRequest_operator_assign();
 void std_unique_ptr_operator_assign_uchar(uint64_t, uint64_t);
 
@@ -46,7 +46,7 @@ int64_t BSPlatform_BSUploadRequest_operator_assign(int64_t argument1,int64_t rhs
 
         if (value4 != (uint64_t *)0x0) {
 
-          (*reinterpret_cast<const StoredCallback1*>(*value4))((uint64_t)(value4), (uint64_t)(1));
+          delete reinterpret_cast<BSStorage*>(value4);
 
         }
 

@@ -3874,8 +3874,7 @@ struct hkArrayBase
         m_size = 0;
         if (flags >= 0)
         {
-            void** vtbl = *(void***)&allocator;
-            ((void(__cdecl*)(hkMemoryAllocator*, void*, int))vtbl[4])(&allocator, m_data, (flags & 0x3fffffff) * 8);
+            ((hkMemoryAllocator *)&allocator)->bufFree((void *)m_data, (flags & 0x3fffffff) * 8);
         }
     }
 };
@@ -6529,9 +6528,7 @@ void* ObjectTracker::trackStructArray(hkDataArrayImpl* a)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = *(void**)((uint8_t*)tls + 0x58);
-        void* vtable = *(void**)allocator;
-        typedef void* (__fastcall *AllocFn)(void*, int);
-        entry = (Object*)((AllocFn)(*(void**)((uint8_t*)vtable + 8)))(allocator, 0x10);
+        entry = (Object*)((hkMemoryAllocator *)allocator)->blockAlloc(0x10);
 
         if (entry != 0)
         {

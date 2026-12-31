@@ -94,9 +94,7 @@ extern "C" void ScaleBeamUtil_ScaleYRotation(void* self, float value);
 extern "C" int BeamProjectile_ProcessEvent(BeamProjectile* self)
 {
     BeamProjectile* obj = reinterpret_cast<BeamProjectile*>(reinterpret_cast<uint8_t*>(self) - 0x270);
-    void** vtable = *reinterpret_cast<void***>(obj);
-    typedef void* (__fastcall *Fn460)(void*);
-    void* result = reinterpret_cast<Fn460>(vtable[0x460 / 8])(obj);
+    void* result = obj->Get3D();
     float f = BeamProjectile_FindBeamLength(obj, result);
     if (f > 0.0f && result != nullptr) {
         float value = obj->fRange / f;
@@ -366,7 +364,7 @@ extern "C" void Projectile_Set3D(void* self, void* arg, uint8_t flag);
 
 extern "C" void BeamProjectile_Set3D(void* self, void* arg, uint8_t flag)
 {
-    void* pcurrent3D = reinterpret_cast<void*(*)(void*)>((*reinterpret_cast<void***>(self))[0x460 / 8])(self);
+    void* pcurrent3D = reinterpret_cast<BeamProjectile*>(self)->Get3D();
     if (pcurrent3D != nullptr && pcurrent3D != arg) {
         void* local = self;
         BSVisit_TraverseScenegraphNodes_lambda_bd5d6023(pcurrent3D, &local);
@@ -1422,8 +1420,7 @@ char* SettingT_INISettingCollection_ctor_BeamProjectile(char* self, char* apID, 
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     char* value3 = SettingT_INISettingCollection_pCollection;
-    char* value4 = *reinterpret_cast<char**>(value3);
-    (*reinterpret_cast<void (***)(char*, char*)>(value3))[1](value3, self);
+    reinterpret_cast<INISettingCollection*>(value3)->Add(reinterpret_cast<Setting*>(self));
     etMemContextS = value1;
     return self;
 }

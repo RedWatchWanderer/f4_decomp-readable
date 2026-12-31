@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include "fields/BSDistantObjectInstanceDataBlock.h"
 #include "types/NiCloningProcess.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141d025e0  bsmain/BSDistantObjectInstanceDataBlock.cpp:15
 namespace ns_BSDistantObjectInstanceDataBlock_ctor_uint {
@@ -297,13 +298,11 @@ void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* kStream
     uint8_t* r7;
     uint32_t t8;
     uint64_t t9;
-    uint64_t t10;
     uint64_t r11;
     uint32_t t12;
     uint8_t* r13;
     uint32_t t14;
     uint64_t t15;
-    uint64_t t16;
     uint64_t r17;
     NiObject_LoadBinary();
     t0 = *(uint64_t*)(kStream + 0x398);
@@ -319,16 +318,14 @@ void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* kStream
     t8 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     *(uint64_t *)&((fields::BSDistantObjectInstanceDataBlock *)self)->pData = (uint64_t)r7;
     t9 = *(uint64_t*)(kStream + 0x398);
-    t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t9);
-    r11 = ((uint64_t (*)(uint64_t, uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t10 + 0x28))(t9, r7, ((uint64_t)t8 << (uint8_t)0x5));
+    r11 = ((NiBinaryStream *)t9)->DoRead(r7, ((uint64_t)t8 << (uint8_t)0x5));
     *(uint64_t*)((uint8_t*)(uint8_t*)t9 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t9 + 0x8) + r11);
     t12 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     r13 = (uint8_t*)new Slot4[t12];
     t14 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     *(uint64_t *)&((fields::BSDistantObjectInstanceDataBlock *)self)->pIDs = (uint64_t)r13;
     t15 = *(uint64_t*)(kStream + 0x398);
-    t16 = *(uint64_t*)((uint8_t*)(uint8_t*)t15);
-    r17 = ((uint64_t (*)(uint64_t, uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t16 + 0x28))(t15, r13, ((uint64_t)t14 << (uint8_t)0x2));
+    r17 = ((NiBinaryStream *)t15)->DoRead(r13, ((uint64_t)t14 << (uint8_t)0x2));
     *(uint64_t*)((uint8_t*)(uint8_t*)t15 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t15 + 0x8) + r17);
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_LoadBinary

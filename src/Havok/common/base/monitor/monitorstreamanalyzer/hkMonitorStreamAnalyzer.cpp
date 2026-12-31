@@ -3248,7 +3248,6 @@ void Indenter_dtor_hkMonitorStreamAnalyzer(ByteBuffer* buffer)
 
 // @f4 0x141aa6bd0  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.h:374
 namespace ns_hkMonitorStreamAnalyzer_Node_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -3257,14 +3256,13 @@ void hkMonitorStreamAnalyzer_Node_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x98));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x98);
   return;
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_Node_operator_new
 
 // @f4 0x141aa6c10  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:1288
 namespace ns_hkMonitorStreamAnalyzerPrintByTypeInfo_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -3273,7 +3271,7 @@ void hkMonitorStreamAnalyzerPrintByTypeInfo_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(0xb8));
+                     (*(hkMemoryAllocator **)(value1 + 0x60))->blockAlloc(0xb8);
   return;
 }
 }   // namespace ns_hkMonitorStreamAnalyzerPrintByTypeInfo_operator_new

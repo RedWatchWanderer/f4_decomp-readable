@@ -5,6 +5,7 @@
 #include <string.h>
 #include "shared/ArrData.h"
 #include "shared/MemoryHeap.h"
+#include "types/Scaleform_GFx_DisplayObjectBase.h"
 
 // @f4 0x142204cc0  Scaleform/kernel/sf_alg.h:564
 extern void Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -658,7 +659,6 @@ void DisplayList::AddDisplayObject(DisplayObjectBase* owner, const CharPosInfo& 
 }   // namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_CharPosInfo
 
 // @f4 0x1422053e0  Scaleform/gfx/GFx_DisplayList.cpp:339
-typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_GFx_DisplayList_AddEntryAtIndex(void);
 
 void Scaleform_GFx_DisplayList_AddDisplayObject(int64_t self,uint64_t owner,uint64_t index,int64_t *ch)
@@ -666,7 +666,7 @@ void Scaleform_GFx_DisplayList_AddDisplayObject(int64_t self,uint64_t owner,uint
   *(short *)(self + 0x28) = *(short *)(self + 0x28) + 1;
   Scaleform_GFx_DisplayList_AddEntryAtIndex();
   *(uint16_t *)((int64_t)ch + 0x6a) = *(uint16_t *)((int64_t)ch + 0x6a) & 0xefef;
-                     ((Callback1V)(*(uint64_t *)(*ch + 0x248)))((uint64_t)(ch));
+                     ((Scaleform::GFx::DisplayObjectBase *)ch)->OnEventLoad();
   return;
 }
 

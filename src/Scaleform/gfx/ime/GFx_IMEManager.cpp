@@ -5,6 +5,7 @@
 #include <new>
 #include "shared/ObjectSlot.h"
 #include "shared/RefCounted.h"
+#include "types/Scaleform_GFx_ASIMEManager.h"
 
 // @f4 0x1422e1f00  Scaleform/kernel/sf_hash.h:664
 namespace ns_Scaleform_HashSetBase_FindAlt_Movie {
@@ -867,7 +868,6 @@ void LocalHash::Scaleform_Hash_Add_Movie(const Key& key, const Value& value)
 
 // @f4 0x1422e2d50  Scaleform/gfx/ime/GFx_IMEManager.h:368
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t str_empty[];
 
 void Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow(int64_t self)
@@ -878,7 +878,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow(int64_t self)
   if (value1 == (int64_t *)0x0) {
     return;
   }
-                     ((Callback2V)(*(uint64_t *)(*value1 + 0x60)))((uint64_t)(value1), (uint64_t)(str_empty));
+                     ((Scaleform::GFx::ASIMEManager *)value1)->BroadcastDisplayStatusWindow((const char *)str_empty);
   return;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow
@@ -928,7 +928,6 @@ void Scaleform::GFx::IMEManagerBase::BroadcastIMEConversion(const wchar_t* pStri
 
 // @f4 0x1422e2d90  Scaleform/gfx/ime/GFx_IMEManager.h:358
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t str_empty[];
 
 void Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow(int64_t self)
@@ -939,7 +938,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow(int64_t self)
   if (value1 == (int64_t *)0x0) {
     return;
   }
-                     ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(str_empty));
+                     ((Scaleform::GFx::ASIMEManager *)value1)->BroadcastRemoveStatusWindow((const char *)str_empty);
   return;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow

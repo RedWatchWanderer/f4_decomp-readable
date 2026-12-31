@@ -3056,8 +3056,7 @@ static inline void HeapFree(void* ptr) {
 void* BSTSmartPointer_scalar_deleting_dtor_MovementAgent(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<MovementAgent*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);
@@ -3085,8 +3084,7 @@ static inline void HeapFree(void* ptr) {
 void* BSTSmartPointer_scalar_deleting_dtor_MovementArbiter(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<MovementArbiter*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);

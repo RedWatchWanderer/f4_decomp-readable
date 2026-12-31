@@ -76,8 +76,7 @@ extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* apDoor)
     if (pav == nullptr) {
         return;
     }
-    void** vtbl2 = *reinterpret_cast<void***>(pav);
-    void* obj = reinterpret_cast<void*(*)(void*)>(vtbl2[4])(pav);
+    void* obj = reinterpret_cast<NiObject*>(pav)->IsNode();
     if (obj == nullptr) {
         return;
     }

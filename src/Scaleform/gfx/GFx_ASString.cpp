@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "shared/AllocInfo.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1421aadb0  Scaleform/kernel/sf_hash.h:392
 namespace ns_Scaleform_HashSetBase_GetAlt_ASStringKey {
@@ -2971,8 +2972,7 @@ void* Scaleform_GFx_ASStringManager_CreateStringNode_wchar_t(void* target, void*
     if (_InterlockedDecrement(&data->refCount) == 0)
     {
         void* manager = Scaleform_Memory_pGlobalHeap;
-        void** vtable = *(void***)manager;
-        ((void(*)(void*, void*))vtable[12])(manager, data);
+        ((Scaleform::MemoryHeap *)manager)->Free(data);
     }
 
     return result;
@@ -3375,8 +3375,7 @@ void Scaleform::GFx::ASStringNode::ReleaseNode()
             {
                 // Free the buffer through the global allocator's virtual method at +0x60.
                 void* alloc = Scaleform_Memory_pGlobalHeap;
-                void** vtable = *(void***)alloc;
-                ((void (*)(void*, void*))vtable[0x60 / 8])(alloc, buf);
+                ((::Scaleform::MemoryHeap *)alloc)->Free(buf);
             }
         }
         pData = 0;

@@ -467,7 +467,6 @@ void hkDefaultMemoryTracker::_removeClassAlloc(void * ptr)
 
 // @f4 0x141ac3d80  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:34
 namespace ns_hkCachedHashMap_ctor {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern int64_t * hkDefaultMemoryTrackerAllocator_s_allocator;
 extern void hkString_memSet(uint64_t, uint64_t, uint64_t);
 
@@ -475,7 +474,7 @@ uint64_t * hkCachedHashMap_ctor(uint64_t *self)
 {
   uint64_t value1;
 
-  value1 = ((Callback2R)(*(uint64_t *)(*hkDefaultMemoryTrackerAllocator_s_allocator + 8)))((uint64_t)(hkDefaultMemoryTrackerAllocator_s_allocator), (uint64_t)(0x180));
+  value1 = (uint64_t)((hkMemoryAllocator *)hkDefaultMemoryTrackerAllocator_s_allocator)->blockAlloc(0x180);
   *self = value1;
   hkString_memSet((uint64_t)(value1), (uint64_t)(0xff), (uint64_t)(0x180));
   *(uint32_t *)(self + 1) = 0;
@@ -541,10 +540,9 @@ extern Manager* hkDefaultMemoryTrackerAllocator_s_allocator;
 void hkCachedHashMap_dtor(Item* item)
 {
     Manager* manager = hkDefaultMemoryTrackerAllocator_s_allocator;
-    void** vtable = manager->vtable;
     uint32_t count = item->unk0c + 1;
     uint32_t size = (count + count * 2) * 8;
-    ((void (*)(Manager*, void*, uint32_t))vtable[2])(manager, item->unk00, size);
+    ((hkMemoryAllocator *)manager)->blockFree((void *)item->unk00, size);
 }
 }   // namespace ns_hkCachedHashMap_dtor
 
@@ -613,7 +611,6 @@ void hkDefaultMemoryTracker_dtor(uint64_t *self)
 
 // @f4 0x141ac3fe0  Havok/common/base/container/stringmap/hkCachedHashMap.h:18
 namespace ns_hkCachedHashMap_operator_new_hkDefaultMemoryTrackerAllocator {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -622,7 +619,7 @@ void hkCachedHashMap_operator_new_hkDefaultMemoryTrackerAllocator(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x18));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
   return;
 }
 }   // namespace ns_hkCachedHashMap_operator_new_hkDefaultMemoryTrackerAllocator

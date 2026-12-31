@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "fields/BSRenderPass.h"
 #include "types/BSLight.h"
+#include "types/NVFlex_DebrisInstanceGroupPass.h"
 
 // @f4 0x14287d2a0  bsshader/BSRenderPass.cpp:142
 namespace ns_BSRenderPass_ctor {
@@ -118,7 +119,6 @@ void BSRenderPass_dtor(uint8_t* self)
     uint64_t t1;
     uint64_t t2;
     uint64_t t3;
-    int32_t interlockedDecrement;
     t0 = *(uint64_t *)&((fields::BSRenderPass *)self)->ppSceneLights;
     ((fields::BSRenderPass *)self)->uiPassEnum = 0;
     if ((t0 != (uint64_t)0)) {
@@ -151,10 +151,7 @@ void BSRenderPass_dtor(uint8_t* self)
     t3 = *(uint64_t *)&((fields::BSRenderPass *)self)->pDebrisInstanceGroupPass_m_pObject;
     *(uint64_t*)(self) = (uint64_t)0;
     if ((t3 != (uint64_t)0)) {
-        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
-        if ((interlockedDecrement == 0)) {
-            ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3) + 0x8))();
-        }
+        ((NVFlex::DebrisInstanceGroupPass *)t3)->DecRefCount();
     }
 }
 }   // namespace ns_BSRenderPass_dtor

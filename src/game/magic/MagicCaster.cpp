@@ -36,6 +36,7 @@
 #include "types/NiNode.h"
 #include "types/ActiveEffect.h"
 #include "enums/BSContainer.h"
+#include "types/MagicItem.h"
 
 // @f4 0x140c62cf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicCaster_lambda_3917b636_operator_call {
@@ -1015,12 +1016,10 @@ void MagicCaster_CastWornEnchantment(char* self, char* apSpell, char* apSource, 
 {
     uint32_t uitargetCount;
     if (apSpell != 0) {
-        char* value1 = *reinterpret_cast<char**>(self);
         *reinterpret_cast<char**>((self + 0x28)) = apSpell;
-        (*reinterpret_cast<void (***)(char*)>(self))[21](self);
-        char* value3 = *reinterpret_cast<char**>(self);
+        reinterpret_cast<MagicCaster*>(self)->SetCastingTimerForCharge();
         *reinterpret_cast<uint32_t*>((self + 0x30)) = 0;
-        (*reinterpret_cast<void (***)(char*, char*)>(self))[17](self, apSpell);
+        reinterpret_cast<MagicCaster*>(self)->SetCurrentSpellImpl(reinterpret_cast<MagicItem*>(apSpell));
         uitargetCount = 0x0;
         MagicCaster_FindTargets_uint(self, 0.0f, &uitargetCount, apSource, abLoadCast, 0x0);
     }
@@ -1112,8 +1111,6 @@ const char* MagicSystem_GetCannotCastString(MagicSystem::CannotCastReason);
 void SendHUDMessage_ShowHUDMessage(const char*, const char*, bool, bool);
 void MagicCaster_InterruptCast(CastCaster*, bool);
 
-typedef unsigned int (*MagicItemSpellTypeFunction)(MagicItem*);
-typedef bool (*MagicItemFlagFunction)(MagicItem*);
 
 
 bool MagicCaster::MagicCaster_ReleaseCast(TESBoundObject* apSource, bool abPlayReleaseSound)
@@ -1153,8 +1150,7 @@ bool MagicCaster::MagicCaster_ReleaseCast(TESBoundObject* apSource, bool abPlayR
         {
             Actor* pcasterActor = GetCasterAsActor();
             Object6* effect = MagicItem_GetAVEffect(pcurrentSpell);
-            uint8_t* vtable = *reinterpret_cast<uint8_t**>(pcurrentSpell);
-            unsigned int spellType = (*reinterpret_cast<MagicItemSpellTypeFunction*>(vtable + 0x338))(pcurrentSpell);
+            unsigned int spellType = pcurrentSpell->GetSpellType();
             bool isShout = spellType == 8;
             if (pcasterActor && effect && !isShout)
             {
@@ -1165,8 +1161,7 @@ bool MagicCaster::MagicCaster_ReleaseCast(TESBoundObject* apSource, bool abPlayR
             const char* pfailureReason = MagicSystem_GetCannotCastString(ereason);
             if (pcasterActor && pcasterActor == TESObjectREFR_pPlayerRefr)
             {
-                if (!isShout || (*reinterpret_cast<MagicItemFlagFunction*>(
-                    *reinterpret_cast<uint8_t**>(pcurrentSpell) + 0x388))(pcurrentSpell))
+                if (!isShout || pcurrentSpell->IsFood())
                     SendHUDMessage_ShowHUDMessage(pfailureReason, nullptr, true, true);
             }
             MagicCaster_InterruptCast(reinterpret_cast<CastCaster*>(this), true);
@@ -2102,7 +2097,7 @@ class MagicItem;
 class Actor : public TESObjectREFR {};
 
 // MagicItem::GetChargeTime, slot 120.
-inline float GetChargeTime(MagicItem* apSpell) { return (*reinterpret_cast<float (***)(MagicItem*)>(apSpell))[120](apSpell); }
+inline float GetChargeTime(MagicItem* apSpell) { return reinterpret_cast< ::MagicItem*>(apSpell)->GetChargeTime(); }
 
 class MagicFormulas
 {
@@ -3055,7 +3050,7 @@ enum CastingType { CONSTANT_EFFECT, FIRE_AND_FORGET, CONCENTRATION, CASTING_COUN
 }
 
 // MagicItem::GetCastingType, slot 105.
-inline MagicSystem::CastingType GetCastingType(MagicItem* apSpell) { return (*reinterpret_cast<MagicSystem::CastingType (***)(MagicItem*)>(apSpell))[105](apSpell); }
+inline MagicSystem::CastingType GetCastingType(MagicItem* apSpell) { return (MagicSystem :: CastingType)reinterpret_cast< ::MagicItem*>(apSpell)->GetCastingType(); }
 
 class MagicCaster
 {
@@ -4727,7 +4722,7 @@ class Actor
 {
 public:
     // TESObjectREFR::Get3D, slot 140.
-    NiAVObject* Get3D() { return (*reinterpret_cast<NiAVObject* (***)(Actor*)>(this))[140](this); }
+    NiAVObject* Get3D() { return reinterpret_cast<NiAVObject*>(reinterpret_cast< ::Actor*>(this)->Get3D()); }
     bool GetGhost() const;
 };
 

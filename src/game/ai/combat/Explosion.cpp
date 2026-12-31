@@ -67,6 +67,7 @@
 #include "types/NonActorMagicCaster.h"
 #include "BSTArray_inst.h"
 #include "enums/BSContainer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140fa9b50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Explosion_lambda_3917b636_operator_call {
@@ -2548,7 +2549,7 @@ void Explosion_Release3DRelatedData(Explosion* self)
     void* p3d = ((void* (*)(Explosion*))self->vtable[0x460 / 8])(self);
     if (p3d) {
         ContextSave context(0x5d);
-        void* part = ((void* (*)(void*))(*(void***)p3d)[4])(p3d);
+        void* part = ((NiAVObject *)p3d)->IsNode();
         if (part && TESObjectREFR_HasAddonFlags(part))
             TESObjectREFR_RemoveMasterParticleAddonNodes(part);
         if (self->spLight) {

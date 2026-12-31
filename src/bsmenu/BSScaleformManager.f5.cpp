@@ -22,7 +22,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fSafeZoneX);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSafeZoneX);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSafeZoneX);
 }
@@ -43,7 +43,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fSafeZoneXWide16x10);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSafeZoneXWide16x10);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSafeZoneXWide16x10);
 }
@@ -64,7 +64,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fSafeZoneXWide);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSafeZoneXWide);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSafeZoneXWide);
 }
@@ -84,7 +84,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fSafeZoneY);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSafeZoneY);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSafeZoneY);
 }
@@ -104,7 +104,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fSafeZoneYWide16x10);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSafeZoneYWide16x10);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSafeZoneYWide16x10);
 }
@@ -125,7 +125,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fSafeZoneYWide);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSafeZoneYWide);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSafeZoneYWide);
 }

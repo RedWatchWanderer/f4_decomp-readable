@@ -17,7 +17,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSPrecomputedVisibility_fAccurateOcclusionThresholdDefault);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSPrecomputedVisibility_fAccurateOcclusionThresholdDefault);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSPrecomputedVisibility_fAccurateOcclusionThresholdDefault);
 }
@@ -38,7 +38,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSPrecomputedVisibility_fPreVisCameraBufferNear);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSPrecomputedVisibility_fPreVisCameraBufferNear);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSPrecomputedVisibility_fPreVisCameraBufferNear);
 }
@@ -58,7 +58,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSPrecomputedVisibility_fPreVisCameraZShift);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSPrecomputedVisibility_fPreVisCameraZShift);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSPrecomputedVisibility_fPreVisCameraZShift);
 }

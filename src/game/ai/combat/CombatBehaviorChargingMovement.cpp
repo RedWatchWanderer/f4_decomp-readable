@@ -109,6 +109,8 @@
 #include "types/CombatPathingGoalPolicyDistract.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/CombatChargingSearchData.h"
+#include "types/CombatObject.h"
 
 // @f4 0x140845f20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorChargingMovement_lambda_3917b636_operator_call {
@@ -5493,7 +5495,7 @@ void CombatPathingSearchPolicyCharge_operator_assign(uint8_t* self, uint8_t* arP
         if ((t0 != (uint64_t)0)) {
             interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
             if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
+                ((CombatObject *)t0)->DeleteThis();
             }
         }
     }
@@ -5510,7 +5512,7 @@ void CombatPathingSearchPolicyCharge_operator_assign(uint8_t* self, uint8_t* arP
         if ((t3 != (uint64_t)0)) {
             interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
             if ((interlockedDecrement2 == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3) + 0x8))();
+                ((CombatChargingSearchData *)t3)->DeleteThis();
             }
         }
     }

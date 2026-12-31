@@ -21,6 +21,7 @@
 #include "types/CurrentMovementData.h"
 #include "types/DesiredMovementData.h"
 #include "types/BSPathingFaceTarget.h"
+#include "types/INISettingCollection.h"
 
 // @f4 0x1425512a0  bspathfinding/MovementHandlerAgentStandard.cpp:74
 namespace ns_MovementHandlerAgentStandard_ctor {
@@ -1515,7 +1516,6 @@ void SettingT_INISettingCollection_InitCollection();                    // initi
 __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_bTweenToFullRotationSpeedS();                    // atexit destructor for the setting
 
-typedef void (*AddSettingFn)(void* collection, void* setting);
 
 __int64 init_bTweenToFullRotationSpeedS()
 {
@@ -1525,8 +1525,7 @@ __int64 init_bTweenToFullRotationSpeedS()
     SettingT_INISettingCollection_InitCollection();
 
     void* collection = (void*)SettingT_INISettingCollection_pCollection;
-    AddSettingFn* vtable = *(AddSettingFn**)collection;
-    vtable[1](collection, bTweenToFullRotationSpeedS);
+    ((INISettingCollection *)collection)->Add((Setting *)bTweenToFullRotationSpeedS);
 
     etMemContextS = savedGuard;
 

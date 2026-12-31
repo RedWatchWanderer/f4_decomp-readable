@@ -53,6 +53,7 @@
 #include "types/BSGeometrySegmentData.h"
 #include "types/BSGeometry.h"
 #include "types/LOADED_REF_DATA.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x14003b520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSObjectInstanceExtra_lambda_3917b636_operator_call {
@@ -1158,8 +1159,7 @@ void BGSObjectInstanceExtra::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &pEntry->unk04, 1, 1);
             BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &pEntry->unk05, 1, 1);
 
-            unsigned char version = (*reinterpret_cast<unsigned char (__fastcall**)(void*)>(
-                reinterpret_cast<char*>(*reinterpret_cast<void**>(apLoadGameBuffer)) + 8))(apLoadGameBuffer);
+            unsigned char version = reinterpret_cast< ::BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
             if (version >= 0x15)
                 BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &pEntry->unk06, 1, 1);
             else

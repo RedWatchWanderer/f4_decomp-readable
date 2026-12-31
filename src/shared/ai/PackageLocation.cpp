@@ -362,11 +362,7 @@ TESObjectREFR* PackageLocation::GetLocReference() const
         p = spref.ptr;
         if (p) {
             RefObject* ro = &p->refObject;
-            uint32_t n = (uint32_t)_InterlockedDecrement(&ro->refCount);
-            if ((n & 0x3ff) == 0) {
-                void** vt = ro->vtable;
-                ((void(*)(RefObject*))vt[1])(ro);
-            }
+            ((BSHandleRefObject *)ro)->DecRefCount();
         }
     }
     return p;

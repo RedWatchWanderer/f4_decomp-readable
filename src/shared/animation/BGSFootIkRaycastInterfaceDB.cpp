@@ -40,6 +40,7 @@
 #include "types/CachedRaycastData.h"
 #include "types/BGSFootIkRaycastInterfaceDB.h"
 #include "enums/BSContainer.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140807640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSFootIkRaycastInterfaceDB_lambda_3917b636_operator_call {
@@ -345,8 +346,7 @@ extern "C" void BGSFootIkRaycastInterfaceDB_ExtractFootIKGraphVar(BGSFootIkRayca
     BSSpinLock_Lock(&CachedCharacterMapLockS, 0);
 
     void* result = nullptr;
-    void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(&holder) + 0x48);
-    bool ok = reinterpret_cast<bool(*)(void*, void**)>(vtbl[4])(reinterpret_cast<uint8_t*>(&holder) + 0x48, &result);
+    bool ok = reinterpret_cast<IAnimationGraphManagerHolder*>(reinterpret_cast<uint8_t*>(&holder) + 0x48)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&result));
     if (ok) {
         uint8_t* ctx = reinterpret_cast<uint8_t*>(self) + 0x10;
         void* p1 = ctx;
@@ -3056,7 +3056,6 @@ void* DeleteCachedRaycastData(void* object, uint32_t flags) {
 
 // @f4 0x14080a170
 namespace ns_hkaRaycastInterface_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkaRaycastInterface_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -3068,7 +3067,7 @@ uint64_t * hkaRaycastInterface_scalar_deleting_dtor(uint64_t *argument1,uint64_t
   *argument1 = reinterpret_cast<uint64_t>(hkaRaycastInterface_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -3076,7 +3075,6 @@ uint64_t * hkaRaycastInterface_scalar_deleting_dtor(uint64_t *argument1,uint64_t
 
 // @f4 0x14080a1b0
 namespace ns_hkbSpatialQueryInterface_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkaRaycastInterface_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -3088,7 +3086,7 @@ uint64_t * hkbSpatialQueryInterface_scalar_deleting_dtor(uint64_t *argument1,uin
   *argument1 = reinterpret_cast<uint64_t>(hkaRaycastInterface_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -3096,7 +3094,6 @@ uint64_t * hkbSpatialQueryInterface_scalar_deleting_dtor(uint64_t *argument1,uin
 
 // @f4 0x14080a1f0
 namespace ns_hknpBSFootIKCollector_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkBaseObject_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -3108,7 +3105,7 @@ uint64_t * hknpBSFootIKCollector_scalar_deleting_dtor(uint64_t *argument1,uint64
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x90));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x90);
   }
   return argument1;
 }

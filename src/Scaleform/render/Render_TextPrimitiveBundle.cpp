@@ -9,6 +9,7 @@
 #include "shared/ArrayData.h"
 #include "shared/Matrix3x4.h"
 #include "shared/ObjectSlot.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142477900  Scaleform/kernel/sf_allocator.h:80
 namespace ns_Scaleform_ConstructAlt_Ptr {
@@ -1985,14 +1986,13 @@ void TextBundleOwner::Scaleform_Render_TextPrepareBuffer_addTextFieldLayers(bool
 
 // @f4 0x142478ee0  Scaleform/render/render_containers.h:1147
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr {
-typedef uint64_t (*Callback4R)(uint64_t, uint64_t, uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr(uint64_t self,uint64_t index,int64_t source,uint64_t size, int64_t allocSize)
 {
   int64_t value1;
 
-  value1 = ((Callback4R)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x70)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(self), (uint64_t)(allocSize * 8), (uint64_t)(0));
+  value1 = (uint64_t)((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->AllocAutoHeap((const void *)self, (uint64_t)(allocSize * 8), nullptr);
   if (value1 != 0) {
     if (index != 0) {
       memcpy((void *)(value1), (const void *)(source), (size_t)(index * 8));

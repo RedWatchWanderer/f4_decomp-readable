@@ -1124,7 +1124,6 @@ void hkJobQueueHwSetup_dtor(hkJobQueueHwSetup* array)
 
 // @f4 0x1418f0c70  Havok/common/base/thread/jobqueue/hkJobQueue.h:201
 namespace ns_hkJobQueue_DynamicData_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1133,14 +1132,13 @@ void hkJobQueue_DynamicData_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x220));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x220);
   return;
 }
 }   // namespace ns_hkJobQueue_DynamicData_operator_new
 
 // @f4 0x1418f0ca0  Havok/common/base/thread/semaphore/hkSemaphore.h:43
 namespace ns_hkSemaphore_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1149,7 +1147,7 @@ void hkSemaphore_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(8));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(8);
   return;
 }
 }   // namespace ns_hkSemaphore_operator_new
@@ -1186,7 +1184,6 @@ void hkSemaphore::operator delete(void* p, unsigned __int64 size)  // src: PC_PD
 
 // @f4 0x1418f0d10  Havok/common/base/thread/semaphore/hkSemaphore.h:43
 namespace ns_hkSemaphore_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1196,7 +1193,7 @@ void hkSemaphore_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }

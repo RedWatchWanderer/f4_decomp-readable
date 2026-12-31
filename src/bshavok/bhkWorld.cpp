@@ -64,6 +64,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "types/hknpEventType.h"
+#include "types/hkMemorySystem.h"
 
 // @f4 0x141d6c650  bshavok/bhkWorld.cpp:3419
 namespace ns_hclBSWorld_RemoveClothInstances {
@@ -1777,8 +1778,7 @@ extern "C" void bhkWorld_GarbageCollectHavokThreadMemory()
     if (prouter == nullptr)
         return;
     void* obj = pmemSysS;
-    void** vtable = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void (*)(void*, void*)>(vtable[0xC])(obj, prouter);
+    reinterpret_cast<hkMemorySystem*>(obj)->garbageCollectThread(*reinterpret_cast<hkMemoryRouter*>(prouter));
 }
 }   // namespace ns_bhkWorld_GarbageCollectHavokThreadMemory
 
@@ -2949,10 +2949,7 @@ extern "C" void bhkWorld_KillHavokOnObject(bhkNPCollisionObject* self)
     Ref* r = *reinterpret_cast<Ref**>(reinterpret_cast<uint8_t*>(pav) + 0x100);
     if (r != nullptr) {
         *reinterpret_cast<Ref**>(reinterpret_cast<uint8_t*>(pav) + 0x100) = nullptr;
-        if (_InterlockedDecrement(&r->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(r);
-            reinterpret_cast<void(__fastcall*)(Ref*)>(vt[1])(r);
-        }
+        reinterpret_cast<NiCollisionObject*>(r)->DecRefCount();
     }
     Ref* r2 = *reinterpret_cast<Ref**>(reinterpret_cast<uint8_t*>(pav) + 0x100);
     if (r2 == nullptr) {
@@ -2961,8 +2958,7 @@ extern "C" void bhkWorld_KillHavokOnObject(bhkNPCollisionObject* self)
     if (r2->owner == pav) {
         return;
     }
-    void** vt2 = *reinterpret_cast<void***>(r2);
-    reinterpret_cast<void(__fastcall*)(Ref*, void*)>(vt2[0x28])(r2, pav);
+    reinterpret_cast<NiCollisionObject*>(r2)->SetSceneGraphObject(reinterpret_cast<NiAVObject*>(pav));
 }
 
 // @f4 0x141d71eb0  bshavok/bhkWorld.cpp:2509
@@ -11634,7 +11630,6 @@ void* hknpBSWorld_scalar_deleting_dtor(hknpBSWorld* apArg1, unsigned int apArg2)
 
 // @f4 0x141d7a230
 namespace ns_hknpBackfaceCollisionModifier_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hknpModifier_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -11648,7 +11643,7 @@ uint64_t * hknpBackfaceCollisionModifier_scalar_deleting_dtor(uint64_t *argument
   *argument1 = reinterpret_cast<uint64_t>(hknpModifier_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

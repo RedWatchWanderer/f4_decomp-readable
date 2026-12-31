@@ -31,6 +31,7 @@
 #include "enums/BSContainer.h"
 #include "enums/ContainerMenuMode.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "types/UIMessage.h"
 
 // @f4 0x1412635a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenu_lambda_3917b636_operator_call {
@@ -144,8 +145,7 @@ char* OpenContainerMenuMessage_ctor(char* self, char* arOpenContainerData)
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* OpenContainerMenuMessage_GetContainerMenuEventData(char* arMessage)
 {
-    char* v1 = *reinterpret_cast<char**>(arMessage);
-    char* r2 = (*reinterpret_cast<char* (***)(char*)>(arMessage))[2](arMessage);
+    char* r2 = reinterpret_cast<char*>(reinterpret_cast<UIMessage*>(arMessage)->QData());
     return (r2 + 0x18);
 }
 

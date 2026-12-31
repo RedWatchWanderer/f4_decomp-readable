@@ -201,7 +201,6 @@ void hkPointerMap_hkbNode_int_hkContainerHeapAllocator_operator_delete(void* p, 
 
 // @f4 0x141f53030
 namespace ns_hkPointerMap_hkbNode_int_hkContainerHeapAllocator_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -216,7 +215,7 @@ int64_t hkPointerMap_hkbNode_int_hkContainerHeapAllocator_scalar_deleting_dtor(i
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

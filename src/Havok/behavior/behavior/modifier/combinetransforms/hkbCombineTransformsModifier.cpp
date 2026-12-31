@@ -168,7 +168,6 @@ void hkbCombineTransformsModifier_activate(hkbCombineTransformsModifier* object,
 
 // @f4 0x141ecdfe0  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifier.cpp:58
 namespace ns_hkbCombineTransformsModifier_cloneNode {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbCombineTransformsModifier_ctor(uint64_t, uint64_t);
@@ -178,7 +177,7 @@ void hkbCombineTransformsModifier_cloneNode(uint64_t self)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xd0));
+  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xd0);
   if (value1 == 0) {
     return;
   }

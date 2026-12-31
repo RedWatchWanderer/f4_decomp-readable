@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <wchar.h>
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413d4de0  game/script/bindings/BGSMathBindings.cpp:24
 namespace ns_GameScript_st_Math_acos {
@@ -36,8 +37,7 @@ float GameScript_st_Math_acos(void* apVM, unsigned int auiStackID, void* __forma
         err.mVtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         err.mMsg = str_Argument_for_acos_out_of_range_Must_be_b;
         BSFixedString_ctor(&str);
-        void** vtbl = *(void***)apVM;
-        ((void(__fastcall*)(void*, CachedError*, unsigned int, int))vtbl[60])(apVM, &err, auiStackID, 2);
+        ((BSScript::IVirtualMachine *)apVM)->PostCachedErrorToLogger(*(const BSScript::ICachedErrorMessage *)&err, auiStackID, (BSScript::ErrorLogger::Severity)2);
         BSFixedString_dtor(&str);
         BSScript_ICachedErrorMessage_dtor(&err);
         return 0.0f;

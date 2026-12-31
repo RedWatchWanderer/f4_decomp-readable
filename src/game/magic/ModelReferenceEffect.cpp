@@ -47,6 +47,7 @@
 #include "types/BGSLoadFormData.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
+#include "types/RefAttachTechniqueInput.h"
 
 // @f4 0x140c747f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ModelReferenceEffect_lambda_3917b636_operator_call {
@@ -1356,12 +1357,10 @@ extern "C" void ModelReferenceEffect_DetachHitEffectArt(ModelReferenceEffect* se
 {
     BGSAttachTechniques_DetachItem(&self->HitEffectArtData);
     RefAttachTechniqueInput* sub = &self->HitEffectArtData;
-    void** vtbl = reinterpret_cast<void**>(sub->vtable);
-    reinterpret_cast<void(*)(RefAttachTechniqueInput*)>(vtbl[1])(sub);
+    reinterpret_cast< ::RefAttachTechniqueInput*>(sub)->Clear();
     void* ptargetActor = ReferenceEffect_GetTargetActor(self);
     if (ptargetActor != nullptr) {
-        void** rvtbl = *reinterpret_cast<void***>(ptargetActor);
-        reinterpret_cast<void(*)(void*)>(rvtbl[0xA0])(ptargetActor);
+        reinterpret_cast<Actor*>(ptargetActor)->CollectPickNodes();
     }
 }
 }   // namespace ns_ModelReferenceEffect_DetachHitEffectArt
@@ -1894,8 +1893,7 @@ void ModelReferenceEffect_FinishArtReady(char* self)
     }
     uint8_t value2 = *((self + 0xD0));
     if ((value2 & 1) == 0) {
-        char* value3 = *reinterpret_cast<char**>(self);
-        (*reinterpret_cast<void (***)(char*)>(self))[64](self);
+        reinterpret_cast<ModelReferenceEffect*>(self)->UpdatePosition();
     }
     ModelReferenceEffect_RestoreLoadedAnimationData(self);
     SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask((self + 0x48));
@@ -2292,8 +2290,7 @@ bool ReferenceEffect_GetClearWhenCellIsUnloaded(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x30));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        return (*reinterpret_cast<bool (***)(char*)>(value1))[22](value1);
+        return reinterpret_cast<ReferenceEffectController*>(value1)->GetClearWhenCellIsUnloaded();
     }
     return true;
 }
@@ -2305,8 +2302,7 @@ bool ReferenceEffect_GetManagerHandlesSaveLoad(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x30));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        return (*reinterpret_cast<bool (***)(char*)>(value1))[14](value1);
+        return reinterpret_cast<ReferenceEffectController*>(value1)->GetManagerHandlesSaveLoad();
     }
     return true;
 }

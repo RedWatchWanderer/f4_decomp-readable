@@ -47,6 +47,7 @@
 #include "types/BGSSaveLoadBaseObjectStats.h"
 #include "TESObjectREFR.h"
 #include "types/BGSChangeFlagStats.h"
+#include "types/NiFile.h"
 
 // @f4 0x140cff3f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadStructs_lambda_3917b636_operator_call {
@@ -643,8 +644,7 @@ void BGSSaveLoadStatsMap_CloseFile(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x30));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+        delete reinterpret_cast<NiFile*>(value1);
     }
     *reinterpret_cast<char**>((self + 0x30)) = 0;
 }

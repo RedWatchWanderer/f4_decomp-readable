@@ -25,6 +25,7 @@
 #include "NiPointer.h"
 #include "types/BSGeometry.h"
 #include "types/BSRenderPass.h"
+#include "types/NVFlex_DebrisInstanceNode.h"
 
 // @f4 0x1428352a0  bsshader/DebrisInstanceGroup.cpp:86
 namespace ns_NVFlex_DebrisInstanceGroup_dtor {
@@ -1927,9 +1928,8 @@ static inline void HeapFree(void* ptr) {
 
 void* NiPointer_NVFlex_DebrisInstanceNode_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<NVFlex::DebrisInstanceNode*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

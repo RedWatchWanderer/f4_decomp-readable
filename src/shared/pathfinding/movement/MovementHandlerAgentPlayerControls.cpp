@@ -705,9 +705,7 @@ void QueryDefaultPlayerMovementVector(const void *component, NiPoint3 *arOutEule
   arOutEuler->x = NiPoint3_ZERO;
   arOutEuler->y = NiPoint3_ZERO_y;
   arOutEuler->z = NiPoint3_ZERO_z;
-  typedef void (*Query)(void *, NiPoint3 *);
-  reinterpret_cast<Query>((*static_cast<void ***>(controller))[9])(controller,
-                                                                  arOutEuler);
+  reinterpret_cast<IMovementState*>(controller)->DoGetMovementRotation(*reinterpret_cast<NiPoint3*>(arOutEuler));
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementAngle
 

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142203d50  Scaleform/gfx/GFx_InteractiveObject.cpp:39
 namespace ns_Scaleform_GFx_InteractiveObject_ctor {
@@ -803,7 +804,6 @@ namespace Scaleform
 
 // @f4 0x142204260  Scaleform/gfx/GFx_InteractiveObject.cpp:54
 namespace ns_Scaleform_GFx_InteractiveObject_CreateRenderNode {
-typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 extern uint8_t Scaleform_Render_TreeContainer_NodeData_vftable[];
 extern void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_ContextImpl_Context_createEntryHelper(uint64_t, uint64_t);
@@ -815,7 +815,7 @@ int64_t * Scaleform_GFx_InteractiveObject_CreateRenderNode(uint64_t argument1,in
   uint64_t *value2;
   int64_t createEntryHelper;
 
-  value2 = (uint64_t *)((Callback3R)(*(uint64_t *)(*(int64_t *)*context + 0x50)))((uint64_t)((int64_t *)*context), (uint64_t)(0xa0), (uint64_t)(0));
+  value2 = (uint64_t *)((Scaleform::MemoryHeap *)*context)->Alloc((uint64_t)(0xa0), nullptr);
   if (value2 != (uint64_t *)0x0) {
     Scaleform_Render_TreeNode_NodeData_ctor_EntryData((uint64_t)(value2), (uint64_t)(2));
     *value2 = reinterpret_cast<uint64_t>(Scaleform_Render_TreeContainer_NodeData_vftable);

@@ -13,6 +13,7 @@
 #include "types/BSInputEventReceiver.h"
 #include "types/ControlsRemappedEvent.h"
 #include "enums/INPUT_EVENT_TYPE.h"
+#include "types/BSGamepadDevice.h"
 
 // @f4 0x141276800  game/interface/HelpMessageManager.cpp:82
 namespace ns_HelpMessageManager_AddHelpMessage {
@@ -33,8 +34,7 @@ class BSInputEventReceiver {};
 class BSKeyboardDevice {
 public:
   bool IsActive() {
-    typedef bool (*Query)(BSKeyboardDevice *);
-    return (*reinterpret_cast<Query **>(this))[11](this);
+    return reinterpret_cast<BSGamepadDevice*>(this)->IsRemoteController();
   }
 };
 class HelpMessageManager;

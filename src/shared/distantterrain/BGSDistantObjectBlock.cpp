@@ -665,12 +665,7 @@ void __fastcall BGSDistantObjectBlock_dtor(BGSDistantObjectBlock* thisPtr)  // s
     if (pObject != nullptr)
     {
         thisPtr->spNode.m_pObject = nullptr;
-        long result = _InterlockedDecrement((long*)&pObject->m_uiRefCount);
-        if (result == 0)
-        {
-            void** vftable = *(void***)pObject;
-            ((void(__fastcall *)(NiNode*))vftable[1])(pObject);
-        }
+        pObject->DecRefCount();
     }
 
     if (thisPtr->pInstanceGroups.allocator.data != nullptr)
@@ -685,12 +680,7 @@ void __fastcall BGSDistantObjectBlock_dtor(BGSDistantObjectBlock* thisPtr)  // s
     NiNode* pObject2 = thisPtr->spNode.m_pObject;
     if (pObject2 != nullptr)
     {
-        long result2 = _InterlockedDecrement((long*)&pObject2->m_uiRefCount);
-        if (result2 == 0)
-        {
-            void** vftable2 = *(void***)pObject2;
-            ((void(__fastcall *)(NiNode*))vftable2[1])(pObject2);
-        }
+        pObject2->DecRefCount();
     }
 }
 }   // namespace ns_BGSDistantObjectBlock_dtor

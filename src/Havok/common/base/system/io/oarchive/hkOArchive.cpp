@@ -122,12 +122,11 @@ void hkOArchive::write8u(signed char c) {
 }   // namespace ns_hkOArchive_write8
 
 // @f4 0x1417c5950  Havok/common/base/system/io/oarchive/hkOArchive.cpp:53
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void hkOArchive_write8u(int64_t self,uint8_t u)
 {
 
-  ((Callback3V)(*(uint64_t *)(**(int64_t * *)&((fields::hkOArchive *)self)->m_writer_m_pntr + 0x28)))((uint64_t)(*(int64_t * *)&((fields::hkOArchive *)self)->m_writer_m_pntr), (uint64_t)(&u), (uint64_t)(1));
+  ((hkStreamWriter *)(*(int64_t * *)&((fields::hkOArchive *)self)->m_writer_m_pntr))->write(&u, 1);
   return;
 }
 

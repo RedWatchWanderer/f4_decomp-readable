@@ -18,6 +18,8 @@
 #include "shared/RefCounted.h"
 #include "shared/TableEntry.h"
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_Render_Image.h"
+#include "types/Scaleform_Render_MeshProvider.h"
 
 // @f4 0x142329510  Scaleform/kernel/sf_hash.h:933
 namespace ns_Scaleform_HashSet_Add_Render {
@@ -1381,7 +1383,7 @@ __int64 Scaleform_Render_MeshBase_ctor(__int64 self, __int64 prenderer, __int64 
     (&*(void**)((char*)(self) + 0x50))[0] = (void*)prenderer;
     (&*(void**)((char*)(self) + 0x10))[0] = Scaleform_Render_MeshBase_vftable_MeshStagingNode;
     if (provider != 0) {
-        ((void (*)(__int64))(*(void***)provider)[1])(provider);
+        ((Scaleform::Render::MeshProvider *)provider)->AddRef();
     }
     ratio = morphRatio;
     v0 = *(unsigned int*)(viewMatrix);
@@ -2276,8 +2278,7 @@ extern "C" void Scaleform_Render_MeshBase_dtor(MeshBase* self)
         Scaleform_RefCountImpl_Release(self->ptr60);
     }
     if (self->ptr58 != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(self->ptr58);
-        reinterpret_cast<void(*)(void*)>(vtbl[2])(self->ptr58);
+        reinterpret_cast<Scaleform::Render::MeshProvider*>(self->ptr58)->Release();
     }
     self->vtable10 = &Scaleform_Render_MeshStagingNode_vftable;
     Scaleform_RefCountImplCore_dtor(self);
@@ -6193,8 +6194,7 @@ extern "C" void Scaleform_ArrayBase_PushBack_Image(Cls* self, void** val)
     if (slot != nullptr) {
         void* p = *val;
         if (p != nullptr) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*)>(vt[1])(p);
+            reinterpret_cast<Scaleform::Render::Image*>(p)->AddRef();
         }
         *slot = *val;
     }
@@ -6218,8 +6218,7 @@ extern "C" void Scaleform_ArrayData_PushBack_Image(Cls* self, void** val)
     if (slot != nullptr) {
         void* p = *val;
         if (p != nullptr) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*)>(vt[1])(p);
+            reinterpret_cast<Scaleform::Render::Image*>(p)->AddRef();
         }
         *slot = *val;
     }

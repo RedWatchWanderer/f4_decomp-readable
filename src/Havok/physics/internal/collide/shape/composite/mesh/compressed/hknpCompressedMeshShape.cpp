@@ -52871,7 +52871,6 @@ void hknpCompressedMeshShapeData_dtor(hknpCompressedMeshShapeData* apArg1)
 
 // @f4 0x1415d8a70  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:174
 namespace ns_hknpCompressedMeshShapeInternals_KeyMask_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -52880,14 +52879,13 @@ void hknpCompressedMeshShapeInternals_KeyMask_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x20));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
   return;
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_KeyMask_operator_new
 
 // @f4 0x1415d8aa0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:155
 namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -52896,7 +52894,7 @@ void hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_n
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x30));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
   return;
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_new
@@ -53143,7 +53141,6 @@ void hkPointerMap_int_int_hkContainerHeapAllocator_operator_delete(void* p, uint
 
 // @f4 0x1415d8c40  Havok/common/geometryutilities/misc/hkGeometryUtils.h:49
 namespace ns_hkGeometryUtils_IVertices_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -53153,7 +53150,7 @@ void hkGeometryUtils_IVertices_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -53161,7 +53158,6 @@ void hkGeometryUtils_IVertices_operator_delete(int64_t p)
 
 // @f4 0x1415d8c80  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:174
 namespace ns_hknpCompressedMeshShapeInternals_KeyMask_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -53171,7 +53167,7 @@ void hknpCompressedMeshShapeInternals_KeyMask_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
   return;
 }
@@ -53179,7 +53175,6 @@ void hknpCompressedMeshShapeInternals_KeyMask_operator_delete(int64_t p)
 
 // @f4 0x1415d8cc0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.h:129
 namespace ns_hkcdSimdTree_LeafCollector_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -53189,7 +53184,7 @@ void hkcdSimdTree_LeafCollector_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -53197,7 +53192,6 @@ void hkcdSimdTree_LeafCollector_operator_delete(int64_t p)
 
 // @f4 0x1415d8d00  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:155
 namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -53207,7 +53201,7 @@ void hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_d
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x30));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x30);
   }
   return;
 }
@@ -53620,7 +53614,6 @@ ArrayHolder* ArrayHolder::hkcdStaticMeshTree_DynamicTree_scalar_deleting_dtor(ui
 
 // @f4 0x1415d9630
 namespace ns_hkGeometryUtils_IVertices_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkGeometryUtils_IVertices_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -53632,7 +53625,7 @@ uint64_t * hkGeometryUtils_IVertices_scalar_deleting_dtor(uint64_t *argument1,ui
   *argument1 = reinterpret_cast<uint64_t>(hkGeometryUtils_IVertices_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -53706,7 +53699,6 @@ KeyMask* KeyMask_ScalarDeletingDestructor(KeyMask* self, int flags)
 
 // @f4 0x1415d9700
 namespace ns_hkcdSimdTree_LeafCollector_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkcdSimdTree_LeafCollector_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -53718,7 +53710,7 @@ uint64_t * hkcdSimdTree_LeafCollector_scalar_deleting_dtor(uint64_t *argument1,u
   *argument1 = reinterpret_cast<uint64_t>(hkcdSimdTree_LeafCollector_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }

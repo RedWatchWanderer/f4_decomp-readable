@@ -130,6 +130,8 @@
 #include "enums/PROCESS_TYPE.h"
 #include "enums/RACE_SIZE.h"
 #include "types/hknpCharacterState.h"
+#include "types/IMovementQueryStaticAvoider.h"
+#include "types/MovementControllerNPC.h"
 
 // @f4 0x140da6680  game/ai/Actor.cpp:34087
 namespace ns_Actor_HasPerkEntries {
@@ -3752,9 +3754,7 @@ float GetConvertedNumericProperty(void *object) {
   if (HasNumericQueryFlag(*reinterpret_cast<const uint32_t *>(
           static_cast<const uint8_t *>(state) + 0x1A0))) {
     void *component = data + 0x48;
-    typedef void (*ReadProperty)(void *, const void *, float *);
-    (*static_cast<ReadProperty **>(component))[19](component, &FixedStrings_strMaxHeadTrackAngle,
-                                                   &fresult);
+    reinterpret_cast<IAnimationGraphManagerHolder*>(component)->GetGraphVariableImpl(*reinterpret_cast<const BSFixedString*>(&FixedStrings_strMaxHeadTrackAngle), fresult);
   }
   fresult *= real_40000000;
   return fresult;
@@ -4249,8 +4249,7 @@ void Actor_DestroyMovementController(char* self)
         *reinterpret_cast<char**>((self + 0x318)) = 0;
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value3 = *reinterpret_cast<char**>(value1);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+            delete reinterpret_cast<MovementControllerNPC*>(value1);
         }
         return;
     }
@@ -12095,9 +12094,7 @@ extern "C" bool Actor_GetHadTimeToFindPathErrors(const Actor* self)
         typedef void* (__fastcall *Fn0)(void*, void*);
         void* pqueryStaticAvoider = reinterpret_cast<Fn0>(vt[3])(p, &IMovementQueryStaticAvoider_TypeString);
         if (pqueryStaticAvoider != nullptr) {
-            void** vt2 = *reinterpret_cast<void***>(pqueryStaticAvoider);
-            typedef bool (__fastcall *Fn1)(void*);
-            if (reinterpret_cast<Fn1>(vt2[3])(pqueryStaticAvoider)) {
+            if (reinterpret_cast<IMovementQueryStaticAvoider*>(pqueryStaticAvoider)->GetHadTimeToFindErrors()) {
                 return true;
             }
         }
@@ -12737,8 +12734,7 @@ void AIProcess_CloseEyesInstantly(char*, char*);
 void Actor_OnHeadInitialized(char* self)
 {
     Actor_SetFaceToArchetypeExpression();
-    char* value2 = *reinterpret_cast<char**>(self);
-    uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*, uint32_t)>(self))[192](self, 0);
+    uint8_t result3 = reinterpret_cast<Actor*>(self)->IsDead(false);
     if (result3 != 0) {
         char* value4 = *reinterpret_cast<char**>((self + 0x300));
         if (value4 != 0) {
@@ -13612,8 +13608,7 @@ extern "C" void Actor_CanSpeak(Cls_140dbb370* self)
         goto skip;
     }
     {
-        void** vtbl = *reinterpret_cast<void***>(self);
-        bool r = reinterpret_cast<bool(*)(void*, uint32_t)>(vtbl[0xc0])(self, 0);
+        bool r = reinterpret_cast<Actor*>(self)->IsDead(false);
         if (!r) {
             goto cont;
         }
@@ -15073,8 +15068,7 @@ void Actor_CheckInCombat(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void Actor_UpdateCombatControllerSettings(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[254](self);
+    uint8_t result2 = reinterpret_cast<Actor*>(self)->IsInCombat();
     if (result2 != 0) {
         Actor_CheckInCombat(self);
     }
@@ -15816,9 +15810,7 @@ struct Actor {
 extern "C" void Actor_WornArmorChanged(Actor* self, void** arObject)
 {
     if (*arObject != nullptr) {
-        void* vtable = *reinterpret_cast<void**>(self);
-        typedef void* (*VFunc)(void*);
-        void* spbiped = reinterpret_cast<VFunc>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x510))(self);
+        void* spbiped = (void *)(&((::Actor *)self)->GetBiped());
         if (*reinterpret_cast<void**>(spbiped) != nullptr) {
             TESNPC_InitWornObject(reinterpret_cast<void*>(self->data_pObjectReference), spbiped, arObject);
         }
@@ -16254,8 +16246,7 @@ void Actor_DestroyActorMover(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x308));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+        delete reinterpret_cast<ActorMover*>(value1);
         *reinterpret_cast<char**>((self + 0x308)) = 0;
     }
 }
@@ -16331,7 +16322,6 @@ public:
 extern const BSPointerHandle<TESObjectREFR> hPlayer_2;
 extern "C" void AIProcess_EndBumpTimer(AIProcess*);
 
-typedef void* (__fastcall* PFN_VirtPtr)(const void*);
 typedef bool  (__fastcall* PFN_VirtBool)(const void*);
 
 // src: PC_PDB_2019 0x140dc2850
@@ -16347,19 +16337,19 @@ bool Actor::ShouldRespondToActorCollision(const MovementMessageActorCollision&,
         else
             goto fail;
     }
-    if (((PFN_VirtPtr)(*(void***)this)[0x2e0 / 8])(this))
+    if (((::Actor *)this)->GetCurrentScene())
         goto fail;
     if (IsRunning())
         goto fail;
     if (GetGhost())
         goto fail;
-    if (((PFN_VirtBool)(*(void***)this)[0x7f0 / 8])(this))
+    if (((::Actor *)this)->IsInCombat())
         goto fail;
     if (!aspOtherActor.m_pObject)
         goto fail;
     if (!(pCurrentProcess->GetFollowTarget() == hPlayer_2
         || !pRace || pRace->iUnknown1AC < 2
-        || ((PFN_VirtPtr)(*(void***)this)[0x488 / 8])(this) == PowerArmor::GetPowerArmorRace()))
+        || (void *)((::Actor *)this)->GetVisualsRace() == PowerArmor::GetPowerArmorRace()))
         goto fail;
     {
         const char* pState = (const char*)aspOtherActor.m_pObject + 0x128;
@@ -16935,9 +16925,7 @@ extern "C" void Actor_DoGetLookingLocation(void* self, NiPoint3* arLocation)
     *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(arLocation)) = *reinterpret_cast<uint32_t*>(p - 0x58);
     *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(arLocation) + 4) = *reinterpret_cast<uint32_t*>(p - 0x54);
     *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(arLocation) + 8) = *reinterpret_cast<uint32_t*>(p - 0x50);
-    void** vtable = *reinterpret_cast<void***>(p);
-    typedef float (*FUN_VTABLE_FUNC)(void*);
-    float result = reinterpret_cast<FUN_VTABLE_FUNC>(vtable[0x80 / 8])(p);
+    float result = reinterpret_cast<ActorState*>(p)->DoGetLookingHeight();
     arLocation->z = result + arLocation->z;
 }
 }   // namespace ns_Actor_DoGetLookingLocation

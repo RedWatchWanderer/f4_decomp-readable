@@ -10,6 +10,7 @@
 #include "shared/MemoryHeap.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/RefCounted.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x14212f990  Scaleform/gfx/GFx_TagLoaders.cpp:231
 // Empty stub: returns immediately without touching any state.
@@ -3282,7 +3283,7 @@ void Scaleform_ArrayBase_dtor_TextureGlyph(int64_t *self)
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 = value1 + -8;
   }
-                     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*self));
+                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*self);
   return;
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_TextureGlyph
@@ -3303,7 +3304,7 @@ void Scaleform_ArrayData_dtor_TextureGlyph(int64_t *self)
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 = value1 + -8;
   }
-                     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*self));
+                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*self);
   return;
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_TextureGlyph
@@ -3452,7 +3453,7 @@ void Scaleform_ArrayDataBase_dtor_TextureGlyph(int64_t *self)
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 = value1 + -8;
   }
-                     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*self));
+                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*self);
   return;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_TextureGlyph_261
@@ -3473,7 +3474,7 @@ void Scaleform_ArrayLH_dtor_TextureGlyph(int64_t *self)
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 = value1 + -8;
   }
-                     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*self));
+                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*self);
   return;
 }
 }   // namespace ns_Scaleform_ArrayLH_dtor_TextureGlyph
@@ -3787,7 +3788,7 @@ void Scaleform_GFx_TextureGlyphData_dtor(int64_t self)
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 = value1 + -8;
   }
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*(uint64_t *)(self + 0x20)));
+  ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)(*(uint64_t *)(self + 0x20)));
   Scaleform_RefCountNTSImplCore_dtor((uint64_t)(self));
   return;
 }
@@ -5825,7 +5826,7 @@ int * Scaleform_GFx_GFx_CreateImageFileResourceHandle(int *a1,uint8_t *p,uint32_
     *a1 = 0;
     a1[2] = 0;
     a1[3] = 0;
-    self = (uint8_t *)(*(uint64_t (**)(int64_t *, uint64_t, uint64_t))(*Scaleform_Memory_pGlobalHeap + 0x50))(Scaleform_Memory_pGlobalHeap,0x38,0);
+    self = (uint8_t *)((::Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Alloc(0x38, nullptr);
     if (self != (uint8_t *)0x0) {
         Scaleform_GFx_ResourceFileInfo_ctor_2(self);
         *(uint8_t ***)self = (uint8_t **)(&Scaleform_GFx_ImageFileInfo_vftable);

@@ -1501,8 +1501,7 @@ struct Cls_arg {
 extern "C" bool BSPathingStreamRead_Read_BSPathingLOSGridCell(BSPathingStreamRead* self, Cls_arg* arRetVal)
 {
     uint32_t count;
-    void** vtbl = self->vtable;
-    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(vtbl[4])(self, &count);
+    reinterpret_cast< ::BSPathingStreamRead*>(self)->DoRead(count);
     BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetSize(arRetVal, count);
     uint32_t i = 0;
     if (count > 0) {

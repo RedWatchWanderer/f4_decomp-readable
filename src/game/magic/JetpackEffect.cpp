@@ -172,8 +172,7 @@ void ActiveEffect_Revert(char*);
 void JetpackEffect_Revert(char* self)
 {
     ActiveEffect_Revert(self);
-    char* value2 = *reinterpret_cast<char**>(self);
-    (*reinterpret_cast<void (***)(char*)>(self))[23](self);
+    reinterpret_cast<JetpackEffect*>(self)->Finish();
 }
 
 // @f4 0x140c608b0  game/magic/JetpackEffect.cpp:161

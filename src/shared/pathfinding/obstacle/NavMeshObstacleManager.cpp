@@ -6049,7 +6049,6 @@ struct NiRefObject {
     virtual void DeleteThis();
 };
 typedef unsigned char (*Callback)(__int64, __int64, int);
-typedef __int64 (*Callback2)(__int64);
 
 __int64 BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance();
 unsigned char TESForm_IsCreated(__int64);
@@ -6094,7 +6093,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
     }
     flag3 = 1;
     done:
-    value2 = ((Callback2)*(__int64*)((char*)*(__int64*)obj + 0x460))(obj);
+    value2 = (__int64)((TESObjectREFR *)obj)->Get3D();
     if (value2 != 0) {
         if (flag3 != 0) {
             if (HasNavmmeshObstacleCollider_Recursive_NiAVObject(value2) == 0) {
@@ -6146,7 +6145,6 @@ struct NiRefObject {
     virtual void DeleteThis();
 };
 typedef unsigned char (*Callback)(__int64, __int64, int);
-typedef __int64 (*Callback2)(__int64);
 
 __int64 BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance();
 unsigned char TESForm_IsCreated(__int64);
@@ -6191,7 +6189,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
     }
     isExternallyControlled = 1;
     done:
-    value2 = ((Callback2)*(__int64*)((char*)*(__int64*)obj + 0x460))(obj);
+    value2 = (__int64)((TESObjectREFR *)obj)->Get3D();
     if (value2 != 0) {
         if (isExternallyControlled != 0) {
             if (HasNavmmeshObstacleCollider_Recursive_NiAVObject(value2) == 0) {
@@ -8786,9 +8784,8 @@ static inline void HeapFree(void* ptr) {
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshReferenceObstacleArray(void** self, uint32_t flags) {
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<BSNavmeshReferenceObstacleArray*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

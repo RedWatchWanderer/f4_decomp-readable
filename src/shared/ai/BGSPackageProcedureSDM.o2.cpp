@@ -247,9 +247,7 @@ extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(IProcedureTreeExecS
     if (apExecState == nullptr) {
         return;
     }
-    void** vtable = *reinterpret_cast<void***>(apExecState);
-    typedef void* (__fastcall *Fn28)(void*);
-    void* rbx = reinterpret_cast<Fn28>(vtable[5])(apExecState);
+    void* rbx = (void *)(&((::IProcedureTreeExecState *)apExecState)->QType());
     void* rax = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
     void* obj = BSTFactoryManager_GetFactory_IProcedureTreeExecState(rax, rbx);
     if (obj != nullptr) {

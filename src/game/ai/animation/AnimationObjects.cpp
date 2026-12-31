@@ -23,6 +23,7 @@
 #include "NiPoint3.h"
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "enums/BSVisit.h"
+#include "types/AnimationObject.h"
 
 // @f4 0x140f8c6f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationObjects_lambda_3917b636_operator_call {
@@ -278,7 +279,6 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
     uint64_t v1;
     uint64_t t0;
     uint64_t t1;
-    int32_t interlockedDecrement;
     uint64_t t3;
     uint64_t t4;
     int32_t interlockedDecrement2;
@@ -295,10 +295,7 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
         }
         *(uint64_t*)(self + 0x28) = v0;
         if ((t0 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
-            }
+            ((NiAVObject *)t0)->DecRefCount();
         }
     }
     t3 = *(uint64_t*)(self + 0x30);
@@ -932,11 +929,9 @@ extern "C" void* AnimationObjects_lambda_1c70347b_operator_call(Cls* self, Cls_a
 {
     Cls_arg* rbx = apObj;
     Cls_arg* rcx = apObj;
-    void* result = reinterpret_cast<void*(__fastcall*)(void*)>(
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(rcx)) + 0xa0))(rcx);
+    void* result = reinterpret_cast<NiAVObject*>(rcx)->IsLight();
     if (result != nullptr) {
-        void* result2 = reinterpret_cast<void*(__fastcall*)(void*)>(
-            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(rbx)) + 0xa0))(rbx);
+        void* result2 = reinterpret_cast<NiAVObject*>(rbx)->IsLight();
         void* p = *reinterpret_cast<void**>(self->unk00);
         ShadowSceneNode_RemoveLight_NiLight(p, result2);
     }
@@ -1864,8 +1859,7 @@ static inline void HeapFree(void* ptr) {
 void* BSTSmartPointer_scalar_deleting_dtor_AnimationObject(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 24)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<AnimationObject*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);

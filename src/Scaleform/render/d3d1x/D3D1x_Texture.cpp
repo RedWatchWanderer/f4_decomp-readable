@@ -7,6 +7,9 @@
 #include <d3d11.h>
 #include "shared/ArrData.h"
 #include "shared/ObjectSlot.h"
+#include "types/Scaleform_Render_D3D1x_TextureManager.h"
+#include "types/Scaleform_Render_Texture.h"
+#include "types/Scaleform_Render_TextureFormat.h"
 
 // @f4 0x142142490  Scaleform/kernel/sf_array.h:430
 namespace ns_Scaleform_ArrayBase_ctor_ID3D11Resource {
@@ -1255,7 +1258,6 @@ void Texture::ApplyTexture(unsigned int stageIndex, const ImageFillMode& fm)
 
 // @f4 0x142143460  Scaleform/render/d3d1x/D3D1x_Texture.cpp:726
 namespace ns_Scaleform_Render_D3D1x_TextureManager_BeginScene {
-typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Render_D3D1x_TextureManager_BeginScene(int64_t self)
 {
@@ -1277,8 +1279,8 @@ void Scaleform_Render_D3D1x_TextureManager_BeginScene(int64_t self)
   states[1] = 0;
   states[2] = 0;
   states[3] = 0;
-  ((Callback4V)(*(uint64_t *)(**(int64_t **)(self + 0xb8) + 0x50)))((uint64_t)(*(int64_t **)(self + 0xb8)), (uint64_t)(0), (uint64_t)(4), (uint64_t)(states));
-  ((Callback4V)(*(uint64_t *)(**(int64_t **)(self + 0xb8) + 0x40)))((uint64_t)(*(int64_t **)(self + 0xb8)), (uint64_t)(0), (uint64_t)(4), (uint64_t)(&states[4]));
+  (*(ID3D11DeviceContext **)(self + 0xb8))->PSSetSamplers(0, 4, (ID3D11SamplerState *const *)states);
+  (*(ID3D11DeviceContext **)(self + 0xb8))->PSSetShaderResources(0, 4, (ID3D11ShaderResourceView *const *)&states[4]);
   return;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_TextureManager_BeginScene
@@ -2047,7 +2049,6 @@ int Scaleform_ArrayConstPolicy_8_8_0_GetMinCapacity()
 
 // @f4 0x142143b70  Scaleform/render/Render_Image.h:1859
 namespace ns_Scaleform_Render_Texture_GetPlaneCount {
-typedef uint64_t (*Callback0R)(void);
 extern uint64_t Scaleform_Render_ImageData_GetFormatPlaneCount(uint64_t);
 
 int Scaleform_Render_Texture_GetPlaneCount(int64_t *self)
@@ -2060,7 +2061,7 @@ int Scaleform_Render_Texture_GetPlaneCount(int64_t *self)
   if ((*(uint8_t *)((int64_t)self + 0x3e) & 2) == 0) {
     value3 = (uint32_t)*(uint8_t *)((int64_t)self + 0x3c);
   }
-  value1 = (uint32_t)(((Callback0R)(*(uint64_t *)(*self + 0x20)))());
+  value1 = (uint32_t)(((Scaleform::Render::Texture *)self)->GetFormat());
   formatPlaneCount = (int)Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(value1));
   return formatPlaneCount * value3;
 }
@@ -2068,14 +2069,13 @@ int Scaleform_Render_Texture_GetPlaneCount(int64_t *self)
 
 // @f4 0x142143ba0  Scaleform/render/Render_Image.h:1855
 namespace ns_Scaleform_Render_TextureFormat_GetPlaneCount {
-typedef uint64_t (*Callback0R)(void);
 extern void Scaleform_Render_ImageData_GetFormatPlaneCount(uint64_t);
 
 void Scaleform_Render_TextureFormat_GetPlaneCount(int64_t *self)
 {
   uint32_t value1;
 
-  value1 = (uint32_t)(((Callback0R)(*(uint64_t *)(*self + 8)))());
+  value1 = (uint32_t)(((Scaleform::Render::TextureFormat *)self)->GetImageFormat());
   Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(value1));
   return;
 }
@@ -2311,9 +2311,7 @@ namespace D3D1x
         unsigned int caps = 0x110;
         if (baseFormat < 50 || baseFormat > 65)
             caps = 0x132;
-        typedef const void* (*GetFormat)(TextureManager*, ImageFormat);
-        const GetFormat* formatMethods = *reinterpret_cast<const GetFormat* const*>(this);
-        const void* textureFormat = formatMethods[18](this, format);
+        const void* textureFormat = (const void *)((::Scaleform::Render::D3D1x::TextureManager *)this)->getTextureFormat(format);
         if (!textureFormat)
             return 0;
         typedef bool (*CanMapFormat)(TextureManager*, const void*);

@@ -47,6 +47,8 @@
 #include "fields/BGSDecalNode.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "types/BGSDecalNode.h"
+#include "types/BSTempEffect.h"
 
 // @f4 0x140180530  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDecalManager_lambda_3917b636_operator_call {
@@ -1364,7 +1366,7 @@ void BGSDecalManager_InitializeSkinnedDecal(uint8_t *self,uint8_t *arDecalData,u
         }
         *(uint64_t *)(arDecalData + 0xa8) = v5;
         NiObjectNET_SetName(v5,(uint64_t *)(&FixedStrings_strSkinnedDecalNode));
-        (*(void (**)(uint8_t *, uint64_t, bool))(*(int64_t *)apDecalNode + 0x1d0))(apDecalNode,*(uint64_t *)(arDecalData + 0xa8),true);
+        ((BGSDecalNode *)apDecalNode)->AttachChild((NiAVObject *)(*(uint64_t *)(arDecalData + 0xa8)), true);
     }
     v2 = *(int64_t **)(arDecalData + 0xa8);
     v3 = *(int64_t **)(dATA + 0x60);
@@ -2599,9 +2601,7 @@ struct BGSDecalManager_lambda_c8617226_operator_call_Src {
 extern "C" int32_t BGSDecalManager_lambda_c8617226_operator_call(BGSDecalManager_lambda_c8617226_operator_call_Src* self, BGSDecalManager_lambda_c8617226_operator_call_Obj* peffect, uint8_t* abRemove)
 {
     if (peffect != nullptr) {
-        void** vtable = peffect->vtable;
-        typedef void* (*GetTypeFn)(void*);
-        void* type = reinterpret_cast<GetTypeFn>(vtable[2])(peffect);
+        void* type = (void *)((BSTempEffect *)peffect)->GetRTTI();
         if (type == &BSTempEffectScreenSpaceDecal_ms_RTTI) {
             void** srcVtable = self->vtable;
             void* expected = srcVtable[0];
@@ -2632,9 +2632,7 @@ struct BGSDecalManager_lambda_c8617226_operator_call_Src {
 extern "C" int32_t BGSDecalManager_lambda_1a4c5243_operator_call(BGSDecalManager_lambda_c8617226_operator_call_Src* self, BGSDecalManager_lambda_c8617226_operator_call_Obj* peffect, uint8_t* abRemove)
 {
     if (peffect != nullptr) {
-        void** vtable = peffect->vtable;
-        typedef void* (*GetTypeFn)(void*);
-        void* type = reinterpret_cast<GetTypeFn>(vtable[2])(peffect);
+        void* type = (void *)((BSTempEffect *)peffect)->GetRTTI();
         if (type == &BSTempEffectScreenSpaceDecal_ms_RTTI) {
             void** srcVtable = self->vtable;
             void* expected = srcVtable[0];

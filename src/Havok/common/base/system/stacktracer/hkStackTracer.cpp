@@ -88,10 +88,9 @@ void hkStackTracer::CallTree::operator=(CallTree const& rhs)
     int capacity = m_capacity;
     m_count = 0;
     if (capacity >= 0) {
-        void** vtable = *(void***)allocator;
         Node* nodes = m_nodes;
         int size = (capacity & 0x3fffffff) * 24;
-        ((void (__fastcall *)(hkMemoryAllocator*, Node*, int))vtable[4])(allocator, nodes, size);
+        ((::hkMemoryAllocator *)allocator)->bufFree(nodes, size);
     }
     m_nodes = 0;
     m_capacity = (int)0x80000000;
@@ -892,7 +891,6 @@ hkStackTracerImpl::hkStackTracerImpl()
 
 // @f4 0x1418e4fb0  Havok/common/base/system/stacktracer/hkStackTracer.h:21
 namespace ns_hkStackTracer_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -902,7 +900,7 @@ void hkStackTracer_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }

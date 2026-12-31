@@ -5896,8 +5896,6 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;             // g_con
 extern "C" void* pPlayer_2;             // pPlayer.m_pObject
 extern __declspec(thread) unsigned char Script_m_bSystemOutput;  // console output enabled
 
-typedef void* (__fastcall* Get3DFn)(void* pObject);
-typedef void (__fastcall* SetRefractionFn)(void* pObject, bool bOn, float amount);
 
 // Runtime helper behind dynamic_cast: object, vtable delta, source and target
 // type descriptors, reference flag.
@@ -5945,13 +5943,12 @@ bool Script_SetTargetRefraction(const SCRIPT_PARAMETER* apParameters, const char
     void* pactor = RTDynamicCast(pObject, 0, TESObjectREFR_RTTI_Type_Descriptor, Actor_RTTI_Type_Descriptor, 0);
     if (pactor != nullptr)
     {
-        ((SetRefractionFn)(*(void***)pactor)[0x740 / 8])(pactor, benabled, famount[0]);
+        ((Actor *)pactor)->SetRefraction(benabled, famount[0]);
     }
     else if (pObject != nullptr)
     {
         // Otherwise walk the reference's shader property tree.
-        void** pVtable = *(void***)pObject;
-        pNode = ((Get3DFn)pVtable[0x460 / 8])(pObject);
+        pNode = ((::TESObjectREFR *)pObject)->Get3D();
         if (pNode != nullptr)
         {
             BSLightingShaderProperty_SetRefractionRecurse(pNode, false, 0.0f, false);
@@ -15997,7 +15994,7 @@ bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,const char* apCompil
         if (!v1) {
             return false;
         }
-        self = (uint8_t *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)apRefObject + 0x488))(apRefObject);
+        self = (uint8_t *)((TESObjectREFR *)apRefObject)->GetVisualsRace();
         this_00 = *(uint8_t * *)&((fields::TESObjectREFR *)apRefObject)->data_pObjectReference;
         if ((this_00 == (uint8_t *)0x0) || (this_00[0x1a] != (uint8_t)0x2d)) {
             this_00 = (uint8_t *)0x0;

@@ -31,6 +31,10 @@
 #include "types/PositionPlayerEvent.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "types/BSAnimationGraphManager.h"
+#include "NiAVObject.h"
+#include "shared/QueuedFile.h"
+#include "types/IDDQueueCollection.h"
+#include "types/TESBoundObject.h"
 
 // @f4 0x140d24120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DeferredDeleter_lambda_3917b636_operator_call {
@@ -1298,8 +1302,7 @@ extern __declspec(thread) uint32_t etMemContextS;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void IDDQueueCollection_AddToQueue_TESBoundObject(char* self, char* aObject, char* aQueue)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
+    uint8_t result2 = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
     if (result2 != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x56;
@@ -1320,8 +1323,7 @@ extern __declspec(thread) uint32_t etMemContextS;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void IDDQueueCollection_AddToQueue_MuzzleFlash(char* self, char* aObject, char* aQueue)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
+    uint8_t result2 = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
     if (result2 != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x56;
@@ -1342,8 +1344,7 @@ extern __declspec(thread) uint32_t etMemContextS;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void IDDQueueCollection_AddToQueue_MovieResource(char* self, char* aObject, char* aQueue)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
+    uint8_t result2 = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
     if (result2 != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x46;
@@ -1364,8 +1365,7 @@ extern __declspec(thread) uint32_t etMemContextS;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void IDDQueueCollection_AddToQueue_BSPointerHandle(char* self, char* aObject, char* aQueue)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
+    uint8_t result2 = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
     if (result2 != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x56;
@@ -1386,8 +1386,7 @@ extern __declspec(thread) uint32_t etMemContextS;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void IDDQueueCollection_AddToQueue_BipedAnim(char* self, char* aObject, char* aQueue)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
+    uint8_t result2 = reinterpret_cast<IDDQueueCollection*>(self)->IsDeletingDefferred();
     if (result2 != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x56;
@@ -7194,8 +7193,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_QueuedFile_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 48)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<QueuedFile*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);
@@ -9242,11 +9240,7 @@ extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject(Cls* se
         }
         *reinterpret_cast<void**>(pallocedObj) = nw;
         if (old != nullptr) {
-            long v = _InterlockedExchangeAdd(&reinterpret_cast<RefCounted*>(old)->refCount, -1) - 1;
-            if (v == 0) {
-                void** vtbl = *reinterpret_cast<void***>(old);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(old);
-            }
+            reinterpret_cast<NiAVObject*>(old)->DecRefCount();
         }
     }
     BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Add(reinterpret_cast<uint8_t*>(self) + 0x200, pallocedObj);
@@ -9547,8 +9541,7 @@ bool FormPointerCleanupPolicy_BaseObjectQueuePolicy_CleanupItem(char* self, char
     TESDataHandler_ReleaseForm(value1, value2);
     char* value4 = *reinterpret_cast<char**>(arObj);
     if (value4 != 0) {
-        char* value5 = *reinterpret_cast<char**>(value4);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value4))[0](value4, 1);
+        delete reinterpret_cast<TESBoundObject*>(value4);
     }
     return true;
 }

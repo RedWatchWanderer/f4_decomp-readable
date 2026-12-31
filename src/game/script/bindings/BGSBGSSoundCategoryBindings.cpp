@@ -10,6 +10,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
 #include "types/BSSoundCategoryHandle.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413b78d0  game/script/bindings/BGSBGSSoundCategoryBindings.cpp:27
 namespace ns_GameScript_mem_SoundCategory_Pause {
@@ -183,8 +184,7 @@ void GameScript_mem_SoundCategory_SetFrequency(void* apVM, void* auiStackID, Hol
 void GameScript_BindBGSSoundCategoryTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x86, "SoundCategory");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x86, "SoundCategory");
 }
 
 // @f4 0x1413b7e70  bsscript/bsscriptnativefunctionimpl.inl:56

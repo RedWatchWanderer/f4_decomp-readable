@@ -1,5 +1,6 @@
 // Functions of bsmain/BSProceduralGeometry in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/INISettingCollection.h"
 
 // @f4 0x142af4e20  bsmain/BSProceduralGeometry.cpp:29
 namespace ns_init_fBendableSplineSagPct {
@@ -16,7 +17,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fBendableSplineSagPct);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fBendableSplineSagPct);
     etMemContextS = prev;
     atexit_atonexit(atexit_fBendableSplineSagPct);
 }
@@ -36,7 +37,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct);
 }

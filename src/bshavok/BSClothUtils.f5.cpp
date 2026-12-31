@@ -1,5 +1,6 @@
 // Functions of bshavok/BSClothUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/INISettingCollection.h"
 
 // @f4 0x142af8200  bshavok/BSClothUtils.cpp:1096
 namespace ns_init_BSClothUtils_fMaxBoneSpeedBeforeDefaultStiffness {
@@ -16,7 +17,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSClothUtils_fMaxBoneSpeedBeforeDefaultStiffness);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSClothUtils_fMaxBoneSpeedBeforeDefaultStiffness);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSClothUtils_fMaxBoneSpeedBeforeDefaultStiffness);
 }
@@ -37,7 +38,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSClothUtils_fMaxRootAngleBeforeTeleport);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSClothUtils_fMaxRootAngleBeforeTeleport);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSClothUtils_fMaxRootAngleBeforeTeleport);
 }
@@ -57,7 +58,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSClothUtils_fMaxRootDistanceBeforeTeleport);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSClothUtils_fMaxRootDistanceBeforeTeleport);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSClothUtils_fMaxRootDistanceBeforeTeleport);
 }

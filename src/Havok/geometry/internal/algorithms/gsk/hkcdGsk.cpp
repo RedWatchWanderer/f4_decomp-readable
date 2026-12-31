@@ -401,7 +401,6 @@ void hkcdGskBase_RayCastShapeInterface_hkcdGsk_Vector4Shape_operator_delete(void
 
 // @f4 0x141516410  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.h:84
 namespace ns_hkcdGskBase_ShapeInterface_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -411,7 +410,7 @@ void hkcdGskBase_ShapeInterface_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -419,7 +418,6 @@ void hkcdGskBase_ShapeInterface_operator_delete(int64_t p)
 
 // @f4 0x141516490
 namespace ns_hkcdGskBase_RayCastShapeInterface_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkcdGskBase_ShapeInterface_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -431,7 +429,7 @@ uint64_t * hkcdGskBase_RayCastShapeInterface_scalar_deleting_dtor(uint64_t *self
   *self = reinterpret_cast<uint64_t>(hkcdGskBase_ShapeInterface_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(self), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)self, 0x10);
   }
   return self;
 }
@@ -439,7 +437,6 @@ uint64_t * hkcdGskBase_RayCastShapeInterface_scalar_deleting_dtor(uint64_t *self
 
 // @f4 0x1415164d0
 namespace ns_hkcdGskBase_ShapeInterface_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkcdGskBase_ShapeInterface_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -451,7 +448,7 @@ uint64_t * hkcdGskBase_ShapeInterface_scalar_deleting_dtor(uint64_t *argument1,u
   *argument1 = reinterpret_cast<uint64_t>(hkcdGskBase_ShapeInterface_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -459,7 +456,6 @@ uint64_t * hkcdGskBase_ShapeInterface_scalar_deleting_dtor(uint64_t *argument1,u
 
 // @f4 0x141516510
 namespace ns_hkcdGsk_Vector4ShapeInterface_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkcdGskBase_ShapeInterface_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -471,7 +467,7 @@ uint64_t * hkcdGsk_Vector4ShapeInterface_scalar_deleting_dtor(uint64_t *argument
   *argument1 = reinterpret_cast<uint64_t>(hkcdGskBase_ShapeInterface_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }

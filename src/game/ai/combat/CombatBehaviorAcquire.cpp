@@ -86,6 +86,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "types/CombatBehaviorAccessors.h"
 #include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1410cc4e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorAcquire_lambda_3917b636_operator_call {
@@ -6602,8 +6603,7 @@ static inline void HeapFree(void* ptr) {
 void* CombatBehaviorFindObject_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[3]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
     }
     BSTArray_CombatBehaviorFindObject_ObjectData_BSTArrayHeapAllocator_dtor(self);
     if (flags & 1) {
@@ -8855,8 +8855,7 @@ extern "C" RefCounted** CombatBehaviorContextAcquireObject_RetrievePath(Holder* 
     if (old != nullptr) {
         self->ptr = nullptr;
         if (_InterlockedDecrement(&old->refCount) == 0) {
-            void** vtbl = reinterpret_cast<void**>(old->vtable);
-            reinterpret_cast<void(*)(RefCounted*)>(vtbl[1])(old);
+            reinterpret_cast<CombatPath*>(old)->DeleteThis();
         }
     }
     return out;

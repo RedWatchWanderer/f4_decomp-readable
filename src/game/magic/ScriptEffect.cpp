@@ -159,9 +159,8 @@ void ScriptEffect_Finish(char* self)
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>((self + 0x58));
         if (value2 != 0) {
-            char* value3 = *reinterpret_cast<char**>(value2);
             char* value4 = *reinterpret_cast<char**>((self + 0xA0));
-            char* result5 = (*reinterpret_cast<char* (***)(char*)>(value2))[2](value2);
+            char* result5 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(value2)->GetTargetStatsObject());
             char* value6 = *reinterpret_cast<char**>((self + 0x98));
             Script_RunScriptEffectFinish(value6, result5, value4);
         }

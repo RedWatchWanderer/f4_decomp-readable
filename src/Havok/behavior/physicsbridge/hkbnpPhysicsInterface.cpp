@@ -5611,7 +5611,6 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x1418d9880  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal3_MemberSlot_operator_new_hknpBodyCinfo {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -5620,14 +5619,13 @@ void hkSignal3_MemberSlot_operator_new_hknpBodyCinfo(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x28));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
   return;
 }
 }   // namespace ns_hkSignal3_MemberSlot_operator_new_hknpBodyCinfo
 
 // @f4 0x1418d98b0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_hkHandle_hkbnpPhysicsInterface {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -5636,14 +5634,13 @@ void hkSignal2_MemberSlot_operator_new_hkHandle_hkbnpPhysicsInterface(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x28));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
   return;
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hkHandle_hkbnpPhysicsInterface
 
 // @f4 0x1418d98e0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpBodyId_hkbnpPhysicsInterface {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -5652,7 +5649,7 @@ void hkSignal2_MemberSlot_operator_new_hknpBodyId_hkbnpPhysicsInterface(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x28));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
   return;
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpBodyId_hkbnpPhysicsInterface

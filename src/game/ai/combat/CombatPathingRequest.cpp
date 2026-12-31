@@ -58,6 +58,7 @@
 #include "types/CombatPathingLocationWeightedGoal.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/PathingStreamLoadGame.h"
 
 // @f4 0x1411ed3e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPathingRequest_lambda_3917b636_operator_call {
@@ -1261,7 +1262,7 @@ void CombatPathingRequest::LoadGame(BGSLoadGameBuffer * apLoadGameBuffer)
             decref_20(v1, v2);
         }
     }
-    (*(void (**)(int64_t *, uint8_t *))(stream[0] + 0x70))(stream,self + 0x160);
+    ((PathingStreamLoadGame *)stream)->DoReadPathingSolution((void *)(self + 0x160));
     CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a1);
     PathingStreamLoadGame_dtor((uint8_t *)stream);
     return;
@@ -1434,7 +1435,6 @@ void CombatPathingRequestAdapter::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) 
 
 // @f4 0x1411ee7e0  game/ai/combat/CombatPathingRequest.cpp:443
 namespace ns_CombatPathingRequestAdapter_LoadGame {
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
 void CombatPathingRequest_LoadGame();
 void PathingStreamLoadGame_ctor(uint64_t, uint64_t);
 void PathingStreamLoadGame_dtor(uint64_t);
@@ -1446,7 +1446,7 @@ void CombatPathingRequestAdapter_LoadGame(int64_t self,uint64_t apLoadGameBuffer
 
   CombatPathingRequest_LoadGame();
   PathingStreamLoadGame_ctor((uint64_t)(stream),(uint64_t)(apLoadGameBuffer));
-  (*reinterpret_cast<const StoredCallback1*>((stream[0] + 0x68)))((uint64_t)(stream), (uint64_t)(self + 0x168));
+  reinterpret_cast<PathingStreamLoadGame*>(stream)->DoReadPathingRequest(reinterpret_cast<void*>(self + 0x168));
   PathingStreamLoadGame_dtor((uint64_t)(stream));
   return;
 }
@@ -7111,8 +7111,6 @@ struct BSNavmeshInfoMap {
     virtual void GetNavMeshInfoFixID();
     virtual __int64 GetNavmeshInfo(int);
 };
-typedef void (*Callback)(__int64, __int64);
-typedef unsigned char (*Callback2)(__int64, __int64);
 
 extern __int64 BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
@@ -7133,10 +7131,10 @@ unsigned char BSPathingStream_Trait_BSNavmeshTriLocation_Read(__int64 obj, __int
         *(int*)arVal = 0;
         *(int*)(arVal + 4) = 0;
     }
-    ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x30))(obj, arVal + 8);
-    ((Callback)*(__int64*)((char*)*(__int64*)obj + 8))(obj, arVal + 16);
-    ((Callback)*(__int64*)((char*)*(__int64*)obj + 8))(obj, arVal + 20);
-    ((Callback2)*(__int64*)((char*)*(__int64*)obj + 8))(obj, arVal + 24);
+    ((::BSPathingStreamRead *)obj)->DoRead(*(unsigned short *)(arVal + 8));
+    ((::BSPathingStreamRead *)obj)->DoRead(*(float *)(arVal + 16));
+    ((::BSPathingStreamRead *)obj)->DoRead(*(float *)(arVal + 20));
+    ((::BSPathingStreamRead *)obj)->DoRead(*(float *)(arVal + 24));
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshTriLocation_Read

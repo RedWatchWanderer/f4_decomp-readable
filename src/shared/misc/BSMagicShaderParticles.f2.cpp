@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "fields/BSMagicShaderParticles.h"
 #include "fields/NiNode.h"
+#include "types/NiNode.h"
 
 // @f4 0x1401cc790  shared/misc/BSMagicShaderParticles.cpp:156
 extern uint8_t MSParticleRootName;
@@ -46,7 +47,7 @@ void BSMagicShaderParticles_Apply_NiNode(uint8_t *self,uint8_t *apNode,uint32_t 
         NiObjectNET_SetName(*(uint64_t *)&((fields::BSMagicShaderParticles *)self)->spParticlesRoot_m_pObject,(uint64_t *)(&MSParticleRootName));
         spParticlesRoot_m_pObject3 = *(int64_t * *)&((fields::BSMagicShaderParticles *)self)->spParticlesRoot_m_pObject;
         if (bit_14(*(uint64_t *)(spParticlesRoot_m_pObject3 + 0x21))) {
-            v3 = (*(int64_t (**)(int64_t *))(*spParticlesRoot_m_pObject3 + 0x30))(spParticlesRoot_m_pObject3);
+            v3 = (int64_t)((NiNode *)spParticlesRoot_m_pObject3)->IsFadeNode();
             if (v3 != 0) {
                 *(uint32_t *)(v3 + 0x1b4) = 0x3f800000;
                 *(uint32_t *)(v3 + 0x1a4) = 0x3f800000;
@@ -55,7 +56,7 @@ void BSMagicShaderParticles_Apply_NiNode(uint8_t *self,uint8_t *apNode,uint32_t 
             }
         }
         BSMagicShaderParticles_Update3D(self,apNode);
-        (*(void (**)(uint8_t *, uint64_t, bool))(*(int64_t *)apNode + 0x1d0))(apNode,*(uint64_t *)&((fields::BSMagicShaderParticles *)self)->spParticlesRoot_m_pObject,true);
+        ((NiNode *)apNode)->AttachChild((NiAVObject *)(*(uint64_t *)&((fields::BSMagicShaderParticles *)self)->spParticlesRoot_m_pObject), true);
         *(float *)(*(int64_t *)&((fields::BSMagicShaderParticles *)self)->spParticlesRoot_m_pObject + 0x6c) = fabsf(1.0f / ((fields::NiNode *)apNode)->m_kLocal_m_fScale);
         self[0x11] = (uint8_t)0x1;
     }

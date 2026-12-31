@@ -51,6 +51,9 @@
 #include "enums/MENU_RENDER_CONTEXT.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "shared/IOTask.h"
+#include "types/BSGeometry.h"
+#include "types/BSShaderProperty.h"
+#include "types/NiNode.h"
 
 // @f4 0x140beddf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
@@ -1393,18 +1396,16 @@ extern "C" void BSShaderProperty_SetMaterial(void* self, void* ptr, bool flag);
 
 extern "C" uint32_t WorkshopMenu_lambda_aedd03bc_operator_call(void* self, void* apGeom)
 {
-    void* vtable = *reinterpret_cast<void**>(apGeom);
     void* inner = *reinterpret_cast<void**>(self);
     void* target = *reinterpret_cast<void**>(inner);
     void* obj = apGeom;
-    reinterpret_cast<void(*)(void*, void*)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x150))(obj, target);
+    reinterpret_cast<BSGeometry*>(obj)->AttachProperty(reinterpret_cast<NiAlphaProperty*>(target));
     void* psp = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apGeom) + 0x138);
     if (psp != nullptr) {
         void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(psp) + 0x58);
         BSShaderProperty_SetMaterial(psp, p, true);
-        void* nvtable = *reinterpret_cast<void**>(psp);
         float f = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 8);
-        reinterpret_cast<void(*)(void*, float)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(nvtable) + 0x190))(psp, f);
+        reinterpret_cast<BSShaderProperty*>(psp)->SetMaterialAlpha(f);
     }
     return BSVisit::Continue;
 }
@@ -1430,12 +1431,7 @@ extern "C" bool Workshop_NewItemQueued()
     }
     if (ptr != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
     return bl;
 }
@@ -1443,7 +1439,6 @@ extern "C" bool Workshop_NewItemQueued()
 
 // @f4 0x140bf8390  game/interface/menus/WorkshopMenu.cpp:1479
 namespace ns_WorkshopMenu_lambda_7802e7d6_operator_call {
-typedef unsigned char (*Callback)(__int64);
 typedef unsigned char (*Callback2)(__int64, __int64);
 
 extern volatile __int64 BSTSingletonSDMBase_pinstanceS_FavoritesManager;
@@ -1475,7 +1470,7 @@ int WorkshopMenu_lambda_7802e7d6_operator_call(__int64 obj, __int64 apForm, int 
     __int64 value2;
     unsigned int value3;
 
-    if (((Callback)*(__int64*)((char*)*(__int64*)apForm + 0x170))(apForm) != 0) {
+    if (((TESForm *)apForm)->IsBoundObject() != 0) {
         Help_2(ptr, apForm, index);
         if (index != 0) {
             ptr2 = *(__int64*)obj;
@@ -7100,19 +7095,11 @@ void WorkshopMenuGeometry_dtor(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x28));
     if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-        if (interlockedDecrement == 0) {
-            char* value3 = *reinterpret_cast<char**>(value1);
-            (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
-        }
+        reinterpret_cast<NiNode*>(value1)->DecRefCount();
     }
     char* value5 = *reinterpret_cast<char**>((self + 0x20));
     if (value5 != 0) {
-        long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((value5 + 0x8)));
-        if (interlockedDecrement2 == 0) {
-            char* value7 = *reinterpret_cast<char**>(value5);
-            (*reinterpret_cast<void (***)(char*)>(value5))[1](value5);
-        }
+        reinterpret_cast<NiNode*>(value5)->DecRefCount();
     }
     SimpleAnimationGraphManagerHolder_dtor(self);
 }

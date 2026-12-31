@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <stddef.h>
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "types/Scaleform_DoubleFormatter.h"
+#include "types/Scaleform_LongFormatter.h"
 
 // @f4 0x1421b4d60  Scaleform/kernel/sf_hash.h:374
 namespace ns_Scaleform_HashSetBase_GetAlt_StringDataPtr {
@@ -5553,14 +5555,13 @@ Object2* Scaleform_BoolFormatter_GetResult(Object* apArg1, Object2* apArg2)
 
 // @f4 0x1421b8630  Scaleform/kernel/SF_MsgFormat.cpp:1360
 namespace ns_Scaleform_DoubleFormatter_GetResult {
-typedef uint64_t (*Callback0R)(void);
 
 int64_t * Scaleform_DoubleFormatter_GetResult(int64_t *argument1,int64_t *argument2)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = ((Callback0R)(*(uint64_t *)(*argument1 + 0x28)))();
+  value2 = ((Scaleform::DoubleFormatter *)argument1)->GetSize();
   value1 = argument1[5];
   argument2[1] = value2;
   *argument2 = value1;
@@ -5570,14 +5571,13 @@ int64_t * Scaleform_DoubleFormatter_GetResult(int64_t *argument1,int64_t *argume
 
 // @f4 0x1421b8660  Scaleform/kernel/SF_MsgFormat.cpp:934
 namespace ns_Scaleform_LongFormatter_GetResult {
-typedef uint64_t (*Callback0R)(void);
 
 int64_t * Scaleform_LongFormatter_GetResult(int64_t *argument1,int64_t *argument2)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = ((Callback0R)(*(uint64_t *)(*argument1 + 0x28)))();
+  value2 = ((Scaleform::LongFormatter *)argument1)->GetSize();
   value1 = argument1[5];
   argument2[1] = value2;
   *argument2 = value1;

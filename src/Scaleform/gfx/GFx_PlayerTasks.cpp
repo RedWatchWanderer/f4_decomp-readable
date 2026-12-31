@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "types/Scaleform_GFx_LoadQueueEntry.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142272120  Scaleform/gfx/GFx_PlayerTasks.cpp:194
 namespace ns_Scaleform_GFx_LoadBinaryTask_ctor {
@@ -84,7 +86,6 @@ LoadQueueEntryMT* Scaleform_GFx_LoadQueueEntryMT_ctor(LoadQueueEntryMT* apArg1, 
 
 // @f4 0x142272810  Scaleform/gfx/GFx_PlayerTasks.cpp:88
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_dtor {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t Scaleform_GFx_LoadQueueEntryMT_vftable[];
 
 void Scaleform_GFx_LoadQueueEntryMT_dtor(uint64_t *self)
@@ -96,7 +97,7 @@ void Scaleform_GFx_LoadQueueEntryMT_dtor(uint64_t *self)
   if (value1 == (uint64_t *)0x0) {
     return;
   }
-                     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
+                     delete (Scaleform::GFx::LoadQueueEntry *)value1;
   return;
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_dtor
@@ -552,8 +553,7 @@ LoadQueueEntryMT_LoadBinary* Scaleform_GFx_LoadQueueEntryMT_LoadBinary_scalar_de
     if (flags & 1)
     {
         void* manager = Scaleform_Memory_pGlobalHeap;
-        void** vtbl = *static_cast<void***>(manager);
-        reinterpret_cast<void (*)(void*, LoadQueueEntryMT_LoadBinary*)>(vtbl[12])(manager, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(manager)->Free(self);
     }
 
     return self;
@@ -604,8 +604,7 @@ LoadQueueEntryMT_LoadVars* Scaleform_GFx_LoadQueueEntryMT_LoadVars_scalar_deleti
     if (flags & 1)
     {
         void* manager = Scaleform_Memory_pGlobalHeap;
-        void** vtbl = *static_cast<void***>(manager);
-        reinterpret_cast<void (*)(void*, LoadQueueEntryMT_LoadVars*)>(vtbl[12])(manager, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(manager)->Free(self);
     }
 
     return self;

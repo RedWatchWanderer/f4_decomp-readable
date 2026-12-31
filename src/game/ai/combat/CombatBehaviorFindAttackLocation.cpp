@@ -109,6 +109,7 @@
 #include "types/CombatController.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x141107520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorFindAttackLocation_lambda_3917b636_operator_call {
@@ -9215,8 +9216,7 @@ static inline void HeapFree(void* ptr) {
 void* CombatBehaviorFindAllyAttackLocation_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -9307,8 +9307,7 @@ static inline void HeapFree(void* ptr) {
 void* CombatBehaviorFindHoldPositionAttackLocation_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
     }
     if (flags & 1) {
         HeapFree(self);

@@ -3940,7 +3940,7 @@ void TESRace::GetBodyMorphBoneBaseScalesFilename(SEX aeSex, BGSCharacterMorph::W
     char *v1;
 
     v1 = ((char *)(GetBodyMorphName(a2)));
-    BSsprintf(apBuffer, auiBufferSize, (char const *)("Meshes\\Actors\\Character\\CharacterAssets\\%sBoneScales%s%s.txt"), ((*(uint64_t (**)(uint8_t *))(*(int64_t *)self + 0x1d0))(self)), (&sexName)[(int)a1], v1);
+    BSsprintf(apBuffer, auiBufferSize, (char const *)("Meshes\\Actors\\Character\\CharacterAssets\\%sBoneScales%s%s.txt"), ((uint64_t)((TESForm *)self)->GetFormEditorID()), (&sexName)[(int)a1], v1);
     return;
 }
 }   // namespace ns_TESRace_GetBodyMorphBoneBaseScalesFilename

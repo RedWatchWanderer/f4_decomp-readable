@@ -10,6 +10,7 @@
 #include "fields/NiPSysAirFieldModifier.h"
 #include "types/NiRTTI.h"
 #include "types/NiCloningProcess.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c68230  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:310
 namespace ns_NiPSysAirFieldModifier_CreateClone {
@@ -171,12 +172,6 @@ void NiPSysAirFieldModifier_RegisterStreamables(void)
 
 // @f4 0x141c68490  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:388
 namespace ns_NiPSysAirFieldModifier_SaveBinary {
-typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback3)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback4)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback5)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback6)(uint64_t, uint64_t, uint64_t);
 void NiPSysFieldModifier_SaveBinary();
 void NiPoint3_SaveBinary(uint64_t, uint64_t);
 
@@ -196,13 +191,13 @@ void NiPSysAirFieldModifier_SaveBinary(int64_t self,int64_t kStream)
 
   value1 = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x78), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x78), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x7c), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x7c), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
@@ -210,7 +205,7 @@ void NiPSysAirFieldModifier_SaveBinary(int64_t self,int64_t kStream)
 
   value1 = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(kBool), (uint64_t)(1));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
 
   value1[1] = value1[1] + value2;
 
@@ -218,7 +213,7 @@ void NiPSysAirFieldModifier_SaveBinary(int64_t self,int64_t kStream)
 
   value1 = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(kBool), (uint64_t)(1));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
 
   value1[1] = value1[1] + value2;
 
@@ -226,13 +221,13 @@ void NiPSysAirFieldModifier_SaveBinary(int64_t self,int64_t kStream)
 
   value1 = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(kBool), (uint64_t)(1));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
 
   value1[1] = value1[1] + value2;
 
   value1 = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = (*reinterpret_cast<const StoredCallback6*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x84), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x84), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 

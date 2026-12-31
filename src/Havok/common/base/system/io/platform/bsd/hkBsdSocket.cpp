@@ -374,8 +374,7 @@ hkResult hkBsdSocket::setBlocking(hkBool blocking)
 
 hkResult hkBsdSocket::createSocket()
 {
-    void** vt = *(void***)this;
-    ((void (__fastcall*)(void*))vt[5])(this);
+    ((hkBsdSocket *)this)->close();
 
     OSVERSIONINFOEXW osvi = { sizeof(OSVERSIONINFOEXW), 0, 0, 0, 0, {0}, 0, 0, 0, 0, 0 };
 

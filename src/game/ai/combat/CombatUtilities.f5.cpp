@@ -1015,7 +1015,7 @@ public:
     bool FightsInWater() const;
     bool GoesOverWater() const;
     float GetFloatHeight() const;
-    bool IsFlyer() const { return (*(bool (***)(const Actor*))this)[90](this); }
+    bool IsFlyer() const { return ((::Actor *)this)->DoesFloat(); }
 };
 extern float Actor_GetForwardLength(Actor const* self);
 extern float TESObjectREFR_GetModelBoundSize(TESObjectREFR const* self);

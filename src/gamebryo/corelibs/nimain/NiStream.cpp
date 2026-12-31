@@ -51,6 +51,7 @@
 #include "types/NiTriBasedGeom.h"
 #include "types/NiTriShape.h"
 #include "types/bhkNPCollisionObject.h"
+#include "types/NiFile.h"
 
 // @f4 0x141bb94c0  gamebryo/corelibs/nimain/NiStream.cpp:396
 namespace ns_NiStream_RemoveAllObjects {
@@ -119,8 +120,7 @@ extern "C" bool NiStream_Save_char(NiStream* self, const char* pcFileName)
     }
     void* pkOstr = NiFile_GetFile(rdi, 1, 0x8000);
     if (pkOstr != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(pkOstr);
-        if (reinterpret_cast<bool(*)(void*)>(vtbl[1])(pkOstr)) {
+        if (reinterpret_cast<NiFile*>(pkOstr)->operator bool()) {
             void** selfVtbl = *reinterpret_cast<void***>(self);
             bool bResult = reinterpret_cast<bool(*)(void*, void*)>(selfVtbl[4])(self, pkOstr);
             void** objVtbl = *reinterpret_cast<void***>(pkOstr);

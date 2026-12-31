@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <float.h>
 #include <xmmintrin.h>
+#include "types/Scaleform_Render_ShapeDataInterface.h"
 
 // @f4 0x1421d05c0  Scaleform/render/Render_HitTest.h:189
 namespace ns_Scaleform_Render_AddStrokeToSorter_Scaleform_Render_Matrix2x4_float {
@@ -1794,7 +1795,6 @@ template bool HitTestShapeStrokes<TransformerBase>(const ShapeDataInterface& sha
 }   // namespace ns_Scaleform_Render_HitTestShapeStrokes_Scaleform_Render_TransformerBase
 
 // @f4 0x1421d6840  Scaleform/render/render_shapedatadefs.h:264
-typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 extern uint64_t security_cookie;
 
 int Scaleform_Render_ShapeDataInterface_CountPathEdges(int64_t *self,uint64_t pos)
@@ -1807,10 +1807,10 @@ int Scaleform_Render_ShapeDataInterface_CountPathEdges(int64_t *self,uint64_t po
 
   frame10 = security_cookie ^ (uint64_t)buffer48;
   index = 0;
-  value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(pos), (uint64_t)(buffer28)));
+  value1 = (int32_t)(((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)buffer28));
   while (value1 != 0) {
     index = index + 1;
-    value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(pos), (uint64_t)(buffer28)));
+    value1 = (int32_t)(((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)buffer28));
   }
   return index;
 }

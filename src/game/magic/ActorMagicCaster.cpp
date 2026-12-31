@@ -60,6 +60,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/IO_TASK_PRIORITY.h"
 #include "enums/MagicSystem.h"
+#include "types/MagicItem.h"
 
 // @f4 0x140c52310  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1974,7 +1975,7 @@ enum Delivery { SELF, TOUCH, AIMED, TARGET_ACTOR, TARGET_LOCATION, DELIVERY_COUN
 }
 
 // MagicItem::GetDelivery, slot 107.
-inline MagicSystem::Delivery GetDelivery(MagicItem* apSpell) { return (*reinterpret_cast<MagicSystem::Delivery (***)(MagicItem*)>(apSpell))[107](apSpell); }
+inline MagicSystem::Delivery GetDelivery(MagicItem* apSpell) { return (MagicSystem :: Delivery)reinterpret_cast< ::MagicItem*>(apSpell)->GetDelivery(); }
 
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator;
@@ -3149,11 +3150,11 @@ NiAVObject* ActorMagicCaster::GetThirdPersonMagicNode()
 
     const BSFixedString& name = GetMagicCastingNodeName(*(unsigned int*)(this + 0xf4));
     PlayerCharacter* owner = *(PlayerCharacter**)(this + 0xb8);
-    NiAVObject* parent = ((NiAVObject* (*)(PlayerCharacter*, int))(*(void***)owner)[0x458 / 8])(owner, 0);
+    NiAVObject* parent = (NiAVObject *)((Actor *)owner)->Get3D(false);
     NiAVObject* pobj = BSUtilities::GetObjectByName(parent, name, true, true);
     if (pobj)
     {
-        return ((NiAVObject* (*)(NiAVObject*))(*(void***)pobj)[0x20 / 8])(pobj);
+        return (NiAVObject *)((::NiAVObject *)pobj)->IsNode();
     }
     return 0;
 }

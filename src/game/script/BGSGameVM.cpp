@@ -57,6 +57,8 @@
 #include "types/GridCellArray.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "types/GameScript_DelayFunctor.h"
+#include "types/GameScript_HandlePolicy.h"
 
 // @f4 0x141370c60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameVM_lambda_3917b636_operator_call {
@@ -791,11 +793,11 @@ void GameVM_UnregisterForAllEvents_BSTSmartPointer(char* self, char* apObject)
     GameScript_AnimCallbackMgr_RemoveAllEvents(value1);
     char* value3 = *reinterpret_cast<char**>((self + 0x1E0));
     char* value4 = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
-    char* result5 = (*reinterpret_cast<char* (***)(char*)>((self + 0x1E0)))[6]((self + 0x1E0));
+    char* result5 = reinterpret_cast<char*>(reinterpret_cast<GameScript::HandlePolicy*>(self + 0x1E0)->EmptyHandle());
     GameScript_CombatEventHandler_UnregisterForAllHitEvents(value4, apObject, result5);
     char* value7 = *reinterpret_cast<char**>((self + 0x1E0));
     char* value8 = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
-    char* result9 = (*reinterpret_cast<char* (***)(char*)>((self + 0x1E0)))[6]((self + 0x1E0));
+    char* result9 = reinterpret_cast<char*>(reinterpret_cast<GameScript::HandlePolicy*>(self + 0x1E0)->EmptyHandle());
     GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(value8, apObject, result9);
     char* value11 = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
     GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(value11, apObject);
@@ -1364,7 +1366,6 @@ BSEventNotifyControl GameVM::ProcessEvent(TESInitScriptEvent const& arEvt, BSTEv
 
 // @f4 0x1413737a0  game/script/BGSGameVM.cpp:1530
 namespace ns_GameVM_ProcessEvent_TESResolveNPCTemplatesEvent {
-typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint64_t);
 void GameScript_ObjectBindPolicy_ResolveNPCTemplate(uint64_t, uint64_t);
 
@@ -1380,7 +1381,7 @@ uint64_t GameVM_ProcessEvent_TESResolveNPCTemplatesEvent(int64_t self,uint32_t *
 
   if ((formByNumericID != 0) && (*(char *)(formByNumericID + 0x1a) == '-')) {
 
-    hnpcHandle = (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(self + 0x1a0) + 0x38)))((uint64_t)((int64_t *)(self + 0x1a0)), (uint64_t)(0x2d), (uint64_t)(formByNumericID));
+    hnpcHandle = reinterpret_cast<GameScript::HandlePolicy*>(self + 0x1a0)->GetHandleForObject(0x2d, reinterpret_cast<const void*>(formByNumericID));
 
     GameScript_ObjectBindPolicy_ResolveNPCTemplate((uint64_t)(self + 0x248),(uint64_t)(hnpcHandle));
 
@@ -1407,7 +1408,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 void GameVM_ForceReleaseObject(char* self, char* aObject)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x1E0));
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>((self + 0x1E0)))[6]((self + 0x1E0));
+    char* result2 = reinterpret_cast<char*>(reinterpret_cast<GameScript::HandlePolicy*>(self + 0x1E0)->EmptyHandle());
     if (aObject != result2) {
         GameVM_UnregisterForAllEvents_uint64(self, aObject);
         GameScript_ObjectBindPolicy_HandleObjectDeletion((self + 0x288), aObject);
@@ -5168,7 +5169,7 @@ void BGSGameVM_lambda_381c7b3e_operator_call(char* self, char* aMessage)
     char* value2 = *reinterpret_cast<char**>((self + 0x8));
     char* value3 = *reinterpret_cast<char**>(self);
     char* value4 = *reinterpret_cast<char**>((value2 + 0x1E0));
-    (*reinterpret_cast<void (***)(char*, char*, uint64_t*)>((value2 + 0x1E0)))[15]((value2 + 0x1E0), value3, &out2);
+    reinterpret_cast<GameScript::HandlePolicy*>(value2 + 0x1E0)->ConvertHandleToString(reinterpret_cast<unsigned __int64>(value3), *reinterpret_cast<BSFixedString*>(&out2));
     buffer.f400 = 0;
     buffer.f408 = 0;
     char* result6 = BSFixedString_QString(&out2);
@@ -12499,8 +12500,7 @@ static inline void HeapFree(void* ptr) {
 void* BSTSmartPointer_scalar_deleting_dtor_DelayFunctor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<GameScript::DelayFunctor*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);

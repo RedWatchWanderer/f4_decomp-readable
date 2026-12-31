@@ -1,5 +1,6 @@
 // Functions of shared/audio/BGSAudioMonitors in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/INISettingCollection.h"
 
 // @f4 0x142a6dca0  shared/audio/BGSAudioMonitors.cpp:43
 namespace ns_init_fAudioRumbleBigExponent {
@@ -16,7 +17,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fAudioRumbleBigExponent);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fAudioRumbleBigExponent);
     etMemContextS = prev;
     atexit_atonexit(atexit_fAudioRumbleBigExponent);
 }
@@ -37,7 +38,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fAudioRumbleSmallExponent);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fAudioRumbleSmallExponent);
     etMemContextS = prev;
     atexit_atonexit(atexit_fAudioRumbleSmallExponent);
 }
@@ -58,7 +59,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fBigRumbleDecayHalflife);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fBigRumbleDecayHalflife);
     etMemContextS = prev;
     atexit_atonexit(atexit_fBigRumbleDecayHalflife);
 }
@@ -79,7 +80,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fSidechainDecayHalflife);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSidechainDecayHalflife);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSidechainDecayHalflife);
 }
@@ -99,7 +100,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fSmallRumbleDecayHalflife);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSmallRumbleDecayHalflife);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSmallRumbleDecayHalflife);
 }

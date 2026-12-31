@@ -23,6 +23,7 @@
 #include "AITimeStamp.h"
 #include "types/ActorKnowledge.h"
 #include "enums/BSContainer.h"
+#include "types/DetectionState.h"
 
 // @f4 0x140f5d120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorKnowledge_lambda_3917b636_operator_call {
@@ -494,9 +495,8 @@ extern "C" int ActorKnowledge_lambda_9a28fc3d_operator_call(Cls* self, void** sp
 {
     void* rcx = *splistener;
     void* rax = self->unk00;
-    void** r9 = *reinterpret_cast<void***>(rcx);
     void* rdx = *reinterpret_cast<void**>(rax);
-    int epriority = reinterpret_cast<int(*)(void*, void*)>(r9[2])(rcx, rdx);
+    int epriority = reinterpret_cast<DetectionListener*>(rcx)->DetectionUpdated(reinterpret_cast<ActorKnowledge*>(rdx));
     if (epriority != 0 && *self->unk08 == 0) {
         int* rcx2 = self->unk18;
         if (epriority > *rcx2) {
@@ -505,8 +505,7 @@ extern "C" int ActorKnowledge_lambda_9a28fc3d_operator_call(Cls* self, void** sp
     } else {
         void* rcx3 = *splistener;
         void* rdx3 = self->unk10;
-        void** rax3 = *reinterpret_cast<void***>(rcx3);
-        reinterpret_cast<void(*)(void*, void*)>(rax3[4])(rcx3, rdx3);
+        reinterpret_cast<DetectionListener*>(rcx3)->DetectionListenerRemoved(reinterpret_cast<ActorKnowledge*>(rdx3));
         *abRemove = 1;
     }
     return 1;
@@ -1032,10 +1031,7 @@ extern "C" void ActorKnowledge_dtor(ActorKnowledge* self)
     BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(self) + 0x30);
     NiRefObject* ref = self->spDetectionState;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(ref);
-            reinterpret_cast<void(*)(void*)>(vt[1])(ref);
-        }
+        reinterpret_cast<DetectionState*>(ref)->DecRefCount();
     }
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -1095,9 +1091,8 @@ static inline void HeapFree(void* ptr) {
 
 void* NiPointer_ActorKnowledge_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<ActorKnowledge*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -1124,9 +1119,8 @@ static inline void HeapFree(void* ptr) {
 
 void* NiPointer_DetectionListener_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<DetectionListener*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

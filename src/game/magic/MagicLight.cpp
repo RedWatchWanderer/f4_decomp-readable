@@ -10,6 +10,8 @@
 #include "NiRefObject.h"
 #include "NiAVObject.h"
 #include "shared/RefCounted.h"
+#include "TESObjectREFR.h"
+#include "types/NiNode.h"
 
 // @f4 0x140c6a1d0  game/magic/MagicLight.cpp:35
 namespace ns_MagicLight_ctor_TESObjectREFR {
@@ -305,11 +307,9 @@ struct MagicLight {
 
 extern "C" void MagicLight_Transfer_TESObjectREFR(MagicLight* self, TESObjectREFR* apRef)
 {
-    void** vtbl = *reinterpret_cast<void***>(apRef);
-    void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(apRef);
+    void* rax = reinterpret_cast< ::TESObjectREFR*>(apRef)->Get3D();
     if (rax != nullptr) {
-        void** vtbl2 = *reinterpret_cast<void***>(apRef);
-        void* rax2 = reinterpret_cast<void*(*)(void*)>(vtbl2[0x8c])(apRef);
+        void* rax2 = reinterpret_cast< ::TESObjectREFR*>(apRef)->Get3D();
         if (self->pLightObject != nullptr) {
             void* rcx = self->pParent;
             if (rcx != rax2) {
@@ -318,16 +318,12 @@ extern "C" void MagicLight_Transfer_TESObjectREFR(MagicLight* self, TESObjectREF
                 }
                 self->pParent = rax2;
                 if (rcx != nullptr) {
-                    if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
-                        void** vtbl3 = *reinterpret_cast<void***>(rcx);
-                        reinterpret_cast<void(*)(void*)>(vtbl3[1])(rcx);
-                    }
+                    reinterpret_cast< ::NiNode*>(rcx)->DecRefCount();
                 }
             }
             void* rcx2 = self->pParent;
             void* rdx = self->LightData_spLight;
-            void** vtbl4 = *reinterpret_cast<void***>(rcx2);
-            reinterpret_cast<void(*)(void*, void*, bool)>(vtbl4[0x3a])(rcx2, rdx, true);
+            reinterpret_cast< ::NiNode*>(rcx2)->AttachChild(reinterpret_cast<NiAVObject*>(rdx), true);
         }
     }
 }

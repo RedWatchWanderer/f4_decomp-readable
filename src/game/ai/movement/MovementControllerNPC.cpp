@@ -51,6 +51,8 @@
 #include "types/MovementAgent.h"
 #include "types/BSPathingStreamWrite.h"
 #include "enums/BSContainer.h"
+#include "shared/IMovementSetTweener.h"
+#include "types/MovementControllerNPC.h"
 
 // @f4 0x140f27460  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementControllerNPC_lambda_3917b636_operator_call {
@@ -2276,13 +2278,11 @@ extern "C" void MovementControllerNPC_DoSetMotionDrivenControls(MovementControll
         return;
     }
     self->eMovementType = 1;
-    void* psetTweener = reinterpret_cast<void* (*)(MovementControllerNPC*, void*)>(
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->vtable) + 0x18))(self, &IMovementSetTweener_TypeString);
+    void* psetTweener = reinterpret_cast< ::MovementControllerNPC*>(self)->GetInterface(*reinterpret_cast<const BSFixedString*>(&IMovementSetTweener_TypeString));
     if (psetTweener == nullptr) {
         return;
     }
-    void** vt = *reinterpret_cast<void***>(psetTweener);
-    reinterpret_cast<void (*)(void*)>(vt[2])(psetTweener);
+    reinterpret_cast<IMovementSetTweener*>(psetTweener)->ClearTweenerData();
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenControls
 
@@ -6276,8 +6276,7 @@ static inline void HeapFree(void* ptr) {
 void* BSTSmartPointer_scalar_deleting_dtor_MovementMessage(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<MovementMessage*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);

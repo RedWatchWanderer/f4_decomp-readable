@@ -1048,11 +1048,7 @@ static inline void AssignRef(void** slot, void* obj)
     }
     *slot = obj;
     if (old != nullptr) {
-        long v = _InterlockedDecrement(&reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(old) + 8)->refCount);
-        if (v == 0) {
-            void** vtbl = *reinterpret_cast<void***>(old);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(old);
-        }
+        reinterpret_cast<NiRefObject*>(old)->DecRefCount();
     }
 }
 

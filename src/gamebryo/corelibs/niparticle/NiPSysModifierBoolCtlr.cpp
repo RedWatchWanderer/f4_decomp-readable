@@ -137,7 +137,6 @@ extern "C" void* NiPSysModifierBoolCtlr_CreatePoseInterpolator(NiPSysModifierBoo
 // @f4 0x141c80a40  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:47
 namespace ns_NiPSysModifierBoolCtlr_SynchronizePoseInterpolator {
 typedef uint64_t (*StoredCallback1)(uint64_t);
-typedef void (*StoredCallback2)(uint64_t, uint64_t);
 extern uint8_t NiBoolInterpolator_ms_RTTI[];
 void NiBoolInterpolator_SetPoseValue(uint64_t, uint64_t);
 
@@ -167,7 +166,7 @@ finish:
       value3 = pkInterp;
     }
   }
-  (*reinterpret_cast<const StoredCallback2*>((*self + 0x208)))((uint64_t)(self), (uint64_t)(auStackX_8));
+  reinterpret_cast<NiPSysModifierBoolCtlr*>(self)->GetTargetBoolValue(*reinterpret_cast<bool*>(auStackX_8));
   NiBoolInterpolator_SetPoseValue((uint64_t)(value3),(uint64_t)(auStackX_8[0]));
   return;
 }

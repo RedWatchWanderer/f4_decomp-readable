@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "shared/TargetStruct.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1423e8f50  Scaleform/kernel/sf_alg.h:564
 void Scaleform_Alg_LowerBoundSliced_LineBuffer_Line(void* apThis, int aiA, void* apB, void* apC, void* apD);
@@ -399,9 +400,8 @@ extern "C" void Scaleform_Render_Text_LineBuffer_dtor(LineBuffer* self)
     uint32_t count = self->unk08;
     Scaleform_Render_Text_LineBuffer_RemoveLines(self, 0, count);
     void* global = Scaleform_Memory_pGlobalHeap;
-    void** vtbl = *reinterpret_cast<void***>(global);
     void* arg = self->unk00;
-    reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(global, arg);
+    reinterpret_cast<Scaleform::MemoryHeap*>(global)->Free(arg);
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_dtor
 

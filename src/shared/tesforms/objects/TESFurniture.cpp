@@ -37,6 +37,7 @@
 #include "types/TESFullName.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140314140  bsmain/BSModelDB.h:365
 namespace ns_TESFurniture_lambda_3763db3e_ctor {
@@ -1442,7 +1443,6 @@ void SetDwordBitAt17CMask80000000(uint32_t* fields, bool enabled) {
 
 // @f4 0x140316d00  shared/tesforms/objects/TESFurniture.cpp:800
 namespace ns_TESFurniture_SetupSpecial {
-typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
 void TESFurniture_SetupSpecial(int64_t self)
@@ -1452,7 +1452,7 @@ void TESFurniture_SetupSpecial(int64_t self)
   char value2;
 
   instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-  value2 = (char)((*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(self + 0xd8) + 8)))((uint64_t)((int64_t *)(self + 0xd8)), (uint64_t)(*(uint64_t *)(instance + 0x708)), (uint64_t)(0)));
+  value2 = (char)(reinterpret_cast<IKeywordFormBase*>(self + 0xd8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x708)), nullptr));
   if (value2 != '\0') {
     ((fields::TESFurniture *)self)->iFurnFlags = ((fields::TESFurniture *)self)->iFurnFlags | 0x20000000;
     return;

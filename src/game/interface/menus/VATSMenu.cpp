@@ -219,8 +219,7 @@ void VATSMenu_dtor(char* self)
     }
     char* value8 = *reinterpret_cast<char**>((self + 0xE8));
     if (value8 != 0) {
-        char* value9 = *reinterpret_cast<char**>(value8);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value8))[0](value8, 1);
+        delete reinterpret_cast<BSGFxDisplayObject*>(value8);
     }
     *reinterpret_cast<char**>((self + 0xE0)) = BSTEventSink_MenuOpenCloseEvent_vftable;
     GameMenuBase_dtor(self);
@@ -770,8 +769,7 @@ bool VATSMenuPrivate::IsValidVATSTarget(const BSPointerHandle<TESObjectREFR, BSU
             if (pActor) {
                 result = VATSMenuPrivate::VATSMenuPrivate_IsValidVATSTarget_Actor(pActor->Actor_GetActorHandle(), abCheckAccumulated);
             } else {
-                typedef RefCountedObject* (__cdecl *VirtualFn)(TESObjectREFR*);
-                RefCountedObject* child = ((VirtualFn*)(*(void**)pRefr))[0x460 / 8](pRefr);
+                RefCountedObject* child = (RefCountedObject *)pRefr->Get3D();
                 if (child)
                     child->AddRef();
                 if (child && (!abCheckAccumulated || child->HasFlag42())) {
@@ -9295,11 +9293,7 @@ void VATSMenuPrivate_PartInfo_dtor(char* self)
     }
     char* value8 = *reinterpret_cast<char**>((self + 0x8));
     if (value8 != 0) {
-        long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((value8 + 0x8)));
-        if (interlockedDecrement2 == 0) {
-            char* value10 = *reinterpret_cast<char**>(value8);
-            (*reinterpret_cast<void (***)(char*)>(value8))[1](value8);
-        }
+        reinterpret_cast<NiAVObject*>(value8)->DecRefCount();
     }
 }
 }   // namespace ns_VATSMenuPrivate_PartInfo_dtor

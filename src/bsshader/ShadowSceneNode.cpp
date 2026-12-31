@@ -62,6 +62,7 @@
 #include "types/BSMultiBoundNode.h"
 #include "types/NiSwitchNode.h"
 #include "types/BSShadowLight.h"
+#include "types/BSDeferredDecal_BSDFDecal.h"
 
 // @f4 0x14280f220  bsshader/ShadowSceneNode.cpp:524
 namespace ns_ShadowSceneNode_PreOnVisible {
@@ -1202,7 +1203,7 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
     for (v3 = 0; v3 < *(uint16_t *)(self + 0x132); v3 = v3 + 1) {
         child = *(int64_t **)(*(int64_t *)(self + 0x128) + (uint64_t)v3 * 8);
         if (child != (int64_t *)0x0) {
-            v2 = (uint8_t *)(*(uint64_t (**)(int64_t *))(*child + 0x20))(child);
+            v2 = (uint8_t *)((NiAVObject *)child)->IsNode();
             if (v2 != (uint8_t *)0x0) {
                 ((BSLight *)(a1))->AddObject((NiAVObject *)(v2), (BSCullingProcess *)((uint8_t *)0x0), false);
             }
@@ -1470,7 +1471,7 @@ void ShadowSceneNode_SetLocalSunLight(uint8_t* self, uint8_t* apLight)
             v1 = 0;
         }
         *(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight = (uint64_t)v1;
-        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(v1) + 0x10))(v1, apLight);
+        ((BSLight *)v1)->SetLight((NiLight *)apLight);
         v2 = v1;
         v3 = apLight;
     } else {
@@ -4163,9 +4164,8 @@ static inline void HeapFree(void* ptr) {
 
 void* NiPointer_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<BSDeferredDecal::BSDFDecal*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -4192,9 +4192,8 @@ static inline void HeapFree(void* ptr) {
 
 void* NiPointer_BSLight_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<BSLight*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

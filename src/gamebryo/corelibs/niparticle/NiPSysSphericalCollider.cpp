@@ -19,6 +19,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiPSysSpawnModifier.h"
 #include "types/NiPSysColliderManager.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c79bc0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:182
 struct CloneContext;
@@ -110,9 +111,7 @@ struct Cls {
 extern "C" void NiPSysSphericalCollider_SaveBinary(Cls* self, void* kStream)
 {
     NiPSysCollider_SaveBinary(self);
-    void** vtbl = *reinterpret_cast<void***>(kStream);
-    typedef void (*Fn58)(void*, void*);
-    reinterpret_cast<Fn58>(vtbl[0x58 / 8])(kStream, self->unk40);
+    reinterpret_cast<NiStream*>(kStream)->SaveLinkID(reinterpret_cast<const NiObject*>(self->unk40));
     void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(kStream) + 0x3a0);
     void** vtbl2 = *reinterpret_cast<void***>(rbx);
     typedef uint64_t (*Fn30)(void*, void*, uint32_t);

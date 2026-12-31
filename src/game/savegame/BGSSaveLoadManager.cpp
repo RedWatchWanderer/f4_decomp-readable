@@ -66,6 +66,8 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/MovementAvoidBoxResultSignal.h"
 #include "types/VATS.h"
+#include "TESObjectREFR.h"
+#include "types/CombatObjectBase.h"
 
 // @f4 0x140cec3b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadManager_lambda_3917b636_operator_call {
@@ -4068,7 +4070,7 @@ uint32_t BGSSaveLoadManager_lambda_50a8b7ee_operator_call(uint64_t self, uint8_t
                     if ((*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != (uint64_t)0)) {
                         if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference + 0x1a) == (uint8_t)0x1b)) {
                             ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apRef) + 0x420))(apRef, 0);
-                            ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apRef) + 0x428))(apRef);
+                            ((TESObjectREFR *)apRef)->InitHavok();
                         }
                     }
                 }
@@ -7342,9 +7344,8 @@ static inline void HeapFree(void* ptr) {
 void* BSTScatterTableEntry_scalar_deleting_dtor_uint64_CombatObjectBase(void** self, uint32_t flags) {
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<CombatObjectBase*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

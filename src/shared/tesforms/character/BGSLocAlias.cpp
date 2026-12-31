@@ -573,9 +573,7 @@ extern "C" void BGSLocAlias_UpdateFromExternalAlias(BGSLocAlias* self)
 extern void *TESQuest_GetAlias_uint(void *owner, uint32_t identifier);
 // src: RTTI for BGSLocAlias, reasoned resolution through the alias owner.
 void *ResolveLocationAlias(void *alias) {
-  typedef void *(*GetOwner)(void *);
-  GetOwner *methods = *static_cast<GetOwner **>(alias);
-  void *ptargetquest = methods[4](alias);
+  void *ptargetquest = ((BGSBaseAlias *)alias)->QExternalQuest();
   if (ptargetquest)
     return TESQuest_GetAlias_uint(ptargetquest,
                          *reinterpret_cast<const uint32_t *>(

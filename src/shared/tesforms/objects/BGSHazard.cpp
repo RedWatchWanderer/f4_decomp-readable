@@ -15,6 +15,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/TESFullName.h"
 #include "types/BGSHazardData.h"
+#include "types/TESModel.h"
 
 // @f4 0x1402ee370  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -656,9 +657,7 @@ extern "C" void BGSHazard_TestHavokLayer(BGSHazard* self)
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     if (BSFixedString_QLength(p + 0x80)) {
         void** obj = reinterpret_cast<void**>(p + 0x78);
-        void** vtable = reinterpret_cast<void**>(*obj);
-        typedef void* (__fastcall *VFunc)(void*);
-        void* result = reinterpret_cast<VFunc>(vtable[7])(obj);
+        void* result = (void *)((TESModel *)obj)->GetModel();
         BGSDebris_TestHavokLayer_char(result);
     }
 }

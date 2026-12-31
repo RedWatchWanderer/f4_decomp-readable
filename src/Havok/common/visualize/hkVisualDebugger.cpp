@@ -121,7 +121,7 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
                 }
 LAB:
 
-    (*(void (**)(int64_t *))(*hkSingleton_hkError_s_instance + 0x58))(hkSingleton_hkError_s_instance);
+    ((hkError *)hkSingleton_hkError_s_instance)->sectionEnd();
     return;
 }
 }   // namespace ns_hkVisualDebugger_capture_hkMemoryTrack
@@ -530,13 +530,12 @@ void hkVisualDebugger::createRequiredAndDefaultProcessList(hkVisualDebuggerClien
 
 // @f4 0x1419c6760  Havok/common/visualize/hkVisualDebugger.cpp:69
 namespace ns_hkVisualDebugger_addContext {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
 void hkVisualDebugger_addContext(int64_t self,int64_t *context)
 {
-  ((Callback2V)(*(uint64_t *)(*context + 0x10)))((uint64_t)(context), (uint64_t)(self));
+  ((hkProcessContext *)context)->setOwner((hkVisualDebugger *)self);
   if (*(uint32_t *)&((fields::hkVisualDebugger *)self)->m_contexts_m_size == (*(uint32_t *)&((fields::hkVisualDebugger *)self)->m_contexts_m_capacityAndFlags & 0x3fffffff)) {
     hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(self + 0x30), (uint64_t)(8));
   }

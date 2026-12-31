@@ -52,6 +52,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/TESHitEvent.h"
 #include "enums/BSContainer.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1412ea370  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptCombatEventHandler_lambda_3917b636_operator_call {
@@ -1288,7 +1289,6 @@ bool CombatEventHandler::ValidRadiationDamageTarget(uint64_t ahTarget)
 
 // @f4 0x1412ec210  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:2098
 namespace ns_GameScript_CombatEventHandler_DumpEventInformationToLog {
-typedef __int64 (*Callback)(__int64);
 extern unsigned char str_s_7[];
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_58947988_vftable[];
 void BSSpinLock_Lock(__int64, int);
@@ -1334,7 +1334,6 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
         int item27;
     } locals;
     __int64 item172;
-    __int64 ptr;
     __int64 value5;
     __int64 value6;
     __int64 value7;
@@ -1360,9 +1359,8 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
     locals.item25 = 0;
     locals.item26 = (unsigned int)0;
     BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(item172, (__int64)str_s_7, apLinePrefix);
-    ptr = *(__int64*)aVM;
     value5 = apLinePrefix;
-    value6 = ((Callback)*(__int64*)(ptr + 0x190))(aVM);
+    value6 = (__int64)(&((BSScript::IVirtualMachine *)aVM)->GetErrorLogger());
     value7 = (__int64)&locals;
     value8 = value6;
     BSScript_ICachedErrorMessage_ctor(value7);

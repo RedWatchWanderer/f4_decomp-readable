@@ -58,8 +58,7 @@ void MovementMessagePathEvent_dtor(char* self)
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value3 = *reinterpret_cast<char**>(value1);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+            delete reinterpret_cast<BSPathingRequest*>(value1);
         }
     }
     *reinterpret_cast<char**>(self) = MovementMessage_vftable;

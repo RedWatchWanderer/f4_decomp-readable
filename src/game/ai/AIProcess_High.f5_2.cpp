@@ -45,6 +45,7 @@
 #include "shared/ProcessLists.h"
 #include "NiPoint3A.h"
 #include "enums/PackageNS.h"
+#include "Actor.h"
 
 // @f4 0x140e4ac30  game/ai/AIProcess_High.cpp:12851
 namespace ns_AIProcess_CheckForGreetingIdleChatter {
@@ -194,7 +195,7 @@ public:
     void* GetVirtual460() { typedef void* (*Fn)(Actor*); return (*(Fn*)(*(char**)this + 0x460))(this); }
     bool GetVirtual270() { typedef bool (*Fn)(Actor*); return (*(Fn*)(*(char**)this + 0x270))(this); }
     bool IsInCombat() { typedef bool (*Fn)(Actor*); return (*(Fn*)(*(char**)this + 0x7f0))(this); }
-    bool GetVirtual600(bool abArg) { typedef bool (*Fn)(Actor*, bool); return (*(Fn*)(*(char**)this + 0x600))(this, abArg); }
+    bool GetVirtual600(bool abArg) { return ((::Actor *)this)->IsDead(abArg); }
 
     ActorHandle GetActorHandle();
     TESNPC* GetNPC() const;

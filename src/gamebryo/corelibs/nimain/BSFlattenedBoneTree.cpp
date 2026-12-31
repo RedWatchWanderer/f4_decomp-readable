@@ -1196,7 +1196,6 @@ struct GetBoneByTransformLambda
     BSFlattenedBoneRef* pResult;
 };
 
-typedef void* (*GetTypeFunction)(NiAVObject*);
 typedef void (*ReleaseFunction)(NiAVObject*);
 
 static void ReleaseReference(NiAVObject* pObject)
@@ -1230,7 +1229,7 @@ BSVisit::BSVisitControl BSFlattenedBoneTree_lambda_697500f7_operator_call(
             return BSVisit::Stop;
         }
 
-        void* type = ((GetTypeFunction*)apObject->vtable)[2](apObject);
+        void* type = (void *)((::NiAVObject *)apObject)->GetRTTI();
         if (type == BSFlattenedBoneTree_ms_RTTI)
         {
             int32_t boneCount = *(int32_t*)(((uint8_t*)(apObject)) + 0x140);

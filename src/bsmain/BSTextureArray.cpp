@@ -31,6 +31,8 @@
 #include "NiPointer.h"
 #include "BSTSingletonSDM.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "types/BSTextureArray_MasterTexture.h"
+#include "types/BSTextureArray_Texture.h"
 
 // @f4 0x141ce5bd0  bsmain/BSTextureArray.cpp:1186
 namespace ns_BSTextureArray_Texture_dtor {
@@ -108,7 +110,6 @@ extern "C" void BSTextureArray_Texture_PreRender(Texture* self)
 
 // @f4 0x141ce5ce0  bsmain/BSTextureArray.cpp:1159
 namespace ns_BSTextureArray_Texture_AddDataFromTexture {
-typedef int (*Callback)(__int64, __int64);
 extern unsigned char str_noname[];
 __int64 BSResource_ID_ctor_char_BSResourceID(__int64, __int64);
 void BSTextureDB_NameContext_ctor(__int64, __int64, int);
@@ -167,7 +168,7 @@ int BSTextureArray_Texture_AddDataFromTexture(__int64 obj, __int64 apName)
     value = 1;
     done:
     BSTextureDB_NameContext_ctor((__int64)&locals.third, (unsigned char)value == 0 ? apName : (__int64)str_noname, value);
-    item362 = ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x150))(obj, BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)locals.item36));
+    item362 = ((BSTextureArray::Texture *)obj)->AddDataFromTexture(*(const BSResource::ID *)BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)locals.item36));
     third2 = (__int64)&locals.third;
     result = item362;
     BSTextureDB_NameContext_dtor(third2);
@@ -2115,9 +2116,8 @@ static inline void HeapFree(void* ptr) {
 
 void* NiPointer_BSTextureArray_MasterTexture_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<BSTextureArray::MasterTexture*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

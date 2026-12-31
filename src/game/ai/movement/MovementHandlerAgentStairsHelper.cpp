@@ -16,6 +16,7 @@
 #include "Actor.h"
 #include "shared/BSTDerivedCreator.h"
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "IMovementState.h"
 
 // @f4 0x140f3a780  bsmain/BSModelDB.h:365
 TwoPointers* MovementHandlerAgentStairsHelper_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -213,9 +214,7 @@ struct Cls {
 extern "C" void MovementHandlerAgentStairsHelper_Activate(Cls* self)
 {
     void* obj = self->obj10;
-    void** vtable = *reinterpret_cast<void***>(obj);
-    typedef uint32_t(__fastcall* Fn)(void*);
-    uint32_t myID = reinterpret_cast<Fn>(vtable[1])(obj);
+    uint32_t myID = reinterpret_cast<IMovementState*>(obj)->DoGetNumericID();
     void* pform = TESForm_GetFormByNumericID(myID);
     if (pform != nullptr && *(reinterpret_cast<uint8_t*>(pform) + 0x1a) == 0x41) {
         self->result20 = pform;

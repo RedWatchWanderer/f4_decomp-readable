@@ -1758,8 +1758,7 @@ extern "C" void BSPathingNode_Write(void* elem, void* dst);
 uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingNode_BSTArrayHeapAllocator(void* dst, uint8_t* arVal)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
-    typedef void (*ReserveFn)(void*, uint32_t);
-    (*reinterpret_cast<ReserveFn**>(dst))[32 / 8](dst, count);
+    reinterpret_cast<BSPathingStreamWrite*>(dst)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;

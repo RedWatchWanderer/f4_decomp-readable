@@ -26,6 +26,8 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/EffectItem.h"
 #include "enums/MagicSystem.h"
+#include "TESObjectREFR.h"
+#include "types/MagicItem.h"
 
 // @f4 0x140c735b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicUtilities_lambda_3917b636_operator_call {
@@ -395,7 +397,7 @@ struct TESForm {
 struct TESObjectREFR {
     virtual void Unused000();
 
-    NiAVObject* Get3D() { return ((NiAVObject* (*)(TESObjectREFR*))(*(void***)this)[0x460 / 8])(this); }
+    NiAVObject* Get3D() { return ((::TESObjectREFR *)this)->Get3D(); }
 
     char unknown08[0xe0 - 8];
     TESForm* data_objectReference; // +0xe0
@@ -847,9 +849,7 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
 extern "C" void* MagicUtilities_GetSpellResistance(void* arSpell)
 {
-    void** vtable = *reinterpret_cast<void***>(arSpell);
-    typedef bool (*Fn)(void*);
-    if (reinterpret_cast<Fn>(vtable[0x3a8 / 8])(arSpell)) {
+    if (reinterpret_cast<MagicItem*>(arSpell)->IsPoison()) {
         uint8_t* p = static_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
         return *reinterpret_cast<void**>(p + 0x188);
     }

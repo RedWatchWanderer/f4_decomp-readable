@@ -1111,7 +1111,6 @@ void hknpMaskedShape_operator_delete(GameObject* object, uint64_t nbytes)
 
 // @f4 0x141e149c0
 namespace ns_hknpMaskedShape_MaskWrapper_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkBaseObject_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -1123,7 +1122,7 @@ uint64_t * hknpMaskedShape_MaskWrapper_scalar_deleting_dtor(uint64_t *argument1,
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

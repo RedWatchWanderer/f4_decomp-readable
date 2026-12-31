@@ -2123,8 +2123,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {
 public:
     bool IsDead(bool abNotEssential) {
-        typedef bool (*IsDeadFn)(Actor*, bool);
-        return (*reinterpret_cast<IsDeadFn**>(this))[192](this, abNotEssential);
+        return reinterpret_cast< ::Actor*>(this)->IsDead(abNotEssential);
     }
 };
 template <class T> class NiPointer {

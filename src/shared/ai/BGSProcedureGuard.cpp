@@ -770,8 +770,7 @@ extern "C" void BGSProcedureGuardArea_InitExecState(void* self, BGSProcessContex
     Cls* rexecState = arContext->rExecState;
     void* p = rexecState->unk10;
     if (p != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(p);
-        bool r = reinterpret_cast<bool(*)(void*)>(vtbl[0x13])(p);
+        bool r = reinterpret_cast<IAIWorldLocation*>(p)->IsValid();
         if (r) {
             return;
         }

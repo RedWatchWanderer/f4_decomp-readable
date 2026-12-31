@@ -17,6 +17,7 @@
 #include "enums/Scaleform_Render.h"
 #include "enums/Scaleform_Render_D3D1x_ShaderDesc.h"
 #include "enums/Scaleform_Render_RBGenericImpl.h"
+#include "types/Scaleform_Render_D3D1x_RenderSync.h"
 
 // @f4 0x142145990  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL {
@@ -12575,16 +12576,14 @@ void FenceWrapper::WaitFence()
 }   // namespace ns_Scaleform_Render_D3D1x_FenceWrapper_WaitFence
 
 // @f4 0x1421527f0  Scaleform/render/d3d1x/d3d1x_sync.h:248
-typedef void (*Callback0V)(void);
-typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_Render_D3D1x_FenceWrapper_WaitFence(uint64_t);
 
 void Scaleform_Render_D3D1x_RenderSync_WaitFence(int64_t *self,uint64_t waitType,int64_t handle)
 {
   if (handle != 0) {
     if (handle == self[0x15]) {
-      ((Callback0V)(*(uint64_t *)(*self + 0x10)))();
-      ((Callback1V)(*(uint64_t *)(*self + 8)))((uint64_t)(self));
+      ((Scaleform::Render::D3D1x::RenderSync *)self)->EndFrame();
+      ((Scaleform::Render::D3D1x::RenderSync *)self)->BeginFrame();
     }
     Scaleform_Render_D3D1x_FenceWrapper_WaitFence((uint64_t)(handle));
   }
@@ -12637,11 +12636,10 @@ void Scaleform_Render_HAL_applyBlendModeEnableImpl() {
 }
 
 // @f4 0x142152a20  Scaleform/render/d3d1x/D3D1x_HAL.cpp:450
-typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void Scaleform_Render_D3D1x_HAL_applyRasterModeImpl(int64_t self,int mode)
 {
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(self + 0x38690) + 0x158)))((uint64_t)(*(int64_t **)(self + 0x38690)), (uint64_t)(*(uint64_t *)(self + 0x38b50 + (int64_t)mode * 8)));
+                     (*(ID3D11DeviceContext **)(self + 0x38690))->RSSetState((ID3D11RasterizerState *)(*(uint64_t *)(self + 0x38b50 + (int64_t)mode * 8)));
   return;
 }
 
@@ -13003,20 +13001,18 @@ void ScaleformRenderD3D1xHAL::Scaleform_Render_D3D1x_HAL_drawIndexedInstanced(un
 }
 
 // @f4 0x1421544a0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:991
-typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive(int64_t self,uint64_t indexCount,uint64_t vertexCount,uint64_t meshCount, uint32_t indexPtr,uint32_t vertexOffset)
 {
-                     ((Callback4V)(*(uint64_t *)(**(int64_t **)(self + 0x38690) + 0x60)))((uint64_t)(*(int64_t **)(self + 0x38690)), (uint64_t)(indexCount), (uint64_t)(indexPtr), (uint64_t)(vertexOffset));
+                     (*(ID3D11DeviceContext **)(self + 0x38690))->DrawIndexed(indexCount, indexPtr, vertexOffset);
   return;
 }
 
 // @f4 0x1421548e0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:979
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Render_D3D1x_HAL_drawPrimitive(int64_t self,uint64_t indexCount)
 {
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(self + 0x38690) + 0x68)))((uint64_t)(*(int64_t **)(self + 0x38690)), (uint64_t)(indexCount), (uint64_t)(0));
+                     (*(ID3D11DeviceContext **)(self + 0x38690))->Draw(indexCount, 0);
   return;
 }
 

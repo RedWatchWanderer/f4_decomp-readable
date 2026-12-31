@@ -104,43 +104,43 @@ void NiBlendInterpolator_SaveBinary(int64_t self,int64_t *kStream)
 
   NiInterpolator_SaveBinary();
   value1 = (int64_t *)kStream[0x74];
-  value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x18), (uint64_t)(1));
+  value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)(self + 0x18), (uint64_t)(1));
   value1[1] = value1[1] + value2;
   value1 = (int64_t *)kStream[0x74];
-  value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x19), (uint64_t)(1));
+  value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)(self + 0x19), (uint64_t)(1));
   value1[1] = value1[1] + value2;
   value1 = (int64_t *)kStream[0x74];
-  value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x30), (uint64_t)(4));
+  value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)(self + 0x30), (uint64_t)(4));
   value1[1] = value1[1] + value2;
   if ((((fields::NiBlendInterpolator *)self)->m_uFlags_Flags & 1) == 0) {
     value1 = (int64_t *)kStream[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x1a), (uint64_t)(1));
+    value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)(self + 0x1a), (uint64_t)(1));
     value1[1] = value1[1] + value2;
     value1 = (int64_t *)kStream[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x1b), (uint64_t)(1));
+    value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)(self + 0x1b), (uint64_t)(1));
     value1[1] = value1[1] + value2;
     value1 = (int64_t *)kStream[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x1c), (uint64_t)(1));
+    value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)(self + 0x1c), (uint64_t)(1));
     value1[1] = value1[1] + value2;
     value1 = (int64_t *)kStream[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x1d), (uint64_t)(1));
+    value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)(self + 0x1d), (uint64_t)(1));
     value1[1] = value1[1] + value2;
     value1 = (int64_t *)kStream[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x34), (uint64_t)(4));
+    value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)(self + 0x34), (uint64_t)(4));
     value1[1] = value1[1] + value2;
     value1 = (int64_t *)kStream[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x38), (uint64_t)(4));
+    value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)(self + 0x38), (uint64_t)(4));
     value1[1] = value1[1] + value2;
     value1 = (int64_t *)kStream[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x3c), (uint64_t)(4));
+    value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)(self + 0x3c), (uint64_t)(4));
     value1[1] = value1[1] + value2;
     value1 = (int64_t *)kStream[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x40), (uint64_t)(4));
+    value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)(self + 0x40), (uint64_t)(4));
     value1[1] = value1[1] + value2;
     for (uc = 0; uc < ((fields::NiBlendInterpolator *)self)->m_ucArraySize; ++uc) {
       NiBlendInterpolator_InterpArrayItem_SaveBinary((uint64_t)((uint64_t)uc * 0x20 + *(int64_t *)&((fields::NiBlendInterpolator *)self)->m_pkInterpArray), (uint64_t)(kStream));
     }
-    (*(void (**)(uint64_t,uint64_t))(*kStream + 0x58))((uint64_t)(kStream), (uint64_t)(*(uint64_t *)&((fields::NiBlendInterpolator *)self)->m_pkSingleInterpolator));
+    ((NiStream *)kStream)->SaveLinkID((const NiObject *)(*(uint64_t *)&((fields::NiBlendInterpolator *)self)->m_pkSingleInterpolator));
   }
   return;
 }

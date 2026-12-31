@@ -9,6 +9,11 @@
 #include "shared/ObjectSlot.h"
 #include "shared/MemoryHeap.h"
 #include "shared/RefCountedBlock.h"
+#include "types/Scaleform_File.h"
+#include "types/Scaleform_MemoryHeap.h"
+#include "types/Scaleform_Render_Image.h"
+#include "types/Scaleform_Render_ImageBase.h"
+#include "types/Scaleform_Render_TextureManager.h"
 
 // @f4 0x142137430  Scaleform/kernel/sf_alg.h:43
 int Scaleform_Alg_Max_unsigned_long(int apArg1, int apArg2)
@@ -1851,8 +1856,7 @@ TextureManagerLocks* Scaleform_Render_TextureManagerLocks_scalar_deleting_dtor(T
     if (flags & 1)
     {
         void** manager = (void**)Scaleform_Memory_pGlobalHeap;
-        void* vtable = *manager;
-        ((void (__fastcall*)(void*, TextureManagerLocks*))*(void**)((char*)vtable + 0x60))(Scaleform_Memory_pGlobalHeap, self);
+        ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(self);
     }
 
     return self;
@@ -1953,8 +1957,7 @@ void ImageUpdateQueue::Add(Image_138c80* pimage)
     if (entry)
         *entry = value;
 
-    void** vtable = *reinterpret_cast<void***>(pimage);
-    reinterpret_cast<void (__fastcall*)(Image_138c80*)>(vtable[1])(pimage);
+    reinterpret_cast< ::Scaleform::Render::Image*>(pimage)->AddRef();
 }
 
 }
@@ -2421,12 +2424,12 @@ uint8_t * Scaleform_Render_Image_Create(uint32_t format,uint32_t mipLevels,uint8
         return (uint8_t *)0x0;
     }
     if (pmanager != (uint8_t *)0x0) {
-        v1 = (*(char (**)(uint8_t *))(*(int64_t *)pmanager + 0x38))(pmanager);
+        v1 = ((Scaleform::Render::TextureManager *)pmanager)->CanCreateTextureCurrentThread();
         if (v1 == '\0') {
             pmanager = (uint8_t *)0x0;
         }
         else {
-            v2 = (*(uint32_t (**)(uint8_t *, uint32_t))(*(int64_t *)pmanager + 0x18))(pmanager,format);
+            v2 = ((Scaleform::Render::TextureManager *)pmanager)->GetTextureUseCaps(format);
             if (((((v2 >> 8 & 1) != 0) && (((v2 ^ use) & 0xc0) == 0)) && (self = (uint8_t *)(*(uint64_t (**)(uint8_t *, uint64_t, uint32_t))(*(int64_t *)pheap + 0x50))(pheap,0x38,0), self != (uint8_t *)0x0)) && (create = (uint8_t *)Scaleform_Render_TextureImage_ctor(self,format,size,use,(uint8_t *)0x0,pupdateSync), create != (uint8_t *)0x0)) goto LAB;
         }
     }
@@ -2438,7 +2441,7 @@ LAB:
     if (pmanager == (uint8_t *)0x0) {
         return create;
     }
-    v4 = (*(int64_t (**)(uint8_t *, uint32_t, uint32_t, uint8_t *, uint32_t, uint8_t *, uint64_t))(*(int64_t *)pmanager + 8))(pmanager,format,mipLevels,size,use,create,0);
+    v4 = (int64_t)((Scaleform::Render::TextureManager *)pmanager)->CreateTexture(format, mipLevels, size, use, (Scaleform::Render::ImageBase *)create, nullptr);
     if (v4 == 0) {
         (*(void (**)(uint8_t *))(*(int64_t *)create + 0x10))(create);
         return (uint8_t *)0x0;
@@ -3262,13 +3265,12 @@ unsigned int LocalFn(int fmt) {
 
 // @f4 0x14213a2f0  Scaleform/render/Render_Image.h:1284
 namespace ns_Scaleform_Render_ImageBase_GetFormatNoConv {
-typedef uint64_t (*Callback0R)(void);
 
 uint32_t Scaleform_Render_ImageBase_GetFormatNoConv(int64_t *self)
 {
   uint32_t value1;
 
-  value1 = (uint32_t)(((Callback0R)(*(uint64_t *)(*self + 0x20)))());
+  value1 = (uint32_t)(((Scaleform::Render::ImageBase *)self)->GetFormat());
   return value1 & 0xffefffff;
 }
 }   // namespace ns_Scaleform_Render_ImageBase_GetFormatNoConv
@@ -6002,22 +6004,20 @@ int File::PRead16()
 }   // namespace ns_Scaleform_File_PRead16
 
 // @f4 0x14213ba30  Scaleform/kernel/SF_File.h:219
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_File_PWrite16(int64_t *self,uint16_t v)
 {
 
-  ((Callback3V)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(&v), (uint64_t)(2));
+  ((Scaleform::File *)self)->Write((const unsigned char *)&v, 2);
   return;
 }
 
 // @f4 0x14213ba50  Scaleform/kernel/SF_File.h:220
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_File_PWrite8(int64_t *self,uint8_t v)
 {
 
-  ((Callback3V)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(&v), (uint64_t)(1));
+  ((Scaleform::File *)self)->Write((const unsigned char *)&v, 1);
   return;
 }
 

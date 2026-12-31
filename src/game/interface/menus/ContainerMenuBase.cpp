@@ -31,6 +31,7 @@
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/UserEvents.h"
+#include "types/InputEvent.h"
 
 // @f4 0x140b095f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenuBase_lambda_3917b636_operator_call {
@@ -366,7 +367,6 @@ void ContainerMenuBase_MapCodeObjectFunctions(char* self)
 
 // @f4 0x140b0aa00  game/interface/menus/ContainerMenuBase.cpp:811
 namespace ns_ContainerMenuBase_ShouldHandleEvent {
-typedef uint64_t (*Callback1R)(uint64_t);
 extern uint64_t UserEvents_QRightStick(void);
 extern uint64_t IMenu_ShouldHandleEvent(uint64_t, uint64_t);
 
@@ -380,7 +380,7 @@ uint8_t ContainerMenuBase_ShouldHandleEvent(int64_t self,int64_t *apEvent)
     return 0;
   }
   rightStick = (int64_t *)UserEvents_QRightStick();
-  value2 = (int64_t *)((Callback1R)(*(uint64_t *)(*apEvent + 0x10)))((uint64_t)(apEvent));
+  value2 = (int64_t *)(uint64_t)(&((InputEvent *)apEvent)->QUserEvent());
   if ((*value2 == *rightStick) || (value3 = (char)(IMenu_ShouldHandleEvent((uint64_t)(self), (uint64_t)(apEvent))), value3 != '\0')) {
     return 1;
   }

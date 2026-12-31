@@ -8,6 +8,7 @@
 #include "types/BGSSaveLoadFile.h"
 #include "enums/UI_SCREENSHOT_TYPE.h"
 #include "shared/BGSSaveLoadManager.h"
+#include "types/NiFile.h"
 
 // @f4 0x140cda2f0  game/savegame/BGSSaveLoadFile.cpp:18
 namespace ns_BGSSaveLoadFile_ctor {
@@ -57,8 +58,7 @@ void BGSSaveLoadFile_dtor(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x108));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+        delete reinterpret_cast<NiFile*>(value1);
     }
 }
 
@@ -180,8 +180,7 @@ uint32_t BGSSaveLoadFile_GetFileSize(char* self)
         return value5;
     }
     char* value3 = *reinterpret_cast<char**>((self + 0x108));
-    char* value4 = *reinterpret_cast<char**>(value3);
-    return (*reinterpret_cast<uint32_t (***)(char*)>(value3))[8](value3);
+    return reinterpret_cast<NiFile*>(value3)->GetFileSize();
 }
 }   // namespace ns_BGSSaveLoadFile_GetFileSize
 

@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <windows.h>
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142422fe0  Scaleform/render/imagefiles/Render_ImageFileUtil.cpp:120
 namespace ns_Scaleform_Render_FileHeaderReaderImpl_ctor {
@@ -311,8 +312,7 @@ extern "C" FileImageSource* Scaleform_Render_FileImageSource_scalar_deleting_dto
     Scaleform_RefCountImplCore_dtor(self);
     if (flags & 1) {
         void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vtbl = *reinterpret_cast<void***>(mgr);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl[0xC])(mgr, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(self);
     }
     return self;
 }

@@ -56,6 +56,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "types/RobotModMenu.h"
 
 // @f4 0x140ba9f90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RobotModMenu_lambda_3917b636_operator_call {
@@ -544,8 +545,7 @@ void UIUtils_SetText(char*, char*, uint32_t, uint32_t);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void RobotModMenu_ShowCurrent3D(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[44](self);
+    char* result2 = (char *)((RobotModMenu *)self)->GetCurrentName();
     UIUtils_SetText((self + 0x4A8), result2, 0, 0);
     *((self + 0x558)) = 1;
 }

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "types/Scaleform_GFx_Button.h"
 
 // @f4 0x1422734e0  Scaleform/gfx/GFx_Button.cpp:120
 namespace ns_Scaleform_GFx_Button_ctor {
@@ -1766,7 +1767,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Button_PropagateScale9GridExists
 
 // @f4 0x1422751a0  Scaleform/gfx/GFx_Button.cpp:139
-typedef void (*Callback1V)(uint64_t);
 extern uint64_t security_cookie;
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetScale9Grid(uint64_t, uint64_t);
 extern void Scaleform_GFx_DisplayObjectBase_SetScale9Grid(uint64_t, uint64_t);
@@ -1796,7 +1796,7 @@ void Scaleform_GFx_Button_SetScale9Grid(int64_t *self,float *rect)
     *(uint16_t *)((int64_t)self + 0x6a) = *(uint16_t *)((int64_t)self + 0x6a) | 1;
   }
   if (value1) {
-    ((Callback1V)(*(uint64_t *)(*self + 0xa0)))((uint64_t)(self));
+    ((Scaleform::GFx::Button *)self)->PropagateScale9GridExists();
   }
   return;
 }

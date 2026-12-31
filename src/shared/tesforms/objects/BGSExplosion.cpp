@@ -13,6 +13,7 @@
 #include "fields/BGSExplosion.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSImpactDataSet.h"
+#include "types/TESModel.h"
 
 // @f4 0x1402eca60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSExplosion_lambda_3917b636_operator_call {
@@ -674,9 +675,7 @@ extern "C" void BGSExplosion_TestHavokLayer(BGSExplosion* self)
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     if (BSFixedString_QLength(p + 0x80)) {
         void** obj = reinterpret_cast<void**>(p + 0x78);
-        void** vtable = reinterpret_cast<void**>(*obj);
-        typedef void* (__fastcall *VFunc)(void*);
-        void* result = reinterpret_cast<VFunc>(vtable[7])(obj);
+        void* result = (void *)((TESModel *)obj)->GetModel();
         BGSDebris_TestHavokLayer_char(result);
     }
 }

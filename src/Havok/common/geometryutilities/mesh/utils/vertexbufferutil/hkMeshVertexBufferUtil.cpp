@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 #include <windows.h>
+#include "types/hkMeshSystem.h"
 
 // @f4 0x142000110  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:144
 namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_Buffer {
@@ -1981,7 +1982,6 @@ void hkMeshVertexBufferUtil_computeMostFittingVertexFormat(int64_t dstFormat,int
 namespace ns_hkMeshVertexBufferUtil_cloneBuffer {
 typedef uint64_t (*Callback1R)(uint64_t);
 typedef void (*Callback2V)(uint64_t, uint64_t);
-typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 extern void hkVertexFormat_ctor_hkMeshVertexBuffer(uint64_t);
 extern void hkMeshVertexBufferUtil_convert(uint64_t, uint64_t);
 
@@ -1994,7 +1994,7 @@ uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *meshSystem,int64_t *srcVb)
   hkVertexFormat_ctor_hkMeshVertexBuffer((uint64_t)(vFmt));
   ((Callback2V)(*(uint64_t *)(*srcVb + 0x30)))((uint64_t)(srcVb), (uint64_t)(vFmt));
   value1 = (uint32_t)(((Callback1R)(*(uint64_t *)(*srcVb + 0x38)))((uint64_t)(srcVb)));
-  value2 = ((Callback3R)(*(uint64_t *)(*meshSystem + 0x50)))((uint64_t)(meshSystem), (uint64_t)(vFmt), (uint64_t)(value1));
+  value2 = (uint64_t)((hkMeshSystem *)meshSystem)->createVertexBuffer(*(const hkVertexFormat *)vFmt, value1);
   hkMeshVertexBufferUtil_convert((uint64_t)(srcVb), (uint64_t)(value2));
   return value2;
 }

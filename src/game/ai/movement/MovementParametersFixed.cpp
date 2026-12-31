@@ -18,6 +18,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "enums/BSCRC32.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409c3bb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementParametersFixed_lambda_3917b636_operator_call {
@@ -255,12 +256,7 @@ extern "C" float MovementParametersFixed_GetAngleAcceleration(MovementParameters
     if (ptr != nullptr) {
         float r = IMovementState_NormalizeAngleAcceleration(reinterpret_cast<uint8_t*>(ptr) + 0x128, self->fAngleAcceleration);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
         return r;
     }
     return real_3f800000;

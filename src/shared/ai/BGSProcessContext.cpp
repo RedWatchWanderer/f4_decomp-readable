@@ -153,7 +153,6 @@ void BGSVisitProceduresProcess::BGSVisitProceduresProcess_Visit(IProcedure* apPr
 
 // @f4 0x140716e10  shared/ai/BGSProcessContext.cpp:78
 namespace ns_BGSVisitProceduresInitActorLocation_dtor {
-typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 extern uint8_t IVisitProcedures_vftable[];
 extern uint8_t BGSVisitProceduresInitActorLocation_vftable[];
@@ -171,7 +170,7 @@ void BGSVisitProceduresInitActorLocation_dtor(uint64_t *self)
   value1 = (int64_t *)self[1];
   *self = (uint64_t)BGSVisitProceduresInitActorLocation_vftable;
   if (value1 != (int64_t *)0x0) {
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0xb8)))((uint64_t)(value1));
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
     iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
     if (iAIWorldLocation2 != (int64_t *)0x0) {
@@ -248,13 +247,13 @@ void BGSVisitProceduresInitActorLocation::SetInitialLocation(IAIWorldLocation co
     if (a1 != (uint8_t *)0x0) {
         v1 = *(int64_t **)(self + 8);
         if (v1 != (int64_t *)0x0) {
-            p_Var2 = (uint64_t *)(*(uint64_t (**)(int64_t *))(*v1 + 0xb8))(v1);
+            p_Var2 = (uint64_t *)(uint64_t)(&((IAIWorldLocation *)v1)->QType());
             v4 = (int64_t *)(((uint8_t *)(ScatterTableFindValue((Owner *)((uint8_t *)(BSTSingletonImplicit_QInstance_IAIWorldLocation())), *(unsigned __int64 const *)(p_Var2)))));
             if (v4 != (int64_t *)0x0) {
                 (*(void (**)(int64_t *, int64_t *))(*v4 + 0x10))(v4,v1);
             }
         }
-        v5 = (*(uint64_t (**)(uint8_t *))(*(int64_t *)a1 + 8))(a1);
+        v5 = (uint64_t)((IAIWorldLocation *)a1)->Clone();
         self[0x21] = (uint8_t)0x1;
         *(uint64_t *)(self + 8) = v5;
     }

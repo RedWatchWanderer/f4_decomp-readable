@@ -538,10 +538,9 @@ struct hkArray : hkArrayBase<T>
         if (capacityAndFlags >= 0)
         {
             hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-            void** vtable = *(void***)allocator;
             T* data = this->m_data;
             int size = (capacityAndFlags & 0x3fffffff) * sizeof(T);
-            ((void (__fastcall *)(hkMemoryAllocator*, T*, int))vtable[4])(allocator, data, size);
+            ((::hkMemoryAllocator *)allocator)->bufFree(data, size);
         }
         this->m_data = nullptr;
         this->m_capacityAndFlags = (int)0x80000000;

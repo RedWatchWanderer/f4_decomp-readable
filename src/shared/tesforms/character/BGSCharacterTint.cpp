@@ -36,6 +36,8 @@
 #include "types/FORM.h"
 #include "enums/BGSCharacterTint.h"
 #include "enums/BSContainer.h"
+#include "types/BGSCharacterTint_Entry.h"
+#include "types/BGSCharacterTint_PaletteEntry.h"
 
 // @f4 0x1402a44c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCharacterTint_lambda_3917b636_operator_call {
@@ -1368,15 +1370,11 @@ struct Cls_1402a5950 {
 
 extern "C" void BGSCharacterTint_PaletteEntry_CopyData(Cls_1402a5950* self, Cls_1402a5950* other)
 {
-    void** vtbl = *reinterpret_cast<void***>(other);
-    reinterpret_cast<void(*)(Cls_1402a5950*)>(vtbl[5])(other);
-    void** vtbl2 = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(Cls_1402a5950*)>(vtbl2[5])(self);
+    reinterpret_cast<BGSCharacterTint::Entry*>(other)->GetType();
+    reinterpret_cast<BGSCharacterTint::PaletteEntry*>(self)->GetType();
     self->unk12 = other->unk12;
-    void** vtbl3 = *reinterpret_cast<void***>(other);
-    uint32_t ebx = reinterpret_cast<uint32_t(*)(Cls_1402a5950*)>(vtbl3[5])(other);
-    void** vtbl4 = *reinterpret_cast<void***>(self);
-    uint32_t eax = reinterpret_cast<uint32_t(*)(Cls_1402a5950*)>(vtbl4[5])(self);
+    uint32_t ebx = reinterpret_cast<BGSCharacterTint::Entry*>(other)->GetType();
+    uint32_t eax = reinterpret_cast<BGSCharacterTint::PaletteEntry*>(self)->GetType();
     if (eax == ebx) {
         self->unk18 = other->unk18;
         self->unk1c = other->unk1c;

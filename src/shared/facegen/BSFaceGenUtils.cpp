@@ -59,6 +59,9 @@
 #include "types/NiCollisionObject.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "Actor.h"
+#include "NiAVObject.h"
+#include "types/BSFaceGenNiNode.h"
 
 // @f4 0x1406877b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenUtils_lambda_3917b636_operator_call {
@@ -1342,13 +1345,11 @@ extern "C" bool BSFaceGenUtils_PreparePreprocessedHeadPart(void* apNPC, BSFaceGe
     bool result = false;
     if (apHeadPart != nullptr) {
         if (BSFixedString_QLength(reinterpret_cast<uint8_t*>(apHeadPart) + 0x38)) {
-            void** vtbl = *reinterpret_cast<void***>(apHeadPart);
-            const char* name = reinterpret_cast<const char*(*)(void*)>(vtbl[0x3a])(apHeadPart);
+            const char* name = reinterpret_cast< ::BGSHeadPart*>(apHeadPart)->GetFormEditorID();
             BSFixedString cname;
             BSFixedString_ctor_char(&cname, name);
             if (apFaceNode != nullptr) {
-                void** vtbl2 = *reinterpret_cast<void***>(apFaceNode);
-                void* pobj = reinterpret_cast<void*(*)(void*, void*)>(vtbl2[0x2e])(apFaceNode, &cname);
+                void* pobj = reinterpret_cast< ::BSFaceGenNiNode*>(apFaceNode)->GetObjectByName(cname);
                 if (pobj != nullptr) {
                     BSFaceGenUtils_PrepareHeadGeometry(apNPC, pobj, apHeadPart);
                     result = true;
@@ -1742,7 +1743,6 @@ void BSFaceGenUtils_UpdateHairColorOnActor(Actor* apThis, unsigned __int64 arTin
 
 // @f4 0x14068c630  shared/facegen/BSFaceGenUtils.cpp:1135
 namespace ns_BSFaceGenUtils_UpdateFaceCustomizationTexturesOnActor {
-typedef uint64_t (*Callback1R)(uint64_t);
 extern void BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(uint64_t, uint64_t);
 extern uint64_t Actor_GetNPC(int64_t *);
 
@@ -1760,7 +1760,7 @@ void BSFaceGenUtils_UpdateFaceCustomizationTexturesOnActor(int64_t *apActor)
   processUpdateFaceCustomizationTextures.npc = Actor_GetNPC(apActor);
   processUpdateFaceCustomizationTextures.flag1 = false;
   processUpdateFaceCustomizationTextures.flag2 = false;
-  value1 = ((Callback1R)(*(uint64_t *)(*apActor + 0x460)))((uint64_t)(apActor));
+  value1 = (uint64_t)((Actor *)apActor)->Get3D();
   BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor((uint64_t)(value1), (uint64_t)(&processUpdateFaceCustomizationTextures));
   return;
 }
@@ -2079,8 +2079,7 @@ struct Args {
 extern "C" void BSFaceGenUtils_RemoveHeadPartOnActor(Actor* apActor, BGSHeadPart* apHeadPartToRemove)
 {
     void* pnpc = Actor_GetNPC(apActor);
-    void** vtable2 = apActor->vtable;
-    void* pfacenode = reinterpret_cast<void*(*)(void*)>(vtable2[0x81])(apActor);
+    void* pfacenode = reinterpret_cast< ::Actor*>(apActor)->GetFaceNodeSkinned();
     if (pnpc != nullptr && pfacenode != nullptr) {
         Args processReplaceHeadPart;
         processReplaceHeadPart.unk00 = pnpc;
@@ -3109,9 +3108,7 @@ struct Cls_arg {
 extern "C" int BSFaceGenUtils_lambda_6ec21535_operator_call(Cls* self, Cls_arg* apObject)
 {
     if (apObject != nullptr) {
-        void* vt = apObject->vtable;
-        typedef void* (__fastcall *Fn_58)(Cls_arg*);
-        void* r = reinterpret_cast<Fn_58>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vt) + 0x58))(apObject);
+        void* r = reinterpret_cast<NiAVObject*>(apObject)->IsDynamicTriShape();
         if (r != nullptr) {
             void* p = apObject->ptr140;
             if (p != nullptr) {
@@ -8104,9 +8101,8 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern "C" int BSFaceGenUtils_CopyToBackBufferFunctor_operator_call(uint8_t* self, void* apGeometry)
 {
     if (*self != 0) {
-        void** vtable = *reinterpret_cast<void***>(apGeometry);
         void* saved = BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
-        void* result = reinterpret_cast<void*(*)(void*)>(vtable[0x50 / 8])(apGeometry);
+        void* result = reinterpret_cast<BSGeometry*>(apGeometry)->IsTriShape();
         BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(saved, result);
     }
     return BSVisit::Continue;
@@ -8316,8 +8312,7 @@ extern "C" int BSFaceGenUtils_RemoveHeadPartOnActorFunctor_operator_call(Cls* se
 {
     void* rbx = self->unk00;
     void* rdi = Actor_GetNPC(rbx);
-    void** vtbl = *reinterpret_cast<void***>(rbx);
-    void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x408 / 8])(rbx);
+    void* rax = reinterpret_cast<Actor*>(rbx)->GetFaceNodeSkinned();
     if (rdi != nullptr && rax != nullptr) {
         Args args;
         args.unk00 = rdi;

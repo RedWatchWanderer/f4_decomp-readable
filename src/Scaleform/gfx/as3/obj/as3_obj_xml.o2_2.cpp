@@ -13,6 +13,9 @@
 #include "shared/RefObj.h"
 #include "shared/Container.h"
 #include "enums/Scaleform_GFx_AS3.h"
+#include "types/Scaleform_GFx_AS3_Instances_fl_GlobalObjectScript.h"
+#include "types/Scaleform_GFx_AS3_Instances_fl_XML.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142183030  Scaleform/gfx/as3/obj/as3_obj_string.cpp:1089
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_Compare {
@@ -10038,7 +10041,6 @@ void Scaleform_GFx_AS3_Instances_fl_XMLElement_GetDescendants(XMLElement* owner,
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_GetDescendants
 
 // @f4 0x142192520  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:754
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_XMLList_GetDescendants(int64_t self,uint64_t list,uint64_t prop_name)
 {
@@ -10051,7 +10053,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_GetDescendants(int64_t self,uint64_t
   if (value1 != 0) {
     do {
       value2 = *(int64_t **)(*(int64_t *)(self + 0x58) + index * 8);
-      ((Callback3V)(*(uint64_t *)(*value2 + 0x38)))((uint64_t)(value2), (uint64_t)(list), (uint64_t)(prop_name));
+      ((Scaleform::GFx::AS3::Instances::fl::XML *)value2)->GetDescendants(*(Scaleform::GFx::AS3::Instances::fl::XMLList *)list, *(const Scaleform::GFx::AS3::Multiname *)prop_name);
       index = index + 1;
     } while (index < value1);
   }
@@ -16355,13 +16357,12 @@ double Scaleform_GFx_AS3_Instances_fl_Date_HourFromTime(double time)
 
 // @f4 0x142194cf0  Scaleform/gfx/as3/obj/as3_obj_global.cpp:252
 namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectScript_InitOnDemand {
-typedef void (*Callback0V)(void);
 extern void Scaleform_GFx_AS3_VM_ExecuteCode(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_GlobalObjectScript_InitOnDemand(int64_t *self)
 {
   if ((char)self[8] == '\0') {
-    ((Callback0V)(*(uint64_t *)(*self + 0xa0)))();
+    ((Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript *)self)->Execute();
     if (*(char *)(*(int64_t *)(self[5] + 0x80) + 0xa8) == '\0') {
       Scaleform_GFx_AS3_VM_ExecuteCode((uint64_t)(*(int64_t *)(self[5] + 0x80)), (uint64_t)(1));
       return;
@@ -16373,7 +16374,6 @@ void Scaleform_GFx_AS3_Instances_fl_GlobalObjectScript_InitOnDemand(int64_t *sel
 
 // @f4 0x142194d40  Scaleform/gfx/as3/obj/as3_obj_userdefined.cpp:466
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_UserDefined_InitOnDemand {
-typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_GFx_AS3_VM_ExecuteCode(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_InstanceTraits_UserDefined_InitOnDemand(int64_t self)
@@ -16382,14 +16382,14 @@ void Scaleform_GFx_AS3_InstanceTraits_UserDefined_InitOnDemand(int64_t self)
 
   value1 = *(int64_t **)(self + 0xd8);
   if ((char)value1[8] == '\0') {
-    ((Callback1V)(*(uint64_t *)(*value1 + 0xa0)))((uint64_t)(value1));
+    ((Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript *)value1)->Execute();
     if (*(char *)(*(int64_t *)(value1[5] + 0x80) + 0xa8) == '\0') {
       Scaleform_GFx_AS3_VM_ExecuteCode((uint64_t)(*(int64_t *)(value1[5] + 0x80)), (uint64_t)(1));
     }
   }
   value1 = *(int64_t **)(self + 0xd8);
   if ((char)value1[8] == '\0') {
-    ((Callback1V)(*(uint64_t *)(*value1 + 0xa0)))((uint64_t)(value1));
+    ((Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript *)value1)->Execute();
     if (*(char *)(*(int64_t *)(value1[5] + 0x80) + 0xa8) == '\0') {
       Scaleform_GFx_AS3_VM_ExecuteCode((uint64_t)(*(int64_t *)(value1[5] + 0x80)), (uint64_t)(1));
     }
@@ -17507,13 +17507,12 @@ const Scaleform::GFx::AS3::SlotInfo* Scaleform::GFx::AS3::Instances::fl::GlobalO
 
 // @f4 0x142195900  Scaleform/gfx/as3/obj/as3_obj_global.cpp:244
 namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectScript_InitializeOnDemand {
-typedef void (*Callback0V)(void);
 extern void Scaleform_GFx_AS3_VM_ExecuteCode(uint64_t, uint64_t);
 
 int64_t Scaleform_GFx_AS3_Instances_fl_GlobalObjectScript_InitializeOnDemand(int64_t *self,int64_t si)
 {
   if ((si != 0) && ((char)self[8] == '\0')) {
-    ((Callback0V)(*(uint64_t *)(*self + 0xa0)))();
+    ((Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript *)self)->Execute();
     if (*(char *)(*(int64_t *)(self[5] + 0x80) + 0xa8) == '\0') {
       Scaleform_GFx_AS3_VM_ExecuteCode((uint64_t)(*(int64_t *)(self[5] + 0x80)), (uint64_t)(1));
     }
@@ -22350,7 +22349,7 @@ uint8_t * Scaleform_GFx_AS3_Classes_fl_Date_MakePrototype(uint8_t *self,uint8_t 
     uint8_t *this_02;
 
     v1 = *(int64_t **)(*(int64_t *)(*(int64_t *)(self + 0x28) + 0x80) + 0x30);
-    this_00 = (uint8_t *)(*(uint64_t (**)(int64_t *, uint64_t, uint64_t))(*v1 + 0x50))(v1,0xf0,0);
+    this_00 = (uint8_t *)((::Scaleform::MemoryHeap *)v1)->Alloc(0xf0, nullptr);
     if (this_00 != (uint8_t *)0x0) {
         this_01 = (uint8_t *) Scaleform_GFx_AS3_InstanceTraits_Prototype_ctor_Class(this_00,acc_0x80_0((uint8_t *)(*(int64_t *)(self + 0x28))), (uint8_t *)&Scaleform_GFx_AS3_fl_DateCI,self);
     }

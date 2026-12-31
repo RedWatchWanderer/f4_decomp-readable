@@ -67,6 +67,7 @@
 #include "types/CombatBehaviorPerchAttack.h"
 #include "enums/BSContainer.h"
 #include "types/CombatBehaviorThread.h"
+#include "types/CombatPath.h"
 
 // @f4 0x14114e930  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -6407,12 +6408,7 @@ int FindPerchFunctor_operator_call(FindPerchFunctor* thisPtr, uint32_t index, Re
         }
         RefObj* ref = sprefPtr;
         RefObj* sub = (RefObj*)((uint8_t*)ref + 0x20);
-        long oldCount = _InterlockedExchangeAdd((long*)((uint8_t*)sub + 8), -1);
-        if (((oldCount - 1) & 0x3ff) == 0)
-        {
-            void** vt = *(void***)sub;
-            ((void (__fastcall *)(RefObj*))vt[1])(sub);
-        }
+        ((BSHandleRefObject *)sub)->DecRefCount();
     }
     return BSContainer::Continue;
 }
@@ -7552,8 +7548,7 @@ static inline void HeapFree(void* ptr) {
 void* CombatBehaviorDiveBomb_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -7921,8 +7916,7 @@ static inline void HeapFree(void* ptr) {
 void* CombatBehaviorOrbit_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -7950,8 +7944,7 @@ static inline void HeapFree(void* ptr) {
 void* CombatBehaviorOrbitDistant_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
     }
     if (flags & 1) {
         HeapFree(self);

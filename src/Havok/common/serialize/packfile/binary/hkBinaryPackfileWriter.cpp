@@ -602,8 +602,7 @@ StreamWriter* hkSubStreamWriter_ctor(StreamWriter* writer, void* stream)
     writer->status = 0xffff0001;
     writer->stream = stream;
     writer->vtable = &hkSubStreamWriter_vftable;
-    void** vtable = *(void***)stream;
-    writer->result = ((uint32_t(__fastcall*)(void*))vtable[9])(stream);
+    writer->result = ((hkStreamWriter *)stream)->tell();
     return writer;
 }
 
@@ -839,7 +838,6 @@ void hkBinaryPackfileWriter_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x1417e1920  Havok/common/serialize/serialize/hkRelocationInfo.h:19
 namespace ns_hkRelocationInfo_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -849,7 +847,7 @@ void hkRelocationInfo_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x48));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x48);
   }
   return;
 }

@@ -328,7 +328,6 @@ void hkbCustomTestGenerator_collectBindables(hkbCustomTestGenerator* apArg1, hkb
 
 // @f4 0x141f4b540  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:213
 namespace ns_hkbCustomTestGenerator_cloneNode {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbCustomTestGenerator_ctor(uint64_t, uint64_t);
@@ -338,7 +337,7 @@ void hkbCustomTestGenerator_cloneNode(uint64_t self)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x690));
+  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x690);
   if (value1 == 0) {
     return;
   }

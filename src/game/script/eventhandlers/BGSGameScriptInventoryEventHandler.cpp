@@ -1393,7 +1393,7 @@ void BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call(uint64_t *
     buffer.f2 = 0;
     if (v1 != (int64_t *)0x0) {
         v3 = *(uint32_t *)((int64_t)v1 + 0x14);
-        v2 = (char *)(*(uint64_t (**)(int64_t *))(*v1 + 0x1d0))(v1);
+        v2 = (char *)((TESForm *)v1)->GetFormEditorID();
     }
     else {
         v2 = "<null form>";

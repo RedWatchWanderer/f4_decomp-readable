@@ -3,6 +3,8 @@
 #include <stdint.h>
 #include <d3d11.h>
 #include <string.h>
+#include "types/Scaleform_MemoryHeap.h"
+#include "types/Scaleform_Render_D3D1x_MeshBuffer.h"
 
 // @f4 0x142336960  Scaleform/render/Render_MeshCache.h:697
 namespace ns_Scaleform_Render_MeshCache_fillMaskEraseVertexBuffer {
@@ -229,9 +231,8 @@ extern "C" void Scaleform_Render_D3D1x_MeshBufferSetImpl_dtor_IndexBuffer(void* 
     *reinterpret_cast<void**>(p) = &Scaleform_Render_D3D1x_MeshBufferSet_vftable;
     Scaleform_AllocAddr_dtor(p + 0x20);
     void* obj = Scaleform_Memory_pGlobalHeap;
-    void** vtable = *reinterpret_cast<void***>(obj);
     void* arg = *reinterpret_cast<void**>(p + 8);
-    reinterpret_cast<void(*)(void*, void*)>(vtable[0xC])(obj, arg);
+    reinterpret_cast<Scaleform::MemoryHeap*>(obj)->Free(arg);
 }
 
 // @f4 0x142337150
@@ -315,9 +316,8 @@ extern "C" void Scaleform_Render_D3D1x_MeshBufferSet_dtor(void* self)
     *reinterpret_cast<void**>(p) = &Scaleform_Render_D3D1x_MeshBufferSet_vftable;
     Scaleform_AllocAddr_dtor(p + 0x20);
     void* obj = Scaleform_Memory_pGlobalHeap;
-    void** vtable = *reinterpret_cast<void***>(obj);
     void* arg = *reinterpret_cast<void**>(p + 8);
-    reinterpret_cast<void(*)(void*, void*)>(vtable[0xC])(obj, arg);
+    reinterpret_cast<Scaleform::MemoryHeap*>(obj)->Free(arg);
 }
 
 // @f4 0x142337240  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:58
@@ -553,9 +553,7 @@ extern "C" Scaleform_Render_D3D1x_MeshBufferImpl_scalar_deleting_dtor_IndexBuffe
     }
     self->vtable = &Scaleform_Render_MeshBuffer_vftable;
     if ((flags & 1) != 0) {
-        void** mgr = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-        typedef void (*FUN_VTBL_60)(void*, void*);
-        reinterpret_cast<FUN_VTBL_60>(mgr[0xc])(Scaleform_Memory_pGlobalHeap, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(self);
     }
     return self;
 }
@@ -699,9 +697,7 @@ extern "C" IndexBuffer* Scaleform_Render_D3D1x_IndexBuffer_scalar_deleting_dtor(
     }
     self->vtable = &Scaleform_Render_MeshBuffer_vftable;
     if ((flags & 1) != 0) {
-        void** mgr = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-        typedef void (*FUN_VTBL_60)(void*, void*);
-        reinterpret_cast<FUN_VTBL_60>(mgr[0xc])(Scaleform_Memory_pGlobalHeap, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(self);
     }
     return self;
 }
@@ -716,8 +712,7 @@ extern "C" void* Scaleform_Render_D3D1x_MeshBuffer_scalar_deleting_dtor(void* se
     *reinterpret_cast<void**>(self) = &Scaleform_Render_MeshBuffer_vftable;
     if (flags & 1) {
         void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vtable = *reinterpret_cast<void***>(mgr);
-        reinterpret_cast<void(*)(void*, void*)>(vtable[0xC])(mgr, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(self);
     }
     return self;
 }
@@ -731,8 +726,7 @@ extern "C" void* Scaleform_Render_MeshBuffer_scalar_deleting_dtor(void* self, ui
     *reinterpret_cast<void**>(self) = &Scaleform_Render_MeshBuffer_vftable;
     if (flags & 1) {
         void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vtable = *reinterpret_cast<void***>(mgr);
-        reinterpret_cast<void(*)(void*, void*)>(vtable[0xC])(mgr, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(self);
     }
     return self;
 }
@@ -757,8 +751,7 @@ extern "C" MeshBufferSet* Scaleform_Render_D3D1x_MeshBufferSet_scalar_deleting_d
     Scaleform_AllocAddr_dtor(reinterpret_cast<uint8_t*>(self) + 0x20);
     void* obj = Scaleform_Memory_pGlobalHeap;
     void* arg = self->unk08;
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl[0xC])(obj, arg);
+    reinterpret_cast<Scaleform::MemoryHeap*>(obj)->Free(arg);
     if (flags & 1) {
         operator_delete_BGSAIWorldLocation(self);
     }
@@ -808,9 +801,7 @@ extern "C" VertexBuffer* Scaleform_Render_D3D1x_VertexBuffer_scalar_deleting_dto
     }
     self->vtable = &Scaleform_Render_MeshBuffer_vftable;
     if ((flags & 1) != 0) {
-        void** mgr = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-        typedef void (*FUN_VTBL_60)(void*, void*);
-        reinterpret_cast<FUN_VTBL_60>(mgr[0xc])(Scaleform_Memory_pGlobalHeap, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(self);
     }
     return self;
 }
@@ -3331,7 +3322,6 @@ void Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_VertexBuffer(void *holder, Vir
 
 // @f4 0x142339430  Scaleform/render/d3d1x/D3D1x_MeshCache.h:133
 namespace ns_Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll {
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
 
 void Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll(int64_t *self,uint64_t pcontext)
 
@@ -3345,7 +3335,7 @@ void Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll(int64_t *self,uint64_t
 
     do {
 
-      (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x18)))((uint64_t)(value1), (uint64_t)(pcontext));
+      reinterpret_cast<Scaleform::Render::D3D1x::MeshBuffer*>(value1)->Unlock(reinterpret_cast<ID3D11DeviceContext*>(pcontext));
 
       value1 = (int64_t *)value1[7];
 

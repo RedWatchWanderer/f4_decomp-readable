@@ -52,7 +52,7 @@ void NiGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
     uint64_t t4;
     uint64_t t5;
     uint8_t* createSharedClone2;
-    ((void (*)(uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(pkDest) + 0x1e0))(pkDest, *(uint64_t *)&((fields::NiGeometry *)self)->m_spModelData_m_pObject);
+    ((NiGeometry *)pkDest)->SetModelData((NiGeometryData *)(*(uint64_t *)&((fields::NiGeometry *)self)->m_spModelData_m_pObject));
     NiAVObject_CopyMembers(self, pkDest, kCloning);
     t0 = *(uint64_t*)(self + 0x128);
     if ((t0 != (uint64_t)0)) {

@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "shared/AllocInfo.h"
 #include "shared/ArrData.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1421fc040  Scaleform/kernel/SF_Atomic.h:722
 namespace ns_Scaleform_AtomicOps_Scaleform_GFx_FrameBindData_Load_Acquire {
@@ -1843,7 +1844,6 @@ template void ArrayDataBase<String, AllocatorGH<String, 2>, ArrayDefaultPolicy>:
 
 // @f4 0x1421fd200  Scaleform/kernel/sf_autoptr.h:74
 namespace ns_Scaleform_AutoPtr_Reset_MovieDataDef {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_ConstructorMov_DestructArray_SceneInfo(uint64_t, uint64_t);
 
@@ -1856,8 +1856,8 @@ void Scaleform_AutoPtr_Reset_MovieDataDef(int64_t *self,uint64_t *p,char owner)
     if ((value1 != (uint64_t *)0x0) && ((char)self[1] != '\0')) {
       *(uint8_t *)(self + 1) = 0;
       Scaleform_ConstructorMov_DestructArray_SceneInfo((uint64_t)(*value1), (uint64_t)(value1[1]));
-      ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*value1));
-      ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value1));
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*value1);
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value1);
     }
     *self = (int64_t)p;
   }
@@ -2953,13 +2953,12 @@ void Scaleform_StringHashLH_SetCaseInsensitive_GFx(StringLHHashSet* hashSet, con
 
 // @f4 0x1421fe360  Scaleform/gfx/GFx_MovieDef.cpp:799
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_SetMetadata {
-typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_GFx_MovieDataDef_LoadTaskData_SetMetadata(int64_t self,uint64_t pdata,uint32_t size)
 {
   int64_t value1;
 
-  value1 = ((Callback3R)(*(uint64_t *)(**(int64_t **)(self + 0x38) + 0x50)))((uint64_t)(*(int64_t **)(self + 0x38)), (uint64_t)(size), (uint64_t)(0));
+  value1 = (uint64_t)(*(Scaleform::MemoryHeap **)(self + 0x38))->Alloc((uint64_t)(size), nullptr);
   *(int64_t *)(self + 0xd8) = value1;
   if (value1 != 0) {
     *(uint32_t *)(self + 0xe0) = size;

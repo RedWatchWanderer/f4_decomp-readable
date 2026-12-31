@@ -53,6 +53,7 @@
 #include "types/QueuedHead.h"
 #include "types/BSFaceGenNiNode.h"
 #include "types/TBO_InstanceData.h"
+#include "types/QueuedReference.h"
 
 // @f4 0x1400e1500  shared/fileio/ModelLoader.cpp:600
 namespace ns_QueuedReference_GetRequestedHandle3D {
@@ -1471,7 +1472,7 @@ void QueuedReference::DoAttach3D()
                     }
                     if ((*(int64_t (**)(TESObjectREFR*))(*(int64_t*)spref.pObject + 0x460))(spref) != 0 && BGSLargeRefData::IsLargeRef(spref) && BGSLargeRefData::ShouldAttachLargeRef(spref)) {
                         int64_t* p3d = (int64_t*)(*(uint64_t (**)(TESObjectREFR*))(*(int64_t*)spref.pObject + 0x460))(spref);
-                        (*(void (**)(int64_t*, uint64_t))(*p3d + 0x168))(p3d, 0);
+                        ((::TESObjectREFR *)p3d)->LoadPreviewTransform(nullptr);
                     }
                     tes_2->AttachModel(spref, pcell, this, false, 0);
                     spref->PostAttach(bQueuedAnimations);
@@ -1494,7 +1495,7 @@ void QueuedReference::DoAttach3D()
                 BSTSingletonSDMBase_pinstanceS_ModelLoader->RemoveReferenceFromMap(hRef);
             }
             else {
-                (*(void (**)(QueuedReference*))(*(int64_t*)this + 0x68))(this);
+                ((::QueuedReference *)this)->DoOnCanceled();
             }
         }
     }
@@ -5010,7 +5011,7 @@ void QueuedCharacter::QueueModels()
             Actor* pactor = spref->cFormType == 0x41 ? (Actor*)spref.pObject : 0;
             ActorRuntimeData* pdata = *(ActorRuntimeData**)((char*)pactor + 0xb8);
             if (pdata && pdata->QSkinFlag()) {
-                if (!(*(void* (**)(Actor*))(*(int64_t*)pactor + 0x460))(pactor)) {
+                if (!pactor->Get3D()) {
                     if (pactor->UpdateSkyCellSkin())
                         bforceInitDefaultWorn = true;
                 }

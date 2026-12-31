@@ -60,6 +60,7 @@
 #include "types/BGSInventoryItem.h"
 #include "types/BGSEquipSlot.h"
 #include "enums/BSContainer.h"
+#include "types/CombatInventoryItem.h"
 
 // @f4 0x14103d5e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatInventory_lambda_3917b636_operator_call {
@@ -1748,14 +1749,13 @@ struct Object
 };
 
 // src: reasoned name
-typedef float (*VFunc)(void* self);
 
 // src: reasoned name — reads the value from the looked-up object, or zero.
 float CombatInventory_CalculateCurrentMaximumRange(void* self, int32_t aeCategory)
 {
     Object* pitem = (Object*)CombatInventory_FindCurrentMaximumRangeItem(self, aeCategory);
     if (pitem)
-        return ((VFunc*)pitem->m_pVtable)[6](pitem);
+        return ((CombatInventoryItem *)pitem)->GetMaxRange();
 
     return 0.0f;
 }
@@ -8833,8 +8833,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_CombatInventoryItem_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+        reinterpret_cast<CombatInventoryItem*>(ref)->DeleteThis();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -8862,8 +8861,7 @@ static inline void HeapFree(void* ptr) {
 void* CombatEquippedItem_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+        reinterpret_cast<CombatInventoryItem*>(ref)->DeleteThis();
     }
     if (flags & 1) {
         HeapFree(self);

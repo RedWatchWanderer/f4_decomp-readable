@@ -30,6 +30,7 @@
 #include "shared/BGSPackageDataList.h"
 #include "types/BGSProcessParams.h"
 #include "enums/BSContainer.h"
+#include "types/BGSProcedureBase.h"
 
 // @f4 0x1406c0290  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -438,10 +439,8 @@ bool BGSProcedureBase_Validate(BGSProcedureBase* self, ProcedureContext** arCont
 // @f4 0x1406c06f0  shared/ai/BGSProcedure.cpp:244
 extern "C" bool BGSProcedureBase_ValidateExecState(void* self, void* arState)
 {
-    void** vtbl = *reinterpret_cast<void***>(arState);
-    void* a = reinterpret_cast<void*(*)(void*)>(vtbl[5])(arState);
-    void** selfVtbl = *reinterpret_cast<void***>(self);
-    void* b = reinterpret_cast<void*(*)(void*)>(selfVtbl[31])(self);
+    void* a = (void *)(&((IProcedureTreeExecState *)arState)->QType());
+    void* b = (void *)(&((BGSProcedureBase *)self)->QType());
     return *reinterpret_cast<void**>(b) == *reinterpret_cast<void**>(a);
 }
 
@@ -453,9 +452,7 @@ extern "C" void* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* a, v
 
 extern "C" void BGSProcedureBase_CreateExecState(void* self)
 {
-    void** vtable = *reinterpret_cast<void***>(self);
-    typedef void* (__fastcall *Fn0f8)(void*);
-    void* r = reinterpret_cast<Fn0f8>(vtable[0x1f])(self);
+    void* r = (void *)(&((::BGSProcedureBase *)self)->QType());
     void* a = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
     void* obj = BSTFactoryManager_GetFactory_IProcedureTreeExecState(a, r);
     if (obj != nullptr) {

@@ -30,6 +30,8 @@
 #include "types/UIMessageQueue.h"
 #include "types/UIMessage.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "types/ImageSpaceModifierInstance.h"
+#include "types/ScopeMenuUtil_FadeCallback.h"
 
 // @f4 0x140bb6d50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ScopeMenu_lambda_3917b636_operator_call {
@@ -106,20 +108,12 @@ void ScopeMenu_dtor(char* self)
         char* value8 = *reinterpret_cast<char**>((self + 0xF0));
         if (value8 != 0) {
             *reinterpret_cast<char**>((self + 0xF0)) = 0;
-            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value8 + 0x8)));
-            if (interlockedDecrement == 0) {
-                char* value10 = *reinterpret_cast<char**>(value8);
-                (*reinterpret_cast<void (***)(char*)>(value8))[1](value8);
-            }
+            reinterpret_cast<ImageSpaceModifierInstance*>(value8)->DecRefCount();
         }
     }
     char* value15 = *reinterpret_cast<char**>((self + 0xF0));
     if (value15 != 0) {
-        long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((value15 + 0x8)));
-        if (interlockedDecrement2 == 0) {
-            char* value17 = *reinterpret_cast<char**>(value15);
-            (*reinterpret_cast<void (***)(char*)>(value15))[1](value15);
-        }
+        reinterpret_cast<ImageSpaceModifierInstance*>(value15)->DecRefCount();
     }
     char* value21 = *reinterpret_cast<char**>((self + 0xE8));
     if (value21 != 0) {
@@ -136,8 +130,7 @@ void ScopeMenu_dtor(char* self)
     if (value29 != 0) {
         long interlockedDecrement3 = _InterlockedDecrement(reinterpret_cast<long*>((value29 + 0x8)));
         if (interlockedDecrement3 == 0) {
-            char* value31 = *reinterpret_cast<char**>(value29);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value29))[0](value29, 1);
+            delete reinterpret_cast<ScopeMenuUtil::FadeCallback*>(value29);
         }
     }
     GameMenuBase_dtor(self);

@@ -4057,16 +4057,13 @@ extern "C" void PlayerCharacter_ClearCellsIfTargetNotLoaded(PlayerCharacter* sel
         reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x84])(pPlayer_2, 0);
     }
 
-    void** vtbl2 = *reinterpret_cast<void***>(self);
-    void* p3D = reinterpret_cast<void*(*)(void*, uint8_t)>(vtbl2[0x8b])(self, 1);
+    void* p3D = reinterpret_cast<TESObjectREFR*>(self)->Get3D(true);
     if (p3D != nullptr) {
-        void** vtbl3 = *reinterpret_cast<void***>(p3D);
-        void* pnode = reinterpret_cast<void*(*)(void*)>(vtbl3[4])(p3D);
+        void* pnode = reinterpret_cast<NiAVObject*>(p3D)->IsNode();
         if (pnode != nullptr) {
             void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pnode) + 0x28);
             if (rcx != nullptr) {
-                void** vtbl4 = *reinterpret_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*, void*)>(vtbl4[0x3d])(rcx, p3D);
+                reinterpret_cast<NiNode*>(rcx)->DetachChild(reinterpret_cast<NiAVObject*>(p3D));
             }
         }
     }
@@ -6129,8 +6126,7 @@ extern "C" void PlayerCharacter_GetCurrentBiped(void* self)
 {
     uint8_t* obj = reinterpret_cast<uint8_t*>(self);
     void** vtable = *reinterpret_cast<void***>(obj);
-    typedef bool (*Func470)(void*);
-    bool result = reinterpret_cast<Func470>(vtable[0x470 / 8])(obj);
+    bool result = reinterpret_cast<TESObjectREFR*>(obj)->Is3rdPersonVisible();
     typedef void (*Func508)(void*, uint8_t);
     reinterpret_cast<Func508>(vtable[0x508 / 8])(obj, result ? 0 : 1);
 }
@@ -12514,8 +12510,7 @@ extern "C" void PlayerCharacter_PlayMagicFailureSound(PlayerCharacter* self, uin
 {
     if (BSSoundHandle_IsValid(&self->MagicFailureSound)) {
         BSSoundHandle_Stop(&self->MagicFailureSound);
-        void** vtbl = *reinterpret_cast<void***>(self);
-        void* form = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(self);
+        void* form = reinterpret_cast<TESObjectREFR*>(self)->Get3D();
         BSSoundHandle_SetObjectToFollow(&self->MagicFailureSound, form);
         BSSoundHandle_Play(&self->MagicFailureSound);
         return;
@@ -13183,10 +13178,7 @@ extern "C" void PlayerCharacter_SetLightPointer(PlayerCharacter* self, RefCounte
         self->sp3rdPersonLight = apLight;
     }
     if (old != nullptr) {
-        if (_InterlockedDecrement(&old->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(old);
-            reinterpret_cast<void(*)(RefCounted*)>(vtbl[1])(old);
-        }
+        reinterpret_cast<BSLight*>(old)->DecRefCount();
     }
 }
 }   // namespace ns_PlayerCharacter_SetLightPointer

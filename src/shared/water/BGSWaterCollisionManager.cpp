@@ -39,6 +39,7 @@
 #include "types/hknpMotionPropertiesLibrary.h"
 #include "enums/BSContainer.h"
 #include "types/hknpEventType.h"
+#include "types/BGSWaterCollisionManager_BGSWaterUpdateI.h"
 
 // @f4 0x1407d66c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSWaterCollisionManager_lambda_3917b636_operator_call {
@@ -89,8 +90,7 @@ public:
 class TESWaterForm {
 public:
   bool SuppressesSplashParticles() {
-    typedef bool (*Predicate)(TESWaterForm *);
-    return (*reinterpret_cast<Predicate **>(this))[32](this);
+    return reinterpret_cast< ::TESWaterForm*>(this)->GetDangerous();
   }
 };
 struct PlayerCharacter {
@@ -674,10 +674,8 @@ extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_SetAllEnabled(bool abEn
     if (piter != nullptr) {
         do {
             if (abEnabled == 0) {
-                void** vt = piter->vtable;
                 piter->flags |= 1;
-                typedef void (*Fn)(Node*);
-                reinterpret_cast<Fn>(vt[5])(piter);
+                reinterpret_cast<BGSWaterCollisionManager::BGSWaterUpdateI*>(piter)->ResetAllWaterRefData();
             } else {
                 piter->flags &= 0xFFFFFFFE;
             }

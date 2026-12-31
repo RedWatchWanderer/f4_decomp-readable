@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "shared/RefCounted.h"
 #include "shared/InputEvent.h"
+#include "types/NiNode.h"
 
 // @f4 0x14082e640  shared/camera/TESCamera.cpp:17
 namespace ns_TESCamera_ctor {
@@ -142,11 +143,7 @@ extern "C" bool TESCamera_GetCameraRoot(RefCounted* self, RefCounted** aspRoot)
         }
         *aspRoot = src;
         if (old != nullptr) {
-            if (_InterlockedDecrement(&old->refCount) == 0) {
-                void** vt = *reinterpret_cast<void***>(old);
-                typedef void (*DtorFn)(RefCounted*);
-                reinterpret_cast<DtorFn>(vt[1])(old);
-            }
+            reinterpret_cast<NiNode*>(old)->DecRefCount();
         }
     }
     return *aspRoot != nullptr;

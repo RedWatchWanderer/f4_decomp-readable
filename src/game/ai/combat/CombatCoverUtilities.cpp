@@ -104,6 +104,7 @@
 #include "enums/COMBAT_STANCE.h"
 #include "enums/COVER_TYPE.h"
 #include "types/CombatAnimation.h"
+#include "types/CombatPathingSearchArea.h"
 
 // @f4 0x141007f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoverUtilities_lambda_3917b636_operator_call {
@@ -2115,7 +2116,7 @@ void CombatCoverSearch::SetSearchArea(CombatPathingSearchArea* apSearchArea)
     if (oldPtr)
     {
         if (_InterlockedDecrement(&oldPtr->refCount) == 0)
-            ((void (**)(CombatPathingSearchArea*))oldPtr->vtable)[1](oldPtr);
+            ((::CombatPathingSearchArea *)oldPtr)->DeleteThis();
     }
 }
 }   // namespace ns_CombatCoverSearch_SetSearchArea

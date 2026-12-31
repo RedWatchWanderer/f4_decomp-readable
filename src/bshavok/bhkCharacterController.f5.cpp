@@ -17,7 +17,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &bhkCharacterController_fCharControllerWarpDistSqr);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&bhkCharacterController_fCharControllerWarpDistSqr);
     etMemContextS = prev;
     atexit_atonexit(atexit_bhkCharacterController_fCharControllerWarpDistSqr);
 }
@@ -38,7 +38,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fGoodPosCastCheckDepthS);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fGoodPosCastCheckDepthS);
     etMemContextS = prev;
     atexit_atonexit(atexit_fGoodPosCastCheckDepthS);
 }
@@ -58,7 +58,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fGoodPosCheckDepthS);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fGoodPosCheckDepthS);
     etMemContextS = prev;
     atexit_atonexit(atexit_fGoodPosCheckDepthS);
 }
@@ -78,7 +78,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fStepHeightModifier);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fStepHeightModifier);
     etMemContextS = prev;
     atexit_atonexit(atexit_fStepHeightModifier);
 }

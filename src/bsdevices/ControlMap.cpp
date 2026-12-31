@@ -2666,7 +2666,6 @@ void SettingT_INISettingCollection_InitCollection();                    // initi
 __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_sControlsRemapFile();                    // atexit destructor for the setting
 
-typedef void (*AddSettingFn)(void* collection, void* setting);
 
 __int64 init_sControlsRemapFile()
 {
@@ -2676,8 +2675,7 @@ __int64 init_sControlsRemapFile()
     SettingT_INISettingCollection_InitCollection();
 
     void* collection = (void*)SettingT_INISettingCollection_pCollection;
-    AddSettingFn* vtable = *(AddSettingFn**)collection;
-    vtable[1](collection, sControlsRemapFile);
+    ((INISettingCollection *)collection)->Add((Setting *)sControlsRemapFile);
 
     etMemContextS = savedGuard;
 

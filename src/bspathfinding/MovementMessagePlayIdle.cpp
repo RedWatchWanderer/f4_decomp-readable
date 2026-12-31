@@ -127,8 +127,7 @@ extern "C" void MovementMessagePlayIdle_dtor(MovementMessagePlayIdle* self)
     void* rdi = self->spRequester;
     self->vtable = &MovementMessagePlayIdle_vftable;
     if (rdi != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(rdi);
-        if (reinterpret_cast<int(*)(void*)>(vtbl[3])(rdi) == 0) {
+        if (reinterpret_cast<IMovementPlayIdleResult*>(rdi)->SelectIdleResultDecRef() == 0) {
             delete reinterpret_cast<IMovementPlayIdleResult*>(rdi);
         }
     }

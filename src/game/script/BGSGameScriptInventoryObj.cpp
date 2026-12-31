@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include "shared/HandlePolicy.h"
 #include "shared/FixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1412c64a0  game/script/BGSGameScriptInventoryObj.cpp:20
 namespace ns_GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj {
@@ -65,8 +66,7 @@ void* GameScript_FormOrInventoryObj_GetContainer(char* self)
     uint16_t value1 = *reinterpret_cast<uint16_t*>((self + 0x8));
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(self);
-        char* value3 = *reinterpret_cast<char**>(value2);
-        return (*reinterpret_cast<void* (***)(char*)>(value2))[51](value2);
+        return reinterpret_cast<TESForm*>(value2)->IsReference();
     }
     return 0;
 }

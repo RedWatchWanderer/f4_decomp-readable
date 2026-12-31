@@ -10,6 +10,8 @@
 #include "shared/PolymorphicObject.h"
 #include "types/ExtraDataList.h"
 #include "enums/IO_TASK_PRIORITY.h"
+#include "TESObjectREFR.h"
+#include "types/INIPrefSettingCollection.h"
 
 // @f4 0x1400f41d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -610,15 +612,14 @@ struct RefHolder {
     Ref* ref;
 };
 
-typedef Markers* (*GetFn)(Ref*);
 typedef void (*SetFn)(Markers*, unsigned char);
 
 int SetCullMarkersMultiBoundFunctor_operator_call(Functor* self, RefHolder* h);
 int SetCullMarkersMultiBoundFunctor_operator_call(Functor* self, RefHolder* h)
 {
     Ref* r = h->ref;
-    if (r && (*(GetFn**)r)[140](r) && h->ref->bound == self->key) {
-        Markers* m = (*(GetFn**)h->ref)[140](h->ref);
+    if (r && (Markers *)((TESObjectREFR *)r)->Get3D() && h->ref->bound == self->key) {
+        Markers* m = (Markers *)((TESObjectREFR *)h->ref)->Get3D();
         (*(SetFn**)m)[45](m, self->flag);
     }
     return 1;
@@ -934,8 +935,7 @@ extern "C" SettingT_INIPrefSettingCollection* SettingT_INIPrefSettingCollection_
     self->vtable = &SettingT_INIPrefSettingCollection_vftable;
     SettingT_INIPrefSettingCollection_InitCollection(self);
     void* mgr = SettingT_INIPrefSettingCollection_pCollection;
-    void** vt = *reinterpret_cast<void***>(mgr);
-    reinterpret_cast<void(*)(void*, void*)>(vt[2])(mgr, self);
+    reinterpret_cast<INIPrefSettingCollection*>(mgr)->Remove(reinterpret_cast<Setting*>(self));
     Setting_dtor(self);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {

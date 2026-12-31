@@ -68,6 +68,7 @@
 #include "enums/DEFAULT_OBJECT.h"
 #include "enums/MagicSystem.h"
 #include "types/ActionInput.h"
+#include "types/MagicItem.h"
 
 // @f4 0x140df6010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_ActorValueOwner_lambda_3917b636_operator_call {
@@ -3773,12 +3774,7 @@ extern "C" uint32_t Actor_ActorValueOwner_lambda_9e2b9b08_operator_call(Cls* sel
         void* method = *vtbl;
         Actor_ResetDamagePerSecond(ptr, method);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** v = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(v[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
     return true;
 }
@@ -4884,8 +4880,7 @@ extern "C" void Actor_ForEachMagicCaster_InterruptWardSpellsMagicCasterVisitor(A
         if (rbx != nullptr) {
             void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 0x28);
             if (rcx != nullptr) {
-                void** vtbl = *reinterpret_cast<void***>(rcx);
-                int result = reinterpret_cast<int(*)(void*)>(vtbl[0x348 / 8])(rcx);
+                int result = reinterpret_cast<MagicItem*>(rcx)->GetCastingType();
                 if (result == 2) {
                     void* rax = BSTSingletonImplicit_ActorValue_QInstance();
                     void* rcx2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 0x28);

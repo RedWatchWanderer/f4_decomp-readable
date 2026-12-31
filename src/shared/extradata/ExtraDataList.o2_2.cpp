@@ -32,6 +32,7 @@
 #include "types/BGSMessage.h"
 #include "types/MagicCaster.h"
 #include "types/BGSSaveGameBuffer.h"
+#include "types/RefrInteraction.h"
 
 // @f4 0x1400ad5b0  bscore/BSTArray.inl:1707
 namespace ns_BSTArrayIterator_operator_mul_RefrInteraction {
@@ -818,8 +819,7 @@ static inline void HeapFree(void* ptr) {
 void* BSTSmartPointer_scalar_deleting_dtor_RefrInteraction(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<RefrInteraction*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);

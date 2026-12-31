@@ -20216,10 +20216,7 @@ public:
   void InitiateFlee(TESObjectREFR *from, bool once, bool knows, bool combat,
                     void *cell, TESObjectREFR *to, float fromDistance,
                     float toDistance) {
-    typedef void (*Flee)(Actor *, TESObjectREFR *, bool, bool, bool, void *,
-                         TESObjectREFR *, float, float);
-    reinterpret_cast<Flee>((*reinterpret_cast<void ***>(this))[248])(
-        this, from, once, knows, combat, cell, to, fromDistance, toDistance);
+    reinterpret_cast< ::Actor*>(this)->InitiateFlee(reinterpret_cast< ::TESObjectREFR*>(from), once, knows, combat, reinterpret_cast< ::TESObjectCELL*>(cell), reinterpret_cast< ::TESObjectREFR*>(to), fromDistance, toDistance);
   }
   bool IsAnimationBlocked() const { return (m_uFlags >> 31) & 1; }
 };

@@ -828,7 +828,6 @@ struct ApplyImpulseVisitor
 
 extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(NiAVObject* apObject, const ApplyImpulseVisitor& arVisitor);
 
-typedef NiAVObject* (__fastcall* Get3DFn)(void* pObject);
 
 class Script
 {
@@ -852,7 +851,7 @@ bool Script::ApplyHavokImpulse(const SCRIPT_PARAMETER* apParameters, const char*
     if (Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript,
                       apScriptLocals, &fimpulseMag, &fx, &fy, &fz))
     {
-        NiAVObject* pObject3D = ((Get3DFn)(*(void***)apRefObject)[0x460 / 8])(apRefObject);
+        NiAVObject* pObject3D = apRefObject->Get3D();
         if (pObject3D != nullptr && (fx != NiPoint3_ZERO || fy != NiPoint3_ZERO_y || fz != NiPoint3_ZERO_z))
         {
         NiPoint3 kDirection(fx, fy, fz);

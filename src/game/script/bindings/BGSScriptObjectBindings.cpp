@@ -18,6 +18,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/StringHandle.h"
 #include "shared/Resource.h"
+#include "types/BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1413d6600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSScriptObjectBindings_lambda_3917b636_operator_call {
@@ -1307,10 +1308,8 @@ extern "C" void GameScript_mem_ScriptObject_StartTimerGameTime(
 {
     Locals locals;
     unsigned __int64 emptyHandle;
-    void** handlePolicyVtable;
 
-    handlePolicyVtable = *(void***)(unsigned __int64)BSScript_Object_pHandlePolicy;
-    emptyHandle = ((unsigned __int64 (*)(void*))handlePolicyVtable[6])((void*)(unsigned __int64)BSScript_Object_pHandlePolicy);
+    emptyHandle = ((BSScript::IObjectHandlePolicy *)((void*)(unsigned __int64)BSScript_Object_pHandlePolicy))->EmptyHandle();
 
     if (BSScript_Object_GetHandle(apSelf) != emptyHandle) {
         locals.apObject.pPtr = apSelf;
@@ -6401,8 +6400,7 @@ extern char* BSScript_Object_pHandlePolicy;
 bool BSScript_Object_GetBoundToCObject(char* self)
 {
     char* value1 = BSScript_Object_pHandlePolicy;
-    char* value2 = *reinterpret_cast<char**>(value1);
-    char* result3 = (*reinterpret_cast<char* (***)(char*)>(value1))[6](value1);
+    char* result3 = reinterpret_cast<char*>(reinterpret_cast<BSScript::IObjectHandlePolicy*>(value1)->EmptyHandle());
     char* result4 = BSScript_Object_GetHandle(self);
     bool value5 = result4 != result3;
     return value5;

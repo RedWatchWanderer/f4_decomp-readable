@@ -29,6 +29,7 @@
 #include "types/hkDataClassImpl.h"
 #include "shared/hkDataClass.h"
 #include "shared/hkDataObject.h"
+#include "types/hkDataClassNative.h"
 
 // @f4 0x1417d8c20  Havok/common/serialize/data/native/hkDataObjectNative.cpp:959
 namespace ns_hkDataWorldNative_getContents {
@@ -3198,7 +3199,7 @@ uint8_t * hkDataClassNative_isSuperClass(int64_t *argument1,uint8_t *argument2,i
       *argument2 = 0;
       return argument2;
     }
-    value2 = ((Callback1R)(*(uint64_t *)(*argument1 + 0x10)))((uint64_t)(argument1));
+    value2 = (uint64_t)((hkDataClassNative *)argument1)->getName();
     value3 = ((Callback1R)(*(uint64_t *)(*k + 0x10)))((uint64_t)(k));
     strCmp = (int)hkString_strCmp((uint64_t)(value3), (uint64_t)(value2));
     if (strCmp == 0) break;

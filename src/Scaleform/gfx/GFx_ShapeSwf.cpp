@@ -12,6 +12,8 @@
 #include "shared/VirtualObject.h"
 #include "shared/TableEntry.h"
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_GFx_ShapeDataBase.h"
+#include "types/Scaleform_Render_MeshProvider.h"
 
 // @f4 0x142318690  Scaleform/kernel/sf_hash.h:933
 extern void Scaleform_HashSetBase_add_uint_HashsetCachedEntry(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -912,7 +914,6 @@ void Scaleform_GFx_ImageShapeCharacterDef_dtor(ImageShapeCharacterDef* self)
 
 // @f4 0x1423199b0  Scaleform/gfx/GFx_Shape.h:116
 namespace ns_Scaleform_GFx_ShapeBaseCharacterDef_dtor {
-typedef uint64_t (*MemberCallback_24)(uint64_t);
 
 extern unsigned char Scaleform_GFx_ShapeBaseCharacterDef_vftable[];
 extern unsigned char Scaleform_GFx_Resource_vftable[];
@@ -922,8 +923,7 @@ uint64_t Scaleform_GFx_ShapeBaseCharacterDef_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_ShapeBaseCharacterDef_vftable);
     const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (!(value191 == 0)) {
-        const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value191 + 0x10);
-        (*reinterpret_cast<const MemberCallback_24*>(value281 + 0x10))((value191 + 16));
+        reinterpret_cast<Scaleform::Render::MeshProvider*>(value191 + 16)->Release();
     }
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
     return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
@@ -1228,7 +1228,7 @@ uint8_t * Scaleform_GFx_SwfShapeCharacterDef_BindResourcesInStyles(uint8_t *self
     uint64_t v2;
     uint32_t home_8;
 
-    w_v1.v = (uint8_t *)(*(uint64_t (**)(int64_t *))(**(int64_t **)(self + 0x28) + 0x80))(*(int64_t **)(self + 0x28));
+    w_v1.v = (uint8_t *)(*(::Scaleform::GFx::ShapeDataBase **)(self + 0x28))->Clone();
     (*(void (**)(uint8_t *, uint8_t *))(*(int64_t *)w_v1.v + 0x88))(w_v1.v,resourceBinding);
     home_8 = 2;
     this_00 = (uint8_t *)(*(uint64_t (**)(int64_t *, uint8_t *, uint64_t, uint32_t *))(*Scaleform_Memory_pGlobalHeap + 0x70))(Scaleform_Memory_pGlobalHeap,self,0x90,&home_8);

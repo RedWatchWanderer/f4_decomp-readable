@@ -18,6 +18,7 @@
 #include "NiBound.h"
 #include "shared/NiBinaryStream.h"
 #include "types/NiStream.h"
+#include "types/IRendererResourceManager.h"
 
 // @f4 0x142976910  gamebryo/corelibs/nimain/BSDynamicLines.cpp:143
 namespace ns_BSDynamicLines_CopyMembers {
@@ -44,10 +45,10 @@ void BSDynamicLines::CopyMembers(BSDynamicLines * pkDest, NiCloningProcess & kCl
 
     ((BSGeometry *)(self))->CopyMembers((BSGeometry *)(a1), *(NiCloningProcess *)(a2));
     if (*(int64_t *)(a1 + 0x148) != 0) {
-        (*(void (**)(int64_t *, int64_t))(*IRendererResourceManager_pInstance + 0x58))(IRendererResourceManager_pInstance,*(int64_t *)(a1 + 0x148));
+        ((IRendererResourceManager *)IRendererResourceManager_pInstance)->DecRefDynamicTriShape((void *)(*(int64_t *)(a1 + 0x148)));
     }
     if (*(int64_t *)(self + 0x148) != 0) {
-        (*(void (**)(int64_t *, int64_t))(*IRendererResourceManager_pInstance + 0x50))(IRendererResourceManager_pInstance,*(int64_t *)(self + 0x148));
+        ((IRendererResourceManager *)IRendererResourceManager_pInstance)->IncRefDynamicTriShape((void *)(*(int64_t *)(self + 0x148)));
     }
     BSGeometry_SetRendererData(a1,*(uint64_t *)(self + 0x148));
     *(uint16_t *)(a1 + 0x160) = *(uint16_t *)(self + 0x160);

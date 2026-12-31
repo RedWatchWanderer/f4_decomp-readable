@@ -45,6 +45,8 @@
 #include "types/ExtraDataList.h"
 #include "enums/BSContainer.h"
 #include "types/BGSAnimationSubGraphDataSingleton.h"
+#include "shared/IAIWorldLocation.h"
+#include "types/BGSProcedureActivate.h"
 
 // @f4 0x1406c38a0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -179,7 +181,6 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* arContext)
     uint64_t r8;
     uint8_t* t9;
     uint64_t t10;
-    uint64_t t11;
     uint64_t r12;
     uint64_t t13;
     uint64_t t14;
@@ -208,7 +209,7 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* arContext)
         t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30);
         if ((t6 != (uint64_t)0)) {
             t7 = *(uint64_t*)((uint8_t*)(uint8_t*)t6);
-            r8 = ((uint64_t (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t7 + 0x28))(t6, ((uint8_t*)targContext));
+            r8 = (uint64_t)((IAITarget *)t6)->GetObjectA(*(AITargetContext *)targContext);
             t9 = *(uint8_t**)((uint8_t*)(uint8_t*)t7 + 0x28);
             *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x38) = r8;
             v2 = (uint8_t*)r8;
@@ -221,8 +222,7 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* arContext)
     }
     t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x40);
     if ((t10 != (uint64_t)0)) {
-        t11 = *(uint64_t*)((uint8_t*)(uint8_t*)t10);
-        r12 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t11 + 0x98))(t10);
+        r12 = ((IAIWorldLocation *)t10)->IsValid();
         if (((uint8_t)r12 == (uint8_t)0x0)) {
             if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) != (uint64_t)0)) {
                 BGSProcedureActivateExecState_SetLocationFromTarget((uint8_t*)t3, arContext);
@@ -338,8 +338,7 @@ extern "C" void BGSProcedureActivate_Process(BGSProcedureActivate* self, BGSProc
             return;
         }
     }
-    void** vtbl2 = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl2[9])(self, arContext);
+    reinterpret_cast< ::BGSProcedureActivate*>(self)->InitExecState(*reinterpret_cast< ::BGSProcessContext*>(arContext));
     BGSProcedureActivateExecState_Process(rexecState, arContext);
 }
 }   // namespace ns_BGSProcedureActivate_Process

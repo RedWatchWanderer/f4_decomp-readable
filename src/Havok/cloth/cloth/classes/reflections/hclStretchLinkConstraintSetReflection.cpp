@@ -86,14 +86,13 @@ struct hclStretchLinkConstraintSet_LinkArray {
 };
 
 // bufFree(allocator, data, byteCount) is vtable slot 4 (offset 0x20).
-typedef void (*BufFreeFn)(void* allocator, void* data, uint32_t byteCount);
 
 void hkArray_hclStretchLinkConstraintSet_Link_hkContainerHeapAllocator_dtor(hclStretchLinkConstraintSet_LinkArray* array)
 {
     int capacity = array->m_capacityAndFlags;
     array->m_size = 0;
     if (capacity >= 0) {
-        ((BufFreeFn*)hkContainerHeapAllocator_s_alloc.vtable)[4](&hkContainerHeapAllocator_s_alloc, array->m_data, 12u * (capacity & 0x3FFFFFFF));
+        ((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufFree((void *)array->m_data, 12u * (capacity & 0x3FFFFFFF));
         array->m_data = nullptr;
         array->m_capacityAndFlags = (int)0x80000000;
     } else {

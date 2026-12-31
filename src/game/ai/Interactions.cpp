@@ -26,6 +26,8 @@
 #include "shared/SyncQueueObj.h"
 #include "enums/BSContainer.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140e93870  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Interactions_lambda_3917b636_operator_call {
@@ -585,15 +587,9 @@ extern "C" void MountInteraction_AssignInteractionImpl(Cls* self, void* arg)
     void* ptr = result;
     if (ptr != nullptr) {
         ExtraDataList_SetInteraction(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0x100), arg);
-        void** vtbl = *reinterpret_cast<void***>(ptr);
-        reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x68 / 8])(ptr, 0x80000000U);
+        reinterpret_cast<TESObjectREFR*>(ptr)->AddChange(0x80000000U);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl2 = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl2[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
 }
 

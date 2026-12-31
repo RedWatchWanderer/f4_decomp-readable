@@ -399,7 +399,7 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
         return Continue;
 
     if (!arEvent->unk08 && arEvent->vtable == InterfaceStrings_QBarterMenu()->vtable)
-        ((void (*)(MenuTopicTarget*, int))((void**)found->vtable)[97])(found, 0);
+        ((TESObjectREFR *)found)->StopCurrentDialogue(false);
 
     if (arEvent->vtable != InterfaceStrings_QPauseMenu()->vtable)
     {
@@ -412,13 +412,13 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
     {
         if (arEvent->unk08)
         {
-            ((void (*)(MenuTopicTarget*))((void**)found->vtable)[99])(found);
+            ((TESObjectREFR *)found)->PauseCurrentDialogue();
             return Continue;
         }
         bool busy = (found->stateFlags >> 20) & 1;
         if (busy)
             return Continue;
-        ((void (*)(MenuTopicTarget*))((void**)found->vtable)[100])(found);
+        ((TESObjectREFR *)found)->ResumeCurrentDialogue();
     }
     return Continue;
 }
@@ -1020,8 +1020,7 @@ extern "C" void MenuTopicManager_ComputeCenterPoint(MenuTopicManager* self)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &spspeaker);
     void* ptr = spspeaker;
     if (ptr != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(ptr);
-        void* obj = reinterpret_cast<void*(*)(void*)>(vtbl[0x5c])(ptr);
+        void* obj = reinterpret_cast<TESObjectREFR*>(ptr)->GetCurrentScene();
         if (obj != nullptr) {
             uint32_t tmp[4];
             void* v = BGSScene_FindSceneCenterPoint(obj, tmp, 0);

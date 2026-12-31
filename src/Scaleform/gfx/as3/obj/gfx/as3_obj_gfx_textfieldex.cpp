@@ -28,6 +28,7 @@
 #include "shared/HandlerBaseA.h"
 #include "shared/HandlerBaseB.h"
 #include "shared/ASStringNode.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142406380  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SystemEx_0 {
@@ -9871,8 +9872,7 @@ extern "C" void Scaleform_ArrayDataBase_dtor_SPtr_VMAbcFile_AllocatorGH(Cls* sel
     void* rdx = self->data;
     if (rdx != nullptr) {
         void* rcx = Scaleform_Memory_pGlobalHeap;
-        void** rax = *reinterpret_cast<void***>(rcx);
-        reinterpret_cast<void(*)(void*, void*)>(rax[0xc])(rcx, rdx);
+        reinterpret_cast<Scaleform::MemoryHeap*>(rcx)->Free(rdx);
     }
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_SPtr_VMAbcFile_AllocatorGH

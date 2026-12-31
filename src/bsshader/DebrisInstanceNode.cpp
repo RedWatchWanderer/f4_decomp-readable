@@ -81,11 +81,7 @@ struct NiPointer {
             }
             object = src;
             if (old != 0) {
-                long refs = _InterlockedDecrement(&old->refCount);
-                if (refs == 0) {
-                    void** vtbl = old->vtbl;
-                    reinterpret_cast<void(__fastcall*)(NiRefObject*)>(vtbl[1])(old);
-                }
+                reinterpret_cast<BSGeometry*>(old)->DecRefCount();
             }
         }
         return *this;

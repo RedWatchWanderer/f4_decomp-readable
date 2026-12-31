@@ -11,6 +11,9 @@
 #include "shared/RefCounted.h"
 #include "shared/Resource.h"
 #include "shared/ASStringNode.h"
+#include "types/Scaleform_GFx_AS3_Instances_fl_display_Sprite.h"
+#include "types/Scaleform_GFx_DisplayObject.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142247e70  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:151
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_ctor {
@@ -549,8 +552,7 @@ public:
             --count;
         }
         void* heap = Scaleform_Memory_pGlobalHeap;
-        void** vtable = *reinterpret_cast<void***>(heap);
-        reinterpret_cast<void (*)(void*, void*)>(vtable[12])(heap, Data);
+        reinterpret_cast< ::Scaleform::MemoryHeap*>(heap)->Free(reinterpret_cast<void*>(Data));
     }
 
     T* Data;
@@ -13289,7 +13291,7 @@ const Scaleform::GFx::MovieDataDef::SceneInfo* Scaleform::GFx::AS3::Instances::f
     {
         uint64_t cnt = 0;
         void*** subVtbl = (void***)sub;
-        void* movieData = ((void* (*)(void*))(*subVtbl)[66])(sub);
+        void* movieData = ((::Scaleform::GFx::DisplayObject *)sub)->GetResourceMovieDef();
         void* holder = *(void**)((uint8_t*)movieData + 0x38);
         void* data = *(void**)((uint8_t*)holder + 0x18);
         void* task = *(void**)((uint8_t*)data + 0x40);
@@ -13650,7 +13652,6 @@ void Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_InitInstance(void* self
 
 // @f4 0x142252a30  Scaleform/gfx/as3/obj/display/as3_obj_display_sprite.cpp:350
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Sprite_InitInstance {
-typedef uint64_t (*Callback1R)(uint64_t);
 extern void Scaleform_GFx_AS3_MovieRoot_AddScriptableMovieClip(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_AS3_AvmDisplayObj_GetAS3Root(uint64_t);
 extern void Scaleform_GFx_AS3_Instances_fl_display_Sprite_CreateStageObject(void);
@@ -13667,7 +13668,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_Sprite_InitInstance(int64_t *self,bo
     aS3Root = Scaleform_GFx_AS3_AvmDisplayObj_GetAS3Root((uint64_t)(value1 + (uint64_t)*(uint8_t *)(value1 + 0x6d) * 4));
     Scaleform_GFx_AS3_MovieRoot_AddScriptableMovieClip((uint64_t)(aS3Root), (uint64_t)(value1));
   }
-  value2 = (char)(((Callback1R)(*(uint64_t *)(*self + 0xb8)))((uint64_t)(self)));
+  value2 = (char)(((Scaleform::GFx::AS3::Instances::fl_display::Sprite *)self)->IsMovieClip());
   if (value2 != '\0') {
     *(uint16_t *)(self[0xc] + 0x6a) = *(uint16_t *)(self[0xc] + 0x6a) | 0x800;
   }

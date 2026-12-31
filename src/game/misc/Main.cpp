@@ -57,6 +57,7 @@
 #include "types/PlayerSleepWaitMovementControllerAdapter.h"
 #include "enums/BSEventNotifyControl.h"
 #include "types/MovementAvoidBoxResultSignal.h"
+#include "types/BSAwardsSystemUtility.h"
 
 // @f4 0x140d4aed0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MainStatus {
@@ -4396,10 +4397,8 @@ namespace ns_BSAwardsSystemUtility_Initialize {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void BSAwardsSystemUtility_Initialize(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    (*reinterpret_cast<void (***)(char*)>(self))[3](self);
-    char* value3 = *reinterpret_cast<char**>(self);
-    (*reinterpret_cast<void (***)(char*)>(self))[1](self);
+    reinterpret_cast<BSAwardsSystemUtility*>(self)->DoDestroy();
+    reinterpret_cast<BSAwardsSystemUtility*>(self)->DoInitialize();
 }
 }   // namespace ns_BSAwardsSystemUtility_Initialize
 

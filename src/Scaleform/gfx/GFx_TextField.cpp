@@ -11,6 +11,9 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/MemoryHeap.h"
 #include "shared/RefCounted.h"
+#include "types/Scaleform_GFx_StateBag.h"
+#include "types/Scaleform_GFx_Translator.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x14228e6b0  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -3800,13 +3803,12 @@ Object* Scaleform_Render_BlurFilterParams_CalcOffsetByAngleDistance(Object* poin
 
 // @f4 0x1422915e0  Scaleform/gfx/GFx_Loader.h:286
 namespace ns_Scaleform_GFx_Translator_CanReceiveHtml {
-typedef uint64_t (*Callback0R)(void);
 
 uint32_t Scaleform_GFx_Translator_CanReceiveHtml(int64_t *self)
 {
   uint32_t value1;
 
-  value1 = (uint32_t)(((Callback0R)(*(uint64_t *)(*self + 8)))());
+  value1 = (uint32_t)(((Scaleform::GFx::Translator *)self)->GetCaps());
   return value1 & 1;
 }
 }   // namespace ns_Scaleform_GFx_Translator_CanReceiveHtml
@@ -4587,7 +4589,6 @@ void TextField::CreateCompositionString()
 
 // @f4 0x142292960  Scaleform/gfx/GFx_TextField.cpp:2608
 namespace ns_Scaleform_GFx_TextField_CreateRenderNode {
-typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_ContextImpl_Context_createEntryHelper(uint64_t, uint64_t);
 extern void Scaleform_Render_ContextImpl_Entry_destroyHelper(uint64_t);
 extern void Scaleform_Render_TreeText_NodeData_ctor_2(uint64_t);
@@ -4598,7 +4599,7 @@ int64_t * Scaleform_GFx_TextField_CreateRenderNode(int64_t argument1,int64_t *ar
   int64_t *value1;
   int64_t value2;
 
-  value2 = ((Callback3R)(*(uint64_t *)(*(int64_t *)*context + 0x50)))((uint64_t)((int64_t *)*context), (uint64_t)(0xb0), (uint64_t)(0));
+  value2 = (uint64_t)((Scaleform::MemoryHeap *)*context)->Alloc((uint64_t)(0xb0), nullptr);
   if (value2 != 0) {
     Scaleform_Render_TreeText_NodeData_ctor_2((uint64_t)(value2));
   }
@@ -9097,7 +9098,6 @@ bool TextField::OnCharEvent(unsigned long wcharCode, unsigned int controllerIdx)
 
 // @f4 0x142295e90  Scaleform/gfx/GFx_TextField.cpp:1471
 namespace ns_Scaleform_GFx_TextField_OnEventUnload {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern void Scaleform_RefCountImpl_Release(uint64_t);
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(uint64_t);
 extern void Scaleform_GFx_InteractiveObject_OnEventUnload(uint64_t);
@@ -9111,7 +9111,7 @@ void Scaleform_GFx_TextField_OnEventUnload(int64_t self)
   *(uint16_t *)(self + 0x6a) = *(uint16_t *)(self + 0x6a) | 0x1000;
   value1 = *(int64_t *)(*(int64_t *)(self + 0x20) + 0x10);
   if (value1 != 0) {
-    value1 = ((Callback2R)(*(uint64_t *)(*(int64_t *)(value1 + 0x10) + 0x18)))((uint64_t)(value1 + 0x10), (uint64_t)(0x1b));
+    value1 = (uint64_t)((Scaleform::GFx::StateBag *)(value1 + 0x10))->GetStateAddRef(0x1b);
     if (value1 != 0) {
       Scaleform_RefCountImpl_Release((uint64_t)(value1));
     }

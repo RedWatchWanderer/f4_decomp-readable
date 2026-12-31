@@ -35,6 +35,7 @@
 #include "enums/BSContainer.h"
 #include "enums/IO_TASK_PRIORITY.h"
 #include "enums/ProcessResult.h"
+#include "types/BSSubBehaviorGraphSingletonData.h"
 
 // @f4 0x141710800  bsanimation/BSSubBehaviorGraphSingleton.cpp:31
 namespace ns_SharedBehaviorGraphData_ctor {
@@ -3370,8 +3371,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_BSSubBehaviorGraphSingletonData_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 48)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<BSSubBehaviorGraphSingletonData*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);

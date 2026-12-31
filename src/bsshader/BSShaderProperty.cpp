@@ -25,6 +25,7 @@
 #include "types/NiShadeProperty.h"
 #include "types/BSRenderPass.h"
 #include "types/BSShaderProperty.h"
+#include "NiAVObject.h"
 
 // @f4 0x1427bb720  bsshader/BSShaderProperty.cpp:462
 namespace ns_BSShaderProperty_CreateClone {
@@ -962,8 +963,6 @@ extern "C" void BSShaderProperty_SetPreRegisteredMaterial(BSShaderProperty* self
 
 // @f4 0x1427bc670  bsshader/BSShaderProperty.cpp:487
 namespace ns_BSShaderProperty_ToggleMotionBlurRecurse {
-typedef __int64 (*Callback)(void);
-typedef __int64 (*Callback2)(__int64);
 void BSShaderProperty_ToggleMotionBlurRecurse(__int64);
 
 void BSShaderProperty_ToggleMotionBlurRecurse(__int64 apObject)
@@ -975,8 +974,8 @@ void BSShaderProperty_ToggleMotionBlurRecurse(__int64 apObject)
     __int64 count;
     __int64 value2;
     if (apObject != 0) {
-        if (((Callback)*(__int64*)((char*)*(__int64*)apObject + 0x40))() == 0) {
-            ptr = ((Callback2)*(__int64*)((char*)*(__int64*)apObject + 0x20))(apObject);
+        if ((__int64)((NiAVObject *)apObject)->IsGeometry() == 0) {
+            ptr = (__int64)((NiAVObject *)apObject)->IsNode();
             ptr2 = ptr;
             if (ptr != 0) {
                 value = *(unsigned short*)(ptr + 0x132);

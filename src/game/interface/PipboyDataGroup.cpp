@@ -10,6 +10,7 @@
 #include "shared/Part.h"
 #include "shared/PipboyValue.h"
 #include "types/PipboyThrottleManager.h"
+#include "shared/PipboyDataGroup.h"
 
 // @f4 0x140c05010  game/interface/PipboyDataGroup.cpp:26
 namespace ns_PipboyDataGroup_ctor {
@@ -96,11 +97,9 @@ extern void* imp_EnterCriticalSection;
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void PipboyDataGroup_Clear(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    (*reinterpret_cast<void (***)(char*)>(self))[3](self);
+    reinterpret_cast<PipboyDataGroup*>(self)->DoClearSink();
     reinterpret_cast<void (*)(char*)>(imp_EnterCriticalSection)((self + 0x60));
-    char* value4 = *reinterpret_cast<char**>(self);
-    (*reinterpret_cast<void (***)(char*)>(self))[2](self);
+    reinterpret_cast<PipboyDataGroup*>(self)->DoClearData();
     reinterpret_cast<void (*)(char*)>(imp_LeaveCriticalSection)((self + 0x60));
 }
 

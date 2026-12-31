@@ -2065,7 +2065,6 @@ void hkFindUniquePositionsUtil_dtor(hkFindUniquePositionsUtil* apArg1)
 
 // @f4 0x141f175a0  Havok/geometry/collide/datastructures/planar/predicates/hkcdPlanarGeometryPredicates.h:65
 namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -2074,7 +2073,7 @@ void hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x30));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
   return;
 }
 }   // namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_new

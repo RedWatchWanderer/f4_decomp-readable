@@ -49,6 +49,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
+#include "types/BSScript_IVMSaveLoadInterface.h"
 
 // @f4 0x14270deb0  bsscript/BSScriptUtilities.cpp:262
 struct TargetStruct
@@ -1268,7 +1269,6 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
     __int64 rmap;
     unsigned int v1063;
     __int64 v1064;
-    __int64 v1078;
 
     __int64 rstringTable;
     __int64 v1093;
@@ -1307,9 +1307,8 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
     v1063 = (unsigned int)(uistructTypeCount + uiobjTypeCount);
     v1064 = (__int64)(rmap + (__int64)8);
     BSTScatterTableBase_ReserveImpl_ReadableTypeTable((__int64)(v1064), (int)((int)(v1063)));
-    v1078 = (__int64)(*(__int64*)((char*)(arSaveLoadInterface)));
 
-    rstringTable = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1078) + 168)))((__int64)(arSaveLoadInterface));
+    rstringTable = (__int64)(__int64)(&((BSScript::IVMSaveLoadInterface *)arSaveLoadInterface)->GetReadableStringTable());
     v1093 = (__int64)(rstringTable);
     if (bretVal != (unsigned char)0) {
 

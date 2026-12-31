@@ -110,6 +110,7 @@
 #include "types/DialogueResponse.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/NiCamera.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413fbad0  game/script/bindings/BGSTESObjectREFRBindings.cpp:335
 namespace ns_GameScript_LogOPError {
@@ -8454,7 +8455,7 @@ void* GameScript_mem_ObjectReference_GetLinkedRefChain(void* result, void* apVM,
         err.vftable = BSScript_Internal_CachedErrorMessageImpl_lambda_9b68ddba_vftable;
         err.argPtr = &pArg2;
         BSFixedString_ctor(&err.str);
-        ((void (*)(void*, void*, unsigned int, int))(*(void***)apVM)[60])(apVM, &err, auiStackID, 1);
+        ((BSScript::IVirtualMachine *)apVM)->PostCachedErrorToLogger(*(const BSScript::ICachedErrorMessage *)&err, auiStackID, (BSScript::ErrorLogger::Severity)1);
         BSFixedString_dtor(&err.str);
         BSScript_ICachedErrorMessage_dtor(&err);
         maxCount = arg2;

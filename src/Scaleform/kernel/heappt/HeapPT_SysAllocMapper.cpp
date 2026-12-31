@@ -2,10 +2,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "types/Scaleform_SysMemMapper.h"
 
 // @f4 0x1422eef60  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:39
 namespace ns_Scaleform_SysAllocMapper_ctor {
-typedef uint64_t (*Callback1R)(uint64_t);
 extern uint8_t Scaleform_SysAllocMapper_vftable[];
 extern uint64_t Scaleform_Alg_UpperBit(uint64_t);
 
@@ -28,7 +28,7 @@ uint64_t * Scaleform_SysAllocMapper_ctor(uint64_t *self,uint64_t *mapper,uint64_
   }
   self[5] = value2;
   *(uint8_t *)(self + 0x69) = bestFit;
-  value2 = ((Callback1R)(*(uint64_t *)*mapper))((uint64_t)(mapper));
+  value2 = ((Scaleform::SysMemMapper *)mapper)->GetPageSize();
   self[2] = value2;
   upperBit = (uint8_t)Scaleform_Alg_UpperBit((uint64_t)(value2));
   self[6] = 0;

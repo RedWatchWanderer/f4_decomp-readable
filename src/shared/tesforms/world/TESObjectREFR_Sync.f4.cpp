@@ -195,8 +195,7 @@ extern void TESObjectREFR_SetLocationOnReference(TESObjectREFR *, const NiPoint3
 extern void TESObjectREFR_SetAngleOnReferenceZ(TESObjectREFR *, float);
 // The reference exposes this query through virtual slot 88.
 static inline bool canUpdate(TESObjectREFR *ref) {
-  typedef bool (*Query)(TESObjectREFR *);
-  return (*reinterpret_cast<Query **>(ref))[0x58](ref);
+  return ref->QCanUpdateSync();
 }
 static __forceinline NiTransform worldWithoutScale(const NiTransform &world) {
   NiTransform trans;

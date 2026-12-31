@@ -1804,12 +1804,11 @@ struct TESTopicInfo {
 
 extern "C" void TESTopicInfo_SetHasPlayerHeardAlready(TESTopicInfo* self, bool abVal)
 {
-    void** vt = *reinterpret_cast<void***>(self);
     if (abVal) {
-        reinterpret_cast<void(__fastcall*)(TESTopicInfo*, uint32_t)>(vt[0x68 / 8])(self, 0x40000000U);
+        reinterpret_cast< ::TESTopicInfo*>(self)->AddChange(0x40000000U);
         self->m_Data_usFlags |= 0x4000U;
     } else {
-        reinterpret_cast<void(__fastcall*)(TESTopicInfo*, uint32_t)>(vt[0x70 / 8])(self, 0x40000000U);
+        reinterpret_cast< ::TESTopicInfo*>(self)->RemoveChange(0x40000000U);
         self->m_Data_usFlags &= 0xBFFFU;
     }
 }

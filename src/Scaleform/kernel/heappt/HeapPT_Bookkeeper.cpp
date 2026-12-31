@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "types/Scaleform_Heap_SegVisitor.h"
 
 // @f4 0x14241e5d0  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:94
 namespace ns_Scaleform_HeapPT_Bookkeeper_Alloc {
@@ -350,7 +351,6 @@ void Collection::Accept(MemVisitor* visitor, uint32_t flags)
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_VisitMem
 
 // @f4 0x14241e910  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:168
-typedef void (*Callback5V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_HeapPT_FreeBin_VisitUnused(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_HeapPT_Bookkeeper_VisitSegments(int64_t self,int64_t *visitor)
@@ -359,7 +359,7 @@ void Scaleform_HeapPT_Bookkeeper_VisitSegments(int64_t self,int64_t *visitor)
 
   for (value1 = *(int64_t *)(self + 0x18); value1 != self + 0x10;
       value1 = *(int64_t *)(value1 + 8)) {
-    ((Callback5V)(*(uint64_t *)(*visitor + 8)))((uint64_t)(visitor), (uint64_t)(3), (uint64_t)(0), (uint64_t)(value1), (uint64_t)(*(uint64_t *)(value1 + 0x10)));
+    ((Scaleform::Heap::SegVisitor *)visitor)->Visit(3, nullptr, (uint64_t)(value1), (uint64_t)(*(uint64_t *)(value1 + 0x10)));
   }
   Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(self + 0x30), (uint64_t)(visitor), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint64_t)(0x83));
   return;

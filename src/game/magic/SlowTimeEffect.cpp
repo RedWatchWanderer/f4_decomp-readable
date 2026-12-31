@@ -17,6 +17,7 @@
 #include "MagicTarget.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/EffectArchetypes.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140c82f70  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -363,9 +364,7 @@ struct Cls {
 extern "C" void SlowTimeEffect_LoadGame(Cls* self, void* apLoadGameBuffer)
 {
     ScriptEffect_LoadGame(self);
-    void** vtbl = *reinterpret_cast<void***>(apLoadGameBuffer);
-    typedef uint8_t (*Fn)(void*);
-    uint8_t result = reinterpret_cast<Fn>(vtbl[1])(apLoadGameBuffer);
+    uint8_t result = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
     if (result >= 0xc) {
         uint32_t out = 0;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &out, 4, 4);

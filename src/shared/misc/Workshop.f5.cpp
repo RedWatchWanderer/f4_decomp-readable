@@ -17,6 +17,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/hkAabb.h"
 #include "enums/BSContainer.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140207eb0  shared/misc/Workshop.cpp:12876
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -578,9 +579,7 @@ struct TESObjectREFR {
     ActorValueOwner avOwner;
 
     TESBoundObject* GetBaseObject() {
-        typedef TESBoundObject* (*Fn)(TESObjectREFR*);
-        void** vtbl = *reinterpret_cast<void***>(this);
-        return reinterpret_cast<Fn>(vtbl[0x460 / 8])(this);
+        return reinterpret_cast<TESBoundObject*>(reinterpret_cast< ::TESObjectREFR*>(this)->Get3D());
     }
 };
 

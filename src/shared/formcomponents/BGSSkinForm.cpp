@@ -4,6 +4,8 @@
 #include <string.h>
 #include <stddef.h>
 #include "BaseFormComponent.h"
+#include "TESForm.h"
+#include "types/TESObjectARMO.h"
 
 // @f4 0x1401471d0  shared/formcomponents/BGSSkinForm.cpp:25
 extern void* BGSSkinForm_vftable[];
@@ -42,7 +44,6 @@ uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
-typedef uint64_t (*MemberCallback_73)(uint64_t);
 
 extern unsigned char TESObjectARMO_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
@@ -62,8 +63,7 @@ void BGSSkinForm_InitComponent(uint64_t self, uint64_t apOwner)
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult901;
         if (!(callResult901 != 0)) {
             if (!(apOwner == 0)) {
-                const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(apOwner);
-                (*reinterpret_cast<const MemberCallback_73*>(value1091 + 0x1c8))(apOwner);
+                reinterpret_cast<TESForm*>(apOwner)->GetFormEditorIDLength();
             }
         }
     }
@@ -98,9 +98,7 @@ extern "C" void* BGSSkinForm_GetFormSkinEditorID(TESForm* apForm)
     if (pskinform != nullptr) {
         void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pskinform) + 8);
         if (inner != nullptr) {
-            void** vtable = *reinterpret_cast<void***>(inner);
-            typedef void* (*Func)(void*);
-            return reinterpret_cast<Func>(vtable[0x1D0 / 8])(inner);
+            return (void *)((TESObjectARMO *)inner)->GetFormEditorID();
         }
     }
     return &str_empty;

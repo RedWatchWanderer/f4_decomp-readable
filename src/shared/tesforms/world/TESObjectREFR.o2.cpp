@@ -1000,7 +1000,6 @@ uint32_t StoreComponentQueryResult(uint8_t **output, void *object) {
 
 // @f4 0x140415390  shared/tesforms/world/TESObjectREFR.cpp:2934
 namespace ns_TESObjectREFR_lambda_175eca6d_operator_call {
-typedef uint64_t (*MemberCallback_19)(uint64_t);
 uint64_t bhkNPCollisionObject_ResetSim(uint64_t, uint8_t);
 uint64_t NiAVObject_Update(uint64_t, uint64_t);
 
@@ -1008,8 +1007,7 @@ uint32_t TESObjectREFR_lambda_175eca6d_operator_call(uint64_t self, uint64_t apR
 {
     const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self);
     if (!(apRefr == value91)) {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(apRefr);
-        const uint64_t callResult251 = (*reinterpret_cast<const MemberCallback_19*>(value141 + 0x460))(apRefr);
+        const uint64_t callResult251 = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(apRefr)->Get3D());
         if (!(callResult251 == 0)) {
             bhkNPCollisionObject_ResetSim(callResult251, 1);
             const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -2195,8 +2193,6 @@ int Lambda::TESObjectREFR_lambda_a4994c7e_operator_call(Form* apKey)
 
 // @f4 0x140416140  shared/tesforms/world/TESObjectREFR.cpp:9998
 namespace ns_TESObjectREFR_lambda_6436565b_operator_call {
-typedef uint64_t (*StoredCallback1)(uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t);
 extern uint8_t BSValueNode_ms_RTTI[];
 extern uint64_t BSShaderManager_St;
 void ShadowSceneNode_RemoveLight_NiLight(uint64_t, uint64_t);
@@ -2209,7 +2205,7 @@ uint64_t TESObjectREFR_lambda_6436565b_operator_call(uint64_t self,int64_t *apOb
 
   if (apObj != (int64_t *)0x0) {
 
-    for (value1 = (*reinterpret_cast<const StoredCallback1*>((*apObj + 0x10)))((uint64_t)(apObj)); value1 != 0;
+    for (value1 = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(apObj)->GetRTTI()); value1 != 0;
 
         value1 = *(int64_t *)(value1 + 8)) {
 
@@ -2221,7 +2217,7 @@ uint64_t TESObjectREFR_lambda_6436565b_operator_call(uint64_t self,int64_t *apOb
 
     }
 
-    value1 = (*reinterpret_cast<const StoredCallback2*>((*apObj + 0xa0)))((uint64_t)(apObj));
+    value1 = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(apObj)->IsLight());
 
     if (value1 != 0) {
 
@@ -2604,11 +2600,11 @@ uint32_t TESObjectREFR_lambda_d7f8d49d_operator_call(uint64_t self, uint8_t* apO
     uint8_t* niLight;
     if (((uint64_t)apObj != (uint64_t)0)) {
         t0 = *(uint64_t*)(apObj);
-        r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0xa0))(apObj);
+        r1 = (uint64_t)((NiAVObject *)apObj)->IsLight();
         t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0xa0);
         if ((r1 != (uint64_t)0)) {
             if (((uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self)) + 0xc2) & (uint8_t)0x1) != (uint8_t)0x0)) {
-                ((uint64_t (*)(uint64_t, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r1) + 0x168))(r1, (uint8_t)0x1);
+                ((NiAVObject *)r1)->SetAppCulled(true);
                 return 0;
             } else {
                 shouldAttachLightsFor3D = TESObjectREFR_ShouldAttachLightsFor3D(apObj);
@@ -2780,9 +2776,7 @@ extern void ShadowSceneNode_RemoveLight_NiLight(void *manager, void *resource);
 uint32_t ProcessOptionalVirtualResource(void *context, void *apObj) {
   (void)context;
   if (apObj) {
-    typedef void *(*GetResource)(void *);
-    GetResource *methods = *static_cast<GetResource **>(apObj);
-    void *ptestLight = methods[20](apObj);
+    void *ptestLight = ((NiAVObject *)apObj)->IsLight();
     if (ptestLight)
       ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, ptestLight);
   }
@@ -4053,7 +4047,7 @@ extern "C" void BSGeometrySegmentData_EnableAllSegments(void* self);
 
 extern "C" int TESObjectREFR_lambda_d3abe230_operator_call(void* self, void* obj)
 {
-    void* ptri = (*(void*(**)(void*))(*(uintptr_t*)obj + 0x40))(obj);
+    void* ptri = ((NiAVObject *)obj)->IsGeometry();
     if (ptri != nullptr) {
         void* r2 = (*(void*(**)(void*))(*(uintptr_t*)ptri + 0x1d8))(ptri);
         if (r2 != nullptr) {
@@ -20741,9 +20735,7 @@ void BGSInventoryItem::Unequip<CompletelyRemoveWornFunctor>(CompletelyRemoveWorn
                     BGSObjectInstance equipInstance;
                     BGSObjectInstance_ctor_TESForm(&equipInstance, equipObject, 0);
 
-                    void** vtable = *(void***)arPostProcessFunc.rRef;
-                    ((void (*)(void*, BGSObjectInstance*, const BGSEquipSlot*))vtable[0x3b0 / 8])(
-                        arPostProcessFunc.rRef, &equipInstance, equipSlot);
+                    ((TESObjectREFR *)arPostProcessFunc.rRef)->PostRemoveWornObject(*(const ::BGSObjectInstance *)&equipInstance, equipSlot);
 
                     TBO_InstanceData* shared = equipInstance.instanceData;
                     if (shared && _InterlockedDecrement(&shared->refCount) == 0)

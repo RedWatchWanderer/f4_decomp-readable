@@ -83,6 +83,7 @@
 #include "enums/ACTOR_COMBAT_STATE.h"
 #include "enums/BSContainer.h"
 #include "enums/DETECTION_PRIORITY.h"
+#include "types/CombatCluster.h"
 
 // @f4 0x141023eb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatGroup_lambda_3917b636_operator_call {
@@ -4525,11 +4526,7 @@ void Actor_InitiateAlarm(Actor* actor, Crime* crime, int arg3, bool arg4, Actor*
 
 static void ReleaseRefCount(RefCounted* ref)
 {
-    if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
-    {
-        void** vtable = ref->vtable;
-        ((void(__fastcall*)(RefCounted*))vtable[1])(ref);
-    }
+    ((BSHandleRefObject *)ref)->DecRefCount();
 }
 
 void CombatGroup::ChangeGuardCombatToAlarm() // src: PC_PDB_2019 0x14102b4d0
@@ -4553,8 +4550,7 @@ void CombatGroup::ChangeGuardCombatToAlarm() // src: PC_PDB_2019 0x14102b4d0
 
         if (actor->flags.IsGuardCombat())
         {
-            void** vtable = *(void***)actor;
-            ((void(__fastcall*)(Actor*))vtable[0x100])(actor);
+            ((::Actor *)actor)->StopCombat();
 
             if (pPlayer_2->resistArrestCrime != nullptr)
             {
@@ -16396,8 +16392,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_CombatCluster_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+        reinterpret_cast<CombatCluster*>(ref)->DeleteThis();
     }
     if (flags & 1) {
         HeapFree(self);

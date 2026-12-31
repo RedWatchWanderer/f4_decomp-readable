@@ -180,7 +180,6 @@ bool hkbModifierList_isValid(ModifierList* list, void* unused, void* log)
 
 // @f4 0x141ef0700  Havok/behavior/behavior/modifier/list/hkbModifierList.cpp:106
 namespace ns_hkbModifierList_cloneNode {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbModifierList_ctor(uint64_t, uint64_t);
@@ -190,7 +189,7 @@ void hkbModifierList_cloneNode(uint64_t self)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x68));
+  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x68);
   if (value1 == 0) {
     return;
   }

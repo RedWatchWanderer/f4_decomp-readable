@@ -36,6 +36,7 @@
 #include "types/TESObject.h"
 #include "types/ExtraDataList.h"
 #include "enums/BSContainer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fbdd80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HitData_lambda_3917b636_operator_call {
@@ -1352,7 +1353,6 @@ void HitData_Copy(uint8_t* self, uint8_t* arSource)
     uint64_t v1;
     uint64_t t0;
     uint64_t t1;
-    int32_t interlockedDecrement;
     uint64_t t3;
     uint64_t t4;
     DamageImpactData_operator_assign(self, arSource);
@@ -1370,10 +1370,7 @@ void HitData_Copy(uint8_t* self, uint8_t* arSource)
         }
         *(uint64_t *)&((fields::HitData *)self)->spAttackData_m_pObject = v0;
         if ((t0 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
-            }
+            ((BGSAttackData *)t0)->DecRefCount();
         }
     }
     BGSObjectInstance_operator_assign((self + 0x58), (arSource + 0x58));
@@ -2310,9 +2307,7 @@ void HitData::MultLimbDamage()
             }
         }
         HandleRefObject* ref = &target.pObject->refObject;
-        long count = _InterlockedExchangeAdd(&ref->uiRefCount, -1) - 1;
-        if ((count & 0x3FF) == 0)
-            (*reinterpret_cast<void (**)(HandleRefObject*)>(reinterpret_cast<void**>(ref->vtable) + 1))(ref);
+        reinterpret_cast<BSHandleRefObject*>(ref)->DecRefCount();
     }
 }
 }   // namespace ns_HitData_MultLimbDamage

@@ -224,8 +224,7 @@ extern "C" void AIProcess_FadeAndDelete(AIProcess* self, Actor* apActor)
         if (!(0.0f < p->unk224)) {
             p->unk224 = 1.0f;
         }
-        void** vtbl = *reinterpret_cast<void***>(apActor);
-        reinterpret_cast<void(*)(void*)>(vtbl[0x100])(apActor);
+        apActor->StopCombat();
         Actor_StopMoving(apActor, real_3f800000);
     }
 }

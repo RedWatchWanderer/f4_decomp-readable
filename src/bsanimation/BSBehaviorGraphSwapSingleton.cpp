@@ -384,14 +384,13 @@ class BSBehaviorGraphSwapSingleton;
 extern "C" void* BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(void* self, uint32_t a2, uint32_t a3, uint32_t a4);
 
 // src: reasoned name
-typedef uint32_t (*VFunc)(void* self, uint32_t arg);
 
 // src: reasoned name
 uint32_t BSBehaviorGraphSwapSingleton_GetExternalEventIDImpl(BSBehaviorGraphSwapSingleton* self, uint32_t arRootBehavior, uint32_t arLocalTemplate, int aiInternalID)
 {
     void* psymbolMap = BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper((char*)self - 8, arRootBehavior, arLocalTemplate, aiInternalID);
     if (psymbolMap)
-        return ((VFunc*)*(void***)psymbolMap)[4](psymbolMap, aiInternalID);
+        return ((hkbSymbolIdMap *)psymbolMap)->getExternal(aiInternalID);
 
     return aiInternalID;
 }

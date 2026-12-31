@@ -12,6 +12,7 @@
 #include "shared/NiQuaternion.h"
 #include "shared/NiColorA.h"
 #include "types/NiParticleInfo.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c637d0  gamebryo/corelibs/niparticle/NiPSysData.cpp:133
 namespace ns_NiPSysData_CreateClone {
@@ -93,7 +94,6 @@ void NiPSysData_RegisterStreamables(void)
 
 // @f4 0x141c63f60  gamebryo/corelibs/niparticle/NiPSysData.cpp:329
 namespace ns_NiPSysData_SaveBinary {
-typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 void NiParticlesData_SaveBinary();
 
 void NiPSysData_SaveBinary(int64_t self,int64_t kStream)
@@ -112,7 +112,7 @@ void NiPSysData_SaveBinary(int64_t self,int64_t kStream)
 
   value1 = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(bHasRotationSpeeds), (uint64_t)(1));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(bHasRotationSpeeds), (uint64_t)(1));
 
   value1[1] = value1[1] + value2;
 

@@ -61,6 +61,7 @@
 #include "types/TESObject.h"
 #include "types/TESFullName.h"
 #include "types/NiExtraDataContainer.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1403e1000  shared/tesforms/world/TESObjectCELL_Reference.cpp:1868
 namespace ns_TESObjectCELL_QueueAttachChild {
@@ -1852,7 +1853,7 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
             v6 = spref;
             ((ExtraDataList *)(*(uint8_t **)(spref + 0x100)))->SetPersistentCell((TESObjectCELL *)(self));
             if (TESDataHandler_bSaveLoad == '\0') {
-                (*(void (**)(uint8_t *, bool))(*(int64_t *)self + 0x148))(self,true);
+                ((::TESObjectCELL *)self)->SetAltered(true);
             }
             DecRefCount((uint8_t *)(v6 + 0x20));
         }
@@ -1862,12 +1863,12 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
             }
             ((TESObjectCELL *)(self))->CellRefLockEnter();
             BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR ((uint8_t *)(self + 0x70),apRef);
-            (*(void (**)(uint8_t *, uint8_t *))(*(int64_t *)apRef + 0x5f8))(apRef,self);
+            ((TESObjectREFR *)apRef)->SetParentCell((::TESObjectCELL *)self);
             ((TESObjectCELL *)(self))->CellRefLockLeave();
             if (!bit_14(((fields::TESObjectREFR *)apRef)->iFormFlags)) {
                 refPersists = TESObjectREFR_GetRefPersists(apRef);
                 if ((refPersists == '\0') && (TESDataHandler_bSaveLoad == '\0')) {
-                    (*(void (**)(uint8_t *, bool))(*(int64_t *)self + 0x148))(self,true);
+                    ((::TESObjectCELL *)self)->SetAltered(true);
                 }
             }
             ((TESObjectREFR *)(apRef))->AddLight();

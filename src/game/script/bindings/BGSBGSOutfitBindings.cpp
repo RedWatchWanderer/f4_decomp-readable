@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413b1860  game/script/bindings/BGSBGSOutfitBindings.cpp:20
 // src: STRING "Outfit" (the script object type name it passes); reasoned name. It forwards the type id 0x80 and
@@ -14,8 +15,7 @@
 void GameScript_BindBGSOutfitTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x80, "Outfit");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x80, "Outfit");
 }
 
 // @f4 0x142ad76f0  bsscript/bsscriptconstants.h:46

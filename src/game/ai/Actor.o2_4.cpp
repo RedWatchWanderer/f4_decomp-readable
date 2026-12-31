@@ -32,6 +32,8 @@
 #include "types/TESFaction.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "ActorState.h"
+#include "shared/IMovementPlayIdleResult.h"
 
 // @f4 0x140deabc0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTFreeListElem {
@@ -2048,8 +2050,7 @@ namespace ns_ActorState_IsSleeping {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool ActorState_IsSleeping(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*)>(self))[36](self);
+    uint32_t result2 = reinterpret_cast<ActorState*>(self)->DoGetSitSleepState();
     bool value3 = result2 == 7;
     return value3;
 }
@@ -6935,10 +6936,8 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSResponse() {
 void BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Release(char* apPtr)
 {
     if (apPtr != 0) {
-        char* value1 = *reinterpret_cast<char**>(apPtr);
-        uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*)>(apPtr))[3](apPtr);
+        uint32_t result2 = reinterpret_cast<IMovementPlayIdleResult*>(apPtr)->SelectIdleResultDecRef();
         if (result2 == 0) {
-            char* value3 = *reinterpret_cast<char**>(apPtr);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(apPtr))[0](apPtr, 1);
         }
     }
@@ -9199,8 +9198,7 @@ extern "C" void bhkCharacterControllerCinfo_SetOrientation(bhkCharacterControlle
     orientation.m_fX = arOrientation.m_fY;
     orientation.m_fY = arOrientation.m_fZ;
     orientation.m_fZ = arOrientation.m_fW;
-    void** vtable = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(void*, NiQuaternion*)>(vtable[2])(self, &orientation);
+    reinterpret_cast< ::bhkCharacterControllerCinfo*>(self)->SetOrientationImpl(*reinterpret_cast<const hkQuaternionf*>(&orientation));
 }
 }   // namespace ns_bhkCharacterControllerCinfo_SetOrientation
 

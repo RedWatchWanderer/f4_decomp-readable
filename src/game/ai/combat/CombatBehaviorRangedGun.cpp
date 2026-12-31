@@ -69,6 +69,7 @@
 #include "types/CombatState.h"
 #include "enums/BSContainer.h"
 #include "enums/GUN_STATE.h"
+#include "types/CombatBehaviorResource.h"
 
 // @f4 0x14088e2e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2773,7 +2774,6 @@ void CombatBehaviorGunReloadBehindCover_Exit(uint8_t* self)
     uint64_t t1;
     bool resource;
     uint64_t t3;
-    int32_t interlockedDecrement;
     spresource = (uint64_t)0;
     t0 = *(uint64_t*)(CombatBehaviorController_pCurrentThread);
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x158);
@@ -2783,10 +2783,7 @@ void CombatBehaviorGunReloadBehindCover_Exit(uint8_t* self)
     }
     t3 = spresource;
     if ((t3 != (uint64_t)0)) {
-        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
-        if ((interlockedDecrement == 0)) {
-            ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3) + 0x8))();
-        }
+        ((CombatBehaviorResource *)t3)->DecRefCount();
     }
 }
 }   // namespace ns_CombatBehaviorGunReloadBehindCover_Exit

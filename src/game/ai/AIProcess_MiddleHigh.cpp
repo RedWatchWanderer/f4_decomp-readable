@@ -53,6 +53,8 @@
 #include "enums/BSVisit.h"
 #include "enums/SIT_SLEEP_STATE.h"
 #include "types/BSAnimationGraphManager.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "types/BSLightingShaderProperty.h"
 
 // @f4 0x140e6e770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call {
@@ -6433,13 +6435,11 @@ struct RefCounted {
 
 extern "C" void AIProcess_GetUpFromKnock(AIProcess* self, uint8_t* obj)
 {
-    void** vtbl = *reinterpret_cast<void***>(obj + 0x48);
     void* result;
     uint8_t flag;
     flag = 0;
     result = nullptr;
-    typedef bool (*Fn)(void*, void**);
-    bool ok = reinterpret_cast<Fn>(vtbl[4])(obj + 0x48, &result);
+    bool ok = reinterpret_cast<IAnimationGraphManagerHolder*>(obj + 0x48)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&result));
     if (ok) {
         BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(result, &flag);
     }
@@ -8463,10 +8463,7 @@ extern "C" void AIProcess_SetLightingShaderProperty(AIProcess* self, BSLightingS
     }
     *reinterpret_cast<BSLightingShaderProperty**>(obj + 0x218) = apProp;
     if (old != nullptr) {
-        if (_InterlockedDecrement(&old->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(old);
-            reinterpret_cast<void(*)(BSLightingShaderProperty*)>(vtbl[1])(old);
-        }
+        reinterpret_cast< ::BSLightingShaderProperty*>(old)->DecRefCount();
     }
 }
 }   // namespace ns_AIProcess_SetLightingShaderProperty

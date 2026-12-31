@@ -8,6 +8,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/ScriptObjectRef.h"
 #include "BSFixedString.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413b72c0  game/script/bindings/BGSBGSShaderParticleGeometryDataBindings.cpp:26
 // Same code as 0x1413f1340 (matched). Original name unknown.
@@ -35,8 +36,7 @@ void GameScript_mem_ShaderParticleGeometry_Remove(void* apVM, void* auiStackID, 
 void GameScript_BindBGSShaderParticleGeometryDataTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x3B, "ShaderParticleGeometry");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x3B, "ShaderParticleGeometry");
 }
 
 // @f4 0x1413b74f0  bsscript/bsscriptnativefunctionimpl.inl:56

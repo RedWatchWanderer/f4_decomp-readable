@@ -949,7 +949,7 @@ bool AnimationSystemUtils::GetContourInformation(IAnimationGraphManagerHolder co
     RefCountedGraph* object = reinterpret_cast<RefCountedGraph*>(spmanager);
     bool result = bvalidContour;
     if (object && _InterlockedDecrement(&object->refCount) == 0)
-        reinterpret_cast<void (*)(RefCountedGraph*, int)>(object->vtable[0])(object, 1);
+        delete reinterpret_cast< ::BSAnimationGraphManager*>(object);
 
     return result;
 }

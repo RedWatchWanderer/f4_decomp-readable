@@ -48,6 +48,7 @@
 #include "types/UIMessage.h"
 #include "TESObjectREFR.h"
 #include "enums/BSContainer.h"
+#include "types/PowerArmorModMenu.h"
 
 // @f4 0x140ba2d70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PowerArmorModMenu_lambda_3917b636_operator_call {
@@ -5266,8 +5267,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSKeyword_BSTScatterTableScrapAllocator(uint
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool PowerArmorModMenu_GetCurrent3DLoaded(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[51](self);
+    char* result2 = reinterpret_cast<char*>(reinterpret_cast<PowerArmorModMenu*>(self)->GetCurrent3D());
     bool value3 = result2 != 0;
     return value3;
 }

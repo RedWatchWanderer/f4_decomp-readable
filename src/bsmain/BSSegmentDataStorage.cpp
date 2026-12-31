@@ -8,6 +8,7 @@
 #include <string.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "types/BSSubIndexTriShape.h"
 
 // @f4 0x141cf9be0  bsmain/BSSegmentDataStorage.cpp:77
 class BSSegmentDataStorage;
@@ -113,9 +114,8 @@ extern "C" void BSSegmentDataStorage_Restore(BSSubIndexTriShape* apObject)
     }
     void* pdata = NiObjectNET_GetExtraData(apObject, &BSSegmentDataStorage_TagS);
     if (pdata != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(apObject);
         void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdata) + 0x18);
-        reinterpret_cast<void(*)(void*, void*)>(vtable[0x3C])(apObject, arg);
+        reinterpret_cast< ::BSSubIndexTriShape*>(apObject)->SetSegmentData(reinterpret_cast<BSGeometrySegmentData*>(arg));
     }
 }
 }   // namespace ns_BSSegmentDataStorage_Restore

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "types/hkMemoryAllocator.h"
 
 // @f4 0x1419b3e90  Havok/animation/animation/classes/reflections/hkaSkeletonMapperDataReflection.cpp:85
 namespace ns_cleanupLoadedObjecthkaSkeletonMapperDataSimpleMapping {
@@ -54,7 +55,6 @@ void* hkaSkeletonMapperData_operator_new(unsigned __int64 size, void* p)
 
 // @f4 0x1419b3f00  Havok/animation/animation/mapper/hkaSkeletonMapperData.h:27
 namespace ns_hkaSkeletonMapperData_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -64,7 +64,7 @@ void hkaSkeletonMapperData_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0xb0));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0xb0);
   }
   return;
 }

@@ -71,6 +71,7 @@
 #include "types/BGSChargenUtils.h"
 #include "enums/BGSCharacterMorph.h"
 #include "enums/BSContainer.h"
+#include "types/TESNPC.h"
 
 // @f4 0x140caaed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ChargenUtils_lambda_3917b636_operator_call {
@@ -388,25 +389,21 @@ extern "C" void BGSChargenUtils_RandomizeAll(BGSChargenUtils* self)
         void* p = self->pTargetNPC;
         TESNPC_SetBodyMorphRegionValue(p, i, f);
         void* p2 = self->pTargetNPC;
-        void** vtbl = *reinterpret_cast<void***>(p2);
-        reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x0d])(p2, 0x4000);
+        reinterpret_cast< ::TESNPC*>(p2)->AddChange(0x4000);
         ++i;
         self->bNeedsBodyUpdate = 1;
     } while (i < 5);
 
     void* p3 = self->pTargetNPC;
-    void** vtbl3 = *reinterpret_cast<void***>(p3);
-    reinterpret_cast<void(*)(void*, uint32_t)>(vtbl3[0x0d])(p3, 0x4000);
+    reinterpret_cast< ::TESNPC*>(p3)->AddChange(0x4000);
 
     BGSChargenUtils_RandomizeFacialBoneRegions(self);
 
     void* p4 = self->pTargetNPC;
-    void** vtbl4 = *reinterpret_cast<void***>(p4);
-    reinterpret_cast<void(*)(void*, uint32_t)>(vtbl4[0x0d])(p4, 0x800);
+    reinterpret_cast< ::TESNPC*>(p4)->AddChange(0x800);
 
     void* p5 = self->pTargetNPC;
-    void** vtbl5 = *reinterpret_cast<void***>(p5);
-    reinterpret_cast<void(*)(void*, uint32_t)>(vtbl5[0x0d])(p5, 0x4000);
+    reinterpret_cast< ::TESNPC*>(p5)->AddChange(0x4000);
 }
 }   // namespace ns_BGSChargenUtils_RandomizeAll
 
@@ -426,18 +423,15 @@ extern "C" void BGSChargenUtils_ResetAll(BGSChargenUtils* self)
         void* p = self->pTargetNPC;
         TESNPC_SetBodyMorphRegionValue(p, i, 0.0f);
         void* q = self->pTargetNPC;
-        void** vtbl = *reinterpret_cast<void***>(q);
-        reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x0d])(q, 0x4000);
+        reinterpret_cast< ::TESNPC*>(q)->AddChange(0x4000);
         ++i;
         self->bNeedsBodyUpdate = 1;
     } while (i < 5);
     BGSChargenUtils_ResetFacialBoneRegions(self);
     void* r = self->pTargetNPC;
-    void** vtbl2 = *reinterpret_cast<void***>(r);
-    reinterpret_cast<void(*)(void*, uint32_t)>(vtbl2[0x0d])(r, 0x800);
+    reinterpret_cast< ::TESNPC*>(r)->AddChange(0x800);
     void* s = self->pTargetNPC;
-    void** vtbl3 = *reinterpret_cast<void***>(s);
-    reinterpret_cast<void(*)(void*, uint32_t)>(vtbl3[0x0d])(s, 0x4000);
+    reinterpret_cast< ::TESNPC*>(s)->AddChange(0x4000);
 }
 }   // namespace ns_BGSChargenUtils_ResetAll
 
@@ -660,8 +654,7 @@ void BGSChargenUtils_SetWeight(char* self)
     char* value1 = *reinterpret_cast<char**>((self + 0x60));
     TESNPC_SetMorphWeight(value1);
     char* value3 = *reinterpret_cast<char**>((self + 0x60));
-    char* value4 = *reinterpret_cast<char**>(value3);
-    (*reinterpret_cast<void (***)(char*, uint32_t)>(value3))[13](value3, 0x4000);
+    reinterpret_cast<TESNPC*>(value3)->AddChange(0x4000);
     *((self + 0x516)) = 0x1;
 }
 }   // namespace ns_BGSChargenUtils_SetWeight
@@ -4885,8 +4878,7 @@ void BGSChargenUtils::SetFacePartCustomizationEntryValue(unsigned int auiGroupIn
         pPlayer_2->SetTintingData(entry->id, afValue, uicolor);
     pTargetNPC->SetTintingData(entry->id, afValue, uicolor);
 
-    void** vtable = *(void***)pTargetNPC;
-    ((void (*)(TESNPC*, unsigned int))vtable[13])(pTargetNPC, 0x800);
+    ((::TESNPC *)pTargetNPC)->AddChange(0x800);
     bNeedsFaceUpdate = true;
 }
 }   // namespace ns_BGSChargenUtils_SetFacePartCustomizationEntryValue

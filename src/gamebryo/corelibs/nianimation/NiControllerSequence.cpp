@@ -655,8 +655,6 @@ void NiControllerSequence_RemoveInterpolator_NiPointer(uint8_t* self, uint32_t u
     uint64_t t0;
     uint64_t t1;
     uint64_t t2;
-    int32_t interlockedDecrement;
-    int32_t interlockedDecrement2;
     t0 = *(uint64_t *)&((fields::NiControllerSequence *)self)->m_pkInterpArray;
     t1 = *(uint64_t*)(((uint8_t*)(uint8_t*)((uint64_t)uiIndex << (uint8_t)0x5) + t0));
     if ((t1 != (uint64_t)0)) {
@@ -677,20 +675,14 @@ void NiControllerSequence_RemoveInterpolator_NiPointer(uint8_t* self, uint32_t u
         }
         *(uint64_t*)(aspInterpolator) = v1;
         if ((t2 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
-            }
+            ((NiInterpolator *)t2)->DecRefCount();
         }
         v2 = v1;
     } else {
         v2 = v0;
     }
     if ((v2 != (uint64_t)0)) {
-        interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)v2 + 0x8));
-        if ((interlockedDecrement2 == 0)) {
-            ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)v2) + 0x8))(v2);
-        }
+        ((NiInterpolator *)v2)->DecRefCount();
         v3 = v2;
     } else {
         v3 = (uint64_t)0;
@@ -3962,10 +3954,8 @@ uint8_t* NiControllerSequence_InterpArrayItem_operator_assign(uint8_t* self, uin
     uint64_t v1;
     uint64_t t0;
     uint64_t t1;
-    int32_t interlockedDecrement;
     uint64_t t3;
     uint64_t t4;
-    int32_t interlockedDecrement2;
     t0 = *(uint64_t*)(a1);
     t1 = *(uint64_t*)(self);
     if ((t1 != t0)) {
@@ -3977,10 +3967,7 @@ uint8_t* NiControllerSequence_InterpArrayItem_operator_assign(uint8_t* self, uin
         }
         *(uint64_t*)(self) = v0;
         if ((t1 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
-            }
+            ((NiInterpolator *)t1)->DecRefCount();
         }
     }
     t3 = *(uint64_t*)(self + 0x8);
@@ -3994,10 +3981,7 @@ uint8_t* NiControllerSequence_InterpArrayItem_operator_assign(uint8_t* self, uin
         }
         *(uint64_t*)(self + 0x8) = v1;
         if ((t3 != (uint64_t)0)) {
-            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
-            if ((interlockedDecrement2 == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3) + 0x8))();
-            }
+            ((NiInterpController *)t3)->DecRefCount();
         }
     }
     *(uint64_t*)(self + 0x10) = *(uint64_t*)(a1 + 0x10);

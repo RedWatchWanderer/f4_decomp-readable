@@ -224,8 +224,7 @@ void* hkMemoryAllocator_bufAlloc_void(hkMemoryAllocator* allocator, uint32_t* re
 void* hkMemoryAllocator_bufAlloc_hkVariant(void* self, int& reqNumInOut)
 {
     int n = reqNumInOut * 16;
-    void** vtbl = *(void***)self;
-    void* p = ((void* (*)(void*, int&))vtbl[3])(self, n);
+    void* p = ((hkMemoryAllocator *)self)->bufAlloc(n);
     reqNumInOut = n / 16;
     return p;
 }
@@ -400,7 +399,6 @@ void* hkMemoryAllocator_bufAlloc_int64(hkMemoryAllocator* allocator, uint32_t* r
 
 // @f4 0x14193c090  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBlockAlloc_char {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -409,7 +407,7 @@ void hkMemHeapBlockAlloc_char(uint32_t n)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(n));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(n);
   return;
 }
 }   // namespace ns_hkMemHeapBlockAlloc_char

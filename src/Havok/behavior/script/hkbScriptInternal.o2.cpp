@@ -24,6 +24,8 @@
 #include "shared/CodeGenerator.h"
 #include "enums/hkbInternal.h"
 #include "enums/hkbInternal_hks.h"
+#include "types/hkbInternal_hks_CompilerStateInterface.h"
+#include "types/hkbInternal_hks_SimpleCompilerState.h"
 
 // @f4 0x141a23ec0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1114
 namespace ns_hkbInternal_hks_CodeGenerator_onBreak {
@@ -10722,7 +10724,6 @@ namespace hks
 
 // @f4 0x141a2be50  Havok/script/vm/virtualmachine/compiler/CompilerStateInterface.cpp:62
 namespace ns_hkbInternal_hks_SimpleCompilerState_signalError_hkbScriptInternal {
-typedef uint64_t (*Callback0R)(void);
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_SimpleCompilerState_signalError_hkbScriptInternal(int64_t *self,uint64_t message)
@@ -10731,7 +10732,7 @@ void hkbInternal_hks_SimpleCompilerState_signalError_hkbScriptInternal(int64_t *
   uint64_t value2;
 
   value1 = *self;
-  value2 = ((Callback0R)(*(uint64_t *)(value1 + 0x38)))();
+  value2 = (uint64_t)(&((hkbInternal::hks::SimpleCompilerState *)self)->getCurrentToken());
                      ((Callback3V)(*(uint64_t *)(value1 + 0x10)))((uint64_t)(self), (uint64_t)(message), (uint64_t)(value2));
   return;
 }
@@ -11589,7 +11590,6 @@ hkbInternal::hks::CompilerStateInterface* hkbInternal_hks_Preprocessor_setStateI
 
 // @f4 0x141a2c370  Havok/script/vm/virtualmachine/compiler/Preprocessor.cpp:83
 namespace ns_hkbInternal_hks_Preprocessor_Action_init {
-typedef uint64_t (*Callback1R)(uint64_t);
 
 void hkbInternal_hks_Preprocessor_Action_init(uint32_t *self,uint32_t type,int64_t *stateInterface)
 {
@@ -11597,11 +11597,11 @@ void hkbInternal_hks_Preprocessor_Action_init(uint32_t *self,uint32_t type,int64
   uint64_t *value2;
 
   *self = type;
-  value1 = (uint32_t)(((Callback1R)(*(uint64_t *)(*stateInterface + 0x18)))((uint64_t)(stateInterface)));
+  value1 = (uint32_t)(((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getCurrentLine());
   self[1] = value1;
-  value1 = (uint32_t)(((Callback1R)(*(uint64_t *)(*stateInterface + 0x28)))((uint64_t)(stateInterface)));
+  value1 = (uint32_t)(((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getLastLine());
   self[2] = value1;
-  value2 = (uint64_t *)((Callback1R)(*(uint64_t *)(*stateInterface + 0x38)))((uint64_t)(stateInterface));
+  value2 = (uint64_t *)(uint64_t)(&((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getCurrentToken());
   *(uint64_t *)(self + 4) = *value2;
   *(uint64_t *)(self + 6) = value2[1];
   return;
@@ -11610,7 +11610,6 @@ void hkbInternal_hks_Preprocessor_Action_init(uint32_t *self,uint32_t type,int64
 
 // @f4 0x141a2c3d0  Havok/script/vm/virtualmachine/compiler/Preprocessor.cpp:91
 namespace ns_hkbInternal_hks_Preprocessor_Action_initBool {
-typedef uint64_t (*Callback1R)(uint64_t);
 
 void hkbInternal_hks_Preprocessor_Action_initBool(uint32_t *self,uint32_t type,int64_t *stateInterface,int arg1)
 {
@@ -11619,11 +11618,11 @@ void hkbInternal_hks_Preprocessor_Action_initBool(uint32_t *self,uint32_t type,i
   uint64_t *value3;
 
   *self = type;
-  value2 = (uint32_t)(((Callback1R)(*(uint64_t *)(*stateInterface + 0x18)))((uint64_t)(stateInterface)));
+  value2 = (uint32_t)(((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getCurrentLine());
   self[1] = value2;
-  value2 = (uint32_t)(((Callback1R)(*(uint64_t *)(*stateInterface + 0x28)))((uint64_t)(stateInterface)));
+  value2 = (uint32_t)(((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getLastLine());
   self[2] = value2;
-  value3 = (uint64_t *)((Callback1R)(*(uint64_t *)(*stateInterface + 0x38)))((uint64_t)(stateInterface));
+  value3 = (uint64_t *)(uint64_t)(&((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getCurrentToken());
   *(uint64_t *)(self + 4) = *value3;
   value1 = value3[1];
   self[8] = arg1;
@@ -11634,7 +11633,6 @@ void hkbInternal_hks_Preprocessor_Action_initBool(uint32_t *self,uint32_t type,i
 
 // @f4 0x141a2c440  Havok/script/vm/virtualmachine/compiler/Preprocessor.cpp:100
 namespace ns_hkbInternal_hks_Preprocessor_Action_initUint {
-typedef uint64_t (*Callback1R)(uint64_t);
 
 void hkbInternal_hks_Preprocessor_Action_initUint(uint32_t *self,uint32_t type,int64_t *stateInterface,uint32_t arg1)
 {
@@ -11643,11 +11641,11 @@ void hkbInternal_hks_Preprocessor_Action_initUint(uint32_t *self,uint32_t type,i
   uint64_t *value3;
 
   *self = type;
-  value2 = (uint32_t)(((Callback1R)(*(uint64_t *)(*stateInterface + 0x18)))((uint64_t)(stateInterface)));
+  value2 = (uint32_t)(((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getCurrentLine());
   self[1] = value2;
-  value2 = (uint32_t)(((Callback1R)(*(uint64_t *)(*stateInterface + 0x28)))((uint64_t)(stateInterface)));
+  value2 = (uint32_t)(((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getLastLine());
   self[2] = value2;
-  value3 = (uint64_t *)((Callback1R)(*(uint64_t *)(*stateInterface + 0x38)))((uint64_t)(stateInterface));
+  value3 = (uint64_t *)(uint64_t)(&((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getCurrentToken());
   *(uint64_t *)(self + 4) = *value3;
   value1 = value3[1];
   self[8] = arg1;
@@ -11658,7 +11656,6 @@ void hkbInternal_hks_Preprocessor_Action_initUint(uint32_t *self,uint32_t type,i
 
 // @f4 0x141a2c4b0  Havok/script/vm/virtualmachine/compiler/Preprocessor.cpp:109
 namespace ns_hkbInternal_hks_Preprocessor_Action_initString {
-typedef uint64_t (*Callback1R)(uint64_t);
 
 void hkbInternal_hks_Preprocessor_Action_initString(uint32_t *self,uint32_t type,int64_t *stateInterface,uint64_t arg1)
 {
@@ -11667,11 +11664,11 @@ void hkbInternal_hks_Preprocessor_Action_initString(uint32_t *self,uint32_t type
   uint64_t *value3;
 
   *self = type;
-  value2 = (uint32_t)(((Callback1R)(*(uint64_t *)(*stateInterface + 0x18)))((uint64_t)(stateInterface)));
+  value2 = (uint32_t)(((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getCurrentLine());
   self[1] = value2;
-  value2 = (uint32_t)(((Callback1R)(*(uint64_t *)(*stateInterface + 0x28)))((uint64_t)(stateInterface)));
+  value2 = (uint32_t)(((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getLastLine());
   self[2] = value2;
-  value3 = (uint64_t *)((Callback1R)(*(uint64_t *)(*stateInterface + 0x38)))((uint64_t)(stateInterface));
+  value3 = (uint64_t *)(uint64_t)(&((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getCurrentToken());
   *(uint64_t *)(self + 4) = *value3;
   value1 = value3[1];
   *(uint64_t *)(self + 8) = arg1;
@@ -11835,7 +11832,6 @@ void hkbInternal::hks::Preprocessor::Action::initNumber(ActionType type, Compile
 
 // @f4 0x141a2c6e0  Havok/script/vm/virtualmachine/compiler/Preprocessor.cpp:157
 namespace ns_hkbInternal_hks_Preprocessor_Action_initUnOpr {
-typedef uint64_t (*Callback1R)(uint64_t);
 
 void hkbInternal_hks_Preprocessor_Action_initUnOpr(uint32_t *self,uint32_t type,int64_t *stateInterface,uint32_t arg1)
 {
@@ -11844,11 +11840,11 @@ void hkbInternal_hks_Preprocessor_Action_initUnOpr(uint32_t *self,uint32_t type,
   uint64_t *value3;
 
   *self = type;
-  value2 = (uint32_t)(((Callback1R)(*(uint64_t *)(*stateInterface + 0x18)))((uint64_t)(stateInterface)));
+  value2 = (uint32_t)(((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getCurrentLine());
   self[1] = value2;
-  value2 = (uint32_t)(((Callback1R)(*(uint64_t *)(*stateInterface + 0x28)))((uint64_t)(stateInterface)));
+  value2 = (uint32_t)(((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getLastLine());
   self[2] = value2;
-  value3 = (uint64_t *)((Callback1R)(*(uint64_t *)(*stateInterface + 0x38)))((uint64_t)(stateInterface));
+  value3 = (uint64_t *)(uint64_t)(&((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getCurrentToken());
   *(uint64_t *)(self + 4) = *value3;
   value1 = value3[1];
   self[8] = arg1;
@@ -11859,7 +11855,6 @@ void hkbInternal_hks_Preprocessor_Action_initUnOpr(uint32_t *self,uint32_t type,
 
 // @f4 0x141a2c750  Havok/script/vm/virtualmachine/compiler/Preprocessor.cpp:166
 namespace ns_hkbInternal_hks_Preprocessor_Action_initBinOpr {
-typedef uint64_t (*Callback1R)(uint64_t);
 
 void hkbInternal_hks_Preprocessor_Action_initBinOpr(uint32_t *self,uint32_t type,int64_t *stateInterface,uint32_t arg1)
 {
@@ -11868,11 +11863,11 @@ void hkbInternal_hks_Preprocessor_Action_initBinOpr(uint32_t *self,uint32_t type
   uint64_t *value3;
 
   *self = type;
-  value2 = (uint32_t)(((Callback1R)(*(uint64_t *)(*stateInterface + 0x18)))((uint64_t)(stateInterface)));
+  value2 = (uint32_t)(((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getCurrentLine());
   self[1] = value2;
-  value2 = (uint32_t)(((Callback1R)(*(uint64_t *)(*stateInterface + 0x28)))((uint64_t)(stateInterface)));
+  value2 = (uint32_t)(((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getLastLine());
   self[2] = value2;
-  value3 = (uint64_t *)((Callback1R)(*(uint64_t *)(*stateInterface + 0x38)))((uint64_t)(stateInterface));
+  value3 = (uint64_t *)(uint64_t)(&((hkbInternal::hks::CompilerStateInterface *)stateInterface)->getCurrentToken());
   *(uint64_t *)(self + 4) = *value3;
   value1 = value3[1];
   self[8] = arg1;

@@ -55,6 +55,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BGSQuestObjective.h"
 #include "enums/BSContainer.h"
+#include "types/TESQuest.h"
 
 // @f4 0x1405edcf0  bscore/bstscrapset.h:48
 namespace ns_BSTScrapSet_TESQuest_ctor {
@@ -6339,10 +6340,8 @@ struct QueuedPromoteQuestTask {
 extern "C" bool QueuedPromoteQuestTask_GetDescription(QueuedPromoteQuestTask* self, char* apDescription, uint32_t aiSize, uint32_t id)
 {
     void* obj = self->pQuest;
-    void** vtable = *reinterpret_cast<void***>(obj);
     uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0x14);
-    typedef const char* (__fastcall *GetNameFn)(void*);
-    const char* name = reinterpret_cast<GetNameFn>(vtable[0x1d0 / 8])(obj);
+    const char* name = reinterpret_cast< ::TESQuest*>(obj)->GetFormEditorID();
     BSsprintf_char_uint64(apDescription, aiSize, &str_QueuedPromoteQuestTask_for_s_08X, name, value);
     return true;
 }

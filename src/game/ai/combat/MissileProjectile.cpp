@@ -32,6 +32,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "enums/ImpactResult.h"
+#include "types/MissileProjectile.h"
 
 // @f4 0x140fc3090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MissileProjectile_lambda_3917b636_operator_call {
@@ -542,7 +543,7 @@ static_assert(sizeof(MissileProjectile) == 0x2C0, "MissileProjectile size");
 // src: PC_PDB_2019 0x140fc4320
 void MissileProjectile::InitHavok()
 {
-	NiAVObject* p3D = ((NiAVObject* (*)(MissileProjectile*))(*(void***)this)[0x460 / 8])(this);
+	NiAVObject* p3D = ((::MissileProjectile *)this)->Get3D();
 	if (p3D && !spModelCollision.m_pObject)
 	{
 		bhkNPCollisionObject* pCollision =
@@ -556,8 +557,7 @@ void MissileProjectile::InitHavok()
 			spModelCollision.m_pObject = pCollision;
 			if (pOld)
 			{
-				if (!_InterlockedDecrement(&pOld->m_uiRefCount))
-					((void (*)(bhkNPCollisionObject*))(*(void***)pOld)[1])(pOld);
+				((::bhkNPCollisionObject *)pOld)->DecRefCount();
 			}
 		}
 	}
@@ -944,7 +944,6 @@ void Projectile_Revert(uint8_t*, uint8_t*);
 
 void MissileProjectile_Revert(uint8_t* self, uint8_t* apLoadGameBuffer)
 {
-    uint64_t t0;
     uint64_t r1;
     uint64_t t2;
     uint64_t r3;
@@ -954,12 +953,11 @@ void MissileProjectile_Revert(uint8_t* self, uint8_t* apLoadGameBuffer)
     uint8_t* t7;
     uint8_t* objectByName;
     Projectile_Revert(self, apLoadGameBuffer);
-    t0 = *(uint64_t*)(self);
     *(uint32_t *)&((fields::MissileProjectile *)self)->eImpactResult = 0;
-    r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x460))(self);
+    r1 = (uint64_t)((MissileProjectile *)self)->Get3D();
     if ((r1 != (uint64_t)0)) {
         t2 = *(uint64_t*)(self);
-        r3 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t2 + 0x460))(self);
+        r3 = (uint64_t)((MissileProjectile *)self)->Get3D();
         t4 = *(uint8_t**)((uint8_t*)(uint8_t*)t2 + 0x460);
         t5 = *(uint64_t*)((uint8_t*)(uint8_t*)r3);
         r6 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x20))(r3);

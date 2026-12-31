@@ -16,6 +16,7 @@
 #include "shared/RefStub.h"
 #include "shared/ScriptArrayCallbackFunction.h"
 #include "shared/ThreadScrapAllocatorCopy.h"
+#include "types/BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1426ebfa0  bsscript/BSScriptObject.cpp:48
 // BSScript_Object_dtor: destructor body of a script struct instance. When its variables were
@@ -582,8 +583,7 @@ extern "C" Object* BSScript_Object_ctor(Object* self, void** apType, void* arHan
     }
     BSFixedString_ctor(&self->unk10);
     self->unk18 = nullptr;
-    void** vtbl = *reinterpret_cast<void***>(arHandlePolicy);
-    void* result = reinterpret_cast<void*(*)(void*)>(vtbl[6])(arHandlePolicy);
+    void* result = reinterpret_cast<void*>(reinterpret_cast<BSScript::IObjectHandlePolicy*>(arHandlePolicy)->EmptyHandle());
     self->unk28 = 0;
     self->unk20 = result;
     BSScript_Object_pHandlePolicy = arHandlePolicy;

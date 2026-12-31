@@ -8180,8 +8180,7 @@ public:
 class NiAVObject {
 public:
   void SetAppCulled(bool abCulled) throw() {
-    (*reinterpret_cast<void (***)(NiAVObject *, bool)>(this))[45](this,
-                                                                  abCulled);
+    reinterpret_cast< ::NiAVObject*>(this)->SetAppCulled(abCulled);
   }
 };
 

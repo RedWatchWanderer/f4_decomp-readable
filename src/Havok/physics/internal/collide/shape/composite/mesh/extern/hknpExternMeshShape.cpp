@@ -17702,7 +17702,6 @@ void hknpExternMeshShapeData::hknpExternMeshShapeData_dtor()
 
 // @f4 0x14168ddc0  Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShapeInternals.h:29
 namespace ns_hknpExternMeshShapeBuildContext_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -17711,7 +17710,7 @@ void hknpExternMeshShapeBuildContext_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x58));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x58);
   return;
 }
 }   // namespace ns_hknpExternMeshShapeBuildContext_operator_new
@@ -17748,7 +17747,6 @@ void hknpExternMeshShapeData_operator_new(unsigned long long nbytes)
 
 // @f4 0x14168de20  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.h:177
 namespace ns_hkcdSimdTree_BuildContext_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -17758,7 +17756,7 @@ void hkcdSimdTree_BuildContext_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x30));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x30);
   }
   return;
 }
@@ -17766,7 +17764,6 @@ void hkcdSimdTree_BuildContext_operator_delete(int64_t p)
 
 // @f4 0x14168de60  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h:425
 namespace ns_hkcdDynamicTree_Tree_SAHBin_operator_delete_DynamicStorage32 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -17776,7 +17773,7 @@ void hkcdDynamicTree_Tree_SAHBin_operator_delete_DynamicStorage32(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x40));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x40);
   }
   return;
 }

@@ -209,7 +209,7 @@ void ActorPackage_NullOut(uint8_t* self)
     *(uint64_t*)(self + 0x24) = (uint64_t)0;
     ((fields::ActorPackage *)self)->hTarget_iBits = 0;
     if ((((uint64_t*)(self + 0x10))[0] != (uint64_t)0)) {
-        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ActorPackage *)self)->pData) + 0x20))(*(uint64_t *)&((fields::ActorPackage *)self)->pData);
+        ((ActorPackageData *)(*(uint64_t *)&((fields::ActorPackage *)self)->pData))->ClearProcedureExecState();
     }
     t6 = ((fields::ActorPackage *)self)->PackageLock_uiLockCount;
     if (((t6 + 0xffffffffu) == 0)) {
@@ -441,7 +441,7 @@ void ActorPackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     } else {
         TESPackage* package = pPackage;
         if (package != nullptr && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, package->iFormID)) {
-            ((void (**)(TESPackage*, BGSLoadFormBuffer*))pPackage->vtable)[0x13](pPackage, apLoadGameBuffer);
+            ((::TESPackage *)pPackage)->InitLoadGame(apLoadGameBuffer);
         }
     }
 
@@ -457,7 +457,7 @@ void ActorPackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (pData != nullptr) {
         ActorPackageLoadFormBuffer loadGameBuffer;
         ActorPackageLoadFormBuffer_ctor_TESPackage(&loadGameBuffer, apLoadGameBuffer, pPackage);
-        ((void (**)(ActorPackageData*, ActorPackageLoadFormBuffer*))pData->vtable)[7](pData, &loadGameBuffer);
+        ((::ActorPackageData *)pData)->InitLoadGame((ActorPackageLoadFormBuffer *)&loadGameBuffer);
     }
 
     PackageLock.Unlock();

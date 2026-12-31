@@ -460,9 +460,7 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
                         AIProcess_SetUpdateEditorDeadActorModel(process, false);
                     if (Actor_IsRefractive(apActor))
                     {
-                        typedef void (*SetRefraction)(Actor*, bool, float);
-                        SetRefraction* functions = *reinterpret_cast<SetRefraction**>(apActor);
-                        functions[232](apActor, true, apActor->spExtraList.pPtr->GetRefractionPropertyExtra()->refraction);
+                        apActor->SetRefraction(true, apActor->spExtraList.pPtr->GetRefractionPropertyExtra()->refraction);
                     }
                     else
                         Virtual<void (*)(Actor*)>(apActor, 251)(apActor);

@@ -331,7 +331,6 @@ hkbNode::hkbNode(hkFinishLoadedObjectFlag flag)
 
 // @f4 0x1418bb8e0  Havok/common/base/memory/router/hkMemoryRouter.h:320
 namespace ns_hkAllocateChunk_void {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -340,7 +339,7 @@ void hkAllocateChunk_void(uint32_t numberOfObjects)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(numberOfObjects));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(numberOfObjects);
   return;
 }
 }   // namespace ns_hkAllocateChunk_void
@@ -377,7 +376,6 @@ void hkbNode_BoundVariablesCollector_operator_delete(void* p, uint64_t __formal)
 
 // @f4 0x1418bba00
 namespace ns_hkbNode_BoundVariablesCollector_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkbBindableCollector_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -389,7 +387,7 @@ uint64_t * hkbNode_BoundVariablesCollector_scalar_deleting_dtor(uint64_t *argume
   *argument1 = reinterpret_cast<uint64_t>(hkbBindableCollector_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

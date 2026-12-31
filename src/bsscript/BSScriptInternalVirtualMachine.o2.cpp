@@ -22,6 +22,7 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/RefObject.h"
+#include "types/BSScript_Internal_IFuncCallQuery.h"
 
 // @f4 0x142766f90  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_ScriptNode {
@@ -5518,8 +5519,7 @@ extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128
                 long old = _InterlockedExchangeAdd(&rc->refCount, -1);
                 long val = old - 1;
                 if (val == 0) {
-                    void** vtbl = *reinterpret_cast<void***>(oldRef);
-                    reinterpret_cast<void(*)(void*, int)>(vtbl[0])(oldRef, 1);
+                    delete reinterpret_cast<BSScript::Internal::IFuncCallQuery*>(oldRef);
                 }
             }
         }

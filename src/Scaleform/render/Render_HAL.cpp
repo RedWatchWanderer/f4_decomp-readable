@@ -14,6 +14,8 @@
 #include "shared/ObjectSlot.h"
 #include "shared/PointerPair.h"
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_Render_HAL.h"
+#include "types/Scaleform_Render_RenderTarget.h"
 
 // @f4 0x14232fd40  Scaleform/render/Render_Matrix4x4.h:655
 namespace ns_Scaleform_Render_operator_mul_Matrix4x4 {
@@ -128,8 +130,7 @@ extern "C" FilterStackEntry* Scaleform_Render_HAL_FilterStackEntry_ctor(FilterSt
     self->ptr0 = src->ptr0;
     void* p8 = src->ptr8;
     if (p8 != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(p8);
-        reinterpret_cast<void(*)(void*)>(vtbl[1])(p8);
+        reinterpret_cast<Scaleform::Render::RenderTarget*>(p8)->AddRef();
     }
     self->ptr8 = src->ptr8;
     return self;
@@ -7217,7 +7218,7 @@ bool Scaleform_Render_HAL_initHAL(uint8_t* self, uint8_t* params)
     uint64_t t5;
     uint8_t* currentThreadId;
     uint32_t t7;
-    ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x10))();
+    ((Scaleform::Render::HAL *)self)->initMatrices();
     t0 = Scaleform_Memory_pGlobalHeap;
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
     r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50))(t0, 0x28, 0);

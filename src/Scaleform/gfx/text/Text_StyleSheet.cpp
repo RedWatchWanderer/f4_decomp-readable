@@ -9,6 +9,7 @@
 #include <windows.h>
 #include "shared/Member8_Object.h"
 #include "shared/StringData.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142453750  Scaleform/kernel/sf_hash.h:383
 namespace ns_Scaleform_HashSetBase_GetAlt_HashNode_GFx_Text_Text_StyleSheet {
@@ -1456,8 +1457,7 @@ extern "C" void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_CloseCSSSelect
         void* p = pdata->ptr;
         if (p != nullptr) {
             void* obj = Scaleform_Memory_pGlobalHeap;
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(obj, p);
+            reinterpret_cast<Scaleform::MemoryHeap*>(obj)->Free(p);
             pdata->ptr = nullptr;
         }
         pdata->capacity = 0;
@@ -3869,13 +3869,11 @@ extern "C" bool Scaleform_GFx_Text_StyleManager_ParseCSSImpl_wchar_t(void* self,
 extern "C" bool Scaleform_GFx_Text_StyleManager_ParseCSS(void* self, const void* src, uint64_t count)
 {
     void* mgr = Scaleform_Memory_pGlobalHeap;
-    void** vtbl = *reinterpret_cast<void***>(mgr);
-    void* buf = reinterpret_cast<void*(*)(void*, uint64_t, uint64_t)>(vtbl[0x50 / 8])(mgr, count * 2 + 2, 0);
+    void* buf = reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Alloc(count * 2 + 2, nullptr);
     void* converted = Scaleform_UTF8Util_DecodeString(buf, src, count);
     bool result = Scaleform_GFx_Text_StyleManager_ParseCSSImpl_wchar_t(self, buf, converted);
     void* mgr2 = Scaleform_Memory_pGlobalHeap;
-    void** vtbl2 = *reinterpret_cast<void***>(mgr2);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl2[0x60 / 8])(mgr2, buf);
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr2)->Free(buf);
     return result;
 }
 

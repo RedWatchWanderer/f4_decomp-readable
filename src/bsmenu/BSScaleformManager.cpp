@@ -593,8 +593,7 @@ void BSStreamParser_char_dtor(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x108));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+        delete reinterpret_cast<BSStreamParserData*>(value1);
     }
     *reinterpret_cast<char**>((self + 0x108)) = 0;
 }

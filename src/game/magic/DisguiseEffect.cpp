@@ -600,8 +600,7 @@ extern "C" bool DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call(Cls*
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, &spactor);
     void* ptr = spactor;
     if (ptr != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(ptr);
-        bool r = reinterpret_cast<bool(*)(void*, int)>(vtbl[0xc0])(ptr, 0);
+        bool r = reinterpret_cast<Actor*>(ptr)->IsDead(false);
         if (!r) {
             Actor_AddDetectionListener(ptr, pPlayer_2, self->unk00, 3);
         }
@@ -642,8 +641,7 @@ extern "C" void DisguiseEffect_Start(DisguiseEffect* self)
     if (!Actor_IsInCombatWithActor(ptargetActor, pPlayer_2)) {
         return;
     }
-    void** vtbl = *reinterpret_cast<void***>(ptargetActor);
-    reinterpret_cast<void(*)(void*)>(vtbl[0x100])(ptargetActor);
+    reinterpret_cast<Actor*>(ptargetActor)->StopCombat();
 }
 }   // namespace ns_DisguiseEffect_Start
 

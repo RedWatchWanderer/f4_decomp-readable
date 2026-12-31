@@ -2290,7 +2290,7 @@ public:
     char refData[0x18];
     ExtraDataList* spExtraList;
     unsigned short usRefScale;
-    NiAVObject* Get3D() const { return (*(NiAVObject* (***)(const TESObjectREFR*))this)[0x8c](this); }
+    NiAVObject* Get3D() const { return (NiAVObject *)((::TESObjectREFR *)this)->Get3D(); }
     ActorHandle GetMarkerUser(unsigned int, bool) const;
 };
 class ActorState {
@@ -2303,7 +2303,7 @@ class Actor : public TESObjectREFR {
 public:
     char magicTarget[0x18];
     ActorState state;
-    void draw(bool value) { (*(void (***)(Actor*,bool))this)[0xc9](this,value); }
+    void draw(bool value) { ((::Actor *)this)->DrawWeaponMagicHands(value); }
     bool AddChange(unsigned flag) { return (*(bool (***)(Actor*,unsigned))this)[13](this,flag); }
 };
 template <class T>

@@ -23,8 +23,6 @@ BGSSoundDescriptorForm* GetSoundDescriptor(const char* apName);
 
 BSAudioManager* BSAudioManager_QInstance();
 
-typedef void* (*ActorVirtualFn)(Actor*, int);
-typedef void* (*ActorGetNodeFn)(Actor*);
 
 // src: PC_PDB_2019 0x140da9780
 BSSoundHandle* Actor_PlaySoundByEditorName(Actor* actor, BSSoundHandle* result, char const* apEditorName, bool abLoop, unsigned int aiSoundType, bool abAllowCopy)
@@ -38,7 +36,7 @@ BSSoundHandle* Actor_PlaySoundByEditorName(Actor* actor, BSSoundHandle* result, 
     if (psndDesc) {
         bool bhasObjToFollow;
         float fdistance;
-        if ((*reinterpret_cast<ActorVirtualFn**>(actor))[0x458 / 8](actor, 0) && !(aiSoundType & 2)) {
+        if (actor->Get3D(false) && !(aiSoundType & 2)) {
             bhasObjToFollow = true;
             fdistance = BSAudioManager_QInstance()->GetListenerDistance(actor->data.Location);
         } else {
@@ -47,7 +45,7 @@ BSSoundHandle* Actor_PlaySoundByEditorName(Actor* actor, BSSoundHandle* result, 
         }
         BSAudioManager_QInstance()->GetSoundHandle(handle, *reinterpret_cast<BSISoundDescriptor*>(reinterpret_cast<char*>(psndDesc) + 0x20), fdistance, aiSoundType, nullptr);
         if (bhasObjToFollow) {
-            handle.SetObjectToFollow(static_cast<NiAVObject*>((*reinterpret_cast<ActorGetNodeFn**>(actor))[0x460 / 8](actor)));
+            handle.SetObjectToFollow(static_cast<NiAVObject*>(actor->Get3D()));
         }
         handle.Play();
     }

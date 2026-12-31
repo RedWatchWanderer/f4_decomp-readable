@@ -29,6 +29,16 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/UserEvents.h"
 #include "types/ActionInput.h"
+#include "types/PipboyInventoryMenu.h"
+#include "types/PipboyLogMenu.h"
+#include "types/PipboyMapMenu.h"
+#include "types/PipboyPerksMenu.h"
+#include "types/PipboyPlayerInfoMenu.h"
+#include "types/PipboyQuestMenu.h"
+#include "types/PipboyRadioMenu.h"
+#include "types/PipboySpecialMenu.h"
+#include "types/PipboyStatsMenu.h"
+#include "types/PipboyWorkshopMenu.h"
 
 // @f4 0x140b92f20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyMenu_lambda_3917b636_operator_call {
@@ -1523,25 +1533,25 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const ch
 void PipboyMenu_UpdatePipboyData(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x110));
-    (*reinterpret_cast<void (***)(char*)>((self + 0x110)))[2]((self + 0x110));
+    reinterpret_cast<PipboyStatsMenu*>(self + 0x110)->UpdateData();
     char* value3 = *reinterpret_cast<char**>((self + 0x130));
-    (*reinterpret_cast<void (***)(char*)>((self + 0x130)))[2]((self + 0x130));
+    reinterpret_cast<PipboySpecialMenu*>(self + 0x130)->UpdateData();
     char* value5 = *reinterpret_cast<char**>((self + 0x148));
-    (*reinterpret_cast<void (***)(char*)>((self + 0x148)))[2]((self + 0x148));
+    reinterpret_cast<PipboyPerksMenu*>(self + 0x148)->UpdateData();
     char* value7 = *reinterpret_cast<char**>((self + 0x160));
-    (*reinterpret_cast<void (***)(char*)>((self + 0x160)))[2]((self + 0x160));
+    reinterpret_cast<PipboyInventoryMenu*>(self + 0x160)->UpdateData();
     char* value9 = *reinterpret_cast<char**>((self + 0x178));
-    (*reinterpret_cast<void (***)(char*)>((self + 0x178)))[2]((self + 0x178));
+    reinterpret_cast<PipboyQuestMenu*>(self + 0x178)->UpdateData();
     char* value11 = *reinterpret_cast<char**>((self + 0x190));
-    (*reinterpret_cast<void (***)(char*)>((self + 0x190)))[2]((self + 0x190));
+    reinterpret_cast<PipboyWorkshopMenu*>(self + 0x190)->UpdateData();
     char* value13 = *reinterpret_cast<char**>((self + 0x1A8));
-    (*reinterpret_cast<void (***)(char*)>((self + 0x1A8)))[2]((self + 0x1A8));
+    reinterpret_cast<PipboyLogMenu*>(self + 0x1A8)->UpdateData();
     char* value15 = *reinterpret_cast<char**>((self + 0x1C0));
-    (*reinterpret_cast<void (***)(char*)>((self + 0x1C0)))[2]((self + 0x1C0));
+    reinterpret_cast<PipboyMapMenu*>(self + 0x1C0)->UpdateData();
     char* value17 = *reinterpret_cast<char**>((self + 0x220));
-    (*reinterpret_cast<void (***)(char*)>((self + 0x220)))[2]((self + 0x220));
+    reinterpret_cast<PipboyRadioMenu*>(self + 0x220)->UpdateData();
     char* value19 = *reinterpret_cast<char**>((self + 0x240));
-    (*reinterpret_cast<void (***)(char*)>((self + 0x240)))[2]((self + 0x240));
+    reinterpret_cast<PipboyPlayerInfoMenu*>(self + 0x240)->UpdateData();
     PipboyMenu_RefreshCursor(self);
     uint32_t value22 = *reinterpret_cast<uint32_t*>((self + 0x28));
     char* value23 = *reinterpret_cast<char**>((self + 0x30));

@@ -26,6 +26,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTimer.h"
 #include "enums/BSContainer.h"
+#include "types/BSScript_ObjectTypeInfo.h"
 
 // @f4 0x1413422f0  game/script/BGSGameScriptProfiler.cpp:156
 namespace ns_GameScript_Profiler_dtor {
@@ -3009,7 +3010,7 @@ void ProfileCallQueryTranslator::CallQuery()
     TypeObject* obj = pobjType;
     if (obj) {
         if (_InterlockedDecrement(&obj->refCount) == 0)
-            ((void (*)(TypeObject*, int))obj->vtable[0])(obj, 1);
+            delete (BSScript::ObjectTypeInfo *)obj;
     }
 }
 }   // namespace ns_GameScript_ProfileCallQueryTranslator_CallQuery

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_Render_HAL.h"
 
 // @f4 0x1423f67d0  Scaleform/render/Render_DrawableImage_HW.cpp:146
 namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHW_DICommand_ApplyFilter {
@@ -4058,8 +4059,7 @@ void Scaleform_Render_DICommand_Clear_ExecuteHW(char* thisPtr, void* context)
     int32_t rect[4] = { 0, 0, (int32_t)wf, (int32_t)hf };
     args.color.value = *(uint32_t*)(thisPtr + 0x10);
 
-    void** hvt = *(void***)((void**)context)[1];
-    ((void (*)(void*, int32_t*, Color*, int))hvt[18])(((void**)context)[1], rect, &args.color, 0);
+    ((Scaleform::Render::HAL *)((void**)context)[1])->clearSolidRectangle(rect, (void *)&args.color, false);
     Scaleform_Render_HAL_applyBlendMode_BlendMode(((void**)context)[1], Scaleform::Render::Blend_None, false, false);
 }
 }   // namespace ns_Scaleform_Render_DICommand_Clear_ExecuteHW

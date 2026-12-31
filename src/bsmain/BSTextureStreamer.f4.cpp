@@ -19,6 +19,7 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "BSTEventSink.h"
 #include "types/BSThread.h"
+#include "types/IRendererResourceManager.h"
 
 // @f4 0x141cb0360  bsmain/BSTextureStreamer.cpp:1881
 namespace ns_BSTextureStreamer_lambda_b91db845_operator_call {
@@ -48,7 +49,7 @@ void BSTextureStreamer_lambda_b91db845_operator_call(int64_t *self,int64_t *arTe
 
     MemoryContextScope ctx0(0x2a);
     v3 = IRendererResourceManager_pInstance;
-    (*(void (**)(int64_t *, int64_t))(*v3 + 0xf8))(v3,*self);
+    ((IRendererResourceManager *)v3)->FinishStreamingTexture((NiTexture *)*self);
     self = (int64_t *)*self;
     v3 = (int64_t *)*arTexture;
     if (v3 != self) {
@@ -94,7 +95,7 @@ void BSTextureStreamer_lambda_629cb2bb_operator_call(int64_t *self,int64_t *arTe
 
     MemoryContextScope ctx0(0x2a);
     v3 = IRendererResourceManager_pInstance;
-    (*(void (**)(int64_t *, uint64_t))(*v3 + 0xf8))(v3,*(uint64_t *)(*self + 200));
+    ((IRendererResourceManager *)v3)->FinishStreamingTexture((NiTexture *)(*(uint64_t *)(*self + 200)));
     v3 = (int64_t *)*arTexture;
     v4 = *(int64_t **)(*self + 200);
     if (v3 != v4) {
@@ -140,7 +141,7 @@ void BSTextureStreamer_lambda_b977ca9a_operator_call(int64_t *self,int64_t *arTe
 
     MemoryContextScope ctx0(0x2a);
     v3 = IRendererResourceManager_pInstance;
-    (*(void (**)(int64_t *, uint64_t))(*v3 + 0xf8))(v3,*(uint64_t *)(*self + 200));
+    ((IRendererResourceManager *)v3)->FinishStreamingTexture((NiTexture *)(*(uint64_t *)(*self + 200)));
     v3 = (int64_t *)*arTexture;
     v4 = *(int64_t **)(*self + 200);
     if (v3 != v4) {

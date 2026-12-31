@@ -30,6 +30,7 @@
 #include "BSSoundHandle.h"
 #include "types/ActorCause.h"
 #include "enums/BSContainer.h"
+#include "types/NiLight.h"
 
 // @f4 0x140fba9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Hazard_lambda_3917b636_operator_call {
@@ -1706,10 +1707,7 @@ void Hazard::AttachLight()
         if (result) _InterlockedIncrement(&result->refCount);
         spLight_m_pObject = result;
         if (old) {
-            if (_InterlockedDecrement(&old->refCount) == 0) {
-                void* ovt = *(void**)old;
-                ((void (*)(NiAVObject*))((void**)ovt)[1])(old);
-            }
+            ((NiLight *)old)->DecRefCount();
         }
     }
 }
@@ -1938,13 +1936,12 @@ static inline void ReleaseRef(hkReferencedObject* obj)
     }
 }
 
-typedef Object3* (*Get3DFn)(Hazard*);
 
 void Hazard::HandleInitializeHazard3D()
 {
     uiFlags |= 4;
     Hazard* cell = pParentCell;
-    Object3* p3D = ((Get3DFn)(*(void***)this)[0x8c])(this);
+    Object3* p3D = (Object3 *)((::Hazard *)this)->Get3D();
     if (cell == 0 || p3D == 0)
     {
         return;

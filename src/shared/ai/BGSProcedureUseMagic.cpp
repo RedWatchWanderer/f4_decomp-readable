@@ -40,6 +40,7 @@
 #include "AIProcess.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "types/BGSProcedureTravelExecState.h"
 
 // @f4 0x14070b820  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -845,11 +846,8 @@ void BGSProcedureUseMagicExecState::BGSProcedureUseMagicExecState_CleanUp(Actor*
 
 // @f4 0x14070d000  shared/ai/BGSProcedureUseMagic.cpp:1165
 namespace ns_BGSProcedureUseMagicExecState_RecycleChildren {
-typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback3)(uint64_t);
 typedef void (*StoredCallback4)(uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback5)(uint64_t);
 typedef void (*StoredCallback6)(uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_QInstance_IAIWorldLocation();
 uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
@@ -872,7 +870,7 @@ void BGSProcedureUseMagicExecState_RecycleChildren(int64_t self)
 
   if (value1 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0xb8)))((uint64_t)(value1));
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
 
     value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
 
@@ -892,7 +890,7 @@ void BGSProcedureUseMagicExecState_RecycleChildren(int64_t self)
 
   if (value1 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0xb8)))((uint64_t)(value1));
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
 
     value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
 
@@ -912,7 +910,7 @@ void BGSProcedureUseMagicExecState_RecycleChildren(int64_t self)
 
   if (value1 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x28)))((uint64_t)(value1));
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<BGSProcedureTravelExecState*>(value1)->QType());
 
     value3 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 

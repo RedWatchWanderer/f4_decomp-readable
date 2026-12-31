@@ -20,6 +20,8 @@
 #include "NiPointer.h"
 #include "types/ImageSpaceModifierInstance.h"
 #include "enums/BSContainer.h"
+#include "TESForm.h"
+#include "types/TESImageSpaceModifier.h"
 
 // @f4 0x140396300  shared/tesforms/world/ImageSpaceModifierInstance.cpp:37
 extern float appTimer_fDelta;
@@ -198,8 +200,7 @@ extern "C" int ImageSpaceModifierInstanceForm_PrintInfo(ImageSpaceModifierInstan
             rdi = "(nullptr)";
         }
         void* p = self->pLastImageSpaceMod;
-        void** vtbl2 = *reinterpret_cast<void***>(p);
-        const char* r = reinterpret_cast<const char*(*)(void*)>(vtbl2[0x3a])(p);
+        const char* r = reinterpret_cast< ::TESImageSpaceModifier*>(p)->GetFormEditorID();
         return BSsprintf_char_uint64(apBuffer, 0x800, "B %s %s", rdi, r);
     }
     if (self->pImageSpaceMod != nullptr) {
@@ -1499,8 +1500,7 @@ struct Cls {
 extern "C" int ImageSpaceModifierFinder_operator_call(Cls* self, void* apModifierToCompare)
 {
     if (apModifierToCompare != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(apModifierToCompare);
-        void* result = reinterpret_cast<void* (__fastcall*)(void*)>(vtable[0x1d0 / 8])(apModifierToCompare);
+        void* result = (void *)((TESForm *)apModifierToCompare)->GetFormEditorID();
         if (operator_eq_BSFixedString_char(self->unk08, result)) {
             self->unk00 = apModifierToCompare;
             return BSContainer::Stop;

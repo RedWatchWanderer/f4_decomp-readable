@@ -1817,7 +1817,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x141750700  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal1_MemberSlot_operator_new_uchar {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1826,14 +1825,13 @@ void hkSignal1_MemberSlot_operator_new_uchar(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x20));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
   return;
 }
 }   // namespace ns_hkSignal1_MemberSlot_operator_new_uchar
 
 // @f4 0x141750730  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal0_MemberSlot_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1842,14 +1840,13 @@ void hkSignal0_MemberSlot_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x20));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
   return;
 }
 }   // namespace ns_hkSignal0_MemberSlot_operator_new
 
 // @f4 0x141750760  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.h:46
 namespace ns_hknpShapeManager_MutableShapeInfo_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1858,14 +1855,13 @@ void hknpShapeManager_MutableShapeInfo_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x28));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
   return;
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_operator_new
 
 // @f4 0x141750790  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal1_MemberSlot_operator_delete_uchar {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1875,7 +1871,7 @@ void hkSignal1_MemberSlot_operator_delete_uchar(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
   return;
 }
@@ -1883,7 +1879,6 @@ void hkSignal1_MemberSlot_operator_delete_uchar(int64_t p)
 
 // @f4 0x1417507d0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal0_MemberSlot_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1893,7 +1888,7 @@ void hkSignal0_MemberSlot_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
   return;
 }
@@ -1958,7 +1953,6 @@ void hkSignal0_Slot_operator_delete(void* p)
 
 // @f4 0x1417508e0
 namespace ns_hkSignal1_MemberSlot_scalar_deleting_dtor_uchar {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkSlot_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -1970,7 +1964,7 @@ uint64_t * hkSignal1_MemberSlot_scalar_deleting_dtor_uchar(uint64_t *argument1,u
   *argument1 = reinterpret_cast<uint64_t>(hkSlot_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x20);
   }
   return argument1;
 }
@@ -1978,7 +1972,6 @@ uint64_t * hkSignal1_MemberSlot_scalar_deleting_dtor_uchar(uint64_t *argument1,u
 
 // @f4 0x141750920
 namespace ns_hkSignal0_MemberSlot_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkSlot_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -1990,7 +1983,7 @@ uint64_t * hkSignal0_MemberSlot_scalar_deleting_dtor(uint64_t *argument1,uint64_
   *argument1 = reinterpret_cast<uint64_t>(hkSlot_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x20);
   }
   return argument1;
 }
@@ -2040,7 +2033,6 @@ void* DeleteHkSignal1UnsignedCharSlot(void* object, uint32_t flags) {
 
 // @f4 0x1417509f0
 namespace ns_hkSignal0_Slot_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkSlot_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -2052,7 +2044,7 @@ uint64_t * hkSignal0_Slot_scalar_deleting_dtor(uint64_t *argument1,uint64_t argu
   *argument1 = reinterpret_cast<uint64_t>(hkSlot_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x18));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;
 }

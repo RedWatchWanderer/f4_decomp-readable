@@ -34,6 +34,7 @@
 #include "types/BSPackedCombinedGeomDataExtra.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "enums/BSContainer.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x142843080  bsshader/BSPackedCombinedGeomDataExtra.cpp:1516
 namespace ns_BSPackedCombinedGeomDataExtra_LinkObject {
@@ -576,7 +577,6 @@ void BSPackedCombinedSharedGeomDataExtra_RegisterStreamables(void)
 
 // @f4 0x142846220  bsshader/BSPackedCombinedGeomDataExtra.cpp:1641
 namespace ns_BSPackedCombinedSharedGeomDataExtra_SaveBinary {
-typedef uint64_t (*vt_t)(int64_t, void*, uint64_t);
 
 void NiExtraData_SaveBinary();
 void BSTScatterTableBase_ForEachImpl_lambda_113c176a(void*, void*);
@@ -593,28 +593,28 @@ void BSPackedCombinedSharedGeomDataExtra_SaveBinary(int64_t self, int64_t arStre
 
     NiExtraData_SaveBinary();
     pl1 = *(int64_t**)(arStream + 0x3a0);
-    l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, (void*)(self + 0x90), 8));
+    l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0x90), 8));
     pl1[1] = pl1[1] + l2;
     pl1 = *(int64_t**)(0x3a0 + arStream);
-    l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, (void*)(self + 0x98), 4));
+    l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0x98), 4));
     pl1[1] = pl1[1] + l2;
     pl1 = *(int64_t**)(arStream + 0x3a0);
-    l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, (void*)(self + 0x9c), 4));
+    l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0x9c), 4));
     pl1[1] = pl1[1] + l2;
     pl1 = *(int64_t**)(arStream + 0x3a0);
-    l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, (void*)(self + 0xa0), 4));
+    l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0xa0), 4));
     pl1[1] = pl1[1] + l2;
     pl1 = *(int64_t**)(arStream + 0x3a0);
-    l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, (void*)(self + 0xa4), 4));
+    l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0xa4), 4));
     pl1[1] = pl1[1] + l2;
     count = *(int32_t *)&((fields::BSPackedCombinedSharedGeomDataExtra *)self)->ShapeDataA_iSize;
     pl1 = *(int64_t**)(arStream + 0x3a0);
-    l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, &count, 4));
+    l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite(&count, 4));
     pl1[1] = pl1[1] + l2;
     pl1 = *(int64_t**)(arStream + 0x3a0);
     uint32_t n = ((fields::BSPackedCombinedSharedGeomDataExtra *)self)->ShapeDataA_iSize;
     void* buf = *(void* *)&((fields::BSPackedCombinedSharedGeomDataExtra *)self)->pGeomDataIDA;
-    l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, buf, n * 8));
+    l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite(buf, n * 8));
     pl1[1] = pl1[1] + l2;
     inner.a = (void*)self;
     inner.b = (void*)arStream;

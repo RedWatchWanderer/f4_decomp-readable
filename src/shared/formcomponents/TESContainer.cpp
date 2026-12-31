@@ -173,7 +173,6 @@ uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 uint64_t ContainerItemExtra_InitItem(uint64_t, uint64_t);
-typedef uint64_t (*MemberCallback_6c)(uint64_t);
 
 extern unsigned char TESBoundObject_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
@@ -191,8 +190,7 @@ void ContainerObject_InitItem(uint64_t self, uint64_t apOwner)
     *reinterpret_cast<uint64_t*>(self + 0x8) = callResult831;
     if (!(callResult831 != 0)) {
         if (!(apOwner == 0)) {
-            const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(apOwner);
-            (*reinterpret_cast<const MemberCallback_6c*>(value1021 + 0x1c8))(apOwner);
+            reinterpret_cast<TESForm*>(apOwner)->GetFormEditorIDLength();
         }
     }
     const uint64_t value1141 = *reinterpret_cast<const uint64_t*>(self + 0x10);

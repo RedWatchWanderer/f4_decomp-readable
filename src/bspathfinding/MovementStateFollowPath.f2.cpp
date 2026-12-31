@@ -3,6 +3,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
+#include "IMovementState.h"
+#include "types/IMovementQueryTweener.h"
 
 // @f4 0x14254ec30  bspathfinding/MovementStateFollowPath.cpp:163
 __declspec(align(16)) struct NiPoint3A
@@ -46,7 +48,7 @@ float MovementStateFollowPath::DoGetMovementSpeed() const
         {
             NiPoint3A dirVec;
             void* p0 = *(void**)((uint8_t*)this - 8);
-            (*(void (**)(void*, NiPoint3A*))(*(uint64_t*)p0 + 0x48))(p0, &dirVec);
+            ((IMovementState *)p0)->DoGetMovementRotation(*(NiPoint3 *)&dirVec);
             NiMatrix3 dirMat;
             MovementUtils_ComputeRotationFromEulerAngles(dirVec.z, dirVec.x, dirVec.y, dirMat);
             NiPoint3 tweenedSpeedVec;
@@ -54,13 +56,13 @@ float MovementStateFollowPath::DoGetMovementSpeed() const
             tweenedSpeedVec.y = NiPoint3_ZERO_y;
             tweenedSpeedVec.z = NiPoint3_ZERO_z;
             float fdummy = 0.0f;
-            (*(void (**)(void*, NiPoint3*, float*))(*(uint64_t*)pqueryTweener + 0x18))(pqueryTweener, &tweenedSpeedVec, &fdummy);
+            ((IMovementQueryTweener *)pqueryTweener)->GetSpeeds(tweenedSpeedVec, fdummy);
             NiPoint3A velA;
             velA.x = tweenedSpeedVec.x;
             velA.y = tweenedSpeedVec.y;
             velA.z = tweenedSpeedVec.z;
             void* p0b = *(void**)((uint8_t*)this - 8);
-            float speed = (*(float (**)(void*))(*(uint64_t*)p0b + 0x28))(p0b);
+            float speed = ((IMovementState *)p0b)->DoGetMovementSpeed();
             dirVec.x = dirMat.row[0].x * NiPoint3_UNIT_Y + dirMat.row[1].x * NiPoint3_UNIT_Y_y + dirMat.row[2].x * NiPoint3_UNIT_Y_z;
             dirVec.y = dirMat.row[0].y * NiPoint3_UNIT_Y + dirMat.row[1].y * NiPoint3_UNIT_Y_y + dirMat.row[2].y * NiPoint3_UNIT_Y_z;
             dirVec.z = dirMat.row[0].z * NiPoint3_UNIT_Y + dirMat.row[1].z * NiPoint3_UNIT_Y_y + dirMat.row[2].z * NiPoint3_UNIT_Y_z;
@@ -74,5 +76,5 @@ float MovementStateFollowPath::DoGetMovementSpeed() const
         }
     }
     void* p0 = *(void**)((uint8_t*)this - 8);
-    return (*(float (**)(void*))(*(uint64_t*)p0 + 0x28))(p0);
+    return ((IMovementState *)p0)->DoGetMovementSpeed();
 }

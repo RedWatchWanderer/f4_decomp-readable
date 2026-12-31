@@ -1769,7 +1769,6 @@ void SettingT_INISettingCollection_InitCollection();                 // initiali
 __int64 atexit_atonexit(__int64);       // register an atexit callback
 void atexit_bWarpOnConsecutiveFailuresSC();                 // atexit destructor for the setting
 
-typedef void (*AddSettingFn)(void* collection, void* setting);
 
 __int64 init_bWarpOnConsecutiveFailuresSC()
 {
@@ -1778,8 +1777,7 @@ __int64 init_bWarpOnConsecutiveFailuresSC()
 
     SettingT_INISettingCollection_InitCollection();
     void* collection = SettingT_INISettingCollection_pCollection;
-    AddSettingFn* vtable = *(AddSettingFn**)collection;
-    vtable[1](collection, bWarpOnConsecutiveFailuresSC);
+    ((INISettingCollection *)collection)->Add((Setting *)bWarpOnConsecutiveFailuresSC);
 
     __int64 destructor = (__int64)&atexit_bWarpOnConsecutiveFailuresSC;
     etMemContextS = savedGuard;

@@ -102,6 +102,8 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "types/BSGeometry.h"
+#include "types/BGSKeywordForm.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1405ae4c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESNPC_lambda_3917b636_operator_call {
@@ -1065,8 +1067,7 @@ struct InstanceData {
 
 extern "C" void TESNPC_InstanceData_CreateEnchantmentArray(InstanceData* self)
 {
-    void** vtable = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(InstanceData*)>(vtable[8])(self);
+    reinterpret_cast<TBO_InstanceData*>(self)->DeleteEnchantmentArray();
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -1169,8 +1170,7 @@ struct InstanceData {
 
 extern "C" void TESNPC_InstanceData_CreateMaterialSwapArray(InstanceData* self)
 {
-    void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(void*)>(vtbl[0xb])(self);
+    reinterpret_cast<TBO_InstanceData*>(self)->DeleteMaterialSwapArray();
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -19944,7 +19944,6 @@ uint64_t BGSCharacterTint_Entries_dtor(uint64_t self)
 
 // @f4 0x1405cc760  shared/tesforms/character/TESNPC.h:230
 namespace ns_TESNPC_InstanceData_dtor {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t TESNPC_InstanceData_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -20002,7 +20001,7 @@ void TESNPC_InstanceData_dtor(uint64_t *self)
   }
   value2 = (uint64_t *)self[5];
   if (value2 != (uint64_t *)0x0) {
-    ((Callback2V)(*(uint64_t *)*value2))((uint64_t)(value2), (uint64_t)(1));
+    delete (BGSKeywordForm *)value2;
   }
   self[5] = 0;
   TBO_InstanceData_dtor((uint64_t)(self));
@@ -20211,10 +20210,10 @@ uint8_t * TESNPC_InstanceData_operator_assign(uint8_t *self,uint8_t *arData)
             }
             *(uint8_t **)(self + 0x28) = v3;
         }
-        (*(void (**)(int64_t *, uint64_t))(**(int64_t **)(self + 0x28) + 0x30))(*(int64_t **)(self + 0x28),*(uint64_t *)(arData + 0x28));
+        (*(BGSKeywordForm **)(self + 0x28))->CopyComponent((BaseFormComponent *)(*(uint64_t *)(arData + 0x28)));
     }
     else {
-        (*(void (**)(uint8_t *))(*(int64_t *)self + 0x10))(self);
+        ((TBO_InstanceData *)self)->DeleteKeywordData();
     }
     *(uint16_t *)(self + 0x34) = *(uint16_t *)(arData + 0x34);
     return self;

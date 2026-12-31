@@ -51,6 +51,8 @@
 #include "enums/BSContainer.h"
 #include "enums/FIGHT_REACTION.h"
 #include "shared/IMovementPlayIdleResult.h"
+#include "types/MagicCaster.h"
+#include "types/TESBoundObject.h"
 
 // @f4 0x140dde260  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
@@ -6946,11 +6948,9 @@ void BSTSmartPointer_dtor_IMovementPlayIdleResult(char* self)
 {
     char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*)>(value1))[3](value1);
+        uint32_t result3 = reinterpret_cast<IMovementPlayIdleResult*>(value1)->SelectIdleResultDecRef();
         if (result3 == 0) {
-            char* value4 = *reinterpret_cast<char**>(value1);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+            delete reinterpret_cast<IMovementPlayIdleResult*>(value1);
         }
         return;
     }
@@ -8016,10 +8016,7 @@ bool Source::ClearActorCachedFightReactionFunctor_operator_call(Handle* ahActor)
             }
         }
         RefCounted* rc = &form->refObj;
-        if ((_InterlockedExchangeAdd(&rc->refCount, -1) - 1 & 0x3ff) == 0) {
-            typedef void (__fastcall *Fn)(void*);
-            (*(Fn**)rc)[1](rc);
-        }
+        ((BSHandleRefObject *)rc)->DecRefCount();
     }
     return true;
 }
@@ -8031,8 +8028,7 @@ namespace ns_ClearMagicNodeVisitor_operator_call {
 bool ClearMagicNodeVisitor_operator_call(char* arg0, char* apCaster)
 {
     if (apCaster != 0) {
-        char* value1 = *reinterpret_cast<char**>(apCaster);
-        (*reinterpret_cast<void (***)(char*)>(apCaster))[16](apCaster);
+        reinterpret_cast<MagicCaster*>(apCaster)->ClearMagicNode();
     }
     return true;
 }
@@ -9061,8 +9057,7 @@ uint32_t GetBestFoodItemFunctor_operator_call(char* arg0, char* arItem)
 {
     char* value1 = *reinterpret_cast<char**>(arItem);
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(value1))[48](value1);
+        uint8_t result3 = reinterpret_cast<TESBoundObject*>(value1)->IsMagicItem();
         if (result3 != 0) {
             char* value4 = *reinterpret_cast<char**>(arItem);
             char* value5 = *reinterpret_cast<char**>(value4);
@@ -9148,10 +9143,8 @@ extern "C" bool LoadGameMagicCasterVisitor_operator_call(Cls* self, uint32_t aeC
 {
     if ((self->flags10 & (1 << aeCastingSource)) != 0) {
         void* p = self->obj08;
-        void** vt = *reinterpret_cast<void***>(p);
         // Actor::GetMagicCaster takes the casting source in EDX.
-        typedef void* (__fastcall *Fn3e0)(void*, uint32_t);
-        void* r = reinterpret_cast<Fn3e0>(vt[0x3e0 / 8])(p, aeCastingSource);
+        void* r = reinterpret_cast<TESObjectREFR*>(p)->GetMagicCaster(aeCastingSource);
         void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
         void** vt2 = *reinterpret_cast<void***>(r);
         typedef void (__fastcall *Fnd0)(void*, void*);

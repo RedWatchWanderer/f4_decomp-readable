@@ -2592,10 +2592,8 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
     __int64 v1049;
     __int64 v1050;
     __int64 v1051;
-    __int64 v1064;
     __int64 v1065;
     __int64 v1078;
-    __int64 v1079;
     unsigned int v1080;
     __int64 v1081;
     __int64 v1082;
@@ -2605,7 +2603,6 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
     __int64 v1098;
     __int64 v1099;
     __int64 v1104;
-    __int64 v1115;
     __int64 v1116;
     unsigned char v1128;
     __int64 v1129;
@@ -2668,17 +2665,15 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
         }
         if (v1049 != (__int64)0) {
             if ((__int64)*(__int64*)((char*)(v1049) + 768) != (__int64)0) {
-                v1064 = (__int64)(*(__int64*)((char*)(v1049)));
                 v1065 = (__int64)(v1049);
-                v1039 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1064) + 1120)))((__int64)(v1065));
+                v1039 = (__int64)(__int64)((Actor *)v1065)->Get3D();
                 if (v1039 != (__int64)0) {
                     v1078 = (__int64)((__int64)(*(__int64*)FixedStrings_strProjectileNode));
                     if ((__int64)*(__int64*)((char*)(v1008) + 200) == v1078) {
-                        v1079 = (__int64)(*(__int64*)((char*)(v1049)));
                         v1080 = (unsigned int)(*(unsigned char*)((char*)(v1008) + 48));
                         v1081 = (__int64)(v1049);
                         v1082 = (__int64)(*(__int64*)((char*)(v1049) + 768));
-                        v1087 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1079) + 1296)))((__int64)(v1081));
+                        v1087 = (__int64)(__int64)(&((Actor *)v1081)->GetBiped());
                         v1096 = (unsigned int)(v1080);
                         v1097 = (__int64)(v1049);
                         v1098 = (__int64)(v1087);
@@ -2686,9 +2681,8 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
                         v1104 = (__int64)AIProcess_GetWeaponBone((__int64)(v1099), (__int64)(v1097), (__int64)(v1098), (int)((int)(v1096)));
                         if (v1104 != (__int64)0) goto LocalL;
                     }
-                    v1115 = (__int64)(*(__int64*)((char*)(v1049)));
                     v1116 = (__int64)(v1049);
-                    v1104 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1115) + 1120)))((__int64)(v1116));
+                    v1104 = (__int64)(__int64)((Actor *)v1116)->Get3D();
                     LocalL:;
                     v1128 = (unsigned char)((unsigned char)1);
                     v1129 = (__int64)(v1008 + (__int64)200);

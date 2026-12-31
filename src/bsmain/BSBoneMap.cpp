@@ -853,7 +853,6 @@ int FillBoneMapFunctor_operator_call(__int64 a0, __int64 apObject)
 {
     __int64 v1004;
     __int64 v1005;
-    __int64 v1006;
     __int64 v1007;
     __int64 v1012;
     __int64 v1021;
@@ -892,9 +891,8 @@ int FillBoneMapFunctor_operator_call(__int64 a0, __int64 apObject)
     v1004 = (__int64)((__int64)(apObject));
     v1005 = (__int64)((__int64)(a0));
     if ((__int64)(apObject) != (__int64)0) {
-        v1006 = (__int64)(*(__int64*)((char*)((__int64)(apObject))));
         v1007 = (__int64)((__int64)(apObject));
-        v1012 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1006) + 64)))((__int64)(v1007));
+        v1012 = (__int64)(__int64)((NiAVObject *)v1007)->IsGeometry();
         if (v1012 == (__int64)0) {
             if ((unsigned char)*(unsigned char*)((char*)(v1005) + 8) != (unsigned char)(v1012)) {
                 v1021 = (__int64)(*(__int64*)((char*)(v1005)));

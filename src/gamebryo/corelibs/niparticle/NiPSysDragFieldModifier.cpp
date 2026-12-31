@@ -8,6 +8,7 @@
 #include "types/NiRTTI.h"
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c6e0a0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:219
 namespace ns_NiPSysDragFieldModifier_CreateClone {
@@ -193,7 +194,6 @@ void NiPSysDragFieldModifier_RegisterStreamables(void)
 
 // @f4 0x141c6e280  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:284
 namespace ns_NiPSysDragFieldModifier_SaveBinary {
-typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 void NiPSysFieldModifier_SaveBinary();
 void NiPoint3_SaveBinary(uint64_t, uint64_t);
 
@@ -213,7 +213,7 @@ void NiPSysDragFieldModifier_SaveBinary(int64_t self,int64_t kStream)
 
   value1 = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(bBool), (uint64_t)(1));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(bBool), (uint64_t)(1));
 
   value1[1] = value1[1] + value2;
 

@@ -597,7 +597,6 @@ int hknpShape::selectLevelOfDetail(hknpSolverInfo const& si, hknpCdBody const& p
 
 // @f4 0x1414d9650  Havok/physics/physics/collide/shape/hknpShape.cpp:208
 namespace ns_hknpShape_buildMassProperties {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t g_vectorfConstants_29_m128_f32_0[];
 extern void hknpShapeUtil_buildAabbMassProperties(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -606,7 +605,7 @@ void hknpShape_buildMassProperties(int64_t *self,uint64_t massConfig,uint64_t ma
   uint8_t buffer8 [8];
   uint8_t aabb [32];
 
-  ((Callback3V)(*(uint64_t *)(*self + 0x30)))((uint64_t)(self), (uint64_t)(g_vectorfConstants_29_m128_f32_0), (uint64_t)(aabb));
+  ((hknpShape *)self)->calcAabb(*(const hkTransformf *)g_vectorfConstants_29_m128_f32_0, *(hkAabb *)aabb);
   hknpShapeUtil_buildAabbMassProperties((uint64_t)(buffer8), (uint64_t)(massConfig), (uint64_t)(aabb), (uint64_t)(massPropertiesOut));
   return;
 }

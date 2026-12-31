@@ -5560,7 +5560,6 @@ LazyObjectTest* BSTCachedCalculation_lambda_6ad64a4d_operator_call(LazyObjectTes
 
 // @f4 0x140ade4d0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_711500ec_operator_call {
-typedef uint64_t (*MemberCallback_42)(uint64_t);
 uint64_t BSTCachedCalculation_lambda_bf069a7c_operator_call(uint64_t);
 uint64_t GetAsActor_TESForm(uint64_t);
 
@@ -5582,8 +5581,7 @@ uint64_t BSTCachedCalculation_lambda_711500ec_operator_call(uint64_t self)
             }
         }
         const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value201);
-        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value601);
-        const uint64_t callResult661 = (*reinterpret_cast<const MemberCallback_42*>(value631 + 0x2e0))(value601);
+        const uint64_t callResult661 = reinterpret_cast<uint64_t>(reinterpret_cast<Actor*>(value601)->GetCurrentScene());
         const uint8_t value721 = *reinterpret_cast<const uint8_t*>(self + 0x8);
         *reinterpret_cast<uint64_t*>(self) = callResult661;
         if (!(value721 != 0)) {

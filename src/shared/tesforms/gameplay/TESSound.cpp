@@ -25,6 +25,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/TESObjectCELL.h"
 #include "types/LOADED_REF_DATA.h"
+#include "types/TESSound.h"
 
 // @f4 0x1405597f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -681,7 +682,6 @@ struct VObject2 {
 struct NiPointer {
     __int64 ptr;
 };
-typedef __int64 (*Callback)(void*);
 
 extern float real_3f800000;
 extern unsigned char bLoadMarkers_uValue_str;
@@ -746,9 +746,8 @@ void TESSound::Clone3D(TESObjectREFR* apRequester, NiPointer& arsp3d)
             }
         }
     }
-    auto t2 = *(__int64*)this;
     auto t4 = arsp3d.ptr;
-    __int64 name = ((Callback)*(__int64*)((char*)t2 + 464))(this);
+    __int64 name = (__int64)((::TESSound *)this)->GetFormEditorID();
     __int64 s = BSFixedString_ctor_char((__int64)&locals, name);
     NiObjectNET_SetName_2(t4, s);
     BSFixedString_dtor((__int64)&locals);

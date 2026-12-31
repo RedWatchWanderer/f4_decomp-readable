@@ -1495,9 +1495,7 @@ void BGSProcedurePatrolExecState_dtor(BGSProcedurePatrolExecState* apThis)
 // @f4 0x1406f0370  shared/ai/BGSProcedurePatrol.cpp:2264
 namespace ns_BGSProcedurePatrolExecState_RecycleChildren {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t);
 typedef void (*StoredCallback3)(uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback4)(uint64_t);
 typedef void (*StoredCallback5)(uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 uint64_t BSTFactoryManager_GetFactory_IProcedureTreeExecState(uint64_t, uint64_t);
@@ -1530,7 +1528,7 @@ void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
 
   if (value2 != (int64_t *)0x0) {
 
-    value3 = (*reinterpret_cast<const StoredCallback2*>((*value2 + 0x28)))((uint64_t)(value2));
+    value3 = reinterpret_cast<uint64_t>(&reinterpret_cast<IProcedureTreeExecState*>(value2)->QType());
 
     iProcedureTreeExecState = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 
@@ -1550,7 +1548,7 @@ void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
 
   if (value2 != (int64_t *)0x0) {
 
-    value3 = (*reinterpret_cast<const StoredCallback4*>((*value2 + 0x28)))((uint64_t)(value2));
+    value3 = reinterpret_cast<uint64_t>(&reinterpret_cast<IProcedureTreeExecState*>(value2)->QType());
 
     iProcedureTreeExecState = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 
@@ -1574,7 +1572,6 @@ void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
 // @f4 0x1406f0450  shared/ai/BGSProcedurePatrol.cpp:2235
 namespace ns_BGSProcedurePatrolExecState_CleanUp {
 uint64_t Actor_DoesFly(uint64_t);
-typedef uint64_t (*MemberCallback_28)(uint64_t);
 uint64_t Actor_StartFlight(uint64_t, uint32_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -1593,8 +1590,7 @@ void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContex
     if (!(static_cast<uint8_t>(callResult191) == 0)) {
         const uint8_t value281 = *reinterpret_cast<const uint8_t*>(self + 0x7a);
         if (!(value281 == 0)) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value101);
-            const uint64_t callResult401 = (*reinterpret_cast<const MemberCallback_28*>(value341 + 0x460))(value101);
+            const uint64_t callResult401 = reinterpret_cast<uint64_t>(reinterpret_cast<Actor*>(value101)->Get3D());
             if (!(callResult401 == 0)) {
                 *reinterpret_cast<uint8_t*>(self + 0x7a) = 0;
                 Actor_StartFlight(value101, FLY_STATE_CRUISING);

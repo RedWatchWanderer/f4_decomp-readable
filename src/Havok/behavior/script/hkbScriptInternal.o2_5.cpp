@@ -13,6 +13,7 @@
 #include "shared/CodeGenerator.h"
 #include "enums/hkbInternal.h"
 #include "enums/hkbInternal_hks.h"
+#include "types/hkbInternal_hks_CompilerParseAcceptor.h"
 
 // @f4 0x141a12310  Havok/script/vm/debugger/Debugger.cpp:60
 namespace ns_hkbInternal_hks_Debugger_Init {
@@ -6160,9 +6161,9 @@ void hkbInternal_hks_Parser_parse(uint8_t* self)
             hkbInternal_hks_Parser_signalError(self, str_Invalid_or_unsupported_file_encoding_Onl);
         }
     }
-    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x20)) + 0x8))(*(uint64_t*)(self + 0x20));
+    ((hkbInternal::hks::CompilerParseAcceptor *)(*(uint64_t*)(self + 0x20)))->onParseStart();
     hkbInternal_hks_Parser_parseChunk(self);
-    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x20)) + 0x10))(*(uint64_t*)(self + 0x20));
+    ((hkbInternal::hks::CompilerParseAcceptor *)(*(uint64_t*)(self + 0x20)))->onParseEnd();
     hkbInternal_hks_Parser_checkExpectedToken(self, 0x400024);
 }
 }   // namespace ns_hkbInternal_hks_Parser_parse

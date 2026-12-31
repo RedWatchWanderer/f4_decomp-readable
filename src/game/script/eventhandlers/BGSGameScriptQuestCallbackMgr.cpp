@@ -20,6 +20,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "BSTArray_inst.h"
 #include "enums/BSContainer.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413496c0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -4889,7 +4890,7 @@ void GameScript::QuestMgrInternal::WaitingOnQuestStartScripts::AddWaitingScript(
     if (apVM) {
         BSScript::IVirtualMachine* p = apVM;
         if (_InterlockedDecrement(&p->refCount) == 0)
-            ((void (*)(BSScript::IVirtualMachine*, int))p->vtbl[0])(p, 1);
+            delete (::BSScript::IVirtualMachine *)p;
     }
 }
 }   // namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStartScripts_AddWaitingScript

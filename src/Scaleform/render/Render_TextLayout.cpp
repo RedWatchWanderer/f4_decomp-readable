@@ -5,6 +5,7 @@
 #include <math.h>
 #include <new>
 #include <type_traits>
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1423e5d30  Scaleform/render/Render_TextLayout.cpp:145
 namespace ns_Scaleform_Render_TextLayout_Builder_ctor {
@@ -172,14 +173,11 @@ extern "C" TextLayout* Scaleform_Render_TextLayout_scalar_deleting_dtor(TextLayo
     self->vtable = &Scaleform_Render_TextLayout_vftable;
     Scaleform_Render_TextLayout_Clear(self);
     void* mgr = Scaleform_Memory_pGlobalHeap;
-    void** vtbl = *reinterpret_cast<void***>(mgr);
-    typedef void (*Fn)(void*, void*);
-    reinterpret_cast<Fn>(vtbl[0xC])(mgr, self->ptr70);
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(reinterpret_cast<void*>(self->ptr70));
     Scaleform_RefCountImplCore_dtor(self);
     if (flags & 1) {
         void* mgr2 = Scaleform_Memory_pGlobalHeap;
-        void** vtbl2 = *reinterpret_cast<void***>(mgr2);
-        reinterpret_cast<Fn>(vtbl2[0xC])(mgr2, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(mgr2)->Free(self);
     }
     return self;
 }

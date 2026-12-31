@@ -25,6 +25,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiNode.h"
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141babc40  gamebryo/corelibs/nimain/NiCamera.cpp:863
 namespace ns_NiCamera_CopyMembers {
@@ -78,19 +79,6 @@ void NiCamera::CopyMembers(NiCamera* pkDest, NiCloningProcess& kCloning)
 
 // @f4 0x141babd50  gamebryo/corelibs/nimain/NiCamera.cpp:883
 namespace ns_NiCamera_LoadBinary {
-typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback3)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback4)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback5)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback6)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback7)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback8)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback9)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback10)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback11)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback12)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback13)(uint64_t, uint64_t, uint64_t);
 void NiAVObject_LoadBinary();
 void NiStream_ReadLinkID(uint64_t);
 void NiStream_ReadMultipleLinkIDs(uint64_t);
@@ -111,49 +99,49 @@ void NiCamera_LoadBinary(int64_t self,int64_t kStream)
 
   value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(usObsolete), (uint64_t)(2));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(usObsolete), (uint64_t)(2));
 
   value1[1] = value1[1] + value2;
 
   value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x160), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x160), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x164), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x164), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x168), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x168), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x16c), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x16c), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback6*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x170), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x170), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback7*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x174), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x174), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback8*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(kValue), (uint64_t)(1));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(kValue), (uint64_t)(1));
 
   value1[1] = value1[1] + value2;
 
@@ -161,31 +149,31 @@ void NiCamera_LoadBinary(int64_t self,int64_t kStream)
 
   value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback9*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x184), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x184), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback10*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x188), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x188), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback11*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x18c), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x18c), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback12*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 400), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 400), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
   value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback13*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x194), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x194), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 

@@ -726,9 +726,8 @@ void NiQuaternionInterpolator::SetQuaternionData(NiRotData* pkQuaternionData)
 
         m_spQuaternionData = pkQuaternionData;
 
-        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0) {
-            void* vtable = previous->vtable;
-            ((void(__fastcall*)(NiRotData*))((*(void***)((char*)vtable + 8))))(previous);
+        if (previous != 0) {
+            ((::NiRotData *)previous)->DecRefCount();
         }
     }
 }

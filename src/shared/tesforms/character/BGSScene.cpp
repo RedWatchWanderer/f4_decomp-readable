@@ -5215,11 +5215,9 @@ extern "C" int BGSScene_lambda_d9ad01da_operator_call(Cls* self, Sub* apAction)
     if (id > apAction->unk0e) {
         return BSContainer::Continue;
     }
-    void** vtbl = *reinterpret_cast<void***>(apAction);
-    uint32_t v = reinterpret_cast<uint32_t(*)(void*)>(vtbl[8])(apAction);
+    uint32_t v = reinterpret_cast<BGSSceneAction*>(apAction)->GetActionType();
     void* pnewAction = BGSSceneAction_CreateAction(v);
-    void** vtbl2 = *reinterpret_cast<void***>(pnewAction);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl2[5])(pnewAction, apAction);
+    reinterpret_cast<BGSSceneAction*>(pnewAction)->Copy(reinterpret_cast<BGSSceneAction*>(apAction));
     BGSScene_AddAction(self->unk08, pnewAction);
     uint16_t* p = self->unk10;
     *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(pnewAction) + 0xc) = *p;

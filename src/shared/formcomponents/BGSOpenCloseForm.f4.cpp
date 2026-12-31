@@ -291,7 +291,7 @@ void BGSOpenCloseForm::AutoCloseRef(TESObjectREFR * apRef)
     uint64_t home_8;
 
     if ((a1 != (uint8_t *)0x0) && (v4 = (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)a1 + 0x460)))(), v4 != 0)) {
-        self = (uint8_t *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)a1 + 0x460))(a1);
+        self = (uint8_t *)((TESObjectREFR *)a1)->Get3D();
         v5 = ((uint8_t *)(((NiObjectNET *)(self))->GetController((NiRTTI const *)((uint8_t *)&BSAutoCloseController_ms_RTTI))));
         if (v5 == (uint8_t *)0x0) {
             v10 = MemoryManager_Instance_uiinitFence != 2;
@@ -309,7 +309,7 @@ void BGSOpenCloseForm::AutoCloseRef(TESObjectREFR * apRef)
                 v8 = (int64_t *)0x0;
             }
             v3 = *v8;
-            v9 = (*(uint64_t (**)(uint8_t *))(*(int64_t *)a1 + 0x460))(a1);
+            v9 = (uint64_t)((TESObjectREFR *)a1)->Get3D();
             (*(void (**)(int64_t *, uint64_t))(v3 + 0x158))(v8,v9);
             if (*(int64_t *)(a1 + 0xf0) != 0) {
                 v1 = (uint16_t *)(*(int64_t *)(a1 + 0xf0) + 0x20);

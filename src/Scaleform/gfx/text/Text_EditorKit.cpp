@@ -14,6 +14,7 @@
 #include "shared/RefCounted.h"
 #include "shared/ScaleformHeap.h"
 #include "shared/MemoryHeap.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1423ec010  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_Text_EditorKit {
@@ -728,14 +729,11 @@ extern "C" RestrictParams* Scaleform_GFx_Text_EditorKit_RestrictParams_scalar_de
 {
     RefCount* ref = reinterpret_cast<RefCount*>(self->unk18 & 0xFFFFFFFFFFFFFFFCULL);
     if (_InterlockedDecrement(&ref->refCount) == 0) {
-        void** vt = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-        reinterpret_cast<void(*)(void*, void*)>(vt[0xC])(Scaleform_Memory_pGlobalHeap, ref);
+        reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(ref);
     }
-    void** vt2 = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-    reinterpret_cast<void(*)(void*, void*)>(vt2[0xC])(Scaleform_Memory_pGlobalHeap, self->vtable);
+    reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<void*>(self->vtable));
     if (flags & 1) {
-        void** vt3 = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-        reinterpret_cast<void(*)(void*, void*)>(vt3[0xC])(Scaleform_Memory_pGlobalHeap, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(self);
     }
     return self;
 }
@@ -4806,13 +4804,10 @@ extern "C" void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_Re
             RefCounted* rc = reinterpret_cast<RefCounted*>(
                 reinterpret_cast<uintptr_t>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(old) + 0x18)) & 0xfffffffffffffffcULL);
             if (_InterlockedDecrement(&rc->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-                reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(Scaleform_Memory_pGlobalHeap, rc);
+                reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(rc);
             }
-            void** vtbl2 = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-            reinterpret_cast<void(*)(void*, void*)>(vtbl2[0xc])(Scaleform_Memory_pGlobalHeap, *reinterpret_cast<void**>(old));
-            void** vtbl3 = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-            reinterpret_cast<void(*)(void*, void*)>(vtbl3[0xc])(Scaleform_Memory_pGlobalHeap, old);
+            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<void*>(*reinterpret_cast<void**>(old)));
+            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(old);
         }
         self->ptr = p;
     }

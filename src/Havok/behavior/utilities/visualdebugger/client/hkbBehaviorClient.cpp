@@ -20,6 +20,7 @@
 #include "shared/hkTypeIsClass.h"
 #include "fields/hkbBehaviorClient.h"
 #include "types/hkbBehaviorClient.h"
+#include "types/hkbBehaviorClientListener.h"
 
 // @f4 0x141f43da0  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:81
 namespace ns_hkbBehaviorClient_ctor {
@@ -1491,7 +1492,6 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
 
 // @f4 0x141f46f40  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:1044
 namespace ns_hkbBehaviorClient_handleSimulationStateInfo {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void hkbBehaviorClient_handleSimulationStateInfo(int64_t self,int64_t info)
 {
@@ -1505,7 +1505,7 @@ void hkbBehaviorClient_handleSimulationStateInfo(int64_t self,int64_t info)
     index2 = 0;
     do {
       listeners_m_data = *(int64_t **)(index2 + *(int64_t *)&((fields::hkbBehaviorClient *)self)->m_listeners_m_data);
-      ((Callback3V)(*(uint64_t *)(*listeners_m_data + 0x58)))((uint64_t)(listeners_m_data), (uint64_t)(self), (uint64_t)(*(uint8_t *)(info + 0x10)));
+      ((hkbBehaviorClientListener *)listeners_m_data)->onSimulationStateChanged((hkbBehaviorClient *)self, *(uint8_t *)(info + 0x10));
       index = index + 1;
       index2 = index2 + 8;
     } while (index < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size);
@@ -1565,7 +1565,6 @@ void hkbBehaviorClient::handleLinkedSymbolInfo(const hkbLinkedSymbolInfo& info)
 
 // @f4 0x141f47290  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:1100
 namespace ns_hkbBehaviorClient_handleCharacterSelectedInfo {
-typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkbBehaviorClient_handleCharacterSelectedInfo(int64_t self,int64_t info)
 {
@@ -1579,7 +1578,7 @@ void hkbBehaviorClient_handleCharacterSelectedInfo(int64_t self,int64_t info)
     index2 = 0;
     do {
       listeners_m_data = *(int64_t **)(index2 + *(int64_t *)&((fields::hkbBehaviorClient *)self)->m_listeners_m_data);
-      ((Callback4V)(*(uint64_t *)(*listeners_m_data + 0x50)))((uint64_t)(listeners_m_data), (uint64_t)(self), (uint64_t)(*(uint64_t *)(info + 0x10)), (uint64_t)(*(uint32_t *)(info + 0x18)));
+      ((hkbBehaviorClientListener *)listeners_m_data)->onCharacterSelectedChanged((hkbBehaviorClient *)self, (uint64_t)(*(uint64_t *)(info + 0x10)), *(uint32_t *)(info + 0x18));
       index = index + 1;
       index2 = index2 + 8;
     } while (index < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size);
@@ -2423,7 +2422,6 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 
 // @f4 0x141f48460
 namespace ns_hkPointerMap_scalar_deleting_dtor_hkReferencedObject {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -2438,7 +2436,7 @@ int64_t hkPointerMap_scalar_deleting_dtor_hkReferencedObject(int64_t argument1,u
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -2463,7 +2461,6 @@ hkRefPtr* target(hkRefPtr* self) {
 
 // @f4 0x141f48530
 namespace ns_hkRemoteObjectClientSideListener_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkRemoteObjectClientSideListener_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -2475,7 +2472,7 @@ uint64_t * hkRemoteObjectClientSideListener_scalar_deleting_dtor(uint64_t *argum
   *argument1 = reinterpret_cast<uint64_t>(hkRemoteObjectClientSideListener_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

@@ -1106,8 +1106,7 @@ void PowerArmorHUDMenu_dtor(char* self)
     }
     char* value4 = *reinterpret_cast<char**>((self + 0xE8));
     if (value4 != 0) {
-        char* value5 = *reinterpret_cast<char**>(value4);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value4))[0](value4, 1);
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(value4);
     }
     *reinterpret_cast<char**>((self + 0xE0)) = BSTEventSink_HUDModeEvent_vftable;
     GameMenuBase_dtor(self);

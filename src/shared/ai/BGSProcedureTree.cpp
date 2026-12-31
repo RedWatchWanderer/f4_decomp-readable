@@ -42,6 +42,7 @@
 #include "types/TaskQueueInterface.h"
 #include "shared/Condition.h"
 #include "enums/BSContainer.h"
+#include "types/BGSProcedureTreeConditionalItem.h"
 
 // @f4 0x140705700  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -330,9 +331,7 @@ extern "C" void* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* self
 
 extern "C" void BGSProcedureTreeConditionalItem_CreateExecState(void* self)
 {
-    void** vtable = *reinterpret_cast<void***>(self);
-    typedef void* (__fastcall *Fn30)(void*);
-    void* r = reinterpret_cast<Fn30>(vtable[6])(self);
+    void* r = (void *)(&((::BGSProcedureTreeConditionalItem *)self)->QType());
     void* a = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
     void* obj = BSTFactoryManager_GetFactory_IProcedureTreeExecState(a, r);
     if (obj != nullptr) {

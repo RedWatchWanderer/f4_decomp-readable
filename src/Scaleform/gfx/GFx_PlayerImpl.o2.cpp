@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <string.h>
+#include "types/Scaleform_GFx_ASMovieRootBase.h"
 
 // @f4 0x1421088e0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf {
@@ -1384,9 +1385,7 @@ void Scaleform_Render_ScreenToWorld_SetProjection(Destination* destination, cons
 extern "C" void Scaleform_GFx_MovieImpl_SetProjectionMatrix3D(void* self, void* arg)
 {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
-    void** vtable = *reinterpret_cast<void***>(obj);
-    typedef void* (*GetFunc)(void*, void*);
-    void* result = reinterpret_cast<GetFunc>(vtable[0x10])(obj, nullptr);
+    void* result = reinterpret_cast<Scaleform::GFx::ASMovieRootBase*>(obj)->GetRootMovie(nullptr);
     if (result != nullptr) {
         void** rvtable = *reinterpret_cast<void***>(result);
         typedef void (*CallFunc)(void*, void*);
@@ -1873,9 +1872,7 @@ void SnapshotSource::update(uint32_t value)
 extern "C" void Scaleform_GFx_MovieImpl_SetViewMatrix3D(void* self, void* arg)
 {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    typedef void* (__fastcall *Fn80)(void*, void*);
-    void* result = reinterpret_cast<Fn80>(vtbl[0x10])(obj, nullptr);
+    void* result = reinterpret_cast<Scaleform::GFx::ASMovieRootBase*>(obj)->GetRootMovie(nullptr);
     if (result != nullptr) {
         void** rvtbl = *reinterpret_cast<void***>(result);
         typedef void (__fastcall *Fn50)(void*, void*);

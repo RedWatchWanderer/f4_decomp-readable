@@ -100,6 +100,7 @@
 #include "enums/LEV_CREA_MODIFIER.h"
 #include "enums/LOCK_LEVEL.h"
 #include "enums/LeveledListAllBelowForce.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1400b7040  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -6473,7 +6474,7 @@ void ExtraEditorRef3DData_dtor(uint8_t *self)
     if (v2 != 0) {
         v3 = *(int64_t **)(v2 + 0x28);
         if (v3 != (int64_t *)0x0) {
-            (*(void (**)(int64_t *, int64_t))(*v3 + 0x1e8))(v3,v2);
+            ((NiNode *)v3)->DetachChild((NiAVObject *)v2);
         }
         v3 = *(int64_t * *)&((fields::ExtraEditorRef3DData *)self)->m_spData3D_m_pObject;
         if (v3 != (int64_t *)0x0) {
@@ -6486,7 +6487,7 @@ void ExtraEditorRef3DData_dtor(uint8_t *self)
     if (v2 != 0) {
         v3 = *(int64_t **)(v2 + 0x28);
         if (v3 != (int64_t *)0x0) {
-            (*(void (**)(int64_t *, int64_t))(*v3 + 0x1e8))(v3,v2);
+            ((NiNode *)v3)->DetachChild((NiAVObject *)v2);
         }
         v3 = *(int64_t * *)&((fields::ExtraEditorRef3DData *)self)->m_spDataBound_m_pObject;
         if (v3 != (int64_t *)0x0) {
@@ -14152,10 +14153,8 @@ void AssignReferenceCountedMember(void* destination, const void* apCopy)
         dest[4] = incoming;
 
         if (outgoing && _InterlockedDecrement(reinterpret_cast<long*>(outgoing + 8)) == 0) {
-            typedef void (*DeletingDestructor)(void*, unsigned int);
             void* object = reinterpret_cast<void*>(outgoing);
-            DeletingDestructor* vtable = *static_cast<DeletingDestructor**>(object);
-            vtable[0](object, 1);
+            delete (TBO_InstanceData *)object;
         }
     }
 }
@@ -16476,10 +16475,8 @@ void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void* self, void* owner);
 // src: reasoned name
 bool ValidateAndProcessEntries(void* self, void* owner)
 {
-    typedef void* (*GetEntrySource)(void*, const void*);
-    GetEntrySource* slots = *static_cast<GetEntrySource**>(owner);
     bool bvalidBreakableData = true;
-    void* source = slots[46](owner, &DestructionNodeNameSC);
+    void* source = ((NiAVObject *)owner)->GetObjectByName(*(const BSFixedString *)&DestructionNodeNameSC);
 
     void* context[2] = { self, &bvalidBreakableData };
     BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(source, context);

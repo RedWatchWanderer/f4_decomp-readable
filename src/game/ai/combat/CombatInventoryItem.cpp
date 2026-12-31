@@ -66,6 +66,7 @@
 #include "types/CombatInventoryItemSlot.h"
 #include "types/CombatMagicEffectData.h"
 #include "enums/BSContainer.h"
+#include "types/CombatInventoryItemMagic.h"
 
 // @f4 0x14104d810  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatInventoryItem_lambda_3917b636_operator_call {
@@ -3533,10 +3534,8 @@ struct CombatInventoryItemMagic {
 extern "C" void CombatInventoryItemMagic_CalculateScore(CombatInventoryItemMagic* self, CombatController* apCombatController)
 {
     uint32_t edi = static_cast<uint32_t>((self->Flags >> 4) & 0xf);
-    float xmm6 = reinterpret_cast<float(__fastcall*)(CombatInventoryItemMagic*)>(
-        reinterpret_cast<void**>(self->vtable)[6])(self);
-    void* rax = reinterpret_cast<void*(__fastcall*)(CombatInventoryItemMagic*)>(
-        reinterpret_cast<void**>(self->vtable)[0x16])(self);
+    float xmm6 = reinterpret_cast< ::CombatInventoryItemMagic*>(self)->GetMaxRange();
+    void* rax = reinterpret_cast< ::CombatInventoryItemMagic*>(self)->GetMagic();
     CombatInventoryItemMagic_CalculateScore_float(apCombatController, rax, edi, xmm6);
 }
 }   // namespace ns_CombatInventoryItemMagic_CalculateScore

@@ -23,6 +23,7 @@
 #include "types/ModelReferenceEffect.h"
 #include "types/BGSBodyPart.h"
 #include "enums/BSVisit.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x14055b7d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -793,7 +794,6 @@ int BSGeometrySegmentData_GetUserIndex(__int64, int, int);
 
 __int64 BGSBodyPart_lambda_85893f47_operator_call(__int64 self, __int64 apGeometry)
 {
-    __int64 v1006;
     __int64 v1007;
     __int64 v1008;
     __int64 v1013;
@@ -810,10 +810,9 @@ __int64 BGSBodyPart_lambda_85893f47_operator_call(__int64 self, __int64 apGeomet
     unsigned int v1063;
     __int64 v1089;
     unsigned int numSegments2;
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(apGeometry))));
     v1007 = (__int64)((__int64)(self));
     v1008 = (__int64)((__int64)(apGeometry));
-    v1013 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1006) + 472)))((__int64)(v1008));
+    v1013 = (__int64)(__int64)((BSGeometry *)v1008)->GetSegmentData();
     v1022 = (__int64)(v1013);
     if (v1013 != (__int64)0) {
         v1023 = (__int64)(v1013);

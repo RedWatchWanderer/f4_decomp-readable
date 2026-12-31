@@ -12,6 +12,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/TwoPointers.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413b84d0  bsmain/BSModelDB.h:365
 TwoPointers* BGSBGSTerminalBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -54,8 +55,7 @@ void GameScript_mem_Terminal_ShowOnPipboy(void* apArg1, void* apArg2, void* apAr
 void GameScript_BindBGSTerminalTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x37, "Terminal");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x37, "Terminal");
 }
 
 // @f4 0x1413b8680  bsmain/BSQueuedResourceCollection.h:216

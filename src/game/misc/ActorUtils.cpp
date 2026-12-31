@@ -45,6 +45,8 @@
 #include "types/ScrapHeap.h"
 #include "AIProcess.h"
 #include "types/EquippedItemData.h"
+#include "IKeywordFormBase.h"
+#include "types/TESBoundObject.h"
 
 // @f4 0x140ca5280  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorUtils_lambda_3917b636_operator_call {
@@ -169,7 +171,6 @@ bool TESObjectREFR::ActorUtils_IsLegendaryNPC()
 
 // @f4 0x140ca53e0  game/misc/ActorUtils.cpp:84
 namespace ns_ActorUtils_PlayerCanStimpak {
-typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 extern uint64_t KeywordPlayerCanStimpak_pForm;
 uint64_t ExtraDataList_GetInstanceData(uint64_t);
 uint64_t ActorUtils_IsRobot(uint64_t);
@@ -184,7 +185,7 @@ uint8_t ActorUtils_PlayerCanStimpak(int64_t arActor)
   value2 = KeywordPlayerCanStimpak_pForm;
   if (KeywordPlayerCanStimpak_pForm != 0) {
     instanceData = ExtraDataList_GetInstanceData((uint64_t)(*(uint64_t *)(arActor + 0x100)));
-    value3 = (char)((*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(arActor + 0x50) + 8)))((uint64_t)(arActor + 0x50), (uint64_t)(value2), (uint64_t)(instanceData)));
+    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(arActor + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value2), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
     if (value3 != '\0') {
       value3 = (char)(ActorUtils_IsRobot((uint64_t)(arActor)));
       if (value3 == '\0') {
@@ -198,7 +199,6 @@ uint8_t ActorUtils_PlayerCanStimpak(int64_t arActor)
 
 // @f4 0x140ca5450  game/misc/ActorUtils.cpp:93
 namespace ns_ActorUtils_IsRobot {
-typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 uint64_t ExtraDataList_GetInstanceData(uint64_t);
 
@@ -213,7 +213,7 @@ uint8_t ActorUtils_IsRobot(int64_t arActor)
   value1 = *(int64_t *)(value1 + 0x850);
   if (value1 != 0) {
     instanceData = ExtraDataList_GetInstanceData((uint64_t)(*(uint64_t *)(arActor + 0x100)));
-    value3 = (char)((*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(arActor + 0x50) + 8)))((uint64_t)(arActor + 0x50), (uint64_t)(value1), (uint64_t)(instanceData)));
+    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(arActor + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value1), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
     if (value3 != '\0') {
       return 1;
     }
@@ -798,8 +798,7 @@ void ActorUtils_GetBodyPart3D_BGSBodyPartData(char*, char*, char*, uint8_t);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ActorUtils_GetBodyPart3D_Actor(char* arActor, char* arePart, bool abCheckFirst, bool abTarget)
 {
-    char* value1 = *reinterpret_cast<char**>(arActor);
-    char* result2 = (*reinterpret_cast<char* (***)(char*, uint8_t)>(arActor))[139](arActor, abCheckFirst);
+    char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(arActor)->Get3D(abCheckFirst));
     if (result2 != 0) {
         char* result3 = Actor_GetBodyPartData(arActor);
         ActorUtils_GetBodyPart3D_BGSBodyPartData(result3, result2, arePart, abTarget);
@@ -2023,8 +2022,7 @@ namespace ns_ActorUtils_lambda_006c0694_operator_call {
 uint32_t ActorUtils_lambda_006c0694_operator_call(char* self, char* apKeyword)
 {
     if (apKeyword != 0) {
-        char* value1 = *reinterpret_cast<char**>(apKeyword);
-        char* result2 = (*reinterpret_cast<char* (***)(char*)>(apKeyword))[58](apKeyword);
+        char* result2 = (char *)((BGSKeyword *)apKeyword)->GetFormEditorID();
         if (result2 != 0) {
             char* value3 = *reinterpret_cast<char**>(self);
             char* value4 = *reinterpret_cast<char**>((value3 + 0x50));
@@ -2440,7 +2438,6 @@ namespace ns_ActorUtils_lambda_b7a29f16_operator_call {
 uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t);
 uint64_t BGSInventoryItem_GetInstanceData(uint64_t, uint32_t);
 uint64_t BGSTypedFormValuePair_ForEachPair_ResistanceCollection(uint64_t, uint64_t);
-typedef uint64_t (*MemberCallback_49)(uint64_t);
 
 uint32_t ActorUtils_lambda_b7a29f16_operator_call(uint64_t self, uint64_t arItem)
 {
@@ -2456,8 +2453,7 @@ uint32_t ActorUtils_lambda_b7a29f16_operator_call(uint64_t self, uint64_t arItem
                     const uint64_t value841 = *reinterpret_cast<const uint64_t*>(callResult571 + 0x30);
                     const uint64_t callResult911 = BGSTypedFormValuePair_ForEachPair_ResistanceCollection(value301, value841);
                 } else {
-                    const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value381);
-                    const uint64_t callResult731 = (*reinterpret_cast<const MemberCallback_49*>(value671 + 0x2b8))(value381);
+                    const uint64_t callResult731 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(value381)->GetBaseInstanceData());
                     if (!(callResult731 == 0)) {
                         const uint64_t value841 = *reinterpret_cast<const uint64_t*>(callResult731 + 0x30);
                         const uint64_t callResult911 = BGSTypedFormValuePair_ForEachPair_ResistanceCollection(value301, value841);

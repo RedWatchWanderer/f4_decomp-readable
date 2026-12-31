@@ -400,8 +400,7 @@ void NiCollisionTraversals_UpdateWorldData(Target* pkRoot)
         typedef void (*Fn)(void*, Params*);
         (*(Fn*)(*(uint8_t**)hp + 0x148))(hp, &UpdateData);
     }
-    typedef void* (*Fn2)(void*);
-    void* r = (*(Fn2*)(*(uint8_t**)pkRoot + 0x20))(pkRoot);
+    void* r = ((NiAVObject *)pkRoot)->IsNode();
     if (r) {
         for (; i < pkRoot->count; i++) {
             Target* item = pkRoot->items[i];

@@ -10,10 +10,10 @@
 #include "types/IMenu.h"
 #include "types/ButtonHintBar.h"
 #include "enums/HUDColorTypes.h"
+#include "types/BSGFxShaderFXTarget.h"
 
 // @f4 0x140b325a0  game/interface/menus/GameMenuBase.cpp:28
 namespace ns_GameMenuBase_dtor {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t GameMenuBase_vftable_SWFToCodeFunctionHandler[];
 extern uint8_t GameMenuBase_vftable_BSInputEventUser[];
 extern void BSTArrayBase_dtor(uint64_t);
@@ -48,11 +48,11 @@ void GameMenuBase_dtor(uint64_t *self)
   BSTAlignedHeapArrayAllocatorBase_dtor((uint64_t)(self + 0x13));
   value1 = (uint64_t *)self[0x12];
   if (value1 != (uint64_t *)0x0) {
-    ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
+    delete (ButtonHintBar *)value1;
   }
   value1 = (uint64_t *)self[0x11];
   if (value1 != (uint64_t *)0x0) {
-    ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
+    delete (BSGFxShaderFXTarget *)value1;
   }
   if (self[0xe] != 0) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0xe));

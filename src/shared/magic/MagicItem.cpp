@@ -33,6 +33,7 @@
 #include "shared/IOTask.h"
 #include "enums/IO_TASK_PRIORITY.h"
 #include "enums/MagicSystem.h"
+#include "types/MagicItem.h"
 
 // @f4 0x1400775e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicItem_lambda_3917b636_operator_call {
@@ -213,16 +214,14 @@ bool MagicItem::CanBeTrap() {  // src: PC_PDB_2019 0x140077870
 // @f4 0x140077930  shared/magic/MagicItem.cpp:147
 bool MagicItem_IsSelfTargetedOnly(void* self)
 {
-    void** vt = *(void***)self;
-    int r = ((int(*)(void*))vt[0x358 / 8])(self);
+    int r = ((MagicItem *)self)->GetDelivery();
     return r == 0;
 }
 
 // @f4 0x140077950  shared/magic/MagicItem.cpp:151
 bool MagicItem_IsTouchTargetedOnly(void* self)
 {
-    void** vt = *(void***)self;
-    int r = ((int(*)(void*))vt[0x358 / 8])(self);
+    int r = ((MagicItem *)self)->GetDelivery();
     return r == 1;
 }
 

@@ -1,5 +1,6 @@
 // Functions of bsmain/BSSceneGraph in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/INISettingCollection.h"
 
 // @f4 0x142af4f50  bsmain/BSSceneGraph.cpp:34
 namespace ns_init_BSSceneGraph_fDefault1stPersonFOV {
@@ -16,7 +17,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSSceneGraph_fDefault1stPersonFOV);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSSceneGraph_fDefault1stPersonFOV);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSSceneGraph_fDefault1stPersonFOV);
 }
@@ -37,7 +38,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSSceneGraph_fDefaultWorldFOV);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSSceneGraph_fDefaultWorldFOV);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSSceneGraph_fDefaultWorldFOV);
 }
@@ -58,7 +59,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSSceneGraph_fNear1stPersonDistance);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSSceneGraph_fNear1stPersonDistance);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSSceneGraph_fNear1stPersonDistance);
 }
@@ -79,7 +80,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSSceneGraph_fNearDistance);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSSceneGraph_fNearDistance);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSSceneGraph_fNearDistance);
 }
@@ -99,7 +100,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSSceneGraph_fNoLODFarDistanceMax);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSSceneGraph_fNoLODFarDistanceMax);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSSceneGraph_fNoLODFarDistanceMax);
 }
@@ -119,7 +120,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSSceneGraph_fNoLODFarDistanceMin);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSSceneGraph_fNoLODFarDistanceMin);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSSceneGraph_fNoLODFarDistanceMin);
 }
@@ -140,7 +141,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSSceneGraph_fNoLODFarDistancePct);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSSceneGraph_fNoLODFarDistancePct);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSSceneGraph_fNoLODFarDistancePct);
 }

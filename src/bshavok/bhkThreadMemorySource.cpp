@@ -146,8 +146,7 @@ struct bhkThreadMemorySource {
 
 extern "C" void* bhkThreadMemorySource_bufRealloc(bhkThreadMemorySource* self, void* pold, int32_t oldNumBytes, int& reqNumBytesInOut)
 {
-    void** vtbl = *reinterpret_cast<void***>(self);
-    void* presult = reinterpret_cast<void*(*)(void*, int32_t*)>(vtbl[3])(self, &reqNumBytesInOut);
+    void* presult = reinterpret_cast<hkMemoryAllocator*>(self)->bufAlloc(*reinterpret_cast<int*>(&reqNumBytesInOut));
     int32_t incopy = reqNumBytesInOut;
     if (oldNumBytes < incopy) {
         incopy = oldNumBytes;

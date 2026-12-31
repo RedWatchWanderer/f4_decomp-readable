@@ -16,6 +16,7 @@
 #include "shared/RefObject.h"
 #include "shared/SortedRange.h"
 #include "enums/BSResource.h"
+#include "types/BSResource_LooseFileLocation.h"
 
 // @f4 0x141b88680  bsresource/BSResourceCacheDrive.cpp:37
 namespace ns_BSResource_ICacheDriveOp_dtor {
@@ -3298,8 +3299,7 @@ extern "C" void BSResource_CleanFilesFunctor_operator_call(Holder* holder, void*
     {
         Container* container = holder->container;
         Element* element = (uipart < container->count) ? &container->data[uipart] : 0;
-        void** vtable = *(void***)element;
-        reinterpret_cast<void(__fastcall*)(Element*, void*)>(vtable[8])(element, apPath);
+        reinterpret_cast<BSResource::LooseFileLocation*>(element)->DoDelete(reinterpret_cast<const char*>(apPath));
     }
 }
 }   // namespace ns_BSResource_CleanFilesFunctor_operator_call

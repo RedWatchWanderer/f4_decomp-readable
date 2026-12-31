@@ -18,6 +18,7 @@
 #include "types/hkMeshTexture.h"
 #include "types/hkMeshMaterial.h"
 #include "types/hkbEventPayload.h"
+#include "types/hkMeshVertexBuffer.h"
 
 // @f4 0x141f59970  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial.cpp:21
 extern __m128 g_vectorfConstants_3_m128_f32_0;
@@ -166,7 +167,6 @@ hkMeshVertexBuffer* hkMemoryMeshMaterial_createCompatibleVertexBuffer(hkMemoryMe
 
 // @f4 0x141f59ce0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial.cpp:53
 namespace ns_hkMemoryMeshMaterial_isCompatible {
-typedef uint64_t (*Callback1R)(uint64_t);
 extern uint8_t hkMemoryMeshVertexBufferClass[];
 extern void hkClass_equals(uint64_t, uint64_t);
 
@@ -174,7 +174,7 @@ void hkMemoryMeshMaterial_isCompatible(uint64_t self,int64_t *buffer)
 {
   uint64_t value1;
 
-  value1 = ((Callback1R)(*(uint64_t *)(*buffer + 0x10)))((uint64_t)(buffer));
+  value1 = (uint64_t)((hkMeshVertexBuffer *)buffer)->getClassType();
   hkClass_equals((uint64_t)(hkMemoryMeshVertexBufferClass), (uint64_t)(value1));
   return;
 }

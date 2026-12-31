@@ -71,6 +71,7 @@
 #include "types/CombatGroup.h"
 #include "types/CombatPathDestinationFollowActor.h"
 #include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1411d8d40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -428,7 +429,6 @@ struct NiRefObject {
     virtual void Unk_00();
     virtual void Unk_01();
 };
-typedef void (*Callback)(void);
 
 int BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(__int64, __int64);
 int CombatEventSource_NotifyInternal_CombatPathStateChangeEvent(__int64, __int64);
@@ -454,7 +454,7 @@ void CombatPath_Queue(__int64 obj)
     __int64 second2;
     __int64 ptr2;
     if ((unsigned int)((fields::CombatPath *)obj)->eState - 5 > 3) {
-        ((Callback)*(__int64*)((char*)*(__int64*)obj + 0xd0))();
+        ((CombatPath *)obj)->QueueRequest();
     }
     unsigned int value = ((fields::CombatPath *)obj)->eState;
     if (value != 7) {
@@ -508,7 +508,6 @@ void CombatPath_Start(__int64 self)
     unsigned int v1004;
     __int64 v1005;
     unsigned int v1006;
-    __int64 v1007;
     unsigned char v1012;
     __int64 v1021;
     unsigned int v1035;
@@ -538,8 +537,7 @@ void CombatPath_Start(__int64 self)
         int v_lh0;
         v1006 = (unsigned int)(v1004 + (unsigned int)(-5));
         if (v1006 > (unsigned int)1) {
-            v1007 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-            v1012 = (unsigned char)((unsigned char (*)(void))(*(__int64*)((char*)(v1007) + 200)))();
+            v1012 = (unsigned char)((CombatPath *)self)->StartRequest();
             if (v1012 != (unsigned char)0) {
                 v1021 = (__int64)(v1005);
                 CombatPath_StartPath((__int64)(v1021));
@@ -1657,8 +1655,7 @@ struct RefObj {
 
 extern "C" void CombatPath_AddAvoidNode(CombatPath* self, void* arAvoidNode)
 {
-    void* obj = reinterpret_cast<void* (*)(CombatPath*)>(
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->vtable) + 0x88))(self);
+    void* obj = reinterpret_cast< ::CombatPath*>(self)->GetRequest();
     RefObj* p = static_cast<RefObj*>(obj);
     if (p != nullptr) {
         _InterlockedIncrement(&p->refCount);
@@ -4918,9 +4915,7 @@ extern "C" void CombatPathDestinationRef_SetupRequest(void* self);
 extern "C" void CombatPathDestinationActor_SetupRequest(void* self, void* obj)
 {
     CombatPathDestinationRef_SetupRequest(self);
-    void** vtable = *reinterpret_cast<void***>(obj);
-    typedef void* (__fastcall *Fn)(void*);
-    void* prequest = reinterpret_cast<Fn>(vtable[0x88 / 8])(obj);
+    void* prequest = reinterpret_cast<CombatPath*>(obj)->GetRequest();
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(prequest) + 0x148) = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38);
 }
 

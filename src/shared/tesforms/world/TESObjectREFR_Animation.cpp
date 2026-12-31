@@ -53,6 +53,8 @@
 #include "types/ExtraAnimGraphManager.h"
 #include "BSReadWriteLock.h"
 #include "enums/BSContainer.h"
+#include "types/BShkbAnimationGraph.h"
+#include "types/NiNode.h"
 
 // @f4 0x140430510  shared/tesforms/world/TESObjectREFR_Animation.cpp:728
 namespace ns_TESObjectREFR_PopulateGraphProjectsToLoad {
@@ -1676,8 +1678,6 @@ extern "C" BGSBehaviorRootData* BGSBehaviorRootData_ctor_BSFixedString(BGSBehavi
 }   // namespace ns_BGSBehaviorRootData_ctor_BSFixedString
 
 // @f4 0x140431c90  shared/tesforms/world/TESObjectREFR_Animation.cpp:207
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
-typedef void (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
 
 uint64_t TESObjectREFR_Animation_lambda_12e39f4b_operator_call(uint64_t *self,int64_t *apBone)
 
@@ -1685,11 +1685,11 @@ uint64_t TESObjectREFR_Animation_lambda_12e39f4b_operator_call(uint64_t *self,in
 
   if ((*apBone != 0) && (*apBone != *(int64_t *)*self)) {
 
-    (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self[1] + 0x1f8)))((uint64_t)(self[1]), (uint64_t)(*(uint32_t *)self[2]))
+    reinterpret_cast<NiNode*>(self[1])->DetachChildAt(*(uint32_t *)self[2])
 
     ;
 
-    (*reinterpret_cast<const StoredCallback2*>((*(int64_t *)self[1] + 0x1d0)))((uint64_t)(self[1]), (uint64_t)(*(uint64_t *)*self), (uint64_t)(0))
+    reinterpret_cast<NiNode*>(self[1])->AttachChild(reinterpret_cast<NiAVObject*>(*(uint64_t *)*self), false)
 
     ;
 
@@ -1766,8 +1766,7 @@ extern "C" int TESObjectREFR_Animation_lambda_89ccc007_operator_call(Cls* self, 
         void* rcx2 = *aspGraph;
         BSTEventSource_BSAnimationGraphEvent_UnregisterSink(reinterpret_cast<uint8_t*>(rcx2) + 0x68, rbx);
         void* rcx3 = *aspGraph;
-        void** vtbl = *reinterpret_cast<void***>(rcx3);
-        reinterpret_cast<void(*)(void*)>(vtbl[0x14])(rcx3);
+        reinterpret_cast<BShkbAnimationGraph*>(rcx3)->ReleaseRagdollImpl();
     }
     return BSContainer::Continue;
 }

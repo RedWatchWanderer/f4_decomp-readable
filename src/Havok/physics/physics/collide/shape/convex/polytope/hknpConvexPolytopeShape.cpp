@@ -897,7 +897,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141657a30  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.inl:24
 namespace ns_hknpConvexPolytopeShape_allocateConvexPolytopeShape {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hknpConvexPolytopeShape_calcConvexPolytopeShapeSize(void);
@@ -910,7 +909,7 @@ void hknpConvexPolytopeShape_allocateConvexPolytopeShape(uint64_t numVertices,ui
   calcConvexPolytopeShapeSize = (uint32_t)hknpConvexPolytopeShape_calcConvexPolytopeShapeSize();
   *shapeSizeOut = calcConvexPolytopeShapeSize;
   value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value2 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value2 + 0x58)), (uint64_t)(*shapeSizeOut));
+                     (*(hkMemoryAllocator **)(value2 + 0x58))->blockAlloc(*shapeSizeOut);
   return;
 }
 }   // namespace ns_hknpConvexPolytopeShape_allocateConvexPolytopeShape

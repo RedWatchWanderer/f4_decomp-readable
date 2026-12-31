@@ -23,6 +23,7 @@
 #include "shared/RefObject.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
+#include "types/BSScript_ObjectTypeInfo.h"
 
 // @f4 0x14275a040  bsscript/BSScriptInternalVirtualMachine.h:126
 namespace ns_BSScript_Internal_AttachedScript_ctor_BSTSmartPointer {
@@ -13521,8 +13522,7 @@ extern "C" bool BSScript_Internal_RawFuncCallQuery_GetFunctionCallInfo(RawFuncCa
         *arkObjectType = rax;
         if (rcx != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+                delete reinterpret_cast<BSScript::ObjectTypeInfo*>(rcx);
             }
         }
     }

@@ -639,28 +639,25 @@ void ExtraInitActions::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x1400450a0  shared/extradata/ExtraInitActions.h:136
 bool ExtraInitActions_lambda_71855aa1_operator_call(void* a, void* arAction) {
-    void** vt = *(void***)arAction;
     void* self = arAction;
     void* arg = *(void**)a;
-    ((void(*)(void*, void*))vt[1])(self, arg);
+    ((InitActionI *)self)->OnInit(*(TESObjectREFR *)arg);
     return true;
 }
 
 // @f4 0x1400450d0  shared/extradata/ExtraInitActions.h:139
 bool ExtraInitActions_lambda_6bf93371_operator_call(void* a, void* arAction) {
-    void** vt = *(void***)arAction;
     void* self = arAction;
     void* arg = *(void**)a;
-    ((void(*)(void*, void*))vt[2])(self, arg);
+    ((InitActionI *)self)->OnDetach(*(TESObjectREFR *)arg);
     return true;
 }
 
 // @f4 0x140045100  shared/extradata/ExtraInitActions.h:150
 bool ExtraInitActions_lambda_1cdaeed7_operator_call(void* a, void* arAction) {
-    void** vt = *(void***)arAction;
     void* self = arAction;
     void* arg = *(void**)a;
-    ((void(*)(void*, void*))vt[5])(self, arg);
+    ((InitActionI *)self)->OnFinishLoadGame(*(TESObjectREFR *)arg);
     return true;
 }
 

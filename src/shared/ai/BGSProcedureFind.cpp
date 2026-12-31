@@ -36,6 +36,7 @@
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "types/BGSProcessParams.h"
 #include "enums/BSContainer.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x1406d1a50  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -379,8 +380,7 @@ void BGSProcedureFindExecState_Unk2(State* self)
 {
     void* obj = self->held;
     if (obj) {
-        void** vt = *(void***)obj;
-        void* result = ((void*(__fastcall*)(void*))vt[23])(obj);
+        void* result = (void *)(&((IAIWorldLocation *)obj)->QType());
         void* a = BSTSingletonImplicit_QInstance_IAIWorldLocation();
         void* b = BSTFactoryManager_GetFactory_IAIWorldLocation(a, result);
         if (b) {

@@ -9,6 +9,7 @@
 #include <emmintrin.h>
 #include "enums/BS_TASK_STATE.h"
 #include "enums/IO_TASK_PRIORITY.h"
+#include "types/BSQueuedResourceCollectionBase.h"
 
 // @f4 0x141ca8810  bsmain/BSQueuedResourceCollection.cpp:22
 namespace ns_BSQueuedResourceCollectionBase_ctor {
@@ -86,10 +87,8 @@ extern "C" void BSQueuedResourceCollectionBase_Cancel(Cls* self, uint32_t aePrev
 {
     if (BSResource_IEntryDB_PostFlushNotify_TryAbort(&self->unk60)) {
         QueuedFile_Cancel(self, aePreviousState, apTaskOwner);
-        void** vtbl = *reinterpret_cast<void***>(self);
-        reinterpret_cast<void(*)(void*)>(vtbl[0x11])(self);
-        void** vtbl2 = *reinterpret_cast<void***>(self);
-        reinterpret_cast<void(*)(void*)>(vtbl2[0xd])(self);
+        reinterpret_cast<BSQueuedResourceCollectionBase*>(self)->DoClearHandles();
+        reinterpret_cast<BSQueuedResourceCollectionBase*>(self)->DoOnCanceled();
         BSResource_IEntryDB_PostFlushNotify_Aborted(&self->unk60);
     }
 }

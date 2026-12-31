@@ -8,6 +8,8 @@
 #include "shared/StringHandle.h"
 #include "shared/FixedString.h"
 #include "types/ScrapHeap.h"
+#include "types/BSScript_ObjectTypeInfo.h"
+#include "types/GameScript_Store.h"
 
 // @f4 0x1413580b0  game/script/BGSGameScriptStore.cpp:222
 namespace ns_GameScript_Store_dtor {
@@ -92,11 +94,9 @@ bool Object::GameScript_Store_GetIsEOS()
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t GameScript_Store_GetSize(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[9](self);
+    uint8_t result2 = reinterpret_cast<GameScript::Store*>(self)->GetIsOpen();
     if (result2 != 0) {
-        char* value3 = *reinterpret_cast<char**>(self);
-        uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[10](self);
+        uint8_t result4 = reinterpret_cast<GameScript::Store*>(self)->GetIsGood();
         if (result4 != 0) {
             char* value5 = *reinterpret_cast<char**>((self + 0x28));
             uint32_t value6 = *reinterpret_cast<uint32_t*>((value5 + 0x8));
@@ -417,7 +417,7 @@ void GameScript_LoadScriptFromFullFilename(void* asFilename, void* arkVM)
         {
             if (_InterlockedDecrement((long*)((uint8_t*)obj + 8)) == 0)
             {
-                ((void(*)(RefObject*, int))obj->vtbl[0])(obj, 1);
+                delete (BSScript::ObjectTypeInfo *)obj;
             }
         }
     }

@@ -569,7 +569,6 @@ void SettingT_INISettingCollection_InitCollection();                    // initi
 __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_bEnableThreadSafetyChecks();                    // atexit destructor for the setting
 
-typedef void (*AddSettingFn)(void* collection, void* setting);
 
 // Registers the thread-safety-checks setting with the game-settings collection. // src: PDB 1.10.155
 __int64 init_bEnableThreadSafetyChecks()
@@ -580,8 +579,7 @@ __int64 init_bEnableThreadSafetyChecks()
     SettingT_INISettingCollection_InitCollection();
 
     void* collection = (void*)SettingT_INISettingCollection_pCollection;
-    AddSettingFn* vtable = *(AddSettingFn**)collection;
-    vtable[1](collection, bEnableThreadSafetyChecks);
+    ((INISettingCollection *)collection)->Add((Setting *)bEnableThreadSafetyChecks);
 
     etMemContextS = savedGuard;
 

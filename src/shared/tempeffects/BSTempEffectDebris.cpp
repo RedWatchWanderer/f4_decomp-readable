@@ -13,6 +13,7 @@
 #include "types/BSTempEffectDebris.h"
 #include "NiAVObject.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
+#include "types/NiNode.h"
 
 // @f4 0x14072f150  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectDebris_lambda_3917b636_operator_call {
@@ -125,7 +126,7 @@ void BSTempEffectDebris_dtor(uint8_t *self)
     v2 = *(int64_t *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject;
     *(uint8_t ***)self = (uint8_t **)(&BSTempEffectDebris_vftable);
     if ((v2 != 0) && (v3 = *(int64_t **)(v2 + 0x28), v3 != (int64_t *)0x0)) {
-        (*(void (**)(int64_t *, int64_t))(*v3 + 0x1e8))(v3,v2);
+        ((NiNode *)v3)->DetachChild((NiAVObject *)v2);
     }
     TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance,*(uint8_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject);
     if (self[0x40] != (uint8_t)0x0) {

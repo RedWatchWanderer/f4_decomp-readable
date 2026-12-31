@@ -45,6 +45,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "types/GameScript_Internal_AnimationCallbacks.h"
 
 // @f4 0x1412c8d80  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:274
 namespace ns_GameScript_Internal_LatentAnimationCallback_Load {
@@ -853,8 +854,7 @@ extern "C" void GameScript_GetEventSources(uint32_t id, Cls* self)
     }
     void* pform = TESForm_GetFormByNumericID(id);
     if (pform != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(pform);
-        void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x198 / 8])(pform);
+        void* r = reinterpret_cast<TESForm*>(pform)->IsReference();
         if (r != nullptr) {
             AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR(pform, self);
         }
@@ -6282,8 +6282,7 @@ static inline void HeapFree(void* ptr) {
 void* BSTSmartPointer_scalar_deleting_dtor_AnimationCallbacks(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<GameScript::Internal::AnimationCallbacks*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);

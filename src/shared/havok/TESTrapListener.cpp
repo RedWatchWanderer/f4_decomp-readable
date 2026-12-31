@@ -34,6 +34,7 @@
 #include "types/hknpEvent.h"
 #include "types/MemoryManager.h"
 #include "types/hknpEventHandlerInput.h"
+#include "types/TargetEntry.h"
 
 // @f4 0x1406407f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrapListener_lambda_3917b636_operator_call {
@@ -78,7 +79,6 @@ bool TESTrapListener_lambda_4b841932_operator_call(void* unused, Record** aHandl
 }   // namespace ns_TESTrapListener_lambda_4b841932_operator_call
 
 // @f4 0x140640890  shared/havok/TESTrapListener.cpp:59
-typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void TrapEntry_Run(int64_t self,uint64_t arWorld,uint64_t abShouldDelete)
 
@@ -94,7 +94,7 @@ void TrapEntry_Run(int64_t self,uint64_t arWorld,uint64_t abShouldDelete)
 
     pnext = (int64_t *)pentry[2];
 
-    (*reinterpret_cast<const StoredCallback1*>((*pentry + 8)))((uint64_t)(pentry), (uint64_t)(arWorld), (uint64_t)(self), (uint64_t)(abShouldDelete));
+    reinterpret_cast<TargetEntry*>(pentry)->Run(*reinterpret_cast<const bhkWorld*>(arWorld), reinterpret_cast<ZoneEntry*>(self), *reinterpret_cast<bool*>(abShouldDelete));
 
     pentry = pnext;
 
@@ -121,8 +121,7 @@ extern "C" void TrapTargetEntry_Run(TrapTargetEntry* self, void* a2, ZoneEntry* 
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &spref);
     void* ptr = spref;
     if (ptr != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(ptr);
-        reinterpret_cast<void(*)(void*, void*, void*)>(vtbl[0x71])(ptr, apTrap, self);
+        reinterpret_cast<TESObjectREFR*>(ptr)->DoTrap(reinterpret_cast<TrapEntry*>(apTrap), reinterpret_cast<TargetEntry*>(self));
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
@@ -2713,7 +2712,6 @@ TrapTriggerInfo* TrapTriggerInfo::ActiveTriggers_TrapTriggerInfo_scalar_deleting
 
 // @f4 0x1406439a0
 namespace ns_ActiveTriggers_hknpBSSpecificBodiesCollector_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkBaseObject_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -2725,7 +2723,7 @@ uint64_t * ActiveTriggers_hknpBSSpecificBodiesCollector_scalar_deleting_dtor(uin
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0xa0));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0xa0);
   }
   return argument1;
 }

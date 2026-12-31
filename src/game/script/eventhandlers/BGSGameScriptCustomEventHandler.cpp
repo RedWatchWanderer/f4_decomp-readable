@@ -32,6 +32,8 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSStringT.h"
 #include "enums/BSContainer.h"
+#include "BSScript_IVirtualMachine.h"
+#include "types/BSScript_IVMSaveLoadInterface.h"
 
 // @f4 0x1413129c0  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:479
 namespace ns_GameScript_CustomEventHandler_ctor {
@@ -130,8 +132,7 @@ void GameScript_CustomEventHandler_dtor(char* self)
     if (value2 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value4 = *reinterpret_cast<char**>(value2);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value2))[0](value2, 1);
+            delete reinterpret_cast<BSScript::IVirtualMachine*>(value2);
         }
     }
     BSTSingletonSDMBase_pinstanceS_CustomEventHandler = 0;
@@ -1523,8 +1524,7 @@ void BSScript_Internal_WritableStringTable_AddToStringTable(char*, char*);
 uint32_t BGSGameScriptCustomEventHandler_lambda_529dcc57_operator_call(char* self, char* asEventName)
 {
     char* value1 = *reinterpret_cast<char**>(self);
-    char* value2 = *reinterpret_cast<char**>(value1);
-    char* result3 = (*reinterpret_cast<char* (***)(char*)>(value1))[20](value1);
+    char* result3 = reinterpret_cast<char*>(&reinterpret_cast<BSScript::IVMSaveLoadInterface*>(value1)->GetWritableStringTable());
     BSScript_Internal_WritableStringTable_AddToStringTable(result3, asEventName);
     return BSContainer::Continue;
 }

@@ -808,8 +808,7 @@ void TESResponse_GetResponseText(void)
 namespace ns_TESResponse_GetAudioQuestTopicCombined {
 // src: PC_PDB_2019 0x1406123b0  TESResponse::GetAudioQuestTopicCombined
 extern int FormatTextBuffer(char* buf, unsigned __int64 size, const char* fmt, ...);
-typedef const char* (*GetEDIDFn)(void*);
-static inline const char* GetEDID(void* o) { return (*(GetEDIDFn**)o)[0x1d0 / 8](o); }
+static inline const char* GetEDID(void* o) { return ((TESForm *)o)->GetFormEditorID(); }
 struct TESTopic { char pad[0x40]; void* quest; };
 
 void TESResponse_GetAudioQuestTopicCombined(const TESTopic* apTopic, char* apOutBuffer, unsigned int auiBufferSize)

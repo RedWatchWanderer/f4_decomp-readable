@@ -25,6 +25,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/BSPrecisionTimeStamp.h"
 #include "types/BGSZoneTargetListener.h"
+#include "types/ZoneEntry.h"
 
 // @f4 0x14062f710  shared/havok/BGSZoneTargetListener.cpp:29
 namespace ns_ZoneEntry_ctor {
@@ -555,9 +556,8 @@ extern "C" void BGSZoneTargetListener_EmptyList(BGSZoneTargetListener* self)
     ZoneEntry* pt = self->pZones;
     if (pt != nullptr) {
         do {
-            void** vtbl = pt->vtable;
             ZoneEntry* pnext = pt->pNext;
-            reinterpret_cast<void(__fastcall*)(ZoneEntry*, int)>(vtbl[0])(pt, 1);
+            delete reinterpret_cast< ::ZoneEntry*>(pt);
             pt = pnext;
         } while (pt != nullptr);
     }

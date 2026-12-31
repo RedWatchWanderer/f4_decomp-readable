@@ -15,6 +15,9 @@
 #include "types/BSGeometry.h"
 #include "NiObjectNET.h"
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
+#include "types/NiStream.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141ba6410  gamebryo/corelibs/nimain/NiTimeController.cpp:425
 namespace ns_NiTimeController_CopyMembers {
@@ -226,11 +229,6 @@ void NiTimeController::CopyMembers(NiTimeController* pkDest, NiCloningProcess& k
 
 // @f4 0x141ba6580  gamebryo/corelibs/nimain/NiTimeController.cpp:470
 namespace ns_NiTimeController_LoadBinary {
-typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback3)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback4)(uint64_t, uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback5)(uint64_t, uint64_t, uint64_t);
 void NiObject_LoadBinary();
 void NiStream_ReadLinkID(uint64_t);
 
@@ -243,19 +241,19 @@ void NiTimeController_LoadBinary(int64_t self,int64_t kStream)
   NiObject_LoadBinary();
   NiStream_ReadLinkID((uint64_t)(kStream));
   value1 = *(int64_t **)(kStream + 0x398);
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x10), (uint64_t)(2));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x10), (uint64_t)(2));
   value1[1] = value1[1] + value2;
   value1 = *(int64_t **)(kStream + 0x398);
-  value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x14), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x14), (uint64_t)(4));
   value1[1] = value1[1] + value2;
   value1 = *(int64_t **)(kStream + 0x398);
-  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x18), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x18), (uint64_t)(4));
   value1[1] = value1[1] + value2;
   value1 = *(int64_t **)(kStream + 0x398);
-  value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x1c), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x1c), (uint64_t)(4));
   value1[1] = value1[1] + value2;
   value1 = *(int64_t **)(kStream + 0x398);
-  value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x20), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x20), (uint64_t)(4));
   value1[1] = value1[1] + value2;
   NiStream_ReadLinkID((uint64_t)(kStream));
   ((fields::NiTimeController *)self)->m_uFlags_Flags = ((fields::NiTimeController *)self)->m_uFlags_Flags & 0xff7f | 0x40;
@@ -436,11 +434,11 @@ void __fastcall NiTimeController_SaveBinary(NiTimeController* thisObj, NiStream&
     NiTimeController* pkController = thisObj->m_spNext;
     while (pkController != nullptr)
     {
-        if (((bool (*)(NiTimeController*))((void**)pkController->vtbl)[0x180 / 8])(pkController))
+        if (((::NiTimeController *)pkController)->IsStreamable())
             break;
         pkController = pkController->m_spNext;
     }
-    ((void (*)(NiStream*, void*))((void**)kStream.vtbl)[0x58 / 8])(&kStream, pkController);
+    ((::NiStream *)&kStream)->SaveLinkID((const NiObject *)pkController);
 
     NiBinaryStream* m_pkOstr = kStream.m_pkOstr;
     m_pkOstr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream*, const void*, uint32_t))((void**)m_pkOstr->vtbl)[0x30 / 8])(m_pkOstr, &thisObj->m_uFlags, 2u);
@@ -453,7 +451,7 @@ void __fastcall NiTimeController_SaveBinary(NiTimeController* thisObj, NiStream&
     m_pkOstr = kStream.m_pkOstr;
     m_pkOstr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream*, const void*, uint32_t))((void**)m_pkOstr->vtbl)[0x30 / 8])(m_pkOstr, &thisObj->m_fHiKeyTime, 4u);
 
-    ((void (*)(NiStream*, void*))((void**)kStream.vtbl)[0x58 / 8])(&kStream, thisObj->m_pkTarget);
+    ((::NiStream *)&kStream)->SaveLinkID((const NiObject *)thisObj->m_pkTarget);
 }
 }   // namespace ns_NiTimeController_SaveBinary
 

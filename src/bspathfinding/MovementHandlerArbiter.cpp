@@ -22,6 +22,7 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/ScrapHeap.h"
 #include "types/NiNode.h"
+#include "shared/BSPathingStreamRead.h"
 
 // @f4 0x1424e7d30  bspathfinding/MovementHandlerArbiter.cpp:83
 namespace ns_MovementHandlerArbiter_ctor {
@@ -1974,8 +1975,7 @@ extern "C" bool BSPathingStream_Trait_BSTArray_BSFixedString_BSScrapArrayAllocat
     if (isize > 0) {
         do {
             void** data = arRetVal->data;
-            void** vtbl = self->vtable;
-            reinterpret_cast<void(*)(BSPathingStreamRead*, void**)>(vtbl[0])(self, &data[i]);
+            reinterpret_cast< ::BSPathingStreamRead*>(self)->DoRead(*reinterpret_cast<BSFixedString*>(&data[i]));
             ++i;
         } while (i < isize);
     }

@@ -544,7 +544,6 @@ RuleData* BGSInstanceNamingRules_RuleData_ctor_TESFile(RuleData* apThis, unsigne
 namespace ns_BGSInstanceNamingRules_RuleData_ctor_2 {
 uint64_t BSFixedStringCS_ctor_2();
 uint64_t BGSKeywordForm_ctor(uint64_t);
-typedef uint64_t (*MemberCallback_52)(uint64_t, uint64_t);
 
 uint64_t BGSInstanceNamingRules_RuleData_ctor_2(uint64_t self, uint64_t arCopy)
 {
@@ -560,8 +559,7 @@ uint64_t BGSInstanceNamingRules_RuleData_ctor_2(uint64_t self, uint64_t arCopy)
     *reinterpret_cast<uint16_t*>(self + 0x2e) = static_cast<uint16_t>(static_cast<uint32_t>(value631));
     const uint8_t value711 = *reinterpret_cast<const uint8_t*>(arCopy + 0x30);
     *reinterpret_cast<uint8_t*>(self + 0x30) = static_cast<uint8_t>(static_cast<uint32_t>(value711));
-    const uint64_t value781 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    (*reinterpret_cast<const MemberCallback_52*>(value781 + 0x30))(self + 0x8, arCopy + 0x8);
+    reinterpret_cast<BGSKeywordForm*>(self + 0x8)->CopyComponent(reinterpret_cast<BaseFormComponent*>(arCopy + 0x8));
     return self;
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleData_ctor_2

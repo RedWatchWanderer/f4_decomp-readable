@@ -378,12 +378,11 @@ hkOstream& hkOstream::operator<<(hkBool b)
 }   // namespace ns_hkOstream_operator_shl_hkBool
 
 // @f4 0x14174d000  Havok/common/base/system/io/ostream/hkOstream.cpp:90
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 int64_t hkOstream_operator_shl_char(int64_t self,uint8_t c)
 {
 
-  ((Callback3V)(*(uint64_t *)(**(int64_t * *)&((fields::hkOstream *)self)->m_writer_m_pntr + 0x28)))((uint64_t)(*(int64_t * *)&((fields::hkOstream *)self)->m_writer_m_pntr), (uint64_t)(&c), (uint64_t)(1));
+  ((hkStreamWriter *)(*(int64_t * *)&((fields::hkOstream *)self)->m_writer_m_pntr))->write(&c, 1);
   return self;
 }
 
@@ -1301,7 +1300,6 @@ void hkArrayStreamWriter_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x14174dc00  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:24
 namespace ns_hkMemoryTrack_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1311,7 +1309,7 @@ void hkMemoryTrack_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
   return;
 }

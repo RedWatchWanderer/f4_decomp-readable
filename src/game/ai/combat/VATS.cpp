@@ -67,6 +67,7 @@
 #include "types/ActionPoints.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BSPathingRequest.h"
+#include "types/TESActionData.h"
 
 // @f4 0x140fdf760  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATS_lambda_3917b636_operator_call {
@@ -447,10 +448,7 @@ extern "C" void VATSCommand_dtor(VATSCommand* self)
     HitData_dtor(reinterpret_cast<uint8_t*>(self) + 0x20);
     RefCounted* ref = self->spAimAtObj;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            void** vtable = *reinterpret_cast<void***>(ref);
-            reinterpret_cast<void(*)(RefCounted*)>(vtable[1])(ref);
-        }
+        reinterpret_cast<NiAVObject*>(ref)->DecRefCount();
     }
 }
 }   // namespace ns_VATSCommand_dtor
@@ -3521,8 +3519,6 @@ void VATS::ClearCurrentCamera()
 
 // @f4 0x140fe6f70  game/ai/combat/VATS.cpp:2461
 namespace ns_VATS_ExecuteCommandAction {
-typedef unsigned char (*Callback)(__int64);
-typedef void (*Callback2)(__int64, int, __int64, float);
 unsigned char Actor_IsSneaking(__int64);
 unsigned char ActionPoints_IsAttackAction(int);
 unsigned char ActionPoints_IsMeleeAttackAction(int);
@@ -3539,7 +3535,7 @@ void VATS_ExecuteCommandAction(__int64 obj, __int64 arActor, __int64 arCommand, 
     if (*(__int64*)(arActionData + 0x18) != 0) {
         *(int*)(arActionData + 0x58) = 2;
         *(unsigned char*)(arCommand + 0x121) &= (unsigned char)247;
-        flag = ((Callback)*(__int64*)((char*)*(__int64*)arActionData + 0x28))(arActionData);
+        flag = ((TESActionData *)arActionData)->DoIt();
         *(unsigned char*)(arCommand + 0x121) &= (unsigned char)239;
         *(unsigned char*)(arCommand + 0x121) |= (unsigned char)((unsigned char)(flag & 1) << 4);
         if ((*(unsigned char*)(arCommand + 0x121) & 16) != 0) {
@@ -3561,7 +3557,7 @@ void VATS_ExecuteCommandAction(__int64 obj, __int64 arActor, __int64 arCommand, 
                     }
                 }
             }
-            ((Callback2)*(__int64*)((char*)*(__int64*)(arActor + 0x58) + 0x30))(arActor + 88, 2, Actor_GetActionCostActorValue(arActor), -*(float*)(arCommand + 0x108));
+            ((ActorValueOwner *)(arActor + 88))->ModActorValue((ACTOR_VALUE_MODIFIER)2, *(const ActorValueInfo *)Actor_GetActionCostActorValue(arActor), -*(float*)(arCommand + 0x108));
             BSTEventSource_VATSCommand_Notify(QVATSCommandSource(), arCommand);
         }
     }

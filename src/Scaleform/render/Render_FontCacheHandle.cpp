@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "shared/Matrix3x4.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142423be0  Scaleform/render/Render_FontCacheHandle.cpp:82
 namespace ns_Scaleform_Render_FontCacheHandleManager_destroyFontList_NTS {
@@ -58,7 +59,7 @@ void FontCacheHandleManager::destroyFontList_NTS(int type)
 			}
 		}
 		void* mgr = Scaleform_Memory_pGlobalHeap;
-		(*(void(**)(void*, FontCacheHandle*))(*(uint8_t**)mgr + 0x60))(mgr, node);
+		((Scaleform::MemoryHeap *)mgr)->Free(node);
 		node = nextNode;
 		if (nextNode == (FontCacheHandle*)head)
 			break;

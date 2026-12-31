@@ -170,12 +170,12 @@ void BGSProcedureHoldPosition::Process(BGSProcessContext & arContext) const
     v1 = *(int64_t *)(a1 + 8);
     v2 = *(int64_t **)(v1 + 8);
     v3 = **(int64_t **)a1;
-    if ((((v2 == (int64_t *)0x0) || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x10), v2 == (int64_t *)0x0 || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))) && ((v2 = *(int64_t **)(v1 + 0x18), v2 == (int64_t *)0x0 || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))) {
+    if ((((v2 == (int64_t *)0x0) || (v4 = ((IAIWorldLocation *)v2)->IsValid(), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x10), v2 == (int64_t *)0x0 || (v4 = ((IAIWorldLocation *)v2)->IsValid(), (char)v4 == '\0')))) && ((v2 = *(int64_t **)(v1 + 0x18), v2 == (int64_t *)0x0 || (v4 = ((IAIWorldLocation *)v2)->IsValid(), (char)v4 == '\0')))) {
         ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 0, *(IAIWorldLocation const * *)((uint8_t **)(v1 + 8)));
         ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 1, *(IAIWorldLocation const * *)((uint8_t **)(v1 + 0x10)));
         ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 2, *(IAIWorldLocation const * *)((uint8_t **)(v1 + 0x18)));
         v2 = *(int64_t **)(v1 + 8);
-        if (((v2 == (int64_t *)0x0) || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && (((v2 = *(int64_t **)(v1 + 0x10), v2 == (int64_t *)0x0 || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x18), v2 == (int64_t *)0x0 || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))))) {
+        if (((v2 == (int64_t *)0x0) || (v4 = ((IAIWorldLocation *)v2)->IsValid(), (char)v4 == '\0')) && (((v2 = *(int64_t **)(v1 + 0x10), v2 == (int64_t *)0x0 || (v4 = ((IAIWorldLocation *)v2)->IsValid(), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x18), v2 == (int64_t *)0x0 || (v4 = ((IAIWorldLocation *)v2)->IsValid(), (char)v4 == '\0')))))) {
             ((BGSProcessContext *)(a1))->SetNodeFailed();
         }
         else if (*(uint8_t **)(v3 + 0x328) != (uint8_t *)0x0) {
@@ -319,11 +319,8 @@ void BGSProcedureHoldPositionExecState_ApplyHoldTarget(void* unused, void* param
 
 // @f4 0x1406e41d0  shared/ai/BGSProcedureHoldPosition.cpp:223
 namespace ns_BGSProcedureHoldPositionExecState_RecycleChildren {
-typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback3)(uint64_t);
 typedef void (*StoredCallback4)(uint64_t, uint64_t);
-typedef uint64_t (*StoredCallback5)(uint64_t);
 typedef void (*StoredCallback6)(uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_QInstance_IAIWorldLocation();
 uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
@@ -344,7 +341,7 @@ void BGSProcedureHoldPositionExecState_RecycleChildren(int64_t self)
 
   if (value1 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0xb8)))((uint64_t)(value1));
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
 
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
 
@@ -362,7 +359,7 @@ void BGSProcedureHoldPositionExecState_RecycleChildren(int64_t self)
 
   if (value1 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0xb8)))((uint64_t)(value1));
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
 
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
 
@@ -380,7 +377,7 @@ void BGSProcedureHoldPositionExecState_RecycleChildren(int64_t self)
 
   if (value1 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0xb8)))((uint64_t)(value1));
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
 
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
 

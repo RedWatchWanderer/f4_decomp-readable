@@ -66,7 +66,7 @@ extern float g_fHorseMaxAngleSetting;
 static const float fHorseMaxAngleRadsC = g_fHorseMaxAngleSetting;
 static inline float GetHeading(Actor* apActor)
 {
-    return ((float (*)(Actor*))(*(void***)apActor)[0x638 / 8])(apActor);
+    return apActor->GetHeading();
 }
 class TESCameraState
 {

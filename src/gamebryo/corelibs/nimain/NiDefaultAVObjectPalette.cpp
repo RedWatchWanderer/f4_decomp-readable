@@ -60,13 +60,10 @@ void RecurseAndAddObjectsToPalette(NiAVObject* apObj3D, NiDefaultAVObjectPalette
 
     if (BSFixedString_QString((uint8_t*)apObj3D + 0x10))
     {
-        void** vtable = *(void***)apPalette;
-        ((void (__fastcall *)(NiDefaultAVObjectPalette*, const char*, NiAVObject*))vtable[0x148 / 8])(
-            apPalette, (const char*)((uint8_t*)apObj3D + 0x10), apObj3D);
+        apPalette->SetAVObject(*(const BSFixedString *)((uint8_t*)apObj3D + 0x10), (::NiAVObject *)apObj3D);
     }
 
-    void** objVtable = *(void***)apObj3D;
-    NiAVObject* parent = ((NiAVObject* (__fastcall *)(NiAVObject*))objVtable[0x20 / 8])(apObj3D);
+    NiAVObject* parent = (NiAVObject *)((::NiAVObject *)apObj3D)->IsNode();
     if (parent)
     {
         uint32_t i = 0;

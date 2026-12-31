@@ -16,6 +16,7 @@
 #include "shared/FixedString.h"
 #include "types/BSFixedStringCS.h"
 #include "types/BSInputEventQueue.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141b2f9b0  bsdevices/BSInputDevice.cpp:118
 namespace ns_BSInputDevice_GetButtonNameFromID {
@@ -277,8 +278,7 @@ void BSInputDevice_ParseFileLine(void* device, char* line, int lineNumber);
 // BSInputDevice::LoadButtonInfoFromStream  // src: PDB 1.10.155
 char BSInputDevice_LoadButtonInfoFromStream(void* device, void* arStream)
 {
-	void** vtable = *(void***)arStream;
-	if (((bool(__fastcall*)(void*))vtable[1])(arStream))
+	if (((NiBinaryStream *)arStream)->operator bool())
 	{
 		char buffer[1024];
 		buffer[0] = 0;

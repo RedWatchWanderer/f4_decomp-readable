@@ -32,6 +32,7 @@
 #include "enums/BSResource.h"
 #include "enums/BSVisit.h"
 #include "types/CellAttachDetachEvent.h"
+#include "types/ProcessObjectsLocal.h"
 
 // @f4 0x140d69770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TextureManager_lambda_3917b636_operator_call {
@@ -188,8 +189,7 @@ void ProcessObjectsCheck_Run(char* self)
 {
     *((self + 0x8)) = 0x1;
     char* value1 = *reinterpret_cast<char**>(self);
-    char* value2 = *reinterpret_cast<char**>(value1);
-    (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
+    reinterpret_cast<ProcessObjectsLocal*>(value1)->Run();
 }
 
 // @f4 0x140d69940  game/misc/TextureManager.cpp:1571

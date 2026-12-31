@@ -16,6 +16,7 @@
 #include "types/ControlMap.h"
 #include "types/StreamingInstallMenu.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "types/BSGFxShaderFXTarget.h"
 
 // @f4 0x140bc58b0  game/interface/menus/StreamingInstallMenu.cpp:124
 namespace ns_StreamingInstallMenu_dtor {
@@ -32,33 +33,27 @@ void StreamingInstallMenu_dtor(char* self)
     BSTArray_dtor_CreationClubMenu((self + 0x128));
     char* value2 = *reinterpret_cast<char**>((self + 0x110));
     if (value2 != 0) {
-        char* value3 = *reinterpret_cast<char**>(value2);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value2))[0](value2, 1);
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(value2);
     }
     char* value6 = *reinterpret_cast<char**>((self + 0x108));
     if (value6 != 0) {
-        char* value7 = *reinterpret_cast<char**>(value6);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value6))[0](value6, 1);
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(value6);
     }
     char* value10 = *reinterpret_cast<char**>((self + 0x100));
     if (value10 != 0) {
-        char* value11 = *reinterpret_cast<char**>(value10);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value10))[0](value10, 1);
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(value10);
     }
     char* value14 = *reinterpret_cast<char**>((self + 0xF8));
     if (value14 != 0) {
-        char* value15 = *reinterpret_cast<char**>(value14);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value14))[0](value14, 1);
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(value14);
     }
     char* value18 = *reinterpret_cast<char**>((self + 0xF0));
     if (value18 != 0) {
-        char* value19 = *reinterpret_cast<char**>(value18);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value18))[0](value18, 1);
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(value18);
     }
     char* value22 = *reinterpret_cast<char**>((self + 0xE8));
     if (value22 != 0) {
-        char* value23 = *reinterpret_cast<char**>(value22);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(value22))[0](value22, 1);
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(value22);
     }
     GameMenuBase_dtor(self);
 }

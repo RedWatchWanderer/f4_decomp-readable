@@ -93,7 +93,6 @@ namespace ns_hkbSequence_setInternalState {
 extern unsigned __int64 hkContainerHeapAllocator_s_alloc;
 
 typedef void(__cdecl* BufFreeFn)(void*, void*, int);
-typedef void*(__cdecl* BufAllocFn)(void*, int&);
 
 struct SampleArray : hkArray<int>
 {
@@ -140,7 +139,7 @@ void hkbSequence::setInternalState(const hkReferencedObject& internalStateIn)
         }
         int bytes = state.m_nextSampleEvents.m_size * 4;
         m_nextSampleEvents.m_data = static_cast<int*>(
-            ((BufAllocFn)((unsigned __int64*)*(unsigned __int64*)&hkContainerHeapAllocator_s_alloc)[3])((void*)&hkContainerHeapAllocator_s_alloc, bytes));
+            ((hkMemoryAllocator *)((void*)&hkContainerHeapAllocator_s_alloc))->bufAlloc(bytes));
         m_nextSampleEvents.m_capacityAndFlags = bytes / 4;
     }
     int n1 = state.m_nextSampleEvents.m_size;
@@ -162,7 +161,7 @@ void hkbSequence::setInternalState(const hkReferencedObject& internalStateIn)
         }
         int bytes = state.m_nextSampleReals.m_size * 4;
         m_nextSampleReals.m_data = static_cast<int*>(
-            ((BufAllocFn)((unsigned __int64*)*(unsigned __int64*)&hkContainerHeapAllocator_s_alloc)[3])((void*)&hkContainerHeapAllocator_s_alloc, bytes));
+            ((hkMemoryAllocator *)((void*)&hkContainerHeapAllocator_s_alloc))->bufAlloc(bytes));
         m_nextSampleReals.m_capacityAndFlags = bytes / 4;
     }
     int n2 = state.m_nextSampleReals.m_size;
@@ -184,7 +183,7 @@ void hkbSequence::setInternalState(const hkReferencedObject& internalStateIn)
         }
         int bytes = state.m_nextSampleBools.m_size * 4;
         m_nextSampleBools.m_data = static_cast<int*>(
-            ((BufAllocFn)((unsigned __int64*)*(unsigned __int64*)&hkContainerHeapAllocator_s_alloc)[3])((void*)&hkContainerHeapAllocator_s_alloc, bytes));
+            ((hkMemoryAllocator *)((void*)&hkContainerHeapAllocator_s_alloc))->bufAlloc(bytes));
         m_nextSampleBools.m_capacityAndFlags = bytes / 4;
     }
     int n3 = state.m_nextSampleBools.m_size;
@@ -206,7 +205,7 @@ void hkbSequence::setInternalState(const hkReferencedObject& internalStateIn)
         }
         int bytes = state.m_nextSampleInts.m_size * 4;
         m_nextSampleInts.m_data = static_cast<int*>(
-            ((BufAllocFn)((unsigned __int64*)*(unsigned __int64*)&hkContainerHeapAllocator_s_alloc)[3])((void*)&hkContainerHeapAllocator_s_alloc, bytes));
+            ((hkMemoryAllocator *)((void*)&hkContainerHeapAllocator_s_alloc))->bufAlloc(bytes));
         m_nextSampleInts.m_capacityAndFlags = bytes / 4;
     }
     int n4 = state.m_nextSampleInts.m_size;

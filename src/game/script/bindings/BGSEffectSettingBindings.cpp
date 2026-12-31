@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include <memory>
 #include "shared/ManagedObject.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413bed90  game/script/bindings/BGSEffectSettingBindings.cpp:38
 // src: STRING "MagicEffect" (the script object type name it passes); reasoned name. It forwards the type id 0x15 and
@@ -19,8 +20,7 @@
 void GameScript_BindEffectSettingTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x15, "MagicEffect");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x15, "MagicEffect");
 }
 
 // @f4 0x1413beee0  bsmain/BSQueuedResourceCollection.h:216

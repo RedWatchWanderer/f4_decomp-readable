@@ -2470,9 +2470,7 @@ void DestroyWorkshopMenuItemLoadTask(WorkshopLoadTask* task)
     TESObjectREFR*& preview = *reinterpret_cast<TESObjectREFR**>(storage + 0xe0);
 
     if (preview) {
-        typedef void (*Set3D)(TESObjectREFR*, NiAVObject*, bool);
-        Set3D* dispatch = *reinterpret_cast<Set3D**>(preview);
-        dispatch[136](preview, nullptr, true);
+        ((::TESObjectREFR *)preview)->Set3D(nullptr, true);
 
         uint32_t handle;
         DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(preview, &handle));
@@ -2733,9 +2731,8 @@ addToTable:
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t Inventory3DManager_lambda_fd0cb865_operator_call(void* self, char* arspObj, char* apParent)
 {
-    char* v1 = *reinterpret_cast<char**>(apParent);
     char* v2 = *reinterpret_cast<char**>(arspObj);
-    (*reinterpret_cast<void (***)(char*, char*)>(apParent))[61](apParent, v2);
+    reinterpret_cast<NiNode*>(apParent)->DetachChild(reinterpret_cast<NiAVObject*>(v2));
     return 1;
 }
 
@@ -3037,10 +3034,10 @@ __int64 __fastcall Inventory3DManager_lambda_c6c95ac0_operator_call(SceneGraphVi
     NiNode* aValue;
     NiPointer<NiAVObject> aKey;
 
-    if (((void* (__fastcall*)(NiAVObject*))(*(void***)apObject)[0xA0 / 8])(apObject) == nullptr
-        && ((void* (__fastcall*)(NiAVObject*))(*(void***)apObject)[0x90 / 8])(apObject) == nullptr) {
+    if ((void *)((::NiAVObject *)apObject)->IsLight() == nullptr
+        && (void *)((::NiAVObject *)apObject)->IsParticleSystem() == nullptr) {
         const NiRTTI* pRTTI =
-            ((const NiRTTI* (__fastcall*)(NiAVObject*))(*(void***)apObject)[0x10 / 8])(apObject);
+            (const NiRTTI *)((::NiAVObject *)apObject)->GetRTTI();
         for (; pRTTI != nullptr; pRTTI = pRTTI->m_pkBaseRTTI) {
             if (pRTTI == (const NiRTTI*)NiBillboardNode_ms_RTTI)
                 goto add_entry;
@@ -3073,9 +3070,8 @@ add_entry:
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t Inventory3DManager_lambda_e25afece_operator_call(void* self, char* arspObj, char* apParent)
 {
-    char* v1 = *reinterpret_cast<char**>(apParent);
     char* v2 = *reinterpret_cast<char**>(arspObj);
-    (*reinterpret_cast<void (***)(char*, char*)>(apParent))[61](apParent, v2);
+    reinterpret_cast<NiNode*>(apParent)->DetachChild(reinterpret_cast<NiAVObject*>(v2));
     return 1;
 }
 

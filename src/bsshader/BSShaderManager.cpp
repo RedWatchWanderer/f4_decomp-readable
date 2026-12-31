@@ -37,6 +37,7 @@
 #include "types/BSShaderManager.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "types/BSInstanceGroup.h"
 
 // @f4 0x1427d4dd0  bsshader/BSShaderManager.cpp:808
 namespace ns_BSShaderManager_GetShader {
@@ -2916,9 +2917,8 @@ static inline void HeapFree(void* ptr) {
 
 void* NiPointer_BSInstanceGroup_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<BSInstanceGroup*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

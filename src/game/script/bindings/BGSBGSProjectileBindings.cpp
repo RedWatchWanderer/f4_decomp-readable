@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413b18b0  game/script/bindings/BGSBGSProjectileBindings.cpp:18
 // src: STRING "Projectile" (the script object type name it passes); reasoned name. It forwards the type id 0x33 and
@@ -14,8 +15,7 @@
 void GameScript_BindBGSProjectileTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x33, "Projectile");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x33, "Projectile");
 }
 
 // @f4 0x142ad78d0  bsscript/bsscriptconstants.h:46

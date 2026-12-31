@@ -23,6 +23,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/PathingStreamLoadGame.h"
 #include "enums/BSCRC32.h"
+#include "types/BSPathingRequest.h"
 
 // @f4 0x140f3fa20  game/ai/movement/PathingStreamSaveLoadGame.cpp:38
 namespace ns_PathingStreamLoadGame_ctor {
@@ -1475,8 +1476,7 @@ extern "C" bool BSTPathingSmartPointerMap_GetAt_BSPathingRequest(Cls* self, void
             *out = newPtr;
             if (oldPtr != nullptr) {
                 if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(oldPtr)->refCount) == 0) {
-                    void** vtbl = *reinterpret_cast<void***>(oldPtr);
-                    reinterpret_cast<void(*)(void*, int)>(vtbl[0])(oldPtr, 1);
+                    delete reinterpret_cast<BSPathingRequest*>(oldPtr);
                 }
             }
         }

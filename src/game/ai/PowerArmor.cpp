@@ -86,6 +86,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/ENUM_LOD_MULT.h"
+#include "NiAVObject.h"
 
 // @f4 0x1409cb090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PowerArmor_lambda_3917b636_operator_call {
@@ -4238,7 +4239,6 @@ uint32_t PowerArmor_lambda_0c6a0be4_operator_call(uint64_t self, uint64_t pobj)
     uint8_t* v6;
     uint8_t* v7;
     uint8_t* v8;
-    uint64_t t0;
     uint64_t r1;
     uint8_t* extraData;
     uint32_t t3;
@@ -4250,8 +4250,7 @@ uint32_t PowerArmor_lambda_0c6a0be4_operator_call(uint64_t self, uint64_t pobj)
     uint32_t bSScrapArrayAllocator2;
     pobj = (uint64_t)a1_in;
     if (((uint64_t)a1_in != (uint64_t)0)) {
-        t0 = *(uint64_t*)(a1_in);
-        r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x40))(a1_in);
+        r1 = (uint64_t)((NiAVObject *)a1_in)->IsGeometry();
         if ((r1 != (uint64_t)0)) {
             extraData = NiObjectNET_GetExtraData(a1_in, BSConnectPoint_ChildOrigin_TagS);
             if (((uint64_t)extraData != (uint64_t)0)) {
@@ -4305,7 +4304,6 @@ uint32_t PowerArmor_lambda_0c6a0be4_operator_call(uint64_t self, uint64_t pobj)
 
 // @f4 0x1409d3310  game/ai/PowerArmor.cpp:1404
 namespace ns_PowerArmor_lambda_e17eb040_operator_call {
-typedef uint64_t (*MemberCallback_18)(uint64_t, uint8_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -4323,8 +4321,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 uint32_t PowerArmor_lambda_e17eb040_operator_call(uint64_t self, uint64_t apNodeToRemove)
 {
     uint64_t spnodeToRemove;
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(apNodeToRemove);
-    (*reinterpret_cast<const MemberCallback_18*>(value101 + 0x168))(apNodeToRemove, 1);
+    reinterpret_cast<NiAVObject*>(apNodeToRemove)->SetAppCulled(true);
     spnodeToRemove = apNodeToRemove;
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apNodeToRemove)->value);
     const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
@@ -4406,7 +4403,6 @@ extern "C" int PowerArmor_lambda_6471e187_operator_call(void** self, void** arIt
 
 // @f4 0x1409d3590  game/ai/PowerArmor.cpp:1536
 namespace ns_GetPowerArmorConditionProtectedByArmor {
-typedef uint64_t (*Callback0R)(void);
 extern uint8_t pModLimbConditionActorValuesA[];
 extern uint64_t TESObjectARMO_Protects(uint64_t, uint64_t, uint64_t);
 extern uint64_t BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(uint64_t, uint64_t);
@@ -4424,7 +4420,7 @@ int64_t GetPowerArmorConditionProtectedByArmor(int64_t *arWearer,uint64_t arArmo
   uint32_t i;
 
   value6 = 0;
-  value2 = ((Callback0R)(*(uint64_t *)(*arWearer + 0x488)))();
+  value2 = (uint64_t)((Actor *)arWearer)->GetVisualsRace();
   value2 = TESRace_GetBodyPartData((uint64_t)(value2));
   bodyPartData = TESRace_GetBodyPartData((uint64_t)(arWearer[0x83]));
   i = 0;
@@ -15812,7 +15808,6 @@ void SettingT_INISettingCollection_InitCollection();                    // initi
 __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_PowerArmor_bPreloadPAEnter();                    // atexit destructor for the setting
 
-typedef void (*AddSettingFn)(void* collection, void* setting);
 
 // Registers the power-armor preload-enter setting with the INI collection. // src: PDB 1.10.155
 __int64 init_PowerArmor_bPreloadPAEnter()
@@ -15823,8 +15818,7 @@ __int64 init_PowerArmor_bPreloadPAEnter()
     SettingT_INISettingCollection_InitCollection();
 
     void* collection = (void*)SettingT_INISettingCollection_pCollection;
-    AddSettingFn* vtable = *(AddSettingFn**)collection;
-    vtable[1](collection, PowerArmor_bPreloadPAEnter);
+    ((INISettingCollection *)collection)->Add((Setting *)PowerArmor_bPreloadPAEnter);
 
     etMemContextS = savedGuard;
 

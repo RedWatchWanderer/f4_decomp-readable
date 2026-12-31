@@ -475,8 +475,7 @@ bool BGSConveyorBelt_SetReverse(TESObjectREFR& arReference, bool aReverse)
 namespace ns_BGSConveyorBelt_lambda_378a527e_operator_call {
 bool BGSConveyorBelt_lambda_378a527e_operator_call(void** a, void* arAction)
 {
-    void** vt = *(void***)arAction;
-    ((bool (*)(void*, void*))vt[1])(arAction, *a);
+    ((InitActionI *)arAction)->OnInit(*(TESObjectREFR *)*a);
     return true;
 }
 }   // namespace ns_BGSConveyorBelt_lambda_378a527e_operator_call
@@ -505,8 +504,7 @@ bool BGSConveyorBelt_lambda_583494ea_operator_call(ObjectHolder* holder, Visitor
 namespace ns_BGSConveyorBelt_lambda_352a25d8_operator_call {
 bool BGSConveyorBelt_lambda_352a25d8_operator_call(void** a, void* arAction)
 {
-    void** vt = *(void***)arAction;
-    ((bool (*)(void*, void*))vt[5])(arAction, *a);
+    ((InitActionI *)arAction)->OnFinishLoadGame(*(TESObjectREFR *)*a);
     return true;
 }
 }   // namespace ns_BGSConveyorBelt_lambda_352a25d8_operator_call

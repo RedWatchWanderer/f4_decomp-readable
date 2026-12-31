@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include "shared/IFormFactory.h"
+#include "types/BGSIdleMarker.h"
+#include "types/TESModel.h"
 
 // @f4 0x140567a00  shared/tesforms/character/BGSIdleMarker.cpp:37
 namespace ns_BGSIdleMarker_ctor {
@@ -217,7 +219,7 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
     if (bLoadMarkers_uValue_str != '\0') {
         v4 = ((BSFixedString *)((uint8_t *)(self + 0x90)))->QLength();
         if (v4 != 0) {
-            v5 = (char *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)(self + 0x88) + 0x38))(self + 0x88);
+            v5 = (char *)((TESModel *)(self + 0x88))->GetModel();
         }
         else {
             v5 = "marker_idle.nif";
@@ -248,7 +250,7 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
             }
         }
         v3 = *(uint64_t *)arsp3d;
-        v5 = (char *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)self + 0x1d0))(self);
+        v5 = (char *)((BGSIdleMarker *)self)->GetFormEditorID();
         v8 = BSFixedString_ctor_char(s28,v5);
         NiObjectNET_SetName_2(v3,v8);
         v6 = s28;

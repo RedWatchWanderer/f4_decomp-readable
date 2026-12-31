@@ -9,6 +9,9 @@
 #include <math.h>
 #include "shared/HandleManager.h"
 #include "enums/Scaleform_GFx_AS3.h"
+#include "types/Scaleform_GFx_AS3_ShapeObject.h"
+#include "types/Scaleform_GFx_AS3_Traits.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x14208a9f0  Scaleform/gfx/as3/as3_vm.h:2381
 namespace ns_Scaleform_GFx_AS3_VM_CreateObject {
@@ -396,7 +399,6 @@ void* Scaleform_GFx_AS3_AvmBitmap_CreateRenderNode(Object4* apArg1, Object6* apA
 
 // @f4 0x14208acc0  Scaleform/gfx/as3/as3_avmdisplayobj.cpp:891
 namespace ns_Scaleform_GFx_AS3_ShapeObject_CreateRenderNode {
-typedef uint64_t (*Callback0R)(void);
 extern void Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_AS3_ShapeObject_CreateRenderNode(int64_t *argument1,uint64_t argument2,uint64_t context)
@@ -405,7 +407,7 @@ uint64_t Scaleform_GFx_AS3_ShapeObject_CreateRenderNode(int64_t *argument1,uint6
   uint64_t value2;
 
   value1 = argument1[0x19];
-  value2 = ((Callback0R)(*(uint64_t *)(*argument1 + 0x210)))();
+  value2 = (uint64_t)((Scaleform::GFx::AS3::ShapeObject *)argument1)->GetResourceMovieDef();
   Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape((uint64_t)(value1), (uint64_t)(argument2), (uint64_t)(context), (uint64_t)(value2));
   return argument2;
 }
@@ -1423,7 +1425,6 @@ namespace Scaleform
 
 // @f4 0x14208ef10  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_MethodInfo_DestructArray {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ConstructorMov_Scaleform_GFx_AS3_MethodInfo_DestructArray(int64_t p,int64_t count)
@@ -1433,8 +1434,8 @@ void Scaleform_ConstructorMov_Scaleform_GFx_AS3_MethodInfo_DestructArray(int64_t
   if (count != 0) {
     value1 = (uint64_t *)(p + -0x30 + count * 0x38);
     do {
-      ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value1[3]));
-      ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*value1));
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value1[3]);
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*value1);
       value1 = value1 + -7;
       count = count + -1;
     } while (count != 0);
@@ -7005,8 +7006,7 @@ unsigned __int64 EventChains::FindObjectIndexInChain(ArrayLH<WeakPtr<DisplayObje
                         if (--p->ref == 0)
                         {
                             void** mgr = (void**)Scaleform_Memory_pGlobalHeap;
-                            void*** vt = (void***)*mgr;
-                            ((void (*)(void*, WeakPtr<DisplayObject>*))vt[0xC])(mgr, p);
+                            ((::Scaleform::MemoryHeap *)mgr)->Free((void *)p);
                         }
                         *slot = 0;
                 }
@@ -16308,7 +16308,6 @@ void DisplayObjContainer::GetChildByName(void* name)
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetChildByName
 
 // @f4 0x1420a2e10  Scaleform/gfx/as3/as3_traits.h:923
-typedef void (*Callback1V)(uint64_t);
 
 int64_t Scaleform_GFx_AS3_Object_GetClass_AS3_All(int64_t self)
 {
@@ -16316,13 +16315,12 @@ int64_t Scaleform_GFx_AS3_Object_GetClass_AS3_All(int64_t self)
 
   value1 = *(int64_t **)(self + 0x28);
   if (value1[0x11] == 0) {
-    ((Callback1V)(*(uint64_t *)(*value1 + 0x50)))((uint64_t)(value1));
+    ((Scaleform::GFx::AS3::Traits *)value1)->InitOnDemand();
   }
   return value1[0x11];
 }
 
 // @f4 0x1420a2e40  Scaleform/gfx/as3/as3_traits.h:917
-typedef void (*Callback1V)(uint64_t);
 
 int64_t Scaleform_GFx_AS3_Object_GetClass_AS3_All_2(int64_t self)
 {
@@ -16330,7 +16328,7 @@ int64_t Scaleform_GFx_AS3_Object_GetClass_AS3_All_2(int64_t self)
 
   value1 = *(int64_t **)(self + 0x28);
   if (value1[0x11] == 0) {
-    ((Callback1V)(*(uint64_t *)(*value1 + 0x50)))((uint64_t)(value1));
+    ((Scaleform::GFx::AS3::Traits *)value1)->InitOnDemand();
   }
   return value1[0x11];
 }

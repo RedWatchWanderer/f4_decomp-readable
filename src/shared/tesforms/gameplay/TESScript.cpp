@@ -1144,7 +1144,7 @@ void Script_Init(uint8_t* self, uint8_t* apCompileData)
     uint64_t v1;
     bool needsUpdate;
     if (((uint8_t)((uint8_t)(((fields::Script *)self)->iFormFlags >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0)) {
-        ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0xb0))();
+        ((Script *)self)->InitItemImpl();
     }
     if (((uint16_t)((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen == (uint16_t)0xffff)) {
         v0 = ((uint64_t)(uint32_t)((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen | 0xffffffffffffffffull);
@@ -1156,7 +1156,7 @@ void Script_Init(uint8_t* self, uint8_t* apCompileData)
         v1 = (uint64_t)(uint32_t)(uint16_t)((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen;
     }
     if (((uint32_t)v1 == 0)) {
-        ((void (*)(uint8_t*, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x140))(self, (uint8_t)0x1);
+        ((Script *)self)->SetDelete(true);
         return;
     } else {
         needsUpdate = Script_NeedsUpdate(self, apCompileData);
@@ -1172,8 +1172,8 @@ void Script_Init(uint8_t* self, uint8_t* apCompileData)
                 Script_CopyReferencedObjectList((apCompileData + 0x60), (self + 0x60), self);
                 Script_CopyVariableList((apCompileData + 0x50), (self + 0x70), self);
             }
-            ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x140))(self, 0);
-            ((void (*)(uint8_t*, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x148))(self, (uint8_t)0x1);
+            ((Script *)self)->SetDelete(false);
+            ((Script *)self)->SetAltered(true);
         }
         return;
     }

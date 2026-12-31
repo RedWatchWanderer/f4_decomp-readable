@@ -2119,8 +2119,7 @@ void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const Button
 		atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
 	}
 
-	typedef BSFixedString* (__fastcall *PFN)(const ButtonEvent*);
-	BSFixedString* evt = ((PFN*)*(void***)apEvent)[2](apEvent);
+	BSFixedString* evt = (BSFixedString *)(&((::ButtonEvent *)apEvent)->QUserEvent());
 	BSFixedString* forward = (BSFixedString*)&UserEvents_QForward_ForwardStr;
 	if (*evt == *forward)
 	{
@@ -2132,7 +2131,7 @@ void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const Button
 
 	{
 		BSFixedString* back = (BSFixedString*)UserEvents_QBack();
-		evt = ((PFN*)*(void***)apEvent)[2](apEvent);
+		evt = (BSFixedString *)(&((::ButtonEvent *)apEvent)->QUserEvent());
 		if (*evt == *back)
 		{
 			self->data->MoveInputVec_y = -1.0f;
@@ -2143,7 +2142,7 @@ void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const Button
 	}
 
 	BSFixedString* left = (BSFixedString*)UserEvents_QStrafeLeft();
-	evt = ((PFN*)*(void***)apEvent)[2](apEvent);
+	evt = (BSFixedString *)(&((::ButtonEvent *)apEvent)->QUserEvent());
 	if (*evt == *left)
 	{
 		*(float*)self->data = -1.0f;
@@ -2152,7 +2151,7 @@ void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const Button
 	}
 
 	BSFixedString* right = (BSFixedString*)UserEvents_QStrafeRight();
-	evt = ((PFN*)*(void***)apEvent)[2](apEvent);
+	evt = (BSFixedString *)(&((::ButtonEvent *)apEvent)->QUserEvent());
 	if (*evt == *right)
 		*(float*)self->data = 1.0f;
 	apEvent->handled = 1;

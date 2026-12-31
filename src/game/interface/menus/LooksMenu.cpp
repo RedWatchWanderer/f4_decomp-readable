@@ -36,6 +36,7 @@
 #include "enums/BSVisit.h"
 #include "enums/INPUT_DEVICE.h"
 #include "enums/INPUT_EVENT_TYPE.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x140b3bab0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2048,9 +2049,7 @@ uint32_t SetSceneCollisionFilterBit19(NiAVObject* object, CollisionTraversalStat
         CollisionObject* pcolObj = *reinterpret_cast<CollisionObject**>(
             reinterpret_cast<unsigned char*>(object) + 0x100);
         if (pcolObj) {
-            typedef void* (*GetBody)(CollisionObject*);
-            GetBody* getBody = *reinterpret_cast<GetBody**>(pcolObj);
-            if (getBody[25](pcolObj)) {
+            if (((NiCollisionObject *)pcolObj)->IsbhkNPCollisionObject()) {
                 uint32_t filterInfo;
                 bhkNPCollisionObject_GetCollisionFilterInfo(pcolObj, &filterInfo);
                 filterInfo = (filterInfo & 0xffff) | (1u << 19);

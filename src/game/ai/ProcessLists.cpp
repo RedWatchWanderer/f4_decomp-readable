@@ -7304,14 +7304,12 @@ uint32_t ProcessLists_lambda_298eee52_operator_call(uint64_t self, uint8_t* peff
     uint64_t v0;
     uint8_t* v1;
     uint64_t t0;
-    uint64_t t1;
     uint64_t r2;
     uint64_t t3;
     uint64_t t4;
     int32_t interlockedDecrement;
     t0 = *(uint64_t*)(peffect);
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    r2 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x178))(t0);
+    r2 = ((BSTempEffect *)t0)->GetType();
     if (((uint32_t)r2 == 4)) {
         t3 = *(uint64_t*)(peffect);
         if ((t3 != (uint64_t)0)) {
@@ -7346,21 +7344,17 @@ uint32_t ProcessLists_lambda_298eee52_operator_call(uint64_t self, uint8_t* peff
 
 // @f4 0x140f13da0  game/ai/ProcessLists.cpp:4682
 namespace ns_ProcessLists_lambda_3d53259c_operator_call {
-typedef uint64_t (*MemberCallback_16)(uint64_t);
-typedef uint64_t (*MemberCallback_2d)(uint64_t);
 uint64_t BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(uint64_t, uint64_t);
 
 uint32_t ProcessLists_lambda_3d53259c_operator_call(uint64_t self, uint64_t aspTempEffect)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(aspTempEffect);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(value131);
-    const uint64_t callResult221 = (*reinterpret_cast<const MemberCallback_16*>(value191 + 0x178))(value131);
+    const uint64_t callResult221 = reinterpret_cast<BSTempEffect*>(value131)->GetType();
     if (!(static_cast<uint32_t>(callResult221) != 5)) {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(aspTempEffect);
         const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value331 + 0x42);
         if (!(value361 == 0)) {
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value331);
-            const uint64_t callResult451 = (*reinterpret_cast<const MemberCallback_2d*>(value421 + 0x160))(value331);
+            const uint64_t callResult451 = reinterpret_cast<uint64_t>(reinterpret_cast<BSTempEffect*>(value331)->Get3D());
             if (!(callResult451 == 0)) {
                 const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self);
                 BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(value561, callResult451);
@@ -12359,7 +12353,6 @@ extern "C" int DetachTempEffectFunctor_operator_call(uint8_t* self, Obj* apEffec
 
 // @f4 0x140f192f0  game/ai/ProcessLists.cpp:363
 namespace ns_FindTempEffectFunctor_operator_call {
-typedef uint64_t (*MemberCallback_28)(uint64_t);
 
 uint64_t FindTempEffectFunctor_operator_call(uint64_t arg1, uint64_t apEffect)
 {
@@ -12369,8 +12362,7 @@ uint64_t FindTempEffectFunctor_operator_call(uint64_t arg1, uint64_t apEffect)
         if (!(value231 != value211)) {
             *reinterpret_cast<uint64_t*>(arg1 + 0x10) = apEffect;
         } else {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(apEffect);
-            const uint64_t callResult401 = (*reinterpret_cast<const MemberCallback_28*>(value341 + 0x178))(apEffect);
+            const uint64_t callResult401 = reinterpret_cast<BSTempEffect*>(apEffect)->GetType();
             if (!(static_cast<uint32_t>(callResult401) != 9)) {
                 const uint32_t value511 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
                 const uint32_t value541 = *reinterpret_cast<const uint32_t*>(apEffect + 0x38);
@@ -12401,15 +12393,11 @@ struct Cls_rbx {
 extern "C" int FinishLoadTempEffectVisitor_operator_call(Cls_rdi* a, Cls_rbx* b)
 {
     void* obj = b->ptr;
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    typedef bool (*Fn168)(void*);
-    bool result = reinterpret_cast<Fn168>(vtbl[0x168 / 8])(obj);
+    bool result = reinterpret_cast<BSTempEffect*>(obj)->GetManagerHandlesSaveLoad();
     if (result) {
         void* obj2 = b->ptr;
         void* arg = a->ptr;
-        void** vtbl2 = *reinterpret_cast<void***>(obj2);
-        typedef void (*Fn190)(void*, void*);
-        reinterpret_cast<Fn190>(vtbl2[0x190 / 8])(obj2, arg);
+        reinterpret_cast<BSTempEffect*>(obj2)->FinishLoadGame(reinterpret_cast<BGSLoadGameBuffer*>(arg));
     }
     return 1;
 }
@@ -12445,12 +12433,9 @@ struct Cls {
 extern "C" int PopMatchingEffectsFunctor_operator_call(Cls* self, Cls* other)
 {
     if (other != nullptr) {
-        typedef bool (*Fn1a8)(void*);
-        if (reinterpret_cast<Fn1a8>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(other->vtable) + 0x1a8))(other)) {
-            typedef bool (*Fn1b0)(void*, void*);
-            if (reinterpret_cast<Fn1b0>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(other->vtable) + 0x1b0))(other, self->vtable)) {
-                typedef void (*Fn1c0)(void*);
-                reinterpret_cast<Fn1c0>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(other->vtable) + 0x1c0))(other);
+        if (reinterpret_cast<BSTempEffect*>(other)->GetStackable()) {
+            if (reinterpret_cast<BSTempEffect*>(other)->GetStackableMatch(reinterpret_cast<BSTempEffect*>(self->vtable))) {
+                reinterpret_cast<BSTempEffect*>(other)->Pop();
             }
         }
     }
@@ -12459,22 +12444,16 @@ extern "C" int PopMatchingEffectsFunctor_operator_call(Cls* self, Cls* other)
 
 // @f4 0x140f19540  game/ai/ProcessLists.cpp:242
 namespace ns_PushMatchingEffectsFunctor_operator_call {
-typedef uint64_t (*MemberCallback_1b)(uint64_t);
-typedef uint64_t (*MemberCallback_2e)(uint64_t, uint64_t);
-typedef uint64_t (*MemberCallback_3e)(uint64_t);
 
 uint32_t PushMatchingEffectsFunctor_operator_call(uint64_t arg1, uint64_t apEffect)
 {
     if (!(apEffect == 0)) {
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(apEffect);
-        const uint64_t callResult271 = (*reinterpret_cast<const MemberCallback_1b*>(value211 + 0x1a8))(apEffect);
+        const uint64_t callResult271 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackable();
         if (!(static_cast<uint8_t>(callResult271) == 0)) {
-            const uint64_t value371 = *reinterpret_cast<const uint64_t*>(apEffect);
             const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arg1);
-            const uint64_t callResult461 = (*reinterpret_cast<const MemberCallback_2e*>(value371 + 0x1b0))(apEffect, value401);
+            const uint64_t callResult461 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackableMatch(reinterpret_cast<BSTempEffect*>(value401));
             if (!(static_cast<uint8_t>(callResult461) == 0)) {
-                const uint64_t value561 = *reinterpret_cast<const uint64_t*>(apEffect);
-                (*reinterpret_cast<const MemberCallback_3e*>(value561 + 0x1b8))(apEffect);
+                reinterpret_cast<BSTempEffect*>(apEffect)->Push();
             }
         }
     }
@@ -12484,7 +12463,6 @@ uint32_t PushMatchingEffectsFunctor_operator_call(uint64_t arg1, uint64_t apEffe
 
 // @f4 0x140f195d0  game/ai/ProcessLists.cpp:5045
 namespace ns_SaveTempEffectVisitor_operator_call {
-typedef uint64_t (*MemberCallback_16)(uint64_t);
 typedef uint64_t (*MemberCallback_26)(uint64_t);
 uint64_t BGSSaveGameBuffer_SaveDataEndian(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 typedef uint64_t (*MemberCallback_57)(uint64_t, uint64_t);
@@ -12493,8 +12471,7 @@ uint32_t SaveTempEffectVisitor_operator_call(uint64_t arg1, uint64_t arg2)
 {
     uint32_t outputValue1;
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg2);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(value131);
-    const uint64_t callResult221 = (*reinterpret_cast<const MemberCallback_16*>(value191 + 0x168))(value131);
+    const uint64_t callResult221 = reinterpret_cast<BSTempEffect*>(value131)->GetManagerHandlesSaveLoad();
     if (!(static_cast<uint8_t>(callResult221) == 0)) {
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(arg2);
         const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value321);
@@ -12637,8 +12614,7 @@ static inline void HeapFree(void* ptr) {
 void* BSTSmartPointer_scalar_deleting_dtor_SyncQueueObj(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<SyncQueueObj*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);

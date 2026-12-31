@@ -10,6 +10,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/RefObject.h"
+#include "types/UIMessage.h"
 
 // @f4 0x140ba8aa0  game/interface/menus/PromptMenu.cpp:29
 extern float fPrompt_DurationSecs_uValue_str;
@@ -68,11 +69,9 @@ bool IPromptMenuRequest_Continue(const nsLevelUpMenu::LevelUpPromptRequest*)
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PromptMenu_AcquireRequestObject(char* self, char* arMessage)
 {
-    char* value1 = *reinterpret_cast<char**>(arMessage);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arMessage))[2](arMessage);
+    char* result2 = reinterpret_cast<char*>(reinterpret_cast<UIMessage*>(arMessage)->QData());
     if (result2 != 0) {
-        char* value3 = *reinterpret_cast<char**>(arMessage);
-        char* result4 = (*reinterpret_cast<char* (***)(char*)>(arMessage))[2](arMessage);
+        char* result4 = reinterpret_cast<char*>(reinterpret_cast<UIMessage*>(arMessage)->QData());
         char* value5 = *reinterpret_cast<char**>((self + 0x100));
         char* value6 = *reinterpret_cast<char**>((result4 + 0x18));
         if (value6 != value5) {
@@ -349,8 +348,7 @@ void PromptMenuData_dtor(char* self)
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value3 = *reinterpret_cast<char**>(value1);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+            delete reinterpret_cast<IPromptMenuRequest*>(value1);
         }
     }
     *reinterpret_cast<char**>(self) = IUIMessageData_vftable;

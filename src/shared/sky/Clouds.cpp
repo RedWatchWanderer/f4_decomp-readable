@@ -338,8 +338,7 @@ extern "C" void BSSkyShaderProperty_SetTexture(void* self, uint32_t auiIndex, vo
     *slot = apTex;
     if (old != nullptr) {
         if (_InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(old) + 8)) == 0) {
-            void** vtable = *reinterpret_cast<void***>(old);
-            reinterpret_cast<void(*)(void*)>(vtable[1])(old);
+            reinterpret_cast<NiRefObject*>(old)->DeleteThis();
         }
     }
 }

@@ -1305,8 +1305,7 @@ public:
 };
 // The reference returns its scene object through virtual slot 140.
 static inline NiAVObject *Get3D(TESObjectREFR *ref) {
-  typedef NiAVObject *(*Getter)(TESObjectREFR *);
-  return (*reinterpret_cast<Getter **>(ref))[140](ref);
+  return ref->Get3D();
 }
 class BGSBodyPartData {
 public:

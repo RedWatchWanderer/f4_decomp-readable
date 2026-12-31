@@ -31,6 +31,7 @@
 #include "types/BookMenu.h"
 #include "enums/INTERFACE_LIGHT_SCHEME.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "types/SimpleAnimationGraphManagerHolder.h"
 
 // @f4 0x141257680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BookMenu_lambda_3917b636_operator_call {
@@ -858,9 +859,8 @@ void BookMenu::SetBookVisibility(bool aVisible)
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>((value1 + 0x118));
         if (value2 != 0) {
-            char* value3 = *reinterpret_cast<char**>(value2);
             bool value4 = aVisible == 0;
-            (*reinterpret_cast<void (***)(char*, bool)>(value2))[45](value2, value4);
+            reinterpret_cast<NiNode*>(value2)->SetAppCulled(value4);
         }
         return;
     }
@@ -1014,8 +1014,7 @@ extern char strOpen[];
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void BookMenu_ModifyInitialAnimationStateImpl(char* self)
 {
-    char* v1 = *reinterpret_cast<char**>(self);
-    (*reinterpret_cast<void (***)(char*, char*)>(self))[1](self, strOpen);
+    reinterpret_cast<SimpleAnimationGraphManagerHolder*>(self)->NotifyAnimationGraphImpl(*reinterpret_cast<const BSFixedString*>(strOpen));
 }
 }   // namespace ns_BookMenu_ModifyInitialAnimationStateImpl
 

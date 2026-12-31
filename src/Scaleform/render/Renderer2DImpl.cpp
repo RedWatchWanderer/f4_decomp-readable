@@ -11,6 +11,7 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_Render_HAL.h"
 
 // @f4 0x142323070  Scaleform/render/render_viewport.h:137
 namespace ns_Scaleform_Render_Viewport_GetClippedRect_int {
@@ -1401,8 +1402,7 @@ extern "C" void Scaleform_Render_Renderer2DImpl_BeginFrame(Cls* self)
     if (self->unkdd8 != nullptr) {
         Scaleform_Render_GlyphCache_OnBeginFrame(self->unkdd8);
     }
-    void** vtbl = *reinterpret_cast<void***>(self->unk50);
-    reinterpret_cast<void(*)(void*)>(vtbl[5])(self->unk50);
+    reinterpret_cast<Scaleform::Render::HAL*>(self->unk50)->BeginFrame();
 }
 
 // @f4 0x142324b60  Scaleform/render/Renderer2DImpl.cpp:109

@@ -4629,7 +4629,6 @@ BGSRefAlias* TESQuest::GetRefAlias(unsigned int aiAliasID) const
 
 // @f4 0x1405d9a10  shared/tesforms/character/TESQuest.cpp:803
 namespace ns_TESQuest_GetLocAlias {
-typedef uint64_t (*Callback1R)(uint64_t);
 extern uint64_t BGSLocAlias_Type;
 extern uint64_t TESQuest_pPlayerDefaultAlias;
 extern uint64_t TESQuest_GetAliasIndex_uint(void);
@@ -4653,7 +4652,7 @@ int64_t * TESQuest_GetLocAlias(int64_t self,unsigned int aiAliasID)
   }
   value4 = (int64_t *)0x0;
   if (value3 != (int64_t *)0x0) {
-    value2 = (int64_t *)((Callback1R)(*(uint64_t *)(*value3 + 0x18)))((uint64_t)(value3));
+    value2 = (int64_t *)(uint64_t)(&((BGSBaseAlias *)value3)->QType());
     if (*value2 == BGSLocAlias_Type) {
       value4 = value3;
     }
@@ -9894,10 +9893,7 @@ int TESQuest_lambda_70f841fb_operator_call(void* self, void* parameter0, void* a
     }
 
     RefHeader* header = (RefHeader*)((char*)obj + 0x20);
-    if ((_InterlockedDecrement(&header->refs) & 0x3ff) == 0) {
-        void** vtbl = header->vtbl;
-        ((void (*)(RefHeader*))vtbl[1])(header);
-    }
+    ((BSHandleRefObject *)header)->DecRefCount();
     return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_70f841fb_operator_call

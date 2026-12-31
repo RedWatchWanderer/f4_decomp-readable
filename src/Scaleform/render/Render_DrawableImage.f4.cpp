@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <Windows.h>
+#include "types/Scaleform_Render_DrawableImage.h"
 
 // @f4 0x1422d14b0  Scaleform/render/Render_DrawableImage_Queue.h:307
 #pragma push_macro("SF_INLINE")
@@ -223,7 +224,7 @@ DICommand_Draw::DICommand_Draw(const DICommand_Draw& other)
     *(const void**)this = Scaleform_Render_DICommand_vftable;
     TreeRoot* ref = other.pRefCount;
     if (ref)
-        ((void(__fastcall*)(TreeRoot*))*(void**)(*(uint8_t**)ref + 8))(ref);
+        ((::Scaleform::Render::DrawableImage *)ref)->AddRef();
     pRefCount = other.pRefCount;
     *(const void**)this = Scaleform_Render_DICommand_Draw_vftable;
     pRoot = other.pRoot;

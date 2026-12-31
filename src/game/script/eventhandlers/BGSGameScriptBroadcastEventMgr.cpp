@@ -12,6 +12,8 @@
 #include "shared/StringHandle.h"
 #include "BSFixedString.h"
 #include "enums/BSContainer.h"
+#include "types/BSScript_IStackCallbackFunctor.h"
+#include "types/BSScript_IVMSaveLoadInterface.h"
 
 // @f4 0x1412e8940  game/script/eventhandlers/BGSGameScriptBroadcastEventMgr.cpp:30
 namespace ns_GameScript_Internal_BroadcastEventManager_ctor {
@@ -417,8 +419,7 @@ struct Sub {
 extern "C" bool BGSGameScriptBroadcastEventMgr_lambda_54439b4d_operator_call(Cls* self, void** apObj)
 {
     void* rdx = *apObj;
-    void** vtbl = *reinterpret_cast<void***>(self->unk10);
-    void* rax = reinterpret_cast<void*(*)(void*, void*)>(vtbl[8])(self->unk10, rdx);
+    void* rax = reinterpret_cast<void*>(reinterpret_cast<BSScript::IVMSaveLoadInterface*>(self->unk10)->GetSaveHandleForObject(reinterpret_cast<const BSScript::Object*>(rdx)));
     Sub* rbx = reinterpret_cast<Sub*>(self->unk08);
     void* local = rax;
     int eax;
@@ -1113,8 +1114,7 @@ char* BSScript_AutoMultiDispatchCallback_ctor(char* self, char* aspCallback)
     }
     char* value4 = *reinterpret_cast<char**>(self);
     if (value4 != 0) {
-        char* value5 = *reinterpret_cast<char**>(value4);
-        (*reinterpret_cast<void (***)(char*)>(value4))[3](value4);
+        reinterpret_cast<BSScript::IStackCallbackFunctor*>(value4)->StartMultiDispatch();
     }
     return self;
 }
@@ -1185,15 +1185,13 @@ void BSScript_AutoMultiDispatchCallback_dtor(char* self)
 {
     char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        (*reinterpret_cast<void (***)(char*)>(value1))[4](value1);
+        reinterpret_cast<BSScript::IStackCallbackFunctor*>(value1)->EndMultiDispatch();
     }
     char* value4 = *reinterpret_cast<char**>(self);
     if (value4 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value6 = *reinterpret_cast<char**>(value4);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value4))[0](value4, 1);
+            delete reinterpret_cast<BSScript::IStackCallbackFunctor*>(value4);
         }
         return;
     }

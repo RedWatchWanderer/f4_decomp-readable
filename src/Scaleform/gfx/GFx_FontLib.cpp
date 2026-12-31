@@ -3,6 +3,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "shared/ObjectSlot.h"
+#include "types/Scaleform_GFx_StateBag.h"
 
 // @f4 0x1422e7d30  Scaleform/kernel/sf_hash.h:283
 extern uint64_t Scaleform_String_BernsteinHashFunctionCIS(uint64_t, uint64_t, uint64_t);
@@ -1949,7 +1950,7 @@ void Scaleform_GFx_StateBag_SetDefaultFontLibName(uint8_t* self, uint8_t* defaul
     } else {
         v0 = 0;
     }
-    ((void (*)(uint8_t*, uint32_t, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x10))(self, 0x15, v0);
+    ((Scaleform::GFx::StateBag *)self)->SetState(0x15, (Scaleform::GFx::State *)v0);
     if ((v0 != (uint64_t)0)) {
         Scaleform_RefCountImpl_Release((uint8_t*)v0);
         return;

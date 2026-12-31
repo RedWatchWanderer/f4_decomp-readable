@@ -39,6 +39,7 @@
 #include "shared/ScatterEntry.h"
 #include "enums/BSContainer.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "types/PassengerInteraction.h"
 
 // @f4 0x1409c54e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PassengerInteraction_lambda_3917b636_operator_call {
@@ -403,7 +404,6 @@ __int64 __fastcall PassengerInteraction_GetFirstUnoccupiedSeatKeyword(TESObjectR
 
 // @f4 0x1409c58e0  game/ai/PassengerInteraction.cpp:190
 namespace ns_PassengerInteraction_DetermineSeatKeyword {
-typedef uint64_t (*MemberCallback_18)(uint64_t);
 uint64_t NiObjectNET_GetExtraData(uint64_t, uint64_t);
 uint64_t BSTArray_ForEach_lambda_6e953b57(uint64_t, uint64_t);
 
@@ -417,9 +417,8 @@ uint64_t PassengerInteraction_DetermineSeatKeyword(uint64_t arRider, uint64_t ar
     };
     LocalHelperState1 localState1;
     uint64_t pseatKeyword;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arMount);
     pseatKeyword = 0;
-    const uint64_t callResult241 = (*reinterpret_cast<const MemberCallback_18*>(value61 + 0x460))(arMount);
+    const uint64_t callResult241 = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(arMount)->Get3D());
     if (!(callResult241 == 0)) {
         const uint64_t callResult451 = NiObjectNET_GetExtraData(callResult241, reinterpret_cast<uintptr_t>(BSConnectPoint_Parents_TagS));
         if (!(callResult451 == 0)) {
@@ -969,8 +968,7 @@ struct PassengerInteraction {
 extern "C" void PassengerInteraction_EndInteractionFinalizeImpl(PassengerInteraction* self)
 {
     PassengerInteraction_EndMountState(self);
-    void** vtbl = self->vtbl;
-    reinterpret_cast<void(*)(void*, uint8_t, uint8_t)>(vtbl[0x0a])(self, 1, 1);
+    reinterpret_cast< ::PassengerInteraction*>(self)->DesyncImpl(true, true);
 }
 }   // namespace ns_PassengerInteraction_EndInteractionFinalizeImpl
 
@@ -1104,12 +1102,7 @@ extern "C" bool PassengerInteraction_DesyncImpl(PassengerInteraction* self, void
             self->bSynced = 0;
         }
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
         return true;
     }
     return false;

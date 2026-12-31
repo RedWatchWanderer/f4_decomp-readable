@@ -59,6 +59,7 @@
 #include "types/AutoSetCurrentCombatBehaviorThread.h"
 #include "types/CombatBehaviorAccessors.h"
 #include "enums/BSContainer.h"
+#include "types/CombatMovementRequest.h"
 
 // @f4 0x140882380  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorMovementRequest_lambda_3763db3e_ctor {
@@ -4024,14 +4025,14 @@ bool CombatBehaviorContextMovementRequest_ClearRequest(uint8_t* self)
         }
         *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10) = (*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10) & 0x1fffffff);
         *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10) = (*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10) | (v0 << (uint8_t)0x1d));
-        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self)) + 0x38))(*(uint64_t*)(self));
+        ((CombatMovementRequest *)(*(uint64_t*)(self)))->Clear();
     }
     t1 = *(uint64_t*)(self);
     if ((t1 != (uint64_t)0)) {
         *(uint64_t*)(self) = (uint64_t)0;
         interlockedExchangeAdd = _InterlockedExchangeAdd((long*)((uint8_t*)(uint8_t*)t1 + 0x8), -1);
         if ((((uint32_t)interlockedExchangeAdd - 1) == 0)) {
-            ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))(t1);
+            ((CombatMovementRequest *)t1)->DeleteThis();
         }
     }
     return false;

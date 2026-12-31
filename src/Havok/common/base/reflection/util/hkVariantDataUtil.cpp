@@ -10,6 +10,7 @@
 #include "types/hkClass.h"
 #include "types/hkClassEnum.h"
 #include "types/hkCustomAttributes.h"
+#include "types/hkVtableClassRegistry.h"
 
 // @f4 0x141932690  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:28
 float hkVariantDataUtil_getReal(int type, const void* data)
@@ -945,7 +946,6 @@ hkVariant hkVariantDataUtil::getObject(hkClassMember::Type type, const hkClass* 
 
 // @f4 0x141933440  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:624
 namespace ns_hkVariantDataUtil_findMostDerivedClass {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint64_t hkClass_getName(uint64_t);
 
@@ -955,7 +955,7 @@ void hkVariantDataUtil_findMostDerivedClass(uint64_t object,int64_t *vtable,int6
   int64_t value2;
   uint64_t name;
 
-  value2 = ((Callback2R)(*(uint64_t *)(*vtable + 0x30)))((uint64_t)(vtable), (uint64_t)(object));
+  value2 = (uint64_t)((hkVtableClassRegistry *)vtable)->getClassFromVirtualInstance((const void *)object);
   if (value2 != 0) {
     value1 = *classReg;
     name = hkClass_getName((uint64_t)(value2));

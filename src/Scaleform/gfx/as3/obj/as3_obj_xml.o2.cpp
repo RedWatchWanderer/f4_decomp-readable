@@ -10,6 +10,7 @@
 #include "shared/ASStringNode.h"
 #include "shared/MemoryHeap.h"
 #include "shared/RefObj.h"
+#include "types/Scaleform_GFx_AS3_Instances_fl_XML.h"
 
 // @f4 0x14216ab20
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_EvalError_dtor {
@@ -13209,8 +13210,7 @@ void XML::AS3attributes(Holder* holder)
         holder->ptr = created;
     }
 
-    void* selfVtable = *(void**)this;
-    ((void (*)(void*, void*))(*((void***)selfVtable + 44)))(this, created);
+    ((Scaleform::GFx::AS3::Instances::fl::XML *)this)->GetAttributes(*(Scaleform::GFx::AS3::Instances::fl::XMLList *)created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3attributes_SPtr
 
@@ -15379,13 +15379,12 @@ void Date::AS3getUTCSeconds(double& result)
 
 // @f4 0x1421758f0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:3667
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3hasComplexContent {
-typedef uint64_t (*Callback0R)(void);
 
 void Scaleform_GFx_AS3_Instances_fl_XML_AS3hasComplexContent(int64_t *self,uint64_t result)
 {
   char value1;
 
-  value1 = (char)(((Callback0R)(*(uint64_t *)(*self + 0xe0)))());
+  value1 = (char)(((Scaleform::GFx::AS3::Instances::fl::XML *)self)->HasSimpleContent());
   *(bool *)result = value1 == '\0';
   return;
 }

@@ -16,6 +16,7 @@
 #include "shared/HandleManager.h"
 #include "shared/VirtualObject.h"
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x14242ff30  Scaleform/kernel/sf_hash.h:383
 namespace ns_Scaleform_HashSetBase_GetAlt_VectorGlyphShape {
@@ -2498,8 +2499,7 @@ extern "C" Cls* Scaleform_Render_ShapeDataPacked_scalar_deleting_dtor_ArrayLH_PO
     Scaleform_RefCountImplCore_dtor(self);
     if (flags & 1) {
         void* obj = Scaleform_Memory_pGlobalHeap;
-        void** vtable = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, void*)>(vtable[0xC])(obj, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(obj)->Free(self);
     }
     return self;
 }
@@ -2638,14 +2638,11 @@ struct GlyphRaster {
 extern "C" GlyphRaster* Scaleform_Render_GlyphRaster_scalar_deleting_dtor(GlyphRaster* self, uint32_t flags)
 {
     void* mgr = Scaleform_Memory_pGlobalHeap;
-    void** vt = *reinterpret_cast<void***>(mgr);
-    typedef void (*Fn60)(void*, void*);
-    reinterpret_cast<Fn60>(vt[0xc])(mgr, self->unk10);
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(reinterpret_cast<void*>(self->unk10));
     Scaleform_RefCountNTSImplCore_dtor(self);
     if (flags & 1) {
         void* mgr2 = Scaleform_Memory_pGlobalHeap;
-        void** vt2 = *reinterpret_cast<void***>(mgr2);
-        reinterpret_cast<Fn60>(vt2[0xc])(mgr2, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(mgr2)->Free(self);
     }
     return self;
 }

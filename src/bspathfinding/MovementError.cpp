@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "fields/MovementErrorTracker.h"
 #include "shared/BSPathingStreamRead.h"
+#include "types/BSPathingStreamWrite.h"
 
 // @f4 0x14256a6c0  bspathfinding/MovementError.cpp:37
 namespace ns_MovementErrorTracker_ctor {
@@ -467,8 +468,7 @@ extern "C" void MovementErrorFrame_Write(void* elem, void* dst);
 uint8_t BSPathingStreamWrite_Write_MovementErrorFrame(void* dst, uint8_t* arVal)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
-    typedef void (*ReserveFn)(void*, uint32_t);
-    (*reinterpret_cast<ReserveFn**>(dst))[32 / 8](dst, count);
+    reinterpret_cast<BSPathingStreamWrite*>(dst)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;

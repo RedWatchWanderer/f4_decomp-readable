@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/BSFadeNode.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x1428bde10  bsshader/BSMultiIndexTriShape.cpp:40
 namespace ns_BSMultiIndexTriShape_CopyMembers {
@@ -53,7 +54,6 @@ void BSTriShape_ctor(uint8_t*);
 uint64_t BSMultiIndexTriShape_ctor(uint64_t self)
 {
     uint64_t t0;
-    int32_t interlockedDecrement;
     BSTriShape_ctor((uint8_t*)self);
     *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)BSMultiIndexTriShape_vftable;
     *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x170) = (uint64_t)0;
@@ -66,10 +66,7 @@ uint64_t BSMultiIndexTriShape_ctor(uint64_t self)
     t0 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1c0);
     if ((t0 != (uint64_t)0)) {
         *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1c0) = (uint64_t)0;
-        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-        if ((interlockedDecrement == 0)) {
-            ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
-        }
+        ((BSShaderProperty *)t0)->DecRefCount();
     }
     *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x158) = (uint8_t)0x7;
     return self;

@@ -93,6 +93,7 @@
 #include "enums/RESET_3D_FLAGS.h"
 #include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
 #include "shared/BGSSaveLoadManager.h"
+#include "types/MagicCaster.h"
 
 // @f4 0x1404ee9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_3917b636_operator_call {
@@ -5652,7 +5653,7 @@ bool Script_CastImmediateOnSelfFunction(const ScriptParameters* apParameters, co
                 TES_IsCellLoaded(tes_2, pparentCell, false))
             {
                 PlayAnimation** operations = reinterpret_cast<PlayAnimation**>(pcaster);
-                (*operations)[2](pcaster, pSpell, 0, apRefObject, 1.0f, false, 0.0f, 0);
+                ((MagicCaster *)pcaster)->CastSpellImmediate((MagicItem *)pSpell, false, (::TESObjectREFR *)apRefObject, 1.0f, false, 0.0f, nullptr);
             }
         }
     }
@@ -15682,9 +15683,7 @@ bool Script_UnEquipItemSlotFunction(
 
     if (apRefObject != nullptr)
     {
-        typedef void (*UnequipArmorFromSlot_t)(TESObjectREFR*, unsigned int, unsigned int);
-        void** vtable = *(void***)apRefObject;
-        ((UnequipArmorFromSlot_t)vtable[0x74])(apRefObject, islot[0], 0);
+        ((::TESObjectREFR *)apRefObject)->UnequipArmorFromSlot(islot[0], false);
     }
 
     return true;

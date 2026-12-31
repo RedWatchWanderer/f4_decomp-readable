@@ -29,6 +29,7 @@
 #include "types/TESHealthForm.h"
 #include "types/TESProduceForm.h"
 #include "types/TESImageSpaceModifiableForm.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x140147480  shared/formcomponents/FormComponentCollection.cpp:63
 extern "C" {
@@ -205,8 +206,7 @@ extern "C" void FormComponentCollection_ClearDataAllComponents(Cls* self)
     do {
         void* obj = p->ptr;
         if (obj != nullptr) {
-            void** vtable = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*)>(vtable[3])(obj);
+            reinterpret_cast<BaseFormComponent*>(obj)->ClearDataComponent();
         }
         ++p;
     } while (--count);

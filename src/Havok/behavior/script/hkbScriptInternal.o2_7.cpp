@@ -5,6 +5,7 @@
 #include <ctype.h>
 #include <string.h>
 #include "enums/hkbInternal_hks.h"
+#include "types/hkbInternal_hks_CompilerStateInterface.h"
 
 // @f4 0x141a1e050  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:27
 namespace ns_hkbInternal_hks_endianSwap {
@@ -1398,7 +1399,6 @@ namespace hkbInternal
 
 // @f4 0x141a1ebc0  Havok/script/vm/virtualmachine/compiler/CompilerLexer.cpp:327
 namespace ns_hkbInternal_hks_CompilerLexer_ctor {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void hkbInternal_hks_HksCharacterBuffer_ctor(uint64_t, uint64_t, uint64_t);
 
 uint64_t * hkbInternal_hks_CompilerLexer_ctor(uint64_t *self,uint64_t s,uint64_t *reader,uint64_t sourceName, int64_t *stateInterface)
@@ -1422,7 +1422,7 @@ uint64_t * hkbInternal_hks_CompilerLexer_ctor(uint64_t *self,uint64_t s,uint64_t
   self[0x11] = (uint64_t)stateInterface;
   *(uint8_t *)(self + 0x12) = 0x2e;
   *(uint32_t *)((int64_t)self + 0x94) = 0;
-  ((Callback2V)(*(uint64_t *)(*stateInterface + 0x30)))((uint64_t)(stateInterface), (uint64_t)(self));
+  ((hkbInternal::hks::CompilerStateInterface *)stateInterface)->setLexer((hkbInternal::hks::CompilerLexer *)self);
   return self;
 }
 }   // namespace ns_hkbInternal_hks_CompilerLexer_ctor

@@ -33,6 +33,7 @@
 #include "types/Calendar.h"
 #include "types/BSMemStorageHeapAllocator.h"
 #include "types/ScrapHeap.h"
+#include "types/BSScript_IVMSaveLoadInterface.h"
 
 // @f4 0x141370d60  game/script/BGSGameVM.cpp:846
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2310,7 +2311,7 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
         BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s38.f0);
         v2 = *(int64_t * *)&((fields::GameVM *)self)->pSaveLoadInterface;
         if (v2 != (int64_t *)0x0) {
-            (*(void (**)(int64_t *, uint8_t *))(*v2 + 0x18))(v2,arStorage);
+            ((BSScript::IVMSaveLoadInterface *)v2)->MarkSaveInvalid(*(::BSStorage *)arStorage);
             home_18 = 0xffff;
             if (!((arStorage[0x18] == (uint8_t)0x0) || (*(int64_t *)(arStorage + 0x10) == 0))) {
                 EVar6 = ((uint32_t)(((BSStorage *)(arStorage))->PrepareStreamBuffer(2)));

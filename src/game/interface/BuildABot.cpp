@@ -400,7 +400,7 @@ void InputHandler::HandleEvent(MouseMoveEvent const* apEvent) throw()
     if (refr) {
         float angle = BuildABot_fBuildABotMouseRotationScalar_uValue_str * fTimeDelta * (float)apEvent->iMouseInputX + refr->fAngleZ;
         refr->SetAngleOnReferenceZ(angle);
-        ((void (*)(TESObjectREFR*, bool))(*(void***)refr)[0x50])(refr, true);
+        ((::TESObjectREFR *)refr)->Update3DPosition(true);
         releaseRefr(refr);
     }
 }
@@ -3498,12 +3498,11 @@ uint32_t BuildABot_lambda_0d46497f_operator_call(uint64_t self, uint8_t* apAVObj
     uint8_t* pchildOrg;
     uint32_t t4;
     uint8_t* pgeomMod;
-    uint64_t t6;
     uint64_t r7;
     uint64_t t8;
     uint8_t* reserve;
     t0 = *(uint64_t*)(apAVObj);
-    r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x40))(apAVObj);
+    r1 = (uint64_t)((NiAVObject *)apAVObj)->IsGeometry();
     t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x40);
     if ((r1 != (uint64_t)0)) {
         pchildOrg = NiObjectNET_GetExtraData((uint8_t*)r1, BSConnectPoint_ChildOrigin_TagS);
@@ -3524,8 +3523,7 @@ uint32_t BuildABot_lambda_0d46497f_operator_call(uint64_t self, uint8_t* apAVObj
             return BSVisit::Continue;
         }
     } else {
-        t6 = *(uint64_t*)(apAVObj);
-        r7 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x30))(apAVObj);
+        r7 = (uint64_t)((NiAVObject *)apAVObj)->IsFadeNode();
         if ((r7 != (uint64_t)0)) {
             t8 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18);
             reserve = BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Reserve((uint8_t*)t8);

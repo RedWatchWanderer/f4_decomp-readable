@@ -16,6 +16,7 @@
 #include "shared/BSTDerivedCreator.h"
 #include "types/IPipelineStageInterface.h"
 #include "types/IMovementQueryDesiredDeltas.h"
+#include "IMovementState.h"
 
 // @f4 0x1425509b0  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:26
 namespace ns_MovementHandlerAgentStorePlannerOutput_ctor {
@@ -381,9 +382,8 @@ struct Cls {
 extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredAngle(Cls* self, Vec3* arOutEuler)
 {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) - 0x10);
-    void** vtable = *reinterpret_cast<void***>(obj);
     Vec3 actorEuler;
-    reinterpret_cast<void(__fastcall*)(void*, Vec3*)>(vtable[4])(obj, &actorEuler);
+    reinterpret_cast<IMovementState*>(obj)->DoGetEulerAngles(*reinterpret_cast<NiPoint3*>(&actorEuler));
     arOutEuler->x = self->f30;
     arOutEuler->y = self->f34;
     arOutEuler->z = self->f38;

@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "shared/CombatBlackboardKey.h"
 #include "enums/ACTOR_LOS_LOCATION.h"
+#include "Actor.h"
 
 // @f4 0x141164e50  game/ai/combat/CombatBehaviorMelee.cpp:324
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -397,7 +398,7 @@ public:
 class Actor : public TESObjectREFR {
 public:
   ActorState state;
-  float GetHeading() { return (*(float (**)(Actor *))(*(void ***)this + 199))(this); }
+  float GetHeading() { return ((::Actor *)this)->GetHeading(); }
 };
 
 class BGSAttackData {

@@ -5,6 +5,7 @@
 #include <math.h>
 #include <string.h>
 #include <new>
+#include "types/Scaleform_Render_ShapeDataInterface.h"
 
 // @f4 0x142051760  Scaleform/kernel/SF_MsgFormat.h:1768
 namespace ns_Scaleform_AsString_unsigned_long {
@@ -4709,7 +4710,6 @@ namespace Scaleform
 
 // @f4 0x1420d5f50  Scaleform/render/render_shapedatadefs.h:256
 namespace ns_Scaleform_Render_ShapeDataInterface_SkipPathData {
-typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 extern uint64_t security_cookie;
 
 void Scaleform_Render_ShapeDataInterface_SkipPathData(int64_t *self,uint64_t pos)
@@ -4721,7 +4721,7 @@ void Scaleform_Render_ShapeDataInterface_SkipPathData(int64_t *self,uint64_t pos
 
   frame10 = security_cookie ^ (uint64_t)buffer48;
   do {
-    value1 = (int32_t)(((Callback3R)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(pos), (uint64_t)(coords)));
+    value1 = (int32_t)(((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)coords));
   } while (value1 != 0);
   return;
 }

@@ -3458,10 +3458,7 @@ extern "C" bool QueuedCellAttachManager_FindAttachList(void** self, void** other
     }
     bool equal = (*other == acquired);
     if (acquired != nullptr) {
-        if (_InterlockedDecrement(&acquired->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(acquired);
-            reinterpret_cast<void(*)(RefCounted*)>(vtbl[1])(acquired);
-        }
+        reinterpret_cast<NiNode*>(acquired)->DecRefCount();
     }
     return equal;
 }
@@ -5716,9 +5713,7 @@ extern "C" QueuedAttachData* QueuedAttachData_ctor(QueuedAttachData* self, void*
 {
     TESObjectREFR_GetHandle(aChildRef, self);
     self->RunMultiboundTest = aRunMultiboundTest;
-    void** vtable = *reinterpret_cast<void***>(aChildRef);
-    typedef void* (*Fn)(void*);
-    void* result = reinterpret_cast<Fn>(vtable[0x8C])(aChildRef);
+    void* result = reinterpret_cast<TESObjectREFR*>(aChildRef)->Get3D();
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 0x28);
     if (p != nullptr) {
         LockChildAccess(p);

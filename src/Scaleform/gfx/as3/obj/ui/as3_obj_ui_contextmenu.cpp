@@ -16,6 +16,7 @@
 #include "shared/NativeBaseB.h"
 #include "shared/ResultSlot.h"
 #include "shared/ResultValue.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142402180  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keylocation.cpp:68
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_MakeClassTraits {
@@ -3938,8 +3939,7 @@ void *Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_scalar_deleting_dtor(void *thi
     if (doFree & 1)
     {
         void **heap = (void **)Scaleform_Memory_pGlobalHeap;
-        void **vtable = (void **)*heap;
-        ((void(*)(void *, void *))vtable[0xC])(heap, thisptr);
+        ((Scaleform::MemoryHeap *)heap)->Free(thisptr);
     }
     return thisptr;
 }

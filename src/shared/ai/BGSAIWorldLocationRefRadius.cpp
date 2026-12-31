@@ -865,8 +865,7 @@ extern "C" bool BGSAIWorldLocationRefRadius_IsAirborne(BGSAIWorldLocationRefRadi
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(self->unk08, &result);
     void* ptr = result;
     if (ptr != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(ptr);
-        bool r = reinterpret_cast<bool(*)(void*)>(vtbl[0x5a])(ptr);
+        bool r = reinterpret_cast<TESObjectREFR*>(ptr)->DoesFloat();
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;

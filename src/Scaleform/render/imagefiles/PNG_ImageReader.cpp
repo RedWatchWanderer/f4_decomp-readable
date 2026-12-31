@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "shared/Member8_Object.h"
 #include "shared/RefCounted.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142421020  Scaleform/render/imagefiles/Render_ImageFileUtil.h:142
 struct Object;
@@ -311,8 +312,7 @@ extern "C" void* Scaleform_Render_PNG_Input_scalar_deleting_dtor(void* self, uin
     *reinterpret_cast<void**>(self) = &Scaleform_Render_PNG_Input_vftable;
     if (flags & 1) {
         void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vtable = *reinterpret_cast<void***>(mgr);
-        reinterpret_cast<void(*)(void*, void*)>(vtable[0xC])(mgr, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(self);
     }
     return self;
 }

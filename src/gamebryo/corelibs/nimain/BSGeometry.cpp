@@ -1489,9 +1489,7 @@ struct Vol_138_uint64_t
 uint64_t BSGeometry_ctor_uint64(uint64_t self, uint64_t apRendererData, uint64_t auiVertexDesc)
 {
     uint64_t t0;
-    int32_t interlockedDecrement;
     uint64_t t2;
-    int32_t interlockedDecrement2;
     NiAVObject_ctor((uint8_t*)self);
     *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)BSGeometry_vftable;
     *(float*)((uint8_t*)(uint8_t*)self + 0x120) = NiPoint3_ZERO;
@@ -1507,18 +1505,12 @@ uint64_t BSGeometry_ctor_uint64(uint64_t self, uint64_t apRendererData, uint64_t
     t0 = ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f;
     if ((t0 != (uint64_t)0)) {
         ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f = (uint64_t)0;
-        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-        if ((interlockedDecrement == 0)) {
-            ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))(t0);
-        }
+        ((NiProperty *)t0)->DecRefCount();
     }
     t2 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x130);
     if ((t2 != (uint64_t)0)) {
         *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x130) = (uint64_t)0;
-        interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-        if ((interlockedDecrement2 == 0)) {
-            ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))(t2);
-        }
+        ((NiProperty *)t2)->DecRefCount();
     }
     return self;
 }

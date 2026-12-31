@@ -5,6 +5,7 @@
 #include "shared/Matrix3x4.h"
 #include "stddef.h"
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142457370  Scaleform/render/Render_TreeCacheText.cpp:34
 namespace ns_Scaleform_Render_TreeCacheText_ctor {
@@ -101,8 +102,7 @@ extern "C" TreeCacheText* Scaleform_Render_TreeCacheText_scalar_deleting_dtor(Tr
     Scaleform_Render_TreeCacheMeshBase_dtor(self);
     if (flags & 1) {
         void* obj = Scaleform_Memory_pGlobalHeap;
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(obj, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(obj)->Free(self);
     }
     return self;
 }

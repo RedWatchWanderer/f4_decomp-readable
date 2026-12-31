@@ -68,6 +68,7 @@
 #include "types/BSWaterShaderMaterial.h"
 #include "types/BSShaderMaterial.h"
 #include "enums/BSVisit.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1407db450  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1547,7 +1548,6 @@ void TESWaterSystem::SetCurrentWaterType(TESWaterForm* apType) { pCurrentWaterTy
 
 // @f4 0x1407df7b0  shared/water/TESWater.cpp:2036
 namespace ns_TESWaterSystem_GetWaterGeometry {
-typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t);
 typedef uint64_t (*StoredCallback3)(uint64_t);
 
@@ -1561,7 +1561,7 @@ uint64_t TESWaterSystem_GetWaterGeometry(int64_t self,int64_t *apWaterRef)
 
   if (apWaterRef != (int64_t *)0x0) {
 
-    value1 = (int64_t *)(*reinterpret_cast<const StoredCallback1*>((*apWaterRef + 0x460)))((uint64_t)(apWaterRef));
+    value1 = (int64_t *)reinterpret_cast<TESObjectREFR*>(apWaterRef)->Get3D();
 
     if (value1 != (int64_t *)0x0) {
 
@@ -2662,9 +2662,7 @@ extern "C" void TESWaterSystem_HideAllDisplacementWater(TESWaterSystem* self)
         do {
             void* pdisplacement = self->WaterDisplacements_pBuffer[i];
             void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdisplacement) + 0x30);
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            typedef void (*Fn)(void*, uint8_t);
-            reinterpret_cast<Fn>(vtbl[0x168 / 8])(obj, 1);
+            reinterpret_cast<NiAVObject*>(obj)->SetAppCulled(true);
             reinterpret_cast<uint8_t*>(pdisplacement)[0x28] &= 0xFE;
             ++i;
         } while (i < self->WaterDisplacements_iSize);

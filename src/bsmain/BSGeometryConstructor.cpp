@@ -872,11 +872,7 @@ struct Cls {
 static inline void DecRef(RefCounted* ptr)
 {
     if (ptr != nullptr) {
-        long old = _InterlockedDecrement(&ptr->refCount);
-        if (old == 0) {
-            void** vtbl = *reinterpret_cast<void***>(ptr);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(ptr);
-        }
+        reinterpret_cast<NiNode*>(ptr)->DecRefCount();
     }
 }
 

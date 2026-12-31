@@ -42,6 +42,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiStream.h"
 #include "types/NiCamera.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141ba3730  gamebryo/corelibs/nimain/NiAVObject.cpp:442
 // src: PC_PDB_2019 0x141ba3730 (declaration types; members are read and written at byte offsets)
@@ -65,7 +66,6 @@ void NiAVObject_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
     uint64_t r11;
     uint8_t* t12;
     uint64_t t13;
-    int32_t interlockedDecrement;
     NiObjectNET_CopyMembers(self, pkDest, kCloning);
     *(uint64_t *)&((fields::NiAVObject *)pkDest)->m_uFlags_Flags = *(uint64_t *)&((fields::NiAVObject *)self)->m_uFlags_Flags;
     t0 = *(float*)(self + 0x3c);
@@ -96,7 +96,7 @@ void NiAVObject_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
     t9 = *(uint64_t *)&((fields::NiAVObject *)self)->m_spCollisionObject_m_pObject;
     if ((t9 != (uint64_t)0)) {
         t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t9);
-        r11 = ((uint64_t (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t10 + 0xd0))(t9, kCloning);
+        r11 = (uint64_t)((NiCollisionObject *)t9)->CreateClone(*(NiCloningProcess *)kCloning);
         t12 = *(uint8_t**)((uint8_t*)(uint8_t*)t10 + 0xd0);
         t13 = *(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject;
         if ((t13 != r11)) {
@@ -108,15 +108,12 @@ void NiAVObject_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
             }
             *(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject = v0;
             if ((t13 != (uint64_t)0)) {
-                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t13 + 0x8));
-                if ((interlockedDecrement == 0)) {
-                    ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t13) + 0x8))();
-                }
+                ((NiCollisionObject *)t13)->DecRefCount();
             }
         }
         if ((*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject != (uint64_t)0)) {
             if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject + 0x10) != (uint64_t)pkDest)) {
-                ((void (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject) + 0x140))(*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject, pkDest);
+                ((NiCollisionObject *)(*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject))->SetSceneGraphObject((NiAVObject *)pkDest);
             }
         }
     }
@@ -400,7 +397,7 @@ void __fastcall NiAVObject_SaveBinary(NiAVObject *thisObj, NiStream& kStream)
     ostr = kStream.m_pkOstr;
     ostr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)ostr->vtbl)[0x30 / 8])(ostr, &thisObj->m_kLocal.m_fScale, 4u);
 
-    ((void (*)(NiStream *, void *))((void **)kStream.vtbl)[0x58 / 8])(&kStream, thisObj->m_spCollisionObject);
+    ((::NiStream *)&kStream)->SaveLinkID((const NiObject *)thisObj->m_spCollisionObject);
 }
 }   // namespace ns_NiAVObject_SaveBinary
 
@@ -464,16 +461,12 @@ void ProcessForwardableRequest(void *object, void *arData) {
   uint8_t *data = static_cast<uint8_t *>(arData);
   *reinterpret_cast<uint16_t *>(data + 0x12) = 0;
   *reinterpret_cast<uint32_t *>(data + 0x14) = 0;
-  typedef void (*Initialize)(void *, void *, uint32_t);
-  reinterpret_cast<Initialize>((*static_cast<void ***>(object))[48])(
-      object, arData, 0);
+  reinterpret_cast<NiAVObject*>(object)->UpdateDownwardPass(*reinterpret_cast<NiUpdateData*>(arData), 0);
   void *receiver = *reinterpret_cast<void **>(
       static_cast<uint8_t *>(object) + 0x28);
   if (receiver && !IsRequestForwardingSuppressed(
                       *reinterpret_cast<const uint32_t *>(data + 0x10))) {
-    typedef void (*Forward)(void *, void *);
-    reinterpret_cast<Forward>((*static_cast<void ***>(receiver))[66])(
-        receiver, arData);
+    reinterpret_cast<NiNode*>(receiver)->UpdateUpwardPass(*reinterpret_cast<NiUpdateData*>(arData));
   }
 }
 }   // namespace ns_NiAVObject_Update
@@ -489,16 +482,12 @@ void ProcessAlternateForwardableRequest(void *object, void *arData) {
   uint8_t *data = static_cast<uint8_t *>(arData);
   *reinterpret_cast<uint16_t *>(data + 0x12) = 0;
   *reinterpret_cast<uint32_t *>(data + 0x14) = 0;
-  typedef void (*Initialize)(void *, void *, uint32_t);
-  reinterpret_cast<Initialize>((*static_cast<void ***>(object))[49])(
-      object, arData, 0);
+  reinterpret_cast<NiAVObject*>(object)->UpdateSelectedDownwardPass(*reinterpret_cast<NiUpdateData*>(arData), 0);
   void *receiver = *reinterpret_cast<void **>(
       static_cast<uint8_t *>(object) + 0x28);
   if (receiver && !IsRequestForwardingSuppressed(
                       *reinterpret_cast<const uint32_t *>(data + 0x10))) {
-    typedef void (*Forward)(void *, void *);
-    reinterpret_cast<Forward>((*static_cast<void ***>(receiver))[66])(
-        receiver, arData);
+    reinterpret_cast<NiNode*>(receiver)->UpdateUpwardPass(*reinterpret_cast<NiUpdateData*>(arData));
   }
 }
 }   // namespace ns_NiAVObject_UpdateSelected
@@ -1984,7 +1973,7 @@ extern "C" bool NiAVObject_HasTransformController(Node_141ba4990* self)
     Node_141ba4990* pkCtrl = self->next;
     if (pkCtrl != nullptr) {
         do {
-            if (reinterpret_cast<bool (*)(Node_141ba4990*)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pkCtrl->vtable) + 0x160))(pkCtrl)) {
+            if (reinterpret_cast<NiTimeController*>(pkCtrl)->IsTransformController()) {
                 return true;
             }
             pkCtrl = pkCtrl->child;

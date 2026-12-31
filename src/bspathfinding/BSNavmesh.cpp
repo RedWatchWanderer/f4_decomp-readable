@@ -56,6 +56,9 @@
 #include "types/BSNavmeshObstacleUndoData.h"
 #include "enums/BSContainer.h"
 #include "enums/EDGE_EXTRA_INFO_TYPE.h"
+#include "shared/BSPathingStreamRead.h"
+#include "types/BSNavmeshObstacleData.h"
+#include "types/BSPathingStreamWrite.h"
 
 // @f4 0x1424ac700  bspathfinding/BSNavmesh.cpp:4064
 namespace ns_BSNavmeshWaypoint_Write {
@@ -8072,9 +8075,7 @@ struct BSPathingStreamRead {
 extern "C" bool BSPathingStreamRead_Read_BSNavmeshCoverEdge(BSPathingStreamRead* self, void* arRetVal)
 {
     uint32_t count;
-    void** vtable = self->vtable;
-    typedef void (*GetCountFn)(BSPathingStreamRead*, uint32_t*);
-    reinterpret_cast<GetCountFn>(vtable[4])(self, &count);
+    reinterpret_cast< ::BSPathingStreamRead*>(self)->DoRead(count);
     BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetSize(arRetVal, count);
     uint32_t i = 0;
     if (count > 0) {
@@ -8371,8 +8372,7 @@ extern "C" void BSNavmeshEdgeExtraInfo_Write(void* elem, void* dst);
 uint8_t BSPathingStreamWrite_Write_BSNavmeshEdgeExtraInfo(void* dst, uint8_t* arVal)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
-    typedef void (*ReserveFn)(void*, uint32_t);
-    (*reinterpret_cast<ReserveFn**>(dst))[32 / 8](dst, count);
+    reinterpret_cast<BSPathingStreamWrite*>(dst)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
@@ -8393,8 +8393,7 @@ extern "C" void BSNavmeshTriangle_Write(void* elem, void* dst);
 uint8_t BSPathingStreamWrite_Write_BSNavmeshTriangle(void* dst, uint8_t* arVal)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
-    typedef void (*ReserveFn)(void*, uint32_t);
-    (*reinterpret_cast<ReserveFn**>(dst))[32 / 8](dst, count);
+    reinterpret_cast<BSPathingStreamWrite*>(dst)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
@@ -8415,8 +8414,7 @@ extern "C" void BSNavmeshTriangleDoorPortal_Write(void* elem, void* dst);
 uint8_t BSPathingStreamWrite_Write_BSNavmeshTriangleDoorPortal(void* dst, uint8_t* arVal)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
-    typedef void (*ReserveFn)(void*, uint32_t);
-    (*reinterpret_cast<ReserveFn**>(dst))[32 / 8](dst, count);
+    reinterpret_cast<BSPathingStreamWrite*>(dst)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
@@ -10179,9 +10177,8 @@ static inline void HeapFree(void* ptr) {
 void* BSTScatterTableEntry_scalar_deleting_dtor_ushort_BSNavmeshObstacleData(void** self, uint32_t flags) {
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<BSNavmeshObstacleData*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -11942,9 +11939,7 @@ struct BSPathingStreamRead {
 extern "C" bool BSPathingStream_Trait_Read_BSNavmeshCoverEdge(BSPathingStreamRead* self, void* arRetVal)
 {
     uint32_t isize;
-    void** vtable = self->vtable;
-    typedef void (*GetCountFn)(BSPathingStreamRead*, uint32_t*);
-    reinterpret_cast<GetCountFn>(vtable[4])(self, &isize);
+    reinterpret_cast< ::BSPathingStreamRead*>(self)->DoRead(isize);
     BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
     uint32_t i = 0;
     if (isize > 0) {
@@ -13230,8 +13225,7 @@ extern "C" void BSNavmeshEdgeExtraInfo_Write(void* elem, void* dst);
 uint8_t BSPathingStream_Trait_Write_BSNavmeshEdgeExtraInfo(void* arStream, uint8_t* arVal)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
-    typedef void (*ReserveFn)(void*, uint32_t);
-    (*reinterpret_cast<ReserveFn**>(arStream))[32 / 8](arStream, count);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
@@ -13252,8 +13246,7 @@ extern "C" void BSNavmeshTriangle_Write(void* elem, void* dst);
 uint8_t BSPathingStream_Trait_Write_BSNavmeshTriangle(void* arStream, uint8_t* arVal)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
-    typedef void (*ReserveFn)(void*, uint32_t);
-    (*reinterpret_cast<ReserveFn**>(arStream))[32 / 8](arStream, count);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
@@ -13308,8 +13301,7 @@ extern "C" void BSNavmeshVertex_Write(void* elem, void* dst);
 uint8_t BSPathingStream_Trait_Write_BSNavmeshVertex(void* arStream, uint8_t* arVal)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
-    typedef void (*ReserveFn)(void*, uint32_t);
-    (*reinterpret_cast<ReserveFn**>(arStream))[32 / 8](arStream, count);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;

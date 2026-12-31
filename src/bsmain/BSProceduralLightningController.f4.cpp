@@ -13,6 +13,7 @@
 #include "types/NiInterpController.h"
 #include "types/NiShadeProperty.h"
 #include "types/NiTimeController.h"
+#include "types/BSProceduralLightningTasklet.h"
 
 // @f4 0x141cf5700  bsmain/BSProceduralLightningController.cpp:194
 namespace ns_BSProceduralLightningController_ctor {
@@ -452,11 +453,11 @@ void BSProceduralLightningTasklet::Process()
     self[0xc0] = (uint8_t)0x1;
     v1 = self + 0xbc;
     if (_InterlockedDecrement((long *)&*v1) == 0) {
-        ((void (*)(uint8_t *, uint64_t))((vfunc_t *)**(uint64_t **)self))(self,1);
+        delete (::BSProceduralLightningTasklet *)self;
     }
     v1 = self + 0xbc;
     if (_InterlockedDecrement((long *)&*v1) == 0) {
-        ((void (*)(uint8_t *, uint64_t))((vfunc_t *)**(uint64_t **)self))(self,1);
+        delete (::BSProceduralLightningTasklet *)self;
     }
     return;
 }

@@ -13,6 +13,7 @@
 #include "types/NiGeometry.h"
 #include "types/BSTriShape.h"
 #include "types/NiStream.h"
+#include "types/BSTextureSet.h"
 
 // @f4 0x1427bcd50  bsshader/BSShaderTextureSet.cpp:32
 namespace ns_BSTextureSet_LoadBinary {
@@ -291,7 +292,6 @@ public:
                          unsigned int auiPriority) const;
 };
 
-typedef const char* (*TextureNameFn)(const BSTextureSet* self, int textureType);
 
 // src: PC_PDB_2019 0x1427bce40
 void BSTextureSet::AttemptPrefetch(TextureHandle* apOutHandles, PrefetchArgs const* apArgsA,
@@ -305,8 +305,7 @@ void BSTextureSet::AttemptPrefetch(TextureHandle* apOutHandles, PrefetchArgs con
     do {
         const int textureType = args->eTextureType;
         const bool bSRGB = args->bSRGB;
-        TextureNameFn* vtbl = *(TextureNameFn* const*)this;
-        const char* name = vtbl[41](this, textureType);
+        const char* name = ((::BSTextureSet *)this)->GetTextureFilename(textureType);
         if (name != nullptr) {
             BSTextureDB::NameContext ctx(name);
             const char* resolved = ctx.m_resolved;

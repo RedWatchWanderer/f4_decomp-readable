@@ -1349,11 +1349,7 @@ void ThirdPersonState_Revert(__int64 a0)
     if (bone)
     {
         *(uint64_t*)(self + 0xe0) = zero;
-        if (_InterlockedDecrement((long*)((uint8_t*)bone + 8)) == 0)
-        {
-            void** vtable = *(void***)bone;
-            ((void (*)())vtable[1])();
-        }
+        ((NiAVObject *)bone)->DecRefCount();
     }
 
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
@@ -1611,9 +1607,7 @@ bool ThirdPersonState_CameraParentUpdate(ThirdPersonState* self, NiAVObject* apO
         updateData.unk08 = nullptr;
         updateData.unk10 = nullptr;
         updateData.unk18 = 0;
-        void** vtbl = *reinterpret_cast<void***>(apObj);
-        reinterpret_cast<void (*)(NiAVObject*, Cls_c*)>(
-            vtbl[0x1a0 / 8])(apObj, &updateData);
+        apObj->UpdateWorldData(reinterpret_cast<NiUpdateData*>(&updateData));
     }
     return true;
 }

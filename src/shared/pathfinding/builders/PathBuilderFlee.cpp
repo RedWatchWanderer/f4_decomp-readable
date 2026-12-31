@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "shared/PolymorphicObject.h"
 #include "types/PathingRequestFlee.h"
+#include "types/BSPathingRequest.h"
 
 // @f4 0x14079af50  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo {
@@ -223,7 +224,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlee(void* apThis, B
 	BSPathingRequest* pRequest = aspRequest->pPtr;
 	if (pRequest != 0)
 	{
-		unsigned int uType = ((unsigned int (__fastcall*)(BSPathingRequest*))(*(void***)pRequest)[1])(pRequest);
+		unsigned int uType = ((::BSPathingRequest *)pRequest)->GetType();
 		if (uType == PathingRequestFlee_GetClassType())
 		{
 			BSTSmartPointer_PathingRequestFlee spreq;

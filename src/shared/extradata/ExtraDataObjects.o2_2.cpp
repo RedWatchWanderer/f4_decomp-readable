@@ -2294,7 +2294,6 @@ int Lambda::operator()(bhkNPCollisionObject* apColObj)
 
 // @f4 0x1400cac70  shared/extradata/ExtraDataObjects.cpp:7338
 namespace ns_ExtraDataObjects_lambda_a9e2bb6b_operator_call {
-typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t);
 void InteractionUtils_CollectQualifyingSubgraphsForRace(uint64_t, uint32_t, uint8_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t ExtraDataObjects_lambda_a9e2bb6b_operator_call(uint64_t *self,int64_t *apRace)
@@ -2304,7 +2303,7 @@ uint64_t ExtraDataObjects_lambda_a9e2bb6b_operator_call(uint64_t *self,int64_t *
 
   if ((apRace != (int64_t *)0x0) && (*(char *)&((fields::TESForm *)apRace)->cFormType == '\x11')) {
     InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(0),(uint64_t)(0),(uint64_t)(*self),(uint64_t)(self[1]));
-    value1 = (char)((*reinterpret_cast<const StoredCallback1*>((*apRace + 0xe8)))((uint64_t)(apRace), (uint64_t)(0)));
+    value1 = (char)(reinterpret_cast<TESForm*>(apRace)->GetPlayable(nullptr));
     if (value1 != '\0') {
       InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(1),(uint64_t)(0),(uint64_t)(*self),(uint64_t)(self[1]));
     }

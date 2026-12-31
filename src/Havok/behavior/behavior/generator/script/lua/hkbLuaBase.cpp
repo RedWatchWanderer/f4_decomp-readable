@@ -5310,7 +5310,6 @@ void hkbLuaBase_hkVector4_isType(void* apArg1, void* apArg2)
 
 // @f4 0x1419fe080  Havok/behavior/behavior/generator/script/lua/hkbluavector4.cxx:219
 namespace ns_hkbLuaBase_hkVector4_gc {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hkbLuaBase_hkVector4_check(uint64_t, uint64_t);
@@ -5323,7 +5322,7 @@ uint64_t hkbLuaBase_hkVector4_gc(uint64_t L)
   check = hkbLuaBase_hkVector4_check((uint64_t)(L), (uint64_t)(1));
   if (check != 0) {
     value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value2 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value2 + 0x58)), (uint64_t)(check), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)check, 0x10);
   }
   return 0;
 }
@@ -6479,7 +6478,6 @@ void hkbLuaBase_hkQuaternion_isType(void* L, void* i)
 
 // @f4 0x1419ff180  Havok/behavior/behavior/generator/script/lua/hkbluaquaternion.cxx:170
 namespace ns_hkbLuaBase_hkQuaternion_gc {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hkbLuaBase_hkQuaternion_check(uint64_t, uint64_t);
@@ -6492,7 +6490,7 @@ uint64_t hkbLuaBase_hkQuaternion_gc(uint64_t L)
   check = hkbLuaBase_hkQuaternion_check((uint64_t)(L), (uint64_t)(1));
   if (check != 0) {
     value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value2 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value2 + 0x58)), (uint64_t)(check), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)check, 0x10);
   }
   return 0;
 }
@@ -7609,7 +7607,6 @@ void hkbLuaBase_hkQsTransform_isType(void* L, void* i)
 
 // @f4 0x141a00fe0  Havok/behavior/behavior/generator/script/lua/hkbluaqstransform.cxx:195
 namespace ns_hkbLuaBase_hkQsTransform_gc {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hkbLuaBase_hkQsTransform_check(uint64_t, uint64_t);
@@ -7622,7 +7619,7 @@ uint64_t hkbLuaBase_hkQsTransform_gc(uint64_t L)
   check = hkbLuaBase_hkQsTransform_check((uint64_t)(L), (uint64_t)(1));
   if (check != 0) {
     value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value2 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value2 + 0x58)), (uint64_t)(check), (uint64_t)(0x30));
+    (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)check, 0x30);
   }
   return 0;
 }
@@ -8283,7 +8280,6 @@ void hkbBehaviorGraph::setVariableValueWord(int externalVariableIndex, bool valu
 
 // @f4 0x141a02100  Havok/common/base/math/qstransform/hkQsTransformf.h:30
 namespace ns_hkQsTransformf_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -8292,7 +8288,7 @@ void hkQsTransformf_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x30));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
   return;
 }
 }   // namespace ns_hkQsTransformf_operator_new

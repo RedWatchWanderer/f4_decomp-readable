@@ -111,6 +111,7 @@
 #include "enums/INTERACTION_EXIT.h"
 #include "enums/IO_TASK_PRIORITY.h"
 #include "types/BGSHeadPart.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140e5ca00  game/ai/AIProcess_High.cpp:11139
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
@@ -2776,7 +2777,7 @@ bool RequestDefaultSubGraph_AIProcess_High(int64_t arActorC,uint64_t arePriority
     uint64_t *spmanager;
 
     spmanager = (uint64_t *)0x0;
-    v2 = (*(char (**)(int64_t, uint64_t * *))(*(int64_t *)(arActorC + 0x48) + 0x20))(arActorC + 0x48,&spmanager);
+    v2 = ((IAnimationGraphManagerHolder *)(arActorC + 0x48))->GetAnimationGraphManagerImpl(*(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> *)&spmanager);
     if (v2 != '\0') {
         v2 = RequestDefaultSubGraph_BSAnimationGraphManager(arActorC,spmanager,arePriorityC,arSubGraphHandle,arSubGraphID);
         if (v2 != '\0') {
@@ -3624,7 +3625,7 @@ bool CheckShouldAggro(Actor* apOwner, Actor* apTarget)  // src: PDB 1.10.155 ('a
                     return false;
                 }
             }
-            if ((char)((char(__fastcall*)(Actor*, int))(*(void***)apTarget)[0x600 / 8])(apTarget, 0))
+            if ((char)((::Actor *)apTarget)->IsDead(false))
             {
                 return false;
             }

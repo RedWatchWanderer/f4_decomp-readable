@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <math.h>
+#include "types/Scaleform_GFx_DisplayObject.h"
 
 // @f4 0x1423c9830  Scaleform/render/Render_Matrix2x4.h:847
 namespace ns_Scaleform_Render_Matrix2x4_double_Append_NonOpt {
@@ -830,7 +831,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_appendTranslation
 
 // @f4 0x1423cdf60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:99
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint64_t security_cookie;
 extern void Scaleform_Render_Cxform_ctor(uint64_t);
 extern void Scaleform_Render_Cxform_Normalize(uint64_t);
@@ -857,7 +857,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformSet(int64_t sel
       Scaleform_Render_Cxform_Normalize((uint64_t)(frame38));
     }
     Scaleform_GFx_DisplayObjectBase_SetCxform((uint64_t)(*(uint64_t *)(self + 0x40)), (uint64_t)(frame38));
-    ((Callback2V)(*(uint64_t *)(**(int64_t **)(self + 0x40) + 0x1a8)))((uint64_t)(*(int64_t **)(self + 0x40)), (uint64_t)(0));
+    (*(Scaleform::GFx::DisplayObject **)(self + 0x40))->SetAcceptAnimMoves(false);
   }
   return;
 }

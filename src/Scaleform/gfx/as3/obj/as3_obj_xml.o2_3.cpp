@@ -11,6 +11,7 @@
 #include "shared/FirstBase.h"
 #include "shared/SecondBase.h"
 #include "shared/ASStringNode.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x14219ae30  Scaleform/gfx/as3/obj/as3_obj_function.cpp:316
 namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_PushResult {
@@ -179,12 +180,11 @@ void Scaleform_DelegatedFile_Read(Object* apArg1)
 
 // @f4 0x14219aef0  Scaleform/kernel/sf_allocator.h:158
 namespace ns_Scaleform_AllocatorBaseLH_328_Realloc {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_AllocatorBaseLH_328_Realloc(uint64_t p,uint64_t newSize)
 {
-                     ((Callback3V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x58)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(p), (uint64_t)(newSize));
+                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Realloc((void *)p, (uint64_t)(newSize));
   return;
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_328_Realloc
@@ -10615,8 +10615,7 @@ public:
         DataDesc* d = (DataDesc*)((uintptr_t)pData & ~(uintptr_t)3);
         if (_InterlockedDecrement(&d->RefCount) == 0) {
             void* alloc = Scaleform_Memory_pGlobalHeap;
-            void** vt = *(void***)alloc;
-            ((void (*)(void*, void*))vt[0x60 / 8])(alloc, d);
+            ((::Scaleform::MemoryHeap *)alloc)->Free(d);
         }
     }
 };
@@ -10972,7 +10971,7 @@ void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_encodeURIComponent(uint8_t* 
     }
     t10 = h8;
     if ((_InterlockedDecrement((long*)((uint8_t*)(uint8_t*)(t10 & 0xfffffffffffffffcull) + 0x8)) == 0)) {
-        ((void (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)Scaleform_Memory_pGlobalHeap) + 0x60))(Scaleform_Memory_pGlobalHeap, (uint8_t*)(t10 & 0xfffffffffffffffcull));
+        ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)(t10 & 0xfffffffffffffffcull));
     }
 }
 

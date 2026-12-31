@@ -360,8 +360,7 @@ extern "C" bool NiObjectNET_IsEqual(Cls_141b976f0* self, Cls_141b976f0* other)
         return false;
     }
     while (pkControl0 != nullptr && pkControl1 != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(pkControl0);
-        bool r = reinterpret_cast<bool(*)(void*, void*)>(vtbl[0x1f])(pkControl0, pkControl1);
+        bool r = reinterpret_cast<NiTimeController*>(pkControl0)->IsEqual(reinterpret_cast<NiObject*>(pkControl1));
         if (!r) {
             return false;
         }

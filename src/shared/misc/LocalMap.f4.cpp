@@ -94,8 +94,7 @@ public:
 
   char nodeData[0x140 - sizeof(NiRefObject)];
   void AttachChild(NiCamera *camera, bool first) {
-    typedef void (*Attach)(NiNode *, NiCamera *, bool);
-    (*reinterpret_cast<Attach **>(this))[58](this, camera, first);
+    reinterpret_cast< ::NiNode*>(this)->AttachChild(reinterpret_cast<NiAVObject*>(camera), first);
   }
 };
 extern const NiPoint3 NiPoint3_ZERO;

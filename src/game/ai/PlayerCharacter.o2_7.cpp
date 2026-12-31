@@ -82,7 +82,7 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
         }
         createHandle = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)(&home_10),this_00);
         *(uint32_t *)arRefHandleToSet = *(uint32_t *)createHandle;
-        (*(void (**)(uint8_t *, uint64_t))(*(int64_t *)this_00 + 0x550))(this_00,pXMarkerHeading);
+        ((TESObjectREFR *)this_00)->SetObjectReference((TESBoundObject *)pXMarkerHeading);
         ((TESForm *)(this_00))->SetTemporary();
     }
     *(uint32_t *)(this_00 + 0xd0) = *arLocation;

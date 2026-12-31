@@ -675,9 +675,8 @@ void NiPoint3Interpolator_SetPoint3Data(RefHolder* holder, RefObject* pkPoint3Da
 
         holder->object = pkPoint3Data;
 
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0) {
-            void* vtable = previous->vtable;
-            ((void(__fastcall*)(RefObject*))((*(void***)((char*)vtable + 8))))(previous);
+        if (previous != 0) {
+            ((NiPosData *)previous)->DecRefCount();
         }
     }
 }

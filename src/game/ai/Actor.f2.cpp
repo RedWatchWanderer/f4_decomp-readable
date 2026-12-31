@@ -790,8 +790,8 @@ void Actor::SetParentCell(TESObjectCELL * apCell)
                 }
             }
             else {
-                if (((!(*(int64_t *)(self + 0xf0) != 0 ? (bool)(*(uint8_t *)(*(int64_t *)(self + 0xf0) + 0x20) & 1) : false)) && (v4 = (*(int64_t (**)(uint8_t *))(*(int64_t *)self + 0x460))(self), v4 != 0)) && ((((this_00 == (uint8_t *)0x0 || (1 < (uint8_t)((char)this_00[0x44] - 7U))) && ((uint8_t)((char)a1[0x44] - 7U) <= 1)) && (v1 = Workshop::IsMovingItem(*(TESObjectREFR *)(self)), !v1)))) {
-                    (*(void (**)(uint8_t *))(*(int64_t *)self + 0x428))(self);
+                if (((!(*(int64_t *)(self + 0xf0) != 0 ? (bool)(*(uint8_t *)(*(int64_t *)(self + 0xf0) + 0x20) & 1) : false)) && (v4 = (int64_t)((::Actor *)self)->Get3D(), v4 != 0)) && ((((this_00 == (uint8_t *)0x0 || (1 < (uint8_t)((char)this_00[0x44] - 7U))) && ((uint8_t)((char)a1[0x44] - 7U) <= 1)) && (v1 = Workshop::IsMovingItem(*(TESObjectREFR *)(self)), !v1)))) {
+                    ((::Actor *)self)->InitHavok();
                 }
             }
         }
@@ -3201,8 +3201,7 @@ extern "C" float Actor_GetFlyRunSpeed(Actor* self)
     } else {
         rdi = nullptr;
     }
-    void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(self) + 0x128);
-    uint8_t al = reinterpret_cast<uint8_t(*)(void*)>(vtbl[0x1f])(reinterpret_cast<uint8_t*>(self) + 0x128);
+    uint8_t al = reinterpret_cast<ActorState*>(reinterpret_cast<uint8_t*>(self) + 0x128)->DoGetSprinting();
     float r = GamePlayFormulas_GetActorFlyRunSpeed(rdi, xmm6, 0, al);
     float s = TESObjectREFR_GetScale(self);
     return s * r;

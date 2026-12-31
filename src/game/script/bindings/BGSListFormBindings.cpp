@@ -9,6 +9,7 @@
 #include "shared/PapyrusVariable.h"
 #include "TESForm.h"
 #include "types/BGSListForm.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413d35c0  game/script/bindings/BGSListFormBindings.cpp:22
 // src: STRING "FormList" (the script object type name it passes); reasoned name. It forwards the type id 0x5E and
@@ -16,8 +17,7 @@
 void GameScript_BindListFormTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x5E, "FormList");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x5E, "FormList");
 }
 
 // @f4 0x1413d35e0  game/script/bindings/BGSListFormBindings.cpp:34

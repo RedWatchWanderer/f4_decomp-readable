@@ -5598,7 +5598,6 @@ void SettingT_INISettingCollection_InitCollection();                    // initi
 __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_TESObjectLAND_sDefaultLandDiffuseTexture();                    // atexit destructor for the setting
 
-typedef void (*AddSettingFn)(void* collection, void* setting);
 
 __int64 init_TESObjectLAND_sDefaultLandDiffuseTexture()
 {
@@ -5608,8 +5607,7 @@ __int64 init_TESObjectLAND_sDefaultLandDiffuseTexture()
     SettingT_INISettingCollection_InitCollection();
 
     void* collection = (void*)SettingT_INISettingCollection_pCollection;
-    AddSettingFn* vtable = *(AddSettingFn**)collection;
-    vtable[1](collection, TESObjectLAND_sDefaultLandDiffuseTexture);
+    ((INISettingCollection *)collection)->Add((Setting *)TESObjectLAND_sDefaultLandDiffuseTexture);
 
     etMemContextS = savedGuard;
 

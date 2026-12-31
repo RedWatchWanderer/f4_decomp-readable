@@ -1,5 +1,6 @@
 // Functions of bsanimation/AnimationSpeedInformation in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/INISettingCollection.h"
 
 // @f4 0x142ae0dc0  bsanimation/AnimationSpeedInformation.cpp:19
 extern "C" __declspec(thread) uint32_t etMemContextS;
@@ -15,7 +16,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fSameBinAdjustmentFactorS);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSameBinAdjustmentFactorS);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSameBinAdjustmentFactorS);
 }

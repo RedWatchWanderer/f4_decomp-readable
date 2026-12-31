@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "shared/Matrix3x4.h"
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x14244ae40
 namespace f4m_14244ae40 {
@@ -2082,8 +2083,7 @@ extern "C" void* Scaleform_Render_CacheEffect_scalar_deleting_dtor(void* self, u
     *reinterpret_cast<void**>(self) = &Scaleform_Render_CacheEffect_vftable;
     if (flags & 1) {
         void* mgr = Scaleform_Memory_pGlobalHeap;
-        void** vtable = *reinterpret_cast<void***>(mgr);
-        reinterpret_cast<void(*)(void*, void*)>(vtable[0xC])(mgr, self);
+        reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(self);
     }
     return self;
 }

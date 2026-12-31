@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "shared/ManagedObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140ce8940  game/savegame/BGSSaveLoadGlobalFunc.cpp:19
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(void* self, const char* str);
@@ -27,9 +28,8 @@ extern "C" Cls* ListChildren(Cls* self, void* arg)
 {
     self->data = nullptr;
     self->size = 0;
-    void** vtbl = *reinterpret_cast<void***>(arg);
     Src* src = reinterpret_cast<Src*>(
-        reinterpret_cast<void*(*)(void*)>(vtbl[4])(arg));
+        reinterpret_cast<NiAVObject*>(arg)->IsNode());
     if (src != nullptr && 0 < src->count) {
         uint32_t i = 0;
         do {

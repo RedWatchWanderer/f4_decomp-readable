@@ -3691,10 +3691,8 @@ struct BSMultiBound {
 
 extern "C" bool TESObjectREFR_QBoundInsideMultibound(TESObjectREFR* self, BSMultiBound* apBound)
 {
-    void** vt = *reinterpret_cast<void***>(self);
-    typedef void* (__fastcall *Fn0)(TESObjectREFR*);
     Cls_b* p3D = static_cast<Cls_b*>(
-        reinterpret_cast<Fn0>(vt[0x460 / 8])(self));
+        (void *)self->Get3D());
     if (p3D == nullptr || p3D->unk0bc == 0) {
         return false;
     }
@@ -4447,10 +4445,10 @@ char __fastcall TESObjectREFR_CheckUsesExternalEmittance(TESObjectREFR* self) {
         }
     }
 
-    void* p3D = ((void* (__fastcall*)(TESObjectREFR*))((void**)self->vtable)[0x460 / 8])(self);
+    void* p3D = ((::TESObjectREFR *)self)->Get3D();
 
     if (p3D != nullptr) {
-        void* p3D_2 = ((void* (__fastcall*)(TESObjectREFR*))((void**)self->vtable)[0x460 / 8])(self);
+        void* p3D_2 = ((::TESObjectREFR *)self)->Get3D();
         char bemits = FindEmittanceProperty(p3D_2);
 
         if (!bemits) {
@@ -4715,7 +4713,7 @@ void TESObjectREFR::SetLinkedRef(TESObjectREFR * apRef, BGSKeyword * apKeyword)
 
     this_00 = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(self + 0x100)))->GetLinkedRef((BGSKeyword *)(a2), true)));
     if (this_00 != a1) {
-        (*(void (**)(uint8_t *, uint64_t))(*(int64_t *)self + 0x68))(self,0x100);
+        ((::TESObjectREFR *)self)->AddChange(0x100);
         ((ExtraDataList *)(*(uint8_t **)(self + 0x100)))->SetLinkedRefData((TESObjectREFR *)(a1), (BGSKeyword *)(a2), false);
         if ((bit_3(*(uint32_t *)(self + 0x10))) && ((!bit_14(*(uint32_t *)(self + 0x10)) || (*(int64_t *)(self + 0xe0) == pSplineEndpointMarker)))) {
             uint32_t hthis;
@@ -6851,13 +6849,11 @@ void RemoveAttachedRefController(TESObjectREFR& arRef) throw()
 
 // @f4 0x140484550  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:4038
 namespace ns_TESObjectREFR_ExtraData_lambda_62b214dc_operator_call {
-typedef uint64_t (*MemberCallback_16)(uint64_t);
 uint64_t TESObjectREFR_GetRefSavedFormTypeForBaseObject(uint64_t);
 
 uint64_t TESObjectREFR_ExtraData_lambda_62b214dc_operator_call(uint64_t self, uint64_t apForm)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(apForm);
-    const uint64_t callResult221 = (*reinterpret_cast<const MemberCallback_16*>(value101 + 0x170))(apForm);
+    const uint64_t callResult221 = reinterpret_cast<TESForm*>(apForm)->IsBoundObject();
     if (!(static_cast<uint8_t>(callResult221) == 0)) {
         const uint64_t callResult351 = TESObjectREFR_GetRefSavedFormTypeForBaseObject(apForm);
         const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self + 0x8);

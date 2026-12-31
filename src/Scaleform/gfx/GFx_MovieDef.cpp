@@ -19,6 +19,9 @@
 #include "shared/RefCounted.h"
 #include "shared/RefObject.h"
 #include "shared/Resource.h"
+#include "types/Scaleform_GFx_StateBag.h"
+#include "types/Scaleform_MemoryHeap.h"
+#include "types/Scaleform_Render_MeshProvider.h"
 
 // @f4 0x1421ed1e0  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor {
@@ -35,7 +38,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor(ObjectSlo
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor
 
 // @f4 0x1421ed220  Scaleform/kernel/SF_RefCount.h:409
-typedef void (*Callback1V)(uint64_t);
 
 int64_t * Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_ctor_GFx_MovieDef(int64_t *self,int64_t *src)
 {
@@ -43,7 +45,7 @@ int64_t * Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_ctor_GFx_MovieDef(int
 
   value1 = *src;
   if (value1 != 0) {
-    ((Callback1V)(*(uint64_t *)(*(int64_t *)(value1 + 0x10) + 8)))((uint64_t)(value1 + 0x10));
+    ((Scaleform::Render::MeshProvider *)(value1 + 0x10))->AddRef();
   }
   *self = *src;
   return self;
@@ -3548,7 +3550,6 @@ uint64_t * Scaleform_HashNode_ctor_GFx_MovieDef(uint64_t *self,uint64_t *src)
 }
 
 // @f4 0x1421f0630  Scaleform/kernel/sf_hash.h:1148
-typedef void (*Callback1V)(uint64_t);
 
 uint64_t * Scaleform_HashNode_ctor_Render_ShapeMeshProvider_Ptr_FixedSizeHash_NodeRef(uint64_t *self,uint64_t *src)
 {
@@ -3559,7 +3560,7 @@ uint64_t * Scaleform_HashNode_ctor_Render_ShapeMeshProvider_Ptr_FixedSizeHash_No
   value1 = (int64_t *)src[1];
   value2 = *value1;
   if (value2 != 0) {
-    ((Callback1V)(*(uint64_t *)(*(int64_t *)(value2 + 0x10) + 8)))((uint64_t)(value2 + 0x10));
+    ((Scaleform::Render::MeshProvider *)(value2 + 0x10))->AddRef();
   }
   self[1] = *value1;
   return self;
@@ -3753,7 +3754,6 @@ void* Scaleform_HashsetCachedEntry_ctor_String_NoCaseHashFunctor_int64(Object* a
 }   // namespace ns_Scaleform_HashsetCachedEntry_ctor_String_NoCaseHashFunctor_int64
 
 // @f4 0x1421f0920  Scaleform/kernel/sf_hash.h:1234
-typedef void (*Callback1V)(uint64_t);
 
 uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_int64(uint64_t *self,uint64_t *key,uint64_t next)
 {
@@ -3763,14 +3763,13 @@ uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_in
   self[2] = *key;
   value1 = key[1];
   if (value1 != 0) {
-    ((Callback1V)(*(uint64_t *)(*(int64_t *)(value1 + 0x10) + 8)))((uint64_t)(value1 + 0x10));
+    ((Scaleform::Render::MeshProvider *)(value1 + 0x10))->AddRef();
   }
   self[3] = key[1];
   return self;
 }
 
 // @f4 0x1421f0970  Scaleform/kernel/sf_hash.h:1236
-typedef void (*Callback1V)(uint64_t);
 
 uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_NodeRef(uint64_t *self,uint64_t *keyRef,uint64_t next)
 {
@@ -3782,7 +3781,7 @@ uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_No
   value1 = (int64_t *)keyRef[1];
   value2 = *value1;
   if (value2 != 0) {
-    ((Callback1V)(*(uint64_t *)(*(int64_t *)(value2 + 0x10) + 8)))((uint64_t)(value2 + 0x10));
+    ((Scaleform::Render::MeshProvider *)(value2 + 0x10))->AddRef();
   }
   self[3] = *value1;
   return self;
@@ -3790,7 +3789,6 @@ uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_No
 
 // @f4 0x1421f09c0  Scaleform/kernel/sf_hash.h:1232
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_Render_GFx_MovieDef {
-typedef void (*Callback1V)(uint64_t);
 
 uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_FixedSizeHash(uint64_t *self,uint64_t *e)
 {
@@ -3801,7 +3799,7 @@ uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_Fi
   self[2] = e[2];
   value1 = e[3];
   if (value1 != 0) {
-    ((Callback1V)(*(uint64_t *)(*(int64_t *)(value1 + 0x10) + 8)))((uint64_t)(value1 + 0x10));
+    ((Scaleform::Render::MeshProvider *)(value1 + 0x10))->AddRef();
   }
   self[3] = e[3];
   return self;
@@ -7736,7 +7734,7 @@ void Scaleform_HashNode_operator_assign_Render_ShapeMeshProvider_Ptr_FixedSizeHa
   value1 = (int64_t *)src[1];
   value2 = *value1;
   if (value2 != 0) {
-    ((Callback1V)(*(uint64_t *)(*(int64_t *)(value2 + 0x10) + 8)))((uint64_t)(value2 + 0x10));
+    ((Scaleform::Render::MeshProvider *)(value2 + 0x10))->AddRef();
   }
   value2 = self[1];
   if (value2 != 0) {
@@ -8854,16 +8852,15 @@ void Scaleform_String_NoCaseHashFunctor_operator_call(void* unused, void** data)
 
 // @f4 0x1421f56c0
 namespace ns_Scaleform_ArrayLH_scalar_deleting_dtor_MovieDataDef {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_ConstructorMov_DestructArray_SceneInfo(uint64_t, uint64_t);
 
 uint64_t * Scaleform_ArrayLH_scalar_deleting_dtor_MovieDataDef(uint64_t *argument1,uint32_t argument2)
 {
   Scaleform_ConstructorMov_DestructArray_SceneInfo((uint64_t)(*argument1), (uint64_t)(argument1[1]));
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*argument1));
+  ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*argument1);
   if ((argument2 & 1) != 0) {
-    ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1));
+    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1);
   }
   return argument1;
 }
@@ -9845,8 +9842,7 @@ LoadUpdateSync* Scaleform_GFx_LoadUpdateSync_scalar_deleting_dtor(LoadUpdateSync
     if (flags & 1)
     {
         void* manager = Scaleform_Memory_pGlobalHeap;
-        void** vtbl = *(void***)manager;
-        ((void(__fastcall*)(void*, LoadUpdateSync*))vtbl[0x60 / 8])(manager, self);
+        ((Scaleform::MemoryHeap *)manager)->Free(self);
     }
 
     return self;
@@ -10765,14 +10761,13 @@ void Scaleform_GFx_MovieDefImpl_BindTaskData_AddResourceImportMovie(Scaleform::G
 
 // @f4 0x1421f6800  Scaleform/gfx/GFx_MovieDef.cpp:101
 namespace ns_Scaleform_GFx_DataAllocator_AllocIndividual {
-typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 
 uint64_t * Scaleform_GFx_DataAllocator_AllocIndividual(int64_t self,unsigned __int64 bytes)
 {
   uint64_t *value1;
 
   value1 = (uint64_t *)
-           ((Callback3R)(*(uint64_t *)(**(int64_t **)(self + 0x18) + 0x50)))((uint64_t)(*(int64_t **)(self + 0x18)), (uint64_t)(bytes + 8), (uint64_t)(0));
+           (*(Scaleform::MemoryHeap **)(self + 0x18))->Alloc((uint64_t)(bytes + 8), nullptr);
   if (value1 == (uint64_t *)0x0) {
     return (uint64_t *)0x0;
   }
@@ -13476,13 +13471,12 @@ void* Scaleform_Hash_Get_ResourceId(Container* container)
 
 // @f4 0x1421f93c0  Scaleform/gfx/GFx_Loader.h:1438
 namespace ns_Scaleform_GFx_StateBag_GetAS2Support {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 
 uint64_t * Scaleform_GFx_StateBag_GetAS2Support(int64_t *argument1,uint64_t *argument2)
 {
   uint64_t value1;
 
-  value1 = ((Callback2R)(*(uint64_t *)(*argument1 + 0x18)))((uint64_t)(argument1), (uint64_t)(0x26));
+  value1 = (uint64_t)((Scaleform::GFx::StateBag *)argument1)->GetStateAddRef(0x26);
   *argument2 = value1;
   return argument2;
 }

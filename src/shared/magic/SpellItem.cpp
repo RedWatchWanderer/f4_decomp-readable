@@ -15,6 +15,8 @@
 #include "types/BGSEquipSlot.h"
 #include "enums/BSContainer.h"
 #include "enums/MagicSystem.h"
+#include "types/BGSEquipType.h"
+#include "types/SpellItem.h"
 
 // @f4 0x14007d200  bsmain/BSModelDB.h:365
 namespace ns_SpellItem_lambda_3763db3e_ctor {
@@ -248,7 +250,7 @@ void SpellItem::InitItemImpl()
         ((MagicItem *)(self))->MagicItem::InitItemImpl();
         v1 = (*(int64_t (**)(uint8_t *, uint32_t))(*(int64_t *)(self + 0xd0) + 0x38))(self + 0xd0,0);
         if (v1 == 0) {
-            (*(void (**)(uint8_t *, uint64_t))(*(int64_t *)(self + 0xd0) + 0x40))(self + 0xd0,SpellEquipSlot_pForm);
+            ((BGSEquipType *)(self + 0xd0))->SetEquipSlot((BGSEquipSlot *)SpellEquipSlot_pForm);
         }
         v4 = *(uint64_t *)(self + 0x128);
         uiID = (uint32_t)v4;
@@ -1056,9 +1058,7 @@ extern float MagicFormulas_AdjustMagicSpellCost(void *component, float value, in
 
 // src: RTTI ScrollItem; reasoned adjustment using an actor property index.
 void ApplyScrollPropertyAdjustment(void *scroll, float *arfCost, void *apActor) {
-  typedef const uint8_t *(*Query)(void *);
-  const uint8_t *property = reinterpret_cast<Query>(
-      (*static_cast<void ***>(scroll))[122])(scroll);
+  const uint8_t *property = reinterpret_cast<const uint8_t*>(reinterpret_cast<SpellItem*>(scroll)->GetAssociatedSkill());
   if (apActor && property &&
       *reinterpret_cast<const uint32_t *>(property + 0x170) == 2) {
     void *component = static_cast<uint8_t *>(apActor) + 0x58;

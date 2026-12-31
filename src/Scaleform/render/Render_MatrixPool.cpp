@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <string.h>
 #include <stdint.h>
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x14233f150  Scaleform/render/Render_MatrixPool.cpp:401
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_ctor {
@@ -703,8 +704,7 @@ extern "C" void Scaleform_Render_MatrixPoolImpl_EntryHandle_ReleaseHandle(Node* 
     r8->prev = reinterpret_cast<Node*>(0xffffffffffffffffULL);
     r8->next = reinterpret_cast<Node*>(0xffffffffffffffffULL);
     rcx = static_cast<Node*>(Scaleform_Memory_pGlobalHeap);
-    void** vtbl = *reinterpret_cast<void***>(rcx);
-    reinterpret_cast<void(*)(void*, Node*)>(vtbl[0xc])(rcx, r8);
+    reinterpret_cast<Scaleform::MemoryHeap*>(rcx)->Free(r8);
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandle_ReleaseHandle
 

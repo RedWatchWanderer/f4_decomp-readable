@@ -5,6 +5,7 @@
 #include <string.h>
 #include "shared/Counted.h"
 #include "shared/MemoryHeap.h"
+#include "types/Scaleform_Render_MeshProvider.h"
 
 // @f4 0x14231faf0  Scaleform/gfx/GFx_ShapeSwf.h:196
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_ShapeDataBase {
@@ -333,7 +334,7 @@ void Scaleform_GFx_MorphCharacterDef_dtor(uint8_t* self)
     }
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ShapeBaseCharacterDef_vftable;
     if ((((uint64_t*)(self + 0x20))[0] != (uint64_t)0)) {
-        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x20) + 0x10) + 0x10))((*(uint64_t*)(self + 0x20) + (uint64_t)0x10));
+        ((Scaleform::Render::MeshProvider *)(*(uint64_t*)(self + 0x20) + (uint64_t)0x10))->Release();
     }
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_Resource_vftable;
 }

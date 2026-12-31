@@ -17,7 +17,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &Projectile_fMostCommonRadius2S);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&Projectile_fMostCommonRadius2S);
     etMemContextS = prev;
     atexit_atonexit(atexit_Projectile_fMostCommonRadius2S);
 }
@@ -37,7 +37,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &Projectile_fMostCommonRadius3S);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&Projectile_fMostCommonRadius3S);
     etMemContextS = prev;
     atexit_atonexit(atexit_Projectile_fMostCommonRadius3S);
 }

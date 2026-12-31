@@ -157,7 +157,6 @@ uint64_t hkProcessFactory_createProcess_int(int64_t self,int tag,uint64_t contex
 
 // @f4 0x1419d1200  Havok/common/visualize/hkProcessFactory.cpp:105
 namespace ns_hkProcessFactorycreate {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkProcessFactory_ctor(uint64_t);
@@ -167,7 +166,7 @@ void hkProcessFactorycreate(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x30));
+  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
   if (value1 == 0) {
     return;
   }

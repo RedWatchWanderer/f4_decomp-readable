@@ -28,6 +28,7 @@
 #include "types/CustomActorPackageData.h"
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include "enums/BSContainer.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x1406e8250  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -819,9 +820,7 @@ extern "C" void BGSProcedureLockUnlockExecState_RecycleChildren(BGSProcedureLock
 {
     void* p = self->pLocation;
     if (p != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(p);
-        typedef void* (*FnB8)(void*);
-        void* r = reinterpret_cast<FnB8>(vtable[0x17])(p);
+        void* r = (void *)(&((::IAIWorldLocation *)p)->QType());
         void* a = BSTSingletonImplicit_QInstance_IAIWorldLocation();
         void* b = BSTFactoryManager_GetFactory_IAIWorldLocation(a, r);
         if (b != nullptr) {

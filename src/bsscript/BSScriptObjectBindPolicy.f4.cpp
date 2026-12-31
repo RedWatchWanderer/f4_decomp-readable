@@ -27,6 +27,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
+#include "types/BSScript_IVMObjectBindInterface.h"
 
 // @f4 0x1426e2200  bsscript/BSScriptObjectBindPolicy.cpp:480
 namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoDiff {
@@ -4508,7 +4509,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
                     v3 = *v6;
                     if (v3 != *(int64_t *)(aFunctor + 8)) {
                         MemoryContextScope ctx0(0x16);
-                        (*(void (**)(int64_t *, int64_t))(**(int64_t **)aFunctor + 0x28))(*(int64_t **)aFunctor,v3);
+                        (*(::BSScript::IVMObjectBindInterface **)aFunctor)->RemoveAllBoundObjects(v3);
                     }
                     int64_t *pv = v6 + 1;
                     v6[3] = 0;

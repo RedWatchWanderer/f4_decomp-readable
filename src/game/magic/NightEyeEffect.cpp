@@ -14,6 +14,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "enums/EffectArchetypes.h"
+#include "MagicTarget.h"
 
 // @f4 0x140c76d90  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -158,12 +159,10 @@ void NightEyeEffect_Finish(char* self)
 {
     ValueModifierEffect_Finish();
     char* value2 = *reinterpret_cast<char**>((self + 0x58));
-    char* value3 = *reinterpret_cast<char**>(value2);
-    char* result4 = (*reinterpret_cast<char* (***)(char*)>(value2))[2](value2);
+    char* result4 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(value2)->GetTargetStatsObject());
     if (result4 != 0) {
         char* value5 = *reinterpret_cast<char**>((self + 0x58));
-        char* value6 = *reinterpret_cast<char**>(value5);
-        (*reinterpret_cast<void (***)(char*)>(value5))[2](value5);
+        reinterpret_cast<MagicTarget*>(value5)->GetTargetStatsObject();
     }
 }
 

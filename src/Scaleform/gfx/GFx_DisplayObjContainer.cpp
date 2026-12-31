@@ -4,6 +4,8 @@
 #include <string.h>
 #include "shared/ObjectSlot.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "types/Scaleform_GFx_MovieDefRootNode.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142208720  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -129,7 +131,6 @@ void Scaleform_GFx_DisplayList_dtor(DisplayList* apArg1)
 
 // @f4 0x142208840  Scaleform/gfx/GFx_DisplayObjContainer.cpp:38
 namespace ns_Scaleform_GFx_DisplayObjContainer_dtor {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t Scaleform_GFx_DisplayObjContainer_vftable_RefCountBaseWeakSupport[];
 extern uint8_t Scaleform_GFx_DisplayObjContainer_vftable_LogBase[];
 extern int64_t * Scaleform_Memory_pGlobalHeap;
@@ -155,7 +156,7 @@ void Scaleform_GFx_DisplayObjContainer_dtor(uint64_t *self)
       *(uint64_t *)(*(int64_t *)(value2 + 0x10) + 8) = *(uint64_t *)(value2 + 8);
       value3 = (uint64_t *)self[0x21];
       if (value3 != (uint64_t *)0x0) {
-        ((Callback2V)(*(uint64_t *)*value3))((uint64_t)(value3), (uint64_t)(1));
+        delete (Scaleform::GFx::MovieDefRootNode *)value3;
       }
     }
   }
@@ -163,8 +164,8 @@ void Scaleform_GFx_DisplayObjContainer_dtor(uint64_t *self)
   Scaleform_GFx_DisplayObjectBase_SetDirtyFlag((uint64_t)(self));
   value3 = (uint64_t *)self[0x1e];
   if (value3 != (uint64_t *)0x0) {
-    ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*value3));
-    ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value3));
+    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*value3);
+    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value3);
   }
   Scaleform_ArrayDataBase_dtor_DisplayEntry((uint64_t)(self + 0x1b));
   Scaleform_GFx_InteractiveObject_dtor((uint64_t)(self));

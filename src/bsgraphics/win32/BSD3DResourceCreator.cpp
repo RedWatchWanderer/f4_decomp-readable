@@ -3941,8 +3941,7 @@ extern "C" void BSD3DResourceCreator_ReleaseSRVRequested_Texture(Texture* apText
         } while (val != 0);
     }
     void* p = apTexture->pSRView;
-    void** vtbl = *reinterpret_cast<void***>(p);
-    reinterpret_cast<void(*)(void*)>(vtbl[2])(p);
+    reinterpret_cast<ID3D11ShaderResourceView*>(p)->Release();
     apTexture->pSRView = nullptr;
 }
 }   // namespace ns_BSD3DResourceCreator_ReleaseSRVRequested_Texture
@@ -5931,8 +5930,7 @@ void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_dtor(D3DBufferHeap* self
 
     if (self->unk120 != 0)
     {
-        void** vtbl = *(void***)self->unk120;
-        ((void(*)(void*))vtbl[2])((void*)self->unk120);
+        ((ID3D11Buffer *)((void*)self->unk120))->Release();
     }
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_dtor

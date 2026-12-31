@@ -1190,8 +1190,7 @@ public:
   unsigned nVisFlags;
   bool IsAnimationBlocked() const { return (boolBits >> 31) & 1; }
   NiAVObject* Get3D() const {
-    typedef NiAVObject* (*Getter)(const Actor*);
-    return reinterpret_cast<Getter>((*reinterpret_cast<void***>(const_cast<Actor*>(this)))[140])(this);
+    return (NiAVObject *)((::Actor *)this)->Get3D();
   }
 };
 class TESBoundObject {

@@ -12,6 +12,8 @@
 #include "shared/RefCounted.h"
 #include "shared/ASStringNode.h"
 #include "enums/Scaleform_GFx_AS3.h"
+#include "types/Scaleform_GFx_AS3_Instances_fl_display_DisplayObject.h"
+#include "types/Scaleform_GFx_DisplayObject.h"
 
 // @f4 0x142256680  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:646
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All {
@@ -7081,8 +7083,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_heightGet(void* owner, in
         {
             Scaleform_RefCountNTSImpl_Release(content);
         }
-        void* vtable = *(void**)content;
-        void* obj = ((void*(*)(void*))(*(void**)((uint8_t*)vtable + 0x210)))(content);
+        void* obj = ((Scaleform::GFx::DisplayObject *)content)->GetResourceMovieDef();
         *out = (int)(((float(*)(void*))(*(void**)((uint8_t*)(*(void**)obj) + 0x38)))(obj));
         return;
     }
@@ -8239,7 +8240,6 @@ void DisplayObject::maskGet(SPtr<DisplayObject>& result) {
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_maskGet
 
 // @f4 0x1422605c0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:449
-typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_GFx_DisplayObject_SetMask(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_maskSet(int64_t self,uint64_t result,int64_t *value)
@@ -8249,7 +8249,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_maskSet(int64_t self,u
     return;
   }
   if (value[0xc] == 0) {
-    ((Callback1V)(*(uint64_t *)(*value + 0xa0)))((uint64_t)(value));
+    ((Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *)value)->CreateStageObject();
   }
   Scaleform_GFx_DisplayObject_SetMask((uint64_t)(*(uint64_t *)(self + 0x60)), (uint64_t)(value[0xc]));
   return;
@@ -16317,8 +16317,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_widthGet(void* owner, int
         {
             Scaleform_RefCountNTSImpl_Release(content);
         }
-        void* vtable = *(void**)content;
-        void* obj = ((void*(*)(void*))(*(void**)((uint8_t*)vtable + 0x210)))(content);
+        void* obj = ((Scaleform::GFx::DisplayObject *)content)->GetResourceMovieDef();
         *out = (int)(((float(*)(void*))(*(void**)((uint8_t*)(*(void**)obj) + 0x30)))(obj));
         return;
     }

@@ -1212,7 +1212,6 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x141f60f70  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.h:226
 namespace ns_hkMeshVertexBuffer_LockedVertices_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1221,7 +1220,7 @@ void hkMeshVertexBuffer_LockedVertices_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x310));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x310);
   return;
 }
 }   // namespace ns_hkMeshVertexBuffer_LockedVertices_operator_new

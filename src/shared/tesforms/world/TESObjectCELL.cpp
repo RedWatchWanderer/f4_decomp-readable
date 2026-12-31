@@ -90,6 +90,7 @@
 #include "shared/QueuedFile.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "types/BSParticleSystemManager.h"
 
 // @f4 0x1403ac1f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectCELL_lambda_3917b636_operator_call {
@@ -12047,7 +12048,7 @@ struct Data
 
 struct TESObjectREFR
 {
-    Data* GetData() { return ((Data* (*)(TESObjectREFR*))(*(void***)this)[140])(this); }
+    Data* GetData() { return (Data *)((::TESObjectREFR *)this)->Get3D(); }
 };
 
 struct TESObjectCELL
@@ -17584,8 +17585,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern "C" void QueueCellReference(void* apCell, void** arspRef, uint32_t aPriority, uint8_t aHighPriorityOnly)
 {
     void* refr = *arspRef;
-    void** vtbl = *reinterpret_cast<void***>(refr);
-    void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(refr);
+    void* rax = reinterpret_cast<TESObjectREFR*>(refr)->Get3D();
     if (rax == nullptr || TESObjectREFR_HasTemp3D(*arspRef)) {
         if (TESObjectCELL_CheckRefWants3D(apCell, *arspRef)) {
             if (aHighPriorityOnly != 0) {
@@ -18859,7 +18859,7 @@ void ResetParticleUpdates() {
         BSParticleSystemManager_FlushAddQueue(BSParticleSystemManager_spInstance);
         ParticleEvent data;
         data.a = 0; data.b = 0; data.c = 0; data.f = 0.0f;
-        (*(void(***)(void*, void*))BSParticleSystemManager_spInstance)[0x210/8](BSParticleSystemManager_spInstance, &data);
+        ((BSParticleSystemManager *)BSParticleSystemManager_spInstance)->UpdateUpwardPass(*(NiUpdateData *)&data);
     }
     etMemContextS = s.old;
 }
@@ -18885,10 +18885,7 @@ extern "C" int TESObjectCELL_lambda_6fc55f35_operator_call(void** self, RefCount
     }
     RefCounted* p = *aspNode;
     if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = p->vtable;
-            reinterpret_cast<void(*)(RefCounted*)>(vt[1])(p);
-        }
+        reinterpret_cast<NiNode*>(p)->DecRefCount();
     }
     return BSContainer::Continue;
 }
@@ -18914,10 +18911,7 @@ extern "C" int TESObjectCELL_lambda_f046df7c_operator_call(void** self, RefCount
     }
     RefCounted* p = *aspNode;
     if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = p->vtable;
-            reinterpret_cast<void(*)(RefCounted*)>(vt[1])(p);
-        }
+        reinterpret_cast<NiNode*>(p)->DecRefCount();
     }
     return BSContainer::Continue;
 }
@@ -19384,12 +19378,10 @@ struct Cls {
 extern "C" int TESObjectCELL_lambda_838016af_operator_call(Cls* self, Cls* other)
 {
     if (other != nullptr) {
-        void* vtable = *reinterpret_cast<void**>(other);
-        void* result = reinterpret_cast<void*(*)(Cls*)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x20))(other);
+        void* result = reinterpret_cast<NiAVObject*>(other)->IsNode();
         if (result != nullptr) {
             void* value = self->vtable;
-            void* vtable2 = *reinterpret_cast<void**>(other);
-            void* result2 = reinterpret_cast<void*(*)(Cls*)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable2) + 0x20))(other);
+            void* result2 = reinterpret_cast<NiAVObject*>(other)->IsNode();
             NiNode_ForEachChild_lambda_2d4453cd(result2, &value);
         }
     }

@@ -3028,7 +3028,6 @@ uint64_t BGSMod_DetachParentsAddedByNode(uint64_t arspNode, uint64_t arRoot)
 
 // @f4 0x1402f3a10  shared/tesforms/objects/BGSMod_Object.cpp:575
 namespace ns_BGSMod_Object_lambda_1f42233b_operator_call {
-typedef uint64_t (*StoredCallback1)(uint64_t);
 uint64_t BGSMod_Attachment_Mod_Attach3D_NiNode(uint64_t, uint64_t, uint64_t, uint64_t);
 
 bool BGSMod_Object_lambda_1f42233b_operator_call(uint64_t *self,int64_t *apObject)
@@ -3038,7 +3037,7 @@ bool BGSMod_Object_lambda_1f42233b_operator_call(uint64_t *self,int64_t *apObjec
   int64_t ppotParent;
 
   if (apObject != (int64_t *)0x0) {
-    ppotParent = (*reinterpret_cast<const StoredCallback1*>((*apObject + 0x20)))((uint64_t)(apObject));
+    ppotParent = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(apObject)->IsNode());
     if ((ppotParent != 0) && (ppotParent != *(int64_t *)*self)) {
       niNode = (uint32_t)(BGSMod_Attachment_Mod_Attach3D_NiNode((uint64_t)(self[2]),(uint64_t)(ppotParent),(uint64_t)(*(int64_t *)*self),(uint64_t)(*(uint64_t *)self[3])));
       *(uint32_t *)self[1] = niNode;

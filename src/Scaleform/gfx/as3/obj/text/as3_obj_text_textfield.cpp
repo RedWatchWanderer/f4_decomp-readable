@@ -30,6 +30,7 @@
 #include "shared/SecondBase.h"
 #include "shared/HandlerBaseA.h"
 #include "shared/HandlerBaseB.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1423a2080  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextField_82 {
@@ -10379,8 +10380,7 @@ void Scaleform_ConstPtr_Scaleform_Render_Text_TextFormat_dtor(TextFormat** thisp
     {
         Scaleform_Render_Text_TextFormat_dtor(object);
         void** heap = (void**)Scaleform_Memory_pGlobalHeap;
-        void** vtable = (void**)*heap;
-        ((void(*)(void*, void*))vtable[0xC])(heap, object);
+        ((Scaleform::MemoryHeap *)heap)->Free(object);
     }
 }
 }   // namespace ns_Scaleform_ConstPtr_Scaleform_Render_Text_TextFormat_dtor
@@ -14217,8 +14217,7 @@ void * __fastcall Scaleform_GFx_AS3_Instances_fl_text_TextFormat_scalar_deleting
     if ((shouldFree & 1) != 0)
     {
         void *heapPtr = (void *)Scaleform_Memory_pGlobalHeap;
-        void **vtable = (void **)*(void **)heapPtr;
-        ((void(__fastcall **)(void *, void *))vtable)[0x60 / 8](heapPtr, thisPtr);
+        ((Scaleform::MemoryHeap *)heapPtr)->Free(thisPtr);
     }
     return thisPtr;
 }

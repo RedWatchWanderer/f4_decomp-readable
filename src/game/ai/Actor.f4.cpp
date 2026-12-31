@@ -9575,7 +9575,7 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
     uint8_t ploc[40];
 
     MemoryContextScope ctx0(0x6d);
-    if ((apTarget != (uint8_t *)0x0) && (pParentCell2 = (*(char (**)(uint8_t *, uint64_t))(*(int64_t *)apTarget + 0x600))(apTarget,0), pParentCell2 != '\0')) {
+    if ((apTarget != (uint8_t *)0x0) && (pParentCell2 = ((Actor *)apTarget)->IsDead(false), pParentCell2 != '\0')) {
         v5 = TESObjectCELL_GetLocation(*(uint8_t * *)&((fields::Actor *)self)->pParentCell);
         BGSDiscoverDeadBodyEvent_ctor(discoverdeadbody,self,apTarget,v5);
         this_00 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
@@ -9607,7 +9607,7 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
             if (*(uint8_t **)(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess + 0x20) != (uint8_t *)0x0) {
                 TESPackage_CopyAllFlags(v6,*(uint8_t **)(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess + 0x20));
             }
-            (*(void (**)(uint8_t *, uint8_t *, char, bool, uint8_t))(*(int64_t *)self + 2000))(self,v6,1,true,0);
+            ((Actor *)self)->PutCreatedPackage((TESPackage *)v6, true, true, false);
             if (*(uint8_t * *)&((fields::Actor *)apTarget)->pCurrentProcess != (uint8_t *)0x0) {
                 AIProcess_SetGreetingFlag(*(uint8_t * *)&((fields::Actor *)apTarget)->pCurrentProcess,true);
             }
@@ -19138,7 +19138,7 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
     uint8_t loc[40];
 
     MemoryContextScope ctx0(0x6d);
-    v3 = (*(char (**)(uint8_t *))(*(int64_t *)self + 0x7f0))(self);
+    v3 = ((::Actor *)self)->IsInCombat();
     if (v3 == '\0') {
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearRunOncePackage(*(Actor *)(self));
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearActionHeadTrackTarget((Actor *)(self), true);
@@ -19153,7 +19153,7 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
                 }
                 v4 = ((TESPackage *)(v6))->IsInterruptPackage();
                 if (v4) {
-                    (*(void (**)(uint8_t *))(*(int64_t *)self + 0x7b0))(self);
+                    ((::Actor *)self)->EndDialogue();
                 }
             }
         }
@@ -19179,7 +19179,7 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         }
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ComputeLastTimeProcessed();
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SavePackageToExtraData((Actor *)(self));
-        (*(void (**)(uint8_t *, uint8_t *, uint64_t, bool, uint8_t))(*(int64_t *)self + 2000))(self,v6,0,true,0);
+        ((::Actor *)self)->PutCreatedPackage((::TESPackage *)v6, false, true, false);
         PlayerCharacter_ModPickPocketWarning(pPlayer_2);
         PackageTarget_dtor(target);
         PackageLocation_dtor(loc);
@@ -30772,7 +30772,7 @@ void Actor::InitiateClearMountPosition()
             ((TESPackage *)(this_00))->CopyAllFlags((TESPackage *)(*(uint8_t **)(*(int64_t *)(self + 0x300) + 0x20)));
         }
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ComputeLastTimeProcessed();
-        (*(void (**)(uint8_t *, uint8_t *, uint8_t, bool, bool))(*(int64_t *)self + 2000))(self,this_00,true,true,false);
+        ((::Actor *)self)->PutCreatedPackage((::TESPackage *)this_00, true, true, false);
         PackageTarget_dtor(target);
         PackageLocation_dtor(loc);
     }

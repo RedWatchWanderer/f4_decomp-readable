@@ -1,5 +1,6 @@
 // Functions of bsmain/IOManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/INISettingCollection.h"
 
 // @f4 0x142af43f0  bsmain/IOManager.cpp:729
 extern "C" __declspec(thread) uint32_t etMemContextS;
@@ -15,7 +16,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fBSTaskTime);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fBSTaskTime);
     etMemContextS = prev;
     atexit_atonexit(atexit_fBSTaskTime);
 }

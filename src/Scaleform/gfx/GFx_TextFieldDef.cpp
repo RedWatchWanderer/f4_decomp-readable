@@ -6,6 +6,7 @@
 #include "shared/ArrData.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/MemoryHeap.h"
+#include "types/Scaleform_GFx_Clipboard.h"
 
 // @f4 0x1422f7150  Scaleform/kernel/sf_alg.h:564
 extern void Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1933,7 +1934,6 @@ template class ResourcePtr<FontResource>;
 
 // @f4 0x1422f99b0  Scaleform/gfx/GFx_TextFieldDef.cpp:352
 namespace ns_Scaleform_GFx_Clipboard_SetPlainText {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t str_empty_69[];
 extern void Scaleform_WStringBuffer_SetString_wchar_t(uint64_t);
 
@@ -1946,7 +1946,7 @@ void Scaleform_GFx_Clipboard_SetPlainText(int64_t *self)
   if ((uint8_t *)self[3] != (uint8_t *)0x0) {
     value1 = (uint8_t *)self[3];
   }
-                     ((Callback3V)(*(uint64_t *)(*self + 0x38)))((uint64_t)(self), (uint64_t)(value1), (uint64_t)(self[4]));
+                     ((Scaleform::GFx::Clipboard *)self)->OnTextStore((const wchar_t *)value1, (uint64_t)(self[4]));
   return;
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_SetPlainText

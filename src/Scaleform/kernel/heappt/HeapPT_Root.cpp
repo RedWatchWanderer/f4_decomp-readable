@@ -1,5 +1,6 @@
 // Functions of Scaleform/kernel/heappt/HeapPT_Root in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/Scaleform_SysAllocPaged.h"
 
 // @f4 0x1422f36e0  Scaleform/kernel/heappt/HeapPT_Root.cpp:291
 namespace ns_Scaleform_HeapPT_HeapRoot_ctor {
@@ -239,7 +240,6 @@ void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(SysAllocGranulator* allo
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect
 
 // @f4 0x1422f3a90  Scaleform/kernel/heappt/HeapPT_Root.cpp:253
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect(int64_t self,int64_t size)
 {
@@ -249,7 +249,7 @@ void Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect(int64_t self,int64_t size)
   value1 = *(uint64_t *)(self + 0x150);
   value2 = ((size + -1 + value1) / value1) * value1;
   *(int64_t *)(self + 0x160) = *(int64_t *)(self + 0x160) + value2;
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(self + 0x140) + 0x20)))((uint64_t)(*(int64_t **)(self + 0x140)), (uint64_t)(value2), (uint64_t)(*(uint64_t *)(self + 0x158)));
+                     (*(Scaleform::SysAllocPaged **)(self + 0x140))->Alloc((uint64_t)(value2), (uint64_t)(*(uint64_t *)(self + 0x158)));
   return;
 }
 
@@ -404,7 +404,6 @@ void Scaleform_HeapPT_SysAllocGranulator_FreeSysDirect(int64_t self,uint64_t ptr
 }
 
 // @f4 0x1422f41c0  Scaleform/kernel/heappt/HeapPT_Root.cpp:261
-typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect(int64_t self,uint64_t ptr,int64_t size)
 {
@@ -414,7 +413,7 @@ void Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect(int64_t self,uint64_t ptr,in
   value1 = *(uint64_t *)(self + 0x150);
   value2 = ((size + -1 + value1) / value1) * value1;
   *(int64_t *)(self + 0x160) = *(int64_t *)(self + 0x160) - value2;
-                     ((Callback4V)(*(uint64_t *)(**(int64_t **)(self + 0x140) + 0x28)))((uint64_t)(*(int64_t **)(self + 0x140)), (uint64_t)(ptr), (uint64_t)(value2), (uint64_t)(*(uint64_t *)(self + 0x158)));
+                     (*(Scaleform::SysAllocPaged **)(self + 0x140))->Free((void *)ptr, (uint64_t)(value2), (uint64_t)(*(uint64_t *)(self + 0x158)));
   return;
 }
 

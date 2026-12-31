@@ -1919,8 +1919,7 @@ int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& 
     pactor = MagicTarget_GetTargetAsActor(*(void**)((uint8_t*)apThis - 0x60));
     uint8_t* base = (uint8_t*)apThis;
     sink = (Object4*)(base - 0xb8);
-    void* vtable = *(void**)sink;
-    psecondaryActorValue = ((void* (*)(void*))(*(void**)((uint8_t*)vtable + 0x110)))(sink);
+    psecondaryActorValue = (void *)((EnhanceWeaponEffect *)sink)->GetAdditionalActorValue();
     instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance();
     if ((*(void**)(base - 0x20) == instance->m130) ||
         ((psecondaryActorValue != 0) && ((instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance(), psecondaryActorValue == instance->m130))))

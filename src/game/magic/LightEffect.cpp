@@ -22,6 +22,7 @@
 #include "Actor.h"
 #include "MagicTarget.h"
 #include "enums/EffectArchetypes.h"
+#include "types/NiLight.h"
 
 // @f4 0x140c61830  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LightEffect_lambda_3917b636_operator_call {
@@ -1356,9 +1357,8 @@ static inline void HeapFree(void* ptr) {
 
 void* LightEffect_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[19]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<NiLight*>(ref)->DecRefCount();
     }
     ActiveEffect_dtor(self);
     if (flags & 1) {

@@ -31,6 +31,7 @@
 #include "types/EffectItem.h"
 #include "types/EffectSetting.h"
 #include "enums/BSContainer.h"
+#include "types/EnchantmentItem.h"
 
 // @f4 0x140d139b0  game/misc/BGSCreatedObjectManager.cpp:146
 namespace ns_BGSCreatedObjectManager_ctor {
@@ -1004,7 +1005,6 @@ struct EnchantmentItem {
 };
 
 typedef void (*CopyFormFn)(void* self, void* apForm);
-typedef void (*SetCastingFn)(void* self, int aeValue);
 typedef unsigned int (*GetNameLengthFn)(void* self);
 typedef const char* (*GetNameFn)(void* self);
 
@@ -1019,8 +1019,8 @@ void BGSCreatedObjectManager_InitEnchantment(EnchantmentItem& arEnchantment, con
         ((CopyFormFn)vtable[54])(&arEnchantment, pCastingForm);
     } else {
         int weapon = abWeapon != 0;
-        ((SetCastingFn)vtable[104])(&arEnchantment, weapon);
-        ((SetCastingFn)(*(void***)&arEnchantment)[106])(&arEnchantment, weapon);
+        ((::EnchantmentItem *)&arEnchantment)->SetCastingType(weapon);
+        ((::EnchantmentItem *)&arEnchantment)->SetDelivery(weapon);
     }
 
     if (arEffectDataA->size != 0) {

@@ -46,6 +46,7 @@
 #include "types/CombatThreatMap.h"
 #include "types/CombatObjectSaveLoadManager.h"
 #include "enums/BSContainer.h"
+#include "types/CombatThreat.h"
 
 // @f4 0x1410a6260  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatThreatMap_lambda_3917b636_operator_call {
@@ -467,8 +468,7 @@ void CombatThreat::Initialize(const CombatThreatData& arThreatData)
     CachedLinearVelocityTimer[0] = 0xff7fffffu;
     CachedLinearVelocityTimer[1] = 0xff7fffffu;
 
-    typedef void (*UpdateFn)(CombatThreat*, TESObjectREFR*);
-    ((UpdateFn)(*(void***)this)[9])(this, arThreatData.pThreat);
+    ((::CombatThreat *)this)->CalculateLocationData((const ::TESObjectREFR *)arThreatData.pThreat);
     UpdateCachedLinearVelocity(arThreatData.pThreat);
 }
 }   // namespace ns_CombatThreat_Initialize
@@ -7107,8 +7107,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatThreat(void** self, uint32
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+        reinterpret_cast<CombatThreat*>(ref)->DeleteThis();
     }
     if (flags & 1) {
         HeapFree(self);

@@ -29,6 +29,7 @@
 #include "BSTArray_inst.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
+#include "types/BSScript_IFunction.h"
 
 // @f4 0x1426f3140  bsscript/BSScriptObjectTypeInfo.cpp:159
 namespace ns_BSScript_ObjectTypeInfo_dtor {
@@ -4234,8 +4235,7 @@ static inline void HeapFree(void* ptr) {
 void* BSTSmartPointer_scalar_deleting_dtor_IFunction(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<BSScript::IFunction*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);

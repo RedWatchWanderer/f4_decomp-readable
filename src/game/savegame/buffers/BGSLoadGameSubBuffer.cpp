@@ -345,7 +345,6 @@ void BGSLoadGameSubBuffer::BGSLoadGameSubBuffer_SaveAnimation(TESForm* apForm)
 
 // @f4 0x140d075d0  game/savegame/buffers/BGSLoadGameSubBuffer.cpp:148
 namespace ns_BGSLoadGameSubBuffer_SaveHavokData {
-typedef __int64 (*Callback)(__int64);
 extern unsigned char str_Form_s_08X_passed_to_BGSLoadGameSubBuffe_2[];
 extern unsigned char pSaveLoadManager[];
 void TESObjectREFR_SaveHavokData(__int64, __int64);
@@ -370,9 +369,8 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, __int64 apForm)
     unsigned int value4;
     unsigned int value5;
     __int64 value6;
-    __int64 ptr;
     unsigned int value7;
-    __int64 value2 = ((Callback)*(__int64*)((char*)*(__int64*)apForm + 0x198))(apForm);
+    __int64 value2 = (__int64)((TESForm *)apForm)->IsReference();
     if (value2 != 0) {
         BGSSaveFormBuffer_ctor((__int64)&saveFormBuffer);
         value3 = *(__int64*)pSaveLoadManager;
@@ -385,9 +383,8 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, __int64 apForm)
         BGSLoadGameSubBuffer_CopyBuffer(value, (__int64)&saveFormBuffer);
         BGSSaveGameBuffer_dtor((__int64)&saveFormBuffer);
     } else {
-        ptr = *(__int64*)apForm;
         value7 = *(int *)&((fields::TESForm *)apForm)->iFormID;
-        SaveGameWarning_char((__int64)str_Form_s_08X_passed_to_BGSLoadGameSubBuffe_2, ((Callback)*(__int64*)(ptr + 0x1d0))(apForm), value7);
+        SaveGameWarning_char((__int64)str_Form_s_08X_passed_to_BGSLoadGameSubBuffe_2, (__int64)((TESForm *)apForm)->GetFormEditorID(), value7);
     }
 }
 }   // namespace ns_BGSLoadGameSubBuffer_SaveHavokData
@@ -1443,7 +1440,6 @@ struct TESObjectREFR : TESForm
     ExtraDataList* spExtraList; // +0x100  // src: PDB 1.10.155
 };
 
-typedef TESObjectREFR* (__fastcall *IsReferenceFn)(TESForm* self);
 
 extern "C" void ExtraDataList_SetSavedAnimation(void* extraList, BGSLoadGameSubBuffer* buffer);
 extern "C" void ExtraDataList_SetSavedHavokData(void* extraList, BGSLoadGameSubBuffer* buffer);
@@ -1469,7 +1465,7 @@ struct QueuedSubBufferLoadFunctor
 
 void QueuedSubBufferLoadFunctor::operator()(TESForm* apForm, BGSLoadGameSubBuffer aBuffer) const
 {
-    TESObjectREFR* pref = ((IsReferenceFn*)*(void**)apForm)[0x198 / 8](apForm);
+    TESObjectREFR* pref = (TESObjectREFR *)((::TESForm *)apForm)->IsReference();
     if (pref == nullptr)
         goto loadBuffer;
 

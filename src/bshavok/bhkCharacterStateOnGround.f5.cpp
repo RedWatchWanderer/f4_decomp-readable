@@ -1,5 +1,6 @@
 // Functions of bshavok/bhkCharacterStateOnGround in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/INISettingCollection.h"
 
 // @f4 0x142b14880  bshavok/bhkCharacterStateOnGround.cpp:39
 namespace ns_init_fUnsupportCastLengthS {
@@ -16,7 +17,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fUnsupportCastLengthS);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fUnsupportCastLengthS);
     etMemContextS = prev;
     atexit_atonexit(atexit_fUnsupportCastLengthS);
 }
@@ -36,7 +37,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fUnsupportedGravMultS);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fUnsupportedGravMultS);
     etMemContextS = prev;
     atexit_atonexit(atexit_fUnsupportedGravMultS);
 }

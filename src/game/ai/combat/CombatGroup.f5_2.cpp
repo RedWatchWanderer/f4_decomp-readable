@@ -464,8 +464,7 @@ void CombatGroup::UpdateSearch()
                         }
                         if (BSPathingLocation* dst = ScrapArrayAddUninitialized(memberLocationArray))
                             BSPathingLocation_ctor_2(dst, &memberPathingLocation);
-                        typedef float (__fastcall* GetHeadingFn)(Actor*);
-                        float heading = fmodf((*(GetHeadingFn**)member)[0x728 / 8](member), DEG_360_CombatGroup);
+                        float heading = fmodf(member->GetEyeHeading(), DEG_360_CombatGroup);
                         if (heading < 0.0f)
                             heading += DEG_360_CombatGroup;
                         if (float* headDst = ScrapArrayAddNoIdxCheck(memberHeadingArray))

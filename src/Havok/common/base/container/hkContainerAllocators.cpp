@@ -9,7 +9,6 @@
 
 // @f4 0x141505020  Havok/common/base/container/hkContainerAllocators.cpp:36
 namespace ns_hkContainerHeapAllocator_Allocator_getAllocatedSize {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -18,14 +17,13 @@ void hkContainerHeapAllocator_Allocator_getAllocatedSize(uint64_t self,uint64_t 
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x48)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(obj), (uint64_t)(nbytes));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->getAllocatedSize((const void *)obj, nbytes);
   return;
 }
 }   // namespace ns_hkContainerHeapAllocator_Allocator_getAllocatedSize
 
 // @f4 0x141505060  Havok/common/base/container/hkContainerAllocators.cpp:21
 namespace ns_hkContainerDebugAllocator_Allocator_blockAlloc {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -34,14 +32,13 @@ void hkContainerDebugAllocator_Allocator_blockAlloc(uint64_t self,uint32_t numBy
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(numBytes));
+                     (*(hkMemoryAllocator **)(value1 + 0x60))->blockAlloc(numBytes);
   return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_blockAlloc
 
 // @f4 0x141505090  Havok/common/base/container/hkContainerAllocators.cpp:22
 namespace ns_hkContainerDebugAllocator_Allocator_blockFree {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -50,14 +47,13 @@ void hkContainerDebugAllocator_Allocator_blockFree(uint64_t self,uint64_t p,uint
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(p), (uint64_t)(numBytes));
+                     (*(hkMemoryAllocator **)(value1 + 0x60))->blockFree((void *)p, numBytes);
   return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_blockFree
 
 // @f4 0x1415050d0  Havok/common/base/container/hkContainerAllocators.cpp:23
 namespace ns_hkContainerDebugAllocator_Allocator_bufAlloc {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -66,14 +62,13 @@ void hkContainerDebugAllocator_Allocator_bufAlloc(uint64_t self,uint64_t reqNumB
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x18)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(reqNumBytesInOut));
+                     (*(hkMemoryAllocator **)(value1 + 0x60))->bufAlloc(*(int *)reqNumBytesInOut);
   return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_bufAlloc
 
 // @f4 0x141505100  Havok/common/base/container/hkContainerAllocators.cpp:24
 namespace ns_hkContainerDebugAllocator_Allocator_bufFree {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -82,7 +77,7 @@ void hkContainerDebugAllocator_Allocator_bufFree(uint64_t self,uint64_t p,uint32
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x20)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(p), (uint64_t)(numBytes));
+                     (*(hkMemoryAllocator **)(value1 + 0x60))->bufFree((void *)p, numBytes);
   return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_bufFree
@@ -119,7 +114,6 @@ void hkContainerDebugAllocator_Allocator_bufRealloc(void* apArg1, void* pold, in
 
 // @f4 0x141505190  Havok/common/base/container/hkContainerAllocators.cpp:26
 namespace ns_hkContainerDebugAllocator_Allocator_getMemoryStatistics {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -128,14 +122,13 @@ void hkContainerDebugAllocator_Allocator_getMemoryStatistics(uint64_t self,uint6
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x40)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(u));
+                     (*(hkMemoryAllocator **)(value1 + 0x60))->getMemoryStatistics(*(hkMemoryAllocator::MemoryStatistics *)u);
   return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_getMemoryStatistics
 
 // @f4 0x1415051c0  Havok/common/base/container/hkContainerAllocators.cpp:27
 namespace ns_hkContainerDebugAllocator_Allocator_getAllocatedSize {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -144,14 +137,13 @@ void hkContainerDebugAllocator_Allocator_getAllocatedSize(uint64_t self,uint64_t
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x48)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(obj), (uint64_t)(nbytes));
+                     (*(hkMemoryAllocator **)(value1 + 0x60))->getAllocatedSize((const void *)obj, nbytes);
   return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_getAllocatedSize
 
 // @f4 0x141505280  Havok/common/base/container/hkContainerAllocators.h:60
 namespace ns_hkContainerDebugAllocator_Allocator_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -161,7 +153,7 @@ void hkContainerDebugAllocator_Allocator_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -169,7 +161,6 @@ void hkContainerDebugAllocator_Allocator_operator_delete(int64_t p)
 
 // @f4 0x1415052c0  Havok/common/base/container/hkContainerAllocators.h:41
 namespace ns_hkContainerHeapAllocator_Allocator_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -179,7 +170,7 @@ void hkContainerHeapAllocator_Allocator_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -187,7 +178,6 @@ void hkContainerHeapAllocator_Allocator_operator_delete(int64_t p)
 
 // @f4 0x141505300  Havok/common/base/container/hkContainerAllocators.h:22
 namespace ns_hkContainerTempAllocator_Allocator_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -197,7 +187,7 @@ void hkContainerTempAllocator_Allocator_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -389,7 +379,6 @@ void init_hkContainerTempAllocator_s_alloc()
 
 // @f4 0x141504d20  Havok/common/base/container/hkContainerAllocators.cpp:12
 namespace ns_hkContainerTempAllocator_Allocator_blockAlloc {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -398,7 +387,7 @@ void hkContainerTempAllocator_Allocator_blockAlloc(uint64_t self,uint32_t numByt
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x50) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x50)), (uint64_t)(numBytes));
+                     (*(hkMemoryAllocator **)(value1 + 0x50))->blockAlloc(numBytes);
   return;
 }
 }   // namespace ns_hkContainerTempAllocator_Allocator_blockAlloc
@@ -510,7 +499,6 @@ void* hkContainerTempAllocator_Allocator_bufRealloc(void* self, void* pold, int 
 
 // @f4 0x141504e50  Havok/common/base/container/hkContainerAllocators.cpp:17
 namespace ns_hkContainerTempAllocator_Allocator_getMemoryStatistics {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -519,7 +507,7 @@ void hkContainerTempAllocator_Allocator_getMemoryStatistics(uint64_t self,uint64
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x50) + 0x40)))((uint64_t)(*(int64_t **)(value1 + 0x50)), (uint64_t)(u));
+                     (*(hkMemoryAllocator **)(value1 + 0x50))->getMemoryStatistics(*(hkMemoryAllocator::MemoryStatistics *)u);
   return;
 }
 }   // namespace ns_hkContainerTempAllocator_Allocator_getMemoryStatistics
@@ -547,7 +535,6 @@ extern "C" int hkContainerTempAllocator_Allocator_getAllocatedSize(void* pThis, 
 
 // @f4 0x141504ec0  Havok/common/base/container/hkContainerAllocators.cpp:30
 namespace ns_hkContainerHeapAllocator_Allocator_blockAlloc {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -556,14 +543,13 @@ void hkContainerHeapAllocator_Allocator_blockAlloc(uint64_t self,uint32_t numByt
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(numBytes));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(numBytes);
   return;
 }
 }   // namespace ns_hkContainerHeapAllocator_Allocator_blockAlloc
 
 // @f4 0x141504ef0  Havok/common/base/container/hkContainerAllocators.cpp:31
 namespace ns_hkContainerHeapAllocator_Allocator_blockFree {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -572,7 +558,7 @@ void hkContainerHeapAllocator_Allocator_blockFree(uint64_t self,uint64_t p,uint3
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(numBytes));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, numBytes);
   return;
 }
 }   // namespace ns_hkContainerHeapAllocator_Allocator_blockFree
@@ -612,7 +598,6 @@ void* hkContainerHeapAllocator::Allocator::bufAlloc(int& reqNumBytesInOut)
 
 // @f4 0x141504f60  Havok/common/base/container/hkContainerAllocators.cpp:33
 namespace ns_hkContainerHeapAllocator_Allocator_bufFree {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -621,7 +606,7 @@ void hkContainerHeapAllocator_Allocator_bufFree(uint64_t self,uint64_t p,uint32_
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x20)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(numBytes));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->bufFree((void *)p, numBytes);
   return;
 }
 }   // namespace ns_hkContainerHeapAllocator_Allocator_bufFree
@@ -657,7 +642,6 @@ void* hkContainerHeapAllocator_Allocator_bufRealloc(void* unused, void* pold, in
 
 // @f4 0x141504ff0  Havok/common/base/container/hkContainerAllocators.cpp:35
 namespace ns_hkContainerHeapAllocator_Allocator_getMemoryStatistics {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -666,7 +650,7 @@ void hkContainerHeapAllocator_Allocator_getMemoryStatistics(uint64_t self,uint64
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x40)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(u));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->getMemoryStatistics(*(hkMemoryAllocator::MemoryStatistics *)u);
   return;
 }
 }   // namespace ns_hkContainerHeapAllocator_Allocator_getMemoryStatistics

@@ -1591,12 +1591,7 @@ extern "C" bool Workshop_RequestScrapPlacementItem(void* arContext)
             }
         }
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
     return false;
 }
@@ -5702,12 +5697,10 @@ extern uint8_t SendPoweredOffC;
 // interface.
 void DispatchSelectedNotification(void *arRefr, bool aPowered) {
   void *component = static_cast<uint8_t *>(arRefr) + 0x48;
-  typedef void (*Dispatch)(void *, const void *);
-  Dispatch *methods = *static_cast<Dispatch **>(component);
   if (aPowered) {
-    methods[1](component, &SendPoweredOnC);
+    ((IAnimationGraphManagerHolder *)component)->NotifyAnimationGraphImpl(*(const BSFixedString *)&SendPoweredOnC);
   } else {
-    methods[1](component, &SendPoweredOffC);
+    ((IAnimationGraphManagerHolder *)component)->NotifyAnimationGraphImpl(*(const BSFixedString *)&SendPoweredOffC);
   }
 }
 }   // namespace ns_PowerUtils_SetInitialState_bool
@@ -5777,8 +5770,7 @@ bool HasPositiveRegistryScalar(void *arRefr) {
   void *property = *reinterpret_cast<void **>(
       static_cast<uint8_t *>(registry) + 0x348);
   void *component = static_cast<uint8_t *>(arRefr) + 0x58;
-  typedef float (*Query)(void *, void *);
-  return (*static_cast<Query **>(component))[3](component, property) > 0.0f;
+  return reinterpret_cast<ActorValueOwner*>(component)->GetBaseActorValue(*reinterpret_cast<const ActorValueInfo*>(property)) > 0.0f;
 }
 }   // namespace ns_PowerUtils_ItemRadiatesPower
 
@@ -10995,12 +10987,7 @@ extern "C" void Workshop_DestroyCurrentItem(void* arContext, bool aPreExisting)
             Workshop_DestroyItem(arContext, &spref, aPreExisting, 0, 0);
             Workshop_hPlacementItem = BSUntypedPointerHandle_21_5_hNull;
             RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-            long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-            long val = old - 1;
-            if ((val & 0x3ff) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rc);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-            }
+            reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
         }
     }
 }
@@ -12344,12 +12331,7 @@ extern "C" bool Workshop_GetPlayerInPlayableArea()
     if (ptr != nullptr) {
         bool r = Workshop_IsReferenceWithinBuildableArea(ptr, pPlayer_2);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
         return r;
     }
     return false;
@@ -13491,8 +13473,7 @@ extern "C" int Workshop_lambda_f87b9cb6_operator_call(void** self, Cls* obj)
             Extra* extra = reinterpret_cast<Extra*>(ptr);
             void* resolved = ExtraDataList_GetOwnerAsRef(extra->unk100);
             if (*self == resolved) {
-                void** vtbl = *reinterpret_cast<void***>(ptr);
-                void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(ptr);
+                void* r = reinterpret_cast<TESObjectREFR*>(ptr)->Get3D();
                 if (r != nullptr) {
                     SetHightlightedItem(r);
                 }
@@ -14311,9 +14292,7 @@ extern "C" int Workshop_lambda_0dd64cbf_operator_call(void* self, void* obj)
 {
     if (obj != nullptr) {
         void* v = *reinterpret_cast<void**>(self);
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        typedef void* (*Fn)(void*);
-        void* r = reinterpret_cast<Fn>(vtbl[0x8C])(obj);
+        void* r = reinterpret_cast<TESObjectREFR*>(obj)->Get3D();
         BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5(r, &v);
     }
     return 1;
@@ -14565,12 +14544,7 @@ extern "C" int Workshop_lambda_9b3c5070_operator_call(void** self, void* arhItem
             }
         }
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
     return BSContainer::Continue;
 }

@@ -36,6 +36,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/ENUM_LOD_MULT.h"
 #include "enums/IO_TASK_PRIORITY.h"
+#include "shared/GridArray.h"
 
 // @f4 0x1400f52e0  shared/fileio/TES.cpp:942
 namespace ns_TES_InitVars {
@@ -918,8 +919,7 @@ skip:
         if (BSTSingletonSDMBase_pinstanceS_TESDataHandler != nullptr) {
             void* rbx = self->pGridCellA;
             GridCellArray_EnableQueuedCellAttachDetach(rbx, 0);
-            void** vtbl = *reinterpret_cast<void***>(self->pGridCellA);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(self->pGridCellA);
+            ((GridArray *)self->pGridCellA)->DetachAll();
             TESObjectLAND_ClearLandShaderBuffers();
             GridCellArray_EnableQueuedCellAttachDetach(rbx, 1);
         }
@@ -6835,8 +6835,7 @@ extern "C" void TES_DetachGridCells(TES* self)
     void* p = self->pGridCellA;
     GridCellArray_EnableQueuedCellAttachDetach(p, 0);
     void* obj = self->pGridCellA;
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void(*)(void*)>(vtbl[1])(obj);
+    ((GridArray *)obj)->DetachAll();
     TESObjectLAND_ClearLandShaderBuffers();
     GridCellArray_EnableQueuedCellAttachDetach(p, 1);
 }

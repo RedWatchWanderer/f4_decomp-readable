@@ -15,6 +15,7 @@
 #include "shared/BlockPool.h"
 #include "shared/FixedString.h"
 #include "fields/BGSRefAlias.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413b18d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -126,7 +127,7 @@ void GameScript_mem_ReferenceAlias_ApplyToRef(uint64_t apVM, uint32_t auiStackID
         *(uint64_t*)(l28) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)str_Cannot_apply_alias_to_None_reference;
         BSFixedString_ctor(((uint8_t*)l18));
-        ((void (*)(uint64_t, uint8_t*, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)apVM) + 0x1e0))(apVM, ((uint8_t*)l28), auiStackID, 2);
+        ((BSScript::IVirtualMachine *)apVM)->PostCachedErrorToLogger(*(const BSScript::ICachedErrorMessage *)l28, auiStackID, (BSScript::ErrorLogger::Severity)2);
         BSFixedString_dtor(((uint8_t*)l18));
         BSScript_ICachedErrorMessage_dtor(((uint8_t*)l28));
         return;
@@ -265,8 +266,7 @@ uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiSta
 void GameScript_BindBGSRefAliasTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0xA1, "ReferenceAlias");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0xA1, "ReferenceAlias");
 }
 
 // @f4 0x1413b1d70  game/script/bindings/BGSBGSRefAliasBindings.cpp:135

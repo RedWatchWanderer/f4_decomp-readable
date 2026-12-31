@@ -59,6 +59,9 @@
 #include "enums/WARNING_TYPES.h"
 #include "types/BSSaveDataSystemUtility.h"
 #include "types/ImageSpaceManager.h"
+#include "TESForm.h"
+#include "types/IMovementMotionDrivenControl.h"
+#include "types/SceneGraph.h"
 
 // @f4 0x140d35930  game/misc/Main.cpp:3162
 namespace ns_WinMain {
@@ -525,8 +528,7 @@ void Main_OnIdle_GeneralUpdate(char* self)
         if (value2 == 0) {
             char* value3 = Main_spWorldRoot;
             float value4 = appTimer_fDelta;
-            char* value5 = *reinterpret_cast<char**>(value3);
-            (*reinterpret_cast<void (***)(char*, float)>(value3))[69](value3, value4);
+            reinterpret_cast<SceneGraph*>(value3)->SetViewDistanceBasedOnFrameRate(value4);
             char* value7 = BSTSingletonSDMBase_pinstanceS_Calendar;
             float value8 = appTimer_fDelta;
             Calendar_Update(value7, value8);
@@ -2778,7 +2780,6 @@ void ResetScaleformRenderTargets()
 
 // @f4 0x140d40c30  game/misc/Main.cpp:3673
 namespace ns_Main_lambda_5101354c_operator_call {
-typedef uint64_t (*Callback1)(void *);
 extern uint32_t Main_iSceneIsComplex;
 
 uint64_t Main_lambda_5101354c_operator_call(uint64_t self,int64_t *spref,uint8_t *abRemove)
@@ -2786,7 +2787,7 @@ uint64_t Main_lambda_5101354c_operator_call(uint64_t self,int64_t *spref,uint8_t
   int64_t value1;
 
   if (((int64_t *)*spref == (int64_t *)0x0) ||
-      (((value1 = ((Callback1)(*(uint64_t *)(*(int64_t *)*spref + 0x460)))((void *)*spref), value1 == 0 &&
+      (((value1 = (uint64_t)((TESObjectREFR *)*spref)->Get3D(), value1 == 0 &&
         (*(char *)(*spref + 0x10a) != '\x01')) || (*(int64_t *)(*spref + 0xb8) == 0)))) {
     *abRemove = 1;
     return BSContainer::Continue;
@@ -5696,8 +5697,7 @@ char* SettingT_INISettingCollection_ctor_uchar(char* self, char* apID, uint8_t a
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     char* value3 = SettingT_INISettingCollection_pCollection;
-    char* value4 = *reinterpret_cast<char**>(value3);
-    (*reinterpret_cast<void (***)(char*, char*)>(value3))[1](value3, self);
+    reinterpret_cast<INISettingCollection*>(value3)->Add(reinterpret_cast<Setting*>(self));
     etMemContextS = value1;
     return self;
 }
@@ -8163,8 +8163,7 @@ void SettingT_RegSettingCollection_dtor(char* self)
     *reinterpret_cast<char**>(self) = SettingT_RegSettingCollection_vftable;
     SettingT_RegSettingCollection_InitCollection(self);
     char* value2 = SettingT_RegSettingCollection_pCollection;
-    char* value3 = *reinterpret_cast<char**>(value2);
-    (*reinterpret_cast<void (***)(char*, char*)>(value2))[2](value2, self);
+    reinterpret_cast<RegSettingCollection*>(value2)->Remove(reinterpret_cast<Setting*>(self));
     Setting_dtor(self);
 }
 }   // namespace ns_SettingT_RegSettingCollection_dtor
@@ -9603,8 +9602,7 @@ extern "C" uint32_t FindStartingWorld_operator_call(Cls* self, void* apForm)
     BSFixedString str;
     uint32_t result = 1;
     BSFixedString_ctor(&str);
-    void** vtbl = *reinterpret_cast<void***>(apForm);
-    const char* name = reinterpret_cast<const char* (*)(void*)>(vtbl[0x1d0 / 8])(apForm);
+    const char* name = reinterpret_cast<TESForm*>(apForm)->GetFormEditorID();
     BSFixedString_operator_shl(&str, name);
     if (str.data == self->unk08) {
         self->unk00 = apForm;
@@ -9717,7 +9715,7 @@ uint32_t PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerF
 {
     MovementControllerNPC_OnMoveToNotHigh(arController);
     char* value2 = *reinterpret_cast<char**>((arController + 0x128));
-    (*reinterpret_cast<void (***)(char*)>((arController + 0x128)))[2]((arController + 0x128));
+    reinterpret_cast<IMovementMotionDrivenControl*>(arController + 0x128)->SetMotionDriven();
     return 1;
 }
 

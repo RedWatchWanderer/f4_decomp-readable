@@ -17,6 +17,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/NiNode.h"
+#include "types/MagicItem.h"
 
 // @f4 0x140c772b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NonActorMagicCaster_lambda_3917b636_operator_call {
@@ -502,8 +503,8 @@ enum Delivery { SELF, TOUCH, AIMED, TARGET_ACTOR, TARGET_LOCATION, DELIVERY_COUN
 }
 
 // MagicItem::GetCastingType, slot 105, and MagicItem::GetDelivery, slot 107.
-inline MagicSystem::CastingType GetCastingType(MagicItem* apSpell) { return (*reinterpret_cast<MagicSystem::CastingType (***)(MagicItem*)>(apSpell))[105](apSpell); }
-inline MagicSystem::Delivery GetDelivery(MagicItem* apSpell) { return (*reinterpret_cast<MagicSystem::Delivery (***)(MagicItem*)>(apSpell))[107](apSpell); }
+inline MagicSystem::CastingType GetCastingType(MagicItem* apSpell) { return (MagicSystem :: CastingType)reinterpret_cast< ::MagicItem*>(apSpell)->GetCastingType(); }
+inline MagicSystem::Delivery GetDelivery(MagicItem* apSpell) { return (MagicSystem :: Delivery)reinterpret_cast< ::MagicItem*>(apSpell)->GetDelivery(); }
 
 class MagicCaster
 {

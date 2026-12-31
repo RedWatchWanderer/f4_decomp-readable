@@ -133,7 +133,6 @@ int LoadBinary(NiStream& arStream, hkArray<hkVector4f, hkContainerHeapAllocator>
 
 // @f4 0x141db9bc0  bshavok/bhkStream.cpp:206
 namespace ns_bhkStream_SaveBinary_uint {
-typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 
 int bhkStream_SaveBinary_hkArray(int64_t arStream,int64_t *arArray)
 {
@@ -147,7 +146,7 @@ int bhkStream_SaveBinary_hkArray(int64_t arStream,int64_t *arArray)
 
   ielements[0] = (int)arArray[1];
   value2 = *(int64_t **)(arStream + 0x3a0);
-  value3 = ((Callback3R)(*(uint64_t *)(*value2 + 0x30)))((uint64_t)(value2), (uint64_t)(ielements), (uint64_t)(4));
+  value3 = ((NiBinaryStream *)value2)->DoWrite((const void *)ielements, (uint64_t)(4));
   I = 0;
   value2[1] = value2[1] + value3;
   isize = ielements[0] * 4;
@@ -156,7 +155,7 @@ int bhkStream_SaveBinary_hkArray(int64_t arStream,int64_t *arArray)
     do {
       value2 = *(int64_t **)(arStream + 0x3a0);
       iv[0] = *(uint32_t *)(value3 + *arArray);
-      value4 = ((Callback3R)(*(uint64_t *)(*value2 + 0x30)))((uint64_t)(value2), (uint64_t)(iv), (uint64_t)(4));
+      value4 = ((NiBinaryStream *)value2)->DoWrite((const void *)iv, (uint64_t)(4));
       I = I + 1;
       value3 = value3 + 4;
       value2[1] = value2[1] + value4;

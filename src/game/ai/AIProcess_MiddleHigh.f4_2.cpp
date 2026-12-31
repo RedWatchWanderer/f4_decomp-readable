@@ -472,8 +472,7 @@ static inline bool IsDead(TESObjectREFR* apRef, bool abNotEssential)
 
 static inline bool IsPlayerTeammate(Actor* apActor)
 {
-    typedef bool (__fastcall *Fn)(Actor*);
-    return (*reinterpret_cast<Fn**>(apActor))[0x7f0 / 8](apActor);
+    return apActor->IsInCombat();
 }
 
 static __forceinline void AddTail(BSSimpleList<ObjectstoAcquire*>& arList, ObjectstoAcquire* apItem)

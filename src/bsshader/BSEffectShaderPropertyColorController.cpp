@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x1428c6140  bsshader/BSEffectShaderPropertyColorController.cpp:23
 namespace ns_BSEffectShaderPropertyColorController_CreateClone {
@@ -562,9 +563,8 @@ static inline void HeapFree(void* ptr) {
 
 void* BSEffectShaderPropertyColorController_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[9]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<NiInterpolator*>(ref)->DecRefCount();
     }
     NiTimeController_dtor(self);
     if (flags & 1) {

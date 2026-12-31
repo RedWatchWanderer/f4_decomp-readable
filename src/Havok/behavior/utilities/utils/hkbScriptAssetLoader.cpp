@@ -122,7 +122,7 @@ void hkbScriptAssetLoader::clearEntries()
         *(uint64_t *)(_Var2 + 8) = 0;
         *(uint32_t *)(_Var2 + 0x14) = 0x80000000;
         v3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        (*(void (**)(int64_t *, uint64_t, uint64_t))(**(int64_t **)((int64_t)v3 + 0x58) + 0x10))(*(int64_t **)((int64_t)v3 + 0x58),_Var2,0x20);
+        (*(hkMemoryAllocator **)((int64_t)v3 + 0x58))->blockFree((void *)_Var2, 0x20);
         v1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext(this_00,v1);
         hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(this_00,&home_8,v1);
     }
@@ -273,7 +273,6 @@ void hkbScriptAssetLoader_ScriptEntry_dtor(ScriptEntry* buffer)
 
 // @f4 0x141a5e0b0  Havok/behavior/utilities/utils/hkbScriptAssetLoader.h:26
 namespace ns_hkbScriptAssetLoader_ScriptEntry_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -282,14 +281,13 @@ void hkbScriptAssetLoader_ScriptEntry_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x20));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
   return;
 }
 }   // namespace ns_hkbScriptAssetLoader_ScriptEntry_operator_new
 
 // @f4 0x141a5e0e0  Havok/behavior/utilities/utils/hkbScriptAssetLoader.h:26
 namespace ns_hkbScriptAssetLoader_ScriptEntry_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -299,7 +297,7 @@ void hkbScriptAssetLoader_ScriptEntry_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
   return;
 }

@@ -24,6 +24,7 @@
 #include "types/FrenzyEffect.h"
 #include "enums/BSContainer.h"
 #include "enums/EffectArchetypes.h"
+#include "Actor.h"
 
 // @f4 0x140c87da0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -785,8 +786,7 @@ extern "C" void FrenzyEffect_Start(FrenzyEffect* self)
     if (p != nullptr) {
         void* ptargetActor = MagicTarget_GetTargetAsActor(p);
         if (ptargetActor != nullptr && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptargetActor) + 0x328) != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(ptargetActor);
-            reinterpret_cast<void(*)(void*)>(vtbl[0x100])(ptargetActor);
+            reinterpret_cast<Actor*>(ptargetActor)->StopCombat();
         }
     }
     TargetValueModifierEffect_Start(self);

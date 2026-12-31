@@ -65,6 +65,7 @@
 #include "enums/BIPED_OBJECT.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "types/NiShadeProperty.h"
 
 // @f4 0x1401bd4e0  bsmain/BSModelDB.h:365
 namespace ns_BipedAnim_lambda_3763db3e_ctor {
@@ -308,13 +309,11 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
     uint8_t* makeCopy;
     uint64_t t2;
     uint64_t t3;
-    int32_t interlockedDecrement;
     uint64_t t5;
     uint64_t t6;
     int32_t interlockedDecrement2;
     uint64_t t8;
     uint64_t t9;
-    int32_t interlockedDecrement3;
     uint64_t t11;
     t0 = *(uint64_t*)(arAssignFrom + 0x10);
     if ((*(uint64_t*)(self + 0x10) != (uint64_t)0)) {
@@ -343,10 +342,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
         }
         *(uint64_t*)(self + 0x30) = v1;
         if ((t2 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
-            }
+            ((NiAVObject *)t2)->DecRefCount();
         }
     }
     t5 = *(uint64_t*)(arAssignFrom + 0x40);
@@ -377,10 +373,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
         }
         *(uint64_t*)(self + 0x48) = v3;
         if ((t8 != (uint64_t)0)) {
-            interlockedDecrement3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t8 + 0x8));
-            if ((interlockedDecrement3 == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t8) + 0x8))();
-            }
+            ((ModelReferenceEffect *)t8)->DecRefCount();
         }
     }
     *(uint8_t*)(self + 0x50) = (uint8_t)*(uint8_t*)(arAssignFrom + 0x50);
@@ -1956,7 +1949,6 @@ void BipedAnim::AddAddonNodes(NiNode* apClonedFrom, NiNode* apNode, BIPED_OBJECT
 // @f4 0x1401c2510  shared/misc/BipedAnim.cpp:2845
 namespace ns_BipedAnim_GetLightingProperty {
 typedef uint64_t (*StoredCallback1)();
-typedef uint64_t (*StoredCallback2)(uint64_t);
 extern uint8_t BSLightingShaderProperty_ms_RTTI[];
 
 int64_t * BipedAnim_GetLightingProperty(int64_t *apObj)
@@ -1981,7 +1973,7 @@ int64_t * BipedAnim_GetLightingProperty(int64_t *apObj)
 
       if (pprop != (int64_t *)0x0) {
 
-        value2 = (*reinterpret_cast<const StoredCallback2*>((*pprop + 0x10)))((uint64_t)(pprop));
+        value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiShadeProperty*>(pprop)->GetRTTI());
 
         if (value2 == reinterpret_cast<uintptr_t>(BSLightingShaderProperty_ms_RTTI)) {
 
@@ -5498,9 +5490,8 @@ static inline void HeapFree(void* ptr) {
 
 void* OwnedController_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[3]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<NiAVObject*>(ref)->DecRefCount();
     }
     ReferenceEffectController_dtor(self);
     if (flags & 1) {
@@ -6211,7 +6202,6 @@ NiObject* NiObject::NiObject_DynamicCast_BipedAnim(const NiRTTI* pkRTTI)
 
 // @f4 0x1401c8980  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_DynamicCast_BipedAnim_2 {
-typedef uint64_t (*StoredCallback1)(uint64_t);
 
 int64_t * NiObject_DynamicCast_BipedAnim_2(int64_t pkRTTI,int64_t *pkObject)
 
@@ -6223,7 +6213,7 @@ int64_t * NiObject_DynamicCast_BipedAnim_2(int64_t pkRTTI,int64_t *pkObject)
   if (pkObject == (int64_t *)0x0) {
     return (int64_t *)0x0;
   }
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*pkObject + 0x10)))((uint64_t)(pkObject));
+  value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiObject*>(pkObject)->GetRTTI());
   do {
     if (value2 == 0) {
       value1 = false;

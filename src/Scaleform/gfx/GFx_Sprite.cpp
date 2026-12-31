@@ -6,6 +6,7 @@
 #include <string.h>
 #include "shared/ObjectSlot.h"
 #include "enums/Scaleform_GFx.h"
+#include "types/Scaleform_Render_Font.h"
 
 // @f4 0x14226af00  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_GFx_Resource_AddRef(void* object);
@@ -102,7 +103,7 @@ uint64_t Scaleform_Render_Text_FontHandle_ctor_FontManagerBase(uint8_t* self, ui
     *(uint64_t*)(self + 0x30) = v0;
     if ((pfontName != (uint64_t)0)) {
         t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v0);
-        r1 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x8))(v0);
+        r1 = (uint64_t)((Scaleform::Render::Font *)v0)->GetName();
         t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x8);
         string = Scaleform_String_CompareNoCase_SF_String((uint8_t*)r1, (uint8_t*)pfontName);
         if (((uint32_t)string != 0)) {

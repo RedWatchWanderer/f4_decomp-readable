@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1422f6960  Scaleform/kernel/SF_WString.cpp:24
 extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
@@ -177,7 +178,7 @@ bool Scaleform::WStringBuffer::Resize(unsigned __int64 size)
     int64_t v2;
 
     if ((size > *(uint64_t *)(self + 8)) && (size >= *(uint64_t *)(self + 0x18))) {
-        v2 = (*(int64_t (**)(int64_t *, uint64_t, uint64_t))(*Scaleform_Memory_pGlobalHeap + 0x50))(Scaleform_Memory_pGlobalHeap,size * 2 + 2,0);
+        v2 = (int64_t)((::Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Alloc(size * 2 + 2, nullptr);
         if (v2 != 0) {
             if (*(int64_t *)self != 0) {
                 memcpy((void *)(v2),(const void *)(*(int64_t *)self),*(int64_t *)(self + 8) * 2 + 2);
@@ -185,7 +186,7 @@ bool Scaleform::WStringBuffer::Resize(unsigned __int64 size)
             *(uint16_t *)(v2 + size * 2) = 0;
             v1 = *(int64_t *)self;
             if ((v1 != *(int64_t *)(self + 0x10)) && (v1 != 0)) {
-                (*(void (**)(int64_t *, int64_t))(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,v1);
+                ((::Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)v1);
             }
             *(int64_t *)self = v2;
             *(uint64_t *)(self + 8) = size;

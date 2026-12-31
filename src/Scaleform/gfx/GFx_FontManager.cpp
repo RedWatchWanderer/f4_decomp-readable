@@ -6,6 +6,7 @@
 #include "shared/MemoryHeap.h"
 #include "shared/TableType.h"
 #include "shared/ScaleformHeap.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1422dd480  Scaleform/kernel/sf_hash.h:283
 namespace ns_Scaleform_HashSetBase_Add_FontHandle {
@@ -3123,8 +3124,7 @@ public:
                     e->NextInChain = -2;
             }
             AllocNode* heap = (AllocNode*)Scaleform_Memory_pGlobalHeap;
-            void** vt = heap->vtbl;
-            ((void(__fastcall*)(AllocNode*, void*))vt[12])(heap, pTable);
+            ((::Scaleform::MemoryHeap *)heap)->Free((void *)pTable);
             pTable = 0;
         }
     }

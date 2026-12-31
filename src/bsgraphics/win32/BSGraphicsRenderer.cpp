@@ -8160,9 +8160,9 @@ BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromFile(char const* apF
         {
             void* deviceChild;
             void** manager;
-            ((void(__fastcall**)(ID3D11ShaderResourceView*, void**))*(void**)pview)[7](pview, &deviceChild);
+            ((::ID3D11ShaderResourceView *)pview)->GetResource((ID3D11Resource **)&deviceChild);
             manager = (void**)BSGraphics_pDevice;
-            ((void(__fastcall**)(void*, void*, void*, void*))*manager)[8](manager, deviceChild, 0, (char*)presource + 0x10);
+            ((::ID3D11Device *)manager)->CreateUnorderedAccessView((ID3D11Resource *)deviceChild, nullptr, (::ID3D11UnorderedAccessView **)((char*)presource + 0x10));
             ((void(__fastcall**)(void*))*(void**)deviceChild)[2](deviceChild);
         }
     }
@@ -10928,8 +10928,6 @@ namespace BSGraphics {
 extern char VS_CB_SCRATCH;
 extern void* BSGraphics_pDevice;
 
-typedef long (*CreateVertexShaderProc)(void* apDevice, void const* apBuffer, unsigned __int64 auiBufferSize,
-                                       void* apClassLinkage, void** appShader);
 
 BSGraphics::VertexShader* BSGraphics::Renderer::CreateVertexShaderFromBuffer(void const* apBuffer, unsigned __int64 auiBufferSize,
                                                                             unsigned int auiID, unsigned __int64 auiShaderDesc,
@@ -10966,8 +10964,7 @@ BSGraphics::VertexShader* BSGraphics::Renderer::CreateVertexShaderFromBuffer(voi
             }
         }
 
-        void** ppVtbl = *(void***)BSGraphics_pDevice;
-        ((CreateVertexShaderProc)ppVtbl[12])(BSGraphics_pDevice, apBuffer, auiBufferSize, nullptr, &pshader->pShader);
+        ((ID3D11Device *)BSGraphics_pDevice)->CreateVertexShader(apBuffer, auiBufferSize, nullptr, (ID3D11VertexShader **)&pshader->pShader);
     }
 
     return pshader;
@@ -18146,7 +18143,7 @@ namespace BSGraphics {
 // src: PC_PDB_2019 0x141d18f10
 Texture* CreateTextureArrayHelper(D3D11_TEXTURE2D_DESC& arDesc, const TextureHeader& arHeader) {
     void* pD3DTex2D = 0;
-    int hr = ((int (*)(void*, void*, void*, void**))(*(void***)BSGraphics_pDevice)[0x28 / 8])(BSGraphics_pDevice, &arDesc, 0, &pD3DTex2D);
+    int hr = ((ID3D11Device *)BSGraphics_pDevice)->CreateTexture2D((const ::D3D11_TEXTURE2D_DESC *)&arDesc, nullptr, (ID3D11Texture2D **)&pD3DTex2D);
     if (hr < 0 || !pD3DTex2D) return 0;
 
     BSGraphics_RegisterD3DTexture(pD3DTex2D);
@@ -18168,7 +18165,7 @@ Texture* CreateTextureArrayHelper(D3D11_TEXTURE2D_DESC& arDesc, const TextureHea
         SRVDesc.d = *(uint32_t*)((char*)&arDesc + 0xc);
     }
 
-    ((void (*)(void*, void*, void*, void*))(*(void***)BSGraphics_pDevice)[0x38 / 8])(BSGraphics_pDevice, pD3DTex2D, &SRVDesc, pbsgtex);
+    ((ID3D11Device *)BSGraphics_pDevice)->CreateShaderResourceView((ID3D11Resource *)pD3DTex2D, (const D3D11_SHADER_RESOURCE_VIEW_DESC *)&SRVDesc, (ID3D11ShaderResourceView **)pbsgtex);
     return pbsgtex;
 }
 }

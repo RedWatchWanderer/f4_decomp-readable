@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "shared/PapyrusVariable.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413b11e0  game/script/bindings/BGSBGSMusicTypeBindings.cpp:25
 namespace ns_GameScript_mem_MusicType_Add {
@@ -37,8 +38,7 @@ void GameScript_mem_MusicType_Remove(void* apVM, void* auiStackID, void* apSelf)
 void GameScript_BindBGSMusicTypeTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x71, "MusicType");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x71, "MusicType");
 }
 
 // @f4 0x1413b13d0  bsscript/bsscriptnativefunctionimpl.inl:56

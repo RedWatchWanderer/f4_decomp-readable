@@ -216,7 +216,6 @@ uint64_t hkgpConvexHull_ctor(uint8_t* self)
 
 // @f4 0x141811930  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:71
 namespace ns_hkgpConvexHull_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkBaseObject_vftable[];
 extern uint8_t hkgpConvexHull_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -234,7 +233,7 @@ void hkgpConvexHull_dtor(uint64_t *self)
   if (value1 != 0) {
     hkgpConvexHullImpl_dtor((uint64_t)(value1));
     value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value2 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value2 + 0x58)), (uint64_t)(value1), (uint64_t)(0x1f0));
+    (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)value1, 0x1f0);
   }
   hkgpConvexHull_deleteUserObject((uint64_t)(self));
   *self = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
@@ -7305,7 +7304,6 @@ void hkgpConvexHull_operator_new(unsigned long long nbytes)
 
 // @f4 0x141824e60  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:36
 namespace ns_hkgpConvexHullImpl_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -7314,7 +7312,7 @@ void hkgpConvexHullImpl_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x1f0));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x1f0);
   return;
 }
 }   // namespace ns_hkgpConvexHullImpl_operator_new

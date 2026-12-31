@@ -22,6 +22,7 @@
 #include "types/BGSKeyword.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141421910  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_ctor {
@@ -6938,12 +6939,7 @@ extern "C" int GameScript_GetWorkshopOwnedObjectsLinkedRefChildVisitor_operator_
             BSTArray_Add_TESObjectREFR(rcx, &temp);
         }
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rbx) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
     return 1;
 }

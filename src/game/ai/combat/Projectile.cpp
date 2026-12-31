@@ -67,6 +67,9 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "types/hknpCollisionQueryType.h"
+#include "types/EnchantmentItem.h"
+#include "types/TBO_InstanceData.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x140fc80e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Projectile_lambda_3917b636_operator_call {
@@ -4181,8 +4184,7 @@ extern "C" void Projectile_CalcVelocityVector(Projectile* self)
 {
     float* p = *reinterpret_cast<float**>(reinterpret_cast<uint8_t*>(self) + 0xe0);
     float f6 = p[0x32];
-    void** vtbl = *reinterpret_cast<void***>(self);
-    float v = reinterpret_cast<float(*)(void*)>(vtbl[0xd4])(self);
+    float v = reinterpret_cast< ::Projectile*>(self)->GetWeaponSpeedMult();
     __m128 x8 = _mm_load_ss(&self->data_Angle_x);
     x8 = _mm_xor_ps(x8, xmm_80000000800000008000000080000000);
     float x9 = v * f6;
@@ -4440,9 +4442,7 @@ extern "C" void Projectile_GetCollisionFilter(Projectile* self, uint32_t* arFilt
     *arFilter = 0;
     uint32_t v = BGSProjectile_GetCollisionLayer(self->data_pObjectReference);
     *arFilter = (*arFilter & 0xffffff80U) | (v & 0x7fU);
-    void** vtable = *reinterpret_cast<void***>(self);
-    typedef uint32_t (__fastcall *Fn)(Projectile*);
-    uint32_t r = reinterpret_cast<Fn>(vtable[0xe0])(self);
+    uint32_t r = reinterpret_cast< ::Projectile*>(self)->GetCollisionGroup();
     *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(arFilter) + 2) = 0;
     *arFilter |= r << 16;
 }
@@ -5889,8 +5889,7 @@ extern "C" void Projectile_SpawnMuzzleFlash(Projectile* self)
         if (*(reinterpret_cast<uint8_t*>(ptr) + 0x1a) == 0x41) {
             rdi = ptr;
         }
-        void** vtbl = *reinterpret_cast<void***>(ptr);
-        bool r = reinterpret_cast<bool(*)(void*, uint32_t)>(vtbl[0xc0])(ptr, 0);
+        bool r = reinterpret_cast<TESObjectREFR*>(ptr)->IsDead(false);
         if (!r) {
             if (rdi == nullptr || !Actor_IsKnockedOut(rdi)) {
                 MuzzleFlash_SpawnMuzzleFlash(ptr, self);
@@ -7726,12 +7725,7 @@ extern "C" void UpdateJob()
     if (rbx != nullptr) {
         Projectile_Update(rbx, rdi);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rbx) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
 }
 }   // namespace ns_UpdateJob
@@ -8922,10 +8916,7 @@ extern "C" uint32_t Projectile_lambda_198dabe5_operator_call(Cls* self, RefCount
             }
             *slot = apColObj;
             if (old != nullptr) {
-                if (_InterlockedDecrement(&old->refCount) == 0) {
-                    void** vtbl = *reinterpret_cast<void***>(old);
-                    reinterpret_cast<void(*)(RefCounted*)>(vtbl[1])(old);
-                }
+                reinterpret_cast<bhkNPCollisionObject*>(old)->DecRefCount();
             }
         }
     }
@@ -9920,7 +9911,6 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const Unknown_Vi
 
 // @f4 0x140fdc030  shared/formcomponents/TESEnchantableForm.h:84
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3 {
-typedef uint64_t (*Callback1R)(uint64_t);
 extern uint8_t TESForm_RTTI_Type_Descriptor[];
 extern uint8_t TESEnchantableForm_RTTI_Type_Descriptor[];
 extern uint64_t ExtraDataList_GetInstanceData(uint64_t);
@@ -9941,7 +9931,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t apForm,
   }
   if (((apData != (int64_t *)0x0) ||
       ((apExtra != 0 && (apData = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(apExtra)), apData != (int64_t *)0x0)))
-      ) && (value3 = ((Callback1R)(*(uint64_t *)(*apData + 0x38)))((uint64_t)(apData)), value3 != 0)) {
+      ) && (value3 = (uint64_t)((TBO_InstanceData *)apData)->GetEnchantmentArray(), value3 != 0)) {
     BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3((uint64_t)(value3), (uint64_t)(arFunc));
   }
   value4 = *(int64_t **)(rTDynamicCast + 8);
@@ -9954,8 +9944,8 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t apForm,
       return;
     }
   }
-  value1 = (int32_t)(((Callback1R)(*(uint64_t *)(*value4 + 0x348)))((uint64_t)(value4)));
-  if ((value1 == 1) && (value1 = (int32_t)(((Callback1R)(*(uint64_t *)(*value4 + 0x358))))((uint64_t)(value4)), value1 == 1)) {
+  value1 = (int32_t)(((EnchantmentItem *)value4)->GetCastingType());
+  if ((value1 == 1) && (value1 = (int32_t)((EnchantmentItem *)value4)->GetDelivery(), value1 == 1)) {
     TESObjectREFR_QuickRelease_MagicItem((uint64_t)(*(uint64_t *)*arFunc), (uint64_t)(value4), (uint64_t)(*(uint64_t *)arFunc[1]), (uint64_t)(0));
   }
   return;

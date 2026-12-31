@@ -41,6 +41,7 @@
 #include "types/PackageTarget.h"
 #include "types/PackageLocation.h"
 #include "enums/BSContainer.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x1406a93d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageData_lambda_3917b636_operator_call {
@@ -1215,7 +1216,6 @@ BGSPackageDataLocationWrapper* BGSPackageDataLocationWrapper_ctor(BGSPackageData
 
 // @f4 0x1406a9fb0  shared/ai/BGSPackageData.cpp:363
 namespace ns_BGSPackageDataLocationWrapper_dtor {
-typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 extern uint8_t IPackageData_vftable[];
 extern uint8_t IAIWorldLocationHandle_vftable[];
@@ -1236,7 +1236,7 @@ void BGSPackageDataLocationWrapper_dtor(uint64_t *self)
   *self = (uint64_t)BGSPackageDataLocationWrapper_vftable_IAIWorldLocationHandle;
   self[1] = (uint64_t)BGSPackageDataLocationWrapper_vftable_IPackageData;
   if (value1 != (int64_t *)0x0) {
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0xb8)))((uint64_t)(value1));
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
     iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
     if (iAIWorldLocation2 != (int64_t *)0x0) {
@@ -1486,8 +1486,7 @@ struct BGSPackageDataLocationWrapper {
 extern "C" int BGSPackageDataLocationWrapper_GetDescription(BGSPackageDataLocationWrapper* self, void* akBuf)
 {
     void* inner = self->inner;
-    void** vtbl = *reinterpret_cast<void***>(inner);
-    const char* name = reinterpret_cast<const char* (*)(void*)>(vtbl[0xB8 / 8])(inner);
+    const char* name = reinterpret_cast<const char*>(&reinterpret_cast<IAIWorldLocation*>(inner)->QType());
     const char* resolved = BSFixedString_QString(const_cast<char*>(name));
     return BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(akBuf, str_Wrapped_location_s, resolved);
 }
@@ -5770,9 +5769,7 @@ extern "C" void BGSAIWorldLocationFactory_DestroySafe(void* apLoc)
     if (apLoc == nullptr) {
         return;
     }
-    void** vtable = *reinterpret_cast<void***>(apLoc);
-    typedef void* (__fastcall *FnB8)(void*);
-    void* r = reinterpret_cast<FnB8>(vtable[0xb8 / 8])(apLoc);
+    void* r = (void *)(&((::IAIWorldLocation *)apLoc)->QType());
     void* a = BSTSingletonImplicit_QInstance_IAIWorldLocation();
     void* obj = BSTFactoryManager_GetFactory_IAIWorldLocation(a, r);
     if (obj != nullptr) {

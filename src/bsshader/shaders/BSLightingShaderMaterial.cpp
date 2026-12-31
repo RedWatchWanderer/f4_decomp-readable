@@ -27,6 +27,8 @@
 #include "types/BSLightingShaderMaterialSkinTint.h"
 #include "types/BSLightingShaderMaterial.h"
 #include "enums/BSCRC32.h"
+#include "types/BSTextureSet.h"
+#include "types/NiTexture.h"
 
 // @f4 0x142825a00  bsshader/shaders/BSLightingShaderMaterial.cpp:151
 namespace ns_BSLightingShaderMaterialBase_ctor {
@@ -1488,9 +1490,7 @@ public:
 void BSLightingShaderMaterialEnvmap::OnLoadTextureSet(BSTextureSet const* apTextureSet)
 {
     BSLightingShaderMaterialBase::LoadBaseTextures(apTextureSet);
-    void** vt = *(void***)apTextureSet;
-    ((void (*)(BSTextureSet const*, unsigned int, NiPointer<NiTexture>*, bool))vt[43])(
-        apTextureSet, 4, &spEnvTexture, true);
+    ((::BSTextureSet *)apTextureSet)->GetTexture(4, &spEnvTexture, true);
 
     if (spEnvMaskTexture == BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)
         spEnvMaskTexture = 0;
@@ -7191,12 +7191,11 @@ void BSLightingShaderMaterialFace_OnLoadTextureSet(uint8_t* self, uint8_t* apTex
     uint64_t v0;
     uint64_t t0;
     uint64_t t1;
-    int32_t interlockedDecrement;
-    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apTextureSet) + 0x158))(apTextureSet, 0, (self + 0x48), (uint8_t)0x1);
-    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apTextureSet) + 0x158))(apTextureSet, (0 + 1), (self + 0x50), 0);
-    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apTextureSet) + 0x158))(apTextureSet, (0 + 2), (self + 0x58), 0);
-    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apTextureSet) + 0x158))(apTextureSet, (0 + 7), (self + 0x60), 0);
-    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apTextureSet) + 0x158))(apTextureSet, 3, (self + 0x68), (uint8_t)0x1);
+    ((BSTextureSet *)apTextureSet)->GetTexture(0, (void *)(self + 0x48), true);
+    ((BSTextureSet *)apTextureSet)->GetTexture((0 + 1), (void *)(self + 0x50), false);
+    ((BSTextureSet *)apTextureSet)->GetTexture((0 + 2), (void *)(self + 0x58), false);
+    ((BSTextureSet *)apTextureSet)->GetTexture((0 + 7), (void *)(self + 0x60), false);
+    ((BSTextureSet *)apTextureSet)->GetTexture(3, (void *)(self + 0x68), true);
     t0 = *(uint64_t *)&((fields::BSLightingShaderMaterialFace *)self)->spSmoothnessSpecMaskTexture_m_pObject;
     if ((t0 == BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)) {
         t1 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
@@ -7209,14 +7208,11 @@ void BSLightingShaderMaterialFace_OnLoadTextureSet(uint8_t* self, uint8_t* apTex
             }
             *(uint64_t *)&((fields::BSLightingShaderMaterialFace *)self)->spSmoothnessSpecMaskTexture_m_pObject = v0;
             if ((t0 != (uint64_t)0)) {
-                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-                if ((interlockedDecrement == 0)) {
-                    ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
-                }
+                ((NiTexture *)t0)->DecRefCount();
             }
         }
     }
-    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apTextureSet) + 0x158))(apTextureSet, (0 + 5), (self + 0xc0), 0);
+    ((BSTextureSet *)apTextureSet)->GetTexture((0 + 5), (void *)(self + 0xc0), false);
 }
 }   // namespace ns_BSLightingShaderMaterialFace_OnLoadTextureSet
 
@@ -10844,11 +10840,7 @@ void* BSLightingShaderMaterialEnvmap_IsLightingShaderMaterialEnvmap(void* self) 
 
 // @f4 0x14282bff0  bsshader/shaders/BSLightingShaderMaterial.cpp:664
 namespace ns_BSLightingShaderMaterialBase_LoadBaseTextures {
-typedef uint64_t (*MemberCallback_24)(uint64_t, uint32_t, uint64_t, uint8_t);
-typedef uint64_t (*MemberCallback_3b)(uint64_t, uint32_t, uint64_t, uint32_t);
 typedef uint64_t (*MemberCallback_52)(uint64_t, uint32_t, uint64_t, uint32_t);
-typedef uint64_t (*MemberCallback_69)(uint64_t, uint32_t, uint64_t, uint32_t);
-typedef uint64_t (*MemberCallback_81)(uint64_t, uint32_t, uint64_t, uint8_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -10864,16 +10856,12 @@ extern uint64_t BSGraphics_gState_pDefaultTextureWhite_m_pObject;
 
 void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t self, uint64_t apTextureSet)
 {
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(apTextureSet);
-    (*reinterpret_cast<const MemberCallback_24*>(value151 + 0x158))(apTextureSet, 0, self + 0x48, 1);
-    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(apTextureSet);
-    (*reinterpret_cast<const MemberCallback_3b*>(value421 + 0x158))(apTextureSet, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), self + 0x50, 0);
+    reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(0, reinterpret_cast<void*>(self + 0x48), true);
+    reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), reinterpret_cast<void*>(self + 0x50), false);
     const uint64_t value651 = *reinterpret_cast<const uint64_t*>(apTextureSet);
     (*reinterpret_cast<const MemberCallback_52*>(value651 + 0x158))(apTextureSet, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), self + 0x58, 0);
-    const uint64_t value881 = *reinterpret_cast<const uint64_t*>(apTextureSet);
-    (*reinterpret_cast<const MemberCallback_69*>(value881 + 0x158))(apTextureSet, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), self + 0x60, 0);
-    const uint64_t value1111 = *reinterpret_cast<const uint64_t*>(apTextureSet);
-    (*reinterpret_cast<const MemberCallback_81*>(value1111 + 0x158))(apTextureSet, 3, self + 0x68, 1);
+    reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), reinterpret_cast<void*>(self + 0x60), false);
+    reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(3, reinterpret_cast<void*>(self + 0x68), true);
     const uint64_t value1351 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     const uint64_t value1391 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
     if (!(value1351 != value1391)) {
@@ -10897,11 +10885,6 @@ void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t self, uint64_t apTex
 
 // @f4 0x14282c0c0  bsshader/shaders/BSLightingShaderMaterial.cpp:682
 namespace ns_BSLightingShaderMaterialBase_LoadBaseTextures_BSResource {
-typedef uint64_t (*MemberCallback_33)(uint64_t, uint64_t, uint32_t, uint64_t, uint8_t);
-typedef uint64_t (*MemberCallback_52)(uint64_t, uint64_t, uint32_t, uint64_t, uint8_t);
-typedef uint64_t (*MemberCallback_71)(uint64_t, uint64_t, uint32_t, uint64_t, uint8_t);
-typedef uint64_t (*MemberCallback_90)(uint64_t, uint64_t, uint32_t, uint64_t, uint8_t);
-typedef uint64_t (*MemberCallback_af)(uint64_t, uint64_t, uint32_t, uint64_t, uint8_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -10917,16 +10900,11 @@ extern uint64_t BSGraphics_gState_pDefaultTextureWhite_m_pObject;
 
 void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t self, uint64_t apTextureSet, uint64_t apInHandles)
 {
-    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(apTextureSet);
-    (*reinterpret_cast<const MemberCallback_33*>(value211 + 0x150))(apTextureSet, apInHandles, 0, self + 0x48, 1);
-    const uint64_t value571 = *reinterpret_cast<const uint64_t*>(apTextureSet);
-    (*reinterpret_cast<const MemberCallback_52*>(value571 + 0x150))(apTextureSet, apInHandles + 0x8, 1, self + 0x50, 0);
-    const uint64_t value881 = *reinterpret_cast<const uint64_t*>(apTextureSet);
-    (*reinterpret_cast<const MemberCallback_71*>(value881 + 0x150))(apTextureSet, apInHandles + 0x10, 2, self + 0x58, 0);
-    const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(apTextureSet);
-    (*reinterpret_cast<const MemberCallback_90*>(value1191 + 0x150))(apTextureSet, apInHandles + 0x38, 7, self + 0x60, 0);
-    const uint64_t value1501 = *reinterpret_cast<const uint64_t*>(apTextureSet);
-    (*reinterpret_cast<const MemberCallback_af*>(value1501 + 0x150))(apTextureSet, apInHandles + 0x18, 3, self + 0x68, 1);
+    reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles), 0, reinterpret_cast<void*>(self + 0x48), true);
+    reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x8), 1, reinterpret_cast<void*>(self + 0x50), false);
+    reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x10), 2, reinterpret_cast<void*>(self + 0x58), false);
+    reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x38), 7, reinterpret_cast<void*>(self + 0x60), false);
+    reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x18), 3, reinterpret_cast<void*>(self + 0x68), true);
     const uint64_t value1811 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     const uint64_t value1851 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
     if (!(value1811 != value1851)) {

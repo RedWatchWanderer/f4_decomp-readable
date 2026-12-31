@@ -63,6 +63,8 @@
 #include "enums/SIT_SLEEP_STATE.h"
 #include "enums/WEAPON_CULL_TYPE.h"
 #include "types/ActionInput.h"
+#include "ActorState.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140f673a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationEventHandlers_lambda_3917b636_operator_call {
@@ -5154,7 +5156,7 @@ bool PairedStopHandler_executeHandler(uint8_t *self,uint8_t *arActor,uint8_t *a2
     int v2;
     uint64_t home_10;
 
-    v2 = (*(int (**)(uint8_t *))(*(int64_t *)(arActor + 0x128) + 0x120))(arActor + 0x128);
+    v2 = ((ActorState *)(arActor + 0x128))->DoGetSitSleepState();
     if (v2 != 2) goto LocalLAB;
     this_00 = *(uint8_t **)(arActor + 0x300);
     if (this_00 != (uint8_t *)0x0) {
@@ -5164,7 +5166,7 @@ bool PairedStopHandler_executeHandler(uint8_t *self,uint8_t *arActor,uint8_t *a2
     }
     else {
 LAB:
-        (*(void (**)(uint8_t *, uint64_t))(*(int64_t *)(arActor + 0x128) + 0x118))(arActor + 0x128,3);
+        ((ActorState *)(arActor + 0x128))->DoSetSitSleepState(3);
     }
     RefrInteraction::BeginInteractionFinalize(*(TESObjectREFR *)(arActor));
 LocalLAB:
@@ -7874,7 +7876,6 @@ struct TBO_InstanceData {
 struct VObject2 {
     virtual unsigned char Unk_00(int);
 };
-typedef unsigned char (*Callback)(__int64);
 
 extern __int64 TESObjectREFR_pPlayerRefr;
 extern __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
@@ -7911,7 +7912,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 arActo
         value3 = 0;
     }
     if (ptr != 0) {
-        value2 = ((Callback)*(__int64*)((char*)*(__int64*)ptr + 0x170))(ptr);
+        value2 = ((TESForm *)ptr)->IsBoundObject();
         if ((unsigned char)value2 != 0) {
             if (value3 != 0) {
                 if (TESObjectREFR_HasObjectId(value3, (unsigned int)*(int*)(ptr + 0x14), 0) != 0) {
@@ -10028,7 +10029,6 @@ void bhkCharacterController_SetPosition_NiPoint3A(uint8_t*, uint8_t*);
 bool GetUpEndImpl(uint64_t arActor)
 {
     uint32_t igetupType;
-    uint64_t t0;
     uint64_t r1;
     uint8_t* charController;
     uint8_t* root3D;
@@ -10038,9 +10038,8 @@ bool GetUpEndImpl(uint64_t arActor)
                 GetUpStartImpl(arActor);
             }
         }
-        ((void (*)(uint64_t, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)arActor + 0x48) + 0xa0))((arActor + (uint64_t)0x48), FixedStrings_strGetUpType, (uint8_t*)&igetupType);
-        t0 = *(uint64_t*)((uint8_t*)(uint8_t*)arActor);
-        r1 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x2d0))(arActor);
+        ((IAnimationGraphManagerHolder *)(arActor + (uint64_t)0x48))->GetGraphVariableImpl(*(const BSFixedString *)FixedStrings_strGetUpType, *(int *)((uint8_t*)&igetupType));
+        r1 = ((Actor *)arActor)->DoesFloat();
         if (((uint8_t)r1 != (uint8_t)0x0)) {
             charController = Actor_GetCharController((uint8_t*)arActor);
             if (((uint64_t)charController != (uint64_t)0)) {

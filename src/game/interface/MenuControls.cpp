@@ -3492,8 +3492,7 @@ bool ClickHandler_ShouldHandleEvent(char* self, char* apEvent)
         BSFixedString_ctor_char(&UserEvents_QClick_ClickStr, "Click");
         atexit_atonexit(atexit_UserEvents_QClick_ClickStr);
     }
-    char* value6 = *reinterpret_cast<char**>(apEvent);
-    char* result7 = (*reinterpret_cast<char* (***)(char*)>(apEvent))[2](apEvent);
+    char* result7 = (char *)(&((InputEvent *)apEvent)->QUserEvent());
     char* value8 = UserEvents_QClick_ClickStr;
     char* value9 = *reinterpret_cast<char**>(result7);
     bool value10 = value9 == value8;

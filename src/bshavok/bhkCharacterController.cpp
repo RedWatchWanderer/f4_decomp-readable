@@ -7787,7 +7787,6 @@ bhkICharOrientationController* bhkICharOrientationController::bhkICharOrientatio
 
 // @f4 0x141da2d40
 namespace ns_hknpBSMoveLimitModifier_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hknpModifier_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_hknpBSMoveLimitModifier;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -7801,7 +7800,7 @@ uint64_t * hknpBSMoveLimitModifier_scalar_deleting_dtor(uint64_t *argument1,uint
   *argument1 = reinterpret_cast<uint64_t>(hknpModifier_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

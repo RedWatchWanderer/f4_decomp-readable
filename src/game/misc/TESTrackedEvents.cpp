@@ -26,6 +26,7 @@
 #include "types/BGSConstructibleObject.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/QUEST_OBJECTIVE_STATE.h"
+#include "types/BGSBaseAlias.h"
 
 // @f4 0x140d65af0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrackedEvents_lambda_3917b636_operator_call {
@@ -90,8 +91,7 @@ int TESTrackedEvents_lambda_2fa34147_operator_call(void* self, Owner6* apAlias)
 uint32_t TESTrackedEvents_lambda_2fa34147_helper_func_cdecl(char* apAlias)
 {
     if (apAlias != 0) {
-        char* value1 = *reinterpret_cast<char**>(apAlias);
-        (*reinterpret_cast<void (***)(char*)>(apAlias))[6](apAlias);
+        reinterpret_cast<BGSBaseAlias*>(apAlias)->UpdateFromExternalAlias();
     }
     return 1;
 }

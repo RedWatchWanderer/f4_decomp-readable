@@ -26,6 +26,8 @@
 #include "shared/MemberValue.h"
 #include "shared/RefObject.h"
 #include "shared/Resource.h"
+#include "types/Scaleform_MemoryHeap.h"
+#include "types/Scaleform_Render_Image.h"
 
 // @f4 0x142063570  Scaleform/gfx/as3/as3_slot.cpp:45
 // src: REASONED initializes the selected object fields to their observed default values.
@@ -2942,9 +2944,8 @@ extern "C" void Scaleform_ArrayBase_dtor_Multiname(Container* self)
             p -= 0x30;
         } while (--count);
     }
-    void** vtable = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
     void* data = self->data;
-    reinterpret_cast<void (*)(void*, void*)>(vtable[0xc])(Scaleform_Memory_pGlobalHeap, data);
+    reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_Multiname
 
@@ -3248,9 +3249,8 @@ extern "C" void Scaleform_ArrayData_dtor_Multiname(Container* self)
             p -= 0x30;
         } while (--count);
     }
-    void** vtable = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
     void* data = self->data;
-    reinterpret_cast<void (*)(void*, void*)>(vtable[0xc])(Scaleform_Memory_pGlobalHeap, data);
+    reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_Multiname
 
@@ -3882,8 +3882,7 @@ extern "C" void Scaleform_ArrayDataBase_dtor_InstanceTraits(Array* self)
     }
     void* mgr = Scaleform_Memory_pGlobalHeap;
     void* data = self->data;
-    void** vtable = *reinterpret_cast<void***>(mgr);
-    reinterpret_cast<void (*)(void*, void*)>(vtable[0xc])(mgr, data);
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_InstanceTraits
 
@@ -4046,8 +4045,7 @@ extern "C" void Scaleform_ArrayDataBase_dtor_ClassTraits_Traits_340(Array* self)
     }
     void* mgr = Scaleform_Memory_pGlobalHeap;
     void* data = self->data;
-    void** vtable = *reinterpret_cast<void***>(mgr);
-    reinterpret_cast<void (*)(void*, void*)>(vtable[0xc])(mgr, data);
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_ClassTraits_Traits_340
 
@@ -4084,8 +4082,7 @@ extern "C" void Scaleform_ArrayDataBase_dtor_AS3_SPtr_VMAbcFile(Array* self)
     }
     void* mgr = Scaleform_Memory_pGlobalHeap;
     void* data = self->data;
-    void** vtable = *reinterpret_cast<void***>(mgr);
-    reinterpret_cast<void (*)(void*, void*)>(vtable[0xc])(mgr, data);
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_AS3_SPtr_VMAbcFile
 
@@ -4122,8 +4119,7 @@ extern "C" void Scaleform_ArrayDataBase_dtor_VMAbcFile_340(Array* self)
     }
     void* mgr = Scaleform_Memory_pGlobalHeap;
     void* data = self->data;
-    void** vtable = *reinterpret_cast<void***>(mgr);
-    reinterpret_cast<void (*)(void*, void*)>(vtable[0xc])(mgr, data);
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_VMAbcFile_340
 
@@ -4160,8 +4156,7 @@ extern "C" void Scaleform_ArrayDataBase_dtor_VMAppDomain(Array* self)
     }
     void* mgr = Scaleform_Memory_pGlobalHeap;
     void* data = self->data;
-    void** vtable = *reinterpret_cast<void***>(mgr);
-    reinterpret_cast<void (*)(void*, void*)>(vtable[0xc])(mgr, data);
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_VMAppDomain
 
@@ -4220,9 +4215,8 @@ extern "C" void Scaleform_ArrayDataBase_dtor_Multiname(Container* self)
             p -= 0x30;
         } while (--count);
     }
-    void** vtable = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
     void* data = self->data;
-    reinterpret_cast<void (*)(void*, void*)>(vtable[0xc])(Scaleform_Memory_pGlobalHeap, data);
+    reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_Multiname
 
@@ -4475,9 +4469,8 @@ extern "C" void Scaleform_ArrayLH_dtor_Multiname(Container* self)
             p -= 0x30;
         } while (--count);
     }
-    void** vtable = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
     void* data = self->data;
-    reinterpret_cast<void (*)(void*, void*)>(vtable[0xc])(Scaleform_Memory_pGlobalHeap, data);
+    reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayLH_dtor_Multiname
 
@@ -5104,8 +5097,7 @@ extern "C" void Scaleform_HashNode_dtor_int(Cls* self)
             self->flag10 = 0;
             Scaleform_ArrayDataBase_dtor_DisplayObject(p);
             void* obj = Scaleform_Memory_pGlobalHeap;
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*, void*)>(vtbl[0xC])(obj, p);
+            reinterpret_cast<Scaleform::MemoryHeap*>(obj)->Free(p);
         }
         self->ptr08 = nullptr;
         self->flag10 = 0;
@@ -7785,8 +7777,7 @@ extern "C" void Scaleform_GFx_AS3_MovieRoot_ActionQueueType_dtor(ActionQueueType
             ActionEntry* next = node->pNextEntry;
             Scaleform_GFx_AS3_MovieRoot_ActionEntry_dtor(node);
             void* obj = Scaleform_Memory_pGlobalHeap;
-            void** vtable = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*, void*)>(vtable[0xc])(obj, node);
+            reinterpret_cast<Scaleform::MemoryHeap*>(obj)->Free(node);
             node = next;
         } while (node != nullptr);
     }
@@ -7901,13 +7892,11 @@ extern "C" void Scaleform_AmpMovieObjectDesc_dtor(AmpMovieObjectDesc* self)
         } while (count != 0);
     }
     void* mgr = Scaleform_Memory_pGlobalHeap;
-    void** vtbl = *reinterpret_cast<void***>(mgr);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, self->Children_Data_Data);
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(reinterpret_cast<void*>(self->Children_Data_Data));
     RefCounted* rc = reinterpret_cast<RefCounted*>(self->Description & 0xfffffffffffffffcULL);
     if (_InterlockedDecrement(&rc->refCount) == 0) {
         void* mgr2 = Scaleform_Memory_pGlobalHeap;
-        void** vtbl2 = *reinterpret_cast<void***>(mgr2);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl2[0xc])(mgr2, rc);
+        reinterpret_cast<Scaleform::MemoryHeap*>(mgr2)->Free(rc);
     }
     Scaleform_RefCountImplCore_dtor(self);
 }
@@ -8570,12 +8559,9 @@ extern "C" void Scaleform_GFx_AS3_Abc_ClassTable_dtor(ClassTable* self)
             if (elem != nullptr) {
                 void** vtbl = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
                 reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(Scaleform_Memory_pGlobalHeap, elem->unk48);
-                void** vtbl2 = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-                reinterpret_cast<void(*)(void*, void*)>(vtbl2[0xc])(Scaleform_Memory_pGlobalHeap, elem->unk30);
-                void** vtbl3 = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-                reinterpret_cast<void(*)(void*, void*)>(vtbl3[0xc])(Scaleform_Memory_pGlobalHeap, *reinterpret_cast<void**>(elem));
-                void** vtbl4 = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-                reinterpret_cast<void(*)(void*, void*)>(vtbl4[0xc])(Scaleform_Memory_pGlobalHeap, elem);
+                reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<void*>(elem->unk30));
+                reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<void*>(*reinterpret_cast<void**>(elem)));
+                reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(elem);
             }
             ++i;
         } while (i < self->Info_Data_Size);
@@ -8603,8 +8589,7 @@ extern "C" void Scaleform_Render_ComplexFill_dtor(ComplexFill* self)
         Scaleform_RefCountImpl_Release(self->pGradient);
     }
     if (self->pImage != nullptr) {
-        void** vt = *reinterpret_cast<void***>(self->pImage);
-        reinterpret_cast<void(*)(void*)>(vt[2])(self->pImage);
+        reinterpret_cast<Scaleform::Render::Image*>(self->pImage)->Release();
     }
     Scaleform_RefCountImplCore_dtor(self);
 }
@@ -9580,12 +9565,9 @@ extern "C" void Scaleform_GFx_AS3_Abc_MethodTable_dtor(MethodTable* self)
             if (elem != nullptr) {
                 void** vtbl = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
                 reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(Scaleform_Memory_pGlobalHeap, elem->unk40);
-                void** vtbl2 = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-                reinterpret_cast<void(*)(void*, void*)>(vtbl2[0xc])(Scaleform_Memory_pGlobalHeap, elem->unk28);
-                void** vtbl3 = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-                reinterpret_cast<void(*)(void*, void*)>(vtbl3[0xc])(Scaleform_Memory_pGlobalHeap, elem->unk10);
-                void** vtbl4 = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-                reinterpret_cast<void(*)(void*, void*)>(vtbl4[0xc])(Scaleform_Memory_pGlobalHeap, elem);
+                reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<void*>(elem->unk28));
+                reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<void*>(elem->unk10));
+                reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(elem);
             }
             ++i;
         } while (i < self->Info_Data_Size);
@@ -9624,8 +9606,7 @@ extern "C" void Scaleform_GFx_AS3_MovieRoot_MouseState_dtor(MouseState* self)
         } while (count != 0);
     }
     void* mgr = Scaleform_Memory_pGlobalHeap;
-    void** vtbl = *reinterpret_cast<void***>(mgr);
-    reinterpret_cast<void(*)(void*, void**)>(vtbl[0xc])(mgr, self->RolloverStack_Data_Data);
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(reinterpret_cast<void*>(self->RolloverStack_Data_Data));
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_MouseState_dtor
 
@@ -11601,8 +11582,7 @@ extern "C" void Scaleform_Render_ShapeDataFloat_dtor(ShapeDataFloat* self)
     void* p = self->Container_Data_Data;
     if (p != nullptr) {
         void* obj = Scaleform_Memory_pGlobalHeap;
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl[0xC])(obj, p);
+        reinterpret_cast<Scaleform::MemoryHeap*>(obj)->Free(p);
     }
     Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(reinterpret_cast<uint8_t*>(self) + 0x30);
     Scaleform_ArrayDataBase_dtor_Render_FillStyleType(reinterpret_cast<uint8_t*>(self) + 0x18);
@@ -13211,8 +13191,7 @@ extern "C" Cls* Scaleform_AutoPtr_operator_assign_WeakPtr(Cls* self, Cls* p)
                 self->flag = 0;
                 Scaleform_ArrayDataBase_dtor_DisplayObject(rdi);
                 void* rcx = Scaleform_Memory_pGlobalHeap;
-                void** vtbl = *static_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(rcx, rdi);
+                reinterpret_cast<Scaleform::MemoryHeap*>(rcx)->Free(rdi);
             }
             self->ptr = rsi;
         }

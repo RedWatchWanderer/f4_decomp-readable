@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "shared/RefCounted.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x14210ead0  Scaleform/kernel/SF_RefCount.cpp:33
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -48,7 +49,7 @@ void Scaleform_RefCountWeakSupportImpl_dtor(uint8_t *self)
         v1 = *(int **)(self + 0x10);
         *v1 = *v1 + -1;
         if (*v1 == 0) {
-            (*(void (**)(int64_t *, int *))(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,v1);
+            ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(v1);
             *(uint8_t ***)self = &Scaleform_RefCountNTSImplCore_vftable;
             return;
         }

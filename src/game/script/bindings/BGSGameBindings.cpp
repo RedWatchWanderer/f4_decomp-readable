@@ -962,14 +962,12 @@ uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 uint32_t BGSGameBindings_lambda_0f6520bf_operator_call(uint64_t self, uint8_t* apForm)
 {
     uint64_t l18[2];
-    uint64_t t0;
     uint64_t r1;
     uint64_t t2;
     uint32_t t3;
     uint32_t addUninitialized;
     if (((uint64_t)apForm != (uint64_t)0)) {
-        t0 = *(uint64_t*)(apForm);
-        r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x170))(apForm);
+        r1 = ((TESForm *)apForm)->IsBoundObject();
         if (((uint8_t)r1 != (uint8_t)0x0)) {
             t2 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
             t3 = *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x10);

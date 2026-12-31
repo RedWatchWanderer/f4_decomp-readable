@@ -192,9 +192,8 @@ extern "C" void TESModelDB_Request(TESModel* apTESModel, void* arResult, uint8_t
 {
     uint32_t r8d = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arArgs) + 4);
     TESModelDB_QueueTextureSet(apTESModel, apParent, r8d);
-    void** vt = *reinterpret_cast<void***>(apTESModel);
     uint8_t bl = apParent[0xF];
-    void* result = reinterpret_cast<void* (*)(void*)>(vt[7])(apTESModel);
+    void* result = (void *)apTESModel->GetModel();
     BSModelDB_Request(result, arResult, arArgs, bl);
 }
 }   // namespace ns_TESModelDB_Request

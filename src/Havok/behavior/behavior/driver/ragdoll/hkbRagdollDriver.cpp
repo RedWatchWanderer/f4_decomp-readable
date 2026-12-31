@@ -1084,8 +1084,7 @@ extern "C" void hkbRagdollDriver_addRagdollToWorld(Cls* self, void* arg)
 {
     if (self->unk_b4 != 0) {
         if (self->unk1c != 0) {
-            void** vtbl = *reinterpret_cast<void***>(self->unk70);
-            if (!reinterpret_cast<bool(*)(void*)>(vtbl[4])(self->unk70)) {
+            if (!reinterpret_cast<hkbRagdollInterface*>(self->unk70)->isInWorld()) {
                 hkbContext_markPhysicsForWrite(arg);
                 void* r = hkbContext_getPhysicsInterface(arg);
                 void** vtbl2 = *reinterpret_cast<void***>(self->unk70);

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "shared/AllocInfo.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1422e7f60  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry {
@@ -1805,9 +1806,8 @@ public:
     ~String() {
         DataDesc* data = reinterpret_cast<DataDesc*>(reinterpret_cast<uintptr_t>(pData) & ~static_cast<uintptr_t>(3));
         if (_InterlockedDecrement(&data->RefCount) == 0) {
-            typedef void (*FreeFn)(void* heap, void* block);
             void* heap = Scaleform_Memory_pGlobalHeap;
-            (*reinterpret_cast<FreeFn**>(heap))[12](heap, data);
+            reinterpret_cast< ::Scaleform::MemoryHeap*>(heap)->Free(data);
         }
     }
 };

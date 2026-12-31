@@ -15,6 +15,8 @@
 #include "types/hkClass.h"
 #include "types/hkClassNameRegistry.h"
 #include "types/hkPackfileData.h"
+#include "types/hkBuiltinTypeRegistry.h"
+#include "types/hkDataObjectImpl.h"
 
 // @f4 0x1417db800  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:480
 namespace ns_hkDataObjectUtil_toResource {
@@ -42,7 +44,6 @@ void hkDataObjectUtil_toResource(void* src, uint32_t destroyOnCopy)
 
 // @f4 0x1417dbac0  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:469
 namespace ns_hkDataObjectUtil_toObject {
-typedef uint64_t (*Callback1R)(uint64_t);
 extern int64_t * hkSingleton_hkBuiltinTypeRegistry_s_instance;
 extern void hkDataObjectUtil_toObjectWithRegistry(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -53,8 +54,8 @@ void hkDataObjectUtil_toObject(uint64_t src,uint32_t destroyOnCopy)
   uint64_t value3;
 
   value1 = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-  value2 = ((Callback1R)(*(uint64_t *)(*hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x20)))((uint64_t)(hkSingleton_hkBuiltinTypeRegistry_s_instance));
-  value3 = ((Callback1R)(*(uint64_t *)(*value1 + 0x28)))((uint64_t)(value1));
+  value2 = (uint64_t)((hkBuiltinTypeRegistry *)hkSingleton_hkBuiltinTypeRegistry_s_instance)->getTypeInfoRegistry();
+  value3 = (uint64_t)((hkBuiltinTypeRegistry *)value1)->getClassNameRegistry();
   hkDataObjectUtil_toObjectWithRegistry((uint64_t)(src), (uint64_t)(value3), (uint64_t)(value2), (uint64_t)(destroyOnCopy));
   return;
 }
@@ -1391,13 +1392,12 @@ void hkPackfileData::addChunk(void* p, int n, HK_MEMORY_CLASS c) {
 
 // @f4 0x1417dd160  Havok/common/serialize/data/hkDataObject.inl:215
 namespace ns_hkDataObject_Value_asArray {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 
 int64_t * hkDataObject_Value_asArray(uint64_t *argument1,int64_t *argument2)
 {
   int64_t value1;
 
-  value1 = ((Callback2R)(*(uint64_t *)(*(int64_t *)*argument1 + 0x50)))((uint64_t)((int64_t *)*argument1), (uint64_t)(argument1[1]));
+  value1 = (uint64_t)((hkDataObjectImpl *)*argument1)->asArray((const _hkDataObject_MemberHandle *)argument1[1]);
   *argument2 = value1;
   if (value1 != 0) {
     *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;

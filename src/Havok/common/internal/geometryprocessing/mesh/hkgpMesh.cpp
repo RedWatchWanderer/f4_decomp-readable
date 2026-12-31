@@ -3869,7 +3869,6 @@ void aabbOverlapsWithEarlyExit(const void* tree, const hkAabb& aabb, void* query
 
 // @f4 0x141957b10  Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue.h:78
 namespace ns_hkgpJobQueue_appendJob_hkgpMeshInternals_ConcaveEdgeJob_Handle {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint8_t hkgpJobQueue_Box_hkgpMeshInternals_ConcaveEdgeJob_Handle_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -3882,7 +3881,7 @@ void hkgpJobQueue_appendJob_hkgpMeshInternals_ConcaveEdgeJob_Handle(uint64_t sel
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value2 = (uint64_t *)
-           ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x48));
+           (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x48);
   if (value2 != (uint64_t *)0x0) {
     *(uint32_t *)(value2 + 1) = 0xffffffff;
     *(uint32_t *)((int64_t)value2 + 0xc) = multiplicity;
@@ -9660,7 +9659,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x1419624c0  Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue.h:55
 namespace ns_hkgpJobQueue_Box_hkgpMeshInternals_ConcaveEdgeJob_Handle_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -9669,14 +9667,13 @@ void hkgpJobQueue_Box_hkgpMeshInternals_ConcaveEdgeJob_Handle_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x48));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x48);
   return;
 }
 }   // namespace ns_hkgpJobQueue_Box_hkgpMeshInternals_ConcaveEdgeJob_Handle_operator_new
 
 // @f4 0x141962510  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h:87
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -9685,7 +9682,7 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x28));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
   return;
 }
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_operator_new
@@ -9732,7 +9729,6 @@ void* hkPointerMap_operator_new_hkgpMeshBase()
 
 // @f4 0x1419625a0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:271
 namespace ns_hkgpMeshInternals_ConcaveEdgeJob_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -9741,7 +9737,7 @@ void hkgpMeshInternals_ConcaveEdgeJob_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x28));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
   return;
 }
 }   // namespace ns_hkgpMeshInternals_ConcaveEdgeJob_operator_new
@@ -9798,7 +9794,6 @@ void hkgpMesh_operator_new(unsigned long long nbytes)
 
 // @f4 0x1419626c0  Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue.h:55
 namespace ns_hkgpJobQueue_Box_hkgpMeshInternals_ConcaveEdgeJob_Handle_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -9808,7 +9803,7 @@ void hkgpJobQueue_Box_hkgpMeshInternals_ConcaveEdgeJob_Handle_operator_delete(in
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x48));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x48);
   }
   return;
 }
@@ -9816,7 +9811,6 @@ void hkgpJobQueue_Box_hkgpMeshInternals_ConcaveEdgeJob_Handle_operator_delete(in
 
 // @f4 0x141962700  Havok/common/internal/geometryprocessing/triangulator/hkgptriangulator.h:56
 namespace ns_hkgpTriangulatorBase_DefaultEdgeData_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -9826,7 +9820,7 @@ void hkgpTriangulatorBase_DefaultEdgeData_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
   return;
 }
@@ -10782,7 +10776,6 @@ hkArr* target(hkArr* self, uint32_t flags) {
 
 // @f4 0x1419637e0
 namespace ns_hkPointerMap_scalar_deleting_dtor_hkgpMeshBase {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -10797,7 +10790,7 @@ int64_t hkPointerMap_scalar_deleting_dtor_hkgpMeshBase(int64_t argument1,uint32_
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -10990,7 +10983,6 @@ void* target(void* self, uint32_t flags) {
 
 // @f4 0x141963ad0
 namespace ns_hkgpMesh_ExternShape_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkgpMesh_IConvexOverlap_IConvexShape_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -11002,7 +10994,7 @@ uint64_t * hkgpMesh_ExternShape_scalar_deleting_dtor(uint64_t *argument1,uint64_
   *argument1 = reinterpret_cast<uint64_t>(hkgpMesh_IConvexOverlap_IConvexShape_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x18));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;
 }
@@ -11149,7 +11141,6 @@ void* DeleteIConvexOverlapImplShapeInterface(void* object, uint32_t flags) {
 
 // @f4 0x141963c90
 namespace ns_hkgpMesh_TriangleShape_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkgpMesh_IConvexOverlap_IConvexShape_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -11161,7 +11152,7 @@ uint64_t * hkgpMesh_TriangleShape_scalar_deleting_dtor(uint64_t *argument1,uint6
   *argument1 = reinterpret_cast<uint64_t>(hkgpMesh_IConvexOverlap_IConvexShape_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

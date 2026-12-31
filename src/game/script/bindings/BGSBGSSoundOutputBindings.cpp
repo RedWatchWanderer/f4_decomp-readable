@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <utility>
 #include <intrin.h>
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413b8490  game/script/bindings/BGSBGSSoundOutputBindings.cpp:18
 // src: STRING "OutputModel" (the script object type name it passes); reasoned name. It forwards the type id 0x87 and
@@ -13,8 +14,7 @@
 void GameScript_BindBGSSoundOutputTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x87, "OutputModel");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x87, "OutputModel");
 }
 
 // @f4 0x142ad8160  bsscript/bsscriptconstants.h:46

@@ -106,6 +106,9 @@
 #include "types/CombatBehaviorEnableBlackboardFlag.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/CombatArea.h"
+#include "types/CombatPath.h"
+#include "types/CombatTrackTargetAimController.h"
 
 // @f4 0x14116cc70  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -243,7 +246,7 @@ inline uint32_t decref_21(int64_t * v1, int64_t * v2)
 {
     uint32_t count = _InterlockedDecrement((long *)&*v2);
     if (count == 0) {
-        (*(void (**)(int64_t *))(*v1 + 8))(v1);
+        ((CombatTrackTargetAimController *)v1)->DeleteThis();
     }
     return count;
 }
@@ -367,7 +370,7 @@ inline uint32_t decref_22(int64_t * v1, int64_t * v2)
 {
     uint32_t count = _InterlockedDecrement((long *)&*v2);
     if (count == 0) {
-        (*(void (**)(int64_t *))(*v1 + 8))(v1);
+        ((CombatTrackTargetAimController *)v1)->DeleteThis();
     }
     return count;
 }
@@ -1792,7 +1795,7 @@ void CombatBehaviorReturnToCombatArea_Update(uint8_t* self)
 {
     uint64_t t0;
     uint64_t t1;
-    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self)) + 0x28))(*(uint64_t*)(self));
+    ((CombatPath *)(*(uint64_t*)(self)))->Update();
     t0 = *(uint64_t*)(self);
     if ((*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x14) == 6)) {
         if ((*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::CombatBehaviorReturnToCombatArea *)self)->spCombatArea_m_pObject + 0x28) != 5)) {
@@ -2313,7 +2316,6 @@ bool CombatPathingGoalPolicyReturnToCombatArea_IsGoal(uint8_t* self, uint8_t* ar
     uint64_t v0;
     uint64_t v1;
     uint64_t t0;
-    uint64_t t1;
     uint64_t r2;
     uint64_t t3;
     uint64_t t4;
@@ -2327,8 +2329,7 @@ bool CombatPathingGoalPolicyReturnToCombatArea_IsGoal(uint8_t* self, uint8_t* ar
     float t12;
     float t13;
     t0 = *(uint64_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->spCombatArea_m_pObject;
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    r2 = ((uint64_t (*)(uint64_t, uint64_t, float))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x38))(t0, ((uint64_t)arNode + (uint64_t)0x10), 0.0f);
+    r2 = ((CombatArea *)t0)->CheckLocation(*(const NiPoint3 *)((uint64_t)arNode + (uint64_t)0x10), 0.0f);
     if (((uint8_t)r2 != (uint8_t)0x0)) {
         *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_x = *(uint32_t*)(arNode + 0x10);
         *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_y = *(uint32_t*)(arNode + 0x14);
@@ -2342,7 +2343,7 @@ bool CombatPathingGoalPolicyReturnToCombatArea_IsGoal(uint8_t* self, uint8_t* ar
         if (((uint8_t)validNavmeshLocation != (uint8_t)0x0)) {
             t8 = *(uint64_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->spCombatArea_m_pObject;
             t9 = *(uint64_t*)((uint8_t*)(uint8_t*)t8);
-            r10 = ((uint64_t (*)(uint64_t, uint8_t*, float))*(uint8_t**)((uint8_t*)(uint8_t*)t9 + 0x38))(t8, ((uint8_t*)l38), 0.0f);
+            r10 = ((CombatArea *)t8)->CheckLocation(*(const NiPoint3 *)l38, 0.0f);
             t11 = *(uint8_t**)((uint8_t*)(uint8_t*)t9 + 0x38);
             if (((uint8_t)r10 != (uint8_t)0x0)) {
                 t12 = *(float*)((uint8_t*)l38 + 0x4);

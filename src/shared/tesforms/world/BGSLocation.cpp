@@ -985,9 +985,7 @@ extern "C" bool BGSLocation_IsRefAtLocation(Cls* self, Cls* apRef, bool abEditor
     if (apRef != nullptr) {
         Cls* ploc;
         if (abEditorLoc) {
-            void** vtable = *reinterpret_cast<void***>(apRef);
-            typedef void* (__fastcall *Fn)(Cls*);
-            ploc = static_cast<Cls*>(reinterpret_cast<Fn>(vtable[0x260 / 8])(apRef));
+            ploc = static_cast<Cls*>((void *)((TESObjectREFR *)apRef)->GetEditorLocation());
         } else {
             ploc = static_cast<Cls*>(TESObjectREFR_GetCurrentLocation(apRef));
         }
@@ -3470,9 +3468,7 @@ extern "C" uint32_t BGSLocation_lambda_9034dfe2_operator_call(void** self, uint3
 {
     void* pform = TESForm_GetFormByNumericID(auiRefID);
     if (pform != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(pform);
-        typedef void* (*Fn)(void*);
-        void* result = reinterpret_cast<Fn>(vtable[0x198 / 8])(pform);
+        void* result = reinterpret_cast<TESForm*>(pform)->IsReference();
         if (result != nullptr) {
             void* a = *self;
             void* b = BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;

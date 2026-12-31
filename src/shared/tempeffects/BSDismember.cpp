@@ -3613,10 +3613,7 @@ extern "C" int BSDismember_lambda_ec2ceb63_operator_call(Cls* self, void* apChil
                 }
                 *slot = newPtr;
                 if (oldPtr != nullptr) {
-                    if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(oldPtr)->refCount) == 0) {
-                        void** vtbl2 = *reinterpret_cast<void***>(oldPtr);
-                        reinterpret_cast<void(*)(void*)>(vtbl2[1])(oldPtr);
-                    }
+                    reinterpret_cast<NiNode*>(oldPtr)->DecRefCount();
                 }
             }
             return BSContainer::Stop;
@@ -4158,7 +4155,6 @@ int BSDismember_lambda_1047db3c_operator_call(__int64 arg1, __int64 pobj)
     __int64 vtable;
     __int64 target;
     __int64 self;
-    __int64 objVtable;
     __int64 obj;
     __int64 virtualResult;
     __int64 tagAddress;
@@ -4179,9 +4175,8 @@ int BSDismember_lambda_1047db3c_operator_call(__int64 arg1, __int64 pobj)
     self = arg1;
     if (pobj != *(__int64*)(vtable + 80)) {
         if (pobj != 0) {
-            objVtable = *(__int64*)pobj;
             obj = pobj;
-            virtualResult = ((__int64 (*)(__int64))(*(__int64*)(objVtable + 16)))(obj);
+            virtualResult = (__int64)((NiAVObject *)obj)->GetRTTI();
             tagAddress = (__int64)BSFlattenedBoneTree_ms_RTTI;
             if (virtualResult == tagAddress) goto done;
         }
@@ -4733,7 +4728,7 @@ int BSDismember_lambda_18a1f8d4_operator_call(uint64_t* __restrict self, intptr_
         *(uint32_t*)*self = v;
     void* p = *(void**)(apDismemberComputeData + 0x1f0);
     void* geom;
-    geom = ((void* (*)(void*))(*(void***)p)[0x1d8 / 8])(p);
+    geom = ((BSSubIndexTriShape *)p)->GetSegmentData();
 
     auto t1 = *(1 + self);
     n = BSGeometrySegmentData_GetSubSegmentCount(geom, *(uint32_t*)(t1 + 0x94));
@@ -5124,11 +5119,9 @@ extern "C" int BSDismember_lambda_ff083842_operator_call(void* self, void* apObj
     if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apObject) + 0x10) == FixedStrings_strLimbNodeName) {
         return BSVisit::SkipChildren;
     }
-    void** vtable = *reinterpret_cast<void***>(apObject);
-    void* pgeom = reinterpret_cast<void*(*)(void*)>(vtable[0x40 / 8])(apObject);
+    void* pgeom = reinterpret_cast<NiAVObject*>(apObject)->IsGeometry();
     if (pgeom != nullptr) {
-        void** vt2 = *reinterpret_cast<void***>(pgeom);
-        void* r2 = reinterpret_cast<void*(*)(void*)>(vt2[0x1d8 / 8])(pgeom);
+        void* r2 = reinterpret_cast<BSGeometry*>(pgeom)->GetSegmentData();
         if (r2 != nullptr) {
             BSGeometrySegmentData_DisableAllSegments(r2);
         }

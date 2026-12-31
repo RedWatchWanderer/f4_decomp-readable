@@ -593,7 +593,6 @@ bool hkbHandIkModifier::isValid(const hkbCharacter* character, hkStringPtr& erro
 
 // @f4 0x141ee2590  Havok/behavior/behavior/modifier/handik/hkbHandIkModifier.cpp:400
 namespace ns_hkbHandIkModifier_cloneNode {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbHandIkModifier_ctor(uint64_t, uint64_t);
@@ -603,7 +602,7 @@ void hkbHandIkModifier_cloneNode(uint64_t self)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x80));
+  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x80);
   if (value1 == 0) {
     return;
   }
@@ -1091,7 +1090,6 @@ void hkbHandIkModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x141ee4720  Havok/behavior/behavior/modifier/handik/hkbHandIkModifier.h:172
 namespace ns_hkbHandIkModifier_InternalHandData_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1101,7 +1099,7 @@ void hkbHandIkModifier_InternalHandData_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x80));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x80);
   }
   return;
 }

@@ -9,6 +9,7 @@
 #include "shared/AllocInfo.h"
 #include "shared/TwoPointers.h"
 #include "shared/MemoryHeap.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142423e50  Scaleform/kernel/sf_hash.h:355
 namespace ns_Scaleform_HashSetBase_Get_ushort {
@@ -3918,8 +3919,7 @@ void FontCompactor::StartFont(const char* name, unsigned flags, unsigned nominal
         }
         if (GlyphCodes) {
             void* heap = Scaleform_Memory_pGlobalHeap;
-            void** vptr = *(void***)heap;
-            ((void (*)(void*, void*))vptr[12])(heap, GlyphCodes);
+            ((::Scaleform::MemoryHeap *)heap)->Free((void *)GlyphCodes);
         }
         GlyphCodes = 0;
     }

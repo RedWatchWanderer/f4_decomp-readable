@@ -1574,7 +1574,6 @@ void hkTaskQueue_EmptyTask_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x141763900  Havok/common/base/thread/task/hkTaskQueue.h:228
 namespace ns_hkTaskQueue_GraphInfo_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1584,7 +1583,7 @@ void hkTaskQueue_GraphInfo_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x58));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x58);
   }
   return;
 }

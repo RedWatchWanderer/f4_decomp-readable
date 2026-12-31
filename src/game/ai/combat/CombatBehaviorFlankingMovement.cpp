@@ -108,6 +108,8 @@
 #include "Actor.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/CombatFlankingSearchData.h"
+#include "types/CombatObject.h"
 
 // @f4 0x141117070  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -388,11 +390,7 @@ static inline void Assign(void** slot, void* value)
         }
         *slot = value;
         if (old != nullptr) {
-            long v = _InterlockedDecrement(&reinterpret_cast<RefCounted*>(old)->refCount);
-            if (v == 0) {
-                void** vtbl = *reinterpret_cast<void***>(old);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(old);
-            }
+            reinterpret_cast<NiRefObject*>(old)->DecRefCount();
         }
     }
 }
@@ -1750,7 +1748,7 @@ void CombatPathingSearchPolicyFlank_operator_assign(uint8_t* self, uint8_t* arPo
         if ((t0 != (uint64_t)0)) {
             interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
             if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
+                ((CombatObject *)t0)->DeleteThis();
             }
         }
     }
@@ -1767,7 +1765,7 @@ void CombatPathingSearchPolicyFlank_operator_assign(uint8_t* self, uint8_t* arPo
         if ((t3 != (uint64_t)0)) {
             interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
             if ((interlockedDecrement2 == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3) + 0x8))();
+                ((CombatFlankingSearchData *)t3)->DeleteThis();
             }
         }
     }

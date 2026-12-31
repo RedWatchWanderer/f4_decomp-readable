@@ -1084,7 +1084,6 @@ namespace
 
 // @f4 0x141799d90  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.h:130
 namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1093,14 +1092,13 @@ void hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x58));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x58);
   return;
 }
 }   // namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_operator_new
 
 // @f4 0x141799dc0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.h:33
 namespace ns_hknpHybridBroadPhaseTaskContext_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1109,7 +1107,7 @@ void hknpHybridBroadPhaseTaskContext_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x100));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x100);
   return;
 }
 }   // namespace ns_hknpHybridBroadPhaseTaskContext_operator_new
@@ -1157,7 +1155,6 @@ void hknpBroadPhase::operator delete(void* p, unsigned __int64 nbytes) {
 
 // @f4 0x141799e30  Havok/physics/physics/collide/broadphase/hknpBroadPhase.h:63
 namespace ns_hknpBroadPhase_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1167,7 +1164,7 @@ void hknpBroadPhase_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -1175,7 +1172,6 @@ void hknpBroadPhase_operator_delete(int64_t p)
 
 // @f4 0x141799e70  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.h:34
 namespace ns_hknpHybridBroadPhase_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1185,7 +1181,7 @@ void hknpHybridBroadPhase_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0xa0));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0xa0);
   }
   return;
 }

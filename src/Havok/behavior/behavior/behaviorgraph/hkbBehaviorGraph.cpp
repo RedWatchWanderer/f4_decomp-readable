@@ -1050,7 +1050,6 @@ void* hkPointerMap_operator_new_hkbStateListener()
 
 // @f4 0x1417459e0  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.h:18
 namespace ns_hkPseudoRandomGenerator_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1059,7 +1058,7 @@ void hkPseudoRandomGenerator_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(8));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(8);
   return;
 }
 }   // namespace ns_hkPseudoRandomGenerator_operator_new
@@ -1126,7 +1125,6 @@ void hkbBehaviorGraph_operator_new(unsigned long long nbytes)
 
 // @f4 0x141745a90  Havok/behavior/behavior/node/hkbNodeInfo.h:53
 namespace ns_hkbNodeInfo_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1135,7 +1133,7 @@ void hkbNodeInfo_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x40));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x40);
   return;
 }
 }   // namespace ns_hkbNodeInfo_operator_new
@@ -1605,7 +1603,6 @@ void hkPointerMap_operator_delete_hkbStateListener(void* p, uint64_t __formal)
 
 // @f4 0x141745cd0  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.h:18
 namespace ns_hkPseudoRandomGenerator_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1615,7 +1612,7 @@ void hkPseudoRandomGenerator_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -1623,7 +1620,6 @@ void hkPseudoRandomGenerator_operator_delete(int64_t p)
 
 // @f4 0x141745d10  Havok/common/base/types/hkRefVariant.h:18
 namespace ns_hkRefVariant_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1633,7 +1629,7 @@ void hkRefVariant_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -2037,7 +2033,6 @@ hkArr* target(hkArr* self, uint32_t flags) {
 
 // @f4 0x1417462a0
 namespace ns_hkPointerMap_scalar_deleting_dtor_hkbStateMachine {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -2052,7 +2047,7 @@ int64_t hkPointerMap_scalar_deleting_dtor_hkbStateMachine(int64_t argument1,uint
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -2060,7 +2055,6 @@ int64_t hkPointerMap_scalar_deleting_dtor_hkbStateMachine(int64_t argument1,uint
 
 // @f4 0x141746300
 namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -2075,7 +2069,7 @@ int64_t hkPointerMap_int_short_hkContainerHeapAllocator_scalar_deleting_dtor(int
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -2083,7 +2077,6 @@ int64_t hkPointerMap_int_short_hkContainerHeapAllocator_scalar_deleting_dtor(int
 
 // @f4 0x141746360
 namespace ns_hkPointerMap_scalar_deleting_dtor_hkbNode {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -2098,7 +2091,7 @@ int64_t hkPointerMap_scalar_deleting_dtor_hkbNode(int64_t argument1,uint32_t arg
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -2106,7 +2099,6 @@ int64_t hkPointerMap_scalar_deleting_dtor_hkbNode(int64_t argument1,uint32_t arg
 
 // @f4 0x1417463c0
 namespace ns_hkPointerMap_scalar_deleting_dtor_hkbStateListener {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -2121,7 +2113,7 @@ int64_t hkPointerMap_scalar_deleting_dtor_hkbStateListener(int64_t argument1,uin
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

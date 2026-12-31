@@ -1,5 +1,6 @@
 // Functions of game/misc/TextureManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/INISettingCollection.h"
 
 // @f4 0x142aa48f0  game/misc/TextureManager.cpp:70
 namespace ns_init_fTextureUpgradeDisabledMinSpeed {
@@ -16,7 +17,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fTextureUpgradeDisabledMinSpeed);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fTextureUpgradeDisabledMinSpeed);
     etMemContextS = prev;
     atexit_atonexit(atexit_fTextureUpgradeDisabledMinSpeed);
 }
@@ -36,7 +37,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fUpdateTextureTime);
+    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fUpdateTextureTime);
     etMemContextS = prev;
     atexit_atonexit(atexit_fUpdateTextureTime);
 }

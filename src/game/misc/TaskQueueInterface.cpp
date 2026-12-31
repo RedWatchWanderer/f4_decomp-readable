@@ -6418,11 +6418,9 @@ int TaskQueueInterface_lambda_49578dbc_helper_func_cdecl(NiAVObject* apObj)
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t TaskQueueInterface_lambda_93b8699e_operator_call(char* self, char* apObj)
 {
-    char* value1 = *reinterpret_cast<char**>(apObj);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(apObj))[20](apObj);
+    char* result2 = reinterpret_cast<char*>(reinterpret_cast<NiAVObject*>(apObj)->IsLight());
     if (result2 != 0) {
-        char* value3 = *reinterpret_cast<char**>(apObj);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(apObj))[45](apObj, 0);
+        reinterpret_cast<NiAVObject*>(apObj)->SetAppCulled(false);
     }
     return 0;
 }

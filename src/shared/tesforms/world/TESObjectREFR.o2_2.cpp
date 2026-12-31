@@ -67,6 +67,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "NiAVObject.h"
 
 // @f4 0x140426410  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ActorValueEvents {
@@ -3521,9 +3522,8 @@ static inline void HeapFree(void* ptr) {
 
 void* LOADED_REF_DATA_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[1]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<NiAVObject*>(ref)->DecRefCount();
     }
     BSModelDB_HandleListHead_Clear(self);
     if (flags & 1) {
@@ -3552,9 +3552,8 @@ static inline void HeapFree(void* ptr) {
 
 void* OwnedCameraEffectController_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[3]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<NiAVObject*>(ref)->DecRefCount();
     }
     ReferenceEffectController_dtor(self);
     if (flags & 1) {

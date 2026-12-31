@@ -11,6 +11,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413b4c40  game/script/bindings/BGSBGSReferenceEffectBindings.cpp:94
 // src: STRING "VisualEffect" (the script object type name it passes); reasoned name. It forwards the type id 0x3C and
@@ -18,8 +19,7 @@
 void GameScript_BindBGSReferenceEffectTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x3C, "VisualEffect");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x3C, "VisualEffect");
 }
 
 // @f4 0x1413b4db0  bsmain/BSQueuedResourceCollection.h:216

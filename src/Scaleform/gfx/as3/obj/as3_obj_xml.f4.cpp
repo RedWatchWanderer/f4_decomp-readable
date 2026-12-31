@@ -13,6 +13,7 @@
 #include "shared/ThunkInfo.h"
 #include "shared/RefObj.h"
 #include "enums/Scaleform_GFx_AS3_Abc.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142155c10  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Math_0 {
@@ -101437,8 +101438,7 @@ public:
         DataDesc* d = (DataDesc*)((uintptr_t)pData & ~(uintptr_t)3);
         if (_InterlockedDecrement(&d->RefCount) == 0) {
             void* alloc = Scaleform_Memory_pGlobalHeap;
-            void** vt = *(void***)alloc;
-            ((void (*)(void*, void*))vt[0x60 / 8])(alloc, d);
+            ((::Scaleform::MemoryHeap *)alloc)->Free(d);
         }
     }
 };

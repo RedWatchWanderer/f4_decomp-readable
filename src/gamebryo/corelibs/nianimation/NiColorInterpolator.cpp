@@ -810,9 +810,8 @@ void NiColorInterpolator_SetColorData(RefHolder_141c1f760* holder, RefObject_141
 
         holder->object = pkColorData;
 
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0) {
-            void* vtable = previous->vtable;
-            ((void(__fastcall*)(RefObject_141c1f760*))((*(void***)((char*)vtable + 8))))(previous);
+        if (previous != 0) {
+            ((NiColorData *)previous)->DecRefCount();
         }
     }
 }

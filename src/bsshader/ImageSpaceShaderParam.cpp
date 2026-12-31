@@ -6,6 +6,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "types/ImageSpaceShaderParam.h"
+#include "types/NiTexture.h"
 
 // @f4 0x14282c200  bsshader/ImageSpaceShaderParam.cpp:34
 namespace ns_ImageSpaceShaderParam_ctor {
@@ -387,12 +388,7 @@ static inline void Release(NiTexture* o)
 {
     if (o)
     {
-        long r = _InterlockedDecrement(&o->m_uiRefCount);
-        if (!r)
-        {
-            void** vt = o->vtbl;
-            ((void (*)(NiTexture*))vt[1])(o);
-        }
+        ((::NiTexture *)o)->DecRefCount();
     }
 }
 

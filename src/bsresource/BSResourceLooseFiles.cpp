@@ -15,6 +15,7 @@
 #include "shared/BSSystemFile.h"
 #include "shared/Member18_Object.h"
 #include "shared/BSEventFlag.h"
+#include "types/BSResource_LocationTraverser.h"
 
 // @f4 0x141b83b20  bsresource/BSResourceLooseFiles.cpp:37
 namespace ns_BSResource_EnableSignalOnPrefetch {
@@ -1135,7 +1136,6 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
     __int64 v1117;
     __int64 v1118;
     __int64 v1119;
-    __int64 v1133;
     __int64 v1135;
     __int64 v1150;
     __int64 v1151;
@@ -1203,9 +1203,8 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
                 v1118 = v1115 - v1009;
                 v1119 = v1118 + 260;
                 strcpy_s((char*)v1117, (size_t)v1119, (const char*)v1116);
-                v1133 = *(unsigned __int64*)(v1008);
                 v1135 = v1053;
-                ((void (*)(__int64, __int64, __int64))(*(unsigned __int64*)(v1133 + 8)))(v1008, apBarePath, v1135);
+                ((BSResource::LocationTraverser *)v1008)->ProcessName((const char *)apBarePath, *(BSResource::Location *)v1135);
             }
             LType:;
             v1150 = (__int64)&bcompleted;

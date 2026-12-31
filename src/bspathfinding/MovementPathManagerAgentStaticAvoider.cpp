@@ -14,6 +14,7 @@
 #include "shared/BSPathingSolution.h"
 #include "BSFixedString.h"
 #include "types/BSPathingAvoidNode.h"
+#include "types/IMovementSetStaticAvoider.h"
 
 // @f4 0x14252e1a0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:82
 namespace ns_MovementPathManagerAgentStaticAvoider_ctor {
@@ -576,7 +577,7 @@ extern "C" void MovementPathManagerAgentStaticAvoider_SetTriggerPathFailure(Cls*
 {
     uint8_t cur = (self->unk98 == 0) ? 1 : 0;
     if (flag != cur) {
-        reinterpret_cast<void(*)(Cls*)>(reinterpret_cast<void**>(self->vtable)[1])(self);
+        reinterpret_cast<IMovementSetStaticAvoider*>(self)->ResetErrorTracker();
         self->unk98 = (flag == 0) ? 1 : 0;
     }
 }

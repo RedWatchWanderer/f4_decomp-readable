@@ -20,6 +20,8 @@
 #include "shared/CheckResult.h"
 #include "shared/MemoryHeap.h"
 #include "enums/Scaleform_GFx_AS3.h"
+#include "types/Scaleform_MemoryHeap.h"
+#include "types/Scaleform_Render_MeshProvider.h"
 
 // @f4 0x1420cdae0  Scaleform/kernel/sf_hash.h:1295
 namespace ns_Scaleform_Hash_Set_ASString_ASStringHashFunctor {
@@ -3525,8 +3527,7 @@ void Value::SetNull()
             if (--proxy->refCount == 0)
             {
                 void* heap = (void*)Scaleform_Memory_pGlobalHeap;
-                void** vtable = *(void***)heap;
-                ((void (*)(void*, void*))vtable[0x60 / 8])(heap, proxy);
+                ((::Scaleform::MemoryHeap *)heap)->Free(proxy);
             }
             Flags &= 0xFFFFFDE0;
             Bonus.pWeakProxy = nullptr;
@@ -4815,7 +4816,7 @@ void Scaleform_Render_TreeShape_SetShape(int64_t self,int64_t pshape)
 
   writableData = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(self), (uint64_t)(0x400));
   if (pshape != 0) {
-    ((Callback1V)(*(uint64_t *)(*(int64_t *)(pshape + 0x10) + 8)))((uint64_t)(pshape + 0x10));
+    ((Scaleform::Render::MeshProvider *)(pshape + 0x10))->AddRef();
   }
   value1 = *(int64_t *)(writableData + 0x90);
   if (value1 != 0) {
@@ -6176,7 +6177,7 @@ struct ValueLayout {
             if (((unsigned char)(flags >> 9) & 1) != 0) {
                 WeakProxyLayout* pWeakProxy = Bonus.pWeakProxy;
                 if (--pWeakProxy->RefCount == 0)
-                    (*reinterpret_cast<void (***)(void*, void*)>(Scaleform_Memory_pGlobalHeap))[12](reinterpret_cast<void*>(Scaleform_Memory_pGlobalHeap), pWeakProxy);
+                    reinterpret_cast< ::Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(pWeakProxy);
                 Flags &= 0xFFFFFDE0u;
                 Bonus.pWeakProxy = 0;
                 objectValue = 0;
@@ -18978,8 +18979,7 @@ int32_t VM::exec_ifnlt(long v)
                 if (--value7->m0 == 0)
                 {
                     Object5* mgr = Scaleform_Memory_pGlobalHeap;
-                    void* vtbl = *(void**)mgr;
-                    ((void (__stdcall*)(Object5*, void*))(*(void***)((uint8_t*)vtbl + 0x60)))(mgr, value7);
+                    ((Scaleform::MemoryHeap *)mgr)->Free(value7);
                 }
                 value12->m0 &= 0xfffffde0;
                 value12->m8 = 0;

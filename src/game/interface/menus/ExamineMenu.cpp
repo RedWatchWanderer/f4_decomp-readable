@@ -55,6 +55,8 @@
 #include "enums/INPUT_EVENT_TYPE.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/InputEvent.h"
+#include "IKeywordFormBase.h"
+#include "types/ExamineMenu.h"
 
 // @f4 0x140b17620  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExamineMenu_lambda_3917b636_operator_call {
@@ -186,7 +188,7 @@ void ExamineMenu_ModdedItemHasKeyword(char* apKeyword)
     if (pkeyworddata != 0) {
         char* value3 = nsUIUtils_pModdedInstanceData;
         char* value4 = *reinterpret_cast<char**>((pkeyworddata + 0x8));
-        (*reinterpret_cast<void (***)(char*, char*, char*)>((pkeyworddata + 0x8)))[1]((pkeyworddata + 0x8), apKeyword, value3);
+        reinterpret_cast<IKeywordFormBase*>(pkeyworddata + 0x8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(apKeyword), reinterpret_cast<const TBO_InstanceData*>(value3));
     }
 }
 }   // namespace ns_ExamineMenu_ModdedItemHasKeyword
@@ -210,10 +212,6 @@ void ExamineMenu_GetInventoryEntryEquipState(const ExamineMenu* self, void* arEn
 
 // @f4 0x140b1a970  game/interface/menus/ExamineMenu.cpp:4399
 namespace ns_ExamineMenu_ShouldHandleEvent {
-typedef uint64_t (*StoredCallback1)(uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t);
-typedef uint64_t (*StoredCallback3)(uint64_t);
-typedef uint64_t (*StoredCallback4)(uint64_t);
 extern uint64_t ExamineConfirmMenu_pConfirmCallback;
 uint64_t WorkbenchMenuBase_ShouldHandleEvent();
 uint64_t UserEvents_QLTrigger();
@@ -232,13 +230,13 @@ char ExamineMenu_ShouldHandleEvent(int64_t self,int64_t *apEvent)
      (value3 == '\0')) {
     if (*(char *)(self + 0x5dd) != '\0') {
       value1 = (int64_t *)UserEvents_QLTrigger();
-      destination2 = (int64_t *)(*reinterpret_cast<const StoredCallback1*>((*apEvent + 0x10)))((uint64_t)(apEvent));
+      destination2 = (int64_t *)reinterpret_cast<uint64_t>(&reinterpret_cast<InputEvent*>(apEvent)->QUserEvent());
       if (*destination2 != *value1) {
         value1 = (int64_t *)UserEvents_QRTrigger();
-        destination2 = (int64_t *)(*reinterpret_cast<const StoredCallback2*>((*apEvent + 0x10)))((uint64_t)(apEvent));
+        destination2 = (int64_t *)reinterpret_cast<uint64_t>(&reinterpret_cast<InputEvent*>(apEvent)->QUserEvent());
         if (*destination2 != *value1) {
           value1 = (int64_t *)UserEvents_QLeftStick();
-          destination2 = (int64_t *)(*reinterpret_cast<const StoredCallback3*>((*apEvent + 0x10)))((uint64_t)(apEvent));
+          destination2 = (int64_t *)reinterpret_cast<uint64_t>(&reinterpret_cast<InputEvent*>(apEvent)->QUserEvent());
           if (*destination2 != *value1) {
             return '\0';
           }
@@ -248,7 +246,7 @@ char ExamineMenu_ShouldHandleEvent(int64_t self,int64_t *apEvent)
     }
     if (ExamineConfirmMenu_pConfirmCallback != 0) {
       value1 = (int64_t *)UserEvents_QLeftStick();
-      destination2 = (int64_t *)(*reinterpret_cast<const StoredCallback4*>((*apEvent + 0x10)))((uint64_t)(apEvent));
+      destination2 = (int64_t *)reinterpret_cast<uint64_t>(&reinterpret_cast<InputEvent*>(apEvent)->QUserEvent());
       value3 = *destination2 == *value1;
     }
   }
@@ -618,8 +616,7 @@ char* ExamineMenu_GetModdedInventoryItem(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x548));
     if (value1 == 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
-        (*reinterpret_cast<void (***)(char*)>(self))[42](self);
+        reinterpret_cast<ExamineMenu*>(self)->CreateModdedInventoryItem();
     }
     char* value4 = *reinterpret_cast<char**>((self + 0x548));
     char* value5 = value4 != 0 ? (self + 0x548) : 0;
@@ -699,8 +696,7 @@ extern "C" void UIUtils_PlayMenuSound_char(const char* name);
 
 extern "C" void ExamineMenu_StartModifyMode(ExamineMenu* self)
 {
-    void** vtable = *reinterpret_cast<void***>(self);
-    void* pobj = reinterpret_cast<void* (*)(void*)>(vtable[0x1E])(self);
+    void* pobj = reinterpret_cast< ::ExamineMenu*>(self)->GetCurrentObj();
     if (pobj != nullptr) {
         uint8_t value = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(pobj) + 0x1A);
         if (value == 0x2B || value == 0x1D) {
@@ -928,12 +924,9 @@ void Inventory3DManager_StoreModelPosition(char*);
 void ExamineMenu_RevertToInventoryItem(char* self)
 {
     Inventory3DManager_StoreModelPosition((self + 0x110));
-    char* v2 = *reinterpret_cast<char**>(self);
-    (*reinterpret_cast<void (***)(char*)>(self))[42](self);
-    char* v4 = *reinterpret_cast<char**>(self);
-    (*reinterpret_cast<void (***)(char*)>(self))[29](self);
-    char* v6 = *reinterpret_cast<char**>(self);
-    (*reinterpret_cast<void (***)(char*, uint32_t)>(self))[46](self, 0);
+    reinterpret_cast<ExamineMenu*>(self)->CreateModdedInventoryItem();
+    reinterpret_cast<ExamineMenu*>(self)->ShowCurrent3D();
+    reinterpret_cast<ExamineMenu*>(self)->UpdateItemCard(false);
 }
 
 // @f4 0x140b1d890  game/interface/menus/ExamineMenu.cpp:4601
@@ -946,8 +939,7 @@ char* ExamineMenu_GetCurrentName(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x548));
     if (value1 == 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
-        (*reinterpret_cast<void (***)(char*)>(self))[42](self);
+        reinterpret_cast<ExamineMenu*>(self)->CreateModdedInventoryItem();
         char* value4 = *reinterpret_cast<char**>((self + 0x548));
         if (value4 != 0) {
             if ((self + 0x548) != 0) {
@@ -1221,12 +1213,10 @@ struct ExamineMenu {
 
 extern "C" void ExamineMenu_GetCurrentInstanceData(ExamineMenu* self, void* aspCurrentExtra)
 {
-    void** vtbl = *reinterpret_cast<void***>(self);
-    void* pobjextra = reinterpret_cast<void*(*)(ExamineMenu*)>(vtbl[0x130 / 8])(self);
+    void* pobjextra = reinterpret_cast< ::ExamineMenu*>(self)->GetObjectInstanceExtra();
     void** rdi = &self->ModdedInventoryItem_pObject;
     if (*rdi == nullptr) {
-        void** vtbl2 = *reinterpret_cast<void***>(self);
-        reinterpret_cast<void(*)(ExamineMenu*)>(vtbl2[0x150 / 8])(self);
+        reinterpret_cast< ::ExamineMenu*>(self)->CreateModdedInventoryItem();
     }
     void* rdx = nullptr;
     if (*rdi != nullptr) {
@@ -1389,12 +1379,10 @@ void BSsprintf_char_uint64(char*, uint32_t, const char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ExamineMenu_GetBuildConfirmQuestion(char* self, char* apBufferA, uint32_t aBufferLength)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[25](self);
+    char* result2 = reinterpret_cast<char*>(reinterpret_cast<ExamineMenu*>(self)->QCurrentModChoiceData());
     char* value3 = *reinterpret_cast<char**>((result2 + 0x8));
     if (value3 != 0) {
-        char* value4 = *reinterpret_cast<char**>(self);
-        char* result5 = (*reinterpret_cast<char* (***)(char*)>(self))[25](self);
+        char* result5 = reinterpret_cast<char*>(reinterpret_cast<ExamineMenu*>(self)->QCurrentModChoiceData());
         char* value6 = *reinterpret_cast<char**>((result5 + 0x8));
         char* value7 = *reinterpret_cast<char**>((value6 + 0x60));
         char* result8 = TESFullName_GetFullName_TESForm(value7);
@@ -14333,8 +14321,7 @@ void ExitCallback_OnAccept(char* self)
 void ModConfirmCallback_OnAccept(char* self)
 {
     char* v1 = *reinterpret_cast<char**>((self + 0x8));
-    char* v2 = *reinterpret_cast<char**>(v1);
-    (*reinterpret_cast<void (***)(char*, uint32_t)>(v1))[23](v1, 0);
+    reinterpret_cast<ExamineMenu*>(v1)->BuildConfirmed(false);
 }
 
 // @f4 0x140b30f00  game/interface/menus/ExamineMenu.cpp:373

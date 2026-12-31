@@ -417,8 +417,6 @@ NiBSplineInterpolator::~NiBSplineInterpolator()
 
 // @f4 0x141c55ca0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:96
 namespace ns_NiBSplineInterpolator_GetControlPointCount {
-typedef uint64_t (*StoredCallback1)(uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t);
 uint64_t NiBSplineBasisData_GetDegree3Basis(uint64_t);
 
 uint32_t NiBSplineInterpolator_GetControlPointCount(int64_t *self,uint16_t usChannel)
@@ -428,9 +426,9 @@ uint32_t NiBSplineInterpolator_GetControlPointCount(int64_t *self,uint16_t usCha
   int value2;
   uint32_t *degree3Basis;
 
-  value1 = (uint16_t)((*reinterpret_cast<const StoredCallback1*>((*self + 0x1e0)))((uint64_t)(self)));
+  value1 = (uint16_t)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetChannelCount());
   if ((usChannel < value1) && (self[4] != 0)) {
-    value2 = (int)((*reinterpret_cast<const StoredCallback2*>((*self + 0x218)))((uint64_t)(self), (uint64_t)(usChannel)));
+    value2 = (int)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetControlHandle(usChannel));
     if (value2 != 0xffff) {
       degree3Basis = (uint32_t *)NiBSplineBasisData_GetDegree3Basis((uint64_t)(self[5]));
       return *degree3Basis;

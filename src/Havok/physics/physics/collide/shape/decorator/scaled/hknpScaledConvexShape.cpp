@@ -1338,7 +1338,6 @@ void hknpScaledConvexShapeBase_operator_delete(GameObject* object, uint64_t inde
 
 // @f4 0x1416e2ff0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:32
 namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1348,7 +1347,7 @@ void hknpScaledConvexShapeScaleAndTransformCollector_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x60));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x60);
   }
   return;
 }
@@ -1414,7 +1413,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1416e3120
 namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t hkBaseObject_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -1426,7 +1424,7 @@ uint64_t * hknpScaledConvexShapeScaleAndTransformCollector_scalar_deleting_dtor(
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x60));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x60);
   }
   return argument1;
 }

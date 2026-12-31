@@ -5,6 +5,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include <xmmintrin.h>
+#include "TESObjectREFR.h"
 
 // @f4 0x1406d73c0  shared/ai/BGSProcedureFlee.cpp:776
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -123,7 +124,6 @@ struct ActorFleeStateView
     ActorState movementState;
 }; // src: reasoned
 
-typedef bool (__fastcall *IsDeadFunction)(TESObjectREFR*, bool);
 
 struct lambda_fd6042d759cfc159b9459f558d788a84
 {
@@ -148,8 +148,7 @@ __int64 lambda_fd6042d759cfc159b9459f558d788a84::operator()(
                         (formFlags = spref->iFormFlags,
                          (static_cast<unsigned char>(formFlags >> 11) & 1) != 0) ||
                         (procedure->bCheckActor &&
-                         reinterpret_cast<IsDeadFunction*>(*reinterpret_cast<void***>(static_cast<TESObjectREFR*>(spref)))[0xc0](
-                             static_cast<TESObjectREFR*>(spref), false));
+                         ((TESObjectREFR *)spref)->IsDead(false));
     if (!abShouldRemove)
     {
         const float squaredRadius = procedure->fAvoidanceRadius * procedure->fAvoidanceRadius;

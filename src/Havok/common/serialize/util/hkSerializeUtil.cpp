@@ -560,9 +560,7 @@ int* hkSerializeUtil_detectFormat_hkStreamReader(int* apFormatType, hkStreamRead
     details.m_truePredicates.m_size = 0;
     if (details.m_truePredicates.m_capacityAndFlags >= 0)
     {
-        void** vtable = *(void***)&hkContainerHeapAllocator_s_alloc;
-        ((void(__fastcall*)(void*, void*, int))vtable[4])((void*)&hkContainerHeapAllocator_s_alloc,
-            details.m_truePredicates.m_data, 2 * (details.m_truePredicates.m_capacityAndFlags & 0x3fffffff));
+        ((hkMemoryAllocator *)((void*)&hkContainerHeapAllocator_s_alloc))->bufFree((void *)details.m_truePredicates.m_data, 2 * (details.m_truePredicates.m_capacityAndFlags & 0x3fffffff));
     }
     details.m_truePredicates.m_data = nullptr;
     details.m_truePredicates.m_capacityAndFlags = 0x80000000;

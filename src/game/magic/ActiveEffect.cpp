@@ -1803,8 +1803,7 @@ void ActiveEffect_ClearTarget(char* self)
         ActiveEffect_StopHitEffects();
         char* value4 = *reinterpret_cast<char**>((self + 0x58));
         if (value4 != 0) {
-            char* value5 = *reinterpret_cast<char**>(self);
-            (*reinterpret_cast<void (***)(char*)>(self))[21](self);
+            reinterpret_cast<ActiveEffect*>(self)->ClearTargetImpl();
             *reinterpret_cast<char**>((self + 0x58)) = 0;
         }
     }
@@ -2055,8 +2054,7 @@ extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModificatio
     }
     void** vtbl = *reinterpret_cast<void***>(self);
     reinterpret_cast<void(*)(void*, void*, void*)>(vtbl[1])(self, rdi, self->pTarget);
-    void** vtbl3 = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl3[2])(self, self->pTarget);
+    reinterpret_cast< ::ActiveEffect*>(self)->OnAdd(reinterpret_cast<MagicTarget*>(self->pTarget));
 }
 }   // namespace ns_ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification
 
@@ -2557,8 +2555,7 @@ void BSTArray_ForEach_CollectUsedUniqueIDsFunctor(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void MagicTarget_ForEachActiveEffect_CollectUsedUniqueIDsFunctor(char* self, char* arFunc)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* plist = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
+    char* plist = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(self)->GetActiveEffectList());
     if (plist != 0) {
         *((plist + 0x18)) += 1;
         BSTArray_ForEach_CollectUsedUniqueIDsFunctor(plist, arFunc);

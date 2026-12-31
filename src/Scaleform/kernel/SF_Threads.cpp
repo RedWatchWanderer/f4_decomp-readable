@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "shared/ArrData.h"
+#include "types/Scaleform_Event.h"
 
 // @f4 0x14203af50  Scaleform/kernel/sf_array.h:806
 namespace ns_Scaleform_Array_ctor_Waitable {
@@ -2601,8 +2602,7 @@ bool Scaleform_AcquireInterface_TryAcquire()
 // This function dispatches to the AcquireInterface base's TryAcquire virtual.
 bool __fastcall Scaleform_Event_TryAcquire(void* thisPtr)
 {
-    void* vtbl = *(void**)((char*)thisPtr - 24);
-    return ((bool(*)(void*))((void**)vtbl)[1])((char*)thisPtr - 24);
+    return ((Scaleform::Event *)((char*)thisPtr - 24))->IsSignaled();
 }
 
 // @f4 0x14203e1b0  Scaleform/kernel/SF_Threads.cpp:250

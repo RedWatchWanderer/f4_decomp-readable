@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <new>
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x14213e300  Scaleform/render/Render_Context.cpp:677
 namespace ns_Scaleform_Render_ContextImpl_RTHandle_ctor_Entry {
@@ -1644,7 +1645,7 @@ void Scaleform::Render::ContextImpl::Entry::destroyHelper()
                 CriticalSectionGuard guard((uint8_t *)(*(int64_t *)(*(int64_t *)(v4 + 0x10) + 0x70) + 0x10));
                 ((Scaleform::Render::ContextImpl::Context *)(*(uint8_t **)(v4 + 0x10)))->clearRTHandle((Scaleform::Render::ContextImpl::Entry *)(self));
             }
-            (*(void (**)(int64_t *, int64_t *))(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,v5);
+            ((::Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(v5);
             ((Scaleform::Render::ContextImpl::EntryTable *)((uint8_t *)(*(int64_t *)(v4 + 0x10) + 0x10)))->FreeEntry((Scaleform::Render::ContextImpl::Entry *)(self));
         }
         else {

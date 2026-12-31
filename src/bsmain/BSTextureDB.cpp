@@ -29,6 +29,7 @@
 #include "NiPointer.h"
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
+#include "types/NiTexture.h"
 
 // @f4 0x141c95c20  bsmain/BSTextureDB.cpp:143
 namespace ns_BSTextureDB_DBTraits_IsReleasable {
@@ -1203,18 +1204,13 @@ void BSTextureDB_GetTextureFromHandle(uint8_t* arspTexture, uint8_t* arHandle)
 {
     uint64_t v0;
     uint64_t t0;
-    int32_t interlockedDecrement;
     uint64_t t2;
     uint64_t t3;
     uint64_t t4;
-    int32_t interlockedDecrement2;
     t0 = *(uint64_t*)(arspTexture);
     if ((t0 != (uint64_t)0)) {
         *(uint64_t*)(arspTexture) = (uint64_t)0;
-        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-        if ((interlockedDecrement == 0)) {
-            ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))(t0);
-        }
+        ((NiTexture *)t0)->DecRefCount();
     }
     if ((*(uint64_t*)(arHandle) != (uint64_t)0)) {
         uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(arHandle)))->f & 0x70000000;
@@ -1231,10 +1227,7 @@ void BSTextureDB_GetTextureFromHandle(uint8_t* arspTexture, uint8_t* arHandle)
                 }
                 *(uint64_t*)(arspTexture) = v0;
                 if ((t3 != (uint64_t)0)) {
-                    interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
-                    if ((interlockedDecrement2 == 0)) {
-                        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3) + 0x8))(t3);
-                    }
+                    ((NiTexture *)t3)->DecRefCount();
                 }
             }
         }

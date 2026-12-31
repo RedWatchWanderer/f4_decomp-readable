@@ -55,6 +55,8 @@ inline bool workshopBoundsValid() {
 #include "Workshop_ContextData.h"
 #include "hknpSolverInfo.h"
 #include <intrin.h>
+#include "TESObjectREFR.h"
+#include "types/NavMesh.h"
 
 struct BGSDecalManager;
 class BGSInventoryList;
@@ -1518,7 +1520,6 @@ static_assert(sizeof(hknpWorld) == 1744, "size of hknpWorld");
 typedef uint64_t (*Callback0R)(void);
 typedef void (*Callback0V)(void);
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern float real_3f800000;
 extern float real_3c23d70a;
 extern float real_3dcccccd;
@@ -2176,7 +2177,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
     }
     if (!TESObjectREFR_CanBeMoved(spref)) {
       TESForm_SetInGameFormFlags(spref, 0x100, true);
-      ((Callback2V)(*(uint64_t *)(*(int64_t *)((TESObjectREFR *)spref) + 0x68)))((uint64_t)((TESObjectREFR *)spref), 0x2000);
+      ((TESObjectREFR *)spref)->AddChange(0x2000);
     }
     Workshop_SetFurnitureUsed(spref, true);
     if (!aMultiSelect) {
@@ -2373,7 +2374,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
           if (navmesh != (uint64_t *)0x0) {
             pNavMeshRefCount = (int *)(navmesh + 6);
             if (_InterlockedDecrement((long *)(pNavMeshRefCount)) == 0) {
-              ((void (*)(void*, unsigned))(*(void***)navmesh)[0])(navmesh, 1);
+              delete (::NavMesh *)navmesh;
             }
           }
         }

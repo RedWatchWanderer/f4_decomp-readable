@@ -1043,7 +1043,6 @@ IntReader::~IntReader()
 
 // @f4 0x1417e4160  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:931
 namespace ns_Reader_ForwardReferences_operator_new {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1052,14 +1051,13 @@ void Reader_ForwardReferences_operator_new(void)
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x20));
+                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
   return;
 }
 }   // namespace ns_Reader_ForwardReferences_operator_new
 
 // @f4 0x1417e4190  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:931
 namespace ns_Reader_ForwardReferences_operator_delete {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
@@ -1069,7 +1067,7 @@ void Reader_ForwardReferences_operator_delete(int64_t p)
 
   if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
+    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
   return;
 }
@@ -1430,13 +1428,12 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1417e5510  Havok/common/serialize/data/hkDataObject.inl:412
 namespace ns_hkDataArray_Value_asArray {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 
 int64_t * hkDataArray_Value_asArray(uint64_t *argument1,int64_t *argument2)
 {
   int64_t value1;
 
-  value1 = ((Callback2R)(*(uint64_t *)(*(int64_t *)*argument1 + 0xb8)))((uint64_t)((int64_t *)*argument1), (uint64_t)(*(uint32_t *)(argument1 + 1)));
+  value1 = (uint64_t)((hkDataArrayImpl *)*argument1)->asArray(*(uint32_t *)(argument1 + 1));
   *argument2 = value1;
   if (value1 != 0) {
     *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
@@ -2568,13 +2565,12 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 
 // @f4 0x1417e8160  Havok/common/serialize/data/hkDataObject.inl:486
 namespace ns_hkDataArray_swizzleObjectMember {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 
 int64_t * hkDataArray_swizzleObjectMember(uint64_t *argument1,int64_t *argument2,uint64_t name)
 {
   int64_t value1;
 
-  value1 = ((Callback2R)(*(uint64_t *)(*(int64_t *)*argument1 + 0x50)))((uint64_t)((int64_t *)*argument1), (uint64_t)(name));
+  value1 = (uint64_t)((hkDataArrayImpl *)*argument1)->swizzleObjectMember((const char *)name);
   *argument2 = value1;
   if (value1 != 0) {
     *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;

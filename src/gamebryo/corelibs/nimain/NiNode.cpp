@@ -2584,7 +2584,7 @@ void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* kCloning)
     {
         Child* pkChild = parent->m_kChildren_m_pBase[i];
         if (pkChild)
-            ((void (*)(Child*, NiCloningProcess*))(*(void***)pkChild)[0x100 / 8])(pkChild, kCloning);
+            ((NiAVObject *)pkChild)->ProcessClone(*(::NiCloningProcess *)kCloning);
     }
 }
 }   // namespace ns_NiNode_ProcessClone

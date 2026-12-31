@@ -1230,9 +1230,7 @@ float EvaluateOptionalObjectInterface(void *apActor) {
     void *context =
         *reinterpret_cast<void **>(static_cast<uint8_t *>(manager) + 0xA0);
     void *component = static_cast<uint8_t *>(apActor) + 0x58;
-    typedef float (*Evaluate)(void *, void *);
-    Evaluate *methods = *static_cast<Evaluate **>(component);
-    return methods[1](component, context);
+    return ((ActorValueOwner *)component)->GetActorValue(*(const ActorValueInfo *)context);
   }
   return 0.0f;
 }

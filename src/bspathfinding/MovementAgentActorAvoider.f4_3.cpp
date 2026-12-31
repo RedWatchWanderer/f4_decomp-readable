@@ -1,5 +1,6 @@
 // Functions of bspathfinding/MovementAgentActorAvoider in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/INISettingCollection.h"
 
 // @f4 0x142b3da80  bspathfinding/MovementAgentActorAvoider.cpp:67
 // dynamic initializer for 'fAvoidNodeRadiusAddSC'  // src: PDB 1.10.155
@@ -13,7 +14,6 @@ void SettingT_INISettingCollection_InitCollection();                    // initi
 __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_fAvoidNodeRadiusAddSC();                    // atexit destructor for the setting
 
-typedef void (*AddSettingFn)(void* collection, void* setting);
 
 __int64 init_fAvoidNodeRadiusAddSC()
 {
@@ -23,8 +23,7 @@ __int64 init_fAvoidNodeRadiusAddSC()
     SettingT_INISettingCollection_InitCollection();
 
     void* collection = (void*)SettingT_INISettingCollection_pCollection;
-    AddSettingFn* vtable = *(AddSettingFn**)collection;
-    vtable[1](collection, fAvoidNodeRadiusAddSC);
+    ((INISettingCollection *)collection)->Add((Setting *)fAvoidNodeRadiusAddSC);
 
     etMemContextS = savedGuard;
 

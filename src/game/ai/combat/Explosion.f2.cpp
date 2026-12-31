@@ -20,14 +20,12 @@ struct Explosion {
 extern "C" void Explosion_AttachLight(Explosion* self)
 {
     if (appTimer_fDelta < fHitEffectThresholdMod_uValue_str) {
-        void** vtbl = *reinterpret_cast<void***>(self);
-        void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(self);
+        void* r = reinterpret_cast<TESObjectREFR*>(self)->Get3D();
         if (r != nullptr) {
             uint8_t* p = self->data_pObjectReference;
             void* rdi = *reinterpret_cast<void**>(p + 0xd8);
             if (rdi != nullptr) {
-                void** vtbl2 = *reinterpret_cast<void***>(self);
-                void* r2 = reinterpret_cast<void*(*)(void*)>(vtbl2[0x8c])(self);
+                void* r2 = reinterpret_cast<TESObjectREFR*>(self)->Get3D();
                 void* rax = TESObjectLIGH_GenDynamic(rdi, self, r2, 0, 1, 0, nullptr, 0.0f, 0);
                 void* rcx = self->spLight;
                 if (rcx != rax) {
