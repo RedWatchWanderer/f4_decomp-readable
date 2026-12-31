@@ -286,12 +286,12 @@ float LocalValueModifierEffect::ValueModifierEffect_GetCustomSkillUseMagnitudeMu
     float result = 0.0f;
     if (fLastAVDelta != 0.0f)
     {
-        float magnitude = ActiveEffect_GetMagnitude();
+        float fmagnitudeBasis = ActiveEffect_GetMagnitude();
         if (IsCustomSkillUse())
-            magnitude *= afSecondsElapsed;
+            fmagnitudeBasis *= afSecondsElapsed;
 
-        if (magnitude != 0.0f)
-            result = ClampF(fabsf(fLastAVDelta / magnitude), 0.0f, 1.0f);
+        if (fmagnitudeBasis != 0.0f)
+            result = ClampF(fabsf(fLastAVDelta / fmagnitudeBasis), 0.0f, 1.0f);
         else
             result = 1.0f;
     }

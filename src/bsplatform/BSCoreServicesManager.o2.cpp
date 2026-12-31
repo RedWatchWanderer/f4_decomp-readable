@@ -553,14 +553,14 @@ class BSCoreServicesManager {
 // src: symbol map
 void BSCoreServicesManager::OnGetExternalServerStatus(uint64_t aOperationId, bnet::UniquePtr<bnet::Status::ExtServerStatusResult>&& aupResult, bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo) {
     BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSAsyncRequestBase* base = pParent->GetRequest(aOperationId);
-    if (base) {
+    BSAsyncRequestBase* pPequestBase = pParent->GetRequest(aOperationId);
+    if (pPequestBase) {
         typedef std::function<void(BNetResult, uint64_t, const BSExternalServerStatusInfo&)> Callback;
-        BSAsyncRequest<Callback>* request = dynamic_cast<BSAsyncRequest<Callback>*>(base);
-        if (request) {
-            BNetResult result = GetBNetResult(aeErrorCode);
+        BSAsyncRequest<Callback>* pRequest = dynamic_cast<BSAsyncRequest<Callback>*>(pPequestBase);
+        if (pRequest) {
+            BNetResult eResult = GetBNetResult(aeErrorCode);
             BSExternalServerStatusInfo statusInfo = { BSExternalServerStatusInfo::kUnknown, BSExternalServerStatusInfo::kUnknown };
-            if (aupResult.m_ptr && result == kSuccess) {
+            if (aupResult.m_ptr && eResult == kSuccess) {
                 typedef bnet::Status::ExtServerStatusResult::StatusEntry Entry;
                 size_t count = aupResult.m_ptr->count;
                 const Entry* it = aupResult.m_ptr->begin();
@@ -573,8 +573,8 @@ void BSCoreServicesManager::OnGetExternalServerStatus(uint64_t aOperationId, bne
                         statusInfo.mods = GetBNetExtServerStatus(status.status);
                 }
             }
-            if (request->callback)
-                request->callback(result, aOperationId, statusInfo);
+            if (pRequest->callback)
+                pRequest->callback(eResult, aOperationId, statusInfo);
         }
         pParent->DeleteRequest(aOperationId);
     }
@@ -1968,8 +1968,8 @@ struct CallbackStub : CallbackBase {
 CallbackStub::CallbackStub(const CallbackStub &other)
 	: field_08(other.field_08), m_dataSet(other.m_dataSet), field_28(0)
 {
-	const bool data_ok = !m_dataSet;
-	if (!data_ok) {
+	const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+	if (!result_bnet_assert_internal__COUNTER__) {
 		if (bnet_impl_OnAssertFail(
 			    "!m_dataSet",
 			    "In Callback copy constructor: Copy construction only valid before the data is set.",
@@ -2034,8 +2034,8 @@ struct CallbackStub : CallbackBase {
 CallbackStub::CallbackStub(const CallbackStub &other)
 	: field_08(other.field_08), m_dataSet(other.m_dataSet), field_28(0)
 {
-	const bool data_ok = !m_dataSet;
-	if (!data_ok) {
+	const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+	if (!result_bnet_assert_internal__COUNTER__) {
 		if (bnet_impl_OnAssertFail(
 			    "!m_dataSet",
 			    "In Callback copy constructor: Copy construction only valid before the data is set.",

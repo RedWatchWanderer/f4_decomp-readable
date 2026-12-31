@@ -91,12 +91,12 @@ class TESQuest;
 uint32_t TESQuest_FindRefInCollectionAlias(void* target, BGSRefCollectionAlias* source, void* key);
 int GameScript_mem_RefCollectionAlias_Find(void* apVM, void* auiStackID, BGSRefCollectionAlias* apSelf, void* arg1)
 {
-    int result = -1;
+    int iretVal = -1;
     if (arg1 && apSelf->pOwningQuest) {
-        uint32_t index = TESQuest_FindRefInCollectionAlias(apSelf->pOwningQuest, apSelf, arg1);
-        result = index == 0xFFFFFFFF ? -1 : index;
+        uint32_t uiquestSearchResult = TESQuest_FindRefInCollectionAlias(apSelf->pOwningQuest, apSelf, arg1);
+        iretVal = uiquestSearchResult == 0xFFFFFFFF ? -1 : uiquestSearchResult;
     }
-    return result;
+    return iretVal;
 }
 }   // namespace ns_GameScript_mem_RefCollectionAlias_Find
 
@@ -208,17 +208,17 @@ struct AliasTarget {
 // Clears the alias, or reports that it is not optional.  src: reasoned name
 void GameScript_mem_RefCollectionAlias_RemoveAll(void* apVM, uint32_t auiStackID, Alias* apSelf)
 {
-    AliasTarget target;
-    target.m_pTarget = apSelf->m_pField10;
+    AliasTarget pquest;
+    pquest.m_pTarget = apSelf->m_pField10;
 
-    if (!target.m_pTarget)
+    if (!pquest.m_pTarget)
         return;
 
     bool optional = ((apSelf->m_uField1c >> 1) & 1) != 0;
 
     if (optional)
     {
-        TESQuest_ClearRefCollectionAlias(target.m_pTarget, apSelf, apVM);
+        TESQuest_ClearRefCollectionAlias(pquest.m_pTarget, apSelf, apVM);
         return;
     }
 
@@ -235,9 +235,9 @@ void TESQuest_RemoveRefFromCollectionAlias(char*, char*, char*);
 void GameScript_mem_RefCollectionAlias_RemoveRef(char* apVM, uint32_t auiStackID, char* apSelf, char* arg1)
 {
     if (arg1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((apSelf + 0x10));
-        if (value2 != 0) {
-            TESQuest_RemoveRefFromCollectionAlias(value2, apSelf, arg1);
+        char* pquest = *reinterpret_cast<char**>((apSelf + 0x10));
+        if (pquest != 0) {
+            TESQuest_RemoveRefFromCollectionAlias(pquest, apSelf, arg1);
         }
         return;
     }
@@ -1269,9 +1269,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_int(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_int(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSRefCollectionAlias, int, TESObjectREFR*>::MarshallAndDispatch(
@@ -1313,19 +1313,19 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_TESObje
 // BSScript::NativeFunction1<BGSRefCollectionAlias,TESObjectREFR *,unsigned int>::MarshallAndDispatch  // src: PDB 1.10.155
 bool BSScript_NativeFunction1_MarshallAndDispatch_BGSRefCollectionAlias(NativeFunction* pThis, Variable* arSelf, __int64 arVM, unsigned int auiStackID, Variable* arRetVal, const StackFrame* arStackFrame)
 {
-    unsigned int uiPage = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     Variable* pArg;
-    int uiValue;
+    int p1;
     if (arStackFrame->uiSize > 0
-        && (pArg = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uiPage),
+        && (pArg = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint),
             BSScript_TypeInfo_GetRawType(&pArg->VarType) == 3))
     {
-        uiValue = pArg->uiValue;
-        uiValue = uiValue < 0 ? 0 : uiValue;
+        p1 = pArg->uiValue;
+        p1 = p1 < 0 ? 0 : p1;
     }
     else
-        uiValue = 0;
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_TESObjectREFR_0_BGSBGSRefCollectionAliasBi(arSelf, pThis->pStub, uiValue, arVM, auiStackID, arRetVal);
+        p1 = 0;
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_TESObjectREFR_0_BGSBGSRefCollectionAliasBi(arSelf, pThis->pStub, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSRefCollectionAlias_TESObjectREFR_BGSBGSRefCollectionAliasBindi
 
@@ -1389,9 +1389,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_TESObjectREFR_0_BGSBGSRefCollectionAliasBi_2(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_TESObjectREFR_0_BGSBGSRefCollectionAliasBi_2(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSRefCollectionAlias, void, TESObjectREFR*>::MarshallAndDispatch(
@@ -1418,8 +1418,8 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
-    const bool& cond = ok;
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0xa5, BSScript_Object_GetHandle(sub))) {

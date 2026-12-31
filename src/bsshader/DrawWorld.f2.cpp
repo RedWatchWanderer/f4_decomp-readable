@@ -240,29 +240,29 @@ struct FindSkinnedGeometryVisitor
 // calls the visitor on every geometry below an object, depth first, until it says stop.
 BSVisit::BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_51361544(NiAVObject* apAVObject, FindSkinnedGeometryVisitor& visitor)
 {
-    BSVisit::BSVisitControl eResult = BSVisit::BSVISIT_CONTINUE;
+    BSVisit::BSVisitControl econtrol = BSVisit::BSVISIT_CONTINUE;
     if (apAVObject)
     {
-        BSGeometry* pGeometry = apAVObject->IsGeometry();
-        if (pGeometry)
+        BSGeometry* pgeom = apAVObject->IsGeometry();
+        if (pgeom)
         {
-            eResult = visitor(pGeometry);
+            econtrol = visitor(pgeom);
         }
         else
         {
-            NiNode* pNode = apAVObject->IsNode();
-            if (pNode)
+            NiNode* pnode = apAVObject->IsNode();
+            if (pnode)
             {
-                unsigned int uiCount = pNode->m_kChildren.GetSize();
-                for (unsigned int i = 0; i < uiCount; ++i)
+                unsigned int icount = pnode->m_kChildren.GetSize();
+                for (unsigned int i = 0; i < icount; ++i)
                 {
-                    if (eResult == BSVisit::BSVISIT_STOP)
+                    if (econtrol == BSVisit::BSVISIT_STOP)
                         break;
-                    eResult = BSVisit_TraverseScenegraphGeometries_lambda_51361544(pNode->m_kChildren.GetAt(i), visitor);
+                    econtrol = BSVisit_TraverseScenegraphGeometries_lambda_51361544(pnode->m_kChildren.GetAt(i), visitor);
                 }
             }
         }
     }
-    return eResult;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_51361544

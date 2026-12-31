@@ -31,7 +31,7 @@ struct BSGFxEventBuffer
 // Appends an entry; null when the table is full.
 KeyEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetKeyEvent(uint32_t aeEventType, uint32_t aeCode, uint8_t aubyAsciiCode, unsigned long auiWCharCode, uint8_t auiKeyboardIndex)
 {
-    KeyEvent* result = 0;
+    KeyEvent* preturn = 0;
     if (uiTopKeyEventIndex < 32)
     {
         entries[uiTopKeyEventIndex].id = aeEventType;
@@ -39,9 +39,9 @@ KeyEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetKeyEvent(uint32_t aeEventType, u
         entries[uiTopKeyEventIndex].flag = aubyAsciiCode;
         entries[uiTopKeyEventIndex].second = auiWCharCode;
         entries[uiTopKeyEventIndex].mode = auiKeyboardIndex;
-        result = &entries[uiTopKeyEventIndex++];
+        preturn = &entries[uiTopKeyEventIndex++];
     }
-    return result;
+    return preturn;
 }
 }   // namespace ns_BSGFxEventBuffer_GetKeyEvent
 
@@ -146,14 +146,14 @@ struct BSGFxEventBuffer
 
 GamePadAnalogEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetGamePadAnalogEvent(int32_t aeCode, float afXValue, float afYValue)
 {
-    GamePadAnalogEvent* result = 0;
+    GamePadAnalogEvent* preturn = 0;
     if (uiTopGamePadAnalogEventIndex < 4) {
         entries[uiTopGamePadAnalogEventIndex].a = aeCode;
         entries[uiTopGamePadAnalogEventIndex].x = afXValue;
         entries[uiTopGamePadAnalogEventIndex].y = afYValue;
-        result = &entries[uiTopGamePadAnalogEventIndex++];
+        preturn = &entries[uiTopGamePadAnalogEventIndex++];
     }
-    return result;
+    return preturn;
 }
 }   // namespace ns_BSGFxEventBuffer_GetGamePadAnalogEvent
 

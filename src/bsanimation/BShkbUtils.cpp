@@ -695,10 +695,10 @@ void hkbCharacter_setBehavior(unsigned __int64, hkbBehaviorGraph*);
 
 hkbBehaviorGraph* BShkbUtils_CloneRootGraph(unsigned __int64 arCharacter, unsigned __int64 arRootGraph)
 {
-	hkbBehaviorGraph* cloneShallow = hkbBehaviorGraph_cloneShallow(arRootGraph, 0);
-	if (cloneShallow)
+	hkbBehaviorGraph* phkbgraphClone = hkbBehaviorGraph_cloneShallow(arRootGraph, 0);
+	if (phkbgraphClone)
 	{
-	hkPseudoRandomGenerator* pb82 = cloneShallow->m_pseudoRandomGenerator;
+	hkPseudoRandomGenerator* pb82 = phkbgraphClone->m_pseudoRandomGenerator;
 	if (pb82)
 	{
 	if (bRandomizeGraphSeedS_uValue_str)
@@ -708,10 +708,10 @@ hkbBehaviorGraph* BShkbUtils_CloneRootGraph(unsigned __int64 arCharacter, unsign
 	pb82->m_current = (unsigned int)r1;
 	}
 	}
-	cloneShallow->m_variableMode = 1;
+	phkbgraphClone->m_variableMode = 1;
 	}
-	hkbCharacter_setBehavior(arCharacter, cloneShallow);
-	return cloneShallow;
+	hkbCharacter_setBehavior(arCharacter, phkbgraphClone);
+	return phkbgraphClone;
 }
 }   // namespace ns_BShkbUtils_CloneRootGraph
 
@@ -978,13 +978,13 @@ namespace BShkbUtils
 // src: PC_PDB_2019 0x1417043a0
 hkbVariableValueSet* GetCurrentVariableSetFromGraph(hkbBehaviorGraph* apGraph)
 {
-    hkbVariableValueSet* values = apGraph ? apGraph->m_variableValueSet.val() : 0;
-    if (!values && apGraph && !apGraph->m_isActive)
+    hkbVariableValueSet* apreturnValue = apGraph ? apGraph->m_variableValueSet.val() : 0;
+    if (!apreturnValue && apGraph && !apGraph->m_isActive)
     {
         apGraph->initVariablesBeforeActivate();
-        values = apGraph->m_variableValueSet.val();
+        apreturnValue = apGraph->m_variableValueSet.val();
     }
-    return values;
+    return apreturnValue;
 }
 }
 }   // namespace ns_BShkbUtils_GetCurrentVariableSetFromGraph
@@ -1054,19 +1054,19 @@ struct IndexList {
 
 bool BShkbUtils_GetRootIndex(IndexList* list, int16_t* result)
 {
-    bool foundDuplicate = false;
+    bool bmultipleRoots = false;
     *result = -1;
     for (int i = 0; i < list->count; ++i) {
-        if (foundDuplicate)
+        if (bmultipleRoots)
             break;
         if (list->indices[i] == -1) {
             if (*result == -1)
                 *result = (int16_t)i;
             else
-                foundDuplicate = true;
+                bmultipleRoots = true;
         }
     }
-    if (!foundDuplicate && *result != -1)
+    if (!bmultipleRoots && *result != -1)
         return true;
     return false;
 }
@@ -1078,10 +1078,10 @@ extern "C" void* NiTransformController_ms_RTTI;
 
 extern "C" void* BShkbUtils_RemoveControllersFunctor_operator_call(void* self, void* obj)
 {
-    void* entry = NiObjectNET_GetController(obj, &NiTransformController_ms_RTTI);
-    while (entry != nullptr) {
-        NiObjectNET_RemoveController(obj, entry);
-        entry = NiObjectNET_GetController(obj, &NiTransformController_ms_RTTI);
+    void* ptransformController = NiObjectNET_GetController(obj, &NiTransformController_ms_RTTI);
+    while (ptransformController != nullptr) {
+        NiObjectNET_RemoveController(obj, ptransformController);
+        ptransformController = NiObjectNET_GetController(obj, &NiTransformController_ms_RTTI);
     }
     return nullptr;
 }
@@ -1277,14 +1277,14 @@ void hkbBehaviorGraph_setStateOfStateMachine(ScriptRuntime* runtime, ScriptStack
 
 void BShkbUtils_SetStateOfStateMachine(hkbContext* arContext, ScriptFrame* arStateMachine, int aiStateIDActivate)
 {
-    ScriptRuntime* runtime = arContext->runtime;
+    ScriptRuntime* prootGraph = arContext->runtime;
     ScriptStack* stack = arContext->stack;
-    if (!runtime)
-        runtime = arContext->owner->runtime;
+    if (!prootGraph)
+        prootGraph = arContext->owner->runtime;
 
     arContext->stack = 0;
-    ScriptFrame* effectiveFrame = hkbBehaviorGraph_getNodeTemplate(runtime, arStateMachine);
-    hkbBehaviorGraph_setStateOfStateMachine(runtime, stack, effectiveFrame, aiStateIDActivate, arContext, true, true, true);
+    ScriptFrame* ptemplate = hkbBehaviorGraph_getNodeTemplate(prootGraph, arStateMachine);
+    hkbBehaviorGraph_setStateOfStateMachine(prootGraph, stack, ptemplate, aiStateIDActivate, arContext, true, true, true);
     arContext->stack = stack;
     arContext->m_eventTriggeredTransition = false;
 }
@@ -1961,15 +1961,15 @@ void BShkbUtils_GraphInspection(void*, Object*, void*);
 void CompileBehaviorExpressions(Object* apThis)
 {
 	Localm18 compileExpressionConfiguration;
-	Local8 kLocal8;
+	Local8 compileExpressionFunctor;
 	if (apThis->u80)
 	{
 	compileExpressionConfiguration.u4 = 0x1010100;
 	compileExpressionConfiguration.f0 = 0.0f;
-	kLocal8.pVtable = CompileExpressionFunctor_vftable;
+	compileExpressionFunctor.pVtable = CompileExpressionFunctor_vftable;
 	compileExpressionConfiguration.u9 = 0x101;
 	compileExpressionConfiguration.u8 = 1;
-	BShkbUtils_GraphInspection(&compileExpressionConfiguration, apThis, &kLocal8);
+	BShkbUtils_GraphInspection(&compileExpressionConfiguration, apThis, &compileExpressionFunctor);
 	}
 }
 }   // namespace ns_CompileBehaviorExpressions
@@ -2861,16 +2861,16 @@ template <class T, class Alloc, unsigned int N>
 unsigned int AddUnique(BSTObjectArena<T, Alloc, N>& arObjectArena, const T& arValue)
 {
     uintptr_t extra;
-    unsigned int index = (unsigned int)Find_LoadedBehavior(&arObjectArena,
+    unsigned int uielementIndex = (unsigned int)Find_LoadedBehavior(&arObjectArena,
                                                     (const void* const*)&arValue, &extra);
-    if (index == 0xFFFFFFFF)
+    if (uielementIndex == 0xFFFFFFFF)
     {
-        index = arObjectArena.Size;
+        uielementIndex = arObjectArena.Size;
         void* p = BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Reserve(&arObjectArena);
         if (p)
             LoadedBehavior_ctor_BSLoadedBehavior_2(p, &arValue);
     }
-    return index;
+    return uielementIndex;
 }
 
 template unsigned int AddUnique<LoadedBehavior, BSTObjectArenaScrapAlloc, 32>(
@@ -2937,14 +2937,14 @@ unsigned int ArrayPartitionRecursive_BSBoneLODSetting(SortedRange* range, void* 
 void ArrayQuickSortRecursive_BSBoneLODSetting(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_BSBoneLODSetting(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_BSBoneLODSetting(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_BSBoneLODSetting(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_BSBoneLODSetting(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_BSBoneLODSetting
@@ -5927,25 +5927,25 @@ extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* array, BSTArrayB
 bool CompileExpressionFunctor_operator_call_hkbStateMachine(void* unused, hkbContext* arContext, Source* arStateMachine,
                    Meta* arRecursionParams, Owner* arNodesToRecurse)
 {
-    int32_t count = arStateMachine->count;
-    void* contextValue = arContext->m_behavior;
+    int32_t inumStates = arStateMachine->count;
+    void* plocalBehavior = arContext->m_behavior;
     uint32_t capacity = arNodesToRecurse->allocator.capacity;
 
     Functor functor;
     functor.vtable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = arNodesToRecurse;
     BSTArrayBase_SetAllocSize(&arNodesToRecurse->base, reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor),
-                  capacity, static_cast<uint32_t>(count), 0x18);
+                  capacity, static_cast<uint32_t>(inumStates), 0x18);
 
     int64_t index = 0;
-    for (; index < static_cast<int64_t>(count); ++index)
+    for (; index < static_cast<int64_t>(inumStates); ++index)
     {
         SourceItem* item = arStateMachine->items[index];
-        Trailer* first = item->unk50;
-        void* second = item->unk58;
-        if (first)
-            hkbBehaviorLinkingUtils_compileExpressionConditions(arContext, &first->unk10);
-        if (second)
+        Trailer* ptransitions = item->unk50;
+        void* pstateGenerator = item->unk58;
+        if (ptransitions)
+            hkbBehaviorLinkingUtils_compileExpressionConditions(arContext, &ptransitions->unk10);
+        if (pstateGenerator)
         {
             CapView* capView = (CapView*)&arNodesToRecurse->allocator.capacity;
             uint32_t itemCapacity = capView->cap;
@@ -5961,9 +5961,9 @@ bool CompileExpressionFunctor_operator_call_hkbStateMachine(void* unused, hkbCon
                 Entry* entry = static_cast<Entry*>(arNodesToRecurse->allocator.data) + slot;
                 if (entry)
                 {
-                    entry->unk00 = second;
+                    entry->unk00 = pstateGenerator;
                     entry->unk10 = field;
-                    entry->unk08 = contextValue;
+                    entry->unk08 = plocalBehavior;
                     entry->unk14 = code;
                 }
             }
@@ -7347,18 +7347,18 @@ struct UshortHkbStateMachineEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UshortHkbStateMachineEntry* UshortHkbStateMachineEntryKernel::GetNewEntry(UshortHkbStateMachineEntry* apTable)
 {
-    UshortHkbStateMachineEntry* entry = nullptr;
+    UshortHkbStateMachineEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_hkbStateMachine
 
@@ -7385,18 +7385,18 @@ struct BSFixedStringIntEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIntEntry* BSFixedStringIntEntryKernel::GetNewEntry(BSFixedStringIntEntry* apTable)
 {
-    BSFixedStringIntEntry* entry = nullptr;
+    BSFixedStringIntEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_int
 
@@ -7423,18 +7423,18 @@ struct BSFixedStringBSFixedStringEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSFixedStringEntry* BSFixedStringBSFixedStringEntryKernel::BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage(BSFixedStringBSFixedStringEntry* apTable)
 {
-    BSFixedStringBSFixedStringEntry* entry = nullptr;
+    BSFixedStringBSFixedStringEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage
 
@@ -7469,17 +7469,17 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_hkbNode(void* pool)
 {
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
+    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    if (presult != nullptr) {
         *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x30);
+            *reinterpret_cast<void**>(presult + 0x30);
     } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
+        presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
         *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
     }
-    *reinterpret_cast<void**>(node + 0x30) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
-    return node;
+    *reinterpret_cast<void**>(presult + 0x30) = nullptr;
+    *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_hkbNode
 

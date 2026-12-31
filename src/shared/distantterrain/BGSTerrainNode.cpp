@@ -758,16 +758,16 @@ float BGSTerrainNode_DistToSquareSq(NiPoint2 const& aCenter, float afWidth, NiPo
         dx = corner.x - aPt.x;
     }
 
-    float dy = 0.0f;
+    float disty = 0.0f;
     if (aPt.y > corner.y) {
         corner.y += afWidth;
         if (aPt.y > corner.y)
-            dy = aPt.y - corner.y;
+            disty = aPt.y - corner.y;
     } else {
-        dy = corner.y - aPt.y;
+        disty = corner.y - aPt.y;
     }
 
-    return dy * dy + dx * dx;
+    return disty * disty + dx * dx;
 }
 
 // @f4 0x1407c6900  shared/distantterrain/BGSTerrainNode.cpp:1507

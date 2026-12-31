@@ -749,14 +749,14 @@ public:
 void BShkbAnimationGraph::GenerateNonTransControllers()
 {
     KillNonTransControllers();
-    Unknown_RefPtr<const hkaSkeleton> spSkeleton(CharacterInstance.m_setup->m_animationSkeleton);
-    if (spSkeleton) {
-        uint32_t count = spSkeleton->m_floatSlotsSize;
-        NonTransControllerA.SetAllocSize(count);
-        for (uint32_t i = 0; i < count; ++i) {
-            BShkNonTransformController* pController = BShkNonTransformController::Create(spSkeleton->m_floatSlotsData[static_cast<int>(i)], i, spSkeletonRoot);
-            if (pController) {
-                NonTransControllerA.Add(pController);
+    Unknown_RefPtr<const hkaSkeleton> pskel(CharacterInstance.m_setup->m_animationSkeleton);
+    if (pskel) {
+        uint32_t uisize = pskel->m_floatSlotsSize;
+        NonTransControllerA.SetAllocSize(uisize);
+        for (uint32_t i = 0; i < uisize; ++i) {
+            BShkNonTransformController* pcon = BShkNonTransformController::Create(pskel->m_floatSlotsData[static_cast<int>(i)], i, spSkeletonRoot);
+            if (pcon) {
+                NonTransControllerA.Add(pcon);
             }
         }
     }
@@ -6823,11 +6823,11 @@ template <>
 bool BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllocator<24> >::Insert(
     uint32_t aiIndex, const BShkbAnimationGraph::PushedSpeedContourInfo& aValue)
 {
-    const bool inserted = InsertUninitialized(aiIndex);
-    if (inserted)
+    const bool bres = InsertUninitialized(aiIndex);
+    if (bres)
         new (static_cast<BShkbAnimationGraph::PushedSpeedContourInfo*>(GetData()) + aiIndex)
             BShkbAnimationGraph::PushedSpeedContourInfo(aValue);
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_Insert_BShkbAnimationGraph_PushedSpeedContourInfo
 
@@ -6896,7 +6896,7 @@ hkArrayBase<hkaSkeleton::Partition>::copyFromArray(
 {
     int32_t oldSize = m_size;
     int32_t newSize = a.m_size;
-    int32_t common = (newSize > oldSize) ? oldSize : newSize;
+    int32_t copiedSize = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
@@ -6904,8 +6904,8 @@ hkArrayBase<hkaSkeleton::Partition>::copyFromArray(
         hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkaSkeleton::Partition));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, a.m_data, common);
-    construct(m_data + common, a.m_data + common, newSize - common);
+    copy(m_data, a.m_data, copiedSize);
+    construct(m_data + copiedSize, a.m_data + copiedSize, newSize - copiedSize);
     m_size = newSize;
     return *this;
 }
@@ -7002,14 +7002,14 @@ StringHandleArray& StringHandleArray::hkArrayBase_hkStringPtr_copyFromArray(hkMe
 {
     int32_t newSize = a.storage.size;
     int32_t oldSize = storage.size;
-    int32_t common = newSize > oldSize ? oldSize : newSize;
+    int32_t copiedSize = newSize > oldSize ? oldSize : newSize;
     Reserve(alloc, newSize);
     StringHandle* tail = GetData() + newSize;
     DestroyRange(tail, oldSize - newSize);
-    AssignRange(GetData(), a.GetData(), common);
-    const StringHandle* src = a.GetData() + common;
-    StringHandle* dst = GetData() + common;
-    CopyConstructRange(dst, src, newSize - common);
+    AssignRange(GetData(), a.GetData(), copiedSize);
+    const StringHandle* src = a.GetData() + copiedSize;
+    StringHandle* dst = GetData() + copiedSize;
+    CopyConstructRange(dst, src, newSize - copiedSize);
     storage.size = newSize;
     return *this;
 }
@@ -7086,7 +7086,7 @@ hkArrayBase<hkaBone>::copyFromArray(
 {
     int32_t oldSize = m_size;
     int32_t newSize = a.m_size;
-    int32_t common = (newSize > oldSize) ? oldSize : newSize;
+    int32_t copiedSize = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
@@ -7094,8 +7094,8 @@ hkArrayBase<hkaBone>::copyFromArray(
         hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkaBone));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, a.m_data, common);
-    construct(m_data + common, a.m_data + common, newSize - common);
+    copy(m_data, a.m_data, copiedSize);
+    construct(m_data + copiedSize, a.m_data + copiedSize, newSize - copiedSize);
     m_size = newSize;
     return *this;
 }

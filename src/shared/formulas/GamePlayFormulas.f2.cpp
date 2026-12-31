@@ -79,16 +79,16 @@ extern uint32_t iHackingMaxWords_uValue_str;   // max hacking words setting
 extern uint32_t iHackingMinWords_uValue_str;   // min hacking words setting
 
 uint32_t GamePlayFormulas_GetHackingWordCount(float afPlayerIntelligence) {
-    uint32_t maxWords = iHackingMaxWords_uValue_str;
-    uint32_t minWords = iHackingMinWords_uValue_str;
-    if (maxWords > 20) maxWords = 20;
-    if (maxWords < minWords) minWords = maxWords;
+    uint32_t imaxWords = iHackingMaxWords_uValue_str;
+    uint32_t iminWords = iHackingMinWords_uValue_str;
+    if (imaxWords > 20) imaxWords = 20;
+    if (imaxWords < iminWords) iminWords = imaxWords;
     float lo = afPlayerIntelligence > 1.0f ? afPlayerIntelligence : 1.0f;
     float intel = lo < 10.0f ? lo : 10.0f;
-    float t = (1.0f - (intel - 1.0f) * 0.11111111f) * (float)(maxWords - minWords);
+    float t = (1.0f - (intel - 1.0f) * 0.11111111f) * (float)(imaxWords - iminWords);
     int whole = (int)t;
     float rounded = (float)(whole + ((t - (float)whole) >= 0.5f));
-    return (uint32_t)rounded + minWords;
+    return (uint32_t)rounded + iminWords;
 }
 
 // @f4 0x140664b80  shared/formulas/GamePlayFormulas.cpp:1077

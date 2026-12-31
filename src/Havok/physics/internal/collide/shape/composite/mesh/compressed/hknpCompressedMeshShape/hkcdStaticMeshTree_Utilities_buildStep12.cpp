@@ -1030,10 +1030,10 @@ bool MeshTree::Utilities::buildStep12<MeshProvider>(const BuildConfig& config, M
 							hkVector4 verts0[3]; provider.getVertices(index0, verts0);
 							hkVector4 verts1[3]; provider.getVertices(index1, verts1);
 							hkAabb box0; box0.setFromTriangle(verts0[0], verts0[1], verts0[2]);
-							hkAabb box1; box1.setFromTriangle(verts1[0], verts1[1], verts1[2]);
+							hkAabb aabb1; aabb1.setFromTriangle(verts1[0], verts1[1], verts1[2]);
 							const hkSimdReal sa0 = hkVector4UtilInternal::surfaceArea(box0);
-							const hkSimdReal sa1 = hkVector4UtilInternal::surfaceArea(box1);
-							hkAabb compoundAabb = box0; compoundAabb.includeAabb(box1);
+							const hkSimdReal sa1 = hkVector4UtilInternal::surfaceArea(aabb1);
+							hkAabb compoundAabb = box0; compoundAabb.includeAabb(aabb1);
 							const hkSimdReal csa = hkVector4UtilInternal::surfaceArea(compoundAabb);
 							Quad& q = quads.expandOne();
 							q.m_edges[0] = edges[quadEdges[0]].m_e;

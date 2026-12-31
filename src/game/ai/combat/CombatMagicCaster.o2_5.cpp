@@ -143,8 +143,8 @@ void BSTScatterTableKernel_InitializeTable_CombatMagicEffectData(ArrayObject* ob
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);

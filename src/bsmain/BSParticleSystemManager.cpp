@@ -668,9 +668,9 @@ void BSParticleSystemManager_ClearAllParticles(EntryTable* table)
     uint16_t count = table->count;
     for (uint32_t i = 0; i < count; ++i)
     {
-        void* entry = table->entries[i];
-        if (entry != 0)
-            BSMasterParticleSystem_ClearAllParticles(entry);
+        void* pkChild = table->entries[i];
+        if (pkChild != 0)
+            BSMasterParticleSystem_ClearAllParticles(pkChild);
     }
 }
 
@@ -1285,10 +1285,10 @@ struct BSParticleSystemManager
 SceneObject* BSParticleSystemManager::BSParticleSystemManager_GetMasterParticleSystem(uint32_t auiIndex)
 {
     ReadLocker locker(&ParticleSystemManagerLock);
-    SceneObject* child = 0;
+    SceneObject* pmasterPSys = 0;
     if (auiIndex < m_kChildren_m_usMaxSize)
-        child = m_kChildren_m_pBase[auiIndex];
-    return child;
+        pmasterPSys = m_kChildren_m_pBase[auiIndex];
+    return pmasterPSys;
 }
 }   // namespace ns_BSParticleSystemManager_GetMasterParticleSystem
 
@@ -1716,8 +1716,8 @@ void* BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSyst
 // src: reasoned; BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager with the address of a copy of the flag. Name unknown.
 void* CullChildMarkersOn3D_BSParticleSystemManager(void* object, bool flag)
 {
-    bool local = flag;
-    return BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager(object, &local);
+    bool functor = flag;
+    return BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager(object, &functor);
 }
 
 // @f4 0x141cd6ae0  bsmain/BSQueuedResourceCollection.h:216

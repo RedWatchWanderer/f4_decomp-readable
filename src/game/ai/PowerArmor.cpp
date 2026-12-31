@@ -7030,11 +7030,11 @@ struct EntryVisitor
 
 int32_t EntryVisitor::PowerArmor_lambda_ae2713e4_operator_call(const Entry* arData)
 {
-    int32_t result = 1;
-    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
-    if (form)
-        result = context->Visit(form, arData);
-    return result;
+    int32_t eres = 1;
+    LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    if (pmod)
+        eres = context->Visit(pmod, arData);
+    return eres;
 }
 }   // namespace ns_PowerArmor_lambda_ae2713e4_operator_call
 
@@ -7045,9 +7045,9 @@ int PowerArmor_lambda_efda3b11_operator_call(void* object, void* found, uint32_t
 
 int PowerArmor_lambda_576f6a9b_operator_call(void** object, uint32_t* arData)
 {
-    void* found = BGSObjectInstanceExtra_GetModFromID(*arData);
-    if (found != NULL)
-        return PowerArmor_lambda_efda3b11_operator_call(*object, found, arData);
+    void* pmod = BGSObjectInstanceExtra_GetModFromID(*arData);
+    if (pmod != NULL)
+        return PowerArmor_lambda_efda3b11_operator_call(*object, pmod, arData);
     return BSContainer::Continue;
 }
 }   // namespace ns_PowerArmor_lambda_576f6a9b_operator_call
@@ -14770,16 +14770,16 @@ uint64_t DemandAndSetTextureDegrade(uint64_t, uint32_t);
 
 bool SetAddonTextureDegradeFunctor_operator_call(uint64_t arg1, uint64_t arArmorAddon)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arArmorAddon + 0x8);
-    if (!(value101 == 0)) {
+    const uint64_t parmorAddon = *reinterpret_cast<const uint64_t*>(arArmorAddon + 0x8);
+    if (!(parmorAddon == 0)) {
         const uint32_t value221 = *reinterpret_cast<const uint32_t*>(arg1);
-        const uint64_t callResult271 = TESObjectARMA_GetBipedTESModel(value101, value221);
+        const uint64_t callResult271 = TESObjectARMA_GetBipedTESModel(parmorAddon, value221);
         if (!(callResult271 == 0)) {
             const uint64_t callResult421 = DemandAndSetTextureDegrade(callResult271, 0);
             *reinterpret_cast<uint8_t*>(arg1 + 0x4) = static_cast<uint8_t>(callResult421);
         }
         const uint32_t value501 = *reinterpret_cast<const uint32_t*>(arg1);
-        const uint64_t callResult551 = TESObjectARMA_GetBipedTESModel1stPerson(value101, value501);
+        const uint64_t callResult551 = TESObjectARMA_GetBipedTESModel1stPerson(parmorAddon, value501);
         if (!(callResult551 == 0)) {
             const uint64_t callResult701 = DemandAndSetTextureDegrade(callResult551, 0);
             *reinterpret_cast<uint8_t*>(arg1 + 0x4) = static_cast<uint8_t>(callResult701);

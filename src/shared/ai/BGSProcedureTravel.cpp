@@ -434,19 +434,19 @@ public:
 
 void BGSProcedureTravel::InitActorLocation(BGSProcessContext& arContext, BGSVisitProceduresInitActorLocation& arVisitor) const
 {
-    BGSProcedureTravelExecState& rState = static_cast<BGSProcedureTravelExecState&>(arContext.rExecState);
-    if (!rState.pDestination || !rState.pDestination->IsValid())
+    BGSProcedureTravelExecState& rexecState = static_cast<BGSProcedureTravelExecState&>(arContext.rExecState);
+    if (!rexecState.pDestination || !rexecState.pDestination->IsValid())
         InitExecState(arContext);
 
-    if (rState.pDestination && rState.pDestination->IsValid()) {
-        arVisitor.SetInitialLocation(rState.pDestination);
-        if (rState.bAtPerimeter || (!rState.bAlwaysInside && rState.pDestination && !rState.pDestination->IsArea()))
+    if (rexecState.pDestination && rexecState.pDestination->IsValid()) {
+        arVisitor.SetInitialLocation(rexecState.pDestination);
+        if (rexecState.bAtPerimeter || (!rexecState.bAlwaysInside && rexecState.pDestination && !rexecState.pDestination->IsArea()))
             arVisitor.bRandomizeLocationAtPerimeter = true;
-        else if (!rState.pDestination->UsesRadius())
+        else if (!rexecState.pDestination->UsesRadius())
             arVisitor.bRandomizeLocationInInterior = true;
         else {
             float fMinRadius = fAIRandomizeInitialLocationMinRadius_uValue_str;
-            if (rState.pDestination->GetRadius() > fMinRadius)
+            if (rexecState.pDestination->GetRadius() > fMinRadius)
                 arVisitor.bRandomizeLocationInInterior = true;
         }
     }

@@ -459,8 +459,8 @@ struct BSBoneMap {
 
 // Collects node's children (recursively) into the owner's set.
 void BSBoneMap::AddBone(SceneNode* node) {
-    ChildCollector collector = { reinterpret_cast<ChildSet*>(children), true };
-    BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(node, &collector);
+    ChildCollector functor = { reinterpret_cast<ChildSet*>(children), true };
+    BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(node, &functor);
 }
 
 // @f4 0x141cdd910  bsmain/BSBoneMap.cpp:145
@@ -752,18 +752,18 @@ int FillBoneMapFunctor_operator_call(TraversalVisitor* visitor, TraversalNode* n
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(TraversalNode* node, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (node) {
         result = FillBoneMapFunctor_operator_call(visitor, node);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+            TraversalChildren* pnode = node->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(child, visitor);
                 }
             }

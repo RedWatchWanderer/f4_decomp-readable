@@ -61,20 +61,20 @@ private:
 void NiBound::Merge(const NiBound* pBound)
 {
     NiPoint3 offset = m_kCenter - pBound->m_kCenter;
-    float distanceSquared = offset.SqrLength();
+    float fLengthSqr = offset.SqrLength();
     float growth = pBound->m_fRadius - m_fRadius;
-    float growthSquared = growth * growth;
+    float fDeltaRadSqr = growth * growth;
 
     if (growth >= 0.0f)
     {
-        if (growthSquared >= distanceSquared)
+        if (fDeltaRadSqr >= fLengthSqr)
         {
             m_kCenter = pBound->m_kCenter;
             m_fRadius = pBound->m_fRadius;
         }
         else
         {
-            float distance = sqrtf(distanceSquared);
+            float distance = sqrtf(fLengthSqr);
             if (distance > NiBound_ms_fTolerance)
             {
                 float shift = (distance - growth) / (2.0f * distance);
@@ -83,9 +83,9 @@ void NiBound::Merge(const NiBound* pBound)
             m_fRadius = 0.5f * (pBound->m_fRadius + distance + m_fRadius);
         }
     }
-    else if (growthSquared < distanceSquared)
+    else if (fDeltaRadSqr < fLengthSqr)
     {
-        float distance = sqrtf(distanceSquared);
+        float distance = sqrtf(fLengthSqr);
         if (distance > NiBound_ms_fTolerance)
         {
             float shift = (distance - growth) / (2.0f * distance);

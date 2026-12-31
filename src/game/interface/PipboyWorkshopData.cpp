@@ -1512,18 +1512,18 @@ struct UintPipboyObjectEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintPipboyObjectEntry* UintPipboyObjectEntryKernel::GetNewEntry(UintPipboyObjectEntry* entries)
 {
-    UintPipboyObjectEntry* entry = nullptr;
+    UintPipboyObjectEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x140c4aba0  bscore/BSTScatterTable.h:236
@@ -1549,18 +1549,18 @@ struct BSFixedStringCSInt_TESObjectREFREntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringCSInt_TESObjectREFREntry* BSFixedStringCSInt_TESObjectREFREntryKernel::BSTScatterTableKernel(BSFixedStringCSInt_TESObjectREFREntry* apTable)
 {
-    BSFixedStringCSInt_TESObjectREFREntry* entry = nullptr;
+    BSFixedStringCSInt_TESObjectREFREntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_int
 
@@ -1587,18 +1587,18 @@ struct BSFixedStringCSUint_TESObjectREFREntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringCSUint_TESObjectREFREntry* BSFixedStringCSUint_TESObjectREFREntryKernel::BSTScatterTableKernel(BSFixedStringCSUint_TESObjectREFREntry* apTable)
 {
-    BSFixedStringCSUint_TESObjectREFREntry* entry = nullptr;
+    BSFixedStringCSUint_TESObjectREFREntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_TESObjectREFR
 

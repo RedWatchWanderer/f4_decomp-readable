@@ -1308,14 +1308,14 @@ int BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_fd7e2e76(Arr
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BSStorage_Read_unsigned_char(char* self, char* arkValue)
 {
-    uint8_t out1;
+    uint8_t ucbytes;
     char* value1 = *reinterpret_cast<char**>(self);
-    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(self))[4](self, 1, &out1);
-    if (result2 == 0) {
-        uint8_t value3 = out1;
+    uint32_t eresult = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(self))[4](self, 1, &ucbytes);
+    if (eresult == 0) {
+        uint8_t value3 = ucbytes;
         *arkValue = value3;
     }
-    return result2;
+    return eresult;
 }
 
 // @f4 0x1405fa150  bscore/bstarrayalg.h:409
@@ -2022,14 +2022,14 @@ static inline bool writeInline(BSStorage* writer, T& value)
 
 bool StageItemFinishedCallback_Save(StageItemFinishedCallback* source, BSStorage& arkStorage)
 {
-    bool valid = REFREventCallbacks_IEventCallback_Save(source, &arkStorage);
+    bool bretVal = REFREventCallbacks_IEventCallback_Save(source, &arkStorage);
     BGSNumericIDIndex formIDIndex;
     *(uint8_t*)&formIDIndex = 0;
     *(uint8_t*)((char*)&formIDIndex + 1) = 0;
     *(uint8_t*)((char*)&formIDIndex + 2) = 0;
     BGSNumericIDIndex_SetNumericID(&formIDIndex, source->uiQuestFormID);
 
-    if (valid) {
+    if (bretVal) {
         if (arkStorage.write(3, &formIDIndex) != 0)
             return false;
 

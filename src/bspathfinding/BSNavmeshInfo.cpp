@@ -296,10 +296,10 @@ void BSCompressedNavmeshBounds_ToBSNavmeshBounds(NavigationQuery* query);
 uint32_t BSNavmeshInfo_GetBounds(NavigationContext* context)
 {
     NavigationQuery* query = context->query;
-    const bool available = query != 0;
-    if (available)
+    const bool bret = query != 0;
+    if (bret)
         BSCompressedNavmeshBounds_ToBSNavmeshBounds(query);
-    return available;
+    return bret;
 }
 
 // @f4 0x14250ef40  bspathfinding/BSNavmeshInfo.cpp:260

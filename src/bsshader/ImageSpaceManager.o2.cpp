@@ -1843,9 +1843,9 @@ struct EntryArray
 
 void NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_RemoveAll(EntryArray* object)
 {
-    for (uint16_t index = 0; index < object->count; ++index)
+    for (uint16_t i = 0; i < object->count; ++i)
     {
-        object->entries[index] = 0;
+        object->entries[i] = 0;
     }
     object->count = 0;
     object->unknown014 = 0;
@@ -3539,14 +3539,14 @@ void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(Poi
         array->size = newSize;
     }
 
-    void** oldData = array->data;
+    void** pSaveBase = array->data;
     array->capacity = newSize;
 
     if (newSize != 0)
     {
         array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(newSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = oldData[i];
+            array->data[i] = pSaveBase[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
             array->data[j] = 0;
     }
@@ -3555,7 +3555,7 @@ void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(Poi
         array->data = 0;
     }
 
-    NiFree_NiMemoryDefines(oldData);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 
 // @f4 0x142805df0  bsgraphics/win32/BSGraphicsRenderer.inl:1001

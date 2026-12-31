@@ -58,30 +58,30 @@ void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(void *, ClipVolume &a
   unsigned i = 0;
   for (; i < auiHullIndexCount; ++i) {
 
-    unsigned slot = i;
+    unsigned uiplane = i;
     float length =
         edgeLength(apFrustumCorners[pHullSegmentIndices[i]] - apFrustumCorners[pHullSegmentIndices[(i + 1) % auiHullIndexCount]]);
     if (i > 4 && length > fpsegmentlength[shortest]) {
       fpsegmentlength[shortest] = length;
-      slot = shortest;
+      uiplane = shortest;
       shortest = 0;
-      for (unsigned j = 1; j < i; ++j) {
-        if (j >= 5)
+      for (unsigned uishortiter = 1; uishortiter < i; ++uishortiter) {
+        if (uishortiter >= 5)
           break;
-        if (fpsegmentlength[j] < fpsegmentlength[shortest])
-          shortest = j;
+        if (fpsegmentlength[uishortiter] < fpsegmentlength[shortest])
+          shortest = uishortiter;
       }
     }
-    if (slot < 5) {
-      fpsegmentlength[slot] = length;
+    if (uiplane < 5) {
+      fpsegmentlength[uiplane] = length;
       if (length < fpsegmentlength[shortest])
-        shortest = slot;
+        shortest = uiplane;
 
-      aPlanes.planes[slot] =
+      aPlanes.planes[uiplane] =
           *NiPlane_ctor_NiPoint3_2(&plane, apFrustumCorners[pHullSegmentIndices[i]] + arCameraPosition,
                          apFrustumCorners[pHullSegmentIndices[(i + 1) % auiHullIndexCount]] + arCameraPosition,
                          apFrustumCorners[pHullSegmentIndices[i]] + arCameraPosition - arProjectionDir);
-      aPlanes.active |= 1u << slot;
+      aPlanes.active |= 1u << uiplane;
     }
   }
   unsigned cap = i < 5 ? i : 5;

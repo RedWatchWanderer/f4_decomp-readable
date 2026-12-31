@@ -364,18 +364,18 @@ extern const __m128 DirectX_g_XMMask3;  // xyz lane mask
 // NI2HKNS: converts a Gamebryo transform to a Havok translation/rotation/scale transform.
 QsTransformLayout& NI2HKNS(QsTransformLayout& arhkTran, NiTransform const& arNiTran)
 {
-    NiQuaternion rotation;
-    rotation.FromRotation(arNiTran.m_Rotate);
+    NiQuaternion niquat;
+    niquat.FromRotation(arNiTran.m_Rotate);
 
-    arhkTran.m_rotation.m_vec(0) = rotation.m_fX;
-    arhkTran.m_rotation.m_vec(1) = rotation.m_fY;
-    arhkTran.m_rotation.m_vec(2) = rotation.m_fZ;
-    arhkTran.m_rotation.m_vec(3) = rotation.m_fW;
+    arhkTran.m_rotation.m_vec(0) = niquat.m_fX;
+    arhkTran.m_rotation.m_vec(1) = niquat.m_fY;
+    arhkTran.m_rotation.m_vec(2) = niquat.m_fZ;
+    arhkTran.m_rotation.m_vec(3) = niquat.m_fW;
     arhkTran.m_rotation.normalize();
 
-    __m128 translateAndScale = *reinterpret_cast<const __m128*>(arNiTran.m_Translate);
-    arhkTran.m_translation.m_quad = _mm_and_ps(DirectX_g_XMMask3, translateAndScale);
-    arhkTran.m_scale.m_quad = _mm_shuffle_ps(translateAndScale, translateAndScale, 0xff);
+    __m128 v0 = *reinterpret_cast<const __m128*>(arNiTran.m_Translate);
+    arhkTran.m_translation.m_quad = _mm_and_ps(DirectX_g_XMMask3, v0);
+    arhkTran.m_scale.m_quad = _mm_shuffle_ps(v0, v0, 0xff);
     return arhkTran;
 }
 #pragma pop_macro("hkSse_floatHalf")
@@ -396,19 +396,19 @@ struct hkQuaternionf
 
 void hkQuaternionf::setMul(const hkQuaternionf& q0, const hkQuaternionf& q1)
 {
-    const __m128 a = q0.m_vec;
+    const __m128 q0Imag = q0.m_vec;
     const __m128 b = q1.m_vec;
-    const __m128 aw = _mm_shuffle_ps(a, a, 0xff);
-    const __m128 bw = _mm_shuffle_ps(b, b, 0xff);
-    const __m128 c0 = _mm_mul_ps(a, _mm_shuffle_ps(b, b, 0xc9));
-    const __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(a, a, 0xc9), b);
-    __m128 v = _mm_shuffle_ps(_mm_sub_ps(c0, c1), _mm_sub_ps(c0, c1), 0xc9);
-    v = _mm_add_ps(v, _mm_mul_ps(aw, b));
-    v = _mm_add_ps(v, _mm_mul_ps(bw, a));
-    const __m128 x2 = _mm_mul_ps(b, a);
+    const __m128 q0Real = _mm_shuffle_ps(q0Imag, q0Imag, 0xff);
+    const __m128 q1Real = _mm_shuffle_ps(b, b, 0xff);
+    const __m128 c0 = _mm_mul_ps(q0Imag, _mm_shuffle_ps(b, b, 0xc9));
+    const __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(q0Imag, q0Imag, 0xc9), b);
+    __m128 vec = _mm_shuffle_ps(_mm_sub_ps(c0, c1), _mm_sub_ps(c0, c1), 0xc9);
+    vec = _mm_add_ps(vec, _mm_mul_ps(q0Real, b));
+    vec = _mm_add_ps(vec, _mm_mul_ps(q1Real, q0Imag));
+    const __m128 x2 = _mm_mul_ps(b, q0Imag);
     const __m128 d = _mm_add_ps(_mm_add_ps(_mm_shuffle_ps(x2, x2, 0x55), _mm_shuffle_ps(x2, x2, 0)), _mm_shuffle_ps(x2, x2, 0xaa));
-    const __m128 w = _mm_sub_ps(_mm_mul_ps(bw, aw), d);
-    m_vec = _mm_shuffle_ps(v, _mm_unpackhi_ps(v, w), 0xc4);
+    const __m128 w = _mm_sub_ps(_mm_mul_ps(q1Real, q0Real), d);
+    m_vec = _mm_shuffle_ps(vec, _mm_unpackhi_ps(vec, w), 0xc4);
 }
 }   // namespace ns_hkQuaternionf_setMul
 

@@ -72,17 +72,17 @@ float BSGameSound::CalcEffectiveDistance(const NiPoint3& arActualPosition, NiPoi
     {
         NiPoint3 beamEnd = vBeamEnd;
         NiPoint3 toBeamEnd = beamEnd - arActualPosition;
-        float fDot = (listenerPos - arActualPosition) * toBeamEnd;
-        if (fDot > 0.0f)
+        float c1 = (listenerPos - arActualPosition) * toBeamEnd;
+        if (c1 > 0.0f)
         {
-            float fLengthSq = toBeamEnd * toBeamEnd;
-            if (fLengthSq <= fDot)
+            float c2 = toBeamEnd * toBeamEnd;
+            if (c2 <= c1)
             {
                 arEffectivePosition = beamEnd;
             }
             else
             {
-                float fRatio = fDot / fLengthSq;
+                float fRatio = c1 / c2;
                 arEffectivePosition = toBeamEnd * fRatio + arActualPosition;
             }
         }

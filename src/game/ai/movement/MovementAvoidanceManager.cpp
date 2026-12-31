@@ -960,9 +960,9 @@ struct AvoidanceData {
 };
 
 void BSTArray_ConstructItems_IMovementAvoidanceManager(AvoidanceData **storage, unsigned aiStartIndex, unsigned aiCount, const AvoidanceData &aP0) {
-    AvoidanceData *next = *storage + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) AvoidanceData(aP0);
+    AvoidanceData *ploc = *storage + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) AvoidanceData(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_IMovementAvoidanceManager
 
@@ -1005,9 +1005,9 @@ struct AvoidanceStorage {
 void ConstructWeightedAvoidanceRecords(AvoidanceStorage* storage, unsigned aiStartIndex, unsigned aiCount,
                                       const AvoidanceRecord& aP0, float aP1)
 {
-    WeightedAvoidanceRecord* next = storage->entries + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) WeightedAvoidanceRecord(aP0, aP1);
+    WeightedAvoidanceRecord* ploc = storage->entries + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) WeightedAvoidanceRecord(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_IMovementAvoidanceManager_AvoidanceData_float
 

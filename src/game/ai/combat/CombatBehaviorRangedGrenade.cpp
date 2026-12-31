@@ -4308,14 +4308,14 @@ struct NiPointer {
 // stores it and drops the old reference, deleting the old object when it was the last.
 NiPointer* NiPointer_CombatProjectileAimController_operator_assign(NiPointer* self, NiRefObject* apObject)
 {
-    NiRefObject* old = self->object;
-    if (old != apObject) {
+    NiRefObject* ptmp = self->object;
+    if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->refCount);
         }
         self->object = apObject;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+            ptmp->DeleteThis();
         }
     }
     return self;
@@ -6333,18 +6333,18 @@ struct CombatBlackboardMemberBaseUintEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 CombatBlackboardMemberBaseUintEntry* CombatBlackboardMemberBaseUintEntryKernel::GetNewEntry(CombatBlackboardMemberBaseUintEntry* apTable)
 {
-    CombatBlackboardMemberBaseUintEntry* entry = nullptr;
+    CombatBlackboardMemberBaseUintEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBlackboardMemberBase_uint
 

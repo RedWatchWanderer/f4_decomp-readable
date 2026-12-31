@@ -984,11 +984,11 @@ extern float real_7f7fffff;
 
 float BSPathingSolution_FindMinimumTurnRadius(uint64_t self, float afParameter, float afMaxLookAheadDistance)
 {
-    float outputValue1;
+    float radiusFunctor;
     const float value1 = real_7f7fffff;
-    outputValue1 = value1;
-    BSPathingSolution_IterateOverPathTangentAndAcceleration(value1, reinterpret_cast<uintptr_t>(&outputValue1), afParameter, afMaxLookAheadDistance);
-    const float value4 = outputValue1;
+    radiusFunctor = value1;
+    BSPathingSolution_IterateOverPathTangentAndAcceleration(value1, reinterpret_cast<uintptr_t>(&radiusFunctor), afParameter, afMaxLookAheadDistance);
+    const float value4 = radiusFunctor;
     return value4;
 }
 
@@ -2676,14 +2676,14 @@ struct ElementArray
 
 void ElementArray::BSTArray_DestructItems_BSVirtualPathingNode(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    ArrayElement* element = Data() + aiStartIndex;
+    ArrayElement* ploc = Data() + aiStartIndex;
     if (aiCount)
     {
         size_t remaining = aiCount;
         do
         {
-            BSVirtualPathingNode_dtor(element);
-            ++element;
+            BSVirtualPathingNode_dtor(ploc);
+            ++ploc;
         } while (--remaining);
     }
 }
@@ -2784,18 +2784,18 @@ struct UintIBSTCreatorBSPathingSolutionEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintIBSTCreatorBSPathingSolutionEntry* UintIBSTCreatorBSPathingSolutionEntryKernel::GetNewEntry(UintIBSTCreatorBSPathingSolutionEntry* apTable)
 {
-    UintIBSTCreatorBSPathingSolutionEntry* entry = nullptr;
+    UintIBSTCreatorBSPathingSolutionEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingSolution
 

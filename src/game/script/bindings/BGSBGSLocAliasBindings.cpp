@@ -97,11 +97,11 @@ namespace {
 // src: PC_PDB_2019 0x1413a9690
 void mem_LocationAlias_Clear(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BGSLocAlias* apSelf)
 {
-    TESQuest* quest = apSelf->pOwningQuest;
-    if (quest)
+    TESQuest* pquest = apSelf->pOwningQuest;
+    if (pquest)
     {
         if (apSelf->IsOptional())
-            quest->ClearLocAlias(apSelf);
+            pquest->ClearLocAlias(apSelf);
         else
             LogAliasError(apSelf, "Cannot clear a non-optional alias", apVM, auiStackID, BSScript::ErrorLogger::kError);
     }
@@ -1090,9 +1090,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocAlias(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocAlias(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSLocAlias, void, BGSLocation*>::MarshallAndDispatch(
@@ -1119,8 +1119,8 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
-    const bool& cond = ok;
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0xa2, BSScript_Object_GetHandle(sub))) {

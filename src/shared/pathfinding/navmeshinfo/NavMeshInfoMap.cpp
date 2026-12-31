@@ -3048,9 +3048,9 @@ uint64_t PathingCell_GetInteriorCell(uint64_t);
 uint32_t GetKeyForNavMeshInfo(uint64_t apNavMeshInfo)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apNavMeshInfo + 0x50);
-    const uint64_t callResult1 = PathingCell_GetInteriorCell(value1);
-    if (callResult1 != 0) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x14);
+    const uint64_t pcell = PathingCell_GetInteriorCell(value1);
+    if (pcell != 0) {
+        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(pcell + 0x14);
         return value3;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apNavMeshInfo + 0x50);
@@ -3079,20 +3079,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_NavMeshInfo(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NavMeshInfo
 
@@ -3117,20 +3117,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSTArray_BSNavmeshInfo(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTArray_BSNavmeshInfo
 
@@ -3872,9 +3872,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfo(Arg* a, Arg* b, Arg* 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_NavMeshInfo(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfo(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfo(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_NavMeshInfo
 
@@ -3892,9 +3892,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_BSNavmeshInfo(Arg* a, Ar
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_BSTArray_BSNavmeshInfo(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_BSNavmeshInfo(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_BSNavmeshInfo(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSTArray_BSNavmeshInfo
 

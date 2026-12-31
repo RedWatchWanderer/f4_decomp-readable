@@ -19963,11 +19963,11 @@ struct Mask4 {
 
 // src: reasoned
 Mask4 hkcdSimdTreeUtils_overlaps_aabb_1v4(const Boxes4& a, const Boxes4& b) {
-    __m128 x = _mm_and_ps(_mm_cmple_ps(a.minX,b.maxX), _mm_cmple_ps(b.minX,a.maxX));
-    __m128 y = _mm_and_ps(_mm_cmple_ps(a.minY,b.maxY), _mm_cmpge_ps(a.maxY,b.minY));
-    __m128 z = _mm_and_ps(_mm_cmple_ps(a.minZ,b.maxZ), _mm_cmpge_ps(a.maxZ,b.minZ));
+    __m128 cx = _mm_and_ps(_mm_cmple_ps(a.minX,b.maxX), _mm_cmple_ps(b.minX,a.maxX));
+    __m128 cy = _mm_and_ps(_mm_cmple_ps(a.minY,b.maxY), _mm_cmpge_ps(a.maxY,b.minY));
+    __m128 cz = _mm_and_ps(_mm_cmple_ps(a.minZ,b.maxZ), _mm_cmpge_ps(a.maxZ,b.minZ));
     Mask4 r;
-    r.mask = _mm_and_ps(_mm_and_ps(x, y), z);
+    r.mask = _mm_and_ps(_mm_and_ps(cx, cy), cz);
     return r;
 }
 
@@ -20384,14 +20384,14 @@ struct AabbOverlaps
 template <>
 hkUint32 hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>::processLeaf(int triangleIndex)
 {
-    const hkUint32 shapeKey = m_targetShapeInfo->m_shapeKeyPath.makeKey(triangleIndex, m_shape->m_numShapeKeyBits);
+    const hkUint32 targetShapeKey = m_targetShapeInfo->m_shapeKeyPath.makeKey(triangleIndex, m_shape->m_numShapeKeyBits);
 
     if (m_queryContext->m_shapeTagCodec)
     {
-        hknpQueryFilterData targetShapeFilterData = *m_targetShapeFilterData;
-        const hkUint16 shapeTag = m_shape->m_mesh->getTriangleShapeTag(triangleIndex);
-        m_targetShapeTagCodec->decode(shapeTag, hknpCollisionQueryType::QUERY_AABB, m_targetShapeInfo->m_body,
-            m_targetShapeInfo->m_rootShape, m_shape, shapeKey, 0, &targetShapeFilterData);
+        hknpQueryFilterData targetChildShapeFilterData = *m_targetShapeFilterData;
+        const hkUint16 targetShapeTag = m_shape->m_mesh->getTriangleShapeTag(triangleIndex);
+        m_targetShapeTagCodec->decode(targetShapeTag, hknpCollisionQueryType::QUERY_AABB, m_targetShapeInfo->m_body,
+            m_targetShapeInfo->m_rootShape, m_shape, targetShapeKey, 0, &targetChildShapeFilterData);
 
         if (m_query->m_filter)
         {
@@ -20404,11 +20404,11 @@ hkUint32 hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>
             shapeFilterInputA.m_shape = 0;
 
             hknpCollisionFilter::FilterInput shapeFilterInputB;
-            shapeFilterInputB.m_filterData = targetShapeFilterData;
+            shapeFilterInputB.m_filterData = targetChildShapeFilterData;
             shapeFilterInputB.m_body = m_targetShapeInfo->m_body;
             shapeFilterInputB.m_rootShape = m_targetShapeInfo->m_rootShape;
             shapeFilterInputB.m_parentShape = m_shape;
-            shapeFilterInputB.m_shapeKey = shapeKey;
+            shapeFilterInputB.m_shapeKey = targetShapeKey;
             shapeFilterInputB.m_shape = 0;
 
             if (!m_query->m_filter->isCollisionEnabled(hknpCollisionQueryType::QUERY_AABB, true,
@@ -20418,12 +20418,12 @@ hkUint32 hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>
             }
         }
 
-        addHit(m_queryShapeInfo->m_body, m_targetShapeInfo->m_body, shapeKey, m_query->m_filterData,
-            targetShapeFilterData, m_collector);
+        addHit(m_queryShapeInfo->m_body, m_targetShapeInfo->m_body, targetShapeKey, m_query->m_filterData,
+            targetChildShapeFilterData, m_collector);
     }
     else
     {
-        addHit(m_queryShapeInfo->m_body, m_targetShapeInfo->m_body, shapeKey, m_collector);
+        addHit(m_queryShapeInfo->m_body, m_targetShapeInfo->m_body, targetShapeKey, m_collector);
     }
     return 1;
 }

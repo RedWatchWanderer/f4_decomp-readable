@@ -4197,12 +4197,12 @@ void BSTBTreePolicy_ClearEachImpl_hknpBodyId(NodeContainer* container, void* arF
 	BSTBTreePolicy_ClearNode_hknpBodyId(container, &container->root, arFunctor, abFreeMemory);
 	if (abFreeMemory)
 	{
-		ListNode* node = container->pending;
-		while (node)
+		ListNode* pavail = container->pending;
+		while (pavail)
 		{
-			ListNode* current = node;
-			node = node->next;
-			BSTObjectArenaScrapAlloc_Deallocate(container, current);
+			ListNode* pcurr = pavail;
+			pavail = pavail->next;
+			BSTObjectArenaScrapAlloc_Deallocate(container, pcurr);
 		}
 	}
 	container->count = 0;
@@ -4306,9 +4306,9 @@ private:
     template <class P0, class P1>
     void ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, P0 aP0, P1 aP1)
     {
-        T* pItem = GetData() + aiStartIndex;
-        for (unsigned int i = 0; i < aiCount; ++i, ++pItem)
-            new (pItem) T(aP0, aP1);
+        T* ploc = GetData() + aiStartIndex;
+        for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+            new (ploc) T(aP0, aP1);
     }
 };
 
@@ -5903,14 +5903,14 @@ struct CountedPointer
 // Assigns a new object: takes a reference to it, stores it and drops the reference to the old one.
 CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_ActorCause(CountedObject* apRhs)
 {
-	CountedObject* old = m_object;
-	if (apRhs != old) {
+	CountedObject* ptmp = m_object;
+	if (apRhs != ptmp) {
 		if (apRhs) {
 			_InterlockedIncrement(&apRhs->m_refCount);
 		}
 		m_object = apRhs;
-		if (old) {
-			ActorCause_DecRefCount(old);
+		if (ptmp) {
+			ActorCause_DecRefCount(ptmp);
 		}
 	}
 	return *this;
@@ -6567,9 +6567,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 template <class T, class Allocator>
 void BSTArray<T, Allocator>::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    T* item = static_cast<T*>(this->data) + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++item)
-        ::new (item) T;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
+        ::new (ploc) T;
 }
 
 template void BSTArray<Explosion::Manager::TransientRefData>::ConstructDefaultItems(uint32_t, uint32_t);
@@ -6903,17 +6903,17 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_hknpBodyId(void* pool)
 {
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
+    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    if (presult != nullptr) {
         *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x20);
+            *reinterpret_cast<void**>(presult + 0x20);
     } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
+        presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
         *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 8;
     }
-    *reinterpret_cast<void**>(node + 0x20) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
-    return node;
+    *reinterpret_cast<void**>(presult + 0x20) = nullptr;
+    *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_hknpBodyId
 
@@ -7089,23 +7089,23 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_Explosion_ExplosionTarget_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    ListNode* node = list->head;
-    if (node != NULL)
+    ListNode* pkNext = list->head;
+    if (pkNext != NULL)
     {
-        list->head = node->next;
-        list->current = node->item;
-        node->next = NULL;
+        list->head = pkNext->next;
+        list->current = pkNext->item;
+        pkNext->next = NULL;
 
         if (apDeallocateFn != NULL)
         {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            BSSimpleList_Explosion_ExplosionTarget_RemoveAll(node, 0, 0);
+            BSSimpleList_Explosion_ExplosionTarget_RemoveAll(pkNext, 0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
         }
     }
     else
@@ -7336,8 +7336,8 @@ void ExplosionClosestHitCollector_addHit(ExplosionClosestHitCollectorView* colle
         if (!collector->ignoredA) {
             hknpClosestHitCollector_addHit(collector, hit);
         } else {
-            void* owner = TESObjectREFR_FindReferenceFor3D(bhkUtilFunctions_GetAVObjectFromBodyID(collector->world, hit.bodyID));
-            if (owner != collector->ignoredA && owner != collector->ignoredB) {
+            void* ptarget = TESObjectREFR_FindReferenceFor3D(bhkUtilFunctions_GetAVObjectFromBodyID(collector->world, hit.bodyID));
+            if (ptarget != collector->ignoredA && ptarget != collector->ignoredB) {
                 hknpClosestHitCollector_addHit(collector, hit);
             }
         }

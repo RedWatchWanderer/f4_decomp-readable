@@ -35,9 +35,9 @@ __declspec(dllimport) int FindClose(void* findHandle);
 bool FileFinder_PlatformFindSingleFile(const char* apSearchName)
 {
     char fileData[320];
-    void* findHandle = FindFirstFileA(apSearchName, fileData);
-    if (findHandle != (void*)(uintptr_t)-1) {
-        FindClose(findHandle);
+    void* hfile = FindFirstFileA(apSearchName, fileData);
+    if (hfile != (void*)(uintptr_t)-1) {
+        FindClose(hfile);
         return true;
     }
     return false;
@@ -67,11 +67,11 @@ extern "C" __declspec(dllimport) int __stdcall FindClose(void* find);
 bool FileFinder_PlatformGetFileTime(const char* apFileName, _FILETIME* arFileTime)
 {
     FindData findData;
-    void* find = FindFirstFileA(apFileName, &findData);
-    if (find != (void*)-1)
+    void* hfile = FindFirstFileA(apFileName, &findData);
+    if (hfile != (void*)-1)
     {
         *arFileTime = findData.write;
-        FindClose(find);
+        FindClose(hfile);
         return true;
     }
     return false;

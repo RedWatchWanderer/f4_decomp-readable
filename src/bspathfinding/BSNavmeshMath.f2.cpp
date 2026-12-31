@@ -29,11 +29,11 @@ bool BSNavmeshMath::TriTriIntersectionLine(const NiPoint3 &aV0, const NiPoint3 &
   float du2;
   float du0du1;
   float du0du2;
-  float a;
-  float b;
+  float fx;
+  float fy;
   float c;
-  float max;
-  int index;
+  float fmax;
+  int iindex;
   float sect1[2];
   NiPoint3 intersectionA2;
   NiPoint3 intersectionA1;
@@ -75,11 +75,11 @@ bool BSNavmeshMath::TriTriIntersectionLine(const NiPoint3 &aV0, const NiPoint3 &
     N1.x *= fRecip;
     N1.y *= fRecip;
     N1.z *= fRecip;
-    float d1 = -(N1.x * V0.x + N1.y * V0.y + N1.z * V0.z);
+    float D1 = -(N1.x * V0.x + N1.y * V0.y + N1.z * V0.z);
 
-    du0 = N1.x * U0.x + N1.y * U0.y + N1.z * U0.z + d1;
-    du1 = N1.x * U1.x + N1.y * U1.y + N1.z * U1.z + d1;
-    du2 = N1.x * U2.x + N1.y * U2.y + N1.z * U2.z + d1;
+    du0 = N1.x * U0.x + N1.y * U0.y + N1.z * U0.z + D1;
+    du1 = N1.x * U1.x + N1.y * U1.y + N1.z * U1.z + D1;
+    du2 = N1.x * U2.x + N1.y * U2.y + N1.z * U2.z + D1;
     if (fabsf(du0) < 0.0001f)
       du0 = 0.0f;
     if (fabsf(du1) < 0.0001f)
@@ -109,11 +109,11 @@ bool BSNavmeshMath::TriTriIntersectionLine(const NiPoint3 &aV0, const NiPoint3 &
     N2.x *= fRecip;
     N2.y *= fRecip;
     N2.z *= fRecip;
-    float d2 = -(N2.x * U0.x + N2.y * U0.y + N2.z * U0.z);
+    float D2 = -(N2.x * U0.x + N2.y * U0.y + N2.z * U0.z);
 
-    float dv0 = N2.x * V0.x + N2.y * V0.y + N2.z * V0.z + d2;
-    float dv1 = N2.x * V1.x + N2.y * V1.y + N2.z * V1.z + d2;
-    float dv2 = N2.x * V2.x + N2.y * V2.y + N2.z * V2.z + d2;
+    float dv0 = N2.x * V0.x + N2.y * V0.y + N2.z * V0.z + D2;
+    float dv1 = N2.x * V1.x + N2.y * V1.y + N2.z * V1.z + D2;
+    float dv2 = N2.x * V2.x + N2.y * V2.y + N2.z * V2.z + D2;
     if (fabsf(dv0) < 0.0001f)
       dv0 = 0.0f;
     if (fabsf(dv1) < 0.0001f)
@@ -134,19 +134,19 @@ bool BSNavmeshMath::TriTriIntersectionLine(const NiPoint3 &aV0, const NiPoint3 &
     D.x = N1.y * N2.z - N1.z * N2.y;
     D.y = N1.z * N2.x - N1.x * N2.z;
     D.z = N1.x * N2.y - N1.y * N2.x;
-    a = fabsf(D.x);
-    b = fabsf(D.y);
+    fx = fabsf(D.x);
+    fy = fabsf(D.y);
     c = fabsf(D.z);
-    max = a;
-    index = 0;
-    if (b > max) {
-      max = b;
-      index = 1;
+    fmax = fx;
+    iindex = 0;
+    if (fy > fmax) {
+      fmax = fy;
+      iindex = 1;
     }
-    if (c > max)
-      index = 2;
+    if (c > fmax)
+      iindex = 2;
 
-    if (ComputeIntervalIntersectionLine(&V0.x, &V1.x, &V2.x, (&aV0.x)[index], (&aV1.x)[index], (&aV2.x)[index], dv0,
+    if (ComputeIntervalIntersectionLine(&V0.x, &V1.x, &V2.x, (&aV0.x)[iindex], (&aV1.x)[iindex], (&aV2.x)[iindex], dv0,
                                         dv1, dv2, dv0dv1, dv0dv2, &sect1[0], &sect1[1], &intersectionA1.x,
                                         &intersectionA2.x))
       return false;
@@ -155,26 +155,26 @@ bool BSNavmeshMath::TriTriIntersectionLine(const NiPoint3 &aV0, const NiPoint3 &
     float sect2[2];
     NiPoint3 intersectionB2;
     NiPoint3 intersectionB1;
-    ComputeIntervalIntersectionLine(&U0.x, &U1.x, &U2.x, (&aU0.x)[index], (&aU1.x)[index], (&aU2.x)[index], du0, du1,
+    ComputeIntervalIntersectionLine(&U0.x, &U1.x, &U2.x, (&aU0.x)[iindex], (&aU1.x)[iindex], (&aU2.x)[iindex], du0, du1,
                                     du2, du0du1, du0du2, &sect2[0], &sect2[1], &intersectionB1.x, &intersectionB2.x);
 
-    int smallest1;
+    int smallestA;
     if (sect1[0] > sect1[1]) {
       float t = sect1[0];
       sect1[0] = sect1[1];
       sect1[1] = t;
-      smallest1 = 1;
+      smallestA = 1;
     } else {
-      smallest1 = 0;
+      smallestA = 0;
     }
-    int smallest2;
+    int smallestB;
     if (sect2[0] > sect2[1]) {
       float t = sect2[0];
       sect2[0] = sect2[1];
       sect2[1] = t;
-      smallest2 = 1;
+      smallestB = 1;
     } else {
-      smallest2 = 0;
+      smallestB = 0;
     }
 
     if (sect1[1] < sect2[0] || sect2[1] < sect1[0])
@@ -194,7 +194,7 @@ bool BSNavmeshMath::TriTriIntersectionLine(const NiPoint3 &aV0, const NiPoint3 &
 
     NiPoint3 AA0;
     NiPoint3 AA1;
-    if (smallest1 != 0) {
+    if (smallestA != 0) {
       CopyPoint(AA0, intersectionA2);
       CopyPoint(AA1, intersectionA1);
     } else {
@@ -203,7 +203,7 @@ bool BSNavmeshMath::TriTriIntersectionLine(const NiPoint3 &aV0, const NiPoint3 &
     }
     NiPoint3 BB0;
     NiPoint3 BB1;
-    if (smallest2 != 0) {
+    if (smallestB != 0) {
       CopyPoint(BB0, intersectionB2);
       CopyPoint(BB1, intersectionB1);
     } else {
@@ -239,47 +239,47 @@ bool BSNavmeshMath::TriTriIntersectionLine(const NiPoint3 &aV0, const NiPoint3 &
     }
 
     // The intervals coincide. Break ties along the other two axes.
-    bool bFoundA = false;
-    bool bFoundB = false;
+    bool baSet = false;
+    bool bbSet = false;
     if (AA0 == BB0) {
       aIsect0a = AA0;
-      bFoundA = true;
+      baSet = true;
     }
     if (AA1 == BB1) {
       aIsect0b = AA1;
-      bFoundB = true;
+      bbSet = true;
     }
-    if (bFoundA && bFoundB)
+    if (baSet && bbSet)
       return true;
 
     int i1;
-    int i2 = 0;
-    switch (index) {
+    int iindex3 = 0;
+    switch (iindex) {
     case 0:
-      if (b < c) {
+      if (fy < c) {
         i1 = 2;
-        i2 = 1;
+        iindex3 = 1;
       } else {
         i1 = 1;
-        i2 = 2;
+        iindex3 = 2;
       }
       break;
     case 1:
-      if (a < c) {
+      if (fx < c) {
         i1 = 2;
-        i2 = 0;
+        iindex3 = 0;
       } else {
         i1 = 0;
-        i2 = 2;
+        iindex3 = 2;
       }
       break;
     case 2:
-      if (a < b) {
+      if (fx < fy) {
         i1 = 1;
-        i2 = 0;
+        iindex3 = 0;
       } else {
         i1 = 0;
-        i2 = 1;
+        iindex3 = 1;
       }
       break;
     default:
@@ -287,26 +287,26 @@ bool BSNavmeshMath::TriTriIntersectionLine(const NiPoint3 &aV0, const NiPoint3 &
       break;
     }
 
-    float fAA0 = (&AA0.x)[i1];
-    float fAA1 = (&AA1.x)[i1];
-    float fBB0 = (&BB0.x)[i1];
-    float fBB1 = (&BB1.x)[i1];
-    if (!bFoundA) {
-      if (fBB0 < fAA0)
+    float A0 = (&AA0.x)[i1];
+    float A1 = (&AA1.x)[i1];
+    float B0 = (&BB0.x)[i1];
+    float B1 = (&BB1.x)[i1];
+    if (!baSet) {
+      if (B0 < A0)
         aIsect0a = AA0;
-      else if (fBB0 > fAA0)
+      else if (B0 > A0)
         aIsect0a = BB0;
-      else if ((&BB0.x)[i2] < (&AA0.x)[i2])
+      else if ((&BB0.x)[iindex3] < (&AA0.x)[iindex3])
         aIsect0a = AA0;
       else
         aIsect0a = BB0;
     }
-    if (!bFoundB) {
-      if (fAA1 < fBB1)
+    if (!bbSet) {
+      if (A1 < B1)
         aIsect0b = AA1;
-      else if (fAA1 > fBB1)
+      else if (A1 > B1)
         aIsect0b = BB1;
-      else if ((&AA1.x)[i2] < (&BB1.x)[i2])
+      else if ((&AA1.x)[iindex3] < (&BB1.x)[iindex3])
         aIsect0b = AA1;
       else
         aIsect0b = BB1;

@@ -78,8 +78,8 @@ public:
 BNetResult BSModsManager::Follow(const char* apContentId) {
     BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
-        uint64_t reqId = FollowAsync(apContentId, std::bind(&BSModsManager::FollowSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = FollowAsync(apContentId, std::bind(&BSModsManager::FollowSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(7);

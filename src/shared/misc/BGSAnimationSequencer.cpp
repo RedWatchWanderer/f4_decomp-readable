@@ -121,11 +121,11 @@ bool BGSAnimationSequencer::EvaluateSequence(BGSActionData& arData)
             std::atomic_signal_fence(std::memory_order_seq_cst);
             return arData.Output.iResult > result;
         }
-        BGSAnimationSequencer* sequencer = arData.GetAnimationSequencer();
-        if (sequencer)
+        BGSAnimationSequencer* psequencer = arData.GetAnimationSequencer();
+        if (psequencer)
         {
             arData.Output.iResult = 1;
-            sequencer->AddSequence(arData);
+            psequencer->AddSequence(arData);
         }
     }
     return arData.Output.iResult > result;
@@ -809,18 +809,18 @@ struct BSFixedStringBGSActionDataEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBGSActionDataEntry* BSFixedStringBGSActionDataEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSActionData(BSFixedStringBGSActionDataEntry* apTable)
 {
-    BSFixedStringBGSActionDataEntry* entry = nullptr;
+    BSFixedStringBGSActionDataEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSActionData
 
@@ -934,9 +934,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BGSActionData(Arg* a, Arg* b, Arg
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_BGSActionData(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSActionData(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSActionData(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSActionData
 

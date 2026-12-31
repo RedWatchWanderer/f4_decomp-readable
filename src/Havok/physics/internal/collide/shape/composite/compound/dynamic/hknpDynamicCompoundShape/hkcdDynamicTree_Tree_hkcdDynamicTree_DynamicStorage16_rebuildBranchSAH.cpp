@@ -574,8 +574,8 @@ namespace hkcdDynamicTree
 					if (inner->isInternal())
 					{
 						Index c[2] = { inner->getChild(0), inner->getChild(1) };
-						Node* childNodes[2] = { getNode(c[0]), getNode(c[1]) };
-						hkAabb aabbs[2]; childNodes[0]->getAabb(aabbs[0]); childNodes[1]->getAabb(aabbs[1]);
+						Node* pc[2] = { getNode(c[0]), getNode(c[1]) };
+						hkAabb aabbs[2]; pc[0]->getAabb(aabbs[0]); pc[1]->getAabb(aabbs[1]);
 						hkSimdReal sas[2] = { hkVector4UtilInternal::surfaceArea(aabbs[0]), hkVector4UtilInternal::surfaceArea(aabbs[1]) };
 						if (sas[1] > sas[0])
 						{

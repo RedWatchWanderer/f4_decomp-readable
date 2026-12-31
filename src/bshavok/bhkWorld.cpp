@@ -1773,12 +1773,12 @@ extern "C" void bhkWorld_GarbageCollectHavokThreadMemory()
 {
     if (pmemSysS == nullptr)
         return;
-    void* value = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    if (value == nullptr)
+    void* prouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    if (prouter == nullptr)
         return;
     void* obj = pmemSysS;
     void** vtable = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void (*)(void*, void*)>(vtable[0xC])(obj, value);
+    reinterpret_cast<void (*)(void*, void*)>(vtable[0xC])(obj, prouter);
 }
 }   // namespace ns_bhkWorld_GarbageCollectHavokThreadMemory
 
@@ -2002,7 +2002,7 @@ public:
 // src: PC_PDB_2019 0x141d70d60
 bool bhkWorld::RemoveObjects(NiAVObject* apObject, bool abRecurse, bool abForce)
 {
-    bool bResult = false;
+    bool bres = false;
     if (apObject)
     {
         int iRemove = 1;
@@ -2019,10 +2019,10 @@ bool bhkWorld::RemoveObjects(NiAVObject* apObject, bool abRecurse, bool abForce)
             recData.iCount = 1;
             if (bhkWorld_pRecFunctionA_1)
                 DoObjectRec(apObject, recData, bhkWorld_pRecFunctionA_1);
-            bResult = abForce;
+            bres = abForce;
         }
     }
-    return bResult;
+    return bres;
 }
 }   // namespace ns_bhkWorld_RemoveObjects
 
@@ -2310,7 +2310,7 @@ template<class T> inline T QLoad(const T& v) { return v; }
 bool bhkWorld_IsActive(NiAVObject* apObject, bool abRecurse, bool abForce)
 {
     struct { __int64 q[8]; } recData;
-    bool result = false;
+    bool bres = false;
     if (apObject != nullptr)
     {
         if (abForce == 0)
@@ -2332,10 +2332,10 @@ bool bhkWorld_IsActive(NiAVObject* apObject, bool abRecurse, bool abForce)
             auto t1 = *(uint64_t*)bhkWorld_pRecFunctionA_7;
             bhkWorld_DoObjectRec((uint64_t)apObject, (uint64_t)&recData, t1);
         }
-        result = *(int*)((char*)((__int64)&recData) + 0x10) != 0;
+        bres = *(int*)((char*)((__int64)&recData) + 0x10) != 0;
     }
 done:
-    return result;
+    return bres;
 }
 }   // namespace ns_bhkWorld_IsActive
 
@@ -2805,20 +2805,20 @@ void WalkTree(Node* apObject, WalkArg* arData, WalkCallback apFunc)
 {
     if (apObject == NULL)
         return;
-    void* value = bhkNPCollisionObject_GetbhkNPCollisionObject(apObject);
+    void* pcol = bhkNPCollisionObject_GetbhkNPCollisionObject(apObject);
     if (arData->mode == 0) {
         uint64_t flags = apObject->flags;
         flags &= ~0x10ULL;
         flags |= 6;
         apObject->flags = flags;
     }
-    if (value != NULL)
-        apFunc(value, arData);
+    if (pcol != NULL)
+        apFunc(pcol, arData);
     if (arData->deep != 0) {
-        KidsArray* kids = apObject->Children();
-        if (kids != NULL) {
-            for (uint32_t i = 0; i < kids->count; ++i)
-                WalkTree(static_cast<Node*>(kids->items[i]), arData, apFunc);
+        KidsArray* pnode = apObject->Children();
+        if (pnode != NULL) {
+            for (uint32_t I = 0; I < pnode->count; ++I)
+                WalkTree(static_cast<Node*>(pnode->items[I]), arData, apFunc);
         }
     }
 }
@@ -3989,9 +3989,9 @@ NiAVObject* bhkPickData::GetNiAVObject(const hknpRayCastQueryResult& arResult) c
         if (bValid)
         {
             const hknpBody& body = spCastWorld->getBody(arResult.m_bodyId);
-            bhkNPCollisionObject* pCol = bhkNPCollisionObject::Getbhk(body);
-            if (pCol)
-                pResult = pCol->m_pkSceneObject;
+            bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(body);
+            if (pcolObj)
+                pResult = pcolObj->m_pkSceneObject;
         }
     }
     return pResult;
@@ -4359,16 +4359,16 @@ public:
 // src: PC_PDB_2019 0x141d73090
 bool bhkPickData::IsHitTriggerVolume(const hknpRayCastQueryResult& arResult) const
 {
-    bool bResult = false;
+    bool btrigger = false;
     if (spCastWorld)
     {
         hknpRayCastQueryResult::hknpMaterialId matId = arResult.m_materialId;
         if (matId.isValid())
         {
-            bResult = spCastWorld->getMaterialPalette()->m_entries[matId.v].m_triggerType != 0;
+            btrigger = spCastWorld->getMaterialPalette()->m_entries[matId.v].m_triggerType != 0;
         }
     }
-    return bResult;
+    return btrigger;
 }
 }   // namespace ns_bhkPickData_IsHitTriggerVolume
 
@@ -6549,8 +6549,8 @@ extern "C" void hkMemoryRouter_alignedAlloc(void* self, uint32_t offset, uint32_
 
 extern "C" void hkAlignedAllocate_BSTLocklessQueue_PtrMultiProdCons(uint32_t alignment, uint32_t numberOfObjects)
 {
-    void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* base = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58);
+    void* a = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* base = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0x58);
     hkMemoryRouter_alignedAlloc(base, numberOfObjects * 0x8200, alignment);
 }
 }   // namespace ns_hkAlignedAllocate
@@ -6567,8 +6567,8 @@ struct hkMemoryRouter {
 };
 
 void hkAlignedDeallocate_BSTLocklessQueue_PtrMultiProdCons(void* ptr) {
-    hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryRouter_alignedFree(r->m_heap, ptr);
+    hkMemoryRouter* a = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter_alignedFree(a->m_heap, ptr);
 }
 }   // namespace ns_hkAlignedDeallocate
 
@@ -12820,9 +12820,9 @@ struct HavokReferenceElementArray {
 // src: reasoned name (destroys count elements from start)
 void DestructHavokElements(HavokReferenceElementArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    HavokReferenceElement* elements = array->data + aiStartIndex;
+    HavokReferenceElement* ploc = array->data + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; i++)
-        elements[i].~HavokReferenceElement();
+        ploc[i].~HavokReferenceElement();
 }
 }   // namespace ns_BSTArray_DestructItems_Command
 
@@ -13044,20 +13044,20 @@ struct BSTScatterTableKernel
 BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* apTable)
 {
     unsigned int freeCount = uiFree;
-    BSTScatterTableEntry* result = nullptr;
+    BSTScatterTableEntry* presult = nullptr;
     if (freeCount != 0)
     {
-        unsigned int mask = uiSize - 1;
+        unsigned int uimask = uiSize - 1;
         do
         {
-            uiLastFree = mask & (uiLastFree - 1);
-            BSTScatterTableEntry* entry = &apTable[uiLastFree];
-            if (entry->pNext == nullptr)
-                result = entry;
-        } while (result == nullptr);
+            uiLastFree = uimask & (uiLastFree - 1);
+            BSTScatterTableEntry* pentry = &apTable[uiLastFree];
+            if (pentry->pNext == nullptr)
+                presult = pentry;
+        } while (presult == nullptr);
         uiFree = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_hknpBSWorld
 
@@ -13528,26 +13528,26 @@ struct LockFreeQueue {
 // src: reasoned name
 void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Next() {
     for (;;) {
-        long head = readHead;
-        if (head == writeHead) {
+        long i = readHead;
+        if (i == writeHead) {
             return nullptr;
         }
-        if (_InterlockedCompareExchange(&readHead, head + 1, head) == head) {
-            void* item = items[head & 0xfff];
-            items[head & 0xfff] = nullptr;
-            long tail = readTail;
+        if (_InterlockedCompareExchange(&readHead, i + 1, i) == i) {
+            void* pelement = items[i & 0xfff];
+            items[i & 0xfff] = nullptr;
+            long j = readTail;
             if (!items[readTail & 0xfff]) {
                 do {
                     if (readTail == readHead) {
                         break;
                     }
-                    if (_InterlockedCompareExchange(&readTail, tail + 1, tail) != tail) {
+                    if (_InterlockedCompareExchange(&readTail, j + 1, j) != j) {
                         break;
                     }
-                    tail = readTail;
+                    j = readTail;
                 } while (!items[readTail & 0xfff]);
             }
-            return item;
+            return pelement;
         }
     }
 }
@@ -14359,9 +14359,9 @@ struct hkArray16 {
 };
 
 int32_t* hkArrayBase_hclFullClothJob_reserve(hkArray16* self, int32_t* res, void* alloc, int numElem) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
-        int cap2 = cap + cap;
+    int capacity = self->m_capacityAndFlags & 0x3fffffff;
+    if (capacity < numElem) {
+        int cap2 = capacity + capacity;
         hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 0x40);
         return res;
     }
@@ -14877,18 +14877,18 @@ template <>
 Dummy* hkMultiMap<unsigned int, unsigned int, hkMultiMapOperations<unsigned int>, hkContainerHeapAllocator>::getNext(
     Dummy* it, unsigned int key) const
 {
-    int index = static_cast<int>(reinterpret_cast<intptr_t>(it)) + 1;
+    int i = static_cast<int>(reinterpret_cast<intptr_t>(it)) + 1;
     for (;;) {
-        for (; index <= m_hashMod; ++index) {
-            const unsigned int entryKey = m_elem[index].key;
+        for (; i <= m_hashMod; ++i) {
+            const unsigned int entryKey = m_elem[i].key;
             if (entryKey == static_cast<unsigned int>(-1)) {
                 return reinterpret_cast<Dummy*>(static_cast<intptr_t>(m_hashMod + 1));
             }
             if (entryKey == key) {
-                return reinterpret_cast<Dummy*>(static_cast<intptr_t>(index));
+                return reinterpret_cast<Dummy*>(static_cast<intptr_t>(i));
             }
         }
-        index = 0;
+        i = 0;
     }
 }
 }   // namespace ns_hkMultiMap_getNext_uint

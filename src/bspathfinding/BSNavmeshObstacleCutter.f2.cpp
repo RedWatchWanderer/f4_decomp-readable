@@ -46,19 +46,19 @@ public:
 // src: PC_PDB_2019 0x14255cbd0
 void BSNavmeshObstacleCutter::Segment::GetClosestPoint(const NiPoint3& arPoint, NiPoint3& arClosestPoint) const
 {
-    NiPoint2 kPointOffset(arPoint.x - Pos0.x, arPoint.y - Pos0.y);
-    NiPoint2 kSegDir(Pos1.x - Pos0.x, Pos1.y - Pos0.y);
-    float fDot = kSegDir.Dot(kPointOffset);
-    if (fDot > 0.0f)
+    NiPoint2 baseVec2D(arPoint.x - Pos0.x, arPoint.y - Pos0.y);
+    NiPoint2 segmentVec2D(Pos1.x - Pos0.x, Pos1.y - Pos0.y);
+    float fdot = segmentVec2D.Dot(baseVec2D);
+    if (fdot > 0.0f)
     {
-        float fLengthSqr = kSegDir.SqrLength();
-        if (fDot < fLengthSqr)
+        float fLengthSqr = segmentVec2D.SqrLength();
+        if (fdot < fLengthSqr)
         {
-            arClosestPoint = Pos0 + (Pos1 - Pos0) * fDot / fLengthSqr;
+            arClosestPoint = Pos0 + (Pos1 - Pos0) * fdot / fLengthSqr;
             return;
         }
     }
-    arClosestPoint = (fDot <= 0.0f) ? Pos0 : Pos1;
+    arClosestPoint = (fdot <= 0.0f) ? Pos0 : Pos1;
 }
 }   // namespace ns_BSNavmeshObstacleCutter_Segment_GetClosestPoint
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -87,16 +87,16 @@ namespace BSNavmeshObstacleCutter
 // src: PC_PDB_2019 0x14255ccd0
 float BSNavmeshObstacleCutter::Segment::GetPosition(const NiPoint3& arPos, float afHeight) const
 {
-	NiPoint3 kVec = arPos - Pos0;
-	NiPoint3 kDir = Pos1 - Pos0;
-	float fLengthSquared = kDir.Dot(kDir);
-	float fDot = kDir.Dot(kVec);
+	NiPoint3 baseVec = arPos - Pos0;
+	NiPoint3 segmentVec = Pos1 - Pos0;
+	float fsquaredLength = segmentVec.Dot(segmentVec);
+	float fdot = segmentVec.Dot(baseVec);
 	float fFactor;
-	if (fDot > 0.0f && fDot < fLengthSquared)
-		fFactor = fDot / fLengthSquared;
+	if (fdot > 0.0f && fdot < fsquaredLength)
+		fFactor = fdot / fsquaredLength;
 	else
-		fFactor = fDot <= 0.0f ? 0.0f : 1.0f;
-	NiPoint3 kPoint = Pos0 + kDir * fFactor;
+		fFactor = fdot <= 0.0f ? 0.0f : 1.0f;
+	NiPoint3 kPoint = Pos0 + segmentVec * fFactor;
 	float fX = arPos.x - kPoint.x;
 	float fY = arPos.y - kPoint.y;
 	float fZ = arPos.z - kPoint.z;

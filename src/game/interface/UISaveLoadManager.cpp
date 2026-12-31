@@ -980,11 +980,11 @@ void UISaveLoadManager_QueueLoadGame(AudioEventVisitor* visitor, BGSSaveLoadFile
     if (apSaveEntry)
     {
         BGSSaveLoadFileEntry_LoadData(apSaveEntry);
-        const float pitch = apSaveEntry->fLevelThreshold;
+        const float fthreshold = apSaveEntry->fLevelThreshold;
         const float volume = apSaveEntry->fLevelProgress;
         LoadingMenu_uiLoadGameLevel = BGSSaveLoadFileEntry_GetPlayerLevel(apSaveEntry);
         LoadingMenu_fLoadGameLevelProgress = volume;
-        LoadingMenu_fLoadGameLevelThreshold = pitch;
+        LoadingMenu_fLoadGameLevelThreshold = fthreshold;
         AudioManager* manager = pSaveLoadManager;
         manager->flags |= 0x40;
         manager->activeEvent = apSaveEntry;

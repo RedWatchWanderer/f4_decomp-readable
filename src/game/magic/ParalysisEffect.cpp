@@ -575,10 +575,10 @@ void ParalysisEffect::ParalysisEffect_Finish()
 {
     if (pTarget)
     {
-        Actor* actor = MagicTarget_GetTargetAsActor(pTarget);
-        if (actor)
+        Actor* ptargetActor = MagicTarget_GetTargetAsActor(pTarget);
+        if (ptargetActor)
         {
-            bhkCharacterController* process = Actor_GetCharController(actor);
+            bhkCharacterController* process = Actor_GetCharController(ptargetActor);
             if (process)
                 process->paralysisTime[0] = process->paralysisTime[1] = 0.0f;
         }

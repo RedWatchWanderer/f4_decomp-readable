@@ -80,28 +80,28 @@ void NiTriStripsData::NiTriStripsData_CalculateNormals()
 
     NiGeometryData_CreateNormals(true);
 
-    unsigned short* pusStripList = m_pusStripLists;
-    NiPoint3* vertices=m_pkVertex;NiPoint3* normals=NormalA;
+    unsigned short* pStripLists = m_pusStripLists;
+    NiPoint3* pvertex=m_pkVertex;NiPoint3* pnormal=NormalA;
 
-    for (unsigned short usStrip = 0; usStrip < m_usStrips; usStrip++)
+    for (unsigned short ii = 0; ii < m_usStrips; ii++)
 
     {
 
-        for (unsigned short usIndex = 2; usIndex < m_pusStripLengths[usStrip]; usIndex++)
+        for (unsigned short jj = 2; jj < m_pusStripLengths[ii]; jj++)
 
         {
 
-            unsigned short usIndex0, usIndex1, usIndex2;
+            unsigned short ui0, ui1, ui2;
 
-            if (usIndex % 2 == 0)
+            if (jj % 2 == 0)
 
             {
 
-                usIndex0 = pusStripList[usIndex - 2];
+                ui0 = pStripLists[jj - 2];
 
-                usIndex1 = pusStripList[usIndex - 1];
+                ui1 = pStripLists[jj - 1];
 
-                usIndex2 = pusStripList[usIndex];
+                ui2 = pStripLists[jj];
 
             }
 
@@ -109,45 +109,45 @@ void NiTriStripsData::NiTriStripsData_CalculateNormals()
 
             {
 
-                usIndex0 = pusStripList[usIndex - 2];
+                ui0 = pStripLists[jj - 2];
 
-                usIndex1 = pusStripList[usIndex];
+                ui1 = pStripLists[jj];
 
-                usIndex2 = pusStripList[usIndex - 1];
+                ui2 = pStripLists[jj - 1];
 
             }
 
-            if (usIndex0 == usIndex1 || usIndex1 == usIndex2 || usIndex2 == usIndex0)
+            if (ui0 == ui1 || ui1 == ui2 || ui2 == ui0)
 
                 continue;
 
-            const NiPoint3& kVertex0 = vertices[usIndex0];
+            const NiPoint3& kVertex0 = pvertex[ui0];
 
-            const NiPoint3& kVertex1 = vertices[usIndex1];
+            const NiPoint3& kVertex1 = pvertex[ui1];
 
-            const NiPoint3& kVertex2 = vertices[usIndex2];
+            const NiPoint3& kVertex2 = pvertex[ui2];
 
-            NiPoint3 kEdge1 = kVertex1 - kVertex0;
+            NiPoint3 e1 = kVertex1 - kVertex0;
 
-            NiPoint3 kEdge2 = kVertex2 - kVertex1;
+            NiPoint3 e2 = kVertex2 - kVertex1;
 
-            NiPoint3 kNormal = kEdge1.Cross(kEdge2);
+            NiPoint3 normal = e1.Cross(e2);
 
-            kNormal.Normalize();
+            normal.Normalize();
 
-            normals[usIndex0] += kNormal;
+            pnormal[ui0] += normal;
 
-            normals[usIndex1] += kNormal;
+            pnormal[ui1] += normal;
 
-            normals[usIndex2] += kNormal;
+            pnormal[ui2] += normal;
 
         }
 
-        pusStripList += m_pusStripLengths[usStrip];
+        pStripLists += m_pusStripLengths[ii];
 
     }
 
-    NiPoint3_UnitizeVectors(normals, m_usVertices, sizeof(NiPoint3));
+    NiPoint3_UnitizeVectors(pnormal, m_usVertices, sizeof(NiPoint3));
 
     NiGeometryData_MarkAsChanged(2);
 

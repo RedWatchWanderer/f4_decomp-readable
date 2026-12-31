@@ -1753,9 +1753,9 @@ typedef float (*VFunc)(void* self);
 // src: reasoned name — reads the value from the looked-up object, or zero.
 float CombatInventory_CalculateCurrentMaximumRange(void* self, int32_t aeCategory)
 {
-    Object* object = (Object*)CombatInventory_FindCurrentMaximumRangeItem(self, aeCategory);
-    if (object)
-        return ((VFunc*)object->m_pVtable)[6](object);
+    Object* pitem = (Object*)CombatInventory_FindCurrentMaximumRangeItem(self, aeCategory);
+    if (pitem)
+        return ((VFunc*)pitem->m_pVtable)[6](pitem);
 
     return 0.0f;
 }
@@ -1785,10 +1785,10 @@ float CombatInventory_CalculateModifiedOptimalRange(CombatInventory* manager, Ti
 
 void CombatInventory::CombatInventory_CalculateCurrentMaximumRanges(int32_t aeCategory, float* arfMaximumRange, float* arfMaximumOptimalRange)
 {
-    TimingSource* source = CombatInventory_FindCurrentMaximumRangeItem(this, aeCategory);
+    TimingSource* pitem = CombatInventory_FindCurrentMaximumRangeItem(this, aeCategory);
     const float fallbackTime = 0.0f;
-    *arfMaximumRange = source ? source->GetCurrentTime() : fallbackTime;
-    *arfMaximumOptimalRange = source ? CombatInventory_CalculateModifiedOptimalRange(this, source) : fallbackTime;
+    *arfMaximumRange = pitem ? pitem->GetCurrentTime() : fallbackTime;
+    *arfMaximumOptimalRange = pitem ? CombatInventory_CalculateModifiedOptimalRange(this, pitem) : fallbackTime;
 }
 }   // namespace ns_CombatInventory_CalculateCurrentMaximumRanges
 
@@ -1805,8 +1805,8 @@ FoundFloatObject* CombatInventory_FindCurrentMaximumScoreItem(FoundFloatKey* key
 // src: the function's name is not known. Returns the found object's +0x20 float, or 0 when there is none.
 float CombatInventory_GetMaximumScore(FoundFloatKey* key)
 {
-    FoundFloatObject* object = CombatInventory_FindCurrentMaximumScoreItem(key);
-    return object ? object->value : 0.0f;
+    FoundFloatObject* pbestItem = CombatInventory_FindCurrentMaximumScoreItem(key);
+    return pbestItem ? pbestItem->value : 0.0f;
 }
 
 // @f4 0x14103f8d0  game/ai/combat/CombatInventory.cpp:1657
@@ -3340,11 +3340,11 @@ bool CombatInventory_AddItem_CombatInventoryItem(EvaluationContext* context, Eva
 
 bool CombatInventory_AddScroll(EvaluationContext* context, SourceRecord* apScroll)
 {
-    ConditionList* conditions = BGSEquipType_GetEquipSlotForForm(apScroll, 0);
-    if (CombatInventory_CheckSlot(context, conditions))
+    ConditionList* pslot = BGSEquipType_GetEquipSlotForForm(apScroll, 0);
+    if (CombatInventory_CheckSlot(context, pslot))
     {
-        EvaluationEntry* entry = CombatInventory_CreateMagicInventoryItem(context, 8, apScroll, apScroll);
-        return CombatInventory_AddItem_CombatInventoryItem(context, entry, conditions);
+        EvaluationEntry* pitem = CombatInventory_CreateMagicInventoryItem(context, 8, apScroll, apScroll);
+        return CombatInventory_AddItem_CombatInventoryItem(context, pitem, pslot);
     }
     return false;
 }
@@ -3735,15 +3735,15 @@ extern "C" bool CombatInventoryResourceManager_CheckResource(CombatInventoryReso
     resource.value = 0.0f;
     void* rdx = *reinterpret_cast<void**>(rax);
     if (vtbl->unk68(apItem, rdx, &resource)) {
-        Res* res = reinterpret_cast<Res*>(CombatInventoryResourceManager_GetActorValueEntry(self, apItem, resource.ptr));
+        Res* entry = reinterpret_cast<Res*>(CombatInventoryResourceManager_GetActorValueEntry(self, apItem, resource.ptr));
         float xmm2 = resource.value;
-        float xmm1 = res->unk0c;
+        float xmm1 = entry->unk0c;
         if (xmm2 * self->fRequiredMult >= xmm1) {
-            if (xmm2 >= res->unk10 * self->fRegenTime) {
+            if (xmm2 >= entry->unk10 * self->fRegenTime) {
                 return false;
             }
         }
-        res->unk0c = xmm1 - xmm2;
+        entry->unk0c = xmm1 - xmm2;
     }
     return true;
 }
@@ -4814,9 +4814,9 @@ struct BSCRC32 {
 template <>
 uint32_t BSCRC32::CRC<BGSObjectInstance, 16>(BGSObjectInstance& data, uint32_t seed, BSIntToType<16>)
 {
-    uint32_t result;
-    BSCRC32_GenerateCRC(result, &data, 16, seed);
-    return result;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC(uiCRC, &data, 16, seed);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BGSObjectInstance_BSIntToType_16
 
@@ -4849,10 +4849,10 @@ struct SmallArray {
 // Constructs count copies of a value starting at an index.
 void SmallArray::BSTArray_ConstructItems_CombatInventoryItem(uint32_t aiStartIndex, uint32_t aiCount, const Item& aP0)
 {
-    Item* item = &GetData()[aiStartIndex];
+    Item* ploc = &GetData()[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i) {
-        new (item) Item(aP0);
-        ++item;
+        new (ploc) Item(aP0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatInventoryItem_2048
@@ -4880,9 +4880,9 @@ template<> template<>
 void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<const Entry&>(
     unsigned aiStartIndex, unsigned aiCount, const Entry& aP0)
 {
-    Entry* next = static_cast<Entry*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Entry(aP0);
+    Entry* ploc = static_cast<Entry*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Entry(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_float_CombatInventoryItem
 
@@ -7276,10 +7276,10 @@ extern void BSTArray_Insert_CombatInventoryItem(SortedArray* entries, uint32_t i
 
 int32_t SortedInsert_CombatInventoryItem_2048(SortedArray* arArray, const ArrayEntry& arValue)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_CombatInventoryItem_2048(arArray, arValue);
-    if (index != -1)
-        BSTArray_Insert_CombatInventoryItem(arArray, index, arValue);
-    return index;
+    const int32_t uiindex = FindFirstGreaterEqualSorted_CombatInventoryItem_2048(arArray, arValue);
+    if (uiindex != -1)
+        BSTArray_Insert_CombatInventoryItem(arArray, uiindex, arValue);
+    return uiindex;
 }
 }   // namespace ns_SortedInsert_CombatInventoryItem_2048
 
@@ -8507,16 +8507,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_CombatInventoryItem_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -9883,19 +9883,19 @@ struct Table {
     uint32_t cursor;
 };
 Entry* BSTScatterTableKernel_GetNewEntry_BGSObjectInstance_uint(Table* t, Entry* apTable) {
-    Entry* found = 0;
+    Entry* presult = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &apTable[t->cursor];
-            if (!e->next) {
-                found = e;
+            Entry* pentry = &apTable[t->cursor];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!found);
+        } while (!presult);
         t->freeCount--;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSObjectInstance_uint
 
@@ -9917,18 +9917,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSObjectInstance_BSTSetKeyValuePolicy(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSObjectInstance_BSTSetKeyValuePolicy
 

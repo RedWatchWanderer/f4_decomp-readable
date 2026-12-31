@@ -1278,19 +1278,19 @@ struct BSCXFactoryMapKernel
 BSCXFactoryMapEntry* BSCXFactoryMapKernel::BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper(BSCXFactoryMapEntry* apTable)
 {
     unsigned int freeCount = uiFree;
-    BSCXFactoryMapEntry* result = nullptr;
+    BSCXFactoryMapEntry* presult = nullptr;
     if (freeCount != 0)
     {
-        unsigned int mask = uiSize - 1;  // uiSize is a power of two
+        unsigned int uimask = uiSize - 1;  // uiSize is a power of two
         do
         {
-            uiLastFree = mask & (uiLastFree - 1);
+            uiLastFree = uimask & (uiLastFree - 1);
             if (apTable[uiLastFree].pNext == nullptr)
-                result = &apTable[uiLastFree];
-        } while (result == nullptr);
+                presult = &apTable[uiLastFree];
+        } while (presult == nullptr);
         uiFree = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper
 
@@ -1318,13 +1318,13 @@ void CXAPOBase_LockForProcess(BSDelayEffect_XAPO* holder, uint32_t arg2, AudioIn
 
 void BSDelayEffect_XAPO_LockForProcess(BSDelayEffect_XAPO* holder, uint32_t auiInputParamCount, AudioInfo** apInputParams, uint32_t auiOutputParamCount, uint32_t apOutputParams)
 {
-    AudioInfo* audio;
-    if (auiInputParamCount != 0 && apInputParams != 0 && (audio = *apInputParams) != 0 &&
-        audio->channels <= 2 && audio->sampleRate <= 48000 && holder->DelayMS != 0)
+    AudioInfo* pformat;
+    if (auiInputParamCount != 0 && apInputParams != 0 && (pformat = *apInputParams) != 0 &&
+        pformat->channels <= 2 && pformat->sampleRate <= 48000 && holder->DelayMS != 0)
     {
-        size_t pos = audio->channels * holder->DelayMS * audio->sampleRate / 1000;
+        size_t pos = pformat->channels * holder->DelayMS * pformat->sampleRate / 1000;
         holder->pBufEnd = &holder->buffer[pos + 12];
-        holder->ChannelCount = audio->channels;
+        holder->ChannelCount = pformat->channels;
     }
     else
     {

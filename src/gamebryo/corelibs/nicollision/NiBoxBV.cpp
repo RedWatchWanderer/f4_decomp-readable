@@ -80,9 +80,9 @@ public:
 
 // src: PC_PDB_2019 0x141be24a0
 NiBoundingVolume* NiBoxBV::CreateFromStream(NiStream& kStream) {
-    NiBoxBV* pkBox = new NiBoxBV;
-    pkBox->LoadBinary(kStream);
-    return pkBox;
+    NiBoxBV* pABV = new NiBoxBV;
+    pABV->LoadBinary(kStream);
+    return pABV;
 }
 }   // namespace ns_NiBoxBV_CreateFromStream
 

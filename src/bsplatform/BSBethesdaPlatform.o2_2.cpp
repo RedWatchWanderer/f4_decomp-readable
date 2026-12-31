@@ -37,9 +37,9 @@ void FixedStringBuffer::bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(
                 LogWarning("Source is bigger than available space on buffer");
             }
             size_t available = 0xff - size;
-            size_t count = std::min(available, length);
-            memcpy(buffer + size, source, count);
-            size += count;
+            size_t countToAppend = std::min(available, length);
+            memcpy(buffer + size, source, countToAppend);
+            size += countToAppend;
             buffer[size] = 0;
         }
     } else if (length) {
@@ -75,9 +75,9 @@ void LocalFixedString::Append(const char* pSrc, size_t count) {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Source is bigger than available space on buffer");
             }
         }
-        size_t copyLen = std::min(static_cast<size_t>(0x20) - m_length, count);
-        memcpy(m_buf + m_length, pSrc, copyLen);
-        m_length += copyLen;
+        size_t countToAppend = std::min(static_cast<size_t>(0x20) - m_length, count);
+        memcpy(m_buf + m_length, pSrc, countToAppend);
+        m_length += countToAppend;
         m_buf[m_length] = '\0';
     } else if (count != 0) {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
@@ -112,9 +112,9 @@ void FixedString128::bnet_impl_detail_FixedString_Append_129_0_uint64(const char
                 bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Source is bigger than available space on buffer");
             }
             size_t available = 0x80 - length;
-            size_t copied = std::min(available, count);
-            memcpy(data + length, source, copied);
-            length += copied;
+            size_t countToAppend = std::min(available, count);
+            memcpy(data + length, source, countToAppend);
+            length += countToAppend;
             data[length] = 0;
         }
     } else if (count && bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {

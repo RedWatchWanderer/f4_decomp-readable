@@ -709,12 +709,12 @@ bool NativeFunction5<BGSKeyword, void, BGSLocation*, TESObjectREFR*, TESObjectRE
     const StackFrame& arStackFrame) const
 {
     Stack* pStack = arStackFrame.pParent;  // named local: decides arVM r14 / p3 rbp allocation (found by permuter)
-    unsigned int uiPage = pStack->GetPageForFrame(&arStackFrame);
-    BGSLocation* p1 = TypeTraits<BGSLocation*>::GetFromStackFrame(arStackFrame, 0, uiPage, arVM);
-    TESObjectREFR* p2 = TypeTraits<TESObjectREFR*>::GetFromStackFrame(arStackFrame, 1, uiPage, arVM);
-    TESObjectREFR* p3 = TypeTraits<TESObjectREFR*>::GetFromStackFrame(arStackFrame, 2, uiPage, arVM);
-    unsigned int p4 = TypeTraits<unsigned int>::GetFromStackFrame(arStackFrame, 3, uiPage, arVM);
-    unsigned int p5 = TypeTraits<unsigned int>::GetFromStackFrame(arStackFrame, 4, uiPage, arVM);
+    unsigned int uipageHint = pStack->GetPageForFrame(&arStackFrame);
+    BGSLocation* p1 = TypeTraits<BGSLocation*>::GetFromStackFrame(arStackFrame, 0, uipageHint, arVM);
+    TESObjectREFR* p2 = TypeTraits<TESObjectREFR*>::GetFromStackFrame(arStackFrame, 1, uipageHint, arVM);
+    TESObjectREFR* p3 = TypeTraits<TESObjectREFR*>::GetFromStackFrame(arStackFrame, 2, uipageHint, arVM);
+    unsigned int p4 = TypeTraits<unsigned int>::GetFromStackFrame(arStackFrame, 3, uipageHint, arVM);
+    unsigned int p5 = TypeTraits<unsigned int>::GetFromStackFrame(arStackFrame, 4, uipageHint, arVM);
     return BSScript_NativeFunction5_StubHandler_CallStub_BGSKeyword_BGSLocation_0(arSelf, pStub, p1, p2, p3, p4, p5, &arVM, auiStackID, arRetVal);
 }
 } // namespace BSScript
@@ -888,12 +888,12 @@ bool NativeFunction5<BGSKeyword, bool, BGSLocation*, TESObjectREFR*, TESObjectRE
     const StackFrame& arStackFrame) const
 {
     Stack* pStack = arStackFrame.pParent;  // named local: decides arVM r14 / p3 rbp allocation (found by permuter)
-    unsigned int uiPage = pStack->GetPageForFrame(&arStackFrame);
-    BGSLocation* p1 = TypeTraits<BGSLocation*>::GetFromStackFrame(arStackFrame, 0, uiPage, arVM);
-    TESObjectREFR* p2 = TypeTraits<TESObjectREFR*>::GetFromStackFrame(arStackFrame, 1, uiPage, arVM);
-    TESObjectREFR* p3 = TypeTraits<TESObjectREFR*>::GetFromStackFrame(arStackFrame, 2, uiPage, arVM);
-    unsigned int p4 = TypeTraits<unsigned int>::GetFromStackFrame(arStackFrame, 3, uiPage, arVM);
-    unsigned int p5 = TypeTraits<unsigned int>::GetFromStackFrame(arStackFrame, 4, uiPage, arVM);
+    unsigned int uipageHint = pStack->GetPageForFrame(&arStackFrame);
+    BGSLocation* p1 = TypeTraits<BGSLocation*>::GetFromStackFrame(arStackFrame, 0, uipageHint, arVM);
+    TESObjectREFR* p2 = TypeTraits<TESObjectREFR*>::GetFromStackFrame(arStackFrame, 1, uipageHint, arVM);
+    TESObjectREFR* p3 = TypeTraits<TESObjectREFR*>::GetFromStackFrame(arStackFrame, 2, uipageHint, arVM);
+    unsigned int p4 = TypeTraits<unsigned int>::GetFromStackFrame(arStackFrame, 3, uipageHint, arVM);
+    unsigned int p5 = TypeTraits<unsigned int>::GetFromStackFrame(arStackFrame, 4, uipageHint, arVM);
     return BSScript_NativeFunction5_StubHandler_CallStub_BGSKeyword_bool_BGSLocation(arSelf, pStub, p1, p2, p3, p4, p5, &arVM, auiStackID, arRetVal);
 }
 } // namespace BSScript
@@ -943,8 +943,8 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
-    const bool& cond = ok;
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x6b, BSScript_Object_GetHandle(sub))) {

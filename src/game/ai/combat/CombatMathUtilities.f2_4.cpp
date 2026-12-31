@@ -54,20 +54,20 @@ bool CalculateIntersection(const SweptShape<Sphere>& arSweptSphere1, const Swept
     arfIntersection = -1.0f;
 
     float fRadius = arSweptSphere1.mShape.fRadius + arSweptSphere2.mShape.fRadius;                   // src: reasoned (sum of radii)
-    NiPoint3 kDelta = arSweptSphere2.mShape.Center - arSweptSphere1.mShape.Center;                // src: reasoned (center delta)
-    NiPoint3 kVelocity = arSweptSphere2.Translation - arSweptSphere1.Translation;                   // src: reasoned (relative sweep)
+    NiPoint3 vec = arSweptSphere2.mShape.Center - arSweptSphere1.mShape.Center;                // src: reasoned (center delta)
+    NiPoint3 relativeTranslation = arSweptSphere2.Translation - arSweptSphere1.Translation;                   // src: reasoned (relative sweep)
 
-    float fC = kDelta.y * kDelta.y + kDelta.x * kDelta.x + kDelta.z * kDelta.z - fRadius * fRadius;  // src: reasoned (quadratic c)
+    float fC = vec.y * vec.y + vec.x * vec.x + vec.z * vec.z - fRadius * fRadius;  // src: reasoned (quadratic c)
     if (fC < 0.0f) {
         arfIntersection = 0.0f;
     } else {
-        float fA = kVelocity.x * kVelocity.x + kVelocity.y * kVelocity.y + kVelocity.z * kVelocity.z;    // src: reasoned (quadratic a)
-        if (fA > 0.0001f) {
-            float fB = kVelocity.x * kDelta.x + kVelocity.y * kDelta.y + kVelocity.z * kDelta.z;        // src: reasoned (quadratic b/2)
-            if (fB < 0.0f) {
-                float fDisc = fB * fB - fA * fC;                                                         // src: reasoned (discriminant)
-                if (fDisc >= 0.0f) {
-                    arfIntersection = (-fB - sqrtf(fDisc)) / fA;
+        float a = relativeTranslation.x * relativeTranslation.x + relativeTranslation.y * relativeTranslation.y + relativeTranslation.z * relativeTranslation.z;    // src: reasoned (quadratic a)
+        if (a > 0.0001f) {
+            float b = relativeTranslation.x * vec.x + relativeTranslation.y * vec.y + relativeTranslation.z * vec.z;        // src: reasoned (quadratic b/2)
+            if (b < 0.0f) {
+                float d = b * b - a * fC;                                                         // src: reasoned (discriminant)
+                if (d >= 0.0f) {
+                    arfIntersection = (-b - sqrtf(d)) / a;
                 }
             }
         }
@@ -117,54 +117,54 @@ void CalculateClosestPoint(const Triangle& arTriangle, const NiPoint3& arPoint, 
     float& firstLengthSq = lengthSq[0];
     firstLengthSq = edge0.Dot(edge0);
 
-    NiPoint3 diff;
-    diff.x = A.x - arPoint.x;
-    diff.y = A.y - arPoint.y;
-    diff.z = A.z - arPoint.z;
+    NiPoint3 baseVec;
+    baseVec.x = A.x - arPoint.x;
+    baseVec.y = A.y - arPoint.y;
+    baseVec.z = A.z - arPoint.z;
 
     NiPoint3 edge1 = C;
     edge1 -= A;
     lengthSq[1] = edge1.Dot(edge1);
 
     float edgeDot = edge0.Dot(edge1);
-    float proj0 = edge0.Dot(diff);
-    float proj1 = edge1.Dot(diff);
+    float proj0 = edge0.Dot(baseVec);
+    float proj1 = edge1.Dot(baseVec);
 
     // Unnormalized barycentric coordinates along the two edges.
-    float det = firstLengthSq * lengthSq[1] - edgeDot * edgeDot;
-    float s = edgeDot * proj1 - lengthSq[1] * proj0;
+    float fdeterminant = firstLengthSq * lengthSq[1] - edgeDot * edgeDot;
+    float fparam1 = edgeDot * proj1 - lengthSq[1] * proj0;
     float t = edgeDot * proj0 - firstLengthSq * proj1;
 
-    if (s + t < det)
+    if (fparam1 + t < fdeterminant)
     {
-        if (s >= 0.0f && t >= 0.0f)
+        if (fparam1 >= 0.0f && t >= 0.0f)
         {
-            float invDet = 1.0f / det;
-            s *= invDet;
+            float invDet = 1.0f / fdeterminant;
+            fparam1 *= invDet;
             t *= invDet;
         }
         else
         {
-            bool useFirstEdge = (s >= 0.0f || t < 0.0f) && (proj0 < 0.0f || t < 0.0f);
-            s = useFirstEdge ? ClampUnit(-proj0 / firstLengthSq) : 0.0f;
-            t = useFirstEdge ? 0.0f : ClampUnit(-proj1 / lengthSq[1]);
+            bool bside = (fparam1 >= 0.0f || t < 0.0f) && (proj0 < 0.0f || t < 0.0f);
+            fparam1 = bside ? ClampUnit(-proj0 / firstLengthSq) : 0.0f;
+            t = bside ? 0.0f : ClampUnit(-proj1 / lengthSq[1]);
         }
     }
-    else if (s < 0.0f)
+    else if (fparam1 < 0.0f)
     {
         bool opposite = edgeDot + proj0 > lengthSq[1] + proj1;
-        s = opposite ? ClampUnit((edgeDot + proj0 - lengthSq[1] - proj1) / (firstLengthSq - 2.0f * edgeDot + lengthSq[1])) : 0.0f;
-        t = opposite ? 1.0f - s : ClampUnit(-proj1 / lengthSq[1]);
+        fparam1 = opposite ? ClampUnit((edgeDot + proj0 - lengthSq[1] - proj1) / (firstLengthSq - 2.0f * edgeDot + lengthSq[1])) : 0.0f;
+        t = opposite ? 1.0f - fparam1 : ClampUnit(-proj1 / lengthSq[1]);
     }
     else
     {
         // Preserve the original fallback to the second edge projection.
         bool opposite = t >= 0.0f || firstLengthSq + proj0 > edgeDot + proj1;
-        s = ClampUnit(opposite ? (lengthSq[1] + proj1 - edgeDot - proj0) / (firstLengthSq - 2.0f * edgeDot + lengthSq[1]) : -proj1 / lengthSq[1]);
-        t = opposite ? 1.0f - s : 0.0f;
+        fparam1 = ClampUnit(opposite ? (lengthSq[1] + proj1 - edgeDot - proj0) / (firstLengthSq - 2.0f * edgeDot + lengthSq[1]) : -proj1 / lengthSq[1]);
+        t = opposite ? 1.0f - fparam1 : 0.0f;
     }
 
-    NiPoint3 result = A + edge0 * s + edge1 * t;
+    NiPoint3 result = A + edge0 * fparam1 + edge1 * t;
     arClosestPoint.x = result.x;
     arClosestPoint.y = result.y;
     arClosestPoint.z = result.z;

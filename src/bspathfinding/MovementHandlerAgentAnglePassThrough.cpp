@@ -125,10 +125,10 @@ struct AnglePassThroughView {
 void MovementHandlerAgentAnglePassThrough_UpdateSmallDelta(void* handler, AnglePassContext* context)
 {
     AnglePassThroughView* view = reinterpret_cast<AnglePassThroughView*>(static_cast<char*>(handler) - 8);
-    AnglePassPoint3 angles;
-    view->owner->GetAngles(angles);
-    context->output->z = MovementUtils_ComputeRotationFromDelta(angles.z, context->parameters->limitZ, context->parameters->unkC4);
-    context->output->x = MovementUtils_ComputeRotationFromDelta(angles.x, context->parameters->limitX, context->parameters->unkC4);
+    AnglePassPoint3 eulerAngles;
+    view->owner->GetAngles(eulerAngles);
+    context->output->z = MovementUtils_ComputeRotationFromDelta(eulerAngles.z, context->parameters->limitZ, context->parameters->unkC4);
+    context->output->x = MovementUtils_ComputeRotationFromDelta(eulerAngles.x, context->parameters->limitX, context->parameters->unkC4);
 }
 
 // @f4 0x1425480d0  bspathfinding/MovementHandlerAgentAnglePassThrough.cpp:75

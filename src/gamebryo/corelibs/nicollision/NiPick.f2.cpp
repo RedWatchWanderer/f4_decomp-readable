@@ -50,16 +50,16 @@ void NiPick::Results::FindClosest() {
     if (m_uiValidResults == 0) {
         return;
     }
-    uint32_t bestIdx = 0;
+    uint32_t uiClosest = 0;
     Record* first = m_pBase[0];
-    Record* best = first;
+    Record* pRecordClosest = first;
     for (uint32_t i = 1; i < m_uiValidResults; ++i) {
-        Record* cur = m_pBase[i];
-        bool bCloser = cur->m_fDistance < best->m_fDistance;
-        best = bCloser ? cur : best;
-        bestIdx = bCloser ? i : bestIdx;
+        Record* pRecordTest = m_pBase[i];
+        bool bTestIsCloser = pRecordTest->m_fDistance < pRecordClosest->m_fDistance;
+        pRecordClosest = bTestIsCloser ? pRecordTest : pRecordClosest;
+        uiClosest = bTestIsCloser ? i : uiClosest;
     }
-    SetAt(bestIdx, first);
-    SetAt(0, best);
+    SetAt(uiClosest, first);
+    SetAt(0, pRecordClosest);
     m_uiValidResults = 1;
 }

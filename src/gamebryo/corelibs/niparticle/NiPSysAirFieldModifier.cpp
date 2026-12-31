@@ -188,7 +188,7 @@ void NiPSysAirFieldModifier_SaveBinary(int64_t self,int64_t kStream)
 
   int64_t value2;
 
-  uint8_t auStackX_8 [8];
+  uint8_t kBool [8];
 
   NiPSysFieldModifier_SaveBinary();
 
@@ -206,27 +206,27 @@ void NiPSysAirFieldModifier_SaveBinary(int64_t self,int64_t kStream)
 
   value1[1] = value1[1] + value2;
 
-  auStackX_8[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bInheritRotation;
+  kBool[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bInheritRotation;
 
   value1 = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(auStackX_8), (uint64_t)(1));
+  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(kBool), (uint64_t)(1));
 
   value1[1] = value1[1] + value2;
 
-  auStackX_8[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bComponentOnly;
+  kBool[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bComponentOnly;
 
   value1 = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(auStackX_8), (uint64_t)(1));
+  value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(kBool), (uint64_t)(1));
 
   value1[1] = value1[1] + value2;
 
-  auStackX_8[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bEnableSpread;
+  kBool[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bEnableSpread;
 
   value1 = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(auStackX_8), (uint64_t)(1));
+  value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(kBool), (uint64_t)(1));
 
   value1[1] = value1[1] + value2;
 

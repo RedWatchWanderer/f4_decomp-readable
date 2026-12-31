@@ -6826,10 +6826,10 @@ void PackageLocation_GetRadius(void*);
 
 void TESPackage_GetSecondLocationRadius(void)
 {
-    void* result = TESPackage_GetPackageSecondLocation();
-    if (result != 0)
+    void* pLoc = TESPackage_GetPackageSecondLocation();
+    if (pLoc != 0)
     {
-        PackageLocation_GetRadius(result);
+        PackageLocation_GetRadius(pLoc);
     }
 }
 }   // namespace ns_TESPackage_GetSecondLocationRadius

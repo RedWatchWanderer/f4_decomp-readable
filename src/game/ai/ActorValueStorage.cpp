@@ -861,9 +861,9 @@ template<> template<>
 void BSTArray<Entry, BSTArrayHeapAllocator>::ConstructItems<const Entry&>(
     unsigned aiStartIndex, unsigned aiCount, const Entry& aP0)
 {
-    Entry* next = static_cast<Entry*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Entry(aP0);
+    Entry* ploc = static_cast<Entry*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Entry(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_Modifiers
 
@@ -1104,10 +1104,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a ActorValueInfo; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_ActorValueInfo(Reader* reader, ActorValueInfo** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_ActorValueInfo
 

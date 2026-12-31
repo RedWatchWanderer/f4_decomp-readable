@@ -59,10 +59,10 @@ bool Owner::PathSmootherAddNodeForWaterPath_operator_call(const Element* request
 {
     Element intersectionLoc(*request);
     float fplaneZ = intersectionLoc.pos.z;
-    float highZ = intersectionLoc.pos.z;
+    float fnavmeshZ = intersectionLoc.pos.z;
     if (BSNavmeshMath_SnapPointToPlane(&intersectionLoc.pos, first, second, &fplaneZ)
-        && BSNavmesh_ComputeTriangleZForLocation(request->target, request->id, &request->pos, &highZ)
-        && fplaneZ < highZ)
+        && BSNavmesh_ComputeTriangleZForLocation(request->target, request->id, &request->pos, &fnavmeshZ)
+        && fplaneZ < fnavmeshZ)
         BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(this, &intersectionLoc);
     return true;
 }

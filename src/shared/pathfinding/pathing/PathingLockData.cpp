@@ -192,9 +192,9 @@ extern unsigned char str_PathingLockData[];
 
 uint32_t PathingLockData_GetClassType()
 {
-    uint32_t outputValue1;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(str_PathingLockData), BSCRC32::FORCE_CASE_NONE, 0);
-    const uint32_t value2 = outputValue1;
+    uint32_t icrc;
+    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&icrc), reinterpret_cast<uintptr_t>(str_PathingLockData), BSCRC32::FORCE_CASE_NONE, 0);
+    const uint32_t value2 = icrc;
     return value2;
 }
 
@@ -1072,20 +1072,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingLockData(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingLockData
 

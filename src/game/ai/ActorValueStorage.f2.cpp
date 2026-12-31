@@ -7,8 +7,8 @@
 bool Modifiers_operator_eq(const float* first, const float* arThat)
 {
     bool equal = true;
-    for (uint32_t index = 0; index < 3 && equal; ++index)
-        equal = (first[index] == arThat[index]);
+    for (uint32_t i = 0; i < 3 && equal; ++i)
+        equal = (first[i] == arThat[i]);
     return equal;
 }
 

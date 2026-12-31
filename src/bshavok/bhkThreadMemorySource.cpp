@@ -1956,10 +1956,10 @@ __declspec(dllimport) int VirtualFree(void* lpAddress, size_t dwSize, unsigned l
 // and the packed release bit in the region's state word.
 void DecommitRegionTail(int /* managerState */, uint64_t* state) {
     uint64_t used = *state & 0x1fffffffffffffffULL;
-    uintptr_t start = ((uintptr_t)state + 0x4003fULL) & ~0x3ffffULL;
-    uintptr_t end = ((uintptr_t)state + 0x20ULL + used) & ~0x3ffffULL;
-    if (start < end) {
-        VirtualFree((void*)start, end - start, 0x4000UL);
+    uintptr_t uimemStart = ((uintptr_t)state + 0x4003fULL) & ~0x3ffffULL;
+    uintptr_t uimemEnd = ((uintptr_t)state + 0x20ULL + used) & ~0x3ffffULL;
+    if (uimemStart < uimemEnd) {
+        VirtualFree((void*)uimemStart, uimemEnd - uimemStart, 0x4000UL);
         *state |= 0x2000000000000000ULL;
     }
 }
@@ -1992,10 +1992,10 @@ bool bhkThreadMemorySource::TryCommitPages(HeapBlock* apBlock)
     bool bResult = true;
     if (apBlock->IsUncommitted())
     {
-        uint64_t start = (uint64_t)apBlock & ~0x3ffffull;
-        uint64_t end = ((uint64_t)apBlock + 0x4001f + (apBlock->uiMemSize & 0x1fffffffffffffffull)) & ~0x3ffffull;
+        uint64_t uimemStart = (uint64_t)apBlock & ~0x3ffffull;
+        uint64_t uimemEnd = ((uint64_t)apBlock + 0x4001f + (apBlock->uiMemSize & 0x1fffffffffffffffull)) & ~0x3ffffull;
         AllocNameC_bhkThreadMemorySource.QString();
-        if (VirtualAlloc((void*)start, end - start, 0x1000, 4))
+        if (VirtualAlloc((void*)uimemStart, uimemEnd - uimemStart, 0x1000, 4))
             apBlock->uiMemSize &= 0xdfffffffffffffffull;
         else
             bResult = false;

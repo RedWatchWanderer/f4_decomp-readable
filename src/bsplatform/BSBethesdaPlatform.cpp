@@ -4028,8 +4028,8 @@ void bnet_impl_detail_FixedString_Append_char_256_0_1(FixedString* object, const
         return;
     }
 
-    size_t length = bnet_impl_StringUtil_CodePointLength_char(pSrc);
-    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(object, pSrc, length);
+    size_t srcLength = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(object, pSrc, srcLength);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_256_0_1
 
@@ -4066,9 +4066,9 @@ void LocalFixedString::bnet_impl_detail_FixedString_Append_char_256_0_uint64(con
         if (count)
         {
             size_t space = 0xff - length;
-            size_t copied = Min(count, space);
-            memcpy(text + length, string, copied);
-            length += copied;
+            size_t countToAppend = Min(count, space);
+            memcpy(text + length, string, countToAppend);
+            length += countToAppend;
             text[length] = 0;
         }
     }
@@ -4099,8 +4099,8 @@ extern "C" void bnet_impl_detail_FixedString_Append_char_33_0(void* self, const 
         }
         return;
     }
-    uint64_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
-    bnet_impl_detail_FixedString_Append_33_0_uint64(self, pSrc, len);
+    uint64_t srcLength = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_33_0_uint64(self, pSrc, srcLength);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_33_0
 
@@ -4124,8 +4124,8 @@ extern "C" void bnet_impl_detail_FixedString_Append_char_129_0(void* self, const
         }
         return;
     }
-    uint64_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
-    bnet_impl_detail_FixedString_Append_129_0_uint64(self, pSrc, len);
+    uint64_t srcLength = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_129_0_uint64(self, pSrc, srcLength);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_129_0
 

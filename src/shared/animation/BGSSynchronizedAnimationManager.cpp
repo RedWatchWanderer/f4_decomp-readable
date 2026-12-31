@@ -1767,23 +1767,23 @@ SyncData* ReadSyncAnimDataForSubgraph(BSResourceNiBinaryStream& stream, unsigned
 // src: PC_PDB_2019 0x140813450
 SyncData* ReadSyncAnimData(BSResourceNiBinaryStream& arSyncAnimDataFile)
 {
-    SyncData* result = nullptr;
+    SyncData* psyncData = nullptr;
     if (arSyncAnimDataFile) {
         char readData[1024];
         arSyncAnimDataFile.GetLine(readData, sizeof(readData), '\n');
         BSStringUtilities::Rstrip(readData);
         const unsigned short version = static_cast<unsigned short>(atoi(readData + 1));
-        unsigned int subgraphCount = 1;
+        unsigned int uinumSyncData = 1;
         if (version > 1) {
             arSyncAnimDataFile.GetLine(readData, sizeof(readData), '\n');
             BSStringUtilities::Rstrip(readData);
-            subgraphCount = static_cast<unsigned int>(_strtoui64(readData, nullptr, 10));
+            uinumSyncData = static_cast<unsigned int>(_strtoui64(readData, nullptr, 10));
         }
 
-        for (unsigned int i = 0; i != subgraphCount; ++i)
-            result = ReadSyncAnimDataForSubgraph(arSyncAnimDataFile, version, version > 1);
+        for (unsigned int i = 0; i != uinumSyncData; ++i)
+            psyncData = ReadSyncAnimDataForSubgraph(arSyncAnimDataFile, version, version > 1);
     }
-    return result;
+    return psyncData;
 }
 }   // namespace ns_ReadSyncAnimData
 
@@ -8092,20 +8092,20 @@ struct ScatterTable
 // Finds a free slot, walking down from the last free index; null when none are free.
 Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_uint_SyncData(Entry* apTable)
 {
-    Entry* result = 0;
+    Entry* presult = 0;
     if (freeCount)
     {
         uint32_t mask = capacity - 1;
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* entry = &apTable[freeIndex];
-            if (!entry->next)
-                result = entry;
-        } while (!result);
+            Entry* pentry = &apTable[freeIndex];
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         --freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_SyncData
 
@@ -8127,18 +8127,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_SyncData(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_SyncData
 
@@ -8160,18 +8160,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSSynchronizedAnimationManager(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSynchronizedAnimationManager
 

@@ -70,7 +70,7 @@ Point3* NiGeometry::NiGeometry_CreateWorldVertices() const
         return 0;
 
     const SceneHeap heap;
-    Point3* transformed = new (heap) Point3[count];
-    NiTransform_TransformPoints(world, data->vertexCount, data->vertices, transformed);
-    return transformed;
+    Point3* preturn = new (heap) Point3[count];
+    NiTransform_TransformPoints(world, data->vertexCount, data->vertices, preturn);
+    return preturn;
 }

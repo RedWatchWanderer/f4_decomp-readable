@@ -139,14 +139,14 @@ private:
 // src: PC_PDB_2019 0x141d89040
 bool bhkCollisionFilter::FindLayerByName(const BSFixedString& arName, COL_LAYER& areLayerValue) const
 {
-    bool found = false;
-    for (unsigned int i = 0; i < 64 && !found; ++i) {
-        if (arName == layerNames[i]) {
-            found = true;
-            areLayerValue = static_cast<COL_LAYER>(i);
+    bool bfound = false;
+    for (unsigned int ui = 0; ui < 64 && !bfound; ++ui) {
+        if (arName == layerNames[ui]) {
+            bfound = true;
+            areLayerValue = static_cast<COL_LAYER>(ui);
         }
     }
-    return found;
+    return bfound;
 }
 }   // namespace ns_bhkCollisionFilter_FindLayerByName
 
@@ -1100,18 +1100,18 @@ struct bhkCollisionFilter
 
 void bhkCollisionFilter::SetMultiLayerCollision(int aeA, uint64_t auiLayerBits)
 {
-    uint64_t mask = 1;
-    uint64_t slot = mask << aeA;
+    uint64_t uicurrentFlag = 1;
+    uint64_t uilayerAFlag = uicurrentFlag << aeA;
     this->bits[aeA] = auiLayerBits;
     uint64_t* bits = &this->bits[0];
     uint64_t count = 0x2f;
     do
     {
-        if ((auiLayerBits & mask) != 0)
-            *bits |= slot;
+        if ((auiLayerBits & uicurrentFlag) != 0)
+            *bits |= uilayerAFlag;
         else
-            *bits &= ~slot;
-        mask += mask;
+            *bits &= ~uilayerAFlag;
+        uicurrentFlag += uicurrentFlag;
         ++bits;
         --count;
     } while (count != 0);
@@ -1420,14 +1420,14 @@ private:
 
 // src: PC_PDB_2019 0x141d8b950
 bool hknpBSCustomCollisionFilter::IsCollisionEnabled(CFilter aInfoA, CFilter aInfoB) const {
-    const CFilter target = aInfoA.isInvalid() ? aInfoB : aInfoA;
-    if (!m_includeDisabled && target.collisionDisabled())
+    const CFilter bodyFilter = aInfoA.isInvalid() ? aInfoB : aInfoA;
+    if (!m_includeDisabled && bodyFilter.collisionDisabled())
         return false;
-    const hkUint32 group = target.systemGroupBits();
-    if (!group)
+    const hkUint32 bodyGroupPart = bodyFilter.systemGroupBits();
+    if (!bodyGroupPart)
         return true;
-    return (m_filter.systemGroupBits() ^ group)
-               ? (m_layerMask & (hkUint64(1) << target.layer())) != 0
+    return (m_filter.systemGroupBits() ^ bodyGroupPart)
+               ? (m_layerMask & (hkUint64(1) << bodyFilter.layer())) != 0
                : false;
 }
 }   // namespace ns_hknpBSCustomCollisionFilter_IsCollisionEnabled

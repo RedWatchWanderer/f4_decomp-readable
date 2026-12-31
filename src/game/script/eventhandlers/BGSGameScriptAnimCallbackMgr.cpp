@@ -4005,14 +4005,14 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BSStorage_Read_unsigned_int64(char* self, char* arkValue)
 {
-    char* out1;
+    char* ucbytes;
     char* value1 = *reinterpret_cast<char**>(self);
-    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, char**)>(self))[4](self, 8, &out1);
-    if (result2 == 0) {
-        char* value3 = out1;
+    uint32_t eresult = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, char**)>(self))[4](self, 8, &ucbytes);
+    if (eresult == 0) {
+        char* value3 = ucbytes;
         *reinterpret_cast<char**>(arkValue) = value3;
     }
-    return result2;
+    return eresult;
 }
 
 // @f4 0x1412ce960  bscore/BSTScatterTable.h:438
@@ -4425,14 +4425,14 @@ BSStorageDefs::ErrorCode BSStorage::Write<uint64_t>(uint64_t akValue)
 {
     if (UseStreamBuffer && upStreamBuffer)
     {
-        BSStorageDefs::ErrorCode error = PrepareStreamBuffer(8);
-        if (error == BSStorageDefs::kNone)
+        BSStorageDefs::ErrorCode result = PrepareStreamBuffer(8);
+        if (result == BSStorageDefs::kNone)
         {
             StreamBuffer* b = upStreamBuffer;
             *b->cursor = akValue;
             b->cursor += 1;
         }
-        return error;
+        return result;
     }
     return Write(8, &akValue);
 }
@@ -5831,13 +5831,13 @@ void BSTSmartPointerIntrusiveRefCount_Release_LatentAnimationCallback(LatentAnim
 
 RefPtr* BSTSmartPointer_operator_assign_LatentAnimationCallback(RefPtr* self, LatentAnimationCallback* apRhs)
 {
-    LatentAnimationCallback* previous = self->object;
-    if (apRhs != previous)
+    LatentAnimationCallback* ptmp = self->object;
+    if (apRhs != ptmp)
     {
         if (apRhs != NULL)
             _InterlockedIncrement(&apRhs->uiRefCount);
         self->object = apRhs;
-        BSTSmartPointerIntrusiveRefCount_Release_LatentAnimationCallback(previous);
+        BSTSmartPointerIntrusiveRefCount_Release_LatentAnimationCallback(ptmp);
     }
     return self;
 }
@@ -5858,21 +5858,21 @@ void BSScript_Object_dtor(char*);
 char* BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(char* self, char* aRhs)
 {
     char* value1 = *reinterpret_cast<char**>(aRhs);
-    char* value2 = *reinterpret_cast<char**>(self);
-    if (value1 != value2) {
+    char* ptmp = *reinterpret_cast<char**>(self);
+    if (value1 != ptmp) {
         if (value1 != 0) {
             BSScript_Object_IncRef(value1);
         }
         *reinterpret_cast<char**>(self) = value1;
-        if (value2 != 0) {
-            uint32_t result4 = BSScript_Object_DecRef(value2);
+        if (ptmp != 0) {
+            uint32_t result4 = BSScript_Object_DecRef(ptmp);
             if (result4 == 0) {
-                BSScript_Object_dtor(value2);
+                BSScript_Object_dtor(ptmp);
                 int value6 = MemoryManager_Instance_uiinitFence;
                 if (value6 != 2) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                MemoryManager_Instance_cbuffer.Deallocate(value2, false);
+                MemoryManager_Instance_cbuffer.Deallocate(ptmp, false);
             }
         }
     }
@@ -7583,18 +7583,18 @@ struct UintBSTSmartPointerGameScript_Internal_AnimationCallbacksBSTSmartPointerI
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSTSmartPointerGameScript_Internal_AnimationCallbacksBSTSmartPointerIntrusiveRefCountEntry* UintBSTSmartPointerGameScript_Internal_AnimationCallbacksBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(UintBSTSmartPointerGameScript_Internal_AnimationCallbacksBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    UintBSTSmartPointerGameScript_Internal_AnimationCallbacksBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    UintBSTSmartPointerGameScript_Internal_AnimationCallbacksBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationCallbacks
 
@@ -7621,18 +7621,18 @@ struct BSScript_ObjectBSTSmartPointerGameScript_Internal_AnimationEventCallbackB
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSScript_ObjectBSTSmartPointerGameScript_Internal_AnimationEventCallbackBSTSmartPointerIntrusiveRefCountEntry* BSScript_ObjectBSTSmartPointerGameScript_Internal_AnimationEventCallbackBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSScript_ObjectBSTSmartPointerGameScript_Internal_AnimationEventCallbackBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSScript_ObjectBSTSmartPointerGameScript_Internal_AnimationEventCallbackBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSScript_ObjectBSTSmartPointerGameScript_Internal_AnimationEventCallbackBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationEventCallback
 
@@ -7659,18 +7659,18 @@ struct BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPoint
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSFixedStringBSTSmartPointerGameScript_Internal_CallbackListBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CallbackList
 
@@ -9422,12 +9422,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_AnimationEventArguments(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 40;
+    const size_t uiallocSizeC = aiCount * 40;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_AnimationEventArguments
 

@@ -7928,16 +7928,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -8215,19 +8215,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_NiNodeSetHashPolicy(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiNodeSetHashPolicy
 
@@ -8325,7 +8325,7 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slot
 {
     if (slots)
     {
-        for (unsigned int i = table->capacity; i != 0; --i, ++slots)
+        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++slots)
             slots->next = 0;
     }
 }

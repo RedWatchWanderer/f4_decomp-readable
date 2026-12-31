@@ -333,17 +333,17 @@ struct SearchObject
 
 void MovementLargeDelta_ForEachPossibleFromState(SearchObject* object)
 {
-    SearchState state = {0, 0};
-    int result = object->unk10(&state);
-    if (result == 1)
+    SearchState fromState = {0, 0};
+    int eres = object->unk10(&fromState);
+    if (eres == 1)
     {
-        for (uint32_t first = 1; result == 1 && first < 3; ++first)
+        for (uint32_t j = 1; eres == 1 && j < 3; ++j)
         {
-            state.first = first;
-            for (uint32_t second = 0; result == 1 && second < 4; ++second)
+            fromState.first = j;
+            for (uint32_t i = 0; eres == 1 && i < 4; ++i)
             {
-                state.second = second;
-                result = object->unk10(&state);
+                fromState.second = i;
+                eres = object->unk10(&fromState);
             }
         }
     }
@@ -383,7 +383,7 @@ void MovementLargeDelta::ForEachPossibleToState(MovementLargeDelta::IEnumVisitor
     VisitResult result = arVisitor.Visit(toState);
     if (result == kContinue)
     {
-        unsigned int group = 1;
+        unsigned int j = 1;
         for (unsigned int index = 4; result == kContinue && index < 7; ++index)
         {
             toState.index = index;
@@ -391,9 +391,9 @@ void MovementLargeDelta::ForEachPossibleToState(MovementLargeDelta::IEnumVisitor
         }
 
         VisitResult groupResult = result;
-        for (; groupResult == kContinue && group < 3; ++group)
+        for (; groupResult == kContinue && j < 3; ++j)
         {
-            toState.group = group;
+            toState.group = j;
             for (unsigned int index = 0; groupResult == kContinue && index < 7; ++index)
             {
                 toState.index = index;
@@ -462,9 +462,9 @@ struct ValueReader
 
 int BSPathingStreamRead_ReadEnum_MovementLargeDelta_TO_DIRECTION(ValueReader* reader, uint32_t& result)
 {
-    uint32_t value;
-    const int status = reader->Read(value);
-    result = value;
+    uint32_t ivalue;
+    const int status = reader->Read(ivalue);
+    result = ivalue;
     return status;
 }
 

@@ -1172,13 +1172,13 @@ struct UserEventMapping {
 // src: reasoned; three-way comparison of the two keys (-1, 0, 1). Name unknown.
 int ControlMap_MappingsValueCompFunc(const UserEventMapping* aItem1, const UserEventMapping* aItem2)
 {
-    int result = 0;
+    int ireturn = 0;
     if (aItem1->key < aItem2->key) {
-        result = -1;
+        ireturn = -1;
     } else if (aItem1->key > aItem2->key) {
-        result = 1;
+        ireturn = 1;
     }
-    return result;
+    return ireturn;
 }
 }   // namespace ns_ControlMap_MappingsValueCompFunc
 
@@ -1261,12 +1261,12 @@ struct RecordArray {
 void RecordArray::ArrayQuickSortRecursive_ControlMap(CompareRecords arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        uint32_t pivot = ArrayPartitionRecursive_ControlMap(arFunctor, aiLowIndex, aiHighIndex);
-        if (pivot)
-            ArrayQuickSortRecursive_ControlMap(arFunctor, aiLowIndex, pivot - 1);
-        if (pivot >= count - 1)
+        uint32_t pivotPosition = ArrayPartitionRecursive_ControlMap(arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition)
+            ArrayQuickSortRecursive_ControlMap(arFunctor, aiLowIndex, pivotPosition - 1);
+        if (pivotPosition >= count - 1)
             break;
-        aiLowIndex = pivot + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_ControlMap

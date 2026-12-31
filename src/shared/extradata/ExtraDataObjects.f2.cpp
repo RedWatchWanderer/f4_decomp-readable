@@ -31,9 +31,9 @@ bool BGSEntryPoint_HandleEntryPoint(int32_t condition, ObjectReference* subject,
 
 bool REFR_LOCK_IsBroken(const Form* form)
 {
-    float conditionResult = 0.0f;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::IGNORE_BROKEN_LOCK, pPlayer_2, &conditionResult);
-    return form->formId >= (conditionResult != 0.0f ? 2u : 1u);
+    float fhasPerk = 0.0f;
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::IGNORE_BROKEN_LOCK, pPlayer_2, &fhasPerk);
+    return form->formId >= (fhasPerk != 0.0f ? 2u : 1u);
 }
 
 // @f4 0x1400b8810  shared/extradata/ExtraDataObjects.cpp:1148

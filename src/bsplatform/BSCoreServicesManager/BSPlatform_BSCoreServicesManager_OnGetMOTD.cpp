@@ -106,18 +106,18 @@ void BSCoreServicesManager::OnGetMOTD(unsigned __int64 aOperationId,
     bnet::BNetError aeErrorCode, bnet::HttpResponseInfo const& arHttpResponseInfo)
 {
     ::BSPlatform::BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
-    if (!base) return;
-    BSAsyncRequest<std::function<void (BNetResult, unsigned __int64, char const*)> >* request = dynamic_cast<BSAsyncRequest<std::function<void (BNetResult, unsigned __int64, char const*)> >*>(base);
-    if (request) {
-        BNetResult result = GetBNetResult(aeErrorCode);
+    BSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
+    if (!prequestBase) return;
+    BSAsyncRequest<std::function<void (BNetResult, unsigned __int64, char const*)> >* prequest = dynamic_cast<BSAsyncRequest<std::function<void (BNetResult, unsigned __int64, char const*)> >*>(prequestBase);
+    if (prequest) {
+        BNetResult eresult = GetBNetResult(aeErrorCode);
         bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message> >* vec = aupResult.m_ptr;
-        if (vec && result == BNetResult::BNET_RESULT_OK && vec->m_count > 0) {
+        if (vec && eresult == BNetResult::BNET_RESULT_OK && vec->m_count > 0) {
             char* text = vec->Data()->m_serverMessage.Get();
             BSStringT_char_1_DynamicMemoryManagementPol_Set((char*)&sCachedMotdMessage, text, 0);
         }
-        if (request->m_callback) {
-            request->m_callback(result, aOperationId, sCachedMotdMessage.m_data ? sCachedMotdMessage.m_data : str_empty);
+        if (prequest->m_callback) {
+            prequest->m_callback(eresult, aOperationId, sCachedMotdMessage.m_data ? sCachedMotdMessage.m_data : str_empty);
         }
     }
     BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);

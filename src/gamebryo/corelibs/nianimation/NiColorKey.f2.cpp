@@ -72,33 +72,33 @@ KeyColor NiColorKey_GenInterp(float time, const ColorKey *keys, int type,
                        unsigned char stride) {
   if (count == 1 || time == -FLT_MAX)
     return keys->value;
-  unsigned first = lastIndex;
-  float firstTime = keys->at(first, stride)->time;
-  if (time < firstTime) {
-    first = 0;
-    firstTime = keys->time;
+  unsigned uiLastIdxCopy = lastIndex;
+  float fLastTime = keys->at(uiLastIdxCopy, stride)->time;
+  if (time < fLastTime) {
+    uiLastIdxCopy = 0;
+    fLastTime = keys->time;
   }
-  float nextTime = 0.0f;
-  unsigned next = first + 1;
-  for (; next < count; ++next) {
-    nextTime = keys->at(next, stride)->time;
-    if (time <= nextTime)
+  float fNextTime = 0.0f;
+  unsigned uiNextIdx = uiLastIdxCopy + 1;
+  for (; uiNextIdx < count; ++uiNextIdx) {
+    fNextTime = keys->at(uiNextIdx, stride)->time;
+    if (time <= fNextTime)
       break;
-    firstTime = nextTime;
-    ++first;
+    fLastTime = fNextTime;
+    ++uiLastIdxCopy;
   }
-  if (next >= count)
-    next = count - 1;
-  ColorInterpolation interpolate = NiAnimationKey_ms_interps_18[type];
-  float fraction = 1.0f;
-  if (nextTime != firstTime)
-    fraction = (time - firstTime) / (nextTime - firstTime);
+  if (uiNextIdx >= count)
+    uiNextIdx = count - 1;
+  ColorInterpolation interp = NiAnimationKey_ms_interps_18[type];
+  float fNormTime = 1.0f;
+  if (fNextTime != fLastTime)
+    fNormTime = (time - fLastTime) / (fNextTime - fLastTime);
 
-  KeyColor result;
-  interpolate(fraction, keys->at(first, stride), keys->at(next, stride),
-              result);
-  lastIndex = first;
-  return result;
+  KeyColor kResult;
+  interp(fNormTime, keys->at(uiLastIdxCopy, stride), keys->at(uiNextIdx, stride),
+              kResult);
+  lastIndex = uiLastIdxCopy;
+  return kResult;
 }
 
 // @f4 0x141c2da80  gamebryo/corelibs/nianimation/NiColorKey.cpp:106

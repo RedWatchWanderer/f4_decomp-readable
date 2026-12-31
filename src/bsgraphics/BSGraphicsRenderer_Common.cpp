@@ -116,20 +116,20 @@ extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
 // src: PC_PDB_2019 0x141d357d0
 void BSGraphics::Renderer::RasterStateSetScissorRect(float aLeft, float aTop, float aRight, float aBottom)
 {
-    float width = (float)BSGraphics_gRenderTargetManager.QCurrentRenderTargetWidth();
-    float height = (float)BSGraphics_gRenderTargetManager.QCurrentRenderTargetHeight();
+    float w = (float)BSGraphics_gRenderTargetManager.QCurrentRenderTargetWidth();
+    float h = (float)BSGraphics_gRenderTargetManager.QCurrentRenderTargetHeight();
 
-    unsigned int left = (unsigned int)(width * aLeft);
-    unsigned int right = (unsigned int)(width * aRight) + 1;
-    unsigned int top = (unsigned int)(height * aTop);
-    unsigned int bottom = (unsigned int)(height * aBottom) + 1;
+    unsigned int l = (unsigned int)(w * aLeft);
+    unsigned int r = (unsigned int)(w * aRight) + 1;
+    unsigned int t = (unsigned int)(h * aTop);
+    unsigned int b = (unsigned int)(h * aBottom) + 1;
 
-    if (left)
-        --left;
-    if (top)
-        --top;
+    if (l)
+        --l;
+    if (t)
+        --t;
 
-    RasterStateSetScissorRect(left, top, right - left, bottom - top);
+    RasterStateSetScissorRect(l, t, r - l, b - t);
 }
 }   // namespace ns_BSGraphics_Renderer_RasterStateSetScissorRect_float
 

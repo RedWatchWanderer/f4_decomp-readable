@@ -3035,12 +3035,12 @@ bool BGSMod_Object_lambda_1f42233b_operator_call(uint64_t *self,int64_t *apObjec
 
 {
   uint32_t niNode;
-  int64_t value2;
+  int64_t ppotParent;
 
   if (apObject != (int64_t *)0x0) {
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*apObject + 0x20)))((uint64_t)(apObject));
-    if ((value2 != 0) && (value2 != *(int64_t *)*self)) {
-      niNode = (uint32_t)(BGSMod_Attachment_Mod_Attach3D_NiNode((uint64_t)(self[2]),(uint64_t)(value2),(uint64_t)(*(int64_t *)*self),(uint64_t)(*(uint64_t *)self[3])));
+    ppotParent = (*reinterpret_cast<const StoredCallback1*>((*apObject + 0x20)))((uint64_t)(apObject));
+    if ((ppotParent != 0) && (ppotParent != *(int64_t *)*self)) {
+      niNode = (uint32_t)(BGSMod_Attachment_Mod_Attach3D_NiNode((uint64_t)(self[2]),(uint64_t)(ppotParent),(uint64_t)(*(int64_t *)*self),(uint64_t)(*(uint64_t *)self[3])));
       *(uint32_t *)self[1] = niNode;
     }
   }
@@ -3672,11 +3672,11 @@ struct EntryVisitor
 
 int32_t EntryVisitor::BGSMod_Object_lambda_93c84ac3_operator_call(const Entry* arData)
 {
-    int32_t result = 1;
-    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
-    if (form)
-        result = context->Visit(form, arData);
-    return result;
+    int32_t eres = 1;
+    LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    if (pmod)
+        eres = context->Visit(pmod, arData);
+    return eres;
 }
 }   // namespace ns_BGSMod_Object_lambda_93c84ac3_operator_call
 
@@ -5724,19 +5724,19 @@ struct Cls {
 
 extern "C" uint32_t BGSTypedKeywordValueArray_2_FindKeyword(Cls* self, void* apKeyword)
 {
-    uint32_t idx = 0xFFFFFFFF;
+    uint32_t uiindex = 0xFFFFFFFF;
     uint32_t i = 0;
     if (self->size > i) {
         do {
             uint16_t id = self->data[i];
             if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, id) == apKeyword) {
-                idx = i;
+                uiindex = i;
                 i = self->size;
             }
             ++i;
         } while (i < self->size);
     }
-    return idx;
+    return uiindex;
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_FindKeyword
 
@@ -5751,20 +5751,20 @@ struct Cls {
 
 extern "C" uint32_t BGSTypedKeywordValueArray_4_FindKeyword(Cls* self, void* apKeyword)
 {
-    uint32_t idx = 0xFFFFFFFFU;
+    uint32_t uiindex = 0xFFFFFFFFU;
     uint32_t i = 0;
     if (self->unk08 > 0) {
         do {
             uint16_t v = self->data[i];
             void* r = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::InstantiationFilter, v);
             if (r == apKeyword) {
-                idx = i;
+                uiindex = i;
                 i = self->unk08;
             }
             ++i;
         } while (i < self->unk08);
     }
-    return idx;
+    return uiindex;
 }
 }   // namespace ns_BGSTypedKeywordValueArray_4_FindKeyword
 
@@ -6016,18 +6016,18 @@ struct BGSMod_Attachment_ModBGSTypedKeywordValueArray5EntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BGSMod_Attachment_ModBGSTypedKeywordValueArray5Entry* BGSMod_Attachment_ModBGSTypedKeywordValueArray5EntryKernel::BSTScatterTableKernel_GetNewEntry_BGSTypedKeywordValueArray(BGSMod_Attachment_ModBGSTypedKeywordValueArray5Entry* apTable)
 {
-    BGSMod_Attachment_ModBGSTypedKeywordValueArray5Entry* entry = nullptr;
+    BGSMod_Attachment_ModBGSTypedKeywordValueArray5Entry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSTypedKeywordValueArray
 
@@ -6054,18 +6054,18 @@ struct BGSMod_Attachment_ModTESObjectMISCEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BGSMod_Attachment_ModTESObjectMISCEntry* BGSMod_Attachment_ModTESObjectMISCEntryKernel::BSTScatterTableKernel_GetNewEntry_TESObjectMISC(BGSMod_Attachment_ModTESObjectMISCEntry* apTable)
 {
-    BGSMod_Attachment_ModTESObjectMISCEntry* entry = nullptr;
+    BGSMod_Attachment_ModTESObjectMISCEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectMISC
 
@@ -6282,10 +6282,10 @@ uint64_t BGSTypedKeywordValue_2_Load_uint(uint64_t, uint32_t, uint64_t);
 
 uint64_t BGSTypedKeywordValue_2_Load_TESFile(uint64_t self, uint64_t apFile, uint64_t apOwner)
 {
-    uint32_t outputValue1;
-    outputValue1 = 0;
-    TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&outputValue1), 4);
-    const uint32_t value3 = outputValue1;
+    uint32_t uitempint;
+    uitempint = 0;
+    TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&uitempint), 4);
+    const uint32_t value3 = uitempint;
     const uint64_t callResult2 = BGSTypedKeywordValue_2_Load_uint(self, value3, apOwner);
     return callResult2;
 }

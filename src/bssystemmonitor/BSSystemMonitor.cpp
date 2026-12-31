@@ -396,21 +396,21 @@ class BSSystemMonitor
 // src: PC_PDB_2019 0x142927030
 unsigned __int64 BSSystemMonitor::ProcessSocketBuffer(const unsigned char* apSocketBufferC, unsigned __int64 auiSocketBufferSize)
 {
-    unsigned __int64 uiOriginalSize = auiSocketBufferSize;
-    bool bMore = auiSocketBufferSize >= sizeof(BSSystemMonitorMessage);
-    while (bMore)
+    unsigned __int64 uisocketBufferSizeC = auiSocketBufferSize;
+    bool bcontinue = auiSocketBufferSize >= sizeof(BSSystemMonitorMessage);
+    while (bcontinue)
     {
         const BSSystemMonitorMessage* pMessage = reinterpret_cast<const BSSystemMonitorMessage*>(apSocketBufferC);
-        bMore = auiSocketBufferSize >= pMessage->uiMsgSize;
-        if (bMore)
+        bcontinue = auiSocketBufferSize >= pMessage->uiMsgSize;
+        if (bcontinue)
         {
             ProcessClientMessage(*pMessage);
             apSocketBufferC += pMessage->uiMsgSize;
             auiSocketBufferSize -= pMessage->uiMsgSize;
-            bMore = auiSocketBufferSize >= sizeof(BSSystemMonitorMessage);
+            bcontinue = auiSocketBufferSize >= sizeof(BSSystemMonitorMessage);
         }
     }
-    return uiOriginalSize - auiSocketBufferSize;
+    return uisocketBufferSizeC - auiSocketBufferSize;
 }
 }   // namespace ns_BSSystemMonitor_ProcessSocketBuffer
 
@@ -2335,29 +2335,29 @@ struct PointerRingQueue {
 void* PopPointerRingQueue(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
-    long claimed = queue->readClaimed.sequence;
-    while (claimed != queue->writeCompleted.sequence) {
-        const long next = static_cast<long>(static_cast<uint32_t>(claimed) + 1);
-        if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, claimed) == claimed) {
-            const uint32_t index = static_cast<uint32_t>(claimed) & slotMask;
+    long i = queue->readClaimed.sequence;
+    while (i != queue->writeCompleted.sequence) {
+        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
+            const uint32_t index = static_cast<uint32_t>(i) & slotMask;
             void*& slot = queue->slots[index];
-            void* item = slot;
+            void* pelement = slot;
             slot = nullptr;
 
-            long completed = queue->readCompleted.sequence;
+            long j = queue->readCompleted.sequence;
             while (!queue->slots[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
-                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(completed) + 1);
-                if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, completed) != completed) {
+                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(j) + 1);
+                if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, j) != j) {
                     break;
                 }
-                completed = queue->readCompleted.sequence;
+                j = queue->readCompleted.sequence;
             }
-            return item;
+            return pelement;
         }
-        claimed = queue->readClaimed.sequence;
+        i = queue->readClaimed.sequence;
     }
 
     return nullptr;

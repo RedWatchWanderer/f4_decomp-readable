@@ -1037,19 +1037,19 @@ struct Table {
     uint32_t cursor;
 };
 Entry* BSTScatterTableKernel_GetNewEntry_uint_BGSFormChanges(Table* t, Entry* apTable) {
-    Entry* found = 0;
+    Entry* presult = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &apTable[t->cursor];
-            if (!e->next) {
-                found = e;
+            Entry* pentry = &apTable[t->cursor];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!found);
+        } while (!presult);
         t->freeCount--;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSFormChanges
 
@@ -1114,7 +1114,7 @@ void BSTScatterTableKernel_InitializeTable_BGSFormChanges(char* apThis, Entry20*
 {
 	if (!apTable)
 		return;
-	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apTable)
+	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
 		apTable->pD = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSFormChanges
@@ -1362,9 +1362,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtract
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_BGSFormChanges(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSFormChanges
 

@@ -42,9 +42,9 @@ public:
 bool CombatEquipment::CheckItemRange(CombatInventoryItem* apItem) const
 {
     bool result = true;
-    float range = apItem->GetMaxRange();
-    if (range > 0.0f && fEquipmentScore > 0.0f && range < fEquipmentOptimalRange) {
-        if (range < fEquipmentMinimumRange) {
+    float fmaxRange = apItem->GetMaxRange();
+    if (fmaxRange > 0.0f && fEquipmentScore > 0.0f && fmaxRange < fEquipmentOptimalRange) {
+        if (fmaxRange < fEquipmentMinimumRange) {
             result = false;
         } else if ((apItem->unk24 & 0xf) != 0 || fEquipmentScore * fCombatInventoryEquipmentMinScoreMult_uValue_str > apItem->fScore) {
             result = false;

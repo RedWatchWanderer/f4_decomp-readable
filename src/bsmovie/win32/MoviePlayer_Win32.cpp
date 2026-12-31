@@ -437,9 +437,9 @@ extern "C" bool MoviePlayer_GetPlayingSequence(MoviePlayer* self)
     if (handle == nullptr) {
         return false;
     }
-    uint32_t exitCode;
-    GetExitCodeThread(handle, &exitCode);
-    return exitCode == 0x103;
+    uint32_t iexitCode;
+    GetExitCodeThread(handle, &iexitCode);
+    return iexitCode == 0x103;
 }
 }   // namespace ns_MoviePlayer_GetPlayingSequence
 
@@ -641,10 +641,10 @@ struct MoviePlayer {
 extern "C" void MoviePlayer_ThreadLoadMovieWithSettings(MoviePlayer* self, void* apSettings, void* afpCallback)
 {
     self->fpThreadLoadCallback = afpCallback;
-    uint32_t threadId;
-    void* h = reinterpret_cast<void*(*)(void*, size_t, void*, void*, uint32_t, uint32_t*)>(__imp_CreateThread)(nullptr, 0, &MoviePlayer_MovieLoadingThreadWithSettings, apSettings, 4, &threadId);
+    uint32_t imovieLoadingThreadID;
+    void* h = reinterpret_cast<void*(*)(void*, size_t, void*, void*, uint32_t, uint32_t*)>(__imp_CreateThread)(nullptr, 0, &MoviePlayer_MovieLoadingThreadWithSettings, apSettings, 4, &imovieLoadingThreadID);
     self->hMovieLoadingThreadHandle = h;
-    SetThreadName_ulong_char(threadId, str_MovieLoader);
+    SetThreadName_ulong_char(imovieLoadingThreadID, str_MovieLoader);
     reinterpret_cast<uint32_t(*)(void*)>(__imp_ResumeThread)(self->hMovieLoadingThreadHandle);
 }
 }   // namespace ns_MoviePlayer_ThreadLoadMovieWithSettings
@@ -674,13 +674,13 @@ namespace
     // src: PC_PDB_2019 0x142485850
     BSTriShape* CreateScreenQuadShape(float afX, float afY, float afWidth, float afHeight)
     {
-        float fLeft = afX * 2.0f - 1.0f;
-        float fTop = 1.0f - afY * 2.0f;
-        float fRight = afWidth * 2.0f + fLeft;
-        float fBottom = fTop - afHeight * 2.0f;
+        float fleftC = afX * 2.0f - 1.0f;
+        float ftopC = 1.0f - afY * 2.0f;
+        float frightC = afWidth * 2.0f + fleftC;
+        float fbottomC = ftopC - afHeight * 2.0f;
 
-        NiPoint3 posA[4] = { NiPoint3(fLeft, fTop, 0.0f), NiPoint3(fLeft, fBottom, 0.0f), NiPoint3(fRight, fBottom, 0.0f),
-                             NiPoint3(fRight, fTop, 0.0f) };
+        NiPoint3 posA[4] = { NiPoint3(fleftC, ftopC, 0.0f), NiPoint3(fleftC, fbottomC, 0.0f), NiPoint3(frightC, fbottomC, 0.0f),
+                             NiPoint3(frightC, ftopC, 0.0f) };
         NiPoint2 texcoordA[4] = { { 0.0f, 0.0f }, { 0.0f, 1.0f }, { 1.0f, 1.0f }, { 1.0f, 0.0f } };
         // Q14: the PDB lists indicesA before texcoordA; declared last, the locals are stored in the game's order.
         unsigned short indicesA[6] = { 0, 1, 2, 0, 2, 3 };
@@ -906,19 +906,19 @@ int Lock_RAD_3D_image_pow2(BINKTEXTURESET* rad_image, void* out_pixel_buffer, un
             }
             uint32_t idx = rad_image->cur_idx;
             uint32_t cols = (rad_image->rem_w != 0 ? 1 : 0) + rad_image->full_cols;
-            uint32_t row = idx / cols;
-            uint32_t col = idx - row * cols;
+            uint32_t y = idx / cols;
+            uint32_t x = idx - y * cols;
             if (src_x) {
-                *src_x = col * rad_image->tile_size;
+                *src_x = x * rad_image->tile_size;
             }
             if (src_y) {
-                *src_y = row * rad_image->tile_size;
+                *src_y = y * rad_image->tile_size;
             }
             if (src_w) {
-                *src_w = (col >= rad_image->full_cols) ? rad_image->rem_w : rad_image->tile_size;
+                *src_w = (x >= rad_image->full_cols) ? rad_image->rem_w : rad_image->tile_size;
             }
             if (src_h) {
-                if (row >= rad_image->full_rows) {
+                if (y >= rad_image->full_rows) {
                     *src_h = rad_image->rem_h;
                 } else {
                     *src_h = rad_image->tile_size;

@@ -60,82 +60,82 @@ float CalculateDistanceSquared(const LineSegment &arSegment1, const LineSegment 
 
 // src: PC_PDB_2019 0x1408c61b0
 float CalculateDistanceSquared(const Parallelogram &arParallelogram, const LineSegment &arSegment) {
-  float fMinimumDistanceSquared = FLT_MAX;
+  float fdistanceSquared = FLT_MAX;
   if (arParallelogram.Vector.Dot(arParallelogram.Vector) < 0.0001f)
-    fMinimumDistanceSquared = CalculateDistanceSquared(arParallelogram.Segment, arSegment);
+    fdistanceSquared = CalculateDistanceSquared(arParallelogram.Segment, arSegment);
   else {
-    NiPoint3 kStart = arSegment.Start - arParallelogram.Segment.Start;
+    NiPoint3 baseVector = arSegment.Start - arParallelogram.Segment.Start;
     NiPoint3 sweptNormal = arParallelogram.Segment.Vector.UnitCross(arParallelogram.Vector);
     NiPoint3 kDirection = sweptNormal; // Q14: copy the plane normal for the first edge projection.
-    NiPoint3 kEdgeNormal1 = kDirection.UnitCross(arParallelogram.Segment.Vector);
-    NiPoint3 kEdgeNormal2 = arParallelogram.Vector.UnitCross(sweptNormal);
-    float fExtent1 = arParallelogram.Vector.Dot(kEdgeNormal1);
-    float fExtent2 = arParallelogram.Segment.Vector.Dot(kEdgeNormal2);
-    float fSegmentNormal = arSegment.Vector.Dot(sweptNormal);
-    float fStartNormal = kStart.Dot(sweptNormal);
+    NiPoint3 edgeNormal0 = kDirection.UnitCross(arParallelogram.Segment.Vector);
+    NiPoint3 edgeNormal1 = arParallelogram.Vector.UnitCross(sweptNormal);
+    float fedgeNormal0Edge1Dot = arParallelogram.Vector.Dot(edgeNormal0);
+    float fedgeNormal1Edge0Dot = arParallelogram.Segment.Vector.Dot(edgeNormal1);
+    float fnormalVectorDot = arSegment.Vector.Dot(sweptNormal);
+    float fStartNormal = baseVector.Dot(sweptNormal);
 
-    if (fabsf(fSegmentNormal) > 0.0001f) {
-      float fT = -(fStartNormal / fSegmentNormal);
+    if (fabsf(fnormalVectorDot) > 0.0001f) {
+      float fT = -(fStartNormal / fnormalVectorDot);
       if (fT >= 0.0f && fT <= 1.0f) {
-        NiPoint3 kHit = kStart + arSegment.Vector * fT;
-        float fU = kHit.Dot(kEdgeNormal1);
-        if (fU >= 0.0f && fU <= fExtent1) {
-          float fV = kHit.Dot(kEdgeNormal2);
-          if (fV >= 0.0f && fV <= fExtent2)
+        NiPoint3 baseVectorOffset = baseVector + arSegment.Vector * fT;
+        float fedgeNormal0Dot = baseVectorOffset.Dot(edgeNormal0);
+        if (fedgeNormal0Dot >= 0.0f && fedgeNormal0Dot <= fedgeNormal0Edge1Dot) {
+          float fV = baseVectorOffset.Dot(edgeNormal1);
+          if (fV >= 0.0f && fV <= fedgeNormal1Edge0Dot)
             return 0.0f;
         }
       }
     }
 
-    NiPoint3 kEnd = kStart + arSegment.Vector;
-    float fU0 = kStart.Dot(kEdgeNormal1);
-    float fU1 = kEnd.Dot(kEdgeNormal1);
-    float fV0 = kStart.Dot(kEdgeNormal2);
-    float fV1 = kEnd.Dot(kEdgeNormal2);
+    NiPoint3 baseVectorVector = baseVector + arSegment.Vector;
+    float fedgeNormal0Dot0 = baseVector.Dot(edgeNormal0);
+    float fU1 = baseVectorVector.Dot(edgeNormal0);
+    float fedgeNormal1Dot0 = baseVector.Dot(edgeNormal1);
+    float fedgeNormal1Dot1 = baseVectorVector.Dot(edgeNormal1);
     // Q14: the upper bounds are spelled extent >= value, to keep the upper bound as the left operand
-    bool bInsideStart = fU0 >= 0.0f && fV0 >= 0.0f && fExtent1 >= fU0 && fExtent2 >= fV0;
-    bool bInsideEnd = fU1 >= 0.0f && fV1 >= 0.0f && fExtent1 >= fU1 && fExtent2 >= fV1;
-    float fEndNormal = kEnd.Dot(sweptNormal);
+    bool bpoint1Inside = fedgeNormal0Dot0 >= 0.0f && fedgeNormal1Dot0 >= 0.0f && fedgeNormal0Edge1Dot >= fedgeNormal0Dot0 && fedgeNormal1Edge0Dot >= fedgeNormal1Dot0;
+    bool bpoint2Inside = fU1 >= 0.0f && fedgeNormal1Dot1 >= 0.0f && fedgeNormal0Edge1Dot >= fU1 && fedgeNormal1Edge0Dot >= fedgeNormal1Dot1;
+    float fEndNormal = baseVectorVector.Dot(sweptNormal);
 
-    if (bInsideStart && bInsideEnd)
-      fMinimumDistanceSquared =
+    if (bpoint1Inside && bpoint2Inside)
+      fdistanceSquared =
           fabsf(fStartNormal) < fabsf(fEndNormal) ? fStartNormal * fStartNormal : fEndNormal * fEndNormal;
     else {
-      if (bInsideStart)
-        fMinimumDistanceSquared = fStartNormal * fStartNormal;
-      else if (bInsideEnd)
-        fMinimumDistanceSquared = fEndNormal * fEndNormal;
+      if (bpoint1Inside)
+        fdistanceSquared = fStartNormal * fStartNormal;
+      else if (bpoint2Inside)
+        fdistanceSquared = fEndNormal * fEndNormal;
 
-      if (fU0 < 0.0001f || fU1 < 0.0001f) {
-        float fDistance = CalculateDistanceSquared(arParallelogram.Segment, arSegment);
-        if (fDistance < fMinimumDistanceSquared)
-          fMinimumDistanceSquared = fDistance;
+      if (fedgeNormal0Dot0 < 0.0001f || fU1 < 0.0001f) {
+        float ftemp = CalculateDistanceSquared(arParallelogram.Segment, arSegment);
+        if (ftemp < fdistanceSquared)
+          fdistanceSquared = ftemp;
       }
-      if (fV0 < 0.0001f || fV1 < 0.0001f) {
+      if (fedgeNormal1Dot0 < 0.0001f || fedgeNormal1Dot1 < 0.0001f) {
         LineSegment tempSegment(arParallelogram.Segment.Start,
                                 arParallelogram.Segment.Start + arParallelogram.Vector);
-        float fDistance = CalculateDistanceSquared(tempSegment, arSegment);
-        if (fDistance < fMinimumDistanceSquared)
-          fMinimumDistanceSquared = fDistance;
+        float ftemp = CalculateDistanceSquared(tempSegment, arSegment);
+        if (ftemp < fdistanceSquared)
+          fdistanceSquared = ftemp;
       }
-      if (fExtent1 - fU0 < 0.0001f || fExtent1 - fU1 < 0.0001f) {
+      if (fedgeNormal0Edge1Dot - fedgeNormal0Dot0 < 0.0001f || fedgeNormal0Edge1Dot - fU1 < 0.0001f) {
         LineSegment tempSegment(arParallelogram.Segment.Start + arParallelogram.Vector,
                                 arParallelogram.Segment.Start + arParallelogram.Segment.Vector +
                                     arParallelogram.Vector);
-        float fDistance = CalculateDistanceSquared(tempSegment, arSegment);
-        if (fDistance < fMinimumDistanceSquared)
-          fMinimumDistanceSquared = fDistance;
+        float ftemp = CalculateDistanceSquared(tempSegment, arSegment);
+        if (ftemp < fdistanceSquared)
+          fdistanceSquared = ftemp;
       }
-      if (fExtent2 - fV0 < 0.0001f || fExtent2 - fV1 < 0.0001f) {
+      if (fedgeNormal1Edge0Dot - fedgeNormal1Dot0 < 0.0001f || fedgeNormal1Edge0Dot - fedgeNormal1Dot1 < 0.0001f) {
         LineSegment tempSegment(arParallelogram.Segment.Start + arParallelogram.Segment.Vector,
                                 arParallelogram.Segment.Start + arParallelogram.Segment.Vector +
                                     arParallelogram.Vector);
-        float fDistance = CalculateDistanceSquared(tempSegment, arSegment);
-        if (fDistance < fMinimumDistanceSquared)
-          fMinimumDistanceSquared = fDistance;
+        float ftemp = CalculateDistanceSquared(tempSegment, arSegment);
+        if (ftemp < fdistanceSquared)
+          fdistanceSquared = ftemp;
       }
     }
   }
-  return fMinimumDistanceSquared;
+  return fdistanceSquared;
 }
 } // namespace CombatMathUtilities

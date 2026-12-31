@@ -192,19 +192,19 @@ int NiOBBLeaf::FindIntersections(const NiPoint3& origin, const NiPoint3& dir, Ni
 
     if (bIntersects)
     {
-        NiPick::Record* pHitRecord = pick.Add(pObj);
-        pHitRecord->SetIntersection(intersect);
-        pHitRecord->SetDistance(fLineParam);
+        NiPick::Record* pRecord = pick.Add(pObj);
+        pRecord->SetIntersection(intersect);
+        pRecord->SetDistance(fLineParam);
 
         if (pick.GetReturnNormal())
         {
-            NiPoint3 firstEdge = *m_pWorldVertex[1];
-            firstEdge -= *m_pWorldVertex[0];
-            NiPoint3 secondEdge = *m_pWorldVertex[2];
-            secondEdge -= *m_pWorldVertex[0];
-            NiPoint3 faceNormal = firstEdge.Cross(secondEdge);
-            faceNormal.Unitize();
-            pHitRecord->SetNormal(faceNormal);
+            NiPoint3 v0 = *m_pWorldVertex[1];
+            v0 -= *m_pWorldVertex[0];
+            NiPoint3 v1 = *m_pWorldVertex[2];
+            v1 -= *m_pWorldVertex[0];
+            NiPoint3 normal = v0.Cross(v1);
+            normal.Unitize();
+            pRecord->SetNormal(normal);
         }
     }
 
@@ -242,31 +242,31 @@ int NiOBBLeaf_TentativeCollision(float duration, const SweepPoint &normal, float
                   float &lastTime, SweepPoint &lastPoint) {
     const float startTime = 0.0f;
     const float endTime = duration;
-    const float interval = endTime - startTime;
+    const float fDelTime = endTime - startTime;
     SweepPoint aStartPosition = velocity;
     aStartPosition *= startTime;
     aStartPosition += a;
-    const float aStart = normal.dot(aStartPosition) - constant;
+    const float fC00 = normal.dot(aStartPosition) - constant;
 
     SweepPoint bStartPosition = velocity;
     bStartPosition *= startTime;
     bStartPosition += b;
-    const float bStart = normal.dot(bStartPosition) - constant;
+    const float fC10 = normal.dot(bStartPosition) - constant;
 
     SweepPoint aEndPosition = velocity;
-    aEndPosition *= interval;
+    aEndPosition *= fDelTime;
     aEndPosition += a;
-    const float aEnd = normal.dot(aEndPosition) - constant;
+    const float fC01 = normal.dot(aEndPosition) - constant;
 
     SweepPoint bEndPosition = velocity;
-    bEndPosition *= interval;
+    bEndPosition *= fDelTime;
     bEndPosition += b;
-    const float bEnd = normal.dot(bEndPosition) - constant;
+    const float fC11 = normal.dot(bEndPosition) - constant;
 
-    int haveFirstContact = 0;
+    int iFirstFound = 0;
 
-    if (aStart * bStart <= 0.0f) {
-        if (aStart == 0.0f && bStart == 0.0f) {
+    if (fC00 * fC10 <= 0.0f) {
+        if (fC00 == 0.0f && fC10 == 0.0f) {
             firstTime = 0.0f;
             lastTime = 0.0f;
             firstPoint = velocity;
@@ -278,7 +278,7 @@ int NiOBBLeaf_TentativeCollision(float duration, const SweepPoint &normal, float
             return 1;
         }
         firstTime = 0.0f;
-        float fraction = aStart / (aStart - bStart);
+        float fraction = fC00 / (fC00 - fC10);
         SweepPoint end = b;
         firstPoint = a;
         firstPoint *= 1.0f - fraction;
@@ -287,11 +287,11 @@ int NiOBBLeaf_TentativeCollision(float duration, const SweepPoint &normal, float
         end = velocity;
         end *= firstTime;
         firstPoint += end;
-        haveFirstContact = 1;
+        iFirstFound = 1;
     }
 
-    if (aStart * aEnd <= 0.0f) {
-        if (aStart == 0.0f && aEnd == 0.0f) {
+    if (fC00 * fC01 <= 0.0f) {
+        if (fC00 == 0.0f && fC01 == 0.0f) {
             firstTime = 0.0f;
             lastTime = endTime;
             firstPoint = velocity;
@@ -302,11 +302,11 @@ int NiOBBLeaf_TentativeCollision(float duration, const SweepPoint &normal, float
             lastPoint += a;
             return 1;
         }
-        float time = duration * aStart / (aStart - aEnd);
+        float time = duration * fC00 / (fC00 - fC01);
         SweepPoint point = velocity;
         point *= time;
         point += a;
-        if (haveFirstContact) {
+        if (iFirstFound) {
             lastTime = time;
             lastPoint = point;
             if (firstTime > lastTime) {
@@ -321,11 +321,11 @@ int NiOBBLeaf_TentativeCollision(float duration, const SweepPoint &normal, float
         }
         firstTime = time;
         firstPoint = point;
-        haveFirstContact = 1;
+        iFirstFound = 1;
     }
 
-    if (bStart * bEnd <= 0.0f) {
-        if (bStart == 0.0f && bEnd == 0.0f) {
+    if (fC10 * fC11 <= 0.0f) {
+        if (fC10 == 0.0f && fC11 == 0.0f) {
             firstTime = 0.0f;
             lastTime = endTime;
             firstPoint = velocity;
@@ -336,11 +336,11 @@ int NiOBBLeaf_TentativeCollision(float duration, const SweepPoint &normal, float
             lastPoint += b;
             return 1;
         }
-        float time = duration * bStart / (bStart - bEnd);
+        float time = duration * fC10 / (fC10 - fC11);
         SweepPoint point = velocity;
         point *= time;
         point += b;
-        if (haveFirstContact) {
+        if (iFirstFound) {
             lastTime = time;
             lastPoint = point;
             if (firstTime > lastTime) {
@@ -355,11 +355,11 @@ int NiOBBLeaf_TentativeCollision(float duration, const SweepPoint &normal, float
         }
         firstTime = time;
         firstPoint = point;
-        haveFirstContact = 1;
+        iFirstFound = 1;
     }
 
-    if (aEnd * bEnd <= 0.0f) {
-        if (aEnd == 0.0f && bEnd == 0.0f) {
+    if (fC01 * fC11 <= 0.0f) {
+        if (fC01 == 0.0f && fC11 == 0.0f) {
             firstTime = endTime;
             lastTime = endTime;
             firstPoint = velocity;
@@ -371,7 +371,7 @@ int NiOBBLeaf_TentativeCollision(float duration, const SweepPoint &normal, float
             return 1;
         }
         float time = endTime;
-        float fraction = aEnd / (aEnd - bEnd);
+        float fraction = fC01 / (fC01 - fC11);
         SweepPoint motion = velocity;
         SweepPoint point = a;
         point *= (1.0f - fraction);
@@ -380,7 +380,7 @@ int NiOBBLeaf_TentativeCollision(float duration, const SweepPoint &normal, float
         SweepPoint end = b;
         end *= fraction;
         point += end;
-        if (haveFirstContact) {
+        if (iFirstFound) {
             lastTime = time;
             lastPoint = point;
             if (firstTime > lastTime) {
@@ -395,9 +395,9 @@ int NiOBBLeaf_TentativeCollision(float duration, const SweepPoint &normal, float
         }
         firstTime = time;
         firstPoint = point;
-        haveFirstContact = 1;
+        iFirstFound = 1;
     }
-    if (haveFirstContact) {
+    if (iFirstFound) {
         lastTime = firstTime;
         lastPoint = firstPoint;
         return 1;

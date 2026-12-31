@@ -538,10 +538,10 @@ struct Obj {
 extern "C" int PlayerCharacter_lambda_505fc073_operator_call(Obj* self, void* arg)
 {
     if (arg != nullptr) {
-        float f = bhkNPCollisionObject_GetMass(arg);
+        float fmass = bhkNPCollisionObject_GetMass(arg);
         float* p = self->unk08;
-        if (f > *p) {
-            *p = f;
+        if (fmass > *p) {
+            *p = fmass;
             *self->unk00 = arg;
         }
     }
@@ -649,25 +649,25 @@ struct Object4
 
 int PlayerCharacter_lambda_e76a39da_operator_call(Object3* apArg1, Object* apMuzzleFlash)
 {
-    Object2* value = apMuzzleFlash->m20;
-    if (value)
+    Object2* splight = apMuzzleFlash->m20;
+    if (splight)
     {
-        _InterlockedIncrement((long*)&value->m_uiRefCount);
-        float f0 = value->ma0;
-        float f1 = value->ma4;
-        float f2 = value->ma8;
+        _InterlockedIncrement((long*)&splight->m_uiRefCount);
+        float f0 = splight->ma0;
+        float f1 = splight->ma4;
+        float f2 = splight->ma8;
         std::atomic_signal_fence(std::memory_order_seq_cst);
         Object4* p = apArg1->m0;
         float d0 = f0 - p->m0;
         std::atomic_signal_fence(std::memory_order_seq_cst);
         float d1 = f1 - p->m4;
         float d2 = f2 - p->m8;
-        value->ma0 = d0;
-        value->ma4 = d1;
-        value->ma8 = d2;
-        if (_InterlockedDecrement((long*)&value->m_uiRefCount) == 0)
+        splight->ma0 = d0;
+        splight->ma4 = d1;
+        splight->ma8 = d2;
+        if (_InterlockedDecrement((long*)&splight->m_uiRefCount) == 0)
         {
-            value->DeleteThis();
+            splight->DeleteThis();
         }
     }
     return BSContainer::Continue;

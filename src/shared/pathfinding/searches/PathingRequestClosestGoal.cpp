@@ -1307,10 +1307,10 @@ struct BSPathingLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void BSPathingLocationArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathingLocation* item = &static_cast<BSPathingLocation*>(data)[aiStartIndex];
+    BSPathingLocation* ploc = &static_cast<BSPathingLocation*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->BSPathingLocation_dtor();
-        ++item;
+        ploc->BSPathingLocation_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_DestructItems

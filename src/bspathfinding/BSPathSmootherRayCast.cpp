@@ -772,35 +772,35 @@ bool CheckArcAgainstNavMesh(TraceFn arRayCheckFunctor, const BSFastNavmeshEdgeLo
     float sine = sinf(angle);
     const float& startCos = arArc.start.cosVal;
     AngleSinCos currentGoalAngle(cosine * startCos - sine * arArc.start.sinVal, sine * startCos + cosine * arArc.start.sinVal);
-    NiPoint3 center = arSphere.center;
+    NiPoint3 sphereCenter = arSphere.center;
     float radius = arSphere.radius;
-    NiPoint3 currentGoalLoc = PointOnCircle(center, radius, currentGoalAngle);
+    NiPoint3 currentGoalLoc = PointOnCircle(sphereCenter, radius, currentGoalAngle);
     BSFastNavmeshEdgeLocation currentStartLocation;
     currentStartLocation = arEntryLocation;
     currentStartLocation.edge.edge = -1;
     BSFastNavmeshEdgeLocation currentEndLocation;
     unsigned steps = 0;
-    float toleranceSquared = BSNavmeshRaycast_fEpsilonSC * BSNavmeshRaycast_fEpsilonSC;
+    float frayEndThreshold = BSNavmeshRaycast_fEpsilonSC * BSNavmeshRaycast_fEpsilonSC;
     while (arArc.WithinRange(currentGoalAngle) && steps < uiArccastAngleCountC) {
         currentStartLocation.edge.edge = -1;
         if (!arRayCheckFunctor(currentStartLocation, currentGoalLoc, currentEndLocation)) {
             arReturnLocation = currentEndLocation;
             steps = uiArccastAngleCountC;
         } else {
-            NiPoint3 err = currentGoalLoc - currentEndLocation.pos;
-            if (err.SqrXYLength() > toleranceSquared) {
-                center.x += err.x;
-                center.y += err.y;
-                center.z += err.z;
+            NiPoint3 goalDelta = currentGoalLoc - currentEndLocation.pos;
+            if (goalDelta.SqrXYLength() > frayEndThreshold) {
+                sphereCenter.x += goalDelta.x;
+                sphereCenter.y += goalDelta.y;
+                sphereCenter.z += goalDelta.z;
             }
             currentStartLocation = currentEndLocation;
-            currentGoalLoc.z = center.z;
+            currentGoalLoc.z = sphereCenter.z;
             float nc = currentGoalAngle.cosVal * cosine - currentGoalAngle.sinVal * sine;
             float ns = currentGoalAngle.cosVal * sine + currentGoalAngle.sinVal * cosine;
             currentGoalAngle.cosVal = nc;
             currentGoalAngle.sinVal = ns;
-            currentGoalLoc.x = nc * radius + center.x;
-            currentGoalLoc.y = ns * radius + center.y;
+            currentGoalLoc.x = nc * radius + sphereCenter.x;
+            currentGoalLoc.y = ns * radius + sphereCenter.y;
             ++steps;
         }
     }
@@ -809,7 +809,7 @@ bool CheckArcAgainstNavMesh(TraceFn arRayCheckFunctor, const BSFastNavmeshEdgeLo
         result = false;
         arReturnLocation = currentEndLocation;
     } else {
-        NiPoint3 lastGoalLoc = PointOnCircle(center, radius, arArc.end);
+        NiPoint3 lastGoalLoc = PointOnCircle(sphereCenter, radius, arArc.end);
         currentStartLocation.edge.edge = -1;
         result = arRayCheckFunctor(currentStartLocation, lastGoalLoc, currentEndLocation);
         arReturnLocation = currentEndLocation;
@@ -1605,18 +1605,18 @@ struct BSNavmeshTriangleUintEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSNavmeshTriangleUintEntry* BSNavmeshTriangleUintEntryKernel::GetNewEntry(BSNavmeshTriangleUintEntry* entries)
 {
-    BSNavmeshTriangleUintEntry* entry = nullptr;
+    BSNavmeshTriangleUintEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x14252dc80  bscore/BSTScatterTable.h:1634

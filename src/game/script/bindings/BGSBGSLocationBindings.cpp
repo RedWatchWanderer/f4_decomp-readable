@@ -2702,18 +2702,18 @@ struct BGSLocationBoolEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BGSLocationBoolEntry* BGSLocationBoolEntryKernel::GetNewEntry(BGSLocationBoolEntry* entries)
 {
-    BGSLocationBoolEntry* entry = nullptr;
+    BGSLocationBoolEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x1413ae0c0  bsscript/bsscriptnativefunctionimpl.inl:160
@@ -2931,8 +2931,8 @@ void BSTScatterTableKernel_InitializeTable_BGSLocation_bool(ArrayObject* obj, vo
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);
@@ -3148,9 +3148,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSLocationRefType_0(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSLocationRefType_0(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType*>::MarshallAndDispatch(
@@ -3195,13 +3195,13 @@ struct LocationKeywordNativeFunction
 bool LocationKeywordNativeFunction::BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword(VMValue* arSelf, VirtualMachine* arVM, uint32_t auiStackID,
                                                   void* arRetVal, StackFrame* arStackFrame)
 {
-    uint32_t pageHint = BSScript_Stack_GetPageForFrame(arStackFrame->stack, arStackFrame);
-    BGSKeyword* keyword;
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->stack, arStackFrame);
+    BGSKeyword* p1;
     if (arStackFrame->argCount > 0)
-        keyword = BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame->stack, arStackFrame, 0, pageHint), arVM);
+        p1 = BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame->stack, arStackFrame, 0, uipageHint), arVM);
     else
-        keyword = 0;
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSKeyword(arSelf, callback, keyword, arVM, auiStackID, arRetVal);
+        p1 = 0;
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSKeyword(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword
 
@@ -3275,9 +3275,9 @@ bool BSScript::NativeFunction1<BGSLocation, BSScript::ArrayWrapper<BGSLocation*>
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    BGSKeyword* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_ArrayWrapper(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    BGSKeyword* p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_ArrayWrapper(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_ArrayWrapper
 
@@ -3357,9 +3357,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSLocation, void, bool>::MarshallAndDispatch(
@@ -3427,9 +3427,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings_2(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings_2(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSLocation, bool, BGSLocation*>::MarshallAndDispatch(
@@ -3498,9 +3498,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_BGSLocationRefType(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_BGSLocationRefType(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSLocation, bool, BGSLocationRefType*>::MarshallAndDispatch(
@@ -3577,10 +3577,10 @@ bool BSScript::NativeFunction2<BGSLocation, void, BGSLocation*, BGSKeyword*>::Ma
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    BGSLocation* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
-    BGSKeyword* arg2 = 1 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page), arVM) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_0(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    BGSLocation* p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
+    BGSKeyword* p2 = 1 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint), arVM) : nullptr;
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_0(arSelf, callback, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSLocation
 
@@ -3656,10 +3656,10 @@ bool BSScript::NativeFunction2<BGSLocation, void, BGSKeyword*, float>::MarshallA
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    BGSKeyword* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
-    float arg2 = 1 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page)) : 0.0f;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_float(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    BGSKeyword* p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
+    float p2 = 1 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint)) : 0.0f;
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_float(arSelf, callback, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSLocation_BGSKeyword_float
 
@@ -3731,10 +3731,10 @@ bool BSScript::NativeFunction2<BGSLocation, bool, BGSLocation*, BGSKeyword*>::Ma
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    BGSLocation* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
-    BGSKeyword* arg2 = 1 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page), arVM) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_bool_BGSKeyword(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    BGSLocation* p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
+    BGSKeyword* p2 = 1 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint), arVM) : nullptr;
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_bool_BGSKeyword(arSelf, callback, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSLocation_bool_BGSKeyword
 
@@ -4018,8 +4018,8 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
-    const bool& cond = ok;
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x5, BSScript_Object_GetHandle(sub))) {

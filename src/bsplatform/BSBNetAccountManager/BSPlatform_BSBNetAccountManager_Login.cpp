@@ -68,8 +68,8 @@ BNetResult BSBNetAccountManager::Login(const char* apUsername, const char* apPas
     }
     pSession = 0;
     if (pPlatform && pPlatform->bInitialized) {
-        uint64_t reqId = LoginAsync(apUsername, apPassword, std::bind(&BSBNetAccountManager::LoginSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = LoginAsync(apUsername, apPassword, std::bind(&BSBNetAccountManager::LoginSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(6);

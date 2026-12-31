@@ -1673,10 +1673,10 @@ bool BSScript::NativeFunction2<SpellItem, bool, TESObjectREFR*, TESObjectREFR*>:
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    TESObjectREFR* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
-    TESObjectREFR* arg2 = 1 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page), arVM) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_SpellItem_bool(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    TESObjectREFR* p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
+    TESObjectREFR* p2 = 1 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint), arVM) : nullptr;
+    return BSScript_NativeFunction2_StubHandler_CallStub_SpellItem_bool(arSelf, callback, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_SpellItem_bool
 
@@ -1749,11 +1749,11 @@ bool BSScript::NativeFunction3<SpellItem, bool, TESObjectREFR*, Actor*, TESObjec
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    TESObjectREFR* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
-    Actor* arg2 = 1 < arStackFrame.size ? BSScript_TypeTraits_Actor_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page), arVM) : nullptr;
-    TESObjectREFR* arg3 = 2 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 2, page), arVM) : nullptr;
-    return BSScript_NativeFunction3_StubHandler_CallStub_SpellItem(arSelf, callback, arg1, arg2, arg3, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    TESObjectREFR* p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
+    Actor* p2 = 1 < arStackFrame.size ? BSScript_TypeTraits_Actor_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint), arVM) : nullptr;
+    TESObjectREFR* p3 = 2 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 2, uipageHint), arVM) : nullptr;
+    return BSScript_NativeFunction3_StubHandler_CallStub_SpellItem(arSelf, callback, p1, p2, p3, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_SpellItem
 

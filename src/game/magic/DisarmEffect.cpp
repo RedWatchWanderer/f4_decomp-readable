@@ -315,13 +315,13 @@ unsigned char DisarmEffect_CheckTarget(CheckTargetArgs* arArgs)
 	unsigned __int64 v0 = arArgs->pTarget;
 	if (v0)
 	{
-	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
-	if (targetAsActor)
+	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(v0);
+	if (ptargetActor)
 	{
-	unsigned char canBeDisarmed = Actor_CanBeDisarmed(targetAsActor);
+	unsigned char canBeDisarmed = Actor_CanBeDisarmed(ptargetActor);
 	if ((unsigned char)canBeDisarmed)
 	{
-	unsigned short level = Actor_GetLevel(targetAsActor);
+	unsigned short level = Actor_GetLevel(ptargetActor);
 	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude((unsigned short)level, arArgs);
 	if ((unsigned char)checkTargetLevelMagnitude)
 	{
@@ -418,8 +418,8 @@ public:
 void DisarmEffect::Start()
 {
     flags |= 0x40;
-    Actor* actor = target->MagicTarget_GetTargetAsActor();
-    if (actor && actor->CanBeDisarmed())
+    Actor* ptargetActor = target->MagicTarget_GetTargetAsActor();
+    if (ptargetActor && ptargetActor->CanBeDisarmed())
     {
         fMagnitude = 1.0f;
         StaggerEffect::Start();

@@ -1134,16 +1134,16 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t ms);
 void DismemberStateRing::LockForIteration()
 {
     const uint64_t mask = 0xefffffffffffffffULL;
-    uint32_t spins = 0;
-    uint64_t exp = lock & mask;
-    uint64_t old = _InterlockedCompareExchange64(&lock, exp + 1, exp);
-    while (old != exp) {
+    uint32_t sleeper = 0;
+    uint64_t curr = lock & mask;
+    uint64_t witness = _InterlockedCompareExchange64(&lock, curr + 1, curr);
+    while (witness != curr) {
         uint32_t ms;
-        if (spins < 10000) { ++spins; ms = 0; }
+        if (sleeper < 10000) { ++sleeper; ms = 0; }
         else ms = 1;
         Sleep(ms);
-        exp = old & mask;
-        old = _InterlockedCompareExchange64(&lock, exp + 1, exp);
+        curr = witness & mask;
+        witness = _InterlockedCompareExchange64(&lock, curr + 1, curr);
     }
 }
 }   // namespace ns_BGSDismembermentManager_DismemberStateRing_LockForIteration
@@ -2729,20 +2729,20 @@ int BSDismember_lambda_d67a0c70_operator_call(Object* apArg1, Object2* apGeometr
 {
     __int64 tmp;
     StackObj20 tmp2;
-    void* result = NiObjectNET_GetOrCreateExtraData_lambda_fef31736(apGeometry, BSDismember_BSShaderDismembermentExtraData_sTag, &tmp);
-    BSDismember_BSShaderDismembermentExtraData_AddHitData(result, apArg1->m0);
+    void* pextra = NiObjectNET_GetOrCreateExtraData_lambda_fef31736(apGeometry, BSDismember_BSShaderDismembermentExtraData_sTag, &tmp);
+    BSDismember_BSShaderDismembermentExtraData_AddHitData(pextra, apArg1->m0);
     void* value6 = apGeometry->m138;
     if (apGeometry->m138 != 0)
     {
-        void* value3 = apGeometry->m138;
+        void* pprop = apGeometry->m138;
         void* result3 = apGeometry->m138->GetRTTI();
         if (result3 == BSLightingShaderProperty_ms_RTTI)
         {
             tmp2.m0 = apArg1->m8;
             tmp2.m8 = apArg1->m10;
-            NiObjectNET_GetOrCreateExtraData_lambda_d9a62709(value3, BSShaderMaterialExtraData_TagS, &tmp2);
+            NiObjectNET_GetOrCreateExtraData_lambda_d9a62709(pprop, BSShaderMaterialExtraData_TagS, &tmp2);
         }
-        value6 = value3;
+        value6 = pprop;
     }
     return BSVisit::Continue;
 }
@@ -2829,9 +2829,9 @@ struct Holder {
 
 extern "C" int BSDismember_lambda_ba8e1b11_operator_call(Holder* self, Obj* apChild)
 {
-    void* result = apChild->vtable->fn20(apChild);
-    if (result != nullptr) {
-        if (BSDismember_FindRootFunctor_DoFind(self->ptr, result)) {
+    void* pn = apChild->vtable->fn20(apChild);
+    if (pn != nullptr) {
+        if (BSDismember_FindRootFunctor_DoFind(self->ptr, pn)) {
             ++*self->counter;
         }
     }
@@ -3491,12 +3491,12 @@ extern uint8_t BSDismembermentExtraData_sTag;
 
 int BSDismember_lambda_a2c6cc6d_operator_call(void* unused, void* apGeometry)
 {
-    void* owner = 0;
+    void* pdismembermentExtra = 0;
     if (apGeometry != 0) {
-        owner = NiObjectNET_GetExtraData(apGeometry, &BSDismembermentExtraData_sTag);
-        if (owner != 0) {
+        pdismembermentExtra = NiObjectNET_GetExtraData(apGeometry, &BSDismembermentExtraData_sTag);
+        if (pdismembermentExtra != 0) {
             for (uint32_t i = 0; i < 16; i++) {
-                BSDismembermentExtraData_ClearAndDetachAllObjectsForBodyPart(owner, i);
+                BSDismembermentExtraData_ClearAndDetachAllObjectsForBodyPart(pdismembermentExtra, i);
             }
         }
     }
@@ -3600,10 +3600,10 @@ struct Found {
 
 extern "C" int BSDismember_lambda_ec2ceb63_operator_call(Cls* self, void* apChild)
 {
-    void* found = NiObjectNET_GetExtraData(apChild, &BSDismembermentLimbExtraData_sTag);
-    if (found != nullptr) {
+    void* pextra = NiObjectNET_GetExtraData(apChild, &BSDismembermentLimbExtraData_sTag);
+    if (pextra != nullptr) {
         Inner* inner = reinterpret_cast<Inner*>(self->unk08);
-        if (reinterpret_cast<Found*>(found)->unk18 == inner->unk8c) {
+        if (reinterpret_cast<Found*>(pextra)->unk18 == inner->unk8c) {
             void* newPtr = reinterpret_cast<NiObject*>(apChild)->IsNode();
             void** slot = self->unk00;
             void* oldPtr = *slot;
@@ -3793,10 +3793,10 @@ struct ObjectAttachmentVisitor
 
 uint32_t ObjectAttachmentVisitor::BSDismember_lambda_d62e5c9d_operator_call(SceneObject* apGeoemtry) const
 {
-    AttachmentList* attachments = NiObjectNET_GetExtraData(apGeoemtry, BSDismember_BSShaderDismembermentExtraData_sTag);
-    if (attachments && attachments->count > 0)
+    AttachmentList* pextra = NiObjectNET_GetExtraData(apGeoemtry, BSDismember_BSShaderDismembermentExtraData_sTag);
+    if (pextra && pextra->count > 0)
     {
-        BSDismember_BSShaderDismembermentExtraData_ChangeHitBone(attachments, 0, *value);
+        BSDismember_BSShaderDismembermentExtraData_ChangeHitBone(pextra, 0, *value);
     }
 
     BSDismember_AttachSkinPart(apGeoemtry, *update);
@@ -3831,10 +3831,10 @@ void BSDismember_AttachSkinPart(void* geometry, void* skinPart);
 
 int BSDismember_lambda_4d6011ae_operator_call(DismemberGeometryPair* pair, void* apGeoemtry)
 {
-    BSShaderDismembermentExtraData* extraData =
+    BSShaderDismembermentExtraData* pextra =
         (BSShaderDismembermentExtraData*)NiObjectNET_GetExtraData(apGeoemtry, BSDismember_BSShaderDismembermentExtraData_sTag);
-    if (extraData != nullptr && extraData->kHitDataSize > 0)
-        BSDismember_BSShaderDismembermentExtraData_ChangeHitBone(extraData, 0, *(void**)pair->geometry);
+    if (pextra != nullptr && pextra->kHitDataSize > 0)
+        BSDismember_BSShaderDismembermentExtraData_ChangeHitBone(pextra, 0, *(void**)pair->geometry);
     BSDismember_AttachSkinPart(apGeoemtry, *(void**)pair->skinPart);
     return BSVisit::Continue;
 }
@@ -5255,17 +5255,17 @@ uint64_t bhkNPCollisionObject_AccessBody(uint64_t);
 uint32_t BSDismember_lambda_39606f33_operator_call(uint64_t self, uint64_t apColObj)
 {
     if (!(apColObj == 0)) {
-        const uint64_t callResult1 = bhkNPCollisionObject_AccessBody(apColObj);
-        if (!(callResult1 == 0)) {
-            const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x44);
+        const uint64_t body = bhkNPCollisionObject_AccessBody(apColObj);
+        if (!(body == 0)) {
+            const uint32_t value2 = *reinterpret_cast<const uint32_t*>(body + 0x44);
             if (!((value2 & 0x1f00) != 0x100)) {
                 const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-                const uint16_t value4 = *reinterpret_cast<const uint16_t*>(callResult1 + 0x46);
+                const uint16_t value4 = *reinterpret_cast<const uint16_t*>(body + 0x46);
                 *reinterpret_cast<uint32_t*>(value3) = static_cast<uint32_t>(value4);
-                *reinterpret_cast<uint32_t*>(callResult1 + 0x40) = (*reinterpret_cast<const uint32_t*>(callResult1 + 0x40) | 0x10000000);
+                *reinterpret_cast<uint32_t*>(body + 0x40) = (*reinterpret_cast<const uint32_t*>(body + 0x40) | 0x10000000);
                 return BSVisit::Continue;
             }
-            *reinterpret_cast<uint32_t*>(callResult1 + 0x40) = (*reinterpret_cast<const uint32_t*>(callResult1 + 0x40) | 0x10000000);
+            *reinterpret_cast<uint32_t*>(body + 0x40) = (*reinterpret_cast<const uint32_t*>(body + 0x40) | 0x10000000);
             return BSVisit::Continue;
         }
         return BSVisit::Continue;
@@ -5285,12 +5285,12 @@ struct BSDismember_lambda_8108fa60_operator_call_Struct {
 extern "C" int32_t BSDismember_lambda_8108fa60_operator_call(BSDismember_lambda_8108fa60_operator_call_Struct* self, void* apColObj)
 {
     if (apColObj != nullptr) {
-        void* result = bhkNPCollisionObject_AccessBody(apColObj);
-        if (result != nullptr) {
+        void* body = bhkNPCollisionObject_AccessBody(apColObj);
+        if (body != nullptr) {
             uint32_t* ptr = self->unk00;
-            uint16_t value = *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(result) + 0x46);
+            uint16_t value = *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(body) + 0x46);
             if (value != *ptr) {
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 0x40) &= 0xEFFFFFFF;
+                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(body) + 0x40) &= 0xEFFFFFFF;
             }
         }
     }
@@ -5321,11 +5321,11 @@ void TaskQueueInterface_QueueBiped3DDetach(void* manager, uint32_t* id, void* ob
 int32_t BSDismember_lambda_10018551_operator_call(Filter* self, void* object)
 {
     if (object) {
-        Candidate* c = NiObjectNET_GetExtraData(object, &BSDismembermentLimbExtraData_sTag);
-        if (c) {
+        Candidate* pextra = NiObjectNET_GetExtraData(object, &BSDismembermentLimbExtraData_sTag);
+        if (pextra) {
             uint32_t wanted = *self->wanted;
-            if (c->id == wanted || wanted == (uint32_t)-1) {
-                switch (c->kind) {
+            if (pextra->id == wanted || wanted == (uint32_t)-1) {
+                switch (pextra->kind) {
                 case 1:
                 case 3: {
                     uint32_t id = *self->source;
@@ -5663,10 +5663,10 @@ void BSTBTreePolicy_ClearEachImpl_NiPointer(void* self, void* arFunctor, bool ab
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_NiPointer(self, base + 0x10, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x30);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x30);
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 8) = 0;
@@ -5682,10 +5682,10 @@ void BSTBTreePolicy_ClearEachImpl_BSDismember(void* self, void* arg, bool freeNo
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_BSDismember(self, base + 0x10, arg, freeNodes);
     if (freeNodes) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x30);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x30);
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
@@ -6912,13 +6912,13 @@ template <class F>
 BSContainer::ForEachResult NiNode::ForEachChild(const F& aFunctor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    unsigned int i = 0;
-    while (eResult == BSContainer::kContinue && i < m_kChildren.GetSize())
+    unsigned int uicurChild = 0;
+    while (eResult == BSContainer::kContinue && uicurChild < m_kChildren.GetSize())
     {
-        NiAVObject* pChild = m_kChildren.GetAt(i);
-        if (pChild)
-            eResult = aFunctor(pChild);
-        ++i;
+        NiAVObject* pchild = m_kChildren.GetAt(uicurChild);
+        if (pchild)
+            eResult = aFunctor(pchild);
+        ++uicurChild;
     }
     return eResult;
 }
@@ -7040,10 +7040,10 @@ template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_ccbfbb41<RemovePhysicsBa8e1b11>(RemovePhysicsBa8e1b11& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.freeIndex; ++i) {
-        NiAVObject* child = children.data[i].get();
-        if (child) {
-            result = functor(child);
+    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < children.freeIndex; ++uicurChild) {
+        NiAVObject* pchild = children.data[uicurChild].get();
+        if (pchild) {
+            result = functor(pchild);
         }
     }
     return result;
@@ -7108,18 +7108,18 @@ public:
 // Visits every child node with the functor.
 int NiNode::ForEachChild(CountRootsFunctor& aFunctor)
 {
-    uint32_t i = 0;
+    uint32_t uicurChild = 0;
     bool done = false;
     while (!done)
     {
-        if (i >= children.size)
+        if (uicurChild >= children.size)
             done = true;
         else
         {
-            NiAVObject* child = children.base[i];
-            if (child)
-                aFunctor(child);
-            ++i;
+            NiAVObject* pchild = children.base[uicurChild];
+            if (pchild)
+                aFunctor(pchild);
+            ++uicurChild;
         }
     }
     return BSContainer::Continue;
@@ -7377,23 +7377,23 @@ public:
 template <>
 BSContainer::ForEachResult NiNode::ForEachChild<lambda_ec2ceb6391c7248898396184d2381c55>(const lambda_ec2ceb6391c7248898396184d2381c55& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (unsigned int i = 0; eResult == BSContainer::Continue && i < m_kChildren.m_usSize; ++i)
+    BSContainer::ForEachResult econtinue = BSContainer::Continue;
+    for (unsigned int uicurChild = 0; econtinue == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild)
     {
-        NiAVObject* pChild = m_kChildren.m_pBase[i].m_pObject;
-        if (pChild)
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].m_pObject;
+        if (pchild)
         {
-            NiExtraData* pExtra = pChild->GetExtraData(BSDismembermentLimbExtraData_sTag);
+            NiExtraData* pExtra = pchild->GetExtraData(BSDismembermentLimbExtraData_sTag);
             if (pExtra && pExtra->uiUnk18 == aFunctor.pRequest->uiUnk8C)
             {
-                aFunctor.rspNode = pChild->IsNode();
-                eResult = BSContainer::Stop;
+                aFunctor.rspNode = pchild->IsNode();
+                econtinue = BSContainer::Stop;
             }
             else
-                eResult = BSContainer::Continue;
+                econtinue = BSContainer::Continue;
         }
     }
-    return eResult;
+    return econtinue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_ec2ceb63
 
@@ -10772,14 +10772,14 @@ extern "C" TargetStruct* BSTPoint3Base_float_operator_assign(TargetStruct* dest,
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSShaderTextureSet_operator_assign_BSDismember(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -10803,13 +10803,13 @@ struct ObjectPtr {
 ObjectPtr& ObjectPtr::NiPointer_BSSubIndexTriShape_operator_assign_BSDismember(const ObjectPtr& arPtr)
 {
     NiRefObject* replacement = arPtr.pointer;
-    NiRefObject* previous = pointer;
-    if (previous != replacement) {
+    NiRefObject* ptmp = pointer;
+    if (ptmp != replacement) {
         if (replacement)
             _InterlockedIncrement(&replacement->referenceCount);
         pointer = replacement;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0)
-            previous->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0)
+            ptmp->DeleteThis();
     }
     return *this;
 }
@@ -10833,16 +10833,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSSubIndexTriShape_operator_assign_BSDismember_2(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -10854,14 +10854,14 @@ RefCell42a* NiPointer_BSSubIndexTriShape_operator_assign_BSDismember_2(RefCell42
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_bhkNPCollisionObject_operator_assign_BSDismember(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -12942,13 +12942,13 @@ struct SlotArray
 
 void BSTArray_DestructItems_BSDismember(SlotArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Slot* slot = &array->slots[aiStartIndex];
+    Slot* ploc = &array->slots[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        NiRefObject* object = slot->object;
+        NiRefObject* object = ploc->object;
         if (object && _InterlockedDecrement((long*)&object->m_uiRefCount) == 0)
             object->DeleteThis();
-        ++slot;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_BSDismember
@@ -13223,18 +13223,18 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215FinalizeDismembermen
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleTESObjectREFRBSUntypedPointerHandle215FinalizeDismembermentDataEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215FinalizeDismembermentDataEntryKernel::BSTScatterTableKernel_GetNewEntry_FinalizeDismembermentData(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215FinalizeDismembermentDataEntry* apTable)
 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215FinalizeDismembermentDataEntry* entry = nullptr;
+    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215FinalizeDismembermentDataEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_FinalizeDismembermentData
 
@@ -13581,17 +13581,17 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_NiPointer(void* pool)
 {
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
+    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    if (presult != nullptr) {
         *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x30);
+            *reinterpret_cast<void**>(presult + 0x30);
     } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
+        presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
         *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
     }
-    *reinterpret_cast<void**>(node + 0x30) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
-    return node;
+    *reinterpret_cast<void**>(presult + 0x30) = nullptr;
+    *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_NiPointer
 
@@ -13601,17 +13601,17 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_BSDismember(void* pool)
 {
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
+    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    if (presult != nullptr) {
         *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x30);
+            *reinterpret_cast<void**>(presult + 0x30);
     } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
+        presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
         *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
     }
-    *reinterpret_cast<void**>(node + 0x30) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
-    return node;
+    *reinterpret_cast<void**>(presult + 0x30) = nullptr;
+    *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_BSDismember
 
@@ -13630,25 +13630,25 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long reserved = ring->readReserveIndex;
+    long i = ring->readReserveIndex;
     for (;;) {
-        if (reserved == ring->publishIndex)
+        if (i == ring->publishIndex)
             return 0;
-        if (_InterlockedCompareExchange(&ring->readReserveIndex, reserved + 1, reserved) == reserved)
+        if (_InterlockedCompareExchange(&ring->readReserveIndex, i + 1, i) == i)
             break;
-        reserved = ring->readReserveIndex;
+        i = ring->readReserveIndex;
     }
-    void* item = ring->slots[reserved & 0xff];
-    ring->slots[reserved & 0xff] = 0;
-    long read = ring->readIndex;
+    void* pelement = ring->slots[i & 0xff];
+    ring->slots[i & 0xff] = 0;
+    long j = ring->readIndex;
     while (!ring->slots[ring->readIndex & 0xff]) {
         if (ring->readIndex == ring->readReserveIndex)
             break;
-        if (_InterlockedCompareExchange(&ring->readIndex, read + 1, read) != read)
+        if (_InterlockedCompareExchange(&ring->readIndex, j + 1, j) != j)
             break;
-        read = ring->readIndex;
+        j = ring->readIndex;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BGSDismembermentManager
 
@@ -14124,9 +14124,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_FinalizeDismembermentData(Arg* a,
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_FinalizeDismembermentData(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_FinalizeDismembermentData(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_FinalizeDismembermentData(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_FinalizeDismembermentData
 

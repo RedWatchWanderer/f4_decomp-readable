@@ -1792,7 +1792,7 @@ uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uin
     uint8_t *v4;
     uint8_t *instance;
     char *v6;
-    float v7;
+    float fdistance;
 
     v1 = *(int64_t **)(self + -0x30);
     if (v1 != (int64_t *)0x0) {
@@ -1809,17 +1809,17 @@ uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uin
             v2 = *(int64_t *)(self + 0x20);
             if (v2 != 0) {
                 instance = (uint8_t *)BSAudioManager_QInstance();
-                v7 = ((BSAudioManager *)(instance))->GetListenerDistance(*(NiPoint3 const *)((uint8_t *)(v2 + 0xa0)));
+                fdistance = ((BSAudioManager *)(instance))->GetListenerDistance(*(NiPoint3 const *)((uint8_t *)(v2 + 0xa0)));
             }
             else {
-                v7 = 0.0f;
+                fdistance = 0.0f;
             }
-            SoundHandle home_8;
+            SoundHandle handle;
             v6 = ((char *)(((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QString()));
             instance = (uint8_t *)BSAudioManager_QInstance();
-            ((BSAudioManager *)(instance))->GetSoundHandleByName(*(BSSoundHandle *)((uint8_t *)&home_8), (char const *)(v6), v7, 0x10, (BSISoundDescriptor::ExtraResolutionData *)((uint8_t *)0x0));
-            ((BSSoundHandle *)((uint8_t *)&home_8))->SetObjectToFollow((NiAVObject *)(*(uint8_t **)(self + 0x20)));
-            ((BSSoundHandle *)((uint8_t *)&home_8))->Play();
+            ((BSAudioManager *)(instance))->GetSoundHandleByName(*(BSSoundHandle *)((uint8_t *)&handle), (char const *)(v6), fdistance, 0x10, (BSISoundDescriptor::ExtraResolutionData *)((uint8_t *)0x0));
+            ((BSSoundHandle *)((uint8_t *)&handle))->SetObjectToFollow((NiAVObject *)(*(uint8_t **)(self + 0x20)));
+            ((BSSoundHandle *)((uint8_t *)&handle))->Play();
             return 0;
         }
         return 0;
@@ -2279,16 +2279,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_SummonPlacementEffect_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

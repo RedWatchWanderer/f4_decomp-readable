@@ -350,14 +350,14 @@ void NiFloatInterpolator_SetPoseValue(NiInterpolator* interpolator, float value)
 // interpolator (when it is a NiFloatInterpolator) the controlled float of the extra data as its pose value.
 void NiFloatsExtraDataController_SynchronizePoseInterpolator(NiFloatsExtraDataController* controller, NiInterpolator* pkInterp)
 {
-    NiInterpolator* target;
+    NiInterpolator* pkFloatInterp;
     if (!pkInterp) {
-        target = 0;
+        pkFloatInterp = 0;
     } else {
         bool kind = IsKindOf(&NiFloatInterpolator_ms_RTTI, pkInterp);
-        target = kind ? pkInterp : 0;
+        pkFloatInterp = kind ? pkInterp : 0;
     }
-    NiFloatInterpolator_SetPoseValue(target, NiFloatsExtraData_GetValue(controller->m_spExtraData, controller->m_iFloatsExtraDataIndex));
+    NiFloatInterpolator_SetPoseValue(pkFloatInterp, NiFloatsExtraData_GetValue(controller->m_spExtraData, controller->m_iFloatsExtraDataIndex));
 }
 }   // namespace ns_NiFloatsExtraDataController_SynchronizePoseInterpolator
 

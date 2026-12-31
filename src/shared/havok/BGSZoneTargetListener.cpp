@@ -240,19 +240,19 @@ public:
 TargetEntry* ZoneEntry::AddTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget,
                                   hknpBodyId aBodyId, unsigned int aiFlags, bool& arbAdded)
 {
-    TargetEntry* pEntry = pTargets ? static_cast<TargetEntry*>(pTargets->GetEntry(ahTarget)) : 0;
+    TargetEntry* pa = pTargets ? static_cast<TargetEntry*>(pTargets->GetEntry(ahTarget)) : 0;
 
-    arbAdded = (pEntry == 0);
+    arbAdded = (pa == 0);
 
-    if (!pEntry)
+    if (!pa)
     {
-        pEntry = new TargetEntry(ahTarget, aBodyId);
-        pEntry->SetFlags(aiFlags, true);
-        pEntry->SetNext(pTargets);
-        pTargets = pEntry;
+        pa = new TargetEntry(ahTarget, aBodyId);
+        pa->SetFlags(aiFlags, true);
+        pa->SetNext(pTargets);
+        pTargets = pa;
     }
 
-    return pEntry;
+    return pa;
 }
 }   // namespace ns_ZoneEntry_AddTarget
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -395,11 +395,11 @@ public:
 };
 
 void ZoneEntry::ZoneEntry_EmptyList() {
-    TargetEntry* p = pTargets;
-    while (p) {
-        TargetEntry* next = p->pNext;
-        p->Destroy(1);
-        p = next;
+    TargetEntry* pa = pTargets;
+    while (pa) {
+        TargetEntry* pnext = pa->pNext;
+        pa->Destroy(1);
+        pa = pnext;
     }
     pTargets = 0;
 }
@@ -507,7 +507,7 @@ void BGSZoneTargetListener::RemoveTarget(BSPointerHandle<TESObjectREFR> ahTarget
     if (ahTarget) {
         ZoneEntry* pEntry = pZones;
         while (pEntry) {
-            ZoneEntry* pNext = pEntry->pNext;
+            ZoneEntry* pnext = pEntry->pNext;
             if (ahTarget) {
                 if (pEntry->pTargets) {
                     pEntry->RemoveTarget(ahTarget);
@@ -531,7 +531,7 @@ void BGSZoneTargetListener::RemoveTarget(BSPointerHandle<TESObjectREFR> ahTarget
                     delete pEntry;
                 }
             }
-            pEntry = pNext;
+            pEntry = pnext;
         }
     }
 }
@@ -552,14 +552,14 @@ struct BGSZoneTargetListener {
 
 extern "C" void BGSZoneTargetListener_EmptyList(BGSZoneTargetListener* self)
 {
-    ZoneEntry* node = self->pZones;
-    if (node != nullptr) {
+    ZoneEntry* pt = self->pZones;
+    if (pt != nullptr) {
         do {
-            void** vtbl = node->vtable;
-            ZoneEntry* next = node->pNext;
-            reinterpret_cast<void(__fastcall*)(ZoneEntry*, int)>(vtbl[0])(node, 1);
-            node = next;
-        } while (node != nullptr);
+            void** vtbl = pt->vtable;
+            ZoneEntry* pnext = pt->pNext;
+            reinterpret_cast<void(__fastcall*)(ZoneEntry*, int)>(vtbl[0])(pt, 1);
+            pt = pnext;
+        } while (pt != nullptr);
     }
     self->pZones = nullptr;
 }
@@ -1509,16 +1509,16 @@ void* bhkTTNode_RemoveFromList(Node* self, Node* apHead)
     if (self == apHead)
         return self->m_p10;
 
-    Node* cur = apHead;
-    while (cur != NULL)
+    Node* pprev = apHead;
+    while (pprev != NULL)
     {
-        Node* next = cur->m_p10;
-        if (self == next)
+        Node* pnext = pprev->m_p10;
+        if (self == pnext)
         {
-            cur->m_p10 = next->m_p10;
+            pprev->m_p10 = pnext->m_p10;
             break;
         }
-        cur = next;
+        pprev = pnext;
     }
 
     return apHead;

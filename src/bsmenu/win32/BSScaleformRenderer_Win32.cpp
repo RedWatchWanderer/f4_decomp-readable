@@ -385,16 +385,16 @@ void BSScaleformRenderer::SetCurrentRenderTarget()
 	BSGraphics::CheckCurrentThread();
 	if (bInitialized)
 	{
-		const int target = BSGraphics_gRenderTargetManager.QCurrentPlatformRenderTarget();
-		if (!pRenderTargets[target])
+		const int irt = BSGraphics_gRenderTargetManager.QCurrentPlatformRenderTarget();
+		if (!pRenderTargets[irt])
 		{
-			Scaleform::Render::HAL* hal = spRenderer->GetHAL();
-			const int depthTarget = BSGraphics_gRenderTargetManager.QCurrentPlatformDepthStencilTarget();
-			ID3D11View* color = BSGraphics_gRenderer_global.GetScaleformSurfaceType(target);
-			ID3D11View* depth = BSGraphics_gRenderer_global.GetScaleformDepthSurfaceType(depthTarget);
-			pRenderTargets[target] = hal->CreateRenderTarget(color, depth);
+			Scaleform::Render::HAL* phal = spRenderer->GetHAL();
+			const int ids = BSGraphics_gRenderTargetManager.QCurrentPlatformDepthStencilTarget();
+			ID3D11View* prtv = BSGraphics_gRenderer_global.GetScaleformSurfaceType(irt);
+			ID3D11View* pdsv = BSGraphics_gRenderer_global.GetScaleformDepthSurfaceType(ids);
+			pRenderTargets[irt] = phal->CreateRenderTarget(prtv, pdsv);
 		}
-		spRenderer->GetHAL()->SetRenderTarget(pRenderTargets[target], false);
+		spRenderer->GetHAL()->SetRenderTarget(pRenderTargets[irt], false);
 	}
 }
 
@@ -2549,12 +2549,12 @@ extern uint64_t Scaleform_Render_TextureManager_mapTexture_uint(uint64_t, uint64
 
 uint64_t BSScaleformTextureManager_mapTexture(uint64_t self,uint64_t p,uint32_t mipLevel,uint32_t levelCount)
 {
-  uint64_t uint;
+  uint64_t preturnTex;
 
   BSGraphics_Renderer_Lock((uint64_t)(BSGraphics_gRenderer));
-  uint = Scaleform_Render_TextureManager_mapTexture_uint((uint64_t)(self), (uint64_t)(p), (uint64_t)(mipLevel), (uint64_t)(levelCount));
+  preturnTex = Scaleform_Render_TextureManager_mapTexture_uint((uint64_t)(self), (uint64_t)(p), (uint64_t)(mipLevel), (uint64_t)(levelCount));
   BSGraphics_Renderer_Unlock((uint64_t)(BSGraphics_gRenderer));
-  return uint;
+  return preturnTex;
 }
 
 // @f4 0x14204f520  Scaleform/src/render/Render_Image.h:1223

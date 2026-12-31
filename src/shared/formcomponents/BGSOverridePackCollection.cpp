@@ -124,15 +124,15 @@ public:
 
 void BGSOverridePackCollection::CopyComponent(BaseFormComponent* copy)
 {
-    BGSOverridePackCollection* other = dynamic_cast<BGSOverridePackCollection*>(copy);
-    if (other)
+    BGSOverridePackCollection* pcopy = dynamic_cast<BGSOverridePackCollection*>(copy);
+    if (pcopy)
     {
-        spectatorOverRidePackList = other->spectatorOverRidePackList;
-        observeCorpseOverRidePackList = other->observeCorpseOverRidePackList;
-        guardWarnOverRidePackList = other->guardWarnOverRidePackList;
-        enterCombatOverRidePackList = other->enterCombatOverRidePackList;
-        followerCommandPackList = other->followerCommandPackList;
-        elevatorOverRidePackList = other->elevatorOverRidePackList;
+        spectatorOverRidePackList = pcopy->spectatorOverRidePackList;
+        observeCorpseOverRidePackList = pcopy->observeCorpseOverRidePackList;
+        guardWarnOverRidePackList = pcopy->guardWarnOverRidePackList;
+        enterCombatOverRidePackList = pcopy->enterCombatOverRidePackList;
+        followerCommandPackList = pcopy->followerCommandPackList;
+        elevatorOverRidePackList = pcopy->elevatorOverRidePackList;
     }
 }
 

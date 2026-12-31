@@ -1611,10 +1611,10 @@ extern void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAlloc
 // silent no-op.
 void NavMeshObstacleManager_GatherObstaclesForReferenceID(uint32_t aRefID, bool abGatherAll, ItemList* arOUTspObstaclesA)
 {
-    TESForm* form = TESForm_GetFormByNumericID(aRefID);
-    if (form == 0)
+    TESForm* pform = TESForm_GetFormByNumericID(aRefID);
+    if (pform == 0)
         return;
-    void* target = form->v51();
+    void* target = pform->v51();
     if (target == 0)
         return;
     NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(target, abGatherAll, arOUTspObstaclesA);
@@ -2806,12 +2806,12 @@ extern "C" void NavMeshObstacleManager_RemoveObstacleFromUpdateList(void* self, 
 
 extern "C" void NavMeshObstacleManager_onBodyDeactivatedEvent(NavMeshObstacleManager* self, const hknpEventHandlerInput* input, uint8_t* eventIn)
 {
-    void* result = bhkNPCollisionObject_Getbhk_hknpBSWorld(input->m_world, eventIn + 8);
-    if (result != nullptr) {
+    void* pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(input->m_world, eventIn + 8);
+    if (pcolObj != nullptr) {
         if (eventIn[0xc] != 0) {
-            NavMeshObstacleManager_AddObstacleToUpdateList(self, result);
+            NavMeshObstacleManager_AddObstacleToUpdateList(self, pcolObj);
         } else {
-            NavMeshObstacleManager_RemoveObstacleFromUpdateList(self, result);
+            NavMeshObstacleManager_RemoveObstacleFromUpdateList(self, pcolObj);
         }
     }
 }
@@ -2951,13 +2951,13 @@ extern float fObstacleManagerMinWidthS_uValue_str;
 void NavMeshObstacleManager::UpdateObstacleActiveStatus(NiPointer<BSNavmeshObstacleData>& aspObstacle)
 {
     BSNavmeshObstacleData* pObstacle = aspObstacle;
-    const float fMinHeight = fObstacleManagerMinHeightS_uValue_str;
-    const float fMinWidth = fObstacleManagerMinWidthS_uValue_str;
+    const float fminHeight = fObstacleManagerMinHeightS_uValue_str;
+    const float fminWidth = fObstacleManagerMinWidthS_uValue_str;
     hkVector4f kSize = pObstacle->m_worldAabb.m_max - pObstacle->m_worldAabb.m_min;
 
-    if (kSize.m_quad.m128_f32[2] >= fMinHeight * 2.0f
-        || (kSize.m_quad.m128_f32[2] >= fMinHeight
-            && (kSize.m_quad.m128_f32[0] >= fMinWidth || kSize.m_quad.m128_f32[1] >= fMinWidth)))
+    if (kSize.m_quad.m128_f32[2] >= fminHeight * 2.0f
+        || (kSize.m_quad.m128_f32[2] >= fminHeight
+            && (kSize.m_quad.m128_f32[0] >= fminWidth || kSize.m_quad.m128_f32[1] >= fminWidth)))
     {
         pObstacle->m_bActive = true;
     }
@@ -5212,9 +5212,9 @@ struct ItemListOwner
 uint32_t ItemListOwner::NiNode_ForEachChild_lambda_64e5c9ff(AnyItemFunctor& a_functor)
 {
 	uint32_t result = 1;
-	for (uint32_t i = 0; result == 1 && i < count; ++i) {
-		if (items[i])
-			result = a_functor(items[i]);
+	for (uint32_t uicurChild = 0; result == 1 && uicurChild < count; ++uicurChild) {
+		if (items[uicurChild])
+			result = a_functor(items[uicurChild]);
 	}
 	return result;
 }
@@ -5336,10 +5336,10 @@ template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_7346a7c8<GatherObstacles8bb11850>(GatherObstacles8bb11850& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.freeIndex; ++i) {
-        NiAVObject* child = children.data[i].get();
-        if (child) {
-            result = functor(child);
+    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < children.freeIndex; ++uicurChild) {
+        NiAVObject* pchild = children.data[uicurChild].get();
+        if (pchild) {
+            result = functor(pchild);
         }
     }
     return result;
@@ -5463,10 +5463,10 @@ template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_8bb11850<GatherObstacles8bb11850>(GatherObstacles8bb11850& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.freeIndex; ++i) {
-        NiAVObject* child = children.data[i].get();
-        if (child) {
-            result = functor(child);
+    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < children.freeIndex; ++uicurChild) {
+        NiAVObject* pchild = children.data[uicurChild].get();
+        if (pchild) {
+            result = functor(pchild);
         }
     }
     return result;
@@ -8565,16 +8565,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSNavmeshObstacleCoverData_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -8601,15 +8601,15 @@ struct RefCountedHandle {
 
 RefCountedHandle& RefCountedHandle::NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager(const RefCountedHandle& other) {
     RefCountedObject* newObject = other.object;
-    RefCountedObject* oldObject = this->object;
-    if (oldObject == newObject)
+    RefCountedObject* ptmp = this->object;
+    if (ptmp == newObject)
         return *this;
     if (newObject)
         _InterlockedIncrement(&newObject->refCount);
     this->object = newObject;
-    if (oldObject) {
-        if (_InterlockedDecrement(&oldObject->refCount) == 0)
-            oldObject->release();
+    if (ptmp) {
+        if (_InterlockedDecrement(&ptmp->refCount) == 0)
+            ptmp->release();
     }
     return *this;
 }
@@ -8633,16 +8633,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -10160,20 +10160,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_ObstacleTaskData(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ObstacleTaskData
 
@@ -10198,20 +10198,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSNavmeshReferenceObstacleArray(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshReferenceObstacleArray
 
@@ -10242,20 +10242,20 @@ struct ObstacleTableKernel
 ObstacleTableEntry* ObstacleTableKernel::BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObject_BSTSetKeyValuePolicy(ObstacleTableEntry* apTable)
 {
     unsigned int freeCount = uiFree;
-    ObstacleTableEntry* result = nullptr;
+    ObstacleTableEntry* presult = nullptr;
     if (freeCount != 0)
     {
-        unsigned int mask = uiSize - 1;
+        unsigned int uimask = uiSize - 1;
         do
         {
-            uiLastFree = mask & (uiLastFree - 1);
-            ObstacleTableEntry* entry = &apTable[uiLastFree];
-            if (entry->pNext == nullptr)
-                result = entry;
-        } while (result == nullptr);
+            uiLastFree = uimask & (uiLastFree - 1);
+            ObstacleTableEntry* pentry = &apTable[uiLastFree];
+            if (pentry->pNext == nullptr)
+                presult = pentry;
+        } while (presult == nullptr);
         uiFree = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObject_BSTSetKeyValuePolicy
 
@@ -10280,20 +10280,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObject_BSNavmeshObstacleData(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObject_BSNavmeshObstacleData
 
@@ -11819,15 +11819,15 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_hknpEventHandlerInput_NavMeshObstacleManager(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t typeMatch = (methodLength == 0x10);
+    uint8_t sizeMatch = (methodLength == 0x10);
     uint64_t value = methodData->unk00;
-    uint8_t match;
+    uint8_t addrMatch;
     if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
-        match = 1;
+        addrMatch = 1;
     } else {
-        match = 0;
+        addrMatch = 0;
     }
-    if (typeMatch && match) {
+    if (sizeMatch && addrMatch) {
         return 1;
     }
     return 0;
@@ -11852,15 +11852,15 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_hknpBodyId_NavMeshObstacleManager(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t typeMatch = (methodLength == 0x10);
+    uint8_t sizeMatch = (methodLength == 0x10);
     uint64_t value = methodData->unk00;
-    uint8_t match;
+    uint8_t addrMatch;
     if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
-        match = 1;
+        addrMatch = 1;
     } else {
-        match = 0;
+        addrMatch = 0;
     }
-    if (typeMatch && match) {
+    if (sizeMatch && addrMatch) {
         return 1;
     }
     return 0;

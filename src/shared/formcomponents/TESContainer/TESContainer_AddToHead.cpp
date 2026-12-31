@@ -51,12 +51,12 @@ public:
 // src: PC_PDB_2019 0x14014f430
 void TESContainer::AddToHead(ContainerObject* apObject)
 {
-    ContainerObject** pNewObjects = new ContainerObject*[uiNumContainerObjects + 1];
-    pNewObjects[0] = apObject;
+    ContainerObject** ppnewobjects = new ContainerObject*[uiNumContainerObjects + 1];
+    ppnewobjects[0] = apObject;
     for (unsigned int i = 0; i < uiNumContainerObjects; ++i) {
-        pNewObjects[i + 1] = pContainerObjectsA[i];
+        ppnewobjects[i + 1] = pContainerObjectsA[i];
     }
     delete[] pContainerObjectsA;
     ++uiNumContainerObjects;
-    pContainerObjectsA = pNewObjects;
+    pContainerObjectsA = ppnewobjects;
 }

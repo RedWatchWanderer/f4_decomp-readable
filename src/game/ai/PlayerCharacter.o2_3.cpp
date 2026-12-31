@@ -3738,16 +3738,16 @@ struct PointerMap
 };
 void __thiscall PointerMap::NiTMapBase_RemoveAll_uchar()
 {
-    unsigned int index;
+    unsigned int i;
 
-    for (index = 0; index < this->unk04; ++index)
+    for (i = 0; i < this->unk04; ++i)
     {
-        while (this->unk08[index] != 0)
+        while (this->unk08[i] != 0)
         {
-            MapEntry* item = this->unk08[index];
-            this->unk08[index] = this->unk08[index]->next;
-            this->vf10(item);
-            this->vf18(item);
+            MapEntry* pkSave = this->unk08[i];
+            this->unk08[i] = this->unk08[i]->next;
+            this->vf10(pkSave);
+            this->vf18(pkSave);
         }
     }
 
@@ -4896,20 +4896,20 @@ struct List {
 
 extern "C" void BSSimpleList_Crime_RemoveHead(List* self, void (*apDeallocateFn)(void*, void*), void* apArg)
 {
-    Node* node = self->tail;
-    if (node != nullptr) {
-        self->tail = node->prev;
-        self->head = node->next;
-        node->prev = nullptr;
+    Node* pkNext = self->tail;
+    if (pkNext != nullptr) {
+        self->tail = pkNext->prev;
+        self->head = pkNext->next;
+        pkNext->prev = nullptr;
         if (apDeallocateFn != nullptr) {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
             return;
         }
-        BSSimpleList_Crime_dtor(node);
+        BSSimpleList_Crime_dtor(pkNext);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
         return;
     }
     self->head = nullptr;
@@ -5808,7 +5808,7 @@ namespace ns_NiTMapBase_SetAt_uchar {
 // Reference: FNV nitmapbase.cpp insertion; target key is 32-bit and value is one byte.
 struct Node {Node* next;unsigned int key;unsigned char value;};
 struct Map {virtual void slot0();virtual unsigned int Hash(unsigned int);virtual bool Equals(unsigned int,unsigned int);virtual void Initialize(Node*,unsigned int,unsigned char);virtual void ClearValue();virtual Node* Allocate();unsigned int buckets;Node** table;unsigned int count;void NiTMapBase_SetAt_uchar(unsigned int,unsigned char);};
-void Map::NiTMapBase_SetAt_uchar(unsigned int key,unsigned char val){unsigned int index=Hash(key);Node* item=table[index];while(item){if(Equals(key,item->key)){item->value=val;return;}item=item->next;}item=Allocate();Initialize(item,key,val);item->next=table[index];table[index]=item;++count;}
+void Map::NiTMapBase_SetAt_uchar(unsigned int key,unsigned char val){unsigned int uiIndex=Hash(key);Node* pkItem=table[uiIndex];while(pkItem){if(Equals(key,pkItem->key)){pkItem->value=val;return;}pkItem=pkItem->next;}pkItem=Allocate();Initialize(pkItem,key,val);pkItem->next=table[uiIndex];table[uiIndex]=pkItem;++count;}
 }   // namespace ns_NiTMapBase_SetAt_uchar
 
 // @f4 0x140ef5000  bscore/BSTScatterTable.h:1077
@@ -6759,12 +6759,12 @@ public:
 
 int NamedObject::BSStringT_char_260_FixedLengthMemoryManagementPol_StrCmp(const char* other, bool ignoreCase)
 {
-    const char* mine = name ? name : "";
+    const char* pstr = name ? name : "";
     if (other)
     {
         if (ignoreCase)
-            return _stricmp(mine, other);
-        return strcmp(mine, other);
+            return _stricmp(pstr, other);
+        return strcmp(pstr, other);
     }
     return name != 0;
 }

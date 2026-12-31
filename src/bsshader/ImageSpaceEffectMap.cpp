@@ -110,11 +110,11 @@ void ImageSpaceShaderParam_SetPixelConstant_2(void* shader, int index, float x, 
 // (the effect parameters the slot is given) is not used here.
 bool ImageSpaceEffectMap_UpdateParams(ImageSpaceEffectMapView* effect, void* parameters)
 {
-    void* shader = effect->shaders[0];
+    void* pparam = effect->shaders[0];
     int width;
-    int height;
-    ImageSpaceTexture_GetDimensions(effect->input->texture, &width, &height);
-    ImageSpaceShaderParam_SetPixelConstant_2(shader, 0, 1.0f / (float)width, 1.0f / (float)height, 0.0f, 0.0f);
+    int iheight;
+    ImageSpaceTexture_GetDimensions(effect->input->texture, &width, &iheight);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, 1.0f / (float)width, 1.0f / (float)iheight, 0.0f, 0.0f);
     return true;
 }
 

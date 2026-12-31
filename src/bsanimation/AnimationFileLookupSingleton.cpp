@@ -664,19 +664,19 @@ bool ReadAnimiationFileData(BSResourceNiBinaryStream* arGeneratorDataFile, uint3
         if (*arVersion >= 3)
             BSResourceNiBinaryStream_GetLine(arGeneratorDataFile, aReadFilename, 0x400, 10);
         BSResourceNiBinaryStream_GetLine(arGeneratorDataFile, readData, 0x400, 10);
-        unsigned int uiNumFiles = atoi(readData);
+        unsigned int uinumFiles = atoi(readData);
 
         {
             HeapAllocatorFunctor arFunctor(arFilesInProjectA);
             BSTArrayBase_SetAllocSize(&arFilesInProjectA->base,
                           *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&arFunctor),
-                          arFilesInProjectA->allocator.capacity, uiNumFiles, 8);
+                          arFilesInProjectA->allocator.capacity, uinumFiles, 8);
         }
 
-        bool bResult = uiNumFiles != 0;
-        if (uiNumFiles != 0)
+        bool returnVal = uinumFiles != 0;
+        if (uinumFiles != 0)
         {
-            int64_t iNumFiles = uiNumFiles;
+            int64_t iNumFiles = uinumFiles;
             do
             {
                 BSResourceNiBinaryStream_GetLine(arGeneratorDataFile, readData, 0x400, 10);
@@ -694,9 +694,9 @@ bool ReadAnimiationFileData(BSResourceNiBinaryStream* arGeneratorDataFile, uint3
                 }
             }
             while (--iNumFiles != 0);
-            return bResult;
+            return returnVal;
         }
-        return bResult;
+        return returnVal;
     }
     return false;
 }
@@ -800,18 +800,18 @@ uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_char_AnimationFileLook
 {
     HeapAllocatorFunctor functor(aArray);
     uint32_t capacity = aArray->allocator.capacity;
-    uint32_t index = aArray->base.AddUninitialized(
+    uint32_t iindex = aArray->base.AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor),
         capacity, 8);
     functor.vftable = BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (index != 0xFFFFFFFFu)
+    if (iindex != 0xFFFFFFFFu)
     {
-        BSFixedStringSlot* slot = reinterpret_cast<BSFixedStringSlot*>(aArray->allocator.data) + index;
+        BSFixedStringSlot* slot = reinterpret_cast<BSFixedStringSlot*>(aArray->allocator.data) + iindex;
         if (slot != nullptr)
             BSFixedString_ctor_char(slot, aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_char_AnimationFileLookupSingleton
 
@@ -1946,18 +1946,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_BSTArray(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_BSTArray
 
@@ -1988,7 +1988,7 @@ struct AnimationFileLookupScatterTable {
 AnimationFileLookupEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTArray(AnimationFileLookupScatterTable* thisptr, AnimationFileLookupEntry* apTable)
 {
     unsigned int uiFree = thisptr->uiFree;
-    AnimationFileLookupEntry* result = nullptr;
+    AnimationFileLookupEntry* presult = nullptr;
     if (uiFree != 0)
     {
         unsigned int uiMask = thisptr->uiSize - 1;
@@ -1996,11 +1996,11 @@ AnimationFileLookupEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTArr
         {
             thisptr->uiLastFree = (thisptr->uiLastFree - 1) & uiMask;
             if (apTable[thisptr->uiLastFree].pNext == nullptr)
-                result = &apTable[thisptr->uiLastFree];
-        } while (result == nullptr);
+                presult = &apTable[thisptr->uiLastFree];
+        } while (presult == nullptr);
         thisptr->uiFree = uiFree - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTArray
 

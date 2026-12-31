@@ -106,13 +106,13 @@ struct RegSettingCollection {
 };
 bool RegSettingCollection::Open(bool create)
 {
-    DWORD disposition;
-    bool result = false;
+    DWORD dwthrowAway;
+    bool bres = false;
     if (create)
-        result = RegCreateKeyExA(HKEY_LOCAL_MACHINE, keyName, 0, 0, 0, KEY_ALL_ACCESS, 0, &handle, &disposition) == 0;
+        bres = RegCreateKeyExA(HKEY_LOCAL_MACHINE, keyName, 0, 0, 0, KEY_ALL_ACCESS, 0, &handle, &dwthrowAway) == 0;
     else
-        result = RegOpenKeyExA(HKEY_LOCAL_MACHINE, keyName, 0, KEY_ALL_ACCESS, &handle) == 0;
-    return result;
+        bres = RegOpenKeyExA(HKEY_LOCAL_MACHINE, keyName, 0, KEY_ALL_ACCESS, &handle) == 0;
+    return bres;
 }
 
 // @f4 0x141cf79d0  bsmain/XRegSetting.cpp:206
@@ -127,9 +127,9 @@ struct RegSettingCollection {
 extern "C" bool RegSettingCollection_Close(RegSettingCollection* self) {
     void* key = self->pHandle;
     if (key != nullptr) {
-        bool success = (RegCloseKey(key) == 0);
+        bool bres = (RegCloseKey(key) == 0);
         self->pHandle = nullptr;
-        return success;
+        return bres;
     }
 
     return true;
@@ -153,9 +153,9 @@ struct Setting
 // Maps the request's state: 3 when idle, 1 when finished (state 6), 4 otherwise.
 int Setting::RegSettingCollection_GetType()
 {
-    int state = Setting_DataType(pKey);
-    if (state)
-        return state != 6 ? 4 : 1;
+    int etype = Setting_DataType(pKey);
+    if (etype)
+        return etype != 6 ? 4 : 1;
     return 3;
 }
 }   // namespace ns_RegSettingCollection_GetType

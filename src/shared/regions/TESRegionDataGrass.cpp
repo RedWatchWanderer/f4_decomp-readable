@@ -201,9 +201,9 @@ struct TESRegionDataGrass
 
 TESRegionDataGrass* TESRegionDataGrass_Blend(TESRegionDataGrass* object, void* apRegionData)
 {
-    TESRegionDataGrass* result = object->Copy();
-    result->BlendInto(apRegionData, 2);
-    return result;
+    TESRegionDataGrass* pdata = object->Copy();
+    pdata->BlendInto(apRegionData, 2);
+    return pdata;
 }
 }   // namespace ns_TESRegionDataGrass_Blend
 

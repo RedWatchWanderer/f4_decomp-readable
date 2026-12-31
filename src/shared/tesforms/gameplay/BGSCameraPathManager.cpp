@@ -409,15 +409,15 @@ public:
 // src: PC_PDB_2019 0x1404a20e0
 void BGSCameraPathManager::DestroyRootPathArrayForms()
 {
-    unsigned int uiCount = PathArray.GetSize();
-    for (unsigned int i = 0; i < uiCount; i++)
+    unsigned int icount = PathArray.GetSize();
+    for (unsigned int i = 0; i < icount; i++)
     {
         BGSCameraPath* pPath = dynamic_cast<BGSCameraPath*>(PathArray.GetFormAt(i));
         if (pPath)
             delete pPath;
     }
-    unsigned int uiLoaded = LoadedPathArray.GetSize();
-    for (unsigned int i = 0; i < uiLoaded; i++)
+    unsigned int isize = LoadedPathArray.GetSize();
+    for (unsigned int i = 0; i < isize; i++)
     {
         BGSCameraPath* pPath = LoadedPathArray.GetAt(i);
         if (pPath)
@@ -781,24 +781,24 @@ extern "C" void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(
     }
     uint16_t di = 0;
     if (ax != 0) {
-        uint16_t cx = di;
-        uint16_t r8w = di;
+        uint16_t i = di;
+        uint16_t j = di;
         if (di < dx) {
             do {
                 void** data2 = self->data;
-                void* rdx = data2[cx];
+                void* rdx = data2[i];
                 if (rdx != nullptr) {
-                    if (data2[r8w] != rdx) {
-                        data2[r8w] = rdx;
+                    if (data2[j] != rdx) {
+                        data2[j] = rdx;
                     }
-                    ++r8w;
+                    ++j;
                 }
-                ++cx;
-            } while (cx < self->unk12);
+                ++i;
+            } while (i < self->unk12);
         }
     }
     uint16_t ax2 = self->unk14;
-    void** rsi = self->data;
+    void** pSaveBase = self->data;
     self->unk12 = ax2;
     self->unk10 = ax2;
     if (ax2 != 0) {
@@ -808,13 +808,13 @@ extern "C" void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(
             do {
                 uint16_t idx = di;
                 ++di;
-                self->data[idx] = rsi[idx];
+                self->data[idx] = pSaveBase[idx];
             } while (di < self->unk12);
         }
     } else {
         self->data = nullptr;
     }
-    NiFree_NiMemoryDefines(rsi);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact
 
@@ -908,14 +908,14 @@ void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(PointerArra
         array->size = uiMaxSize;
     }
 
-    void** oldData = array->data;
+    void** pSaveBase = array->data;
     array->capacity = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
         array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = oldData[i];
+            array->data[i] = pSaveBase[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
             array->data[j] = 0;
     }
@@ -924,7 +924,7 @@ void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(PointerArra
         array->data = 0;
     }
 
-    NiFree_NiMemoryDefines(oldData);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize
 

@@ -2002,12 +2002,12 @@ NiPoint3 NiPoint3::NiColor_operator_div(float divisor) const
 // @f4 0x14054b9e0  bscore/bsttuple.h:128
 int TupleUtils_FirstObjectSortingFunctor_operator_call(void* object, const float& left, const float& right)
 {
-    int result = 0;
+    int iret = 0;
     if (left > right)
         return 1;
     if (right > left)
-        result = -1;
-    return result;
+        iret = -1;
+    return iret;
 }
 
 // @f4 0x14054ba00  bscore/bsttuple.h:265
@@ -5441,10 +5441,10 @@ struct BSScript_VariableArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void BSScript_VariableArrayScrap::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSScript_Variable* item = &static_cast<BSScript_Variable*>(data)[aiStartIndex];
+    BSScript_Variable* ploc = &static_cast<BSScript_Variable*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->BSScript_Variable_Cleanup();
-        ++item;
+        ploc->BSScript_Variable_Cleanup();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_DestructItems
@@ -5968,19 +5968,19 @@ struct BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Tabl
 // Takes a free slot from the table by walking its free cursor backwards; returns null when none are free.
 BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy(BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Table* table, BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* entries)
 {
-    BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* result = 0;
+    BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* presult = 0;
     if (table->freeCount) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* entry = &entries[table->freeCursor];
-            if (entry->next == 0) {
-                result = entry;
+            BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* pentry = &entries[table->freeCursor];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x14054f100  bscore/BSSimpleList.inl:86
@@ -8349,13 +8349,13 @@ void BSPointerAllocator_Deallocate(uint32_t* value, ListNode* node);
 
 void NiTPointerListBase_RemoveAll_BSOcclusionShape(Object* object)
 {
-    ListNode* node = object->first;
-    while (node)
+    ListNode* pkCurr = object->first;
+    while (pkCurr)
     {
-        ListNode* current = node;
-        node = current->next;
-        current->unknown010 = 0;
-        BSPointerAllocator_Deallocate(&object->unknown010, current);
+        ListNode* pkDel = pkCurr;
+        pkCurr = pkDel->next;
+        pkDel->unknown010 = 0;
+        BSPointerAllocator_Deallocate(&object->unknown010, pkDel);
     }
     object->unknown010 = 0;
     object->first = nullptr;

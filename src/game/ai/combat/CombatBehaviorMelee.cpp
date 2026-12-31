@@ -1881,9 +1881,9 @@ struct SampleArray {
 };
 
 void BSTArray_ConstructItems_CombatAttackData(SampleArray* array, unsigned first, unsigned count, ObjectRef source) {
-    SampleRecord* record = array->records + first;
-    for (unsigned i = 0; i < count; ++i, ++record)
-        new (record) SampleRecord(source.object);
+    SampleRecord* ploc = array->records + first;
+    for (unsigned i = 0; i < count; ++i, ++ploc)
+        new (ploc) SampleRecord(source.object);
 }
 
 // @f4 0x141169820  game/ai/combat/CombatBehaviorTree.inl:205
@@ -3694,16 +3694,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_CombatMeleeAimController_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

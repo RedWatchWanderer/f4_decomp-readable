@@ -280,21 +280,21 @@ bool ImageSpaceEffectFullScreenBlur::UpdateParams(ImageSpaceEffectParam* apParam
     Textures.data[1]->GetDimensions(iwidth, iheight);
     float fwidth = static_cast<float>(iwidth);
     float fheight = static_cast<float>(iheight);
-    ImageSpaceShaderParam* param = ShaderParams.data[0];
-    param->SetBlurClearMode();
-    param->SetPixelConstant(1, 1.0f / fwidth, 1.0f / fheight, 0.0f, 0.0f);
-    param->SetPixelConstant(0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 2.0f / (static_cast<float>(iwidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio),
+    ImageSpaceShaderParam* pparam = ShaderParams.data[0];
+    pparam->SetBlurClearMode();
+    pparam->SetPixelConstant(1, 1.0f / fwidth, 1.0f / fheight, 0.0f, 0.0f);
+    pparam->SetPixelConstant(0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 2.0f / (static_cast<float>(iwidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio),
                             2.0f / (static_cast<float>(iheight) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
 
     Textures.data[0]->GetDimensions(iwidth, iheight);
     fwidth = static_cast<float>(iwidth);
     fheight = static_cast<float>(iheight);
-    param = ShaderParams.data[8];
-    param->SetBlurClearMode();
-    float fblur = ImageSpaceManager_pInstance->fFullScreenBlur;
-    param->SetPixelConstant(1, 1.0f / fwidth, 1.0f / fheight, fblur < 1.0f ? fblur : 1.0f, 0.0f);
-    param->SetPixelConstant(0, 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 0.0f, 0.0f);
-    ImageSpaceEffectBlur_fBlurRadius = fblur;
+    pparam = ShaderParams.data[8];
+    pparam->SetBlurClearMode();
+    float fradius = ImageSpaceManager_pInstance->fFullScreenBlur;
+    pparam->SetPixelConstant(1, 1.0f / fwidth, 1.0f / fheight, fradius < 1.0f ? fradius : 1.0f, 0.0f);
+    pparam->SetPixelConstant(0, 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 0.0f, 0.0f);
+    ImageSpaceEffectBlur_fBlurRadius = fradius;
     return false;
 }
 }   // namespace ns_ImageSpaceEffectFullScreenBlur_UpdateParams

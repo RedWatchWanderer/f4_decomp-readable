@@ -50,9 +50,9 @@ unsigned int hkcdIntersectPointTriangle(const hkVector4f& point, const hkVector4
                                         const hkVector4f& vertexB, const hkVector4f& vertexC,
                                         const hkSimdFloat32& tolerance, hkVector4f* __restrict barycentric)
 {
-    hkVector4f ab, ac, normal;
+    hkVector4f ab, ac, vN;
     ab.setSub(vertexB, vertexA);
     ac.setSub(vertexC, vertexA);
-    normal.setCross(ab, ac);
-    return hkcdIntersectPointTriangle(point, vertexA, vertexB, vertexC, normal, tolerance, barycentric);
+    vN.setCross(ab, ac);
+    return hkcdIntersectPointTriangle(point, vertexA, vertexB, vertexC, vN, tolerance, barycentric);
 }

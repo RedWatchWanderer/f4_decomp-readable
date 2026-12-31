@@ -2947,10 +2947,10 @@ void BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(Object*, unsig
 
 Object* BSTPointerAndFlags_operator_assign(Object* apThis, Arg1* arOther)
 {
-	unsigned __int64 v0 = arOther->u0;
+	unsigned __int64 uiotherValue = arOther->u0;
 	apThis->u0 = apThis->u0 & 0xfffffffffffffffe;
-	BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(apThis, v0 & 0xfffffffffffffffe);
-	apThis->u0 = v0;
+	BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(apThis, uiotherValue & 0xfffffffffffffffe);
+	apThis->u0 = uiotherValue;
 	return apThis;
 }
 }   // namespace ns_BSTPointerAndFlags_operator_assign
@@ -9476,7 +9476,7 @@ namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear {
 // src: checked FO4 owned-array teardown reference; target count1 inline storage, low-bit tagging, ownership query/destructor and heap bindings recovered independently.
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Heap MemoryManager_Instance_cbuffer;
 inline void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct Item{int BSScript_Object_DecRef();void BSScript_Object_dtor();};struct Storage{uintptr_t* entries;void BSScript_Internal_AttachedScript_scalar_deleting_dtor(unsigned);};struct Object{unsigned count,field4;Storage storage;void BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear();};
-void Object::BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear(){if(count==1){storage.BSScript_Internal_AttachedScript_scalar_deleting_dtor(0);count=0;}else if(count>1){for(unsigned i=0;i<count;++i){uintptr_t& slot=storage.entries[i];slot&=~(uintptr_t)1;Item* p=(Item*)slot;if(p&&p->BSScript_Object_DecRef()==0){p->BSScript_Object_dtor();Free(p);}}Free(storage.entries);count=0;}else count=0;}
+void Object::BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear(){if(count==1){storage.BSScript_Internal_AttachedScript_scalar_deleting_dtor(0);count=0;}else if(count>1){for(unsigned uiindex=0;uiindex<count;++uiindex){uintptr_t& slot=storage.entries[uiindex];slot&=~(uintptr_t)1;Item* p=(Item*)slot;if(p&&p->BSScript_Object_DecRef()==0){p->BSScript_Object_dtor();Free(p);}}Free(storage.entries);count=0;}else count=0;}
 }   // namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear
 
 // @f4 0x142763570  bscore/bstlocklessqueue.h:202
@@ -10087,9 +10087,9 @@ void BSTArray<BSScript::Internal::VirtualMachine::QueuedUnbindRefs, BSTArrayHeap
     unsigned aiStartIndex, unsigned aiCount)
 {
     typedef BSScript::Internal::VirtualMachine::QueuedUnbindRefs QueuedUnbindRefs;
-    QueuedUnbindRefs* next = static_cast<QueuedUnbindRefs*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~QueuedUnbindRefs();
+    QueuedUnbindRefs* ploc = static_cast<QueuedUnbindRefs*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~QueuedUnbindRefs();
 }
 }   // namespace ns_BSTArray_DestructItems_QueuedUnbindRefs
 
@@ -10285,11 +10285,11 @@ struct PointerArrayOwner
 
 void BSTArray_DestructItems_ScriptNode(PointerArrayOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    void** item = &owner->items[aiStartIndex];
+    void** ploc = &owner->items[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release(*item);
-        ++item;
+        BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release(*ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_ScriptNode
@@ -10373,9 +10373,9 @@ template<>
 // src: PC_PDB_2019 0x1427642b0
 void BSTArray<ReturnPtr,BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    ReturnPtr* next = static_cast<ReturnPtr*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~ReturnPtr();
+    ReturnPtr* ploc = static_cast<ReturnPtr*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~ReturnPtr();
 }
 }   // namespace ns_BSTArray_DestructItems_PendingLatentReturn
 
@@ -10702,12 +10702,12 @@ Range* BSTHashMapBase_End_uint64(Object* object, Range* range)
 // src: REASONED builds the current iterator state, following the next chunk when needed.
 uintptr_t* GetCurrentChunkIteratorAtBoundary300(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
-    uintptr_t current = fields[5];
-    if (chunk && current >= chunk + 0x300) {
+    uintptr_t pcurrPos = fields[5];
+    if (chunk && pcurrPos >= chunk + 0x300) {
         const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x300);
-        current = next ? next : current;
+        pcurrPos = next ? next : pcurrPos;
     }
-    result[0] = current;
+    result[0] = pcurrPos;
     result[1] = 0;
     return result;
 }
@@ -13556,18 +13556,18 @@ struct UintBSTSmartPointerBSScript_StackBSTSmartPointerIntrusiveRefCountEntryKer
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSTSmartPointerBSScript_StackBSTSmartPointerIntrusiveRefCountEntry* UintBSTSmartPointerBSScript_StackBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(UintBSTSmartPointerBSScript_StackBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    UintBSTSmartPointerBSScript_StackBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    UintBSTSmartPointerBSScript_StackBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTSmartPointerIntrusiveRefCount
 
@@ -13594,18 +13594,18 @@ struct UintBSTSmartPointerBSScript_StackBSTSmartPointerIntrusiveRefCountEntryKer
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSTSmartPointerBSScript_StackBSTSmartPointerIntrusiveRefCountEntry* UintBSTSmartPointerBSScript_StackBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTScatterTableScrapAllocator(UintBSTSmartPointerBSScript_StackBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    UintBSTSmartPointerBSScript_StackBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    UintBSTSmartPointerBSScript_StackBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTScatterTableScrapAllocator
 
@@ -13631,16 +13631,16 @@ struct BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusi
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount(BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* entries)
 {
-    BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }

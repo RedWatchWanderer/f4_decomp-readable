@@ -34,6 +34,6 @@ float CombatAIFormulas::CalcCastOffensiveImmediateMagicHoldTime(Actor* apActor, 
     if (!(distSq >= threshold)) {
         val = real_3f800000;
     }
-    float lerped = LerpByFactor(val, fCombatCastImmediateOffensiveMagicHoldTimeMax_uValue_str, fCombatCastImmediateOffensiveMagicHoldTimeMin_uValue_str);
-    return BSRandom::Float(fCombatCastImmediateOffensiveMagicHoldTimeAbsoluteMin_uValue_str, lerped);
+    float ftime = LerpByFactor(val, fCombatCastImmediateOffensiveMagicHoldTimeMax_uValue_str, fCombatCastImmediateOffensiveMagicHoldTimeMin_uValue_str);
+    return BSRandom::Float(fCombatCastImmediateOffensiveMagicHoldTimeAbsoluteMin_uValue_str, ftime);
 }

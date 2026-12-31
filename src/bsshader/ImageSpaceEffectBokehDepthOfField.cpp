@@ -553,13 +553,13 @@ public:
             }
             size = uiMaxSize;
         }
-        T* saved = base;
+        T* pSaveBase = base;
         maxSize = uiMaxSize;
         if (maxSize > 0)
         {
             base = (T*)NiMalloc_uint64(maxSize * sizeof(T));
             for (uint16_t i = 0; i < size; i++)
-                base[i] = saved[i];
+                base[i] = pSaveBase[i];
             for (uint16_t i = size; i < maxSize; i++)
                 base[i] = T(0);
         }
@@ -567,7 +567,7 @@ public:
         {
             base = 0;
         }
-        NiFree(saved);
+        NiFree(pSaveBase);
     }
 
     T* base;            // 0x08

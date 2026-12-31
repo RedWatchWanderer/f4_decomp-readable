@@ -1438,12 +1438,12 @@ void buildJacobianFromAngDeformableAtom<hkpConstraintQueryIn>(
 
   const hkSimdFloat32 dt = hkSimdFloat32::fromFloat(in.m_microStepDeltaTime);
   const hkpDeformableAngConstraintAtom *__restrict strength = &atom;
-  hkSymmetricMatrix3f yieldStrength, ultimateStrength;
-  yieldStrength.m_diag = strength->m_yieldStrengthDiag;
-  ultimateStrength.m_offDiag = strength->m_ultimateStrengthOffDiag;
-  ultimateStrength.m_diag = strength->m_ultimateStrengthDiag;
-  yieldStrength.m_offDiag = strength->m_yieldStrengthOffDiag;
-  schema->setStrength(dt, yieldStrength, ultimateStrength);
+  hkSymmetricMatrix3f y, u;
+  y.m_diag = strength->m_yieldStrengthDiag;
+  u.m_offDiag = strength->m_ultimateStrengthOffDiag;
+  u.m_diag = strength->m_ultimateStrengthDiag;
+  y.m_offDiag = strength->m_yieldStrengthOffDiag;
+  schema->setStrength(dt, y, u);
 
   const hkRotationf *__restrict pivotLocalA = &baseA.getRotation();
   const hkRotationf *__restrict pivotLocalB = &baseB.getRotation();
@@ -1895,8 +1895,8 @@ namespace NpJacobianBuilder
         hkp1dLinearFrictionSchema* s2 = reinterpret_cast<hkp1dLinearFrictionSchema*>(out.m_jacobianSchemas.val());
         out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema*>(s2 + 1);
         const hkReal x = reinterpret_cast<hkReal*>(s2)[0] + 1.192092896e-07f;
-        const hkReal f = info.m_maxFrictionForce * in.m_microStepDeltaTime;
-        s2->m_maxFrictionForce = f;
+        const hkReal corrMaxImpulse = info.m_maxFrictionForce * in.m_microStepDeltaTime;
+        s2->m_maxFrictionForce = corrMaxImpulse;
         reinterpret_cast<hkReal*>(s2)[0] = x;
         *reinterpret_cast<hkUint8*>(s2) = 9;
     }
@@ -1980,9 +1980,9 @@ namespace hkJacobianBuilder
         const hkSimdFloat32 a = jac->getDiag(*info.m_opaA, *info.m_opaB, leverageRatio);
         jac->setEffMass(hkSimdFloat32::fromFloat(info.m_virtMassFactor) / a);
 
-        hkVector4f diff; diff.setSub(info.m_positionB, info.m_pulleyPivotB);
-        hkVector4f diff2; diff2.setSub(info.m_pulleyPivotA, info.m_positionA);
-        hkSimdFloat32 rhs; rhs.setAddMul(diff2.length<3>(), diff.length<3>(), leverageRatio);
+        hkVector4f diff2; diff2.setSub(info.m_positionB, info.m_pulleyPivotB);
+        hkVector4f diff; diff.setSub(info.m_pulleyPivotA, info.m_positionA);
+        hkSimdFloat32 rhs; rhs.setAddMul(diff.length<3>(), diff2.length<3>(), leverageRatio);
         rhs.sub(hkSimdFloat32::fromFloat(info.m_ropeLength));
         jac->setRHS(rhs * hkSimdFloat32::fromFloat(info.m_rhsFactor));
     }

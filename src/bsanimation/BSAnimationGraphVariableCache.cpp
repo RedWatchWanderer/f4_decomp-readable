@@ -404,19 +404,19 @@ uint8_t BSFixedString_ctor_2(uint8_t *, uint8_t *);
 
 uint32_t BSTArray_Add_AnimVariableCacheInfo(uint8_t *self,uint8_t *aP0, uint8_t *aP1)
 {
-    uint32_t addUninitialized;
+    uint32_t iindex;
     uint8_t *this_00;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     m_s18.f1 = self;
-    addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s18.f0, *(uint32_t *)(self + 8),0x10);
+    iindex = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s18.f0, *(uint32_t *)(self + 8),0x10);
     m_s18.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-    if ((addUninitialized != 0xffffffff) && (this_00 = (uint8_t *)((uint64_t)addUninitialized * 0x10 + *(int64_t *)self), this_00 != (uint8_t *)0x0)) {
+    if ((iindex != 0xffffffff) && (this_00 = (uint8_t *)((uint64_t)iindex * 0x10 + *(int64_t *)self), this_00 != (uint8_t *)0x0)) {
         BSFixedString_ctor_2(this_00,aP0);
         *(uint8_t **)(this_00 + 8) = aP1;
     }
-    return addUninitialized;
+    return iindex;
 }
 
 // @f4 0x141721a30  bscore/BSTArray.inl:1366
@@ -442,15 +442,15 @@ struct Owner
 
 void BSTArray_ConstructItems_AnimVariableCacheInfo(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount, const Object* aP0, void* aP1)
 {
-    Slot* slot = &owner->slots[aiStartIndex];
+    Slot* ploc = &owner->slots[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (slot != 0)
+        if (ploc != 0)
         {
-            BSFixedString_ctor_2(slot, aP0);
-            slot->unk08 = aP1;
+            BSFixedString_ctor_2(ploc, aP0);
+            ploc->unk08 = aP1;
         }
-        ++slot;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_AnimVariableCacheInfo

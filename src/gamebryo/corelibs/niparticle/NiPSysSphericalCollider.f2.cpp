@@ -85,46 +85,46 @@ class NiPSysSphericalCollider : public NiPSysCollider {
 NiPSysCollider* NiPSysSphericalCollider::Resolve(float fInitialTime, float& fCollisionTime,
                                                  NiPSysData* pkData, unsigned short usCurParticle,
                                                  const NiPoint3& arPosition) {
-    const NiPoint3& velocity = pkData->m_pkParticleInfo[usCurParticle].m_kVelocity;
-    bool hit = false;
-    NiPoint3 delta(arPosition);
-    delta -= m_kPosition;
+    const NiPoint3& pkCurParticle = pkData->m_pkParticleInfo[usCurParticle].m_kVelocity;
+    bool bCollision = false;
+    NiPoint3 kCurrentDisplacement(arPosition);
+    kCurrentDisplacement -= m_kPosition;
     float radiusSquared = m_fRadiusSq;
-    float radialDifference = delta.Dot(delta) - radiusSquared;
-    bool inside = -radialDifference > 0.001f;
-    if (inside || radialDifference > 0.001f) {
-        float travelTime = -velocity.Dot(delta);
-        if (inside || travelTime > 0.0f) {
-            float speedSquared = velocity.Dot(velocity);
+    float fDiff = kCurrentDisplacement.Dot(kCurrentDisplacement) - radiusSquared;
+    bool bInsideSphere = -fDiff > 0.001f;
+    if (bInsideSphere || fDiff > 0.001f) {
+        float travelTime = -pkCurParticle.Dot(kCurrentDisplacement);
+        if (bInsideSphere || travelTime > 0.0f) {
+            float speedSquared = pkCurParticle.Dot(pkCurParticle);
 
             travelTime /= speedSquared;
-            NiPoint3 nearest = velocity;
-            nearest *= travelTime;
-            nearest += arPosition;
-            nearest -= m_kPosition;
-            float missSquared = nearest.Dot(nearest);
-            if (inside || missSquared < radiusSquared) {
-                float signedHalfChordSq = radiusSquared - missSquared;
-                if (missSquared < radiusSquared)
-                    travelTime += sqrtf(signedHalfChordSq / speedSquared);
+            NiPoint3 kClosestDisplacement = pkCurParticle;
+            kClosestDisplacement *= travelTime;
+            kClosestDisplacement += arPosition;
+            kClosestDisplacement -= m_kPosition;
+            float fClosestDistSq = kClosestDisplacement.Dot(kClosestDisplacement);
+            if (bInsideSphere || fClosestDistSq < radiusSquared) {
+                float fHalfChordDistSq = radiusSquared - fClosestDistSq;
+                if (fClosestDistSq < radiusSquared)
+                    travelTime += sqrtf(fHalfChordDistSq / speedSquared);
                 else
-                    travelTime -= sqrtf(-signedHalfChordSq / speedSquared);
+                    travelTime -= sqrtf(-fHalfChordDistSq / speedSquared);
                 if (travelTime < fCollisionTime - fInitialTime) {
                     fCollisionTime = fInitialTime + travelTime;
                     m_fCollisionTime = fCollisionTime;
-                    m_kCollisionPoint = velocity;
+                    m_kCollisionPoint = pkCurParticle;
                     m_kCollisionPoint *= travelTime;
                     m_kCollisionPoint += arPosition;
-                    hit = true;
+                    bCollision = true;
                 }
             }
         }
     }
-    NiPSysCollider* next =
+    NiPSysCollider* pkResult =
         NiPSysCollider::Resolve(fInitialTime, fCollisionTime, pkData, usCurParticle, arPosition);
-    if (next)
-        return next;
-    return hit ? this : 0;
+    if (pkResult)
+        return pkResult;
+    return bCollision ? this : 0;
 }
 }   // namespace ns_NiPSysSphericalCollider_Resolve
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

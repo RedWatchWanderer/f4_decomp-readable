@@ -211,9 +211,9 @@ void NiNode_LoadBinary(ValueNodeStreamView* node, PairStream& stream);  // NiNod
 void LoadBinary(ValueNodeStreamView* node, PairStream& stream)
 {
     NiNode_LoadBinary(node, stream);
-    int value;
-    PairLoadBinary(stream, value);
-    node->value = value;
+    int ival;
+    PairLoadBinary(stream, ival);
+    node->value = ival;
     PairLoadBinary(stream, node->valueFlags);
 }
 
@@ -574,17 +574,17 @@ inline bool IsValueCharacter(char c)
 bool ParseValue(ValueNodeView* node)
 {
     bool found = false;
-    const char* name = BSFixedString_QString(&node->name);
-    unsigned int length = (unsigned int)strlen(name);
-    unsigned int i = 1;
-    while (IsValueCharacter(name[length - i]) && i <= length) {
-        ++i;
+    const char* pValue = BSFixedString_QString(&node->name);
+    unsigned int length = (unsigned int)strlen(pValue);
+    unsigned int uicurrPos = 1;
+    while (IsValueCharacter(pValue[length - uicurrPos]) && uicurrPos <= length) {
+        ++uicurrPos;
     }
-    name += length - i + 1;
-    if (*name) {
+    pValue += length - uicurrPos + 1;
+    if (*pValue) {
         found = true;
     }
-    node->value = atoi(name);
+    node->value = atoi(pValue);
     return found;
 }
 

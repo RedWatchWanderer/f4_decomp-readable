@@ -73,8 +73,8 @@ float CombatAIFormulas::CalcRangedBowAttackHoldTime(Actor* apActor, Actor* apTar
     if (distSq < threshold) {
         val = real_3f800000;
     }
-    float lerped = LerpByFactor(val, fCombatRangedBowAttackHoldTimeMax_uValue_str, fCombatRangedBowAttackHoldTimeMin_uValue_str);
-    return BSRandom::Float(fCombatRangedBowAttackHoldTimeAbsoluteMin_uValue_str, lerped);
+    float ftime = LerpByFactor(val, fCombatRangedBowAttackHoldTimeMax_uValue_str, fCombatRangedBowAttackHoldTimeMin_uValue_str);
+    return BSRandom::Float(fCombatRangedBowAttackHoldTimeAbsoluteMin_uValue_str, ftime);
 }
 
 // @f4 0x141240b20  game/ai/combat/CombatAIFormulas_Ranged.cpp:446
@@ -103,9 +103,9 @@ extern float CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(void*, Othe
 
 int Owner::CombatAIFormulas_Ranged_lambda_c794d273_operator_call(Other* arEquippedWeapon)
 {
-    float r = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(root->f00, arEquippedWeapon, arEquippedWeapon->f18);
+    float fweaponReloadTime = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(root->f00, arEquippedWeapon, arEquippedWeapon->f18);
     float cur = *pval;
-    *pval = (cur < r) ? cur : r;
+    *pval = (cur < fweaponReloadTime) ? cur : fweaponReloadTime;
     return BSContainer::Continue;
 }
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_c794d273_operator_call

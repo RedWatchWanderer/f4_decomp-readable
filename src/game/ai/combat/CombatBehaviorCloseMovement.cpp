@@ -5857,16 +5857,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_CombatTrackTargetAimController_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

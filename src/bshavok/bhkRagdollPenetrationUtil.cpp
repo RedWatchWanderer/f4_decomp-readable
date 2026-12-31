@@ -260,7 +260,7 @@ private:
 hkBool bhkRagdollPenetrationUtil::castRay(const hkVector4f& arFromWS, const hkVector4f& arToWS,
                                       hkVector4f& arHitPointWS, hkVector4f& arHitNormalWS)
 {
-    bool hit = false;
+    bool bhit = false;
     if (pWorld && arToWS.equal(arFromWS).getMask<hkVector4ComparisonMask::MASK_XYZ>() !=
                       hkVector4ComparisonMask::MASK_XYZ) {
         hknpRayCastQuery query(arFromWS, arToWS);
@@ -268,13 +268,13 @@ hkBool bhkRagdollPenetrationUtil::castRay(const hkVector4f& arFromWS, const hkVe
         const uint32_t ragdollRayLayer = 0x20;
         query.m_filterData.m_collisionFilterInfo = (static_cast<uint32_t>(iGroup) << 16) | ragdollRayLayer;
 
-        hit = CastRay(pWorld, query, arHitPointWS, arHitNormalWS);
-        if (!hit) {
+        bhit = CastRay(pWorld, query, arHitPointWS, arHitNormalWS);
+        if (!bhit) {
             query.m_ray = hkcdRay(arToWS, arFromWS);
-            hit = CastRay(pWorld, query, arHitPointWS, arHitNormalWS);
+            bhit = CastRay(pWorld, query, arHitPointWS, arHitNormalWS);
         }
     }
-    return hit;
+    return bhit;
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_castRay
 #pragma pop_macro("hkSse_floatTwo")
@@ -1000,7 +1000,7 @@ extern uint64_t bhkNPCollisionObject_AccessWorld(uint64_t);
 void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
 {
   int64_t spSystemInstance_m_pntr2;
-  uint64_t hknpBSWorld;
+  uint64_t pcolObj;
   int64_t value3;
   uint32_t * value4;
   uint64_t accessWorld;
@@ -1013,10 +1013,10 @@ void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
     do {
       uint64_t arg2 = (uint64_t)(*(int64_t *)(spSystemInstance_m_pntr2 + 0x20) + (int64_t)value6 * 4);
       uint64_t arg1 = *(uint64_t *)(*(int64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18);
-      hknpBSWorld = bhkNPCollisionObject_Getbhk_hknpBSWorld(arg1, arg2);
-      if ((0 != hknpBSWorld) && (value3 = bhkNPCollisionObject_GetBody((uint64_t)(hknpBSWorld)), (*(uint32_t *)(value3 + 0x40) & 0x100) != 0)) {
-        value4 = (uint32_t *)bhkNPCollisionObject_GetBodyId((uint64_t)(hknpBSWorld), (uint64_t)(buffer8));
-        accessWorld = bhkNPCollisionObject_AccessWorld((uint64_t)(hknpBSWorld));
+      pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(arg1, arg2);
+      if ((0 != pcolObj) && (value3 = bhkNPCollisionObject_GetBody((uint64_t)(pcolObj)), (*(uint32_t *)(value3 + 0x40) & 0x100) != 0)) {
+        value4 = (uint32_t *)bhkNPCollisionObject_GetBodyId((uint64_t)(pcolObj), (uint64_t)(buffer8));
+        accessWorld = bhkNPCollisionObject_AccessWorld((uint64_t)(pcolObj));
         hknpWorld_disableBodyFlags((uint64_t)(accessWorld), (uint64_t)(*value4), (uint64_t)(0x100), (uint64_t)(0));
       }
       value6 = value6 + 1;
@@ -1060,14 +1060,14 @@ void bhkPhysicsSystem_ForEachBody_lambda_f184a036(bhkPhysicsSystem* self, Result
         return;
 
     int proceed = 1;
-    for (int index = 0; index < container->m_bodyIds_m_size && proceed == 1; ++index)
+    for (int i = 0; i < container->m_bodyIds_m_size && proceed == 1; ++i)
     {
-        uint32_t* element = &container->m_bodyIds_m_data[index];
+        uint32_t* element = &container->m_bodyIds_m_data[i];
         void* lookup = self->spSystemInstance->m_world;
-        void* item = bhkNPCollisionObject_Getbhk_hknpBSWorld(lookup, element);
-        if (item)
+        void* pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(lookup, element);
+        if (pcolObj)
         {
-            *arFunctor->value = bhkNPCollisionObject_IsBodyStaticOrKeyframed(item);
+            *arFunctor->value = bhkNPCollisionObject_IsBodyStaticOrKeyframed(pcolObj);
             bool value = *arFunctor->value;
             proceed = value == 0;
         }
@@ -1115,29 +1115,29 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
     bool aIncludeBodiesNotInSkeleton,
     const ForEachBoneLambda& arFunctor)
 {
-    SystemView* system = spSystemInstance;
-    if (system != 0) {
+    SystemView* pragdoll = spSystemInstance;
+    if (pragdoll != 0) {
         int result = 1;
         int i = 0;
-        if (system->m_bodyIds.getSize() > 0) {
+        if (pragdoll->m_bodyIds.getSize() > 0) {
             do {
                 if (result != 1)
                     break;
-                bhkNPCollisionObject* body = bhkNPCollisionObject_Getbhk_hknpBSWorld(
+                bhkNPCollisionObject* pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(
                     spSystemInstance->m_world,
-                    system->m_bodyIds[i]);
-                if (body != 0) {
-                    const hknpBodyId bodyId = system->m_bodyIds[i];
-                    hkArray<hknpBodyId, hkContainerHeapAllocator>& ids = system->m_bodyIds;
+                    pragdoll->m_bodyIds[i]);
+                if (pcolObj != 0) {
+                    const hknpBodyId bodyId = pragdoll->m_bodyIds[i];
+                    hkArray<hknpBodyId, hkContainerHeapAllocator>& ids = pragdoll->m_bodyIds;
                     int bodyIdx = ids.indexOf(bodyId);
-                    int boneIdx = bodyIdx != -1
-                        ? system->m_boneIndices.indexOf(bodyIdx)
+                    int iboneIdx = bodyIdx != -1
+                        ? pragdoll->m_boneIndices.indexOf(bodyIdx)
                         : -1;
-                    if (boneIdx != -1 || aIncludeBodiesNotInSkeleton)
-                        result = bhkRagdollPenetrationUtil_lambda_058319d3_operator_call(&arFunctor, boneIdx, body);
+                    if (iboneIdx != -1 || aIncludeBodiesNotInSkeleton)
+                        result = bhkRagdollPenetrationUtil_lambda_058319d3_operator_call(&arFunctor, iboneIdx, pcolObj);
                 }
                 ++i;
-            } while (i < system->m_bodyIds.getSize());
+            } while (i < pragdoll->m_bodyIds.getSize());
         }
     }
 }
@@ -1185,29 +1185,29 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
     bool aIncludeBodiesNotInSkeleton,
     const ForEachBoneLambda& arFunctor)
 {
-    SystemView* system = spSystemInstance;
-    if (system != 0) {
+    SystemView* pragdoll = spSystemInstance;
+    if (pragdoll != 0) {
         int result = 1;
         int i = 0;
-        if (system->m_bodyIds.getSize() > 0) {
+        if (pragdoll->m_bodyIds.getSize() > 0) {
             do {
                 if (result != 1)
                     break;
-                bhkNPCollisionObject* body = bhkNPCollisionObject_Getbhk_hknpBSWorld(
+                bhkNPCollisionObject* pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(
                     spSystemInstance->m_world,
-                    system->m_bodyIds[i]);
-                if (body != 0) {
-                    const hknpBodyId bodyId = system->m_bodyIds[i];
-                    hkArray<hknpBodyId, hkContainerHeapAllocator>& ids = system->m_bodyIds;
+                    pragdoll->m_bodyIds[i]);
+                if (pcolObj != 0) {
+                    const hknpBodyId bodyId = pragdoll->m_bodyIds[i];
+                    hkArray<hknpBodyId, hkContainerHeapAllocator>& ids = pragdoll->m_bodyIds;
                     int bodyIdx = ids.indexOf(bodyId);
-                    int boneIdx = bodyIdx != -1
-                        ? system->m_boneIndices.indexOf(bodyIdx)
+                    int iboneIdx = bodyIdx != -1
+                        ? pragdoll->m_boneIndices.indexOf(bodyIdx)
                         : -1;
-                    if (boneIdx != -1 || aIncludeBodiesNotInSkeleton)
-                        result = bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(&arFunctor, boneIdx, body);
+                    if (iboneIdx != -1 || aIncludeBodiesNotInSkeleton)
+                        result = bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(&arFunctor, iboneIdx, pcolObj);
                 }
                 ++i;
-            } while (i < system->m_bodyIds.getSize());
+            } while (i < pragdoll->m_bodyIds.getSize());
         }
     }
 }
@@ -1239,21 +1239,21 @@ int bhkRagdollPenetrationUtil_lambda_831599da_operator_call(Context* context, No
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_831599da(Node* node, Context* context)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (node) {
-        Node* child = node->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = bhkRagdollPenetrationUtil_lambda_831599da_operator_call(context, child);
+        Node* pcolObj = node->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = bhkRagdollPenetrationUtil_lambda_831599da_operator_call(context, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
-            if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+            Node* pnode = node->vtable->getOwner(node);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = pnode->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_831599da(item, context);
                 }
             }
@@ -1787,16 +1787,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_bhkRagdollSystem_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -3071,11 +3071,11 @@ public:
 // src: PC_PDB_2019 0x141db8c40
 void hknpRagdollPenetrationHitCollector::addHit(const hknpCollisionResult& hit)
 {
-    hknpCollisionFilterInfo info = hit.m_hitFilterInfo;
-    if (info.getLayer() == 8 || info.getLayer() - 0x20 <= 1 || info.getGroup() == 5 || info.getGroup() == 2)
+    hknpCollisionFilterInfo filter = hit.m_hitFilterInfo;
+    if (filter.getLayer() == 8 || filter.getLayer() - 0x20 <= 1 || filter.getGroup() == 5 || filter.getGroup() == 2)
         return;
-    bhkNPCollisionObject* obj = bhkNPCollisionObject::Getbhk(m_pWorld, hit.m_hitBodyId);
-    if (obj && obj->IsTrigger())
+    bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(m_pWorld, hit.m_hitBodyId);
+    if (pcolObj && pcolObj->IsTrigger())
         return;
     hknpClosestHitCollector::addHit(hit);
 }

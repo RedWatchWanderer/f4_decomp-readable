@@ -230,10 +230,10 @@ void BSUtilities::ProcessSelectiveUpdate(NiAVObject* apObject)
 	if ( apObject != nullptr ) {
 		apObject->m_uFlags.Flags = (apObject->m_uFlags.Flags & ~0x10ui64) | 6;
 
-		NiNode* pkNode = apObject->GetAsNode();
-		if ( pkNode != nullptr ) {
-			for ( unsigned int uiChild = 0; uiChild < pkNode->m_kChildren.m_usSize; ++uiChild ) {
-				ProcessSelectiveUpdate(pkNode->m_kChildren.m_pBase[uiChild].m_pObject);
+		NiNode* pnode = apObject->GetAsNode();
+		if ( pnode != nullptr ) {
+			for ( unsigned int I = 0; I < pnode->m_kChildren.m_usSize; ++I ) {
+				ProcessSelectiveUpdate(pnode->m_kChildren.m_pBase[I].m_pObject);
 			}
 		}
 	}
@@ -423,11 +423,11 @@ void NiControllerSequence::BSUtilities_SetSequenceFileName(const char* apName)
 // src: PC_PDB_2019 0x141c94100
 const char* BSUtilities::GetSequenceFileName(NiControllerSequence* apSequence)
 {
-    const char* pName = apSequence->m_kName.QString();
+    const char* pname = apSequence->m_kName.QString();
     const char* pResult = 0;
-    if (pName)
+    if (pname)
     {
-        pResult = strstr(pName, "_:");
+        pResult = strstr(pname, "_:");
         if (pResult)
             pResult += 2;
     }
@@ -652,8 +652,8 @@ void BSVisit_TraverseScenegraphNodes_lambda_0df06984(void* object, void*** outpu
 void* BSUtilities_GetFlattenedBoneTree(void* object)
 {
     void* result = 0;
-    void** output = &result;
-    BSVisit_TraverseScenegraphNodes_lambda_0df06984(object, &output);
+    void** findFlattendedBoneTree = &result;
+    BSVisit_TraverseScenegraphNodes_lambda_0df06984(object, &findFlattendedBoneTree);
     return result;
 }
 
@@ -885,18 +885,18 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(NiAVObject* apAVObject, 
         if (result == 2) {
             result = 0;
         } else {
-            void* inner = apAVObject->v4();
-            if (inner) {
-                uint32_t count = *(uint16_t*)((uint8_t*)inner + 0x132);
-                if (count != 0) {
+            void* pnode = apAVObject->v4();
+            if (pnode) {
+                uint32_t icount = *(uint16_t*)((uint8_t*)pnode + 0x132);
+                if (icount != 0) {
                     do {
                         if (result == 1) {
                             break;
                         }
-                        NiAVObject* child = *(NiAVObject**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
+                        NiAVObject* child = *(NiAVObject**)(*(uint8_t**)((uint8_t*)pnode + 0x128) + (uint64_t)i * 8);
                         result = BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(child, visitor);
                         ++i;
-                    } while (i < count);
+                    } while (i < icount);
                 }
             }
         }

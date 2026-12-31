@@ -284,9 +284,9 @@ struct BSCRC32 {
 template <>
 uint32_t BSCRC32::CRC<BSResource::ID, 12>(BSResource::ID& data, uint32_t seed, BSIntToType<12>)
 {
-    uint32_t result;
-    BSCRC32_GenerateCRC(result, &data, 12, seed);
-    return result;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC(uiCRC, &data, 12, seed);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BSResource_ID_BSIntToType_12
 
@@ -303,11 +303,11 @@ BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCachi
 // Reasoned: looks the data up; writes its value and returns whether it was found.
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching(void* a, void* apTable, void* auiHashValue, void* aKey, uint32_t* aValue)
 {
-    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching_Data* data = BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching_2(a, apTable, auiHashValue, aKey);
-    bool found = data != NULL;
-    if (found)
-        *aValue = data->value;
-    return found;
+    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching_Data* pentry = BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching_2(a, apTable, auiHashValue, aKey);
+    bool result = pentry != NULL;
+    if (result)
+        *aValue = pentry->value;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching
 
@@ -358,15 +358,15 @@ template <>
 bool BSTScatterTableKernel<ResourceTraits>::GetAt<BSResource::ID>(
     const ResourceEntry* entries, unsigned capacity, const BSResource::ID& key, BSResource::ID& value) const
 {
-    const ResourceEntry* entry = GetAt(entries, capacity, key);
-    const bool found = entry != nullptr;
-    if (found) {
-        value.directory = entry->value.directory;
-        const uint64_t file = (static_cast<uint64_t>(entry->value.extension) << 32) | entry->value.file;
+    const ResourceEntry* pentry = GetAt(entries, capacity, key);
+    const bool result = pentry != nullptr;
+    if (result) {
+        value.directory = pentry->value.directory;
+        const uint64_t file = (static_cast<uint64_t>(pentry->value.extension) << 32) | pentry->value.file;
         value.file = static_cast<unsigned>(file);
         value.extension = static_cast<unsigned>(file >> 32);
     }
-    return found;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching_2
 
@@ -2051,19 +2051,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_AppResourceCaching_HPol(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_AppResourceCaching_HPol
 
@@ -2085,18 +2085,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_ID_AppResourceCaching(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ID_AppResourceCaching
 
@@ -2118,18 +2118,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_BSResource_ID(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSResource_ID
 
@@ -3718,10 +3718,10 @@ static __forceinline void Help_3(unsigned int& v1009, __int64& v1005)
 
 __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __int64 apSource)
 {
-    __int64 v1005;
+    __int64 ps;
     __int64 v1006;
-    __int64 v1007;
-    unsigned char v1008;
+    __int64 pd;
+    unsigned char bcontinue;
 
 
     unsigned char v1015;
@@ -3729,37 +3729,37 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
     __int64 v1039;
     unsigned int v1010;
     v1006 = (__int64)((__int64)(apDest));
-    v1005 = (__int64)((__int64)(apSource));
-    v1007 = (__int64)((__int64)(apDest));
+    ps = (__int64)((__int64)(apSource));
+    pd = (__int64)((__int64)(apDest));
 
-    v1008 = (unsigned char)((unsigned char)1);
-    unsigned int v1009;
+    bcontinue = (unsigned char)((unsigned char)1);
+    unsigned int c;
     do {
         {
-            unsigned int& v1009_in1 = v1009;
-            __int64& v1005_in1 = v1005;
+            unsigned int& v1009_in1 = c;
+            __int64& v1005_in1 = ps;
             v1009_in1 = (unsigned int)(*(signed char*)((char*)(v1005_in1)));
         }
-        v1005 = (__int64)(v1005 + (__int64)1);
-        if (v1009 != (unsigned int)0) {
-            if (v1009 != (unsigned int)47) {
-                if (v1009 != (unsigned int)92) {
-                    v1010 = (unsigned int)(v1009 + (int)(-97));
+        ps = (__int64)(ps + (__int64)1);
+        if (c != (unsigned int)0) {
+            if (c != (unsigned int)47) {
+                if (c != (unsigned int)92) {
+                    v1010 = (unsigned int)(c + (int)(-97));
                     if (v1010 > (unsigned int)25) goto LocalL;
-                    Help_2(v1015, v1009);
-                    *(unsigned char*)((char*)(v1007)) = (unsigned char)(v1015);
+                    Help_2(v1015, c);
+                    *(unsigned char*)((char*)(pd)) = (unsigned char)(v1015);
                     goto LCopy;
                 }
             }
-            pathSeparator = (unsigned char)BSResource_QPathSeparator((int)((int)(v1009)));
-            *(unsigned char*)((char*)(v1007)) = (unsigned char)(pathSeparator);
+            pathSeparator = (unsigned char)BSResource_QPathSeparator((int)((int)(c)));
+            *(unsigned char*)((char*)(pd)) = (unsigned char)(pathSeparator);
             goto LCopy;
         }
-        v1008 = (unsigned char)((unsigned char)0);
-        LocalL:Help_1(v1007, v1009);
+        bcontinue = (unsigned char)((unsigned char)0);
+        LocalL:Help_1(pd, c);
         LCopy:;
-        v1007 = (__int64)(v1007 + (__int64)1);
-    } while (v1008 != (unsigned char)0);
+        pd = (__int64)(pd + (__int64)1);
+    } while (bcontinue != (unsigned char)0);
     v1039 = (__int64)(v1006);
     return (__int64)(v1039);
 }

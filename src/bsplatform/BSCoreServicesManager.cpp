@@ -1219,8 +1219,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425dd240
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -1281,8 +1281,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425dd300
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;

@@ -6263,7 +6263,7 @@ void* TESObjectREFR_GetWorldSpace(TESObjectREFR* source, void* target);
 
 bool TESObjectREFR_IsRefInWorldspace(TESObjectREFR* apRef, void* aiFilterData)
 {
-    bool result = false;
+    bool bretval = false;
     if (apRef != nullptr)
     {
         uint32_t flags = apRef->iFormFlags;
@@ -6271,10 +6271,10 @@ bool TESObjectREFR_IsRefInWorldspace(TESObjectREFR* apRef, void* aiFilterData)
         {
             void* assigned = TESObjectREFR_GetWorldSpace(apRef, aiFilterData);
             if (assigned == aiFilterData)
-                result = true;
+                bretval = true;
         }
     }
-    return result;
+    return bretval;
 }
 }   // namespace ns_TESObjectREFR_IsRefInWorldspace
 
@@ -8355,8 +8355,8 @@ Result0* BSXFlags_Find();
 
 unsigned char TESObjectREFR_HasAddonFlags()
 {
-	Result0* find = BSXFlags_Find();
-	Result0* v0 = find;
+	Result0* pflags = BSXFlags_Find();
+	Result0* v0 = pflags;
 	if (v0)
 	{
 	unsigned int v1 = v0->u18 >> 4;
@@ -8458,8 +8458,8 @@ void BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(void* a, const bool* flag
 
 void TESObjectREFR_CullAddonNodes(void* a, bool flag)
 {
-    bool copy = flag;
-    BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(a, &copy);
+    bool cullAddons = flag;
+    BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(a, &cullAddons);
 }
 
 // @f4 0x1403f6960  shared/tesforms/world/TESObjectREFR.cpp:13894
@@ -15950,11 +15950,11 @@ public:
 BSContainer::ForEachResult TESObjectREFR::HandleOutfitItemsFunctor::operator()(const ExtraDataList& list)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    ExtraOutfitItem* extra = list.GetOutfitItem();
-    if (extra && extra->iID == outfitID) {
-        SecondData data;
-        setSecondData(const_cast<ExtraDataList&>(list), index, data);
-        BSTArray_Add_HandleOutfitItemsFunctor(&items, object, data);
+    ExtraOutfitItem* poutfitExtra = list.GetOutfitItem();
+    if (poutfitExtra && poutfitExtra->iID == outfitID) {
+        SecondData second;
+        setSecondData(const_cast<ExtraDataList&>(list), index, second);
+        BSTArray_Add_HandleOutfitItemsFunctor(&items, object, second);
         result = BSContainer::kStop;
     } else {
         ++index;
@@ -16005,12 +16005,12 @@ struct RepeatCounter
 int RepeatCounter::TESObjectREFR_IsObjectStackEquippedFunctor_operator_call_Stack(const RepeatSource* source)
 {
     int result = 1;
-    bool unlimited = remaining == 0xFFFFFFFF;
-    if (!unlimited && remaining != 0) {
+    bool banyStack = remaining == 0xFFFFFFFF;
+    if (!banyStack && remaining != 0) {
         --remaining;
     } else {
         stopped = (source->flags & 7) != 0;
-        if (stopped || !unlimited)
+        if (stopped || !banyStack)
             result = 0;
     }
     return result;
@@ -16490,14 +16490,14 @@ extern "C" void TESObjectREFR_QuickRelease_MagicItem(void* a, void* b, void* c, 
         uint64_t q38;
         uint32_t d40;
         uint8_t b44;
-    } local;
-    local.p20 = b;
-    local.p28 = c;
-    local.q38 = 0;
-    local.d40 = 0;
-    local.b44 = 0;
-    local.p30 = d;
-    TaskQueueInterface_QueueQuickRelease(TaskQueueInterface_pInstance, a, &local);
+    } params;
+    params.p20 = b;
+    params.p28 = c;
+    params.q38 = 0;
+    params.d40 = 0;
+    params.b44 = 0;
+    params.p30 = d;
+    TaskQueueInterface_QueueQuickRelease(TaskQueueInterface_pInstance, a, &params);
 }
 
 // @f4 0x1404022e0  shared/tesforms/world/TESObjectREFR.cpp:12166
@@ -19987,11 +19987,11 @@ Bound* NiObjectNET_GetExtraData(void* object, void* type) throw();
 // Returns origin + offset of the object's bound, or the default position when the object has none.
 Vec3 TESObjectREFR_GetBoundMax_NiAVObject(void* apObj)
 {
-    Bound* bound = apObj ? NiObjectNET_GetExtraData(apObj, &BSBound_TagS) : 0;
-    if (bound)
+    Bound* pextraData = apObj ? NiObjectNET_GetExtraData(apObj, &BSBound_TagS) : 0;
+    if (pextraData)
     {
-        Vec3 origin = bound->origin;
-        return origin + bound->offset;
+        Vec3 origin = pextraData->origin;
+        return origin + pextraData->offset;
     }
     return Vec3(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
 }

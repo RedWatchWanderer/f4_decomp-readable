@@ -84,15 +84,15 @@ PixelShader *CreatePixelShaderFromCache(const char *apFilename,
             uibytesRead == sizeof(*result) &&
             ReadFile(cache, &uisize, sizeof(uisize), &uibytesRead, 0) &&
             uibytesRead == sizeof(uisize)) {
-          void *bytecode =
+          void *pbuffer =
               MemoryManager_Instance().GetThreadScrapHeap()->Allocate(uisize, 8);
-          if (ReadFile(cache, bytecode, uisize, &uibytesRead, 0) &&
+          if (ReadFile(cache, pbuffer, uisize, &uibytesRead, 0) &&
               uibytesRead == uisize)
-            BSGraphics_pDevice->CreatePixelShader(bytecode, uisize, 0,
+            BSGraphics_pDevice->CreatePixelShader(pbuffer, uisize, 0,
                                              &result->shader);
           else
             result = 0;
-          MemoryManager_Instance().GetThreadScrapHeap()->Deallocate(bytecode);
+          MemoryManager_Instance().GetThreadScrapHeap()->Deallocate(pbuffer);
         } else
           result = 0;
         CloseHandle(cache);

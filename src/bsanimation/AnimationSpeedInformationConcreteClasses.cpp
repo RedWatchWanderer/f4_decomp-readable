@@ -656,16 +656,16 @@ uint32_t BSTArray_Add_AnimationSpeedInformationConcreteClasses(ArrayObject* obje
 {
     uint32_t capacity = object->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&object->allocator);
-    uint32_t index = object->base.AddUninitialized(functor, capacity, sizeof(SpeedEntry));
-    if (index != 0xFFFFFFFF) {
+    uint32_t iindex = object->base.AddUninitialized(functor, capacity, sizeof(SpeedEntry));
+    if (iindex != 0xFFFFFFFF) {
         RequestedSpeed copy = aP1;
-        SpeedEntry* slot = static_cast<SpeedEntry*>(object->allocator.data) + index;
+        SpeedEntry* slot = static_cast<SpeedEntry*>(object->allocator.data) + iindex;
         if (slot) {
             slot->speed = aP0;
             slot->requested = copy;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_float_AnimationSpeedInformationTypes_AnimationSpeedInformationConcreteClasses
 
@@ -746,9 +746,9 @@ template<> template<>
 void BSTArray<Entry, BSTArrayHeapAllocator>::ConstructItems<const Entry&>(
     unsigned aiStartIndex, unsigned aiCount, const Entry& aP0)
 {
-    Entry* next = static_cast<Entry*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Entry(aP0);
+    Entry* ploc = static_cast<Entry*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Entry(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_AnimationSpeedInformationConcreteClasses
 
@@ -2459,11 +2459,11 @@ uint32_t BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::Add(co
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed*>(data)[index]) BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed*>(data)[iindex]) BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_float_AnimationSpeedInformationTypes_AnimationSpeedInformationConcreteClasses_2
 
@@ -2490,11 +2490,11 @@ uint32_t AnimationSpeedInformationTypes_RequestedSpeedArrayScrap::Add(const Requ
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(RequestedSpeed));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<RequestedSpeed*>(data)[index]) RequestedSpeed(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(RequestedSpeed));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<RequestedSpeed*>(data)[iindex]) RequestedSpeed(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
 
@@ -2624,12 +2624,12 @@ struct Owner
 
 void BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    uint8_t* item = (uint8_t*)&owner->items[aiStartIndex];
+    uint8_t* ploc = (uint8_t*)&owner->items[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (item != 0)
-            AnimationSpeedInformationTypes_RequestedSpeed_ctor(item + 4);
-        item += 8;
+        if (ploc != 0)
+            AnimationSpeedInformationTypes_RequestedSpeed_ctor(ploc + 4);
+        ploc += 8;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes
@@ -2992,18 +2992,18 @@ struct BSFixedStringIBSTCreatorAnimationSpeedContourEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorAnimationSpeedContourEntry* BSFixedStringIBSTCreatorAnimationSpeedContourEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorAnimationSpeedContourEntry* entries)
 {
-    BSFixedStringIBSTCreatorAnimationSpeedContourEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorAnimationSpeedContourEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x1416f2ba0  bscore/BSTArray.inl:745
@@ -3028,10 +3028,10 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_Insert_AnimationSpeedInformationTypes(PairArray* array, uint32_t aiIndex, const Pair* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, array->capacity, aiIndex, sizeof(Pair));
-    if (inserted)
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, array->capacity, aiIndex, sizeof(Pair));
+    if (bres)
         new (&((Pair*)array->data)[aiIndex]) Pair(*aValue);
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_Insert_AnimationSpeedInformationTypes
 

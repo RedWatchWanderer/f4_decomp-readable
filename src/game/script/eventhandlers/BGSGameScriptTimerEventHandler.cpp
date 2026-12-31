@@ -4658,12 +4658,12 @@ public:
 // src: reasoned; reads a 32-bit value through slot 4 and stores it in *result on success; returns the read status. Name unknown.
 int BSStorage_Read_int(BSStorage* stream, unsigned int* arkValue)
 {
-    unsigned int value;
-    int error = stream->Read(4, &value);
-    if (error == 0) {
-        *arkValue = value;
+    unsigned int ucbytes;
+    int eresult = stream->Read(4, &ucbytes);
+    if (eresult == 0) {
+        *arkValue = ucbytes;
     }
-    return error;
+    return eresult;
 }
 }   // namespace ns_BSStorage_Read_int
 
@@ -7919,12 +7919,12 @@ void BSTBinaryHeap_MoveUp_WaitingTimer(void* list, int index);
 // src: reasoned; finds the index (BSTArray_Add_TimerEventHandler) and removes it (BSTBinaryHeap_MoveUp_WaitingTimer); true when it was found. Name unknown.
 bool BSTBinaryHeap_PushImpl_WaitingTimer(void* list)
 {
-    int index = BSTArray_Add_TimerEventHandler(list);
-    bool found = index != -1;
-    if (found) {
-        BSTBinaryHeap_MoveUp_WaitingTimer(list, index);
+    int iindex = BSTArray_Add_TimerEventHandler(list);
+    bool bresult = iindex != -1;
+    if (bresult) {
+        BSTBinaryHeap_MoveUp_WaitingTimer(list, iindex);
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSTBinaryHeap_PushImpl_WaitingTimer
 

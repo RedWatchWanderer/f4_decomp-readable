@@ -5060,11 +5060,11 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSDistantObjectBlock(void* a_m
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_BGSDistantObjectBlock(a_map, arID, &BSResource_REntryCache_deadbeef_BGSDistantObjectBlock);
     if (slot) {
-        Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_BGSDistantObjectBlock && entry->key == *arID) {
-            _InterlockedIncrement(&entry->refCount);
+        Entry* pentry = *slot;
+        if (pentry && pentry != &BSResource_REntryCache_deadbeef_BGSDistantObjectBlock && pentry->key == *arID) {
+            _InterlockedIncrement(&pentry->refCount);
             _mm_mfence();
-            result = entry;
+            result = pentry;
         }
     }
     return result;
@@ -5093,18 +5093,18 @@ struct BSSafeSleep
 
 void BSResource_REntryCache_AcquireReadCtrl_BGSDistantObjectBlock(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
-	long iExpected = apCtrl->iValue & 0x7fffffff;
+	long oldCount = apCtrl->iValue & 0x7fffffff;
 	long iOld;
-	while ((iOld = apCtrl->CompareExchange(iExpected, iExpected + 1)) != iExpected)
+	while ((iOld = apCtrl->CompareExchange(oldCount, oldCount + 1)) != oldCount)
 	{
 		if (iOld < 0)
 		{
 			arSleeper.Wait();
-			iExpected = apCtrl->iValue;
+			oldCount = apCtrl->iValue;
 		}
 		else
-			iExpected = iOld;
-		iExpected &= 0x7fffffff;
+			oldCount = iOld;
+		oldCount &= 0x7fffffff;
 	}
 }
 }   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_BGSDistantObjectBlock
@@ -6248,26 +6248,26 @@ struct LockFreeQueue {
 // src: reasoned name
 void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantObjectBlock() {
     for (;;) {
-        long head = readHead;
-        if (head == writeHead) {
+        long i = readHead;
+        if (i == writeHead) {
             return nullptr;
         }
-        if (_InterlockedCompareExchange(&readHead, head + 1, head) == head) {
-            void* item = items[head & 0x3ff];
-            items[head & 0x3ff] = nullptr;
-            long tail = readTail;
+        if (_InterlockedCompareExchange(&readHead, i + 1, i) == i) {
+            void* pelement = items[i & 0x3ff];
+            items[i & 0x3ff] = nullptr;
+            long j = readTail;
             if (!items[readTail & 0x3ff]) {
                 do {
                     if (readTail == readHead) {
                         break;
                     }
-                    if (_InterlockedCompareExchange(&readTail, tail + 1, tail) != tail) {
+                    if (_InterlockedCompareExchange(&readTail, j + 1, j) != j) {
                         break;
                     }
-                    tail = readTail;
+                    j = readTail;
                 } while (!items[readTail & 0x3ff]);
             }
-            return item;
+            return pelement;
         }
     }
 }
@@ -7560,25 +7560,25 @@ struct KeyRef {
 
 TreeNode* BSTIntrusiveRBTree_Search_BGSDistantObjectBlock(TreeNode* apTreeRoot, const TreeKey* const& arKey)
 {
-    TreeNode* result = 0;
-    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock);
+    TreeNode* pbestNode = 0;
+    KeyRef kbest(&BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock);
     while (apTreeRoot) {
         const TreeKey& key = *arKey;
-        bool sameHigh = best.key->high == key.high;
-        bool sameLow = best.key->low == key.low;
+        bool sameHigh = kbest.key->high == key.high;
+        bool sameLow = kbest.key->low == key.low;
         if (sameHigh & sameLow)
             break;
         const KeyRef& ref = apTreeRoot ? KeyRef(&apTreeRoot->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock);
-        if (!(*ref.key < key) && *ref.key < *best.key) {
-            result = apTreeRoot;
-            best = ref;
+        if (!(*ref.key < key) && *ref.key < *kbest.key) {
+            pbestNode = apTreeRoot;
+            kbest = ref;
         }
         if (key < *ref.key)
             apTreeRoot = apTreeRoot->left;
         else if (key > *ref.key)
             apTreeRoot = apTreeRoot->right;
     }
-    return result;
+    return pbestNode;
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_BGSDistantObjectBlock
 
@@ -7605,8 +7605,8 @@ static unsigned long long CombineKey(const HashKey* key)
 
 HashKey** BSResource_REntryCache_Search_BGSDistantObjectBlock(HashTable* table, const HashKey* arID, HashKey* apTombstone)
 {
-    unsigned int probes = table->capacity;
-    unsigned int mask = probes - 1;
+    unsigned int toexamine = table->capacity;
+    unsigned int mask = toexamine - 1;
     HashKey** result = 0;
     unsigned int index = arID->low & mask;
     do {
@@ -7616,7 +7616,7 @@ HashKey** BSResource_REntryCache_Search_BGSDistantObjectBlock(HashTable* table, 
             if (result == 0) {
                 result = slot;
             }
-            probes = 1;
+            toexamine = 1;
         } else if (entry == apTombstone) {
             if (result == 0) {
                 result = slot;
@@ -7627,12 +7627,12 @@ HashKey** BSResource_REntryCache_Search_BGSDistantObjectBlock(HashTable* table, 
             bool sameExtra = entry->extra == arID->extra;
             if (sameId & sameExtra) {
                 result = slot;
-                probes = 1;
+                toexamine = 1;
             } else {
                 index = (index * 5 + 1) & mask;
             }
         }
-    } while (--probes != 0);
+    } while (--toexamine != 0);
     return result;
 }
 }   // namespace ns_BSResource_REntryCache_Search_BGSDistantObjectBlock
@@ -7658,24 +7658,24 @@ struct HashTable2048 {
 
 HashEntry* HashTable2048::BSResource_Streamer_TableFind_BGSDistantObjectBlock(uint64_t apEntry) {
     const uint8_t* raw = reinterpret_cast<const uint8_t*>(this);
-    uint32_t remaining = *reinterpret_cast<const uint32_t*>(raw + 0x144a0);
+    uint32_t active = *reinterpret_cast<const uint32_t*>(raw + 0x144a0);
     uint32_t idx = static_cast<uint32_t>((apEntry >> 4) & 0x3ff);
-    HashEntry* result = 0;
-    for (uint32_t probes = 0x400; remaining != 0 && probes != 0; --probes) {
+    HashEntry* preq = 0;
+    for (uint32_t count = 0x400; active != 0 && count != 0; --count) {
         HashEntry* entry = buckets[idx];
         if (!entry) {
-            remaining = 0;
+            active = 0;
         } else if (entry != *reinterpret_cast<HashEntry* const*>(raw + 0x14498)) {
             if (entry->key == apEntry) {
-                result = entry;
-                remaining = 0;
+                preq = entry;
+                active = 0;
             } else {
-                --remaining;
+                --active;
             }
         }
         idx = (idx * 5 + 1) & 0x3ff;
     }
-    return result;
+    return preq;
 }
 }   // namespace ns_BSResource_Streamer_TableFind_BGSDistantObjectBlock
 
@@ -7760,19 +7760,19 @@ struct Owner
 
 int BSResource_EntryDB_BGSBtoDB_DBTraits_WaitFor(Owner* owner, RefHolder* arHandle, bool abFlush, uint32_t auiMaxPriority)
 {
-    int result = 1;
-    void* ref = arHandle->ref;
-    if (ref)
+    int eresult = 1;
+    void* pentry = arHandle->ref;
+    if (pentry)
     {
-        if (!BSResource_EntryDBBaseUtil_WaitForEntry(ref, abFlush, auiMaxPriority, owner))
+        if (!BSResource_EntryDBBaseUtil_WaitForEntry(pentry, abFlush, auiMaxPriority, owner))
         {
-            BSResource_EntryDBBase_ForceLoadEntry_BGSBtoDB(&owner->list, ref, owner);
+            BSResource_EntryDBBase_ForceLoadEntry_BGSBtoDB(&owner->list, pentry, owner);
         }
-        uint32_t v = *(uint32_t*)((uint8_t*)ref + 0xc) & 0x70000000;
-        if (v == 0x30000000 || v == 0x40000000)
-            result = 0;
+        uint32_t state = *(uint32_t*)((uint8_t*)pentry + 0xc) & 0x70000000;
+        if (state == 0x30000000 || state == 0x40000000)
+            eresult = 0;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_BGSBtoDB_DBTraits_WaitFor
 

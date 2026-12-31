@@ -123,17 +123,17 @@ struct MovementHandlerAgentGraphDrivenAnimationDriven {
 void MovementHandlerAgentGraphDrivenAnimationDriven_Activate(MovementHandlerAgentGraphDrivenAnimationDriven* self) {
     self->state20 = 0;
     if (self->container28) {
-        IMovementMotionDrivenControl* sub = self->container28->Find(IMovementMotionDrivenControl_TypeString);
-        if (sub) {
-            sub->Reset(0);
+        IMovementMotionDrivenControl* pmotionControl = self->container28->Find(IMovementMotionDrivenControl_TypeString);
+        if (pmotionControl) {
+            pmotionControl->Reset(0);
             self->state20 = 1;
         }
     }
     uint32_t formId = self->provider->GetFormID();
-    TESForm* form = TESForm::GetFormByNumericID(formId);
-    TESObjectREFR* refr = nullptr;
-    self->handle30 = (form && (refr = form->AsReference()) != nullptr)
-                         ? static_cast<BSUntypedPointerHandle<21, 5>>(refr->GetHandle())
+    TESForm* prefrForm = TESForm::GetFormByNumericID(formId);
+    TESObjectREFR* prefr = nullptr;
+    self->handle30 = (prefrForm && (prefr = prefrForm->AsReference()) != nullptr)
+                         ? static_cast<BSUntypedPointerHandle<21, 5>>(prefr->GetHandle())
                          : BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_Activate
@@ -174,9 +174,9 @@ void MovementHandlerAgentGraphDrivenAnimationDriven_Deactivate(MovementHandlerAg
 {
     if (handler->mode == 1) {
         if (handler->graph) {
-            IMovementMotionDrivenControl* control = handler->graph->FindControl(&IMovementMotionDrivenControl_TypeString);
-            if (control)
-                control->SetActive(true);
+            IMovementMotionDrivenControl* pmotionControl = handler->graph->FindControl(&IMovementMotionDrivenControl_TypeString);
+            if (pmotionControl)
+                pmotionControl->SetActive(true);
         }
     }
     handler->mode = 0;
@@ -374,9 +374,9 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::LoadGame(BSPathingStreamRea
 {
     State.Read(arStream);
     if (State.eTransitionState != 1 && pRegisterInterface) {
-        IMovementMotionDrivenControl* pInterface = pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString);
-        if (pInterface) {
-            pInterface->SetEnabled(true);
+        IMovementMotionDrivenControl* pmotionControl = pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString);
+        if (pmotionControl) {
+            pmotionControl->SetEnabled(true);
         }
     }
 }
@@ -490,9 +490,9 @@ struct Source {
 // Read the source's value into `*value` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimationDriven(Source* source, uint32_t* value)
 {
-    uint32_t result;
-    void* status = source->GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = source->GetValue(&ivalue);
+    *value = ivalue;
     return status;
 }
 

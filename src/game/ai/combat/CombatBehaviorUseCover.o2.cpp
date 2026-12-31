@@ -8372,10 +8372,10 @@ bool RandomChoiceChildSelector_Validate(void* apThis);
 
 bool CombatBehaviorChildSelector_RandomChoiceChildSelector_Validate(void* apNode)
 {
-	bool bA = CombatBehaviorNode_Validate(apNode);
+	bool bresult = CombatBehaviorNode_Validate(apNode);
 	if (!RandomChoiceChildSelector_Validate(apNode))
-		bA = false;
-	return bA;
+		bresult = false;
+	return bresult;
 }
 }   // namespace ns_CombatBehaviorChildSelector_RandomChoiceChildSelector_Validate
 

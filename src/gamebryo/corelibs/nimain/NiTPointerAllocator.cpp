@@ -15,11 +15,11 @@ extern uint64_t pAlloc;
 uint64_t BSPointerAllocator_Allocate(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = pAlloc;
-    const uint64_t bSPointerAllocatorPageAllocator = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator(value1, arg2, arg3, arg4);
-    *reinterpret_cast<uint64_t*>(bSPointerAllocatorPageAllocator) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(bSPointerAllocatorPageAllocator + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(bSPointerAllocatorPageAllocator + 0x10) = static_cast<uint64_t>(0);
-    return bSPointerAllocatorPageAllocator;
+    const uint64_t presult = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator(value1, arg2, arg3, arg4);
+    *reinterpret_cast<uint64_t*>(presult) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(presult + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(presult + 0x10) = static_cast<uint64_t>(0);
+    return presult;
 }
 }   // namespace ns_BSPointerAllocator_Allocate
 
@@ -352,24 +352,24 @@ class BSPointerAllocatorPageAllocator {};
 template <>
 bool BSSmallBlockAllocatorUtil::ExternalAllocHelper<BSPointerAllocatorPageAllocator>::ExternalDealloc(void* apPtr, Pool& arPool)
 {
-    BlockPage* pFirst = arPool.pPageList;
-    if (pFirst)
+    BlockPage* pstartPage = arPool.pPageList;
+    if (pstartPage)
     {
-        BlockPage* pPage = pFirst;
+        BlockPage* pcurrPage = pstartPage;
         do
         {
-            char* pStart = pPage->QBlockStartAddressExternal();
-            if (apPtr >= pStart && apPtr < pStart + 0x2000)
+            char* pblockStart = pcurrPage->QBlockStartAddressExternal();
+            if (apPtr >= pblockStart && apPtr < pblockStart + 0x2000)
             {
-                if (arPool.DeallocateToPage(pPage, apPtr))
+                if (arPool.DeallocateToPage(pcurrPage, apPtr))
                 {
-                    arPool.RemovePage(pPage);
-                    NiFree(pPage->QBlockStartAddressExternal());
+                    arPool.RemovePage(pcurrPage);
+                    NiFree(pcurrPage->QBlockStartAddressExternal());
                 }
                 return true;
             }
-            pPage = pPage->pNext;
-        } while (pPage != pFirst);
+            pcurrPage = pcurrPage->pNext;
+        } while (pcurrPage != pstartPage);
         return false;
     }
     return false;

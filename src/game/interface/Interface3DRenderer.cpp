@@ -288,10 +288,10 @@ void Interface3D_Renderer_Enable(SoundObject* self, bool aUnhideGeometries)
     if (!aUnhideGeometries)
         return;
 
-    void* p = (self->m_iField6c == 1) ? self->m_pField78 : self->m_pField80;
+    void* pscreenRoot = (self->m_iField6c == 1) ? self->m_pField78 : self->m_pField80;
     bool flag;
     memset(&flag, 0, sizeof(flag));
-    BSVisit_TraverseScenegraphGeometries_lambda_4866592b(p, &flag);
+    BSVisit_TraverseScenegraphGeometries_lambda_4866592b(pscreenRoot, &flag);
 }
 
 // @f4 0x140ae5c10  game/interface/Interface3DRenderer.cpp:1477
@@ -1296,14 +1296,14 @@ namespace Interface3D
         if (abOn && auiTarget < 100)
         {
             BSGraphics::RenderTargetManager& rManager = BSGraphics_gRenderTargetManager;
-            unsigned int uiWidth = rManager.GetWidth(iTarget);
-            unsigned int uiHeight = rManager.GetHeight(iTarget);
+            unsigned int uiw = rManager.GetWidth(iTarget);
+            unsigned int uih = rManager.GetHeight(iTarget);
             if (abSmall)
             {
-                uiWidth >>= 1;
-                uiHeight >>= 1;
+                uiw >>= 1;
+                uih >>= 1;
             }
-            Interface3D_spOffscreenMenuDebugModeGeom = ImageSpaceManager_pInstance->CreatePartialScreenGeometry(uiWidth, uiHeight);
+            Interface3D_spOffscreenMenuDebugModeGeom = ImageSpaceManager_pInstance->CreatePartialScreenGeometry(uiw, uih);
             Interface3D_uiDebugModeTarget = auiTarget;
             rManager.SetRenderTargetPersistency(iTarget, true);
         }
@@ -1391,16 +1391,16 @@ int32_t Interface3D_Renderer_InitialOffscreenTarget(RenderTarget* target);
 
 // Sets the context's viewport to rect, given as fractions of the target's size.
 void Interface3D_Renderer_SetViewport(RenderTarget* target, Movie* arUI, const ViewRect* arRenderArea) {
-    int32_t index = Interface3D_Renderer_InitialOffscreenTarget(target);
-    uint32_t targetWidth = BSGraphics_gRenderTargetManager[index].width;
-    uint32_t targetHeight = BSGraphics_gRenderTargetManager[index].height;
+    int32_t uitarget = Interface3D_Renderer_InitialOffscreenTarget(target);
+    uint32_t uiPageTargetWidthC = BSGraphics_gRenderTargetManager[uitarget].width;
+    uint32_t uiPageTargetHeightC = BSGraphics_gRenderTargetManager[uitarget].height;
     ViewportDesc desc;
-    desc.targetWidth = targetWidth;
-    desc.targetHeight = targetHeight;
-    desc.left = static_cast<int32_t>(arRenderArea->left * static_cast<float>(targetWidth));
-    desc.top = static_cast<int32_t>(arRenderArea->top * static_cast<float>(targetHeight));
-    desc.width = static_cast<int32_t>((arRenderArea->right - arRenderArea->left) * static_cast<float>(targetWidth));
-    desc.height = static_cast<int32_t>((arRenderArea->bottom - arRenderArea->top) * static_cast<float>(targetHeight));
+    desc.targetWidth = uiPageTargetWidthC;
+    desc.targetHeight = uiPageTargetHeightC;
+    desc.left = static_cast<int32_t>(arRenderArea->left * static_cast<float>(uiPageTargetWidthC));
+    desc.top = static_cast<int32_t>(arRenderArea->top * static_cast<float>(uiPageTargetHeightC));
+    desc.width = static_cast<int32_t>((arRenderArea->right - arRenderArea->left) * static_cast<float>(uiPageTargetWidthC));
+    desc.height = static_cast<int32_t>((arRenderArea->bottom - arRenderArea->top) * static_cast<float>(uiPageTargetHeightC));
     desc.scaleY = 1.0f;
     desc.scaleX = 1.0f;
     desc.unk28 = 0;
@@ -1567,24 +1567,24 @@ namespace Interface3D
     void Renderer::GetWorldPointFromScreenPoint(NiPoint3& arWorldPoint, NiPoint2& arScreenPoint, float afDistance, bool abAdjustForAspectRatio)
     {
         unsigned int uiTarget = InitialOffscreenTarget();
-        NiCamera* pCamera;
+        NiCamera* pcam;
         if (uiTarget == 60 || uiTarget == 61)
         {
-            pCamera = spCamera_PipboyAspect;
+            pcam = spCamera_PipboyAspect;
         }
         else
         {
-            pCamera = UseLongRangeCamera ? spCamera_NativeAspect_LongRange : spCamera_NativeAspect;
+            pcam = UseLongRangeCamera ? spCamera_NativeAspect_LongRange : spCamera_NativeAspect;
         }
 
         float fWidth = static_cast<float>(omsize == OMS_FULLSCREEN ? uPipboyTargetWidth_uValue_str : BSGraphics_gState_uiScreenWidth);
-        float fHeight = static_cast<float>(omsize == OMS_FULLSCREEN ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight);
+        float fscreenHeight = static_cast<float>(omsize == OMS_FULLSCREEN ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight);
 
         NiPoint3 arOrig;
         NiPoint3 arDir;
-        pCamera->WindowPointToRay(static_cast<long>(arScreenPoint.x), static_cast<long>(arScreenPoint.y), arOrig, arDir, fWidth, fHeight);
+        pcam->WindowPointToRay(static_cast<long>(arScreenPoint.x), static_cast<long>(arScreenPoint.y), arOrig, arDir, fWidth, fscreenHeight);
 
-        arWorldPoint = (abAdjustForAspectRatio ? fWidth / fHeight : 1.0f) * (arDir * afDistance);
+        arWorldPoint = (abAdjustForAspectRatio ? fWidth / fscreenHeight : 1.0f) * (arDir * afDistance);
     }
 }
 }   // namespace ns_Interface3D_Renderer_GetWorldPointFromScreenPoint
@@ -3025,30 +3025,30 @@ struct Renderer
 
 uint32_t Renderer::Interface3D_Renderer_InitialOffscreenTarget() const
 {
-    uint32_t result = primaryID;
+    uint32_t iresult = primaryID;
     if (state == 0 || (target && targetActive))
-        result = SelectID(secondaryID, 0x3c);
-    else if (result == 0xFFFFFFFF)
+        iresult = SelectID(secondaryID, 0x3c);
+    else if (iresult == 0xFFFFFFFF)
     {
         if (state - 2 <= 1)
-            result = 0x3f;
+            iresult = 0x3f;
         else
         {
             switch (kind)
             {
             case 0:
-                result = 0x3d;
+                iresult = 0x3d;
                 break;
             case 1:
-                result = 0x3f;
+                iresult = 0x3f;
                 break;
             case 2:
-                result = 0x40;
+                iresult = 0x40;
                 break;
             }
         }
     }
-    return result;
+    return iresult;
 }
 }   // namespace ns_Interface3D_Renderer_InitialOffscreenTarget
 
@@ -3066,28 +3066,28 @@ struct ModeStyleChoice {
 // src: reasoned name. The override when set; else 0x3f for modes 2 and 3, else by style (0x3c, 0x3f, 0x40, or -1).
 int32_t Interface3D_Renderer_FinalOffscreenTarget(const ModeStyleChoice* choice)
 {
-    int32_t result = choice->override;
-    if (result == -1) {
+    int32_t iresult = choice->override;
+    if (iresult == -1) {
         switch (choice->mode) {
         case 2:
         case 3:
-            result = 0x3f;
+            iresult = 0x3f;
             break;
         default:
             switch (choice->style) {
             case 0:
-                result = 0x3c;
+                iresult = 0x3c;
                 break;
             case 1:
-                result = 0x3f;
+                iresult = 0x3f;
                 break;
             case 2:
-                result = 0x40;
+                iresult = 0x40;
                 break;
             }
         }
     }
-    return result;
+    return iresult;
 }
 
 // @f4 0x140ae9de0  game/interface/Interface3DRenderer.cpp:1380
@@ -4844,14 +4844,14 @@ struct NiPointer {
 // stores it and drops the old reference, deleting the old object when it was the last.
 NiPointer* NiPointer_ShadowSceneNode_operator_assign(NiPointer* self, NiRefObject* apObject)
 {
-    NiRefObject* old = self->object;
-    if (old != apObject) {
+    NiRefObject* ptmp = self->object;
+    if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->refCount);
         }
         self->object = apObject;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+            ptmp->DeleteThis();
         }
     }
     return self;
@@ -5417,12 +5417,12 @@ struct CountedSlotArray {
 // releasing its reference).
 void BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_DestructItems(CountedSlotArray* array, uint32_t index, uint32_t count)
 {
-    CountedSlot* slot = array->data + index;
+    CountedSlot* ploc = array->data + index;
     if (count) {
         uint64_t i = count;
         do {
-            slot->~CountedSlot();
-            ++slot;
+            ploc->~CountedSlot();
+            ++ploc;
         } while (--i);
     }
 }

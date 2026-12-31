@@ -714,13 +714,13 @@ extern unsigned short NiInterpController_INVALID_INDEX;
 extern const char* BSProceduralLightningController_InterpolatorTypesA[9];
 
 unsigned short __fastcall fn_141cf5e30(void* a1, const char* apID) {
-    unsigned short res = NiInterpController_INVALID_INDEX;
+    unsigned short usindex = NiInterpController_INVALID_INDEX;
     for (unsigned short i = 0; i < 9; ++i) {
         if (strcmp(BSProceduralLightningController_InterpolatorTypesA[i], apID) == 0) {
-            res = i;
+            usindex = i;
         }
     }
-    return res;
+    return usindex;
 }
 }   // namespace ns_BSProceduralLightningController_GetInterpolatorIndex
 
@@ -1405,10 +1405,10 @@ uint64_t BSTEventSource_BSProceduralGeomEvent_Notify(uint64_t, uint64_t);
 
 uint64_t BSProceduralLightningController_SendGeomEvent(uint64_t self)
 {
-    uint64_t outputValue1;
+    uint64_t geomEvent;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xa0);
-    outputValue1 = value1;
-    const uint64_t callResult1 = BSTEventSource_BSProceduralGeomEvent_Notify((self + 0x48), reinterpret_cast<uintptr_t>(&outputValue1));
+    geomEvent = value1;
+    const uint64_t callResult1 = BSTEventSource_BSProceduralGeomEvent_Notify((self + 0x48), reinterpret_cast<uintptr_t>(&geomEvent));
     return callResult1;
 }
 }   // namespace ns_BSProceduralLightningController_SendGeomEvent
@@ -1457,12 +1457,12 @@ void* BSProceduralLightningController::BSProceduralLightningController_GetProper
 {
     if (provider)
     {
-        Group* group = provider->GetGroup();
-        if (group && group->count > 0)
+        Group* ptargetNode = provider->GetGroup();
+        if (ptargetNode && ptargetNode->count > 0)
         {
-            NiObject* item = *group->items;
-            if (item)
-                return item->GetResult();
+            NiObject* ppropObj = *ptargetNode->items;
+            if (ppropObj)
+                return ppropObj->GetResult();
         }
     }
     return 0;
@@ -1981,14 +1981,14 @@ void Instance::BSProceduralGeometry_Lightning_Instance_dtor()
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -2013,16 +2013,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2035,14 +2035,14 @@ RefCell42a* NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningCon
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningController(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;

@@ -486,21 +486,21 @@ namespace BSScript
 
         bool ReadableStringTable::ReadSizedInt(const BSStorage& aInput, unsigned int& arValue) const
         {
-            bool ok = true;
+            bool retVal = true;
             switch (IndexSize)
             {
             case kIndexSize16:
             {
                 uint16_t shortVal = 0;
-                ok = (aInput.Read(shortVal) == 0);
+                retVal = (aInput.Read(shortVal) == 0);
                 arValue = shortVal;
                 break;
             }
             case kIndexSize32:
-                ok = (aInput.Read(arValue) == 0);
+                retVal = (aInput.Read(arValue) == 0);
                 break;
             }
-            return ok;
+            return retVal;
         }
     }
 }
@@ -1189,23 +1189,23 @@ namespace BSScript
         // src: PC_PDB_2019 0x14270ec50
         bool WritableStringTable::WriteSizedInt(unsigned int aValue, BSStorage& arOutput) const
         {
-            bool bResult = true;
+            bool retVal = true;
             switch (IndexSize)
             {
             case INDEX_SIZE_16:
             {
                 const unsigned short usValue = static_cast<unsigned short>(aValue);
-                bResult = arOutput.WriteValue(usValue) == BSStorageDefs::kSuccess;
+                retVal = arOutput.WriteValue(usValue) == BSStorageDefs::kSuccess;
                 break;
             }
             case INDEX_SIZE_32:
             {
                 const unsigned int uiValue = aValue;
-                bResult = arOutput.WriteValue(uiValue) == BSStorageDefs::kSuccess;
+                retVal = arOutput.WriteValue(uiValue) == BSStorageDefs::kSuccess;
                 break;
             }
             }
-            return bResult;
+            return retVal;
         }
     }
 }
@@ -1248,14 +1248,14 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
 {
     __int64 v1008;
 
-    unsigned int v1010;
+    unsigned int uiobjTypeCount;
 
 
     unsigned int v1013;
     __int64 v1014;
 
 
-    unsigned int v1017;
+    unsigned int uistructTypeCount;
     unsigned int v1022;
     __int64 v1031;
     int v_lh1;
@@ -1263,14 +1263,14 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
     unsigned int v1033;
 
     unsigned int v1039;
-    unsigned char v1048;
+    unsigned char bretVal;
 
-    __int64 saveTypeInfo;
+    __int64 rmap;
     unsigned int v1063;
     __int64 v1064;
     __int64 v1078;
 
-    __int64 v1084;
+    __int64 rstringTable;
     __int64 v1093;
 
     __int64 v1095;
@@ -1278,49 +1278,49 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
     unsigned char v1126;
     v1008 = (__int64)(*(__int64*)((char*)((__int64)(aInput))));
 
-    v1010 = (unsigned int)((unsigned int)0);
+    uiobjTypeCount = (unsigned int)((unsigned int)0);
 
 
-    v1013 = (unsigned int)(v1010 + (unsigned int)4);
+    v1013 = (unsigned int)(uiobjTypeCount + (unsigned int)4);
     v1014 = (__int64)((__int64)&v_lh1);
 
 
-    v1017 = (unsigned int)(v1010);
+    uistructTypeCount = (unsigned int)(uiobjTypeCount);
     v1022 = (int)((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1008) + 32)))((__int64)(aInput), (int)((int)(v1013)), (__int64)(v1014));
     if (v1022 == (unsigned int)0) {
         v1031 = (__int64)(*(__int64*)((char*)(aInput)));
-        v1010 = (unsigned int)(v_lh1);
+        uiobjTypeCount = (unsigned int)(v_lh1);
         v1032 = (__int64)((__int64)&v_lh1);
         v1033 = (unsigned int)((int)4);
 
         v1039 = (int)((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1031) + 32)))((__int64)(aInput), (int)((int)(v1033)), (__int64)(v1032));
         if (v1039 == (unsigned int)0) {
-            v1017 = (unsigned int)(v_lh1);
-            v1048 = (unsigned char)((unsigned char)1);
+            uistructTypeCount = (unsigned int)(v_lh1);
+            bretVal = (unsigned char)((unsigned char)1);
             goto LocalL;
         }
     }
-    v1048 = (unsigned char)((unsigned char)0);
+    bretVal = (unsigned char)((unsigned char)0);
     LocalL:;
 
-    saveTypeInfo = (__int64)BSScript_Internal_ReadableTypeTable_GetSaveTypeInfo((__int64)(self));
-    v1063 = (unsigned int)(v1017 + v1010);
-    v1064 = (__int64)(saveTypeInfo + (__int64)8);
+    rmap = (__int64)BSScript_Internal_ReadableTypeTable_GetSaveTypeInfo((__int64)(self));
+    v1063 = (unsigned int)(uistructTypeCount + uiobjTypeCount);
+    v1064 = (__int64)(rmap + (__int64)8);
     BSTScatterTableBase_ReserveImpl_ReadableTypeTable((__int64)(v1064), (int)((int)(v1063)));
     v1078 = (__int64)(*(__int64*)((char*)(arSaveLoadInterface)));
 
-    v1084 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1078) + 168)))((__int64)(arSaveLoadInterface));
-    v1093 = (__int64)(v1084);
-    if (v1048 != (unsigned char)0) {
+    rstringTable = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1078) + 168)))((__int64)(arSaveLoadInterface));
+    v1093 = (__int64)(rstringTable);
+    if (bretVal != (unsigned char)0) {
 
-        v1095 = (__int64)(v1084);
+        v1095 = (__int64)(rstringTable);
 
 
-        v1084 = (unsigned char)BSScript_Internal_ReadableTypeTable_ReadObjTable((__int64)(self), (__int64)(aInput), (__int64)(v1095), (__int64)(arVM), (int)((int)(v1010)));
-        if ((unsigned char)(v1084) != (unsigned char)0) {
+        rstringTable = (unsigned char)BSScript_Internal_ReadableTypeTable_ReadObjTable((__int64)(self), (__int64)(aInput), (__int64)(v1095), (__int64)(arVM), (int)((int)(uiobjTypeCount)));
+        if ((unsigned char)(rstringTable) != (unsigned char)0) {
 
-            v1084 = (unsigned char)BSScript_Internal_ReadableTypeTable_ReadStructTable((__int64)(self), (__int64)(aInput), (__int64)(v1093), (__int64)(arVM), (int)((int)(v1017)));
-            if ((unsigned char)(v1084) != (unsigned char)0) {
+            rstringTable = (unsigned char)BSScript_Internal_ReadableTypeTable_ReadStructTable((__int64)(self), (__int64)(aInput), (__int64)(v1093), (__int64)(arVM), (int)((int)(uistructTypeCount)));
+            if ((unsigned char)(rstringTable) != (unsigned char)0) {
                 v1126 = (unsigned char)((unsigned char)1);
                 goto LCopy;
             }
@@ -2728,20 +2728,20 @@ bool BSScript_Internal_WritableTypeTable_WriteStructMap(Owner* self, Stream* s, 
 
 bool BSScript_Internal_WritableTypeTable_Write(Owner* self, Stream* stream, void* extra)
 {
-    uint32_t firstCount;
-    uint32_t secondCount = 0;
+    uint32_t uiobjTypeCount;
+    uint32_t uistructTypeCount = 0;
     Range* r = self->first;
     if (!r) {
         if (!self->second) return false;
-        firstCount = 0;
+        uiobjTypeCount = 0;
     } else {
-        firstCount = r->end - r->begin;
+        uiobjTypeCount = r->end - r->begin;
     }
     r = self->second;
     if (r)
-        secondCount = r->end - r->begin;
+        uistructTypeCount = r->end - r->begin;
 
-    uint32_t value = firstCount;
+    uint32_t value = uiobjTypeCount;
     int rc;
     if (stream->buffered && stream->buffer) {
         rc = BSStorage_PrepareStreamBuffer(stream, 4);
@@ -2754,7 +2754,7 @@ bool BSScript_Internal_WritableTypeTable_Write(Owner* self, Stream* stream, void
         rc = stream->Write(4, &value);
     }
     if (rc == 0) {
-        value = secondCount;
+        value = uistructTypeCount;
         if (stream->buffered && stream->buffer) {
             rc = BSStorage_PrepareStreamBuffer(stream, 4);
             if (!rc) {
@@ -3792,11 +3792,11 @@ public:
 
 bool BSScript_StringIsStructType(const char* asType, BSFixedString* arsClassName)
 {
-    const char* separator = strchr(asType, '#');
-    if (separator && separator != asType)
+    const char* ssplitterPos = strchr(asType, '#');
+    if (ssplitterPos && ssplitterPos != asType)
     {
         char sbuffer[1024];
-        size_t length = separator - asType;
+        size_t length = ssplitterPos - asType;
         strncpy_s(sbuffer, length + 1, asType, length);
         *arsClassName = sbuffer;
         return true;
@@ -7676,13 +7676,13 @@ extern "C" void* BSScrapArray_operator_new(void* auiBytes)
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* result = ScrapHeap_Allocate(heap, (uint8_t*)auiBytes + 8, 8);
-    if (result != nullptr) {
-        *(void**)result = heap;
-        result = (uint8_t*)result + 8;
+    void* pscrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* pmem = ScrapHeap_Allocate(pscrapHeap, (uint8_t*)auiBytes + 8, 8);
+    if (pmem != nullptr) {
+        *(void**)pmem = pscrapHeap;
+        pmem = (uint8_t*)pmem + 8;
     }
-    return result;
+    return pmem;
 }
 }   // namespace ns_BSScrapArray_operator_new
 
@@ -7700,13 +7700,13 @@ extern "C" void* BSTScrapHashMap_BSFixedString_unsigned_int_operator_new(void* a
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* result = ScrapHeap_Allocate(heap, (uint8_t*)auiBytes + 8, 8);
-    if (result != nullptr) {
-        *(void**)result = heap;
-        result = (uint8_t*)result + 8;
+    void* pscrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* pmem = ScrapHeap_Allocate(pscrapHeap, (uint8_t*)auiBytes + 8, 8);
+    if (pmem != nullptr) {
+        *(void**)pmem = pscrapHeap;
+        pmem = (uint8_t*)pmem + 8;
     }
-    return result;
+    return pmem;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_unsigned_int_operator_new
 
@@ -7730,14 +7730,14 @@ void* BSTScrapHashMap_operator_new_ObjectTypeInfo(size_t auiBytes)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    Heap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    AllocationHeader* allocation = static_cast<AllocationHeader*>(
-        ScrapHeap_Allocate(heap, auiBytes + sizeof(AllocationHeader), 8));
-    if (allocation) {
-        allocation->heap = heap;
-        ++allocation;
+    Heap* pscrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    AllocationHeader* pmem = static_cast<AllocationHeader*>(
+        ScrapHeap_Allocate(pscrapHeap, auiBytes + sizeof(AllocationHeader), 8));
+    if (pmem) {
+        pmem->heap = pscrapHeap;
+        ++pmem;
     }
-    return allocation;
+    return pmem;
 }
 }   // namespace ns_BSTScrapHashMap_operator_new_ObjectTypeInfo
 
@@ -7761,11 +7761,11 @@ void* BSTScrapHashMap_operator_new_Internal(size_t auiBytes)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
-    ScrapHeap** block = (ScrapHeap**)ScrapHeap_Allocate(heap, auiBytes + 8, 8);
+    ScrapHeap* pscrapHeap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
+    ScrapHeap** block = (ScrapHeap**)ScrapHeap_Allocate(pscrapHeap, auiBytes + 8, 8);
     if (block)
     {
-        *block = heap;
+        *block = pscrapHeap;
         ++block;
     }
     return block;
@@ -7786,13 +7786,13 @@ extern "C" void* BSTScrapHashMap_operator_new_StructTypeInfo(void* auiBytes)
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* result = ScrapHeap_Allocate(heap, (uint8_t*)auiBytes + 8, 8);
-    if (result != nullptr) {
-        *(void**)result = heap;
-        result = (uint8_t*)result + 8;
+    void* pscrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* pmem = ScrapHeap_Allocate(pscrapHeap, (uint8_t*)auiBytes + 8, 8);
+    if (pmem != nullptr) {
+        *(void**)pmem = pscrapHeap;
+        pmem = (uint8_t*)pmem + 8;
     }
-    return result;
+    return pmem;
 }
 }   // namespace ns_BSTScrapHashMap_operator_new_StructTypeInfo
 
@@ -7810,13 +7810,13 @@ extern "C" void* BSScript_Internal_ReadableTypeTable_SaveTypeInfo_operator_new(v
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* result = ScrapHeap_Allocate(heap, (uint8_t*)auiBytes + 8, 8);
-    if (result != nullptr) {
-        *(void**)result = heap;
-        result = (uint8_t*)result + 8;
+    void* pscrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* pmem = ScrapHeap_Allocate(pscrapHeap, (uint8_t*)auiBytes + 8, 8);
+    if (pmem != nullptr) {
+        *(void**)pmem = pscrapHeap;
+        pmem = (uint8_t*)pmem + 8;
     }
-    return result;
+    return pmem;
 }
 }   // namespace ns_BSScript_Internal_ReadableTypeTable_SaveTypeInfo_operator_new
 
@@ -8877,18 +8877,18 @@ struct BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusi
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator
 
@@ -8909,20 +8909,20 @@ struct HashTable
 // Walks the cursor backwards to the next free bucket and takes it; returns null when none are left.
 HashEntry* HashTable::BSTScatterTableKernel_GetNewEntry_ReadableTypeTable(HashEntry* apTable)
 {
-    HashEntry* result = nullptr;
+    HashEntry* presult = nullptr;
     if (freeCount)
     {
         uint32_t mask = capacity - 1;
         do
         {
             freeCursor = (freeCursor - 1) & mask;
-            HashEntry* entry = apTable + freeCursor;
-            if (!entry->next)
-                result = entry;
-        } while (!result);
+            HashEntry* pentry = apTable + freeCursor;
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         --freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ReadableTypeTable
 
@@ -8949,18 +8949,18 @@ struct BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusi
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator
 

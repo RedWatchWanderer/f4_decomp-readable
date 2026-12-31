@@ -88,14 +88,14 @@ void BGSDebrisData::BGSDebrisData_SetFileName( const char* apFileName )
 	pFileName = nullptr;
 	if ( apFileName )
 	{
-		size_t size = strlen( apFileName ) + 1;
+		size_t iFilenameLen = strlen( apFileName ) + 1;
 		if ( MemoryManager_Instance_uiinitFence != 2 )
 		{
 			MemoryManager_UpdateInitState( MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence );
 		}
-		char* copy = static_cast<char*>( MemoryManager_Allocate( MemoryManager_Instance_cbuffer, size, 0, false ) );
+		char* copy = static_cast<char*>( MemoryManager_Allocate( MemoryManager_Instance_cbuffer, iFilenameLen, 0, false ) );
 		pFileName = copy;
-		strcpy_s( copy, size, apFileName );
+		strcpy_s( copy, iFilenameLen, apFileName );
 	}
 }
 }   // namespace ns_BGSDebrisData_SetFileName
@@ -1660,29 +1660,29 @@ extern "C" void BSSimpleList_BGSDebrisData_Insert(BSSimpleList<void*>* self, voi
         return;
     }
     void* val = apNewItem;
-    bool inserted = false;
+    bool bdone = false;
     BSSimpleList<void*>* prev = 0;
-    BSSimpleList<void*>* cur = self;
-    while (cur && !inserted) {
-        if (!cur->m_item) {
-            cur->m_item = val;
-            inserted = true;
-        } else if (apCompareFn(val, cur->m_item) <= 0) {
+    BSSimpleList<void*>* pkCur = self;
+    while (pkCur && !bdone) {
+        if (!pkCur->m_item) {
+            pkCur->m_item = val;
+            bdone = true;
+        } else if (apCompareFn(val, pkCur->m_item) <= 0) {
             if (!prev) {
                 BSSimpleList_BGSDebrisData_AddHead(self, &apNewItem, apAllocateFn, apArg);
             } else {
                 BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
                 prev->m_pkNext = n;
-                n->m_pkNext = cur;
+                n->m_pkNext = pkCur;
             }
-            inserted = true;
-        } else if (!cur->m_pkNext) {
+            bdone = true;
+        } else if (!pkCur->m_pkNext) {
             BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
-            cur->m_pkNext = n;
-            inserted = true;
+            pkCur->m_pkNext = n;
+            bdone = true;
         }
-        prev = cur;
-        cur = cur->m_pkNext;
+        prev = pkCur;
+        pkCur = pkCur->m_pkNext;
     }
 }
 }   // namespace ns_BSSimpleList_BGSDebrisData_Insert
@@ -1716,16 +1716,16 @@ void BSSimpleList_BGSDebrisData_Remove(ListNode* list, void* const* item, NodeDe
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -1743,16 +1743,16 @@ void BSSimpleList_BGSDebrisData_Remove(ListNode* list, void* const* item, NodeDe
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_BGSDebrisData_RemoveAll(node, 0);
+            BSSimpleList_BGSDebrisData_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }
@@ -1825,23 +1825,23 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_BGSDebrisData_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    ListNode* node = list->head;
-    if (node != NULL)
+    ListNode* pkNext = list->head;
+    if (pkNext != NULL)
     {
-        list->head = node->next;
-        list->current = node->item;
-        node->next = NULL;
+        list->head = pkNext->next;
+        list->current = pkNext->item;
+        pkNext->next = NULL;
 
         if (apDeallocateFn != NULL)
         {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            BSSimpleList_BGSDebrisData_RemoveAll(node, 0, 0);
+            BSSimpleList_BGSDebrisData_RemoveAll(pkNext, 0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
         }
     }
     else

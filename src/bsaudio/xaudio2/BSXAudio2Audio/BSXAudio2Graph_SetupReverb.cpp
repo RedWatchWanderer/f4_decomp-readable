@@ -62,7 +62,7 @@ namespace
     // src: PC_PDB_2019 0x141af4d20
     bool BSXAudio2Graph::SetupReverb()
     {
-        bool created = false;
+        bool bsetupAReverb = false;
         for (ReverbEntry& entry : entries)
         {
             if (SUCCEEDED(CoCreateInstance(GUID_6a93130e_1d53_41d1_a9cf_e758800bb179, NULL, CLSCTX_INPROC_SERVER,
@@ -76,15 +76,15 @@ namespace
                     XAUDIO2FX_REVERB_PARAMETERS nativeParams;
                     ReverbConvertI3DL2ToNative(&entry.targetParams, &nativeParams);
                     entry.voice->SetEffectParameters(0, &nativeParams, sizeof(nativeParams));
-                    created = true;
+                    bsetupAReverb = true;
                 }
             }
         }
-        if (created)
+        if (bsetupAReverb)
         {
             engine->RegisterForCallbacks(this);
             callbacksRegistered = true;
         }
-        return created;
+        return bsetupAReverb;
     }
 }

@@ -948,13 +948,13 @@ namespace
         const BSPathSmootherPOVLink& arParentPOVLink, const BSPathSmootherPOV& arThisPOV,
         BSPathSmootherPOVTangent* const apOutTraversals)
     {
-        unsigned int validCount = 0;
+        unsigned int iretCount = 0;
         if ((arParentPOVNode.rPOV.IsCorner() ||
                 arParentPOVNode.rPOV.eType == BSPathSmootherPOV::kStartCorner) &&
             (arThisPOV.eType == BSPathSmootherPOV::kPortal ||
                 arThisPOV.eType == BSPathSmootherPOV::kGoalPortal))
         {
-            validCount = 1;
+            iretCount = 1;
             apOutTraversals[0].SetDirection(0.0f, 1.0f);
             apOutTraversals[0].angle.sine = 0.0f;
             apOutTraversals[0].angle.cosine = 1.0f;
@@ -963,9 +963,9 @@ namespace
         else
         {
             BSNavmeshMath::CCTResults tangentResults;
-            unsigned int count = BSNavmeshMath::ComputeTangentPoints(
+            unsigned int uiValidSideCount = BSNavmeshMath::ComputeTangentPoints(
                 arParentPOVNode.rPOV.SphereData, arThisPOV.SphereData, arParentPOVNode.eDir, tangentResults);
-            for (const BSNavmeshMath::CCTResult* tangent = tangentResults.tangents; count >= 1; ++tangent, --count)
+            for (const BSNavmeshMath::CCTResult* tangent = tangentResults.tangents; uiValidSideCount >= 1; ++tangent, --uiValidSideCount)
             {
                 const AngleSinCos& entry = arParentPOVNode.rPOV.IsCorner()
                     ? AngleSinCos_AngleSinCosPI2
@@ -978,14 +978,14 @@ namespace
                 if (!arParentPOVNode.rPOV.IsCircle() ||
                     GetTurnQuadrant(directionX, directionY, sine, cosine, arParentPOVNode.eDir) <= 1)
                 {
-                    BSPathSmootherPOVTangent& out = apOutTraversals[validCount++];
+                    BSPathSmootherPOVTangent& out = apOutTraversals[iretCount++];
                     out.SetDirection(directionX, directionY);
                     out.angle.Set(tangent->angle.sine, tangent->angle.cosine);
                     out.side = tangent->side;
                 }
             }
         }
-        return validCount;
+        return iretCount;
     }
 }
 }   // namespace ns_FindValidTangents
@@ -1180,12 +1180,12 @@ void ArrayQuickSortRecursive_AngleSinCosArc(Sorter* arArray, void* arFunctor, ui
 {
     if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_AngleSinCosArc(arArray, arFunctor, aiLowIndex, aiHighIndex);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_AngleSinCosArc(arArray, arFunctor, aiLowIndex, pivot - 1);
-            if (pivot >= arArray->count - 1)
+            uint32_t pivotPosition = ArrayPartitionRecursive_AngleSinCosArc(arArray, arFunctor, aiLowIndex, aiHighIndex);
+            if (pivotPosition != 0)
+                ArrayQuickSortRecursive_AngleSinCosArc(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
+            if (pivotPosition >= arArray->count - 1)
                 break;
-            aiLowIndex = pivot + 1;
+            aiLowIndex = pivotPosition + 1;
         } while (aiLowIndex < aiHighIndex);
     }
 }
@@ -1334,11 +1334,11 @@ void BSTBTreePolicy_ClearEachImpl_BSPathSmootherPOVNode(ClearTarget* self, void*
     BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(self, &self->item, arFunctor, abFreeMemory);
 
     if (abFreeMemory) {
-        ListNode* node = self->head;
-        while (node != NULL) {
-            ListNode* current = node;
-            node = node->next;
-            BSTObjectArenaHeapAlloc_Deallocate(self, current);
+        ListNode* pavail = self->head;
+        while (pavail != NULL) {
+            ListNode* pcurr = pavail;
+            pavail = pavail->next;
+            BSTObjectArenaHeapAlloc_Deallocate(self, pcurr);
         }
     }
 
@@ -1373,30 +1373,30 @@ void BSTObjectArenaHeapAlloc_Deallocate(TreePool* pool, TreeNode* node);
 
 void BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(TreePool* pool, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-	TreeNode* node = *appNode;
-	if (node)
+	TreeNode* pnode = *appNode;
+	if (pnode)
 	{
-		uint32_t count = node->count;
-		if (count)
+		uint32_t uientry = pnode->count;
+		if (uientry)
 		{
-			TreeNode** child = node->children;
+			TreeNode** ppcurr = pnode->children;
 			do
 			{
-				BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(pool, child, arFunctor, abFreeMemory);
-				++child;
-			} while (--count);
-			BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(pool, child, arFunctor, abFreeMemory);
+				BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(pool, ppcurr, arFunctor, abFreeMemory);
+				++ppcurr;
+			} while (--uientry);
+			BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(pool, ppcurr, arFunctor, abFreeMemory);
 		}
 		if (abFreeMemory)
 		{
-			BSTObjectArenaHeapAlloc_Deallocate(pool, node);
+			BSTObjectArenaHeapAlloc_Deallocate(pool, pnode);
 			pool->unk04 -= 84;
 		}
 		else
 		{
-			node->children[0] = pool->freeList;
-			node->count = 0;
-			pool->freeList = node;
+			pnode->children[0] = pool->freeList;
+			pnode->count = 0;
+			pool->freeList = pnode;
 		}
 	}
 	*appNode = 0;
@@ -1445,9 +1445,9 @@ struct PathSegmentStorage {
 
 void BSTArray_ConstructItems_BSPathSmootherPOVLink(PathSegmentStorage *storage, unsigned int aiStartIndex, unsigned int aiCount,
                    const BSPathSmootherPOVLink &aP0) {
-    BSPathSmootherPOVLink *dest = storage->entries + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++dest)
-        new (dest) BSPathSmootherPOVLink(aP0);
+    BSPathSmootherPOVLink *ploc = storage->entries + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSPathSmootherPOVLink(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathSmootherPOVLink
 
@@ -1478,9 +1478,9 @@ template<> template<>
 // src: PC_PDB_2019 0x1424d21e0
 void ArcArray::ConstructItems(unsigned aiStartIndex, unsigned aiCount,
                               AngleSinCos aP0, AngleSinCos aP1, ANGLE_DIRECTION aP2) {
-    AngleSinCosArc* next = static_cast<AngleSinCosArc*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) AngleSinCosArc(aP0, aP1, aP2);
+    AngleSinCosArc* ploc = static_cast<AngleSinCosArc*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) AngleSinCosArc(aP0, aP1, aP2);
 }
 }   // namespace ns_BSTArray_ConstructItems_AngleSinCosArc
 
@@ -3676,13 +3676,13 @@ template <class Node, class Link>
 void AStarQueue<Node, Link>::AddNode(AStarNode<Node, Link>* apNode)
 {
     float fFitness = apNode->fHeuristic + apNode->fCost;
-    unsigned int uiBucket;
+    unsigned int ibucket;
     if (fFitness >= fMaxFitness)
-        uiBucket = kNumBuckets - 1;
+        ibucket = kNumBuckets - 1;
     else
-        uiBucket = (unsigned int)(fFitness * (float)(kNumBuckets - 1) / fMaxFitness);
+        ibucket = (unsigned int)(fFitness * (float)(kNumBuckets - 1) / fMaxFitness);
 
-    AStarNode<Node, Link>** ppNode = &Buckets[uiBucket];
+    AStarNode<Node, Link>** ppNode = &Buckets[ibucket];
     while (*ppNode) {
         if ((*ppNode)->fHeuristic + (*ppNode)->fCost >= fFitness)
             break;
@@ -4525,13 +4525,13 @@ static inline float InverseSquareRoot(float value)
 // src: PC_PDB_2019 0x1424d52a0
 void AngleSinCos::DivideBy2()
 {
-    const float cosine = fCos + 1.0f;
-    const float sine = fSin;
-    const float inverseLength = InverseSquareRoot(sine * sine + cosine * cosine);
+    const float fcos = fCos + 1.0f;
+    const float fsin = fSin;
+    const float inverseLength = InverseSquareRoot(fsin * fsin + fcos * fcos);
     if (inverseLength >= AngleSinCos_fAngleSinCosDefaultToleranceC * AngleSinCos_fAngleSinCosDefaultToleranceC)
     {
-        fCos = cosine * inverseLength;
-        fSin = sine * inverseLength;
+        fCos = fcos * inverseLength;
+        fSin = fsin * inverseLength;
     }
     else
     {
@@ -4697,20 +4697,20 @@ extern Object* BSTObjectArenaHeapAlloc_Allocate(Container* container, uint32_t s
 
 Object* BSTBTreePolicy_NewNode_BSPathSmootherPOVNode(Container* container)
 {
-    Object* object = container->unknown010;
-    if (object != NULL)
+    Object* presult = container->unknown010;
+    if (presult != NULL)
     {
-        container->unknown010 = object->unknown540;
+        container->unknown010 = presult->unknown540;
     }
     else
     {
         Object* allocated = BSTObjectArenaHeapAlloc_Allocate(container, 0x800);
         container->unknown004 += 0x54;
-        object = allocated;
+        presult = allocated;
     }
-    object->unknown540 = NULL;
-    object->unknown7e8 = 0;
-    return object;
+    presult->unknown540 = NULL;
+    presult->unknown7e8 = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_BSPathSmootherPOVNode
 
@@ -4744,23 +4744,23 @@ public:
 template <class TNode, class TEdge>
 AStarNode<TNode, TEdge>* AStarQueue<TNode, TEdge>::PopFront()
 {
-    AStarNode<TNode, TEdge>* ret = 0;
+    AStarNode<TNode, TEdge>* pret = 0;
     for (unsigned int i = 0; i < 20; ++i) {
         AStarNode<TNode, TEdge>** p = Buckets + i;
         if (*p) {
-            ret = *p;
-            if (ret->pNextNode) {
-                ret->pNextNode->ppPrevNode = p;
+            pret = *p;
+            if (pret->pNextNode) {
+                pret->pNextNode->ppPrevNode = p;
                 *p = (*p)->pNextNode;
             } else {
                 *p = 0;
             }
-            ret->ppPrevNode = 0;
-            ret->pNextNode = 0;
+            pret->ppPrevNode = 0;
+            pret->pNextNode = 0;
             break;
         }
     }
-    return ret;
+    return pret;
 }
 
 template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>*

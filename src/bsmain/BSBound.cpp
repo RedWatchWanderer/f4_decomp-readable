@@ -216,12 +216,12 @@ inline BSBound* DynamicCast(BSBound* owner)
 
 BSBound* BSBound_Find(NiObjectNET* apObject)
 {
-    BSBound* result = 0;
+    BSBound* pb = 0;
 
     if (apObject)
-        result = DynamicCast(NiObjectNET_GetExtraData(apObject, &BSBound_TagS));
+        pb = DynamicCast(NiObjectNET_GetExtraData(apObject, &BSBound_TagS));
 
-    return result;
+    return pb;
 }
 }   // namespace ns_BSBound_Find
 

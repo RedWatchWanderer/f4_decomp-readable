@@ -48,11 +48,11 @@ uint32_t BSSystemFile_DoRead(char*, char*, char*, uint32_t*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t MemoryManagerFile_Read(char* self, char* apData, char* aSize)
 {
-    uint32_t out1;
-    uint32_t result1 = BSSystemFile_DoRead((self + 0x8), apData, aSize, &out1);
+    uint32_t uiread;
+    uint32_t result1 = BSSystemFile_DoRead((self + 0x8), apData, aSize, &uiread);
     *reinterpret_cast<uint32_t*>((self + 0x8)) &= 0x80000000;
     *reinterpret_cast<uint32_t*>((self + 0x8)) |= result1;
-    uint32_t value2 = out1;
+    uint32_t value2 = uiread;
     return value2;
 }
 
@@ -62,11 +62,11 @@ uint32_t BSSystemFile_DoWrite(char*, char*, char*, uint32_t*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t MemoryManagerFile_Write(char* self, char* apData, char* aSize)
 {
-    uint32_t out1;
-    uint32_t result1 = BSSystemFile_DoWrite((self + 0x8), apData, aSize, &out1);
+    uint32_t uiwritten;
+    uint32_t result1 = BSSystemFile_DoWrite((self + 0x8), apData, aSize, &uiwritten);
     *reinterpret_cast<uint32_t*>((self + 0x8)) &= 0x80000000;
     *reinterpret_cast<uint32_t*>((self + 0x8)) |= result1;
-    uint32_t value2 = out1;
+    uint32_t value2 = uiwritten;
     return value2;
 }
 
@@ -76,11 +76,11 @@ uint32_t BSSystemFile_DoGetSize(char*, uint32_t*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t MemoryManagerFile_Size(char* self)
 {
-    uint32_t out1;
-    uint32_t result1 = BSSystemFile_DoGetSize((self + 0x8), &out1);
+    uint32_t uisize;
+    uint32_t result1 = BSSystemFile_DoGetSize((self + 0x8), &uisize);
     *reinterpret_cast<uint32_t*>((self + 0x8)) &= 0x80000000;
     *reinterpret_cast<uint32_t*>((self + 0x8)) |= result1;
-    uint32_t value2 = out1;
+    uint32_t value2 = uisize;
     return value2;
 }
 
@@ -97,8 +97,8 @@ struct Self
 // src: reasoned name — seeks and keeps the high flag bit.
 void MemoryManagerFile_Seek(Self* self, int32_t offset)
 {
-    int64_t newPosition;
-    int result = BSSystemFile_DoSeek(&self->m_uFlags, offset, 0, &newPosition);
+    int64_t uipos;
+    int result = BSSystemFile_DoSeek(&self->m_uFlags, offset, 0, &uipos);
     self->m_uFlags = (self->m_uFlags & 0x80000000) | result;
 }
 

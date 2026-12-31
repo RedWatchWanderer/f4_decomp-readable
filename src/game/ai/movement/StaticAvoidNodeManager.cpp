@@ -636,9 +636,9 @@ template<> template<>
 void BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::ConstructItems<const StaticAvoidNode&>(
     unsigned aiStartIndex, unsigned aiCount, const StaticAvoidNode& aP0)
 {
-    StaticAvoidNode* next = static_cast<StaticAvoidNode*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) StaticAvoidNode(aP0);
+    StaticAvoidNode* ploc = static_cast<StaticAvoidNode*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) StaticAvoidNode(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_StaticAvoidNode_BSScrapArrayAllocator
 
@@ -664,10 +664,10 @@ struct Element20Array
 
 void BSTArray_ConstructItems_StaticAvoidNode(Element20Array* array, uint32_t start, uint32_t count, const Element20& value)
 {
-    Element20* dst = array->data + start;
-    for (uint32_t i = 0; i < count; ++i, ++dst)
+    Element20* ploc = array->data + start;
+    for (uint32_t i = 0; i < count; ++i, ++ploc)
     {
-        new (dst) Element20(value);
+        new (ploc) Element20(value);
     }
 }
 
@@ -1513,18 +1513,18 @@ struct BSNavmeshInfoStaticAvoidNodeArrayEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSNavmeshInfoStaticAvoidNodeArrayEntry* BSNavmeshInfoStaticAvoidNodeArrayEntryKernel::GetNewEntry(BSNavmeshInfoStaticAvoidNodeArrayEntry* entries)
 {
-    BSNavmeshInfoStaticAvoidNodeArrayEntry* entry = nullptr;
+    BSNavmeshInfoStaticAvoidNodeArrayEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x140f4f7a0  bscore/BSTScatterTable.h:1634
@@ -1748,9 +1748,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray(Arg* a, Arg*
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_StaticAvoidNodeArray(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_StaticAvoidNodeArray
 

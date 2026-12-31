@@ -1913,11 +1913,11 @@ uint64_t get_packed_flag_bit46(const FlagHolder* holder)
 // src: reasoned name (sets or clears one bit of a 64-bit flag word at offset 0x30)
 void SetFlagBit64(void* object, uint32_t bit, bool set)
 {
-    uint64_t mask = static_cast<uint64_t>(1) << bit;
+    uint64_t uimask = static_cast<uint64_t>(1) << bit;
     if (set) {
-        *(uint64_t*)((char*)object + 0x30) |= mask;
+        *(uint64_t*)((char*)object + 0x30) |= uimask;
     } else {
-        *(uint64_t*)((char*)object + 0x30) &= ~mask;
+        *(uint64_t*)((char*)object + 0x30) &= ~uimask;
     }
 }
 

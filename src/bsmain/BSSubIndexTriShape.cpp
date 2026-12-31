@@ -930,24 +930,24 @@ public:
 
 bool BSGeometrySegmentData::ClampTotalNumPrimitives(unsigned int auiTriShapePrimitives)
 {
-    bool bClamped = false;
+    bool reterror = false;
     if (uiTotalNumPrimitives > auiTriShapePrimitives)
     {
-        bClamped = true;
+        reterror = true;
         uiTotalNumPrimitives = NiMin(uiTotalNumPrimitives, auiTriShapePrimitives);
     }
-    for (unsigned int i = 0; i < uiTotalNumSegments; ++i)
+    for (unsigned int uiseg = 0; uiseg < uiTotalNumSegments; ++uiseg)
     {
-        Segment& kSegment = pSegments[i];
-        unsigned int uiEnd = kSegment.uiStartIndex + kSegment.uiNumPrimitives * 3;
+        Segment& kSegment = pSegments[uiseg];
+        unsigned int uisegendindex = kSegment.uiStartIndex + kSegment.uiNumPrimitives * 3;
         unsigned int uiMaxIndex = auiTriShapePrimitives * 3;
-        if (uiEnd > uiMaxIndex)
+        if (uisegendindex > uiMaxIndex)
         {
-            bClamped = true;
-            kSegment.uiNumPrimitives -= (uiEnd - uiMaxIndex) / 3;
+            reterror = true;
+            kSegment.uiNumPrimitives -= (uisegendindex - uiMaxIndex) / 3;
         }
     }
-    return bClamped;
+    return reterror;
 }
 
 // @f4 0x141cd5860  bsmain/BSSubIndexTriShape.h:57

@@ -75,8 +75,8 @@ float TESHavokUtilities_GetDamageForImpact(float afMass, float afSpeed)
     else
         multiplier = fPhysicsDamage3Damage_uValue_str;
 
-    float result = 0.0f;
+    float fspeedMult = 0.0f;
     if (afSpeed > fPhysicsDamageSpeedMin_uValue_str)
-        result = fPhysicsDamageSpeedMult_uValue_str * afSpeed + fPhysicsDamageSpeedBase_uValue_str;
-    return result * multiplier;
+        fspeedMult = fPhysicsDamageSpeedMult_uValue_str * afSpeed + fPhysicsDamageSpeedBase_uValue_str;
+    return fspeedMult * multiplier;
 }

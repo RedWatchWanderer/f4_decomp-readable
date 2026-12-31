@@ -182,16 +182,16 @@ extern "C" char* BSCoreMessage_WarningContextStrings;
 
 extern "C" uint32_t BSCoreMessage_GetWarningContextFromName(const char* apName)
 {
-    uint32_t index = 0;
+    uint32_t eres = 0;
     char** table = &BSCoreMessage_WarningContextStrings;
     do {
         if (_stricmp(*table, apName) == 0) {
             break;
         }
-        ++index;
+        ++eres;
         ++table;
-    } while (index < 0x22);
-    return index;
+    } while (eres < 0x22);
+    return eres;
 }
 }   // namespace ns_BSCoreMessage_GetWarningContextFromName
 

@@ -434,10 +434,10 @@ unsigned int NiString::Find(char c, unsigned int uiStart) const
 {
     if (!m_kHandle || uiStart >= *(unsigned int*)(m_kHandle - 8))
         return 0xffffffff;
-    const char* found = strchr(m_kHandle + uiStart, c);
-    if (!found)
+    const char* pcStr = strchr(m_kHandle + uiStart, c);
+    if (!pcStr)
         return 0xffffffff;
-    int offset = (int)(found - m_kHandle);
+    int offset = (int)(pcStr - m_kHandle);
     return offset < 0 ? 0xffffffffu : (unsigned int)offset;
 }
 }   // namespace ns_NiString_Find
@@ -453,10 +453,10 @@ int NiString::Find(const char* pcStr, uint32_t uiStart)
 {
     if (!m_kHandle || uiStart >= *(uint32_t*)(m_kHandle - 8) || !pcStr || !*pcStr)
         return -1;
-    char* found = strstr(m_kHandle + uiStart, pcStr);
-    if (!found)
+    char* pcSubStr = strstr(m_kHandle + uiStart, pcStr);
+    if (!pcSubStr)
         return -1;
-    int index = (int)(found - m_kHandle);
+    int index = (int)(pcSubStr - m_kHandle);
     if (index < 0)
         index = -1;
     return index;
@@ -503,10 +503,10 @@ bool NiString::ContainsNoCase(const char* pcStr) const
         return true;
     if (pcStr == NULL || pcHandle == NULL)
         return false;
-    size_t stLen = strlen(pcStr);
-    for (unsigned int ui = 0; ui < Length(); ui++)
+    size_t stOtherLength = strlen(pcStr);
+    for (unsigned int uiMyIdx = 0; uiMyIdx < Length(); uiMyIdx++)
     {
-        if (_strnicmp(&pcHandle[ui], pcStr, stLen) == 0)
+        if (_strnicmp(&pcHandle[uiMyIdx], pcStr, stOtherLength) == 0)
             return true;
     }
     return false;
@@ -527,12 +527,12 @@ unsigned int NiString::FindReverse(char c) const
 {
     if (m_kHandle == nullptr)
         return 0xFFFFFFFFu;
-    const char* found = strrchr(m_kHandle, c);
-    if (found == nullptr)
+    const char* pcStr = strrchr(m_kHandle, c);
+    if (pcStr == nullptr)
         return 0xFFFFFFFFu;
     if (c == 0)
         return 0xFFFFFFFFu;
-    int diff = static_cast<int>(found - m_kHandle);
+    int diff = static_cast<int>(pcStr - m_kHandle);
     return diff < 0 ? 0xFFFFFFFFu : static_cast<unsigned int>(diff);
 }
 }   // namespace ns_NiString_FindReverse
@@ -551,10 +551,10 @@ int32_t NiString::NiString_FindOneOf(const char* pcStr, uint32_t uiIndex) const
 {
     if (!pcStr || !*pcStr || !m_kHandle)
         return -1;
-    const char* found = strpbrk(m_kHandle + uiIndex, pcStr);
-    if (!found)
+    const char* pcSubStr = strpbrk(m_kHandle + uiIndex, pcStr);
+    if (!pcSubStr)
         return -1;
-    int32_t index = (int32_t)(found - m_kHandle);
+    int32_t index = (int32_t)(pcSubStr - m_kHandle);
     if (index < 0)
         index = -1;
     return index;
@@ -833,9 +833,9 @@ struct NiString
 
 void NiString::Format(const char* pcFormatString, ...)
 {
-    char* old = data;
-    if (old)
-        Inc(&((Header*)(old - 0x18))->refCount);
+    char* kHandle = data;
+    if (kHandle)
+        Inc(&((Header*)(kHandle - 0x18))->refCount);
     char* current = data;
     data = NiString_AllocateAndCopyHandle(current);
     if (current)
@@ -849,9 +849,9 @@ void NiString::Format(const char* pcFormatString, ...)
     va_start(argList, pcFormatString);
     data = NiString_vformat(this, pcFormatString, argList);
     va_end(argList);
-    if (old)
+    if (kHandle)
     {
-        Header* header = (Header*)(old - 0x18);
+        Header* header = (Header*)(kHandle - 0x18);
         Dec(&header->refCount);
         if (header->refCount == 0)
             NiFree_NiMemoryDefines(header);
@@ -1361,17 +1361,17 @@ void NiString::TrimRight(char c) {
         return;
     }
     CopyOnWrite();
-    uint32_t count = 0;
+    uint32_t uiTrimCount = 0;
     bool keepGoing = true;
     for (int32_t i = Length() - 1; i >= 0 && keepGoing; --i) {
         if (handle[i] == c) {
-            ++count;
+            ++uiTrimCount;
         } else {
             keepGoing = false;
         }
     }
-    if (count > 0) {
-        *(handle + Length() - count) = 0;
+    if (uiTrimCount > 0) {
+        *(handle + Length() - uiTrimCount) = 0;
         CalcLength();
     }
 }
@@ -1475,13 +1475,13 @@ void NiString::Concatenate(const char* pcStr)
     if (uiLength > 0)
     {
         StringHandle kHandle = m_kHandle;
-        bool bHandleHeld = false;
+        bool bInternalIncrementRefCount = false;
         if (pcStr == m_kHandle)
         {
             IncRefCount(kHandle);
             if (!Resize(uiLength))
                 CopyOnWrite(true);
-            bHandleHeld = true;
+            bInternalIncrementRefCount = true;
         }
         else
         {
@@ -1492,7 +1492,7 @@ void NiString::Concatenate(const char* pcStr)
         strcpy_s(m_kHandle + Length(), uiLength + 1, pcStr);
         CalcLength();
 
-        if (bHandleHeld)
+        if (bInternalIncrementRefCount)
             DecRefCount(kHandle);
     }
 }
@@ -1654,13 +1654,13 @@ bool NiString::ToBool(bool& b) const {
             ++p;
         } while (i < static_cast<uint32_t>(len));
     }
-    const char* s = m_kHandle + i - 1;
-    if (strlen(s) < 4) return false;
-    if (_strnicmp(s, str_true, 4) == 0) {
+    const char* pcStr = m_kHandle + i - 1;
+    if (strlen(pcStr) < 4) return false;
+    if (_strnicmp(pcStr, str_true, 4) == 0) {
         b = true;
         return true;
     }
-    if (_strnicmp(s, str_false, 4) == 0) {
+    if (_strnicmp(pcStr, str_false, 4) == 0) {
         b = false;
         return true;
     }
@@ -2452,11 +2452,11 @@ char* NiString::MakeExternalCopy()
 {
     char* handle = m_kHandle;
     size_t length = handle == 0 ? 0 : *(size_t*)(handle - 8);
-    unsigned int size = (unsigned int)length + 1;
-    char* copy = (char*)NiMalloc_uint64(size);
+    unsigned int uiSize = (unsigned int)length + 1;
+    char* pcStr = (char*)NiMalloc_uint64(uiSize);
     char** slot = &m_kHandle;
-    strcpy_s(copy, size, *slot);
-    return copy;
+    strcpy_s(pcStr, uiSize, *slot);
+    return pcStr;
 }
 }   // namespace ns_NiString_MakeExternalCopy
 
@@ -2487,11 +2487,11 @@ char* NiString_Allocate(uint64_t stStrLength)
         cap = 0x400;
     else
         cap = total + 1;
-    char* p = (char*)NiMalloc_uint64(cap);
-    *(uint64_t*)p = cap;
-    *(uint64_t*)(p + 8) = one;
-    *(uint64_t*)(p + 0x10) = 0;
-    return p + 0x18;
+    char* pcBuffer = (char*)NiMalloc_uint64(cap);
+    *(uint64_t*)pcBuffer = cap;
+    *(uint64_t*)(pcBuffer + 8) = one;
+    *(uint64_t*)(pcBuffer + 0x10) = 0;
+    return pcBuffer + 0x18;
 }
 }   // namespace ns_NiString_Allocate
 
@@ -2504,15 +2504,15 @@ void* NiString_AllocateAndCopy(const char* pcString)
     if (pcString == 0)
         return 0;
 
-    size_t len = strlen(pcString);
+    size_t stLength = strlen(pcString);
 
-    char* buffer = (char*)NiString_Allocate(len);
-    if (buffer == 0)
+    char* kHandle = (char*)NiString_Allocate(stLength);
+    if (kHandle == 0)
         return 0;
 
-    memcpy_s(buffer, len + 1, pcString, len + 1);
-    *(size_t*)(buffer - 8) = len;
-    return buffer;
+    memcpy_s(kHandle, stLength + 1, pcString, stLength + 1);
+    *(size_t*)(kHandle - 8) = stLength;
+    return kHandle;
 }
 }   // namespace ns_NiString_AllocateAndCopy
 
@@ -2524,14 +2524,14 @@ uint64_t NiString_AllocateAndCopyHandle(uint64_t kHandle)
     if (!(kHandle != 0)) {
         return static_cast<uint64_t>(0);
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(kHandle - 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kHandle - 0x8);
-    const uint64_t callResult1 = NiMalloc_uint64(value1);
-    *reinterpret_cast<uint64_t*>(callResult1) = value1;
-    *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = 1;
-    *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = value2;
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(callResult1 + 0x18), static_cast<size_t>(value2 + 0x1), reinterpret_cast<const void*>(kHandle), static_cast<size_t>(value2 + 0x1)));
-    return callResult1 + 0x18;
+    const uint64_t stBufferSize = *reinterpret_cast<const uint64_t*>(kHandle - 0x18);
+    const uint64_t stLength = *reinterpret_cast<const uint64_t*>(kHandle - 0x8);
+    const uint64_t pcBuffer = NiMalloc_uint64(stBufferSize);
+    *reinterpret_cast<uint64_t*>(pcBuffer) = stBufferSize;
+    *reinterpret_cast<uint64_t*>(pcBuffer + 0x8) = 1;
+    *reinterpret_cast<uint64_t*>(pcBuffer + 0x10) = stLength;
+    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(pcBuffer + 0x18), static_cast<size_t>(stLength + 0x1), reinterpret_cast<const void*>(kHandle), static_cast<size_t>(stLength + 0x1)));
+    return pcBuffer + 0x18;
 }
 
 // @f4 0x1429750e0  gamebryo/corelibs/nimain/NiString.cpp:80
@@ -2643,15 +2643,15 @@ private:
 // src: PC_PDB_2019 0x1429752d0
 bool NiString::Resize(unsigned int uiDelta)
 {
-    size_t stNewSize = static_cast<unsigned int>(GetLength(m_kHandle)) + uiDelta;
-    if (stNewSize + 1 > GetRealBufferSize(m_kHandle))
+    size_t stNewStringLength = static_cast<unsigned int>(GetLength(m_kHandle)) + uiDelta;
+    if (stNewStringLength + 1 > GetRealBufferSize(m_kHandle))
     {
-        char* pcNewHandle = Allocate(stNewSize);
+        char* kNewHandle = Allocate(stNewStringLength);
         unsigned int uiCopyLen = static_cast<unsigned int>(GetLength(m_kHandle));
-        memcpy_s(pcNewHandle, stNewSize, m_kHandle, static_cast<unsigned int>(GetLength(m_kHandle)));
-        pcNewHandle[uiCopyLen] = '\0';
+        memcpy_s(kNewHandle, stNewStringLength, m_kHandle, static_cast<unsigned int>(GetLength(m_kHandle)));
+        kNewHandle[uiCopyLen] = '\0';
         DecRefCount(m_kHandle);
-        m_kHandle = pcNewHandle;
+        m_kHandle = kNewHandle;
         CalcLength();
         return true;
     }
@@ -2730,13 +2730,13 @@ public:
 // src: PC_PDB_2019 0x142975470
 void NiString::CopyOnWrite(bool bForceCopy)
 {
-    char* old = m_kHandle;
-    if ((old && ((Header*)(old - 0x18))->refCount > 1) || bForceCopy)
+    char* kHandle = m_kHandle;
+    if ((kHandle && ((Header*)(kHandle - 0x18))->refCount > 1) || bForceCopy)
     {
-        m_kHandle = AllocateAndCopyHandle(old);
-        if (old)
+        m_kHandle = AllocateAndCopyHandle(kHandle);
+        if (kHandle)
         {
-            Header* header = (Header*)(old - 0x18);
+            Header* header = (Header*)(kHandle - 0x18);
             _InterlockedDecrement64((long long*)&header->refCount);
             if (header->refCount == 0)
                 NiFree(header);
@@ -2776,13 +2776,13 @@ void NiString::CopyOnWriteAndResize(unsigned int uiSizeDelta, bool bForceCopy)
     if (Resize(uiSizeDelta))
         return;
 
-    char* pcOld = m_pcData;
-    if ((pcOld && reinterpret_cast<NiStringHandle*>(pcOld - 0x18)->m_uiRefCount > 1) || bForceCopy)
+    char* kHandle = m_pcData;
+    if ((kHandle && reinterpret_cast<NiStringHandle*>(kHandle - 0x18)->m_uiRefCount > 1) || bForceCopy)
     {
-        m_pcData = AllocateAndCopyHandle(pcOld);
-        if (pcOld)
+        m_pcData = AllocateAndCopyHandle(kHandle);
+        if (kHandle)
         {
-            NiStringHandle* pkOld = reinterpret_cast<NiStringHandle*>(pcOld - 0x18);
+            NiStringHandle* pkOld = reinterpret_cast<NiStringHandle*>(kHandle - 0x18);
             _InterlockedDecrement64(reinterpret_cast<__int64*>(&pkOld->m_uiRefCount));
             if (pkOld->m_uiRefCount == 0)
                 NiFree(pkOld);
@@ -2808,31 +2808,31 @@ extern "C" void NiFree_NiMemoryDefines(void* ptr);
 
 char* NiString::vformat(const char* fmt, char* argPtr)  // src: PC_PDB_2019 0x142975590
 {
-    char* handle = m_kHandle;
-    size_t capacity;
-    if (handle == nullptr)
-        capacity = 0;
+    char* kHandle = m_kHandle;
+    size_t stBufferSize;
+    if (kHandle == nullptr)
+        stBufferSize = 0;
     else
-        capacity = *(size_t*)(handle - 0x18) - 0x18;
+        stBufferSize = *(size_t*)(kHandle - 0x18) - 0x18;
 
     int written = -1;
-    if (capacity != 0)
-        _vsnprintf_s(handle, capacity, capacity - 1, fmt, argPtr);
+    if (stBufferSize != 0)
+        _vsnprintf_s(kHandle, stBufferSize, stBufferSize - 1, fmt, argPtr);
 
     while (true)
     {
         if (written >= 0)
         {
-            if (handle == nullptr)
+            if (kHandle == nullptr)
                 goto allocate;
-            if ((unsigned int)written != capacity - 1)
+            if ((unsigned int)written != stBufferSize - 1)
                 break;
         }
-        if (handle != nullptr)
-            NiFree_NiMemoryDefines(handle - 0x18);
+        if (kHandle != nullptr)
+            NiFree_NiMemoryDefines(kHandle - 0x18);
 
     allocate:
-        size_t doubled = capacity + capacity;
+        size_t doubled = stBufferSize + stBufferSize;
         if (doubled == 0)
             doubled = 1;
         size_t wanted = (unsigned int)(doubled + 25);
@@ -2854,21 +2854,21 @@ char* NiString::vformat(const char* fmt, char* argPtr)  // src: PC_PDB_2019 0x14
 
         void* memory = NiMalloc_uint64(allocSize);
         *(size_t*)memory = allocSize;
-        handle = (char*)memory + 0x18;
+        kHandle = (char*)memory + 0x18;
         *(size_t*)((char*)memory + 8) = 1;
         *(size_t*)((char*)memory + 0x10) = 0;
 
-        if (handle == nullptr)
-            capacity = 0;
+        if (kHandle == nullptr)
+            stBufferSize = 0;
         else
-            capacity = *(size_t*)(handle - 0x18) - 0x18;
+            stBufferSize = *(size_t*)(kHandle - 0x18) - 0x18;
 
-        written = _vsnprintf_s(handle, capacity, capacity - 1, fmt, argPtr);
+        written = _vsnprintf_s(kHandle, stBufferSize, stBufferSize - 1, fmt, argPtr);
     }
 
-    handle[written] = '\0';
-    *(long long*)(handle - 8) = written;
-    return handle;
+    kHandle[written] = '\0';
+    *(long long*)(kHandle - 8) = written;
+    return kHandle;
 }
 }   // namespace ns_NiString_vformat
 

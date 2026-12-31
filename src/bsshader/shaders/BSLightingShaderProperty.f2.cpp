@@ -221,8 +221,8 @@ bool BSLightingShaderProperty::CanMerge(const BSShaderProperty* apProp) const
 {
     if (!BSShaderProperty::CanMerge(apProp))
         return false;
-    const BSLightingShaderProperty* pOther = NiIsExactKindOf(&BSLightingShaderProperty_ms_RTTI, apProp) ? (const BSLightingShaderProperty*)apProp : 0;
-    return pOther ? (((!pEmitColor && !pOther->pEmitColor) || (pEmitColor && pOther->pEmitColor && *pEmitColor == *pOther->pEmitColor)) && fEmitColorScale == pOther->fEmitColorScale) : false;
+    const BSLightingShaderProperty* plightprop = NiIsExactKindOf(&BSLightingShaderProperty_ms_RTTI, apProp) ? (const BSLightingShaderProperty*)apProp : 0;
+    return plightprop ? (((!pEmitColor && !plightprop->pEmitColor) || (pEmitColor && plightprop->pEmitColor && *pEmitColor == *plightprop->pEmitColor)) && fEmitColorScale == plightprop->fEmitColorScale) : false;
 }
 }   // namespace ns_BSLightingShaderProperty_CanMerge
 

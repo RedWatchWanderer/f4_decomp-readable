@@ -390,9 +390,9 @@ void ReplaceTreeNode(Tree_141b1fa70* arpTreeRoot, Node_141b1fa70* apOldNode, Nod
 // src: REASONED exchanges the selected fields after reading both values.
 void ExchangeQwordFieldsAt0And0_141b1fb10(uint64_t* a, uint64_t* b) {
     const uint64_t first = a[0];
-    const uint64_t second = b[0];
+    const uint64_t temp = b[0];
     b[0] = first;
-    a[0] = second;
+    a[0] = temp;
 }
 
 // @f4 0x141b1fb20  bscore/HeapBlocks.cpp:440

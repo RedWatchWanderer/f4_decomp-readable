@@ -82,13 +82,13 @@ SCRIPT_REFERENCED_OBJECT * ScriptCompileData::GetReferencedObject(unsigned int a
     if(aiIndex > header.refObjectCount)
         return NULL;
 
-    unsigned int iPos = 1;
-    BSSimpleList<SCRIPT_REFERENCED_OBJECT *> * lpIterator = &listRefObjects;
-    while(lpIterator && !IsEmpty(lpIterator) && iPos < aiIndex)
+    unsigned int aiCount = 1;
+    BSSimpleList<SCRIPT_REFERENCED_OBJECT *> * pList = &listRefObjects;
+    while(pList && !IsEmpty(pList) && aiCount < aiIndex)
     {
-        iPos++;
-        lpIterator = lpIterator->m_pkNext;
+        aiCount++;
+        pList = pList->m_pkNext;
     }
 
-    return lpIterator ? lpIterator->m_item : NULL;
+    return pList ? pList->m_item : NULL;
 }

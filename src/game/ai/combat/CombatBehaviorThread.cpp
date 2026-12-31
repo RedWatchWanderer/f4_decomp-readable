@@ -872,17 +872,17 @@ struct CombatBehaviorThread
 
 bool CombatBehaviorThread::CheckParent(const CombatBehaviorThread* apThread)
 {
-    CombatBehaviorThread* current = pParentThread;
-    if (current != 0)
+    CombatBehaviorThread* pparent = pParentThread;
+    if (pparent != 0)
     {
         do
         {
-            if (current == apThread)
+            if (pparent == apThread)
                 break;
-            current = current->pParentThread;
-        } while (current != 0);
+            pparent = pparent->pParentThread;
+        } while (pparent != 0);
     }
-    return current == apThread;
+    return pparent == apThread;
 }
 }   // namespace ns_CombatBehaviorThread_CheckParent
 
@@ -1316,11 +1316,11 @@ struct BGSSaveFormBuffer {
 
 extern "C" void CombatBehaviorThread_Save(BGSSaveFormBuffer* apSaveGameBuffer, CombatBehaviorThread* apThread)
 {
-    int value = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
-    uint32_t before = apSaveGameBuffer->iBufferPosition;
+    int isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+    uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
     CombatBehaviorThread_SaveGame(apThread, apSaveGameBuffer);
-    uint32_t delta = apSaveGameBuffer->iBufferPosition - before;
-    BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, delta, value);
+    uint32_t delta = apSaveGameBuffer->iBufferPosition - iposition1;
+    BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, delta, isizePosition);
 }
 }   // namespace ns_CombatBehaviorThread_Save
 
@@ -1336,10 +1336,10 @@ struct BGSLoadFormBuffer {
 
 extern "C" void CombatBehaviorThread_Load(BGSLoadFormBuffer* apLoadGameBuffer, CombatBehaviorThread* apThread)
 {
-    int n = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    uint32_t old = apLoadGameBuffer->iBufferPosition;
+    int uisaveGameSubBufferSize = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    uint32_t uisaveGameBufferPosition = apLoadGameBuffer->iBufferPosition;
     CombatBehaviorThread_LoadGame(apThread, apLoadGameBuffer);
-    uint32_t total = old + static_cast<uint32_t>(n);
+    uint32_t total = uisaveGameBufferPosition + static_cast<uint32_t>(uisaveGameSubBufferSize);
     if (apLoadGameBuffer->iBufferPosition < total) {
         apLoadGameBuffer->iBufferPosition = total;
     }

@@ -982,15 +982,15 @@ bool TESPackage_FormMatchesPackageObjectType(TESForm* apForm, PackageObjectType 
 // src: PC_PDB_2019 0x14071ec30
 bool TestHour(float startHour, int durationMinutes, float currentHour)
 {
-    const float endHour = startHour + durationMinutes * (1.0f / 60.0f);
+    const float fendtime = startHour + durationMinutes * (1.0f / 60.0f);
     if (currentHour == startHour)
         return true;
-    if (endHour >= 24.0f) {
-        if (currentHour > startHour || currentHour < endHour - 24.0f) {
-            if (currentHour < endHour)
+    if (fendtime >= 24.0f) {
+        if (currentHour > startHour || currentHour < fendtime - 24.0f) {
+            if (currentHour < fendtime)
                 return true;
         }
-    } else if (currentHour > startHour && currentHour < endHour) {
+    } else if (currentHour > startHour && currentHour < fendtime) {
         return true;
     }
     return false;

@@ -496,11 +496,11 @@ extern "C" int ActorKnowledge_lambda_9a28fc3d_operator_call(Cls* self, void** sp
     void* rax = self->unk00;
     void** r9 = *reinterpret_cast<void***>(rcx);
     void* rdx = *reinterpret_cast<void**>(rax);
-    int eax = reinterpret_cast<int(*)(void*, void*)>(r9[2])(rcx, rdx);
-    if (eax != 0 && *self->unk08 == 0) {
+    int epriority = reinterpret_cast<int(*)(void*, void*)>(r9[2])(rcx, rdx);
+    if (epriority != 0 && *self->unk08 == 0) {
         int* rcx2 = self->unk18;
-        if (eax > *rcx2) {
-            *rcx2 = eax;
+        if (epriority > *rcx2) {
+            *rcx2 = epriority;
         }
     } else {
         void* rcx3 = *splistener;
@@ -1060,16 +1060,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_DetectionState_operator_assign_ActorKnowledge(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -1333,10 +1333,10 @@ struct RefArray
 // Drops the references held by count entries starting at first.
 void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_DestructItems(RefArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    NiRefObject** item = &array->items[aiStartIndex];
-    for (uint32_t i = 0; i < aiCount; ++i, ++item) {
-        if (*item)
-            (*item)->DecRef();
+    NiRefObject** ploc = &array->items[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
+        if (*ploc)
+            (*ploc)->DecRef();
     }
 }
 }   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_DestructItems

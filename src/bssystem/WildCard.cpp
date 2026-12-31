@@ -150,29 +150,29 @@ PatternResult WildCard_RecMatch(const char* apString, const char* apPattern, uns
         return Exhausted;
     }
     if (token == '[') {
-        const char current = *apString;
-        if (!current)
+        const char cc = *apString;
+        if (!cc)
             return NoMatch;
-        const bool negate = *apPattern == '^';
-        if (negate)
+        const bool binvert = *apPattern == '^';
+        if (binvert)
             ++apPattern;
-        const char* end = apPattern;
+        const char* cpend = apPattern;
         bool escaped = false;
-        while (*end) {
+        while (*cpend) {
             if (escaped)
                 escaped = false;
-            else if (*end == '\\')
+            else if (*cpend == '\\')
                 escaped = true;
-            else if (*end == ']')
+            else if (*cpend == ']')
                 break;
-            ++end;
+            ++cpend;
         }
-        if (*end != ']')
+        if (*cpend != ']')
             return NoMatch;
 
         char first = 0;
         escaped = *apPattern == '-';
-        while (apPattern < end) {
+        while (apPattern < cpend) {
             if ((aFlags & 0x10) && !escaped && *apPattern == '\\') {
                 escaped = true;
             } else if (!escaped && *apPattern == '-') {
@@ -182,8 +182,8 @@ PatternResult WildCard_RecMatch(const char* apString, const char* apPattern, uns
                     if (!first)
                         first = *apPattern;
                     for (; first <= *apPattern; ++first) {
-                        if (first == current) {
-                            return !negate ? WildCard_RecMatch(apString + 1, end + 1, aFlags) : NoMatch;
+                        if (first == cc) {
+                            return !binvert ? WildCard_RecMatch(apString + 1, cpend + 1, aFlags) : NoMatch;
                         }
                     }
                 }
@@ -192,7 +192,7 @@ PatternResult WildCard_RecMatch(const char* apString, const char* apPattern, uns
             }
             ++apPattern;
         }
-        return negate ? WildCard_RecMatch(apString + 1, end + 1, aFlags) : NoMatch;
+        return binvert ? WildCard_RecMatch(apString + 1, cpend + 1, aFlags) : NoMatch;
     }
     if ((aFlags & 0x10) && token == '\\') {
         token = *apPattern++;

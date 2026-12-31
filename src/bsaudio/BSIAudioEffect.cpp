@@ -431,10 +431,10 @@ namespace BSAudioEffects
     // src: PC_PDB_2019 0x141aebf40
     bool BSOverdriveParams::Deserialize(const BSStorage& arBuffer)
     {
-        unsigned int version = 0;
-        bool readVersion = arBuffer.Read(version) == BSStorageDefs::kSuccess;
+        unsigned int uiversion = 0;
+        bool readVersion = arBuffer.Read(uiversion) == BSStorageDefs::kSuccess;
         if (readVersion) {
-            switch (version) {
+            switch (uiversion) {
             case 1:
                 readVersion = arBuffer.Read(inputGain) == BSStorageDefs::kSuccess &&
                     arBuffer.Read(drive) == BSStorageDefs::kSuccess &&
@@ -882,18 +882,18 @@ namespace BSAudioEffects
 // src: PC_PDB_2019 0x141aec540
 bool BSAudioEffects::BSStateVariableFilterParams::Deserialize(const BSStorage& arBuffer)
 {
-    uint32_t uiVersion = 0;
-    bool bResult = arBuffer.ReadValue(uiVersion);
+    uint32_t uiversion = 0;
+    bool bResult = arBuffer.ReadValue(uiversion);
     if (bResult)
     {
-        switch (uiVersion)
+        switch (uiversion)
         {
         case 1:
             {
             bResult = arBuffer.ReadValue(fCenterFreq) && arBuffer.ReadValue(fQValue);
-            uint32_t uiMode = 0;
-            bResult = bResult && arBuffer.ReadValue(uiMode);
-            eFilterMode = (FILTER_MODE)uiMode;
+            uint32_t uitemp = 0;
+            bResult = bResult && arBuffer.ReadValue(uitemp);
+            eFilterMode = (FILTER_MODE)uitemp;
             bResult = bResult && arBuffer.GetPosition() == arBuffer.GetSize();
             }
             break;
@@ -1300,10 +1300,10 @@ namespace BSAudioEffects
 // src: PC_PDB_2019 0x141aecad0
 bool BSAudioEffects::BSDelayEffectParams::Deserialize(const BSStorage& arBuffer)
 {
-    unsigned int uiVersion = 0;
-    bool bResult = arBuffer.ReadVersion(uiVersion);
+    unsigned int version = 0;
+    bool bResult = arBuffer.ReadVersion(version);
     if (bResult) {
-        switch (uiVersion) {
+        switch (version) {
         case 1:
             bResult = arBuffer.ReadValue(WetPct) && arBuffer.ReadValue(FeedbackPct) && arBuffer.ReadValue(DelayMS)
                 && arBuffer.GetPosition() == arBuffer.GetSize();
@@ -2731,18 +2731,18 @@ struct UintIBSTCreatorBSIAudioEffectParametersEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintIBSTCreatorBSIAudioEffectParametersEntry* UintIBSTCreatorBSIAudioEffectParametersEntryKernel::GetNewEntry(UintIBSTCreatorBSIAudioEffectParametersEntry* entries)
 {
-    UintIBSTCreatorBSIAudioEffectParametersEntry* entry = nullptr;
+    UintIBSTCreatorBSIAudioEffectParametersEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x141aedb60  bssystem/bstfactory.h:100

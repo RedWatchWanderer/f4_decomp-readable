@@ -311,14 +311,14 @@ void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* context, IAIWo
 
 void BGSProcedureUseMagic_InitActorLocation(BGSProcedureUseMagic* source, BGSProcessContext* arContext, void* arVisitor)
 {
-    Holder* holder = arContext->rExecState;
-    if (holder->target == 0 || !holder->target->IsValid())
+    Holder* rexecState = arContext->rExecState;
+    if (rexecState->target == 0 || !rexecState->target->IsValid())
     {
         source->InitExecState(arContext);
-        if (holder->target == 0 || !holder->target->IsValid())
+        if (rexecState->target == 0 || !rexecState->target->IsValid())
             return;
     }
-    BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, holder->target);
+    BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, rexecState->target);
 }
 }   // namespace ns_BGSProcedureUseMagic_InitActorLocation
 
@@ -2202,10 +2202,10 @@ TESForm* TESForm_GetFormByNumericID(unsigned int a_formID);
 
 bool BGSLoadGameBuffer_LoadFormID_MagicItem(LoadStream* a_stream, MagicItem** a_item)
 {
-    unsigned int formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(a_stream, &formID);
-    *a_item = dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    unsigned int iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(a_stream, &iformID);
+    *a_item = dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_MagicItem
 

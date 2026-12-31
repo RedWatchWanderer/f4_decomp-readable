@@ -85,17 +85,17 @@ static inline void SetX3DVector(_D3DVECTOR& arDst, float fX, float fY, float fZ)
 
 // src: PC_PDB_2019 0x141af55f0
 void BSXAudio2AudioListener::SetPosition(const NiPoint3& arNewPosition) {
-    unsigned __int64 uiNow = GetTickCount64();
-    NiPoint3 kOldPosition(X3DListener.Position.x, X3DListener.Position.y, X3DListener.Position.z);
+    unsigned __int64 uicurrentTime = GetTickCount64();
+    NiPoint3 oldPos(X3DListener.Position.x, X3DListener.Position.y, X3DListener.Position.z);
     kPosition = arNewPosition;
     X3DListener.Position.x = arNewPosition.x;
     X3DListener.Position.y = arNewPosition.z;
     X3DListener.Position.z = arNewPosition.y;
-    float fElapsed = static_cast<float>(uiNow - uiLastUpdateTime) * fSecondsPerMillisecondC_BSXAudio2AudioListener;
-    if (fElapsed > 0.0f) {
+    float ftdelta = static_cast<float>(uicurrentTime - uiLastUpdateTime) * fSecondsPerMillisecondC_BSXAudio2AudioListener;
+    if (ftdelta > 0.0f) {
         NiPoint3 kNewPosition(X3DListener.Position.x, X3DListener.Position.y, X3DListener.Position.z);
-        kNewPosition -= kOldPosition;
-        float fInvElapsed = 1.0f / fElapsed;
+        kNewPosition -= oldPos;
+        float fInvElapsed = 1.0f / ftdelta;
         float fVelX = kNewPosition.x * fInvElapsed;
         float fVelY = kNewPosition.y * fInvElapsed;
         fInvElapsed *= kNewPosition.z; // Q14: coalesce Z velocity into the reciprocal register
@@ -104,7 +104,7 @@ void BSXAudio2AudioListener::SetPosition(const NiPoint3& arNewPosition) {
         kVelocity.z = fInvElapsed;
         SetX3DVector(X3DListener.Velocity, fVelX, fVelY, fInvElapsed);
     }
-    uiLastUpdateTime = uiNow;
+    uiLastUpdateTime = uicurrentTime;
 }
 }   // namespace ns_BSXAudio2AudioListener_SetPosition
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -188,7 +188,7 @@ Vector3& Vector3::D3DXVECTOR3_operator_sub_assign(const Vector3& other) { x -= o
 // @f4 0x141af5780  sdk/directx/include/d3dx9math.inl:354
 struct Point3 { float x,y,z; Point3& D3DXVECTOR3_operator_div_assign(float divisor); };
 // Scales each component by the reciprocal divisor.
-Point3& Point3::D3DXVECTOR3_operator_div_assign(float divisor) { float reciprocal=1.0f/divisor; x*=reciprocal; y*=reciprocal; z*=reciprocal; return *this; }
+Point3& Point3::D3DXVECTOR3_operator_div_assign(float divisor) { float fInv=1.0f/divisor; x*=fInv; y*=fInv; z*=fInv; return *this; }
 
 // @f4 0x141af57c0
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once

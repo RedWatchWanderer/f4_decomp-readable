@@ -91,11 +91,11 @@ void BSTCommonStaticMessageQueue<T, N>::ForEach(F& akFunctor) const
 
     do
     {
-        T* pItem = pLLQueue->kUsed.Next();
-        if (pItem)
+        T* pmessage = pLLQueue->kUsed.Next();
+        if (pmessage)
         {
-            bContinue = akFunctor(*pItem) == BSContainer::kContinue;
-            pLLQueue->kUsed.Add(pItem);
+            bContinue = akFunctor(*pmessage) == BSContainer::kContinue;
+            pLLQueue->kUsed.Add(pmessage);
         }
         else
         {
@@ -108,9 +108,9 @@ void BSTCommonStaticMessageQueue<T, N>::ForEach(F& akFunctor) const
     bContinue = true;
     while (uiCount-- && bContinue)
     {
-        T* pItem = pLLQueue->kUsed.Next();
-        if (pItem)
-            pLLQueue->kUsed.Add(pItem);
+        T* pmessage = pLLQueue->kUsed.Next();
+        if (pmessage)
+            pLLQueue->kUsed.Add(pmessage);
         else
             bContinue = false;
     }

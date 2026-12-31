@@ -134,13 +134,13 @@ public:
 
 void GridCellArray_Set_GridCell(uint64_t self, uint64_t aiX, uint64_t aiY, uint64_t apGridCell)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (!(static_cast<uint32_t>(aiX) >= value1)) {
-        if (!(static_cast<uint32_t>(aiY) >= value1)) {
+    const uint32_t idim = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    if (!(static_cast<uint32_t>(aiX) >= idim)) {
+        if (!(static_cast<uint32_t>(aiY) >= idim)) {
             if (!(apGridCell == 0)) {
                 const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
                 const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apGridCell);
-                *reinterpret_cast<uint64_t*>(value2 + (static_cast<uint64_t>(((static_cast<uint32_t>(aiX) * value1) + static_cast<uint32_t>(aiY))) * 8)) = value3;
+                *reinterpret_cast<uint64_t*>(value2 + (static_cast<uint64_t>(((static_cast<uint32_t>(aiX) * idim) + static_cast<uint32_t>(aiY))) * 8)) = value3;
                 return;
             }
             const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
@@ -501,11 +501,11 @@ private:
 // src: PC_PDB_2019 0x1401d3160
 void GridCellArray::SwapItem(unsigned int aiX1, unsigned int aiY1, unsigned int aiX2, unsigned int aiY2)
 {
-    const GridCell first = *Get(aiX1, aiY1);
+    const GridCell tempgridcell = *Get(aiX1, aiY1);
     // Q14: Guard the second lookup with the column bound.
     const GridCell* second = aiX2 < gridLength ? Get(aiX2, aiY2) : nullptr;
     Set(aiX1, aiY1, second);
-    Set(aiX2, aiY2, &first);
+    Set(aiX2, aiY2, &tempgridcell);
 }
 }   // namespace ns_GridCellArray_SwapItem
 
@@ -524,15 +524,15 @@ void TESObjectLAND_InitDistantTextureBlending(void* object);
 
 void GridCellArray::UpdateDistantLandBlending()
 {
-    uint32_t size = iDimension;
-    for (uint32_t row = 0; row < size; ++row)
+    uint32_t idim = iDimension;
+    for (uint32_t ix = 0; ix < idim; ++ix)
     {
-        for (uint32_t col = 0; col < size; ++col)
+        for (uint32_t iy = 0; iy < idim; ++iy)
         {
             uint32_t count = iDimension;
-            if (row >= count || col >= count)
+            if (ix >= count || iy >= count)
                 continue;
-            void** cell = &pGridCellA[row * count + col];
+            void** cell = &pGridCellA[ix * count + iy];
             if (cell == 0)
                 continue;
             void* object = *cell;
@@ -575,11 +575,11 @@ extern "C" void TESObjectCELL_RunReferenceMovement(GridNode* pNode, void* pArg);
 // Visits every populated cell of the square grid.  src: reasoned name
 void GridCellArray::RunReferenceMovement(void* arOutRefsToMoveToNewSpacesA)
 {
-    for (uint32_t iRow = 0; iRow < iDimension; ++iRow)
+    for (uint32_t x = 0; x < iDimension; ++x)
     {
-        for (uint32_t iColumn = 0; iColumn < iDimension; ++iColumn)
+        for (uint32_t y = 0; y < iDimension; ++y)
         {
-            GridNode** ppCell = Get(iRow, iColumn);
+            GridNode** ppCell = Get(x, y);
             if (ppCell != NULL && *ppCell != NULL)
                 TESObjectCELL_RunReferenceMovement(*ppCell, arOutRefsToMoveToNewSpacesA);
         }
@@ -615,12 +615,12 @@ struct GridCellArray
 // Updates every cell, either directly or by queueing the update task.
 void GridCellArray::GridCellArray_UpdateManagedNodes(float afTime, TaskQueue* apJobList)
 {
-    uint32_t count = iDimension;
-    for (uint32_t row = 0; row < count; ++row)
+    uint32_t idim = iDimension;
+    for (uint32_t x = 0; x < idim; ++x)
     {
-        for (uint32_t column = 0; column < count; ++column)
+        for (uint32_t y = 0; y < idim; ++y)
         {
-            GridCell* cell = *GetCell(row, column);
+            GridCell* cell = *GetCell(x, y);
             if (cell)
             {
                 if (apJobList)
@@ -671,9 +671,9 @@ public:
 
 void GridCellArray::RunAnimations(const RunAnimationsParams& arParams) const
 {
-	for (unsigned int uiX = 0; uiX < iGridSize; uiX++) {
-		for (unsigned int uiY = 0; uiY < iGridSize; uiY++) {
-			TESObjectCELL* pCell = Get(uiX, uiY)->pCell;
+	for (unsigned int x = 0; x < iGridSize; x++) {
+		for (unsigned int y = 0; y < iGridSize; y++) {
+			TESObjectCELL* pCell = Get(x, y)->pCell;
 			if (pCell) {
 				pCell->RunAnimations(arParams);
 			}

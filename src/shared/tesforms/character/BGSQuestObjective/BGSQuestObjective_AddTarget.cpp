@@ -38,16 +38,16 @@ void BGSQuestObjective::AddTarget(TESQuestTarget* apTarget)
     if (apTarget == nullptr)
         return;
 
-    TESQuestTarget** newTargets = new TESQuestTarget*[uiNumTargets + 1];
+    TESQuestTarget** pnewtargetsA = new TESQuestTarget*[uiNumTargets + 1];
 
     for (unsigned int i = 0; i < uiNumTargets; ++i)
-        newTargets[i] = pTargetsA[i];
-    newTargets[uiNumTargets] = apTarget;
+        pnewtargetsA[i] = pTargetsA[i];
+    pnewtargetsA[uiNumTargets] = apTarget;
     ++uiNumTargets;
 
     TESQuestTarget** oldTargets = pTargetsA;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)&MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, (__int64)oldTargets, 0);
-    pTargetsA = newTargets;
+    pTargetsA = pnewtargetsA;
 }

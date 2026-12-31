@@ -604,40 +604,40 @@ void NiBoolInterpolator::Collapse()
 {
     if (m_spBoolData)
     {
-        unsigned int keyCount;
-        NiAnimationKey::KeyType keyType;
-        unsigned char keySize;
-        NiBoolKey* keys = m_spBoolData->GetAnim(keyCount, keyType, keySize);
-        if (keyCount == 0)
+        unsigned int uiNumKeys;
+        NiAnimationKey::KeyType eType;
+        unsigned char ucSize;
+        NiBoolKey* pkKeys = m_spBoolData->GetAnim(uiNumKeys, eType, ucSize);
+        if (uiNumKeys == 0)
         {
             m_spBoolData = 0;
             m_bBoolValue = NiInterpolator_INVALID_BOOL;
         }
         else
         {
-            bool firstValue = keys->GetKeyAt(0, keySize)->GetBool();
+            bool bValue = pkKeys->GetKeyAt(0, ucSize)->GetBool();
 
-            bool posed = false;
-            if (keyCount == 1)
+            bool bCollapse = false;
+            if (uiNumKeys == 1)
             {
-                posed = true;
+                bCollapse = true;
             }
-            else if (keyType == NiAnimationKey::LINKEY || keyType == NiAnimationKey::STEPKEY)
+            else if (eType == NiAnimationKey::LINKEY || eType == NiAnimationKey::STEPKEY)
             {
-                posed = true;
-                for (unsigned int index = 1; posed && index < keyCount; index++)
+                bCollapse = true;
+                for (unsigned int ui = 1; bCollapse && ui < uiNumKeys; ui++)
                 {
-                    if (keys->GetKeyAt(index, keySize)->GetBool() != firstValue)
+                    if (pkKeys->GetKeyAt(ui, ucSize)->GetBool() != bValue)
                     {
-                        posed = false;
+                        bCollapse = false;
                     }
                 }
             }
 
-            if (posed)
+            if (bCollapse)
             {
                 m_spBoolData = 0;
-                m_bBoolValue = firstValue;
+                m_bBoolValue = bValue;
             }
         }
     }
@@ -784,16 +784,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiBoolData_operator_assign_NiBoolInterpolator(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

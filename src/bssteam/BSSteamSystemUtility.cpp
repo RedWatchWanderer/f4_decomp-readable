@@ -365,8 +365,8 @@ class BSSteamSystemUtility;
 // store page for the DLC at the index (its app ID from Steam; the base store page without one).
 void BSSteamSystemUtility_DoDisplayMarketplaceDialog(BSSteamSystemUtility* utility, uint32_t aDLCIndex)
 {
-    ISteamFriends* friends = SteamFriends();
-    if (friends) {
+    ISteamFriends* pfriends = SteamFriends();
+    if (pfriends) {
         uint32_t appID = 0;
         if (aDLCIndex < 0xFFFFFFFF && SteamApps()) {
             bool available = false;
@@ -374,7 +374,7 @@ void BSSteamSystemUtility_DoDisplayMarketplaceDialog(BSSteamSystemUtility* utili
             memset(szname, 0, sizeof(szname));
             SteamApps()->BGetDLCDataByIndex(aDLCIndex, &appID, &available, szname, sizeof(szname));
         }
-        friends->ActivateGameOverlayToStore(appID, 0);
+        pfriends->ActivateGameOverlayToStore(appID, 0);
     }
 }
 }   // namespace ns_BSSteamSystemUtility_DoDisplayMarketplaceDialog
@@ -413,15 +413,15 @@ public:
 bool BSSteamSystemUtility::DoGetAdditionalContentIsOwned(unsigned int aDLCIndex) const
 {
     bool owned = (aDLCIndex == 0);
-    ISteamApps* apps = SteamApps();
-    ISteamUser* user = SteamUser();
-    if (apps != 0 && user != 0 && aDLCIndex != 0) {
+    ISteamApps* papps = SteamApps();
+    ISteamUser* puser = SteamUser();
+    if (papps != 0 && puser != 0 && aDLCIndex != 0) {
         unsigned int appID = 0;
         bool available = false;
         char szname[260];
         memset(szname, 0, sizeof(szname));
-        apps->BGetDLCDataByIndex(aDLCIndex, &appID, &available, szname, sizeof(szname));
-        owned = apps->BIsDlcInstalled(appID);
+        papps->BGetDLCDataByIndex(aDLCIndex, &appID, &available, szname, sizeof(szname));
+        owned = papps->BIsDlcInstalled(appID);
     }
     return owned;
 }
@@ -447,19 +447,19 @@ public:
 
 bool BSSteamSystemUtility::DoGetAdditionalContentIsInstalled(unsigned int aDLCIndex) const
 {
-    bool bResult = aDLCIndex == 0;
-    ISteamApps* pApps = SteamApps();
-    ISteamUser* pUser = SteamUser();
-    if (pApps && pUser && aDLCIndex)
+    bool installed = aDLCIndex == 0;
+    ISteamApps* papps = SteamApps();
+    ISteamUser* puser = SteamUser();
+    if (papps && puser && aDLCIndex)
     {
         AppId_t appID = 0;
         bool available = false;
         char szname[260];
         memset(szname, 0, sizeof(szname));
-        pApps->BGetDLCDataByIndex(aDLCIndex, &appID, &available, szname, sizeof(szname));
-        bResult = pApps->BIsDlcInstalled(appID);
+        papps->BGetDLCDataByIndex(aDLCIndex, &appID, &available, szname, sizeof(szname));
+        installed = papps->BIsDlcInstalled(appID);
     }
-    return bResult;
+    return installed;
 }
 }   // namespace ns_BSSteamSystemUtility_DoGetAdditionalContentIsInstalled
 
@@ -475,12 +475,12 @@ class BSSteamSystemUtility;
 bool BSSteamSystemUtility_DoGetAdditionalContentIsAvailable(const BSSteamSystemUtility* utility, uint32_t index)
 {
     bool available = index == 0;
-    ISteamApps* apps = SteamApps();
-    if (apps && index) {
+    ISteamApps* papps = SteamApps();
+    if (papps && index) {
         uint32_t appID = 0;
         char szname[0x104];
         memset(szname, 0, sizeof(szname));
-        apps->BGetDLCDataByIndex(index, &appID, &available, szname, sizeof(szname));
+        papps->BGetDLCDataByIndex(index, &appID, &available, szname, sizeof(szname));
     }
     return available;
 }
@@ -500,17 +500,17 @@ class BSSteamSystemUtility;
 // file for the index is present (index 0, the base game, always is) by opening Data\<name>.
 bool BSSteamSystemUtility_DoGetAdditionalContentIsDownloaded(BSSteamSystemUtility* utility, uint32_t index)
 {
-    bool result = index == 0;
+    bool isDownloaded = index == 0;
     if (index != 0) {
-        char path[0x104];
-        BSsprintf_char_uint64(path, sizeof(path), "Data\\%s", BSGameDataSystemUtility_GetDLCMasterFile(index - 1));
-        _iobuf* file = fopen(path, "r");
-        result = file != 0;
-        if (file) {
-            fclose(file);
+        char filename[0x104];
+        BSsprintf_char_uint64(filename, sizeof(filename), "Data\\%s", BSGameDataSystemUtility_GetDLCMasterFile(index - 1));
+        _iobuf* pfile = fopen(filename, "r");
+        isDownloaded = pfile != 0;
+        if (pfile) {
+            fclose(pfile);
         }
     }
-    return result;
+    return isDownloaded;
 }
 
 // @f4 0x141481d60  sdk/steamworks/public/steam/steam_api.h:280
@@ -656,9 +656,9 @@ struct OnceView {
 // src: reasoned; marks the flag set and calls the callback with its previous value. Name unknown.
 void BSSystemUtility_DoDisplaySelectUserDialogAsync(OnceView* object, void (*callback)(bool wasDone))
 {
-    bool wasDone = object->done;
+    bool userAlreadyEngagedC = object->done;
     object->done = true;
-    callback(wasDone);
+    callback(userAlreadyEngagedC);
 }
 
 // @f4 0x141481ed0  bssystemutilities/BSSystemUtility.h:319

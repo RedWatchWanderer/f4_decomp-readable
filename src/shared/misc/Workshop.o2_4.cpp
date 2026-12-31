@@ -202,17 +202,17 @@ extern "C" bool PlayerCharacter_IsGodMode();
 TESObjectREFR* Workshop::FindNearbyWorkshop(StartWorkshopStatus& arStatus)
 {
     arStatus = kStarted;
-    TESObjectREFR* workshop = Workshop_FindNearestValidWorkshop(*pPlayer_2);
-    if (workshop) {
+    TESObjectREFR* pworkshop = Workshop_FindNearestValidWorkshop(*pPlayer_2);
+    if (pworkshop) {
         if (Workshop_bEnabled != 0) {
             arStatus = kAlreadyOwned;
-        } else if (TESObjectREFR_IsActivationBlocked(workshop) && !PlayerCharacter_IsGodMode()) {
+        } else if (TESObjectREFR_IsActivationBlocked(pworkshop) && !PlayerCharacter_IsGodMode()) {
             arStatus = kBlocked;
         } else {
             arStatus = kNone;
         }
     }
-    return workshop;
+    return pworkshop;
 }
 }   // namespace ns_Workshop_FindNearbyWorkshop
 
@@ -234,23 +234,23 @@ struct Header
 
 void* Workshop_StartNearbyWorkshop(Header* arStatus)
 {
-    void* object = Workshop_FindNearbyWorkshop();
-    if (object != 0 && arStatus->flag == 0)
+    void* pworkshop = Workshop_FindNearbyWorkshop();
+    if (pworkshop != 0 && arStatus->flag == 0)
     {
         uint8_t workshopContext[0x30];
         Workshop_ContextData_ctor(workshopContext, pPlayer_2);
         if (Workshop_bEnabled == 0)
         {
-            Workshop_StartWorkshop(object);
+            Workshop_StartWorkshop(pworkshop);
         }
         else
         {
             Workshop_ExitSignaled = 1;
             Workshop_AllowReentryOnExit = 1;
         }
-        return object;
+        return pworkshop;
     }
-    return object;
+    return pworkshop;
 }
 }   // namespace ns_Workshop_StartNearbyWorkshop
 
@@ -1376,11 +1376,11 @@ extern "C" {
 
 extern "C" void Workshop_UnstackItem(void* rcx, uint32_t rdx, void* r8)
 {
-    void* ptr = WorkshopStackedItemParentObject_pForm;
+    void* pkeyword = WorkshopStackedItemParentObject_pForm;
 
-    if (ptr != nullptr)
+    if (pkeyword != nullptr)
     {
-        TESObjectREFR_SetLinkedRef(rcx, 0, ptr);
+        TESObjectREFR_SetLinkedRef(rcx, 0, pkeyword);
     }
 }
 
@@ -1878,9 +1878,9 @@ namespace Workshop
             arRefr.SetLinkedRef(nullptr, Workshop_WorkshopItemKeyword_pForm);
         }
         if (apWorkshop) {
-            BGSLocationRefType* pRefType = arRefr.GetBaseLocationRefType();
-            if (pRefType) {
-                apWorkshop->GetCurrentLocation()->AddNewSpecialRef(&arRefr, abValue ? pRefType : nullptr);
+            BGSLocationRefType* plocRefType = arRefr.GetBaseLocationRefType();
+            if (plocRefType) {
+                apWorkshop->GetCurrentLocation()->AddNewSpecialRef(&arRefr, abValue ? plocRefType : nullptr);
             }
         }
     }
@@ -2789,11 +2789,11 @@ bool PowerUtils_PowerGrid_AreDirectlyConnected(EntryGroup* group, const GroupKey
 
 bool Workshop_ExtraData_AreDirectlyConnected(GroupDirectory* directory, const GroupKey* arRefr0, const GroupKey* arRefr1)
 {
-    EntryGroup* firstGroup = Workshop_ExtraData_GetPowerGrid(directory, arRefr0);
-    EntryGroup* secondGroup = Workshop_ExtraData_GetPowerGrid(directory, arRefr1);
+    EntryGroup* pgrid0 = Workshop_ExtraData_GetPowerGrid(directory, arRefr0);
+    EntryGroup* pgrid1 = Workshop_ExtraData_GetPowerGrid(directory, arRefr1);
     bool result;
-    if (firstGroup && firstGroup == secondGroup)
-        result = PowerUtils_PowerGrid_AreDirectlyConnected(firstGroup, arRefr0, arRefr1);
+    if (pgrid0 && pgrid0 == pgrid1)
+        result = PowerUtils_PowerGrid_AreDirectlyConnected(pgrid0, arRefr0, arRefr1);
     else
         result = false;
     return result;
@@ -4285,10 +4285,10 @@ unsigned char Workshop_GetSelectedNodeInRowHasChildren(unsigned __int64 auiRow)
 {
 	Local10 uicolumn;
 	uicolumn.u0 = 0;
-	Result0* selectedWorkshopMenuNode = Workshop_GetSelectedWorkshopMenuNode(auiRow, &uicolumn);
-	if (selectedWorkshopMenuNode)
+	Result0* pnode = Workshop_GetSelectedWorkshopMenuNode(auiRow, &uicolumn);
+	if (pnode)
 	{
-	if (selectedWorkshopMenuNode->u20 > 0)
+	if (pnode->u20 > 0)
 	{
 	return 1;
 	}
@@ -4877,17 +4877,17 @@ struct Functor
 
 int Functor::Workshop_lambda_a927b49a_operator_call(Object* apColObj)
 {
-    uint8_t applied = 0;
+    uint8_t aabbSet = 0;
     if (apColObj)
     {
-        hknpShape* part = bhkNPCollisionObject_GetShape(apColObj);
-        if (part && bhkNPCollisionObject_GetAabb(apColObj, key))
+        hknpShape* pshape = bhkNPCollisionObject_GetShape(apColObj);
+        if (pshape && bhkNPCollisionObject_GetAabb(apColObj, key))
         {
-            part->Apply(&g_vectorfConstants_29_m128_f32_0, value);
-            applied = 1;
+            pshape->Apply(&g_vectorfConstants_29_m128_f32_0, value);
+            aabbSet = 1;
         }
     }
-    return applied != 0;
+    return aabbSet != 0;
 }
 }   // namespace ns_Workshop_lambda_a927b49a_operator_call
 
@@ -6430,14 +6430,14 @@ extern bool Workshop_lambda_58352a7c_operator_call(void *target, TESForm *form);
 // identifier.
 bool ProcessUncachedForm(FormProcessingContext *context, TESForm *arItem) {
   TESForm *cached = *context->cachedForm;
-  bool processed;
+  bool bresult;
   if (cached && cached->iFormID == arItem->iFormID)
-    processed = *context->cachedResult;
+    bresult = *context->cachedResult;
   else
-    processed = PowerUtils_ItemInterruptsPower(arItem);
-  if (!processed)
+    bresult = PowerUtils_ItemInterruptsPower(arItem);
+  if (!bresult)
     return Workshop_lambda_58352a7c_operator_call(context->target, arItem);
-  return processed;
+  return bresult;
 }
 }   // namespace ns_Workshop_lambda_26acf42a_operator_call
 
@@ -6907,15 +6907,15 @@ uint64_t Workshop_lambda_582241a6_operator_call(uint64_t self, uint64_t auiFormI
         uint32_t value1;
         uint64_t value2;
     };
-    LocalHelperState1 localState1;
+    LocalHelperState1 knode;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    localState1.value1 = static_cast<uint32_t>(auiFormID);
-    localState1.value2 = apConnectionSet;
+    knode.value1 = static_cast<uint32_t>(auiFormID);
+    knode.value2 = apConnectionSet;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
     if (!(value4 != 0)) {
         std::_Xbad_function_call();
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_28*>(value4)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_28*>(value4)->Invoke(reinterpret_cast<uintptr_t>(&knode));
     return callResult1;
 }
 
@@ -7065,9 +7065,9 @@ struct FormVisitor
 // Looks up the form and evaluates it unless nothing changed; keeps visiting while the result is false.
 bool FormVisitor::Workshop_lambda_a291ff69_operator_call(const uint32_t* arGridConnection)
 {
-    Form* form = TESForm_GetFormByNumericID(*arGridConnection);
-    if (*first != *second || form != *current)
-        *result = PowerUtils_PowerGrid_CollectNodesExcludingEdge(target, form, source, *second, *current, *flag);
+    Form* pconnection = TESForm_GetFormByNumericID(*arGridConnection);
+    if (*first != *second || pconnection != *current)
+        *result = PowerUtils_PowerGrid_CollectNodesExcludingEdge(target, pconnection, source, *second, *current, *flag);
     return !*result;
 }
 }   // namespace ns_Workshop_lambda_a291ff69_operator_call
@@ -8574,9 +8574,9 @@ void TESObjectREFR_SetLinkedRef(void*, int, void*);
 
 void TerminalUtils_UnlinkFromTerminal(void* arTerminalLink)
 {
-    void* result = TerminalUtils_GetTerminalLinkKeyword(arTerminalLink);
-    if (result != 0) {
-        TESObjectREFR_SetLinkedRef(arTerminalLink, 0, result);
+    void* pterminalLinkKeyword = TerminalUtils_GetTerminalLinkKeyword(arTerminalLink);
+    if (pterminalLinkKeyword != 0) {
+        TESObjectREFR_SetLinkedRef(arTerminalLink, 0, pterminalLinkKeyword);
     }
 }
 }   // namespace ns_TerminalUtils_UnlinkFromTerminal
@@ -9257,8 +9257,8 @@ extern "C" TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR* arChild, BGS
 
 bool Workshop_IsStacked(TESObjectREFR& arChild)
 {
-    BGSKeyword* keyword = WorkshopStackedItemParentObject_pForm;
-    return (keyword ? 0 != (TESObjectREFR_GetLinkedRef(&arChild, keyword)) : false);
+    BGSKeyword* pkeyword = WorkshopStackedItemParentObject_pForm;
+    return (pkeyword ? 0 != (TESObjectREFR_GetLinkedRef(&arChild, pkeyword)) : false);
 }
 }   // namespace ns_Workshop_IsStacked
 
@@ -9280,8 +9280,8 @@ extern BGSKeyword* WorkshopStackedItemParentObject_pForm;
 // Whether the reference's linked reference under the keyword is the given one.
 bool TESObjectREFR::Workshop_IsDirectlyStackedOn(TESObjectREFR* arParent)
 {
-    BGSKeyword* keyword = WorkshopStackedItemParentObject_pForm;
-    return keyword ? GetLinkedRef(keyword) == arParent : false;
+    BGSKeyword* pkeyword = WorkshopStackedItemParentObject_pForm;
+    return pkeyword ? GetLinkedRef(pkeyword) == arParent : false;
 }
 }   // namespace ns_Workshop_IsDirectlyStackedOn
 
@@ -10631,14 +10631,14 @@ bool Workshop_CheckFreeMovePosition(const ContextData* arContext);  // Workshop:
 
 void __fastcall Workshop_UpdateItemPanDistance(const ContextData* arContext, bool abLeft, float afGain) // Workshop::UpdateItemPanDistance  // src: PDB 1.10.155
 {
-    float oldX = Workshop_PlacementItemTranslLS;
+    float prev = Workshop_PlacementItemTranslLS;
     float delta = Workshop_fItemHoldDistantSpeed_uValue_str;
     delta = delta * afGain;
     if (!abLeft)
         delta = -delta;
-    Workshop_PlacementItemTranslLS = delta + oldX;
+    Workshop_PlacementItemTranslLS = delta + prev;
     if (!Workshop_CheckFreeMovePosition(arContext))
-        Workshop_PlacementItemTranslLS = oldX;
+        Workshop_PlacementItemTranslLS = prev;
 }
 }   // namespace ns_Workshop_UpdateItemPanDistance
 
@@ -10649,13 +10649,13 @@ extern float Workshop_PlacementItemTranslLS_z;
 bool Workshop_CheckFreeMovePosition();
 
 void Workshop_UpdateItemVerticalDistance(void* arContext, bool abUp, float afGain) {
-    float previous = Workshop_PlacementItemTranslLS_z;
-    float step = Workshop_fItemHoldDistantSpeed_uValue_str * afGain;
+    float prev = Workshop_PlacementItemTranslLS_z;
+    float delta = Workshop_fItemHoldDistantSpeed_uValue_str * afGain;
     if (!abUp)
-        step = -step;
-    Workshop_PlacementItemTranslLS_z = previous + step;
+        delta = -delta;
+    Workshop_PlacementItemTranslLS_z = prev + delta;
     if (!Workshop_CheckFreeMovePosition())
-        Workshop_PlacementItemTranslLS_z = previous;
+        Workshop_PlacementItemTranslLS_z = prev;
 }
 }   // namespace ns_Workshop_UpdateItemVerticalDistance
 
@@ -10748,8 +10748,8 @@ bool Workshop_CanGoUp()
     uint32_t uicolumn;
     const uint16_t value1 = Workshop_uiCurrentRow;
     uicolumn = 0;
-    const uint64_t callResult1 = Workshop_GetSelectedWorkshopMenuNode((static_cast<uint32_t>(value1) + 1), reinterpret_cast<uintptr_t>(&uicolumn));
-    return callResult1 != 0;
+    const uint64_t pnode = Workshop_GetSelectedWorkshopMenuNode((static_cast<uint32_t>(value1) + 1), reinterpret_cast<uintptr_t>(&uicolumn));
+    return pnode != 0;
 }
 }   // namespace ns_Workshop_CanGoUp
 
@@ -10761,8 +10761,8 @@ extern "C" void* Workshop_GetSelectedWorkshopMenuNode(uint32_t id, uint32_t* out
 extern "C" bool Workshop_CanGoLeft()
 {
     uint32_t uicolumn = 0;
-    void* result = Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, &uicolumn);
-    if (result != nullptr && uicolumn > 0) {
+    void* pnode = Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, &uicolumn);
+    if (pnode != nullptr && uicolumn > 0) {
         return true;
     }
     return false;
@@ -10801,11 +10801,11 @@ unsigned char Workshop_CanGoRight()
 	Local8 uicolumn;
 	unsigned int v0 = Workshop_uiCurrentRow;
 	uicolumn.u0 = 0;
-	Result0* selectedWorkshopMenuNode = Workshop_GetSelectedWorkshopMenuNode(v0, &uicolumn);
-	if (selectedWorkshopMenuNode)
+	Result0* pnode = Workshop_GetSelectedWorkshopMenuNode(v0, &uicolumn);
+	if (pnode)
 	{
-	Type2_8* v1 = selectedWorkshopMenuNode->p8;
-	if (uicolumn.u0 < (selectedWorkshopMenuNode->p8->u20 - 1))
+	Type2_8* v1 = pnode->p8;
+	if (uicolumn.u0 < (pnode->p8->u20 - 1))
 	{
 	return 1;
 	}
@@ -13033,19 +13033,19 @@ int WorkshopLambda::Workshop_lambda_c8d4f21b_operator_call(TESForm* apForm, unsi
 {
     if (apForm && auiCount)
     {
-        uint32_t count;
+        uint32_t uiuseCount;
         if (*pHideCount)
-            count = 0;
+            uiuseCount = 0;
         else
         {
             float scaled = (float)auiCount * Workshop_fWorkshopRepairComponentMult_uValue_str;
             float value = real_3f800000;
             if (scaled >= value)
                 value = scaled;
-            count = (uint32_t)value;
+            uiuseCount = (uint32_t)value;
         }
         char cbuffer[0x100];
-        BSsprintf_char_uint64(cbuffer, 0x100, str_s_u, TESFullName_GetFullName_TESForm(apForm), count);
+        BSsprintf_char_uint64(cbuffer, 0x100, str_s_u, TESFullName_GetFullName_TESForm(apForm), uiuseCount);
         strcat_s(pText, 0x400, cbuffer);
     }
     return BSContainer::Continue;
@@ -13445,13 +13445,13 @@ extern float fWorkshopWireMaxLength_uValue_str;  // range
 
 bool Workshop_CheckSplineConnectionDistance(Object* a_lhs, Object* a_rhs)
 {
-	Point3 lhs;
-	SplineUtils_GetSplineSnapPointLocation(a_lhs, 0, lhs);
-	Point3 rhs;
-	SplineUtils_GetSplineSnapPointLocation(a_rhs, 0, rhs);
-	float dx = lhs.x - rhs.x;
-	float dy = lhs.y - rhs.y;
-	float dz = lhs.z - rhs.z;
+	Point3 snapPoint1;
+	SplineUtils_GetSplineSnapPointLocation(a_lhs, 0, snapPoint1);
+	Point3 snapPoint2;
+	SplineUtils_GetSplineSnapPointLocation(a_rhs, 0, snapPoint2);
+	float dx = snapPoint1.x - snapPoint2.x;
+	float dy = snapPoint1.y - snapPoint2.y;
+	float dz = snapPoint1.z - snapPoint2.z;
 	float distanceSq = dx * dx + dy * dy + dz * dz;
 	return distanceSq <= fWorkshopWireMaxLength_uValue_str * fWorkshopWireMaxLength_uValue_str;
 }
@@ -14172,13 +14172,13 @@ void Workshop_UpdateItemZRot(bool abClockwiseRotation, float afGain, bool aJump)
         unsigned int count = Workshop_SnapCandidateCount;
         if (count > 1) {
             if (aJump) {
-                int index = Workshop_CurrentSnapCandidate + (abClockwiseRotation ? 1 : -1);
-                if (index < 0) {
+                int newCandidate = Workshop_CurrentSnapCandidate + (abClockwiseRotation ? 1 : -1);
+                if (newCandidate < 0) {
                     Workshop_bRotateOutsideUpdate = false;
                     Workshop_CurrentSnapCandidate = count - 1;
                     return;
                 }
-                Workshop_CurrentSnapCandidate = index < (int)count ? index : 0;
+                Workshop_CurrentSnapCandidate = newCandidate < (int)count ? newCandidate : 0;
             }
             Workshop_bRotateOutsideUpdate = false;
             return;
@@ -14194,11 +14194,11 @@ void Workshop_UpdateItemZRot(bool abClockwiseRotation, float afGain, bool aJump)
         afGain = 1.0f;
     }
 
-    float speed = DEG_TO_RAD_Workshop * Workshop_fItemRotationSpeed_uValue_str;
+    float fRotMod = DEG_TO_RAD_Workshop * Workshop_fItemRotationSpeed_uValue_str;
     if (!abClockwiseRotation) {
-        speed = -speed;
+        fRotMod = -fRotMod;
     }
-    float delta = speed * afGain;
+    float delta = fRotMod * afGain;
     Workshop_fItemZRotDelta = delta;
 
     float angle = fmodf_2(Workshop_fItemZRotation + delta, DEG_360_Workshop);
@@ -14742,12 +14742,12 @@ extern void TESObjectREFR_ModifyKeyword(void* context, void* target, unsigned ch
 
 bool SetKeywordValue(void* context, unsigned char flag, void* target)
 {
-    bool present = (target != 0);
-    if (present)
+    bool bresult = (target != 0);
+    if (bresult)
     {
         TESObjectREFR_ModifyKeyword(context, target, flag);
     }
-    return present;
+    return bresult;
 }
 
 // @f4 0x14021b5b0  shared/misc/Workshop.cpp:16659
@@ -16447,12 +16447,12 @@ uint64_t Workshop_lambda_b620b0be_operator_call(uint64_t, uint64_t);
 
 uint32_t Workshop_lambda_aabeb3da_operator_call(uint64_t self, uint64_t arMod)
 {
-    const uint64_t callResult1 = BGSConstructibleObject_FindRecipe(arMod);
-    if (!(callResult1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x10);
+    const uint64_t precipe = BGSConstructibleObject_FindRecipe(arMod);
+    if (!(precipe == 0)) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(precipe + 0x10);
         if (!((static_cast<uint8_t>((value2 >> 5)) & 1) != 0)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-            Workshop_lambda_b620b0be_operator_call(value3, callResult1);
+            Workshop_lambda_b620b0be_operator_call(value3, precipe);
             return 1;
         }
         return 1;

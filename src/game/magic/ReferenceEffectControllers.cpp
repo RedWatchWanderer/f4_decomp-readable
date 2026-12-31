@@ -2730,10 +2730,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a TESEffectShader; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_TESEffectShader(Reader* reader, TESEffectShader** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<TESEffectShader*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<TESEffectShader*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESEffectShader
 
@@ -2796,16 +2796,16 @@ void BSSimpleList_ReferenceEffect_Remove(ListNode* list, void** itemPointer, Nod
     if (second == 0 && list->item == 0)
         return;
     ListNode* previous = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == item)
+        if (pkFirst->item == item)
             break;
-        previous = node;
-        node = node->next;
-    } while (node);
-    if (node == 0)
+        previous = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (pkFirst == 0)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -2821,16 +2821,16 @@ void BSSimpleList_ReferenceEffect_Remove(ListNode* list, void** itemPointer, Nod
         } else {
             list->item = 0;
         }    } else {
-        previous->next = node->next;
-        node->next = 0;
+        previous->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn) {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
             return;
         }
-        BSSimpleList_ReferenceEffect_dtor(node);
+        BSSimpleList_ReferenceEffect_dtor(pkFirst);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
     }
 }
 }   // namespace ns_BSSimpleList_ReferenceEffect_Remove

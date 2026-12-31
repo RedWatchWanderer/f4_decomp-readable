@@ -1602,8 +1602,8 @@ public:
 void ActiveEffect::ForEachHitEffect(HitEffectVisitor& arVisitor)
 {
     int result = 1;
-    for (BSSimpleList<ReferenceEffect*>* node = pHitEffects; node && (node->m_pkNext || node->m_item) && result == 1; node = node->m_pkNext)
-        result = arVisitor.Visit(node->m_item);
+    for (BSSimpleList<ReferenceEffect*>* plist = pHitEffects; plist && (plist->m_pkNext || plist->m_item) && result == 1; plist = plist->m_pkNext)
+        result = arVisitor.Visit(plist->m_item);
 }
 }   // namespace ns_ActiveEffect_ForEachHitEffect
 
@@ -2540,12 +2540,12 @@ struct MagicTarget
 // src: reasoned name — calls the getter and applies the argument to a live result.
 void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
-    RefCounted18* result = m_pVtable->m_pfnGet(this);
-    if (result)
+    RefCounted18* plist = m_pVtable->m_pfnGet(this);
+    if (plist)
     {
-        ++result->m_uRefCount;
-        BSTArray_ForEach_FindAppropriateDisplaceEffect(result, arFunc);
-        --result->m_uRefCount;
+        ++plist->m_uRefCount;
+        BSTArray_ForEach_FindAppropriateDisplaceEffect(plist, arFunc);
+        --plist->m_uRefCount;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_FindAppropriateDisplaceEffect
@@ -2558,11 +2558,11 @@ void BSTArray_ForEach_CollectUsedUniqueIDsFunctor(char*, char*);
 void MagicTarget_ForEachActiveEffect_CollectUsedUniqueIDsFunctor(char* self, char* arFunc)
 {
     char* value1 = *reinterpret_cast<char**>(self);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
-    if (result2 != 0) {
-        *((result2 + 0x18)) += 1;
-        BSTArray_ForEach_CollectUsedUniqueIDsFunctor(result2, arFunc);
-        *((result2 + 0x18)) -= 1;
+    char* plist = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
+    if (plist != 0) {
+        *((plist + 0x18)) += 1;
+        BSTArray_ForEach_CollectUsedUniqueIDsFunctor(plist, arFunc);
+        *((plist + 0x18)) -= 1;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_CollectUsedUniqueIDsFunctor

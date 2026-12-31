@@ -5617,17 +5617,17 @@ struct Container
 
 void BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_ConstructDefaultItems(Container* container, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* element = &container->data[aiStartIndex];
+    Element* ploc = &container->data[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (element != 0)
+        if (ploc != 0)
         {
-            element->unk00 = 0;
-            element->unk08 = 0;
-            element->unk10 = 0;
-            element->unk18 = 0;
+            ploc->unk00 = 0;
+            ploc->unk08 = 0;
+            ploc->unk10 = 0;
+            ploc->unk18 = 0;
         }
-        ++element;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_ConstructDefaultItems
@@ -6480,20 +6480,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSDialogueBranch(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSDialogueBranch
 
@@ -6518,20 +6518,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_BSTArray(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_BSTArray
 
@@ -6556,20 +6556,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESQuest_TESFile(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESQuest_TESFile
 
@@ -7147,14 +7147,14 @@ struct BGSBaseAlias {
 
 extern "C" void* BGSLocAlias_IsLocAlias_TESQuest(BGSBaseAlias* apBase)
 {
-    void* result = nullptr;
+    void* pretalias = nullptr;
     if (apBase != nullptr) {
         void* type = apBase->vtable->getType(apBase);
         if (*reinterpret_cast<void**>(type) == BGSLocAlias_Type) {
-            result = apBase;
+            pretalias = apBase;
         }
     }
-    return result;
+    return pretalias;
 }
 }   // namespace ns_BGSLocAlias_IsLocAlias_TESQuest
 
@@ -7175,14 +7175,14 @@ struct BGSBaseAlias {
 
 extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias_TESQuest(BGSBaseAlias* apBase)
 {
-    void* result = nullptr;
+    void* pretalias = nullptr;
     if (apBase != nullptr) {
         void* type = apBase->vtable->getType(apBase);
         if (*reinterpret_cast<void**>(type) == BGSRefAlias_CollType) {
-            result = apBase;
+            pretalias = apBase;
         }
     }
-    return result;
+    return pretalias;
 }
 }   // namespace ns_BGSRefCollectionAlias_IsRefCollectionAlias_TESQuest
 
@@ -7393,19 +7393,19 @@ struct QuestBTreePolicy
 // BSTBTreePolicy<TESQuest const *,TESQuest const *,BSTScrapSet<TESQuest const *>::Entry,BSTObjectArenaScrapAlloc,128,0>::NewNode  // src: PDB 1.10.155
 QuestBTreeNode* BSTBTreePolicy_NewNode_TESQuest(QuestBTreePolicy* apPolicy)
 {
-    QuestBTreeNode* result = apPolicy->pAvailNodes;
-    if (result != nullptr)
+    QuestBTreeNode* presult = apPolicy->pAvailNodes;
+    if (presult != nullptr)
     {
-        apPolicy->pAvailNodes = result->pNodes[0];
+        apPolicy->pAvailNodes = presult->pNodes[0];
     }
     else
     {
-        result = (QuestBTreeNode*)BSTObjectArenaScrapAlloc_Allocate(apPolicy, 0x80);
+        presult = (QuestBTreeNode*)BSTObjectArenaScrapAlloc_Allocate(apPolicy, 0x80);
         apPolicy->uiAllocatedSize += 6;
     }
-    result->pNodes[0] = nullptr;
-    result->uiUsedEntries = 0;
-    return result;
+    presult->pNodes[0] = nullptr;
+    presult->uiUsedEntries = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_TESQuest
 
@@ -9369,9 +9369,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BGSLocation_AlwaysMatchExtractVal
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_BGSLocation(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSLocation_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSLocation_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSLocation
 
@@ -9389,9 +9389,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BGSDialogueBranch(Arg* a, Arg* b,
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_BGSDialogueBranch(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSDialogueBranch(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSDialogueBranch(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSDialogueBranch
 

@@ -21,14 +21,14 @@ void BSNavmeshGrid::GetTriangleData(const NiPoint3& aLoc, BSTArray<unsigned shor
         return;
     }
 
-    unsigned int iColumn = (unsigned int)floorf((aLoc.x - GridBoundsMin.x) / fColumnSectionLen);
-    unsigned int iRow = (unsigned int)floorf((aLoc.y - GridBoundsMin.y) / fRowSectionLen);
+    unsigned int icolumn = (unsigned int)floorf((aLoc.x - GridBoundsMin.x) / fColumnSectionLen);
+    unsigned int irow = (unsigned int)floorf((aLoc.y - GridBoundsMin.y) / fRowSectionLen);
 
-    if (iColumn >= iGridSize)
-        iColumn = iGridSize - 1;
+    if (icolumn >= iGridSize)
+        icolumn = iGridSize - 1;
 
-    if (iRow >= iGridSize)
-        iRow = iGridSize - 1;
+    if (irow >= iGridSize)
+        irow = iGridSize - 1;
 
-    apArray = &GridData[iRow * iGridSize + iColumn];
+    apArray = &GridData[irow * iGridSize + icolumn];
 }

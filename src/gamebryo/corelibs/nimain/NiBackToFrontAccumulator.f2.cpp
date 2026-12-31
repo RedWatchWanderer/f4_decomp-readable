@@ -24,8 +24,8 @@ void NiBackToFrontAccumulator::SortObjectsByDepth(int l, int r)
 {
     while (r > l)
     {
-        int low = l - 1;
-        int high = r + 1;
+        int i = l - 1;
+        int j = r + 1;
         int mid = (r + l) >> 1;
 
         // Median of the first, middle and last sort value.
@@ -54,35 +54,35 @@ void NiBackToFrontAccumulator::SortObjectsByDepth(int l, int r)
             // Walk down past everything that belongs on the right of the pivot.
             do
             {
-                --high;
-            } while (fPivot < m_pfDepths[high]);
+                --j;
+            } while (fPivot < m_pfDepths[j]);
 
             // Walk up past everything that belongs on the left of it.
             do
             {
-                ++low;
-            } while (fPivot > m_pfDepths[low]);
+                ++i;
+            } while (fPivot > m_pfDepths[i]);
 
-            if (low >= high)
+            if (i >= j)
                 break;
 
-            BSGeometry* pkItem = m_ppkItems[low];
-            m_ppkItems[low] = m_ppkItems[high];
-            m_ppkItems[high] = pkItem;
+            BSGeometry* pkObjTemp = m_ppkItems[i];
+            m_ppkItems[i] = m_ppkItems[j];
+            m_ppkItems[j] = pkObjTemp;
 
-            float fTempDepth = m_pfDepths[low];
-            m_pfDepths[low] = m_pfDepths[high];
-            m_pfDepths[high] = fTempDepth;
+            float fTemp = m_pfDepths[i];
+            m_pfDepths[i] = m_pfDepths[j];
+            m_pfDepths[j] = fTemp;
         }
 
-        if (high == r)
+        if (j == r)
         {
-            r = high - 1;
+            r = j - 1;
         }
         else
         {
-            SortObjectsByDepth(l, high);
-            l = high + 1;
+            SortObjectsByDepth(l, j);
+            l = j + 1;
         }
     }
 }

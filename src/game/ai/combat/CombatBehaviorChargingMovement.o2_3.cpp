@@ -3545,8 +3545,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown0d0, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -3573,13 +3573,13 @@ void CombatPath_SetState(Object* object, int value);
 
 void CombatPathT_UpdateDestination_CombatBehaviorChargingMovement(Object* object)
 {
-    int value;
+    int eresult;
     if (object->state == 2 && (object->flags & 1))
-        value = 2;
+        eresult = 2;
     else
-        value = 0;
+        eresult = 0;
 
-    switch (value)
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -3607,8 +3607,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown098, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown098, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -3671,8 +3671,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown078, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown078, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -3735,8 +3735,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown040, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown040, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -3796,10 +3796,10 @@ bool ConditionalChildSelector_Validate(void* apThis);
 
 bool CombatBehaviorChildSelector_ConditionalChildSelector_Validate(void* apNode)
 {
-	bool bA = CombatBehaviorNode_Validate(apNode);
+	bool bresult = CombatBehaviorNode_Validate(apNode);
 	if (!ConditionalChildSelector_Validate(apNode))
-		bA = false;
-	return bA;
+		bresult = false;
+	return bresult;
 }
 }   // namespace ns_CombatBehaviorChildSelector_ConditionalChildSelector_Validate
 
@@ -3810,10 +3810,10 @@ bool RandomChanceChildSelector_Validate(void* apThis);
 
 bool CombatBehaviorChildSelector_RandomChanceChildSelector_Validate(void* apNode)
 {
-	bool bA = CombatBehaviorNode_Validate(apNode);
+	bool bresult = CombatBehaviorNode_Validate(apNode);
 	if (!RandomChanceChildSelector_Validate(apNode))
-		bA = false;
-	return bA;
+		bresult = false;
+	return bresult;
 }
 }   // namespace ns_CombatBehaviorChildSelector_RandomChanceChildSelector_Validate
 

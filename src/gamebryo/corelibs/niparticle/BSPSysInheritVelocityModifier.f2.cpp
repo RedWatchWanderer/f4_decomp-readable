@@ -45,16 +45,16 @@ bool NiPSysModifier_IsEqual(BSPSysInheritVelocityModifier* modifier, BSPSysInher
 // when the modifier base is equal and the two vectors and four factors match.
 bool IsEqual(BSPSysInheritVelocityModifier* modifier, BSPSysInheritVelocityModifier* apObject)
 {
-    bool equal = NiPSysModifier_IsEqual(modifier, apObject);
-    if (equal) {
-        equal &= SamePoint(modifier->value38, apObject->value38);
-        equal &= SamePoint(modifier->value44, apObject->value44);
-        equal &= modifier->value50 == apObject->value50;
-        equal &= modifier->value54 == apObject->value54;
-        equal &= modifier->value58 == apObject->value58;
-        equal &= modifier->value5C == apObject->value5C;
+    bool bequal = NiPSysModifier_IsEqual(modifier, apObject);
+    if (bequal) {
+        bequal &= SamePoint(modifier->value38, apObject->value38);
+        bequal &= SamePoint(modifier->value44, apObject->value44);
+        bequal &= modifier->value50 == apObject->value50;
+        bequal &= modifier->value54 == apObject->value54;
+        bequal &= modifier->value58 == apObject->value58;
+        bequal &= modifier->value5C == apObject->value5C;
     }
-    return equal;
+    return bequal;
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_IsEqual
 

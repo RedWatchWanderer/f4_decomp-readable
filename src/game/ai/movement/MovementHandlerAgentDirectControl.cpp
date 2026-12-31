@@ -264,7 +264,7 @@ struct MovementHandlerAgentDirectControl
 
 NiPoint3* MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl_GetMovementDirectionEuler()
 {
-    BSAutoReadLock locker(&Lock);
+    BSAutoReadLock readLock(&Lock);
     return &State;
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_GetMovementDirectionEuler
@@ -303,10 +303,10 @@ struct MovementHandlerAgentDirectControl
 
 float MovementHandlerAgentDirectControl::GetMovementSpeed()
 {
-    LockedScope scope;
-    scope.Enter(&Lock);
+    LockedScope readLock;
+    readLock.Enter(&Lock);
     float value = State_fMovementSpeedMult;
-    scope.Leave();
+    readLock.Leave();
     return value;
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_GetMovementSpeed
@@ -346,7 +346,7 @@ struct MovementHandlerAgentDirectControl
 void* MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl_GetMovementRotationSpeed()
 {
     {
-        ReadLocker locker(&Lock);
+        ReadLocker readLock(&Lock);
     }
     return data;
 }
@@ -402,7 +402,7 @@ struct MovementHandlerAgentDirectControl
 
 void MovementHandlerAgentDirectControl::SetMovementDirection(const NiPoint3& arDirectionEuler)
 {
-    ScopedLock lock((void*)&Lock);
+    ScopedLock writeLock((void*)&Lock);
 
     State = arDirectionEuler;
     TargetMovementDirectionEuler = arDirectionEuler;
@@ -431,7 +431,7 @@ private:
 // src: reasoned update of two scalar values protected by a write lock.
 void SetLockedScalarPair(void *object, float afSpeedMult) {
   uint8_t *data = static_cast<uint8_t *>(object);
-  ScopedWriteLock guard(reinterpret_cast<BSReadWriteLock *>(data + 0x50));
+  ScopedWriteLock writeLock(reinterpret_cast<BSReadWriteLock *>(data + 0x50));
   *reinterpret_cast<uint32_t *>(data + 0x40) = 0;
   *reinterpret_cast<float *>(data + 0x2C) = afSpeedMult;
   *reinterpret_cast<float *>(data + 0x64) = afSpeedMult;
@@ -488,7 +488,7 @@ struct MovementHandlerAgentDirectControl {
 
 // MovementHandlerAgentDirectControl_SetRotationSpeed
 void MovementHandlerAgentDirectControl::SetRotationSpeed(const NiPoint3& arRotationSpeedMult) {
-    WriteGuard guard(&Lock);
+    WriteGuard writeLock(&Lock);
     State_MovementRotationSpeedMult_x = arRotationSpeedMult.x; State_MovementRotationSpeedMult_y = arRotationSpeedMult.y; State_MovementRotationSpeedMult_z = arRotationSpeedMult.z;
     TargetMovementRotationSpeedMult_x = arRotationSpeedMult.x; TargetMovementRotationSpeedMult_y = arRotationSpeedMult.y; TargetMovementRotationSpeedMult_z = arRotationSpeedMult.z;
     int& s = State_fMovementRotationSpeedMultTimeLeft;

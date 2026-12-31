@@ -68,8 +68,8 @@ BNetResult BSBNetAccountManager::CreateQuickAccount(const BSBNetAccountInfo& arA
     }
     pSession = 0;
     if (pPlatform && pPlatform->bInitialized) {
-        uint64_t reqId = CreateQuickAccountAsync(arAccountInfo, std::bind(&BSBNetAccountManager::CreateQuickAccountSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = CreateQuickAccountAsync(arAccountInfo, std::bind(&BSBNetAccountManager::CreateQuickAccountSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(6);

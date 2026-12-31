@@ -1073,34 +1073,34 @@ void BSPlatform::BSCreationClubManager::OnGetCategoriesList(unsigned __int64 aOp
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-    BSAsyncRequestBase* pRequest = BSPlatform_BSBethesdaPlatform_GetRequest(this->pParent, aOperationId);
-    if (pRequest == nullptr)
+    BSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(this->pParent, aOperationId);
+    if (prequestBase == nullptr)
         return;
 
-    BSAsyncRequest<BNetStringListCallback>* pTyped =
-        dynamic_cast<BSAsyncRequest<BNetStringListCallback>*>(pRequest);
-    if (pTyped != nullptr)
+    BSAsyncRequest<BNetStringListCallback>* prequest =
+        dynamic_cast<BSAsyncRequest<BNetStringListCallback>*>(prequestBase);
+    if (prequest != nullptr)
     {
-        BNetResult eResult = BSPlatform_GetBNetResult(aeErrorCode);
-        if (eResult == BNET_SUCCESS)
+        BNetResult eresult = BSPlatform_GetBNetResult(aeErrorCode);
+        if (eresult == BNET_SUCCESS)
         {
-            bnet::UgcListCategoriesResult* pResult = aupResult.m_ptr;
-            if (pResult != nullptr)
+            bnet::UgcListCategoriesResult* rcategories = aupResult.m_ptr;
+            if (rcategories != nullptr)
             {
                 BSTArray_Clear_CreationClubMenu(&this->CachedCategories, true);
-                BSTArray_SetAllocSize_BSStringT(&this->CachedCategories, (unsigned int)pResult->count);
+                BSTArray_SetAllocSize_BSStringT(&this->CachedCategories, (unsigned int)rcategories->count);
 
-                for (bnet::UgcCategory const* pCategory = pResult->Begin();
-                     pCategory != bnet_impl_FixedVector_cend_64_40(pResult); ++pCategory)
+                for (bnet::UgcCategory const* it = rcategories->Begin();
+                     it != bnet_impl_FixedVector_cend_64_40(rcategories); ++it)
                 {
-                    this->CachedCategories.Add<char const*>(pCategory->c_str());
+                    this->CachedCategories.Add<char const*>(it->c_str());
                 }
 
                 SortCachedCategories(this->CachedCategories, CategoryLess());
             }
         }
-        if (pTyped->callback)
-            pTyped->callback(eResult, aOperationId, this->CachedCategories);
+        if (prequest->callback)
+            prequest->callback(eresult, aOperationId, this->CachedCategories);
     }
     BSPlatform_BSBethesdaPlatform_DeleteRequest(this->pParent, aOperationId);
 }
@@ -1452,32 +1452,32 @@ void BSPlatform_BSCreationClubManager_OnCreateCreation(BSCreationClubManager* ho
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(reinterpret_cast<void*>(aOperationId), aeErrorCode, arHttpResponseInfo);
 
-    BSPlatform::BSAsyncRequestBase* base = static_cast<BSPlatform::BSAsyncRequestBase*>(
+    BSPlatform::BSAsyncRequestBase* prequestBase = static_cast<BSPlatform::BSAsyncRequestBase*>(
         BSPlatform_BSBethesdaPlatform_GetRequest(holder->request, reinterpret_cast<void*>(aOperationId)));
-    if (!base)
+    if (!prequestBase)
         return;
 
-    BSPlatform::BSAsyncRequest<BSPlatform::CompletionCallback>* request =
-        dynamic_cast<BSPlatform::BSAsyncRequest<BSPlatform::CompletionCallback>*>(base);
-    if (!request)
+    BSPlatform::BSAsyncRequest<BSPlatform::CompletionCallback>* prequest =
+        dynamic_cast<BSPlatform::BSAsyncRequest<BSPlatform::CompletionCallback>*>(prequestBase);
+    if (!prequest)
         goto done;
 
-    BSPlatform::BNetResult result = static_cast<BSPlatform::BNetResult>(BSPlatform_GetBNetResult(aeErrorCode));
-    if (!request->callback)
+    BSPlatform::BNetResult eresult = static_cast<BSPlatform::BNetResult>(BSPlatform_GetBNetResult(aeErrorCode));
+    if (!prequest->callback)
         goto done;
 
-    if (result == BSPlatform::BNetResult::Success) {
+    if (eresult == BSPlatform::BNetResult::Success) {
         StringRange* strings = *aupResult;
         if (strings) {
             char* text = strings->end;
             if (strings->inlineEnd == text)
                 text = strings->inlineData;
-            std_Func_class_operator_call_BSModsManager(&request->callback, 0, reinterpret_cast<void*>(aOperationId), text);
+            std_Func_class_operator_call_BSModsManager(&prequest->callback, 0, reinterpret_cast<void*>(aOperationId), text);
             goto done;
         }
     }
 
-    request->callback(result, aOperationId, str_empty);
+    prequest->callback(eresult, aOperationId, str_empty);
 
 done:
     BSPlatform_BSBethesdaPlatform_DeleteRequest(holder->request, reinterpret_cast<void*>(aOperationId));
@@ -1531,14 +1531,14 @@ void BSCreationClubManager::OnUpdateCreation(unsigned long long aOperationId, vo
                  void* aeErrorCode, void* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(manager, aOperationId);
-    if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+    LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(manager, aOperationId);
+    if (prequestBase) {
+        ResultRequest* prequest = (ResultRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
-        if (request) {
-            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(aeErrorCode);
-            if (request->callback) {
-                request->callback(result, aOperationId);
+        if (prequest) {
+            BSPlatform::BNetResult eresult = BSPlatform_GetBNetResult(aeErrorCode);
+            if (prequest->callback) {
+                prequest->callback(eresult, aOperationId);
             }
         }
         BSPlatform_BSBethesdaPlatform_DeleteRequest(manager, aOperationId);
@@ -1587,13 +1587,13 @@ void BSPlatform_BSCreationClubManager_OnDeleteCreation(RequestManager* manager, 
     const ResultPayload* aeErrorCode, const RequestStatus* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSPlatform::BSAsyncRequestBase* pendingRequest = BSPlatform_BSBethesdaPlatform_GetRequest(manager->registry, aOperationId);
-    if (pendingRequest) {
-        CompletionRequest* completion = dynamic_cast<CompletionRequest*>(pendingRequest);
-        if (completion) {
-            const BSPlatform::BNetResult result = BSPlatform_GetBNetResult(aeErrorCode);
-            if (completion->callback)
-                completion->callback(result, aOperationId);
+    BSPlatform::BSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(manager->registry, aOperationId);
+    if (prequestBase) {
+        CompletionRequest* prequest = dynamic_cast<CompletionRequest*>(prequestBase);
+        if (prequest) {
+            const BSPlatform::BNetResult eresult = BSPlatform_GetBNetResult(aeErrorCode);
+            if (prequest->callback)
+                prequest->callback(eresult, aOperationId);
         }
         BSPlatform_BSBethesdaPlatform_DeleteRequest(manager->registry, aOperationId);
     }
@@ -3178,14 +3178,14 @@ unsigned int ArrayPartitionRecursive_lambda_4aaef91c(SortedRange* range, void* i
 void ArrayQuickSortRecursive_lambda_4aaef91c(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_lambda_4aaef91c(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_lambda_4aaef91c(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_lambda_4aaef91c(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_lambda_4aaef91c(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_4aaef91c
@@ -6322,8 +6322,8 @@ template <>
 template <>
 UniquePtr<CbT> UniquePtr<BindT>::StaticCast<CbT, BindT>(UniquePtr<BindT>&& ptr, void (*newDeleter)(CbT*))
 {
-    UniquePtr<BindT> tmp(static_cast<UniquePtr<BindT>&&>(ptr));
-    return UniquePtr<CbT>(static_cast<CbT*>(tmp.Release()), newDeleter);
+    UniquePtr<BindT> newPtr(static_cast<UniquePtr<BindT>&&>(ptr));
+    return UniquePtr<CbT>(static_cast<CbT*>(newPtr.Release()), newDeleter);
 }
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcContent_BSCreationClubManager
@@ -11594,14 +11594,14 @@ struct HeapFunctor {
 
 unsigned int BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_Add_BSCreationClubManager(BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>* array, BSPlatform::BSCreation&& amValue)
 {
-    unsigned int index;
+    unsigned int iindex;
     {
         HeapFunctor functor(array);
-        index = array->AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), array->capacity, sizeof(BSPlatform::BSCreation));
+        iindex = array->AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), array->capacity, sizeof(BSPlatform::BSCreation));
     }
-    BSPlatform::BSCreation* ploc = static_cast<BSPlatform::BSCreation*>(array->data) + index;
+    BSPlatform::BSCreation* ploc = static_cast<BSPlatform::BSCreation*>(array->data) + iindex;
     new (ploc) BSPlatform::BSCreation(amValue);
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_Add_BSCreationClubManager
 
@@ -11629,13 +11629,13 @@ public:
 
 template <>
 uint32_t BSTArray<bnet::VCCS::Fulfillment::EntitlementId, BSTArrayHeapAllocator>::Add(bnet::VCCS::Fulfillment::EntitlementId&& amValue) {
-    uint32_t idx;
+    uint32_t iindex;
     {
         LocalFunctor func(this);
-        idx = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(bnet::VCCS::Fulfillment::EntitlementId));
+        iindex = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(bnet::VCCS::Fulfillment::EntitlementId));
     }
-    ::new (static_cast<bnet::VCCS::Fulfillment::EntitlementId*>(data) + idx) bnet::VCCS::Fulfillment::EntitlementId(amValue);
-    return idx;
+    ::new (static_cast<bnet::VCCS::Fulfillment::EntitlementId*>(data) + iindex) bnet::VCCS::Fulfillment::EntitlementId(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_bnet_VCCS_Fulfillment_EntitlementId_BSTArrayHeapAllocator_Add
 
@@ -11893,8 +11893,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425d5800
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -11955,8 +11955,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425d58c0
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -12017,8 +12017,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425d5980
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -12079,8 +12079,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425d5a40
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -12141,8 +12141,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425d5b00
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -12203,8 +12203,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425d5bc0
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -12265,8 +12265,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425d5c80
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -12327,8 +12327,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425d5d40
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;

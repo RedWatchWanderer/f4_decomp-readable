@@ -858,16 +858,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSGeometrySegmentData_operator_assign_BSDynamicTriShape(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -986,13 +986,13 @@ static inline uint16_t XMConvertFloatToHalf(float Value) {
 
 // src: PC_PDB_2019 0x141bc40c0
 uint16_t* XMConvertFloatToHalfStream(uint16_t* pOutputStream, size_t OutputStride, const float* pInputStream, size_t InputStride, size_t FloatCount) {
-    const uint8_t* pInputVector = reinterpret_cast<const uint8_t*>(pInputStream);
-    uint8_t* pOutputVector = reinterpret_cast<uint8_t*>(pOutputStream);
+    const uint8_t* pFloat = reinterpret_cast<const uint8_t*>(pInputStream);
+    uint8_t* pHalf = reinterpret_cast<uint8_t*>(pOutputStream);
 
     for (size_t i = 0; i < FloatCount; ++i) {
-        *reinterpret_cast<uint16_t*>(pOutputVector) = XMConvertFloatToHalf(*reinterpret_cast<const float*>(pInputVector));
-        pInputVector += InputStride;
-        pOutputVector += OutputStride;
+        *reinterpret_cast<uint16_t*>(pHalf) = XMConvertFloatToHalf(*reinterpret_cast<const float*>(pFloat));
+        pFloat += InputStride;
+        pHalf += OutputStride;
     }
 
     return pOutputStream;

@@ -890,11 +890,11 @@ struct IPackageData {
 // src: PDB 1.10.155  BGSPackageDataObjectList::Copy
 void BGSPackageDataObjectList_Copy(IPackageData* thisPtr, const IPackageData* apSource)
 {
-    BGSPackageDataObjectList* source = RTDynamicCast(apSource, 0, IPackageData_RTTI_Type_Descriptor, BGSPackageDataObjectList_RTTI_Type_Descriptor, 0);
-    if (source != nullptr)
+    BGSPackageDataObjectList* pvalidSource = RTDynamicCast(apSource, 0, IPackageData_RTTI_Type_Descriptor, BGSPackageDataObjectList_RTTI_Type_Descriptor, 0);
+    if (pvalidSource != nullptr)
     {
-        BSTArray_CopyTo_ObjectListItem(&source->arrayAlloc, &thisPtr->arrayAlloc);
-        thisPtr->fRadius = source->fRadius;
+        BSTArray_CopyTo_ObjectListItem(&pvalidSource->arrayAlloc, &thisPtr->arrayAlloc);
+        thisPtr->fRadius = pvalidSource->fRadius;
     }
 }
 }   // namespace ns_BGSPackageDataObjectList_Copy
@@ -1827,10 +1827,10 @@ template <class T, class Allocator>
 template <class A0>
 void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
 {
-    T* p = static_cast<T*>(this->data) + aiStartIndex;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) T(aP0);
-        ++p;
+        ::new (ploc) T(aP0);
+        ++ploc;
     }
 }
 
@@ -1989,8 +1989,8 @@ void FindFirstGreaterEqualSorted_ObjectListItem_bool(void* apA, void* apB, void*
 
 void FindFirstGreaterEqualSorted_ObjectListItem_ArrayQuickSortFunctor(void* apA, void* apB, void* apC)
 {
-	char acBuffer[8];
-	FindFirstGreaterEqualSorted_ObjectListItem_bool(apA, apB, apC, acBuffer);
+	char bignore[8];
+	FindFirstGreaterEqualSorted_ObjectListItem_bool(apA, apB, apC, bignore);
 }
 
 // @f4 0x1406b0230  bscore/bstarrayalg.h:305
@@ -2011,11 +2011,11 @@ extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(void* self,
 extern "C" int32_t SortedInsert_ObjectListItem(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t index = FindFirstGreaterEqualSorted_ObjectListItem_bool(arArray, arValue, arFunctor, &local);
-    if (index != -1) {
-        BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(arArray, (uint32_t)index, arValue);
+    int32_t uiindex = FindFirstGreaterEqualSorted_ObjectListItem_bool(arArray, arValue, arFunctor, &local);
+    if (uiindex != -1) {
+        BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(arArray, (uint32_t)uiindex, arValue);
     }
-    return index;
+    return uiindex;
 }
 }   // namespace ns_SortedInsert_ObjectListItem
 
@@ -2582,9 +2582,9 @@ template<>
 // src: PC_PDB_2019 0x1406b0b10
 void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    ObjectListItem* next = static_cast<ObjectListItem*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) ObjectListItem;
+    ObjectListItem* ploc = static_cast<ObjectListItem*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) ObjectListItem;
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems
 
@@ -2652,11 +2652,11 @@ struct ElementOwner
 
 void BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(ElementOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    ObjectListItem* element = &owner->elements[aiStartIndex];
+    ObjectListItem* ploc = &owner->elements[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        element->unk00(0);
-        ++element;
+        ploc->unk00(0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems

@@ -118,8 +118,8 @@ void BSStripPSysData::UpdatePoints(unsigned short ausParticle, float afTime, NiP
                                    NiColorA *apColors) {
     StripData &strip = pStripList[ausParticle];
     StripPoint *points = strip.points;
-    const NiParticleInfo &particle = m_pkParticleInfo[ausParticle];
-    if (particle.m_fAge <= particle.m_fLifeSpan) {
+    const NiParticleInfo &pkCurrentParticle = m_pkParticleInfo[ausParticle];
+    if (pkCurrentParticle.m_fAge <= pkCurrentParticle.m_fLifeSpan) {
         if ((afTime - strip.lastTime > real_3c888889 || strip.count < 2) && strip.count < usMaxPointCount - 1)
             strip.lastTime = afTime;
         else {

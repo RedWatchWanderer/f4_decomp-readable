@@ -534,15 +534,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSArtObject(FormReference<BGSArtObject>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSArtObject*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSArtObject
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -573,15 +573,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSExplosion(FormReference<BGSExplosion>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSExplosion*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSExplosion
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -611,15 +611,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSImpactDataSet(FormReference<BGSImpactDataSet>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSImpactDataSet*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSImpactDataSet
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -650,15 +650,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSProjectile(FormReference<BGSProjectile>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSProjectile*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSProjectile
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -688,15 +688,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_TESEffectShader(FormReference<TESEffectShader>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<TESEffectShader*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_TESEffectShader
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")

@@ -24,7 +24,7 @@ template<> template<>
 // src: PC_PDB_2019 0x141b123b0
 void BSTArray<float, BSTSmallArrayHeapAllocator<12> >::ConstructItems<const float&>(
     unsigned aiStartIndex, unsigned aiCount, const float& aP0) {
-    float* next = static_cast<float*>(GetData()) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) float(aP0);
+    float* ploc = static_cast<float*>(GetData()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) float(aP0);
 }

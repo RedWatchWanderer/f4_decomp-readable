@@ -450,31 +450,31 @@ static inline void SetDimensions(ImageSpaceEffectParam* pass, int index, uint32_
 bool ImageSpaceEffectScalableAmbientObscurance::UpdateParams(ImageSpaceEffectParam*)
 {
     const CameraFrustum& frustum = BSShaderManager_spCamera->frustum;
-    const float nearPlane = frustum.nearPlane, farPlane = frustum.farPlane;
+    const float nearPlane = frustum.nearPlane, ffar = frustum.farPlane;
     const uint32_t width = uint32_t(BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth * BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
     const uint32_t height = uint32_t(BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
-    const uint32_t halfWidth = width >> 1, halfHeight = height >> 1;
-    const uint32_t quarterWidth = width >> 2, quarterHeight = height >> 2;
-    const uint32_t eighthWidth = width >> 3, eighthHeight = height >> 3;
-    const uint32_t sixteenthWidth = width >> 4, sixteenthHeight = height >> 4;
+    const uint32_t minifyStep1Width = width >> 1, minifyStep1Height = height >> 1;
+    const uint32_t minifyStep2Width = width >> 2, minifyStep2Height = height >> 2;
+    const uint32_t minifyStep3Width = width >> 3, minifyStep3Height = height >> 3;
+    const uint32_t minifyStep4Width = width >> 4, minifyStep4Height = height >> 4;
     const float xScale = 2.0f / (frustum.right - frustum.left);
     const float yScale = 2.0f / (frustum.top - frustum.bottom);
 
-    ImageSpaceEffectParam* pass = effectParamList.data[0];
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, farPlane * nearPlane, nearPlane - farPlane,
-                  farPlane, 0);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, float(width), float(height), 0, 0);
-    SetDimensions(effectParamList.data[1], 0, halfWidth, halfHeight);
-    SetDimensions(effectParamList.data[2], 0, quarterWidth, quarterHeight);
-    SetDimensions(effectParamList.data[3], 0, eighthWidth, eighthHeight);
-    SetDimensions(effectParamList.data[4], 0, sixteenthWidth, sixteenthHeight);
+    ImageSpaceEffectParam* pparam = effectParamList.data[0];
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, ffar * nearPlane, nearPlane - ffar,
+                  ffar, 0);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, float(width), float(height), 0, 0);
+    SetDimensions(effectParamList.data[1], 0, minifyStep1Width, minifyStep1Height);
+    SetDimensions(effectParamList.data[2], 0, minifyStep2Width, minifyStep2Height);
+    SetDimensions(effectParamList.data[3], 0, minifyStep3Width, minifyStep3Height);
+    SetDimensions(effectParamList.data[4], 0, minifyStep4Width, minifyStep4Height);
 
-    const float angle = BSRandom_Float(0, 3.14159265358979323846f);
-    pass = effectParamList.data[5 + (mode != 0)];
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, -2.0f / (float(width) * xScale), -2.0f / (float(height) * yScale),
+    const float randValue = BSRandom_Float(0, 3.14159265358979323846f);
+    pparam = effectParamList.data[5 + (mode != 0)];
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, -2.0f / (float(width) * xScale), -2.0f / (float(height) * yScale),
                   1.0f / xScale, 1.0f / yScale);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, angle, ImageSpaceEffectScalableAmbientObscurance_fRadius, ImageSpaceEffectScalableAmbientObscurance_fBias, ImageSpaceEffectScalableAmbientObscurance_fIntensity);
-    SetDimensions(pass, 2, width, height);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, randValue, ImageSpaceEffectScalableAmbientObscurance_fRadius, ImageSpaceEffectScalableAmbientObscurance_fBias, ImageSpaceEffectScalableAmbientObscurance_fIntensity);
+    SetDimensions(pparam, 2, width, height);
     SetDimensions(effectParamList.data[7 + (mode != 0)], 0, width, height);
     SetDimensions(effectParamList.data[9], 0, width, height);
     return true;

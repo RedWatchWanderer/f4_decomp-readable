@@ -278,10 +278,10 @@ void* CombatDialogueManager_FindDialogue(void*, void*, void*, int, int, bool, fl
 bool CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void* object, void* entry, void* node, int value, int count, bool flag, float amount)
 {
     bool found;
-    void* item;
+    void* pdialogue;
 
-    item = CombatDialogueManager_FindDialogue(object, entry, node, value, count, flag, amount);
-    found = CombatDialogueManager_StartDialogue_TESTopicInfo(object, entry, node, value, count, item, -1.0);
+    pdialogue = CombatDialogueManager_FindDialogue(object, entry, node, value, count, flag, amount);
+    found = CombatDialogueManager_StartDialogue_TESTopicInfo(object, entry, node, value, count, pdialogue, -1.0);
     return found;
 }
 
@@ -631,11 +631,11 @@ void CombatDialogueManager::SetDialogueTimer(CombatBlackboard* blackboard, int a
     }
     if (!blackboard || !entry || !entry->key)
         return;
-    float t = afTime;
-    if (!(t >= 0.0f))
-        t = BSRandom::Float(*(float*)((char*)entry->p10 + 8), *(float*)((char*)entry->p18 + 8));
+    float ftime = afTime;
+    if (!(ftime >= 0.0f))
+        ftime = BSRandom::Float(*(float*)((char*)entry->p10 + 8), *(float*)((char*)entry->p18 + 8));
     AITimer timer;
-    timer.duration = t;
+    timer.duration = ftime;
     timer.initial = AITimer_fTimer;
     blackboard->Set(*(CombatBlackboardKey<AITimer>*)entry->key, timer);
 }

@@ -769,11 +769,11 @@ float CombatBehaviorContextCover::CalcChangeCoverChance() const
     float fResult = 0.0f;
     if (pCoverLocation)
     {
-        float fChance = CombatAIFormulas::CalcCoverChangeCoverChance();
-        if (fChance > fResult && (bCoverExposed || uiCoverAttempts > 0))
-            fResult = Lerp(fChance, 1.0f, fCombatCoverChangeCoverInvalidAttackFailedBonus_uValue_str);
+        float fchance = CombatAIFormulas::CalcCoverChangeCoverChance();
+        if (fchance > fResult && (bCoverExposed || uiCoverAttempts > 0))
+            fResult = Lerp(fchance, 1.0f, fCombatCoverChangeCoverInvalidAttackFailedBonus_uValue_str);
         else
-            fResult = fChance;
+            fResult = fchance;
     }
     return fResult;
 }
@@ -4064,8 +4064,8 @@ bool CombatPathingGoalPolicyFindFlankCover::CheckAngle(const NiPoint3& arLocatio
                      arLocation.y - object->y,
                      arLocation.z - object->z);
 
-    float direction = NiPoint3_GetZAngleFromVector(&vec.x);
-    float difference = GetAngleDelta_BGSProcedureActivate(direction, fThreatHeading);
+    float fangle = NiPoint3_GetZAngleFromVector(&vec.x);
+    float difference = GetAngleDelta_BGSProcedureActivate(fangle, fThreatHeading);
     float magnitude = difference < 0.0f ? -difference : difference;
 
     return magnitude > DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimAngle_uValue_str;
@@ -9040,8 +9040,8 @@ void Shuffle<CombatConnectedCoverLocation, BSTSmallArrayHeapAllocator<256> >(BST
     uint32_t uiSize = arArray.GetSize();
     if (uiSize > 1) {
         for (uint32_t i = uiSize - 1; i > 0; --i) {
-            uint32_t j = BSRandom::UnsignedInt(i + 1);
-            arArray.Swap(i, j);
+            uint32_t uirandomIndex = BSRandom::UnsignedInt(i + 1);
+            arArray.Swap(i, uirandomIndex);
         }
     }
 }

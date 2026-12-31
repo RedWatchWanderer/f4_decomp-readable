@@ -325,20 +325,20 @@ public:
 unsigned int CombatAimController::CalculatePriority(PRIORITY aePriority) const
 {
     unsigned int flags = Flags;
-    bool bonus = ((unsigned char)(flags >> 6) & 1) && !((unsigned char)(flags >> 13) & 1);
-    unsigned int result;
+    bool bfiring = ((unsigned char)(flags >> 6) & 1) && !((unsigned char)(flags >> 13) & 1);
+    unsigned int uipriority;
     if (aePriority > 0)
     {
         unsigned int bit2 = (unsigned char)(flags >> 2) & 1;
         unsigned char bit8 = (unsigned char)(flags >> 8) & 1;
         unsigned int both = (flags & 0xc) == 0xc;
-        result = (both << 2) + (bit8 << 1) + bit2 + (((unsigned char)bonus) << 24) + (aePriority << 16);
+        uipriority = (both << 2) + (bit8 << 1) + bit2 + (((unsigned char)bfiring) << 24) + (aePriority << 16);
     }
     else
     {
-        result = 0;
+        uipriority = 0;
     }
-    return result;
+    return uipriority;
 }
 }   // namespace ns_CombatAimController_CalculatePriority
 
@@ -967,11 +967,11 @@ public:
 // Makes a copy of this controller and registers it with the same combat controller.
 CombatAimController* CombatAimController::Clone()
 {
-    CombatAimController* clone = new CombatAimController(*this);
-    if (clone->combatController) {
-        CombatController_AddAimController(clone->combatController, clone);
+    CombatAimController* paimController = new CombatAimController(*this);
+    if (paimController->combatController) {
+        CombatController_AddAimController(paimController->combatController, paimController);
     }
-    return clone;
+    return paimController;
 }
 }   // namespace ns_CombatAimController_Clone
 
@@ -2183,8 +2183,8 @@ void CombatProjectileAimController::CombatProjectileAimController_CheckFiringArc
     if (AITimer_fTimer > UpdateTimer_fStartTime) {
         Refresh();
     }
-    float amount = range.ActorUtils_GetActorAimHeading(bounds);
-    value.CombatUtilities_CheckFiringArc(target, amount, DEG_1_CombatAimController * afMaxAngle);
+    float fanticipatedHeading = range.ActorUtils_GetActorAimHeading(bounds);
+    value.CombatUtilities_CheckFiringArc(target, fanticipatedHeading, DEG_1_CombatAimController * afMaxAngle);
 }
 }   // namespace ns_CombatProjectileAimController_CheckFiringArc
 
@@ -2375,15 +2375,15 @@ bool CombatProjectileAimController::CalculateFireLocationOffset(const Actor *apA
     bool bResult = false;
     if (Actor_GetFireLocationOffset(apActor, aEquipIndex, arStance, arAimAngles, arFireLocationOffset))
     {
-        float fForwardLength = Actor_GetForwardLength(apActor);
-        if (!(fForwardLength >= arFireLocationOffset.y))
+        float fforwardLength = Actor_GetForwardLength(apActor);
+        if (!(fforwardLength >= arFireLocationOffset.y))
         {
             NiPoint3 fireLocationVector;
             CombatUtilities::CalculateHeadingVector(arAimAngles.x, arAimAngles.y, fireLocationVector);
 
             // Q14: Keep the conditional scale in the vector expression.
             arFireLocationOffset -=
-                (fireLocationVector.y > 0.0f ? (arFireLocationOffset.y - fForwardLength) / fireLocationVector.y
+                (fireLocationVector.y > 0.0f ? (arFireLocationOffset.y - fforwardLength) / fireLocationVector.y
                                              : 0.0f) *
                 fireLocationVector;
         }
@@ -2789,24 +2789,24 @@ void CombatProjectileAimController::CalculateAimOffset(Actor *apTarget, const Ni
   AimOffset = NiPoint3_ZERO;
   if (!apTarget || fAimVariance <= 0.0f)
     return;
-  float scale = pCombatAimProjectileVarianceMultArray[aeLOSLocation]->value;
+  float faimLocationVarianceMult = pCombatAimProjectileVarianceMultArray[aeLOSLocation]->value;
   if (aeLOSLocation && !hasFlag(15) &&
       (target - origin).lengthSquared() >
           fCombatAimProjectileAdjacentLocationDistance_uValue_str * fCombatAimProjectileAdjacentLocationDistance_uValue_str) {
-    int adjacent = 3;
+    int eadjacentLOSLocation = 3;
     if (aeLOSLocation == ACTOR_LOS_LOCATION_TORSO)
-      adjacent = BSRandom_UnsignedInt() < 0x7fffffffu ? 2 : 4;
-    NiPoint3 adjacentAttackOffset = CombatUtilities_GetTargetAttackOffset(apTarget, adjacent);
-    NiPoint3 delta = adjacentAttackOffset - arTargetAttackOffset;
+      eadjacentLOSLocation = BSRandom_UnsignedInt() < 0x7fffffffu ? 2 : 4;
+    NiPoint3 adjacentAttackOffset = CombatUtilities_GetTargetAttackOffset(apTarget, eadjacentLOSLocation);
+    NiPoint3 vec = adjacentAttackOffset - arTargetAttackOffset;
     float blend = BSRandom_Float(0.0f, fCombatAimProjectileVarianceLocationMult_uValue_str * fAimVariance);
     float weight = 1.0f - blend;
-    AimOffset += delta * blend;
-    scale = weight * scale + blend * pCombatAimProjectileVarianceMultArray[adjacent]->value;
+    AimOffset += vec * blend;
+    faimLocationVarianceMult = weight * faimLocationVarianceMult + blend * pCombatAimProjectileVarianceMultArray[eadjacentLOSLocation]->value;
   }
-  float spread = Actor_GetWidth(apTarget) * (scale * fAimVariance) * 0.5f;
+  float foffset = Actor_GetWidth(apTarget) * (faimLocationVarianceMult * fAimVariance) * 0.5f;
   AimOffset +=
-      NiPoint3(BSRandom_Float(-spread, spread), BSRandom_Float(-spread, spread),
-               BSRandom_Float(-spread, spread));
+      NiPoint3(BSRandom_Float(-foffset, foffset), BSRandom_Float(-foffset, foffset),
+               BSRandom_Float(-foffset, foffset));
 }
 }   // namespace ns_CombatProjectileAimController_CalculateAimOffset
 
@@ -3909,11 +3909,11 @@ void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t capacity
 
 void BGSSaveGameBuffer_SaveSimpleData_NiPoint2(BGSSaveGameBuffer* buffer, NiPoint2 aData)
 {
-    const uint32_t nextSize = buffer->size + sizeof(aData);
-    if (nextSize > buffer->capacity)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, nextSize);
+    const uint32_t newSize = buffer->size + sizeof(aData);
+    if (newSize > buffer->capacity)
+        BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
     memcpy(buffer->data + buffer->size, &aData, sizeof(aData));
-    buffer->size = nextSize;
+    buffer->size = newSize;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiPoint2
 

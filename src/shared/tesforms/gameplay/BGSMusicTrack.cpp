@@ -94,9 +94,9 @@ bool BGSMusicTrack::TestCanPlay()
 {
     if (conditions)
     {
-        PlayerCharacter* player = PlayerCharacter::GetSingleton();
-        if (player)
-            return conditions->IsTrue(player, player);
+        PlayerCharacter* pPlayer = PlayerCharacter::GetSingleton();
+        if (pPlayer)
+            return conditions->IsTrue(pPlayer, pPlayer);
         return false;
     }
     return true;

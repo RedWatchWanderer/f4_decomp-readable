@@ -47,13 +47,13 @@ void BSSimpleList<BGSStaticCollection::REF_COL_DATA>::AddHead(const T& item, BSS
     if (item == T())
         return;
     if (!(m_item == T())) {
-        BSSimpleList* pNode;
+        BSSimpleList* pkTmp;
         if (apAllocateFn)
-            pNode = apAllocateFn(m_item, apArg);
+            pkTmp = apAllocateFn(m_item, apArg);
         else
-            pNode = new BSSimpleList(m_item);
-        pNode->m_pkNext = m_pkNext;
-        m_pkNext = pNode;
+            pkTmp = new BSSimpleList(m_item);
+        pkTmp->m_pkNext = m_pkNext;
+        m_pkNext = pkTmp;
     }
     m_item = item;
 }

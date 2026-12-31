@@ -92,19 +92,19 @@ public:
 
 bool NavMeshObstacleCoverManager::IsObstacle(const TESBoundObject& arBoundObject)
 {
-    bool bResult = arBoundObject.GetObstacle();
-    if (!bResult)
+    bool bobstacle = arBoundObject.GetObstacle();
+    if (!bobstacle)
     {
-        const BGSKeywordForm* pKeywordForm = BGSKeywordForm::GetFormAsKeywordFormConst(&arBoundObject);
-        if (pKeywordForm)
+        const BGSKeywordForm* pkeywordForm = BGSKeywordForm::GetFormAsKeywordFormConst(&arBoundObject);
+        if (pkeywordForm)
         {
-            if (pKeywordForm->KeywordFormBase.HasKeyword(InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0)
-                || pKeywordForm->KeywordFormBase.HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
+            if (pkeywordForm->KeywordFormBase.HasKeyword(InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0)
+                || pkeywordForm->KeywordFormBase.HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
                 return true;
         }
         return false;
     }
-    return bResult;
+    return bobstacle;
 }
 }   // namespace ns_NavMeshObstacleCoverManager_IsObstacle
 
@@ -866,20 +866,20 @@ struct RefObj {
 
 extern "C" Cls* NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager(Cls* self, Cls* arPtr)
 {
-    RefObj* oldPtr = static_cast<RefObj*>(self->ptr);
+    RefObj* ptmp = static_cast<RefObj*>(self->ptr);
     RefObj* newPtr = static_cast<RefObj*>(arPtr->ptr);
-    if (oldPtr != newPtr) {
+    if (ptmp != newPtr) {
         if (newPtr != nullptr) {
             _InterlockedIncrement(&newPtr->refCount);
         }
         self->ptr = newPtr;
-        if (oldPtr != nullptr) {
-            if (_InterlockedDecrement(&oldPtr->refCount) == 0) {
-                BSTArrayRefCounted_dtor(oldPtr);
+        if (ptmp != nullptr) {
+            if (_InterlockedDecrement(&ptmp->refCount) == 0) {
+                BSTArrayRefCounted_dtor(ptmp);
                 if (MemoryManager_Instance_uiinitFence != 2U) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldPtr, false);
+                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, false);
             }
         }
     }
@@ -920,18 +920,18 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool ali
 
 ArrayPointer& ArrayPointer::NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager_2(SharedArray* apObject)
 {
-    SharedArray* previous = array;
-    if (previous != apObject)
+    SharedArray* ptmp = array;
+    if (ptmp != apObject)
     {
         if (apObject)
             _InterlockedIncrement(&apObject->references);
         array = apObject;
-        if (previous && _InterlockedDecrement(&previous->references) == 0)
+        if (ptmp && _InterlockedDecrement(&ptmp->references) == 0)
         {
-            BSTArrayRefCounted_dtor(previous);
+            BSTArrayRefCounted_dtor(ptmp);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, false);
         }
     }
     return *this;
@@ -1385,18 +1385,18 @@ struct BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry* BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntryKernel::BSTScatterTableKernel_GetNewEntry_BSNavmeshObstacleCoverDataArray(BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry* apTable)
 {
-    BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry* entry = nullptr;
+    BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshObstacleCoverDataArray
 

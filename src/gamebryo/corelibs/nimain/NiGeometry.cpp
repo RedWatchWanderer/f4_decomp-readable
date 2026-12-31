@@ -1563,10 +1563,10 @@ uint8_t* NiGeometry_CreateWorldNormals(uint8_t* self)
     uint16_t n = *(uint16_t*)(*(uint8_t* *)&((fields::NiGeometry *)self)->m_spModelData_m_pObject + 0x10);
     if (n == 0)
         return 0;
-    Point3Slot* p = new Point3Slot[n];
+    Point3Slot* preturn = new Point3Slot[n];
     uint8_t* d = *(uint8_t* *)&((fields::NiGeometry *)self)->m_spModelData_m_pObject;
-    NiMatrix3_TransformVectors(self + 0x70, *(uint16_t*)(d + 0x10), *(uint8_t**)(d + 0x38), (uint8_t*)p);
-    return (uint8_t*)p;
+    NiMatrix3_TransformVectors(self + 0x70, *(uint16_t*)(d + 0x10), *(uint8_t**)(d + 0x38), (uint8_t*)preturn);
+    return (uint8_t*)preturn;
 }
 }   // namespace ns_NiGeometry_CreateWorldNormals
 
@@ -1893,16 +1893,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiGeometryData_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1930,16 +1930,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiSkinInstance_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2160,18 +2160,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_NiGeometry(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiGeometry
 
@@ -2350,7 +2350,7 @@ struct Table {
 void Table::BSTScatterTableKernel_InitializeTable_NiGeometry(Entry* apTable)
 {
     if (apTable) {
-        for (uint32_t n = count; n; --n, ++apTable) {
+        for (uint32_t uisize = count; uisize; --uisize, ++apTable) {
             apTable->value = 0;
         }
     }

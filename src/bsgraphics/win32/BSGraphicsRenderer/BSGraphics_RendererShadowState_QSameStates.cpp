@@ -116,13 +116,13 @@ namespace BSGraphics
 // src: PC_PDB_2019 0x141d20590
 bool BSGraphics::RendererShadowState::QSameStates(const RendererShadowState& otherState)
 {
-    int target;
-    for (target = 0; target < 8; ++target) {
-        if (iRenderTargets[target] != otherState.iRenderTargets[target] ||
-            eSetRenderTargetMode[target] != otherState.eSetRenderTargetMode[target])
+    int i;
+    for (i = 0; i < 8; ++i) {
+        if (iRenderTargets[i] != otherState.iRenderTargets[i] ||
+            eSetRenderTargetMode[i] != otherState.eSetRenderTargetMode[i])
             break;
     }
-    return target == 8 &&
+    return i == 8 &&
            bReadOnlyDepth == otherState.bReadOnlyDepth &&
            iDepthStencil == otherState.iDepthStencil &&
            iDepthStencilSlice == otherState.iDepthStencilSlice &&

@@ -2054,22 +2054,22 @@ void HitData_lambda_a2ad2d38_operator_call(Output* output, void* value);
 // Casts the form, passes a target and a value to the output.
 void TESEnchantableForm_ForEachEnchantingOnForm_lambda_a2ad2d38(TESForm* apForm, ExtraDataList* apExtra, TBO_InstanceData* apData, Output* arFunc)
 {
-    TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(apForm);
-    if (enchantable) {
+    TESEnchantableForm* pEF = dynamic_cast<TESEnchantableForm*>(apForm);
+    if (pEF) {
         if (!apData && apExtra) {
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* target = apData->GetTarget();
-            if (target) {
-                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_a2ad2d38(target, arFunc);
+            void* pencharray = apData->GetTarget();
+            if (pencharray) {
+                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_a2ad2d38(pencharray, arFunc);
             }
         }
-        void* value = enchantable->field_08;
-        if (!value && apExtra) {
-            value = ExtraDataList_GetEnchantment(apExtra);
+        void* pench = pEF->field_08;
+        if (!pench && apExtra) {
+            pench = ExtraDataList_GetEnchantment(apExtra);
         }
-        HitData_lambda_a2ad2d38_operator_call(arFunc, value);
+        HitData_lambda_a2ad2d38_operator_call(arFunc, pench);
     }
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_a2ad2d38
@@ -2331,13 +2331,13 @@ struct EntryTable {
 // src: reasoned name - resolves an entry by walking the run-length table.
 void* BSWeightedRandom_BGSBodyPart_26_PickResult(EntryTable* table) {
     uint32_t selector = table->selector;
-    uint32_t index = BSRandom_UnsignedInt_uint(selector);
+    uint32_t irandom = BSRandom_UnsignedInt_uint(selector);
     uint32_t count = table->runCount;
     for (uint32_t i = 0; i < count; ++i) {
         uint32_t run = table->runs[i];
-        if (index < run)
+        if (irandom < run)
             return table->entries[i];
-        index -= run;
+        irandom -= run;
     }
     return nullptr;
 }

@@ -263,8 +263,8 @@ struct Cls_Arg {
 
 extern "C" void BGSProcedureEscort_InitActorLocation(void* self, Cls_Arg* arg, void* out)
 {
-    Cls_Inner* inner = arg->inner;
-    void* obj = inner->unk08;
+    Cls_Inner* rexecState = arg->inner;
+    void* obj = rexecState->unk08;
     if (obj != nullptr) {
         void** vt = *reinterpret_cast<void***>(obj);
         typedef bool (*Fn98)(void*);
@@ -278,12 +278,12 @@ extern "C" void BGSProcedureEscort_InitActorLocation(void* self, Cls_Arg* arg, v
         reinterpret_cast<Fn48>(vt[0x48 / 8])(self, arg);
     }
 skip:
-    obj = inner->unk08;
+    obj = rexecState->unk08;
     if (obj != nullptr) {
         void** vt = *reinterpret_cast<void***>(obj);
         typedef bool (*Fn98)(void*);
         if (reinterpret_cast<Fn98>(vt[0x98 / 8])(obj)) {
-            BGSVisitProceduresInitActorLocation_SetInitialLocation(out, inner->unk08);
+            BGSVisitProceduresInitActorLocation_SetInitialLocation(out, rexecState->unk08);
         }
     }
 }

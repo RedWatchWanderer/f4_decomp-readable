@@ -320,8 +320,8 @@ void LoadedAreaBound_WarpBodiesNotOverlappingBound(LoadedAreaBound* link, void* 
 void LoadedAreaBound::CheckForDynamicBodiesOutsideBound()
 {
     if (!target) {
-        bhkWorld* source = TESObjectCELL_GetbhkWorld(sourceKey);
-        target = source ? source->target : 0;
+        bhkWorld* pbhkWorld = TESObjectCELL_GetbhkWorld(sourceKey);
+        target = pbhkWorld ? pbhkWorld->target : 0;
     }
     if (target) {
         LoadedAreaBound_WarpBodiesNotOverlappingBound(this, payload);
@@ -1936,19 +1936,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy
 
@@ -2236,15 +2236,15 @@ public:
 
 template <>
 void hkArrayBase<hknpBodyId>::append(hkMemoryAllocator& alloc, const hknpBodyId* a, int numtoinsert) {
-    int newSize = m_size + numtoinsert;
-    if (newSize > getCapacity()) {
-        _reserve(alloc, newSize);
+    int newsize = m_size + numtoinsert;
+    if (newsize > getCapacity()) {
+        _reserve(alloc, newsize);
     }
     hknpBodyId* dst = m_data + m_size;
     for (int i = 0; i < numtoinsert; ++i) {
         ::new (dst + i) hknpBodyId(a[i]);
     }
-    m_size = newSize;
+    m_size = newsize;
 }
 }   // namespace ns_hkArrayBase_hknpBodyId_append
 
@@ -2273,8 +2273,8 @@ ReserveResult* hkArrayBase_hknpBodyId_reserve(IndexArray* array, ReserveResult* 
     const int32_t capacity = array->capacityAndFlags & 0x3fffffffu;
     if (capacity < n)
     {
-        const int32_t doubled = capacity * 2;
-        const int32_t grown = n < doubled ? doubled : n;
+        const int32_t cap2 = capacity * 2;
+        const int32_t grown = n < cap2 ? cap2 : n;
         hkArrayUtil_reserve(result, alloc, array, grown, sizeof(*array->entries));
     }
     else

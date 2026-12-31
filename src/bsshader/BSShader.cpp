@@ -3674,19 +3674,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_ComputeShader(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ComputeShader
 
@@ -3713,18 +3713,18 @@ struct UintBSGraphics_DomainShaderEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSGraphics_DomainShaderEntry* UintBSGraphics_DomainShaderEntryKernel::GetNewEntry(UintBSGraphics_DomainShaderEntry* apTable)
 {
-    UintBSGraphics_DomainShaderEntry* entry = nullptr;
+    UintBSGraphics_DomainShaderEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_DomainShader
 
@@ -3751,18 +3751,18 @@ struct UintBSGraphics_HullShaderEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSGraphics_HullShaderEntry* UintBSGraphics_HullShaderEntryKernel::GetNewEntry(UintBSGraphics_HullShaderEntry* apTable)
 {
-    UintBSGraphics_HullShaderEntry* entry = nullptr;
+    UintBSGraphics_HullShaderEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_HullShader
 
@@ -3777,7 +3777,7 @@ struct HashEntry
 
 HashEntry* BSTScatterTableKernel_GetNewEntry_PixelShader(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* freeEntry = 0;
+    HashEntry* presult = 0;
     uint32_t freeCount = table->freeCount;
     if (freeCount)
     {
@@ -3788,13 +3788,13 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_PixelShader(HashTable* table, HashE
             const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
-            HashEntry* entry = &apTable[index];
-            freeEntry = entry->next == 0 ? entry : freeEntry;
+            HashEntry* pentry = &apTable[index];
+            presult = pentry->next == 0 ? pentry : presult;
         }
-        while (!freeEntry);
+        while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return freeEntry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PixelShader
 
@@ -3817,19 +3817,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_VertexShader(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_VertexShader
 
@@ -4011,7 +4011,7 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTa
 {
     if (apTable)
     {
-        for (unsigned int i = table->capacity; i != 0; --i, ++apTable)
+        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++apTable)
             apTable->next = 0;
     }
 }
@@ -4032,8 +4032,8 @@ void BSTScatterTableKernel_InitializeTable_DomainShader(ArrayObject* obj, void**
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);
@@ -4060,7 +4060,7 @@ struct Table {
 void Table::BSTScatterTableKernel_InitializeTable_HullShader(Entry* apTable)
 {
     if (apTable) {
-        for (uint32_t n = count; n; --n, ++apTable) {
+        for (uint32_t uisize = count; uisize; --uisize, ++apTable) {
             apTable->value = 0;
         }
     }
@@ -4087,7 +4087,7 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTa
 {
     if (apTable)
     {
-        for (unsigned int i = table->capacity; i != 0; --i, ++apTable)
+        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++apTable)
             apTable->next = 0;
     }
 }
@@ -4113,7 +4113,7 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTa
 {
     if (apTable)
     {
-        for (unsigned int i = table->capacity; i != 0; --i, ++apTable)
+        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++apTable)
             apTable->next = 0;
     }
 }

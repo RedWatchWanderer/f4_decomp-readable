@@ -58,72 +58,72 @@ bool BSPathingSpline::FindPointOnSpline<SqrLengthFromVerticalSegmentFunctor>(
     else if (start < 0.0f)
         start = 0.0f;
 
-    bool result = afEpsilon >= afDistance;
-    if (result) {
+    bool bfoundParam = afEpsilon >= afDistance;
+    if (bfoundParam) {
         Interpolate(start, arReturnPoint);
         arfReturnParameter = start;
     } else {
-        float sqrDistance = afDistance * afDistance;
-        float sqrMax = (afDistance + afEpsilon) * (afDistance + afEpsilon);
-        float sqrMin = (afDistance - afEpsilon) * (afDistance - afEpsilon);
-        float invLength = 1.0f / sqrtf(SplineDelta.Dot(SplineDelta));
+        float fgoalDistSqr = afDistance * afDistance;
+        float fgoalDistPlusEpsSqr = (afDistance + afEpsilon) * (afDistance + afEpsilon);
+        float fgoalDistMinusEpsSqr = (afDistance - afEpsilon) * (afDistance - afEpsilon);
+        float finvLowerBoundLength = 1.0f / sqrtf(SplineDelta.Dot(SplineDelta));
 
-        float lo, hi, t;
+        float lo, fcurrentMaxParam, fcurrentParam;
         if (abForward) {
             lo = start;
-            hi = 1.0f;
-            t = invLength * afDistance * BSPathingSpline_fPickFirstParameterDistanceMultiplierSC + start;
+            fcurrentMaxParam = 1.0f;
+            fcurrentParam = finvLowerBoundLength * afDistance * BSPathingSpline_fPickFirstParameterDistanceMultiplierSC + start;
         } else {
             lo = 0.0f;
-            hi = start;
-            t = start - invLength * afDistance * BSPathingSpline_fPickFirstParameterDistanceMultiplierSC;
+            fcurrentMaxParam = start;
+            fcurrentParam = start - finvLowerBoundLength * afDistance * BSPathingSpline_fPickFirstParameterDistanceMultiplierSC;
         }
-        if (t > hi)
-            t = hi;
-        else if (t < lo)
-            t = lo;
+        if (fcurrentParam > fcurrentMaxParam)
+            fcurrentParam = fcurrentMaxParam;
+        else if (fcurrentParam < lo)
+            fcurrentParam = lo;
 
         NiPoint3 minParamLocation, maxParamLocation, sampled;
         NiPoint3 currentLocation;
-        Interpolate(t, sampled);
+        Interpolate(fcurrentParam, sampled);
         float sqr = arFunctor(sampled);
         currentLocation.x = sampled.x;
         currentLocation.y = sampled.y;
         currentLocation.z = sampled.z;
 
         Interpolate(lo, minParamLocation);
-        Interpolate(hi, maxParamLocation);
+        Interpolate(fcurrentMaxParam, maxParamLocation);
         float minSqr = arFunctor(minParamLocation);
         float maxSqr = arFunctor(maxParamLocation);
-        float scale = (minSqr - sqrDistance) * (maxSqr - sqrDistance) < 0.0f
+        float scale = (minSqr - fgoalDistSqr) * (maxSqr - fgoalDistSqr) < 0.0f
                           ? BSPathingSpline_fCoarseParameterEpsilonMultiplierSC : BSPathingSpline_fFineParameterEpsilonMultiplierSC;
-        float step = invLength * afEpsilon * scale;
-        if (step > BSPathingSpline_fMaxParameterEpsilonSC)
-            step = BSPathingSpline_fMaxParameterEpsilonSC;
-        else if (step < BSPathingSpline_fMinParameterEpsilonSC)
-            step = BSPathingSpline_fMinParameterEpsilonSC;
+        float fparameterEpsilon = finvLowerBoundLength * afEpsilon * scale;
+        if (fparameterEpsilon > BSPathingSpline_fMaxParameterEpsilonSC)
+            fparameterEpsilon = BSPathingSpline_fMaxParameterEpsilonSC;
+        else if (fparameterEpsilon < BSPathingSpline_fMinParameterEpsilonSC)
+            fparameterEpsilon = BSPathingSpline_fMinParameterEpsilonSC;
 
         bool found = false;
         for (;;) {
-            if ((sqr < sqrMin && abForward) || (sqr > sqrMax && !abForward)) {
-                if (t >= 1.0f - step)
+            if ((sqr < fgoalDistMinusEpsSqr && abForward) || (sqr > fgoalDistPlusEpsSqr && !abForward)) {
+                if (fcurrentParam >= 1.0f - fparameterEpsilon)
                     break;
-                lo = t;
-            } else if ((sqr > sqrMax && abForward) || (sqr < sqrMin && !abForward)) {
-                if (t <= step)
+                lo = fcurrentParam;
+            } else if ((sqr > fgoalDistPlusEpsSqr && abForward) || (sqr < fgoalDistMinusEpsSqr && !abForward)) {
+                if (fcurrentParam <= fparameterEpsilon)
                     break;
-                hi = t;
+                fcurrentMaxParam = fcurrentParam;
             } else {
                 found = true;
                 break;
             }
-            float mid = (hi + lo) * 0.5f;
-            if (mid == t) {
+            float fnewparam = (fcurrentMaxParam + lo) * 0.5f;
+            if (fnewparam == fcurrentParam) {
                 found = true;
                 break;
             }
-            t = mid;
-            Interpolate(t, sampled);
+            fcurrentParam = fnewparam;
+            Interpolate(fcurrentParam, sampled);
             sqr = arFunctor(sampled);
             currentLocation.x = sampled.x;
             currentLocation.y = sampled.y;
@@ -131,7 +131,7 @@ bool BSPathingSpline::FindPointOnSpline<SqrLengthFromVerticalSegmentFunctor>(
         }
 
         if (!found) {
-            result = false;
+            bfoundParam = false;
             if (abForward) {
                 arfReturnParameter = 1.0f;
                 arReturnPoint = c0 + SplineDelta;
@@ -140,12 +140,12 @@ bool BSPathingSpline::FindPointOnSpline<SqrLengthFromVerticalSegmentFunctor>(
                 arReturnPoint = c0;
             }
         } else {
-            result = true;
-            arfReturnParameter = t;
+            bfoundParam = true;
+            arfReturnParameter = fcurrentParam;
             arReturnPoint = currentLocation;
         }
     }
-    return result;
+    return bfoundParam;
 }
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

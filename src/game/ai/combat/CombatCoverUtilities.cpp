@@ -422,8 +422,8 @@ extern "C" float GetAngleDelta_BGSProcedureActivate(float afAngleFrom, float afA
 // src: PC_PDB_2019 0x141008410
 bool CombatNavmeshCoverEdge::CheckThreatDirection(const NiPoint3& arThreatLocation) const
 {
-    const NiPoint3 edgeVector = VertexArray[1] - VertexArray[0];
-    const NiPoint3 edgeNormal = edgeVector.Cross(-NiPoint3_UNIT_Z);
+    const NiPoint3 edgeVec = VertexArray[1] - VertexArray[0];
+    const NiPoint3 edgeNormal = edgeVec.Cross(-NiPoint3_UNIT_Z);
     const NiPoint3 threatVec = arThreatLocation - (VertexArray[0] + VertexArray[1]) * real_3f000000;
 
     const float fDelta = GetAngleDelta_BGSProcedureActivate(threatVec.GetZAngleFromVector(),
@@ -724,8 +724,8 @@ public:
 bool CombatCoverEdge::CheckLocationBlocked(const NiPoint3& arLocation) const
 {
 	float fOffset = (arLocation - VertexArray[0]).Dot(EdgeVector);
-	unsigned char ucHeight = GetCoverHeight(fOffset);
-	if (ucHeight && VertexArray[0].z + EdgeVector.z * fOffset + ucHeight >= arLocation.z)
+	unsigned char uccoverHeight = GetCoverHeight(fOffset);
+	if (uccoverHeight && VertexArray[0].z + EdgeVector.z * fOffset + uccoverHeight >= arLocation.z)
 		return true;
 	return false;
 }
@@ -1005,46 +1005,46 @@ struct CombatCoverSearchData {
 // Classify (level, range) into bands 0-6 using the thresholds.
 uint32_t CombatCoverSearchData::CombatCoverSearchData_GetCoverType(uint8_t aucCoverHeight, float afCoverWidth) const
 {
-    uint32_t band = 0;
+    uint32_t etype = 0;
     if (afCoverWidth >= fActorRadius * real_40000000)
     {
         if (aucCoverHeight == BSNavmeshCoverEdgeBase_LEDGE_COVER_HEIGHT)
         {
-            band = 1;
+            etype = 1;
         }
         else if (aucCoverHeight >= ucActorHighCoverHeight)
         {
-            band = 6;
+            etype = 6;
         }
         else if (aucCoverHeight >= ucActorMidCoverHeight)
         {
-            band = 5;
+            etype = 5;
         }
         else if (aucCoverHeight >= ucActorLowCoverHeight && aucCoverHeight <= ucActorVeryLowCoverHeight)
         {
-            band = 3;
+            etype = 3;
         }
         else if (aucCoverHeight >= ucActorLowCoverHeight)
         {
-            band = 4;
+            etype = 4;
         }
         else if (aucCoverHeight <= ucActorVeryLowCoverHeight && aucCoverHeight >= ucActorMinCoverHeight)
         {
-            band = 2;
+            etype = 2;
         }
     }
     else if (afCoverWidth >= fActorRadius)
     {
         if (aucCoverHeight >= ucActorHighCoverHeight)
         {
-            band = 6;
+            etype = 6;
         }
         else if (aucCoverHeight >= ucActorLowNarrowCoverHeight)
         {
-            band = 5;
+            etype = 5;
         }
     }
-    return band;
+    return etype;
 }
 }   // namespace ns_CombatCoverSearchData_GetCoverType
 
@@ -1096,9 +1096,9 @@ public:
 
 // src: PC_PDB_2019 0x141009c00
 ACTOR_STANCE CombatCoverSearchData::GetActorStance(const CombatCoverEdgeSegment& arCoverEdgeSegment, float afCoverOffset) const {
-    ACTOR_STANCE result = kStance_1;
-    COVER_TYPE coverType = arCoverEdgeSegment.coverType;
-    if (coverType == kCover_5) {
+    ACTOR_STANCE estance = kStance_1;
+    COVER_TYPE ecoverType = arCoverEdgeSegment.coverType;
+    if (ecoverType == kCover_5) {
         if (CombatCoverSearchData_GetCoverType(this, arCoverEdgeSegment.height, arCoverEdgeSegment.fOffsetArray[1] - arCoverEdgeSegment.fOffsetArray[0]) == kCover_4) {
             float offsetCopy = afCoverOffset;
             if ((S29_CombatCoverUtilities & 1) == 0) {
@@ -1106,29 +1106,29 @@ ACTOR_STANCE CombatCoverSearchData::GetActorStance(const CombatCoverEdgeSegment&
                 uioffset_CombatCoverUtilities_3 = 0;
             }
             if ((reinterpret_cast<const uint8_t*>(&offsetCopy)[uioffset_CombatCoverUtilities_3] & 2) == 0) {
-                coverType = kCover_4;
+                ecoverType = kCover_4;
             }
         }
     }
 
-    switch (coverType) {
+    switch (ecoverType) {
         case kCover_3:
-            result = TestFlag(16) ? kStance_2 : kStance_1;
+            estance = TestFlag(16) ? kStance_2 : kStance_1;
             break;
         case kCover_4:
-            result = TestFlag(16) ? kStance_3 : kStance_1;
+            estance = TestFlag(16) ? kStance_3 : kStance_1;
             break;
         case kCover_5:
-            result = TestFlag(16) ? kStance_4 : kStance_1;
+            estance = TestFlag(16) ? kStance_4 : kStance_1;
             break;
         case kCover_6:
-            result = TestFlag(16) ? kStance_5 : kStance_0;
+            estance = TestFlag(16) ? kStance_5 : kStance_0;
             break;
         default:
             break;
     }
 
-    return result;
+    return estance;
 }
 }   // namespace ns_CombatCoverSearchData_GetActorStance
 
@@ -3137,21 +3137,21 @@ bool CombatCoverUtilities::CheckCoverAngle(CombatCoverEdge const& arCoverEdge, N
     threatVec.y = arThreatLocation.y - arAttackLocation.y;
     threatVec.z = arThreatLocation.z - arAttackLocation.z;
 
-    const float fThreatAngle = threatVec.GetUnclampedZAngleFromVector();
+    const float fthreatAngle = threatVec.GetUnclampedZAngleFromVector();
     const float fEdgeAngle = arCoverEdge.Normal.GetUnclampedZAngleFromVector();
-    float fDelta = GetAngleDelta(fThreatAngle, fEdgeAngle - DEG_180_CombatCoverUtilities);
+    float fangleDelta = GetAngleDelta(fthreatAngle, fEdgeAngle - DEG_180_CombatCoverUtilities);
 
     bool bResult;
     if (abUseEdge) {
         if (auiDirection != 0) {
-            fDelta = -fDelta;
+            fangleDelta = -fangleDelta;
         }
         const float fMinAngle = DEG_1_CombatCoverUtilities * fCombatCoverEdgeAimHeadingInnerAngleMax_uValue_str;
         const float fMaxAngle = DEG_1_CombatCoverUtilities * fCombatCoverEdgeAimHeadingOuterAngle_uValue_str;
-        bResult = (fDelta >= afAngleOffset - fMinAngle) && !(fMaxAngle - afAngleOffset < fDelta);
+        bResult = (fangleDelta >= afAngleOffset - fMinAngle) && !(fMaxAngle - afAngleOffset < fangleDelta);
     } else {
         const float fAngle = fCombatCoverAimHeadingAngle_uValue_str * DEG_1_CombatCoverUtilities;
-        bResult = (fDelta >= afAngleOffset - fAngle) && !(fAngle - afAngleOffset < fDelta);
+        bResult = (fangleDelta >= afAngleOffset - fAngle) && !(fAngle - afAngleOffset < fangleDelta);
     }
     return bResult;
 }
@@ -3315,10 +3315,10 @@ extern "C" void CombatCoverUtilities_SetCoverOffsetData(uint8_t* self, uint8_t v
     } else {
         state = uioffset_CombatCoverUtilities;
     }
-    uint8_t* p = self + state;
-    *p &= 0xFC;
+    uint8_t* uclastByte = self + state;
+    *uclastByte &= 0xFC;
     uint8_t bits = (flag != 0) ? 2 : 0;
-    *p |= bits | value;
+    *uclastByte |= bits | value;
 }
 
 // @f4 0x14100dab0  game/ai/combat/CombatCoverUtilities.cpp:2558
@@ -3581,32 +3581,32 @@ float ComputeCoverSamplePoints(const CoverSlot* arCoverEdge, const CoverEdge* ar
                     float afCoverOffset, CoverPoint& arCoverLocation, CoverPoint& arAttackLocation) {
     arCoverLocation = arCoverEdge->origin + arCoverEdge->tangent * afCoverOffset;
     float margin = (arCoverEdgeSegment->type == 2 ? fCombatCoverCrouchEdgeOffsetDistance_uValue_str : fCombatCoverEdgeOffsetDistance_uValue_str) + arSearchData->margin;
-    CoverPoint offset = arCoverEdge->normal * margin;
-    arCoverLocation += offset;
+    CoverPoint edgeOffsetVector = arCoverEdge->normal * margin;
+    arCoverLocation += edgeOffsetVector;
     arAttackLocation = arCoverLocation;
     unsigned edgeType = arCoverEdgeSegment->type;
-    float result = -FLT_MAX;
+    float fattackOffset = -FLT_MAX;
     if (edgeType == 1) {
-        float distance = CombatCoverUtilities_CalculateLedgeCoverDistance(arCoverEdge, afCoverOffset, &arSearchData->profile,
+        float fledgeCoverDistance = CombatCoverUtilities_CalculateLedgeCoverDistance(arCoverEdge, afCoverOffset, &arSearchData->profile,
                                        static_cast<float>(arSearchData->heightLimits[7]));
-        if (!(distance >= margin + fCombatCoverLedgeOffsetDistance_uValue_str)) {
+        if (!(fledgeCoverDistance >= margin + fCombatCoverLedgeOffsetDistance_uValue_str)) {
             arCoverLocation += arCoverEdge->normal * fCombatCoverLedgeOffsetDistance_uValue_str;
-            result = afCoverOffset;
-        } else if (!(fCombatCoverLedgePartialHeightMult_uValue_str * distance >= margin + fCombatCoverLedgeOffsetDistance_uValue_str)) {
-            arCoverLocation += (arCoverEdge->normal * distance) * fCombatCoverLedgePartialHeightMult_uValue_str;
+            fattackOffset = afCoverOffset;
+        } else if (!(fCombatCoverLedgePartialHeightMult_uValue_str * fledgeCoverDistance >= margin + fCombatCoverLedgeOffsetDistance_uValue_str)) {
+            arCoverLocation += (arCoverEdge->normal * fledgeCoverDistance) * fCombatCoverLedgePartialHeightMult_uValue_str;
             arAttackLocation = arCoverLocation;
         } else {
-            result = FLT_MAX;
+            fattackOffset = FLT_MAX;
         }
     } else if (hasCoverSample(afCoverOffset)) {
         float baseMargin = arSearchData->margin;
         float sideLimit = edgeType == 6 ? arSearchData->sideDistance : arSearchData->endDistance;
         unsigned side = coverSide(afCoverOffset);
-        result = CombatCoverUtilities_CalculateCoverAttackOffset(arCoverEdge, arCoverEdgeSegment, &arCoverLocation, afCoverOffset, side,
+        fattackOffset = CombatCoverUtilities_CalculateCoverAttackOffset(arCoverEdge, arCoverEdgeSegment, &arCoverLocation, afCoverOffset, side,
                                sideLimit, baseMargin, &arSearchData->origin);
-        arAttackLocation = (arCoverEdge->origin + arCoverEdge->tangent * result) + offset;
+        arAttackLocation = (arCoverEdge->origin + arCoverEdge->tangent * fattackOffset) + edgeOffsetVector;
     }
-    return result;
+    return fattackOffset;
 }
 }   // namespace ns_CombatCoverUtilities_CalculateCoverLocations_CombatCoverEdge
 
@@ -3723,10 +3723,10 @@ void CombatCoverLocation_QCoverType(void*);
 
 void CombatCoverActorUtilities_GetCoverType(void)
 {
-    void* result = CombatCoverActorUtilities_GetCoverLocation();
-    if (result != 0)
+    void* pcoverLocation = CombatCoverActorUtilities_GetCoverLocation();
+    if (pcoverLocation != 0)
     {
-        CombatCoverLocation_QCoverType(result);
+        CombatCoverLocation_QCoverType(pcoverLocation);
     }
 }
 }   // namespace ns_CombatCoverActorUtilities_GetCoverType
@@ -3835,7 +3835,7 @@ bool CheckCoverSafe(const Actor* apActor, const CombatCoverLocation* apCoverLoca
 // src: PC_PDB_2019 0x1410114e0
 bool CheckCoverSafe(const Actor* apActor, const CombatCoverLocation* apCoverLocation, const NiPoint3& arThreatLocation)
 {
-    bool bSafe = true;
+    bool bresult = true;
     ActorStance coverStance = apCoverLocation->Flags.IsFlagSet(13)
         ? apActor->GetFullStance()
         : ActorStance((unsigned char)apCoverLocation->eActorStance, 1, apCoverLocation->Flags.IsFlagSet(3));
@@ -3843,21 +3843,21 @@ bool CheckCoverSafe(const Actor* apActor, const CombatCoverLocation* apCoverLoca
     if ((!apCoverLocation->Flags.IsFlagSet(10) || !apCoverLocation->CoverEdgeSegment.Flags.IsFlagSet(2))
         && !CombatCoverUtilities::CheckCover(apCoverLocation->CoverEdge, apCoverLocation->CoverEdgeSegment,
                apCoverLocation->QStanceLocation(), !coverStance.bMirrored, arThreatLocation)) {
-        bSafe = false;
+        bresult = false;
     } else if (apCoverLocation->CoverEdgeSegment.Flags.IsFlagSet(2)
         && !CombatCoverUtilities::CheckCoverAngle(apCoverLocation->CoverEdge, apCoverLocation->AttackLocation,
                arThreatLocation, coverStance.ucStance >= 4, !coverStance.bMirrored,
                (apCoverLocation->Flags.IsFlagSet(10) ? fCombatCoverCheckCoverPartialNarrowCoverAngleOffset_uValue_str : fCombatCoverCheckCoverAngleOffset_uValue_str) * DEG_1_CombatCoverUtilities)) {
-        bSafe = false;
+        bresult = false;
     } else if (apCoverLocation->Flags.IsFlagSet(1)) {
         const float height = apActor->CanSneak() ? apActor->GetSneakHeight(false) : apActor->GetHeight();
         const unsigned int uiFlags = apCoverLocation->Flags.Flags;
-        const float ledgeHeight = (((uiFlags >> 10) & 1) ? fCombatCoverLedgePartialCheckHeightMult_uValue_str : real_3f800000) * height;
+        const float fheight = (((uiFlags >> 10) & 1) ? fCombatCoverLedgePartialCheckHeightMult_uValue_str : real_3f800000) * height;
         if (!CombatCoverUtilities::CheckLedgeCover(apCoverLocation->CoverEdge, apCoverLocation->QStanceLocation(),
-                arThreatLocation, ledgeHeight) != ((unsigned char)(uiFlags >> 10) & 1))
-            bSafe = false;
+                arThreatLocation, fheight) != ((unsigned char)(uiFlags >> 10) & 1))
+            bresult = false;
     }
-    return bSafe;
+    return bresult;
 }
 
 }
@@ -6618,9 +6618,9 @@ struct CoverSearchEdge {
 // src: reasoned from the cover-search array append and edge constructor
 void ConstructCoverSearchEdges(CoverSearchEdge **storage, unsigned aiStartIndex, unsigned aiCount,
                                const CoverSearchEdge &aP0) {
-    CoverSearchEdge *dest = *storage + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++dest)
-        new (dest) CoverSearchEdge(aP0);
+    CoverSearchEdge *ploc = *storage + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) CoverSearchEdge(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatCoverEdge
 
@@ -6646,22 +6646,22 @@ struct EntryArray
 void BSTArray_ConstructItems_CoverSegment(EntryArray* object, uint32_t aiStartIndex, uint32_t aiCount, uint16_t aP0, uint16_t aP1, uint32_t aP2, uint8_t aP3, uint8_t aP4)
 {
     Item* entries = (object->flags & 0x80000000) ? (Item*)&object->elements : object->elements;
-    Item* current = entries + aiStartIndex;
+    Item* ploc = entries + aiStartIndex;
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
         do
         {
-            if (current)
+            if (ploc)
             {
-                current->value = aP2;
-                current->fourth = aP3;
-                current->third = aP4;
-                current->unknown006 = 0;
-                current->first = aP0;
-                current->second = aP1;
+                ploc->value = aP2;
+                ploc->fourth = aP3;
+                ploc->third = aP4;
+                ploc->unknown006 = 0;
+                ploc->first = aP0;
+                ploc->second = aP1;
             }
-            ++current;
+            ++ploc;
         } while (--remaining != 0);
     }
 }
@@ -13763,14 +13763,14 @@ void CoverHeightArray::CoverHeightArray_dtor()
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatCoverLocation_operator_assign_CombatCoverUtilities(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -13795,16 +13795,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_CombatPathingDebugData_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -13832,16 +13832,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_CombatPathingTweener_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

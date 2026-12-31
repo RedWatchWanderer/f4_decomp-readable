@@ -169,12 +169,12 @@ uint64_t BSFixedString_QString(uint64_t);
 uint64_t CombatBehaviorTreeNode_GetDisplayName(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_7*>(self)->Invoke();
-    const uint64_t callResult2 = BSFixedString_QString(callResult1);
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(callResult2);
+    const uint64_t pname = BSFixedString_QString(callResult1);
+    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(pname);
     if (value4 != 0x21) {
-        return callResult2;
+        return pname;
     }
-    return (callResult2 + 1);
+    return (pname + 1);
 }
 
 // @f4 0x1410cbb40  game/ai/combat/CombatBehaviorTreeNode.cpp:86
@@ -219,18 +219,18 @@ struct Cls {
 extern "C" int CombatBehaviorTreeNode_FindChildIndex(Cls* self, void** key)
 {
     uint32_t count = self->unk20;
-    uint32_t idx = 0;
+    uint32_t i = 0;
     if (count != 0) {
         void* k = *key;
         void** p = self->unk18;
         do {
             void* entry = *p;
             if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 8) == k) {
-                return static_cast<int>(idx);
+                return static_cast<int>(i);
             }
-            ++idx;
+            ++i;
             ++p;
-        } while (idx < count);
+        } while (i < count);
     }
     return -1;
 }

@@ -2449,19 +2449,19 @@ struct Table {
     uint32_t cursor;
 };
 Entry* BSTScatterTableKernel_GetNewEntry_CombatPositionMap(Table* t, Entry* apTable) {
-    Entry* found = 0;
+    Entry* presult = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &apTable[t->cursor];
-            if (!e->next) {
-                found = e;
+            Entry* pentry = &apTable[t->cursor];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!found);
+        } while (!presult);
         t->freeCount--;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatPositionMap
 

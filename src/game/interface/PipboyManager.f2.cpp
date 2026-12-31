@@ -471,9 +471,9 @@ void PipboyManager::SmoothInput()
     const float whole = floorf(follow);
     const float oldWeight = whole * step;
     const float newWeight = (follow - whole) * step;
-    const float totalWeight = follow * step;
+    const float fsmoothingMult = follow * step;
     BSTPoint2<float> weighted = InputVector * oldWeight;
     weighted += NewInput * newWeight;
-    InputVector = weighted / totalWeight;
+    InputVector = weighted / fsmoothingMult;
 }
 }   // namespace ns_PipboyManager_SmoothInput

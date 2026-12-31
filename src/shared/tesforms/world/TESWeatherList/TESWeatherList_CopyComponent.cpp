@@ -104,13 +104,13 @@ void TESWeatherList::CopyComponent(const TESWeatherList* apCopyWL, bool abAppend
 
         if (!apCopyWL->IsEmpty())
         {
-            const BSSimpleList<WeatherEntry*>* pNode = apCopyWL;
+            const BSSimpleList<WeatherEntry*>* pCurrentNode = apCopyWL;
             do
             {
-                WeatherEntry* pEntry = static_cast<WeatherEntry*>(memcpy(new WeatherEntry, pNode->GetItem(), sizeof(*pEntry)));
-                AddTail(pEntry, 0, 0);
-                pNode = pNode->GetNext();
-            } while (pNode);
+                WeatherEntry* pNewEntry = static_cast<WeatherEntry*>(memcpy(new WeatherEntry, pCurrentNode->GetItem(), sizeof(*pNewEntry)));
+                AddTail(pNewEntry, 0, 0);
+                pCurrentNode = pCurrentNode->GetNext();
+            } while (pCurrentNode);
         }
     }
 }

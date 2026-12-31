@@ -272,8 +272,8 @@ void SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& kStream)
     unsigned int count = modifier->m_kMeshes_m_usSize;
     NiBinaryStream* output = kStream.output;
     output->bytesDone += output->Write(&count, sizeof(count));
-    for (unsigned int i = 0; i < count; ++i) {
-        kStream.SaveLinkID(modifier->m_kMeshes_m_pBase[i]);
+    for (unsigned int ui = 0; ui < count; ++ui) {
+        kStream.SaveLinkID(modifier->m_kMeshes_m_pBase[ui]);
     }
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_SaveBinary
@@ -307,13 +307,13 @@ bool NiPSysMeshUpdateModifier_IsEqual(NiPSysMeshUpdateModifier* self, NiPSysMesh
 		return false;
 	if (self->meshes.GetSize() != pkObject->meshes.GetSize())
 		return false;
-	for (unsigned int i = 0; i < self->meshes.GetSize(); ++i) {
-		NiObject* mine = self->meshes.data[i];
-		NiObject* theirs = pkObject->meshes.GetAt(i);
-		if (mine) {
-			if (!theirs || !mine->IsEqual(theirs))
+	for (unsigned int ui = 0; ui < self->meshes.GetSize(); ++ui) {
+		NiObject* pkMesh1 = self->meshes.data[ui];
+		NiObject* pkMesh2 = pkObject->meshes.GetAt(ui);
+		if (pkMesh1) {
+			if (!pkMesh2 || !pkMesh1->IsEqual(pkMesh2))
 				return false;
-		} else if (theirs)
+		} else if (pkMesh2)
 			return false;
 	}
 	return true;

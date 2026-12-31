@@ -428,9 +428,9 @@ struct MasterFilePathingStreamWriteToBuffer {
 
 extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_BSFixedString(MasterFilePathingStreamWriteToBuffer* self, void* arText)
 {
-    uint32_t size = BSFixedString_QLength(arText);
-    uint32_t ebx = size;
-    reinterpret_cast<BSPathingStreamWrite*>(self)->DoWrite(size);
+    uint32_t isize = BSFixedString_QLength(arText);
+    uint32_t ebx = isize;
+    reinterpret_cast<BSPathingStreamWrite*>(self)->DoWrite(isize);
     if (ebx != 0) {
         void* data = BSFixedString_QString(arText);
         memcpy_s(self->pPointer, ebx, data, ebx);

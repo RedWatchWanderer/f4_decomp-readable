@@ -340,14 +340,14 @@ void BGSAttachTechniques_AddLightsAndAddonNodes(NiAVObject* apAttaching)
     if (apAttaching == nullptr)
         return;
 
-    bool bAddNodes = true;
+    bool baddAddons = true;
     bool bAttachLights = true;
-    BSXFlags* pFlags = BSXFlags_Find(apAttaching);
-    if (pFlags != nullptr)
+    BSXFlags* pextraData = BSXFlags_Find(apAttaching);
+    if (pextraData != nullptr)
     {
-        unsigned int value = (unsigned int)pFlags->m_iValue;
+        unsigned int value = (unsigned int)pextraData->m_iValue;
         bAttachLights = ((unsigned char)(value >> 0xb) & 1) != 0;
-        bAddNodes = ((unsigned char)(value >> 4) & 1) != 0;
+        baddAddons = ((unsigned char)(value >> 4) & 1) != 0;
     }
     if (bAttachLights)
     {
@@ -362,13 +362,13 @@ void BGSAttachTechniques_AddLightsAndAddonNodes(NiAVObject* apAttaching)
             }
         }
     }
-    if (bAddNodes)
+    if (baddAddons)
     {
-        NiNode* pNode = apAttaching->IsNode_2();
-        if (pNode != nullptr)
+        NiNode* pnode = apAttaching->IsNode_2();
+        if (pnode != nullptr)
         {
-            TESObjectREFR_AddAddonNodes(pNode);
-            TESObjectREFR_AddMasterParticleAddonNodes(pNode, false);
+            TESObjectREFR_AddAddonNodes(pnode);
+            TESObjectREFR_AddMasterParticleAddonNodes(pnode, false);
         }
     }
 }
@@ -381,39 +381,39 @@ namespace BGSAttachTechniquesUtil
 {
 void ConvertSpecialCharacters(const char* apInput, char* apOutput)
 {
-    size_t len = strlen(apInput);
-    unsigned int outIdx = 0;
-    for (unsigned int i = 0; i < len; ++i)
+    size_t uilength = strlen(apInput);
+    unsigned int j = 0;
+    for (unsigned int i = 0; i < uilength; ++i)
     {
         switch (apInput[i])
         {
         case ' ':
-            apOutput[outIdx++] = '%';
-            apOutput[outIdx++] = 'S';
-            apOutput[outIdx++] = 'P';
-            apOutput[outIdx++] = 'C';
-            apOutput[outIdx++] = '%';
+            apOutput[j++] = '%';
+            apOutput[j++] = 'S';
+            apOutput[j++] = 'P';
+            apOutput[j++] = 'C';
+            apOutput[j++] = '%';
             break;
         case '[':
-            apOutput[outIdx++] = '%';
-            apOutput[outIdx++] = 'L';
-            apOutput[outIdx++] = 'B';
-            apOutput[outIdx++] = 'R';
-            apOutput[outIdx++] = '%';
+            apOutput[j++] = '%';
+            apOutput[j++] = 'L';
+            apOutput[j++] = 'B';
+            apOutput[j++] = 'R';
+            apOutput[j++] = '%';
             break;
         case ']':
-            apOutput[outIdx++] = '%';
-            apOutput[outIdx++] = 'R';
-            apOutput[outIdx++] = 'B';
-            apOutput[outIdx++] = 'R';
-            apOutput[outIdx++] = '%';
+            apOutput[j++] = '%';
+            apOutput[j++] = 'R';
+            apOutput[j++] = 'B';
+            apOutput[j++] = 'R';
+            apOutput[j++] = '%';
             break;
         default:
-            apOutput[outIdx++] = apInput[i];
+            apOutput[j++] = apInput[i];
             break;
         }
     }
-    apOutput[outIdx] = '\0';
+    apOutput[j] = '\0';
 }
 }
 }   // namespace ns_BGSAttachTechniquesUtil_ConvertSpecialCharacters
@@ -1142,10 +1142,10 @@ extern "C" void BGSKeywordForm_ForEachKeyword(BGSKeywordForm* self, AttachTechni
         } while (i < self->uiNumKeywords);
     }
     void** vtbl2 = *reinterpret_cast<void***>(self);
-    void* found = reinterpret_cast<void*(*)(void*)>(vtbl2[7])(self);
-    if (found != nullptr) {
-        void** vtbl3 = *reinterpret_cast<void***>(found);
-        void* name2 = reinterpret_cast<void*(*)(void*)>(vtbl3[0x3a])(found);
+    void* pdef = reinterpret_cast<void*(*)(void*)>(vtbl2[7])(self);
+    if (pdef != nullptr) {
+        void** vtbl3 = *reinterpret_cast<void***>(pdef);
+        void* name2 = reinterpret_cast<void*(*)(void*)>(vtbl3[0x3a])(pdef);
         if (name2 != nullptr) {
             if (strncmp(reinterpret_cast<const char*>(name2), reinterpret_cast<const char*>(arFunc), arFunc->uiLen) == 0) {
                 arFunc->pResult = name2;
@@ -1942,12 +1942,12 @@ typedef uint64_t (*MemberCallback_13)(uint64_t);
 uint32_t BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_operator_call(uint64_t arg1, uint64_t apKeyword)
 {
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(apKeyword);
-    const uint64_t callResult191 = (*reinterpret_cast<const MemberCallback_13*>(value101 + 0x1d0))(apKeyword);
-    if (!(callResult191 == 0)) {
+    const uint64_t pname = (*reinterpret_cast<const MemberCallback_13*>(value101 + 0x1d0))(apKeyword);
+    if (!(pname == 0)) {
         const uint32_t value331 = *reinterpret_cast<const uint32_t*>(arg1 + 0x108);
-        const uint32_t callResult461 = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(callResult191), reinterpret_cast<const char*>(arg1), static_cast<size_t>(value331)));
+        const uint32_t callResult461 = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(pname), reinterpret_cast<const char*>(arg1), static_cast<size_t>(value331)));
         if (!(callResult461 != 0)) {
-            *reinterpret_cast<uint64_t*>(arg1 + 0x100) = callResult191;
+            *reinterpret_cast<uint64_t*>(arg1 + 0x100) = pname;
             return callResult461;
         } else {
             return BSContainer::Continue;
@@ -2044,18 +2044,18 @@ int EmitterVisitor::BGSParticleArrayAttach_EmitterVisitor_operator_call(NiAVObje
         {
             if (r == &NiParticleSystem_ms_RTTI)
             {
-                for (NiAVObject::Node* n = apObject->m_list; n;)
+                for (NiAVObject::Node* kIter = apObject->m_list; kIter;)
                 {
-                    NiAVObject** pp = &n->obj;
-                    n = n->next;
-                    NiAVObject* o = *pp;
-                    if (o)
+                    NiAVObject** pp = &kIter->obj;
+                    kIter = kIter->next;
+                    NiAVObject* pmodifier = *pp;
+                    if (pmodifier)
                     {
-                        for (const NiRTTI* q = o->GetRTTI(); q; q = q->parent)
+                        for (const NiRTTI* q = pmodifier->GetRTTI(); q; q = q->parent)
                         {
                             if (q == &BSPSysArrayEmitter_ms_RTTI)
                             {
-                                pPolicy->Attach(o);
+                                pPolicy->Attach(pmodifier);
                                 break;
                             }
                         }
@@ -3277,18 +3277,18 @@ struct NiPointerNiAVObjectBSTArrayNiPointerNiAVObjectBSTArrayHeapAllocatorEntryK
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 NiPointerNiAVObjectBSTArrayNiPointerNiAVObjectBSTArrayHeapAllocatorEntry* NiPointerNiAVObjectBSTArrayNiPointerNiAVObjectBSTArrayHeapAllocatorEntryKernel::BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTArray(NiPointerNiAVObjectBSTArrayNiPointerNiAVObjectBSTArrayHeapAllocatorEntry* apTable)
 {
-    NiPointerNiAVObjectBSTArrayNiPointerNiAVObjectBSTArrayHeapAllocatorEntry* entry = nullptr;
+    NiPointerNiAVObjectBSTArrayNiPointerNiAVObjectBSTArrayHeapAllocatorEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTArray
 

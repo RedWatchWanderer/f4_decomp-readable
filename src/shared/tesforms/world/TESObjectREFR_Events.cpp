@@ -517,9 +517,9 @@ uint32_t CachedValue::GetValue()
         return m_uiCached;
     if (m_pSource != NULL && m_pKey != NULL)
     {
-        LookupResult* pResult = TESObjectWEAP_GetProjectile(m_pSource, m_pKey, m_pContext);
-        if (pResult != NULL)
-            m_uiCached = pResult->m_uiValue;
+        LookupResult* pprojectile = TESObjectWEAP_GetProjectile(m_pSource, m_pKey, m_pContext);
+        if (pprojectile != NULL)
+            m_uiCached = pprojectile->m_uiValue;
     }
     return m_uiCached;
 }

@@ -117,18 +117,18 @@ extern "C" bool NiStream_Save_char(NiStream* self, const char* pcFileName)
     } else {
         self->buf5f0[0] = 0;
     }
-    void* obj = NiFile_GetFile(rdi, 1, 0x8000);
-    if (obj != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        if (reinterpret_cast<bool(*)(void*)>(vtbl[1])(obj)) {
+    void* pkOstr = NiFile_GetFile(rdi, 1, 0x8000);
+    if (pkOstr != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(pkOstr);
+        if (reinterpret_cast<bool(*)(void*)>(vtbl[1])(pkOstr)) {
             void** selfVtbl = *reinterpret_cast<void***>(self);
-            bool r = reinterpret_cast<bool(*)(void*, void*)>(selfVtbl[4])(self, obj);
-            void** objVtbl = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*, int)>(objVtbl[0])(obj, 1);
-            return r;
+            bool bResult = reinterpret_cast<bool(*)(void*, void*)>(selfVtbl[4])(self, pkOstr);
+            void** objVtbl = *reinterpret_cast<void***>(pkOstr);
+            reinterpret_cast<void(*)(void*, int)>(objVtbl[0])(pkOstr, 1);
+            return bResult;
         }
-        void** objVtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, int)>(objVtbl[0])(obj, 1);
+        void** objVtbl = *reinterpret_cast<void***>(pkOstr);
+        reinterpret_cast<void(*)(void*, int)>(objVtbl[0])(pkOstr, 1);
     }
     return false;
 }
@@ -226,7 +226,7 @@ bool NiStream::Load(NiBinaryStream* pkIstr)
     // comes first, and each branch clears m_pkIstr itself. With one clear after the if, or
     // with the good-stream test first, the result no longer holds its register across the
     // stream test and the first virtual call is made through a different register.
-    bool bResult = false;
+    bool bresult = false;
     if (!*pkIstr)
     {
         m_pkIstr = 0;
@@ -234,10 +234,10 @@ bool NiStream::Load(NiBinaryStream* pkIstr)
     else
     {
         m_pkIstr = pkIstr;
-        bResult = LoadStream();
+        bresult = LoadStream();
         m_pkIstr = 0;
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_NiStream_Load_NiBinaryStream
 
@@ -279,9 +279,9 @@ public:
 bool NiStream::Save(NiBinaryStream* output)
 {
     ostr = output;
-    bool result = SaveStream();
+    bool bResult = SaveStream();
     ostr = NULL;
-    return result;
+    return bResult;
 }
 
 // @f4 0x141bb9890  gamebryo/corelibs/nimain/NiStream.cpp:1612
@@ -296,18 +296,18 @@ extern "C" const char str_empty_2[];
 // Parses a dotted string such as "1.2.3.4" into one 32-bit value, first part in the top byte.
 unsigned int NiStream_GetVersionFromString(const char* text)
 {
-    char buffer[16];
-    char* context;
-    crt::strcpy_s(buffer, 16, text);
-    int shift = 0x18;
-    unsigned int result = 0;
-    char* token = crt::strtok_s(buffer, str_empty_2, &context);
-    while (token) {
-        result |= crt::atoi(token) << shift;
-        shift -= 8;
-        token = crt::strtok_s(0, str_empty_2, &context);
+    char acVS[16];
+    char* pcContext;
+    crt::strcpy_s(acVS, 16, text);
+    int iShift = 0x18;
+    unsigned int uiVersion = 0;
+    char* pcD = crt::strtok_s(acVS, str_empty_2, &pcContext);
+    while (pcD) {
+        uiVersion |= crt::atoi(pcD) << iShift;
+        iShift -= 8;
+        pcD = crt::strtok_s(0, str_empty_2, &pcContext);
     }
-    return result;
+    return uiVersion;
 }
 
 // @f4 0x141bb9910  gamebryo/corelibs/nimain/NiStream.cpp:361
@@ -625,9 +625,9 @@ uint32_t NiStream::GetLinkIDFromObject(const NiObject* pkObject) const
 {
     if (!pkObject)
         return 0xFFFFFFFF;
-    uint32_t id = 0xFFFFFFFF;
-    registerMap.Lookup(pkObject, id);
-    return id;
+    uint32_t uiLinkID = 0xFFFFFFFF;
+    registerMap.Lookup(pkObject, uiLinkID);
+    return uiLinkID;
 }
 }   // namespace ns_NiStream_GetLinkIDFromObject
 
@@ -789,11 +789,11 @@ public:
 
 uint64_t NiStream_ResolveLinkID(uint64_t self)
 {
-    uint32_t outputValue1;
+    uint32_t uiLinkID;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x398);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_25*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_25*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&uiLinkID), 4);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
-    const uint32_t value5 = outputValue1;
+    const uint32_t value5 = uiLinkID;
     if (!(value5 != 0xffffffffu)) {
         return static_cast<uint64_t>(0);
     }
@@ -1071,15 +1071,15 @@ extern "C" StreamArr* NiStream_ms_pkPostProcessFunctions;
 void target(void* pfnFunc) {
     StreamArr* arr = NiStream_ms_pkPostProcessFunctions;
     uint16_t n = arr->count12;
-    for (uint32_t i = 0; i < n; ++i) {
-        if (arr->data8[i] == pfnFunc) {
-            if (i < n) {
-                void* p = arr->data8[i];
-                arr->data8[i] = nullptr;
+    for (uint32_t ui = 0; ui < n; ++ui) {
+        if (arr->data8[ui] == pfnFunc) {
+            if (ui < n) {
+                void* p = arr->data8[ui];
+                arr->data8[ui] = nullptr;
                 if (p) {
                     --arr->active14;
                 }
-                if (i == static_cast<uint16_t>(arr->count12 - 1)) {
+                if (ui == static_cast<uint16_t>(arr->count12 - 1)) {
                     arr->count12 = static_cast<uint16_t>(arr->count12 - 1);
                 }
             }
@@ -1371,21 +1371,21 @@ void NiStream::SaveHeader()
     }
     if (NiStream_ms_uiNifMaxUserDefinedVersion) {
         output->Write(BSStreamHeader_uiCurrVersion);
-        uint8_t length = static_cast<uint8_t>(strlen(header.author) + 1);
-        output->Write(length);
-        output->WriteBytes(header.author, length);
+        uint8_t ucsize = static_cast<uint8_t>(strlen(header.author) + 1);
+        output->Write(ucsize);
+        output->WriteBytes(header.author, ucsize);
 
-        length = static_cast<uint8_t>(strlen(header.processScript) + 1);
-        output->Write(length);
-        output->WriteBytes(header.processScript, length);
+        ucsize = static_cast<uint8_t>(strlen(header.processScript) + 1);
+        output->Write(ucsize);
+        output->WriteBytes(header.processScript, ucsize);
 
-        length = static_cast<uint8_t>(strlen(header.exportScript) + 1);
-        output->Write(length);
-        output->WriteBytes(header.exportScript, length);
+        ucsize = static_cast<uint8_t>(strlen(header.exportScript) + 1);
+        output->Write(ucsize);
+        output->WriteBytes(header.exportScript, ucsize);
 
-        length = static_cast<uint8_t>(strlen(header.maxFilePath) + 1);
-        output->Write(length);
-        output->WriteBytes(header.maxFilePath, length);
+        ucsize = static_cast<uint8_t>(strlen(header.maxFilePath) + 1);
+        output->Write(ucsize);
+        output->WriteBytes(header.maxFilePath, ucsize);
     }
 }
 }   // namespace ns_NiStream_SaveHeader
@@ -2049,13 +2049,13 @@ struct NiStream {
 // Writes a zero size for every object and returns where the table starts.
 uint64_t NiStream::PreSaveObjectSizeTable()
 {
-    uint64_t start = stream->GetPosition();
+    uint64_t uiOffset = stream->GetPosition();
     uint32_t uiStandInValue = 0;
-    for (uint32_t i = 0; i < objectCount; ++i) {
+    for (uint32_t ui = 0; ui < objectCount; ++ui) {
         NiBinaryStream* output = stream;
         output->absolutePosition += output->DoWrite(&uiStandInValue, 4);
     }
-    return start;
+    return uiOffset;
 }
 }   // namespace ns_NiStream_PreSaveObjectSizeTable
 
@@ -2079,10 +2079,10 @@ struct WriterObj {
 };
 
 bool write_u32_arr(WriterObj* self, uint64_t a2) {
-    int64_t diff = (int64_t)(self->stream3a0->v18() - a2);
-    self->stream3a0->v10((uint64_t)(-diff));
-    for (uint32_t i = 0; i < self->count34c; ++i) {
-        uint32_t val = self->arr340[i];
+    int64_t iOffsetFromCurrentPosition = (int64_t)(self->stream3a0->v18() - a2);
+    self->stream3a0->v10((uint64_t)(-iOffsetFromCurrentPosition));
+    for (uint32_t ui = 0; ui < self->count34c; ++ui) {
+        uint32_t val = self->arr340[ui];
         OutStream3* s = self->stream3a0;
         s->pos08 += s->v30(&val, 4);
     }
@@ -2147,13 +2147,13 @@ bool NiStream_LoadObjectSizeTable(BSStream* self)
 {
     CountedArray* values = &self->values;
     NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(values, self->count);
-    uint32_t i = 0;
-    for (; i < self->count; ++i)
+    uint32_t ui = 0;
+    for (; ui < self->count; ++ui)
     {
         NiBinaryStream* s = self->istr;
         uint32_t v = 0;
         s->absolutePos += s->DoRead(&v, 4);
-        values->SetAt(i, v);
+        values->SetAt(ui, v);
     }
     return true;
 }
@@ -2238,14 +2238,14 @@ void NiStream::SetSelectiveUpdateFlagsTTTFRecursive(NiAVObject* pkAVObject)
     flags &= ~0x10ull;
     flags |= 0xeull;
     pkAVObject->flags = flags;
-    NiNode* node = pkAVObject->v04();
-    if (!node)
+    NiNode* pkNode = pkAVObject->v04();
+    if (!pkNode)
         return;
-    for (unsigned int i = 0; i < node->count; ++i)
+    for (unsigned int ui = 0; ui < pkNode->count; ++ui)
     {
-        NiAVObject* child = node->children[i];
-        if (child)
-            SetSelectiveUpdateFlagsTTTFRecursive(child);
+        NiAVObject* pkChild = pkNode->children[ui];
+        if (pkChild)
+            SetSelectiveUpdateFlagsTTTFRecursive(pkChild);
     }
 }
 }   // namespace ns_NiStream_SetSelectiveUpdateFlagsTTTFRecursive
@@ -2272,15 +2272,15 @@ public:
 
 uint32_t NiStream_LoadRTTIString(uint64_t self, uint64_t pcString)
 {
-    uint32_t outputValue1;
+    uint32_t uiLength;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x398);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2d*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2d*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&uiLength), 4);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x398);
-    const uint32_t value6 = outputValue1;
+    const uint32_t value6 = uiLength;
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->Invoke(pcString, value6);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
-    const uint32_t value10 = outputValue1;
+    const uint32_t value10 = uiLength;
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value10) + pcString) = 0;
     return value10;
 }
@@ -4963,17 +4963,17 @@ struct Node_141bbe540 {
 
 extern "C" bool NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_GetAt(Cls_141bbe540* self, void* key, uint16_t* out)
 {
-    uint32_t idx = reinterpret_cast<uint32_t(*)(Cls_141bbe540*)>(self->vtable[1])(self);
-    Node_141bbe540* node = static_cast<Node_141bbe540*>(self->buckets[idx]);
-    if (node != nullptr) {
+    uint32_t uiIndex = reinterpret_cast<uint32_t(*)(Cls_141bbe540*)>(self->vtable[1])(self);
+    Node_141bbe540* pkItem = static_cast<Node_141bbe540*>(self->buckets[uiIndex]);
+    if (pkItem != nullptr) {
         do {
-            bool match = reinterpret_cast<bool(*)(Cls_141bbe540*, void*, void*)>(self->vtable[2])(self, key, node->unk08);
+            bool match = reinterpret_cast<bool(*)(Cls_141bbe540*, void*, void*)>(self->vtable[2])(self, key, pkItem->unk08);
             if (match) {
-                *out = node->unk10;
+                *out = pkItem->unk10;
                 return true;
             }
-            node = node->next;
-        } while (node != nullptr);
+            pkItem = pkItem->next;
+        } while (pkItem != nullptr);
     }
     return false;
 }
@@ -5047,16 +5047,16 @@ struct HashTable
 // src: reasoned name
 bool NiTMapBase_GetAt_NiObject(HashTable* self, const void* key, uint32_t* value)
 {
-    uint32_t bucket = self->GetBucket(key);
-    HashNode* node = self->buckets[bucket];
-    while (node)
+    uint32_t uiIndex = self->GetBucket(key);
+    HashNode* pkItem = self->buckets[uiIndex];
+    while (pkItem)
     {
-        if (self->CompareKeys(key, node->key))
+        if (self->CompareKeys(key, pkItem->key))
         {
-            *value = node->value;
+            *value = pkItem->value;
             return true;
         }
-        node = node->next;
+        pkItem = pkItem->next;
     }
     return false;
 }
@@ -5087,25 +5087,25 @@ template <>
 void NiTMapBase<NiTPointerAllocator<unsigned __int64>, const char*, unsigned short>::GetNext(
     void*& pos, const char*& key, unsigned short& val) const
 {
-    NiTMapItem<const char*, unsigned short>* item =
+    NiTMapItem<const char*, unsigned short>* pkItem =
         static_cast<NiTMapItem<const char*, unsigned short>*>(pos);
 
-    key = item->m_key;
-    val = item->m_val;
+    key = pkItem->m_key;
+    val = pkItem->m_val;
 
-    if (item->m_pkNext)
+    if (pkItem->m_pkNext)
     {
-        pos = item->m_pkNext;
+        pos = pkItem->m_pkNext;
         return;
     }
 
-    unsigned int index = HashFunction(item->m_key);
-    for (++index; index < m_uiHashSize; ++index)
+    unsigned int i = HashFunction(pkItem->m_key);
+    for (++i; i < m_uiHashSize; ++i)
     {
-        item = m_ppkHashTable[index];
-        if (item)
+        pkItem = m_ppkHashTable[i];
+        if (pkItem)
         {
-            pos = item;
+            pos = pkItem;
             return;
         }
     }
@@ -5389,10 +5389,10 @@ void NiTMapBase::NiTMapBase_RemoveAll_ushort()
     {
         while (_data[i])
         {
-            NiTMapItem* item = _data[i];
-            _data[i] = item->next;
-            clear_value(item);
-            free_value(item);
+            NiTMapItem* pkSave = _data[i];
+            _data[i] = pkSave->next;
+            clear_value(pkSave);
+            free_value(pkSave);
         }
     }
     _size = 0;
@@ -5406,16 +5406,16 @@ struct HashChainNode { HashChainNode* next; };
 void ClearResourceHashChains(void* table)
 {
     char* state = static_cast<char*>(table);
-    for (unsigned int index = 0; index < *reinterpret_cast<unsigned int*>(state + 8); ++index) {
-        while ((*reinterpret_cast<HashChainNode***>(state + 0x10))[index]) {
+    for (unsigned int i = 0; i < *reinterpret_cast<unsigned int*>(state + 8); ++i) {
+        while ((*reinterpret_cast<HashChainNode***>(state + 0x10))[i]) {
             HashChainNode** buckets = *reinterpret_cast<HashChainNode***>(state + 0x10);
-            HashChainNode* node = buckets[index];
-            buckets[index] = node->next;
+            HashChainNode* pkSave = buckets[i];
+            buckets[i] = pkSave->next;
             typedef void (*DisposeNode)(void*, HashChainNode*);
             void** vtable = *static_cast<void***>(table);
-            ((DisposeNode)vtable[4])(table, node);
+            ((DisposeNode)vtable[4])(table, pkSave);
             vtable = *static_cast<void***>(table);
-            ((DisposeNode)vtable[6])(table, node);
+            ((DisposeNode)vtable[6])(table, pkSave);
         }
     }
     *reinterpret_cast<unsigned int*>(state + 0x18) = 0;
@@ -5429,16 +5429,16 @@ struct HashChainNode { HashChainNode* next; };
 void ClearResourceBucketChains(void* table)
 {
     char* state = static_cast<char*>(table);
-    for (unsigned int index = 0; index < *reinterpret_cast<unsigned int*>(state + 8); ++index) {
-        while ((*reinterpret_cast<HashChainNode***>(state + 0x10))[index]) {
+    for (unsigned int i = 0; i < *reinterpret_cast<unsigned int*>(state + 8); ++i) {
+        while ((*reinterpret_cast<HashChainNode***>(state + 0x10))[i]) {
             HashChainNode** buckets = *reinterpret_cast<HashChainNode***>(state + 0x10);
-            HashChainNode* node = buckets[index];
-            buckets[index] = node->next;
+            HashChainNode* pkSave = buckets[i];
+            buckets[i] = pkSave->next;
             typedef void (*DisposeNode)(void*, HashChainNode*);
             void** vtable = *static_cast<void***>(table);
-            ((DisposeNode)vtable[4])(table, node);
+            ((DisposeNode)vtable[4])(table, pkSave);
             vtable = *static_cast<void***>(table);
-            ((DisposeNode)vtable[6])(table, node);
+            ((DisposeNode)vtable[6])(table, pkSave);
         }
     }
     *reinterpret_cast<unsigned int*>(state + 0x18) = 0;
@@ -5525,28 +5525,28 @@ public:
 template <>
 bool NiTMapBase<uint64_t, uint64_t>::NiTMapBase_RemoveAt_char(uint64_t key)
 {
-	uint32_t index = KeyToHashIndex(key);
-	Item* item = m_ppkHashTable[index];
-	if (item) {
-		if (IsKeysEqual(key, item->m_key)) {
-			m_ppkHashTable[index] = item->m_pkNext;
-			ClearValue(item);
-			DeleteItem(item);
+	uint32_t uiIndex = KeyToHashIndex(key);
+	Item* pkItem = m_ppkHashTable[uiIndex];
+	if (pkItem) {
+		if (IsKeysEqual(key, pkItem->m_key)) {
+			m_ppkHashTable[uiIndex] = pkItem->m_pkNext;
+			ClearValue(pkItem);
+			DeleteItem(pkItem);
 			m_uiCount--;
 			return true;
 		} else {
-			Item* prev = item;
-			Item* curr = prev->m_pkNext;
-			while (curr) {
-				if (IsKeysEqual(key, curr->m_key)) {
-					prev->m_pkNext = curr->m_pkNext;
-					ClearValue(curr);
-					DeleteItem(curr);
+			Item* prev = pkItem;
+			Item* pkCurr = prev->m_pkNext;
+			while (pkCurr) {
+				if (IsKeysEqual(key, pkCurr->m_key)) {
+					prev->m_pkNext = pkCurr->m_pkNext;
+					ClearValue(pkCurr);
+					DeleteItem(pkCurr);
 					m_uiCount--;
 					return true;
 				}
-				prev = curr;
-				curr = curr->m_pkNext;
+				prev = pkCurr;
+				pkCurr = pkCurr->m_pkNext;
 			}
 		}
 	}
@@ -5766,8 +5766,8 @@ public:
 
 void NiTMapBase_SetAt_NiTPointerAllocator(Table* table, void* key, int val)
 {
-    uint32_t index = table->Hash(key);
-    for (Node* node = table->buckets[index]; node; node = node->next) {
+    uint32_t uiIndex = table->Hash(key);
+    for (Node* node = table->buckets[uiIndex]; node; node = node->next) {
         if (table->Equals(key, node->key)) {
             node->value = val;
             return;
@@ -5775,8 +5775,8 @@ void NiTMapBase_SetAt_NiTPointerAllocator(Table* table, void* key, int val)
     }
     Node* created = table->AllocateNode();
     table->Initialize(created, key, val);
-    created->next = table->buckets[index];
-    table->buckets[index] = created;
+    created->next = table->buckets[uiIndex];
+    table->buckets[uiIndex] = created;
     table->count++;
 }
 }   // namespace ns_NiTMapBase_SetAt_NiObject
@@ -5813,8 +5813,8 @@ Node* BSPointerAllocator_Allocate(Pool* pool);
 
 void NiTStringTemplateMap_SetAt_ushort(Table* table, void* pcKey, uint16_t val)
 {
-    uint32_t index = table->Hash(pcKey);
-    for (Node* node = table->buckets[index]; node; node = node->next) {
+    uint32_t uiIndex = table->Hash(pcKey);
+    for (Node* node = table->buckets[uiIndex]; node; node = node->next) {
         if (table->Equals(pcKey, node->key)) {
             if (!table->keepKey)
                 node->key = pcKey;
@@ -5824,8 +5824,8 @@ void NiTStringTemplateMap_SetAt_ushort(Table* table, void* pcKey, uint16_t val)
     }
     Node* created = BSPointerAllocator_Allocate(&table->pool);
     table->Initialize(created, pcKey, val);
-    created->next = table->buckets[index];
-    table->buckets[index] = created;
+    created->next = table->buckets[uiIndex];
+    table->buckets[uiIndex] = created;
     table->pool.count++;
 }
 }   // namespace ns_NiTStringTemplateMap_SetAt_ushort
@@ -5864,8 +5864,8 @@ Node* BSPointerAllocator_Allocate(Pool* pool);
 
 void NiTStringTemplateMap_SetAt_NiObject(Table* table, void* pcKey, void* val)
 {
-    uint32_t index = table->Hash(pcKey);
-    for (LocalNode* node = table->buckets[index]; node; node = node->next) {
+    uint32_t uiIndex = table->Hash(pcKey);
+    for (LocalNode* node = table->buckets[uiIndex]; node; node = node->next) {
         if (table->Equals(pcKey, node->key)) {
             if (!table->keepKey)
                 node->key = pcKey;
@@ -5875,8 +5875,8 @@ void NiTStringTemplateMap_SetAt_NiObject(Table* table, void* pcKey, void* val)
     }
     LocalNode* created = reinterpret_cast<LocalNode*>(BSPointerAllocator_Allocate(reinterpret_cast<Pool*>(&table->pool)));
     table->Initialize(created, pcKey, val);
-    created->next = table->buckets[index];
-    table->buckets[index] = created;
+    created->next = table->buckets[uiIndex];
+    table->buckets[uiIndex] = created;
     table->pool.count++;
 }
 }   // namespace ns_NiTStringTemplateMap_SetAt_NiObject
@@ -5999,14 +5999,14 @@ void NiTArray_SetSize_NiStream(PointerArray* array, uint16_t uiMaxSize)
         array->size = uiMaxSize;
     }
 
-    void** oldData = array->data;
+    void** pSaveBase = array->data;
     array->capacity = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
         array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = oldData[i];
+            array->data[i] = pSaveBase[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
             array->data[j] = 0;
     }
@@ -6015,7 +6015,7 @@ void NiTArray_SetSize_NiStream(PointerArray* array, uint16_t uiMaxSize)
         array->data = 0;
     }
 
-    NiFree_NiMemoryDefines(oldData);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTArray_SetSize_NiStream
 
@@ -6055,13 +6055,13 @@ void IntArray::NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSiz
         size = uiMaxSize;
     }
 
-    uint32_t* saved = base;
+    uint32_t* pSaveBase = base;
     maxSize = uiMaxSize;
     if (uiMaxSize > 0)
     {
         base = (uint32_t*)NiMalloc_uint64(uiMaxSize * sizeof(uint32_t));
         for (uint32_t i = 0; i < size; ++i)
-            base[i] = saved[i];
+            base[i] = pSaveBase[i];
         for (uint32_t i = size; i < maxSize; ++i)
             base[i] = 0;
     }
@@ -6069,7 +6069,7 @@ void IntArray::NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSiz
     {
         base = 0;
     }
-    NiFree(saved);
+    NiFree(pSaveBase);
 }
 }   // namespace ns_NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize
 
@@ -6159,10 +6159,10 @@ public:
 void StringMap::NiTStringTemplateMap_SetValue(Node* pkItem, const char* pcKey, uint16_t val)
 {
     if (copyKeys) {
-        size_t size = strlen(pcKey) + 1;
-        char* copy = (char*)NiMalloc_uint64(size);
+        size_t uiLen = strlen(pcKey) + 1;
+        char* copy = (char*)NiMalloc_uint64(uiLen);
         pkItem->key = copy;
-        strcpy_s(copy, size, pcKey);
+        strcpy_s(copy, uiLen, pcKey);
     } else {
         pkItem->key = pcKey;
     }
@@ -6209,9 +6209,9 @@ void NiTStringTemplateMap::SetValue(NiTMapItem* pkItem, const char* pcKey, Creat
 {
     if (m_bCopy)
     {
-        size_t stLen = strlen(pcKey) + 1;
-        pkItem->m_key = (const char*)NiMalloc_uint64(stLen);
-        strcpy_s((char*)pkItem->m_key, stLen, pcKey);
+        size_t uiLen = strlen(pcKey) + 1;
+        pkItem->m_key = (const char*)NiMalloc_uint64(uiLen);
+        strcpy_s((char*)pkItem->m_key, uiLen, pcKey);
     }
     else
     {

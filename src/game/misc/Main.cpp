@@ -140,8 +140,8 @@ struct BSFlattenedBoneTree {
 };
 
 void BSFlattenedBoneTree::BSFlattenedBoneTree_AdjustBonesWorldTranslate(const float* arTrans) {
-    for (int i = 0; i < iBoneCount; ++i) {
-        FlattenedBone* e = &pBoneA[i];
+    for (int uibone = 0; uibone < iBoneCount; ++uibone) {
+        FlattenedBone* e = &pBoneA[uibone];
         e->World_m_Translate.Add(arTrans);
     }
 }
@@ -861,14 +861,14 @@ void BSTList_Clear_BGSImpactManager(ListOwner* owner)
 {
     if (owner->head != NULL)
     {
-        ListNode* node = owner->head->next;
-        while (node != owner->head)
+        ListNode* pcurrent = owner->head->next;
+        while (pcurrent != owner->head)
         {
-            ListNode* next = node->next;
+            ListNode* pnext = pcurrent->next;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
-            node = next;
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, 0);
+            pcurrent = pnext;
         }
         owner->head->prev = owner->head;
         owner->head->next = owner->head;
@@ -1808,9 +1808,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 template <class T, class Allocator>
 // src: PC_PDB_2019 0x140d4cce0
 void BSTArray<T, Allocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount) {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~T();
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~T();
 }
 
 template void BSTArray<BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount>,
@@ -1982,11 +1982,11 @@ public:
 template <>
 bool BSTCommonScrapHeapMessageQueue<BSPackedTask>::DoTryPop(BSPackedTask& aMessage)
 {
-    BSPackedTaskNode* node = head;
-    if (node) {
-        aMessage = node->value;
-        head = node->next;
-        scrapHeap->Deallocate(node);
+    BSPackedTaskNode* pElem = head;
+    if (pElem) {
+        aMessage = pElem->value;
+        head = pElem->next;
+        scrapHeap->Deallocate(pElem);
         return true;
     }
     return false;
@@ -2025,19 +2025,19 @@ struct Node {
 
 extern "C" bool BSTCommonScrapHeapMessageQueue_BSPackedTask_DoTryPush(Cls* self, const void* aMessage)
 {
-    Node* node = static_cast<Node*>(ScrapHeap_Allocate(self->unk10, 0x88, 8));
-    if (node != nullptr) {
-        node->next = nullptr;
-        memset_2(node->data, 0, 0x80);
+    Node* pElem = static_cast<Node*>(ScrapHeap_Allocate(self->unk10, 0x88, 8));
+    if (pElem != nullptr) {
+        pElem->next = nullptr;
+        memset_2(pElem->data, 0, 0x80);
     }
-    memcpy(node->data, aMessage, 0x80);
+    memcpy(pElem->data, aMessage, 0x80);
     if (self->unk18 == nullptr) {
         self->unk20 = &self->unk18;
     }
     void** tail = static_cast<void**>(self->unk20);
-    *tail = node;
-    node->next = nullptr;
-    self->unk20 = node;
+    *tail = pElem;
+    pElem->next = nullptr;
+    self->unk20 = pElem;
     return true;
 }
 }   // namespace ns_BSTCommonScrapHeapMessageQueue_BSPackedTask_DoTryPush
@@ -2204,9 +2204,9 @@ unsigned char IOManager_GetPaused(void* self, void* a2)
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t MenuCursor_GetShouldForceOSCursor(char* self)
 {
-    uint8_t value1 = *((self + 0x54));
+    uint8_t breturn = *((self + 0x54));
     *((self + 0x54)) = 0x0;
-    return value1;
+    return breturn;
 }
 
 // @f4 0x140d4d210  shared/tesforms/world/TESObjectCELL.h:701
@@ -7781,7 +7781,7 @@ namespace ns_BSTCommonMessageQueue_BSPackedTask_Pop {
 struct LockedCaller;
 typedef bool (*LocalFn)(LockedCaller* self, void* arg);
 struct LockedCaller { LocalFn* vtable; volatile long lock; bool CallLocked(void* arg); };
-bool LockedCaller::CallLocked(void* aMessage) { for (;;) { bool got = _InterlockedCompareExchange(&lock, 1, 0) == 0; if (got) break; } _mm_mfence(); bool r = vtable[6](this, aMessage); _mm_mfence(); _InterlockedCompareExchange(&lock, 0, 1); return r; }
+bool LockedCaller::CallLocked(void* aMessage) { for (;;) { bool got = _InterlockedCompareExchange(&lock, 1, 0) == 0; if (got) break; } _mm_mfence(); bool bResult = vtable[6](this, aMessage); _mm_mfence(); _InterlockedCompareExchange(&lock, 0, 1); return bResult; }
 }   // namespace ns_BSTCommonMessageQueue_BSPackedTask_Pop
 
 // @f4 0x140d516d0  game/misc/Main.cpp:1946
@@ -8433,9 +8433,9 @@ template <class T>
 bool BSTCommonMessageQueue<T>::Push(const T& aMessage)
 {
     LockWord(queueLock);
-    bool pushed = DoTryPush(aMessage);
+    bool bResult = DoTryPush(aMessage);
     UnlockWord(queueLock);
-    return pushed;
+    return bResult;
 }
 
 // src: PC_PDB_2019 0x140d51cd0
@@ -9258,16 +9258,16 @@ public:
 template <>
 bool BSTCommonMessageQueue<BSPackedTask>::TryPop(BSPackedTask& aMessage)
 {
-    bool result = false;
+    bool bResult = false;
     bool locked = _InterlockedCompareExchange((long*)&uiLock, 1, 0) == 0;
     if (locked)
     {
         _mm_mfence();
-        result = PopInternal(aMessage);
+        bResult = PopInternal(aMessage);
         _mm_mfence();
         _InterlockedCompareExchange((long*)&uiLock, 0, 1);
     }
-    return result;
+    return bResult;
 }
 }   // namespace ns_BSTCommonMessageQueue_BSPackedTask_TryPop
 
@@ -9288,16 +9288,16 @@ struct MessageQueue
 
 bool MessageQueue::BSTCommonMessageQueue_BSPackedTask_TryPush(BSPackedTask& aMessage)
 {
-    bool result = false;
+    bool bResult = false;
     bool locked = _InterlockedCompareExchange(&lock, 1, 0) == 0;
     if (locked)
     {
         _mm_mfence();
-        result = DoTryPop(aMessage);
+        bResult = DoTryPop(aMessage);
         _mm_mfence();
         _InterlockedCompareExchange(&lock, 0, 1);
     }
-    return result;
+    return bResult;
 }
 }   // namespace ns_BSTCommonMessageQueue_BSPackedTask_TryPush
 

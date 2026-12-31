@@ -307,7 +307,7 @@ void operator_delete_array(const char* buffer);
 Setting& Setting_operator_assign_char(Setting* setting, const char* apString)
 {
     const char* key = setting->pKey;
-    const size_t keySize = key ? strlen(key) + 1 : 0;
+    const size_t ikeyLen = key ? strlen(key) + 1 : 0;
     if (apString)
     {
         char* existing = const_cast<char*>(setting->uValue.str);
@@ -318,26 +318,26 @@ Setting& Setting_operator_assign_char(Setting* setting, const char* apString)
             {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                char* storage = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, valueSize + keySize, 0, false));
-                if (storage)
+                char* pstr = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, valueSize + ikeyLen, 0, false));
+                if (pstr)
                 {
-                    char* value = storage + keySize;
-                    char* destination = value;
+                    char* cp = pstr + ikeyLen;
+                    char* destination = cp;
                     const char* source = apString;
                     do
                     {
                         *destination = *source;
                         ++source;
                     } while (*destination++ != '\0');
-                    setting->uValue.str = value;
+                    setting->uValue.str = cp;
                     SettingHandlerMap_SettingUpdated(*setting);
-                    if (keySize)
+                    if (ikeyLen)
                     {
-                        strcpy_s(storage, keySize, setting->pKey);
-                        storage[0] = 'S';
+                        strcpy_s(pstr, ikeyLen, setting->pKey);
+                        pstr[0] = 'S';
                         if (setting->pKey[0] == 'S')
                             operator_delete_array(setting->pKey);
-                        setting->pKey = storage;
+                        setting->pKey = pstr;
                     }
                 }
             }
@@ -1022,7 +1022,7 @@ struct ScatterTable
 
 Bucket* ScatterTable::BSTScatterTableKernel_GetNewEntry_Setting_BSTScatterTableHeapAllocator(Bucket* apTable)
 {
-    Bucket* freeBucket = 0;
+    Bucket* presult = 0;
     const uint32_t available = freeCount;
     if (available)
     {
@@ -1031,15 +1031,15 @@ Bucket* ScatterTable::BSTScatterTableKernel_GetNewEntry_Setting_BSTScatterTableH
         do
         {
             const uint32_t nextIndex = static_cast<uint32_t>(index - 1) & mask;
-            Bucket* candidate = apTable + nextIndex;
+            Bucket* pentry = apTable + nextIndex;
             index = nextIndex;
             freeSearchIndex = static_cast<uint32_t>(index);
-            if (!candidate->next)
-                freeBucket = candidate;
-        } while (!freeBucket);
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         freeCount = available - 1;
     }
-    return freeBucket;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Setting_BSTScatterTableHeapAllocator
 
@@ -1202,8 +1202,8 @@ uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(v
 
 uintptr_t BSTScatterTableKernel_Remove_Setting(void* self, void* a, void* b, void* c)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(self, a, b, c, functor);
 }
 
 // @f4 0x141c92fb0  bscore/BSTScatterTable.h:1159

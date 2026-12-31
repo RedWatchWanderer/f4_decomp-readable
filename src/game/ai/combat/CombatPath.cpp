@@ -1696,13 +1696,13 @@ struct KeyedOwner
 
 KeyedNode* CombatPath_GetPathController(KeyedOwner* owner, uint32_t key)
 {
-    KeyedNode* node = owner->head;
-    while (node != 0) {
-        if (node->unk10() == key)
+    KeyedNode* pcurrentPathController = owner->head;
+    while (pcurrentPathController != 0) {
+        if (pcurrentPathController->unk10() == key)
             break;
-        node = node->next;
+        pcurrentPathController = pcurrentPathController->next;
     }
-    return node;
+    return pcurrentPathController;
 }
 
 // @f4 0x1411da5e0  game/ai/combat/CombatPath.cpp:929
@@ -7073,16 +7073,16 @@ public:
 
 void CombatPath::ForEachPathController(void** arFunctor)
 {
-    CombatPathController* current = spPathController;
-    if (current == 0)
+    CombatPathController* pcurrentPathController = spPathController;
+    if (pcurrentPathController == 0)
         return;
-    CombatPathController* next;
+    CombatPathController* pnextPathController;
     do
     {
-        next = current->spNextController;
-        current->unk40(*arFunctor);
-        current = next;
-    } while (current != 0);
+        pnextPathController = pcurrentPathController->spNextController;
+        pcurrentPathController->unk40(*arFunctor);
+        pcurrentPathController = pnextPathController;
+    } while (pcurrentPathController != 0);
 }
 }   // namespace ns_CombatPath_ForEachPathController_lambda_46fd67cf
 
@@ -7114,12 +7114,12 @@ struct CombatPath
 
 void CombatPath::CombatPath_ForEachPathController_lambda_5bf1a0fa(Event* const& arFunctor)
 {
-    CombatPathController* listener = spPathController;
-    while (listener)
+    CombatPathController* pcurrentPathController = spPathController;
+    while (pcurrentPathController)
     {
-        CombatPathController* next = listener->spNextController;
-        listener->dispatch->notify(listener, arFunctor);
-        listener = next;
+        CombatPathController* pnextPathController = pcurrentPathController->spNextController;
+        pcurrentPathController->dispatch->notify(pcurrentPathController, arFunctor);
+        pcurrentPathController = pnextPathController;
     }
 }
 }   // namespace ns_CombatPath_ForEachPathController_lambda_5bf1a0fa
@@ -7147,10 +7147,10 @@ void CombatPath_ForEachPathController_lambda_dbde230e(uint64_t self, uint64_t ar
         for (;;) {
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(loopValue1);
             const uint64_t value351 = *reinterpret_cast<const uint64_t*>(arFunctor);
-            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x10);
+            const uint64_t pnextPathController = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x10);
             reinterpret_cast<DispatchInterface_2a*>(loopValue1)->Invoke(value351);
-            loopValue1 = value381;
-            if (value381 != 0) {
+            loopValue1 = pnextPathController;
+            if (pnextPathController != 0) {
                 continue;
             } else {
                 return;
@@ -7184,13 +7184,13 @@ struct CombatPath {
 // Visits every node of the owner's list with the value held by the argument.  src: reasoned name
 void CombatPath::ForEachPathController(void** arFunctor)
 {
-    CombatPathController* node = spPathController;
-    if (node != NULL) {
+    CombatPathController* pcurrentPathController = spPathController;
+    if (pcurrentPathController != NULL) {
         do {
-            CombatPathController* next = node->spNextController;
-            node->vtable->visit(node, *arFunctor);
-            node = next;
-        } while (node != NULL);
+            CombatPathController* pnextPathController = pcurrentPathController->spNextController;
+            pcurrentPathController->vtable->visit(pcurrentPathController, *arFunctor);
+            pcurrentPathController = pnextPathController;
+        } while (pcurrentPathController != NULL);
     }
 }
 }   // namespace ns_CombatPath_ForEachPathController_lambda_fedd8e83
@@ -7896,16 +7896,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_CombatPathController_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -8295,10 +8295,10 @@ struct ItemArray {
 
 // Constructs count items in place from index on.
 void BSTArray_ConstructDefaultItems_BSPointerHandle(ItemArray* array, uint32_t aiStartIndex, uint32_t aiCount) {
-    Item* item = &array->items[aiStartIndex];
+    Item* ploc = &array->items[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i) {
-        new (item) Item;
-        ++item;
+        new (ploc) Item;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSPointerHandle_TESObjectREFR
@@ -8326,16 +8326,16 @@ struct ResetTable {
 // Resets a run of entries to the zero point and clears their links.
 void BSTArray_ConstructDefaultItems_BGSWorldLocation(ResetTable* table, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    ResetEntry* entry = table->entries + aiStartIndex;
+    ResetEntry* ploc = table->entries + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i) {
-        if (entry) {
-            entry->x = NiPoint3_ZERO;
-            entry->y = NiPoint3_ZERO_y;
+        if (ploc) {
+            ploc->x = NiPoint3_ZERO;
+            ploc->y = NiPoint3_ZERO_y;
             float z = NiPoint3_ZERO_z;
-            entry->link = nullptr;
-            entry->z = z;
+            ploc->link = nullptr;
+            ploc->z = z;
         }
-        ++entry;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BGSWorldLocation
@@ -8741,20 +8741,20 @@ public:
 
 ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_CombatPath(Entry* apTable)
 {
-    Entry* entry = 0;
+    Entry* presult = 0;
     if (freeCount != 0)
     {
         uint32_t mask = capacity - 1;
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* candidate = &apTable[freeIndex];
-            if (candidate->next == 0)
-                entry = candidate;
-        } while (entry == 0);
+            Entry* pentry = &apTable[freeIndex];
+            if (pentry->next == 0)
+                presult = pentry;
+        } while (presult == 0);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatPath
 

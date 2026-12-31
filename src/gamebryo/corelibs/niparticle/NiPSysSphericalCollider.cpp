@@ -310,14 +310,14 @@ public:
 // src: PC_PDB_2019 0x141c7a330
 void NiPSysSphericalCollider::Update(float fTime, NiPSysData* pkData, unsigned short usCurParticle, NiPoint3* apVerts, NiPoint3* apNormals, NiColorA* apColors)
 {
-    NiParticleInfo* pkCurrentParticle = &pkData->GetParticleInfo()[usCurParticle];
+    NiParticleInfo* pkCurParticle = &pkData->GetParticleInfo()[usCurParticle];
     NiPoint3 kNormal = m_kCollisionPoint - m_kPosition;
     kNormal *= 1.0f / m_fScaledRadius;
-    float fDot = pkCurrentParticle->m_kVelocity.x * kNormal.x + pkCurrentParticle->m_kVelocity.y * kNormal.y + pkCurrentParticle->m_kVelocity.z * kNormal.z;
+    float fDot = pkCurParticle->m_kVelocity.x * kNormal.x + pkCurParticle->m_kVelocity.y * kNormal.y + pkCurParticle->m_kVelocity.z * kNormal.z;
     kNormal *= -fDot;
-    AssignMemberwise(pkCurrentParticle->m_kVelocity, pkCurrentParticle->m_kVelocity + kNormal);
-    AssignMemberwise(pkCurrentParticle->m_kVelocity, pkCurrentParticle->m_kVelocity + kNormal);
-    AssignMemberwise(pkCurrentParticle->m_kVelocity, pkCurrentParticle->m_kVelocity * m_fBounce);
+    AssignMemberwise(pkCurParticle->m_kVelocity, pkCurParticle->m_kVelocity + kNormal);
+    AssignMemberwise(pkCurParticle->m_kVelocity, pkCurParticle->m_kVelocity + kNormal);
+    AssignMemberwise(pkCurParticle->m_kVelocity, pkCurParticle->m_kVelocity * m_fBounce);
 
     NiPSysCollider::Update(fTime, pkData, usCurParticle, apVerts, apNormals, apColors);
 }

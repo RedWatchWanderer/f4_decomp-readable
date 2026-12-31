@@ -474,9 +474,9 @@ void CombatUtilities_CalculateAnticipatedLocation(void* obj, float value, Vec3* 
 void BSTArray_Add_NiPointer_NiPoint3(void* array, void* ctx, Vec3* out);
 int CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call(Target* self, void* ctx)
 {
-    Vec3 pos;
-    CombatUtilities_CalculateAnticipatedLocation(ctx, self->p00->value, &pos);
-    RadiusObj** holder = self->p10; float px=pos.x, py=pos.y, pz=pos.z;
+    Vec3 anticipatedLocation;
+    CombatUtilities_CalculateAnticipatedLocation(ctx, self->p00->value, &anticipatedLocation);
+    RadiusObj** holder = self->p10; float px=anticipatedLocation.x, py=anticipatedLocation.y, pz=anticipatedLocation.z;
     RadiusObj* ro = *holder; float r = ro->radius; Vec3* center = self->p08;
     float dx=center->x-px, dy=center->y-py, dz=center->z-pz; float r2=r*r, d2=dx*dx+dy*dy+dz*dz;
     if (d2 < r2) { Vec3 hit; hit.x=px; hit.y=py; hit.z=pz; BSTArray_Add_NiPointer_NiPoint3(self->p18, ctx, &hit); }

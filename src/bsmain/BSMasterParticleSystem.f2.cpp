@@ -50,11 +50,11 @@ namespace
             {
                 if (apSecond)
                 {
-                    float fDist1 = SquaredLength(apFirst->m_kWorld.m_Translate - kCameraLoc);
-                    float fDist2 = SquaredLength(apSecond->m_kWorld.m_Translate - kCameraLoc);
-                    if (!NearlyEqual(fDist1, fDist2))
+                    float ffirstDist = SquaredLength(apFirst->m_kWorld.m_Translate - kCameraLoc);
+                    float fsecondDist = SquaredLength(apSecond->m_kWorld.m_Translate - kCameraLoc);
+                    if (!NearlyEqual(ffirstDist, fsecondDist))
                     {
-                        iResult = fDist1 > fDist2 ? 1 : -1;
+                        iResult = ffirstDist > fsecondDist ? 1 : -1;
                     }
                 }
                 else

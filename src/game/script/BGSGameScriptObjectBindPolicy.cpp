@@ -751,11 +751,11 @@ extern "C" void* GameScript_ObjectBindPolicy_PostBindObject(ObjectBindPolicy* se
 {
     void* inner = self->inner;
     VTable2* vt2 = *reinterpret_cast<VTable2**>(inner);
-    void* obj = vt2->func198(inner);
-    VTable* vt = *reinterpret_cast<VTable**>(obj);
-    void* result = vt->func60(obj, 0x40, aCObjHandle);
-    if (result != nullptr) {
-        return TESForm_SetFormRetainsID(result, 1);
+    void* robjHandlePolicy = vt2->func198(inner);
+    VTable* vt = *reinterpret_cast<VTable**>(robjHandlePolicy);
+    void* prefr = vt->func60(robjHandlePolicy, 0x40, aCObjHandle);
+    if (prefr != nullptr) {
+        return TESForm_SetFormRetainsID(prefr, 1);
     }
     return nullptr;
 }
@@ -1224,10 +1224,10 @@ struct ObjectBindPolicy {
 void ObjectBindPolicy::GameScript_ObjectBindPolicy_ReadAliases(LoadContext* arkHandleReaderWriter, uint16_t ausHandleVersion, BSStorage* reader)
 {
     uint16_t count = reader->ReadCount();
-    uint64_t handle = machine->GetHandlePolicy()->EmptyHandle();
-    for (uint16_t i = 0; i < count; ++i) {
-        BSScript_ObjectBindPolicy_ReadObjectHandle(reader, arkHandleReaderWriter, ausHandleVersion, &handle);
-        BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer(handle, arkHandleReaderWriter, reader);
+    uint64_t halias = machine->GetHandlePolicy()->EmptyHandle();
+    for (uint16_t uscurAlias = 0; uscurAlias < count; ++uscurAlias) {
+        BSScript_ObjectBindPolicy_ReadObjectHandle(reader, arkHandleReaderWriter, ausHandleVersion, &halias);
+        BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer(halias, arkHandleReaderWriter, reader);
     }
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ReadAliases
@@ -2400,10 +2400,10 @@ int SmallArray::BSTSmallSharedArray_ForEach_lambda_a06d8d10(void* arFunctor)
     Visitor* visitor = (Visitor*)arFunctor;
     QueuedObject* base = data();
     int result = 1;
-    for (uint32_t i = 0; i < size && result == 1; ++i)
+    for (uint32_t uiindex = 0; uiindex < size && result == 1; ++uiindex)
     {
         uint64_t* wanted = BSScript_MergedBoundScript_GetType(visitor->key);
-        uint64_t* actual = BSScript_MergedBoundScript_GetType(&base[i].key);
+        uint64_t* actual = BSScript_MergedBoundScript_GetType(&base[uiindex].key);
         *visitor->out = *actual == *wanted;
         result = *visitor->out == 0;
     }
@@ -2582,8 +2582,8 @@ int BSTSmallSharedArray_ForEach_ResolveQueuedObjectFunctor(ItemList* list, Resol
     else
         items = &list->inlineItem;
 
-    for (uint32_t index = 0; index < list->count; ++index) {
-        QueuedObject* item = &items[index];
+    for (uint32_t uiindex = 0; uiindex < list->count; ++uiindex) {
+        QueuedObject* item = &items[uiindex];
         if (item->unk00 != 0) {
             void** values = &item->unk08;
             if (values[0] != 0 || values[1] != 0)
@@ -6177,9 +6177,9 @@ uint32_t GameScript_RemoveDiskLoadedAliasFunctor_operator_call(char* arg0, char*
     if (apkAlias != 0) {
         char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
         char* value2 = *reinterpret_cast<char**>(value1);
-        char* result3 = (*reinterpret_cast<char* (***)(char*, uint32_t, char*)>(value1))[7](value1, 0xA0, apkAlias);
+        char* halias = (*reinterpret_cast<char* (***)(char*, uint32_t, char*)>(value1))[7](value1, 0xA0, apkAlias);
         char* value4 = *reinterpret_cast<char**>(arg0);
-        BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo(value4, result3);
+        BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo(value4, halias);
     }
     return BSContainer::Continue;
 }
@@ -7657,19 +7657,19 @@ struct HashEntry
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_Variable(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* found = 0;
+    HashEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* entry = &apTable[table->freeCursor];
-            if (!entry->next)
-                found = entry;
-        } while (!found);
+            HashEntry* pentry = &apTable[table->freeCursor];
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         table->freeCount = count - 1;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Variable
 
@@ -7726,19 +7726,19 @@ public:
 template <class Traits>
 typename BSTScatterTableKernel<Traits>::Entry* BSTScatterTableKernel<Traits>::GetNewEntry(Entry* apTable)
 {
-    Entry* pEntry = 0;
+    Entry* presult = 0;
     if (uiFree > 0)
     {
-        const uint32_t uiMask = uiSize - 1;
+        const uint32_t uimask = uiSize - 1;
         do
         {
-            Entry* pCandidate = &apTable[uiLastFree = (uiLastFree - 1) & uiMask];
-            if (!pCandidate->pNext)
-                pEntry = pCandidate;
-        } while (!pEntry);
+            Entry* pentry = &apTable[uiLastFree = (uiLastFree - 1) & uimask];
+            if (!pentry->pNext)
+                presult = pentry;
+        } while (!presult);
         --uiFree;
     }
-    return pEntry;
+    return presult;
 }
 
 typedef BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject> QueuedObjectArray;
@@ -8658,8 +8658,8 @@ void BSTScatterTableKernel_ConditionalRemoveAt_ObjectBindPolicy(void* object, vo
 
 void BSTScatterTableKernel_RemoveAt_GameScript(void* object, void* apTable, void* auiHashValue, void* aKey, void* value)
 {
-    void* copy = value;
-    BSTScatterTableKernel_ConditionalRemoveAt_ObjectBindPolicy(object, apTable, auiHashValue, aKey, copy);
+    void* functor = value;
+    BSTScatterTableKernel_ConditionalRemoveAt_ObjectBindPolicy(object, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_GameScript
 

@@ -40,34 +40,34 @@ bool ParseChunk_RiffChunkHeader_uchar(RiffChunkHeader& arHeader, unsigned char* 
 
 void RiffFile::ScanRiff(void* apRawBuffer, unsigned int auiBufferSize, unsigned int auiFileOffset, RiffMetaData& arResults, unsigned int& aruiBytesParsed)
 {
-    unsigned int uiParsed = 0;
-    bool bOk = apRawBuffer != 0;
-    if (bOk) {
+    unsigned int uicurrIndex = 0;
+    bool bvalid = apRawBuffer != 0;
+    if (bvalid) {
         unsigned int uiFlags = arResults.uiFlags;
         bool bHeaderParsed = ((uiFlags >> 1) & 1) != 0;
         if (!bHeaderParsed) {
-            bOk = auiBufferSize > 0x3C;
-            if (bOk) {
+            bvalid = auiBufferSize > 0x3C;
+            if (bvalid) {
                 unsigned int uiFormType = ((RiffHeader*)apRawBuffer)->uiFormType;
-                uiParsed += sizeof(RiffHeader);
-                bOk = uiFormType == 0x414D5758 || uiFormType == 0x45564157;   // 'XWMA', 'WAVE'
+                uicurrIndex += sizeof(RiffHeader);
+                bvalid = uiFormType == 0x414D5758 || uiFormType == 0x45564157;   // 'XWMA', 'WAVE'
                 uiFlags |= 2;
                 arResults.uiFlags = uiFlags;
             }
         }
-        while (bOk) {
-            if (uiParsed + sizeof(RiffChunkHeader) >= auiBufferSize)
+        while (bvalid) {
+            if (uicurrIndex + sizeof(RiffChunkHeader) >= auiBufferSize)
                 break;
-            RiffChunkHeader* pHeader = (RiffChunkHeader*)((unsigned char*)apRawBuffer + uiParsed);
-            uiParsed += sizeof(RiffChunkHeader);
-            bOk = ParseChunk_RiffChunkHeader_uchar(*pHeader, (unsigned char*)apRawBuffer + uiParsed, auiBufferSize - uiParsed, uiParsed + auiFileOffset, arResults);
-            uiParsed += pHeader->uiSize;
+            RiffChunkHeader* pHeader = (RiffChunkHeader*)((unsigned char*)apRawBuffer + uicurrIndex);
+            uicurrIndex += sizeof(RiffChunkHeader);
+            bvalid = ParseChunk_RiffChunkHeader_uchar(*pHeader, (unsigned char*)apRawBuffer + uicurrIndex, auiBufferSize - uicurrIndex, uicurrIndex + auiFileOffset, arResults);
+            uicurrIndex += pHeader->uiSize;
         }
     }
-    aruiBytesParsed = uiParsed;
+    aruiBytesParsed = uicurrIndex;
     bool bFormatParsed = ((arResults.uiFlags >> 2) & 1) != 0;
     int bValid = 0;   // Q14: int, not bool: the original tests the full 32-bit register after seta
-    if (bOk && bFormatParsed && arResults.uiSamples > 0) {
+    if (bvalid && bFormatParsed && arResults.uiSamples > 0) {
         bValid = 1;
         if (0x161 == arResults.pFormat->wFormatTag)   // WMA audio needs a data chunk
             bValid = arResults.uiDataSize > 0;
@@ -102,49 +102,49 @@ template<class T>inline T Read(const unsigned char*& cursor){T value=*reinterpre
 }
 // src: PC_PDB_2019 0x141b03300
 WAVView::WAVView(const unsigned char* apBuffer,unsigned __int64 auiBufSize):uiDataOffset(0),uiSampleCount(0),uiSampleRate(0),usBytesPerSample(0),usChannels(0),bIsValid(false) {
-    bool valid=apBuffer && auiBufSize>12;
-    const unsigned char* cursor=apBuffer;
-    const unsigned char* end=apBuffer+auiBufSize;
-    if(valid) {
-        unsigned int id=Read<unsigned int>(cursor);
-        unsigned int size=Read<unsigned int>(cursor);
-        unsigned int wave=Read<unsigned int>(cursor);
-        valid=id==RiffChunk && static_cast<unsigned __int64>(size)+8==auiBufSize && wave==WaveType;
+    bool bvalid=apBuffer && auiBufSize>12;
+    const unsigned char* pwalker=apBuffer;
+    const unsigned char* pend=apBuffer+auiBufSize;
+    if(bvalid) {
+        unsigned int id=Read<unsigned int>(pwalker);
+        unsigned int size=Read<unsigned int>(pwalker);
+        unsigned int wave=Read<unsigned int>(pwalker);
+        bvalid=id==RiffChunk && static_cast<unsigned __int64>(size)+8==auiBufSize && wave==WaveType;
     }
-    bool haveFormat=false;
-    while(valid) {
-        if(cursor+8>=end)break;
-        unsigned int id=Read<unsigned int>(cursor);
-        unsigned int size=Read<unsigned int>(cursor);
+    bool breadFormat=false;
+    while(bvalid) {
+        if(pwalker+8>=pend)break;
+        unsigned int id=Read<unsigned int>(pwalker);
+        unsigned int size=Read<unsigned int>(pwalker);
         switch(id) {
         case FormatChunk:
-            valid=cursor+size<end;
-            if(valid) {
-                const unsigned char* formatCursor=cursor;
+            bvalid=pwalker+size<pend;
+            if(bvalid) {
+                const unsigned char* formatCursor=pwalker;
                 unsigned short formatTag=Read<unsigned short>(formatCursor);
                 unsigned short channels=Read<unsigned short>(formatCursor);
                 unsigned int sampleRate=Read<unsigned int>(formatCursor);
                 unsigned int bytesPerSecond=Read<unsigned int>(formatCursor);
-                unsigned short blockAlign=Read<unsigned short>(formatCursor);
-                unsigned short bits=Read<unsigned short>(formatCursor);
-                unsigned short bytesPerSample=static_cast<unsigned short>(bits>>3);
-                if(!haveFormat && formatTag==1 && static_cast<int>(bits)%8==0 && channels*bytesPerSample==blockAlign && blockAlign*sampleRate==bytesPerSecond) {
-                    valid=true;uiSampleRate=sampleRate;usBytesPerSample=bytesPerSample;usChannels=channels;haveFormat=true;
-                }else valid=false;
+                unsigned short blockSize=Read<unsigned short>(formatCursor);
+                unsigned short bitsPerSample=Read<unsigned short>(formatCursor);
+                unsigned short bytesPerSample=static_cast<unsigned short>(bitsPerSample>>3);
+                if(!breadFormat && formatTag==1 && static_cast<int>(bitsPerSample)%8==0 && channels*bytesPerSample==blockSize && blockSize*sampleRate==bytesPerSecond) {
+                    bvalid=true;uiSampleRate=sampleRate;usBytesPerSample=bytesPerSample;usChannels=channels;breadFormat=true;
+                }else bvalid=false;
             }
             break;
         case DataChunk:
-            valid=haveFormat;
-            if(haveFormat) {
-                uiDataOffset=cursor-apBuffer;
+            bvalid=breadFormat;
+            if(breadFormat) {
+                uiDataOffset=pwalker-apBuffer;
                 uiSampleCount=size/(usChannels*usBytesPerSample);
             }
-            cursor=end;
+            pwalker=pend;
             break;
         }
-        cursor+=size;
+        pwalker+=size;
     }
-    bIsValid=valid;
+    bIsValid=bvalid;
 }
 }
 }   // namespace ns_RiffFile_WAVView_ctor

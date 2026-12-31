@@ -114,11 +114,11 @@ struct EE_S { uint64_t a; uint32_t b; uint32_t c; void* d; };
 
 void BGSMod_Filter_Test(void* p)
 {
-    EE_S s;
-    s.a = 0;
-    s.b = 0;
-    s.d = p;
-    BGSMod_Filter_Tester_Run(&s);
+    EE_S test;
+    test.a = 0;
+    test.b = 0;
+    test.d = p;
+    BGSMod_Filter_Tester_Run(&test);
 }
 
 // @f4 0x14004f010  bscore/bststaticprimitivearray.h:45
@@ -142,10 +142,10 @@ SizedBuffer* CreateSizedBuffer(uint32_t auiSize, const void* apSource)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize + sizeof(uint32_t), 0, false);
-    SizedBuffer* buffer = new (memory) SizedBuffer(auiSize);
+    SizedBuffer* parray = new (memory) SizedBuffer(auiSize);
     if (apSource)
-        memcpy_s(buffer->data, buffer->size, apSource, buffer->size);
-    return buffer;
+        memcpy_s(parray->data, parray->size, apSource, parray->size);
+    return parray;
 }
 }   // namespace ns_BSTStaticPrimitiveArray_char_Create
 
@@ -381,8 +381,8 @@ extern float real_c77fff00;
 struct Compiler { char buffer[2048]; uint32_t uiLength; };
 bool BGSMod_Filter_Compiler_2048_Push_float(Compiler* self, float afValue) {
     afValue *= real_42c80000;
-    bool ok = true;
-    if (afValue > real_477fff00 || !(afValue >= real_c77fff00)) ok = false;
+    bool bres = true;
+    if (afValue > real_477fff00 || !(afValue >= real_c77fff00)) bres = false;
     if (self->uiLength < 0x800) {
         *(int16_t*)(self->buffer + self->uiLength) = 0;
         self->uiLength += 2;
@@ -391,7 +391,7 @@ bool BGSMod_Filter_Compiler_2048_Push_float(Compiler* self, float afValue) {
         *(int16_t*)(self->buffer + self->uiLength) = (int16_t)afValue;
         self->uiLength += 2;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BGSMod_Filter_Compiler_2048_Push_float
 
@@ -426,16 +426,16 @@ bool BGSMod_Filter_Compiler_2048_Push_char(MessageBuffer* buffer, const char* ap
 {
     bool fitsLength = true;
     buffer->WriteWord(2);
-    const uint32_t length = (static_cast<uint32_t>(strlen(apValue)) + 2) & ~1u;
-    if (length > UINT16_MAX)
+    const uint32_t uilen = (static_cast<uint32_t>(strlen(apValue)) + 2) & ~1u;
+    if (uilen > UINT16_MAX)
         fitsLength = false;
 
-    buffer->WriteWord(static_cast<uint16_t>(length));
-    char* destination = buffer->Reserve(length);
+    buffer->WriteWord(static_cast<uint16_t>(uilen));
+    char* destination = buffer->Reserve(uilen);
     if (!destination)
         return false;
 
-    strcpy_s(destination, length, apValue);
+    strcpy_s(destination, uilen, apValue);
     return fitsLength;
 }
 }   // namespace ns_BGSMod_Filter_Compiler_2048_Push_char
@@ -676,76 +676,76 @@ const char* __fastcall BGSMod_Filter_Compiler_ScanAndType(
     const char* in,
     char* out,
     int32_t* state) {
-    bool done = false;
-    bool inQuotes = false;
+    bool bdone = false;
+    bool bquote = false;
     *state = 0xFF;
     do {
-        char ch = *in++;
+        char c = *in++;
         switch (*state) {
         case 0:
-            if (ch == '\0') {
+            if (c == '\0') {
                 in = nullptr;
-                done = true;
-            } else if (ch == ',') {
-                ch = '\0';
-                done = true;
-            } else if ((uint8_t)(ch - '0') > 9) {
+                bdone = true;
+            } else if (c == ',') {
+                c = '\0';
+                bdone = true;
+            } else if ((uint8_t)(c - '0') > 9) {
                 *state = 0xFF;
-                ch = '\0';
-                done = true;
+                c = '\0';
+                bdone = true;
             }
             break;
         case 1:
-            if (ch == '\0') {
+            if (c == '\0') {
                 in = nullptr;
-                done = true;
-            } else if (ch == ',') {
-                ch = '\0';
-                done = true;
-            } else if (ch == '.') {
+                bdone = true;
+            } else if (c == ',') {
+                c = '\0';
+                bdone = true;
+            } else if (c == '.') {
                 *state = 0;
-            } else if ((uint8_t)(ch - '0') > 9) {
+            } else if ((uint8_t)(c - '0') > 9) {
                 *state = 0xFF;
-                ch = '\0';
-                done = true;
+                c = '\0';
+                bdone = true;
             }
             break;
         case 2:
-            if (inQuotes) {
-                if (ch == '\0') {
+            if (bquote) {
+                if (c == '\0') {
                     *state = 0xFF;
-                    done = true;
-                } else if (ch == '"') {
-                    inQuotes = false;
-                    ch = '\0';
-                    done = true;
+                    bdone = true;
+                } else if (c == '"') {
+                    bquote = false;
+                    c = '\0';
+                    bdone = true;
                 }
-            } else if (ch == '\0') {
+            } else if (c == '\0') {
                 in = nullptr;
-                done = true;
+                bdone = true;
             }
             break;
         case 0xFF:
-            if (ch == '\0') {
+            if (c == '\0') {
                 in = nullptr;
-                done = true;
-            } else if (ch == ',') {
-                ch = '\0';
-                done = true;
-            } else if (ch == '-') {
+                bdone = true;
+            } else if (c == ',') {
+                c = '\0';
+                bdone = true;
+            } else if (c == '-') {
                 *state = 1;
-            } else if ((uint8_t)(ch - '0') <= 9) {
+            } else if ((uint8_t)(c - '0') <= 9) {
                 *state = 1;
-            } else if (ch == '"') {
+            } else if (c == '"') {
                 *state = 2;
-                inQuotes = true;
+                bquote = true;
                 continue;
-            } else if ((ch == 'T' || ch == 't') && _strnicmp(in, "rue", 3) == 0) {
-                ch = '1';
+            } else if ((c == 'T' || c == 't') && _strnicmp(in, "rue", 3) == 0) {
+                c = '1';
                 *state = 1;
                 in += 3;
-            } else if ((ch == 'F' || ch == 'f') && _strnicmp(in, "alse", 4) == 0) {
-                ch = '0';
+            } else if ((c == 'F' || c == 'f') && _strnicmp(in, "alse", 4) == 0) {
+                c = '0';
                 *state = 1;
                 in += 4;
             } else {
@@ -753,7 +753,7 @@ const char* __fastcall BGSMod_Filter_Compiler_ScanAndType(
             }
             break;
         }
-        *out++ = ch;
-    } while (!done);
+        *out++ = c;
+    } while (!bdone);
     return (*state == 0xFF) ? nullptr : in;
 }

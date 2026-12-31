@@ -536,16 +536,16 @@ void ListNode::BSSimpleList_TESRegionObject_AddTail(void* const& value, ListNode
     {
         return;
     }
-    ListNode* node = this;
-    while (node->next != NULL)
+    ListNode* pkCur = this;
+    while (pkCur->next != NULL)
     {
-        node = node->next;
+        pkCur = pkCur->next;
     }
-    if (node->item != NULL)
+    if (pkCur->item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            node->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -553,10 +553,10 @@ void ListNode::BSSimpleList_TESRegionObject_AddTail(void* const& value, ListNode
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        node->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
         return;
     }
-    node->item = value;
+    pkCur->item = value;
 }
 }   // namespace ns_BSSimpleList_TESRegionObject_AddTail
 
@@ -651,16 +651,16 @@ void BSSimpleList_TESRegionObject_Remove(ListNode* list, void* const* item, Node
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -678,16 +678,16 @@ void BSSimpleList_TESRegionObject_Remove(ListNode* list, void* const* item, Node
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_TESRegionObject_RemoveAll(node, 0);
+            BSSimpleList_TESRegionObject_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }
@@ -750,23 +750,23 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 
 void BSSimpleList_TESRegionObject_RemoveHead(ListNode* head, DisposeNode apDeallocateFn, void* apArg)
 {
-    ListNode* next = head->next;
-    if (next)
+    ListNode* pkNext = head->next;
+    if (pkNext)
     {
-        head->next = next->next;
-        head->value = next->value;
-        next->next = 0;
+        head->next = pkNext->next;
+        head->value = pkNext->value;
+        pkNext->next = 0;
         if (apDeallocateFn)
         {
-            return apDeallocateFn(next, apArg);
+            return apDeallocateFn(pkNext, apArg);
         }
 
-        BSSimpleList_TESRegionObject_RemoveAll(next, 0, 0);
+        BSSimpleList_TESRegionObject_RemoveAll(pkNext, 0, 0);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, next, false);
+        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
     }
     head->value = 0;
 }

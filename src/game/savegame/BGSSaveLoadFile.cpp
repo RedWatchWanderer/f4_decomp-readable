@@ -112,9 +112,9 @@ unsigned __int64 BGSSaveLoadFile::Write(const void* apBuffer, unsigned __int64 a
     if (pSaveLoadManager->bSimulatedMode) {
         unsigned int iSize = iSimulatedFileSize;
         unsigned int iPosition = iSimulatedFilePosition;
-        unsigned int iRoom = iSize - iPosition;
-        if (aiBytes > iRoom) {
-            iSimulatedFileSize = iSimulatedFileSize - iRoom + (unsigned int)aiBytes;
+        unsigned int ifileSizePositionDiff = iSize - iPosition;
+        if (aiBytes > ifileSizePositionDiff) {
+            iSimulatedFileSize = iSimulatedFileSize - ifileSizePositionDiff + (unsigned int)aiBytes;
         }
         unsigned int iNewPosition = iSimulatedFilePosition + (unsigned int)aiBytes;
         iSimulatedFilePosition = iNewPosition;
@@ -365,7 +365,7 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 uint64_t BGSSaveLoadFileEntry_ctor(uint8_t* self, uint8_t* apFileName, uint32_t aiDeviceID)
 {
-    uint64_t v0;
+    uint64_t ilength;
     uint8_t* allocate;
     *(uint32_t*)((uint8_t*)(self + 0x34) + 4) = (uint32_t)0xffffffff; ((fields::BGSSaveLoadFileEntry *)self)->uiSaveGameNumber = (uint32_t)0xffffffff;
     *(uint32_t *)&((fields::BGSSaveLoadFileEntry *)self)->iDeviceID = aiDeviceID;
@@ -382,13 +382,13 @@ uint64_t BGSSaveLoadFileEntry_ctor(uint8_t* self, uint8_t* apFileName, uint32_t 
     *(uint8_t *)&((fields::BGSSaveLoadFileEntry *)self)->NeedsSync = (uint8_t)0x0;
     *(uint64_t*)(self + 0x50) = (uint64_t)0;
     *(uint64_t*)(self + 0x58) = (uint64_t)0;
-    v0 = strlen((const char*)apFileName);
+    ilength = strlen((const char*)apFileName);
     if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
-    allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (v0 + (uint64_t)1), 0, false);
+    allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (ilength + (uint64_t)1), 0, false);
     *(uint64_t*)(self) = (uint64_t)allocate;
-    strcpy_s((char*)allocate, (v0 + (uint64_t)1), (const char*)apFileName);
+    strcpy_s((char*)allocate, (ilength + (uint64_t)1), (const char*)apFileName);
     return (uint64_t)self;
 }
 
@@ -646,20 +646,20 @@ void BGSSaveLoadManager_CloseSaveFile(Manager* manager, Entry* entry, uint32_t f
 
 void BGSSaveLoadFileEntry::GetScreenshot(uint32_t type, Target* aspTexture, uint32_t aeUsage)
 {
-	uint32_t a, b, c;
+	uint32_t offset, width, height;
 	if (type == UIST_SCENE) {
-		a = iScreenshotOffset;
-		b = iScreenshotWidth;
-		c = iScreenshotHeight;
+		offset = iScreenshotOffset;
+		width = iScreenshotWidth;
+		height = iScreenshotHeight;
 	} else {
-		c = b = a = 0;
+		height = width = offset = 0;
 	}
-	Entry* entry = BGSSaveLoadManager_OpenSaveFile(pSaveLoadManager, pFileName, 0, BGSSaveLoadManager::SAVEFILE_SCREENSHOT, iDeviceID);
-	if (entry) {
+	Entry* pfile = BGSSaveLoadManager_OpenSaveFile(pSaveLoadManager, pFileName, 0, BGSSaveLoadManager::SAVEFILE_SCREENSHOT, iDeviceID);
+	if (pfile) {
 		if (!bLoaded)
-			BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(this, entry);
-		BGSSaveLoadHeader_LoadScreenshot(aspTexture, entry, a, b, c, type, aeUsage);
-		BGSSaveLoadManager_CloseSaveFile(pSaveLoadManager, entry, 0);
+			BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(this, pfile);
+		BGSSaveLoadHeader_LoadScreenshot(aspTexture, pfile, offset, width, height, type, aeUsage);
+		BGSSaveLoadManager_CloseSaveFile(pSaveLoadManager, pfile, 0);
 	}
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetScreenshot
@@ -906,8 +906,8 @@ void BGSSaveLoadFileEntry::LoadData()
 	{
 	if (!bCorrupt)
 	{
-	unsigned __int64 u602 = BGSSaveLoadManager_OpenSaveFile(pSaveLoadManager, pFileName, 0, BGSSaveLoadManager::SAVEFILE_LOAD, iDeviceID);
-	if (!u602)
+	unsigned __int64 pfile = BGSSaveLoadManager_OpenSaveFile(pSaveLoadManager, pFileName, 0, BGSSaveLoadManager::SAVEFILE_LOAD, iDeviceID);
+	if (!pfile)
 	{
 	bCorrupt = 1;
 	return;
@@ -915,18 +915,18 @@ void BGSSaveLoadFileEntry::LoadData()
 	Result1* instance = BSSaveDataSystemUtility_QInstance();
 	if (!instance->u258)
 	{
-	BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(this, u602);
+	BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(this, pfile);
 	NeedsSync = 0;
 	}
 	else
 	{
-	unsigned int u2582 = instance->u258;
-	if (u2582 == 1)
+	unsigned int result = instance->u258;
+	if (result == 1)
 	{
-	NeedsSync = (unsigned char)u2582;
+	NeedsSync = (unsigned char)result;
 	}
 	}
-	BGSSaveLoadManager_CloseSaveFile(pSaveLoadManager, u602, 0);
+	BGSSaveLoadManager_CloseSaveFile(pSaveLoadManager, pfile, 0);
 	}
 	}
 }

@@ -2781,12 +2781,12 @@ void Array::BSTArray_DestructItems_BSGFxShaderFXTarget_64(uint32_t aiStartIndex,
         base = items;
     else
         base = *(BSGFxShaderFXTarget***)items;
-    BSGFxShaderFXTarget** it = base + aiStartIndex;
+    BSGFxShaderFXTarget** ploc = base + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (*it)
-            (*it)->Destroy(1);
-        ++it;
+        if (*ploc)
+            (*ploc)->Destroy(1);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_BSGFxShaderFXTarget_64

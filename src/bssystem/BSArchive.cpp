@@ -2841,7 +2841,7 @@ public:
 // src: PC_PDB_2019 0x141b69580
 BSHash::BSHash(const char* apString, HASHPROCESS aeProcess)
 {
-	const char* pExtension = 0;
+	const char* pextension = 0;
 	char pdrive[16];
 	char pdir[260];
 	char pfile[260];
@@ -2855,7 +2855,7 @@ BSHash::BSHash(const char* apString, HASHPROCESS aeProcess)
 		_splitpath_s(apString, pdrive, 16, pdir, 260, pfile, 260, pext, 16);
 		if (aeProcess == HASH_FILE)
 		{
-			pExtension = pext;
+			pextension = pext;
 		}
 		else
 		{
@@ -2866,15 +2866,15 @@ BSHash::BSHash(const char* apString, HASHPROCESS aeProcess)
 				pfile[0] = '.';
 				pfile[1] = 0;
 			}
-			size_t len = strlen(pfile);
-			if (pfile[len - 1] == '\\')
+			size_t ilength = strlen(pfile);
+			if (pfile[ilength - 1] == '\\')
 			{
-				pfile[len - 1] = 0;
+				pfile[ilength - 1] = 0;
 			}
 		}
 		apString = pfile;
 	}
-	Create(apString, pExtension, *this);
+	Create(apString, pextension, *this);
 }
 }   // namespace ns_BSHash_ctor
 
@@ -2886,11 +2886,11 @@ extern char HashFileExtensionStrings[6][10];
 void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* apExtension, BSHash& arHash)
 {
     const unsigned char* p;
-    unsigned int hash4;
-    int c3;
+    unsigned int icrc;
+    int c;
     arHash.unk03 = (unsigned char)tolower(apString[0]);
     arHash.unk04 = 0;
-    hash4 = 0;
+    icrc = 0;
     if (!arHash.unk03)
     {
         arHash.unk02 = 0;
@@ -2901,18 +2901,18 @@ void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* a
     p = apString + 1;
     if (p[0] && p[1])
     {
-        unsigned int count4 = 3;
-        const unsigned char* aEnd2 = p + 2;
-        while (*aEnd2)
+        unsigned int ilen = 3;
+        const unsigned char* cp2 = p + 2;
+        while (*cp2)
         {
-            c3 = tolower(*p);
-            hash4 = c3 + (hash4 << 6) + (hash4 << 16) - hash4;
-            ++count4;
+            c = tolower(*p);
+            icrc = c + (icrc << 6) + (icrc << 16) - icrc;
+            ++ilen;
             ++p;
-            ++aEnd2;
+            ++cp2;
         }
-        arHash.unk02 = (unsigned char)count4;
-        arHash.unk04 = hash4;
+        arHash.unk02 = (unsigned char)ilen;
+        arHash.unk04 = icrc;
         arHash.unk01 = (unsigned char)tolower(p[0]);
         arHash.unk00 = (unsigned char)tolower(p[1]);
     }
@@ -2935,26 +2935,26 @@ void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* a
         char extA[16];
         char* dest6 = extA;
         p = apExtension;
-        hash4 = 0;
+        icrc = 0;
         while (*p)
         {
-            c3 = tolower(*p);
-            *dest6 = (char)c3;
+            c = tolower(*p);
+            *dest6 = (char)c;
             ++dest6;
-            hash4 = c3 + (hash4 << 6) + (hash4 << 16) - hash4;
+            icrc = c + (icrc << 6) + (icrc << 16) - icrc;
             ++p;
         }
         *dest6 = 0;
-        arHash.unk04 += hash4;
+        arHash.unk04 += icrc;
         unsigned int code7 = *(unsigned int*)extA;
-        for (unsigned int i4 = 0; i4 < 6; ++i4)
+        for (unsigned int i = 0; i < 6; ++i)
         {
-            unsigned int test3 = *(unsigned int*)HashFileExtensionStrings[i4];
+            unsigned int test3 = *(unsigned int*)HashFileExtensionStrings[i];
             if (test3 == code7)
             {
-                arHash.unk03 = arHash.unk03 + (unsigned char)((i4 << 5) & 0x80);
-                arHash.unk00 = arHash.unk00 + (unsigned char)((i4 << 6) & 0x80);
-                arHash.unk01 = arHash.unk01 + (unsigned char)((i4 << 7) & 0x80);
+                arHash.unk03 = arHash.unk03 + (unsigned char)((i << 5) & 0x80);
+                arHash.unk00 = arHash.unk00 + (unsigned char)((i << 6) & 0x80);
+                arHash.unk01 = arHash.unk01 + (unsigned char)((i << 7) & 0x80);
                 break;
             }
         }
@@ -2990,10 +2990,10 @@ void BSHash::MakeDirAndFile(char const* apString, BSHash& arDirHash, BSHash& arF
         pfile[1] = 0;
     }
 
-    size_t len = strlen(pfile);
-    if (pfile[len - 1] == '\\')
+    size_t ilength = strlen(pfile);
+    if (pfile[ilength - 1] == '\\')
     {
-        pfile[len - 1] = 0;
+        pfile[ilength - 1] = 0;
     }
 
     unsigned char first = (unsigned char)tolower((unsigned char)pfile[0]);

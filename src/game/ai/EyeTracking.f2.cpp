@@ -59,11 +59,11 @@ extern "C" float real_3f800000;
 extern "C" void GetSinAndReciprocalFromSetting(void* arSetting, float* apValue, float* apRecip)
 {
     float angle = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(arSetting) + 8);
-    float s = sinf_2(DEG_TO_RAD_EyeTracking * angle);
-    *apValue = s;
+    float fvalue = sinf_2(DEG_TO_RAD_EyeTracking * angle);
+    *apValue = fvalue;
     float csc = 0.0f;
-    if (s != 0.0f) {
-        csc = real_3f800000 / s;
+    if (fvalue != 0.0f) {
+        csc = real_3f800000 / fvalue;
     }
     *apRecip = csc;
 }

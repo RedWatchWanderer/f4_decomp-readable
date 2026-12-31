@@ -1214,9 +1214,9 @@ void BGSObjectInstanceExtra_RecreateSubsegmentDamage(ActorImport* importer, TESO
 
 void BGSObjectInstanceExtra_InitLoadGame(ActorImport* importer, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    TESObjectREFR* form = BGSLoadFormData_GetForm(&apLoadGameBuffer->owner);
-    if (form && form->dispatch->getData(form))
-        BGSObjectInstanceExtra_RecreateSubsegmentDamage(importer, form, true);
+    TESObjectREFR* ploadform = BGSLoadFormData_GetForm(&apLoadGameBuffer->owner);
+    if (ploadform && ploadform->dispatch->getData(ploadform))
+        BGSObjectInstanceExtra_RecreateSubsegmentDamage(importer, ploadform, true);
 }
 }   // namespace ns_BGSObjectInstanceExtra_InitLoadGame
 
@@ -1492,13 +1492,13 @@ uint32_t AttachModAndIndex(void* owner, uint8_t aucIndex, void* arData)
 {
     uint32_t ret = 0;
     if (owner) {
-        const char* text = 0;
+        const char* psuffix = 0;
         if (aucIndex) {
-            char buffer[8];
-            FormatTextBuffer(buffer, ret + 8, str_u, static_cast<uint32_t>(aucIndex));
-            text = buffer;
+            char suffixA[8];
+            FormatTextBuffer(suffixA, ret + 8, str_u, static_cast<uint32_t>(aucIndex));
+            psuffix = suffixA;
         }
-        ret = BGSMod_Attachment_Mod_Attach3D_LoadData(owner, arData, text);
+        ret = BGSMod_Attachment_Mod_Attach3D_LoadData(owner, arData, psuffix);
     }
     return ret;
 }
@@ -1925,11 +1925,11 @@ struct Self { void** p; void* q; };
 
 int BGSObjectInstanceExtra_lambda_037129bd_operator_call(Self* self, void* arMod)
 {
-    void* r = TESForm_GetFormComponent_2(arMod, 0x41505041);
-    if (r)
+    void* parray = TESForm_GetFormComponent_2(arMod, 0x41505041);
+    if (parray)
     {
-        *self->p = r;
-        BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596((char*)r + 8, self->q);
+        *self->p = parray;
+        BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596((char*)parray + 8, self->q);
         *self->p = 0;
     }
     return 1;
@@ -2207,11 +2207,11 @@ ExtraData* NiObjectNET_GetExtraData(void* object, const char* name);
 
 int BGSObjectInstanceExtra_lambda_9b2610a0_operator_call(MatchState* state, void* apGeometry)
 {
-    ExtraData* extra;
+    ExtraData* pcpExtra;
     *state->matched = apGeometry &&
-        (extra = NiObjectNET_GetExtraData(apGeometry, BSConnectPoint_ChildOrigin_TagS)) != nullptr &&
-        extra->value == *state->targetValue &&
-        *state->targetFlag == extra->flag;
+        (pcpExtra = NiObjectNET_GetExtraData(apGeometry, BSConnectPoint_ChildOrigin_TagS)) != nullptr &&
+        pcpExtra->value == *state->targetValue &&
+        *state->targetFlag == pcpExtra->flag;
     return *state->matched == false;
 }
 }   // namespace ns_BGSObjectInstanceExtra_lambda_9b2610a0_operator_call
@@ -6320,11 +6320,11 @@ void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t capacity
 
 void BGSSaveGameBuffer::SaveSimpleData(uint16_t aData)
 {
-    const uint32_t newLength = iBufferPosition + sizeof(aData);
-    if (newLength > iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(this, newLength);
+    const uint32_t newSize = iBufferPosition + sizeof(aData);
+    if (newSize > iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(this, newSize);
     memcpy(Buffer + iBufferPosition, &aData, sizeof(aData));
-    iBufferPosition = newLength;
+    iBufferPosition = newSize;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_unsigned_short
 
@@ -6836,12 +6836,12 @@ BSTArrayHeapAllocator* BSTDataBuffer_1_BSDataBufferHeapAllocator_ctor_BGSObjectI
 {
     self->capacity = arCopy->capacity;
     if (arCopy->data) {
-        const uint32_t bytes = self->capacity + 4;
+        const uint32_t uitotalsize = self->capacity + 4;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-        self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
-        memcpy_s(self->data, bytes, arCopy->data, bytes);
+        self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uitotalsize, 0, false);
+        memcpy_s(self->data, uitotalsize, arCopy->data, uitotalsize);
         return self;
     }
 
@@ -7646,13 +7646,13 @@ public:
 // src: reasoned name; acquires the new reference before releasing the previous object.
 IntrusiveObjectPtr& IntrusiveObjectPtr::operator=(NiRefObject* replacement)
 {
-    NiRefObject* previous = object;
-    if (previous != replacement) {
+    NiRefObject* ptmp = object;
+    if (ptmp != replacement) {
         if (replacement)
             _InterlockedIncrement(&replacement->referenceCount);
         object = replacement;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0)
-            previous->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0)
+            ptmp->DeleteThis();
     }
     return *this;
 }
@@ -8619,18 +8619,18 @@ struct BGSKeywordBGSAttachParentArrayEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BGSKeywordBGSAttachParentArrayEntry* BGSKeywordBGSAttachParentArrayEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSKeyword_BGSAttachParentArray(BGSKeywordBGSAttachParentArrayEntry* apTable)
 {
-    BGSKeywordBGSAttachParentArrayEntry* entry = nullptr;
+    BGSKeywordBGSAttachParentArrayEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSKeyword_BGSAttachParentArray
 

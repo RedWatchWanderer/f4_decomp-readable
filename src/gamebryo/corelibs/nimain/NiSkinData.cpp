@@ -356,28 +356,28 @@ void NiSkinData::BoneData::SortAndMerge()
 {
     qsort(m_pkBoneVertData, m_usVerts, sizeof(BoneVertData), NiSkinData_BoneVertData_Compare);
 
-    unsigned int uiNewVerts = 1;
+    unsigned int uiUniqueVerts = 1;
     for (unsigned int i = 1; i < m_usVerts; i++) {
         if (m_pkBoneVertData[i - 1].m_usVert != m_pkBoneVertData[i].m_usVert)
-            uiNewVerts++;
+            uiUniqueVerts++;
     }
 
-    if (uiNewVerts != m_usVerts) {
-        BoneVertData* pkNew = new BoneVertData[uiNewVerts];
-        unsigned int uiOld = 0;
-        for (unsigned int i = 0; i < uiNewVerts; i++) {
-            unsigned short usVert = m_pkBoneVertData[uiOld].m_usVert;
+    if (uiUniqueVerts != m_usVerts) {
+        BoneVertData* pkNewBoneVertData = new BoneVertData[uiUniqueVerts];
+        unsigned int j = 0;
+        for (unsigned int i = 0; i < uiUniqueVerts; i++) {
+            unsigned short usVert = m_pkBoneVertData[j].m_usVert;
             float fWeight = 0.0f;
             do {
-                fWeight += m_pkBoneVertData[uiOld].m_fWeight;
-                uiOld++;
-            } while (uiOld < m_usVerts && m_pkBoneVertData[uiOld].m_usVert == usVert);
-            pkNew[i].m_usVert = usVert;
-            pkNew[i].m_fWeight = fWeight;
+                fWeight += m_pkBoneVertData[j].m_fWeight;
+                j++;
+            } while (j < m_usVerts && m_pkBoneVertData[j].m_usVert == usVert);
+            pkNewBoneVertData[i].m_usVert = usVert;
+            pkNewBoneVertData[i].m_fWeight = fWeight;
         }
         delete[] m_pkBoneVertData;
-        m_pkBoneVertData = pkNew;
-        m_usVerts = (unsigned short)uiNewVerts;
+        m_pkBoneVertData = pkNewBoneVertData;
+        m_usVerts = (unsigned short)uiUniqueVerts;
     }
 }
 }   // namespace ns_NiSkinData_BoneData_SortAndMerge
@@ -489,32 +489,32 @@ public:
 // src: PC_PDB_2019 0x141bcd1f0
 bool NiSkinData::RemoveUnusedVertices(const int* piOldToNew)
 {
-    bool bAllBonesHaveVerts = true;
+    bool bGood = true;
     for (unsigned int i = 0; i < m_uiBones; i++) {
-        BoneVertData* pkOld = m_pkBoneData[i].m_pkBoneVertData;
-        unsigned int uiKept = 0;
+        BoneVertData* pkBoneVertData = m_pkBoneData[i].m_pkBoneVertData;
+        unsigned int uiVerts = 0;
         for (unsigned int j = 0; j < m_pkBoneData[i].m_usVerts; j++) {
-            if (piOldToNew[pkOld[j].m_usVert] >= 0)
-                uiKept++;
+            if (piOldToNew[pkBoneVertData[j].m_usVert] >= 0)
+                uiVerts++;
         }
-        if (uiKept == 0)
-            bAllBonesHaveVerts = false;
+        if (uiVerts == 0)
+            bGood = false;
 
-        BoneVertData* pkNew = new BoneVertData[uiKept];
-        unsigned int uiNext = 0;
+        BoneVertData* pkNewBoneVertData = new BoneVertData[uiVerts];
+        unsigned int k = 0;
         for (unsigned int j = 0; j < m_pkBoneData[i].m_usVerts; j++) {
-            int iNew = piOldToNew[pkOld[j].m_usVert];
-            if (iNew >= 0) {
-                pkNew[uiNext].m_usVert = (unsigned short)iNew;
-                pkNew[uiNext].m_fWeight = pkOld[j].m_fWeight;
-                uiNext++;
+            int iNewVert = piOldToNew[pkBoneVertData[j].m_usVert];
+            if (iNewVert >= 0) {
+                pkNewBoneVertData[k].m_usVert = (unsigned short)iNewVert;
+                pkNewBoneVertData[k].m_fWeight = pkBoneVertData[j].m_fWeight;
+                k++;
             }
         }
-        GetMemoryManager().Deallocate(pkOld, false);
-        m_pkBoneData[i].m_pkBoneVertData = pkNew;
-        m_pkBoneData[i].m_usVerts = (unsigned short)uiKept;
+        GetMemoryManager().Deallocate(pkBoneVertData, false);
+        m_pkBoneData[i].m_pkBoneVertData = pkNewBoneVertData;
+        m_pkBoneData[i].m_usVerts = (unsigned short)uiVerts;
     }
-    return bAllBonesHaveVerts;
+    return bGood;
 }
 }   // namespace ns_NiSkinData_RemoveUnusedVertices
 

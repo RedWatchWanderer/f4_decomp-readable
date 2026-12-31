@@ -83,20 +83,20 @@ public:
 template <>
 bool BSStreamParser<wchar_t>::BufferStream()
 {
-    uint64_t uiCount = 0;
-    BSStream* pStream = pData->GetStream();
-    if (pStream)
+    uint64_t uicharsRead = 0;
+    BSStream* pstream = pData->GetStream();
+    if (pstream)
     {
         uint64_t uiMax = 0x1fe;
-        uint64_t uiLeft = StreamSizeInBytes - pStream->GetRemaining();
+        uint64_t uiLeft = StreamSizeInBytes - pstream->GetRemaining();
         uint64_t uiToRead = uiLeft > uiMax ? uiMax : uiLeft;
-        uint64_t uiRead = pStream->Read(pReadBufferA, uiToRead);
-        pStream->uiBytesRead += uiRead;
-        uiCount = uiRead >> 1;
-        pReadBufferA[uiCount] = 0;
+        uint64_t uiRead = pstream->Read(pReadBufferA, uiToRead);
+        pstream->uiBytesRead += uiRead;
+        uicharsRead = uiRead >> 1;
+        pReadBufferA[uicharsRead] = 0;
         pReadPosition = pReadBufferA;
     }
-    return uiCount != 0;
+    return uicharsRead != 0;
 }
 }   // namespace ns_BSStreamParser_wchar_t_BufferStream
 

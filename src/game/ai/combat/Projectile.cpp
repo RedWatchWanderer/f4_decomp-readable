@@ -804,9 +804,9 @@ bool Projectile::WobbleControl::CalcWobble(float afPower, float& arfWobbleOut) c
     else
         fT = 1.0f;
     float fAmp = (1.0f - fT) / (fArrowWobbleCurve_uValue_str + fT) * (fArrowWobbleAmplitude_uValue_str * afPower) * fArrowWobbleCurve_uValue_str;
-    bool bWobble = fAmp > 0.0f;
-    arfWobbleOut = bWobble ? sinf(fElapsedTime / fArrowWobblePeriod_uValue_str * TWOPI_Projectile) * fAmp : 0.0f;
-    return bWobble;
+    bool bcontinue = fAmp > 0.0f;
+    arfWobbleOut = bcontinue ? sinf(fElapsedTime / fArrowWobblePeriod_uValue_str * TWOPI_Projectile) * fAmp : 0.0f;
+    return bcontinue;
 }
 }   // namespace ns_Projectile_WobbleControl_CalcWobble
 
@@ -919,12 +919,12 @@ unsigned char Projectile_Manager_IsProjectileCellAttached(Object* aspProjectile)
 struct Params { float value; float extra; void* p1; void* p2; };
 void Projectile_Manager_Update_RunAnimationsParams(void*, Params*);
 void Projectile_Manager_Update_float(void* self, float value) {
-    Params p;
-    p.value = value;
-    p.extra = 0.0f;
-    p.p1 = 0;
-    p.p2 = 0;
-    Projectile_Manager_Update_RunAnimationsParams(self, &p);
+    Params params;
+    params.value = value;
+    params.extra = 0.0f;
+    params.p1 = 0;
+    params.p2 = 0;
+    Projectile_Manager_Update_RunAnimationsParams(self, &params);
 }
 
 // @f4 0x140fc9700  game/ai/combat/Projectile.cpp:578
@@ -3714,12 +3714,12 @@ public:
 void Projectile::GetConeEndpoints(NiPoint3* apPoints, int aiNumPoints, const NiPoint3& arOrigin, float afHeading, float afLooking, float afSpread, float afRange, float afAngleOffset) {
     for (int i = 0; i < aiNumPoints; ++i) {
         float fStep = 1.0f / aiNumPoints;
-        float fAngle = i * fStep * TWOPI_Projectile + afAngleOffset;
-        float fPitch = sinf(fAngle) * afSpread + afLooking;
-        float fYaw = cosf(fAngle) * afSpread + afHeading;
-        float fCosPitch = cosf(fPitch);
-        NiPoint3 kDirection(sinf(fYaw) * fCosPitch, cosf(fYaw) * fCosPitch, -sinf(fPitch));
-        NiPoint3 kPoint = kDirection * afRange + arOrigin;
+        float fangle = i * fStep * TWOPI_Projectile + afAngleOffset;
+        float flooking = sinf(fangle) * afSpread + afLooking;
+        float fheading = cosf(fangle) * afSpread + afHeading;
+        float fCosPitch = cosf(flooking);
+        NiPoint3 dir(sinf(fheading) * fCosPitch, cosf(fheading) * fCosPitch, -sinf(flooking));
+        NiPoint3 kPoint = dir * afRange + arOrigin;
         apPoints[i].x = kPoint.x;
         apPoints[i].y = kPoint.y;
         apPoints[i].z = kPoint.z;
@@ -9985,22 +9985,22 @@ void Projectile_lambda_f0055337_operator_call(Output* output, void* value);
 // Casts the form, passes a target and a value to the output.
 void TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337(TESForm* apForm, ExtraDataList* apExtra, TBO_InstanceData* apData, Output* arFunc)
 {
-    TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(apForm);
-    if (enchantable) {
+    TESEnchantableForm* pEF = dynamic_cast<TESEnchantableForm*>(apForm);
+    if (pEF) {
         if (!apData && apExtra) {
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* target = apData->GetTarget();
-            if (target) {
-                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_f0055337(target, arFunc);
+            void* pencharray = apData->GetTarget();
+            if (pencharray) {
+                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_f0055337(pencharray, arFunc);
             }
         }
-        void* value = enchantable->field_08;
-        if (!value && apExtra) {
-            value = ExtraDataList_GetEnchantment(apExtra);
+        void* pench = pEF->field_08;
+        if (!pench && apExtra) {
+            pench = ExtraDataList_GetEnchantment(apExtra);
         }
-        Projectile_lambda_f0055337_operator_call(arFunc, value);
+        Projectile_lambda_f0055337_operator_call(arFunc, pench);
     }
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337
@@ -10256,10 +10256,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a BGSExplosion; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_BGSExplosion(Reader* reader, BGSExplosion** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<BGSExplosion*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<BGSExplosion*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSExplosion
 
@@ -10276,10 +10276,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a BGSMaterialType; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_BGSMaterialType(Reader* reader, BGSMaterialType** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<BGSMaterialType*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<BGSMaterialType*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSMaterialType
 
@@ -11814,10 +11814,10 @@ struct Arr {
 
 extern "C" void BSTArray_ConstructDefaultItems_Projectile(bst_cdi::Arr* self, uint32_t aiStartIndex, uint32_t aiCount) {
     using namespace bst_cdi;
-    Elem* p = static_cast<Elem*>(self->alloc.data) + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++p) {
-        if (p) {
-            ::new (p) Elem();
+    Elem* ploc = static_cast<Elem*>(self->alloc.data) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
+        if (ploc) {
+            ::new (ploc) Elem();
         }
     }
 }

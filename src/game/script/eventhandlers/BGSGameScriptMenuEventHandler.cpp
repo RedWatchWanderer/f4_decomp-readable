@@ -4795,10 +4795,10 @@ void BSTScatterTableBase_ForEachImpl_lambda_641fe83a(EntryPool* a_pool, Entry* c
 // Saves the number of free entries of the pool and, when that went through, hands the entry on to BSTScatterTableBase_ForEachImpl_lambda_641fe83a.
 bool PoolOwner::GameScript_SaveSet_lambda_641fe83a(void* aCompareFunctor, void* aSaveKeyFunctor, BSStorage* arStorage)
 {
-	bool ok = arStorage->Write(pool.FreeCount()) == 0;
-	if (ok)
+	bool bretVal = arStorage->Write(pool.FreeCount()) == 0;
+	if (bretVal)
 		BSTScatterTableBase_ForEachImpl_lambda_641fe83a(&pool, static_cast<Entry*>(aSaveKeyFunctor));
-	return ok;
+	return bretVal;
 }
 }   // namespace ns_GameScript_SaveSet_lambda_641fe83a
 
@@ -6246,18 +6246,18 @@ struct BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectLi
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntry* entries)
 {
-    BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x14133e3c0  bscore/BSTScatterTable.h:148

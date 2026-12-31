@@ -50,22 +50,22 @@ struct LocalItem {
 
 void TESContainer_CopyComponent(TESContainer* output, void* apCopyFC)
 {
-    LocalSource* container = (LocalSource*)RTDynamicCast(
+    LocalSource* pCopy = (LocalSource*)RTDynamicCast(
         apCopyFC, 0, &BaseFormComponent_RTTI_Type_Descriptor, &TESContainer_RTTI_Type_Descriptor, 0);
 
-    if (container == 0)
+    if (pCopy == 0)
         return;
 
     TESContainer_FreeObjectList(output);
 
-    uint32_t count = container->count;
-    if (count == 0)
+    uint32_t uicopy = pCopy->count;
+    if (uicopy == 0)
         return;
 
-    void** items = new (&MemoryManager_Instance_cbuffer) void*[count];
+    void** ppnewobjects = new (&MemoryManager_Instance_cbuffer) void*[uicopy];
 
-    uint32_t destIndex = count - 1;
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t j = uicopy - 1;
+    for (uint32_t i = 0; i < uicopy; ++i)
     {
         LocalItem* raw = new (&MemoryManager_Instance_cbuffer) LocalItem;
         LocalItem* item;
@@ -81,11 +81,11 @@ void TESContainer_CopyComponent(TESContainer* output, void* apCopyFC)
             item = 0;
         }
 
-        ContainerObject_Copy(item, container->sourceItems[i]);
-        items[destIndex] = item;
-        --destIndex;
+        ContainerObject_Copy(item, pCopy->sourceItems[i]);
+        ppnewobjects[j] = item;
+        --j;
     }
 
-    output->pContainerObjectsA = items;
-    output->uiNumContainerObjects = count;
+    output->pContainerObjectsA = ppnewobjects;
+    output->uiNumContainerObjects = uicopy;
 }

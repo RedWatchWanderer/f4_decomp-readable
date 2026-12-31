@@ -232,8 +232,8 @@ extern Object hkContainerHeapAllocator_s_alloc;
 
 void hknpMxContactSolver_createInjectors(hknpMxContactSolver* unused, int numInjectors, void** injectors)
 {
-    uint32_t size = (uint32_t)numInjectors * 0x8e0;
-    void* block = hkContainerHeapAllocator_s_alloc.vtable->unk18(&hkContainerHeapAllocator_s_alloc, &size);
+    uint32_t sizeBytes = (uint32_t)numInjectors * 0x8e0;
+    void* block = hkContainerHeapAllocator_s_alloc.vtable->unk18(&hkContainerHeapAllocator_s_alloc, &sizeBytes);
 
     for (int i = 0; i < numInjectors; ++i) {
         injectors[i] = block;

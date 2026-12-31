@@ -848,14 +848,14 @@ struct BGSBaseAlias {
 
 extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias(BGSBaseAlias* apBase)
 {
-    void* result = nullptr;
+    void* pretalias = nullptr;
     if (apBase != nullptr) {
         void* type = apBase->vtable->getType(apBase);
         if (*reinterpret_cast<void**>(type) == BGSRefAlias_CollType) {
-            result = apBase;
+            pretalias = apBase;
         }
     }
-    return result;
+    return pretalias;
 }
 }   // namespace ns_BGSRefCollectionAlias_IsRefCollectionAlias
 

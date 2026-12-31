@@ -2565,12 +2565,12 @@ public:
 // Reads 8 bytes through slot 4, storing them only on success.
 int BSStorage_Read_int64(BSStorage* reader, uint64_t* arkValue)
 {
-    uint64_t value;
-    int result = reader->Read(8, &value);
-    if (!result) {
-        *arkValue = value;
+    uint64_t ucbytes;
+    int eresult = reader->Read(8, &ucbytes);
+    if (!eresult) {
+        *arkValue = ucbytes;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSStorage_Read_int64
 
@@ -6712,13 +6712,13 @@ extern "C" void* BSTScrapHashMap_operator_new_UnlinkedTypes(void* auiBytes)
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* result = ScrapHeap_Allocate(heap, (uint8_t*)auiBytes + 8, 8);
-    if (result != nullptr) {
-        *(void**)result = heap;
-        result = (uint8_t*)result + 8;
+    void* pscrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* pmem = ScrapHeap_Allocate(pscrapHeap, (uint8_t*)auiBytes + 8, 8);
+    if (pmem != nullptr) {
+        *(void**)pmem = pscrapHeap;
+        pmem = (uint8_t*)pmem + 8;
     }
-    return result;
+    return pmem;
 }
 }   // namespace ns_BSTScrapHashMap_operator_new_UnlinkedTypes
 
@@ -6736,13 +6736,13 @@ extern "C" void* BSScript_UnlinkedTypes_Function_operator_new(void* auiBytes)
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* result = ScrapHeap_Allocate(heap, (uint8_t*)auiBytes + 8, 8);
-    if (result != nullptr) {
-        *(void**)result = heap;
-        result = (uint8_t*)result + 8;
+    void* pscrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* pmem = ScrapHeap_Allocate(pscrapHeap, (uint8_t*)auiBytes + 8, 8);
+    if (pmem != nullptr) {
+        *(void**)pmem = pscrapHeap;
+        pmem = (uint8_t*)pmem + 8;
     }
-    return result;
+    return pmem;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_operator_new
 
@@ -6760,13 +6760,13 @@ extern "C" void* BSScript_UnlinkedTypes_Property_operator_new(void* auiBytes)
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* result = ScrapHeap_Allocate(heap, (uint8_t*)auiBytes + 8, 8);
-    if (result != nullptr) {
-        *(void**)result = heap;
-        result = (uint8_t*)result + 8;
+    void* pscrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* pmem = ScrapHeap_Allocate(pscrapHeap, (uint8_t*)auiBytes + 8, 8);
+    if (pmem != nullptr) {
+        *(void**)pmem = pscrapHeap;
+        pmem = (uint8_t*)pmem + 8;
     }
-    return result;
+    return pmem;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Property_operator_new
 
@@ -9201,18 +9201,18 @@ struct BSFixedStringUcharEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringUcharEntry* BSFixedStringUcharEntryKernel::GetNewEntry(BSFixedStringUcharEntry* apTable)
 {
-    BSFixedStringUcharEntry* entry = nullptr;
+    BSFixedStringUcharEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uchar_BSTScatterTableScrapAllocator
 
@@ -9239,18 +9239,18 @@ struct BSFixedStringBSScript_UnlinkedTypes_ObjStructEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSScript_UnlinkedTypes_ObjStructEntry* BSFixedStringBSScript_UnlinkedTypes_ObjStructEntryKernel::GetNewEntry(BSFixedStringBSScript_UnlinkedTypes_ObjStructEntry* apTable)
 {
-    BSFixedStringBSScript_UnlinkedTypes_ObjStructEntry* entry = nullptr;
+    BSFixedStringBSScript_UnlinkedTypes_ObjStructEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ObjStruct
 
@@ -9277,18 +9277,18 @@ struct BSFixedStringBSScript_UnlinkedTypes_PropertyEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSScript_UnlinkedTypes_PropertyEntry* BSFixedStringBSScript_UnlinkedTypes_PropertyEntryKernel::GetNewEntry(BSFixedStringBSScript_UnlinkedTypes_PropertyEntry* apTable)
 {
-    BSFixedStringBSScript_UnlinkedTypes_PropertyEntry* entry = nullptr;
+    BSFixedStringBSScript_UnlinkedTypes_PropertyEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Property
 
@@ -9315,18 +9315,18 @@ struct BSFixedStringBSTScrapHashMapBSFixedStringBSScript_UnlinkedTypes_FunctionE
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTScrapHashMapBSFixedStringBSScript_UnlinkedTypes_FunctionEntry* BSFixedStringBSTScrapHashMapBSFixedStringBSScript_UnlinkedTypes_FunctionEntryKernel::GetNewEntry(BSFixedStringBSTScrapHashMapBSFixedStringBSScript_UnlinkedTypes_FunctionEntry* apTable)
 {
-    BSFixedStringBSTScrapHashMapBSFixedStringBSScript_UnlinkedTypes_FunctionEntry* entry = nullptr;
+    BSFixedStringBSTScrapHashMapBSFixedStringBSScript_UnlinkedTypes_FunctionEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTScrapHashMap_Function
 
@@ -9353,18 +9353,18 @@ struct BSFixedStringBSScript_UnlinkedTypes_FunctionEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSScript_UnlinkedTypes_FunctionEntry* BSFixedStringBSScript_UnlinkedTypes_FunctionEntryKernel::GetNewEntry(BSFixedStringBSScript_UnlinkedTypes_FunctionEntry* apTable)
 {
-    BSFixedStringBSScript_UnlinkedTypes_FunctionEntry* entry = nullptr;
+    BSFixedStringBSScript_UnlinkedTypes_FunctionEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_UnlinkedTypes_Function
 
@@ -9389,18 +9389,18 @@ struct HashSlotPool
 // src: reasoned name; scans backward through a power-of-two table for an unused slot.
 HashSlot* AcquireUnusedHashSlot(HashSlotPool* pool, HashSlot* apTable)
 {
-    HashSlot* result = 0;
+    HashSlot* presult = 0;
     if (pool->freeCount) {
         unsigned int mask = pool->capacity - 1;
         do {
             pool->freeSearchIndex = (pool->freeSearchIndex - 1) & mask;
-            HashSlot* candidate = &apTable[pool->freeSearchIndex];
-            if (!candidate->occupied)
-                result = candidate;
-        } while (!result);
+            HashSlot* pentry = &apTable[pool->freeSearchIndex];
+            if (!pentry->occupied)
+                presult = pentry;
+        } while (!presult);
         --pool->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ObjVariable
 
@@ -9416,19 +9416,19 @@ struct HashEntry
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_ByteCode(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* found = 0;
+    HashEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* entry = &apTable[table->freeCursor];
-            if (!entry->next)
-                found = entry;
-        } while (!found);
+            HashEntry* pentry = &apTable[table->freeCursor];
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         table->freeCount = count - 1;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ByteCode
 
@@ -9701,8 +9701,8 @@ void BSTScatterTableKernel_InitializeTable_uchar(ArrayObject* obj, void** data)
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);
@@ -9729,7 +9729,7 @@ struct Table {
 void Table::BSTScatterTableKernel_InitializeTable_ObjStruct(Entry* apTable)
 {
     if (apTable) {
-        for (uint32_t n = count; n; --n, ++apTable) {
+        for (uint32_t uisize = count; uisize; --uisize, ++apTable) {
             apTable->value = 0;
         }
     }
@@ -9756,7 +9756,7 @@ struct Table {
 void Table::BSTScatterTableKernel_InitializeTable_Property(Entry* apTable)
 {
     if (apTable) {
-        for (uint32_t n = count; n; --n, ++apTable) {
+        for (uint32_t uisize = count; uisize; --uisize, ++apTable) {
             apTable->value = 0;
         }
     }
@@ -9783,7 +9783,7 @@ struct Table {
 void Table::BSTScatterTableKernel_InitializeTable_BSTScrapHashMap(Entry* apTable)
 {
     if (apTable) {
-        for (uint32_t n = count; n; --n, ++apTable) {
+        for (uint32_t uisize = count; uisize; --uisize, ++apTable) {
             apTable->value = 0;
         }
     }
@@ -9810,7 +9810,7 @@ struct Table {
 void Table::BSTScatterTableKernel_InitializeTable_UnlinkedTypes_Function(Entry* apTable)
 {
     if (apTable) {
-        for (uint32_t n = count; n; --n, ++apTable) {
+        for (uint32_t uisize = count; uisize; --uisize, ++apTable) {
             apTable->value = 0;
         }
     }
@@ -9831,7 +9831,7 @@ void BSTScatterTableKernel_InitializeTable_ObjVariable(char* apThis, Entry20* ap
 {
 	if (!apTable)
 		return;
-	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apTable)
+	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
 		apTable->pD = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_ObjVariable
@@ -9850,7 +9850,7 @@ void BSTScatterTableKernel_InitializeTable_ByteCode(char* apThis, Entry20* apTab
 {
 	if (!apTable)
 		return;
-	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apTable)
+	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
 		apTable->pD = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_ByteCode

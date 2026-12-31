@@ -2836,11 +2836,11 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BSPrecomputedVisibility(void* a
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_BSPrecomputedVisibility(a_map, arID, &BSResource_REntryCache_deadbeef_BSPrecomputedVisibility);
     if (slot) {
-        Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_BSPrecomputedVisibility && entry->key == *arID) {
-            _InterlockedIncrement(&entry->refCount);
+        Entry* pentry = *slot;
+        if (pentry && pentry != &BSResource_REntryCache_deadbeef_BSPrecomputedVisibility && pentry->key == *arID) {
+            _InterlockedIncrement(&pentry->refCount);
             _mm_mfence();
-            result = entry;
+            result = pentry;
         }
     }
     return result;
@@ -2857,14 +2857,14 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
 
 void BSResource_REntryCache_AcquireReadCtrl_BSPrecomputedVisibility(volatile long* lock, uint32_t* spin)
 {
-    long cur = *lock;
-    cur &= 0x7fffffff;
+    long oldCount = *lock;
+    oldCount &= 0x7fffffff;
     for (;;)
     {
-        long comparand = cur;
-        long exchange = cur + 1;
+        long comparand = oldCount;
+        long exchange = oldCount + 1;
         long prev = CompareExchange(lock, exchange, comparand);
-        if (prev == cur)
+        if (prev == oldCount)
         {
             break;
         }
@@ -2875,19 +2875,19 @@ void BSResource_REntryCache_AcquireReadCtrl_BSPrecomputedVisibility(volatile lon
             {
                 *spin = n + 1;
                 Sleep(0);
-                cur = *lock;
+                oldCount = *lock;
             }
             else
             {
                 Sleep(1);
-                cur = *lock;
+                oldCount = *lock;
             }
         }
         else
         {
-            cur = prev;
+            oldCount = prev;
         }
-        cur &= 0x7fffffff;
+        oldCount &= 0x7fffffff;
     }
 }
 
@@ -3860,25 +3860,25 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long reserved = ring->readReserveIndex;
+    long i = ring->readReserveIndex;
     for (;;) {
-        if (reserved == ring->publishIndex)
+        if (i == ring->publishIndex)
             return 0;
-        if (_InterlockedCompareExchange(&ring->readReserveIndex, reserved + 1, reserved) == reserved)
+        if (_InterlockedCompareExchange(&ring->readReserveIndex, i + 1, i) == i)
             break;
-        reserved = ring->readReserveIndex;
+        i = ring->readReserveIndex;
     }
-    void* item = ring->slots[reserved & 0x7f];
-    ring->slots[reserved & 0x7f] = 0;
-    long read = ring->readIndex;
+    void* pelement = ring->slots[i & 0x7f];
+    ring->slots[i & 0x7f] = 0;
+    long j = ring->readIndex;
     while (!ring->slots[ring->readIndex & 0x7f]) {
         if (ring->readIndex == ring->readReserveIndex)
             break;
-        if (_InterlockedCompareExchange(&ring->readIndex, read + 1, read) != read)
+        if (_InterlockedCompareExchange(&ring->readIndex, j + 1, j) != j)
             break;
-        read = ring->readIndex;
+        j = ring->readIndex;
     }
-    return item;
+    return pelement;
 }
 
 // @f4 0x1427b9b20  bsresource/bsresourceentrycache.h:69
@@ -4536,12 +4536,12 @@ uint32_t BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(uin
 
 uint32_t BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_Request(Object* object, uint64_t arNameID, uint64_t arResult, uint8_t abCreateIfNotExist, uint32_t aPriority, uint64_t aArgs)
 {
-    uint32_t result = BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(&object->unknown100, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
-    if (result == 6)
+    uint32_t eresult = BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(&object->unknown100, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
+    if (eresult == 6)
     {
         BSResource_IEntryDB_QRequestQueuedCB_instance();
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_Request
 
@@ -5102,25 +5102,25 @@ struct KeyRef {
 
 TreeNode* BSTIntrusiveRBTree_Search_BSPrecomputedVisibility(TreeNode* apTreeRoot, const TreeKey* const& arKey)
 {
-    TreeNode* result = 0;
-    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_BSPrecomputedVisibility);
+    TreeNode* pbestNode = 0;
+    KeyRef kbest(&BSResource_StreamerTraits_MaxKeyValue_BSPrecomputedVisibility);
     while (apTreeRoot) {
         const TreeKey& key = *arKey;
-        bool sameHigh = best.key->high == key.high;
-        bool sameLow = best.key->low == key.low;
+        bool sameHigh = kbest.key->high == key.high;
+        bool sameLow = kbest.key->low == key.low;
         if (sameHigh & sameLow)
             break;
         const KeyRef& ref = apTreeRoot ? KeyRef(&apTreeRoot->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_BSPrecomputedVisibility);
-        if (!(*ref.key < key) && *ref.key < *best.key) {
-            result = apTreeRoot;
-            best = ref;
+        if (!(*ref.key < key) && *ref.key < *kbest.key) {
+            pbestNode = apTreeRoot;
+            kbest = ref;
         }
         if (key < *ref.key)
             apTreeRoot = apTreeRoot->left;
         else if (key > *ref.key)
             apTreeRoot = apTreeRoot->right;
     }
-    return result;
+    return pbestNode;
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_BSPrecomputedVisibility
 
@@ -5147,8 +5147,8 @@ static unsigned long long CombineKey(const HashKey* key)
 
 HashKey** BSResource_REntryCache_Search_BSPrecomputedVisibility(HashTable* table, const HashKey* arID, HashKey* apTombstone)
 {
-    unsigned int probes = table->capacity;
-    unsigned int mask = probes - 1;
+    unsigned int toexamine = table->capacity;
+    unsigned int mask = toexamine - 1;
     HashKey** result = 0;
     unsigned int index = arID->low & mask;
     do {
@@ -5158,7 +5158,7 @@ HashKey** BSResource_REntryCache_Search_BSPrecomputedVisibility(HashTable* table
             if (result == 0) {
                 result = slot;
             }
-            probes = 1;
+            toexamine = 1;
         } else if (entry == apTombstone) {
             if (result == 0) {
                 result = slot;
@@ -5169,12 +5169,12 @@ HashKey** BSResource_REntryCache_Search_BSPrecomputedVisibility(HashTable* table
             bool sameExtra = entry->extra == arID->extra;
             if (sameId & sameExtra) {
                 result = slot;
-                probes = 1;
+                toexamine = 1;
             } else {
                 index = (index * 5 + 1) & mask;
             }
         }
-    } while (--probes != 0);
+    } while (--toexamine != 0);
     return result;
 }
 }   // namespace ns_BSResource_REntryCache_Search_BSPrecomputedVisibility

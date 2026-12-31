@@ -841,39 +841,39 @@ namespace BSResource
 // src: PC_PDB_2019 0x141b7dc30
 const char* BSResource::SkipPrefix(const char* apNameText, const char* apPrefix, const RemapTable& arTable)
 {
-    const char* pResult = apNameText;
-    const char* pName = apNameText;
-    const char* pPrefix = apPrefix;
-    int eState = 0;
+    const char* presult = apNameText;
+    const char* pcstr = apNameText;
+    const char* pcskip = apPrefix;
+    int emode = 0;
 
-    while (eState != 2)
+    while (emode != 2)
     {
-        int c = *pName++;
+        int c = *pcstr++;
         if (c == 0)
         {
             break;
         }
-        if (arTable.TableA[c & 0xFF] == arTable.TableA[*pPrefix & 0xFF])
+        if (arTable.TableA[c & 0xFF] == arTable.TableA[*pcskip & 0xFF])
         {
-            ++pPrefix;
-            if (*pPrefix == '\0')
+            ++pcskip;
+            if (*pcskip == '\0')
             {
-                pResult = pName;
-                eState = 2;
+                presult = pcstr;
+                emode = 2;
             }
-            else if (eState == 0)
+            else if (emode == 0)
             {
-                eState = 1;
+                emode = 1;
             }
         }
-        else if (eState == 1)
+        else if (emode == 1)
         {
-            pPrefix = apPrefix;
-            eState = 0;
+            pcskip = apPrefix;
+            emode = 0;
         }
     }
 
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSResource_SkipPrefix_RemapTable
 
@@ -1672,8 +1672,8 @@ int FindFirstGreaterEqualSorted_BSFixedString_bool(void* a, void* b, void* c, bo
 int SortedFind_BSFixedString_ArrayQuickSortFunctor(void* arArray, void* arValue, void* arFunctor)
 {
     bool bfoundExact = false;
-    int index = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &bfoundExact);
-    return bfoundExact ? index : -1;
+    int iretIndex = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &bfoundExact);
+    return bfoundExact ? iretIndex : -1;
 }
 }   // namespace ns_SortedFind_BSFixedString_ArrayQuickSortFunctor
 
@@ -1743,11 +1743,11 @@ extern "C" void BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(void* self, 
 extern "C" int32_t SortedInsert_BSFixedString(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t index = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &local);
-    if (index != -1) {
-        BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(arArray, (uint32_t)index, arValue);
+    int32_t uiindex = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &local);
+    if (uiindex != -1) {
+        BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(arArray, (uint32_t)uiindex, arValue);
     }
-    return index;
+    return uiindex;
 }
 }   // namespace ns_SortedInsert_BSFixedString
 
@@ -2552,14 +2552,14 @@ struct LocationTree
 int LocationTree::Traverse(void* apPath)
 {
     Location* first = this->first;
-    int result = 0;
-    if (!first || (result = first->unknown040(apPath)) != 0)
+    int eresult = 0;
+    if (!first || (eresult = first->unknown040(apPath)) != 0)
     {
         Location* second = this->second;
         if (second)
-            result = second->unknown040(apPath);
+            eresult = second->unknown040(apPath);
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_LocationTree_Traverse_BSResource_DeleteFunctor
 
@@ -3545,18 +3545,18 @@ extern "C" uint64_t BSFixedString_QString(void* self);
 
 extern "C" int ArrayQuickSortFunctor_BSFixedString_operator_call(void* self, void* arP0, void* arP1)
 {
-    int edi = 0;
+    int iret = 0;
     uint64_t rbx = BSFixedString_QString(arP0);
     uint64_t rax = BSFixedString_QString(arP1);
     if (rbx > rax) {
-        return edi + 1;
+        return iret + 1;
     }
     uint64_t rbx2 = BSFixedString_QString(arP1);
     uint64_t rax2 = BSFixedString_QString(arP0);
     if (rbx2 > rax2) {
-        edi = -1;
+        iret = -1;
     }
-    return edi;
+    return iret;
 }
 }   // namespace ns_ArrayQuickSortFunctor_BSFixedString_operator_call
 
@@ -4166,16 +4166,16 @@ struct Entry {
 
 extern "C" void BSResource_GlobalLocations_ClearList(void* self, Entry** apList)
 {
-    Entry* node = *apList;
-    if (node != nullptr) {
+    Entry* pentry = *apList;
+    if (pentry != nullptr) {
         do {
-            Entry* cur = node;
-            node = node->pNext;
+            Entry* pdel = pentry;
+            pentry = pentry->pNext;
             if (MemoryManager_Instance_uiinitFence != 2U) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cur, false);
-        } while (node != nullptr);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pdel, false);
+        } while (pentry != nullptr);
     }
 }
 }   // namespace ns_BSResource_GlobalLocations_ClearList
@@ -4705,8 +4705,8 @@ void* BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(void* obj
 // src: reasoned; BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor with the address of the third argument. Name unknown.
 void* BSResource_GlobalPaths_DoTraversePrefix(void* object, void* apPrefix, void* value)
 {
-    void* local = value;
-    return BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(object, apPrefix, &local);
+    void* functor = value;
+    return BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(object, apPrefix, &functor);
 }
 }   // namespace ns_BSResource_GlobalPaths_DoTraversePrefix
 
@@ -4891,18 +4891,18 @@ struct UintBSResource_IEntryDBEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSResource_IEntryDBEntry* UintBSResource_IEntryDBEntryKernel::GetNewEntry(UintBSResource_IEntryDBEntry* entries)
 {
-    UintBSResource_IEntryDBEntry* entry = nullptr;
+    UintBSResource_IEntryDBEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x141b82390  bscore/bstsingleton.h:184
@@ -5345,8 +5345,8 @@ namespace BSResource
             char cbuffer[260];
             const char* pSrc = apPath;
             char* pDest = cbuffer;
-            unsigned int uiLeft = 258;
-            for (int c = *pSrc; c && uiLeft--; c = *++pSrc)
+            unsigned int uiremain = 258;
+            for (int c = *pSrc; c && uiremain--; c = *++pSrc)
             {
                 if (c == '/' || c == '\\')
                     *pDest = char(QPathSeparator());
@@ -5384,11 +5384,11 @@ public:
 int BSResource_Location_Mount(Job* job)
 {
     if (!job->done) {
-        int result = job->Slot01();
-        if (result == 0) {
+        int errorcode = job->Slot01();
+        if (errorcode == 0) {
             job->done = true;
         }
-        return result;
+        return errorcode;
     }
     return 0;
 }
@@ -6174,9 +6174,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(Arg* a, Arg* b, Arg* c, 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_IEntryDB(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_IEntryDB
 

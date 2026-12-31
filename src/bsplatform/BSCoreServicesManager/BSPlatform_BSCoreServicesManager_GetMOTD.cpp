@@ -179,10 +179,10 @@ BSPlatform::BNetResult BSPlatform::BSCoreServicesManager::GetMOTD(BSStringT<char
     {
         if (!sCachedMotdMessage.QLength())
         {
-            const uint64_t uiRequestID = GetMOTDAsync(MOTDLambda(eresult, arMessageOut));
-            if (uiRequestID != (uint64_t)-1)
+            const uint64_t uirequestId = GetMOTDAsync(MOTDLambda(eresult, arMessageOut));
+            if (uirequestId != (uint64_t)-1)
             {
-                pParent->FlushRequest(uiRequestID);
+                pParent->FlushRequest(uirequestId);
                 return eresult;
             }
             return static_cast<BNetResult>(2);

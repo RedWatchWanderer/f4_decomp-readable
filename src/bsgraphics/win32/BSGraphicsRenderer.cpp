@@ -1109,11 +1109,11 @@ struct Renderer
 
 int Renderer::QWindow(void** aWindowData)
 {
-    for (uint32_t index = 0; index < 0x20; ++index)
+    for (uint32_t i = 0; i < 0x20; ++i)
     {
-        RendererWindow* entry = &entries[index];
+        RendererWindow* entry = &entries[i];
         if (entry->other != 0 && entry->value == *aWindowData)
-            return (int)index;
+            return (int)i;
     }
     return -1;
 }
@@ -8210,21 +8210,21 @@ extern "C" char BSGraphics_Renderer_GetTextureInfoFromFile(void* renderer, const
     size_t height = 0;
     size_t mipLevels = 0;
 
-    int result = 0;
+    int hr = 0;
     switch (aeFormat) {
     case BSGraphics::TEXTURE_FILE_FORMAT_BMP:
     case BSGraphics::TEXTURE_FILE_FORMAT_JPG:
     case BSGraphics::TEXTURE_FILE_FORMAT_PNG:
-        result = DirectX_GetMetadataFromWICFile(pfilenameW, 0, &data);
+        hr = DirectX_GetMetadataFromWICFile(pfilenameW, 0, &data);
         break;
     case BSGraphics::TEXTURE_FILE_FORMAT_TGA:
-        result = DirectX_GetMetadataFromTGAFile(pfilenameW, &data);
+        hr = DirectX_GetMetadataFromTGAFile(pfilenameW, &data);
         break;
     case BSGraphics::TEXTURE_FILE_FORMAT_DDS:
-        result = DirectX_GetMetadataFromDDSFile(pfilenameW, 0, &data);
+        hr = DirectX_GetMetadataFromDDSFile(pfilenameW, 0, &data);
         break;
     }
-    if (result >= 0) {
+    if (hr >= 0) {
         mipLevels = data.mipLevels;
         height = data.height;
         width = data.width;
@@ -8438,10 +8438,10 @@ struct Renderer
 
 void Renderer::BSGraphics_Renderer_SaveTextureToFile(ID3D11View** a_source, void* apFilename, uint32_t eFormat, bool abSaveAlphaChannel, bool abNoConversion)
 {
-	IUnknown* handle;
-	(*a_source)->Acquire(&handle);
-	BSGraphics_SaveD3D11TextureToFile(handle, apFilename, eFormat, abSaveAlphaChannel, abNoConversion);
-	handle->Release();
+	IUnknown* ptex;
+	(*a_source)->Acquire(&ptex);
+	BSGraphics_SaveD3D11TextureToFile(ptex, apFilename, eFormat, abSaveAlphaChannel, abNoConversion);
+	ptex->Release();
 }
 }   // namespace ns_BSGraphics_Renderer_SaveTextureToFile
 
@@ -8516,13 +8516,13 @@ void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(void* unused, I
 {
 	ID3D11View* outer = *holder;
 	if (outer) {
-		ID3D11Texture2D* inner;
-		outer->GetInner(&inner);
+		ID3D11Texture2D* presource;
+		outer->GetInner(&presource);
 		Pair desc;
-		inner->GetSize(&desc);
+		presource->GetSize(&desc);
 		*arWidth = desc.first;
 		*arHeight = desc.second;
-		inner->Release();
+		presource->Release();
 	}
 }
 }   // namespace ns_BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer
@@ -8673,17 +8673,17 @@ namespace BSGraphics
 // src: PC_PDB_2019 0x141d0f620
 BSGraphics::Format BSGraphics::Renderer::GetTextureFormat(Texture* apTexture)
 {
-    Format format = FORMAT_UNKNOWN;
+    Format fmt = FORMAT_UNKNOWN;
     if (apTexture->pSRView) {
         ID3D11Resource* presource;
         apTexture->pSRView->GetResource(&presource);
         D3D11_TEXTURE2D_DESC desc;
         static_cast<ID3D11Texture2D*>(presource)->GetDesc(&desc);
-        format = static_cast<Format>(desc.Format);
+        fmt = static_cast<Format>(desc.Format);
         presource->Release();
 
     }
-    return format;
+    return fmt;
 }
 }   // namespace ns_BSGraphics_Renderer_GetTextureFormat
 
@@ -8736,25 +8736,25 @@ namespace BSGraphics
 // src: PC_PDB_2019 0x141d0f680
 unsigned int BSGraphics::Renderer::GetTextureDataSize(const Texture* apTexture)
 {
-    unsigned int total = 0;
+    unsigned int uitotalsize = 0;
     if (apTexture) {
         if (apTexture->pStreamData) {
-            const unsigned int* sizes = apTexture->pStreamData->MipSizes();
-            for (unsigned int mip = apTexture->uiDegradeLevel; mip < apTexture->pStreamData->mipCount; ++mip)
-                total += sizes[mip];
+            const unsigned int* pucA = apTexture->pStreamData->MipSizes();
+            for (unsigned int i = apTexture->uiDegradeLevel; i < apTexture->pStreamData->mipCount; ++i)
+                uitotalsize += pucA[i];
         } else {
             unsigned int uimipsizes[16];
             GetMipSizes(uimipsizes, apTexture->Header);
-            for (unsigned int mip = 0; mip < apTexture->Header.mipCount; ++mip)
-                total += uimipsizes[mip];
+            for (unsigned int i = 0; i < apTexture->Header.mipCount; ++i)
+                uitotalsize += uimipsizes[i];
             if (apTexture->pTexture2D) {
                 D3D11_TEXTURE2D_DESC desc;
                 apTexture->pTexture2D->GetDesc(&desc);
-                total *= desc.ArraySize;
+                uitotalsize *= desc.ArraySize;
             }
         }
     }
-    return total;
+    return uitotalsize;
 }
 }   // namespace ns_BSGraphics_Renderer_GetTextureDataSize
 
@@ -8972,7 +8972,7 @@ namespace BSGraphics
     // src: PC_PDB_2019 0x141d0fe50
     Texture* Renderer::CreateTextureArrayEmpty(const TextureHeader& arHeader, unsigned int auiSliceCount, unsigned int auiMipCount)
     {
-        Texture* result = 0;
+        Texture* pbsgtex = 0;
         if (auiSliceCount)
         {
             D3D11_TEXTURE2D_DESC desc;
@@ -8987,9 +8987,9 @@ namespace BSGraphics
             desc.BindFlags = 8;
             desc.CPUAccessFlags = 0;
             desc.MiscFlags = (arHeader.uiFlags & 1) << 2;
-            result = CreateTextureArrayHelper(desc, arHeader);
+            pbsgtex = CreateTextureArrayHelper(desc, arHeader);
         }
-        return result;
+        return pbsgtex;
     }
 }
 }   // namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer
@@ -9077,18 +9077,18 @@ bool Renderer::CreateStreamingTextureArraySlice(Texture* apTexture, const BSText
     arOutDesc.pDestinationBase = 0;
     arOutDesc.usChunkCount = arInDesc.ucChunkCount;
     arOutDesc.usDataFileIndex = arInDesc.ucDataFileIndex;
-    unsigned int last = arInDesc.ucChunkCount - 1;
+    unsigned int uilastChunk = arInDesc.ucChunkCount - 1;
     unsigned int mips = apTexture->Header.ucMipCount - 1;
-    unsigned int level = const_cast<BSTextureStreamer::TextureDescHeader&>(arInDesc).QChunkA()[last].usMipLevel;
+    unsigned int level = const_cast<BSTextureStreamer::TextureDescHeader&>(arInDesc).QChunkA()[uilastChunk].usMipLevel;
     if (level < mips)
         mips = level;
-    while (last != 0)
+    while (uilastChunk != 0)
     {
-        if (const_cast<BSTextureStreamer::TextureDescHeader&>(arInDesc).QChunkA()[last - 1].usMipLevel < mips)
+        if (const_cast<BSTextureStreamer::TextureDescHeader&>(arInDesc).QChunkA()[uilastChunk - 1].usMipLevel < mips)
             break;
-        --last;
+        --uilastChunk;
     }
-    arOutDesc.usLastDesiredChunk = (unsigned short)last;
+    arOutDesc.usLastDesiredChunk = (unsigned short)uilastChunk;
     arOutDesc.usFirstDesiredChunk = 0;
     return true;
 }
@@ -10849,7 +10849,7 @@ struct Renderer {
 };
 
 Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
-    Shader* s = 0;
+    Shader* pshader = 0;
     if (stream->valid) {
         void* traits = stream->streamTraits;
         uint32_t uicheck;
@@ -10857,37 +10857,37 @@ Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
         if (uicheck == 0x11223344) {
             uint32_t size;
             BSIOStreamTraits_Read(traits, &size, 4);
-            s = BSGraphics_AllocateUCodeBuffer(size + 0x88);
-            s->size = size;
-            BSIOStreamTraits_Read(traits, s, 4);
-            BSIOStreamTraits_Read(traits, &s->f60, 8);
-            BSIOStreamTraits_Read(traits, s->f68, 0x20);
+            pshader = BSGraphics_AllocateUCodeBuffer(size + 0x88);
+            pshader->size = size;
+            BSIOStreamTraits_Read(traits, pshader, 4);
+            BSIOStreamTraits_Read(traits, &pshader->f60, 8);
+            BSIOStreamTraits_Read(traits, pshader->f68, 0x20);
             uint8_t constantBuffers[4];
             BSIOStreamTraits_Read(traits, constantBuffers, 4);
-            BSIOStreamTraits_Read(traits, s->bytecode, size);
+            BSIOStreamTraits_Read(traits, pshader->bytecode, size);
             if (constantBuffers[0]) {
-                s->f18 = constantBuffers[0];
+                pshader->f18 = constantBuffers[0];
             } else {
-                s->f18 = 0;
-                s->f20 = VS_CB_SCRATCH;
+                pshader->f18 = 0;
+                pshader->f20 = VS_CB_SCRATCH;
             }
             if (constantBuffers[1]) {
-                s->f30 = constantBuffers[1];
+                pshader->f30 = constantBuffers[1];
             } else {
-                s->f30 = 0;
-                s->f38 = VS_CB_SCRATCH;
+                pshader->f30 = 0;
+                pshader->f38 = VS_CB_SCRATCH;
             }
             if (constantBuffers[2]) {
-                s->f48 = constantBuffers[2];
+                pshader->f48 = constantBuffers[2];
             } else {
-                s->f48 = 0;
-                s->f50 = VS_CB_SCRATCH;
+                pshader->f48 = 0;
+                pshader->f50 = VS_CB_SCRATCH;
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* bc, uint32_t sz, void* linkage, void** out);
-            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[12]))(BSGraphics_pDevice, s->bytecode, size, 0, &s->dxShader);
+            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[12]))(BSGraphics_pDevice, pshader->bytecode, size, 0, &pshader->dxShader);
         }
     }
-    return s;
+    return pshader;
 }
 }   // namespace ns_BSGraphics_Renderer_CreateVertexShaderFromStream
 
@@ -10935,42 +10935,42 @@ BSGraphics::VertexShader* BSGraphics::Renderer::CreateVertexShaderFromBuffer(voi
                                                                             unsigned int auiID, unsigned __int64 auiShaderDesc,
                                                                             unsigned char* apConstantBuffer, unsigned char* apConstantTable)
 {
-    BSGraphics::VertexShader* pShader = nullptr;
+    BSGraphics::VertexShader* pshader = nullptr;
     if (apBuffer && auiBufferSize) {
-        pShader = (BSGraphics::VertexShader*)BSGraphics::AllocateUCodeBuffer(
+        pshader = (BSGraphics::VertexShader*)BSGraphics::AllocateUCodeBuffer(
             (unsigned int)(auiBufferSize + sizeof(BSGraphics::VertexShader)));
-        pShader->uiByteCodeSize = (unsigned int)auiBufferSize;
-        memcpy_s(pShader + 1, auiBufferSize, apBuffer, auiBufferSize);
+        pshader->uiByteCodeSize = (unsigned int)auiBufferSize;
+        memcpy_s(pshader + 1, auiBufferSize, apBuffer, auiBufferSize);
 
-        pShader->uiID = auiID;
-        pShader->uiShaderDesc = auiShaderDesc;
+        pshader->uiID = auiID;
+        pshader->uiShaderDesc = auiShaderDesc;
         if (apConstantTable) {
-            memcpy_s(pShader->ConstantTable, sizeof(pShader->ConstantTable), apConstantTable, sizeof(pShader->ConstantTable));
+            memcpy_s(pshader->ConstantTable, sizeof(pshader->ConstantTable), apConstantTable, sizeof(pshader->ConstantTable));
         } else {
-            memset(pShader->ConstantTable, 0, sizeof(pShader->ConstantTable));
+            memset(pshader->ConstantTable, 0, sizeof(pshader->ConstantTable));
         }
 
         if (apConstantBuffer) {
             for (int i = 0; i < 3; ++i) {
                 if (apConstantBuffer[i]) {
-                    pShader->ConstantBuffers[i].uiData = apConstantBuffer[i];
+                    pshader->ConstantBuffers[i].uiData = apConstantBuffer[i];
                 } else {
-                    pShader->ConstantBuffers[i].uiData = 0;
-                    pShader->ConstantBuffers[i].pBuffer = &VS_CB_SCRATCH;
+                    pshader->ConstantBuffers[i].uiData = 0;
+                    pshader->ConstantBuffers[i].pBuffer = &VS_CB_SCRATCH;
                 }
             }
         } else {
             for (int i = 0; i < 3; ++i) {
-                pShader->ConstantBuffers[i].uiData = 0;
-                pShader->ConstantBuffers[i].pBuffer = &VS_CB_SCRATCH;
+                pshader->ConstantBuffers[i].uiData = 0;
+                pshader->ConstantBuffers[i].pBuffer = &VS_CB_SCRATCH;
             }
         }
 
         void** ppVtbl = *(void***)BSGraphics_pDevice;
-        ((CreateVertexShaderProc)ppVtbl[12])(BSGraphics_pDevice, apBuffer, auiBufferSize, nullptr, &pShader->pShader);
+        ((CreateVertexShaderProc)ppVtbl[12])(BSGraphics_pDevice, apBuffer, auiBufferSize, nullptr, &pshader->pShader);
     }
 
-    return pShader;
+    return pshader;
 }
 }   // namespace ns_BSGraphics_Renderer_CreateVertexShaderFromBuffer
 
@@ -11022,7 +11022,7 @@ struct Renderer {
 };
 
 Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
-    Shader* s = 0;
+    Shader* pshader = 0;
     if (stream->valid) {
         void* traits = stream->streamTraits;
         uint32_t uicheck;
@@ -11030,37 +11030,37 @@ Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
         if (uicheck == 0x11223344) {
             uint32_t size;
             BSIOStreamTraits_Read(traits, &size, 4);
-            s = BSGraphics_AllocateUCodeBuffer(size + 0x88);
-            s->size = size;
-            BSIOStreamTraits_Read(traits, s, 4);
-            BSIOStreamTraits_Read(traits, &s->f60, 8);
-            BSIOStreamTraits_Read(traits, s->f68, 0x20);
+            pshader = BSGraphics_AllocateUCodeBuffer(size + 0x88);
+            pshader->size = size;
+            BSIOStreamTraits_Read(traits, pshader, 4);
+            BSIOStreamTraits_Read(traits, &pshader->f60, 8);
+            BSIOStreamTraits_Read(traits, pshader->f68, 0x20);
             uint8_t constantBuffers[4];
             BSIOStreamTraits_Read(traits, constantBuffers, 4);
-            BSIOStreamTraits_Read(traits, s->bytecode, size);
+            BSIOStreamTraits_Read(traits, pshader->bytecode, size);
             if (constantBuffers[0]) {
-                s->f18 = constantBuffers[0];
+                pshader->f18 = constantBuffers[0];
             } else {
-                s->f18 = 0;
-                s->f20 = SCRATCH_BSGraphicsRenderer;
+                pshader->f18 = 0;
+                pshader->f20 = SCRATCH_BSGraphicsRenderer;
             }
             if (constantBuffers[1]) {
-                s->f30 = constantBuffers[1];
+                pshader->f30 = constantBuffers[1];
             } else {
-                s->f30 = 0;
-                s->f38 = SCRATCH_BSGraphicsRenderer;
+                pshader->f30 = 0;
+                pshader->f38 = SCRATCH_BSGraphicsRenderer;
             }
             if (constantBuffers[2]) {
-                s->f48 = constantBuffers[2];
+                pshader->f48 = constantBuffers[2];
             } else {
-                s->f48 = 0;
-                s->f50 = SCRATCH_BSGraphicsRenderer;
+                pshader->f48 = 0;
+                pshader->f50 = SCRATCH_BSGraphicsRenderer;
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* bc, uint32_t sz, void* linkage, void** out);
-            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[16]))(BSGraphics_pDevice, s->bytecode, size, 0, &s->dxShader);
+            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[16]))(BSGraphics_pDevice, pshader->bytecode, size, 0, &pshader->dxShader);
         }
     }
-    return s;
+    return pshader;
 }
 }   // namespace ns_BSGraphics_Renderer_CreateHullShaderFromStream
 
@@ -11107,7 +11107,7 @@ struct Renderer {
 };
 
 Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
-    Shader* s = 0;
+    Shader* pshader = 0;
     if (stream->valid) {
         void* traits = stream->streamTraits;
         uint32_t uicheck;
@@ -11115,37 +11115,37 @@ Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
         if (uicheck == 0x11223344) {
             uint32_t size;
             BSIOStreamTraits_Read(traits, &size, 4);
-            s = BSGraphics_AllocateUCodeBuffer(size + 0x88);
-            s->size = size;
-            BSIOStreamTraits_Read(traits, s, 4);
-            BSIOStreamTraits_Read(traits, &s->f60, 8);
-            BSIOStreamTraits_Read(traits, s->f68, 0x20);
+            pshader = BSGraphics_AllocateUCodeBuffer(size + 0x88);
+            pshader->size = size;
+            BSIOStreamTraits_Read(traits, pshader, 4);
+            BSIOStreamTraits_Read(traits, &pshader->f60, 8);
+            BSIOStreamTraits_Read(traits, pshader->f68, 0x20);
             uint8_t constantBuffers[4];
             BSIOStreamTraits_Read(traits, constantBuffers, 4);
-            BSIOStreamTraits_Read(traits, s->bytecode, size);
+            BSIOStreamTraits_Read(traits, pshader->bytecode, size);
             if (constantBuffers[0]) {
-                s->f18 = constantBuffers[0];
+                pshader->f18 = constantBuffers[0];
             } else {
-                s->f18 = 0;
-                s->f20 = SCRATCH_BSGraphicsRenderer_2;
+                pshader->f18 = 0;
+                pshader->f20 = SCRATCH_BSGraphicsRenderer_2;
             }
             if (constantBuffers[1]) {
-                s->f30 = constantBuffers[1];
+                pshader->f30 = constantBuffers[1];
             } else {
-                s->f30 = 0;
-                s->f38 = SCRATCH_BSGraphicsRenderer_2;
+                pshader->f30 = 0;
+                pshader->f38 = SCRATCH_BSGraphicsRenderer_2;
             }
             if (constantBuffers[2]) {
-                s->f48 = constantBuffers[2];
+                pshader->f48 = constantBuffers[2];
             } else {
-                s->f48 = 0;
-                s->f50 = SCRATCH_BSGraphicsRenderer_2;
+                pshader->f48 = 0;
+                pshader->f50 = SCRATCH_BSGraphicsRenderer_2;
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* bc, uint32_t sz, void* linkage, void** out);
-            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[17]))(BSGraphics_pDevice, s->bytecode, size, 0, &s->dxShader);
+            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[17]))(BSGraphics_pDevice, pshader->bytecode, size, 0, &pshader->dxShader);
         }
     }
-    return s;
+    return pshader;
 }
 }   // namespace ns_BSGraphics_Renderer_CreateDomainShaderFromStream
 
@@ -11221,35 +11221,35 @@ public:
 PixelShader* Renderer::CreatePixelShaderFromBuffer(const void* apBuffer, size_t auiBufferSize,
     unsigned int auiID, unsigned char* apConstantBuffers, unsigned char* apConstantTable)
 {
-    PixelShader* shader = 0;
+    PixelShader* pshader = 0;
     if (apBuffer && auiBufferSize) {
-        shader = static_cast<PixelShader*>(
+        pshader = static_cast<PixelShader*>(
             MemoryManager::GetSingleton().Allocate(sizeof(PixelShader), 0, false));
-        shader->uiID = auiID;
+        pshader->uiID = auiID;
         if (apConstantTable)
-            memcpy_s(shader->ConstantTable, sizeof(shader->ConstantTable), apConstantTable, sizeof(shader->ConstantTable));
+            memcpy_s(pshader->ConstantTable, sizeof(pshader->ConstantTable), apConstantTable, sizeof(pshader->ConstantTable));
         else
-            memset(shader->ConstantTable, 0, sizeof(shader->ConstantTable));
+            memset(pshader->ConstantTable, 0, sizeof(pshader->ConstantTable));
 
         if (apConstantBuffers) {
             for (unsigned int i = 0; i < 3; ++i) {
                 if (apConstantBuffers[i]) {
-                    shader->ConstantBuffers[i].pBuffer = reinterpret_cast<ID3D11Buffer*>(static_cast<uintptr_t>(apConstantBuffers[i]));
+                    pshader->ConstantBuffers[i].pBuffer = reinterpret_cast<ID3D11Buffer*>(static_cast<uintptr_t>(apConstantBuffers[i]));
                 } else {
-                    shader->ConstantBuffers[i].pBuffer = 0;
-                    shader->ConstantBuffers[i].pData = PS_CB_SCRATCH;
+                    pshader->ConstantBuffers[i].pBuffer = 0;
+                    pshader->ConstantBuffers[i].pData = PS_CB_SCRATCH;
                 }
             }
         } else {
             for (unsigned int i = 0; i < 3; ++i) {
-                shader->ConstantBuffers[i].pBuffer = 0;
-                shader->ConstantBuffers[i].pData = PS_CB_SCRATCH;
+                pshader->ConstantBuffers[i].pBuffer = 0;
+                pshader->ConstantBuffers[i].pData = PS_CB_SCRATCH;
             }
         }
 
-        BSGraphics_pDevice->CreatePixelShader(apBuffer, auiBufferSize, 0, &shader->pShader);
+        BSGraphics_pDevice->CreatePixelShader(apBuffer, auiBufferSize, 0, &pshader->pShader);
     }
-    return shader;
+    return pshader;
 }
 }
 }   // namespace ns_BSGraphics_Renderer_CreatePixelShaderFromBuffer
@@ -11308,45 +11308,45 @@ struct Renderer {
 };
 
 PixelShader* Renderer::CreatePixelShaderFromStream(BSIStream* stream) {
-    PixelShader* s = 0;
+    PixelShader* pshader = 0;
     if (stream->valid) {
         void* traits = stream->streamTraits;
         uint32_t uicheck;
         BSIOStreamTraits_Read(traits, &uicheck, 4);
         if (uicheck == 0x11223344) {
-            s = BSGraphics_CreatePixelShader();
+            pshader = BSGraphics_CreatePixelShader();
             uint32_t uibcSize;
             BSIOStreamTraits_Read(traits, &uibcSize, 4);
-            BSIOStreamTraits_Read(traits, s, 4);
-            BSIOStreamTraits_Read(traits, s->f58, 0x20);
-            uint8_t flags[4];
-            BSIOStreamTraits_Read(traits, flags, 4);
+            BSIOStreamTraits_Read(traits, pshader, 4);
+            BSIOStreamTraits_Read(traits, pshader->f58, 0x20);
+            uint8_t constantBuffers[4];
+            BSIOStreamTraits_Read(traits, constantBuffers, 4);
             void* bc = ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(GetMemMgr()), uibcSize, 8);
             BSIOStreamTraits_Read(traits, bc, uibcSize);
-            if (flags[0]) {
-                s->f10 = flags[0];
+            if (constantBuffers[0]) {
+                pshader->f10 = constantBuffers[0];
             } else {
-                s->f10 = 0;
-                s->f18 = PS_CB_SCRATCH;
+                pshader->f10 = 0;
+                pshader->f18 = PS_CB_SCRATCH;
             }
-            if (flags[1]) {
-                s->f28 = flags[1];
+            if (constantBuffers[1]) {
+                pshader->f28 = constantBuffers[1];
             } else {
-                s->f28 = 0;
-                s->f30 = PS_CB_SCRATCH;
+                pshader->f28 = 0;
+                pshader->f30 = PS_CB_SCRATCH;
             }
-            if (flags[2]) {
-                s->f40 = flags[2];
+            if (constantBuffers[2]) {
+                pshader->f40 = constantBuffers[2];
             } else {
-                s->f40 = 0;
-                s->f48 = PS_CB_SCRATCH;
+                pshader->f40 = 0;
+                pshader->f48 = PS_CB_SCRATCH;
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* bc, uint32_t sz, void* linkage, void** out);
-            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[15]))(BSGraphics_pDevice, bc, uibcSize, 0, &s->dxShader);
+            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[15]))(BSGraphics_pDevice, bc, uibcSize, 0, &pshader->dxShader);
             ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(GetMemMgr()), bc);
         }
     }
-    return s;
+    return pshader;
 }
 }   // namespace ns_BSGraphics_Renderer_CreatePixelShaderFromStream
 
@@ -11496,7 +11496,7 @@ struct Renderer {
 };
 
 Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
-    Shader* s = 0;
+    Shader* pshader = 0;
     if (stream->valid) {
         void* traits = stream->streamTraits;
         uint32_t uicheck;
@@ -11504,37 +11504,37 @@ Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
         if (uicheck == 0x11223344) {
             uint32_t size;
             BSIOStreamTraits_Read(traits, &size, 4);
-            s = BSGraphics_AllocateUCodeBuffer(size + 0x88);
-            s->size = size;
-            BSIOStreamTraits_Read(traits, s, 4);
-            BSIOStreamTraits_Read(traits, &s->f60, 8);
-            BSIOStreamTraits_Read(traits, s->f68, 0x20);
+            pshader = BSGraphics_AllocateUCodeBuffer(size + 0x88);
+            pshader->size = size;
+            BSIOStreamTraits_Read(traits, pshader, 4);
+            BSIOStreamTraits_Read(traits, &pshader->f60, 8);
+            BSIOStreamTraits_Read(traits, pshader->f68, 0x20);
             uint8_t constantBuffers[4];
             BSIOStreamTraits_Read(traits, constantBuffers, 4);
-            BSIOStreamTraits_Read(traits, s->bytecode, size);
+            BSIOStreamTraits_Read(traits, pshader->bytecode, size);
             if (constantBuffers[0]) {
-                s->f18 = constantBuffers[0];
+                pshader->f18 = constantBuffers[0];
             } else {
-                s->f18 = 0;
-                s->f20 = SCRATCH_BSGraphicsRenderer_3;
+                pshader->f18 = 0;
+                pshader->f20 = SCRATCH_BSGraphicsRenderer_3;
             }
             if (constantBuffers[1]) {
-                s->f30 = constantBuffers[1];
+                pshader->f30 = constantBuffers[1];
             } else {
-                s->f30 = 0;
-                s->f38 = SCRATCH_BSGraphicsRenderer_3;
+                pshader->f30 = 0;
+                pshader->f38 = SCRATCH_BSGraphicsRenderer_3;
             }
             if (constantBuffers[2]) {
-                s->f48 = constantBuffers[2];
+                pshader->f48 = constantBuffers[2];
             } else {
-                s->f48 = 0;
-                s->f50 = SCRATCH_BSGraphicsRenderer_3;
+                pshader->f48 = 0;
+                pshader->f50 = SCRATCH_BSGraphicsRenderer_3;
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* bc, uint32_t sz, void* linkage, void** out);
-            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[18]))(BSGraphics_pDevice, s->bytecode, size, 0, &s->dxShader);
+            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[18]))(BSGraphics_pDevice, pshader->bytecode, size, 0, &pshader->dxShader);
         }
     }
-    return s;
+    return pshader;
 }
 }   // namespace ns_BSGraphics_Renderer_CreateComputeShaderFromStream
 
@@ -12800,9 +12800,9 @@ public:
 // src: reasoned; asks the source the argument points to for a value (slot 7) and returns it. Name unknown.
 void* BSGraphics_Renderer_GetScaleformTextureType(void* unused, ID3D11View* const* source)
 {
-    void* result;
-    (*source)->GetResource(&result);
-    return result;
+    void* ptex;
+    (*source)->GetResource(&ptex);
+    return ptex;
 }
 }   // namespace ns_BSGraphics_Renderer_GetScaleformTextureType
 
@@ -16313,8 +16313,8 @@ namespace BSGraphics {
 void ShutdownEventQueries()
 {
     EventQueryQueue& queries = EventQueryPool;
-    for (ID3D11Query* query = queries.Next(); query; query = queries.Pop())
-        query->Release();
+    for (ID3D11Query* pquery = queries.Next(); pquery; pquery = queries.Pop())
+        pquery->Release();
 }
 }
 }   // namespace ns_BSGraphics_ShutdownEventQueries
@@ -18150,10 +18150,10 @@ Texture* CreateTextureArrayHelper(D3D11_TEXTURE2D_DESC& arDesc, const TextureHea
     if (hr < 0 || !pD3DTex2D) return 0;
 
     BSGraphics_RegisterD3DTexture(pD3DTex2D);
-    Texture* tex = (Texture*)BSGraphics_CreateTexture(&arHeader, false);
-    *(void**)((char*)tex + 8) = pD3DTex2D;
-    *(char*)((char*)tex + 0x3c) = 0;
-    *(void**)((char*)tex + 0x10) = 0;
+    Texture* pbsgtex = (Texture*)BSGraphics_CreateTexture(&arHeader, false);
+    *(void**)((char*)pbsgtex + 8) = pD3DTex2D;
+    *(char*)((char*)pbsgtex + 0x3c) = 0;
+    *(void**)((char*)pbsgtex + 0x10) = 0;
 
     uint32_t flags = *(uint32_t*)((char*)&arDesc + 0x28);
     Desc20 SRVDesc = {};
@@ -18168,8 +18168,8 @@ Texture* CreateTextureArrayHelper(D3D11_TEXTURE2D_DESC& arDesc, const TextureHea
         SRVDesc.d = *(uint32_t*)((char*)&arDesc + 0xc);
     }
 
-    ((void (*)(void*, void*, void*, void*))(*(void***)BSGraphics_pDevice)[0x38 / 8])(BSGraphics_pDevice, pD3DTex2D, &SRVDesc, tex);
-    return tex;
+    ((void (*)(void*, void*, void*, void*))(*(void***)BSGraphics_pDevice)[0x38 / 8])(BSGraphics_pDevice, pD3DTex2D, &SRVDesc, pbsgtex);
+    return pbsgtex;
 }
 }
 }   // namespace ns_BSGraphics_CreateTextureArrayHelper
@@ -18294,11 +18294,11 @@ void BSCoreMessage_DebugString(const char* format, const char* text);
 // BSGraphics::`anonymous namespace'::DebugPrintLastComError
 void BSGraphics_DebugPrintLastComError()  // src: PC_PDB_2019 0x141d192a0
 {
-    HRESULT lastError = (HRESULT)GetLastError();
-    if (lastError > 0)
-        lastError = (HRESULT)((unsigned short)lastError | 0x80070000u);
+    HRESULT err = (HRESULT)GetLastError();
+    if (err > 0)
+        err = (HRESULT)((unsigned short)err | 0x80070000u);
 
-    _com_error cerr(lastError);
+    _com_error cerr(err);
     BSCoreMessage_DebugString(str_Last_Win32_COM_error_s, cerr.ErrorMessage());
 }
 }   // namespace ns_BSGraphics_DebugPrintLastComError
@@ -18334,19 +18334,19 @@ bool BSGraphics_CopyBitmapToClipboard(const unsigned char* apBuf, unsigned int a
         return false;
     }
     auiBufLen -= 14;
-    void* memory = GlobalAlloc(2, auiBufLen);
-    if (!memory) {
+    void* result = GlobalAlloc(2, auiBufLen);
+    if (!result) {
         return false;
     }
-    void* locked = GlobalLock(memory);
+    void* locked = GlobalLock(result);
     memcpy(locked, apBuf + 14, auiBufLen);
-    GlobalUnlock(memory);
-    if (!SetClipboardData(8, memory)) {
+    GlobalUnlock(result);
+    if (!SetClipboardData(8, result)) {
         CloseClipboard();
         return false;
     }
     CloseClipboard();
-    GlobalFree(memory);
+    GlobalFree(result);
     return true;
 }
 }   // namespace ns_BSGraphics_CopyBitmapToClipboard
@@ -18409,9 +18409,9 @@ unsigned __int64 BSGraphics_GetShaderDesc(ID3D11ShaderReflection* apReflect, con
         {"TEXCOORD", 2, 0x401000f000000000ull},
         {"TEXCOORD", 4, 0x80200f0000000000ull}
     };
-    for (unsigned int input = 0; input < aShaderDesc.InputParameters; ++input) {
+    for (unsigned int i = 0; i < aShaderDesc.InputParameters; ++i) {
         D3D11_SIGNATURE_PARAMETER_DESC desc;
-        apReflect->GetInputParameterDesc(input, &desc);
+        apReflect->GetInputParameterDesc(i, &desc);
         for (unsigned int attr = 0; attr < 10; ++attr) {
             if (strcmp(desc.SemanticName, semantics[attr].semantic) == 0 &&
                 desc.SemanticIndex == semantics[attr].index) {
@@ -18576,15 +18576,15 @@ extern "C" void BSGraphics_CreateShaderCache_VertexShader(const char* apFilename
     }
     char pcachefilename[0x104];
     BSsprintf_char_uint64(pcachefilename, 0x104, "Data/ShaderCache/%s%X.vsc", apFilename, auiID);
-    void* file = CreateFileA(pcachefilename, 0x40000000U, 0, nullptr, 2, 0x80, nullptr);
-    if (file == reinterpret_cast<void*>(-1)) {
+    void* hFile = CreateFileA(pcachefilename, 0x40000000U, 0, nullptr, 2, 0x80, nullptr);
+    if (hFile == reinterpret_cast<void*>(-1)) {
         return;
     }
     uint32_t uibytesWritten;
     uint32_t uisize = apShader->uiByteCodeSize + 0x88;
-    WriteFile(file, &uisize, 4, &uibytesWritten, nullptr);
-    WriteFile(file, apShader, uisize, &uibytesWritten, nullptr);
-    CloseHandle(file);
+    WriteFile(hFile, &uisize, 4, &uibytesWritten, nullptr);
+    WriteFile(hFile, apShader, uisize, &uibytesWritten, nullptr);
+    CloseHandle(hFile);
 }
 }   // namespace ns_BSGraphics_CreateShaderCache_VertexShader
 
@@ -18643,25 +18643,25 @@ namespace BSGraphics
 // Opens the shader cache file; if its shader source is newer, closes it again and returns INVALID_HANDLE_VALUE.
 void* BSGraphics::IsCacheFileValid(const char* apCacheFilename, const char* apShaderFilename)
 {
-    HANDLE hCacheFile = CreateFileA(apCacheFilename, GENERIC_READ, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
-    if (hCacheFile != INVALID_HANDLE_VALUE)
+    HANDLE hfileCache = CreateFileA(apCacheFilename, GENERIC_READ, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+    if (hfileCache != INVALID_HANDLE_VALUE)
     {
-        HANDLE hShaderFile = CreateFileA(apShaderFilename, GENERIC_READ, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
-        if (hShaderFile != INVALID_HANDLE_VALUE)
+        HANDLE hfileShader = CreateFileA(apShaderFilename, GENERIC_READ, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+        if (hfileShader != INVALID_HANDLE_VALUE)
         {
             BY_HANDLE_FILE_INFORMATION cacheinfo;
             BY_HANDLE_FILE_INFORMATION shaderinfo;
-            GetFileInformationByHandle(hCacheFile, &cacheinfo);
-            GetFileInformationByHandle(hShaderFile, &shaderinfo);
+            GetFileInformationByHandle(hfileCache, &cacheinfo);
+            GetFileInformationByHandle(hfileShader, &shaderinfo);
             if (CompareFileTime(&shaderinfo.ftLastWriteTime, &cacheinfo.ftLastWriteTime) == 1)
             {
-                CloseHandle(hCacheFile);
-                hCacheFile = INVALID_HANDLE_VALUE;
+                CloseHandle(hfileCache);
+                hfileCache = INVALID_HANDLE_VALUE;
             }
-            CloseHandle(hShaderFile);
+            CloseHandle(hfileShader);
         }
     }
-    return hCacheFile;
+    return hfileCache;
 }
 }   // namespace ns_BSGraphics_IsCacheFileValid
 #pragma pop_macro("FILE_ATTRIBUTE_NORMAL")
@@ -18918,15 +18918,15 @@ void BSGraphics_CreateShaderCache_HullShader(const char* apFilename, uint32_t au
 
     char pcachefilename[0x104];
     FormatTextBuffer(pcachefilename, 0x104, "Data/ShaderCache/%s%X.hsc", apFilename, auiID);
-    HANDLE file = CreateFileA(pcachefilename, 0x40000000, 0, 0, 2, 0x80, 0);
-    if (file == (HANDLE)-1)
+    HANDLE hFile = CreateFileA(pcachefilename, 0x40000000, 0, 0, 2, 0x80, 0);
+    if (hFile == (HANDLE)-1)
         return;
 
     unsigned long uibytesWritten;
     unsigned long uisize = apShader->uiByteCodeSize + 0x88;
-    WriteFile(file, &uisize, 4, &uibytesWritten, 0);
-    WriteFile(file, apShader, uisize, &uibytesWritten, 0);
-    CloseHandle(file);
+    WriteFile(hFile, &uisize, 4, &uibytesWritten, 0);
+    WriteFile(hFile, apShader, uisize, &uibytesWritten, 0);
+    CloseHandle(hFile);
 }
 }   // namespace ns_BSGraphics_CreateShaderCache_HullShader
 
@@ -19445,13 +19445,13 @@ void BSGraphics_CreateShaderCache_ComputeShader(const char* apFilename, uint32_t
         char pcachefilename[0x104];
         uint32_t uibytesWritten;
         FormatTextBuffer(pcachefilename, 0x104, "Data/ShaderCache/%s%X.csc", apFilename, auiID);
-        void* file = CreateFileA(pcachefilename, 0x40000000, 0, 0, 2, 0x80, 0);
-        if (file != (void*)-1)
+        void* hFile = CreateFileA(pcachefilename, 0x40000000, 0, 0, 2, 0x80, 0);
+        if (hFile != (void*)-1)
         {
             uint32_t uisize = apShader->uiByteCodeSize + 0x88;
-            WriteFile(file, &uisize, 4, &uibytesWritten, 0);
-            WriteFile(file, apShader, uisize, &uibytesWritten, 0);
-            CloseHandle(file);
+            WriteFile(hFile, &uisize, 4, &uibytesWritten, 0);
+            WriteFile(hFile, apShader, uisize, &uibytesWritten, 0);
+            CloseHandle(hFile);
         }
     }
 }
@@ -19672,16 +19672,16 @@ void BSGraphics_CreateShaderCache_PixelShader(void* apFilename, unsigned int aui
     if (BSGraphics_bShaderCache_uValue_str != 0)
     {
         BSsprintf_char_uint64(pcachefilename, 0x104, "Data/ShaderCache/%s%X.psc", apFilename, auiID);
-        void* result2 = CreateFileA(pcachefilename, 0x40000000, 0, 0, 2, 0x80, 0);
-        if ((unsigned __int64)result2 != -1)
+        void* hFile = CreateFileA(pcachefilename, 0x40000000, 0, 0, 2, 0x80, 0);
+        if ((unsigned __int64)hFile != -1)
         {
-            WriteFile(result2, apShader, 0 + 0x78, uibytesWritten, 0);
+            WriteFile(hFile, apShader, 0 + 0x78, uibytesWritten, 0);
             int result4 = apByteCode->GetBufferSize();
             uisize = result4;
-            WriteFile(result2, &uisize, 0 + 4, uibytesWritten, 0);
+            WriteFile(hFile, &uisize, 0 + 4, uibytesWritten, 0);
             void* result6 = apByteCode->GetBufferPointer();
-            WriteFile(result2, result6, uisize, uibytesWritten, 0);
-            CloseHandle(result2);
+            WriteFile(hFile, result6, uisize, uibytesWritten, 0);
+            CloseHandle(hFile);
         }
     }
 }
@@ -20541,10 +20541,10 @@ uint64_t BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(uint64_t, uint64
 
 uint32_t AcquireTarget_2(uint64_t arCount, uint64_t arFreeTarget)
 {
-    const uint64_t callResult1 = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Next(arFreeTarget + 0x80);
-    if (!(callResult1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1);
-        BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(arFreeTarget + 0x300, callResult1);
+    const uint64_t freeTarget = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Next(arFreeTarget + 0x80);
+    if (!(freeTarget == 0)) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(freeTarget);
+        BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(arFreeTarget + 0x300, freeTarget);
         return value2;
     }
     const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(arCount)->fetch_add(1));
@@ -20559,10 +20559,10 @@ uint64_t BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(uint64_t, uint6
 
 uint32_t AcquireTarget_16(uint64_t arCount, uint64_t arFreeTarget)
 {
-    const uint64_t callResult1 = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next(arFreeTarget + 0x80);
-    if (!(callResult1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1);
-        BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(arFreeTarget + 0x380, callResult1);
+    const uint64_t freeTarget = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next(arFreeTarget + 0x80);
+    if (!(freeTarget == 0)) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(freeTarget);
+        BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(arFreeTarget + 0x380, freeTarget);
         return value2;
     }
     const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(arCount)->fetch_add(1));
@@ -20577,10 +20577,10 @@ uint64_t BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(uint64_t, uint
 
 uint32_t AcquireTarget_128(uint64_t arCount, uint64_t arFreeTarget)
 {
-    const uint64_t callResult1 = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Next(arFreeTarget + 0x200);
-    if (!(callResult1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1);
-        BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(arFreeTarget + 0xc00, callResult1);
+    const uint64_t freeTarget = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Next(arFreeTarget + 0x200);
+    if (!(freeTarget == 0)) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(freeTarget);
+        BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(arFreeTarget + 0xc00, freeTarget);
         return value2;
     }
     const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(arCount)->fetch_add(1));
@@ -22413,12 +22413,12 @@ struct Cls {
 
 extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_uint_256(Cls* self, uint32_t* apObj)
 {
-    void* slot = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Next(&self->unkC00[0]);
-    if (slot == nullptr) {
+    void* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Next(&self->unkC00[0]);
+    if (pallocedObj == nullptr) {
         return false;
     }
-    *static_cast<uint32_t*>(slot) = *apObj;
-    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(&self->ring[0], slot);
+    *static_cast<uint32_t*>(pallocedObj) = *apObj;
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(&self->ring[0], pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_uint_256
@@ -22436,12 +22436,12 @@ struct Cls {
 extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_uint_16(Cls* self, uint32_t* apObj)
 {
     void* base = self;
-    void* result = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next(static_cast<uint8_t*>(base) + 0x380);
-    if (result == nullptr) {
+    void* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next(static_cast<uint8_t*>(base) + 0x380);
+    if (pallocedObj == nullptr) {
         return false;
     }
-    *static_cast<uint32_t*>(result) = *apObj;
-    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(static_cast<uint8_t*>(base) + 0x80, result);
+    *static_cast<uint32_t*>(pallocedObj) = *apObj;
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(static_cast<uint8_t*>(base) + 0x80, pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_uint_16
@@ -23929,12 +23929,12 @@ bool BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(Pool* arena, BlockPage* blo
 // Releases the arena block holding the address.  src: reasoned name
 bool BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSGraphics(void* unused, uint64_t apPtr, Pool* arPool)
 {
-    BlockPage* head = arPool->pPageList;
-    if (head != NULL) {
-        BlockPage* block = head;
+    BlockPage* pstartPage = arPool->pPageList;
+    if (pstartPage != NULL) {
+        BlockPage* block = pstartPage;
         do {
-            uint64_t base = BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(block);
-            if (apPtr >= base && apPtr < base + 0x2000) {
+            uint64_t pblockStart = BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(block);
+            if (apPtr >= pblockStart && apPtr < pblockStart + 0x2000) {
                 if (BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(arPool, block, apPtr)) {
                     BSSmallBlockAllocatorUtil_Pool_RemovePage(arPool, block);
 
@@ -23948,7 +23948,7 @@ bool BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSGraphics(vo
             }
 
             block = block->pRight;
-        } while (block != head);
+        } while (block != pstartPage);
         return false;
     }
     return false;
@@ -24383,19 +24383,19 @@ struct ScatterKernel
 ScatterEntry* BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout(ScatterKernel* apKernel, ScatterEntry* apTable)
 {
     unsigned int uiFree = apKernel->uiFree;
-    ScatterEntry* result = nullptr;
+    ScatterEntry* presult = nullptr;
     if (uiFree != 0)
     {
-        unsigned int uiSizeMask = apKernel->uiSize - 1;
+        unsigned int uimask = apKernel->uiSize - 1;
         do
         {
-            apKernel->uiLastFree = uiSizeMask & (apKernel->uiLastFree - 1);
+            apKernel->uiLastFree = uimask & (apKernel->uiLastFree - 1);
             if (apTable[apKernel->uiLastFree].pNext == nullptr)
-                result = &apTable[apKernel->uiLastFree];
-        } while (result == nullptr);
+                presult = &apTable[apKernel->uiLastFree];
+        } while (presult == nullptr);
         apKernel->uiFree = uiFree - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout
 
@@ -24876,25 +24876,25 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long reserved = ring->readReserveIndex;
+    long i = ring->readReserveIndex;
     for (;;) {
-        if (reserved == ring->publishIndex)
+        if (i == ring->publishIndex)
             return 0;
-        if (_InterlockedCompareExchange(&ring->readReserveIndex, reserved + 1, reserved) == reserved)
+        if (_InterlockedCompareExchange(&ring->readReserveIndex, i + 1, i) == i)
             break;
-        reserved = ring->readReserveIndex;
+        i = ring->readReserveIndex;
     }
-    void* item = ring->slots[reserved & 0xff];
-    ring->slots[reserved & 0xff] = 0;
-    long read = ring->readIndex;
+    void* pelement = ring->slots[i & 0xff];
+    ring->slots[i & 0xff] = 0;
+    long j = ring->readIndex;
     while (!ring->slots[ring->readIndex & 0xff]) {
         if (ring->readIndex == ring->readReserveIndex)
             break;
-        if (_InterlockedCompareExchange(&ring->readIndex, read + 1, read) != read)
+        if (_InterlockedCompareExchange(&ring->readIndex, j + 1, j) != j)
             break;
-        read = ring->readIndex;
+        j = ring->readIndex;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Next
 
@@ -24913,25 +24913,25 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long reserved = ring->readReserveIndex;
+    long i = ring->readReserveIndex;
     for (;;) {
-        if (reserved == ring->publishIndex)
+        if (i == ring->publishIndex)
             return 0;
-        if (_InterlockedCompareExchange(&ring->readReserveIndex, reserved + 1, reserved) == reserved)
+        if (_InterlockedCompareExchange(&ring->readReserveIndex, i + 1, i) == i)
             break;
-        reserved = ring->readReserveIndex;
+        i = ring->readReserveIndex;
     }
-    void* item = ring->slots[reserved & 0x1f];
-    ring->slots[reserved & 0x1f] = 0;
-    long read = ring->readIndex;
+    void* pelement = ring->slots[i & 0x1f];
+    ring->slots[i & 0x1f] = 0;
+    long j = ring->readIndex;
     while (!ring->slots[ring->readIndex & 0x1f]) {
         if (ring->readIndex == ring->readReserveIndex)
             break;
-        if (_InterlockedCompareExchange(&ring->readIndex, read + 1, read) != read)
+        if (_InterlockedCompareExchange(&ring->readIndex, j + 1, j) != j)
             break;
-        read = ring->readIndex;
+        j = ring->readIndex;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next
 
@@ -24950,25 +24950,25 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long reserved = ring->readReserveIndex;
+    long i = ring->readReserveIndex;
     for (;;) {
-        if (reserved == ring->publishIndex)
+        if (i == ring->publishIndex)
             return 0;
-        if (_InterlockedCompareExchange(&ring->readReserveIndex, reserved + 1, reserved) == reserved)
+        if (_InterlockedCompareExchange(&ring->readReserveIndex, i + 1, i) == i)
             break;
-        reserved = ring->readReserveIndex;
+        i = ring->readReserveIndex;
     }
-    void* item = ring->slots[reserved & 0xff];
-    ring->slots[reserved & 0xff] = 0;
-    long read = ring->readIndex;
+    void* pelement = ring->slots[i & 0xff];
+    ring->slots[i & 0xff] = 0;
+    long j = ring->readIndex;
     while (!ring->slots[ring->readIndex & 0xff]) {
         if (ring->readIndex == ring->readReserveIndex)
             break;
-        if (_InterlockedCompareExchange(&ring->readIndex, read + 1, read) != read)
+        if (_InterlockedCompareExchange(&ring->readIndex, j + 1, j) != j)
             break;
-        read = ring->readIndex;
+        j = ring->readIndex;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Next
 
@@ -24987,32 +24987,32 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0x1ff);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0x1ff);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0x1ff] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 
 // @f4 0x141d20480  bscore/BSTScatterTable.h:148

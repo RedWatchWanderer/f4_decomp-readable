@@ -282,9 +282,9 @@ struct BSCRC32 {
 template <>
 uint32_t BSCRC32::CRC<uchar, 1>(uchar& data, uint32_t seed, BSIntToType<1>)
 {
-    uint32_t result;
-    BSCRC32_GenerateCRC(result, &data, 1, seed);
-    return result;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC(uiCRC, &data, 1, seed);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_unsigned_char_BSIntToType_1
 
@@ -875,18 +875,18 @@ struct UcharBSFixedStringEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UcharBSFixedStringEntry* UcharBSFixedStringEntryKernel::GetNewEntry(UcharBSFixedStringEntry* entries)
 {
-    UcharBSFixedStringEntry* entry = nullptr;
+    UcharBSFixedStringEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x1424e78b0  bscore/BSTScatterTable.h:1634

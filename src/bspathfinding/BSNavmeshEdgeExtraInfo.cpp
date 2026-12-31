@@ -37,9 +37,9 @@ void BSNavmeshTriangleEdgePortal_Read(void* member, BSPathingStreamRead* stream)
 // (BSNavmeshTriangleEdgePortal_Read).
 void BSNavmeshEdgeExtraInfo_Read(uint32_t* object, BSPathingStreamRead& arStream)
 {
-    uint32_t value;
-    arStream.Read(&value);
-    object[0] = value;
+    uint32_t itype;
+    arStream.Read(&itype);
+    object[0] = itype;
     BSNavmeshTriangleEdgePortal_Read(object + 1, &arStream);
 }
 

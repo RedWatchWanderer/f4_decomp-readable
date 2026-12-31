@@ -584,12 +584,12 @@ struct FixedString {
 
 bool FixedString::operator_eq_BSFixedString_char(const char* apRhs) const
 {
-    bool result = false;
+    bool bresult = false;
     if (!c_str())
-        result = apRhs == 0;
+        bresult = apRhs == 0;
     else if (apRhs)
-        result = _stricmp(c_str(), apRhs) == 0;
-    return result;
+        bresult = _stricmp(c_str(), apRhs) == 0;
+    return bresult;
 }
 }   // namespace ns_operator_eq_BSFixedString_char
 
@@ -1968,7 +1968,7 @@ void BSStringPool_Entry_CreateIndirect(Entry** apResult, Entry* apTarget, uint16
         old = _InterlockedCompareExchange((long*)&apTarget->flags, old + 1, old);
     } while (old != seen);
 
-    Entry** table = GetBucketTable_BSFixedString();
+    Entry** bucketTable = GetBucketTable_BSFixedString();
     if (ausCRC == (uint16_t)(apTarget->flags >> 16))
     {
         entry->next = apTarget->next;
@@ -1976,8 +1976,8 @@ void BSStringPool_Entry_CreateIndirect(Entry** apResult, Entry* apTarget, uint16
     }
     else
     {
-        entry->next = table[ausCRC];
-        table[ausCRC] = entry;
+        entry->next = bucketTable[ausCRC];
+        bucketTable[ausCRC] = entry;
     }
     *apResult = entry;
 }
@@ -2337,41 +2337,41 @@ __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 
 extern "C" bool FindEntry_char(ChainedEntry** apResult, const char* apString, uint16_t ausCRC, bool abCaseSensitive) {
     ChainedEntry** table = GetBucketTable_BSFixedString();
-    ChainedEntry* e = table[ausCRC];
+    ChainedEntry* pentry = table[ausCRC];
     if (abCaseSensitive) {
-        while (e) {
-            if (e->IsNarrow()) {
-                const char* s = e->IsChained() ? BSStringPool_Entry_GetStringC(e->extData) : e->inlineStr;
+        while (pentry) {
+            if (pentry->IsNarrow()) {
+                const char* s = pentry->IsChained() ? BSStringPool_Entry_GetStringC(pentry->extData) : pentry->inlineStr;
                 if (strcmp(s, apString) == 0) {
                     break;
                 }
             }
-            e = e->next;
+            pentry = pentry->next;
         }
     } else {
-        while (e) {
-            if (e->IsNarrow()) {
-                const char* s = e->IsChained() ? BSStringPool_Entry_GetStringC(e->extData) : e->inlineStr;
+        while (pentry) {
+            if (pentry->IsNarrow()) {
+                const char* s = pentry->IsChained() ? BSStringPool_Entry_GetStringC(pentry->extData) : pentry->inlineStr;
                 if (_stricmp(s, apString) == 0) {
                     break;
                 }
             }
-            e = e->next;
+            pentry = pentry->next;
         }
     }
-    *apResult = e;
-    if (e) {
-        uint32_t cur = (uint32_t)e->flags;
+    *apResult = pentry;
+    if (pentry) {
+        uint32_t cur = (uint32_t)pentry->flags;
         uint32_t prev;
         do {
             prev = cur;
             if ((prev & 0x3fff) >= 0x3fff) {
                 break;
             }
-            cur = (uint32_t)_InterlockedCompareExchange(&e->flags, (long)(prev + 1), (long)prev);
+            cur = (uint32_t)_InterlockedCompareExchange(&pentry->flags, (long)(prev + 1), (long)prev);
         } while (cur != prev);
     }
-    return e != 0;
+    return pentry != 0;
 }
 }   // namespace ns_FindEntry_char
 
@@ -2416,37 +2416,37 @@ namespace {
 bool FindEntry(BSStringPool::Entry*& apResult, const wchar_t* apString,
                unsigned short ausCRC, bool abCaseSensitive)
 {
-    BSStringPool::Entry* pEntry = GetBucketTable_BSFixedString()[ausCRC];
+    BSStringPool::Entry* pentry = GetBucketTable_BSFixedString()[ausCRC];
 
     if (abCaseSensitive)
     {
-        while (pEntry)
+        while (pentry)
         {
-            if (pEntry->HasString())
+            if (pentry->HasString())
             {
-                if (wcscmp(pEntry->GetData(), apString) == 0)
+                if (wcscmp(pentry->GetData(), apString) == 0)
                     break;
             }
-            pEntry = pEntry->pLeft;
+            pentry = pentry->pLeft;
         }
     }
     else
     {
-        while (pEntry)
+        while (pentry)
         {
-            if (pEntry->HasString())
+            if (pentry->HasString())
             {
-                if (_wcsicmp(pEntry->GetData(), apString) == 0)
+                if (_wcsicmp(pentry->GetData(), apString) == 0)
                     break;
             }
-            pEntry = pEntry->pLeft;
+            pentry = pentry->pLeft;
         }
     }
 
-    apResult = pEntry;
-    if (pEntry)
+    apResult = pentry;
+    if (pentry)
     {
-        unsigned int uiFlags = pEntry->uiFlags;
+        unsigned int uiFlags = pentry->uiFlags;
         unsigned int uiOld;
         do
         {
@@ -2454,10 +2454,10 @@ bool FindEntry(BSStringPool::Entry*& apResult, const wchar_t* apString,
             if ((uiFlags & 0x3fff) >= 0x3fff)
                 break;
             uiFlags = (unsigned int)_InterlockedCompareExchange(
-                (long*)&pEntry->uiFlags, (long)(uiOld + 1), (long)uiOld);
+                (long*)&pentry->uiFlags, (long)(uiOld + 1), (long)uiOld);
         } while (uiFlags != uiOld);
     }
-    return pEntry != 0;
+    return pentry != 0;
 }
 }
 }   // namespace ns_FindEntry_wchar_t
@@ -3014,9 +3014,9 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 void BucketTable_AlignedLock_AcquireRead(uint32_t* lock, uint32_t* arSleeper) {
     long* p = (long*)lock;
     long old = *p;
-    long cleared = old & 0x7FFFFFFF;
-    old = _InterlockedCompareExchange(p, cleared + 1, cleared);
-    if (old == cleared)
+    long uioldLockCount = old & 0x7FFFFFFF;
+    old = _InterlockedCompareExchange(p, uioldLockCount + 1, uioldLockCount);
+    if (old == uioldLockCount)
         return;
     for (;;) {
         if (old < 0) {
@@ -3029,9 +3029,9 @@ void BucketTable_AlignedLock_AcquireRead(uint32_t* lock, uint32_t* arSleeper) {
             }
             old = *p;
         }
-        cleared = old & 0x7FFFFFFF;
-        old = _InterlockedCompareExchange(p, cleared + 1, cleared);
-        if (old == cleared)
+        uioldLockCount = old & 0x7FFFFFFF;
+        old = _InterlockedCompareExchange(p, uioldLockCount + 1, uioldLockCount);
+        if (old == uioldLockCount)
             break;
     }
 }
@@ -3222,13 +3222,13 @@ struct AlignedLock {
 };
 
 void AlignedLock::LockForRead() {
-    uint32_t spins = 0;
+    uint32_t sleeper = 0;
     long expected = (long)((uint32_t)raw & 0x7FFFFFFFu);
     long prev = _InterlockedCompareExchange(&raw, expected + 1, expected);
     while (prev != expected) {
         if (prev < 0) {
-            if (spins < 10000) {
-                ++spins;
+            if (sleeper < 10000) {
+                ++sleeper;
                 Sleep(0);
             } else {
                 Sleep(1);
@@ -3256,12 +3256,12 @@ struct AlignedLock
 // Takes the lock for writing, spinning (then sleeping) until no reader or writer holds it.
 void AlignedLock::BucketTable_AlignedLock_LockForWrite()
 {
-    uint32_t spinCount = 0;
+    uint32_t sleeper = 0;
     while (_InterlockedCompareExchange(&lockWord, (long)0x80000000, 0) != 0)
     {
-        if (spinCount < 10000)
+        if (sleeper < 10000)
         {
-            ++spinCount;
+            ++sleeper;
             Sleep(0);
         }
         else

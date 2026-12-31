@@ -950,9 +950,9 @@ void BSClothExtraData_ReleaseInstances(void*);
 
 int Actor_lambda_7144bcd0_operator_call(void*, void* apObj)
 {
-    void* result = NiObjectNET_GetExtraData(apObj, BSClothExtraData_ExtraDataStr);
-    if (result != 0) {
-        BSClothExtraData_ReleaseInstances(result);
+    void* pclothExtraData = NiObjectNET_GetExtraData(apObj, BSClothExtraData_ExtraDataStr);
+    if (pclothExtraData != 0) {
+        BSClothExtraData_ReleaseInstances(pclothExtraData);
     }
     return BSVisit::Continue;
 }
@@ -984,10 +984,10 @@ extern char BSClothExtraData_ExtraDataStr[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_ff58aef5_operator_call(char* self, char* apObj)
 {
-    char* result1 = NiObjectNET_GetExtraData(apObj, BSClothExtraData_ExtraDataStr);
-    if (result1 != 0) {
+    char* pclothExtra = NiObjectNET_GetExtraData(apObj, BSClothExtraData_ExtraDataStr);
+    if (pclothExtra != 0) {
         char* value2 = *reinterpret_cast<char**>(self);
-        BSClothExtraData_SetWorld(result1, value2);
+        BSClothExtraData_SetWorld(pclothExtra, value2);
     }
     return BSVisit::Continue;
 }
@@ -10667,11 +10667,11 @@ void BSTArray_ForEach_lambda_1f3cc53e(char*, char*);
 void MagicTarget_ForEachActiveEffect_lambda_1f3cc53e(char* self, char* arFunc)
 {
     char* value1 = *reinterpret_cast<char**>(self);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
-    if (result2 != 0) {
-        *((result2 + 0x18)) += 1;
-        BSTArray_ForEach_lambda_1f3cc53e(result2, arFunc);
-        *((result2 + 0x18)) -= 1;
+    char* plist = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
+    if (plist != 0) {
+        *((plist + 0x18)) += 1;
+        BSTArray_ForEach_lambda_1f3cc53e(plist, arFunc);
+        *((plist + 0x18)) -= 1;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_1f3cc53e
@@ -11706,8 +11706,8 @@ void Actor_ForEachCastingSource_LoadGameMagicCasterVisitor(void* pUnused, LoadGa
     (void)pUnused;
 
     bool bContinue = true;
-    for (int i = 0; i < 4 && bContinue; i++)
-        bContinue = visitor->m_pVTable->slot1(visitor, i);
+    for (int esource = 0; esource < 4 && bContinue; esource++)
+        bContinue = visitor->m_pVTable->slot1(visitor, esource);
 }
 }   // namespace ns_Actor_ForEachCastingSource_LoadGameMagicCasterVisitor
 
@@ -11722,11 +11722,11 @@ struct RevertSelectedSpellFunctor
 void Actor_ForEachCastingSource_RevertSelectedSpellFunctor(void* self, RevertSelectedSpellFunctor* visitor)
 {
     bool ok = true;
-    for (int i = 0; i < 4; ++i)
+    for (int esource = 0; esource < 4; ++esource)
     {
         if (!ok)
             break;
-        ok = visitor->V1(i);
+        ok = visitor->V1(esource);
     }
 }
 }   // namespace ns_Actor_ForEachCastingSource_RevertSelectedSpellFunctor
@@ -11741,11 +11741,11 @@ struct SaveGameMagicCasterVisitor
 void Actor_ForEachCastingSource_SaveGameMagicCasterVisitor(void* self, SaveGameMagicCasterVisitor* obj)
 {
     bool ok = true;
-    for (int i = 0; i < 4; ++i)
+    for (int esource = 0; esource < 4; ++esource)
     {
         if (!ok)
             break;
-        ok = obj->V1(i);
+        ok = obj->V1(esource);
     }
 }
 
@@ -11995,13 +11995,13 @@ struct NiNode
 LocalForEachResult NiNode::NiNode_ForEachChild_lambda_6bdf3dfc(Functor& aFunctor)
 {
     LocalForEachResult eResult = kContinue;
-    for (unsigned int i = 0; eResult == kContinue; ++i)
+    for (unsigned int uicurChild = 0; eResult == kContinue; ++uicurChild)
     {
-        if (i >= m_kChildren_m_usSize)
+        if (uicurChild >= m_kChildren_m_usSize)
         {
             break;
         }
-        eResult = aFunctor(m_kChildren_m_pBase[i]);
+        eResult = aFunctor(m_kChildren_m_pBase[uicurChild]);
     }
     return eResult;
 }

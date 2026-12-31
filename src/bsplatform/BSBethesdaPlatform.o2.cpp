@@ -558,10 +558,10 @@ namespace BSPlatform
     // src: PC_PDB_2019 0x1425729c0
     uint64_t BSBethesdaPlatform::LoginAsync(const char* apUsername, const char* apPassword, LoginCallback aCallback)
     {
-        uint64_t result = (uint64_t)-1;
+        uint64_t uirequestId = (uint64_t)-1;
         if (bEnablePlatform && pAccountManager)
-            result = pAccountManager->LoginAsync(apUsername, apPassword, aCallback);
-        return result;
+            uirequestId = pAccountManager->LoginAsync(apUsername, apPassword, aCallback);
+        return uirequestId;
     }
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_LoginAsync
@@ -598,11 +598,11 @@ struct Platform {
 // Forwards LoginSteamAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142572ae0
 uint64_t Platform::LoginSteamAsync(void* apAppTicket, uint64_t auiTicketSize, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSBNetAccountManager_LoginSteamAsync(pMgr, apAppTicket, auiTicketSize, aCallback);
+        uirequestId = BSPlatform_BSBNetAccountManager_LoginSteamAsync(pMgr, apAppTicket, auiTicketSize, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -643,10 +643,10 @@ public:
 
 uint64_t BSBethesdaPlatform::LoginPS4Async(std::function<void(BNetResult, uint64_t)> aCallback)
 {
-    uint64_t result = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (m_bReady && m_pAccountManager)
-        result = m_pAccountManager->LoginPS4Async(aCallback);
-    return result;
+        uirequestId = m_pAccountManager->LoginPS4Async(aCallback);
+    return uirequestId;
 }
 }  // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_LoginPS4Async
@@ -683,11 +683,11 @@ struct Platform {
 // Forwards LoginXboxOneAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142572d00
 uint64_t Platform::LoginXboxOneAsync(Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSBNetAccountManager_LoginXboxOneAsync(pMgr, aCallback);
+        uirequestId = BSPlatform_BSBNetAccountManager_LoginXboxOneAsync(pMgr, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -781,10 +781,10 @@ namespace BSPlatform
 
     unsigned __int64 BSBethesdaPlatform::CreateQuickAccountAsync(const BSBNetAccountInfo& arAccountInfo, std::function<void (BNetResult, unsigned __int64)> aCallback)
     {
-        unsigned __int64 id = (unsigned __int64)-1;
+        unsigned __int64 uirequestId = (unsigned __int64)-1;
         if (bEnablePlatform && pAccountManager)
-            id = pAccountManager->CreateQuickAccountAsync(arAccountInfo, aCallback);
-        return id;
+            uirequestId = pAccountManager->CreateQuickAccountAsync(arAccountInfo, aCallback);
+        return uirequestId;
     }
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_CreateQuickAccountAsync
@@ -830,12 +830,12 @@ public:
 // BSBethesdaPlatform::IsAccountLinkableAsync: forwards the request to the account manager when the platform is on.
 unsigned __int64 BSBethesdaPlatform::IsAccountLinkableAsync(std::function<void(BNetResult, unsigned __int64)> aCallback)
 {
-    unsigned __int64 uiRequestID = (unsigned __int64)-1;
+    unsigned __int64 uirequestId = (unsigned __int64)-1;
     if (bEnablePlatform && pAccountManager)
     {
-        uiRequestID = pAccountManager->IsAccountLinkableAsync(aCallback);
+        uirequestId = pAccountManager->IsAccountLinkableAsync(aCallback);
     }
-    return uiRequestID;
+    return uirequestId;
 }
 
 }  // namespace BSPlatform
@@ -873,11 +873,11 @@ struct Platform {
 // Forwards LinkSteamAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142573150
 uint64_t Platform::LinkSteamAsync(void* apAppTicket, uint64_t auiTicketSize, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSBNetAccountManager_LinkSteamAsync(pMgr, apAppTicket, auiTicketSize, aCallback);
+        uirequestId = BSPlatform_BSBNetAccountManager_LinkSteamAsync(pMgr, apAppTicket, auiTicketSize, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -916,11 +916,11 @@ struct Platform {
 // Forwards LinkPS4Async request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142573270
 uint64_t Platform::LinkPS4Async(Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSBNetAccountManager_LinkPS4Async(pMgr, aCallback);
+        uirequestId = BSPlatform_BSBNetAccountManager_LinkPS4Async(pMgr, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -959,11 +959,11 @@ struct Platform {
 // Forwards LinkXboxOneAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142573370
 uint64_t Platform::LinkXboxOneAsync(Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSBNetAccountManager_LinkXboxOneAsync(pMgr, aCallback);
+        uirequestId = BSPlatform_BSBNetAccountManager_LinkXboxOneAsync(pMgr, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1002,11 +1002,11 @@ struct Platform {
 // Forwards UnlinkSteamAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142573470
 uint64_t Platform::UnlinkSteamAsync(const void* apPassword, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSBNetAccountManager_UnlinkSteamAsync(pMgr, apPassword, aCallback);
+        uirequestId = BSPlatform_BSBNetAccountManager_UnlinkSteamAsync(pMgr, apPassword, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1043,10 +1043,10 @@ private:
 // src: PC_PDB_2019 0x142573580
 unsigned long long BSPlatform::BSBethesdaPlatform::UnlinkPS4Async(char const* apPassword, std::function<void (BSPlatform::BNetResult, unsigned long long)> aCallback)
 {
-    unsigned long long result = (unsigned long long)-1;
+    unsigned long long uirequestId = (unsigned long long)-1;
     if (bEnablePlatform && pAccountManager != 0)
-        result = pAccountManager->UnlinkPS4Async(apPassword, aCallback);
-    return result;
+        uirequestId = pAccountManager->UnlinkPS4Async(apPassword, aCallback);
+    return uirequestId;
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_UnlinkPS4Async
 
@@ -1078,10 +1078,10 @@ namespace BSPlatform
 
     unsigned __int64 BSBethesdaPlatform::UnlinkXboxOneAsync(const char* apPassword, std::function<void (BNetResult, unsigned __int64)> aCallback)
     {
-        unsigned __int64 id = (unsigned __int64)-1;
+        unsigned __int64 uirequestId = (unsigned __int64)-1;
         if (bEnablePlatform && pAccountManager)
-            id = pAccountManager->UnlinkXboxOneAsync(apPassword, aCallback);
-        return id;
+            uirequestId = pAccountManager->UnlinkXboxOneAsync(apPassword, aCallback);
+        return uirequestId;
     }
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_UnlinkXboxOneAsync
@@ -1118,11 +1118,11 @@ struct Platform {
 // Forwards VerifyLinkAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x1425737a0
 uint64_t Platform::VerifyLinkAsync(int32_t aePlatform, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSBNetAccountManager_VerifyLinkAsync(pMgr, aePlatform, aCallback);
+        uirequestId = BSPlatform_BSBNetAccountManager_VerifyLinkAsync(pMgr, aePlatform, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1171,10 +1171,10 @@ public:
 
 unsigned __int64 BSBethesdaPlatform::RequestCodeAsync(std::function<void(BNetResult, unsigned __int64)> aCallback)
 {
-	unsigned __int64 uiRequest = (unsigned __int64)-1;
+	unsigned __int64 uirequestId = (unsigned __int64)-1;
 	if (bEnablePlatform && pAccountManager)
-		uiRequest = pAccountManager->RequestCodeAsync(aCallback);
-	return uiRequest;
+		uirequestId = pAccountManager->RequestCodeAsync(aCallback);
+	return uirequestId;
 }
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_RequestCodeAsync
@@ -1213,10 +1213,10 @@ namespace BSPlatform
 	// src: PC_PDB_2019 0x1425739a0
 	unsigned __int64 BSBethesdaPlatform::VerifyCodeAsync(const char* apOTPCode, std::function<void(BNetResult, unsigned __int64)> aCallback)
 	{
-		unsigned __int64 requestID = (unsigned __int64)-1;
+		unsigned __int64 uirequestId = (unsigned __int64)-1;
 		if (bEnablePlatform && AccountManager())
-			requestID = AccountManager()->VerifyCodeAsync(apOTPCode, aCallback);
-		return requestID;
+			uirequestId = AccountManager()->VerifyCodeAsync(apOTPCode, aCallback);
+		return uirequestId;
 	}
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_VerifyCodeAsync
@@ -1254,11 +1254,11 @@ struct Platform {
 // Forwards GetLegalDocumentsListAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142573ab0
 uint64_t Platform::GetLegalDocumentsListAsync(bool abDownloadContent, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSBNetAccountManager_GetLegalDocumentsListAsync(pMgr, abDownloadContent, aCallback);
+        uirequestId = BSPlatform_BSBNetAccountManager_GetLegalDocumentsListAsync(pMgr, abDownloadContent, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1298,11 +1298,11 @@ struct Platform {
 // Forwards GetUnacceptedLegalDocumentsListAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142573bc0
 uint64_t Platform::GetUnacceptedLegalDocumentsListAsync(Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSBNetAccountManager_GetUnacceptedLegalDocumentsListAsync(pMgr, aCallback);
+        uirequestId = BSPlatform_BSBNetAccountManager_GetUnacceptedLegalDocumentsListAsync(pMgr, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1336,10 +1336,10 @@ namespace BSPlatform
     // Forwards the request to the account manager once the platform is ready; otherwise returns an invalid id.
     unsigned __int64 BSBethesdaPlatform::AcceptLegalDocumentAsync(int aiDocumentId, std::function<void (BNetResult, unsigned __int64)> aCallback)
     {
-        unsigned __int64 requestId = (unsigned __int64)-1;
+        unsigned __int64 uirequestId = (unsigned __int64)-1;
         if (bInitialized && pAccountManager)
-            requestId = pAccountManager->AcceptLegalDocumentAsync(aiDocumentId, aCallback);
-        return requestId;
+            uirequestId = pAccountManager->AcceptLegalDocumentAsync(aiDocumentId, aCallback);
+        return uirequestId;
     }
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_AcceptLegalDocumentAsync
@@ -1376,10 +1376,10 @@ namespace BSPlatform
     // src: PC_PDB_2019 0x142573dc0
     uint64_t BSBethesdaPlatform::GetEntitlementsListAsync(EntitlementsCallback aCallback)
     {
-        uint64_t result = (uint64_t)-1;
+        uint64_t uirequestId = (uint64_t)-1;
         if (bEnablePlatform && pAccountManager)
-            result = pAccountManager->GetEntitlementsListAsync(aCallback);
-        return result;
+            uirequestId = pAccountManager->GetEntitlementsListAsync(aCallback);
+        return uirequestId;
     }
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetEntitlementsListAsync
@@ -1417,11 +1417,11 @@ struct Platform {
 // Forwards CreateUGCAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142573ec0
 uint64_t Platform::CreateUGCAsync(const void* arContent, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSModsManager_CreateUGCAsync(pMgr, arContent, aCallback);
+        uirequestId = BSPlatform_BSModsManager_CreateUGCAsync(pMgr, arContent, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1497,10 +1497,10 @@ public:
 unsigned __int64 BSBethesdaPlatform::UpdateUGCAsync(const BSUserContent& arContent,
                                                     std::function<void(BNetResult, unsigned __int64)> aCallback)
 {
-    unsigned __int64 uiRequestId = (unsigned __int64)-1;
+    unsigned __int64 uirequestId = (unsigned __int64)-1;
     if (bEnablePlatform && pModsManager)
-        uiRequestId = pModsManager->UpdateUGCAsync(arContent, aCallback);
-    return uiRequestId;
+        uirequestId = pModsManager->UpdateUGCAsync(arContent, aCallback);
+    return uirequestId;
 }
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_UpdateUGCAsync
@@ -1538,11 +1538,11 @@ struct Platform {
 // Forwards GetUGCAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x1425740e0
 uint64_t Platform::GetUGCAsync(const void* apContentId, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSModsManager_GetUGCAsync(pMgr, apContentId, aCallback);
+        uirequestId = BSPlatform_BSModsManager_GetUGCAsync(pMgr, apContentId, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1577,10 +1577,10 @@ namespace BSPlatform
 
     unsigned __int64 BSBethesdaPlatform::DeleteUGCAsync(const char* apContentId, std::function<void (BNetResult, unsigned __int64)> aCallback)
     {
-        unsigned __int64 id = (unsigned __int64)-1;
+        unsigned __int64 uirequestId = (unsigned __int64)-1;
         if (bEnablePlatform && pModsManager)
-            id = pModsManager->DeleteUGCAsync(apContentId, aCallback);
-        return id;
+            uirequestId = pModsManager->DeleteUGCAsync(apContentId, aCallback);
+        return uirequestId;
     }
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_DeleteUGCAsync
@@ -1613,10 +1613,10 @@ namespace BSPlatform
 
     unsigned __int64 BSBethesdaPlatform::SubscribeAsync(const char* apContentId, std::function<void (BNetResult, unsigned __int64)> aCallback)
     {
-        unsigned __int64 id = (unsigned __int64)-1;
+        unsigned __int64 uirequestId = (unsigned __int64)-1;
         if (bEnablePlatform && pModsManager)
-            id = pModsManager->SubscribeAsync(apContentId, aCallback);
-        return id;
+            uirequestId = pModsManager->SubscribeAsync(apContentId, aCallback);
+        return uirequestId;
     }
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_SubscribeAsync
@@ -1653,11 +1653,11 @@ struct Platform {
 // Forwards UnsubscribeAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142574410
 uint64_t Platform::UnsubscribeAsync(const void* apContentId, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSModsManager_UnsubscribeAsync(pMgr, apContentId, aCallback);
+        uirequestId = BSPlatform_BSModsManager_UnsubscribeAsync(pMgr, apContentId, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1692,10 +1692,10 @@ namespace BSPlatform
 
     unsigned __int64 BSBethesdaPlatform::FollowAsync(const char* apContentId, std::function<void (BNetResult, unsigned __int64)> aCallback)
     {
-        unsigned __int64 id = (unsigned __int64)-1;
+        unsigned __int64 uirequestId = (unsigned __int64)-1;
         if (bEnablePlatform && pModsManager)
-            id = pModsManager->FollowAsync(apContentId, aCallback);
-        return id;
+            uirequestId = pModsManager->FollowAsync(apContentId, aCallback);
+        return uirequestId;
     }
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_FollowAsync
@@ -1740,12 +1740,12 @@ public:
 // src: PC_PDB_2019 0x142574630
 unsigned __int64 BSBethesdaPlatform::UnfollowAsync(const char* apContentId, std::function<void(BNetResult, unsigned __int64)> aCallback)
 {
-    unsigned __int64 uiRequestID = (unsigned __int64)-1;
+    unsigned __int64 uirequestId = (unsigned __int64)-1;
     if (bEnablePlatform && pModsManager)
     {
-        uiRequestID = pModsManager->UnfollowAsync(apContentId, aCallback);
+        uirequestId = pModsManager->UnfollowAsync(apContentId, aCallback);
     }
-    return uiRequestID;
+    return uirequestId;
 }
 
 }  // namespace BSPlatform
@@ -1783,11 +1783,11 @@ struct Platform {
 // Forwards RateContentAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142574740
 uint64_t Platform::RateContentAsync(const char* apContentId, int32_t aiRating, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSModsManager_RateContentAsync(pMgr, apContentId, aiRating, aCallback);
+        uirequestId = BSPlatform_BSModsManager_RateContentAsync(pMgr, apContentId, aiRating, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1826,11 +1826,11 @@ struct Platform {
 // Forwards FlagContentAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142574860
 uint64_t Platform::FlagContentAsync(const char* apContentId, int32_t aeAbuseType, const char* apMessage, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSModsManager_FlagContentAsync(pMgr, apContentId, aeAbuseType, apMessage, aCallback);
+        uirequestId = BSPlatform_BSModsManager_FlagContentAsync(pMgr, apContentId, aeAbuseType, apMessage, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1870,11 +1870,11 @@ struct Platform {
 // Forwards GetAuthoredContentListAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142574990
 uint64_t Platform::GetAuthoredContentListAsync(Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSModsManager_GetAuthoredContentListAsync(pMgr, aCallback);
+        uirequestId = BSPlatform_BSModsManager_GetAuthoredContentListAsync(pMgr, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1914,11 +1914,11 @@ struct Platform {
 // Forwards GetSubscribedContentListAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142574a90
 uint64_t Platform::GetSubscribedContentListAsync(Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSModsManager_GetSubscribedContentListAsync(pMgr, aCallback);
+        uirequestId = BSPlatform_BSModsManager_GetSubscribedContentListAsync(pMgr, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1958,11 +1958,11 @@ struct Platform {
 // Forwards GetFollowedContentListAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142574b90
 uint64_t Platform::GetFollowedContentListAsync(Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSModsManager_GetFollowedContentListAsync(pMgr, aCallback);
+        uirequestId = BSPlatform_BSModsManager_GetFollowedContentListAsync(pMgr, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2017,10 +2017,10 @@ namespace BSPlatform
 
     unsigned __int64 BSBethesdaPlatform::GetFeaturedContentListAsync(FeaturedContentCallback aCallback)
     {
-        unsigned __int64 uiRequestID = (unsigned __int64)-1;
+        unsigned __int64 uirequestId = (unsigned __int64)-1;
         if (bEnablePlatform && pModsManager)
-            uiRequestID = pModsManager->GetFeaturedContentListAsync(aCallback);
-        return uiRequestID;
+            uirequestId = pModsManager->GetFeaturedContentListAsync(aCallback);
+        return uirequestId;
     }
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetFeaturedContentListAsync
@@ -2058,11 +2058,11 @@ struct Platform {
 // Forwards SearchContentAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142574d90
 uint64_t Platform::SearchContentAsync(const void* arSearchParams, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSModsManager_SearchContentAsync(pMgr, arSearchParams, aCallback);
+        uirequestId = BSPlatform_BSModsManager_SearchContentAsync(pMgr, arSearchParams, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2128,11 +2128,11 @@ struct Platform {
 // Forwards GetCategoriesListAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142574ea0
 uint64_t Platform::GetCategoriesListAsync(Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSModsManager_GetCategoriesListAsync(pMgr, aCallback);
+        uirequestId = BSPlatform_BSModsManager_GetCategoriesListAsync(pMgr, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2172,11 +2172,11 @@ struct Platform {
 // Forwards GetBlacklistAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142574ff0
 uint64_t Platform::GetBlacklistAsync(Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSModsManager_GetBlacklistAsync(pMgr, aCallback);
+        uirequestId = BSPlatform_BSModsManager_GetBlacklistAsync(pMgr, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2247,10 +2247,10 @@ uint64_t BSBethesdaPlatform::GetCreationAsync(
     const char* apContentId,
     std::function<void(BSPlatform::BNetResult, uint64_t, const BSPlatform::BSCreation&)> aCallback)
 {
-    uint64_t result = static_cast<uint64_t>(-1);
+    uint64_t uirequestId = static_cast<uint64_t>(-1);
     if (creationClubReady && creationManager)
-        result = creationManager->GetCreationAsync(apContentId, aCallback);
-    return result;
+        uirequestId = creationManager->GetCreationAsync(apContentId, aCallback);
+    return uirequestId;
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationAsync
 
@@ -2286,11 +2286,11 @@ struct Platform {
 // Forwards PurchaseCreationAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142575200
 uint64_t Platform::PurchaseCreationAsync(const void* arCreation, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCreationClubManager_PurchaseCreationAsync(pMgr, arCreation, aCallback);
+        uirequestId = BSPlatform_BSCreationClubManager_PurchaseCreationAsync(pMgr, arCreation, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2330,11 +2330,11 @@ struct Platform {
 // Forwards GetWalletBalanceAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142575310
 uint64_t Platform::GetWalletBalanceAsync(Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCreationClubManager_GetWalletBalanceAsync(pMgr, aCallback);
+        uirequestId = BSPlatform_BSCreationClubManager_GetWalletBalanceAsync(pMgr, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2373,11 +2373,11 @@ struct Platform {
 // Forwards RefreshBNetEntitlementsAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142575410
 uint64_t Platform::RefreshBNetEntitlementsAsync(Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCreationClubManager_RefreshBNetEntitlementsAsync(pMgr, aCallback);
+        uirequestId = BSPlatform_BSCreationClubManager_RefreshBNetEntitlementsAsync(pMgr, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2416,11 +2416,11 @@ struct Platform {
 // Forwards RefreshFirstPartyEntitlementsAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142575510
 uint64_t Platform::RefreshFirstPartyEntitlementsAsync(Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync(pMgr, aCallback);
+        uirequestId = BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync(pMgr, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2459,11 +2459,11 @@ struct Platform {
 // Forwards RefreshSteamEntitlementsAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142575610
 uint64_t Platform::RefreshSteamEntitlementsAsync(void* apAppTicket, uint64_t auiTicketSize, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync_uchar(pMgr, apAppTicket, auiTicketSize, aCallback);
+        uirequestId = BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync_uchar(pMgr, apAppTicket, auiTicketSize, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2508,10 +2508,10 @@ public:
 // src: PC_PDB_2019 0x142575730
 unsigned __int64 BSBethesdaPlatform::GetPurchasedCreationsListAsync(const BSSearchParams& arSearchParams, PurchasedCreationsCallback aCallback)
 {
-    unsigned __int64 uiRequestID = (unsigned __int64)-1;
+    unsigned __int64 uirequestId = (unsigned __int64)-1;
     if (bEnablePlatform && pCreationClubManager)
-        uiRequestID = pCreationClubManager->GetPurchasedCreationsListAsync(arSearchParams, aCallback);
-    return uiRequestID;
+        uirequestId = pCreationClubManager->GetPurchasedCreationsListAsync(arSearchParams, aCallback);
+    return uirequestId;
 }
 
 }
@@ -2550,11 +2550,11 @@ struct Platform {
 // Forwards GetFeaturedCreationsListAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142575840
 uint64_t Platform::GetFeaturedCreationsListAsync(Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCreationClubManager_GetFeaturedCreationsListAsync(pMgr, aCallback);
+        uirequestId = BSPlatform_BSCreationClubManager_GetFeaturedCreationsListAsync(pMgr, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2594,11 +2594,11 @@ struct Platform {
 // Forwards SearchCreationsAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142575940
 uint64_t Platform::SearchCreationsAsync(const void* arSearchParams, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCreationClubManager_SearchCreationsAsync(pMgr, arSearchParams, aCallback);
+        uirequestId = BSPlatform_BSCreationClubManager_SearchCreationsAsync(pMgr, arSearchParams, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2674,12 +2674,12 @@ namespace BSPlatform
 unsigned __int64 BSPlatform::BSBethesdaPlatform::GetCreationClubCategoriesListAsync(
 	BSPlatform::CategoriesListCallback aCallback)
 {
-	unsigned __int64 uiRequestId = (unsigned __int64)-1;
+	unsigned __int64 uirequestId = (unsigned __int64)-1;
 
 	if (bEnablePlatform && pCreationClubManager)
-		uiRequestId = pCreationClubManager->GetCategoriesListAsync(aCallback);
+		uirequestId = pCreationClubManager->GetCategoriesListAsync(aCallback);
 
-	return uiRequestId;
+	return uirequestId;
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListAsync
 
@@ -2768,10 +2768,10 @@ namespace BSPlatform
 	// src: PC_PDB_2019 0x142575ba0
 	unsigned __int64 BSBethesdaPlatform::GetCreationsListFromVccsEntitlementsAsync(const BSTArray<unsigned int, BSTArrayHeapAllocator>& arEntitlementIdList, CreationsCallback aCallback)
 	{
-		unsigned __int64 requestId = static_cast<unsigned __int64>(-1);
+		unsigned __int64 uirequestId = static_cast<unsigned __int64>(-1);
 		if (bInitialized && pCreationClub)
-			requestId = pCreationClub->GetCreationsListFromVccsEntitlementsAsync(arEntitlementIdList, aCallback);
-		return requestId;
+			uirequestId = pCreationClub->GetCreationsListFromVccsEntitlementsAsync(arEntitlementIdList, aCallback);
+		return uirequestId;
 	}
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlementsAsync
@@ -2809,11 +2809,11 @@ struct Platform {
 // Forwards GetVccsCatalogItemEntitlementListAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142575cb0
 uint64_t Platform::GetVccsCatalogItemEntitlementListAsync(const void* apCatalogItemId, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCreationClubManager_GetVccsCatalogItemEntitlementListAsync(pMgr, apCatalogItemId, aCallback);
+        uirequestId = BSPlatform_BSCreationClubManager_GetVccsCatalogItemEntitlementListAsync(pMgr, apCatalogItemId, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2853,11 +2853,11 @@ struct Platform {
 // Forwards GetBundleChildCreationsAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142575dc0
 uint64_t Platform::GetBundleChildCreationsAsync(const void* apCatalogItemId, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCreationClubManager_GetBundleChildCreationsAsync(pMgr, apCatalogItemId, aCallback);
+        uirequestId = BSPlatform_BSCreationClubManager_GetBundleChildCreationsAsync(pMgr, apCatalogItemId, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2897,11 +2897,11 @@ struct Platform {
 // Forwards CreateCreationAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142575ed0
 uint64_t Platform::CreateCreationAsync(const void* arCreation, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCreationClubManager_CreateCreationAsync(pMgr, arCreation, aCallback);
+        uirequestId = BSPlatform_BSCreationClubManager_CreateCreationAsync(pMgr, arCreation, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2940,11 +2940,11 @@ struct Platform {
 // Forwards UpdateCreationAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142575fe0
 uint64_t Platform::UpdateCreationAsync(const void* arCreation, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCreationClubManager_UpdateCreationAsync(pMgr, arCreation, aCallback);
+        uirequestId = BSPlatform_BSCreationClubManager_UpdateCreationAsync(pMgr, arCreation, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2983,11 +2983,11 @@ struct Platform {
 // Forwards DeleteCreationAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x1425760f0
 uint64_t Platform::DeleteCreationAsync(const void* apContentId, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCreationClubManager_DeleteCreationAsync(pMgr, apContentId, aCallback);
+        uirequestId = BSPlatform_BSCreationClubManager_DeleteCreationAsync(pMgr, apContentId, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -3036,12 +3036,12 @@ public:
 // src: PC_PDB_2019 0x142576200
 unsigned __int64 BSBethesdaPlatform::GetAuthoredCreationsListAsync(std::function<void(BNetResult, unsigned __int64, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> aCallback)
 {
-    unsigned __int64 uiRequestID = (unsigned __int64)-1;
+    unsigned __int64 uirequestId = (unsigned __int64)-1;
     if (bEnablePlatform && pCreationClubManager)
     {
-        uiRequestID = pCreationClubManager->GetAuthoredCreationsListAsync(aCallback);
+        uirequestId = pCreationClubManager->GetAuthoredCreationsListAsync(aCallback);
     }
-    return uiRequestID;
+    return uirequestId;
 }
 
 }  // namespace BSPlatform
@@ -3078,23 +3078,23 @@ public:
 
 BSPlatform::BNetResult BSPlatform_BSBethesdaPlatform_UploadBinaryData(BSPlatform::BSBethesdaPlatform* object, char const* apContentId, std::unique_ptr<BSStorage> aupSource)
 {
-    BSPlatform::BNetResult result;
+    BSPlatform::BNetResult eresult;
     if (object->unknown009 != 0)
     {
         if (object->modsManager != NULL)
         {
-            result = object->modsManager->UploadBinaryData(apContentId, std::move(aupSource));
+            eresult = object->modsManager->UploadBinaryData(apContentId, std::move(aupSource));
         }
         else
         {
-            result = (BSPlatform::BNetResult)6;
+            eresult = (BSPlatform::BNetResult)6;
         }
     }
     else
     {
-        result = (BSPlatform::BNetResult)5;
+        eresult = (BSPlatform::BNetResult)5;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_UploadBinaryData
 
@@ -3130,11 +3130,11 @@ struct Platform {
 };
 
 uint64_t Platform::UploadBinaryDataAsync(const char* apContentId, BinPtr aupSource, LocalFn aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSModsManager_UploadBinaryDataAsync(pMgr, apContentId, std::move(aupSource), aCallback);
+        uirequestId = BSPlatform_BSModsManager_UploadBinaryDataAsync(pMgr, apContentId, std::move(aupSource), aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -3174,11 +3174,11 @@ private:
 unsigned __int64 BSPlatform::BSBethesdaPlatform::DownloadBinaryDataAsync(
     char const* apContentId, int aiProjectId, int aiBranchId, char const* apFileName, unsigned __int64 auiFileSize,
     std::function<void(BNetResult, unsigned __int64, char const*)> aCallback) {
-    unsigned __int64 result = static_cast<unsigned __int64>(-1);
+    unsigned __int64 uirequestId = static_cast<unsigned __int64>(-1);
     if (bEnablePlatform && pModsManager) {
-        result = pModsManager->DownloadBinaryDataAsync(apContentId, aiProjectId, aiBranchId, apFileName, auiFileSize, aCallback);
+        uirequestId = pModsManager->DownloadBinaryDataAsync(apContentId, aiProjectId, aiBranchId, apFileName, auiFileSize, aCallback);
     }
-    return result;
+    return uirequestId;
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync
 
@@ -3214,11 +3214,11 @@ struct Platform {
 // Forwards DownloadImageAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x1425765d0
 uint64_t Platform::DownloadImageAsync(const char* apImageURL, void* apImageBuffer, uint64_t auiBufferSize, Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSModsManager_DownloadImageAsync(pMgr, apImageURL, apImageBuffer, auiBufferSize, aCallback);
+        uirequestId = BSPlatform_BSModsManager_DownloadImageAsync(pMgr, apImageURL, apImageBuffer, auiBufferSize, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -3266,10 +3266,10 @@ namespace BSPlatform
 
     unsigned __int64 BSBethesdaPlatform::GetMOTDAsync(MOTDCallback aCallback)
     {
-        unsigned __int64 uiRequestID = (unsigned __int64)-1;
+        unsigned __int64 uirequestId = (unsigned __int64)-1;
         if (bEnablePlatform && pCoreServicesManager)
-            uiRequestID = pCoreServicesManager->GetMOTDAsync(aCallback);
-        return uiRequestID;
+            uirequestId = pCoreServicesManager->GetMOTDAsync(aCallback);
+        return uirequestId;
     }
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetMOTDAsync
@@ -3307,11 +3307,11 @@ struct Platform {
 // Forwards GetExternalServerStatusAsync request to the sub-manager when initialized.
 // src: PC_PDB_2019 0x142576830
 uint64_t Platform::GetExternalServerStatusAsync(Fn_t aCallback) {
-    uint64_t uiRet = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCoreServicesManager_GetExternalServerStatusAsync(pMgr, aCallback);
+        uirequestId = BSPlatform_BSCoreServicesManager_GetExternalServerStatusAsync(pMgr, aCallback);
     }
-    return uiRet;
+    return uirequestId;
 }
 
 } // namespace BSPlatform

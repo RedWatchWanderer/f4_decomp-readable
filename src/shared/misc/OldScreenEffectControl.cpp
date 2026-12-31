@@ -19,10 +19,10 @@ extern float BSRandom_Float0To1();
 extern float BSNoise1D_Noise(float angle);
 
 void OldScreenEffectControl::Update() {
-    const float dt = appTimer_fRealTimeDelta;
-    elapsed += dt;
+    const float fseconds = appTimer_fRealTimeDelta;
+    elapsed += fseconds;
     if (impulse > 0.0f)
-        impulse -= dt * decay;
+        impulse -= fseconds * decay;
     if (impulse < 0.0f)
         impulse = 0.0f;
     if (interval <= 0.0f) {
@@ -30,13 +30,13 @@ void OldScreenEffectControl::Update() {
         phase = -0.5f;
     }
     if (phase >= -0.5f) {
-        phase += dt * phaseRate;
+        phase += fseconds * phaseRate;
         if (phase > 1.5f)
             phase = -1.0f;
     } else {
-        interval -= dt;
+        interval -= fseconds;
     }
-    toggleTime -= dt;
+    toggleTime -= fseconds;
     if (toggleTime <= 0.0f) {
         bFlickering = !bFlickering;
         toggleTime = bFlickering ? BSRandom_Float(longMin, longMax)
@@ -47,11 +47,11 @@ void OldScreenEffectControl::Update() {
         }
     }
     if (waveTime >= 0.0f)
-        waveTime += dt * 64.0f;
+        waveTime += fseconds * 64.0f;
     if (waveTime >= duration)
         waveTime = -1.0f;
     if (delay > 0.0f) {
-        delay -= dt * delayRate;
+        delay -= fseconds * delayRate;
         if (delay <= 0.0f) {
             waveTime = 0.0f;
             amplitude = 0.2f;

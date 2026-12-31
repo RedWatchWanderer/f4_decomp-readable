@@ -149,16 +149,16 @@ void hknpStreamContactJacobianUtil::scaleFriction(hknpStreamContactJacobian* apA
 {
     if (3 <= apArg1->m_frictionType)
     {
-        Object2* sub = (Object2*)((uint8_t*)apArg1 + ((__int64)((apArg1->m_numPoints + 2) << 5)));
-        float value4 = sub->m4c * apArg2;
-        sub->m1c = apArg2 * sub->m1c;
-        sub->m4c = value4;
-        (&sub->m6c)[0] = (apArg2 * sub->m6c);
+        Object2* jf = (Object2*)((uint8_t*)apArg1 + ((__int64)((apArg1->m_numPoints + 2) << 5)));
+        float value4 = jf->m4c * apArg2;
+        jf->m1c = apArg2 * jf->m1c;
+        jf->m4c = value4;
+        (&jf->m6c)[0] = (apArg2 * jf->m6c);
         {
-            float value6 = apArg3 * (&sub->m3c)[0];
-            sub->mc = sub->mc * apArg3;
-            (&sub->m3c)[0] = value6;
-            sub->m7c = apArg3 * (&sub->m7c)[0];
+            float value6 = apArg3 * (&jf->m3c)[0];
+            jf->mc = jf->mc * apArg3;
+            (&jf->m3c)[0] = value6;
+            jf->m7c = apArg3 * (&jf->m7c)[0];
         }
     }
 }
@@ -1110,10 +1110,10 @@ extern void hknpStreamContactSolver_buildJacobian(uint64_t, uint64_t, uint64_t, 
 
 void hknpStreamContactSolver_buildJacobianV(uint64_t self,uint64_t solverInfo,uint64_t manifold,uint64_t buildCfg, uint64_t constraintState,uint64_t cdBodyA,uint64_t cdBodyB,uint64_t writer)
 {
-  uint8_t buffer48 [64];
+  uint8_t bs [64];
 
-  buffer48[0] = 0;
-  hknpStreamContactSolver_buildJacobian((uint64_t)(solverInfo), (uint64_t)(manifold), (uint64_t)(buildCfg), (uint64_t)(buffer48), (uint64_t)(constraintState), (uint64_t)(cdBodyA), (uint64_t)(cdBodyB), (uint64_t)(writer));
+  bs[0] = 0;
+  hknpStreamContactSolver_buildJacobian((uint64_t)(solverInfo), (uint64_t)(manifold), (uint64_t)(buildCfg), (uint64_t)(bs), (uint64_t)(constraintState), (uint64_t)(cdBodyA), (uint64_t)(cdBodyB), (uint64_t)(writer));
   return;
 }
 
@@ -1389,9 +1389,9 @@ struct Object {
 
 void hknpStreamContactSolver_createInjectors(uint64_t unused, int numInjectors, uint8_t** injectors)
 {
-    uint32_t size = (uint32_t)(numInjectors * 9) << 5;
+    uint32_t sizeBytes = (uint32_t)(numInjectors * 9) << 5;
     Object* allocator = (Object*)&hkContainerHeapAllocator_s_alloc;
-    uint8_t* block = (uint8_t*)allocator->vtable->unk18(allocator, &size);
+    uint8_t* block = (uint8_t*)allocator->vtable->unk18(allocator, &sizeBytes);
 
     for (int i = 0; i < numInjectors; ++i) {
         injectors[i] = block;
@@ -6959,7 +6959,7 @@ typedef void (*Callback)(Node* node, void* arg);
 
 Node* hknpConstraintSolver_iterateAllocateTemps_hknpCsContactJacRange(Callback callback, Node* node, void* arg)
 {
-    uint8_t key = node->key;
+    uint8_t solverId = node->key;
 
     while (node != 0)
     {
@@ -6967,7 +6967,7 @@ Node* hknpConstraintSolver_iterateAllocateTemps_hknpCsContactJacRange(Callback c
             callback(node, arg);
 
         node = node->next;
-        if (node == 0 || node->key != key)
+        if (node == 0 || node->key != solverId)
             break;
     }
 
@@ -13843,26 +13843,26 @@ void StreamContactSolver::getJacCrossGridTarget(hknpSimulationThreadContext * tc
     uint8_t ** a8 = (uint8_t **)&grid;
     int * a9 = (int *)&linkIdx;
     uint32_t cellIdxA;
-    uint32_t v2;
+    uint32_t cellIdxB;
     int64_t v3;
     int64_t v4;
 
     v3 = *(int64_t *)(*(int64_t *)a1 + 0xe0);
     v4 = *(int64_t *)(*(int64_t *)a1 + 0x20);
     cellIdxA = *(uint8_t *)((int64_t)*(int *)(v4 + 0x68 + (int64_t)*(int *)(a2 + 8) * 0x90) * 0x80 + 0x3e + v3);
-    v2 = *(uint8_t *)((int64_t)*(int *)(v4 + 0x68 + (int64_t)*(int *)(a2 + 0xc) * 0x90) * 0x80 + 0x3e + v3);
+    cellIdxB = *(uint8_t *)((int64_t)*(int *)(v4 + 0x68 + (int64_t)*(int *)(a2 + 0xc) * 0x90) * 0x80 + 0x3e + v3);
     *a7 = a3;
     *a8 = a4;
     if (cellIdxA != 0xff) {
-        if (v2 == 0xff) {
+        if (cellIdxB == 0xff) {
             *a9 = (uint32_t)cellIdxA;
             return;
         }
         *a7 = a5;
         *a8 = a6;
-        v2 = (&hknpSpaceSplitter_s_cellPairToLinkIdlookup)[(uint64_t)(v2 + 1 & 0xff) * 0x11 + (uint64_t)(cellIdxA + 1 & 0xff)];
+        cellIdxB = (&hknpSpaceSplitter_s_cellPairToLinkIdlookup)[(uint64_t)(cellIdxB + 1 & 0xff) * 0x11 + (uint64_t)(cellIdxA + 1 & 0xff)];
     }
-    *a9 = (uint32_t)v2;
+    *a9 = (uint32_t)cellIdxB;
     return;
 }
 }   // namespace ns_StreamContactSolver_getJacCrossGridTarget
@@ -14448,20 +14448,20 @@ void skipContact(hknpCsUint8Reader &reader,
     hdr_.copyFrom(*jac);
     reader.advanceAndAccessNext(sizeof(hdr_));
   }
-  const hknpStreamContactJacobian *header = pathContig ? jac : &hdr_;
+  const hknpStreamContactJacobian *jh = pathContig ? jac : &hdr_;
   for (int i = 0; i < jac->numContactPoints; ++i)
     if (!pathContig)
       reader.advanceAndAccessNext(32);
-  if (header->frictionType && !pathContig)
+  if (jh->frictionType && !pathContig)
     reader.advanceAndAccessNext(144);
   if (!pathContig) {
-    if (header->modifierFlags)
-      reader.advanceAndAccessNext(header->sizeoOfJacModData());
+    if (jh->modifierFlags)
+      reader.advanceAndAccessNext(jh->sizeoOfJacModData());
   } else {
     int sizeoOfJacModData = 0;
-    int frictionSize = StreamContactSolver_sizeoOfJacFriction_frictionDataSize[header->frictionType];
-    sizeoOfJacModData = header->sizeoOfJacModData();
-    reader.advanceAndAccessNext((header->numContactPoints + 2) * 32 + frictionSize +
+    int frictionSize = StreamContactSolver_sizeoOfJacFriction_frictionDataSize[jh->frictionType];
+    sizeoOfJacModData = jh->sizeoOfJacModData();
+    reader.advanceAndAccessNext((jh->numContactPoints + 2) * 32 + frictionSize +
                    sizeoOfJacModData);
   }
 }

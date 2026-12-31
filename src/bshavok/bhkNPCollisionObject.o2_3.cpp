@@ -120,10 +120,10 @@ bool bhkNPCollisionObject::RemoveProperty(uint16_t flags)
         tmp = 0x7fffffff;
         result = &tmp;
     }
-    uint32_t value = *result;
-    if (value != 0x7fffffff) {
+    uint32_t bodyId = *result;
+    if (bodyId != 0x7fffffff) {
         void* target = bhkPhysicsSystem_accessWorld(spSystem);
-        hknpBSWorld_clearBodyProperty(target, value, flags);
+        hknpBSWorld_clearBodyProperty(target, bodyId, flags);
         return true;
     }
     return false;

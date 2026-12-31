@@ -34,8 +34,8 @@ namespace NVFlex
 {
     NiPoint3 Rotate(const Quaternion& q, const NiPoint3& x)
     {
-        NiPoint3 qVec(q.x, q.y, q.z); // Q14: the quaternion xyz as a point, kept for the bytes (the PDB lists no such local); 380 B with it, 381 B written at each use, 388 B in the expanded scalar form
-        return x * (2.0f * q.w * q.w - 1.0f) + qVec.Cross(x) * q.w * 2.0f + qVec * qVec.Dot(x) * 2.0f;
+        NiPoint3 qv(q.x, q.y, q.z); // Q14: the quaternion xyz as a point, kept for the bytes (the PDB lists no such local); 380 B with it, 381 B written at each use, 388 B in the expanded scalar form
+        return x * (2.0f * q.w * q.w - 1.0f) + qv.Cross(x) * q.w * 2.0f + qv * qv.Dot(x) * 2.0f;
     }
 }
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

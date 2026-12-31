@@ -1146,8 +1146,8 @@ BGSEntryPointFunctionData* BGSEntryPointFunctionDataTwoValue::CheckConvert(unsig
     if (aucFunction == 5 || aucFunction == 12 || aucFunction == 13 || aucFunction == 14) {
         converted = new BGSEntryPointFunctionDataAVAndValue(*this);
         converted->fValue = fValue2;
-        const ActorValueInfo* av = ActorValue::RemapActorValueIndex(static_cast<int>(fValue1));
-        uint32_t formID = av ? av->formID : 0;
+        const ActorValueInfo* pinfo = ActorValue::RemapActorValueIndex(static_cast<int>(fValue1));
+        uint32_t formID = pinfo ? pinfo->formID : 0;
         converted->pActorValue = reinterpret_cast<const ActorValueInfo*>(static_cast<uintptr_t>(formID));
     }
     return converted;

@@ -1806,8 +1806,8 @@ struct ComponentCheckClosure {
 };
 
 uint32_t ComponentCheckClosure::BGSConstructibleObject_lambda_b5ffa131_operator_call(void* apForm, unsigned auiCount) {
-    unsigned count = GetWorkshopComponentCount(*flag, auiCount);
-    *result = ListHasItem(owner, apForm, count, *extra, 0, *other) && *result;
+    unsigned neededCount = GetWorkshopComponentCount(*flag, auiCount);
+    *result = ListHasItem(owner, apForm, neededCount, *extra, 0, *other) && *result;
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSConstructibleObject_lambda_b5ffa131_operator_call
@@ -3207,18 +3207,18 @@ struct BGSConstructibleObjectBGSArtObjectEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BGSConstructibleObjectBGSArtObjectEntry* BGSConstructibleObjectBGSArtObjectEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSArtObject(BGSConstructibleObjectBGSArtObjectEntry* apTable)
 {
-    BGSConstructibleObjectBGSArtObjectEntry* entry = nullptr;
+    BGSConstructibleObjectBGSArtObjectEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSArtObject
 

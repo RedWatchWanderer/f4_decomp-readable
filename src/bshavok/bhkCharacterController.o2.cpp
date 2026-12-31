@@ -36,14 +36,14 @@ static __forceinline NiPoint3 hkVectorToNiPoint3(const hkVector4f& src, float sc
 // src: PC_PDB_2019 0x141d9cc10
 void bhkCharacterController::CreateBoundFromAABB(const hkAabb& arAABB, BSBound& arBound)
 {
-    hkVector4f extents;
-    arAABB.getHalfExtents(extents);
+    hkVector4f halfExtents;
+    arAABB.getHalfExtents(halfExtents);
 
     hkVector4f center;
     arAABB.getCenter(center);
     center.add(RotCenter);
 
     arBound.Center = hkVectorToNiPoint3(center, 69.99125f);
-    arBound.Extents = hkVectorToNiPoint3(extents, 69.99125f);
+    arBound.Extents = hkVectorToNiPoint3(halfExtents, 69.99125f);
 }
 #pragma pop_macro("HK_MASKTOCMP_F")

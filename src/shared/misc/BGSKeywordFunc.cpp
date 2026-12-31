@@ -1445,18 +1445,18 @@ struct BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntry* BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSKeywordFunc(BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntry* apTable)
 {
-    BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntry* entry = nullptr;
+    BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSKeywordFunc
 
@@ -1539,8 +1539,8 @@ void BSTScatterTableKernel_InitializeTable_BGSKeywordFunc(ArrayObject* obj, void
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);

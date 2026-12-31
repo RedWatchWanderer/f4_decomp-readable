@@ -24,37 +24,37 @@ namespace
 void ConvertObjPathToName(const char* asObjPath, BSFixedString& arsObjName)
 {
     const unsigned int uiLength = (unsigned int)strlen(asObjPath);
-    char* pPath = (char*)MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiLength + 1, 8);
-    char* pLowerPath = (char*)MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiLength + 1, 8);
+    char* seditableBuffer = (char*)MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiLength + 1, 8);
+    char* slowerBuffer = (char*)MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiLength + 1, 8);
     for (unsigned int i = 0; i < uiLength + 1; ++i)
     {
-        char cChar = asObjPath[i];
-        if (cChar == '\\' || cChar == '/')
-            cChar = ':';
-        pPath[i] = cChar;
-        pLowerPath[i] = (char)tolower(cChar);
+        char ccurChar = asObjPath[i];
+        if (ccurChar == '\\' || ccurChar == '/')
+            ccurChar = ':';
+        seditableBuffer[i] = ccurChar;
+        slowerBuffer[i] = (char)tolower(ccurChar);
     }
 
     // Q14: the first search comes before the two cursors are set (the game sets them after the strstr call)
-    char* pFound = strstr(pLowerPath, "scripts:");
-    char* pSearch = pLowerPath;
-    char* pName = pLowerPath;
-    while (pFound)
+    char* snextLocation = strstr(slowerBuffer, "scripts:");
+    char* snextSearchStart = slowerBuffer;
+    char* sobjNameStartLocation = slowerBuffer;
+    while (snextLocation)
     {
-        if (pFound == pSearch || pFound[-1] == ':')
-            pName = pFound + uiSubFolderNamespaceLenC;
-        pSearch = pFound + uiSubFolderNamespaceLenC;
-        pFound = strstr(pSearch, "scripts:");
+        if (snextLocation == snextSearchStart || snextLocation[-1] == ':')
+            sobjNameStartLocation = snextLocation + uiSubFolderNamespaceLenC;
+        snextSearchStart = snextLocation + uiSubFolderNamespaceLenC;
+        snextLocation = strstr(snextSearchStart, "scripts:");
     }
 
-    pName += pPath - pLowerPath;
-    char* pExtension = strchr(pName, '.');
+    sobjNameStartLocation += seditableBuffer - slowerBuffer;
+    char* pExtension = strchr(sobjNameStartLocation, '.');
     if (pExtension)
         *pExtension = '\0';
-    arsObjName = pName;
+    arsObjName = sobjNameStartLocation;
 
-    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pLowerPath);
-    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pPath);
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(slowerBuffer);
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(seditableBuffer);
 }
 }
 }

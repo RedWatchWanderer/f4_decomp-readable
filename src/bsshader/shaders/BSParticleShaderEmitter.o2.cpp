@@ -62,17 +62,17 @@ public:
 // src: PC_PDB_2019 0x14284c240
 void BSParticleShaderEmitter::InitParticle(unsigned int auiIndex, NiPoint3& arPos, NiPoint3& arVel)
 {
-    ParticleData& kData = InstanceDataA[auiIndex];
+    ParticleData& rparticle = InstanceDataA[auiIndex];
     float fRandom = BSRandom_Float(real_bf800000, real_3f800000);
     float fSpeed = fRandom * pProperty->fSpeedVariance * real_3f000000 + pProperty->fInitialSpeed;
-    NiPoint3 kOffset = arVel * fSpeed;
-    kData.kPosition.x = kOffset.x + arPos.x;
-    kData.kPosition.y = kOffset.y + arPos.y;
-    kData.kPosition.z = kOffset.z + arPos.z;
-    kData.fAge = 0.0f;
-    kData.kVelocity.x = arVel.x;
-    kData.kVelocity.y = arVel.y;
-    kData.kVelocity.z = arVel.z;
+    NiPoint3 birthOffset = arVel * fSpeed;
+    rparticle.kPosition.x = birthOffset.x + arPos.x;
+    rparticle.kPosition.y = birthOffset.y + arPos.y;
+    rparticle.kPosition.z = birthOffset.z + arPos.z;
+    rparticle.fAge = 0.0f;
+    rparticle.kVelocity.x = arVel.x;
+    rparticle.kVelocity.y = arVel.y;
+    rparticle.kVelocity.z = arVel.z;
 
     if (pTextureAnims) {
         unsigned __int64 uiFrame = pProperty->uiTextureFrame;

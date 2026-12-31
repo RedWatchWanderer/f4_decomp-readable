@@ -546,41 +546,41 @@ float ImageSpaceEffectNoise::ImprovedNoise3(float x, float y, float z,
                     unsigned int frequencyX, unsigned int frequencyY, unsigned int frequencyZ,
                     bool tileX, bool tileY, bool tileZ) const
 {
-    int ix = static_cast<int>(x - 0.5f);
-    int iy = static_cast<int>(y - 0.5f);
-    int iz = static_cast<int>(z - 0.5f);
-    x -= ix;
-    y -= iy;
-    z -= iz;
-    ix &= 255;
-    iy &= 255;
-    iz &= 255;
-    float u = fade(x), v = fade(y), w = fade(z);
-    int nx = nextCell(ix, frequencyX, tileX);
-    int ny = nextCell(iy, frequencyY, tileY);
-    int nz = nextCell(iz, frequencyZ, tileZ);
-    int xy00 = permutation[ix] + iy, xy10 = permutation[nx] + iy;
-    int xy01 = permutation[ix] + ny, xy11 = permutation[nx] + ny;
-    int corner000 = permutation[xy00] + iz, corner100 = permutation[xy10] + iz;
-    int corner010 = permutation[xy01] + iz, corner110 = permutation[xy11] + iz;
-    int corner001 = permutation[xy00] + nz, corner101 = permutation[xy10] + nz;
-    int corner011 = permutation[xy01] + nz, corner111 = permutation[xy11] + nz;
-    const float farX = x - 1.0f, farY = y - 1.0f, farZ = z - 1.0f;
-    return interpolate(w,
-        interpolate(v,
-            interpolate(u,
-                gradient(permutation[corner000], x, y, z),
-                gradient(permutation[corner100], farX, y, z)),
-            interpolate(u,
-                gradient(permutation[corner010], x, farY, z),
-                gradient(permutation[corner110], farX, farY, z))),
-        interpolate(v,
-            interpolate(u,
-                gradient(permutation[corner001], x, y, farZ),
-                gradient(permutation[corner101], farX, y, farZ)),
-            interpolate(u,
-                gradient(permutation[corner011], x, farY, farZ),
-                gradient(permutation[corner111], farX, farY, farZ))));
+    int X = static_cast<int>(x - 0.5f);
+    int Y = static_cast<int>(y - 0.5f);
+    int Z = static_cast<int>(z - 0.5f);
+    x -= X;
+    y -= Y;
+    z -= Z;
+    X &= 255;
+    Y &= 255;
+    Z &= 255;
+    float a = fade(x), b = fade(y), c = fade(z);
+    int nx = nextCell(X, frequencyX, tileX);
+    int ny = nextCell(Y, frequencyY, tileY);
+    int nz = nextCell(Z, frequencyZ, tileZ);
+    int AA = permutation[X] + Y, BA = permutation[nx] + Y;
+    int AB = permutation[X] + ny, BB = permutation[nx] + ny;
+    int AAA = permutation[AA] + Z, BAA = permutation[BA] + Z;
+    int ABA = permutation[AB] + Z, BBA = permutation[BB] + Z;
+    int AAB = permutation[AA] + nz, BAB = permutation[BA] + nz;
+    int ABB = permutation[AB] + nz, corner111 = permutation[BB] + nz;
+    const float x_1 = x - 1.0f, y_1 = y - 1.0f, z_1 = z - 1.0f;
+    return interpolate(c,
+        interpolate(b,
+            interpolate(a,
+                gradient(permutation[AAA], x, y, z),
+                gradient(permutation[BAA], x_1, y, z)),
+            interpolate(a,
+                gradient(permutation[ABA], x, y_1, z),
+                gradient(permutation[BBA], x_1, y_1, z))),
+        interpolate(b,
+            interpolate(a,
+                gradient(permutation[AAB], x, y, z_1),
+                gradient(permutation[BAB], x_1, y, z_1)),
+            interpolate(a,
+                gradient(permutation[ABB], x, y_1, z_1),
+                gradient(permutation[corner111], x_1, y_1, z_1))));
 }
 }   // namespace ns_ImageSpaceEffectNoise_ImprovedNoise3
 

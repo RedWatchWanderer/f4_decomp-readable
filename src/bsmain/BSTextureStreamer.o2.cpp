@@ -204,26 +204,26 @@ void BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(void* queue, Item* ite
 bool BSTextureStreamer_Manager_RequestLoadForArraySlice(Manager* self, RefObject* object, Request* request,
                    uint32_t type, uint32_t priority, uint64_t userData)
 {
-    Spin spin;
-    Item* item = BSTLocklessQueue_PtrMultiProdCons_Next_TextureRequest(self->pool);
-    while (!item)
+    Spin sleeper;
+    Item* prequest = BSTLocklessQueue_PtrMultiProdCons_Next_TextureRequest(self->pool);
+    while (!prequest)
     {
-        spin.Yield();
-        item = BSTLocklessQueue_PtrMultiProdCons_Next_TextureRequest(self->pool);
+        sleeper.Yield();
+        prequest = BSTLocklessQueue_PtrMultiProdCons_Next_TextureRequest(self->pool);
     }
-    BSFixedString_operator_assign(item->name, request->name);
-    BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_operator_assign(item, request);
-    item->result = 0;
-    item->object = object;
-    item->type = type;
-    item->priority = priority;
-    item->state = 0;
-    item->count = 1;
-    item->cancelled = false;
-    item->userData = userData;
-    item->active = true;
-    item->finished = false;
-    BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(self->queue, item);
+    BSFixedString_operator_assign(prequest->name, request->name);
+    BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_operator_assign(prequest, request);
+    prequest->result = 0;
+    prequest->object = object;
+    prequest->type = type;
+    prequest->priority = priority;
+    prequest->state = 0;
+    prequest->count = 1;
+    prequest->cancelled = false;
+    prequest->userData = userData;
+    prequest->active = true;
+    prequest->finished = false;
+    BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(self->queue, prequest);
     SetEvent(self->event);
     return true;
 }

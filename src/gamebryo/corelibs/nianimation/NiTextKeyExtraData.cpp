@@ -109,8 +109,8 @@ void SaveBinary(TextKeyExtraDataSaveView* data, PairStream& stream)
 {
     NiExtraData_SaveBinary(data, stream);
     PairSaveBinary(stream, data->numKeys);
-    for (unsigned int i = 0; i < data->numKeys; ++i) {
-        NiTextKey_SaveBinary(&data->keys[i], stream);
+    for (unsigned int uiI = 0; uiI < data->numKeys; ++uiI) {
+        NiTextKey_SaveBinary(&data->keys[uiI], stream);
     }
 }
 

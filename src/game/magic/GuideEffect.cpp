@@ -396,10 +396,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 
 bool BGSLoadGameBuffer_LoadFormID_Hazard(void* a_stream, Hazard** a_spell)
 {
-	uint32_t formID = 0;
-	bool result = BGSLoadGameBuffer_LoadFormID(a_stream, &formID);
-	*a_spell = dynamic_cast<Hazard*>(TESForm_GetFormByNumericID(formID));
-	return result;
+	uint32_t iformID = 0;
+	bool bresult = BGSLoadGameBuffer_LoadFormID(a_stream, &iformID);
+	*a_spell = dynamic_cast<Hazard*>(TESForm_GetFormByNumericID(iformID));
+	return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_Hazard
 
@@ -806,8 +806,8 @@ unsigned char GuideEffect_CheckTarget(CheckTargetArgs* arArgs)
 	unsigned __int64 v0 = arArgs->pTarget;
 	if (v0)
 	{
-	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
-	unsigned __int64 v1 = targetAsActor;
+	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(v0);
+	unsigned __int64 v1 = ptargetActor;
 	if (v1)
 	{
 	if (v1 == TESObjectREFR_pPlayerRefr)

@@ -7689,12 +7689,12 @@ void BSShaderProperty_SetFlag(void* object, int flag, bool value);
 // src: reasoned name
 void UpdateFlagAcrossFourEntries(unsigned char* self, void* aiGridX, void* aiGridY, uint8_t abFlag)
 {
-    void** handle = GridCellArray_Get(*reinterpret_cast<void**>(self + 0x18), aiGridX, aiGridY);
-    if (handle && *handle) {
-        for (int index = 0; index < 4; ++index) {
-            unsigned char* entry = TESObjectLAND_GetGeometry_uint(TESObjectCELL_GetLand(*handle), index);
-            if (entry) {
-                BSShaderProperty_SetFlag(*reinterpret_cast<void**>(entry + 0x138), 0x2e, abFlag == 0);
+    void** pgcell = GridCellArray_Get(*reinterpret_cast<void**>(self + 0x18), aiGridX, aiGridY);
+    if (pgcell && *pgcell) {
+        for (int i = 0; i < 4; ++i) {
+            unsigned char* pgeom = TESObjectLAND_GetGeometry_uint(TESObjectCELL_GetLand(*pgcell), i);
+            if (pgeom) {
+                BSShaderProperty_SetFlag(*reinterpret_cast<void**>(pgeom + 0x138), 0x2e, abFlag == 0);
             }
         }
     }
@@ -9884,8 +9884,8 @@ void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_
     filterRef.radius = afRadius;
     filterRef.flagA = abOriginOnly;
     filterRef.flagB = abXYOnly;
-    QueryData* context = &filterRef;
-    TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_CollectReferences(a_owner, &context);
+    QueryData* func = &filterRef;
+    TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_CollectReferences(a_owner, &func);
 }
 }   // namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_CollectReferences
 
@@ -9902,8 +9902,8 @@ void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_
     filterRef.radius = afRadius;
     filterRef.flagA = abOriginOnly;
     filterRef.flagB = abXYOnly;
-    QueryData* context = &filterRef;
-    TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_FindClosestReference(a_owner, &context);
+    QueryData* func = &filterRef;
+    TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_FindClosestReference(a_owner, &func);
 }
 }   // namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_FindClosestReference
 
@@ -9920,8 +9920,8 @@ void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfAnyBaseObjectOfSet
     filterRef.radius = afRadius;
     filterRef.flagA = abOriginOnly;
     filterRef.flagB = abXYOnly;
-    QueryData* context = &filterRef;
-    TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(a_owner, &context);
+    QueryData* func = &filterRef;
+    TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(a_owner, &func);
 }
 }   // namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences
 
@@ -9987,8 +9987,8 @@ void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_Collect
     filterRef.radius = afRadius;
     filterRef.flagA = abOriginOnly;
     filterRef.flagB = abXYOnly;
-    QueryData* context = &filterRef;
-    TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_CollectReferences(a_owner, &context);
+    QueryData* func = &filterRef;
+    TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_CollectReferences(a_owner, &func);
 }
 }   // namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_CollectReferences
 
@@ -10005,8 +10005,8 @@ void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_FindClo
     filterRef.radius = afRadius;
     filterRef.flagA = abOriginOnly;
     filterRef.flagB = abXYOnly;
-    QueryData* context = &filterRef;
-    TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_FindClosestReference(a_owner, &context);
+    QueryData* func = &filterRef;
+    TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_FindClosestReference(a_owner, &func);
 }
 }   // namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_FindClosestReference
 
@@ -10859,8 +10859,8 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOfSet_Colle
     TESObjectCELL_GetWorldXandY(arCell, &x, &fcellY);
     float c = CELL_WIDTH_FLOAT;
     Pair p = { x, fcellY };
-    Pair q = { c + x, c + fcellY };
-    if (p.a >= a->max[0] || !(a->min[0] < q.a) || p.b >= a->max[1] || !(a->min[1] < q.b))
+    Pair cellAABBMax = { c + x, c + fcellY };
+    if (p.a >= a->max[0] || !(a->min[0] < cellAABBMax.a) || p.b >= a->max[1] || !(a->min[1] < cellAABBMax.b))
         return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences(arCell, *a->out);
 }
@@ -10884,8 +10884,8 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOfSet_FindC
     TESObjectCELL_GetWorldXandY(arCell, &x, &fcellY);
     float c = CELL_WIDTH_FLOAT;
     Pair p = { x, fcellY };
-    Pair q = { c + x, c + fcellY };
-    if (p.a >= a->max[0] || !(a->min[0] < q.a) || p.b >= a->max[1] || !(a->min[1] < q.b))
+    Pair cellAABBMax = { c + x, c + fcellY };
+    if (p.a >= a->max[0] || !(a->min[0] < cellAABBMax.a) || p.b >= a->max[1] || !(a->min[1] < cellAABBMax.b))
         return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_FindClosestReference(arCell, *a->out);
 }
@@ -10909,8 +10909,8 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectOfSet_Coll
     TESObjectCELL_GetWorldXandY(arCell, &x, &fcellY);
     float c = CELL_WIDTH_FLOAT;
     Pair p = { x, fcellY };
-    Pair q = { c + x, c + fcellY };
-    if (p.a >= a->max[0] || !(a->min[0] < q.a) || p.b >= a->max[1] || !(a->min[1] < q.b))
+    Pair cellAABBMax = { c + x, c + fcellY };
+    if (p.a >= a->max[0] || !(a->min[0] < cellAABBMax.a) || p.b >= a->max[1] || !(a->min[1] < cellAABBMax.b))
         return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(arCell, *a->out);
 }
@@ -10934,8 +10934,8 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectOfSet_Find
     TESObjectCELL_GetWorldXandY(arCell, &x, &fcellY);
     float c = CELL_WIDTH_FLOAT;
     Pair p = { x, fcellY };
-    Pair q = { c + x, c + fcellY };
-    if (p.a >= a->max[0] || !(a->min[0] < q.a) || p.b >= a->max[1] || !(a->min[1] < q.b))
+    Pair cellAABBMax = { c + x, c + fcellY };
+    if (p.a >= a->max[0] || !(a->min[0] < cellAABBMax.a) || p.b >= a->max[1] || !(a->min[1] < cellAABBMax.b))
         return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(arCell, *a->out);
 }
@@ -10959,8 +10959,8 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_CollectRefer
     TESObjectCELL_GetWorldXandY(arCell, &x, &fcellY);
     float c = CELL_WIDTH_FLOAT;
     Pair p = { x, fcellY };
-    Pair q = { c + x, c + fcellY };
-    if (p.a >= a->max[0] || !(a->min[0] < q.a) || p.b >= a->max[1] || !(a->min[1] < q.b))
+    Pair cellAABBMax = { c + x, c + fcellY };
+    if (p.a >= a->max[0] || !(a->min[0] < cellAABBMax.a) || p.b >= a->max[1] || !(a->min[1] < cellAABBMax.b))
         return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectReferences(arCell, *a->out);
 }
@@ -10984,8 +10984,8 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_FindClosestR
     TESObjectCELL_GetWorldXandY(arCell, &x, &fcellY);
     float c = CELL_WIDTH_FLOAT;
     Pair p = { x, fcellY };
-    Pair q = { c + x, c + fcellY };
-    if (p.a >= a->max[0] || !(a->min[0] < q.a) || p.b >= a->max[1] || !(a->min[1] < q.b))
+    Pair cellAABBMax = { c + x, c + fcellY };
+    if (p.a >= a->max[0] || !(a->min[0] < cellAABBMax.a) || p.b >= a->max[1] || !(a->min[1] < cellAABBMax.b))
         return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_FindClosestReference(arCell, *a->out);
 }

@@ -85,25 +85,25 @@ struct FlagsHolder
 
 uint16_t ActorState_GetMoveModeForMaxSpeed(FlagsHolder* holder, uint8_t mode)
 {
-    uint16_t flags = holder->flags & 0x0f3f;
+    uint16_t iresult = holder->flags & 0x0f3f;
 
     switch (mode)
     {
     case 1:
-        flags |= 0x1000;
+        iresult |= 0x1000;
         break;
     case 2:
-        flags |= 0x0080;
+        iresult |= 0x0080;
         break;
     case 3:
-        flags |= 0x2000;
+        iresult |= 0x2000;
         break;
     default:
-        flags |= 0x0040;
+        iresult |= 0x0040;
         break;
     }
 
-    return flags;
+    return iresult;
 }
 
 // @f4 0x140e22eb0  game/ai/ActorState.cpp:135

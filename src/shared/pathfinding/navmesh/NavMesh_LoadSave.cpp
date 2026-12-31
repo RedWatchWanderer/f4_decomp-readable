@@ -208,26 +208,26 @@ void NavMesh_CreateGroupData(Context* context, FORM* apOutGroupFORM, FORM_GROUP*
     if (!apParentGroup)
         return;
 
-    TESObjectCELL* first = NavMesh_GetParentCell(context);
+    TESObjectCELL* pparentcell = NavMesh_GetParentCell(context);
     TESObjectCELL* second = NavMesh_GetParentCell(context);
     uint32_t type = apParentGroup->GroupData_iFormID;
-    uint32_t wanted = second->iFormID;
+    uint32_t iparentID = second->iFormID;
 
     switch (type)
     {
     case 3:
     case 5:
-        if (apParentGroup->GroupData_flags == TESObjectCELL_GetGroupSubBlockKey(first))
+        if (apParentGroup->GroupData_flags == TESObjectCELL_GetGroupSubBlockKey(pparentcell))
         {
             apOutGroupFORM->form = formEnumString_2_iFormString;
             apOutGroupFORM->iFormID = 6;
             apOutGroupFORM->iVersionControl = 0;
-            apOutGroupFORM->flags = wanted;
+            apOutGroupFORM->flags = iparentID;
             apOutGroupFORM->length = 0;
         }
         break;
     case 6:
-        if (apParentGroup->GroupData_flags == wanted)
+        if (apParentGroup->GroupData_flags == iparentID)
         {
             apOutGroupFORM->form = formEnumString_2_iFormString;
             apOutGroupFORM->iFormID = 9;
@@ -1224,10 +1224,10 @@ struct Object
 
 void BSTArrayInternal_SwapItems_unsigned_short_2_Swap(Object* apThis, Arg1* apArg1)
 {
-	unsigned short v0 = apThis->u0;
+	unsigned short ctemp = apThis->u0;
 	unsigned short v1 = apArg1->u0;
 	apThis->u0 = (unsigned short)v1;
-	apArg1->u0 = (unsigned short)v0;
+	apArg1->u0 = (unsigned short)ctemp;
 }
 
 // @f4 0x142a648f0  bsmain/bspointerhandlemanager.h:615

@@ -1750,18 +1750,18 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(NiAVObject* a_obj);
 
 bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTArray(NiAVObject* ap3D, void* apCamera, void* apUmbraObject, bool abUpdateFadeNodes, bool aUpdateTrackVisibility, void* apOUTVisibleObjects, void* apOUTDynamicObjectBoundsA)
 {
-    bool result = GatherVisible3D_Recursive_OcclusionBuffer_BSTArray(apCamera, ap3D, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+    bool anyVisible = GatherVisible3D_Recursive_OcclusionBuffer_BSTArray(apCamera, ap3D, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
     if (abUpdateFadeNodes) {
-        if (result) {
+        if (anyVisible) {
             ap3D->m_uFlags |= 1ull << 42;
         } else {
             ap3D->m_uFlags &= ~(1ull << 42);
         }
     }
-    if (result && aUpdateTrackVisibility) {
+    if (anyVisible && aUpdateTrackVisibility) {
         BSPreCulledObjects_TrackVisibility_NiAVObject(ap3D);
     }
-    return result;
+    return anyVisible;
 }
 }   // namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTArray
 
@@ -1773,18 +1773,18 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(NiAVObject* a_obj);
 
 bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTObjectArena(NiAVObject* ap3D, void* apCamera, void* apUmbraObject, bool abUpdateFadeNodes, bool aUpdateTrackVisibility, void* apOUTVisibleObjects, void* apOUTDynamicObjectBoundsA)
 {
-    bool result = GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(apCamera, ap3D, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+    bool anyVisible = GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(apCamera, ap3D, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
     if (abUpdateFadeNodes) {
-        if (result) {
+        if (anyVisible) {
             ap3D->m_uFlags |= 1ull << 42;
         } else {
             ap3D->m_uFlags &= ~(1ull << 42);
         }
     }
-    if (result && aUpdateTrackVisibility) {
+    if (anyVisible && aUpdateTrackVisibility) {
         BSPreCulledObjects_TrackVisibility_NiAVObject(ap3D);
     }
-    return result;
+    return anyVisible;
 }
 }   // namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTObjectArena
 
@@ -1796,17 +1796,17 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(NiAVObject* self);
 
 bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTArray(NiAVObject* ap3D, void* apCamera, void* apUmbraObject, bool abUpdateFadeNodes, bool aUpdateTrackVisibility, void* apOUTVisibleObjects, void* apOUTDynamicObjectBoundsA)
 {
-    bool result = GatherVisible3D_Recursive_ShadowCullerExt_BSTArray(apCamera, ap3D, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+    bool anyVisible = GatherVisible3D_Recursive_ShadowCullerExt_BSTArray(apCamera, ap3D, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
     if (abUpdateFadeNodes) {
-        if (result)
+        if (anyVisible)
             ap3D->m_uFlags |= 0x40000000000ULL;
         else {
             ap3D->m_uFlags &= 0xfffffbffffffffffULL;
         }
     }
-    if (result && aUpdateTrackVisibility)
+    if (anyVisible && aUpdateTrackVisibility)
         BSPreCulledObjects_TrackVisibility_NiAVObject(ap3D);
-    return result;
+    return anyVisible;
 }
 }   // namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTArray
 
@@ -1818,18 +1818,18 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(NiAVObject* a_obj);
 
 bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTObjectArena(NiAVObject* ap3D, void* apCamera, void* apUmbraObject, bool abUpdateFadeNodes, bool aUpdateTrackVisibility, void* apOUTVisibleObjects, void* apOUTDynamicObjectBoundsA)
 {
-    bool result = GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(apCamera, ap3D, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+    bool anyVisible = GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(apCamera, ap3D, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
     if (abUpdateFadeNodes) {
-        if (result) {
+        if (anyVisible) {
             ap3D->m_uFlags |= 1ull << 42;
         } else {
             ap3D->m_uFlags &= ~(1ull << 42);
         }
     }
-    if (result && aUpdateTrackVisibility) {
+    if (anyVisible && aUpdateTrackVisibility) {
         BSPreCulledObjects_TrackVisibility_NiAVObject(ap3D);
     }
-    return result;
+    return anyVisible;
 }
 }   // namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTObjectArena
 
@@ -2372,14 +2372,14 @@ static void FreeBits(uint32_t*& p)
 void BackgroundQuery::BSPrecomputedVisibility_BackgroundQuery_PrepareForQuery_Umbra_Tome(void* apCamera, Umbra::Tome* apTome)
 {
     Umbra_Query_init_Tome(this, apTome);
-    int n = apTome->getObjectCount();
+    int newObjectCount = apTome->getObjectCount();
     BSPrecomputedVisibility_SetupUmbraCameraTransform(apCamera, block);
-    if (ObjectCount < n || !pBitMask) {
+    if (ObjectCount < newObjectCount || !pBitMask) {
         if (pBitMask)
             FreeBits(pBitMask);
-        pBitMask = (uint32_t*)AllocBits(n);
+        pBitMask = (uint32_t*)AllocBits(newObjectCount);
     }
-    ObjectCount = n;
+    ObjectCount = newObjectCount;
 }
 }   // namespace ns_BSPrecomputedVisibility_BackgroundQuery_PrepareForQuery_Umbra_Tome
 
@@ -2400,12 +2400,12 @@ void Umbra_Query_init_Tome();
 void BSPrecomputedVisibility_BackgroundShadowQuery_PrepareForQuery_Umbra_Tome(uint8_t* self, uint8_t* apTome, uint8_t* apShadowCuller)
 {
     uint64_t l28[4];
-    int32_t objectCount;
+    int32_t newObjectCount;
     uint8_t* allocate;
     uint64_t r2;
     Umbra_Query_init_Tome();
-    objectCount = Umbra_Tome_getObjectCount(apTome);
-    if (((int32_t)objectCount > (int32_t)*(uint32_t*)(self + 0x19030))) {
+    newObjectCount = Umbra_Tome_getObjectCount(apTome);
+    if (((int32_t)newObjectCount > (int32_t)*(uint32_t*)(self + 0x19030))) {
         if ((*(uint64_t*)(self + 0x19028) != (uint64_t)0)) {
             if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
@@ -2415,13 +2415,13 @@ void BSPrecomputedVisibility_BackgroundShadowQuery_PrepareForQuery_Umbra_Tome(ui
         if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
-        allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, ((uint64_t)(int64_t)objectCount << (uint8_t)0x2), 0x10, true);
+        allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, ((uint64_t)(int64_t)newObjectCount << (uint8_t)0x2), 0x10, true);
         *(uint64_t*)(self + 0x19028) = (uint64_t)allocate;
-        r2 = Umbra_IndexList_ctor_int(((uint8_t*)l28), allocate, (uint32_t)objectCount, 0);
+        r2 = Umbra_IndexList_ctor_int(((uint8_t*)l28), allocate, (uint32_t)newObjectCount, 0);
         Umbra_IndexList_operator_assign((self + 0x19008), r2);
     }
     *(uint64_t*)(self + 0x19000) = (uint64_t)apShadowCuller;
-    ((uint32_t*)(self + 0x19030))[0] = (uint32_t)objectCount;
+    ((uint32_t*)(self + 0x19030))[0] = (uint32_t)newObjectCount;
 }
 }   // namespace ns_BSPrecomputedVisibility_BackgroundShadowQuery_PrepareForQuery_Umbra_Tome
 
@@ -2468,14 +2468,14 @@ static void FreeBits(uint32_t*& p)
 void BackgroundQuery::BSPrecomputedVisibility_BackgroundQuery_PrepareForQuery(void* apCamera, void* apTome)
 {
     Umbra_Query_init_TomeCollection(this, apTome);
-    int n = Umbra_TomeCollection_getObjectCount(apTome);
+    int newObjectCount = Umbra_TomeCollection_getObjectCount(apTome);
     BSPrecomputedVisibility_SetupUmbraCameraTransform(apCamera, block);
-    if (ObjectCount < n || !pBitMask) {
+    if (ObjectCount < newObjectCount || !pBitMask) {
         if (pBitMask)
             FreeBits(pBitMask);
-        pBitMask = (uint32_t*)AllocBits(n);
+        pBitMask = (uint32_t*)AllocBits(newObjectCount);
     }
-    ObjectCount = n;
+    ObjectCount = newObjectCount;
 }
 }   // namespace ns_BSPrecomputedVisibility_BackgroundQuery_PrepareForQuery
 
@@ -4219,10 +4219,10 @@ void Umbra_OcclusionBuffer_combine(void* dst, void* src) throw();
 void BackgroundQuery::BSPrecomputedVisibility_BackgroundQuery_CombineResult(const BackgroundQuery* arOtherQuery)
 {
     Umbra_OcclusionBuffer_combine(pOcclusionBuffer, arOtherQuery->pOcclusionBuffer);
-    uint32_t* dst = pBitMask;
-    const uint32_t* src = arOtherQuery->pBitMask;
-    for (int i = 0; i < (ObjectCount + 31) / 32; ++i)
-        dst[i] |= src[i];
+    uint32_t* pbitVector0 = pBitMask;
+    const uint32_t* pbitVector1 = arOtherQuery->pBitMask;
+    for (int bitIndex = 0; bitIndex < (ObjectCount + 31) / 32; ++bitIndex)
+        pbitVector0[bitIndex] |= pbitVector1[bitIndex];
     if (arOtherQuery->LastError)
         LastError = arOtherQuery->LastError;
 }
@@ -4505,19 +4505,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTSetKeyValuePolicy
 
@@ -4721,22 +4721,22 @@ struct BackgroundQuery {
 
 extern "C" void BSPrecomputedVisibility_BackgroundQuery_PopulateObjects(BackgroundQuery* self, void* arObjects)
 {
-    uint32_t* bits = self->pBitMask;
-    int i = 0;
+    uint32_t* bitVector = self->pBitMask;
+    int objectIndex = 0;
     if (self->ObjectCount > 0) {
         do {
-            int64_t word = (int64_t)i >> 5;
-            uint32_t mask = 1U << (i & 0x1f);
-            if (bits[word] & mask) {
+            int64_t word = (int64_t)objectIndex >> 5;
+            uint32_t mask = 1U << (objectIndex & 0x1f);
+            if (bitVector[word] & mask) {
                 int n = Umbra_IndexList_getSize(arObjects);
                 Umbra_IndexList_setSize(arObjects, n + 1);
                 int m = Umbra_IndexList_getSize(arObjects);
                 int64_t off = (int64_t)m * 4 - 4;
                 uint8_t* arr = static_cast<uint8_t*>(Umbra_IndexList_getPtr(arObjects));
-                *reinterpret_cast<int*>(arr + off) = i;
+                *reinterpret_cast<int*>(arr + off) = objectIndex;
             }
-            ++i;
-        } while (i < self->ObjectCount);
+            ++objectIndex;
+        } while (objectIndex < self->ObjectCount);
     }
 }
 }   // namespace ns_BSPrecomputedVisibility_BackgroundQuery_PopulateObjects

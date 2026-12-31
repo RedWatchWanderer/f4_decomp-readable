@@ -188,10 +188,10 @@ void ImageSpaceModifierInstanceDOF_Apply(ImageSpaceModifierInstanceDOF* pThis)
     {
         if (pThis->spTarget != NULL)
         {
-            NiPoint2 kPoint;
-            ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound((char*)pThis->spTarget + 0xb0, &kPoint);
-            pThis->m_f68 = kPoint.x;
-            pThis->m_f6c = kPoint.y;
+            NiPoint2 kparams;
+            ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound((char*)pThis->spTarget + 0xb0, &kparams);
+            pThis->m_f68 = kparams.x;
+            pThis->m_f6c = kparams.y;
         }
 
         pThis->m_ui64 = *(uint32_t*)&pThis->fStrength;

@@ -1358,14 +1358,14 @@ bool CombatGroup::UpdateSearchArea()
     void* value3 = SearchCenter_pSpace;
     float value4 = SearchCenter_Point_z;
     oldCenter.m10 = value3;
-    float value5 = fSearchRadius;
+    float foldRadius = fSearchRadius;
     oldCenter.m0 = value2;
     float value6 = SearchCenter_Point_y;
     oldCenter.m4 = value6;
     oldCenter.m8 = value4;
     CombatGroup_ComputeSearchArea(this);
-    if (value5 > fSearchRadius + real_43000000 ||
-        value5 < fSearchRadius - real_43000000 ||
+    if (foldRadius > fSearchRadius + real_43000000 ||
+        foldRadius < fSearchRadius - real_43000000 ||
         BGSWorldLocation_GetDistanceSquared(&oldCenter, (CombatGroup*)(&SearchCenter_Point_x), real_43000000) > real_45800000)
     {
         CombatGroup_BuildSearchTeleportDoorArray(this);

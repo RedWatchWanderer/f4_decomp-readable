@@ -844,11 +844,11 @@ struct Node {
 // Counts the nodes of the chain that starts at this node.
 uint32_t Node::NiTimeController_ItemsInList()
 {
-    uint32_t count = 0;
-    for (Node* node = this; node; node = node->next) {
-        ++count;
+    uint32_t uiCount = 0;
+    for (Node* pkControl = this; pkControl; pkControl = pkControl->next) {
+        ++uiCount;
     }
-    return count;
+    return uiCount;
 }
 
 // @f4 0x141ba6f60  gamebryo/corelibs/nimain/NiTimeController.cpp:418

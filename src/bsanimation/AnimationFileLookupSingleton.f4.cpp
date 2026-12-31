@@ -402,11 +402,11 @@ struct FixedStringArray
 
 void FixedStringArray::BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_char(uint32_t index, uint32_t count, const char* value)
 {
-    BSFixedString* item = data + index;
+    BSFixedString* ploc = data + index;
     for (uint32_t i = 0; i < count; ++i)
     {
-        new (item) BSFixedString(value);
-        ++item;
+        new (ploc) BSFixedString(value);
+        ++ploc;
     }
 }
 

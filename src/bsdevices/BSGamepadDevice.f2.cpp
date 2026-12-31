@@ -49,41 +49,41 @@ extern SettingT<INISettingCollection> fDirectionalDeadzone;
 extern NiPoint2 BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
 
 void ThumbstickDirectionHandler::HandleThumbstickEvent(float afPollDelta, float afX, float afY, DIRECTION_VAL& arPrevDir, DIRECTION_VAL& arCurrDir) {
-    NiPoint2 pt = { afX, afY };
+    NiPoint2 inputVec = { afX, afY };
     if (!bDebounce) {
-        if (fabsf(pt.x) < fDirectionalDeadzone.uValue.f) {
-            pt.x = 0.0f;
+        if (fabsf(inputVec.x) < fDirectionalDeadzone.uValue.f) {
+            inputVec.x = 0.0f;
         }
-        if (fabsf(pt.y) < fDirectionalDeadzone.uValue.f) {
-            pt.y = 0.0f;
+        if (fabsf(inputVec.y) < fDirectionalDeadzone.uValue.f) {
+            inputVec.y = 0.0f;
         }
 
-        DIRECTION_VAL eDir;
-        if (pt.x == BSTPoint2_float_BSTPointDefaultOps_float_ZERO.x && pt.y == BSTPoint2_float_BSTPointDefaultOps_float_ZERO.y) {
+        DIRECTION_VAL edirection;
+        if (inputVec.x == BSTPoint2_float_BSTPointDefaultOps_float_ZERO.x && inputVec.y == BSTPoint2_float_BSTPointDefaultOps_float_ZERO.y) {
             fRepeatTimer = fLongRepeatRate;
-            eDir = DIRECTION_NONE;
+            edirection = DIRECTION_NONE;
             uiNumRepeats = 0;
             fHeldTime = 0.0f;
         } else {
-            pt.Unitize();
+            inputVec.Unitize();
             // Partition unit circle at +/-45 degrees (sqrt(2)/2) into cardinal directions.
-            if (fabsf(pt.x) < 0.70710677f) {
-                eDir = (pt.y < 0.0f) ? DIRECTION_DOWN : DIRECTION_UP;
+            if (fabsf(inputVec.x) < 0.70710677f) {
+                edirection = (inputVec.y < 0.0f) ? DIRECTION_DOWN : DIRECTION_UP;
             } else {
-                eDir = (pt.x < 0.0f) ? DIRECTION_LEFT : DIRECTION_RIGHT;
+                edirection = (inputVec.x < 0.0f) ? DIRECTION_LEFT : DIRECTION_RIGHT;
             }
         }
 
         arPrevDir = eLastPressedDir;
-        arCurrDir = eDir;
-        eLastPressedDir = eDir;
-        if (eDir != DIRECTION_NONE) {
+        arCurrDir = edirection;
+        eLastPressedDir = edirection;
+        if (edirection != DIRECTION_NONE) {
             fHeldTime += afPollDelta;
             if (ShouldSendRepeatEvent(fHeldTime)) {
                 arPrevDir = DIRECTION_NONE;
             }
         }
-    } else if (pt.x == BSTPoint2_float_BSTPointDefaultOps_float_ZERO.x && pt.y == BSTPoint2_float_BSTPointDefaultOps_float_ZERO.y) {
+    } else if (inputVec.x == BSTPoint2_float_BSTPointDefaultOps_float_ZERO.x && inputVec.y == BSTPoint2_float_BSTPointDefaultOps_float_ZERO.y) {
         fRepeatTimer = fLongRepeatRate;
         eLastPressedDir = DIRECTION_NONE;
         uiNumRepeats = 0;
@@ -103,18 +103,18 @@ bool ThumbstickDirectionHandler::ShouldSendRepeatEvent(float threshold)
     float current = fRepeatTimer;
     if (threshold > current)
     {
-        float factor;
+        float frepeatRatio;
         if (uRepeatsUntilShort_uValue_str > 0)
         {
             ++uiNumRepeats;
             float ratio = (float)uiNumRepeats / (float)uRepeatsUntilShort_uValue_str;
-            factor = ratio < real_3f800000 ? ratio : real_3f800000;
+            frepeatRatio = ratio < real_3f800000 ? ratio : real_3f800000;
         }
         else
         {
-            factor = real_3f800000;
+            frepeatRatio = real_3f800000;
         }
-        fRepeatTimer = (fShortRepeatRate - fLongRepeatRate) * factor + fLongRepeatRate + current;
+        fRepeatTimer = (fShortRepeatRate - fLongRepeatRate) * frepeatRatio + fLongRepeatRate + current;
         return true;
     }
     return false;

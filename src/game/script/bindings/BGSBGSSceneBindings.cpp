@@ -1679,9 +1679,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSScene, void, bool>::MarshallAndDispatch(
@@ -1760,9 +1760,9 @@ bool BSScript::NativeFunction1<BGSScene, bool, unsigned int>::MarshallAndDispatc
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : 0u;
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings_2(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t p1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : 0u;
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings_2(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSScene_bool_unsigned_int_MarshallAndDispatch
 
@@ -1784,8 +1784,8 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
-    const bool& cond = ok;
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x7e, BSScript_Object_GetHandle(sub))) {

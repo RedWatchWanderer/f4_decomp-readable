@@ -182,15 +182,15 @@ void BGSVisitProceduresInitActorLocation_SetInitialLocation(BGSVisitProceduresIn
 
 void BGSProcedureLock_InitActorLocation(BGSProcedureLock *self, BGSProcessContext *arContext, BGSVisitProceduresInitActorLocation& arVisitor)
 {
-    Holder *holder = arContext->rExecState;
-    if (holder->object == 0 || !holder->object->vtbl->is_usable(holder->object))
+    Holder *rexecState = arContext->rExecState;
+    if (rexecState->object == 0 || !rexecState->object->vtbl->is_usable(rexecState->object))
     {
         self->vtbl->run(self, arContext);
     }
 
-    if (holder->object != 0 && holder->object->vtbl->is_usable(holder->object))
+    if (rexecState->object != 0 && rexecState->object->vtbl->is_usable(rexecState->object))
     {
-        BGSVisitProceduresInitActorLocation_SetInitialLocation(&arVisitor, holder->object);
+        BGSVisitProceduresInitActorLocation_SetInitialLocation(&arVisitor, rexecState->object);
         arVisitor.bRandomizeLocationInInterior = true;
     }
 }
@@ -246,16 +246,16 @@ struct BGSProcessContext {
 
 extern "C" void BGSProcedureLock_Process(BGSProcedureLock* self, BGSProcessContext* arContext)
 {
-    Inner* inner = arContext->rExecState;
-    BGSProcedureLock* obj = inner->obj;
+    Inner* rexecState = arContext->rExecState;
+    BGSProcedureLock* obj = rexecState->obj;
     if (obj == nullptr || !obj->vtable->func98(obj)) {
         self->vtable->func48(self, arContext);
-        obj = inner->obj;
+        obj = rexecState->obj;
         if (obj == nullptr || !obj->vtable->func98(obj)) {
             return;
         }
     }
-    BGSProcedureLockUnlockExecState_Process(inner, arContext);
+    BGSProcedureLockUnlockExecState_Process(rexecState, arContext);
 }
 }   // namespace ns_BGSProcedureLock_Process
 
@@ -498,10 +498,10 @@ uint64_t BGSProcedureBase_AllocateLocation(uint64_t, uint64_t, uint32_t, uint64_
 
 uint64_t BGSProcedureUnlock_InitExecState(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
-    const uint64_t callResult1 = BGSProcedureBase_AllocateLocation(self, arContext, 0, value1 + 0x8);
-    *reinterpret_cast<uint8_t*>(value1 + 0x10) = 0;
-    *reinterpret_cast<uint8_t*>(value1 + 0x12) = 0;
+    const uint64_t rexecState = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    const uint64_t callResult1 = BGSProcedureBase_AllocateLocation(self, arContext, 0, rexecState + 0x8);
+    *reinterpret_cast<uint8_t*>(rexecState + 0x10) = 0;
+    *reinterpret_cast<uint8_t*>(rexecState + 0x12) = 0;
     return callResult1;
 }
 }   // namespace ns_BGSProcedureUnlock_InitExecState
@@ -533,16 +533,16 @@ struct BGSProcessContext {
 
 extern "C" void BGSProcedureUnlock_Process(BGSProcedureUnlock* self, BGSProcessContext* arContext)
 {
-    Inner* inner = arContext->rExecState;
-    BGSProcedureUnlock* obj = inner->obj;
+    Inner* rexecState = arContext->rExecState;
+    BGSProcedureUnlock* obj = rexecState->obj;
     if (obj == nullptr || !obj->vtable->func98(obj)) {
         self->vtable->func48(self, arContext);
-        obj = inner->obj;
+        obj = rexecState->obj;
         if (obj == nullptr || !obj->vtable->func98(obj)) {
             return;
         }
     }
-    BGSProcedureLockUnlockExecState_Process(inner, arContext);
+    BGSProcedureLockUnlockExecState_Process(rexecState, arContext);
 }
 }   // namespace ns_BGSProcedureUnlock_Process
 

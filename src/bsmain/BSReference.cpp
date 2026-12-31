@@ -164,10 +164,10 @@ void BSReference::BSReference_SetName(const char* apName) {
     GetMemoryManager().Deallocate(old, false);
     pName = 0;
     if (apName) {
-        size_t length = strlen(apName);
-        pName = static_cast<char*>(GetMemoryManager().Allocate(length + 1, 0, false));
+        size_t uinameLen = strlen(apName);
+        pName = static_cast<char*>(GetMemoryManager().Allocate(uinameLen + 1, 0, false));
         if (pName) {
-            strcpy_s(pName, length + 1, apName);
+            strcpy_s(pName, uinameLen + 1, apName);
         }
     }
 }
@@ -462,8 +462,8 @@ bool BSNodeReferences::AddParentRef(BSStream& arStream, NiObject* apObject) {
     if (apObject) {
         NiAVObject* child = apObject->IsKindOf(&NiAVObject_ms_RTTI) ? static_cast<NiAVObject*>(apObject) : nullptr;
         if (child) {
-            NiNode* parent = child->GetParent();
-            if (parent && arStream.GetObjectReference(parent->GetName().QString())) {
+            NiNode* pparent = child->GetParent();
+            if (pparent && arStream.GetObjectReference(pparent->GetName().QString())) {
                 m_parentReferences.Add(child);
                 return true;
             }
@@ -626,14 +626,14 @@ void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(PointerArray* arr
         array->size = uiMaxSize;
     }
 
-    void** oldData = array->data;
+    void** pSaveBase = array->data;
     array->capacity = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
         array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = oldData[i];
+            array->data[i] = pSaveBase[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
             array->data[j] = 0;
     }
@@ -642,7 +642,7 @@ void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(PointerArray* arr
         array->data = 0;
     }
 
-    NiFree_NiMemoryDefines(oldData);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize
 

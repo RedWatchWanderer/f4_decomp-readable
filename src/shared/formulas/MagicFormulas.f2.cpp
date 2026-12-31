@@ -12,8 +12,8 @@ extern SettingT<GameSettingCollection> fWortcraftStrCostDenom;
 int MagicFormulas::CalcWortcraftMagnitude(float afEffectStrength, int aiEffectCost)
 {
     const float strengthCost = fWortcraftStrCostDenom.uValue.f;
-    const float scale = strengthCost > 0.0f ? strengthCost : 1.0f;
-    const float divisor = static_cast<float>(aiEffectCost) / scale;
+    const float fcostDenom = strengthCost > 0.0f ? strengthCost : 1.0f;
+    const float divisor = static_cast<float>(aiEffectCost) / fcostDenom;
     return static_cast<int>(afEffectStrength / (divisor != 0.0f ? divisor : 1.0f));
 }
 
@@ -28,9 +28,9 @@ float MagicFormulas_CalcConstantEffectMagnitude(float afEffectBaseCost, float af
     v = v + fMagicCEEnchantMagOffset_uValue_str;
     v = v + real_3f000000;
     int truncated = (int)v;
-    float result = (float)truncated;
-    float frac = v - result;
+    float fresult = (float)truncated;
+    float frac = v - fresult;
     if (frac < 0.0f)
-        result = result - real_3f800000;
-    return result;
+        fresult = fresult - real_3f800000;
+    return fresult;
 }

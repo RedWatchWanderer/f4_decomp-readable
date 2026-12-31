@@ -78,8 +78,8 @@ public:
 BNetResult BSModsManager::DeleteUGC(const char* apContentId) {
     BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
-        uint64_t reqId = DeleteUGCAsync(apContentId, std::bind(&BSModsManager::DeleteUGCSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = DeleteUGCAsync(apContentId, std::bind(&BSModsManager::DeleteUGCSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(7);

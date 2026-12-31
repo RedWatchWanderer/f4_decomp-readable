@@ -1454,9 +1454,9 @@ template<>
 void BSTArray<ObjectPtr, BSTArrayHeapAllocator>::DestructItems(
     unsigned aiStartIndex, unsigned aiCount)
 {
-    ObjectPtr* next = static_cast<ObjectPtr*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~ObjectPtr();
+    ObjectPtr* ploc = static_cast<ObjectPtr*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~ObjectPtr();
 }
 }   // namespace ns_BSTArray_DestructItems_BSScript_Object
 

@@ -77,26 +77,26 @@ static unsigned int CountZeros(unsigned int word)
 bool BGSLOSData::CheckLOS(unsigned int auiOffset, unsigned short ausIndex) const
 {
     unsigned int pos = 1;
-    const unsigned char* header = pLOSData + auiOffset;
+    const unsigned char* pdata = pLOSData + auiOffset;
     unsigned int uifactors[2];
-    uifactors[0] = *header & 0xF;
-    uifactors[1] = *header >> 4;
-    const unsigned char* bits = header + 1;
+    uifactors[0] = *pdata & 0xF;
+    uifactors[1] = *pdata >> 4;
+    const unsigned char* bits = pdata + 1;
 
-    bool state = IsBitSet(bits, 0);
-    unsigned int total = 0;
+    bool bzero = IsBitSet(bits, 0);
+    unsigned int uicurrentLength = 0;
     do
     {
-        unsigned int factor = uifactors[!state];
+        unsigned int factor = uifactors[!bzero];
         unsigned int word = *(const unsigned int*)(bits + (pos >> 3)) >> (pos & 7);
         unsigned int zeros = CountZeros(word);
         unsigned int width = zeros + factor;
         pos += width + 1 + zeros;
-        state = !state;
+        bzero = !bzero;
         unsigned int mask = (1u << width) - 1;
-        total += (((word >> (zeros + 1)) & mask) | (1u << width)) - (1u << factor) + 1;
-    } while (total <= ausIndex);
-    return state;
+        uicurrentLength += (((word >> (zeros + 1)) & mask) | (1u << width)) - (1u << factor) + 1;
+    } while (uicurrentLength <= ausIndex);
+    return bzero;
 }
 
 // @f4 0x1407fd750  shared/los/BGSLOSData.cpp:150
@@ -106,19 +106,19 @@ bool BGSLOSData::CheckLOS(unsigned int auiOffset, unsigned short ausIndex) const
 void BGSLOSData::GetFullLOSData(unsigned int auiOffset, unsigned char* apFullLOSData,
     unsigned int auiStartBit, unsigned int auiCount) const
 {
-    unsigned char* header = pLOSData + auiOffset;
+    unsigned char* pdata = pLOSData + auiOffset;
     unsigned int uifactors[2];
-    uifactors[0] = *header & 0xF;
-    uifactors[1] = *header >> 4;
-    unsigned char* compressedData = header + 1;
+    uifactors[0] = *pdata & 0xF;
+    uifactors[1] = *pdata >> 4;
+    unsigned char* compressedData = pdata + 1;
 
     unsigned int inputBit = 0;
     unsigned int firstBit = inputBit++;
-    bool blocked = BGSLOSUtilities::TestBit(compressedData, firstBit);
-    unsigned int outputBit = 0;
-    while (outputBit < auiCount)
+    bool bzero = BGSLOSUtilities::TestBit(compressedData, firstBit);
+    unsigned int uicurrentLength = 0;
+    while (uicurrentLength < auiCount)
     {
-        unsigned int factor = uifactors[!blocked];
+        unsigned int factor = uifactors[!bzero];
         unsigned int bitOffset = inputBit & 7;
         unsigned int bits = *reinterpret_cast<const unsigned int*>(
             compressedData + (static_cast<size_t>(inputBit) >> 3)) >> bitOffset;
@@ -135,17 +135,17 @@ void BGSLOSData::GetFullLOSData(unsigned int auiOffset, unsigned char* apFullLOS
         unsigned int runBase = 1u << payloadLength;
         bits >>= prefixLength + 1;
         inputBit += payloadLength + prefixLength + 1;
-        unsigned int runLength = ((bits & (runBase - 1)) | runBase) - (1u << factor) + 1;
-        if (!blocked)
+        unsigned int uirunLength = ((bits & (runBase - 1)) | runBase) - (1u << factor) + 1;
+        if (!bzero)
         {
-            unsigned int endBit = outputBit + runLength;
-            for (unsigned int bit = outputBit; bit < endBit; ++bit)
+            unsigned int endBit = uicurrentLength + uirunLength;
+            for (unsigned int i = uicurrentLength; i < endBit; ++i)
             {
-                BGSLOSUtilities::SetBit(apFullLOSData, bit + auiStartBit, true);
+                BGSLOSUtilities::SetBit(apFullLOSData, i + auiStartBit, true);
             }
         }
-        blocked = !blocked;
-        outputBit += runLength;
+        bzero = !bzero;
+        uicurrentLength += uirunLength;
     }
 }
 
@@ -253,8 +253,8 @@ unsigned int BitReader::ReadGolombCode(unsigned int auiFactor)
 {
     unsigned int uiValue = LoadValue(uiPosition >> 3) >> (uiPosition & 7);
     unsigned int uiQuotient = CountTrailingZeros(uiValue);
-    unsigned int uiBits = uiQuotient + auiFactor;
-    uiPosition += uiQuotient + 1 + uiBits;
+    unsigned int uitotalBits = uiQuotient + auiFactor;
+    uiPosition += uiQuotient + 1 + uitotalBits;
     uiValue >>= uiQuotient + 1;
-    return ((uiValue & ((1u << uiBits) - 1)) | (1u << uiBits)) - (1u << auiFactor);
+    return ((uiValue & ((1u << uitotalBits) - 1)) | (1u << uitotalBits)) - (1u << auiFactor);
 }

@@ -4020,9 +4020,9 @@ template<> template<>
 void BSTArray<PathTuple, BSTArrayHeapAllocator>::ConstructItems<const PathTuple&>(
     unsigned aiStartIndex, unsigned aiCount, const PathTuple& aP0)
 {
-    PathTuple* next = static_cast<PathTuple*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) PathTuple(aP0);
+    PathTuple* ploc = static_cast<PathTuple*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) PathTuple(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSTTuple3_float_NiPoint3_CombatPathUtilities
 
@@ -4058,9 +4058,9 @@ template<> template<>
 void BSTArray<Entry, BSTArrayHeapAllocator>::ConstructItems<const Entry&>(
     unsigned aiStartIndex, unsigned aiCount, const Entry& aP0)
 {
-    Entry* next = static_cast<Entry*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Entry(aP0);
+    Entry* ploc = static_cast<Entry*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Entry(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSTTuple_BSPointerHandle_CombatPathUtilities
 
@@ -4085,9 +4085,9 @@ template<> template<>
 void BSTArray<LocationTuple, BSTArrayHeapAllocator>::ConstructItems<const LocationTuple&>(
     unsigned aiStartIndex, unsigned aiCount, const LocationTuple& aP0)
 {
-    LocationTuple* next = static_cast<LocationTuple*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) LocationTuple(aP0);
+    LocationTuple* ploc = static_cast<LocationTuple*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) LocationTuple(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSTTuple_BGSWorldLocation
 
@@ -4119,9 +4119,9 @@ void BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::ConstructItems<
     unsigned int aiStartIndex, unsigned int aiCount, const BSTTuple<NiPoint3, float>& aP0)
 {
     typedef BSTTuple<NiPoint3, float> Item;
-    Item* next = static_cast<Item*>(pData) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++next)
-        new (next) Item(aP0);
+    Item* ploc = static_cast<Item*>(pData) + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Item(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSTTuple_NiPoint3_CombatPathUtilities
 
@@ -4147,9 +4147,9 @@ template<class A, class B, class C>
 // src: PC_PDB_2019 0x1411fda10
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, A aP0, B aP1, C aP2)
 {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0, aP1, aP2);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0, aP1, aP2);
 }
 
 template void BSTArray<BSTTuple3<unsigned, float, NiPoint3>, BSTArrayHeapAllocator>::ConstructItems(

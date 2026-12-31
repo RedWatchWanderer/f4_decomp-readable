@@ -396,9 +396,9 @@ template<> template<>
 void BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::ConstructItems<const HUDDirectionalHitIndicatorData&>(
     unsigned aiStartIndex, unsigned aiCount, const HUDDirectionalHitIndicatorData& aP0)
 {
-    HUDDirectionalHitIndicatorData* next = static_cast<HUDDirectionalHitIndicatorData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) HUDDirectionalHitIndicatorData(aP0);
+    HUDDirectionalHitIndicatorData* ploc = static_cast<HUDDirectionalHitIndicatorData*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) HUDDirectionalHitIndicatorData(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_HUDDirectionalHitIndicatorData
 
@@ -2488,9 +2488,9 @@ template <>
 void BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::ConstructDefaultItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
-    HUDDirectionalHitIndicatorData* next = static_cast<HUDDirectionalHitIndicatorData*>(data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++next)
-        new (next) HUDDirectionalHitIndicatorData;
+    HUDDirectionalHitIndicatorData* ploc = static_cast<HUDDirectionalHitIndicatorData*>(data) + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) HUDDirectionalHitIndicatorData;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorData
 

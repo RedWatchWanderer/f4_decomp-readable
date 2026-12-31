@@ -2490,18 +2490,18 @@ struct UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorE
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntryKernel::BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* apTable)
 {
-    UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* entry = nullptr;
+    UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper
 

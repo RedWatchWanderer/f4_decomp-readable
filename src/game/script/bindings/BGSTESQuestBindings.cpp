@@ -214,10 +214,10 @@ extern void GameScript_LogFormError_TESForm(void* context, const char* message, 
 // src: reasoned name from the format string "unknown quest objective %u" in the executable.
 bool IsQuestObjectiveStateValid(void* apVM, unsigned int auiStackID, void* apSelf, unsigned int arg1)
 {
-    QuestObjective* objective = TESQuest_GetObjective(apSelf, arg1);
-    if (objective)
+    QuestObjective* pobjective = TESQuest_GetObjective(apSelf, arg1);
+    if (pobjective)
     {
-        switch (objective->state)
+        switch (pobjective->state)
         {
         case 2:
         case 3:
@@ -246,10 +246,10 @@ void GameScript_LogFormError_TESForm(void* quest, const char* text, void* owner,
 
 bool GameScript_mem_Quest_IsObjectiveDisplayed(void* apVM, uint32_t auiStackID, void* apSelf, uint32_t arg1)
 {
-    Objective* o = TESQuest_GetObjective(apSelf, arg1);
-    if (o)
+    Objective* pobjective = TESQuest_GetObjective(apSelf, arg1);
+    if (pobjective)
     {
-        uint8_t t = o->type;
+        uint8_t t = pobjective->type;
         if (((uint8_t)(t - 1) & 0xf9) == 0 && t != 7)
             return true;
     }
@@ -283,10 +283,10 @@ struct QuestFunctions {
 
 // Returns whether the objective is completed or failed; logs unknown objectives.
 bool QuestFunctions::GameScript_mem_Quest_IsObjectiveFailed(uint32_t auiStackID, TESQuest* apSelf, uint32_t arg1) {
-    BGSQuestObjective* objective = TESQuest_GetObjective(apSelf, arg1);
-    if (objective) {
-        bool done = objective->state == 4 || objective->state == 5;
-        return done;
+    BGSQuestObjective* pobjective = TESQuest_GetObjective(apSelf, arg1);
+    if (pobjective) {
+        bool bretVal = pobjective->state == 4 || pobjective->state == 5;
+        return bretVal;
     }
     char serrorBuffer[0x104];
     FormatTextBuffer(serrorBuffer, sizeof(serrorBuffer), str_unknown_quest_objective_u, arg1);
@@ -414,18 +414,18 @@ unsigned int GetQuestFormIDToTrack(const BSScript::IVirtualMachine& arVM);
 // src: PC_PDB_2019 0x141449150
 void mem_Quest_SetObjectiveCompleted(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESQuest* apSelf, unsigned int arg1, bool arg2)
 {
-    BGSQuestObjective* pObjective = apSelf->GetObjective(arg1);
-    if (pObjective)
+    BGSQuestObjective* pobjective = apSelf->GetObjective(arg1);
+    if (pobjective)
     {
         if (arg2)
         {
-            if (!pObjective->IsCompletedOrFailed())
-                pObjective->SetState(pObjective->IsDisplayed() ? QUEST_OBJECTIVE_COMPLETED_DISPLAYED : QUEST_OBJECTIVE_COMPLETED);
+            if (!pobjective->IsCompletedOrFailed())
+                pobjective->SetState(pobjective->IsDisplayed() ? QUEST_OBJECTIVE_COMPLETED_DISPLAYED : QUEST_OBJECTIVE_COMPLETED);
         }
         else
         {
-            if (pObjective->IsCompletedOrFailed())
-                pObjective->SetState(pObjective->IsDisplayed() ? QUEST_OBJECTIVE_DISPLAYED : QUEST_OBJECTIVE_DORMANT);
+            if (pobjective->IsCompletedOrFailed())
+                pobjective->SetState(pobjective->IsDisplayed() ? QUEST_OBJECTIVE_DISPLAYED : QUEST_OBJECTIVE_DORMANT);
         }
         if (GetQuestFormIDToTrack(*apVM) == apSelf->GetFormID())
         {
@@ -3563,9 +3563,9 @@ bool BSScript::NativeFunction1<TESQuest, BGSBaseAlias*, unsigned int>::MarshallA
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : 0u;
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t p1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : 0u;
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBaseAlias
 
@@ -3645,9 +3645,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_bool_0_BGSTESQuestBindings(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_bool_0_BGSTESQuestBindings(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESQuest, void, bool>::MarshallAndDispatch(
@@ -3732,9 +3732,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? UnpackInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_int(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? UnpackInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_int(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESQuest, bool, int>::MarshallAndDispatch(
@@ -3813,9 +3813,9 @@ bool BSScript::NativeFunction1<TESQuest, bool, unsigned int>::MarshallAndDispatc
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : 0u;
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_bool_0_BGSTESQuestBindings_2(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t p1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : 0u;
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_bool_0_BGSTESQuestBindings_2(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_TESQuest_bool_unsigned_int_MarshallAndDispatch
 
@@ -3879,9 +3879,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESGlobal_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_TESGlobal(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESGlobal_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_TESGlobal(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESQuest, bool, TESGlobal*>::MarshallAndDispatch(
@@ -3964,10 +3964,10 @@ bool BSScript::NativeFunction2<TESQuest, void, unsigned int, bool>::MarshallAndD
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : 0u;
-    bool arg2 = 1 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page)) : false;
-    return BSScript_NativeFunction2_StubHandler_CallStub_TESQuest(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t p1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : 0u;
+    bool p2 = 1 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint)) : false;
+    return BSScript_NativeFunction2_StubHandler_CallStub_TESQuest(arSelf, callback, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESQuest
 
@@ -4045,11 +4045,11 @@ bool BSScript::NativeFunction3<TESQuest, void, unsigned int, bool, bool>::Marsha
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : 0u;
-    bool arg2 = 1 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page)) : false;
-    bool arg3 = 2 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 2, page)) : false;
-    return BSScript_NativeFunction3_StubHandler_CallStub_TESQuest(arSelf, callback, arg1, arg2, arg3, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t p1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : 0u;
+    bool p2 = 1 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint)) : false;
+    bool p3 = 2 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 2, uipageHint)) : false;
+    return BSScript_NativeFunction3_StubHandler_CallStub_TESQuest(arSelf, callback, p1, p2, p3, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_TESQuest
 

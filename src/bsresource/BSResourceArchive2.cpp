@@ -1023,14 +1023,14 @@ extern uint32_t BSResource_Archive2_ReaderStream_StandardRead(void *stream, uint
 // src: reasoned stream advance with a cumulative position output.
 uint32_t AdvanceCountedStream(void *stream, uint64_t distance,
                               uint64_t *position) {
-  uint64_t transferred = 0;
-  uint32_t result = BSResource_Archive2_ReaderStream_StandardRead(stream, 0, distance, &transferred);
+  uint64_t readb = 0;
+  uint32_t eresult = BSResource_Archive2_ReaderStream_StandardRead(stream, 0, distance, &readb);
   uint8_t **context = reinterpret_cast<uint8_t **>(
       static_cast<uint8_t *>(stream) + 0x18);
   *reinterpret_cast<uint32_t *>(*context + 0xAC) +=
-      static_cast<uint32_t>(transferred);
+      static_cast<uint32_t>(readb);
   *position = *reinterpret_cast<uint32_t *>(*context + 0xAC);
-  return result;
+  return eresult;
 }
 
 // @f4 0x141b710a0  bsresource/BSResourceArchive2.cpp:1550
@@ -1189,9 +1189,9 @@ void UnitTestBSResourceArchive()
 // src: reasoned; takes the held pointer out, leaving null (a release). Name unknown.
 void* BSResource_SDirectory2_HandlePolicy_Acquire(void** slot)
 {
-    void* value = *slot;
+    void* pres = *slot;
     *slot = 0;
-    return value;
+    return pres;
 }
 
 // @f4 0x141b715e0  bsresource/BSResourceArchive2.cpp:1997
@@ -1476,12 +1476,12 @@ bool Retrieve(Cursor& cursor, BSTSmartPointer<Stream>& stream);
 // src: PC_PDB_2019 0x141b71d90
 bool Retrieve(Cursor& arCursor, const ID& arID, BSTSmartPointer<Stream>& arspStream)
 {
-    bool found = arCursor.GetIndex().GetTree().CursorGoto(arCursor.TreeCursor(), arID);
-    if (found) {
+    bool bresult = arCursor.GetIndex().GetTree().CursorGoto(arCursor.TreeCursor(), arID);
+    if (bresult) {
         arCursor.GetIndex().GetTree().CursorGetAt(arCursor.TreeCursor(), arCursor.CurrentEntry());
-        found = Retrieve(arCursor, arspStream);
+        bresult = Retrieve(arCursor, arspStream);
     }
-    return found;
+    return bresult;
 }
 }
 }
@@ -1572,8 +1572,8 @@ struct Directory : BSResource::Archive2::ReaderStream {
 bool Directory::BSResource_SDirectory2_Retrieve_AsyncStream(const BSResource::ID& arID,
                              BSResource::StreamPtr<BSResource::AsyncStream>& arspStream)
 {
-    bool result = m_file->m_tree.CursorGoto(*this, arID);
-    if (result) {
+    bool bresult = m_file->m_tree.CursorGoto(*this, arID);
+    if (bresult) {
         unsigned int count = m_file->m_tree.m_index;
         Page* page = 0;
         unsigned int number = 0;
@@ -1586,9 +1586,9 @@ bool Directory::BSResource_SDirectory2_Retrieve_AsyncStream(const BSResource::ID
         }
         if (valid)
             m_entry = page->m_entries[number];
-        result = OpenAsyncReader(arspStream);
+        bresult = OpenAsyncReader(arspStream);
     }
-    return result;
+    return bresult;
 }
 
 } // namespace
@@ -1634,14 +1634,14 @@ bool BSResource_SDirectory2_Next_BSResourceArchive2(Cursor& arCursor, ID& arID)
 {
     uint8_t* pager = arCursor.pIndex + 0x1c38;
     ID* pEntry = &arCursor.entry;
-    bool found = BSBTreeFile_BPTree_CursorNext_BSResource(pager, arCursor, pEntry);
-    if (found) {
+    bool bresult = BSBTreeFile_BPTree_CursorNext_BSResource(pager, arCursor, pEntry);
+    if (bresult) {
         arID.uiDir = pEntry->uiDir;
         uint64_t key = (static_cast<uint64_t>(pEntry->hi) << 32) | pEntry->lo;
         arID.lo = static_cast<uint32_t>(key);
         arID.hi = static_cast<uint32_t>(key >> 32);
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSResource_SDirectory2_Next_BSResourceArchive2
 
@@ -1762,13 +1762,13 @@ namespace BSResource
     {
         bool Next(Cursor& arCursor, ID& arID, BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>& arspStream)
         {
-            bool ok = arCursor.pIndex->CursorNext(arCursor);
-            if (ok)
+            bool bresult = arCursor.pIndex->CursorNext(arCursor);
+            if (bresult)
             {
                 arID = arCursor.kEntry.kName;
                 Retrieve(arCursor, arspStream);
             }
-            return ok;
+            return bresult;
         }
     }
 }
@@ -1847,8 +1847,8 @@ struct Index
 
 bool BSResource_SDirectory2_Exists(Cursor* arCursor, void* arID)
 {
-    bool found = BSBTreeFile_BPTree_CursorGoto_Archive2(arCursor->owner->GetTree(), arCursor, arID);
-    if (found)
+    bool bresult = BSBTreeFile_BPTree_CursorGoto_Archive2(arCursor->owner->GetTree(), arCursor, arID);
+    if (bresult)
     {
         uint32_t treeDepth = reinterpret_cast<TreeRoot*>(arCursor->owner->GetTree())->depth;
         if (arCursor->depth == treeDepth)
@@ -1859,7 +1859,7 @@ bool BSResource_SDirectory2_Exists(Cursor* arCursor, void* arID)
                 BSResource_Archive2_Index_Entry_operator_assign(&arCursor->unk148, entry);
         }
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSResource_SDirectory2_Exists
 
@@ -5336,14 +5336,14 @@ struct BindContextHolder
 // Switches to another context; the previous one is cleared and its lock released.
 BindContextHolder& BindContextHolder::BSTSmartPointer_operator_assign_SDirectory2(BindContext* apRhs)
 {
-    BindContext* old = context;
-    if (apRhs != old)
+    BindContext* ptmp = context;
+    if (apRhs != ptmp)
     {
         context = apRhs;
-        if (old)
+        if (ptmp)
         {
-            old->Clear();
-            BSReadWriteLock_UnlockRead(old->owner->lock);
+            ptmp->Clear();
+            BSReadWriteLock_UnlockRead(ptmp->owner->lock);
         }
     }
     return *this;
@@ -6354,8 +6354,8 @@ private:
 template <class Traits>
 bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const Container& arContainer)
 {
-    uint32_t hash = Access::GetHash(arContainer, auiIndex) & mask;
-    uint32_t& home = table[hash];
+    uint32_t uihead = Access::GetHash(arContainer, auiIndex) & mask;
+    uint32_t& home = table[uihead];
     if (home == kEmpty)
     {
         home = (auiIndex << 16) | kEndOfChain;
@@ -6374,19 +6374,19 @@ bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const 
 
         uint32_t occupant = home;
         uint32_t occupantHash = Access::GetHash(arContainer, occupant >> 16) & mask;
-        if (occupantHash == hash)
+        if (occupantHash == uihead)
         {
             table[slot] = (auiIndex << 16) | (occupant & 0xFFFF);
-            table[hash] = (table[hash] & 0xFFFF0000) | slot;
+            table[uihead] = (table[uihead] & 0xFFFF0000) | slot;
         }
         else
         {
             uint32_t prev = occupantHash;
-            for (uint32_t next = static_cast<uint16_t>(table[prev]); next != hash; next = static_cast<uint16_t>(table[prev]))
-                prev = next;
+            for (uint32_t uinext = static_cast<uint16_t>(table[prev]); uinext != uihead; uinext = static_cast<uint16_t>(table[prev]))
+                prev = uinext;
             table[slot] = occupant;
             table[prev] = (table[prev] & 0xFFFF0000) | slot;
-            table[hash] = (auiIndex << 16) | kEndOfChain;
+            table[uihead] = (auiIndex << 16) | kEndOfChain;
         }
         --freeCount;
         return true;
@@ -8355,12 +8355,12 @@ namespace ns_BSTObjectArena_End_Archive2 {
 // src: REASONED builds the current iterator state, following the next chunk when needed.
 uintptr_t* GetCurrentChunkIteratorAtBoundary500(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
-    uintptr_t current = fields[5];
-    if (chunk && current >= chunk + 0x500) {
+    uintptr_t pcurrPos = fields[5];
+    if (chunk && pcurrPos >= chunk + 0x500) {
         const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x500);
-        current = next ? next : current;
+        pcurrPos = next ? next : pcurrPos;
     }
-    result[0] = current;
+    result[0] = pcurrPos;
     result[1] = 0;
     return result;
 }
@@ -8444,12 +8444,12 @@ struct Table
 // Hands the slot to the target when the index is in range; returns whether it was.
 bool Table::BSBTreeFile_PGFSEDL_GetAt_Archive2(uint32_t auiPos, Target* arEntry)
 {
-    bool valid = auiPos < (countAndFlag & 0x7FFFFFFF);
-    if (valid)
+    bool bresult = auiPos < (countAndFlag & 0x7FFFFFFF);
+    if (bresult)
     {
         BSResource_Archive2_Index_Entry_operator_assign(arEntry, &slots[auiPos]);
     }
-    return valid;
+    return bresult;
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_GetAt_Archive2
 
@@ -10057,22 +10057,22 @@ namespace BSBTreeFile
     {
         const InteriorPage* pPage = (const InteriorPage*)apNode;
         unsigned int uiLow = 0;
-        unsigned int uiHigh = pPage->uiCount;
-        while (uiLow < uiHigh)
+        unsigned int uiright = pPage->uiCount;
+        while (uiLow < uiright)
         {
-            unsigned int uiMid = (uiLow + uiHigh) >> 1;
-            const Key& rKey = apNode->KeyA[uiMid];
+            unsigned int uiindex = (uiLow + uiright) >> 1;
+            const Key& rKey = apNode->KeyA[uiindex];
             if (arKey == rKey)
             {
-                uiHigh = uiMid;
+                uiright = uiindex;
                 break;
             }
             if (arKey < rKey)
-                uiHigh = uiMid;
+                uiright = uiindex;
             else
-                uiLow = uiMid + 1;
+                uiLow = uiindex + 1;
         }
-        return uiHigh;
+        return uiright;
     }
 }
 
@@ -10692,19 +10692,19 @@ struct KeyedTable {
 
 // Binary-searches the table; stores the insertion index and returns whether key exists.
 bool KeyedTable::BSBTreeFile_PGFSEDL_Search_Archive2(const ID& arKey, uint32_t* aruiPos) {
-    uint32_t total = count & 0x7fffffff;
+    uint32_t uiactive = count & 0x7fffffff;
     uint32_t low = 0;
-    uint32_t high = total;
-    while (low < high) {
-        uint32_t middle = (high + low) >> 1;
-        if (!KeyGreater(arKey, entries[middle].key)) {
-            high = middle;
+    uint32_t uiright = uiactive;
+    while (low < uiright) {
+        uint32_t uiindex = (uiright + low) >> 1;
+        if (!KeyGreater(arKey, entries[uiindex].key)) {
+            uiright = uiindex;
         } else {
-            low = middle + 1;
+            low = uiindex + 1;
         }
     }
-    *aruiPos = high;
-    return high < total && KeyEqual(entries[high].key, arKey);
+    *aruiPos = uiright;
+    return uiright < uiactive && KeyEqual(entries[uiright].key, arKey);
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_Search_Archive2
 

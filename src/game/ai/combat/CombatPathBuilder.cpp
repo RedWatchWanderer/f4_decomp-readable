@@ -2294,9 +2294,9 @@ public:
 };
 void CombatPathBuilderStandard::BuildStraightRaycastPath() {
     if (state != 1) {
-        bool startOnMesh = start.HasNavMeshData();
+        bool bstartHasNavmeshData = start.HasNavMeshData();
         goal.HasNavMeshData();
-        if (!startOnMesh && !((start.position - goal.position).SqrLength() > fCombatPathingStraightRayCastPathDistance_uValue_str * fCombatPathingStraightRayCastPathDistance_uValue_str))
+        if (!bstartHasNavmeshData && !((start.position - goal.position).SqrLength() > fCombatPathingStraightRayCastPathDistance_uValue_str * fCombatPathingStraightRayCastPathDistance_uValue_str))
             state = ray.BuildPath(start, goal) ? 1 : 3;
     } else {
         if (ray.GetResult()) {
@@ -4584,13 +4584,13 @@ extern "C" void BSTBTreePolicy_ClearEachImpl_BSNavmeshInfo(Cls* self, void* arFu
 {
     BSTBTreePolicy_ClearNode_BSNavmeshInfo(self, &self->unk08, arFunctor, abFreeMemory);
     if (abFreeMemory != 0) {
-        void* node = self->unk10;
-        if (node != nullptr) {
+        void* pavail = self->unk10;
+        if (pavail != nullptr) {
             do {
-                void* cur = node;
-                node = *reinterpret_cast<void**>(static_cast<uint8_t*>(node) + 0x540);
-                BSTObjectArenaHeapAlloc_Deallocate(self, cur);
-            } while (node != nullptr);
+                void* pcurr = pavail;
+                pavail = *reinterpret_cast<void**>(static_cast<uint8_t*>(pavail) + 0x540);
+                BSTObjectArenaHeapAlloc_Deallocate(self, pcurr);
+            } while (pavail != nullptr);
         }
     }
     self->unk00 = 0;
@@ -4692,9 +4692,9 @@ template<> template<>
 // src: PC_PDB_2019 0x1411e8d30
 void BSTArray<BSNavmeshEdgeLocation, BSTArrayHeapAllocator>::ConstructItems<const BSNavmeshEdgeLocation&>(
     unsigned aiStartIndex, unsigned aiCount, const BSNavmeshEdgeLocation& aP0) {
-    BSNavmeshEdgeLocation* next = static_cast<BSNavmeshEdgeLocation*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSNavmeshEdgeLocation(aP0);
+    BSNavmeshEdgeLocation* ploc = static_cast<BSNavmeshEdgeLocation*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSNavmeshEdgeLocation(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSNavmeshEdgeLocation
 
@@ -4831,9 +4831,9 @@ template<> template<>
 void BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::ConstructItems<CombatNavmeshSearchNode>(
     unsigned aiStartIndex, unsigned aiCount, CombatNavmeshSearchNode aP0)
 {
-    BSFastNavmeshTriLocation* next = static_cast<BSFastNavmeshTriLocation*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSFastNavmeshTriLocation(aP0);
+    BSFastNavmeshTriLocation* ploc = static_cast<BSFastNavmeshTriLocation*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSFastNavmeshTriLocation(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSFastNavmeshTriLocation_CombatNavmeshSearchNode
 
@@ -8006,10 +8006,10 @@ struct BSPathingNodeArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void BSPathingNodeArrayScrap::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathingNode* item = &static_cast<BSPathingNode*>(data)[aiStartIndex];
+    BSPathingNode* ploc = &static_cast<BSPathingNode*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->BSPathingNode_dtor();
-        ++item;
+        ploc->BSPathingNode_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_DestructItems

@@ -26,11 +26,11 @@ public:
 // src: PC_PDB_2019 0x141c3fe50
 bool NiMorphData::MorphTarget::IsEqual(MorphTarget* pkOther, unsigned int uiNumVerts)
 {
-    for (unsigned int i = 0; i < uiNumVerts; ++i) {
+    for (unsigned int uiJ = 0; uiJ < uiNumVerts; ++uiJ) {
         // Q14: construct the other vertex component-wise before copying this vertex.
-        const NiPoint3 other(pkOther->m_aTargetVerts[i].x, pkOther->m_aTargetVerts[i].y,
-                             pkOther->m_aTargetVerts[i].z);
-        const NiPoint3 vertex = m_aTargetVerts[i];
+        const NiPoint3 other(pkOther->m_aTargetVerts[uiJ].x, pkOther->m_aTargetVerts[uiJ].y,
+                             pkOther->m_aTargetVerts[uiJ].z);
+        const NiPoint3 vertex = m_aTargetVerts[uiJ];
         if (vertex.x != other.x || vertex.y != other.y || vertex.z != other.z)
             return false;
     }

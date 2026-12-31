@@ -528,11 +528,11 @@ extern "C" const char str_unknown[];
 
 extern "C" const char* TESCustomPackageData_GetName(void* self)
 {
-    uint8_t index = BGSPackageDataList_GetUIDForData(reinterpret_cast<uint8_t*>(self) + 8);
-    if (index != 0xFF) {
+    uint8_t uid = BGSPackageDataList_GetUIDForData(reinterpret_cast<uint8_t*>(self) + 8);
+    if (uid != 0xFF) {
         void* table = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x28);
         if (table != nullptr) {
-            return BGSPackageDataNameMap_GetName(table, index);
+            return BGSPackageDataNameMap_GetName(table, uid);
         }
     }
     return str_unknown;
@@ -580,15 +580,15 @@ class TESPackage;
 
 extern "C" bool TESCustomPackageData_IsVersionCurrent(const TESCustomPackageData* self, uint32_t auiVersion)
 {
-    uint32_t count = self->iVersion;
+    uint32_t uicurrentVersion = self->iVersion;
     void* p = self->pTemplateParent;
     if (p != nullptr) {
-        void* r = TESPackage_GetCustomPackageData(p);
-        if (r != nullptr) {
-            count = *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(r) + 0x38);
+        void* pparentCustomData = TESPackage_GetCustomPackageData(p);
+        if (pparentCustomData != nullptr) {
+            uicurrentVersion = *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(pparentCustomData) + 0x38);
         }
     }
-    return auiVersion >= count;
+    return auiVersion >= uicurrentVersion;
 }
 }   // namespace ns_TESCustomPackageData_IsVersionCurrent
 

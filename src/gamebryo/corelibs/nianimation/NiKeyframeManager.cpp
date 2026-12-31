@@ -177,10 +177,10 @@ struct NiKeyframeManager
 // src: reasoned name — adds a referenced value to the container at +0x48.
 bool NiKeyframeManager::Add(NiSequence* pkSequence)
 {
-    void* value = pkSequence->m_pcName;
+    void* pcName = pkSequence->m_pcName;
     NiSequence* ref = pkSequence;
     _InterlockedIncrement(&pkSequence->m_uiRefCount);
-    NiTStringTemplateMap_SetAt_NiPointer(&m_kField48, value, (void**)&ref);
+    NiTStringTemplateMap_SetAt_NiPointer(&m_kField48, pcName, (void**)&ref);
     return true;
 }
 }   // namespace ns_NiKeyframeManager_Add_NiSequence
@@ -486,14 +486,14 @@ namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiSequence_operator_assign_NiKeyframeManager(OwnedRef** destination, OwnedRef* const* arPtr) {
     auto next = *arPtr;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -518,16 +518,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiSequence_operator_assign_NiKeyframeManager_2(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -875,16 +875,16 @@ struct PointerMap
 };
 void __thiscall PointerMap::NiTMapBase_RemoveAll_NiPointer()
 {
-    unsigned int index;
+    unsigned int i;
 
-    for (index = 0; index < this->m_uiHashSize; ++index)
+    for (i = 0; i < this->m_uiHashSize; ++i)
     {
-        while (this->m_ppkHashTable[index] != 0)
+        while (this->m_ppkHashTable[i] != 0)
         {
-            MapEntry* item = this->m_ppkHashTable[index];
-            this->m_ppkHashTable[index] = this->m_ppkHashTable[index]->next;
-            this->ClearValue(item);
-            this->DeleteItem(item);
+            MapEntry* pkSave = this->m_ppkHashTable[i];
+            this->m_ppkHashTable[i] = this->m_ppkHashTable[i]->next;
+            this->ClearValue(pkSave);
+            this->DeleteItem(pkSave);
         }
     }
 
@@ -905,9 +905,9 @@ void NiSequence::SetName(const char* apcName)
     m_pcName = 0;
     if (apcName)
     {
-        size_t stLen = strlen(apcName) + 1;
-        m_pcName = (char*)NiMalloc(stLen);
-        strcpy_s(m_pcName, stLen, apcName);
+        size_t uiLen = strlen(apcName) + 1;
+        m_pcName = (char*)NiMalloc(uiLen);
+        strcpy_s(m_pcName, uiLen, apcName);
     }
 }
 

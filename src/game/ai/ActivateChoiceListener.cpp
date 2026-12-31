@@ -250,13 +250,13 @@ inline const char* TextOf(const CountedString16* string)
 // or -1 when it does not occur.
 size_t BSStrrchr_char_1_DynamicMemoryManagementPol(const CountedString16* string, char character)
 {
-    size_t found = static_cast<size_t>(-1);
-    for (size_t i = static_cast<size_t>(LengthOf(string)) - 1; i < static_cast<size_t>(-1) && found == static_cast<size_t>(-1); --i) {
-        if (TextOf(string)[i] == character) {
-            found = i;
+    size_t uireturn = static_cast<size_t>(-1);
+    for (size_t ui = static_cast<size_t>(LengthOf(string)) - 1; ui < static_cast<size_t>(-1) && uireturn == static_cast<size_t>(-1); --ui) {
+        if (TextOf(string)[ui] == character) {
+            uireturn = ui;
         }
     }
-    return found;
+    return uireturn;
 }
 
 // @f4 0x140833100  bssystem/BSTSmartPointer.h:175

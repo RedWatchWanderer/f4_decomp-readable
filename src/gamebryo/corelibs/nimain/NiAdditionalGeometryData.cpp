@@ -242,11 +242,11 @@ bool NiAdditionalGeometryData::NiAdditionalGeometryData_SetDataBlock(const void*
     if (!DataBlock_m_pucDataBlock) {
         if (bCopyData) {
             DataBlock_m_bBSHeap = false;
-            void* buffer = NiMalloc_uint64(uiTotalSize);
+            void* pucCopyData = NiMalloc_uint64(uiTotalSize);
             if (pucData) {
-                memcpy(buffer, pucData, uiTotalSize);
+                memcpy(pucCopyData, pucData, uiTotalSize);
             }
-            pucData = buffer;
+            pucData = pucCopyData;
         }
         DataBlock_m_uiDataBlockSize = uiTotalSize;
         DataBlock_m_pucDataBlock = const_cast<void*>(pucData);
@@ -330,8 +330,8 @@ bool NiAdditionalGeometryData::RemoveDataBlock(bool bRemoveAssociatedStreams)
     DataBlock.Free();
     if (bRemoveAssociatedStreams)
     {
-        for (unsigned int i = 0; i < m_uiDataStreamCount; i++)
-            ClearStream(i);
+        for (unsigned int ui = 0; ui < m_uiDataStreamCount; ui++)
+            ClearStream(ui);
     }
     return true;
 }
@@ -404,27 +404,27 @@ public:
 
 uint64_t NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(uint64_t self, uint64_t kStream)
 {
-    uint8_t outputValue1;
+    uint8_t uivalue;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2d*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2d*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&uivalue), 4);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
-    const uint8_t value5 = outputValue1;
+    const uint8_t value5 = uivalue;
     *reinterpret_cast<uint8_t*>(self + 0x1) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_54*>(value7)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_54*>(value7)->Invoke(reinterpret_cast<uintptr_t>(&uivalue), 4);
     *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult2);
-    const uint8_t value11 = outputValue1;
+    const uint8_t value11 = uivalue;
     *reinterpret_cast<uint8_t*>(self + 0x2) = static_cast<uint8_t>(static_cast<uint32_t>(value11));
     const uint64_t value13 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_7a*>(value13)->Invoke(self + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value13 + 0x8) = (*reinterpret_cast<const uint64_t*>(value13 + 0x8) + callResult3);
     const uint64_t value17 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_99*>(value17)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_99*>(value17)->Invoke(reinterpret_cast<uintptr_t>(&uivalue), 4);
     *reinterpret_cast<uint64_t*>(value17 + 0x8) = (*reinterpret_cast<const uint64_t*>(value17 + 0x8) + callResult4);
-    const uint8_t value21 = outputValue1;
+    const uint8_t value21 = uivalue;
     *reinterpret_cast<uint8_t*>(self + 0x3) = static_cast<uint8_t>(static_cast<uint32_t>(value21));
     const uint64_t value23 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_c0*>(value23)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_c0*>(value23)->Invoke(reinterpret_cast<uintptr_t>(&uivalue), 4);
     *reinterpret_cast<uint64_t*>(value23 + 0x8) = (*reinterpret_cast<const uint64_t*>(value23 + 0x8) + callResult5);
     const uint64_t value27 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
     const uint64_t callResult6 = reinterpret_cast<DispatchInterface_de*>(value27)->Invoke(self + 0x8, 4);
@@ -654,7 +654,7 @@ void NiAdditionalGeometryData::NiAGDDataBlock::LoadBinary(NiStream& kStream,
     unsigned int auiBlockOffsets[32];
     ReadBytes(kStream, auiBlockOffsets, uiNumBlocks * sizeof(unsigned int));
 
-    for (unsigned int i = 0; i < uiNumBlocks; ++i) {
+    for (unsigned int um = 0; um < uiNumBlocks; ++um) {
         unsigned int uiNumComps;
         ReadBytes(kStream, &uiNumComps, sizeof(uiNumComps));
 
@@ -662,7 +662,7 @@ void NiAdditionalGeometryData::NiAGDDataBlock::LoadBinary(NiStream& kStream,
         ReadBytes(kStream, auiCompArray, uiNumComps * sizeof(unsigned int));
 
         // This block's bytes start at its offset inside the packed data.
-        unsigned char* pucBlockData = m_pucDataBlock + auiBlockOffsets[i];
+        unsigned char* pvBlockStart = m_pucDataBlock + auiBlockOffsets[um];
         NiBinaryStream* reader = kStream.reader;
 
         // The components describe one vertex each, so their total gives the stride.
@@ -670,7 +670,7 @@ void NiAdditionalGeometryData::NiAGDDataBlock::LoadBinary(NiStream& kStream,
         for (size_t k = 0; k < uiNumComps; ++k)
             uiTotalSize += auiCompArray[k];
 
-        reader->m_uiAbsoluteCurrentPos += reader->Read(pucBlockData, uiTotalSize * usVertexCount);
+        reader->m_uiAbsoluteCurrentPos += reader->Read(pvBlockStart, uiTotalSize * usVertexCount);
     }
 }
 }   // namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary
@@ -1064,11 +1064,11 @@ struct Processor
 
 void NiBinaryStreamLoad_NiAdditionalGeometryData(Processor* processor, void* arg, uint32_t factor, uint32_t* values, uint32_t count)
 {
-    uint64_t sum = 0;
-    for (uint64_t i = 0; i < count; ++i)
-        sum += values[i];
+    uint64_t uiSize = 0;
+    for (uint64_t uiComp = 0; uiComp < count; ++uiComp)
+        uiSize += values[uiComp];
 
-    processor->accumulated += processor->unk28(arg, sum * factor);
+    processor->accumulated += processor->unk28(arg, uiSize * factor);
 }
 
 // @f4 0x141bda430  gamebryo/corelibs/nisystem/nibinaryloadsave.h:106
@@ -1088,11 +1088,11 @@ struct NiBinaryStream
 
 void NiBinaryStreamSave_NiAdditionalGeometryData(NiBinaryStream& os, void* pvValue, uint32_t uiNumEls, const uint32_t* puiComponentSizes, uint32_t uiNumComponents)
 {
-    uint64_t totalSize = 0;
-    for (uint64_t i = 0; i < uiNumComponents; ++i)
-        totalSize += puiComponentSizes[i];
+    uint64_t uiSize = 0;
+    for (uint64_t uiComp = 0; uiComp < uiNumComponents; ++uiComp)
+        uiSize += puiComponentSizes[uiComp];
 
-    uint64_t byteCount = totalSize * uiNumEls;
+    uint64_t byteCount = uiSize * uiNumEls;
     os.m_uiAbsoluteCurrentPos += os.DoWrite(pvValue, byteCount);
 }
 }   // namespace ns_NiBinaryStreamSave_NiAdditionalGeometryData

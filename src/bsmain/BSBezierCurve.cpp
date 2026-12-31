@@ -312,15 +312,15 @@ struct BSBezierCurveSample {
 // Fills the given range of the array with default samples.
 void BSTArray_ConstructDefaultItems_BSBezierCurve(BSTArrayHeapAllocator* pArray, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSBezierCurveSample* pItem = (BSBezierCurveSample*)pArray->data + aiStartIndex;
+    BSBezierCurveSample* ploc = (BSBezierCurveSample*)pArray->data + aiStartIndex;
 
     if (aiCount != 0) {
         for (uint64_t i = aiCount; i != 0; --i) {
-            if (pItem != nullptr) {
-                pItem->Position.SetToZero();
-                pItem->fApproximateDistance = 0.0f;
+            if (ploc != nullptr) {
+                ploc->Position.SetToZero();
+                ploc->fApproximateDistance = 0.0f;
             }
-            ++pItem;
+            ++ploc;
         }
     }
 }

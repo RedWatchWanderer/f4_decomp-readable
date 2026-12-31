@@ -91,16 +91,16 @@ unsigned char GameScript_SaveObjectReferenceHandle(unsigned __int64, void*);
 unsigned char GameScript_ScrollCastFunctor_SaveImpl(Object* apThis, unsigned __int64 auiArg1)
 {
 	Type1_10* p102 = apThis->p10;
-	unsigned int u142;
-	u142 = 0;
+	unsigned int formID;
+	formID = 0;
 	if (p102)
 	{
-	u142 = p102->u14;
+	formID = p102->u14;
 	}
-	unsigned char writeFormIDToSave = GameScript_WriteFormIDToSave(auiArg1, u142);
+	unsigned char retVal = GameScript_WriteFormIDToSave(auiArg1, formID);
 	unsigned __int64 v3;
-	v3 = writeFormIDToSave;
-	if ((unsigned char)writeFormIDToSave)
+	v3 = retVal;
+	if ((unsigned char)retVal)
 	{
 	unsigned char k182 = GameScript_SaveObjectReferenceHandle(auiArg1, &apThis->k18);
 	unsigned __int64 v2;
@@ -1122,10 +1122,10 @@ bool BSScript::NativeFunction2<ScrollItem, bool, TESObjectREFR*, TESObjectREFR*>
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    TESObjectREFR* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
-    TESObjectREFR* arg2 = 1 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page), arVM) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_ScrollItem(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    TESObjectREFR* p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
+    TESObjectREFR* p2 = 1 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint), arVM) : nullptr;
+    return BSScript_NativeFunction2_StubHandler_CallStub_ScrollItem(arSelf, callback, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_ScrollItem
 
@@ -1147,8 +1147,8 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
-    const bool& cond = ok;
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x1a, BSScript_Object_GetHandle(sub))) {

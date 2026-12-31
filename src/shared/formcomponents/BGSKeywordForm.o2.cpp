@@ -43,15 +43,15 @@ public:
 // src: PC_PDB_2019 0x140141320
 bool BGSKeywordForm::HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const
 {
-    const BGSKeywordForm* pForm;
+    const BGSKeywordForm* pdata;
     if (apData)
     {
         const BGSKeywordForm* pDataForm = apData->GetKeywordData();
         const BGSKeywordForm* pSelf = this;
-        pForm = pDataForm ? pDataForm : pSelf;
+        pdata = pDataForm ? pDataForm : pSelf;
     }
     else
-        pForm = this;
-    const BGSKeyword* pDefault = pForm->GetDefaultKeyword();
-    return apKeyword && ((pDefault && pDefault == apKeyword) || pForm->HasKeywordInArray(apKeyword));
+        pdata = this;
+    const BGSKeyword* pdef = pdata->GetDefaultKeyword();
+    return apKeyword && ((pdef && pdef == apKeyword) || pdata->HasKeywordInArray(apKeyword));
 }

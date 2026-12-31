@@ -303,10 +303,10 @@ ErrorCode LooseFileLocation::DoCreateStream(const char* apPath, BSTSmartPointer<
         strcpy_s(fileName, 0x104, kPath.pFileName);
     else
         fileName[0] = 0;
-    ErrorCode eResult = CreateStreamFromNames(dirName, fileName, arspResult, arpLocation, abWritable);
-    if (eResult == kErrorNone && apTraverser)
+    ErrorCode eresult = CreateStreamFromNames(dirName, fileName, arspResult, arpLocation, abWritable);
+    if (eresult == kErrorNone && apTraverser)
         apTraverser->FoundStream(apPath, this);
-    return eResult;
+    return eresult;
 }
 
 }
@@ -386,7 +386,7 @@ BSResource::ErrorCode BSResource::LooseFileLocation::DoCreateAsyncStream(
     bool abWritable,
     LocationTraverser* apTraverser)
 {
-    ErrorCode eResult = E_ERROR_UNSUPPORTED;
+    ErrorCode eresult = E_ERROR_UNSUPPORTED;
     if (bAsyncSupported) {
         TranslatedPath translated(apPath);
 
@@ -406,12 +406,12 @@ BSResource::ErrorCode BSResource::LooseFileLocation::DoCreateAsyncStream(
             fileName[0] = '\0';
         }
 
-        eResult = CreateAsyncStreamFromNames(dirName, fileName, arspResult, arpLocation, abWritable);
-        if (eResult == E_ERROR_NONE && apTraverser) {
+        eresult = CreateAsyncStreamFromNames(dirName, fileName, arspResult, arpLocation, abWritable);
+        if (eresult == E_ERROR_NONE && apTraverser) {
             apTraverser->ProcessName(apPath, this);
         }
     }
-    return eResult;
+    return eresult;
 }
 }   // namespace ns_BSResource_LooseFileLocation_DoCreateAsyncStream
 
@@ -476,11 +476,11 @@ BSResource::ErrorCode BSResource::LooseFileLocation::DoTraversePrefix(const char
     path.pEnd = apPrefix;
     strcpy_s(path.acPath, Prefix.QString());
     BSResource_TranslatedPath_TranslatePath(apPrefix, path.acPath + Prefix.QLength(), path.pFileName, path.pEnd);
-    char* pRelative = path.acPath + Prefix.QLength();
+    char* ppathstart = path.acPath + Prefix.QLength();
     unsigned int uiDirLength = (unsigned int)(path.pFileName - apPrefix);
-    pRelative[uiDirLength] = 0;
+    ppathstart[uiDirLength] = 0;
     if (DirectoryExists(path.acPath)) {
-        BSResource_TraversePath(path.acPath, pRelative, pRelative + uiDirLength, arTraverser, *this);
+        BSResource_TraversePath(path.acPath, ppathstart, ppathstart + uiDirLength, arTraverser, *this);
         return kNone;
     }
     return kNotExist;
@@ -532,12 +532,12 @@ struct Folder
 
 int Folder::BSResource_LooseFileLocation_DoDelete(void* apPath)
 {
-    PathBuffer buffer;
-    buffer.first = apPath;
-    buffer.second = apPath;
-    strcpy_s(buffer.path, 0x104, BSFixedString_QString(&name));
-    BSResource_TranslatedPath_TranslatePath(apPath, buffer.path + BSFixedString_QLength(&name), &buffer.first, &buffer.second);
-    switch (BSSystemFile_DeleteFileA(buffer.path))
+    PathBuffer path;
+    path.first = apPath;
+    path.second = apPath;
+    strcpy_s(path.path, 0x104, BSFixedString_QString(&name));
+    BSResource_TranslatedPath_TranslatePath(apPath, path.path + BSFixedString_QLength(&name), &path.first, &path.second);
+    switch (BSSystemFile_DeleteFileA(path.path))
     {
     case 0:
         return 0;
@@ -4196,23 +4196,23 @@ ErrorCode LooseFileAsyncBase::StartPacketAlignedBufferedRead(AsyncStream::Packet
 {
     unsigned __int64 uiPacketMask = auiMinPacketSize - 1ui64;
     apBuffer->uiDataRequestSize = (unsigned int)auiBytes;
-    unsigned __int64 uiLead = auiOffset & uiPacketMask;
-    unsigned __int64 uiReadOffset = auiOffset - uiLead;
-    unsigned __int64 uiReadSize = (uiLead + uiPacketMask + auiBytes) & (0 - (unsigned __int64)auiMinPacketSize);
-    apBuffer->uiResultOffset = uiReadOffset;
+    unsigned __int64 uidiff = auiOffset & uiPacketMask;
+    unsigned __int64 uiactualOffset = auiOffset - uidiff;
+    unsigned __int64 uiactualBytes = (uidiff + uiPacketMask + auiBytes) & (0 - (unsigned __int64)auiMinPacketSize);
+    apBuffer->uiResultOffset = uiactualOffset;
     apBuffer->uiDataSize = 0;
-    ErrorCode eResult = RESOURCE_MEMORY_ERROR;
-    if (apBuffer->uiBufferSize >= uiReadSize)
+    ErrorCode eerror = RESOURCE_MEMORY_ERROR;
+    if (apBuffer->uiBufferSize >= uiactualBytes)
     {
-        apBuffer->pDataStart = (char*)apBuffer->pPacketBuffer + uiLead;
-        eResult = StartRead(apBuffer->pPacketBuffer, uiReadSize, uiReadOffset, arFile);
+        apBuffer->pDataStart = (char*)apBuffer->pPacketBuffer + uidiff;
+        eerror = StartRead(apBuffer->pPacketBuffer, uiactualBytes, uiactualOffset, arFile);
         pPendingBuffer = apBuffer;
     }
     else
     {
         pPendingBuffer = 0;
     }
-    return eResult;
+    return eerror;
 }
 }
 }
@@ -4379,22 +4379,22 @@ extern "C" char BSResource_QPathSeparator();
 
 void BSResource_TranslatedPath_TranslatePath(const char* src, char* dst, const char** outStart, const char** outEnd)
 {
-    const char* start = src;
-    const char* cur = src;
+    const char* pfileName = src;
+    const char* p = src;
     int c;
-    while ((c = *cur) != 0) {
+    while ((c = *p) != 0) {
         if (c == 0x2f || c == 0x5c) {
-            ++cur;
-            start = cur;
+            ++p;
+            pfileName = p;
             *dst++ = BSResource_QPathSeparator();
         } else {
             *dst++ = (char)c;
-            ++cur;
+            ++p;
         }
     }
     *dst = 0;
-    *outStart = start;
-    *outEnd = cur;
+    *outStart = pfileName;
+    *outEnd = p;
 }
 
 // @f4 0x141b87b70  bssystem/BSSystemFile.h:148
@@ -4594,19 +4594,19 @@ public:
 // Waits for (or polls) the pending read; a finished packet-aligned read gets its data size and offset.
 ErrorCode LooseFileAsyncBase::WaitOperation(unsigned __int64& auiTransferred, bool abBlock)
 {
-    ErrorCode eResult = RESOURCE_BUSY;
+    ErrorCode eresult = RESOURCE_BUSY;
     if (bUseStreamer)
     {
         if (abBlock)
         {
             Params.Wait();
             auiTransferred = Params.uiRead;
-            eResult = RESOURCE_NONE;
+            eresult = RESOURCE_NONE;
         }
         else if (Params.IsDone())
         {
             auiTransferred = Params.uiRead;
-            eResult = RESOURCE_NONE;
+            eresult = RESOURCE_NONE;
         }
         else
         {
@@ -4617,14 +4617,14 @@ ErrorCode LooseFileAsyncBase::WaitOperation(unsigned __int64& auiTransferred, bo
     {
         bool bDone = Functor.Wait(abBlock);
         auiTransferred = bDone ? Functor.uiTransferred : 0;
-        eResult = bDone ? RESOURCE_NONE : eResult;
+        eresult = bDone ? RESOURCE_NONE : eresult;
     }
-    if (eResult == RESOURCE_NONE && pCurrentBuffer && auiTransferred)
+    if (eresult == RESOURCE_NONE && pCurrentBuffer && auiTransferred)
     {
-        unsigned __int64 uiLead = (char*)pCurrentBuffer->pDataStart - (char*)pCurrentBuffer->pPacketBuffer;
-        if (auiTransferred > uiLead)
+        unsigned __int64 uidataOffset = (char*)pCurrentBuffer->pDataStart - (char*)pCurrentBuffer->pPacketBuffer;
+        if (auiTransferred > uidataOffset)
         {
-            unsigned int uiSize = (unsigned int)auiTransferred - (unsigned int)uiLead;
+            unsigned int uiSize = (unsigned int)auiTransferred - (unsigned int)uidataOffset;
             if (uiSize > pCurrentBuffer->uiDataRequestSize)
                 uiSize = pCurrentBuffer->uiDataRequestSize;
             pCurrentBuffer->uiDataSize = uiSize;
@@ -4632,7 +4632,7 @@ ErrorCode LooseFileAsyncBase::WaitOperation(unsigned __int64& auiTransferred, bo
         }
         pCurrentBuffer = 0;
     }
-    return eResult;
+    return eresult;
 }
 }
 }

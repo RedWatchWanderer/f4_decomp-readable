@@ -697,48 +697,48 @@ void NiParticlesData_RemoveParticle(NiParticlesData *thisPtr, unsigned short usP
     unsigned short active = thisPtr->m_usActive;
     if (active != 0)
     {
-        unsigned short last = active - 1;
-        if (usParticle != last)
+        unsigned short usLastParticle = active - 1;
+        if (usParticle != usLastParticle)
         {
-            thisPtr->pPositions[usParticle] = thisPtr->pPositions[last];
+            thisPtr->pPositions[usParticle] = thisPtr->pPositions[usLastParticle];
             NiPoint3 *positions = thisPtr->pPositions;
-            positions[last].x = NiPoint3_ZERO;
-            positions[last].y = NiPoint3_ZERO_y;
-            positions[last].z = NiPoint3_ZERO_z;
+            positions[usLastParticle].x = NiPoint3_ZERO;
+            positions[usLastParticle].y = NiPoint3_ZERO_y;
+            positions[usLastParticle].z = NiPoint3_ZERO_z;
 
             NiColorA *pColors = thisPtr->pColors;
             if (pColors != nullptr)
             {
-                pColors[usParticle] = pColors[last];
+                pColors[usParticle] = pColors[usLastParticle];
             }
             float *m_pfRadii = thisPtr->m_pfRadii;
             if (m_pfRadii != nullptr)
             {
-                m_pfRadii[usParticle] = m_pfRadii[last];
+                m_pfRadii[usParticle] = m_pfRadii[usLastParticle];
             }
             float *m_pfSizes = thisPtr->m_pfSizes;
             if (m_pfSizes != nullptr)
             {
-                m_pfSizes[usParticle] = m_pfSizes[last];
+                m_pfSizes[usParticle] = m_pfSizes[usLastParticle];
             }
             NiQuaternion *m_pkRotations = thisPtr->m_pkRotations;
             if (m_pkRotations != nullptr)
             {
-                m_pkRotations[usParticle] = m_pkRotations[last];
+                m_pkRotations[usParticle] = m_pkRotations[usLastParticle];
             }
             float *m_pfRotationAngles = thisPtr->m_pfRotationAngles;
             if (m_pfRotationAngles != nullptr)
             {
-                m_pfRotationAngles[usParticle] = m_pfRotationAngles[last];
+                m_pfRotationAngles[usParticle] = m_pfRotationAngles[usLastParticle];
             }
             NiPoint3 *m_pkRotationAxes = thisPtr->m_pkRotationAxes;
             if (m_pkRotationAxes != nullptr)
             {
-                m_pkRotationAxes[usParticle] = m_pkRotationAxes[last];
+                m_pkRotationAxes[usParticle] = m_pkRotationAxes[usLastParticle];
             }
             if (thisPtr->m_pucTextureIndices != nullptr)
             {
-                thisPtr->m_pucTextureIndices[usParticle] = thisPtr->m_pucTextureIndices[last];
+                thisPtr->m_pucTextureIndices[usParticle] = thisPtr->m_pucTextureIndices[usLastParticle];
             }
         }
         --thisPtr->m_usActive;

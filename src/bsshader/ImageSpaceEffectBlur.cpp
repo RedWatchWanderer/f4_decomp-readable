@@ -561,16 +561,16 @@ void ImageSpaceEffectFullScreenBlur::CheckCamera(NiCamera* apCam)
     }
 
     NiPoint3 kLoc = apCam->m_kWorld.m_Translate;   // where the camera looks from
-    NiPoint3 kDir;
-    kDir.x = apCam->m_kWorld.m_Rotate.m_pEntry[0].x;
-    kDir.y = apCam->m_kWorld.m_Rotate.m_pEntry[0].y;
-    kDir.z = apCam->m_kWorld.m_Rotate.m_pEntry[0].z;
+    NiPoint3 kcurrentCamDir;
+    kcurrentCamDir.x = apCam->m_kWorld.m_Rotate.m_pEntry[0].x;
+    kcurrentCamDir.y = apCam->m_kWorld.m_Rotate.m_pEntry[0].y;
+    kcurrentCamDir.z = apCam->m_kWorld.m_Rotate.m_pEntry[0].z;
 
     // relative move and turn since the remembered transform
-    NiPoint3 kLocDiff = kLoc - ImageSpaceEffectFullScreenBlur_kCamLoc;
-    NiPoint3 kDirDiff = kDir - ImageSpaceEffectFullScreenBlur_kCamDir;
-    NiPoint3 kLocDelta = kLocDiff / ImageSpaceEffectFullScreenBlur_kCamLoc;
-    NiPoint3 kDirDelta = kDirDiff / ImageSpaceEffectFullScreenBlur_kCamDir;
+    NiPoint3 kcamLocDiff = kLoc - ImageSpaceEffectFullScreenBlur_kCamLoc;
+    NiPoint3 kcamDirDiff = kcurrentCamDir - ImageSpaceEffectFullScreenBlur_kCamDir;
+    NiPoint3 kLocDelta = kcamLocDiff / ImageSpaceEffectFullScreenBlur_kCamLoc;
+    NiPoint3 kDirDelta = kcamDirDiff / ImageSpaceEffectFullScreenBlur_kCamDir;
 
     if (kLocDelta.x > 0.01f || kLocDelta.y > 0.01f || kLocDelta.z > 0.01f
         || kDirDelta.x > 0.01f || kDirDelta.y > 0.01f || kDirDelta.z > 0.01f)
@@ -583,7 +583,7 @@ void ImageSpaceEffectFullScreenBlur::CheckCamera(NiCamera* apCam)
     }
 
     ImageSpaceEffectFullScreenBlur_kCamLoc = kLoc;
-    ImageSpaceEffectFullScreenBlur_kCamDir = kDir;
+    ImageSpaceEffectFullScreenBlur_kCamDir = kcurrentCamDir;
 }
 }   // namespace ns_ImageSpaceEffectFullScreenBlur_CheckCamera
 

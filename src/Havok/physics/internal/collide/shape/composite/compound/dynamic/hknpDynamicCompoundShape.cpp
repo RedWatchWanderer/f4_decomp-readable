@@ -27990,19 +27990,19 @@ struct Data
 void hkArray_unsigned_short_hkContainerHeapAllocator_swap(Data* firstObject, Data* secondObject)
 {
     uint64_t savedQwordFromSecond = secondObject->unknown000;
-    uint64_t savedQwordFromFirst = firstObject->unknown000;
+    uint64_t d = firstObject->unknown000;
     firstObject->unknown000 = savedQwordFromSecond;
-    secondObject->unknown000 = savedQwordFromFirst;
+    secondObject->unknown000 = d;
 
     uint32_t savedDword8FromSecond = secondObject->unknown008;
-    uint32_t savedDword8FromFirst = firstObject->unknown008;
+    uint32_t s = firstObject->unknown008;
     firstObject->unknown008 = savedDword8FromSecond;
-    secondObject->unknown008 = savedDword8FromFirst;
+    secondObject->unknown008 = s;
 
     uint32_t savedDwordCFromSecond = secondObject->unknown00c;
-    uint32_t savedDwordCFromFirst = firstObject->unknown00c;
+    uint32_t c = firstObject->unknown00c;
     firstObject->unknown00c = savedDwordCFromSecond;
-    secondObject->unknown00c = savedDwordCFromFirst;
+    secondObject->unknown00c = c;
 }
 
 // @f4 0x141541d90  Havok/common/base/container/array/hkarray.inl:590

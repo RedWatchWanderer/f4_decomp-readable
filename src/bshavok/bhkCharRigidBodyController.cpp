@@ -3363,15 +3363,15 @@ void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* a_allocator, int a_si
 
 void* hkAllocateStack_hknpCharacterRigidBody_ContactPointInfo(int n)
 {
-    hkLifoAllocator* allocator = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* mem = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int size = (n * 64 + 0x7f) & ~0x7f;
-    char* block = allocator->m_cur;
+    char* block = mem->m_cur;
     char* next = block + size;
-    if (size <= allocator->m_slabSize && next <= allocator->m_end) {
-        allocator->m_cur = next;
+    if (size <= mem->m_slabSize && next <= mem->m_end) {
+        mem->m_cur = next;
         return block;
     }
-    return hkLifoAllocator_allocateFromNewSlab(allocator, size);
+    return hkLifoAllocator_allocateFromNewSlab(mem, size);
 }
 }   // namespace ns_hkAllocateStack_hknpCharacterRigidBody_ContactPointInfo
 
@@ -4559,9 +4559,9 @@ hkBool32 LocalMemberSlot<bhkCharRigidBodyController, LocalEventMethod>::matchMet
 {
     const Rep* a = (const Rep*)methodData;
     const Rep* b = (const Rep*)&m_method;
-    bool sz = methodLength == sizeof(LocalEventMethod);
+    bool sizeMatch = methodLength == sizeof(LocalEventMethod);
     bool mm = a->p == b->p && (a->p == 0 || a->d == b->d);
-    return sz && mm;
+    return sizeMatch && mm;
 }
 }   // namespace ns_hkSignal2_MemberSlot_matchMethod_bhkCharRigidBodyController
 

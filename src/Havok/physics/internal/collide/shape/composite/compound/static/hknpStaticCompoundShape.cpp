@@ -5943,22 +5943,22 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::getClosestPoi
     TimerCommand(stream, "TtCompoundGetClosestPoints");
 
     const hknpStaticCompoundShape& compoundShape = *static_cast<const hknpStaticCompoundShape*>(targetShape);
-    ClosestPointsToConvexQuery<1> treeQuery;
-    treeQuery.initialize(queryContext, query, queryShapeInfo, compoundShape, targetShapeFilterData, targetShapeInfo,
+    ClosestPointsToConvexQuery<1> cmpQuery;
+    cmpQuery.initialize(queryContext, query, queryShapeInfo, compoundShape, targetShapeFilterData, targetShapeInfo,
                          queryToTarget, queryAndTargetSwapped, collector);
 
-    hkTransformf queryToTargetScaled;
-    queryShapeInfo.setTransformWithScale(queryToTarget, queryToTargetScaled);
+    hkTransformf queryToTargetWithScale;
+    queryShapeInfo.setTransformWithScale(queryToTarget, queryToTargetWithScale);
 
-    hkAabb queryAabb;
-    query.m_shape->calcAabb(queryToTargetScaled, queryAabb);
+    hkAabb localQueryAabb;
+    query.m_shape->calcAabb(queryToTargetWithScale, localQueryAabb);
 
     hkSimdFloat32 maxDistSq;
     __m128 d = _mm_max_ps(g_vectorfConstants_2_m128_f32_0, collector->m_earlyOutThreshold.m_real);
     maxDistSq.m_real = _mm_mul_ps(d, d);
 
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::closest(
-        compoundShape.m_boundingVolumeData->m_tree, queryAabb, treeQuery, maxDistSq);
+        compoundShape.m_boundingVolumeData->m_tree, localQueryAabb, cmpQuery, maxDistSq);
 
     TimerCommand(stream, str_Et);
 }
@@ -6517,12 +6517,12 @@ int AabbCastWrapperUnscaled::processChildren<hknpStaticCompoundShapeTree, hknpSt
     hkSimdReal entry0, entry1;
     const hkBool32 hit0 = hkcdIntersectRayAabb(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0);
     const hkBool32 hit1 = hkcdIntersectRayAabb(m_ray, aabbs[1], this->m_query->m_collector->m_earlyOutHitFraction, entry1);
-    const int result = hit0 | (hit1 ? 2 : 0);
-    if (result == 3)
+    const int ret = hit0 | (hit1 ? 2 : 0);
+    if (ret == 3)
     {
         m_selectResult = (bool)entry1.isLess(entry0);
     }
-    return result;
+    return ret;
 }
 }   // namespace ns_hkcdTreeQueries_AabbCastWrapperExternal_processChildren_hknpCompoundShapeInternals
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -55114,11 +55114,11 @@ unsigned int hknpCompoundShapeInternalsKeyMask_isInstanceEnabled(void const* pTh
     char* pData = *(char**)((char*)pShape + 0x60);
 
     __int64 const iOffset = (__int64)(short)aInstanceId * 0x80;
-    int iValue = *(int*)(pData + iOffset + 0x3c);
-    iValue &= 0xC0FFFFFF;
+    int node = *(int*)(pData + iOffset + 0x3c);
+    node &= 0xC0FFFFFF;
 
-    __int64 const iWord = (__int64)(iValue / 32);
-    int const iBit = iValue % 32;
+    __int64 const iWord = (__int64)(node / 32);
+    int const iBit = node % 32;
     return (pMask[iWord] >> iBit) & 1;
 }
 
@@ -56840,10 +56840,10 @@ void Object::hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpSta
 // @f4 0x141577b30  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.inl:325
 void hkcdStaticTree_Filtering_1_set(uint32_t* bits, int index, uint32_t value)
 {
-    int wordIndex = index / 32;
-    int bitIndex = index % 32;
-    uint32_t mask = 1u << bitIndex;
-    bits[wordIndex] = (bits[wordIndex] & ~mask) | (value << bitIndex);
+    int c_index = index / 32;
+    int b_index = index % 32;
+    uint32_t mask = 1u << b_index;
+    bits[c_index] = (bits[c_index] & ~mask) | (value << b_index);
 }
 
 // @f4 0x141577b70  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h:36

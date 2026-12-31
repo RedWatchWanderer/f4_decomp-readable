@@ -808,9 +808,9 @@ struct MovementRecordStorage {
 // src: reasoned from the movement avoidance update and array insertion
 void ConstructAllocatedMovementAvoidanceRecords(MovementRecordStorage *storage, unsigned aiStartIndex, unsigned aiCount,
                                        const MovementRecord &aP0) {
-    MovementRecord *next = storage->data + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) MovementRecord(aP0);
+    MovementRecord *ploc = storage->data + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) MovementRecord(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_AvoidActorInfo_BSScrapArrayAllocator
 
@@ -842,9 +842,9 @@ struct MovementRecord {
 // src: reasoned from the movement avoidance update and array insertion
 void ConstructMovementAvoidanceRecords(MovementRecord **storage, unsigned aiStartIndex, unsigned aiCount,
                                        const MovementRecord &aP0) {
-    MovementRecord *next = *storage + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) MovementRecord(aP0);
+    MovementRecord *ploc = *storage + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) MovementRecord(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_AvoidActorInfo
 
@@ -1691,9 +1691,9 @@ struct AvoidActorArray
 
 void AvoidActorArray::BSTArray_AvoidActorInfo_BSScrapArrayAllocator_ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
-    AvoidActorInfo* p = pData + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++p)
-        new (p) AvoidActorInfo();
+    AvoidActorInfo* ploc = pData + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) AvoidActorInfo();
 }
 }   // namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_ConstructDefaultItems
 
@@ -1728,9 +1728,9 @@ template<>
 // src: PC_PDB_2019 0x142546860
 void BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    AvoidActorInfo* next = static_cast<AvoidActorInfo*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) AvoidActorInfo;
+    AvoidActorInfo* ploc = static_cast<AvoidActorInfo*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) AvoidActorInfo;
 }
 }   // namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_ConstructDefaultItems
 

@@ -987,12 +987,12 @@ public:
 float NiPathInterpolator::GetTotalPathLength() const
 {
     if (m_fTotalLength < 0.0f) {
-        uint32_t numKeys = m_spPathData ? m_spPathData->numKeys : 0;
+        uint32_t uiNumPathKeys = m_spPathData ? m_spPathData->numKeys : 0;
         NiFree_NiMemoryDefines(m_pfPartialLength);
-        m_pfPartialLength = static_cast<float*>(NiMalloc_uint64(static_cast<size_t>(numKeys) * sizeof(float)));
+        m_pfPartialLength = static_cast<float*>(NiMalloc_uint64(static_cast<size_t>(uiNumPathKeys) * sizeof(float)));
         m_pfPartialLength[0] = 0.0f;
-        for (uint32_t i0 = 0, i1 = 1; i0 < numKeys - 1; ++i0, ++i1) { float arcLength = NiPathInterpolator_PathLength(i0, i1, 1.0f); m_pfPartialLength[i1] = m_pfPartialLength[i0] + arcLength; }
-        m_fTotalLength = m_pfPartialLength[numKeys - 1];
+        for (uint32_t ui0 = 0, i1 = 1; ui0 < uiNumPathKeys - 1; ++ui0, ++i1) { float fLength = NiPathInterpolator_PathLength(ui0, i1, 1.0f); m_pfPartialLength[i1] = m_pfPartialLength[ui0] + fLength; }
+        m_fTotalLength = m_pfPartialLength[uiNumPathKeys - 1];
     }
     return m_fTotalLength;
 }
@@ -1447,19 +1447,19 @@ NiPoint3 NiPathInterpolator::GenPathInterp(int iI1, int iI2, float fNormTime)
 {
     NiPosData* pkPathData = m_spPathData;
     void* pkKeys = 0;
-    int eType;
+    int ePathType;
     unsigned char ucSize;
 
     if (pkPathData) {
-        eType = pkPathData->m_eType;
+        ePathType = pkPathData->m_eType;
         ucSize = pkPathData->m_ucKeySize;
         pkKeys = pkPathData->m_pkKeys;
     } else {
-        eType = 0;
+        ePathType = 0;
         ucSize = 0;
     }
 
-    InterpFunction pfnInterp = NiAnimationKey_ms_interps_6[eType];
+    InterpFunction pfnInterp = NiAnimationKey_ms_interps_6[ePathType];
     NiPoint3 kResult;
     pfnInterp(fNormTime, (const char*)pkKeys + (unsigned int)iI1 * ucSize,
         (const char*)pkKeys + (unsigned int)iI2 * ucSize, &kResult);
@@ -1851,16 +1851,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiPosData_operator_assign_NiPathInterpolator(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

@@ -76,14 +76,14 @@ extern "C" float CombatPathingGoalPolicyFindAttackLocation_GetHeuristic(const Co
     float dx = arNode.Location_x - self->Goal_Location_x;
     float dy = arNode.Location_y - self->Goal_Location_y;
     float dz = arNode.Location_z - self->Goal_Location_z;
-    float distSq = dy * dy + dx * dx + dz * dz;
+    float ftargetDistanceSquared = dy * dy + dx * dx + dz * dz;
     float inner = self->OptimalRange_fMinRange;
-    if (distSq < inner * inner) {
-        return inner - sqrtf(distSq);
+    if (ftargetDistanceSquared < inner * inner) {
+        return inner - sqrtf(ftargetDistanceSquared);
     }
     float outer = self->OptimalRange_fMaxRange;
-    if (distSq > outer * outer) {
-        return sqrtf(distSq) - outer;
+    if (ftargetDistanceSquared > outer * outer) {
+        return sqrtf(ftargetDistanceSquared) - outer;
     }
     return 0.0f;
 }

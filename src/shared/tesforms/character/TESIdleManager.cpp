@@ -284,17 +284,17 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(TESIdleManager_Add
 void TESIdleManager_AddIdleForAction(void* unused, void* value, TESIdleManager_AddIdleForAction_Source* source, TESIdleManager_AddIdleForAction_Table* table)
 {
     if (value && source && table) {
-        uint32_t index = source->index;
-        if (index >= table->size) {
-            NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(table, index + 1);
+        uint32_t uiindex = source->index;
+        if (uiindex >= table->size) {
+            NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(table, uiindex + 1);
         }
-        if (index >= table->size) {
-            table->size = index + 1;
+        if (uiindex >= table->size) {
+            table->size = uiindex + 1;
             table->used++;
-        } else if (!table->slots[index]) {
+        } else if (!table->slots[uiindex]) {
             table->used++;
         }
-        table->slots[index] = value;
+        table->slots[uiindex] = value;
     }
 }
 
@@ -310,16 +310,16 @@ TESForm* NiFormArray_GetFormAt(IDLE_ANIM_ROOT* list, uint32_t index);
 
 // True when form is one of the list's entries.
 bool TESIdleManager_IsRootIdle(const TESIdleManager* unused, TESForm* apIdle, IDLE_ANIM_ROOT* apRoot) {
-    bool found = false;
+    bool bfound = false;
     if (apIdle && apRoot) {
-        uint32_t count = apRoot->ActionAnimA_m_uiSize;
-        for (uint32_t i = 0; i < count && !found; ++i) {
+        uint32_t uicount = apRoot->ActionAnimA_m_uiSize;
+        for (uint32_t i = 0; i < uicount && !bfound; ++i) {
             if (NiFormArray_GetFormAt(apRoot, i) == apIdle) {
-                found = true;
+                bfound = true;
             }
         }
     }
-    return found;
+    return bfound;
 }
 }   // namespace ns_TESIdleManager_IsRootIdle
 
@@ -953,14 +953,14 @@ public:
 // src: PC_PDB_2019 0x1405aaee0
 NiFormArray* TESIdleManager::GetLooseIdleArray(const char* apBehaviorGraphName) const
 {
-    NiFormArray* pResult = 0;
+    NiFormArray* pretarray = 0;
     if (apBehaviorGraphName && *apBehaviorGraphName)
     {
-        IDLE_ANIM_ROOT* pRoot = 0;
-        if (IdleArrayMap.GetAt(apBehaviorGraphName, pRoot) && pRoot)
-            pResult = &pRoot->LooseIdleArray;
+        IDLE_ANIM_ROOT* proot = 0;
+        if (IdleArrayMap.GetAt(apBehaviorGraphName, proot) && proot)
+            pretarray = &proot->LooseIdleArray;
     }
-    return pResult;
+    return pretarray;
 }
 }   // namespace ns_TESIdleManager_GetLooseIdleArray_char
 
@@ -974,16 +974,16 @@ void* TESIdleManager_GetIdleAnimRoot_TESForm(void* self);
 // given side, or null when there is none.
 void* TESIdleManager_GetLooseIdleArray(void* self, TESForm* apForm)
 {
-    void* result = NULL;
+    void* pretarray = NULL;
 
     if (apForm != NULL) {
-        void* found = TESIdleManager_GetIdleAnimRoot_TESForm(self);
-        if (found != NULL) {
-            result = static_cast<char*>(found) + 0x20;
+        void* proot = TESIdleManager_GetIdleAnimRoot_TESForm(self);
+        if (proot != NULL) {
+            pretarray = static_cast<char*>(proot) + 0x20;
         }
     }
 
-    return result;
+    return pretarray;
 }
 }   // namespace ns_TESIdleManager_GetLooseIdleArray_TESForm
 
@@ -1036,14 +1036,14 @@ void TESIdleManager::TESIdleManager_RemoveAsActionRoot(TESForm* apIdle)
 {
     if (apIdle)
     {
-        NiTLargePrimitiveArray<TESForm*>* list = TESIdleManager_GetIdleAnimRoot_TESForm(apIdle);
-        if (list)
+        NiTLargePrimitiveArray<TESForm*>* proot = TESIdleManager_GetIdleAnimRoot_TESForm(apIdle);
+        if (proot)
         {
-            uint32_t count = list->size;
-            for (uint32_t i = 0; i < count; ++i)
+            uint32_t uicount = proot->size;
+            for (uint32_t i = 0; i < uicount; ++i)
             {
-                if (list->NiFormArray_GetFormAt(i) == apIdle)
-                    list->SetAt(i, 0);
+                if (proot->NiFormArray_GetFormAt(i) == apIdle)
+                    proot->SetAt(i, 0);
             }
         }
     }
@@ -1606,21 +1606,21 @@ class TESIdleManager {
 // src: PC_PDB_2019 0x1405abb00
 TESIdleForm* TESIdleManager::GetIdleForSequence(BGSActionData* apActionData, TESObjectREFR* apRef, TESObjectREFR* apTarget) {
     TESIdleForm* pResult = 0;
-    TESIdleForm* pSequence = apActionData->pSequence;
-    if (pSequence) {
-        const uint32_t uiIndex = apActionData->uiSequenceIndex;
-        const uint32_t uiCount = pSequence->GetChildCount();
-        if (uiIndex < uiCount) {
-            TESIdleForm* pIdle = pSequence->GetChildByIndex(uiIndex);
+    TESIdleForm* pseq = apActionData->pSequence;
+    if (pseq) {
+        const uint32_t uiindex = apActionData->uiSequenceIndex;
+        const uint32_t uichildCount = pseq->GetChildCount();
+        if (uiindex < uichildCount) {
+            TESIdleForm* pIdle = pseq->GetChildByIndex(uiindex);
             if (pIdle) {
                 ConditionCheckParams paramdata(apRef, apTarget, 0);
-                TESIdleForm* pChild = pIdle->GetChildIdleToPlay(paramdata, 0);
-                if (pChild)
-                    pIdle = pChild;
+                TESIdleForm* pchild = pIdle->GetChildIdleToPlay(paramdata, 0);
+                if (pchild)
+                    pIdle = pchild;
             }
             ++apActionData->uiSequenceIndex;
             pResult = pIdle;
-            if (apActionData->uiSequenceIndex >= uiCount) {
+            if (apActionData->uiSequenceIndex >= uichildCount) {
                 apActionData->pSequence = 0;
                 apActionData->uiSequenceIndex = 0;
             }
@@ -3455,17 +3455,17 @@ struct Cls {
 
 extern "C" bool NiTMapBase_GetAt_char(Cls* self, void* key, void** out)
 {
-    uint32_t idx = reinterpret_cast<uint32_t(*)(Cls*)>(self->vtable[1])(self);
-    void* node = self->buckets[idx];
-    if (node != nullptr) {
+    uint32_t uiIndex = reinterpret_cast<uint32_t(*)(Cls*)>(self->vtable[1])(self);
+    void* pkItem = self->buckets[uiIndex];
+    if (pkItem != nullptr) {
         do {
-            void* value = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 8);
+            void* value = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pkItem) + 8);
             if (reinterpret_cast<bool(*)(Cls*, void*, void*)>(self->vtable[2])(self, key, value)) {
-                *out = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 0x10);
+                *out = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pkItem) + 0x10);
                 return true;
             }
-            node = *reinterpret_cast<void**>(node);
-        } while (node != nullptr);
+            pkItem = *reinterpret_cast<void**>(pkItem);
+        } while (pkItem != nullptr);
     }
     return false;
 }
@@ -3672,16 +3672,16 @@ struct PointerMap
 };
 void __thiscall PointerMap::NiTMapBase_RemoveAll_IDLE_ANIM_ROOT()
 {
-    unsigned int index;
+    unsigned int i;
 
-    for (index = 0; index < this->m_uiHashSize; ++index)
+    for (i = 0; i < this->m_uiHashSize; ++i)
     {
-        while (this->m_ppkHashTable[index] != 0)
+        while (this->m_ppkHashTable[i] != 0)
         {
-            MapEntry* item = this->m_ppkHashTable[index];
-            this->m_ppkHashTable[index] = this->m_ppkHashTable[index]->next;
-            this->ClearValue(item);
-            this->DeleteItem(item);
+            MapEntry* pkSave = this->m_ppkHashTable[i];
+            this->m_ppkHashTable[i] = this->m_ppkHashTable[i]->next;
+            this->ClearValue(pkSave);
+            this->DeleteItem(pkSave);
         }
     }
 
@@ -3794,9 +3794,9 @@ extern int MemoryManager_Instance_uiinitFence;
 struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 struct Node{Node* next;void* key;void* value;};
 struct Map{virtual void slot0();virtual unsigned Hash(void*);virtual bool Equal(void*,void*);virtual void Set(Node*,void*,void*);unsigned bucketCount;Node** buckets;unsigned count;unsigned reserved;bool keepKey;void NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt(void*,void*);};
-void Map::NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt(void* pcKey,void* val){unsigned index=Hash(pcKey);Node* item=buckets[index];while(item){if(Equal(pcKey,item->key)){if(!keepKey)item->key=pcKey;item->value=val;return;}item=item->next;}
+void Map::NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt(void* pcKey,void* val){unsigned uiIndex=Hash(pcKey);Node* pkItem=buckets[uiIndex];while(pkItem){if(Equal(pcKey,pkItem->key)){if(!keepKey)pkItem->key=pcKey;pkItem->value=val;return;}pkItem=pkItem->next;}
  if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
- item=(Node*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Node),0,false);Set(item,pcKey,val);item->next=buckets[index];buckets[index]=item;++count;
+ pkItem=(Node*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Node),0,false);Set(pkItem,pcKey,val);pkItem->next=buckets[uiIndex];buckets[uiIndex]=pkItem;++count;
 }
 }   // namespace ns_NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt
 
@@ -3870,9 +3870,9 @@ void NiTStringTemplateMap::SetValue(NiTMapItem* pkItem, const char* pcKey, Creat
 {
     if (m_bCopy)
     {
-        size_t stLen = strlen(pcKey) + 1;
-        pkItem->m_key = (const char*)NiMalloc_uint64(stLen);
-        strcpy_s((char*)pkItem->m_key, stLen, pcKey);
+        size_t uiLen = strlen(pcKey) + 1;
+        pkItem->m_key = (const char*)NiMalloc_uint64(uiLen);
+        strcpy_s((char*)pkItem->m_key, uiLen, pcKey);
     }
     else
     {

@@ -79,8 +79,8 @@ BNetResult BSModsManager::GetUGC(const char* apContentId, BSUserContent& arConte
     BNetResult eresult = static_cast<BNetResult>(4);
     arContent.Clear();
     if (IsReady()) {
-        uint64_t reqId = GetUGCAsync(apContentId, std::bind(&BSModsManager::GetUGCSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContent));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = GetUGCAsync(apContentId, std::bind(&BSModsManager::GetUGCSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContent));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(7);

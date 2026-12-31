@@ -244,9 +244,9 @@ void CombatAIFormulas_CalcOptimalRanges(void* a, void* b, Pair* out);
 
 float CombatAIFormulas_CalcOptimalMaxRange(void* a, void* b)
 {
-    Pair pair;
-    CombatAIFormulas_CalcOptimalRanges(a, b, &pair);
-    return pair.second;
+    Pair optimalRange;
+    CombatAIFormulas_CalcOptimalRanges(a, b, &optimalRange);
+    return optimalRange.second;
 }
 
 // @f4 0x141241860  game/ai/combat/CombatAIFormulas_RangedMovement.cpp:218

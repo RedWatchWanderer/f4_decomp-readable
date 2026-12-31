@@ -162,42 +162,42 @@ struct ImageSpaceBaseData {
 // from the caller.
 void ImageSpaceBaseData_Blend(ImageSpaceBaseData &result, const ImageSpaceBaseData &from,
                    const ImageSpaceBaseData &to, float fraction) {
-  const float remaining = 1.0f - fraction;
-  result.hdrData.eyeAdaptSpeed = remaining * from.hdrData.eyeAdaptSpeed +
+  const float finvweight = 1.0f - fraction;
+  result.hdrData.eyeAdaptSpeed = finvweight * from.hdrData.eyeAdaptSpeed +
                                  fraction * to.hdrData.eyeAdaptSpeed;
-  result.hdrData.bloomBlurRadius = remaining * from.hdrData.bloomBlurRadius +
+  result.hdrData.bloomBlurRadius = finvweight * from.hdrData.bloomBlurRadius +
                                    fraction * to.hdrData.bloomBlurRadius;
-  result.hdrData.bloomThreshold = remaining * from.hdrData.bloomThreshold +
+  result.hdrData.bloomThreshold = finvweight * from.hdrData.bloomThreshold +
                                   fraction * to.hdrData.bloomThreshold;
   result.hdrData.bloomScale =
-      remaining * from.hdrData.bloomScale + fraction * to.hdrData.bloomScale;
+      finvweight * from.hdrData.bloomScale + fraction * to.hdrData.bloomScale;
   result.hdrData.receiveBloomThreshold =
-      remaining * from.hdrData.receiveBloomThreshold +
+      finvweight * from.hdrData.receiveBloomThreshold +
       fraction * to.hdrData.receiveBloomThreshold;
   result.hdrData.white =
-      remaining * from.hdrData.white + fraction * to.hdrData.white;
-  result.hdrData.sunlightScale = remaining * from.hdrData.sunlightScale +
+      finvweight * from.hdrData.white + fraction * to.hdrData.white;
+  result.hdrData.sunlightScale = finvweight * from.hdrData.sunlightScale +
                                  fraction * to.hdrData.sunlightScale;
   result.hdrData.skyScale =
-      remaining * from.hdrData.skyScale + fraction * to.hdrData.skyScale;
-  result.hdrData.eyeAdaptStrength = remaining * from.hdrData.eyeAdaptStrength +
+      finvweight * from.hdrData.skyScale + fraction * to.hdrData.skyScale;
+  result.hdrData.eyeAdaptStrength = finvweight * from.hdrData.eyeAdaptStrength +
                                     fraction * to.hdrData.eyeAdaptStrength;
-  result.cinematicData.saturation = remaining * from.cinematicData.saturation +
+  result.cinematicData.saturation = finvweight * from.cinematicData.saturation +
                                     fraction * to.cinematicData.saturation;
-  result.cinematicData.brightness = remaining * from.cinematicData.brightness +
+  result.cinematicData.brightness = finvweight * from.cinematicData.brightness +
                                     fraction * to.cinematicData.brightness;
-  result.cinematicData.contrast = remaining * from.cinematicData.contrast +
+  result.cinematicData.contrast = finvweight * from.cinematicData.contrast +
                                   fraction * to.cinematicData.contrast;
   result.tintData.amount =
-      remaining * from.tintData.amount + fraction * to.tintData.amount;
+      finvweight * from.tintData.amount + fraction * to.tintData.amount;
   result.tintData.color.red =
-      remaining * from.tintData.color.red + fraction * to.tintData.color.red;
-  result.tintData.color.green = remaining * from.tintData.color.green +
+      finvweight * from.tintData.color.red + fraction * to.tintData.color.red;
+  result.tintData.color.green = finvweight * from.tintData.color.green +
                                 fraction * to.tintData.color.green;
   result.tintData.color.blue =
-      remaining * from.tintData.color.blue + fraction * to.tintData.color.blue;
+      finvweight * from.tintData.color.blue + fraction * to.tintData.color.blue;
   for (unsigned i = 0; i < 6; ++i)
-    result.dofData[i] = remaining * from.dofData[i] + fraction * to.dofData[i];
+    result.dofData[i] = finvweight * from.dofData[i] + fraction * to.dofData[i];
 }
 
 // @f4 0x14284cb20  bsshader/ImageSpaceData.cpp:185
@@ -349,11 +349,11 @@ extern "C" void ImageSpaceData_ApplyModifierData(Dst* self, Src* src)
         self->fac = v;
     }
 
-    float x = src->f00;
-    self->f58 = x + self->f58;
-    self->f5c = x * src->f04 + self->f5c;
-    self->f60 = x * src->f08 + self->f60;
-    self->f64 = x * src->f0c + self->f64;
+    float falpha = src->f00;
+    self->f58 = falpha + self->f58;
+    self->f5c = falpha * src->f04 + self->f5c;
+    self->f60 = falpha * src->f08 + self->f60;
+    self->f64 = falpha * src->f0c + self->f64;
 
     float f102 = src->f10;
     if (f102 > self->f68) {

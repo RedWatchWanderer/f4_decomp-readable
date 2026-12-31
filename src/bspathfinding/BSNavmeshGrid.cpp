@@ -375,8 +375,8 @@ void IndexArray::HeapSort_ushort(const Comparison& compare)
     const uint32_t size = count;
     if (size > 1)
     {
-        for (int32_t root = (size >> 1) - 1; root >= 0; --root)
-            ArrayBuildHeap_ushort(this, root, count, compare);
+        for (int32_t i = (size >> 1) - 1; i >= 0; --i)
+            ArrayBuildHeap_ushort(this, i, count, compare);
 
         for (int32_t last = count - 1; last > 0; --last)
         {

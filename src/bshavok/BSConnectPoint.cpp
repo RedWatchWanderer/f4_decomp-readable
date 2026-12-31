@@ -1977,11 +1977,11 @@ public:
 
 void* BSConnectPoint_FindRoot(Node* apObject)
 {
-    void* result = 0;
+    void* pfn = 0;
     while (apObject != 0)
     {
-        result = apObject->unknown030();
-        if (result != 0)
+        pfn = apObject->unknown030();
+        if (pfn != 0)
             break;
         Node* next = apObject->next;
         if (next != 0)
@@ -1989,12 +1989,12 @@ void* BSConnectPoint_FindRoot(Node* apObject)
             apObject = next;
             continue;
         }
-        result = apObject->unknown020();
-        if (result == 0)
+        pfn = apObject->unknown020();
+        if (pfn == 0)
             continue;
         break;
     }
-    return result;
+    return pfn;
 }
 }   // namespace ns_BSConnectPoint_FindRoot
 
@@ -3120,11 +3120,11 @@ public:
 BSContainer::ForEachResult NiNode::ForEachChild(void const*) const
 {
     BSContainer::ForEachResult res = BSContainer::CONTINUE;
-    for (unsigned int i = 0; res == BSContainer::CONTINUE && i < m_kChildren.m_usESize; ++i) {
-        NiAVObject* child = m_kChildren.m_pBase[i].m_pObject;
-        if (child) {
-            if (child->GetAsNiNode()) {
-                child->RemoveExtraData(BSConnectPoint_ChildOrigin_TagS);
+    for (unsigned int uicurChild = 0; res == BSContainer::CONTINUE && uicurChild < m_kChildren.m_usESize; ++uicurChild) {
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].m_pObject;
+        if (pchild) {
+            if (pchild->GetAsNiNode()) {
+                pchild->RemoveExtraData(BSConnectPoint_ChildOrigin_TagS);
             }
         }
     }
@@ -3274,11 +3274,11 @@ template <class T>
 BSContainer::ForEachResult NiNode::ForEachChild(const T& aFunctor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    for (unsigned int i = 0; eResult == BSContainer::FER_CONTINUE && i < m_kChildren.GetSize(); ++i)
+    for (unsigned int uicurChild = 0; eResult == BSContainer::FER_CONTINUE && uicurChild < m_kChildren.GetSize(); ++uicurChild)
     {
-        NiAVObject* pChild = m_kChildren.GetAt(i);
-        if (pChild)
-            eResult = aFunctor(pChild);
+        NiAVObject* pchild = m_kChildren.GetAt(uicurChild);
+        if (pchild)
+            eResult = aFunctor(pchild);
     }
     return eResult;
 }
@@ -4769,12 +4769,12 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_aef4d95e(NiAVObject* apAVObject, 
         if (BSConnectPoint_GetNewName((uint8_t*)apAVObject + 0x10, *visitor->unk00, visitor->unk08))
             NiObjectNET_SetName(apAVObject, visitor->unk08);
 
-        if (Node* node = apAVObject->unk20()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+        if (Node* pnode = apAVObject->unk20()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = node->children[i];
+                NiAVObject* child = pnode->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_lambda_aef4d95e(child, visitor);
             }
         }
@@ -5460,16 +5460,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSConnectPoint_ChildOrigin_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -5797,19 +5797,19 @@ struct HashEntry
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BSFlattenedBoneRef(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* found = 0;
+    HashEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* entry = &apTable[table->freeCursor];
-            if (!entry->next)
-                found = entry;
-        } while (!found);
+            HashEntry* pentry = &apTable[table->freeCursor];
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         table->freeCount = count - 1;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFlattenedBoneRef
 

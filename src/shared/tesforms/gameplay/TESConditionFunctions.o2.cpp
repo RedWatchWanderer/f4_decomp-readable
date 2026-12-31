@@ -3067,7 +3067,7 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
 {
     unsigned int v1003;
     __int64 v1004;
-    __int64 v1005;
+    __int64 pcomplexType;
     __int64 v1006;
     int v1008;
     __int64 v1009;
@@ -3088,13 +3088,13 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
             v1004 = (__int64)(*(__int64*)((char*)((__int64)(self))));
             t3 = (unsigned char)((unsigned char)(v1004) & (unsigned char)1);
             if (t3 == (unsigned char)0) {
-                v1005 = (__int64)(v1004);
+                pcomplexType = (__int64)(v1004);
                 goto LocalL;
             }
         }
         v1004 = (*(__int64*)((char*)((__int64)(self))));
         v1006 = (__int64)(v1004);
-        v1005 = (__int64)(v1006 & (__int64)(-2));
+        pcomplexType = (__int64)(v1006 & (__int64)(-2));
         LocalL:;
         v1007 = (unsigned int)(*(int*)((char*)((__int64)(self))) + (int)(-11));
         if (Cond_2(v1007)) {
@@ -3106,8 +3106,8 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
         }
         v1008 = (unsigned int)((int)1);
         LCopy:;
-        v1009 = (__int64)(*(__int64*)((char*)(v1005)));
-        v1014 = (int)((IComplexType*)(v1005))->s1((__int64)(v1004), (int)((unsigned int)(v1002)));
+        v1009 = (__int64)(*(__int64*)((char*)(pcomplexType)));
+        v1014 = (int)((IComplexType*)(pcomplexType))->s1((__int64)(v1004), (int)((unsigned int)(v1002)));
         {
             unsigned char& v1023_in1 = v1023;
             int& v1008_in1 = v1008;
@@ -3312,10 +3312,10 @@ bool TESObjectWEAP::TESObjectWEAP_IsTwoHandedWeapon_TESConditionFunctions()
 // Reasoned: whether a value is in 5..7.
 bool TESObjectWEAP_IsTwoHandedWeapon_WEAPON_TYPE(int32_t value)
 {
-    bool result = false;
+    bool bresult = false;
     if (value >= 5 && value <= 7)
-        result = true;
-    return result;
+        bresult = true;
+    return bresult;
 }
 
 // @f4 0x1404de740  bsscript/BSScriptTypeInfo.h:116
@@ -5283,11 +5283,11 @@ void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t alignment);
 void* AllocateScrapRecords(void*, size_t aiCount)
 {
     const size_t recordSize = 56;
-    const size_t bytes = aiCount * recordSize;
+    const size_t uiallocSizeC = aiCount * recordSize;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_f95be250
 

@@ -325,23 +325,23 @@ bool BSPathingSearchRayCast::RayCast(const NiPoint3& aStart, const NiPoint3& aGo
                                    NiPoint3& aRetLoc, float afStepHeight)
 {
     const NiPoint3 offset = NiPoint3_UNIT_Z * afStepHeight;
-    const NiPoint3 raisedStart = offset + aStart;
-    const NiPoint3 raisedEnd = offset + aGoal;
+    const NiPoint3 horizontalPickStart = offset + aStart;
+    const NiPoint3 horizontalPickEnd = offset + aGoal;
 
     pickData->Reset();
-    bool found = false;
-    pickData->SetStartEnd(raisedStart, raisedEnd);
+    bool breturnVal = false;
+    pickData->SetStartEnd(horizontalPickStart, horizontalPickEnd);
     if (!world->PickObject(*pickData)) {
-        const NiPoint3 lowerEnd = raisedEnd - NiPoint3_UNIT_Z * (afStepHeight + maxDropDistance);
+        const NiPoint3 verticalPickEnd = horizontalPickEnd - NiPoint3_UNIT_Z * (afStepHeight + maxDropDistance);
         pickData->Reset();
-        pickData->SetStartEnd(raisedEnd, lowerEnd);
+        pickData->SetStartEnd(horizontalPickEnd, verticalPickEnd);
         if (world->PickObject(*pickData)) {
-            aRetLoc = raisedEnd + (lowerEnd - raisedEnd) * pickData->GetHitFraction();
-            found = true;
+            aRetLoc = horizontalPickEnd + (verticalPickEnd - horizontalPickEnd) * pickData->GetHitFraction();
+            breturnVal = true;
         }
     }
     pickData->Reset();
-    return found;
+    return breturnVal;
 }
 }   // namespace ns_BSPathingSearchRayCast_RayCast
 
@@ -358,9 +358,9 @@ extern "C" bool BSPathingSearchRayCast_UnderWaterRayCast(BSPathingSearchRayCast*
 {
     bhkPickData_Reset(self->pPickData);
     bhkPickData_SetStartEnd(self->pPickData, aStart, aGoal);
-    bool result = !bhkWorld_PickObject(self->pHavokWorld, self->pPickData);
+    bool bmiss = !bhkWorld_PickObject(self->pHavokWorld, self->pPickData);
     bhkPickData_Reset(self->pPickData);
-    return result;
+    return bmiss;
 }
 }   // namespace ns_BSPathingSearchRayCast_UnderWaterRayCast
 
@@ -508,9 +508,9 @@ int BSNavmesh_GetEdgeVertices_NiPoint3(void* owner, uint16_t kind, uint32_t flag
 
 void BSPathingSearchRayCast_DrawEdge(void* context, SourceRecord* record)
 {
-    PairRecord first;
+    PairRecord point2;
     PairRecord second;
-    BSNavmesh_GetEdgeVertices_NiPoint3(record->owner, record->kind, record->flags, &second, &first);
+    BSNavmesh_GetEdgeVertices_NiPoint3(record->owner, record->kind, record->flags, &second, &point2);
 }
 
 // @f4 0x142557080  bscore/bstarrayalg.inl:404
@@ -553,15 +553,15 @@ void ArrayReverse_BSPathingNode_BSTSmallArrayHeapAllocator_576(Array& arArray, u
     if (auiStart >= auiEnd)
         return;
 
-    uint32_t start = auiStart;
-    uint32_t end = auiEnd;
+    uint32_t i = auiStart;
+    uint32_t j = auiEnd;
 
-    while (start < end)
+    while (i < j)
     {
         Node temp;
-        BSTArrayInternal_SwapElements(&arArray[start], &arArray[end], &temp, 0x48);
-        ++start;
-        --end;
+        BSTArrayInternal_SwapElements(&arArray[i], &arArray[j], &temp, 0x48);
+        ++i;
+        --j;
     }
 }
 }   // namespace ns_ArrayReverse_BSPathingNode_BSTSmallArrayHeapAllocator_576
@@ -1316,8 +1316,8 @@ void BSTArrayInternal_SwapElements(void* target, void* source, void* scratch, ui
 // Calls BSTArrayInternal_SwapElements for 0x48-byte items, giving it room for one item on the stack.
 void BSTArrayInternal_SwapItems_BSPathingNode_72_Swap(void* target, void* source)
 {
-    char scratch[0x48];
-    BSTArrayInternal_SwapElements(target, source, scratch, 0x48);
+    char tempBuffer[0x48];
+    BSTArrayInternal_SwapElements(target, source, tempBuffer, 0x48);
 }
 
 // @f4 0x142b3fc40  bspathfinding/BSPathingSearchRayCast.cpp:43

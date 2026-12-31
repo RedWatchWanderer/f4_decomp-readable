@@ -190,11 +190,11 @@ bool NiParticleSystem_RegisterStreamables(ParticleSystem* system, BinaryStream* 
     if (!NiParticles_RegisterStreamables(system, stream))
         return false;
 
-    ParticleModifierEntry* pos = system->modifiers.GetHeadPos();
-    while (pos)
+    ParticleModifierEntry* kIter = system->modifiers.GetHeadPos();
+    while (kIter)
     {
-        ParticleModifier* modifier = system->modifiers.GetNext(pos);
-        modifier->RegisterStreamables(stream);
+        ParticleModifier* pkModifier = system->modifiers.GetNext(kIter);
+        pkModifier->RegisterStreamables(stream);
     }
     return true;
 }
@@ -265,10 +265,10 @@ void NiParticleSystem_SaveBinary(Writer* self, Serializer* serializer)
     stream = serializer->stream;
     stream->count += stream->vtable->write(stream, &value, 4);
 
-    ChildNode* node = (ChildNode*)self->children;
-    while (node != NULL) {
-        void*& child = node->child;
-        node = node->next;
+    ChildNode* kIter = (ChildNode*)self->children;
+    while (kIter != NULL) {
+        void*& child = kIter->child;
+        kIter = kIter->next;
         serializer->vtable->visit(serializer, child);
     }
 }
@@ -1735,14 +1735,14 @@ void NiParticleSystem::NiParticleSystem_dtor()
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -1766,16 +1766,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -1842,14 +1842,14 @@ struct ObservedLayout1 {
 
 uint64_t NiTPointerListBase_AddHead_NiPSysModifier(ObservedLayout1* typed1, uint64_t element)
 {
-    const uint64_t callResult301 = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
-    const uint64_t value381 = *reinterpret_cast<const uint64_t*>(callResult301 + 0x10);
+    const uint64_t pkNode = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
+    const uint64_t value381 = *reinterpret_cast<const uint64_t*>(pkNode + 0x10);
     const uint64_t value421 = *reinterpret_cast<const uint64_t*>(element);
     if (!(value381 == value421)) {
         if (!(value421 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value);
         }
-        *reinterpret_cast<uint64_t*>(callResult301 + 0x10) = value421;
+        *reinterpret_cast<uint64_t*>(pkNode + 0x10) = value421;
         if (!(value381 == 0)) {
             const uint32_t atomicValue681 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value381)->value));
             if (!(atomicValue681 != 0)) {
@@ -1858,17 +1858,17 @@ uint64_t NiTPointerListBase_AddHead_NiPSysModifier(ObservedLayout1* typed1, uint
             }
         }
     }
-    *reinterpret_cast<uint64_t*>(callResult301 + 0x8) = 0;
+    *reinterpret_cast<uint64_t*>(pkNode + 0x8) = 0;
     const uint64_t value881 = typed1->field0;
-    *reinterpret_cast<uint64_t*>(callResult301) = value881;
+    *reinterpret_cast<uint64_t*>(pkNode) = value881;
     const uint64_t value941 = typed1->field0;
     if (!(value941 == 0)) {
-        *reinterpret_cast<uint64_t*>(value941 + 0x8) = callResult301;
+        *reinterpret_cast<uint64_t*>(value941 + 0x8) = pkNode;
     } else {
-        typed1->field8 = callResult301;
+        typed1->field8 = pkNode;
     }
     typed1->field10 = (typed1->field10 + 1);
-    typed1->field0 = callResult301;
+    typed1->field0 = pkNode;
     return value941;
 }
 }   // namespace ns_NiTPointerListBase_AddHead_NiPSysModifier
@@ -1898,14 +1898,14 @@ extern ListNode* BSPointerAllocator_Allocate(unsigned int* pool);
 // Appends a node holding a counted reference to the list.
 void NiTPointerListBase_AddTail_NiPSysModifier(List* list, NiPSysModifier** element)
 {
-    ListNode* node = BSPointerAllocator_Allocate(&list->count);
-    NiPSysModifier* old = node->item;
+    ListNode* pkNode = BSPointerAllocator_Allocate(&list->count);
+    NiPSysModifier* old = pkNode->item;
     NiPSysModifier* item = *element;
     if (old != item) {
         if (item) {
             _InterlockedIncrement(&item->m_uiRefCount);
         }
-        node->item = item;
+        pkNode->item = item;
         if (old) {
             unsigned int newRefCount = _InterlockedDecrement(&old->m_uiRefCount);
             if (newRefCount == 0) {
@@ -1913,15 +1913,15 @@ void NiTPointerListBase_AddTail_NiPSysModifier(List* list, NiPSysModifier** elem
             }
         }
     }
-    node->next = 0;
-    node->previous = list->tail;
+    pkNode->next = 0;
+    pkNode->previous = list->tail;
     if (list->tail) {
-        list->tail->next = node;
+        list->tail->next = pkNode;
     } else {
-        list->head = node;
+        list->head = pkNode;
     }
     ++list->count;
-    list->tail = node;
+    list->tail = pkNode;
 }
 }   // namespace ns_NiTPointerListBase_AddTail_NiPSysModifier
 
@@ -2082,14 +2082,14 @@ struct ObservedLayout1 {
 
 uint64_t NiTPointerListBase_InsertBefore(ObservedLayout1* typed1, uint64_t kPos, uint64_t element)
 {
-    const uint64_t callResult311 = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
-    const uint64_t value361 = *reinterpret_cast<const uint64_t*>(callResult311 + 0x10);
+    const uint64_t pkNode = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
+    const uint64_t value361 = *reinterpret_cast<const uint64_t*>(pkNode + 0x10);
     const uint64_t value431 = *reinterpret_cast<const uint64_t*>(element);
     if (!(value361 == value431)) {
         if (!(value431 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value431)->value);
         }
-        *reinterpret_cast<uint64_t*>(callResult311 + 0x10) = value431;
+        *reinterpret_cast<uint64_t*>(pkNode + 0x10) = value431;
         if (!(value361 == 0)) {
             const uint32_t atomicValue691 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value361)->value));
             if (!(atomicValue691 != 0)) {
@@ -2098,18 +2098,18 @@ uint64_t NiTPointerListBase_InsertBefore(ObservedLayout1* typed1, uint64_t kPos,
             }
         }
     }
-    *reinterpret_cast<uint64_t*>(callResult311) = kPos;
+    *reinterpret_cast<uint64_t*>(pkNode) = kPos;
     const uint64_t value841 = *reinterpret_cast<const uint64_t*>(kPos + 0x8);
-    *reinterpret_cast<uint64_t*>(callResult311 + 0x8) = value841;
+    *reinterpret_cast<uint64_t*>(pkNode + 0x8) = value841;
     const uint64_t value921 = *reinterpret_cast<const uint64_t*>(kPos + 0x8);
     if (!(value921 == 0)) {
-        *reinterpret_cast<uint64_t*>(value921) = callResult311;
+        *reinterpret_cast<uint64_t*>(value921) = pkNode;
     } else {
-        typed1->field0 = callResult311;
+        typed1->field0 = pkNode;
     }
-    *reinterpret_cast<uint64_t*>(kPos + 0x8) = callResult311;
+    *reinterpret_cast<uint64_t*>(kPos + 0x8) = pkNode;
     typed1->field10 = (typed1->field10 + 1);
-    return callResult311;
+    return pkNode;
 }
 }   // namespace ns_NiTPointerListBase_InsertBefore
 
@@ -2194,20 +2194,20 @@ extern void BSPointerAllocator_Deallocate(NiTListPool* pool, NiTListItem* item);
 // src: reasoned name (list node storage)
 void NiTPointerListBase_RemoveAll_NiPSysModifier(NiTList* list)
 {
-    NiTListItem* next = list->m_pkFirst;
-    while (next)
+    NiTListItem* pkCurr = list->m_pkFirst;
+    while (pkCurr)
     {
-        NiTListItem* item = next;
-        next = next->m_pkNext;
+        NiTListItem* pkDel = pkCurr;
+        pkCurr = pkCurr->m_pkNext;
 
-        if (item->m_spObject)
+        if (pkDel->m_spObject)
         {
-            NiRefObject* object = item->m_spObject;
-            item->m_spObject = 0;
+            NiRefObject* object = pkDel->m_spObject;
+            pkDel->m_spObject = 0;
             object->DecRefCount();
         }
 
-        BSPointerAllocator_Deallocate(&list->m_kPool, item);
+        BSPointerAllocator_Deallocate(&list->m_kPool, pkDel);
     }
 
     list->m_kPool.m_uiCount = 0;

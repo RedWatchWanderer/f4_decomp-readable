@@ -177,16 +177,16 @@ extern uint32_t* state_pStateDataA;
 
 bool FaceEmotionalIdles_GetValuesForState(uint64_t* arState, Record* apInto)
 {
-    bool found = false;
+    bool bresult = false;
     if (apInto) {
-        for (uint32_t index = 0; index < state_uiNumStates; ++index) {
-            if (state_pStateNamesA[index] == *arState) {
-                found = true;
-                memcpy_s(apInto, sizeof(Record), state_pStateDataA + index * 0x36, sizeof(Record));
+        for (uint32_t i = 0; i < state_uiNumStates; ++i) {
+            if (state_pStateNamesA[i] == *arState) {
+                bresult = true;
+                memcpy_s(apInto, sizeof(Record), state_pStateDataA + i * 0x36, sizeof(Record));
             }
         }
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_FaceEmotionalIdles_GetValuesForState
 
@@ -538,7 +538,7 @@ namespace
         pCursor += sizeof(unsigned int);
         float& rfCurrentTime = *reinterpret_cast<float*>(pCursor);
         pCursor += sizeof(float);
-        const float fTotalTimeInv = *reinterpret_cast<float*>(pCursor);
+        const float ftotalTimeInv = *reinterpret_cast<float*>(pCursor);
 
         const float fCurrentTime = rfCurrentTime;
         rfCurrentTime += afUpdateTime;
@@ -546,7 +546,7 @@ namespace
             apCurrentValues,
             arData,
             fCurrentTime,
-            fTotalTimeInv,
+            ftotalTimeInv,
             uiTargetState,
             afUpdateTime);
     }
@@ -568,10 +568,10 @@ void StartSinusoidState(unsigned int auiState, void* apSourceTransitionData, Int
     *p++ = auiState;
     *p++ = 0;
     *p = *reinterpret_cast<unsigned int*>(apSourceTransitionData);
-    float signedAmplitude = reinterpret_cast<float*>(apSourceTransitionData)[1];
+    float fvalue = reinterpret_cast<float*>(apSourceTransitionData)[1];
     if (BSRandom::UnsignedInt() & 1)
-        signedAmplitude = -signedAmplitude;
-    reinterpret_cast<float*>(p)[1] = signedAmplitude;
+        fvalue = -fvalue;
+    reinterpret_cast<float*>(p)[1] = fvalue;
 }
 }
 }   // namespace ns_StartSinusoidState
@@ -603,44 +603,44 @@ namespace
         float afUpdateTime)
     {
         // Q14: sequential cursor over pTransitionData reading fCurrentTime by value while retaining its write pointer
-        // preserves movss/addss operand order, xmm6 for fTotalTime, and the callee-saved register layout
+        // preserves movss/addss operand order, xmm6 for ftotalTime, and the callee-saved register layout
         unsigned char* pCursor = arData.pTransitionData;
         const unsigned int uiTargetState = *reinterpret_cast<unsigned int*>(pCursor);
         pCursor += sizeof(unsigned int);
         float* const pfCurrentTime = reinterpret_cast<float*>(pCursor);
         const float fCurrentTime = *reinterpret_cast<float*>(pCursor);
         pCursor += sizeof(float);
-        const float fTotalTime = *reinterpret_cast<float*>(pCursor);
+        const float ftotalTime = *reinterpret_cast<float*>(pCursor);
         pCursor += sizeof(float);
         const float& rfAmplitude = *reinterpret_cast<float*>(pCursor);
 
         const float fNewTime = fCurrentTime + afUpdateTime;
-        const float fSin = sinf((fNewTime / fTotalTime) * TWOPI_FaceEmotionalIdles);
+        const float fSin = sinf((fNewTime / ftotalTime) * TWOPI_FaceEmotionalIdles);
         const float fBlend = fSin * rfAmplitude;
         *pfCurrentTime = fNewTime;
-        const float* const pStateValues = &state_pStateDataA[54 * uiTargetState];
-        const StateTransitionResult eResult =
-            fNewTime > fTotalTime ? STATE_TRANSITION_DONE : STATE_TRANSITION_NOT_DONE;
+        const float* const ptargetStateValuesA = &state_pStateDataA[54 * uiTargetState];
+        const StateTransitionResult result =
+            fNewTime > ftotalTime ? STATE_TRANSITION_DONE : STATE_TRANSITION_NOT_DONE;
 
         float newvalues[54];
-        if (eResult == STATE_TRANSITION_DONE)
+        if (result == STATE_TRANSITION_DONE)
         {
             arData.uiCurrentState = uiTargetState;
-            memcpy_s(apCurrentValues, sizeof(newvalues), pStateValues, sizeof(newvalues));
+            memcpy_s(apCurrentValues, sizeof(newvalues), ptargetStateValuesA, sizeof(newvalues));
         }
         else
         {
             for (int i = 0; i < 54; ++i)
             {
-                // Q14: separate multiply and add prevents /fp:fast from factoring into pStateValues[i] * (fBlend + 1.0f)
-                const float fDelta = pStateValues[i] * fBlend;
-                const float fValue = fDelta + pStateValues[i];
+                // Q14: separate multiply and add prevents /fp:fast from factoring into ptargetStateValuesA[i] * (fBlend + 1.0f)
+                const float fDelta = ptargetStateValuesA[i] * fBlend;
+                const float fValue = fDelta + ptargetStateValuesA[i];
                 newvalues[i] = fValue > 1.0f ? 1.0f : (fValue > 0.0f ? fValue : 0.0f);
             }
             memcpy_s(apCurrentValues, sizeof(newvalues), newvalues, sizeof(newvalues));
         }
 
-        return eResult;
+        return result;
     }
 }
 }   // namespace ns_Sinusoid
@@ -735,9 +735,9 @@ extern "C" void StartMaintainThenBlendState(uint32_t ecx, uint32_t* rdx, StartMa
     r8->unk08 = ecx;
     r8->unk0c = 0;
     r8->unk10 = rdx[0];
-    float v = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rdx) + 4);
-    if (v >= 0.0f) {
-        r8->unk14 = real_3f800000 / v;
+    float blendTime = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rdx) + 4);
+    if (blendTime >= 0.0f) {
+        r8->unk14 = real_3f800000 / blendTime;
     } else {
         r8->unk14 = 60.0f;
     }
@@ -778,28 +778,28 @@ namespace
         unsigned char* pCursor = arData.pTransitionData;
         const unsigned int uiTargetState = *reinterpret_cast<unsigned int*>(pCursor);
         pCursor += sizeof(unsigned int);
-        float& rfCurrentTime = *reinterpret_cast<float*>(pCursor);
+        float& pstoreBackCurrent = *reinterpret_cast<float*>(pCursor);
         pCursor += sizeof(float);
-        const float fMaintainTime = *reinterpret_cast<float*>(pCursor);
+        const float ftimeToMaintain = *reinterpret_cast<float*>(pCursor);
         pCursor += sizeof(float);
 
-        const float fCurrentTime = rfCurrentTime;
-        const float fNewTime = fCurrentTime + afUpdateTime;
-        if (fCurrentTime > fMaintainTime)
+        const float fCurrentTime = pstoreBackCurrent;
+        const float fnewtime = fCurrentTime + afUpdateTime;
+        if (fCurrentTime > ftimeToMaintain)
         {
             const float fTotalTimeInv = *reinterpret_cast<float*>(pCursor);
-            const StateTransitionResult eResult = BlendInHelper(
+            const StateTransitionResult result = BlendInHelper(
                 apCurrentValues,
                 arData,
-                fCurrentTime - fMaintainTime,
+                fCurrentTime - ftimeToMaintain,
                 fTotalTimeInv,
                 uiTargetState,
                 afUpdateTime);
-            rfCurrentTime = fNewTime;
-            return eResult;
+            pstoreBackCurrent = fnewtime;
+            return result;
         }
 
-        rfCurrentTime = fNewTime;
+        pstoreBackCurrent = fnewtime;
         return STATE_TRANSITION_NOT_DONE;
     }
 }
@@ -1188,10 +1188,10 @@ void ReplaceStateValues(const char *apStateName, float *afValues);
 
 // src: PC_PDB_2019 0x1409c28e0
 void FaceEmotionalIdles::ReplaceStateValues(const char *apStateName, float *afValues) {
-  for (unsigned int i = 0; i < state_uiNumStates; ++i) {
-    const BSFixedString *pName = &state_pStateNamesA[i];
+  for (unsigned int uistate = 0; uistate < state_uiNumStates; ++uistate) {
+    const BSFixedString *pName = &state_pStateNamesA[uistate];
     if (!strcmp(apStateName, pName->QString())) {
-      memcpy(&state_pStateDataA[i * 54], afValues, 54 * sizeof(float));
+      memcpy(&state_pStateDataA[uistate * 54], afValues, 54 * sizeof(float));
       return;
     }
   }

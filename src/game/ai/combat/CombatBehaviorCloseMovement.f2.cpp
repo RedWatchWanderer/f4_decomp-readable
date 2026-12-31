@@ -993,25 +993,25 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyTu
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apParentNode,
     float afCostMult)
 {
-    const CombatNavmeshSearchNode& rParent = apParentNode->kNode;
-    NiPoint3 diff = rParent.kPoint - arNode.kPoint;
-    float fCost = kSearchPolicy.CalculateCost(rParent, arNode, arLink, diff.Length());
+    const CombatNavmeshSearchNode& parentNode = apParentNode->kNode;
+    NiPoint3 diff = parentNode.kPoint - arNode.kPoint;
+    float fCost = kSearchPolicy.CalculateCost(parentNode, arNode, arLink, diff.Length());
     if (fCost > 1073741824.0f) {
         fCost = 1073741824.0f;
     } else if (fCost < 0.0f) {
         fCost = 0.0f;
     }
     float fParentCost = apParentNode->fCost;
-    uint32_t uiKey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
-    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pNew =
+    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
-            uiKey, arNode, fCost * afCostMult + fParentCost, fHeur);
-    if (pNew) {
-        pNew->pParent = apParentNode;
-        pNew->kEdge = arLink;
+            uikey, arNode, fCost * afCostMult + fParentCost, fHeur);
+    if (pnode) {
+        pnode->pParent = apParentNode;
+        pnode->kEdge = arLink;
     }
-    return pNew;
+    return pnode;
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel
 
@@ -1131,25 +1131,25 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicySt
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apParentNode,
     float afCostMult)
 {
-    const CombatNavmeshSearchNode& rParent = apParentNode->kNode;
-    NiPoint3 diff = rParent.kPoint - arNode.kPoint;
-    float fCost = kSearchPolicy.CalculateCost(rParent, arNode, arLink, diff.Length());
+    const CombatNavmeshSearchNode& parentNode = apParentNode->kNode;
+    NiPoint3 diff = parentNode.kPoint - arNode.kPoint;
+    float fCost = kSearchPolicy.CalculateCost(parentNode, arNode, arLink, diff.Length());
     if (fCost > 1073741824.0f) {
         fCost = 1073741824.0f;
     } else if (fCost < 0.0f) {
         fCost = 0.0f;
     }
     float fParentCost = apParentNode->fCost;
-    uint32_t uiKey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
-    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pNew =
+    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
-            uiKey, arNode, fCost * afCostMult + fParentCost, fHeur);
-    if (pNew) {
-        pNew->pParent = apParentNode;
-        pNew->kEdge = arLink;
+            uikey, arNode, fCost * afCostMult + fParentCost, fHeur);
+    if (pnode) {
+        pnode->pParent = apParentNode;
+        pnode->kEdge = arLink;
     }
-    return pNew;
+    return pnode;
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard
 

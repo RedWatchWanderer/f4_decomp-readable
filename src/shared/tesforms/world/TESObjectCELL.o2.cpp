@@ -171,18 +171,18 @@ struct NiNode
 
 uint32_t NiNode::ForEachChild(void* aFunctor)
 {
-    uint32_t index = 0;
-    uint32_t result = 1;
+    uint32_t uicurChild = 0;
+    uint32_t econtinue = 1;
     do
     {
-        if (index >= m_kChildren_m_usSize)
+        if (uicurChild >= m_kChildren_m_usSize)
             break;
-        void* entry = m_kChildren_m_pBase[index];
-        if (entry != 0)
-            result = CELLJobs_TransUpdateFunctor_operator_call(aFunctor, entry);
-        ++index;
-    } while (result == 1);
-    return result;
+        void* pchild = m_kChildren_m_pBase[uicurChild];
+        if (pchild != 0)
+            econtinue = CELLJobs_TransUpdateFunctor_operator_call(aFunctor, pchild);
+        ++uicurChild;
+    } while (econtinue == 1);
+    return econtinue;
 }
 }   // namespace ns_NiNode_ForEachChild_CELLJobs_TransUpdateFunctor
 
@@ -1658,15 +1658,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSLightingTemplate(FormReference<BGSLightingTemplate>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSLightingTemplate*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSLightingTemplate
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -6943,14 +6943,14 @@ namespace ns_NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL(OwnedRef** destination, OwnedRef* const* arPtr) {
     auto next = *arPtr;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -6976,16 +6976,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSPortalGraph_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -8696,13 +8696,13 @@ bool BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_AddBack(BSTList* self
 {
     if (self->pList != nullptr || BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_CreateList(self))
     {
-        BSTListNode* node = BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_CreateNode(self, aValue);
-        if (node != nullptr)
+        BSTListNode* pnewNode = BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_CreateNode(self, aValue);
+        if (pnewNode != nullptr)
         {
-            node->pNext = self->pList;
-            node->pPrev = self->pList->pPrev;
-            self->pList->pPrev->pNext = node;
-            self->pList->pPrev = node;
+            pnewNode->pNext = self->pList;
+            pnewNode->pPrev = self->pList->pPrev;
+            self->pList->pPrev->pNext = pnewNode;
+            self->pList->pPrev = pnewNode;
             return true;
         }
     }
@@ -8740,16 +8740,16 @@ void ListNode::BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_AddTail(void* cons
     {
         return;
     }
-    ListNode* node = this;
-    while (node->next != NULL)
+    ListNode* pkCur = this;
+    while (pkCur->next != NULL)
     {
-        node = node->next;
+        pkCur = pkCur->next;
     }
-    if (node->item != NULL)
+    if (pkCur->item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            node->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -8757,10 +8757,10 @@ void ListNode::BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_AddTail(void* cons
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        node->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
         return;
     }
-    node->item = value;
+    pkCur->item = value;
 }
 }   // namespace ns_BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_AddTail
 
@@ -8792,23 +8792,23 @@ void NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_AddTail(Li
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    ListEntry* entry = (ListEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    ListEntry* pkNode = (ListEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
 
-    entry->value = *element;
-    entry->next = 0;
-    entry->prev = list->tail;
+    pkNode->value = *element;
+    pkNode->next = 0;
+    pkNode->prev = list->tail;
 
     if (list->tail)
     {
-        list->tail->next = entry;
+        list->tail->next = pkNode;
         ++list->count;
-        list->tail = entry;
+        list->tail = pkNode;
     }
     else
     {
         ++list->count;
-        list->head = entry;
-        list->tail = entry;
+        list->head = pkNode;
+        list->tail = pkNode;
     }
 }
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_AddTail
@@ -10981,13 +10981,13 @@ struct SlotArray
 
 void BSTArray_DestructItems_bhkNPCollisionObjectBase(SlotArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Slot* slot = &array->slots[aiStartIndex];
+    Slot* ploc = &array->slots[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        NiRefObject* object = slot->object;
+        NiRefObject* object = ploc->object;
         if (object && _InterlockedDecrement((long*)&object->m_uiRefCount) == 0)
             object->DeleteThis();
-        ++slot;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_bhkNPCollisionObjectBase
@@ -11018,14 +11018,14 @@ struct Holder {
 // Releases the refcounted target held by each element in a range.
 void BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_DestructItems(Holder* self, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* elem = self->data + aiStartIndex;
+    Element* ploc = self->data + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i) {
-        NiRefObject* p = elem->target;
+        NiRefObject* p = ploc->target;
         if (p) {
             if (_InterlockedDecrement(&p->refCount) == 0)
                 p->vfn1();
         }
-        ++elem;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_DestructItems
@@ -11664,9 +11664,9 @@ struct NiObjectNET
 
 uint32_t NiObjectNET::BSXFlags_GetFlags(uint32_t aiFlags)
 {
-    BSXFlags* data = BSXFlags_Find(this);
-    if (data)
-        return data->m_iValue & aiFlags;
+    BSXFlags* pf = BSXFlags_Find(this);
+    if (pf)
+        return pf->m_iValue & aiFlags;
     return 0;
 }
 }   // namespace ns_BSXFlags_GetFlags
@@ -11946,18 +11946,18 @@ struct NiNodeTESObjectREFREntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 NiNodeTESObjectREFREntry* NiNodeTESObjectREFREntryKernel::BSTScatterTableKernel_GetNewEntry_NiNode_TESObjectREFR(NiNodeTESObjectREFREntry* apTable)
 {
-    NiNodeTESObjectREFREntry* entry = nullptr;
+    NiNodeTESObjectREFREntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiNode_TESObjectREFR
 
@@ -11984,18 +11984,18 @@ struct BhkPhysicsSystemBhkPhysicsSystemEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BhkPhysicsSystemBhkPhysicsSystemEntry* BhkPhysicsSystemBhkPhysicsSystemEntryKernel::BSTScatterTableKernel_GetNewEntry_bhkPhysicsSystem_BSTScatterTableScrapAllocator(BhkPhysicsSystemBhkPhysicsSystemEntry* apTable)
 {
-    BhkPhysicsSystemBhkPhysicsSystemEntry* entry = nullptr;
+    BhkPhysicsSystemBhkPhysicsSystemEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_bhkPhysicsSystem_BSTScatterTableScrapAllocator
 
@@ -12018,19 +12018,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BGSWaterCollisionManager(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSWaterCollisionManager
 
@@ -12048,10 +12048,10 @@ struct Node
 
 void* NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_GetNext(void* context, Node** kPos)
 {
-    void* result = &(*kPos)->payload;
+    void* element = &(*kPos)->payload;
     Node* next = (*kPos)->links[0];
     *kPos = next;
-    return result;
+    return element;
 }
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_GetNext
 
@@ -12530,21 +12530,21 @@ struct NodePool
 
 FreeNode* BSTBTreePolicy_NewNode_CollectedObjectData(NodePool* pool)
 {
-    FreeNode* node = pool->freeList;
+    FreeNode* presult = pool->freeList;
 
-    if (node != 0)
+    if (presult != 0)
     {
-        pool->freeList = node->next;
+        pool->freeList = presult->next;
     }
     else
     {
-        node = (FreeNode*)BSTObjectArenaScrapAlloc_Allocate(pool, 0x100);
+        presult = (FreeNode*)BSTObjectArenaScrapAlloc_Allocate(pool, 0x100);
         pool->allocatedCount += 10;
     }
 
-    node->next = 0;
-    node->unk0F8 = 0;
-    return node;
+    presult->next = 0;
+    presult->unk0F8 = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_CollectedObjectData
 
@@ -13109,17 +13109,17 @@ struct Node {
 
 extern "C" void NiTPointerListBase_RemoveAll_TESObjectCELL(List* self)
 {
-    Node* node = static_cast<Node*>(self->head);
-    if (node != nullptr) {
+    Node* pkCurr = static_cast<Node*>(self->head);
+    if (pkCurr != nullptr) {
         do {
-            Node* cur = node;
-            node = node->next;
-            cur->unk10 = 0;
+            Node* pkDel = pkCurr;
+            pkCurr = pkCurr->next;
+            pkDel->unk10 = 0;
             if (MemoryManager_Instance_uiinitFence != 2U) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cur, false);
-        } while (node != nullptr);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkDel, false);
+        } while (pkCurr != nullptr);
     }
     self->count = 0;
     self->head = nullptr;
@@ -15095,13 +15095,13 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 // Spins until the lock is free, then issues a full barrier.  src: reasoned name
 void BSSpinLock_Wait(volatile BSSpinLock* self)
 {
-    uint32_t spinCount = 0;
+    uint32_t sleeper = 0;
 
     while (self->lockCount != 0)
     {
-        if (spinCount < 10000)
+        if (sleeper < 10000)
         {
-            ++spinCount;
+            ++sleeper;
             Sleep(0);
         }
         else

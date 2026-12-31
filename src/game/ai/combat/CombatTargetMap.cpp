@@ -720,10 +720,10 @@ float Actor_GetWidth(Object* object);
 float CombatTargetLocationSearch_CalculateActorSize(Object* apActor)
 {
     float firstScale = fCombatTargetLocationRadiusSizeMult_uValue_str;
-    float first = Actor_GetRadius(apActor) * real_40000000 * firstScale;
+    float fradiusSize = Actor_GetRadius(apActor) * real_40000000 * firstScale;
     float secondScale = fCombatTargetLocationWidthSizeMult_uValue_str;
-    float second = Actor_GetWidth(apActor) * secondScale;
-    return first > second ? first : second;
+    float fwidthSize = Actor_GetWidth(apActor) * secondScale;
+    return fradiusSize > fwidthSize ? fradiusSize : fwidthSize;
 }
 }   // namespace ns_CombatTargetLocationSearch_CalculateActorSize
 
@@ -2309,9 +2309,9 @@ template<> template<>
 void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<const Entry&>(
     unsigned aiStartIndex, unsigned aiCount, const Entry& aP0)
 {
-    Entry* next = static_cast<Entry*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Entry(aP0);
+    Entry* ploc = static_cast<Entry*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Entry(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatTargetMap
 
@@ -2338,24 +2338,24 @@ struct ScrapArray
 
 void BSTArray_ConstructItems_CombatTargetLocationAngle(ScrapArray* self, unsigned int aiStartIndex, unsigned int aiCount, float aP0, float aP1)
 {
-    LocalCombatTargetLocationAngle* p = self->data + aiStartIndex;
+    LocalCombatTargetLocationAngle* ploc = self->data + aiStartIndex;
     if (aiCount == 0)
         return;
     const float fPeriod = DEG_360_CombatTargetMap;
-    for (unsigned int i = 0; i != aiCount; ++i, ++p)
+    for (unsigned int i = 0; i != aiCount; ++i, ++ploc)
     {
-        if (p)
+        if (ploc)
         {
-            p->fAngle = aP0;
-            p->fRange = aP1;
+            ploc->fAngle = aP0;
+            ploc->fRange = aP1;
             float r = fmodf(aP0 - aP1 * 0.5f, fPeriod);
             if (!(r >= 0.0f))
                 r += fPeriod;
-            p->fMin = r;
+            ploc->fMin = r;
             r = fmodf(aP1 * 0.5f + aP0, fPeriod);
             if (!(r >= 0.0f))
                 r += fPeriod;
-            p->fMax = r;
+            ploc->fMax = r;
         }
     }
 }
@@ -6687,14 +6687,14 @@ void CombatTargetReservation::CombatTargetReservation_dtor()
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatTargetLocation_operator_assign_CombatTargetMap(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -11453,7 +11453,7 @@ struct FreeSlotCursor
 // Returns the next free slot below the last one handed out, or null when none are left.
 HashSlot* FreeSlotCursor::BSTScatterTableKernel_GetNewEntry_CombatTargetReservation(HashSlot* apTable)
 {
-    HashSlot* slot = 0;
+    HashSlot* presult = 0;
     if (freeCount)
     {
         uint32_t mask = capacity - 1;
@@ -11461,11 +11461,11 @@ HashSlot* FreeSlotCursor::BSTScatterTableKernel_GetNewEntry_CombatTargetReservat
         {
             lastFree = (lastFree - 1) & mask;
             if (!apTable[lastFree].next)
-                slot = &apTable[lastFree];
-        } while (!slot);
+                presult = &apTable[lastFree];
+        } while (!presult);
         --freeCount;
     }
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatTargetReservation
 
@@ -14859,8 +14859,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown078, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown078, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -14886,8 +14886,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown040, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown040, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);

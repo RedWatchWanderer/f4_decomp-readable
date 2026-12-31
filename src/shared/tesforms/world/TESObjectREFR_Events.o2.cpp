@@ -10445,11 +10445,11 @@ struct DataSource {
 
 // BSStorage_Read_unsigned_short: read a 16-bit value from the source into *out.
 int BSStorage_Read_unsigned_short(DataSource* source, uint16_t* out) {
-    uint16_t value;
-    int result = source->read(2, &value);
-    if (result == 0)
-        *out = value;
-    return result;
+    uint16_t ucbytes;
+    int eresult = source->read(2, &ucbytes);
+    if (eresult == 0)
+        *out = ucbytes;
+    return eresult;
 }
 
 // @f4 0x140444740  bssystem/BSStorage.h:177
@@ -10466,12 +10466,12 @@ struct IValueSource {
 // return the value it wrote into the local out-parameter.
 int BSStorage_Read_unsigned_int(IValueSource* source, uint32_t* result)
 {
-    uint32_t value;
-    int ok = source->ReadValue(4, &value);
-    if (!ok) {
-        *result = value;
+    uint32_t ucbytes;
+    int eresult = source->ReadValue(4, &ucbytes);
+    if (!eresult) {
+        *result = ucbytes;
     }
-    return ok;
+    return eresult;
 }
 
 // @f4 0x140444770  bssystem/BSStorage.h:244
@@ -10508,13 +10508,13 @@ BSStorageDefs::ErrorCode BSStorage_PrepareStreamBuffer(BSStorage* self, unsigned
 template <>
 BSStorageDefs::ErrorCode BSStorage::Write<unsigned short>(unsigned short akValue) {
     if (UseStreamBuffer && upStreamBuffer) {
-        BSStorageDefs::ErrorCode err = BSStorage_PrepareStreamBuffer(this, 2);
-        if (err == BSStorageDefs::kErrorNone) {
+        BSStorageDefs::ErrorCode result = BSStorage_PrepareStreamBuffer(this, 2);
+        if (result == BSStorageDefs::kErrorNone) {
             BSStorageDefs::StreamBuffer* buf = upStreamBuffer.get();
             *reinterpret_cast<unsigned short*>(buf->cursor) = akValue;
             buf->cursor += 2;
         }
-        return err;
+        return result;
     }
     return WriteBytes(2, &akValue);
 }
@@ -10554,14 +10554,14 @@ BSStorageDefs::ErrorCode BSStorage::Write<unsigned int>(unsigned int akValue)
 {
     if (UseStreamBuffer && upStreamBuffer)
     {
-        BSStorageDefs::ErrorCode eResult = PrepareStreamBuffer(4);
-        if (eResult == BSStorageDefs::kNone)
+        BSStorageDefs::ErrorCode result = PrepareStreamBuffer(4);
+        if (result == BSStorageDefs::kNone)
         {
             BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
             *(unsigned int*)pBuffer->pCursor = akValue;
             pBuffer->pCursor += 4;
         }
-        return eResult;
+        return result;
     }
     return WriteImpl(4, &akValue);
 }

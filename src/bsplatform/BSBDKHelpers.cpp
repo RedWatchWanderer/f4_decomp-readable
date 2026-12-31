@@ -5031,18 +5031,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_bnet(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_bnet
 
@@ -5072,7 +5072,7 @@ struct ScatterKernel
 ScatterEntry* ScatterKernel::BSTScatterTableKernel_GetNewEntry_BSPlatform_324(ScatterEntry* apTable)
 {
     unsigned int freeCount = uiFree;
-    ScatterEntry* result = nullptr;
+    ScatterEntry* presult = nullptr;
     if (freeCount != 0)
     {
         unsigned int mask = uiSize - 1;
@@ -5080,11 +5080,11 @@ ScatterEntry* ScatterKernel::BSTScatterTableKernel_GetNewEntry_BSPlatform_324(Sc
         {
             uiLastFree = (uiLastFree - 1) & mask;
             if (apTable[uiLastFree].pNext == nullptr)
-                result = &apTable[uiLastFree];
-        } while (result == nullptr);
+                presult = &apTable[uiLastFree];
+        } while (presult == nullptr);
         uiFree = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPlatform_324
 

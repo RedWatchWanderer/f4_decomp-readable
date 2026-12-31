@@ -511,8 +511,8 @@ protected:
 // src: PC_PDB_2019 0x140ffb6b0
 bool CombatAreaShape::CheckStraightLine(const NiPoint3& arStart, NiPoint3& arEnd) const
 {
-    bool bInside = CheckLocation(arEnd, 0.0f);
-    if (!bInside)
+    bool bresult = CheckLocation(arEnd, 0.0f);
+    if (!bresult)
     {
         CombatMathUtilities::LineSegment lineSegment;
         lineSegment.Start = arStart;
@@ -525,7 +525,7 @@ bool CombatAreaShape::CheckStraightLine(const NiPoint3& arStart, NiPoint3& arEnd
         else
             arEnd = arStart;
     }
-    return bInside;
+    return bresult;
 }
 }   // namespace ns_CombatAreaShape_CheckStraightLine
 

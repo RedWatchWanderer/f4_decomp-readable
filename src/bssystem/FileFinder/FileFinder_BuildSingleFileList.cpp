@@ -49,21 +49,21 @@ BSSimpleList<const char*>* FileFinder::BuildSingleFileList(
     {
         const char* fullPath = nullptr;
         size_t baseLength = strlen(apBaseFilename);
-        const char* baseSeparator = strrchr(apBaseFilename, '\\');
-        const char* searchSeparator = strrchr(apSearchName, '\\');
-        if (baseSeparator && searchSeparator)
+        const char* pbaseSlash = strrchr(apBaseFilename, '\\');
+        const char* psearchSlash = strrchr(apSearchName, '\\');
+        if (pbaseSlash && psearchSlash)
         {
-            size_t pathLength = baseLength - strlen(baseSeparator + 1);
-            const char* fileName = searchSeparator + 1;
+            size_t ibaseLength = baseLength - strlen(pbaseSlash + 1);
+            const char* fileName = psearchSlash + 1;
             size_t fileNameLength = static_cast<size_t>(-1);
             do
             {
                 ++fileNameLength;
             } while (fileName[fileNameLength]);
-            size_t bufferSize = pathLength + fileNameLength + 1;
+            size_t bufferSize = ibaseLength + fileNameLength + 1;
             char* buffer = new char[bufferSize];
-            memcpy(buffer, apBaseFilename, pathLength);
-            buffer[pathLength] = '\0';
+            memcpy(buffer, apBaseFilename, ibaseLength);
+            buffer[ibaseLength] = '\0';
             strcat_s(buffer, bufferSize, fileName);
             fullPath = buffer;
         }

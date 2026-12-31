@@ -206,26 +206,26 @@ bool NiTriIntersect::TestN()
     float a = projectedBase;
     float b = a + projectedEdge0;
     float c = a + projectedEdge1;
-    float low, high;
+    float fQMin, high;
     if (b <= c) {
         if (a <= b) {
-            low = a;
+            fQMin = a;
             high = c;
         } else {
-            low = b;
+            fQMin = b;
             high = a <= c ? c : a;
         }
     } else {
         if (a <= c) {
-            low = a;
+            fQMin = a;
             high = b;
         } else {
-            low = c;
+            fQMin = c;
             high = a <= b ? b : a;
         }
     }
-    if (low > 0.0f) {
-        if (low + m_fTime * projectedVelocity > 0.0f)
+    if (fQMin > 0.0f) {
+        if (fQMin + m_fTime * projectedVelocity > 0.0f)
             return false;
     } else if (!(high >= 0.0f)) {
         if (!(high + m_fTime * projectedVelocity >= 0.0f))
@@ -271,30 +271,30 @@ bool NiTriIntersect::TestM()
     float a = 0.0f;
     float b = projectedEdge0;
     float c = projectedEdge1;
-    float low, high;
+    float fPMin, fPMax;
     if (b <= c) {
         if (a <= b) {
-            low = a;
-            high = c;
+            fPMin = a;
+            fPMax = c;
         } else {
-            low = b;
-            high = a <= c ? c : a;
+            fPMin = b;
+            fPMax = a <= c ? c : a;
         }
     } else {
         if (a <= c) {
-            low = a;
-            high = b;
+            fPMin = a;
+            fPMax = b;
         } else {
-            low = c;
-            high = a <= b ? b : a;
+            fPMin = c;
+            fPMax = a <= b ? b : a;
         }
     }
     float nearEnd = m_fMdD;
-    if (nearEnd > high) {
-        if (nearEnd + m_fTime * m_fMdW > high)
+    if (nearEnd > fPMax) {
+        if (nearEnd + m_fTime * m_fMdW > fPMax)
             return false;
-    } else if (!(m_fMdD >= low)) {
-        if (!(m_fMdD + m_fTime * m_fMdW >= low))
+    } else if (!(m_fMdD >= fPMin)) {
+        if (!(m_fMdD + m_fTime * m_fMdW >= fPMin))
             return false;
     }
     return true;
@@ -330,40 +330,40 @@ bool SweepTest::NiTriIntersect_TestE2xF1()
 {
     deltaX = endX - startX;
     deltaY = endY - startY;
-    float low;
+    float fPMin;
     float high;
     if (extent >= 0.0f)
     {
-        low = 0.0f;
+        fPMin = 0.0f;
         high = extent;
     }
     else
     {
-        low = extent;
+        fPMin = extent;
         high = 0.0f;
     }
     float first = deltaX;
     float second = deltaX - width;
-    float nearest;
+    float fQMin;
     float farthest;
     if (second >= first)
     {
-        nearest = first;
+        fQMin = first;
         farthest = second;
     }
     else
     {
-        nearest = second;
+        fQMin = second;
         farthest = first;
     }
-    if (nearest > high)
+    if (fQMin > high)
     {
-        if (deltaY * time + nearest > high)
+        if (deltaY * time + fQMin > high)
             return false;
     }
-    else if (!(farthest >= low))
+    else if (!(farthest >= fPMin))
     {
-        if (!(deltaY * time + farthest >= low))
+        if (!(deltaY * time + farthest >= fPMin))
             return false;
     }
     return true;
@@ -407,31 +407,31 @@ bool NiTriIntersect::TestMxF0()
     float a = 0.0f;
     float b = projectedEdge0;
     float c = projectedEdge1;
-    float low, high;
+    float fPMin, fPMax;
     if (b <= c) {
         if (a <= b) {
-            low = a;
-            high = c;
+            fPMin = a;
+            fPMax = c;
         } else {
-            low = b;
-            high = a <= c ? c : a;
+            fPMin = b;
+            fPMax = a <= c ? c : a;
         }
     } else {
         if (a <= c) {
-            low = a;
-            high = b;
+            fPMin = a;
+            fPMax = b;
         } else {
-            low = c;
-            high = a <= b ? b : a;
+            fPMin = c;
+            fPMax = a <= b ? b : a;
         }
     }
     float nearEnd = m_fMxF0dD;
     float farEnd = nearEnd + m_fMdM;
-    if (nearEnd > high) {
-        if (nearEnd + m_fTime * m_fMxF0dW > high)
+    if (nearEnd > fPMax) {
+        if (nearEnd + m_fTime * m_fMxF0dW > fPMax)
             return false;
-    } else if (!(farEnd >= low)) {
-        if (!(farEnd + m_fTime * m_fMxF0dW >= low))
+    } else if (!(farEnd >= fPMin)) {
+        if (!(farEnd + m_fTime * m_fMxF0dW >= fPMin))
             return false;
     }
     return true;
@@ -476,30 +476,30 @@ bool NiTriIntersect::TestMxF1()
     float a = 0.0f;
     float b = projectedEdge0;
     float c = projectedEdge1;
-    float low, high;
+    float fPMin, fPMax;
     if (b <= c) {
         if (a <= b) {
-            low = a;
-            high = c;
+            fPMin = a;
+            fPMax = c;
         } else {
-            low = b;
-            high = a <= c ? c : a;
+            fPMin = b;
+            fPMax = a <= c ? c : a;
         }
     } else {
         if (a <= c) {
-            low = a;
-            high = b;
+            fPMin = a;
+            fPMax = b;
         } else {
-            low = c;
-            high = a <= b ? b : a;
+            fPMin = c;
+            fPMax = a <= b ? b : a;
         }
     }
     float nearEnd = m_fMxF1dD - m_fMdM;
-    if (nearEnd > high) {
-        if (nearEnd + m_fTime * m_fMxF1dW > high)
+    if (nearEnd > fPMax) {
+        if (nearEnd + m_fTime * m_fMxF1dW > fPMax)
             return false;
-    } else if (!(m_fMxF1dD >= low)) {
-        if (!(m_fMxF1dD + m_fTime * m_fMxF1dW >= low))
+    } else if (!(m_fMxF1dD >= fPMin)) {
+        if (!(m_fMxF1dD + m_fTime * m_fMxF1dW >= fPMin))
             return false;
     }
     return true;
@@ -539,26 +539,26 @@ bool NiTriIntersect::TestNxE0()
     float a = projectedBase;
     float b = a + projectedEdge0;
     float c = a + projectedEdge1;
-    float low, high;
+    float fQMin, high;
     if (b <= c) {
         if (a <= b) {
-            low = a;
+            fQMin = a;
             high = c;
         } else {
-            low = b;
+            fQMin = b;
             high = a <= c ? c : a;
         }
     } else {
         if (a <= c) {
-            low = a;
+            fQMin = a;
             high = b;
         } else {
-            low = c;
+            fQMin = c;
             high = a <= b ? b : a;
         }
     }
-    if (low > m_fNdN) {
-        if (low + m_fTime * projectedVelocity > m_fNdN)
+    if (fQMin > m_fNdN) {
+        if (fQMin + m_fTime * projectedVelocity > m_fNdN)
             return false;
     } else if (!(high >= 0.0f)) {
         if (!(high + m_fTime * projectedVelocity >= 0.0f))
@@ -601,27 +601,27 @@ bool NiTriIntersect::TestNxE1()
     float a = projectedBase;
     float b = a + projectedEdge0;
     float c = a + projectedEdge1;
-    float low, high;
+    float fQMin, high;
     if (b <= c) {
         if (a <= b) {
-            low = a;
+            fQMin = a;
             high = c;
         } else {
-            low = b;
+            fQMin = b;
             high = a <= c ? c : a;
         }
     } else {
         if (a <= c) {
-            low = a;
+            fQMin = a;
             high = b;
         } else {
-            low = c;
+            fQMin = c;
             high = a <= b ? b : a;
         }
     }
     float lowerLimit = -m_fNdN;
-    if (low > 0.0f) {
-        if (low + m_fTime * projectedVelocity > 0.0f)
+    if (fQMin > 0.0f) {
+        if (fQMin + m_fTime * projectedVelocity > 0.0f)
             return false;
     } else if (!(high >= lowerLimit)) {
         if (!(high + m_fTime * projectedVelocity >= lowerLimit))
@@ -1897,17 +1897,17 @@ bool NiTriIntersect::FindE2xF2()
     int aiPIndex[3], aiQIndex[3];
     sortProjection(0.0f, m_fNdF2, m_fNdF2, afPSort, aiPIndex);
     const float base = positionDelta;
-    const float other = base - m_fMdE2;
-    if (base <= other) {
+    const float fQ1 = base - m_fMdE2;
+    if (base <= fQ1) {
         afQSort[0] = base;
-        afQSort[1] = other;
-        afQSort[2] = other;
+        afQSort[1] = fQ1;
+        afQSort[2] = fQ1;
         aiQIndex[0] = 0;
         aiQIndex[1] = 1;
         aiQIndex[2] = 2;
     } else {
-        afQSort[0] = other;
-        afQSort[1] = other;
+        afQSort[0] = fQ1;
+        afQSort[1] = fQ1;
         afQSort[2] = base;
         aiQIndex[0] = 1;
         aiQIndex[1] = 2;

@@ -648,19 +648,19 @@ void hkFourTransposedPointsf::setCross(const hkVector4f& n, const hkFourTranspos
     const hkSimdFloat32 nz = n.getComponent<2>();
 
     // Each lane represents a separate cross product with n.
-    hkVector4f x;
-    hkVector4f y;
-    hkVector4f z;
-    x.setMul(v.m_vertices[2], ny);
-    x.subMul(v.m_vertices[1], nz);
-    y.setMul(v.m_vertices[0], nz);
-    y.subMul(v.m_vertices[2], nx);
-    z.setMul(v.m_vertices[1], nx);
-    z.subMul(v.m_vertices[0], ny);
+    hkVector4f v0;
+    hkVector4f v1;
+    hkVector4f v2;
+    v0.setMul(v.m_vertices[2], ny);
+    v0.subMul(v.m_vertices[1], nz);
+    v1.setMul(v.m_vertices[0], nz);
+    v1.subMul(v.m_vertices[2], nx);
+    v2.setMul(v.m_vertices[1], nx);
+    v2.subMul(v.m_vertices[0], ny);
 
-    m_vertices[0] = x;
-    m_vertices[1] = y;
-    m_vertices[2] = z;
+    m_vertices[0] = v0;
+    m_vertices[1] = v1;
+    m_vertices[2] = v2;
 }
 
 // @f4 0x142ae1a50  Havok/geometry/internal/algorithms/raycast/hkcdRayCastTriangle.cpp:21

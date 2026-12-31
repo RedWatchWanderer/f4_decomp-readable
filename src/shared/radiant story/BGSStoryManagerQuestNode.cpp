@@ -2841,20 +2841,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESQuest_uint(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESQuest_uint
 
@@ -2879,20 +2879,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESQuest_float(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESQuest_float
 
@@ -3343,9 +3343,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_AlwaysMatchExtractValueF
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_TESQuest_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_TESQuest_BSTScatterTableHeapAllocator
 
@@ -3363,9 +3363,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_float(Arg* a, Arg* b, Ar
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_TESQuest_float(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_float(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_float(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_TESQuest_float
 

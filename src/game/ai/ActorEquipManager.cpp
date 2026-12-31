@@ -207,8 +207,8 @@ extern "C" bool ActorEquipManager_EquipSpell_MagicSystem(ActorEquipManager* self
     if (apActor == nullptr || apSpell == nullptr) {
         return true;
     }
-    void* r = Actor_GetMagicEquipSlot(apActor, aeSource);
-    return ActorEquipManager_EquipSpell_BGSEquipSlot(self, apActor, apSpell, r);
+    void* pequipSlot = Actor_GetMagicEquipSlot(apActor, aeSource);
+    return ActorEquipManager_EquipSpell_BGSEquipSlot(self, apActor, apSpell, pequipSlot);
 }
 }   // namespace ns_ActorEquipManager_EquipSpell_MagicSystem
 
@@ -226,8 +226,8 @@ extern "C" void ActorEquipManager_UnequipSpell_MagicSystem(ActorEquipManager* se
         return;
     }
     if (apSpell != nullptr) {
-        void* rax = Actor_GetMagicEquipSlot(apActor, aeSource);
-        ActorEquipManager_UnequipSpell_BGSEquipSlot(self, apActor, apSpell, rax);
+        void* pequipSlot = Actor_GetMagicEquipSlot(apActor, aeSource);
+        ActorEquipManager_UnequipSpell_BGSEquipSlot(self, apActor, apSpell, pequipSlot);
     }
 }
 }   // namespace ns_ActorEquipManager_UnequipSpell_MagicSystem
@@ -3486,10 +3486,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a BGSEquipSlot; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_BGSEquipSlot(Reader* reader, BGSEquipSlot** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSEquipSlot
 

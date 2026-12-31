@@ -456,13 +456,13 @@ struct SkyShaderProperty {
 
 int BSSkyShaderProperty_ForEachTexture(SkyShaderProperty* property, SkyTextureVisitor* visitor)
 {
-    int status;
+    int ires;
     for (int i = 0; i < 3; ++i) {
-        status = visitor->Visit(property->textures[i]);
-        if (status <= 0)
+        ires = visitor->Visit(property->textures[i]);
+        if (ires <= 0)
             break;
     }
-    return status;
+    return ires;
 }
 
 // @f4 0x14287c680  bsshader/shaders/BSSkyShaderProperty.cpp:19

@@ -2967,13 +2967,13 @@ void PlayDetectionMessage(bool abFound, void* apTransRef) {
     if (bFirstUpdate) {
         return;
     }
-    Setting* s = abFound ? (Setting*)&sRadioStationDiscovered : (Setting*)&sRadioSignalLost;
-    const char* name = apTransRef ? TESObjectREFR_GetDisplayFullName(apTransRef) : 0;
-    if (!name || !*name) {
-        name = sRadioStationDefaultName_uValue_str;
+    Setting* messageType = abFound ? (Setting*)&sRadioStationDiscovered : (Setting*)&sRadioSignalLost;
+    const char* pstationName = apTransRef ? TESObjectREFR_GetDisplayFullName(apTransRef) : 0;
+    if (!pstationName || !*pstationName) {
+        pstationName = sRadioStationDefaultName_uValue_str;
     }
     char message[1024];
-    FormatTextBuffer(message, 1024, s->uValue.str, name);
+    FormatTextBuffer(message, 1024, messageType->uValue.str, pstationName);
     SendHUDMessage_ShowRadioMessage(message);
 }
 }   // namespace ns_PlayDetectionMessage
@@ -13320,36 +13320,36 @@ void BSTScatterTableHeapAllocator_Deallocate_Handles(void*, void* apBlock)
 namespace ns_StaticObjectCache_RangeInfo_256_FindFirstFree {
 int StaticObjectCache_RangeInfo_256_FindFirstFree(uint8_t* object)
 {
-    int index = -1;
+    int uipos = -1;
     uint64_t offset = 0;
     uint32_t bit = 0;
     while (bit < 0x100)
     {
-        uint8_t value = object[0x4000 + offset];
-        if (value != 0xff)
+        uint8_t c = object[0x4000 + offset];
+        if (c != 0xff)
         {
-            int count = 0;
-            if ((value & 0xf0) == 0xf0)
+            int uilocalPos = 0;
+            if ((c & 0xf0) == 0xf0)
             {
-                count = 4;
-                value <<= 4;
+                uilocalPos = 4;
+                c <<= 4;
             }
-            if ((value & 0xc0) == 0xc0)
+            if ((c & 0xc0) == 0xc0)
             {
-                count += 2;
-                value <<= 2;
+                uilocalPos += 2;
+                c <<= 2;
             }
-            if ((int8_t)value < 0)
-                ++count;
-            index = count + bit;
+            if ((int8_t)c < 0)
+                ++uilocalPos;
+            uipos = uilocalPos + bit;
         }
         bit += 8;
         ++offset;
-        if (index == -1)
+        if (uipos == -1)
             continue;
         break;
     }
-    return index;
+    return uipos;
 }
 }   // namespace ns_StaticObjectCache_RangeInfo_256_FindFirstFree
 
@@ -14136,18 +14136,18 @@ struct UintAnonymous_namespace_SceneChannelEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintAnonymous_namespace_SceneChannelEntry* UintAnonymous_namespace_SceneChannelEntryKernel::GetNewEntry(UintAnonymous_namespace_SceneChannelEntry* apTable)
 {
-    UintAnonymous_namespace_SceneChannelEntry* entry = nullptr;
+    UintAnonymous_namespace_SceneChannelEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_SceneChannel
 
@@ -14170,19 +14170,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_float_int(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_float_int
 
@@ -14205,19 +14205,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy
 
@@ -14244,18 +14244,18 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RangeInfoEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RangeInfoEntryKernel::GetNewEntry(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RangeInfoEntry* apTable)
 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RangeInfoEntry* entry = nullptr;
+    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RangeInfoEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_RangeInfo
 
@@ -14282,7 +14282,7 @@ struct TableFreeList {
 // null when the table is empty.  src: reasoned name from the probing loop.
 TableSlot* TakeFreeTableSlot(TableFreeList* list, TableSlot* apTable)
 {
-    TableSlot* result = nullptr;
+    TableSlot* presult = nullptr;
     if (list->freeCount != 0) {
         const uint32_t mask = list->capacity - 1;
         uint64_t index = list->nextSlot;
@@ -14290,15 +14290,15 @@ TableSlot* TakeFreeTableSlot(TableFreeList* list, TableSlot* apTable)
             uint32_t slot = uint32_t(index - 1) & mask;
             index = slot;
             list->nextSlot = uint32_t(index);
-            TableSlot* candidate = &apTable[slot];
-            if (candidate->owner == nullptr)
-                result = candidate;
-            if (result != nullptr)
+            TableSlot* pentry = &apTable[slot];
+            if (pentry->owner == nullptr)
+                presult = pentry;
+            if (presult != nullptr)
                 break;
         }
         list->freeCount = list->freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ReceiverData
 
@@ -14325,18 +14325,18 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RepeaterDataEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RepeaterDataEntryKernel::GetNewEntry(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RepeaterDataEntry* apTable)
 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RepeaterDataEntry* entry = nullptr;
+    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RepeaterDataEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPointerHandle_RepeaterData
 
@@ -14363,18 +14363,18 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_TransmitterDataEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_TransmitterDataEntryKernel::GetNewEntry(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_TransmitterDataEntry* apTable)
 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_TransmitterDataEntry* entry = nullptr;
+    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_TransmitterDataEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TransmitterData
 
@@ -14391,19 +14391,19 @@ struct Table {
     uint32_t cursor;
 };
 Entry* BSTScatterTableKernel_GetNewEntry_Handles(Table* t, Entry* apTable) {
-    Entry* found = 0;
+    Entry* presult = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &apTable[t->cursor];
-            if (!e->next) {
-                found = e;
+            Entry* pentry = &apTable[t->cursor];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!found);
+        } while (!presult);
         t->freeCount--;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Handles
 
@@ -16808,9 +16808,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_SceneChannel_AlwaysMatchExtractVa
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_SceneChannel_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_SceneChannel_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_SceneChannel_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_SceneChannel_BSTScatterTableHeapAllocator
 
@@ -16828,9 +16828,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_ReceiverData(Arg* a, Arg* b, Arg*
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_ReceiverData(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_ReceiverData(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_ReceiverData(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_ReceiverData
 
@@ -16848,9 +16848,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_Handles(Arg* a, Arg* b, Arg* c, A
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_Handles(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_Handles(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_Handles(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_Handles
 

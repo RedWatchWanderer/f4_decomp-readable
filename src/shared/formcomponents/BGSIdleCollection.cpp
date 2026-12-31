@@ -208,10 +208,10 @@ bool BGSIdleCollection::HasIdleForActor(Actor* apActor, TESObjectREFR* apTargetR
 	{
 		for (int i = 0; i < cIdleCount && !bFound; ++i)
 		{
-			TESIdleForm* idle = pIdleArray[i];
-			if (idle && apActor->CanUseIdle(idle))
+			TESIdleForm* pidle = pIdleArray[i];
+			if (pidle && apActor->CanUseIdle(pidle))
 			{
-				if (idle->CheckConditions(apActor, apTargetRef, true))
+				if (pidle->CheckConditions(apActor, apTargetRef, true))
 				{
 					bFound = true;
 				}

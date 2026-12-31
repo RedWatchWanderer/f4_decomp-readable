@@ -55,13 +55,13 @@ void FixedVector<T,N,Expand,Alloc>::push_back(T&& val)
         Base::push_back(std::move(val));
         m_size = Base::size();
     } else {
-        size_t required = m_size + 1;
-        if (required > N) {
-            CopyStaticToDynamic(required);
+        size_t newSize = m_size + 1;
+        if (newSize > N) {
+            CopyStaticToDynamic(newSize);
             Base::push_back(std::move(val));
             m_size = Base::size();
         } else {
-            ConstructAt(reinterpret_cast<T*>(m_buffer) + (required - 1),std::move(val));
+            ConstructAt(reinterpret_cast<T*>(m_buffer) + (newSize - 1),std::move(val));
             ++m_size;
         }
     }

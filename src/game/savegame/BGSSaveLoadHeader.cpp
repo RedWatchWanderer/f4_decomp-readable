@@ -300,11 +300,11 @@ extern "C" __declspec(dllimport) int __stdcall LocalFileTimeToFileTime(const voi
 
 extern "C" int BGSSaveLoadHeader_GetFileCreationDate(void* out)
 {
-    uint8_t systemTime[16];
-    uint8_t fileTime[8];
-    GetLocalTime(systemTime);
-    SystemTimeToFileTime(systemTime, fileTime);
-    return LocalFileTimeToFileTime(fileTime, out);
+    uint8_t localSysTime[16];
+    uint8_t localFileTime[8];
+    GetLocalTime(localSysTime);
+    SystemTimeToFileTime(localSysTime, localFileTime);
+    return LocalFileTimeToFileTime(localFileTime, out);
 }
 
 // @f4 0x140ce96c0  bsmain/BSQueuedResourceCollection.h:216

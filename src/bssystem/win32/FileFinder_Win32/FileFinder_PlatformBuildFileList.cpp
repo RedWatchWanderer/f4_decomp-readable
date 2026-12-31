@@ -23,32 +23,32 @@ public:
 // src: PC_PDB_2019 0x141b67cc0
 unsigned int FileFinder::PlatformBuildFileList(const char* apSearchName, const char* apBaseFilename, BSSimpleList<const char*>* apFileList)
 {
-    unsigned int fileCount = 0;
+    unsigned int uinumfound = 0;
     WIN32_FIND_DATAA fileData;
-    HANDLE searchHandle = FindFirstFileA(apSearchName, &fileData);
-    if (searchHandle != INVALID_HANDLE_VALUE)
+    HANDLE hfile = FindFirstFileA(apSearchName, &fileData);
+    if (hfile != INVALID_HANDLE_VALUE)
     {
-        size_t prefixLength = strlen(apBaseFilename);
-        const char* baseSeparator = strrchr(apBaseFilename, '\\');
-        if (baseSeparator)
-            prefixLength -= strlen(baseSeparator + 1);
+        size_t uiPathSize = strlen(apBaseFilename);
+        const char* pslash = strrchr(apBaseFilename, '\\');
+        if (pslash)
+            uiPathSize -= strlen(pslash + 1);
 
         do
         {
-            size_t pathSize = prefixLength + 1 + strlen(fileData.cFileName);
-            char* path = static_cast<char*>(MemoryManager::Instance().Allocate(pathSize, 0, false));
-            memcpy(path, apBaseFilename, prefixLength);
-            path[prefixLength] = '\0';
-            char* separator = strrchr(path, '\\');
-            if (separator)
+            size_t uisize = uiPathSize + 1 + strlen(fileData.cFileName);
+            char* pfound = static_cast<char*>(MemoryManager::Instance().Allocate(uisize, 0, false));
+            memcpy(pfound, apBaseFilename, uiPathSize);
+            pfound[uiPathSize] = '\0';
+            char* pslash2 = strrchr(pfound, '\\');
+            if (pslash2)
             {
-                ++separator;
-                strcpy_s(separator, pathSize + (path - separator), fileData.cFileName);
-                apFileList->AddHead(path, 0, 0);
-                ++fileCount;
+                ++pslash2;
+                strcpy_s(pslash2, uisize + (pfound - pslash2), fileData.cFileName);
+                apFileList->AddHead(pfound, 0, 0);
+                ++uinumfound;
             }
-        } while (FindNextFileA(searchHandle, &fileData));
-        FindClose(searchHandle);
+        } while (FindNextFileA(hfile, &fileData));
+        FindClose(hfile);
     }
-    return fileCount;
+    return uinumfound;
 }

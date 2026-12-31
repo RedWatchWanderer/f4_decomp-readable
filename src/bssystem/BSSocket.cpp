@@ -93,8 +93,8 @@ extern "C" void BSSocketError_FromPlatformCode(void* self, int result);
 extern "C" void* BSSocket_Send(void* self, void* a2, const char* apBufferC, uint64_t auiBufferSize)
 {
     void* s = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8);
-    int result = send(s, apBufferC, static_cast<int>(auiBufferSize), 0);
-    BSSocketError_FromPlatformCode(a2, result);
+    int ires = send(s, apBufferC, static_cast<int>(auiBufferSize), 0);
+    BSSocketError_FromPlatformCode(a2, ires);
     return a2;
 }
 }   // namespace ns_BSSocket_Send
@@ -119,10 +119,10 @@ struct Connection {
 // Receives a packet and reports the received length.  src: reasoned name
 int* BSSocket_Receive(Connection* self, int* result, char* apBuffer, size_t auiBufferSize, int64_t* aruiBytesReceived)
 {
-    int count = recv(self->socket, apBuffer, (int)auiBufferSize, 0);
-    BSSocketError_FromPlatformCode(result, count);
+    int ires = recv(self->socket, apBuffer, (int)auiBufferSize, 0);
+    BSSocketError_FromPlatformCode(result, ires);
 
-    *aruiBytesReceived = ((int32_t)BSSocketError_NONE == *result) ? count : 0;
+    *aruiBytesReceived = ((int32_t)BSSocketError_NONE == *result) ? ires : 0;
     return result;
 }
 }   // namespace ns_BSSocket_Receive

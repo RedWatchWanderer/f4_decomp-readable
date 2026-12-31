@@ -55,14 +55,14 @@ void BSBloodSplatterShader::ComputeScreenSpaceLightLoc(NiCamera* apCamera) {
         BSBloodSplatterShader_LightLoc.z = 0;
         BSBloodSplatterShader_LightLoc.radius = 0.1f;
     } else {
-        Point forward;
-        forward.x = apCamera->m_kWorld.x;
-        forward.y = apCamera->m_kWorld.y;
-        forward.z = apCamera->m_kWorld.z;
-        Point direction = { loc.x - apCamera->position.x, loc.y - apCamera->position.y, loc.z - apCamera->position.z };
-        forward.normalize();
-        direction.normalize();
-        BSBloodSplatterShader_fAlpha = direction.x * forward.x + direction.y * forward.y + direction.z * forward.z;
+        Point worlddir;
+        worlddir.x = apCamera->m_kWorld.x;
+        worlddir.y = apCamera->m_kWorld.y;
+        worlddir.z = apCamera->m_kWorld.z;
+        Point lightvect = { loc.x - apCamera->position.x, loc.y - apCamera->position.y, loc.z - apCamera->position.z };
+        worlddir.normalize();
+        lightvect.normalize();
+        BSBloodSplatterShader_fAlpha = lightvect.x * worlddir.x + lightvect.y * worlddir.y + lightvect.z * worlddir.z;
         float fx, fy, fz;
         if (NiCamera_WorldPtToScreenPt3(apCamera, loc, fx, fy, fz, 1e-5f)) {
             if (fx < 0.0f) fx = 0.0f;

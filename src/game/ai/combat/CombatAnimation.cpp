@@ -1617,10 +1617,10 @@ void Shuffle(BSTArray<T, Allocator>& arArray)
     {
         for (uint32_t i = uiSize - 1; i > 0; --i)
         {
-            uint32_t j = BSRandom::UnsignedInt(i + 1);
+            uint32_t uirandomIndex = BSRandom::UnsignedInt(i + 1);
             T* pBuffer = static_cast<T*>(arArray._allocator.pBuffer);
             T* pItem = pBuffer + i;
-            T* pOther = pBuffer + j;
+            T* pOther = pBuffer + uirandomIndex;
             T tTemp = *pItem;
             *pItem = *pOther;
             *pOther = tTemp;

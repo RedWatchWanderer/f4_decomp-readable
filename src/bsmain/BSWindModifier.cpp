@@ -352,18 +352,18 @@ bool Update(BSWindModifier* modifier, float afTime, NiPSysData* apData)
 {
     uint16_t count = apData->m_usActive;
     if (count) {
-        NiParticleInfo* particle = apData->m_pkParticleInfo;
+        NiParticleInfo* pcurrentParticle = apData->m_pkParticleInfo;
         uint32_t i = count;
         while (i) {
             --i;
-            float age = afTime - particle->m_fLastUpdate;
+            float age = afTime - pcurrentParticle->m_fLastUpdate;
             float push = (age >= 0.0f ? age : 0.0f) * modifier->strength;
             float wx = BSWindModifier_WindDir * push;
             float wy = BSWindModifier_WindDir_y * push;
             float wz = BSWindModifier_WindDir_z * push;
-            NiPoint3 moved = { wx + particle->position.x, wy + particle->position.y, wz + particle->position.z };
-            particle->position = moved;
-            ++particle;
+            NiPoint3 moved = { wx + pcurrentParticle->position.x, wy + pcurrentParticle->position.y, wz + pcurrentParticle->position.z };
+            pcurrentParticle->position = moved;
+            ++pcurrentParticle;
         }
     }
     return true;

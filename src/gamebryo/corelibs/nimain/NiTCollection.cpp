@@ -27,9 +27,9 @@ void* NiBSScrapAdapter_AllocateFromBSScrap(uint32_t auiSize)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-	ScrapHeap* heap = MemoryManager_Instance_cbuffer.MemoryManager_GetThreadScrapHeap();
-	if (heap)
-		return heap->Allocate(auiSize, 8);
+	ScrapHeap* pscrapHeap = MemoryManager_Instance_cbuffer.MemoryManager_GetThreadScrapHeap();
+	if (pscrapHeap)
+		return pscrapHeap->Allocate(auiSize, 8);
 	return 0;
 }
 }   // namespace ns_NiBSScrapAdapter_AllocateFromBSScrap
@@ -47,10 +47,10 @@ void NiBSScrapAdapter_DeallocateFromScrap(void* object)
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    void* pscrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
     if (object != 0) {
-        if (result != 0) {
-            ScrapHeap_Deallocate(result, object);
+        if (pscrapHeap != 0) {
+            ScrapHeap_Deallocate(pscrapHeap, object);
         }
     }
 }

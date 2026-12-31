@@ -227,9 +227,9 @@ public:
 HOLIDAY Date::IsHoliday() const
 {
  FullDate fulldateTemp=CalculateFullDate(sDate);
- for(unsigned short holiday=0;holiday<HOLIDAY_COUNT;++holiday) {
-  FullDate holidayDate=GetHolidayDate(static_cast<HOLIDAY>(holiday));
-  if(fulldateTemp.month==holidayDate.month && fulldateTemp.sDay==holidayDate.sDay) return static_cast<HOLIDAY>(holiday);
+ for(unsigned short i=0;i<HOLIDAY_COUNT;++i) {
+  FullDate holidayDate=GetHolidayDate(static_cast<HOLIDAY>(i));
+  if(fulldateTemp.month==holidayDate.month && fulldateTemp.sDay==holidayDate.sDay) return static_cast<HOLIDAY>(i);
  }
  return HOLIDAY_NONE;
 }
@@ -553,19 +553,19 @@ public:
 // src: PC_PDB_2019 0x1401ce920
 FullDate Date::CalculateFullDate(uint16_t aDate)
 {
-    uint32_t month = 1;
-    uint16_t day = Date_sDaysInYear - 1;
-    if (aDate < day)
-        day = aDate;
+    uint32_t adjustedMonth = 1;
+    uint16_t adjustedDate = Date_sDaysInYear - 1;
+    if (aDate < adjustedDate)
+        adjustedDate = aDate;
 
-    for (; month < 13; ++month) {
-        if (day < Date_DaysBeforeMonth[month + 1])
+    for (; adjustedMonth < 13; ++adjustedMonth) {
+        if (adjustedDate < Date_DaysBeforeMonth[adjustedMonth + 1])
             break;
     }
 
     FullDate fulldateReturn;
-    fulldateReturn.month = month;
-    fulldateReturn.day = day - Date_DaysBeforeMonth[month];
+    fulldateReturn.month = adjustedMonth;
+    fulldateReturn.day = adjustedDate - Date_DaysBeforeMonth[adjustedMonth];
     return fulldateReturn;
 }
 }   // namespace ns_Date_CalculateFullDate

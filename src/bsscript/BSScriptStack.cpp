@@ -3740,12 +3740,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_07eb95b2(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 24;
+    const size_t uiallocSizeC = aiCount * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_07eb95b2
 
@@ -3765,12 +3765,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_299489c7(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 56;
+    const size_t uiallocSizeC = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_299489c7
 
@@ -3790,12 +3790,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_95c1f664(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 24;
+    const size_t uiallocSizeC = aiCount * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_95c1f664
 

@@ -602,30 +602,30 @@ void ScrapHeap::ScrapHeap_Clean()
 {
     if (KeepPagesRequest != 0)
         return;
-    Block* block = pLastBlock;
-    if (block->size & 0x8000000000000000ULL)
+    Block* pblock = pLastBlock;
+    if (pblock->size & 0x8000000000000000ULL)
         return;
-    uint64_t end = ((uint64_t)block + 0xffff) & 0xffffffffffff0000ULL;
-    if (end >= pCommitEnd)
+    uint64_t pdecommitStart = ((uint64_t)pblock + 0xffff) & 0xffffffffffff0000ULL;
+    if (pdecommitStart >= pCommitEnd)
         return;
-    if (end - pBaseAddress <= MinCommit)
+    if (pdecommitStart - pBaseAddress <= MinCommit)
         return;
-    uint64_t gap = end - (uint64_t)block;
-    if (gap == 0)
+    uint64_t diff = pdecommitStart - (uint64_t)pblock;
+    if (diff == 0)
     {
-        pLastBlock = block->next;
-        ScrapHeap_RemoveFreeBlock(block);
+        pLastBlock = pblock->next;
+        ScrapHeap_RemoveFreeBlock(pblock);
     }
-    else if (gap >= 0x20)
+    else if (diff >= 0x20)
     {
-        ScrapHeap_RemoveFreeBlock(block);
-        block->size = gap - 0x10;
-        ScrapHeap_InsertFreeBlock(block);
+        ScrapHeap_RemoveFreeBlock(pblock);
+        pblock->size = diff - 0x10;
+        ScrapHeap_InsertFreeBlock(pblock);
     }
     else
         return;
-    VirtualFree((void*)end, pCommitEnd - end, 0x4000);
-    pCommitEnd = end;
+    VirtualFree((void*)pdecommitStart, pCommitEnd - pdecommitStart, 0x4000);
+    pCommitEnd = pdecommitStart;
 }
 }   // namespace ns_ScrapHeap_Clean
 
@@ -857,15 +857,15 @@ namespace {
 // src: PC_PDB_2019 0x141b14b50
 bool GetCanService(ScrapHeap::FreeBlock* apBlock, unsigned __int64 aSize, unsigned __int64 aAlignment, char*& arpOutAlignedAddress)
 {
-    char* pStart = apBlock->GetData();
-    char* pAligned = reinterpret_cast<char*>((reinterpret_cast<unsigned __int64>(pStart) + aAlignment - 1) & ~(aAlignment - 1));
+    char* pblockStart = apBlock->GetData();
+    char* pwantStart = reinterpret_cast<char*>((reinterpret_cast<unsigned __int64>(pblockStart) + aAlignment - 1) & ~(aAlignment - 1));
     // A padded start leaves room for a free block in front of the aligned address.
-    // Q14: the padding is tested as a difference (pAligned != pStart compiles with other registers).
-    const unsigned __int64 uiPadding = pAligned - pStart;
+    // Q14: the padding is tested as a difference (pwantStart != pblockStart compiles with other registers).
+    const unsigned __int64 uiPadding = pwantStart - pblockStart;
     if (uiPadding != 0)
-        pAligned = reinterpret_cast<char*>((reinterpret_cast<unsigned __int64>(pStart) + sizeof(ScrapHeap::FreeBlock) + aAlignment - 1) & ~(aAlignment - 1));
-    if (pAligned + aSize <= apBlock->GetData() + apBlock->GetSize()) {
-        arpOutAlignedAddress = pAligned;
+        pwantStart = reinterpret_cast<char*>((reinterpret_cast<unsigned __int64>(pblockStart) + sizeof(ScrapHeap::FreeBlock) + aAlignment - 1) & ~(aAlignment - 1));
+    if (pwantStart + aSize <= apBlock->GetData() + apBlock->GetSize()) {
+        arpOutAlignedAddress = pwantStart;
         return true;
     }
     return false;

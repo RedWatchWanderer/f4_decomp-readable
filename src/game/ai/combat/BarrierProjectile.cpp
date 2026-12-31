@@ -1158,10 +1158,10 @@ struct Projectile_ImpactDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void Projectile_ImpactDataArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Projectile_ImpactData* item = &static_cast<Projectile_ImpactData*>(data)[aiStartIndex];
+    Projectile_ImpactData* ploc = &static_cast<Projectile_ImpactData*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->Projectile_ImpactData_dtor();
-        ++item;
+        ploc->Projectile_ImpactData_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_DestructItems

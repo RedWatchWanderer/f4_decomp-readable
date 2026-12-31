@@ -14,14 +14,14 @@ float ImageSpaceEffectNoise::Gain(float a, float b)
     if (a > 0.999f)
         return 1.0f;
 
-    float exponent = logf(1.0f - b) * -1.442695f;
+    float p = logf(1.0f - b) * -1.442695f;
 
     if (a < 0.5f)
     {
         a *= 2.0f;
-        return powf(a, exponent) * 0.5f;
+        return powf(a, p) * 0.5f;
     }
 
     float base = (1.0f - a) * 2.0f;
-    return 1.0f - powf(base, exponent) * 0.5f;
+    return 1.0f - powf(base, p) * 0.5f;
 }

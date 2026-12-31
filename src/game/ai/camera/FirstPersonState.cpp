@@ -247,15 +247,15 @@ void FirstPersonState_GetRotation(FirstPersonStateRotationView* state, CameraQua
     if (state->node) {
         float x;
         float y;
-        float z;
+        float froll;
         y = 0.0f;
-        z = 0.0f;
+        froll = 0.0f;
         x = 0.0f;
-        NiMatrix3_ToEulerAnglesZXY(state->node->rotation, &x, &y, &z);
+        NiMatrix3_ToEulerAnglesZXY(state->node->rotation, &x, &y, &froll);
         x += state->unk60;
         y += state->unk64;
         CameraMatrix3 matrix;
-        NiMatrix3_FromEulerAnglesZXY(&matrix, x, y, z);
+        NiMatrix3_FromEulerAnglesZXY(&matrix, x, y, froll);
         NiQuaternion_FromRotation(rotation, &matrix);
     } else {
         *rotation = NiQuaternion_IDENTITY;

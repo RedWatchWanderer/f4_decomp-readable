@@ -437,7 +437,7 @@ bool AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Unk* se
 {
     self->unk160 = BSPathManagerUtils_QIsTaskletThread();
     AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(self);
-    bool result;
+    bool bretValue;
     void* item;
     do {
         if (!self->unk118 || (self->unk130 && BSPrecisionTimer_GetTimer() - self->unk128 > self->unk130))
@@ -445,20 +445,20 @@ bool AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Unk* se
     } while (!AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(self));
     item = self->unk110;
     if (item) {
-        result = true;
+        bretValue = true;
         goto process;
     }
 timeout:
     if (abReturnBestPathIfFailed) {
         item = self->unk110;
-        result = false;
+        bretValue = false;
     } else {
         return false;
     }
 process:
     if (item && !self->unk118)
         AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(self, item, aReturnArray, aReturnLinkArray);
-    return result;
+    return bretValue;
 }
 }   // namespace ns_AStarSearch_Search_BSFastNavmeshTriLocation
 

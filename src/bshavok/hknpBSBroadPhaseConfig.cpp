@@ -201,35 +201,35 @@ bool isCollisionEnabled(int layerIndexA, int layerIndexB) {
         layerIndexB = tmp;
     }
 
-    bool enabled = false;
+    bool ret = false;
     switch (layerIndexA) {
     case 0:
         if ((layerIndexB >= 0 && layerIndexB <= 4) || layerIndexB == 6) {
-            enabled = true;
+            ret = true;
         }
         break;
     case 1:
         if (layerIndexB == 2 || layerIndexB == 4) {
-            enabled = true;
+            ret = true;
         }
         break;
     case 2:
         if (layerIndexB == 4) {
-            enabled = true;
+            ret = true;
         }
         break;
     case 3:
         if (layerIndexB == 4) {
-            enabled = true;
+            ret = true;
         }
         break;
     case 4:
         if (layerIndexB == 6) {
-            enabled = true;
+            ret = true;
         }
         break;
     }
-    return enabled;
+    return ret;
 }
 
 } // namespace hknpBSBroadPhaseConfigUtil

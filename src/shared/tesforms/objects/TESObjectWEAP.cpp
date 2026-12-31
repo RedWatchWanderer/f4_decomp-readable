@@ -158,10 +158,10 @@ extern uint64_t WeaponUtils_weaponToWeaponBoneName[12];
 
 bool WeaponUtils_IsWeaponAttachBone(uint64_t* arNodeName) {
     uint64_t v = *arNodeName;
-    bool found = v == FixedStrings_strShieldBone || v == FixedStrings_strQuiverBone;
-    for (uint32_t i = 0; i < 12 && !found; ++i)
-        found = v == WeaponUtils_weaponToWeaponBoneName[i];
-    return found;
+    bool bresult = v == FixedStrings_strShieldBone || v == FixedStrings_strQuiverBone;
+    for (uint32_t i = 0; i < 12 && !bresult; ++i)
+        bresult = v == WeaponUtils_weaponToWeaponBoneName[i];
+    return bresult;
 }
 }   // namespace ns_WeaponUtils_IsWeaponAttachBone
 
@@ -6452,28 +6452,28 @@ namespace {
 // src: PC_PDB_2019 0x14034f160
 TESObjectWEAP::RangedData* GetOrCreateRangedData(TESObjectWEAP::InstanceData& arData)
 {
-    TESObjectWEAP::RangedData* result = arData.pRangedData;
-    if (!result) {
+    TESObjectWEAP::RangedData* pret = arData.pRangedData;
+    if (!pret) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        result = static_cast<TESObjectWEAP::RangedData*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false));
-        if (result) {
-            result->ptr00 = nullptr;
-            result->dword08 = 0;
-            result->dword0C = 0x3f000000;
-            result->dword10 = 0x3f800000;
-            result->dword14 = 0x3ea8f5c3;
-            result->dword18 = 0;
-            result->dword1C = 0;
-            result->qword20 = 0x3e800000;
-            result->dword28 = 0;
-            result->byte2C = 1;
+        pret = static_cast<TESObjectWEAP::RangedData*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false));
+        if (pret) {
+            pret->ptr00 = nullptr;
+            pret->dword08 = 0;
+            pret->dword0C = 0x3f000000;
+            pret->dword10 = 0x3f800000;
+            pret->dword14 = 0x3ea8f5c3;
+            pret->dword18 = 0;
+            pret->dword1C = 0;
+            pret->qword20 = 0x3e800000;
+            pret->dword28 = 0;
+            pret->byte2C = 1;
         } else {
-            result = nullptr;
+            pret = nullptr;
         }
-        arData.pRangedData = result;
+        arData.pRangedData = pret;
     }
-    return result;
+    return pret;
 }
 
 }
@@ -14603,11 +14603,11 @@ struct EntryVisitor
 
 int32_t EntryVisitor::TESObjectWEAP_lambda_9134dd72_operator_call(const Entry* arData)
 {
-    int32_t result = 1;
-    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
-    if (form)
-        result = context->Visit(form, arData);
-    return result;
+    int32_t eres = 1;
+    LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    if (pmod)
+        eres = context->Visit(pmod, arData);
+    return eres;
 }
 }   // namespace ns_TESObjectWEAP_lambda_9134dd72_operator_call
 
@@ -14618,9 +14618,9 @@ int TESObjectWEAP_lambda_78aefcec_operator_call(void* object, void* found, uint3
 
 int TESObjectWEAP_lambda_30344ac8_operator_call(void** object, uint32_t* arData)
 {
-    void* found = BGSObjectInstanceExtra_GetModFromID(*arData);
-    if (found != NULL)
-        return TESObjectWEAP_lambda_78aefcec_operator_call(*object, found, arData);
+    void* pmod = BGSObjectInstanceExtra_GetModFromID(*arData);
+    if (pmod != NULL)
+        return TESObjectWEAP_lambda_78aefcec_operator_call(*object, pmod, arData);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_30344ac8_operator_call
@@ -15519,16 +15519,16 @@ inline VisitResult VisitComponent(Component* component, const ValueSearch* searc
 
 VisitResult NiNode_ForEachChild_lambda_de1f74cc(NiNode* collection, const ValueSearch* aFunctor)
 {
-    VisitResult result = Continue;
-    for (uint32_t index = 0; result == Continue && index < collection->m_kChildren_m_usSize; ++index)
+    VisitResult econtinue = Continue;
+    for (uint32_t uicurChild = 0; econtinue == Continue && uicurChild < collection->m_kChildren_m_usSize; ++uicurChild)
     {
-        Component* component = collection->m_kChildren_m_pBase[index];
-        if (component)
+        Component* pchild = collection->m_kChildren_m_pBase[uicurChild];
+        if (pchild)
         {
-            result = VisitComponent(component, aFunctor);
+            econtinue = VisitComponent(pchild, aFunctor);
         }
     }
-    return result;
+    return econtinue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_de1f74cc
 
@@ -15875,7 +15875,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_30344ac8(void* object, vo
 
     uint32_t count = 0;
     TableEntry* entries = 0;
-    uint32_t index;
+    uint32_t i;
 
     if (table->payload != 0)
     {
@@ -15904,9 +15904,9 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_30344ac8(void* object, vo
     count = 0;
 
 scan:
-    for (index = 0; index < count; ++index)
+    for (i = 0; i < count; ++i)
     {
-        TableEntry* entry = &entries[index];
+        TableEntry* entry = &entries[i];
         void* record = BGSObjectInstanceExtra_GetModFromID(entry->formId);
         if (record != 0)
         {
@@ -16133,7 +16133,7 @@ int BGSMod_Container_ForEachPropertyMod_lambda_62943b9f(RecordTable* table, void
 {
     uint32_t count = 0;
     TableEntry* entries = 0;
-    uint32_t index = 0;
+    uint32_t i = 0;
     int result;
 
     uint8_t* payload = table->payload;
@@ -16168,10 +16168,10 @@ scanLoop:
     result = 1;
     do
     {
-        if (index >= count)
+        if (i >= count)
             break;
-        result = TESObjectWEAP_lambda_62943b9f_operator_call(arFunctor, &entries[index]);
-        ++index;
+        result = TESObjectWEAP_lambda_62943b9f_operator_call(arFunctor, &entries[i]);
+        ++i;
     } while (result == 1);
 
     return result;
@@ -16305,15 +16305,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSAimModel_TESForm_DefaultFormIDResolver_BGSAimModel(FormReference<BGSAimModel>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSAimModel*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSAimModel_TESForm_DefaultFormIDResolver_BGSAimModel
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -16375,15 +16375,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_TESAmmo_TESForm_DefaultFormIDResolver_TESAmmo(FormReference<TESAmmo>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<TESAmmo*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_TESAmmo_TESForm_DefaultFormIDResolver_TESAmmo
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -16414,15 +16414,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_TESLevItem_TESForm_DefaultFormIDResolver_TESLevItem(FormReference<TESLevItem>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<TESLevItem*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_TESLevItem_TESForm_DefaultFormIDResolver_TESLevItem
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")

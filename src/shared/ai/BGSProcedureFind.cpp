@@ -233,12 +233,12 @@ struct BGSProcedureFind {
 extern "C" void BGSProcedureFind_InitActorAnimPose(BGSProcedureFind* self, void* arContext)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
-    void* rsi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arContext) + 8);
+    void* rexecState = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arContext) + 8);
     void (*fn48)(BGSProcedureFind*, void*) = reinterpret_cast<void (*)(BGSProcedureFind*, void*)>(vtbl[9]);
     fn48(self, arContext);
     void** argVtbl = *reinterpret_cast<void***>(arContext);
     if (*(reinterpret_cast<uint8_t*>(argVtbl) + 0x30) == 0) {
-        *(reinterpret_cast<uint8_t*>(rsi) + 0x14) = 1;
+        *(reinterpret_cast<uint8_t*>(rexecState) + 0x14) = 1;
         void** vtbl2 = *reinterpret_cast<void***>(self);
         void (*fn60)(BGSProcedureFind*, void*) = reinterpret_cast<void (*)(BGSProcedureFind*, void*)>(vtbl2[12]);
         fn60(self, arContext);

@@ -1508,7 +1508,7 @@ struct ScatterKernel
 ScatterEntry* ScatterKernel::BSTScatterTableKernel_GetNewEntry_BGSStoryManagerQuestNode(ScatterEntry* apTable)
 {
     unsigned int freeCount = uiFree;
-    ScatterEntry* result = nullptr;
+    ScatterEntry* presult = nullptr;
     if (freeCount != 0)
     {
         unsigned int mask = uiSize - 1;
@@ -1516,11 +1516,11 @@ ScatterEntry* ScatterKernel::BSTScatterTableKernel_GetNewEntry_BGSStoryManagerQu
         {
             uiLastFree = (uiLastFree - 1) & mask;
             if (apTable[uiLastFree].pNext == nullptr)
-                result = &apTable[uiLastFree];
-        } while (result == nullptr);
+                presult = &apTable[uiLastFree];
+        } while (presult == nullptr);
         uiFree = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSStoryManagerQuestNode
 
@@ -1543,19 +1543,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_TESQuest_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESQuest_BSTSetKeyValuePolicy
 

@@ -1210,9 +1210,9 @@ template <>
 void BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::DestructItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
-    BSPathingGoal* first = static_cast<BSPathingGoal*>(data) + aiStartIndex;
+    BSPathingGoal* ploc = static_cast<BSPathingGoal*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
-        first[i].~BSPathingGoal();
+        ploc[i].~BSPathingGoal();
 }
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_DestructItems
 

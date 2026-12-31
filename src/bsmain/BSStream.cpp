@@ -463,10 +463,10 @@ void BSStream_RegisterLoadersINI(const char* apINIFilePath)
     char pbuffer[0x1000];
 
     strcpy_s(pini, 0x104, apINIFilePath);
-    size_t pathLength = strlen(pini);
-    if (pathLength < 4 || pini[pathLength - 4] != '.')
+    size_t ilen = strlen(pini);
+    if (ilen < 4 || pini[ilen - 4] != '.')
     {
-        if (pini[pathLength - 1] != '\\')
+        if (pini[ilen - 1] != '\\')
             strcat_s(pini, 0x104, str_empty_3);
         strcat_s(pini, 0x104, "Loaders.ini");
     }
@@ -474,13 +474,13 @@ void BSStream_RegisterLoadersINI(const char* apINIFilePath)
     if (GetPrivateProfileStringA("Loaders", 0, str_empty_11, pbuffer, 0x400, pini) == 0)
         return;
 
-    const char* section = pbuffer;
+    const char* ptPtr = pbuffer;
     if (pbuffer[0] == 0)
         return;
 
     do
     {
-        if (GetPrivateProfileStringA("Loaders", section, str_empty, ptoName, 0x80, pini) != 0)
+        if (GetPrivateProfileStringA("Loaders", ptPtr, str_empty, ptoName, 0x80, pini) != 0)
         {
             LoaderRegistry* registry = (*reinterpret_cast<LoaderRegistry**>(&NiStream_ms_pkLoaders));
             uint32_t index = registry->KeyToHashIndex(ptoName);
@@ -491,19 +491,19 @@ void BSStream_RegisterLoadersINI(const char* apINIFilePath)
                     LoaderFactory factory = node->loader;
                     if (factory)
                     {
-                        size_t nameLength = strlen(section);
+                        size_t uilen = strlen(ptPtr);
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        char* name = (char*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, nameLength + 1, 0, false);
-                        strcpy_s(name, nameLength + 1, section);
+                        char* name = (char*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uilen + 1, 0, false);
+                        strcpy_s(name, uilen + 1, ptPtr);
                         NiStream_RegisterLoader(name, factory);
                     }
                     break;
                 }
             }
         }
-        section += strlen(section) + 1;
-    } while (*section);
+        ptPtr += strlen(ptPtr) + 1;
+    } while (*ptPtr);
 }
 }   // namespace ns_BSStream_RegisterLoadersINI
 
@@ -823,9 +823,9 @@ void BSStream::GetModifiedTextureFilename(char* apDstFileName, const char* apSrc
     apDstFileName[0] = 0;
 
     char* dot = strrchr(psrcfilename, '.');
-    char* slash = strrchr(psrcfilename, '\\');
+    char* pfilenameStart = strrchr(psrcfilename, '\\');
     char* underscore = strrchr(psrcfilename, '_');
-    if (slash && underscore && underscore < slash)
+    if (pfilenameStart && underscore && underscore < pfilenameStart)
         underscore = 0;
 
     if (dot) {
@@ -1462,15 +1462,15 @@ public:
 
 uint64_t BSTSmartPointer_NiBinaryStream_BSTSmartPointerAutoPtr_operator_assign(uint64_t self, uint64_t apRhs)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    if (apRhs == value1) {
+    const uint64_t ptmp = *reinterpret_cast<const uint64_t*>(self);
+    if (apRhs == ptmp) {
         return self;
     }
     *reinterpret_cast<uint64_t*>(self) = apRhs;
-    if (value1 == 0) {
+    if (ptmp == 0) {
         return self;
     }
-    reinterpret_cast<DispatchInterface_21*>(value1)->Invoke(1);
+    reinterpret_cast<DispatchInterface_21*>(ptmp)->Invoke(1);
     return self;
 }
 
@@ -1493,16 +1493,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSNodeReferences_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1530,16 +1530,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSReference_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1809,18 +1809,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_NiObjectNET(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiObjectNET
 
@@ -2071,9 +2071,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_char(Arg* a, Arg* b, Arg* c, Arg*
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_char(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_char(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_char(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_char
 

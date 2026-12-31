@@ -11802,8 +11802,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown0d0, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -11829,8 +11829,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestFlight_CombatPathDestinationActor(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown0d0, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -11893,8 +11893,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestFlight_CombatPathDestinationRef(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown0d0, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -12068,8 +12068,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Object* object)
 {
-    int status = CombatPathDestinationRefs_Update(&object->unknown0d0, object);
-    switch (status)
+    int eresult = CombatPathDestinationRefs_Update(&object->unknown0d0, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -12169,8 +12169,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestStandard_CombatPathDestinationActor(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown0d0, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -12233,8 +12233,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestStandard_CombatPathDestinationRef(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown0d0, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -12334,8 +12334,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatPathUtilities_2(Object* object)
 {
-    int status = CombatPathDestinationRefs_Update(&object->unknown0d0, object);
-    switch (status)
+    int eresult = CombatPathDestinationRefs_Update(&object->unknown0d0, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);

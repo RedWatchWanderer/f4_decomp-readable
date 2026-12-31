@@ -89,10 +89,10 @@ public:
 
 void TESValueForm::CopyComponent(BaseFormComponent* apCopyFC)
 {
-    TESValueForm* other = dynamic_cast<TESValueForm*>(apCopyFC);
-    if (other)
+    TESValueForm* pCopy = dynamic_cast<TESValueForm*>(apCopyFC);
+    if (pCopy)
     {
-        value = other->value;
+        value = pCopy->value;
         TESForm* form = dynamic_cast<TESForm*>(this);
         if (form)
             form->AddChange(kBaseObjectValue);
@@ -268,9 +268,9 @@ void* RTDynamicCast(void* object, int32_t vfDelta, const void* sourceType, const
 void TESValueForm::SetFormValue(int32_t aiValue)
 {
     unk08 = aiValue;
-    TESForm* form = (TESForm*)RTDynamicCast(this, 0, &typeid(TESValueForm), &typeid(TESForm), 0);
-    if (form)
-        form->AddChange(2);
+    TESForm* pform = (TESForm*)RTDynamicCast(this, 0, &typeid(TESValueForm), &typeid(TESForm), 0);
+    if (pform)
+        pform->AddChange(2);
 }
 }   // namespace ns_TESValueForm_SetFormValue
 

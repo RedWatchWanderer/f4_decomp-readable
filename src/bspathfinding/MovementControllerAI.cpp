@@ -65,9 +65,9 @@ struct MovementControllerAI {
 // Returns the controller's own interface for MovementManager_CurrentMovementStateInterfaceName, or BSTSingletonImplicit_NullMovementState_QInstance's answer when it has none.
 void* MovementControllerAI_QCurrentState(MovementControllerAI* object)
 {
-    void* found = object->Find(&MovementManager_CurrentMovementStateInterfaceName);
-    if (found) {
-        return found;
+    void* pmovementState = object->Find(&MovementManager_CurrentMovementStateInterfaceName);
+    if (pmovementState) {
+        return pmovementState;
     }
     return BSTSingletonImplicit_NullMovementState_QInstance();
 }

@@ -173,15 +173,15 @@ protected:
 // src: PC_PDB_2019 0x142110f30
 bool BSScaleformManager::IsNameValid(const char* apName)
 {
-    bool bInvalid = false;
+    bool bnotUTF8 = false;
     bool bAnsi = false;
     const char* ptext = apName;
     if (ptext)
     {
-        int ch = *ptext;
+        int uinextChar = *ptext;
         unsigned long c = DecodeNextChar(&ptext);
         bool done = false;
-        if (c == 0 && ch != 0)
+        if (c == 0 && uinextChar != 0)
             bAnsi = true;
         else
         {
@@ -192,10 +192,10 @@ bool BSScaleformManager::IsNameValid(const char* apName)
                 else
                 {
                     if (c == 0xfffd)
-                        bInvalid = true;
-                    ch = ptext ? *ptext : 0;
+                        bnotUTF8 = true;
+                    uinextChar = ptext ? *ptext : 0;
                     c = DecodeNextChar(&ptext);
-                    if ((c == 0 && ch != 0) || bInvalid)
+                    if ((c == 0 && uinextChar != 0) || bnotUTF8)
                     {
                         bAnsi = true;
                         done = true;
@@ -310,29 +310,29 @@ struct BSScaleformManager {
 // Whether every one of the characters occurs in the name.
 bool BSScaleformManager::BSScaleformManager_IsNameValidANSI(const char* astrName) {
     size_t count = strlen(astrName);
-    bool found = count != 0;
-    const char* text = ValidNameChars_pString ? ValidNameChars_pString : str_empty;
-    if (found) {
+    bool binString = count != 0;
+    const char* pcheck = ValidNameChars_pString ? ValidNameChars_pString : str_empty;
+    if (binString) {
         do {
             char c = *astrName;
             if (!c) {
                 break;
             }
-            found = false;
-            uint32_t i = 0;
+            binString = false;
+            uint32_t uiindex = 0;
             do {
-                if (i >= (ValidNameChars_sLen == 0xffff ? static_cast<uint32_t>(strlen(ValidNameChars_pString)) : ValidNameChars_sLen)) {
+                if (uiindex >= (ValidNameChars_sLen == 0xffff ? static_cast<uint32_t>(strlen(ValidNameChars_pString)) : ValidNameChars_sLen)) {
                     break;
                 }
-                if (c == text[i]) {
-                    found = true;
+                if (c == pcheck[uiindex]) {
+                    binString = true;
                 }
-                ++i;
-            } while (!found);
+                ++uiindex;
+            } while (!binString);
             ++astrName;
-        } while (found);
+        } while (binString);
     }
-    return found;
+    return binString;
 }
 }   // namespace ns_BSScaleformManager_IsNameValidANSI
 
@@ -366,23 +366,23 @@ public:
 // src: PC_PDB_2019 0x142111b60
 bool BSScaleformManager::IsNameValidUTF8(const char* astrName)
 {
-	bool bValid = strlen(astrName) != 0;
+	bool binString = strlen(astrName) != 0;
 	const char* pchar = astrName;
 	unsigned long c = Scaleform::UTF8Util::DecodeNextChar(&pchar);
-	while (bValid) {
+	while (binString) {
 		if (!c)
 			break;
-		bValid = false;
+		binString = false;
 		const char* pvalidChar = pValidNameChars ? pValidNameChars : "";
 		unsigned long v = Scaleform::UTF8Util::DecodeNextChar(&pvalidChar);
-		while (!bValid && v) {
+		while (!binString && v) {
 			if (c == v)
-				bValid = true;
+				binString = true;
 			v = Scaleform::UTF8Util::DecodeNextChar(&pvalidChar);
 		}
 		c = Scaleform::UTF8Util::DecodeNextChar(&pchar);
 	}
-	return bValid;
+	return binString;
 }
 }   // namespace ns_BSScaleformManager_IsNameValidUTF8
 
@@ -1501,8 +1501,8 @@ bool BSStreamParser_char_BufferStream(Owner* owner)
     BSStreamParserData* source = owner->source;
     void* result = 0;
 
-    void* data = source->GetStream();
-    NiBinaryStream* sink = (NiBinaryStream*)data;
+    void* pstream = source->GetStream();
+    NiBinaryStream* sink = (NiBinaryStream*)pstream;
     if (sink != 0)
     {
         uint64_t base = (uint64_t)sink->GetPosition();

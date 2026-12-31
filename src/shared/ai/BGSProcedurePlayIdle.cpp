@@ -712,11 +712,11 @@ class TESIdleForm : public TESForm { public: virtual ~TESIdleForm() {} };
 extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t);
 bool BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedurePlayIdle(void* self, TESIdleForm** out)
 {
-    uint32_t v = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(self, &v);
-    TESForm* form = TESForm_GetFormByNumericID(v);
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
+    TESForm* form = TESForm_GetFormByNumericID(iformID);
     *out = dynamic_cast<TESIdleForm*>(form);
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedurePlayIdle
 
@@ -736,9 +736,9 @@ struct Array18 {
 extern "C" void Shuffle_unsigned_int_BSScrapArrayAllocator(Array18* arArray) {
     if (arArray->size > 1) {
         for (uint32_t i = arArray->size - 1; i > 0; --i) {
-            uint32_t j = BSRandom::UnsignedInt(i + 1);
+            uint32_t uirandomIndex = BSRandom::UnsignedInt(i + 1);
             uint32_t* a = &arArray->data[i];
-            uint32_t* b = &arArray->data[j];
+            uint32_t* b = &arArray->data[uirandomIndex];
             uint32_t tmp = *a;
             *a = *b;
             *b = tmp;
@@ -2110,9 +2110,9 @@ void BSTArray_unsigned_int_BSScrapArrayAllocator_Swap(ElementList* self, uint32_
 // @f4 0x140014990  bscore/BSTArray.inl:1272
 void BSTArrayInternal_SwapItems_unsigned_int_4_Swap(int* apA, int* apB)
 {
-	int iTmp = *apA;
+	int ctemp = *apA;
 	*apA = *apB;
-	*apB = iTmp;
+	*apB = ctemp;
 }
 
 // @f4 0x1400149a0  bscore/BSTArray.inl:286

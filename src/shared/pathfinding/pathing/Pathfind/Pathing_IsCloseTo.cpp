@@ -27,11 +27,11 @@ bool Pathing::IsCloseTo(const NiPoint3& arLoc1, const PathingCellPointer& aspCel
 {
     if (aspCell1.pPtr && aspCell2.pPtr)
     {
-        const PathingCell* pCellA = static_cast<const PathingCell*>(aspCell1.pPtr);
-        const PathingCell* pCellB = static_cast<const PathingCell*>(aspCell2.pPtr);
-        if (pCellA->GetWorldSpace() != pCellB->GetWorldSpace())
+        const PathingCell* pcell1 = static_cast<const PathingCell*>(aspCell1.pPtr);
+        const PathingCell* pcell2 = static_cast<const PathingCell*>(aspCell2.pPtr);
+        if (pcell1->GetWorldSpace() != pcell2->GetWorldSpace())
             return false;
-        if (pCellA->GetInteriorCell() != pCellB->GetInteriorCell())
+        if (pcell1->GetInteriorCell() != pcell2->GetInteriorCell())
             return false;
         const NiPoint3 kOffset = arLoc2 - arLoc1;
         if (kOffset.x * kOffset.x + kOffset.y * kOffset.y + kOffset.z * kOffset.z <= afTolerance * afTolerance)

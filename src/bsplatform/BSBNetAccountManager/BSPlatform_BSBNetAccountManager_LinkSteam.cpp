@@ -64,8 +64,8 @@ public:
 BNetResult BSBNetAccountManager::LinkSteam(uint8_t* apAppTicket, uint64_t auiTicketSize) {
     BNetResult eresult = static_cast<BNetResult>(4);
     if (IsLoggedIn(false)) {
-        uint64_t reqId = LinkSteamAsync(apAppTicket, auiTicketSize, std::bind(&BSBNetAccountManager::LinkSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = LinkSteamAsync(apAppTicket, auiTicketSize, std::bind(&BSBNetAccountManager::LinkSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(7);

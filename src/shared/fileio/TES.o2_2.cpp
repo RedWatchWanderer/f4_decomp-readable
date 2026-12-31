@@ -843,9 +843,9 @@ extern "C" const uint8_t* TESObjectCELL_Get3D(void* owner);
 // src: reasoned name
 void* GetEntryAtIndex(void* owner, uint32_t index)
 {
-    const uint8_t* table = TESObjectCELL_Get3D(owner);
-    if (table && index < *reinterpret_cast<const uint16_t*>(table + 0x132))
-        return (*reinterpret_cast<void* const* const*>(table + 0x128))[index];
+    const uint8_t* pn = TESObjectCELL_Get3D(owner);
+    if (pn && index < *reinterpret_cast<const uint16_t*>(pn + 0x132))
+        return (*reinterpret_cast<void* const* const*>(pn + 0x128))[index];
 
     return nullptr;
 }

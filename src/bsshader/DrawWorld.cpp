@@ -2085,7 +2085,7 @@ bool DrawWorld_DecalHasAllRequiredTextures(int64_t) __asm__("?DrawWorld_DecalHas
 F4_RESULT DrawWorld_DecalHasAllRequiredTextures(int64_t apDecal)
 {
   int64_t *value1;
-  uint32_t index;
+  uint32_t i;
   bool value3;
   uint32_t kind;
   uint32_t elementKind;
@@ -2095,7 +2095,7 @@ F4_RESULT DrawWorld_DecalHasAllRequiredTextures(int64_t apDecal)
     kind = *(uint32_t *)(*(int64_t *)(apDecal + 0x10) + 0xc) & 0x70000000;
     value3 = (kind == 0x30000000) || (kind == 0x40000000);
   }
-  index = 1;
+  i = 1;
   value1 = (int64_t *)(apDecal + 0x18);
   do {
     if (!value3) {
@@ -2109,9 +2109,9 @@ F4_RESULT DrawWorld_DecalHasAllRequiredTextures(int64_t apDecal)
     else {
       value3 = false;
     }
-    index = index + 1;
+    i = i + 1;
     value1 = value1 + 1;
-  } while (index < 10);
+  } while (i < 10);
   F4_RETURN(value3);
 }
 #undef F4_RESULT
@@ -3620,9 +3620,9 @@ extern unsigned int DrawWorld_uiCurrentFocusLightCount;
 bool DrawWorld_SetSunShadowFocusTarget(BSFadeNode* apTarget, bool abDialogue) {
     if (DrawWorld_uiCurrentFocusLightCount < (abDialogue ? DrawWorld_uiMaxFocusLightCountDialogue : DrawWorld_uiMaxFocusLightCount)) {
         Slot** slots = DrawWorld_spFocusLight;
-        unsigned int i;
-        for (i = 0; i < DrawWorld_uiCurrentFocusLightCount; ++i) {
-            if (slots[i]->bound == apTarget) goto done;
+        unsigned int uifl;
+        for (uifl = 0; uifl < DrawWorld_uiCurrentFocusLightCount; ++uifl) {
+            if (slots[uifl]->bound == apTarget) goto done;
         }
         {
             unsigned int idx = DrawWorld_uiCurrentFocusLightCount++;
@@ -3653,9 +3653,9 @@ struct Object
 
 void DrawWorld_ClearSunShadowFocusTargets()
 {
-    for (uint32_t i = 0; i < DrawWorld_uiCurrentFocusLightCount; ++i)
+    for (uint32_t uifs = 0; uifs < DrawWorld_uiCurrentFocusLightCount; ++uifs)
     {
-        Object* object = (Object*)DrawWorld_spFocusLight[i];
+        Object* object = (Object*)DrawWorld_spFocusLight[uifs];
         void* linked = object->linked;
         if (linked != 0)
             *(uint64_t*)((uint8_t*)linked + 0x108) &= 0xfffffeffffffffffULL;
@@ -4045,11 +4045,11 @@ public:
 BSContainer::ForEachResult NiNode::ForEachChild(const DrawWorldFilterFunctor& aFunctor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (unsigned int i = 0; eResult == BSContainer::kContinue && i < m_kChildren.usSize; ++i)
+    for (unsigned int uicurChild = 0; eResult == BSContainer::kContinue && uicurChild < m_kChildren.usSize; ++uicurChild)
     {
-        NiAVObject* pChild = m_kChildren.pBase[i];
-        if (pChild)
-            eResult = aFunctor(pChild);
+        NiAVObject* pchild = m_kChildren.pBase[uicurChild];
+        if (pchild)
+            eResult = aFunctor(pchild);
     }
     return eResult;
 }
@@ -4407,34 +4407,34 @@ struct lambda_a13b353f7d9ceb866cfdb1a8ac317256 {
 BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject,
                                             const lambda_a13b353f7d9ceb866cfdb1a8ac317256& visitor)
 {
-    BSVisitControl result = VisitContinue;
+    BSVisitControl econtrol = VisitContinue;
     if (apAVObject) {
-        NiAVObject* geometry = apAVObject->GetGeometry();
-        if (geometry) {
+        NiAVObject* pgeom = apAVObject->GetGeometry();
+        if (pgeom) {
             // Clear the geometry's fade flag and nudge its world translation.
-            geometry->flags &= 0xfffffffffffff7ffULL;
-            float newZ = NiTransform_PlayerAdjust_z + geometry->worldTranslateZ;
-            float newX = NiTransform_PlayerAdjust + geometry->worldTranslateX;
-            float newY = NiTransform_PlayerAdjust_y + geometry->worldTranslateY;
-            geometry->worldTranslateZ = newZ;
-            geometry->worldTranslateX = newX;
-            geometry->worldTranslateY = newY;
+            pgeom->flags &= 0xfffffffffffff7ffULL;
+            float newZ = NiTransform_PlayerAdjust_z + pgeom->worldTranslateZ;
+            float newX = NiTransform_PlayerAdjust + pgeom->worldTranslateX;
+            float newY = NiTransform_PlayerAdjust_y + pgeom->worldTranslateY;
+            pgeom->worldTranslateZ = newZ;
+            pgeom->worldTranslateX = newX;
+            pgeom->worldTranslateY = newY;
         } else {
-            NiAVObject* node = apAVObject->GetNode();
-            if (node) {
+            NiAVObject* pnode = apAVObject->GetNode();
+            if (pnode) {
                 uint32_t i = 0;
-                uint32_t count = node->childCount;
-                for (; i < count; ++i) {
-                    if (result == VisitStop)
+                uint32_t icount = pnode->childCount;
+                for (; i < icount; ++i) {
+                    if (econtrol == VisitStop)
                         break;
-                    NiAVObject** slot = node->children + i;
+                    NiAVObject** slot = pnode->children + i;
                     NiAVObject* child = *slot;
-                    result = TraverseScenegraphGeometries(child, visitor);
+                    econtrol = TraverseScenegraphGeometries(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 } // namespace BSVisit
@@ -4493,14 +4493,14 @@ int BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            leaf->translate = leaf->translate - NiTransform_PlayerAdjust;
-        } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            pgeom->translate = pgeom->translate - NiTransform_PlayerAdjust;
+        } else if (Node* pnode = apAVObject->AsNode()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = node->children[i];
+                NiAVObject* child = pnode->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(child, visitor);
             }
         }
@@ -4886,16 +4886,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSShadowFrustumLight_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -5304,10 +5304,10 @@ struct Arr {
 };
 
 void BSTArray_ConstructDefaultItems_BSCullingGroup(Arr* arr, uint32_t aiStartIndex, uint32_t aiCount) {
-    Elem* p = arr->data + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++p) {
-        if (p) {
-            new (p) Elem();
+    Elem* ploc = arr->data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
+        if (ploc) {
+            new (ploc) Elem();
         }
     }
 }

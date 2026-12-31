@@ -1878,23 +1878,23 @@ extern "C" float Actor_GetNormalizedSpeedFromMoveMode(Actor* arActor, bool aUnus
 // src: PDB 1.10.155 `anonymous namespace'::SetDesiredMoveModeAndPathingSpeed
 void SetDesiredMoveModeAndPathingSpeed_AIProcess(Actor* arActor, AIProcess* arProcess, PathingRequest* apRequest, float afCurrentDistanceSqrC, float afPatrolPointRadiusC)
 {
-    int moveMode = 65;
+    int emoveMode = 65;
 
-    ActorPackage* package = AIProcess_GetActorPackageThatIsRunning(arProcess);
-    bool modified = package != nullptr ? (unsigned char)((package->iModifiedPackageFlag >> 13) & 1) != 0 : false;
-    bool farFromGoal = false;
+    ActorPackage* pactorPack = AIProcess_GetActorPackageThatIsRunning(arProcess);
+    bool modified = pactorPack != nullptr ? (unsigned char)((pactorPack->iModifiedPackageFlag >> 13) & 1) != 0 : false;
+    bool bcouldRun = false;
     if (modified)
     {
-        farFromGoal = afCurrentDistanceSqrC > real_45800000;
-        if (farFromGoal)
+        bcouldRun = afCurrentDistanceSqrC > real_45800000;
+        if (bcouldRun)
         {
-            float radiusSquared = afPatrolPointRadiusC * afPatrolPointRadiusC;
-            float scaledRadius = radiusSquared * 4.0f;
-            moveMode = AIProcess_CalculateMoveMode(arProcess, arActor, afCurrentDistanceSqrC, radiusSquared, scaledRadius, false, false);
+            float fdistanceSq = afPatrolPointRadiusC * afPatrolPointRadiusC;
+            float scaledRadius = fdistanceSq * 4.0f;
+            emoveMode = AIProcess_CalculateMoveMode(arProcess, arActor, afCurrentDistanceSqrC, fdistanceSq, scaledRadius, false, false);
         }
     }
 
-    AIProcess_SetActorsAnimation(arProcess, arActor, moveMode, farFromGoal);
+    AIProcess_SetActorsAnimation(arProcess, arActor, emoveMode, bcouldRun);
 
     if (apRequest != nullptr)
         apRequest->fNormalizedSpeedAtGoal = Actor_GetNormalizedSpeedFromMoveMode(arActor, false, false);
@@ -2845,11 +2845,11 @@ struct ElementOwner
 
 void BSTArray_BSPathingLocation_BSScrapArrayAllocator_DestructItems(ElementOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element48* element = &owner->elements[aiStartIndex];
+    Element48* ploc = &owner->elements[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BSPathingLocation_dtor(element);
-        ++element;
+        BSPathingLocation_dtor(ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_DestructItems

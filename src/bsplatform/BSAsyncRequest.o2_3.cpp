@@ -119,7 +119,7 @@ struct Source {
 bool BSPlatform_BSUploadRequest_PrepareNextChunk(Source* source)
 {
     Target* callback = source->callback;
-    bool result = false;
+    bool bresult = false;
     if (callback != 0)
     {
         void* handle = source->handle;
@@ -131,10 +131,10 @@ bool BSPlatform_BSUploadRequest_PrepareNextChunk(Source* source)
             if (source->current == source->count - 1)
                 source->step = source->total - source->progress;
             if (!callback->unk20(source->step, handle))
-                result = true;
+                bresult = true;
         }
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x1425e6170  bsplatform/BSAsyncRequest.cpp:136

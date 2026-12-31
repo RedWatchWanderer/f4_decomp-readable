@@ -498,11 +498,11 @@ struct TaskRequest
 
 BGSAIWorldLocationPrimitive* TaskRequest::BGSAIWorldLocationPrimitive_Allocate()
 {
-	BGSAIWorldLocationPrimitive* task = BGSAIWorldLocationPrimitive_LocFactory->Create();
+	BGSAIWorldLocationPrimitive* presult = BGSAIWorldLocationPrimitive_LocFactory->Create();
 	ObjectRefHandle handle;
-	task->hRef = *ref->GetHandle(&handle);
-	task->BGSAIWorldLocationPrimitive_Setup();
-	return task;
+	presult->hRef = *ref->GetHandle(&handle);
+	presult->BGSAIWorldLocationPrimitive_Setup();
+	return presult;
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_Allocate
 
@@ -618,11 +618,11 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t handle);
 
 bool BGSLoadGameBuffer::BGSLoadGameBuffer_LoadFormID_TESObjectREFR(TESObjectREFR** out)
 {
-    uint32_t handle = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(this, &handle);
-    TESForm* form = TESForm_GetFormByNumericID(handle);
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(this, &iformID);
+    TESForm* form = TESForm_GetFormByNumericID(iformID);
     *out = dynamic_cast<TESObjectREFR*>(form);
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectREFR
 
@@ -1536,13 +1536,13 @@ struct HandleEntry_aef0 {
 bool BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid(uint32_t* aHandle)
 {
     uint32_t h = *aHandle;
-    uint32_t idx = h & 0x1fffff;
-    HandleEntry_aef0* entry = (HandleEntry_aef0*)(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address + (uint64_t)idx * 16);
-    uint32_t flags = entry->flags;
+    uint32_t iindex = h & 0x1fffff;
+    HandleEntry_aef0* arrayEntry = (HandleEntry_aef0*)(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address + (uint64_t)iindex * 16);
+    uint32_t flags = arrayEntry->flags;
     if ((flags & (1u << 26)) == 0 || ((flags ^ h) & 0x3e00000) != 0)
         return false;
-    uint32_t v = *(uint32_t*)((char*)entry->ptr + 8);
-    return (v >> 11) == idx ? true : false;
+    uint32_t v = *(uint32_t*)((char*)arrayEntry->ptr + 8);
+    return (v >> 11) == iindex ? true : false;
 }
 }   // namespace ns_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid
 

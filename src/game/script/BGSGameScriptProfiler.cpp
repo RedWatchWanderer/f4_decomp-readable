@@ -3432,18 +3432,18 @@ struct UintBSLogEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSLogEntry* UintBSLogEntryKernel::GetNewEntry(UintBSLogEntry* apTable)
 {
-    UintBSLogEntry* entry = nullptr;
+    UintBSLogEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSLog
 
@@ -3470,18 +3470,18 @@ struct BSFixedStringBSLogEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSLogEntry* BSFixedStringBSLogEntryKernel::GetNewEntry(BSFixedStringBSLogEntry* apTable)
 {
-    BSFixedStringBSLogEntry* entry = nullptr;
+    BSFixedStringBSLogEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_BSLog
 
@@ -3508,18 +3508,18 @@ struct UInt64BSLogEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UInt64BSLogEntry* UInt64BSLogEntryKernel::GetNewEntry(UInt64BSLogEntry* apTable)
 {
-    UInt64BSLogEntry* entry = nullptr;
+    UInt64BSLogEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_BSLog
 
@@ -3734,8 +3734,8 @@ void BSTScatterTableKernel_InitializeTable_uint_BSLog(ArrayObject* obj, void** d
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);
@@ -3762,7 +3762,7 @@ struct Table {
 void Table::BSTScatterTableKernel_InitializeTable_BSFixedString_BSLog(Entry* apTable)
 {
     if (apTable) {
-        for (uint32_t n = count; n; --n, ++apTable) {
+        for (uint32_t uisize = count; uisize; --uisize, ++apTable) {
             apTable->value = 0;
         }
     }
@@ -3789,7 +3789,7 @@ struct Table {
 void Table::BSTScatterTableKernel_InitializeTable_uint64_BSLog(Entry* apTable)
 {
     if (apTable) {
-        for (uint32_t n = count; n; --n, ++apTable) {
+        for (uint32_t uisize = count; uisize; --uisize, ++apTable) {
             apTable->value = 0;
         }
     }
@@ -4456,8 +4456,8 @@ uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSLog(void* se
 
 uintptr_t BSTScatterTableKernel_Remove_BSFixedString_BSLog(void* self, void* a, void* b, void* c)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSLog(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSLog(self, a, b, c, functor);
 }
 
 // @f4 0x1413487c0  bscore/BSTScatterTable.h:691

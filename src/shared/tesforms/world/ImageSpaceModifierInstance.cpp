@@ -1470,16 +1470,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_ImageSpaceModifierInstance_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -1687,29 +1687,29 @@ void BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail(ObjectNode* head,
     ImageSpaceModifierInstance* object = value.object;
     if (object)
     {
-        ObjectNode* tail = head;
-        while (tail->next)
-            tail = tail->next;
+        ObjectNode* pkCur = head;
+        while (pkCur->next)
+            pkCur = pkCur->next;
 
-        if (tail->value.object)
+        if (pkCur->value.object)
         {
             if (apAllocateFn)
             {
                 ObjectPointer retained(*object);
-                tail->next = apAllocateFn(&retained, apArg);
+                pkCur->next = apAllocateFn(&retained, apArg);
             }
             else
             {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ObjectNode), 0, false);
-                tail->next = storage ? new (storage) ObjectNode(value) : 0;
+                pkCur->next = storage ? new (storage) ObjectNode(value) : 0;
             }
         }
         else
         {
             object->AddRef();
-            tail->value.object = object;
+            pkCur->value.object = object;
         }
     }
 }

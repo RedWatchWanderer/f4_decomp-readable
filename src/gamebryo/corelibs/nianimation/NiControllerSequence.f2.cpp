@@ -193,13 +193,13 @@ extern float real_ff7fffff;
 
 float NiControllerSequence_GetKeyTimeAtDivFreq(uint64_t self)
 {
-    const float callResult91 = NiControllerSequence_GetKeyTimeAt_BSFixedString();
+    const float fTime = NiControllerSequence_GetKeyTimeAt_BSFixedString();
     const float value141 = real_ff7fffff;
-    if (!(callResult91 != value141)) {
+    if (!(fTime != value141)) {
         return value141;
     } else {
         const float value361 = *reinterpret_cast<const float*>(self + 0x44);
-        return (callResult91 / value361);
+        return (fTime / value361);
     }
 }
 
@@ -664,47 +664,47 @@ private:
 // are kept for the next update.
 float NiControllerSequence::ComputeScaledTime(float fTime, bool bStoreLastTime)
 {
-    float weightedTime = m_fWeightedLastTime;
-    float elapsed;
+    float fWeightedLastTime = m_fWeightedLastTime;
+    float fDeltaTime;
     if (m_fLastTime == -FLT_MAX)
     {
-        weightedTime = 0.0f;
-        elapsed = fTime;
+        fWeightedLastTime = 0.0f;
+        fDeltaTime = fTime;
     }
     else
     {
-        elapsed = fTime - m_fLastTime;
+        fDeltaTime = fTime - m_fLastTime;
     }
 
-    weightedTime += elapsed * m_fFrequency;
-    float scaledTime = weightedTime;
+    fWeightedLastTime += fDeltaTime * m_fFrequency;
+    float fScaledTime = fWeightedLastTime;
 
     switch (m_eCycleType)
     {
         case NiTimeController::LOOP:
         {
-            float span = m_fEndKeyTime - m_fBeginKeyTime;
-            if (span != 0.0f)
+            float fSpan = m_fEndKeyTime - m_fBeginKeyTime;
+            if (fSpan != 0.0f)
             {
                 // into the span, measured from the first key; a time exactly at the last key stays there
-                float sinceBegin = scaledTime - m_fBeginKeyTime;
-                if (sinceBegin != span)
+                float fdeltaTime = fScaledTime - m_fBeginKeyTime;
+                if (fdeltaTime != fSpan)
                 {
-                    scaledTime = NiFmod(sinceBegin, span) + m_fBeginKeyTime;
+                    fScaledTime = NiFmod(fdeltaTime, fSpan) + m_fBeginKeyTime;
                 }
                 else
                 {
-                    scaledTime = m_fEndKeyTime;
+                    fScaledTime = m_fEndKeyTime;
                 }
 
-                if (scaledTime < m_fBeginKeyTime)
+                if (fScaledTime < m_fBeginKeyTime)
                 {
-                    scaledTime += span;
+                    fScaledTime += fSpan;
                 }
             }
             else
             {
-                scaledTime = m_fBeginKeyTime;
+                fScaledTime = m_fBeginKeyTime;
             }
             break;
         }
@@ -714,23 +714,23 @@ float NiControllerSequence::ComputeScaledTime(float fTime, bool bStoreLastTime)
             break;
     }
 
-    if (scaledTime > m_fEndKeyTime)
+    if (fScaledTime > m_fEndKeyTime)
     {
-        scaledTime = m_fEndKeyTime;
+        fScaledTime = m_fEndKeyTime;
     }
-    else if (scaledTime < m_fBeginKeyTime)
+    else if (fScaledTime < m_fBeginKeyTime)
     {
-        scaledTime = m_fBeginKeyTime;
+        fScaledTime = m_fBeginKeyTime;
     }
 
     if (bStoreLastTime)
     {
-        m_fWeightedLastTime = weightedTime;
+        m_fWeightedLastTime = fWeightedLastTime;
         m_fLastTime = fTime;
-        m_fLastScaledTime = scaledTime;
+        m_fLastScaledTime = fScaledTime;
     }
 
-    return scaledTime;
+    return fScaledTime;
 }
 }   // namespace ns_NiControllerSequence_ComputeScaledTime
 

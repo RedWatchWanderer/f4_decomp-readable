@@ -29,11 +29,11 @@ typedef void (*GetDescFunction)(ID3D11ShaderResourceView*, TextureInfo*);
 
 bool BSGraphics_Renderer_IsTextureCubeMap(void* self, NiTexture* apTexture)
 {
-    __declspec(align(8)) Texture* __restrict data;
-    data = apTexture ? apTexture->GetTextureData() : nullptr;
-    if (data && (&data->pSRView)[0]) {
+    __declspec(align(8)) Texture* __restrict ptex;
+    ptex = apTexture ? apTexture->GetTextureData() : nullptr;
+    if (ptex && (&ptex->pSRView)[0]) {
         __declspec(align(16)) TextureInfo kSRVDesc;
-        ((GetDescFunction)data->pSRView->vtable[8])((&data->pSRView)[0], &kSRVDesc);
+        ((GetDescFunction)ptex->pSRView->vtable[8])((&ptex->pSRView)[0], &kSRVDesc);
         return kSRVDesc.dimension == 9;
     }
     return false;

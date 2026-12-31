@@ -27,37 +27,37 @@ private:
 // src: PC_PDB_2019 0x141d20100
 unsigned int* BSTLocklessQueue::PtrMultiProdCons<unsigned int, 4, 0>::Next()
 {
-	unsigned int* result;
-	unsigned int start = (unsigned int)uiQueueStart;
+	unsigned int* pelement;
+	unsigned int i = (unsigned int)uiQueueStart;
 	unsigned int end = (unsigned int)uiQueueEnd;
 
 	for (;;)
 	{
-		if (start == end)
+		if (i == end)
 			return 0;
 
-		if (_InterlockedCompareExchange(&uiQueueStart, (long)start + 1, (long)start) == (long)start)
+		if (_InterlockedCompareExchange(&uiQueueStart, (long)i + 1, (long)i) == (long)i)
 			break;
 
-		start = (unsigned int)uiQueueStart;
+		i = (unsigned int)uiQueueStart;
 		end = (unsigned int)uiQueueEnd;
 	}
 
-	result = QueueA[start & 3];
-	QueueA[start & 3] = 0;
+	pelement = QueueA[i & 3];
+	QueueA[i & 3] = 0;
 
-	unsigned int fetched = (unsigned int)uiQueueFetched;
+	unsigned int j = (unsigned int)uiQueueFetched;
 	while (QueueA[(unsigned int)uiQueueFetched & 3] == 0)
 	{
 		unsigned int current = (unsigned int)uiQueueFetched;
 		if (current == (unsigned int)uiQueueStart)
 			break;
 
-		if (_InterlockedCompareExchange(&uiQueueFetched, (long)fetched + 1, (long)fetched) != (long)fetched)
+		if (_InterlockedCompareExchange(&uiQueueFetched, (long)j + 1, (long)j) != (long)j)
 			break;
 
-		fetched = (unsigned int)uiQueueFetched;
+		j = (unsigned int)uiQueueFetched;
 	}
 
-	return result;
+	return pelement;
 }

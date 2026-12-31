@@ -722,12 +722,12 @@ void ArrayQuickSortRecursive_AnimationSpeedInformationTypes(Sorter* arArray, voi
 {
     if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_AnimationSpeedInformationTypes(arArray, arFunctor, aiLowIndex, aiHighIndex);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_AnimationSpeedInformationTypes(arArray, arFunctor, aiLowIndex, pivot - 1);
-            if (pivot >= arArray->count - 1)
+            uint32_t pivotPosition = ArrayPartitionRecursive_AnimationSpeedInformationTypes(arArray, arFunctor, aiLowIndex, aiHighIndex);
+            if (pivotPosition != 0)
+                ArrayQuickSortRecursive_AnimationSpeedInformationTypes(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
+            if (pivotPosition >= arArray->count - 1)
                 break;
-            aiLowIndex = pivot + 1;
+            aiLowIndex = pivotPosition + 1;
         } while (aiLowIndex < aiHighIndex);
     }
 }
@@ -769,9 +769,9 @@ template<> template<>
 void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<const Entry&>(
     unsigned aiStartIndex, unsigned aiCount, const Entry& aP0)
 {
-    Entry* next = static_cast<Entry*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Entry(aP0);
+    Entry* ploc = static_cast<Entry*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Entry(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
 
@@ -1351,10 +1351,10 @@ void NiBinaryStream::LoadStringHelper_BSStaticStringT_260(void* arString)
     }
     ScrapBuffer stringBuffer;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&stringBuffer, length, 8);
-    char* data = (char*)stringBuffer.data;
+    char* preadString = (char*)stringBuffer.data;
     uint32_t n = length;
-    m_uiAbsoluteCurrentPos += Read(data, n);
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, data);
+    m_uiAbsoluteCurrentPos += Read(preadString, n);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, preadString);
     MemoryManager_AutoScrapBuffer_dtor(&stringBuffer);
 }
 }   // namespace ns_LoadStringHelper_BSStaticStringT_260
@@ -2227,11 +2227,11 @@ uint32_t BSTPoint2IntBSTPointDefaultOpsIntArrayScrap::BSTArray_Add_BSTTuple_floa
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTPoint2IntBSTPointDefaultOpsInt));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTPoint2IntBSTPointDefaultOpsInt*>(data)[index]) BSTPoint2IntBSTPointDefaultOpsInt(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTPoint2IntBSTPointDefaultOpsInt));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTPoint2IntBSTPointDefaultOpsInt*>(data)[iindex]) BSTPoint2IntBSTPointDefaultOpsInt(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
 
@@ -2248,9 +2248,9 @@ struct CountedArray {
 
 uint32_t BSTArray_Add_AnimationSpeedContour(CountedArray* array, Counted** value) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        Counted** slot = &static_cast<Counted**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        Counted** slot = &static_cast<Counted**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *value;
             if (*value) {
@@ -2258,7 +2258,7 @@ uint32_t BSTArray_Add_AnimationSpeedContour(CountedArray* array, Counted** value
             }
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x1416edee0  bscore/BSTArray.inl:731
@@ -2790,18 +2790,18 @@ struct BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusive
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* entries)
 {
-    BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x1416ee610  bscore/BSTArray.inl:1486

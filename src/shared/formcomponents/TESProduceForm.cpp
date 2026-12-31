@@ -207,18 +207,18 @@ extern unsigned char BaseFormComponent_RTTI_Type_Descriptor[];
 
 void TESProduceForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
 {
-    const uint64_t callResult1 = RTDynamicCast(apCopyFC, 0, reinterpret_cast<uintptr_t>(BaseFormComponent_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESProduceForm_RTTI_Type_Descriptor), 0);
-    if (callResult1 == 0) {
+    const uint64_t pCopy = RTDynamicCast(apCopyFC, 0, reinterpret_cast<uintptr_t>(BaseFormComponent_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESProduceForm_RTTI_Type_Descriptor), 0);
+    if (pCopy == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pCopy + 0x10);
     *reinterpret_cast<uint64_t*>(self + 0x10) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(pCopy + 0x8);
     *reinterpret_cast<uint64_t*>(self + 0x8) = value4;
-    if ((callResult1 + 0x18) == 0) {
+    if ((pCopy + 0x18) == 0) {
         return;
     }
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>((callResult1 + 0x18));
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>((pCopy + 0x18));
     *reinterpret_cast<uint32_t*>(self + 0x18) = value6;
     return;
 }
@@ -992,15 +992,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_TESBoundObject(FormReference<TESBoundObject>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<TESBoundObject*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_TESBoundObject
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")

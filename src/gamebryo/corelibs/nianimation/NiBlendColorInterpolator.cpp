@@ -170,15 +170,15 @@ bool NiBlendColorInterpolator_BlendValues(NiBlendColorInterpolator* interpolator
 // stores its value directly; several are weighted and blended; the time is remembered either way.
 bool Update(NiBlendColorInterpolator* interpolator, float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue)
 {
-    bool result = false;
+    bool bReturnValue = false;
     if (interpolator->m_ucInterpCount == 1) {
-        result = NiBlendColorInterpolator_StoreSingleValue(interpolator, fTime, pkInterpTarget, kValue);
+        bReturnValue = NiBlendColorInterpolator_StoreSingleValue(interpolator, fTime, pkInterpTarget, kValue);
     } else if (interpolator->m_ucInterpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        result = NiBlendColorInterpolator_BlendValues(interpolator, fTime, pkInterpTarget, kValue);
+        bReturnValue = NiBlendColorInterpolator_BlendValues(interpolator, fTime, pkInterpTarget, kValue);
     }
     interpolator->m_fLastTime = fTime;
-    return result;
+    return bReturnValue;
 }
 }   // namespace ns_NiBlendColorInterpolator_Update_NiColorA
 

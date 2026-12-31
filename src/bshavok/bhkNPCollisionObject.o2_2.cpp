@@ -259,8 +259,8 @@ void bhkPhysicsSystem::ForEachBody()
     {
         const hknpBodyId& id = system->m_bodyIds.m_data[i];
         hknpBSWorld* pWorld = spSystemInstance->m_world;
-        bhkNPCollisionObject* object = pWorld ? bhkNPCollisionObject::Getbhk(pWorld, id) : 0;
-        functor(object);
+        bhkNPCollisionObject* pcolObj = pWorld ? bhkNPCollisionObject::Getbhk(pWorld, id) : 0;
+        functor(pcolObj);
     }
 }
 }   // namespace ns_bhkPhysicsSystem_ForEachBody_lambda_d0384080
@@ -650,16 +650,16 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(NiAVObject* apAVObject
     int result = 0;
     if (apAVObject)
     {
-        CollisionObject* collision = apAVObject->collisionObject;
-        if (collision && collision->GetBody())
-            collision->flags |= 0x40;
-        NiNode* node = apAVObject->AsNode();
-        if (node)
+        CollisionObject* pcolObj = apAVObject->collisionObject;
+        if (pcolObj && pcolObj->GetBody())
+            pcolObj->flags |= 0x40;
+        NiNode* pnode = apAVObject->AsNode();
+        if (pnode)
         {
-            uint32_t count = node->childCount;
-            for (; i < count && result != 1; ++i)
+            uint32_t icount = pnode->childCount;
+            for (; i < icount && result != 1; ++i)
             {
-                NiAVObject* child = node->children[i];
+                NiAVObject* child = pnode->children[i];
                 result = BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(child, visitor);
             }
         }
@@ -870,16 +870,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_bhkPhysicsSystem_operator_assign_bhkNPCollisionObject(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

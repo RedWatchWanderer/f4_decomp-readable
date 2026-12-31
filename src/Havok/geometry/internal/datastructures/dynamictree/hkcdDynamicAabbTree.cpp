@@ -2166,9 +2166,9 @@ void hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAa
 
 void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree(void* owner, void* value, void* third)
 {
-    void* saved = owner;
-    saved = third;
-    hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2(owner, value, &saved);
+    void* query = owner;
+    query = third;
+    hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2(owner, value, &query);
 }
 
 // @f4 0x141f38210  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:223

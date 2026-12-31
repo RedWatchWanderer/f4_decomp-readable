@@ -737,27 +737,27 @@ uint64_t BSFile::ReadString(BSStringT<wchar_t, -1, DynamicMemoryManagementPol>& 
 
     wchar_t ptempBuf[260];   // src: PC_PDB_2019 0x141b553d0 local ptempBuf
     wchar_t ch;              // src: PC_PDB_2019 0x141b553d0 local ch
-    uint64_t uiTotal = 0;   // src: reasoned (characters stored so far)
-    uint64_t uiBytes = 0;   // src: reasoned (bytes read so far)
-    uint64_t i = 0;         // src: reasoned (index in the chunk)
+    uint64_t uitotal = 0;   // src: reasoned (characters stored so far)
+    uint64_t uibytesRead = 0;   // src: reasoned (bytes read so far)
+    uint64_t uibufIdx = 0;         // src: reasoned (index in the chunk)
     for (;;) {
-        uint64_t uiRead = DoRead(&ch, sizeof(ch));   // src: reasoned (bytes this read gave)
-        uiBytes += uiRead;
-        if (uiRead != sizeof(ch))
+        uint64_t uiread = DoRead(&ch, sizeof(ch));   // src: reasoned (bytes this read gave)
+        uibytesRead += uiread;
+        if (uiread != sizeof(ch))
             ch = 0;
-        if (uiBytes > auiMaxLength)
+        if (uibytesRead > auiMaxLength)
             ch = 0;
-        ptempBuf[i++] = ch;
-        if (i == 259 || !ch) {
-            ptempBuf[i] = 0;
-            if (uiTotal)
+        ptempBuf[uibufIdx++] = ch;
+        if (uibufIdx == 259 || !ch) {
+            ptempBuf[uibufIdx] = 0;
+            if (uitotal)
                 arString += ptempBuf;
             else
                 arString.Set(ptempBuf, 0);
-            uiTotal += i;
+            uitotal += uibufIdx;
             if (!ch)   // Q14: the end test sits inside the chunk flush, so the index reset follows it as in the game
                 break;
-            i = 0;
+            uibufIdx = 0;
         }
     }
     return arString.GetLength();
@@ -838,29 +838,29 @@ unsigned __int64 BSFile::ReadString(BSStringT<char, -1, DynamicMemoryManagementP
 
     char ptempBuf[260];
     char ch;
-    unsigned __int64 uiStored = 0;
-    unsigned __int64 uiTotalRead = 0;
-    unsigned __int64 uiCount = 0;
+    unsigned __int64 uitotal = 0;
+    unsigned __int64 uibytesRead = 0;
+    unsigned __int64 uibufIdx = 0;
     for (;;)
     {
-        unsigned __int64 uiRead = DoRead(&ch, 1);
-        uiTotalRead += uiRead;
-        if (uiRead != 1)
+        unsigned __int64 uiread = DoRead(&ch, 1);
+        uibytesRead += uiread;
+        if (uiread != 1)
             ch = 0;
-        if (uiTotalRead > auiMaxLength)
+        if (uibytesRead > auiMaxLength)
             ch = 0;
-        ptempBuf[uiCount++] = ch;
-        if (uiCount == 259 || !ch)
+        ptempBuf[uibufIdx++] = ch;
+        if (uibufIdx == 259 || !ch)
         {
-            ptempBuf[uiCount] = 0;
-            if (uiStored)
+            ptempBuf[uibufIdx] = 0;
+            if (uitotal)
                 arString += ptempBuf;
             else
                 arString.Set(ptempBuf, 0);
-            uiStored += uiCount;
+            uitotal += uibufIdx;
             if (!ch)
                 break;
-            uiCount = 0;
+            uibufIdx = 0;
         }
     }
 
@@ -878,15 +878,15 @@ struct BSFile {
 
 extern "C" uint64_t BSFile_GetLine(BSFile* self, char* buf, uint64_t uiMaxBytes, uint16_t cMark)
 {
-    uint64_t total = 0;
-    uint64_t written = 0;
+    uint64_t uiBytesRead = 0;
+    uint64_t i = 0;
     if (uiMaxBytes > 1) {
         uint64_t idx = 1;
         do {
             char ch;
             uint64_t n = reinterpret_cast<NiBinaryStream*>(self)->DoRead(&ch, 1);
             self->m_uiAbsoluteCurrentPos += n;
-            total += n;
+            uiBytesRead += n;
             if (n != 1) {
                 break;
             }
@@ -895,11 +895,11 @@ extern "C" uint64_t BSFile_GetLine(BSFile* self, char* buf, uint64_t uiMaxBytes,
             }
             buf[idx - 1] = ch;
             ++idx;
-            ++written;
+            ++i;
         } while (idx < uiMaxBytes);
     }
-    buf[written] = 0;
-    return total;
+    buf[i] = 0;
+    return uiBytesRead;
 }
 }   // namespace ns_BSFile_GetLine
 

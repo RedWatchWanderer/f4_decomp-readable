@@ -192,8 +192,8 @@ bool NiTriStripsData::IsEqual(NiTriStripsData* pkObject)
             return false;
     }
     uint16_t total = stripCount + stripCount + m_usTriangles;
-    uint32_t pointCount = total;
-    for (uint32_t i = 0; i < pointCount; ++i) {
+    uint32_t uiStripLengthSum = total;
+    for (uint32_t i = 0; i < uiStripLengthSum; ++i) {
         if (points[i] != pkObject->points[i])
             return false;
     }
@@ -777,21 +777,21 @@ public:
 // every triangle keeps the same winding.
 void GetTriangleIndices(const NiTriStripsData* data, uint16_t i, uint16_t& i0, uint16_t& i1, uint16_t& i2)
 {
-    uint16_t* strip = data->stripLists;
+    uint16_t* pusStripLists = data->stripLists;
     uint16_t triangles;
-    uint16_t j = 0;
-    while (i >= (triangles = data->stripLengths[j] - 2)) {
+    uint16_t usStrip = 0;
+    while (i >= (triangles = data->stripLengths[usStrip] - 2)) {
         i -= triangles;
-        strip += data->stripLengths[j++];
+        pusStripLists += data->stripLengths[usStrip++];
     }
     if (i & 1) {
-        i0 = strip[i + 1];
-        i1 = strip[i];
+        i0 = pusStripLists[i + 1];
+        i1 = pusStripLists[i];
     } else {
-        i0 = strip[i];
-        i1 = strip[i + 1];
+        i0 = pusStripLists[i];
+        i1 = pusStripLists[i + 1];
     }
-    i2 = strip[i + 2];
+    i2 = pusStripLists[i + 2];
 }
 }   // namespace ns_NiTriStripsData_GetTriangleIndices
 

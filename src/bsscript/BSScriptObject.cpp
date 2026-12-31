@@ -217,15 +217,15 @@ struct Object
 void* Object::BSScript_Object_GetHandle()
 {
     BSScript_Object_pHandlePolicy->Notify();
-    uint32_t spins = 0;
+    uint32_t sleeper = 0;
     for (;;)
     {
-        long state = lock;
-        if (state < 0)
+        long uioldValue = lock;
+        if (uioldValue < 0)
         {
-            if (spins < 10000)
+            if (sleeper < 10000)
             {
-                ++spins;
+                ++sleeper;
                 Sleep(0);
             }
             else
@@ -234,14 +234,14 @@ void* Object::BSScript_Object_GetHandle()
             }
             continue;
         }
-        uint32_t locked = state | 0x80000000u;
-        if (_InterlockedCompareExchange(&lock, locked, state) == state)
+        uint32_t uilockedValue = uioldValue | 0x80000000u;
+        if (_InterlockedCompareExchange(&lock, uilockedValue, uioldValue) == uioldValue)
         {
             _mm_mfence();
-            void* result = pLockStructure;
+            void* hresult = pLockStructure;
             _mm_mfence();
-            lock = state;
-            return result;
+            lock = uioldValue;
+            return hresult;
         }
     }
 }
@@ -380,14 +380,14 @@ struct SpinWait
 
 void Object::BSScript_Object_IncRef()
 {
-    SpinWait spin;
+    SpinWait sleeper;
     _mm_mfence();
     for (;;)
     {
-        long s = state;
-        if (s < 0)
-            spin.Wait();
-        else if (s == 1)
+        long uioldValue = state;
+        if (uioldValue < 0)
+            sleeper.Wait();
+        else if (uioldValue == 1)
         {
             if (_InterlockedCompareExchange(&state, 0x80000001, 1) == 1)
             {
@@ -398,7 +398,7 @@ void Object::BSScript_Object_IncRef()
                 return;
             }
         }
-        else if (_InterlockedCompareExchange(&state, s + 1, s) == s)
+        else if (_InterlockedCompareExchange(&state, uioldValue + 1, uioldValue) == uioldValue)
             return;
     }
 }
@@ -469,15 +469,15 @@ struct BSSpinWait
 // src: PC_PDB_2019 0x1426ed210
 unsigned int BSScript::Object::DecRef()
 {
-    BSSpinWait spin;
+    BSSpinWait sleeper;
     for (;;)
     {
-        long iOld = uiRefCountAndHandleLock;
-        if (iOld < 0)
+        long uioldValue = uiRefCountAndHandleLock;
+        if (uioldValue < 0)
         {
-            spin.Wait();
+            sleeper.Wait();
         }
-        else if (iOld == 2)
+        else if (uioldValue == 2)
         {
             if (_InterlockedCompareExchange(&uiRefCountAndHandleLock, static_cast<long>(0x80000002), 2) == 2)
             {
@@ -490,10 +490,10 @@ unsigned int BSScript::Object::DecRef()
         }
         else
         {
-            long iNew = iOld - 1;
-            if (_InterlockedCompareExchange(&uiRefCountAndHandleLock, iNew, iOld) == iOld)
+            long uiresult = uioldValue - 1;
+            if (_InterlockedCompareExchange(&uiRefCountAndHandleLock, uiresult, uioldValue) == uioldValue)
             {
-                return static_cast<unsigned int>(iNew);
+                return static_cast<unsigned int>(uiresult);
             }
         }
     }
@@ -534,24 +534,24 @@ private:
 // src: PC_PDB_2019 0x1426ed2c0
 bool Object::GetInUse(unsigned aExtraRefs) const
 {
-    unsigned yields = 0;
+    unsigned sleeper = 0;
     bool haveCount = false;
-    bool inUse = false;
+    bool binUse = false;
     while (!haveCount) {
-        const unsigned count = refCountAndHandleLock;
-        if (count & 0x80000000u) {
-            if (yields < 10000) {
-                ++yields;
+        const unsigned uioldValue = refCountAndHandleLock;
+        if (uioldValue & 0x80000000u) {
+            if (sleeper < 10000) {
+                ++sleeper;
                 Sleep(0);
             } else {
                 Sleep(1);
             }
         } else {
-            inUse = count > aExtraRefs + 1;
+            binUse = uioldValue > aExtraRefs + 1;
             haveCount = true;
         }
     }
-    return inUse;
+    return binUse;
 }
 }
 }   // namespace ns_BSScript_Object_GetInUse
@@ -2232,12 +2232,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_aa508c04(ScrapAllocator*, size_t count)
 {
-    const size_t bytes = count * 24;
+    const size_t uiallocSizeC = count * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 
 // @f4 0x1426eed30  bscore/bstscrapstlallocator.h:105
@@ -2256,12 +2256,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_c4dfd8b8(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 40;
+    const size_t uiallocSizeC = aiCount * 40;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_c4dfd8b8
 

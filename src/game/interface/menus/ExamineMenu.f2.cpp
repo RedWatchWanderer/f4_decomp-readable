@@ -43,12 +43,12 @@ void ExamineMenu::RewardExperienceForBuildingConstructibleObject(const BGSConstr
     if (value)
     {
         float xp = floorf((float)value * afMult + afBase);
-        float r = 1.0f;
+        float fxp = 1.0f;
         if (!(xp < 1.0f))
-            r = xp;
-        if (r >= afMax)
-            r = afMax;
-        xp = r;
+            fxp = xp;
+        if (fxp >= afMax)
+            fxp = afMax;
+        xp = fxp;
         pPlayer_2->RewardExperience(xp, false, 0, 0);
     }
 }
@@ -787,19 +787,19 @@ namespace
     // src: PC_PDB_2019 0x140b30a00
     void InspectModeRepeatHandler::HandleEvent(const ButtonEvent* apEvent)
     {
-        float fNow = (float)appTimer_uiLastTime * 0.001f;
+        float fnow = (float)appTimer_uiLastTime * 0.001f;
 
         if (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs == 0.0f
             && (!pHeldEvent || !(*pHeldEvent == apEvent->strUserEvent)))
         {
             pHeldEvent = &apEvent->strUserEvent;
-            fNextRepeatTime = fNow + fRepeatDelay;
+            fNextRepeatTime = fnow + fRepeatDelay;
             return;
         }
 
-        if (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs >= 0.0f && fNow > fNextRepeatTime)
+        if (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs >= 0.0f && fnow > fNextRepeatTime)
         {
-            fNextRepeatTime = fNow + fRepeatDelay;
+            fNextRepeatTime = fnow + fRepeatDelay;
             pHeldEvent = &apEvent->strUserEvent;
             bRepeat = true;
             const_cast<ButtonEvent*>(apEvent)->uiUnknown24 = 2;

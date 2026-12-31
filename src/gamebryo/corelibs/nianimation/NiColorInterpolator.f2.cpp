@@ -297,38 +297,38 @@ void NiColorInterpolator::Collapse()
 {
     if (m_spColorData)
     {
-        unsigned int keyCount;
-        NiAnimationKey::KeyType keyType;
-        unsigned char keySize;
-        NiColorKey* keys = m_spColorData->GetAnim(keyCount, keyType, keySize);
-        if (keyCount == 0)
+        unsigned int uiNumKeys;
+        NiAnimationKey::KeyType eType;
+        unsigned char ucSize;
+        NiColorKey* pkKeys = m_spColorData->GetAnim(uiNumKeys, eType, ucSize);
+        if (uiNumKeys == 0)
         {
             m_spColorData = 0;
             m_kColorValue = NiInterpolator_INVALID_COLORA;
         }
         else
         {
-            NiColorA firstColor = keys->GetKeyAt(0, keySize)->GetColor();
-            bool posed;
-            if (keyCount == 1)
+            NiColorA firstColor = pkKeys->GetKeyAt(0, ucSize)->GetColor();
+            bool bCollapse;
+            if (uiNumKeys == 1)
             {
-                posed = true;
+                bCollapse = true;
             }
-            else if (keyType == NiAnimationKey::LINKEY || keyType == NiAnimationKey::STEPKEY)
+            else if (eType == NiAnimationKey::LINKEY || eType == NiAnimationKey::STEPKEY)
             {
-                posed = true;
-                for (unsigned int index = 1; posed && index < keyCount; index++)
+                bCollapse = true;
+                for (unsigned int ui = 1; bCollapse && ui < uiNumKeys; ui++)
                 {
-                    if (keys->GetKeyAt(index, keySize)->GetColor() != firstColor)
-                        posed = false;
+                    if (pkKeys->GetKeyAt(ui, ucSize)->GetColor() != firstColor)
+                        bCollapse = false;
                 }
             }
             else
             {
-                posed = false;
+                bCollapse = false;
             }
 
-            if (posed)
+            if (bCollapse)
             {
                 m_spColorData = 0;
                 m_kColorValue = firstColor;

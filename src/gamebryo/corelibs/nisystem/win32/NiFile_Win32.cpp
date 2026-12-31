@@ -94,11 +94,11 @@ uint64_t BSSystemFile_DoGetSize(uint64_t, uint64_t);
 
 uint64_t NiFile_GetFileSize(uint64_t self)
 {
-    uint64_t outputValue1;
-    const uint64_t callResult1 = BSSystemFile_DoGetSize(self + 0x38, reinterpret_cast<uintptr_t>(&outputValue1));
+    uint64_t uiSize;
+    const uint64_t callResult1 = BSSystemFile_DoGetSize(self + 0x38, reinterpret_cast<uintptr_t>(&uiSize));
     *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) & 0x80000000u);
     *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) | static_cast<uint32_t>(callResult1));
-    const uint64_t value4 = outputValue1;
+    const uint64_t value4 = uiSize;
     return value4;
 }
 
@@ -225,12 +225,12 @@ uint64_t BSSystemFile_DoRead(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t NiFile_DiskRead(uint64_t self, uint64_t pBuffer, uint64_t auiBytes)
 {
-    uint64_t outputValue1;
-    outputValue1 = 0;
-    const uint64_t callResult1 = BSSystemFile_DoRead((self + 0x38), pBuffer, auiBytes, reinterpret_cast<uintptr_t>(&outputValue1));
+    uint64_t uibytesread;
+    uibytesread = 0;
+    const uint64_t callResult1 = BSSystemFile_DoRead((self + 0x38), pBuffer, auiBytes, reinterpret_cast<uintptr_t>(&uibytesread));
     *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) & 0x80000000u);
     *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) | static_cast<uint32_t>(callResult1));
-    const uint64_t value5 = outputValue1;
+    const uint64_t value5 = uibytesread;
     *reinterpret_cast<uint64_t*>(self + 0x28) = (*reinterpret_cast<const uint64_t*>(self + 0x28) + static_cast<uint64_t>(static_cast<uint32_t>(value5)));
     return value5;
 }
@@ -240,11 +240,11 @@ extern "C" uint32_t BSSystemFile_DoSeek(void* self, uint32_t a, uint32_t b, void
 
 extern "C" uint64_t NiFile_GetActualFilePosition(void* self)
 {
-    uint64_t out = 0;
+    uint64_t uipos = 0;
     uint32_t* field = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38);
-    uint32_t result = BSSystemFile_DoSeek(field, 0, BSSystemFile::SM_CUR, &out);
+    uint32_t result = BSSystemFile_DoSeek(field, 0, BSSystemFile::SM_CUR, &uipos);
     *field = (*field & 0x80000000U) | result;
-    return out;
+    return uipos;
 }
 
 // @f4 0x141b3eca0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:44
@@ -339,12 +339,12 @@ uint64_t BSSystemFile_DoWrite(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t NiFile_DiskWrite(uint64_t self, uint64_t pBuffer, uint64_t auiBytes)
 {
-    uint64_t outputValue1;
-    outputValue1 = 0;
-    const uint64_t callResult1 = BSSystemFile_DoWrite(self + 0x38, pBuffer, auiBytes, reinterpret_cast<uintptr_t>(&outputValue1));
+    uint64_t uibyteswritten;
+    uibyteswritten = 0;
+    const uint64_t callResult1 = BSSystemFile_DoWrite(self + 0x38, pBuffer, auiBytes, reinterpret_cast<uintptr_t>(&uibyteswritten));
     *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) & 0x80000000u);
     *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) | static_cast<uint32_t>(callResult1));
-    const uint64_t value5 = outputValue1;
+    const uint64_t value5 = uibyteswritten;
     return value5;
 }
 

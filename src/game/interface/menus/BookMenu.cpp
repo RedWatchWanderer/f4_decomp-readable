@@ -1493,11 +1493,11 @@ struct ElementTable
 
 void BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems(ElementTable* table, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element24* item = &table->items[aiStartIndex];
+    Element24* ploc = &table->items[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BSScaleformExternalTexture_dtor(item);
-        ++item;
+        BSScaleformExternalTexture_dtor(ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems

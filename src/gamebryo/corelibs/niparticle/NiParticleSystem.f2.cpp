@@ -368,9 +368,9 @@ void NiParticleSystem::FindMinBeginKeyTimeRecursive(NiAVObject* pkObject, float&
     else if (pkObject->IsNode())
     {
         NiNode* pkNode = static_cast<NiNode*>(pkObject);
-        for (unsigned int i = 0; i < pkNode->m_kChildren.m_usSize; ++i)
+        for (unsigned int ui = 0; ui < pkNode->m_kChildren.m_usSize; ++ui)
         {
-            NiAVObject* pkChild = pkNode->m_kChildren.m_pBase[i].m_pObject;
+            NiAVObject* pkChild = pkNode->m_kChildren.m_pBase[ui].m_pObject;
             if (pkChild)
                 FindMinBeginKeyTimeRecursive(pkChild, fMinTime);
         }

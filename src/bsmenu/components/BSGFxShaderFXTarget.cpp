@@ -146,9 +146,9 @@ void BSGFxShaderFXTarget::BSGFxShaderFXTarget_EnableShadedBackground_BackgroundC
     eBackgroundColorType = aeColorType;
     BSGFxShaderFXTarget_ApplyBackgroundColorFromType(this);
     float one = real_3f800000;
-    float t = (one - aBackgroundRectScale) * real_3f000000;
-    p1.Set(t, one);
-    p2.Set(t, one);
+    float borderSize = (one - aBackgroundRectScale) * real_3f000000;
+    p1.Set(borderSize, one);
+    p2.Set(borderSize, one);
     ShaderFX_EnabledStates |= 1;
 }
 }   // namespace ns_BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes

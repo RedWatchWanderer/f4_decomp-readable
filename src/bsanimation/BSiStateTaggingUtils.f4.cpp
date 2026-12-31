@@ -118,32 +118,32 @@ protected:
 // src: PC_PDB_2019 0x1418b1300
 hkbGenerator* iStateTaggingFunctor::CheckStateInfo(hkbStateMachine& arStateMachine, int aStateIndex)
 {
-    hkbGenerator* generator = nullptr;
+    hkbGenerator* pstateGenerator = nullptr;
     if (aStateIndex >= 0 && aStateIndex < arStateMachine.m_states.getSize()) {
-        hkbStateMachine::StateInfo* state = arStateMachine.m_states[aStateIndex];
-        generator = state->m_generator;
-        if (generator && generator->m_nodeType == hkbNode::NODE_TYPE_STATE_TAGGING_GENERATOR) {
-            BSiStateTaggingGenerator* taggingGenerator = static_cast<BSiStateTaggingGenerator*>(generator);
+        hkbStateMachine::StateInfo* rstateInfo = arStateMachine.m_states[aStateIndex];
+        pstateGenerator = rstateInfo->m_generator;
+        if (pstateGenerator && pstateGenerator->m_nodeType == hkbNode::NODE_TYPE_STATE_TAGGING_GENERATOR) {
+            BSiStateTaggingGenerator* taggingGenerator = static_cast<BSiStateTaggingGenerator*>(pstateGenerator);
             bool needsListener = true;
-            for (int listenerIndex = 0;
-                 listenerIndex < state->m_listeners.getSize() && needsListener;
-                 ++listenerIndex) {
-                hkbStateListener* listener = state->m_listeners[listenerIndex];
+            for (int ilistener = 0;
+                 ilistener < rstateInfo->m_listeners.getSize() && needsListener;
+                 ++ilistener) {
+                hkbStateListener* listener = rstateInfo->m_listeners[ilistener];
                 needsListener = !listener || listener->getClassType() != &BSiStateTaggingGenerator_staticClass();
             }
 
             if (needsListener) {
-                hkRefPtr<hkbStateListener> newListener;
-                newListener.setAndDontIncrementRefCount(
+                hkRefPtr<hkbStateListener> splistener;
+                splistener.setAndDontIncrementRefCount(
                     new BSiStateTaggingStateListener(taggingGenerator->iEnterStateTag,
                                                    taggingGenerator->iExitStateTag));
-                state->addListener(newListener);
+                rstateInfo->addListener(splistener);
             }
 
-            state->setGenerator(taggingGenerator->spGenerator);
-            generator = taggingGenerator->spGenerator;
+            rstateInfo->setGenerator(taggingGenerator->spGenerator);
+            pstateGenerator = taggingGenerator->spGenerator;
         }
     }
-    return generator;
+    return pstateGenerator;
 }
 }

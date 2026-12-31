@@ -166,17 +166,17 @@ int BGSProcedureDialogueExecState_ProcessLow(void* value, BGSProcessContext* slo
 int BGSProcedureDialogue_Process(const BGSProcedureDialogue* dialogue, BGSProcessContext& arContext)
 {
     BGSProcessParams* keyHolder = arContext.rParams;
-    void* value = arContext.rExecState;
+    void* rexecState = arContext.rExecState;
     void* key = keyHolder->rProcessingActor;
     int kind = Actor_GetProcessLevel(key);
     int result = kind;
     if (kind >= 0) {
         if (kind > 1) {
             if (kind <= 3) {
-                return BGSProcedureDialogueExecState_ProcessLow(value, &arContext);
+                return BGSProcedureDialogueExecState_ProcessLow(rexecState, &arContext);
             }
         } else {
-            result = BGSProcedureDialogueExecState_ProcessHigh(value, &arContext);
+            result = BGSProcedureDialogueExecState_ProcessHigh(rexecState, &arContext);
         }
     }
     return result;

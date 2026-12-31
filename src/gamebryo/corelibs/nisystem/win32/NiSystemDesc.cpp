@@ -85,9 +85,9 @@ NiSystemDesc* NiSystemDesc_ctor(NiSystemDesc* platform)
     SystemInfo kInfo;
     GetSystemInfo(&kInfo);
     platform->m_uiNumLogicalProcessors = kInfo.processors;
-    long long frequency;
-    QueryPerformanceFrequency(&frequency);
-    platform->m_fPCCyclesPerSecond = (float)frequency;
+    long long ticksPerSec;
+    QueryPerformanceFrequency(&ticksPerSec);
+    platform->m_fPCCyclesPerSecond = (float)ticksPerSec;
     return platform;
 }
 }   // namespace ns_NiSystemDesc_ctor

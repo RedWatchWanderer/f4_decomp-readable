@@ -162,16 +162,16 @@ struct BGSProcessContext {
 
 extern "C" void BGSProcedureKeepAnEyeOn_Process(void* self, BGSProcessContext* arContext)
 {
-    Cls* rbp = arContext->rExecState;
-    void* p = rbp->unk08;
+    Cls* rexecState = arContext->rExecState;
+    void* p = rexecState->unk08;
     if (p != nullptr) {
         if (reinterpret_cast<Vtbl*>(*reinterpret_cast<void**>(p))->fn98(p)) {
             goto label_74;
         }
     }
-    BGSProcedureBase_AllocateLocation(self, arContext, 1, &rbp->unk08);
-    BGSProcedureBase_AllocateLocation(self, arContext, 2, &rbp->unk10);
-    p = rbp->unk08;
+    BGSProcedureBase_AllocateLocation(self, arContext, 1, &rexecState->unk08);
+    BGSProcedureBase_AllocateLocation(self, arContext, 2, &rexecState->unk10);
+    p = rexecState->unk08;
     if (p != nullptr) {
         if (reinterpret_cast<Vtbl*>(*reinterpret_cast<void**>(p))->fn98(p)) {
             goto label_74;

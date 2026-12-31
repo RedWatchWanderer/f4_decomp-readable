@@ -205,12 +205,12 @@ struct BSPSysHavokUpdateModifier
 // Runs the base handler and, when it accepts, passes the event to the listener.
 bool BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_RegisterStreamables(Event* arStream)
 {
-    bool handled = NiPSysMeshUpdateModifier_RegisterStreamables(arStream);
-    if (handled && listener)
+    bool breturn = NiPSysMeshUpdateModifier_RegisterStreamables(arStream);
+    if (breturn && listener)
     {
         listener->Handle(arStream);
     }
-    return handled;
+    return breturn;
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_RegisterStreamables
 
@@ -301,12 +301,12 @@ bool BSPSysHavokUpdateModifier::IsEqual(NiObject* apObject)
 {
     BSPSysHavokUpdateModifier* pkObject = (BSPSysHavokUpdateModifier*)apObject;
 
-    bool bEqual = NiPSysMeshUpdateModifier::IsEqual(apObject);
-    if (bEqual)
-        bEqual &= ((!spRotationModifier && !pkObject->spRotationModifier) ||
+    bool bequal = NiPSysMeshUpdateModifier::IsEqual(apObject);
+    if (bequal)
+        bequal &= ((!spRotationModifier && !pkObject->spRotationModifier) ||
                    (spRotationModifier && pkObject->spRotationModifier &&
                     spRotationModifier->IsEqual(pkObject->spRotationModifier)));
-    return bEqual;
+    return bequal;
 }
 
 // @f4 0x141c608c0  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:23
@@ -1077,14 +1077,14 @@ void NiPSysMeshUpdateModifier_dtor(NiPSysMeshUpdateModifier* apThis)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -1108,16 +1108,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier_2(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

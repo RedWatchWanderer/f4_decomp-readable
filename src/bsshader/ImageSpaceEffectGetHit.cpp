@@ -464,12 +464,12 @@ public:
 
 bool ImageSpaceEffectGetHit::UpdateParams(ImageSpaceEffectParam*)
 {
-    ImageSpaceShaderParam* pParam = pShaderInfo->pShaderParam;
-    float fAngle = BSShaderManager_St_fTimerValues_0 * 0.00027777778f * 6.28318f;
+    ImageSpaceShaderParam* pparam = pShaderInfo->pShaderParam;
+    float ftime = BSShaderManager_St_fTimerValues_0 * 0.00027777778f * 6.28318f;
     float fStrength = *(float*)(ImageSpaceManager_pInstance + 0xec);
-    pParam->SetPixelConstant(0, 0.0f, 0.0f, ImageSpaceEffectGetHit_fBlurAmount * ImageSpaceEffectGetHit_fTriggerValue, ImageSpaceEffectGetHit_fTriggerValue);
+    pparam->SetPixelConstant(0, 0.0f, 0.0f, ImageSpaceEffectGetHit_fBlurAmount * ImageSpaceEffectGetHit_fTriggerValue, ImageSpaceEffectGetHit_fTriggerValue);
 
-    pParam->SetPixelConstant(1, sinf(fAngle) * fStrength, cosf(fAngle) * fStrength, 1.0f, 1.0f);
+    pparam->SetPixelConstant(1, sinf(ftime) * fStrength, cosf(ftime) * fStrength, 1.0f, 1.0f);
 
     ImageSpaceEffectBlur_fBlurRadius = 2.0f;
     return true;

@@ -157,7 +157,7 @@ void* BSSimpleList_char_dtor_FileFinder(void*);
 
 void FileFinder_DeleteFileNameList(Object* apFilenameList)
 {
-    void* value3;
+    void* pfilename;
     void* value;
     void* result;
     void* result2;
@@ -182,14 +182,14 @@ void FileFinder_DeleteFileNameList(Object* apFilenameList)
             {
                 goto L_c4;
             }
-            value3 = apFilenameList->m0->m0;
+            pfilename = apFilenameList->m0->m0;
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 value = apFilenameList->m0->m0;
                 result = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                value3 = value;
+                pfilename = value;
             }
-            result2 = MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
+            result2 = MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pfilename, 0);
             if (apFilenameList->m0->m8 != 0)
             {
                 value5 = apFilenameList->m0->m8;
@@ -349,9 +349,9 @@ void FileFinder::CombineFileNames(char* apBase, char* apAddition, char* apOutput
     char pdirectory[260];
     *apOutput = 0;
     _splitpath_s(apBase, 0, 0, pdirectory, 260, 0, 0, 0, 0);
-    size_t len = strlen(pdirectory);
-    if (pdirectory[len - 1] == '\\')
-        pdirectory[len - 1] = 0;
+    size_t ilength = strlen(pdirectory);
+    if (pdirectory[ilength - 1] == '\\')
+        pdirectory[ilength - 1] = 0;
     if (strncmp(apAddition, "..\\", 3) == 0) {
         do {
             char* p = pdirectory;
@@ -647,13 +647,13 @@ void BSSimpleList_char_RemoveAll_FileFinder(ItemList* list, NodeCallback apDeall
 {
     while (list->head != NULL)
     {
-        ListNode* next = list->head->next;
+        ListNode* pkSave = list->head->next;
         list->head->next = NULL;
         if (apDeallocateFn != NULL)
             apDeallocateFn(list->head, apArg);
         else if (list->head != NULL)
             BSSimpleList_char_scalar_deleting_dtor_FileFinder(list->head, 1);
-        list->head = next;
+        list->head = pkSave;
     }
     list->current = NULL;
 }
@@ -704,20 +704,20 @@ struct List {
 
 extern "C" void BSSimpleList_char_RemoveHead_FileFinder(List* self, void (*apDeallocateFn)(void*, void*), void* apArg)
 {
-    Node* node = self->tail;
-    if (node != nullptr) {
-        self->tail = node->prev;
-        self->head = node->next;
-        node->prev = nullptr;
+    Node* pkNext = self->tail;
+    if (pkNext != nullptr) {
+        self->tail = pkNext->prev;
+        self->head = pkNext->next;
+        pkNext->prev = nullptr;
         if (apDeallocateFn != nullptr) {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
             return;
         }
-        BSSimpleList_char_dtor_FileFinder(node);
+        BSSimpleList_char_dtor_FileFinder(pkNext);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
         return;
     }
     self->head = nullptr;

@@ -216,20 +216,20 @@ struct CameraProjection {
 void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const NiBound& kSBound,
                    CameraPoint& kMinBound, CameraPoint& kMaxBound, float fZeroTolerance)
 {
-    const float radius = kSBound.m_fRadius;
+    const float fRadius = kSBound.m_fRadius;
     const CameraPoint center = kSBound.m_kCenter;
-    const CameraPoint delta = center - camera.translation;
+    const CameraPoint kCSmLoc = center - camera.translation;
     const float nearDepth = camera.nearDepth;
     const float reciprocal = 1.0f / (camera.farDepth - nearDepth);
     CameraPoint forward;
     camera.forward.direction(forward);
-    const float depth = delta.dot(forward) - nearDepth;
+    const float depth = kCSmLoc.dot(forward) - nearDepth;
     if (camera.orthographic) {
         kMinBound.z = 0.0f;
         kMaxBound.z = 0.0f;
     } else {
-        kMinBound.z = (depth - radius) * reciprocal;
-        kMaxBound.z = (depth + radius) * reciprocal;
+        kMinBound.z = (depth - fRadius) * reciprocal;
+        kMaxBound.z = (depth + fRadius) * reciprocal;
     }
 
     auto clip = [](float& low, float& high, float minimum) {
@@ -253,16 +253,16 @@ void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const NiBoun
         }
         return false;
     };
-    CameraPoint horizontal;
-    camera.right.direction(horizontal);
-    horizontal *= radius;
-    if (project(center - horizontal, 0, kMinBound.x) &&
-        project(center + horizontal, 0, kMaxBound.x)) {
-        CameraPoint vertical;
-        camera.up.direction(vertical);
-        vertical *= radius;
-        if (project(center - vertical, 1, kMinBound.y) &&
-            project(center + vertical, 1, kMaxBound.y)) {
+    CameraPoint kSphereRight;
+    camera.right.direction(kSphereRight);
+    kSphereRight *= fRadius;
+    if (project(center - kSphereRight, 0, kMinBound.x) &&
+        project(center + kSphereRight, 0, kMaxBound.x)) {
+        CameraPoint sphereUp;
+        camera.up.direction(sphereUp);
+        sphereUp *= fRadius;
+        if (project(center - sphereUp, 1, kMinBound.y) &&
+            project(center + sphereUp, 1, kMaxBound.y)) {
             clip(kMinBound.x, kMaxBound.x, -1.0f);
             clip(kMinBound.y, kMaxBound.y, -1.0f);
             clip(kMinBound.z, kMaxBound.z, 0.0f);

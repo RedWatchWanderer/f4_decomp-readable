@@ -111,15 +111,15 @@ public:
 
 bool TESAmbushPackageData::Compare(TESPackageData* apCompare)
 {
-    TESAmbushPackageData* ambush = dynamic_cast<TESAmbushPackageData*>(apCompare);
-    if (!ambush)
+    TESAmbushPackageData* pcomp = dynamic_cast<TESAmbushPackageData*>(apCompare);
+    if (!pcomp)
         return true;
     if (pAmbushLocation)
     {
-        if (pAmbushLocation->PackageLocation_Compare(ambush->pAmbushLocation))
+        if (pAmbushLocation->PackageLocation_Compare(pcomp->pAmbushLocation))
             return true;
     }
-    else if (ambush->pAmbushLocation)
+    else if (pcomp->pAmbushLocation)
     {
         return true;
     }

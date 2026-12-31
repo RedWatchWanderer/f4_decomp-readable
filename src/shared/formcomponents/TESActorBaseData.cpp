@@ -704,18 +704,18 @@ struct TESActorBaseData
 
 void* TESActorBaseData::GetTemplateForm(int aeFlag)
 {
-    void* p = NULL;
+    void* pretform = NULL;
     bool ok = true;
     if (aeFlag >= 0)
         ok = (actorData_sTemplateUseFlags & (uint16_t)(1 << aeFlag)) != 0;
     if (ok)
     {
         if (ppTemplateFormA)
-            p = ppTemplateFormA[aeFlag];
-        if (!p)
-            p = pBaseTemplateForm;
+            pretform = ppTemplateFormA[aeFlag];
+        if (!pretform)
+            pretform = pBaseTemplateForm;
     }
-    return p;
+    return pretform;
 }
 }   // namespace ns_TESActorBaseData_GetTemplateForm
 
@@ -896,18 +896,18 @@ struct TESActorBaseData {  // src: reasoned
 
 bool TESActorBaseData::TESActorBaseData_GetUsesTemplate()
 {
-    bool found = false;
+    bool btemplated = false;
     if (actorData_sTemplateUseFlags != 0) {
-        found = pBaseTemplateForm != 0;
-        if (!found) {
+        btemplated = pBaseTemplateForm != 0;
+        if (!btemplated) {
             void** p = ppTemplateFormA;
             if (p) {
-                for (uint32_t i = 0; i < 13 && !found; i++)
-                    found = p[i] != 0;
+                for (uint32_t i = 0; i < 13 && !btemplated; i++)
+                    btemplated = p[i] != 0;
             }
         }
     }
-    return found;
+    return btemplated;
 }
 }   // namespace ns_TESActorBaseData_GetUsesTemplate
 
@@ -2643,15 +2643,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_TESGlobal_TESForm_DefaultFormIDResolver_TESGlobal(FormReference<TESGlobal>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<TESGlobal*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_TESGlobal_TESForm_DefaultFormIDResolver_TESGlobal
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -3966,17 +3966,17 @@ struct Cls {
 
 extern "C" bool NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_GetAt(Cls* self, void* key, uint8_t* val)
 {
-    uint32_t hash = reinterpret_cast<uint32_t(*)(Cls*)>(self->vtable[1])(self);
-    void* node = self->buckets[hash];
-    if (node != nullptr) {
+    uint32_t uiIndex = reinterpret_cast<uint32_t(*)(Cls*)>(self->vtable[1])(self);
+    void* pkItem = self->buckets[uiIndex];
+    if (pkItem != nullptr) {
         do {
-            void* value = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 8);
+            void* value = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pkItem) + 8);
             if (reinterpret_cast<bool(*)(Cls*, void*, void*)>(self->vtable[2])(self, key, value)) {
-                *val = *(reinterpret_cast<uint8_t*>(node) + 0x10);
+                *val = *(reinterpret_cast<uint8_t*>(pkItem) + 0x10);
                 return true;
             }
-            node = *reinterpret_cast<void**>(node);
-        } while (node != nullptr);
+            pkItem = *reinterpret_cast<void**>(pkItem);
+        } while (pkItem != nullptr);
     }
     return false;
 }
@@ -4117,18 +4117,18 @@ struct TESLevCharacterTESFormEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 TESLevCharacterTESFormEntry* TESLevCharacterTESFormEntryKernel::BSTScatterTableKernel_GetNewEntry_TESLevCharacter(TESLevCharacterTESFormEntry* apTable)
 {
-    TESLevCharacterTESFormEntry* entry = nullptr;
+    TESLevCharacterTESFormEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESLevCharacter
 
@@ -4467,16 +4467,16 @@ struct PointerMap
 };
 void __thiscall PointerMap::NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll()
 {
-    unsigned int index;
+    unsigned int i;
 
-    for (index = 0; index < this->m_uiHashSize; ++index)
+    for (i = 0; i < this->m_uiHashSize; ++i)
     {
-        while (this->m_ppkHashTable[index] != 0)
+        while (this->m_ppkHashTable[i] != 0)
         {
-            MapEntry* item = this->m_ppkHashTable[index];
-            this->m_ppkHashTable[index] = this->m_ppkHashTable[index]->next;
-            this->ClearValue(item);
-            this->DeleteItem(item);
+            MapEntry* pkSave = this->m_ppkHashTable[i];
+            this->m_ppkHashTable[i] = this->m_ppkHashTable[i]->next;
+            this->ClearValue(pkSave);
+            this->DeleteItem(pkSave);
         }
     }
 
@@ -4560,7 +4560,7 @@ namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt {
 // Reference: FNV nitmapbase.cpp insertion; target key is 64-bit and value is one byte.
 struct Node {Node* next;unsigned __int64 key;unsigned char value;};
 struct Map {virtual void slot0();virtual unsigned int Hash(unsigned __int64);virtual bool Equals(unsigned __int64,unsigned __int64);virtual void Initialize(Node*,unsigned __int64,unsigned char);virtual void ClearValue();virtual Node* Allocate();unsigned int buckets;Node** table;unsigned int count;void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(unsigned __int64,unsigned char);};
-void Map::NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(unsigned __int64 key,unsigned char val){unsigned int index=Hash(key);Node* item=table[index];while(item){if(Equals(key,item->key)){item->value=val;return;}item=item->next;}item=Allocate();Initialize(item,key,val);item->next=table[index];table[index]=item;++count;}
+void Map::NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(unsigned __int64 key,unsigned char val){unsigned int uiIndex=Hash(key);Node* pkItem=table[uiIndex];while(pkItem){if(Equals(key,pkItem->key)){pkItem->value=val;return;}pkItem=pkItem->next;}pkItem=Allocate();Initialize(pkItem,key,val);pkItem->next=table[uiIndex];table[uiIndex]=pkItem;++count;}
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt
 
 // @f4 0x14014c710  bscore/BSTScatterTable.h:1077

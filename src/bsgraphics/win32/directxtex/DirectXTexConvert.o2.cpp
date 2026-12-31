@@ -16,11 +16,11 @@ __m128 DirectX_TableDecodeGamma22(const float* v)
     float f[4];
     _mm_storeu_ps(f, _mm_loadu_ps(v));
     for (int i = 0; i < 4; ++i) {
-        float x = f[i] * f[i] * real_437e0000;
-        uint32_t i2 = static_cast<uint32_t>(x);
+        float f2 = f[i] * f[i] * real_437e0000;
+        uint32_t i2 = static_cast<uint32_t>(f2);
         i2 = std::min(i2, 254u);
-        float frac = x - static_cast<float>(i2);
-        f[i] = (g_fDecodeGamma22[i2 + 1] - g_fDecodeGamma22[i2]) * frac + g_fDecodeGamma22[i2];
+        float fS = f2 - static_cast<float>(i2);
+        f[i] = (g_fDecodeGamma22[i2 + 1] - g_fDecodeGamma22[i2]) * fS + g_fDecodeGamma22[i2];
     }
     return _mm_loadu_ps(f);
 }

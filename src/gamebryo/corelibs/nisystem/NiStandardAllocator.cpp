@@ -194,38 +194,38 @@ void* NiStandardAllocator::Reallocate(void* pvMemory, size_t& stSizeInBytes, siz
         CopySizeBytes(&currentSize, pvMemory);
     }
 
-    bool hasHeader = false;
+    bool bPrependSize = false;
     if (stAlignment == 8 && !bProvideAccurateSizeOnDeallocate && eEventType != MEMORY_EVENT_ALIGNED_ALLOCATE &&
         eEventType != MEMORY_EVENT_ALIGNED_REALLOCATE) {
         stSizeInBytes += sizeof(size_t);
-        hasHeader = true;
+        bPrependSize = true;
     }
 
-    if (currentSize != static_cast<size_t>(-1) && stSizeInBytes <= currentSize && hasHeader) {
+    if (currentSize != static_cast<size_t>(-1) && stSizeInBytes <= currentSize && bPrependSize) {
         stSizeInBytes = currentSize;
         return static_cast<char*>(pvMemory) + sizeof(size_t);
     }
 
-    void* newMemory;
+    void* pvNewMemory;
     if (eEventType != MEMORY_EVENT_ALIGNED_ALLOCATE && eEventType != MEMORY_EVENT_ALIGNED_REALLOCATE &&
         (currentSize <= 0x100 || stSizeInBytes <= 0x100)) {
         stSizeInBytes -= sizeof(size_t);
-        newMemory = Allocate(stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcFile, iLine, pcFunction);
-        hasHeader = false;
+        pvNewMemory = Allocate(stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcFile, iLine, pcFunction);
+        bPrependSize = false;
         if (currentSize != static_cast<size_t>(-1)) {
-            memcpy_s(newMemory, stSizeInBytes, static_cast<char*>(pvMemory) + sizeof(size_t), currentSize - sizeof(size_t));
+            memcpy_s(pvNewMemory, stSizeInBytes, static_cast<char*>(pvMemory) + sizeof(size_t), currentSize - sizeof(size_t));
             Deallocate(pvMemory, eEventType, currentSize);
         }
     } else {
-        newMemory = NiExternalAlignedRealloc(pvMemory, stSizeInBytes, stAlignment);
+        pvNewMemory = NiExternalAlignedRealloc(pvMemory, stSizeInBytes, stAlignment);
     }
 
-    if (newMemory && hasHeader) {
+    if (pvNewMemory && bPrependSize) {
         size_t storedSize = stSizeInBytes;
-        CopySizeBytes(newMemory, &storedSize);
-        newMemory = static_cast<char*>(newMemory) + sizeof(size_t);
+        CopySizeBytes(pvNewMemory, &storedSize);
+        pvNewMemory = static_cast<char*>(pvNewMemory) + sizeof(size_t);
     }
-    return newMemory;
+    return pvNewMemory;
 }
 }   // namespace ns_NiStandardAllocator_Reallocate
 
@@ -450,8 +450,8 @@ void* NiStandardAllocator_GetSmallAllocator()
 // @f4 0x141b40fc0  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:357
 extern "C" uint64_t NiStandardAllocator_GetSizeFromAddress(const uint8_t* self)
 {
-    uint64_t value;
-    uint8_t* bytes = reinterpret_cast<uint8_t*>(&value);
+    uint64_t stSize;
+    uint8_t* bytes = reinterpret_cast<uint8_t*>(&stSize);
     bytes[0] = self[0];
     bytes[1] = self[1];
     bytes[2] = self[2];
@@ -460,7 +460,7 @@ extern "C" uint64_t NiStandardAllocator_GetSizeFromAddress(const uint8_t* self)
     bytes[5] = self[5];
     bytes[6] = self[6];
     bytes[7] = self[7];
-    return value;
+    return stSize;
 }
 
 // @f4 0x141b41010  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:383

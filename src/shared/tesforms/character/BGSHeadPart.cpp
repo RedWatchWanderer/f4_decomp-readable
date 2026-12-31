@@ -587,25 +587,25 @@ bool IsSelectedValue(int value)
 // Maps a compact index to the nth head-part type that is its own unique type.
 unsigned int BGSHeadPart_GetUniqueHeadPartTypeAtIndex(unsigned int auiIndex)
 {
-    int uniqueSeen = 0;
-    unsigned int result = 10;
-    int type = 0;
+    int uicursor = 0;
+    unsigned int eret = 10;
+    int i = 0;
 
     do
     {
-        if ((unsigned int)type >= 0xA)
+        if ((unsigned int)i >= 0xA)
             break;
-        if (type > 0 && (type <= 4 || type == 6 || (unsigned int)(type - 8) <= 1))
+        if (i > 0 && (i <= 4 || i == 6 || (unsigned int)(i - 8) <= 1))
         {
-            if (uniqueSeen == (int)auiIndex)
-                result = (unsigned int)type;
+            if (uicursor == (int)auiIndex)
+                eret = (unsigned int)i;
             else
-                ++uniqueSeen;
+                ++uicursor;
         }
-        ++type;
-    } while (result == 10);
+        ++i;
+    } while (eret == 10);
 
-    return result;
+    return eret;
 }
 
 // @f4 0x140566ca0  shared/tesforms/character/BGSHeadPart.cpp:340

@@ -1694,15 +1694,15 @@ inline bool IsObject(const ScriptVariable* value)
 
 bool BSScript_TypeTraits_ActiveEffect_TypeMatches(const ScriptVariable* akVar)
 {
-    const bool isObject = IsObject(akVar);
-    if (isObject)
+    const bool bisObj = IsObject(akVar);
+    if (bisObj)
     {
         ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
         if (object && BSScript_Object_pHandlePolicy->IsType(0xa3, BSScript_Object_GetHandle(object)))
             return true;
         return false;
     }
-    return isObject;
+    return bisObj;
 }
 }   // namespace ns_BSScript_TypeTraits_ActiveEffect_TypeMatches
 

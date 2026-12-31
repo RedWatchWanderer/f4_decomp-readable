@@ -104,9 +104,9 @@ public:
 };
 
 void AlchemyItem::CopyWeightFromComponent(BaseFormComponent* apCopyFC) {
-    TESWeightForm* weightForm = dynamic_cast<TESWeightForm*>(apCopyFC);
-    if (weightForm) {
-        weight = weightForm->weight;
+    TESWeightForm* pCopy = dynamic_cast<TESWeightForm*>(apCopyFC);
+    if (pCopy) {
+        weight = pCopy->weight;
     }
 }
 }   // namespace ns_TESWeightForm_CopyComponent

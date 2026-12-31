@@ -7449,16 +7449,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSShaderTextureSet_operator_assign_Actor(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -13622,9 +13622,9 @@ typedef BSTTuple<IMovementPlayIdleResult*, BSTSmartPointer<IMovementPlayIdleResu
 template <>
 // src: PC_PDB_2019 0x140dea580
 void BSTArray<IdleEntry, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount) {
-    IdleEntry* first = static_cast<IdleEntry*>(data) + aiStartIndex;
+    IdleEntry* ploc = static_cast<IdleEntry*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
-        first[i].~IdleEntry();
+        ploc[i].~IdleEntry();
 }
 }   // namespace ns_BSTArray_DestructItems_IMovementPlayIdleResult
 

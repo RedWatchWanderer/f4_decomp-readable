@@ -4350,10 +4350,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 
 bool BGSLoadGameBuffer_LoadFormID_BGSArtObject(void* a_stream, BGSArtObject** a_spell)
 {
-	uint32_t formID = 0;
-	bool result = BGSLoadGameBuffer_LoadFormID(a_stream, &formID);
-	*a_spell = dynamic_cast<BGSArtObject*>(TESForm_GetFormByNumericID(formID));
-	return result;
+	uint32_t iformID = 0;
+	bool bresult = BGSLoadGameBuffer_LoadFormID(a_stream, &iformID);
+	*a_spell = dynamic_cast<BGSArtObject*>(TESForm_GetFormByNumericID(iformID));
+	return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSArtObject
 
@@ -5355,9 +5355,9 @@ void ActorWardHealthChannel_Actor_float_operator_call(uint64_t* field, uint8_t* 
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWardHealthChannel(Object* object, uint8_t abAllowEventQueuesC)
 {
-    float result;
-    ActorWardHealthChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown020, &result);
-    float copy = result;
+    float val;
+    ActorWardHealthChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown020, &val);
+    float copy = val;
     object->unknown018 = *(uint32_t*)&copy;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWardHealthChannel

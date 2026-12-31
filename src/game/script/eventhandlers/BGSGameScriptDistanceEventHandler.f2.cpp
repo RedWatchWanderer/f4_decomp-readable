@@ -63,16 +63,16 @@ bool GameScript::Internal::DistanceEventData::Update(BSScript::IObjectHandlePoli
     if (!GetObjectA(hObj2, aHandlePolicy, pobj2Refr))
         return false;
 
-    float fCurDistanceSq = FLT_MAX;
+    float testDistanceSq = FLT_MAX;
     if (pobj1Refr && pobj2Refr) {
-        fCurDistanceSq = TESObjectREFR_GetDistanceSqFromReference(pobj1Refr, pobj2Refr, true, false, true);
+        testDistanceSq = TESObjectREFR_GetDistanceSqFromReference(pobj1Refr, pobj2Refr, true, false, true);
     } else if (!pobj1Refr && !pobj2Refr) {
         return false;
     }
 
-    if ((eEventType == kEventType_LessThan && fCurDistanceSq != FLT_MAX && fCurDistanceSq <= fDistanceSq) ||
-        (eEventType == kEventType_GreaterThan && (fCurDistanceSq == FLT_MAX || fCurDistanceSq >= fDistanceSq))) {
-        std_Func_class_operator_call_DistanceEventData(&aSendEventFunctor, pObject, pobj1Refr, pobj2Refr, sqrtf(fCurDistanceSq), eEventType);
+    if ((eEventType == kEventType_LessThan && testDistanceSq != FLT_MAX && testDistanceSq <= fDistanceSq) ||
+        (eEventType == kEventType_GreaterThan && (testDistanceSq == FLT_MAX || testDistanceSq >= fDistanceSq))) {
+        std_Func_class_operator_call_DistanceEventData(&aSendEventFunctor, pObject, pobj1Refr, pobj2Refr, sqrtf(testDistanceSq), eEventType);
         return true;
     }
     return false;

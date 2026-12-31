@@ -72,14 +72,14 @@ void printHknpShapeInfo(const hknpShape& s)
     const float y = maxY - minY;
     const float minXY = !(x >= y) ? x : y;
     const float z = maxZ - minZ;
-    float minExtent = !(z >= minXY) ? z : (!(x >= y) ? x : y);
-    float maxExtent = z > (x > y ? x : y) ? z : (x > y ? x : y);
+    float allMin = !(z >= minXY) ? z : (!(x >= y) ? x : y);
+    float allMax = z > (x > y ? x : y) ? z : (x > y ? x : y);
     const float diameter = 2.0f * s.m_convexRadius;
-    minExtent -= diameter;
-    maxExtent -= diameter;
-    printf(str_min_f, minExtent);
-    printf(str_max_f, maxExtent);
-    printf(str_max_min_f, maxExtent / minExtent);
+    allMin -= diameter;
+    allMax -= diameter;
+    printf(str_min_f, allMin);
+    printf(str_max_f, allMax);
+    printf(str_max_min_f, allMax / allMin);
 
     if (s.getType() == hknpShapeType::CONVEX)
     {
@@ -113,22 +113,22 @@ void printHknpShapeInfo(const hknpShape& s)
 
         printf(str_nVerts_d, count);
 
-        hkVector4f extent;
-        coreAabb.getExtents(extent);
+        hkVector4f aabbLen;
+        coreAabb.getExtents(aabbLen);
         const hkSimdFloat32 minVertexExtent =
-            extent.getComponent<0>().isLess(extent.getComponent<1>().isLess(extent.getComponent<2>())
-                                                ? extent.getComponent<1>()
-                                                : extent.getComponent<2>())
-                ? extent.getComponent<0>()
-                : (extent.getComponent<1>().isLess(extent.getComponent<2>()) ? extent.getComponent<1>()
-                                                                          : extent.getComponent<2>());
+            aabbLen.getComponent<0>().isLess(aabbLen.getComponent<1>().isLess(aabbLen.getComponent<2>())
+                                                ? aabbLen.getComponent<1>()
+                                                : aabbLen.getComponent<2>())
+                ? aabbLen.getComponent<0>()
+                : (aabbLen.getComponent<1>().isLess(aabbLen.getComponent<2>()) ? aabbLen.getComponent<1>()
+                                                                          : aabbLen.getComponent<2>());
         const hkSimdFloat32 maxVertexExtent =
-            extent.getComponent<0>().isGreater(extent.getComponent<1>().isGreater(extent.getComponent<2>())
-                                                   ? extent.getComponent<1>()
-                                                   : extent.getComponent<2>())
-                ? extent.getComponent<0>()
-                : (extent.getComponent<1>().isGreater(extent.getComponent<2>()) ? extent.getComponent<1>()
-                                                                             : extent.getComponent<2>());
+            aabbLen.getComponent<0>().isGreater(aabbLen.getComponent<1>().isGreater(aabbLen.getComponent<2>())
+                                                   ? aabbLen.getComponent<1>()
+                                                   : aabbLen.getComponent<2>())
+                ? aabbLen.getComponent<0>()
+                : (aabbLen.getComponent<1>().isGreater(aabbLen.getComponent<2>()) ? aabbLen.getComponent<1>()
+                                                                             : aabbLen.getComponent<2>());
         printf(str_o_min_f, minVertexExtent.getReal());
         printf(str_o_max_f, maxVertexExtent.getReal());
         printf(str_other_min_max_f, maxVertexExtent.getReal() / minVertexExtent.getReal());

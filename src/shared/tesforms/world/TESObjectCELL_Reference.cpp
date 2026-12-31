@@ -5933,14 +5933,14 @@ uint64_t QueuedNodeAttaches_dtor(uint64_t self)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -5964,16 +5964,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL_Reference(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -6620,34 +6620,34 @@ void BSSimpleList_AddTail(RefList* self, const RefHandle& item, RefAllocFn apAll
 {
     if (item.handle.value != 0)
     {
-        RefList* last = self;
+        RefList* pkCur = self;
         RefList** next = &self->m_pkNext;
         if (*next)
         {
             do
             {
-                last = *next;
-                next = &last->m_pkNext;
+                pkCur = *next;
+                next = &pkCur->m_pkNext;
             } while (*next);
         }
 
-        if (last->m_item.handle.value != 0)
+        if (pkCur->m_item.handle.value != 0)
         {
             if (apAllocateFn)
             {
                 RefHandle copy = item;
-                last->m_pkNext = apAllocateFn(&copy, apArg);
+                pkCur->m_pkNext = apAllocateFn(&copy, apArg);
             }
             else
             {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 RefList* node = (RefList*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x10, 0, false);
-                last->m_pkNext = node ? InitRefListNode(node, item) : node;
+                pkCur->m_pkNext = node ? InitRefListNode(node, item) : node;
             }
         }
         else
-            last->m_item = item;
+            pkCur->m_item = item;
     }
 }
 }   // namespace ns_BSSimpleList_AddTail
@@ -6675,19 +6675,19 @@ extern "C" ListNode* BSPointerAllocator_Allocate(void* pool);
 // Appends the value to the list.  src: reasoned name
 void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_AddTail(ValueList* self, void** element)
 {
-    ListNode* node = BSPointerAllocator_Allocate(&self->count);
+    ListNode* pkNode = BSPointerAllocator_Allocate(&self->count);
 
-    node->value = *element;
-    node->next = NULL;
-    node->prev = self->tail;
+    pkNode->value = *element;
+    pkNode->next = NULL;
+    pkNode->prev = self->tail;
 
     if (self->tail != NULL)
-        self->tail->next = node;
+        self->tail->next = pkNode;
     else
-        self->head = node;
+        self->head = pkNode;
 
     ++self->count;
-    self->tail = node;
+    self->tail = pkNode;
 }
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_AddTail
 
@@ -6716,14 +6716,14 @@ extern ListNode* BSPointerAllocator_Allocate(unsigned int* pool);
 // Appends a node holding a counted reference to the list.
 void NiTPointerListBase_AddTail_BSMultiBound(List* list, BSMultiBound** element)
 {
-    ListNode* node = BSPointerAllocator_Allocate(&list->count);
-    BSMultiBound* old = node->item;
+    ListNode* pkNode = BSPointerAllocator_Allocate(&list->count);
+    BSMultiBound* old = pkNode->item;
     BSMultiBound* item = *element;
     if (old != item) {
         if (item) {
             _InterlockedIncrement(&item->m_uiRefCount);
         }
-        node->item = item;
+        pkNode->item = item;
         if (old) {
             unsigned int newRefCount = _InterlockedDecrement(&old->m_uiRefCount);
             if (newRefCount == 0) {
@@ -6731,15 +6731,15 @@ void NiTPointerListBase_AddTail_BSMultiBound(List* list, BSMultiBound** element)
             }
         }
     }
-    node->next = 0;
-    node->previous = list->tail;
+    pkNode->next = 0;
+    pkNode->previous = list->tail;
     if (list->tail) {
-        list->tail->next = node;
+        list->tail->next = pkNode;
     } else {
-        list->head = node;
+        list->head = pkNode;
     }
     ++list->count;
-    list->tail = node;
+    list->tail = pkNode;
 }
 }   // namespace ns_NiTPointerListBase_AddTail_BSMultiBound
 
@@ -7310,9 +7310,9 @@ typedef std::unique_ptr<QueuedNodeAttaches> Attachment;
 template<>
 // src: PC_PDB_2019 0x1403e89d0
 void BSTArray<Attachment, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount) {
-    Attachment* next = static_cast<Attachment*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~Attachment();
+    Attachment* ploc = static_cast<Attachment*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~Attachment();
 }
 }   // namespace ns_BSTArray_DestructItems_QueuedNodeAttaches
 
@@ -7458,18 +7458,18 @@ struct BSMultiBoundNodeBSPointerHandleTESObjectREFRBSUntypedPointerHandle215Entr
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSMultiBoundNodeBSPointerHandleTESObjectREFRBSUntypedPointerHandle215Entry* BSMultiBoundNodeBSPointerHandleTESObjectREFRBSUntypedPointerHandle215EntryKernel::BSTScatterTableKernel_GetNewEntry_BSMultiBoundNode_BSPointerHandle(BSMultiBoundNodeBSPointerHandleTESObjectREFRBSUntypedPointerHandle215Entry* apTable)
 {
-    BSMultiBoundNodeBSPointerHandleTESObjectREFRBSUntypedPointerHandle215Entry* entry = nullptr;
+    BSMultiBoundNodeBSPointerHandleTESObjectREFRBSUntypedPointerHandle215Entry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSMultiBoundNode_BSPointerHandle
 
@@ -7492,19 +7492,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_TESObjectREFR_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectREFR_BSTSetKeyValuePolicy
 
@@ -7526,18 +7526,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_BSTTuple_BSPointerHandle(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTTuple_BSPointerHandle
 
@@ -7564,18 +7564,18 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiNodeEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiNodeEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiNodeEntryKernel::BSTScatterTableKernel_GetNewEntry_BSPointerHandle_NiNode(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiNodeEntry* apTable)
 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiNodeEntry* entry = nullptr;
+    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiNodeEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPointerHandle_NiNode
 
@@ -7602,18 +7602,18 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215TESFormEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleTESObjectREFRBSUntypedPointerHandle215TESFormEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215TESFormEntryKernel::BSTScatterTableKernel_GetNewEntry_BSPointerHandle_TESForm(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215TESFormEntry* apTable)
 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215TESFormEntry* entry = nullptr;
+    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215TESFormEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPointerHandle_TESForm
 
@@ -7640,18 +7640,18 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerBSMultiBoun
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerBSMultiBoundNodeEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerBSMultiBoundNodeEntryKernel::BSTScatterTableKernel_GetNewEntry_NiPointer_BSMultiBoundNode(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerBSMultiBoundNodeEntry* apTable)
 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerBSMultiBoundNodeEntry* entry = nullptr;
+    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerBSMultiBoundNodeEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiPointer_BSMultiBoundNode
 
@@ -9424,10 +9424,10 @@ struct BSNonReentrantSpinLock_TryLock_Lock
 
 bool BSNonReentrantSpinLock_TryLock_Lock::BSNonReentrantSpinLock_TryLock()
 {
-    bool taken = _InterlockedCompareExchange(&state, 1, 0) == 0;
-    if (taken)
+    bool bresult = _InterlockedCompareExchange(&state, 1, 0) == 0;
+    if (bresult)
         _mm_mfence();
-    return taken;
+    return bresult;
 }
 
 // @f4 0x1403eaed0  bscore/BSTObjectArena.h:555

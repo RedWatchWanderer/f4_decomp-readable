@@ -885,14 +885,14 @@ BSGraphics::StructuredBuffer* BSDistantObjectInstanceRenderer::CreateVisibilityB
     const unsigned count = apInstanceData->instanceCount;
     MemoryManager* memory = MemoryManager::GetSingleton();
     const size_t bytes = static_cast<size_t>(count) * sizeof(unsigned);
-    unsigned* indices = static_cast<unsigned*>(memory->GetThreadScrapHeap()->Allocate(bytes, 8));
-    for (unsigned index = 0; index < apInstanceData->instanceCount; ++index)
-        indices[index] = index;
+    unsigned* pbuf = static_cast<unsigned*>(memory->GetThreadScrapHeap()->Allocate(bytes, 8));
+    for (unsigned i = 0; i < apInstanceData->instanceCount; ++i)
+        pbuf[i] = i;
 
-    BSGraphics::StructuredBuffer* buffer = BSGraphics_gRenderer.CreateStructuredBuffer(
-        sizeof(unsigned), apInstanceData->instanceCount, true, true, indices, false, false);
-    MemoryManager::GetSingleton()->GetThreadScrapHeap()->Deallocate(indices);
-    return buffer;
+    BSGraphics::StructuredBuffer* presult = BSGraphics_gRenderer.CreateStructuredBuffer(
+        sizeof(unsigned), apInstanceData->instanceCount, true, true, pbuf, false, false);
+    MemoryManager::GetSingleton()->GetThreadScrapHeap()->Deallocate(pbuf);
+    return presult;
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_CreateVisibilityBuffer
 

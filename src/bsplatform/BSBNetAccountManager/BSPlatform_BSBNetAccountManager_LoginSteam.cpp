@@ -68,8 +68,8 @@ BNetResult BSBNetAccountManager::LoginSteam(uint8_t* apAppTicket, uint64_t auiTi
     }
     pSession = 0;
     if (pPlatform && pPlatform->bInitialized) {
-        uint64_t reqId = LoginSteamAsync(apAppTicket, auiTicketSize, std::bind(&BSBNetAccountManager::LoginSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = LoginSteamAsync(apAppTicket, auiTicketSize, std::bind(&BSBNetAccountManager::LoginSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(6);

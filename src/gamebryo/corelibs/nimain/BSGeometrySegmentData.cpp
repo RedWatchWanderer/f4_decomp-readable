@@ -1040,16 +1040,16 @@ struct BSGeometrySegmentData_EnableAllSegments_Struct {
 
 extern "C" void BSGeometrySegmentData_EnableAllSegments(BSGeometrySegmentData_EnableAllSegments_Struct* self)
 {
-    uint32_t i = 0;
+    uint32_t uiarrayIndex = 0;
     if (self->count > 0) {
         do {
-            uint8_t* entry = reinterpret_cast<uint8_t*>(self->data) + static_cast<uint64_t>(i) * 0x14;
+            uint8_t* entry = reinterpret_cast<uint8_t*>(self->data) + static_cast<uint64_t>(uiarrayIndex) * 0x14;
             if (entry[0x10] >= 1) {
                 entry[0x10] = 0;
                 self->unk3c = 1;
             }
-            ++i;
-        } while (i < self->count);
+            ++uiarrayIndex;
+        } while (uiarrayIndex < self->count);
     }
 }
 
@@ -1082,8 +1082,8 @@ public:
 // src: PC_PDB_2019 0x141b9cd40
 void BSGeometrySegmentData::DisableAllSegments()
 {
-    for (unsigned int i = 0; i < uiTotalNumSegments; ++i) {
-        unsigned char& count = pSegments[i].disableCount;
+    for (unsigned int uiarrayIndex = 0; uiarrayIndex < uiTotalNumSegments; ++uiarrayIndex) {
+        unsigned char& count = pSegments[uiarrayIndex].disableCount;
         const unsigned char previous = count;
         if (count == 0) {
             ++count;
@@ -2703,12 +2703,12 @@ void BSGeometrySegmentData::BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled(
         AddRangeToDrawData(pSegments[auiArrayIndex].first, pSegments[auiArrayIndex].count);
         return;
     }
-    unsigned int numPrimitives = pSegments[auiArrayIndex].numPrimitives;
-    if (numPrimitives != 0)
+    unsigned int uichildCount = pSegments[auiArrayIndex].numPrimitives;
+    if (uichildCount != 0)
     {
-        unsigned int start = auiArrayIndex + 1;
-        unsigned int end = start + numPrimitives;
-        for (unsigned int index = start; index < end; ++index)
+        unsigned int uistartChildArrayIndex = auiArrayIndex + 1;
+        unsigned int uiendChildArrayIndex = uistartChildArrayIndex + uichildCount;
+        for (unsigned int index = uistartChildArrayIndex; index < uiendChildArrayIndex; ++index)
             BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled(index);
     }
 }
@@ -2810,21 +2810,21 @@ void BSGeometrySegmentData::MergeOverlappingDraws()
     if (uiNumDraws <= 1)
         return;
 
-    for (unsigned int i = uiNumDraws - 1; i > 0; i--)
+    for (unsigned int uidrawIndex = uiNumDraws - 1; uidrawIndex > 0; uidrawIndex--)
     {
-        unsigned int curStart = pSegmentDrawData[i].uiStartIndex / 3;
-        DrawData* pPrev = &pSegmentDrawData[i - 1];
-        unsigned int prevEnd = pSegmentDrawData[i - 1].uiStartIndex / 3 + pPrev->uiNumPrimitives;
+        unsigned int uicurrentStartPrimitive = pSegmentDrawData[uidrawIndex].uiStartIndex / 3;
+        DrawData* rprevDrawData = &pSegmentDrawData[uidrawIndex - 1];
+        unsigned int uiprevEndPrimitive = pSegmentDrawData[uidrawIndex - 1].uiStartIndex / 3 + rprevDrawData->uiNumPrimitives;
 
-        if (prevEnd < curStart)
+        if (uiprevEndPrimitive < uicurrentStartPrimitive)
             continue;
 
-        unsigned int curEnd = curStart + pSegmentDrawData[i].uiNumPrimitives;
-        unsigned int start = pPrev->uiStartIndex < pSegmentDrawData[i].uiStartIndex ? pPrev->uiStartIndex : pSegmentDrawData[i].uiStartIndex;
-        unsigned int end = prevEnd > curEnd ? prevEnd : curEnd;
+        unsigned int uicurrentEndPrimitive = uicurrentStartPrimitive + pSegmentDrawData[uidrawIndex].uiNumPrimitives;
+        unsigned int start = rprevDrawData->uiStartIndex < pSegmentDrawData[uidrawIndex].uiStartIndex ? rprevDrawData->uiStartIndex : pSegmentDrawData[uidrawIndex].uiStartIndex;
+        unsigned int end = uiprevEndPrimitive > uicurrentEndPrimitive ? uiprevEndPrimitive : uicurrentEndPrimitive;
 
-        pPrev->uiStartIndex = start;
-        pPrev->uiNumPrimitives = end - start / 3;
+        rprevDrawData->uiStartIndex = start;
+        rprevDrawData->uiNumPrimitives = end - start / 3;
         uiNumDraws--;
     }
 }
@@ -4961,9 +4961,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractV
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_BSFixedString_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_BSTScatterTableHeapAllocator
 

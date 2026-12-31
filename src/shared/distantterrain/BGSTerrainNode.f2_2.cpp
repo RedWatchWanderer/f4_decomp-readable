@@ -50,12 +50,12 @@ public:
 // src: PC_PDB_2019 0x1407c7210
 bool BGSTerrainNode::ShouldSplitTerrain(const NiPoint3& aViewPosition)
 {
-    const unsigned int uiSize = GetSize();
-    if (uiSize == pManager->uiMinLOD)
+    const unsigned int uilevel = GetSize();
+    if (uilevel == pManager->uiMinLOD)
         return false;
     if (pManager->bForceLOD)
     {
-        if (uiSize != pManager->uiForcedLOD)
+        if (uilevel != pManager->uiForcedLOD)
             return true;
         return false;
     }
@@ -63,7 +63,7 @@ bool BGSTerrainNode::ShouldSplitTerrain(const NiPoint3& aViewPosition)
         return true;
     const float fCellSize = BGSTerrainNode_fCellWidth;
     const NiPoint3 kMin(sBaseCellX * fCellSize, sBaseCellY * fCellSize, 0.0f);
-    const float fHalfSize = uiSize * fCellSize * 0.5f;
+    const float fHalfSize = uilevel * fCellSize * 0.5f;
     const NiPoint3 kCenter = kMin + NiPoint3(fHalfSize, fHalfSize, 0.0f);
     const NiPoint3 kDiff = kCenter - kMin;
     const float fSplitDistance = sqrtf(kDiff.x * kDiff.x + kDiff.y * kDiff.y + kDiff.z * kDiff.z) * BGSTerrainNode_Settings_fSplitDistanceMult;

@@ -189,58 +189,58 @@ enum ScriptFormType {
 // src: PC_PDB_2019 0x1412e1dc0
 bool GameScript::HandlePolicy::HandleIsType(unsigned auiType, unsigned __int64 auiHandle) const
 {
-    bool matches = false;
+    bool bretVal = false;
     if (auiHandle != EmptyHandle()) {
         if (auiType == ~0u) {
-            matches = true;
+            bretVal = true;
         } else {
             unsigned short kind = static_cast<unsigned short>(auiHandle >> 48);
             if (kind == 0) {
                 unsigned short aliasID = static_cast<unsigned short>(auiHandle >> 32);
-                bool hasAlias = aliasID != 0xffff;
+                bool bisAlias = aliasID != 0xffff;
                 if (auiType != baseAlias) {
                     if (auiType == refAlias || auiType == locationAlias || auiType == refCollectionAlias) {
-                        if (hasAlias) {
-                            BGSBaseAlias *alias = GameScript_GetAlias(aliasID, static_cast<unsigned>(auiHandle));
-                            if (alias) {
+                        if (bisAlias) {
+                            BGSBaseAlias *pbaseAlias = GameScript_GetAlias(aliasID, static_cast<unsigned>(auiHandle));
+                            if (pbaseAlias) {
                                 if (auiType == locationAlias)
-                                    matches = BGSLocAlias_IsLocAlias_TESQuest(alias) != 0;
+                                    bretVal = BGSLocAlias_IsLocAlias_TESQuest(pbaseAlias) != 0;
                                 else if (auiType == refCollectionAlias)
-                                    matches = BGSRefCollectionAlias_IsRefCollectionAlias(alias) != 0;
+                                    bretVal = BGSRefCollectionAlias_IsRefCollectionAlias(pbaseAlias) != 0;
                                 else if (auiType == refAlias)
-                                    matches = BGSRefAlias_IsRefAlias(alias) != 0;
+                                    bretVal = BGSRefAlias_IsRefAlias(pbaseAlias) != 0;
                             }
                         }
                     } else if (auiType != activeEffect && auiType != inputEnableLayer) {
                         if (auiType == 0) {
-                            matches = !hasAlias;
-                        } else if (!hasAlias) {
-                            int form = TESForm_GetFormTypeByNumericID(static_cast<unsigned>(auiHandle));
-                            matches = static_cast<unsigned>(form) == auiType;
-                            if (!matches) {
+                            bretVal = !bisAlias;
+                        } else if (!bisAlias) {
+                            int eformType = TESForm_GetFormTypeByNumericID(static_cast<unsigned>(auiHandle));
+                            bretVal = static_cast<unsigned>(eformType) == auiType;
+                            if (!bretVal) {
                                 switch (auiType) {
-                                case keyword: matches = form == locationRefType; break;
-                                case activator: matches = form == talkingActivator || form == flora || form == furniture; break;
-                                case miscItem: matches = form == key || form == constructibleObject || form == soulGem; break;
-                                case staticObject: matches = form == movableStatic; break;
-                                case reference: matches = TESObjectREFR_IsReferenceFormType(form); break;
+                                case keyword: bretVal = eformType == locationRefType; break;
+                                case activator: bretVal = eformType == talkingActivator || eformType == flora || eformType == furniture; break;
+                                case miscItem: bretVal = eformType == key || eformType == constructibleObject || eformType == soulGem; break;
+                                case staticObject: bretVal = eformType == movableStatic; break;
+                                case reference: bretVal = TESObjectREFR_IsReferenceFormType(eformType); break;
                                 }
                             }
                         }
                     }
                 } else {
-                    matches = hasAlias;
+                    bretVal = bisAlias;
                 }
             } else if (kind == 1) {
-                matches = auiType == 0 || auiType == reference;
+                bretVal = auiType == 0 || auiType == reference;
             } else if (kind == 2) {
-                matches = auiType == activeEffect;
+                bretVal = auiType == activeEffect;
             } else if (kind == 3) {
-                matches = auiType == inputEnableLayer;
+                bretVal = auiType == inputEnableLayer;
             }
         }
     }
-    return matches;
+    return bretVal;
 }
 }   // namespace ns_GameScript_HandlePolicy_HandleIsType
 
@@ -575,9 +575,9 @@ uint64_t GameScript_HandlePolicy_GetHandleScriptsMovedFrom(uint64_t self, uint64
 {
     const uint64_t callResult1 = reinterpret_cast<HandlePolicy*>(self)->Invoke();
     if (!(static_cast<uint32_t>((ahNewHandle >> 0x30)) != 1)) {
-        const uint64_t callResult2 = GameScript_GetInventoryObjectRefr((ahNewHandle >> 0x20), static_cast<uint32_t>(ahNewHandle));
-        if (!(callResult2 == 0)) {
-            const uint32_t value4 = *reinterpret_cast<const uint32_t*>(callResult2 + 0x14);
+        const uint64_t poriginalRef = GameScript_GetInventoryObjectRefr((ahNewHandle >> 0x20), static_cast<uint32_t>(ahNewHandle));
+        if (!(poriginalRef == 0)) {
+            const uint32_t value4 = *reinterpret_cast<const uint32_t*>(poriginalRef + 0x14);
             return (static_cast<uint64_t>(value4) | 0xffff00000000ULL);
         }
         return callResult1;
@@ -1021,9 +1021,9 @@ uint64_t GameScript_HandlePolicy_GetHandleForAliasID(uint16_t ausAliasID, uint32
 extern "C" uint64_t GameScript_HandlePolicy_GetHandleForInventoryID(uint16_t cx, uint32_t edx)
 {
     uint64_t low = static_cast<uint64_t>(edx);
-    uint64_t high = static_cast<uint64_t>(cx) << 32;
+    uint64_t uishiftedUniqueID = static_cast<uint64_t>(cx) << 32;
 
-    uint64_t combined = high | low;
+    uint64_t combined = uishiftedUniqueID | low;
     uint64_t mask = 0x1000000000000ULL;
 
     return combined | mask;
@@ -1034,9 +1034,9 @@ namespace ns_GameScript_HandlePolicy_GetHandleForActiveEffectID {
 extern "C" uint64_t GameScript_HandlePolicy_GetHandleForActiveEffectID(uint16_t ausEffectID, uint32_t auiTargetFormID)
 {
     uint64_t low = static_cast<uint64_t>(auiTargetFormID);
-    uint64_t high = static_cast<uint64_t>(ausEffectID) << 32;
+    uint64_t uishiftedEffectID = static_cast<uint64_t>(ausEffectID) << 32;
 
-    uint64_t combined = low | high;
+    uint64_t combined = low | uishiftedEffectID;
     uint64_t mask = 0x2000000000000ULL;
 
     return combined | mask;
@@ -1280,39 +1280,39 @@ bool GameScript_BaseHandleReaderWriter_WriteHandle(RecordHandler* handler, Recor
 {
     uint16_t kind = (uint16_t)(packed >> 48);
     uint16_t sub = 0;
-    uint32_t code = 0;
-    bool flag = true;
+    uint32_t uiprimaryID = 0;
+    bool bprimaryIDIsForm = true;
 
     if (kind == 0)
     {
         sub = (uint16_t)(packed >> 32);
-        code = (uint32_t)packed;
+        uiprimaryID = (uint32_t)packed;
     }
     else if (kind == 1)
     {
         sub = (uint16_t)(packed >> 32);
-        code = (uint32_t)packed;
+        uiprimaryID = (uint32_t)packed;
     }
     else if (kind == 2)
     {
         sub = (uint16_t)(packed >> 32);
-        code = (uint32_t)packed;
+        uiprimaryID = (uint32_t)packed;
     }
     else if (kind == 3)
     {
-        flag = false;
-        code = (uint32_t)packed;
+        bprimaryIDIsForm = false;
+        uiprimaryID = (uint32_t)packed;
     }
 
-    bool ok = writeWord(stream, kind) && writeWord(stream, sub);
+    bool bretVal = writeWord(stream, kind) && writeWord(stream, sub);
 
-    if (flag)
+    if (bprimaryIDIsForm)
     {
-        if (ok && handler->unk28(stream, code))
+        if (bretVal && handler->unk28(stream, uiprimaryID))
             return true;
         return false;
     }
-    if (ok && BSStorage_Write_unsigned_int(stream, code) == 0)
+    if (bretVal && BSStorage_Write_unsigned_int(stream, uiprimaryID) == 0)
         return true;
     return false;
 }
@@ -1328,18 +1328,18 @@ extern "C" bool GameScript_BaseHandleReaderWriter_ReadHandle(BaseHandleReaderWri
 {
     void* rcx = self->unk08;
     void** vtbl = *reinterpret_cast<void***>(rcx);
-    void* rsi = reinterpret_cast<void*(*)(void*)>(vtbl[6])(rcx);
+    void* emptyHandle = reinterpret_cast<void*(*)(void*)>(vtbl[6])(rcx);
     void** selfVtbl = *reinterpret_cast<void***>(self);
-    void* local = rsi;
-    bool bl = reinterpret_cast<bool(*)(void*, void*, void**)>(selfVtbl[4])(self, aStorage, &local);
+    void* saveHandle = emptyHandle;
+    bool retVal = reinterpret_cast<bool(*)(void*, void*, void**)>(selfVtbl[4])(self, aStorage, &saveHandle);
     void* rcx2 = self->unk08;
     void** vtbl2 = *reinterpret_cast<void***>(rcx2);
-    void* rax = reinterpret_cast<void*(*)(void*, void*)>(vtbl2[11])(rcx2, local);
+    void* rax = reinterpret_cast<void*(*)(void*, void*)>(vtbl2[11])(rcx2, saveHandle);
     *arObjHandle = rax;
-    if (rax == rsi) {
-        *arObjHandle = local;
+    if (rax == emptyHandle) {
+        *arObjHandle = saveHandle;
     }
-    return bl;
+    return retVal;
 }
 }   // namespace ns_GameScript_BaseHandleReaderWriter_ReadHandle
 
@@ -1404,29 +1404,29 @@ public:
 // src: PC_PDB_2019 0x1412e4690
 bool GameScript::BaseHandleReaderWriter::ReadHandleNoRemap(const BSStorage& aStorage, uint64_t& arObjHandle) const
 {
-    uint16_t usType = 0;
-    uint16_t usSecondaryID = 0;
+    uint16_t handleType = 0;
+    uint16_t secondaryID = 0;
     uint32_t primaryID = 0;
-    bool bResult = ReadValue(aStorage, usType);
-    const bool bIsHandle = usType != 3;
-    bResult = bResult && ReadValue(aStorage, usSecondaryID);
-    if (bIsHandle)
-        bResult = bResult && ReadFormID(aStorage, primaryID);
+    bool retVal = ReadValue(aStorage, handleType);
+    const bool primaryIDIsForm = handleType != 3;
+    retVal = retVal && ReadValue(aStorage, secondaryID);
+    if (primaryIDIsForm)
+        retVal = retVal && ReadFormID(aStorage, primaryID);
     else
-        bResult = bResult && ReadValue(aStorage, primaryID);
-    if (bResult) {
-        if (usType == 1)
-            arObjHandle = primaryID | ((uint64_t)usSecondaryID << 32) | 0x1000000000000ULL;
-        else if (usType == 2)
-            arObjHandle = primaryID | ((uint64_t)usSecondaryID << 32) | 0x2000000000000ULL;
-        else if (usType == 0)
-            arObjHandle = primaryID | ((uint64_t)usSecondaryID << 32);
-        else if (usType == 3)
+        retVal = retVal && ReadValue(aStorage, primaryID);
+    if (retVal) {
+        if (handleType == 1)
+            arObjHandle = primaryID | ((uint64_t)secondaryID << 32) | 0x1000000000000ULL;
+        else if (handleType == 2)
+            arObjHandle = primaryID | ((uint64_t)secondaryID << 32) | 0x2000000000000ULL;
+        else if (handleType == 0)
+            arObjHandle = primaryID | ((uint64_t)secondaryID << 32);
+        else if (handleType == 3)
             arObjHandle = primaryID | 0x3000000000000ULL;
     } else {
         arObjHandle = TheHandlePolicy.EmptyHandle();
     }
-    return bResult;
+    return retVal;
 }
 }   // namespace ns_GameScript_BaseHandleReaderWriter_ReadHandleNoRemap
 
@@ -1590,12 +1590,12 @@ bool GameScript::DataFileHandleReaderWriter::ReadFormID(BSStorage* arkStorage, u
     BSStorageDefs::ErrorCode status = arkStorage->vft->Read(arkStorage, 4, (unsigned __int8*)&formID);
     if (status == BSStorageDefs::ERROR_NONE)
         *aruiFormID = formID;
-    bool success = (status == BSStorageDefs::ERROR_NONE);
-    if (success)
+    bool bretVal = (status == BSStorageDefs::ERROR_NONE);
+    if (bretVal)
         TESForm_AddCompileIndex(aruiFormID, rkDestFile);
     else
         *aruiFormID = 0;
-    return success;
+    return bretVal;
 }
 }   // namespace ns_GameScript_DataFileHandleReaderWriter_ReadFormID
 
@@ -2693,11 +2693,11 @@ public:
 
 void HandlerOwner::MagicTarget_ForEachActiveEffect_GameScript_FindActiveEffectFunctor(void* a_argument)
 {
-    NestedHandler* handler = GetHandler();
-    if (handler) {
-        ++handler->depth;
-        handler->BSTArray_ForEach_FindActiveEffectFunctor(a_argument);
-        --handler->depth;
+    NestedHandler* plist = GetHandler();
+    if (plist) {
+        ++plist->depth;
+        plist->BSTArray_ForEach_FindActiveEffectFunctor(a_argument);
+        --plist->depth;
     }
 }
 
@@ -4471,18 +4471,18 @@ struct UInt64UintEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UInt64UintEntry* UInt64UintEntryKernel::GetNewEntry(UInt64UintEntry* apTable)
 {
-    UInt64UintEntry* entry = nullptr;
+    UInt64UintEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_uint
 
@@ -4509,18 +4509,18 @@ struct UInt64BoolEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UInt64BoolEntry* UInt64BoolEntryKernel::GetNewEntry(UInt64BoolEntry* apTable)
 {
-    UInt64BoolEntry* entry = nullptr;
+    UInt64BoolEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_bool
 

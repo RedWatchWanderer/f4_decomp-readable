@@ -233,8 +233,8 @@ extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* shape
 
 NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_AABB(const void* arShape1, const AABB* arShape2, const NiPoint3& arDirection) {
     NiPoint3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1, arDirection);
-    NiPoint3 pointB = arShape2->Support(-arDirection);
-    return support1 - pointB;
+    NiPoint3 support2 = arShape2->Support(-arDirection);
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_AABB
 
@@ -378,10 +378,10 @@ struct ShapeB {
 Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
     Vec3 supA = arShape1.pt;
     Vec3 negDir = -arDirection;
-    Vec3 supB = arShape2.box.Support(negDir);
-    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) supB += arShape2.sweep1;
-    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) supB += arShape2.sweep2;
-    return supA - supB;
+    Vec3 support2 = arShape2.box.Support(negDir);
+    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep1;
+    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep2;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB
 
@@ -805,8 +805,8 @@ struct ShapeB {
 Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
     Vec3 supA = arShape1.pt;
     Vec3 negDir = -arDirection;
-    Vec3 supB = arShape2.Support(negDir);
-    return supA - supB;
+    Vec3 support2 = arShape2.Support(negDir);
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB_2
 

@@ -1262,9 +1262,9 @@ protected:
 bool AttackWinEndHandler::executeHandler(Actor& arActor, const BSFixedString& arPayload)
 {
     const BGSEquipIndex equipIndex = GetMeleeEquipIndexFromPayload();
-    const ATTACK_STATE_ENUM eState = arActor.GetAttackState(equipIndex);
-    if (eState != ATTACK_STATE_NONE)
-        arActor.SetAttackState(equipIndex, eState > ATTACK_STATE_BOW_DRAW ? ATTACK_STATE_BOW_FOLLOW_THROUGH : ATTACK_STATE_FOLLOW_THROUGH);
+    const ATTACK_STATE_ENUM eattackState = arActor.GetAttackState(equipIndex);
+    if (eattackState != ATTACK_STATE_NONE)
+        arActor.SetAttackState(equipIndex, eattackState > ATTACK_STATE_BOW_DRAW ? ATTACK_STATE_BOW_FOLLOW_THROUGH : ATTACK_STATE_FOLLOW_THROUGH);
     return true;
 }
 }   // namespace ns_AttackWinEndHandler_executeHandler
@@ -5802,11 +5802,11 @@ uint64_t Actor_GetCharController(uint64_t);
 
 uint8_t EnableCharacterPitchHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t callResult1 = Actor_GetCharController(arActor);
-    if (callResult1 == 0) {
+    const uint64_t pcon = Actor_GetCharController(arActor);
+    if (pcon == 0) {
         return 1;
     }
-    *reinterpret_cast<uint32_t*>(callResult1 + 0x300) = (*reinterpret_cast<const uint32_t*>(callResult1 + 0x300) | 0x2000000);
+    *reinterpret_cast<uint32_t*>(pcon + 0x300) = (*reinterpret_cast<const uint32_t*>(pcon + 0x300) | 0x2000000);
     return 1;
 }
 }   // namespace ns_EnableCharacterPitchHandler_executeHandler
@@ -5817,12 +5817,12 @@ uint64_t Actor_GetCharController(uint64_t);
 
 uint8_t DisableCharacterPitchHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t callResult1 = Actor_GetCharController(arActor);
-    if (callResult1 == 0) {
+    const uint64_t pcon = Actor_GetCharController(arActor);
+    if (pcon == 0) {
         return 1;
     }
-    *reinterpret_cast<uint32_t*>(callResult1 + 0x300) = (*reinterpret_cast<const uint32_t*>(callResult1 + 0x300) & 0xfdffffffu);
-    *reinterpret_cast<uint32_t*>(callResult1 + 0x334) = 0;
+    *reinterpret_cast<uint32_t*>(pcon + 0x300) = (*reinterpret_cast<const uint32_t*>(pcon + 0x300) & 0xfdffffffu);
+    *reinterpret_cast<uint32_t*>(pcon + 0x334) = 0;
     return 1;
 }
 }   // namespace ns_DisableCharacterPitchHandler_executeHandler

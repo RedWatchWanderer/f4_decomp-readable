@@ -823,10 +823,10 @@ struct TargetOwner {
 // The child's target if it has one; otherwise the owner's own lookup unless detached.
 void* TargetOwner::ShaderReferenceEffect_GetAttachRoot()
 {
-    void* result = child ? child->GetTarget() : 0;
-    if (!result && !IsDetached())
-        result = ReferenceEffect_GetAttachRoot();
-    return result;
+    void* presult = child ? child->GetTarget() : 0;
+    if (!presult && !IsDetached())
+        presult = ReferenceEffect_GetAttachRoot();
+    return presult;
 }
 
 // @f4 0x140c80fe0  game/magic/ShaderReferenceEffect.cpp:733

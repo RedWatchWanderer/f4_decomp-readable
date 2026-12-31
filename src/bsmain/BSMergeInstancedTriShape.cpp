@@ -254,14 +254,14 @@ struct Counter {
 
 // Returns three times the sum of the first counts when bit 7 is set.
 int32_t Counter::BSMergeInstancedTriShape_GetStartIndex(uint32_t flags) const {
-    int32_t total = 0;
+    int32_t startPrimitive = 0;
     if ((flags & 0x80) > 0) {
-        uint32_t count = flags & ~0x80u;
-        for (uint32_t i = 0; i < count; ++i) {
-            total += counts[i];
+        uint32_t activeindex = flags & ~0x80u;
+        for (uint32_t i = 0; i < activeindex; ++i) {
+            startPrimitive += counts[i];
         }
     }
-    return total * 3;
+    return startPrimitive * 3;
 }
 
 // @f4 0x141cd8040  bsmain/BSMergeInstancedTriShape.cpp:228
@@ -428,11 +428,11 @@ public:
 // src: PC_PDB_2019 0x141cd82f0
 bool BSMergeInstancedTriShape::GetRenderable(unsigned int auiLODMode, unsigned int auiFadeLOD, bool abMeshLODFade)
 {
-    bool lodRenderable = GetNumPrimitivesAtLodMode(auiLODMode) != 0;
+    bool bmeshlodtorender = GetNumPrimitivesAtLodMode(auiLODMode) != 0;
     bool fadeRenderable = abMeshLODFade;
     if (abMeshLODFade)
         fadeRenderable = GetNumPrimitivesAtLodMode(auiFadeLOD) != 0;
-    return lodRenderable || fadeRenderable;
+    return bmeshlodtorender || fadeRenderable;
 }
 }   // namespace ns_BSMergeInstancedTriShape_GetRenderable
 

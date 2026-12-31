@@ -118,15 +118,15 @@ bool BSOcclusionShape::TestQuadVisible(const NiFrustumPlanes& aViewPlanes, NiPoi
           if (aViewPlanes.m_uiActivePlanes & uiPlaneBit)
           {
               const NiPlane& kPlane = aViewPlanes.m_akCullingPlanes[iPlane];
-              bool bAllNegative = true;
+              bool ballneg = true;
               for (int iVertex = 0; iVertex < 4; ++iVertex)
               {
                   if (kPlane.Distance(apQuadPoints[iVertex]) >= 0.0f)
-                      bAllNegative = false;
+                      ballneg = false;
                   else
                       ivertNegativeFlag[iVertex] = ivertNegativeFlag[iVertex] | (1 << iPlane);
               }
-              if (bAllNegative)
+              if (ballneg)
                   return false;
           }
       }
@@ -143,31 +143,31 @@ bool BSOcclusionShape::TestQuadVisible(const NiFrustumPlanes& aViewPlanes, NiPoi
 
 
           bool bIntersects = true;
-          unsigned int uiCrossed = uiStartFlag ^ uiEndFlag;
-          if ((uiCrossed & uiCrossed))
+          unsigned int uitestplanes = uiStartFlag ^ uiEndFlag;
+          if ((uitestplanes & uitestplanes))
           {
               const NiPoint3& kStart = apQuadPoints[uiStart];
-              NiPoint3 kDirection = apQuadPoints[uiEnd] - kStart;
+              NiPoint3 klinev = apQuadPoints[uiEnd] - kStart;
               bIntersects = false;
-              unsigned int uiBit = 1;
-              for (unsigned int uiPlane = 0; uiPlane < 6 && !bIntersects; ++uiPlane, uiBit <<= 1)
+              unsigned int ishift = 1;
+              for (unsigned int uiPlane = 0; uiPlane < 6 && !bIntersects; ++uiPlane, ishift <<= 1)
               {
-                  if (Cond_1(uiBit, aViewPlanes, uiCrossed))
+                  if (Cond_1(ishift, aViewPlanes, uitestplanes))
                   {
                       const NiPlane& kPlane = aViewPlanes.m_akCullingPlanes[uiPlane];
                       NiPoint3 kOnPlane = kPlane.m_kNormal * kPlane.m_fConstant;
-                      float fDenominator = kPlane.m_kNormal.Dot(kDirection);
+                      float fDenominator = kPlane.m_kNormal.Dot(klinev);
                       if (fDenominator != 0.0f)
                       {
                           float fFraction = kPlane.m_kNormal.Dot(kOnPlane - kStart) / fDenominator;
                           if (fFraction >= 0.0f && fFraction <= 1.0f)
                           {
-                              NiPoint3 kHit = kDirection * fFraction + kStart;
-                              unsigned int uiOtherBit = 1;
+                              NiPoint3 kHit = klinev * fFraction + kStart;
+                              unsigned int uitshift = 1;
                               bool bInside = true;
-                              for (unsigned int uiOther = 0; uiOther < 6 && bInside; ++uiOther, uiOtherBit <<= 1)
+                              for (unsigned int uitplane = 0; uitplane < 6 && bInside; ++uitplane, uitshift <<= 1)
                               {
-                                  if ((uiOtherBit & aViewPlanes.m_uiActivePlanes) && uiOther != uiPlane && aViewPlanes.m_akCullingPlanes[uiOther].Distance(kHit) < 0.0f)
+                                  if ((uitshift & aViewPlanes.m_uiActivePlanes) && uitplane != uiPlane && aViewPlanes.m_akCullingPlanes[uitplane].Distance(kHit) < 0.0f)
                                       bInside = false;
                               }
                               bIntersects = bInside;
@@ -191,22 +191,22 @@ bool BSOcclusionShape::TestQuadVisible(const NiFrustumPlanes& aViewPlanes, NiPoi
     kRayStart = kNearPlane.m_kNormal * kNearPlane.m_fConstant;
     kRayEnd = kRayStart + kNearPlane.m_kNormal;
     kRayDirection = kRayEnd - kRayStart;
-    NiPoint3 kQuadNormal = (apQuadPoints[1] - apQuadPoints[0]).UnitCross(apQuadPoints[2] - apQuadPoints[1]);
-    float fDenominator = kQuadNormal.Dot(kRayDirection);
+    NiPoint3 kpnorm = (apQuadPoints[1] - apQuadPoints[0]).UnitCross(apQuadPoints[2] - apQuadPoints[1]);
+    float fDenominator = kpnorm.Dot(kRayDirection);
     if (fDenominator != 0.0f)
     {
-        float fFraction = kQuadNormal.Dot(apQuadPoints[0] - kRayStart) / fDenominator;
+        float fFraction = kpnorm.Dot(apQuadPoints[0] - kRayStart) / fDenominator;
         if (fFraction > 0.0f)
         {
             NiPoint3 kHit = kRayDirection * fFraction + kRayStart;
-            NiPoint3 kCenter = (apQuadPoints[0] + apQuadPoints[1] + apQuadPoints[2] + apQuadPoints[3]) * 0.25f;
-            NiPoint3 kOffset = kHit - kCenter;
+            NiPoint3 kquadcenter = (apQuadPoints[0] + apQuadPoints[1] + apQuadPoints[2] + apQuadPoints[3]) * 0.25f;
+            NiPoint3 kvect = kHit - kquadcenter;
             NiPoint3 kSecondSide = apQuadPoints[2] - apQuadPoints[1];
             float fSecondLength = kSecondSide.UnitizeGetLength();
-            float fSecondDistance = fabsf(kSecondSide.Dot(kOffset));
+            float fSecondDistance = fabsf(kSecondSide.Dot(kvect));
             NiPoint3 kFirstSide = apQuadPoints[1] - apQuadPoints[0];
             float fFirstLength = kFirstSide.UnitizeGetLength();
-            float fFirstDistance = fabsf(kFirstSide.Dot(kOffset));
+            float fFirstDistance = fabsf(kFirstSide.Dot(kvect));
             bVisible = fSecondDistance <= fSecondLength * 0.5f && fFirstDistance <= fFirstLength * 0.5f;
         }
     }

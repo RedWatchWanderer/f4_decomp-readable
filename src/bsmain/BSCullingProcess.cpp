@@ -1415,37 +1415,37 @@ __forceinline BSCuller *AllocateCuller(void *apStorage) {
 // src: PC_PDB_2019 0x141ccdcc0
 void BSCullingGroup::AddP1(BSGeometry *apGeom, const NiBound &aBound, bool abStartAlpha,
                            bool abNoSortAlpha, bool abStopAlpha, CullingJob::SubGroup *apSubGroup) {
-  int iStart = -1;
-  BSCuller *pCuller = apSubGroup ? apSubGroup->pCurrent : pCurP1;
+  int istartat = -1;
+  BSCuller *pp1 = apSubGroup ? apSubGroup->pCurrent : pCurP1;
   do {
-    if (pCuller->uiCount >= 512) {
+    if (pp1->uiCount >= 512) {
       if (apSubGroup) {
-        pCuller = AllocateCuller(BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Reserve(&apSubGroup->kCullers));
-        apSubGroup->pCurrent = pCuller;
+        pp1 = AllocateCuller(BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Reserve(&apSubGroup->kCullers));
+        apSubGroup->pCurrent = pp1;
       } else {
-        pCuller = AllocateCuller(BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Reserve(&kP1GeomCuller));
-        pCurP1 = pCuller;
+        pp1 = AllocateCuller(BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Reserve(&kP1GeomCuller));
+        pCurP1 = pp1;
       }
-      pCuller->bIgnorePrecull = bIgnorePrecull;
-      XMFLOAT4A *dst = pCuller->kPlanes.planes;
+      pp1->bIgnorePrecull = bIgnorePrecull;
+      XMFLOAT4A *dst = pp1->kPlanes.planes;
       for (int i = 0; i < 6; i++)
         _mm_store_ps(&dst[i].x, _mm_load_ps(&pCullingPlanes.planes[i].x));
-      pCuller->pCompoundFrustum = pCompoundFrustum;
+      pp1->pCompoundFrustum = pCompoundFrustum;
     }
     if (abStartAlpha) {
-      pCuller->bAlphaStarted = true;
-      pCuller->bNoSortAlpha = abNoSortAlpha;
+      pp1->bAlphaStarted = true;
+      pp1->bNoSortAlpha = abNoSortAlpha;
     }
-    iStart = BSCuller_Add(pCuller, (NiAVObject *)apGeom, aBound, iStart);
+    istartat = BSCuller_Add(pp1, (NiAVObject *)apGeom, aBound, istartat);
     if (abStopAlpha) {
-      if (pCuller->bAlphaStarted) {
-        pCuller->bAlphaStarted = false;
-        pCuller->bNoSortAlpha = false;
+      if (pp1->bAlphaStarted) {
+        pp1->bAlphaStarted = false;
+        pp1->bNoSortAlpha = false;
       } else {
-        pCuller->bAlphaStopped = true;
+        pp1->bAlphaStopped = true;
       }
     }
-  } while (iStart >= 0);
+  } while (istartat >= 0);
 }
 }   // namespace ns_BSCullingGroup_AddP1
 
@@ -3382,14 +3382,14 @@ extern "C" void CullingJob_SubGroupScrapHeap_dtor(void* self)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiAccumulator_operator_assign_BSCullingProcess(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -3414,16 +3414,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5183,10 +5183,10 @@ struct ItemArray {
 // Ends count elements starting at an index, dropping the objects they hold.
 void ItemArray::BSTArray_DestructItems_CullingJob(uint32_t index, uint32_t count)
 {
-    Item* item = &data[index];
+    Item* ploc = &data[index];
     for (uint32_t i = 0; i < count; ++i) {
-        item->~Item();
-        ++item;
+        ploc->~Item();
+        ++ploc;
     }
 }
 
@@ -5281,21 +5281,21 @@ struct ScatterTable
 
 ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(ScatterEntry* apTable)
 {
-    ScatterEntry* entry = 0;
+    ScatterEntry* presult = 0;
     if (freeCount)
     {
         const uint32_t mask = capacity - 1;
         do
         {
             freeHint = (freeHint - 1) & mask;
-            ScatterEntry* candidate = &apTable[freeHint];
-            if (candidate->next == 0)
-                entry = candidate;
+            ScatterEntry* pentry = &apTable[freeHint];
+            if (pentry->next == 0)
+                presult = pentry;
         }
-        while (!entry);
+        while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_bool
 

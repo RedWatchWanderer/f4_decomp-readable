@@ -268,11 +268,11 @@ extern bool ImageSpaceEffectHDR_UsePipboyScreenMask;
 // src: PC_PDB_2019 0x142875c10
 bool DOFIsActive()
 {
-    const bool bSpecialMode = (unsigned int)(BSShaderManager_St_uiCameraInWaterState - 1) <= 1;
+    const bool bcameraPartiallyUnderwater = (unsigned int)(BSShaderManager_St_uiCameraInWaterState - 1) <= 1;
     ImageSpaceState* pState = ImageSpaceManager_pInstance;
-    const bool bBlur = pState->fBlurRadius > 0.0f;
-    const bool bTarget = pState->pTarget ? pState->pTarget->fStrength > 0.0f : false;
-    if (!(pState->fNearBlur > 0.0f) && !((bBlur || bTarget) && !bSpecialMode))
+    const bool baboveWaterDOFEnabled = pState->fBlurRadius > 0.0f;
+    const bool bunderWaterDOFEnabled = pState->pTarget ? pState->pTarget->fStrength > 0.0f : false;
+    if (!(pState->fNearBlur > 0.0f) && !((baboveWaterDOFEnabled || bunderWaterDOFEnabled) && !bcameraPartiallyUnderwater))
         return false;
     return bScreenSpaceBokeh_uValue_str && pState->bEnabled && pState->iMode == 0 && ImageSpaceEffectHDR_UsePipboyScreenMask;
 }

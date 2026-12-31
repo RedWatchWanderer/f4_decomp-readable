@@ -4429,10 +4429,10 @@ public:
 // src: PC_PDB_2019 0x141377f20
 bool BaseCallbackAdapter::Save(BSStorage& arStorage) const
 {
-    int type = HasCallback() ? GetType() : 0;
-    uint8_t code = (uint8_t)type;
+    int ecallbackType = HasCallback() ? GetType() : 0;
+    uint8_t code = (uint8_t)ecallbackType;
     bool result = arStorage.Write(code) == 0;
-    if (result && type) {
+    if (result && ecallbackType) {
         result = SaveCallback(arStorage) && BSStorage_Write_unsigned_int(&arStorage, data) == 0;
     }
     return result;
@@ -4959,17 +4959,17 @@ const char* BSFixedString_QString(void* self);
 
 bool ValidateUserLogName(void* asLogName)
 {
-    bool valid = true;
+    bool bretVal = true;
     const char* s = BSFixedString_QString(asLogName);
-    while (*s && valid) {
-        char c = *s;
-        if (isalnum(c) || c == ' ' || c == '_')
-            valid = true;
+    while (*s && bretVal) {
+        char ccurChar = *s;
+        if (isalnum(ccurChar) || ccurChar == ' ' || ccurChar == '_')
+            bretVal = true;
         else
-            valid = false;
+            bretVal = false;
         ++s;
     }
-    return valid;
+    return bretVal;
 }
 }   // namespace ns_ValidateUserLogName
 
@@ -6472,10 +6472,10 @@ void BSTArray_ForEach_EffectEventRelayFunctor(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_EffectEventRelayFunctor(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_EffectEventRelayFunctor(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_EffectEventRelayFunctor
@@ -11527,9 +11527,9 @@ struct ScriptVisitor {
 uint32_t ScriptVisitor::EffectEventRelayFunctor_operator_call(NativeObject* const& arspEffect) {
     if (arspEffect && arspEffect->bindingCount) {
         ObjectHandlePolicy* policy = vm->dispatch->GetHandlePolicy(vm);
-        const uint64_t handle = policy->dispatch->GetHandle(policy, 0xa3, arspEffect);
+        const uint64_t hobjHandle = policy->dispatch->GetHandle(policy, 0xa3, arspEffect);
         ScriptVm* runtime = vm;
-        runtime->dispatch->DispatchEvent(runtime, handle, this, event, arguments, &state);
+        runtime->dispatch->DispatchEvent(runtime, hobjHandle, this, event, arguments, &state);
     }
     return BSContainer::Continue;
 }
@@ -14450,10 +14450,10 @@ struct PagedBuffer
 
 Position PagedBuffer::BSTObjectArena_End_BSScript() const
 {
-    unsigned char* where = start;
-    if (page && where >= page->data + 0x100 && page->next)
-        where = page->next->data;
-    return Position(where, 0);
+    unsigned char* pcurrPos = start;
+    if (page && pcurrPos >= page->data + 0x100 && page->next)
+        pcurrPos = page->next->data;
+    return Position(pcurrPos, 0);
 }
 }   // namespace ns_BSTObjectArena_End_Object
 
@@ -14982,18 +14982,18 @@ struct BSFixedStringBSScript_ErrorLoggerEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSScript_ErrorLoggerEntry* BSFixedStringBSScript_ErrorLoggerEntryKernel::GetNewEntry(BSFixedStringBSScript_ErrorLoggerEntry* apTable)
 {
-    BSFixedStringBSScript_ErrorLoggerEntry* entry = nullptr;
+    BSFixedStringBSScript_ErrorLoggerEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_ErrorLogger
 
@@ -16400,7 +16400,7 @@ namespace ns_BSTCommonMessageQueue_Pop {
 struct LockedCaller;
 typedef bool (*LocalFn)(LockedCaller* self, void* arg);
 struct LockedCaller { LocalFn* vtable; volatile long lock; bool CallLocked(void* arg); };
-bool LockedCaller::CallLocked(void* aMessage) { for (;;) { bool got = _InterlockedCompareExchange(&lock, 1, 0) == 0; if (got) break; } _mm_mfence(); bool r = vtable[6](this, aMessage); _mm_mfence(); _InterlockedCompareExchange(&lock, 0, 1); return r; }
+bool LockedCaller::CallLocked(void* aMessage) { for (;;) { bool got = _InterlockedCompareExchange(&lock, 1, 0) == 0; if (got) break; } _mm_mfence(); bool bResult = vtable[6](this, aMessage); _mm_mfence(); _InterlockedCompareExchange(&lock, 0, 1); return bResult; }
 }   // namespace ns_BSTCommonMessageQueue_Pop
 
 // @f4 0x141383090  bssystem/BSTMessageQueue.h:97
@@ -16428,10 +16428,10 @@ bool Queue::BSTCommonMessageQueue_Push(const void* aMessage)
 		acquired = _InterlockedCompareExchange(&lock, 1, 0) == 0;
 	} while (!acquired);
 	_mm_mfence();
-	bool result = PushInternal(aMessage);
+	bool bResult = PushInternal(aMessage);
 	_mm_mfence();
 	_InterlockedCompareExchange(&lock, 0, 1);
-	return result;
+	return bResult;
 }
 }   // namespace ns_BSTCommonMessageQueue_Push
 

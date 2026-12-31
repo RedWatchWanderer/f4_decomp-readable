@@ -34,15 +34,15 @@ float NiSqrDistance_Compute_NiPoint3_NiSegment(const NiPoint3& kPnt, const Segme
         float yy = kSeg->dir.y * kSeg->dir.y;
         float zz = kSeg->dir.z * kSeg->dir.z;
         float xx = kSeg->dir.x * kSeg->dir.x;
-        float len2 = xx + yy + zz;
-        if (dot >= len2)
+        float fLenSqr = xx + yy + zz;
+        if (dot >= fLenSqr)
         {
             *fSegParam = 1.0f;
             d = d - kSeg->dir;
         }
         else
         {
-            float u = dot / len2;
+            float u = dot / fLenSqr;
             *fSegParam = u;
             d = d - kSeg->dir * u;
         }

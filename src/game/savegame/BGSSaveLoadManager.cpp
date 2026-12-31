@@ -185,8 +185,8 @@ void BGSSaveLoadManager_GetSaveDirectoryPath(BGSSaveLoadManager* self, void* apD
 void BGSSaveLoadManager_GetFullFileName(void* object, const char* source, char* buffer)
 {
     strcpy_s(buffer, 0x104, source);
-    size_t length = strlen(buffer);
-    if (length < 4 || _stricmp(buffer + length - 4, ".fos") != 0)
+    size_t ilength = strlen(buffer);
+    if (ilength < 4 || _stricmp(buffer + ilength - 4, ".fos") != 0)
         strcat_s(buffer, 0x104, ".fos");
 }
 
@@ -1346,17 +1346,17 @@ extern void BGSSaveLoadManager_RemovePlayerID(BGSSaveLoadManager* aThis, uint64_
 bool BGSSaveLoadManager::UpdatePlayerIDUsed(uint64_t aPlayerID)
 {
     uint64_t buildID = SaveGameListBuildID;
-    bool result = false;
+    bool bremoved = false;
     if (!bIsSaveListBuilt || buildID != aPlayerID)
         BGSSaveLoadManager_BuildSaveGameList(this, aPlayerID);
     if (iSize == 0)
     {
         BGSSaveLoadManager_RemovePlayerID(this, aPlayerID);
-        result = true;
+        bremoved = true;
     }
     if (aPlayerID != buildID)
         BGSSaveLoadManager_BuildSaveGameList(this, buildID);
-    return result;
+    return bremoved;
 }
 }   // namespace ns_BGSSaveLoadManager_UpdatePlayerIDUsed
 
@@ -1365,13 +1365,13 @@ extern char str_empty_38[];
 
 void BGSSaveLoadManager_ScrubFileName(void* unused, char* text)
 {
-    size_t length = strlen(text);
-    uint32_t index = 0;
-    if (length != 0)
+    size_t ilength = strlen(text);
+    uint32_t i = 0;
+    if (ilength != 0)
     {
         do
         {
-            uint32_t pos = index;
+            uint32_t pos = i;
             char current = text[pos];
             if (current < 0)
             {
@@ -1381,8 +1381,8 @@ void BGSSaveLoadManager_ScrubFileName(void* unused, char* text)
             {
                 text[pos] = (text[pos] == '"') ? (char)(0x27) : ' ';
             }
-            ++index;
-        } while ((size_t)index < length);
+            ++i;
+        } while ((size_t)i < ilength);
     }
 }
 
@@ -1501,8 +1501,8 @@ extern void* imp_strcpy_s;
 void BGSSaveLoadManager_GetPlayerLocationName(char* self, char* apLocationName)
 {
     char* value1 = pPlayer_2;
-    char* result2 = TESObjectREFR_GetMapNameForLocation(value1);
-    char* result3 = BGSLocalizedString_QString(result2);
+    char* rstrMap = TESObjectREFR_GetMapNameForLocation(value1);
+    char* result3 = BGSLocalizedString_QString(rstrMap);
     reinterpret_cast<void (*)(char*, uint32_t, char*)>(imp_strcpy_s)(apLocationName, 0x104, result3);
 }
 }   // namespace ns_BGSSaveLoadManager_GetPlayerLocationName
@@ -4132,8 +4132,8 @@ struct TimeHolder {
 int SaveFileSort(TimeHolder* object, TimeHolder* other)
 {
     FILETIME firstTime = object->time;
-    FILETIME secondTime = other->time;
-    return CompareFileTime(&firstTime, &secondTime);
+    FILETIME time2 = other->time;
+    return CompareFileTime(&firstTime, &time2);
 }
 
 // @f4 0x140cf4900  bsmain/BSQueuedResourceCollection.h:216
@@ -8239,9 +8239,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 template <class T, class Allocator>
 void BSTArray<T, Allocator>::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    T* item = static_cast<T*>(this->data) + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++item)
-        item->~T();
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~T();
 }
 
 template void BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::DestructItems(uint32_t, uint32_t);
@@ -8268,10 +8268,10 @@ struct BSScript_VariableArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void BSScript_VariableArrayScrap::BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSScript_Variable* item = &static_cast<BSScript_Variable*>(data)[aiStartIndex];
+    BSScript_Variable* ploc = &static_cast<BSScript_Variable*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->BSScript_MergedBoundScript_dtor();
-        ++item;
+        ploc->BSScript_MergedBoundScript_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_DestructItems
@@ -8486,18 +8486,18 @@ struct UintBSFixedStringEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSFixedStringEntry* UintBSFixedStringEntryKernel::GetNewEntry(UintBSFixedStringEntry* apTable)
 {
-    UintBSFixedStringEntry* entry = nullptr;
+    UintBSFixedStringEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSFixedString
 
@@ -8520,19 +8520,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BGSLocation_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSLocation_BSTSetKeyValuePolicy
 
@@ -8559,18 +8559,18 @@ struct UInt64BSFixedStringEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UInt64BSFixedStringEntry* UInt64BSFixedStringEntryKernel::GetNewEntry(UInt64BSFixedStringEntry* apTable)
 {
-    UInt64BSFixedStringEntry* entry = nullptr;
+    UInt64BSFixedStringEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_BSFixedString
 
@@ -8593,14 +8593,14 @@ void* SavefileMetadata::GetPlayerID()
     if (cached != 0)
         return cached;
 
-    void* result = 0;
+    void* playerID = 0;
     if (unk00[0] != 0)
     {
         char* separator = strpbrk((char*)unk00, str_empty_36);
         if (separator != 0)
-            result = TranslateFileIDToPlayerID_char((uint64_t)(separator + 1));
+            playerID = TranslateFileIDToPlayerID_char((uint64_t)(separator + 1));
     }
-    return result;
+    return playerID;
 }
 }   // namespace ns_SavefileMetadata_GetPlayerID
 
@@ -8684,13 +8684,13 @@ int SavefileMetadata_GetSaveNumber(SaveNameInfo* info)
     if (info->hasCachedIndex)
         return info->cachedIndex;
 
-    int index = 1;
+    int uisaveGameNumber = 1;
     if (_strnicmp(info->name, "Autosave", 8) == 0)
-        index = atoi(info->name + 8);
+        uisaveGameNumber = atoi(info->name + 8);
     else if (_strnicmp(info->name, "Save", 4) == 0)
-        index = atoi(info->name + 4);
+        uisaveGameNumber = atoi(info->name + 4);
 
-    return index;
+    return uisaveGameNumber;
 }
 
 // @f4 0x140cfa6e0  bscore/BSTScatterTable.h:1634
@@ -8888,32 +8888,32 @@ struct DshRing {
 
 void* RingQueuePop(DshRing* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0xf);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0xf);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0xf] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 
 // @f4 0x140cfaca0  bscore/BSTScatterTable.h:148
@@ -9771,9 +9771,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSFixedString(Arg* a, Arg*
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_uint64_BSFixedString(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSFixedString(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSFixedString(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_uint64_BSFixedString
 

@@ -196,17 +196,17 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
 
     unsigned short usNumParticlesTmp;
 
-    MyColorA* pkColors8;
+    MyColorA* pparticleColors;
 
-    float fRangeVal;
+    float fcolor2FadeDuration;
 
-    float fRange4;
+    float fcolor1FadeDuration;
 
-    unsigned short us4;
+    unsigned short us;
 
     float fNormAge3;
 
-    NiParticleInfo* pkInfo3;
+    NiParticleInfo* pcurrentParticle;
 
     float kFLerp1;
 
@@ -218,30 +218,30 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
 
     NiParticleInfo* pkParticleInfo3;
 
-    pkColors8 = pkData->m_pkParticleColors;
+    pparticleColors = pkData->m_pkParticleColors;
 
-    if (!pkColors8)
+    if (!pparticleColors)
 
         return true;
 
     if(dirty){BSPSysSimpleColorModifier_EnsureUniqueMaterials();dirty=false;}
-    fRange4 = m_fColor2Start - m_fColor1End;
+    fcolor1FadeDuration = m_fColor2Start - m_fColor1End;
 
-    fRangeVal = m_fColor3Start - m_fColor2End;
+    fcolor2FadeDuration = m_fColor3Start - m_fColor2End;
 
     usNumParticlesTmp = pkData->m_usNumParticles;
 
-    for (us4 = 0; us4 < usNumParticlesTmp; us4++)
+    for (us = 0; us < usNumParticlesTmp; us++)
 
     {
 
         pkParticleInfo3 = pkData->m_pkParticleInfo;
 
-        pkInfo3 = &pkParticleInfo3[us4];
+        pcurrentParticle = &pkParticleInfo3[us];
 
-        fNormAge3 = pkInfo3->m_fXValue / pkInfo3->m_fYValue;
+        fNormAge3 = pcurrentParticle->m_fXValue / pcurrentParticle->m_fYValue;
 
-        if (fRange4 != 0.0 && fNormAge3 < m_fColor2Start)
+        if (fcolor1FadeDuration != 0.0 && fNormAge3 < m_fColor2Start)
 
         {
 
@@ -249,11 +249,11 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
 
             {
 
-                pkColors8[us4].r = m_kColor1.r;
+                pparticleColors[us].r = m_kColor1.r;
 
-                pkColors8[us4].g = m_kColor1.g;
+                pparticleColors[us].g = m_kColor1.g;
 
-                pkColors8[us4].b = m_kColor1.b;
+                pparticleColors[us].b = m_kColor1.b;
 
             }
 
@@ -261,19 +261,19 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
 
             {
 
-                kFLerp1 = (fNormAge3 - m_fColor1End) / fRange4;
+                kFLerp1 = (fNormAge3 - m_fColor1End) / fcolor1FadeDuration;
 
-                pkColors8[us4].r = m_kColor1.r + (m_kColor2.r - m_kColor1.r) * kFLerp1;
+                pparticleColors[us].r = m_kColor1.r + (m_kColor2.r - m_kColor1.r) * kFLerp1;
 
-                pkColors8[us4].g = m_kColor1.g + (m_kColor2.g - m_kColor1.g) * kFLerp1;
+                pparticleColors[us].g = m_kColor1.g + (m_kColor2.g - m_kColor1.g) * kFLerp1;
 
-                pkColors8[us4].b = m_kColor1.b + (m_kColor2.b - m_kColor1.b) * kFLerp1;
+                pparticleColors[us].b = m_kColor1.b + (m_kColor2.b - m_kColor1.b) * kFLerp1;
 
             }
 
         }
 
-        else if (fRangeVal != 0.0 && fNormAge3 > m_fColor2End)
+        else if (fcolor2FadeDuration != 0.0 && fNormAge3 > m_fColor2End)
 
         {
 
@@ -281,11 +281,11 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
 
             {
 
-                pkColors8[us4].r = m_kColor3.r;
+                pparticleColors[us].r = m_kColor3.r;
 
-                pkColors8[us4].g = m_kColor3.g;
+                pparticleColors[us].g = m_kColor3.g;
 
-                pkColors8[us4].b = m_kColor3.b;
+                pparticleColors[us].b = m_kColor3.b;
 
             }
 
@@ -293,13 +293,13 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
 
             {
 
-                fLerp4 = (fNormAge3 - m_fColor2End) / fRangeVal;
+                fLerp4 = (fNormAge3 - m_fColor2End) / fcolor2FadeDuration;
 
-                pkColors8[us4].r = m_kColor2.r + (m_kColor3.r - m_kColor2.r) * fLerp4;
+                pparticleColors[us].r = m_kColor2.r + (m_kColor3.r - m_kColor2.r) * fLerp4;
 
-                pkColors8[us4].g = m_kColor2.g + (m_kColor3.g - m_kColor2.g) * fLerp4;
+                pparticleColors[us].g = m_kColor2.g + (m_kColor3.g - m_kColor2.g) * fLerp4;
 
-                pkColors8[us4].b = m_kColor2.b + (m_kColor3.b - m_kColor2.b) * fLerp4;
+                pparticleColors[us].b = m_kColor2.b + (m_kColor3.b - m_kColor2.b) * fLerp4;
 
             }
 
@@ -309,11 +309,11 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
 
         {
 
-            pkColors8[us4].r = m_kColor2.r;
+            pparticleColors[us].r = m_kColor2.r;
 
-            pkColors8[us4].g = m_kColor2.g;
+            pparticleColors[us].g = m_kColor2.g;
 
-            pkColors8[us4].b = m_kColor2.b;
+            pparticleColors[us].b = m_kColor2.b;
 
         }
 
@@ -323,7 +323,7 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
 
             fFadeOutLerpA = (fNormAge3 - m_fFadeOutPercent) / (1.0f - m_fFadeOutPercent);
 
-            pkColors8[us4].a = m_kColor2.a + (m_kColor3.a - m_kColor2.a) * fFadeOutLerpA;
+            pparticleColors[us].a = m_kColor2.a + (m_kColor3.a - m_kColor2.a) * fFadeOutLerpA;
 
         }
 
@@ -331,14 +331,14 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
 
         {
 
-            float alpha=m_kColor1.a;float change=m_kColor2.a-alpha;fFadeInLerp3=fNormAge3/m_fFadeInPercent;change*=fFadeInLerp3;pkColors8[us4].a=alpha+change;
+            float alpha=m_kColor1.a;float change=m_kColor2.a-alpha;fFadeInLerp3=fNormAge3/m_fFadeInPercent;change*=fFadeInLerp3;pparticleColors[us].a=alpha+change;
         }
 
         else
 
         {
 
-            pkColors8[us4].a = m_kColor2.a;
+            pparticleColors[us].a = m_kColor2.a;
 
         }
 
@@ -346,7 +346,7 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
 
     if(!pkData->IsKindOf(&NiMeshPSysData_ms_RTTI))return true;
     {
-        for(unsigned short i=0;i<usNumParticlesTmp;++i)pkData->objects->data[i]->BSShaderUtil_SetMaterialAlpha(pkColors8[i].a,false);
+        for(unsigned short i=0;i<usNumParticlesTmp;++i)pkData->objects->data[i]->BSShaderUtil_SetMaterialAlpha(pparticleColors[i].a,false);
     }
     return true;
 }

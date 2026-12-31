@@ -3252,11 +3252,11 @@ public:
 // Takes room for count 16-byte elements, 8-byte aligned, from the calling thread's scrap heap.
 void* BSScrapArrayAllocator::BSTThreadScrapSTLAllocator_allocate_lambda_fad6a62d(size_t aiCount)
 {
-    size_t size = aiCount * 16;
+    size_t uiallocSizeC = aiCount * 16;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Instance_cbuffer.MemoryManager_GetThreadScrapHeap()->ScrapHeap_Allocate(size, 8);
+    return MemoryManager_Instance_cbuffer.MemoryManager_GetThreadScrapHeap()->ScrapHeap_Allocate(uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_fad6a62d
 

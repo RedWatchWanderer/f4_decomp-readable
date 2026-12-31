@@ -43,16 +43,16 @@ extern "C" void* NiExternalRealloc(void* ptr, uint64_t size);
 
 extern "C" void NiFixedAllocator_Push_Back(NiFixedAllocator* self, const uint64_t* kChunk)
 {
-    uint64_t idx = self->m_stNumChunks;
-    uint64_t next = idx + 1;
+    uint64_t stCount = self->m_stNumChunks;
+    uint64_t next = stCount + 1;
     if (next > self->m_stMaxNumChunks) {
         void* p = NiExternalRealloc(self->m_pkChunks, next << 4);
         self->m_stMaxNumChunks = next;
         self->m_pkChunks = p;
     }
     uint64_t* dst = static_cast<uint64_t*>(self->m_pkChunks);
-    dst[idx * 2] = kChunk[0];
-    dst[idx * 2 + 1] = kChunk[1];
+    dst[stCount * 2] = kChunk[0];
+    dst[stCount * 2 + 1] = kChunk[1];
     ++self->m_stNumChunks;
 }
 }   // namespace ns_NiFixedAllocator_Push_Back

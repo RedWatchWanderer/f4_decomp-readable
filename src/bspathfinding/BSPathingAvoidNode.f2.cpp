@@ -37,42 +37,42 @@ public:
 // src: PC_PDB_2019 0x1425193f0
 float BSPathingAvoidNode::GetCostForPoint(const NiPoint3& arPoint) const
 {
-    float fDistSqr = FLT_MAX;
-    const float fRadiusSqr = fRadius * fRadius;
-    if (fRadiusSqr > 0.0f)
+    float fsquaredDistanceFromAvoidNode = FLT_MAX;
+    const float fradiusSquared = fRadius * fRadius;
+    if (fradiusSquared > 0.0f)
     {
         switch (eType)
         {
         case AVOID_NODE_CYLINDER:
         {
-            const NiPoint3 kDir = Point2 - Point1;
-            const NiPoint3 kOffset = arPoint - Point1;
-            const float fLengthSqr = kDir.x * kDir.x + kDir.y * kDir.y + kDir.z * kDir.z;
-            const float fProjection = kOffset.x * kDir.x + kOffset.y * kDir.y + kOffset.z * kDir.z;
+            const NiPoint3 deltaVector = Point2 - Point1;
+            const NiPoint3 testVector = arPoint - Point1;
+            const float fcylinderLengthSquared = deltaVector.x * deltaVector.x + deltaVector.y * deltaVector.y + deltaVector.z * deltaVector.z;
+            const float fdot = testVector.x * deltaVector.x + testVector.y * deltaVector.y + testVector.z * deltaVector.z;
             const NiPoint3 kOffsetToEnd = arPoint - Point2;   // Q14: unreferenced; keeps the vector's registers as in the game
-            if (fProjection < 0.0f)
+            if (fdot < 0.0f)
             {
-                fDistSqr = SqrLength(arPoint - Point1);
+                fsquaredDistanceFromAvoidNode = SqrLength(arPoint - Point1);
             }
-            else if (fProjection > fLengthSqr)
+            else if (fdot > fcylinderLengthSquared)
             {
                 const NiPoint3 kEnd = arPoint - Point2;
-                fDistSqr = kEnd * kEnd;
+                fsquaredDistanceFromAvoidNode = kEnd * kEnd;
             }
             else
             {
-                fDistSqr = kOffset * kOffset - fProjection * fProjection / fLengthSqr;
+                fsquaredDistanceFromAvoidNode = testVector * testVector - fdot * fdot / fcylinderLengthSquared;
             }
         }
         break;
         default:
         {
             const NiPoint3 kDiff = Point1 - arPoint;
-            fDistSqr = kDiff * kDiff;
+            fsquaredDistanceFromAvoidNode = kDiff * kDiff;
         }
         }
     }
-    return fDistSqr < fRadiusSqr ? (1.0f - fDistSqr / fRadiusSqr) * fCost : 0.0f;
+    return fsquaredDistanceFromAvoidNode < fradiusSquared ? (1.0f - fsquaredDistanceFromAvoidNode / fradiusSquared) * fCost : 0.0f;
 }
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

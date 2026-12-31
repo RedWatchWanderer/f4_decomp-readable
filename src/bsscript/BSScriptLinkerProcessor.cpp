@@ -2727,14 +2727,14 @@ void QuickSortCaseInsensitiveStrings(CaseInsensitiveStringArray* arArray, void* 
                                      uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        uint32_t pivot = ArrayPartitionRecursive_lambda_02c80cdd(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (pivot != 0) {
-            QuickSortCaseInsensitiveStrings(arArray, arFunctor, aiLowIndex, pivot - 1);
+        uint32_t pivotPosition = ArrayPartitionRecursive_lambda_02c80cdd(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            QuickSortCaseInsensitiveStrings(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivot >= arArray->size - 1) {
+        if (pivotPosition >= arArray->size - 1) {
             break;
         }
-        aiLowIndex = pivot + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_02c80cdd
@@ -3919,30 +3919,30 @@ BSContainer::ForEachResult BSScript_ObjectTypeInfo_ForEachProperty_lambda_3283f7
     using namespace BSScript;
     using namespace BSContainer;
 
-    ForEachResult result = kContinue;
+    ForEachResult econtinue = kContinue;
     if (apType->eLinkedValid != ObjectTypeInfo::kLinkedValid)
-        return result;
+        return econtinue;
 
     if (aeTraverseParents == ObjectTypeInfo::kParentFirst && apType->pParentTypeInfo)
-        result = BSScript_ObjectTypeInfo_ForEachProperty_lambda_3283f7c2(apType->pParentTypeInfo, arFunctor, aeTraverseParents);
+        econtinue = BSScript_ObjectTypeInfo_ForEachProperty_lambda_3283f7c2(apType->pParentTypeInfo, arFunctor, aeTraverseParents);
 
     // Variable and initial-value records occupy three words each. User flags occupy one.
     const size_t propertyOffset =
         (static_cast<size_t>(apType->uiVariableCount) + apType->uiInitialValueCount) * 3 + apType->uiUserFlagCount;
-    const ObjectTypeInfo::PropertyInfo* entry = reinterpret_cast<const ObjectTypeInfo::PropertyInfo*>(
+    const ObjectTypeInfo::PropertyInfo* pprop = reinterpret_cast<const ObjectTypeInfo::PropertyInfo*>(
         static_cast<const uintptr_t*>(apType->pData) + propertyOffset);
-    const ObjectTypeInfo::PropertyInfo* end = entry + apType->uiPropertyCount;
-    for (; entry != end && result == kContinue; ++entry)
-        result = BSScriptLinkerProcessor_lambda_3283f7c2_operator_call(arFunctor, entry->sName, entry->TypeInfo);
+    const ObjectTypeInfo::PropertyInfo* pend = pprop + apType->uiPropertyCount;
+    for (; pprop != pend && econtinue == kContinue; ++pprop)
+        econtinue = BSScriptLinkerProcessor_lambda_3283f7c2_operator_call(arFunctor, pprop->sName, pprop->TypeInfo);
 
-    if (aeTraverseParents == ObjectTypeInfo::kParentLast && apType->pParentTypeInfo && result == kContinue)
+    if (aeTraverseParents == ObjectTypeInfo::kParentLast && apType->pParentTypeInfo && econtinue == kContinue)
     {
         // Q14: Keep the recursive return in its own scope.
         const ForEachResult parentResult = BSScript_ObjectTypeInfo_ForEachProperty_lambda_3283f7c2(apType->pParentTypeInfo, arFunctor, aeTraverseParents);
         return parentResult;
     }
 
-    return result;
+    return econtinue;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_ForEachProperty_lambda_3283f7c2
 
@@ -4546,27 +4546,27 @@ int BSScriptLinkerProcessor_lambda_3798780a_operator_call(void* context, uint64_
 
 int Node::BSTBTreePolicy_IterateNode_lambda_3798780a(Visitor* arFunctor)
 {
-    uint32_t n = count;
-    if (n != 0) {
+    uint32_t uientry = count;
+    if (uientry != 0) {
         int result;
-        Node** it = children;
+        Node** ppcurr = children;
         uint64_t* key = keys;
         do {
-            if (*it) {
-                result = (*it)->BSTBTreePolicy_IterateNode_lambda_3798780a(arFunctor);
+            if (*ppcurr) {
+                result = (*ppcurr)->BSTBTreePolicy_IterateNode_lambda_3798780a(arFunctor);
                 if (result != 1)
                     return result;
             }
             result = BSScriptLinkerProcessor_lambda_3798780a_operator_call(arFunctor->context, key);
             if (result != 1)
                 return result;
-            ++it;
+            ++ppcurr;
             ++key;
-            --n;
-        } while (n != 0);
+            --uientry;
+        } while (uientry != 0);
         result = 1;
-        if (*it)
-            result = (*it)->BSTBTreePolicy_IterateNode_lambda_3798780a(arFunctor);
+        if (*ppcurr)
+            result = (*ppcurr)->BSTBTreePolicy_IterateNode_lambda_3798780a(arFunctor);
         return result;
     }
     return BSContainer::Continue;
@@ -5796,18 +5796,18 @@ template <>
 template <>
 bool ScrapSetPolicy::RemoveEntry<ScrapSetPolicy::NoOpFunctor>(Node*& arpNode, const BSFixedString& arKey, NoOpFunctor& arFunctor)
 {
-	Node* pNode = arpNode;
+	Node* pnode = arpNode;
 	unsigned int uiheightModified = 0;
-	bool bResult = RemoveEntry(pNode, uiheightModified, arKey, arFunctor);
-	if (uiheightModified && pNode->uiUsedEntries == 0) {
-		Node* pChild = pNode->pNodes[0];
+	bool bresult = RemoveEntry(pnode, uiheightModified, arKey, arFunctor);
+	if (uiheightModified && pnode->uiUsedEntries == 0) {
+		Node* pChild = pnode->pNodes[0];
 		if (pChild) {
 			arpNode = pChild;
-			FreeNode(pNode);
+			FreeNode(pnode);
 		}
 	}
-	uiActiveEntry -= bResult;
-	return bResult;
+	uiActiveEntry -= bresult;
+	return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_RemoveEntry_BSFixedString_BSTScrapSet
 
@@ -9804,13 +9804,13 @@ extern "C" void* BSTScrapHashMap_operator_new_IFunction(void* auiBytes)
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* result = ScrapHeap_Allocate(heap, (uint8_t*)auiBytes + 8, 8);
-    if (result != nullptr) {
-        *(void**)result = heap;
-        result = (uint8_t*)result + 8;
+    void* pscrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* pmem = ScrapHeap_Allocate(pscrapHeap, (uint8_t*)auiBytes + 8, 8);
+    if (pmem != nullptr) {
+        *(void**)pmem = pscrapHeap;
+        pmem = (uint8_t*)pmem + 8;
     }
-    return result;
+    return pmem;
 }
 }   // namespace ns_BSTScrapHashMap_operator_new_IFunction
 
@@ -13082,18 +13082,18 @@ struct BSFixedStringBSTScrapHashMapBSFixedStringBSTSmartPointerBSScript_IFunctio
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTScrapHashMapBSFixedStringBSTSmartPointerBSScript_IFunctionBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTScrapHashMapBSFixedStringBSTSmartPointerBSScript_IFunctionBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTScrapHashMapBSFixedStringBSTSmartPointerBSScript_IFunctionBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSFixedStringBSTScrapHashMapBSFixedStringBSTSmartPointerBSScript_IFunctionBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSFixedStringBSTScrapHashMapBSFixedStringBSTSmartPointerBSScript_IFunctionBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTScrapHashMap_IFunction
 
@@ -13120,18 +13120,18 @@ struct BSFixedStringBSTSmartPointerBSScript_IFunctionBSTSmartPointerIntrusiveRef
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTSmartPointerBSScript_IFunctionBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerBSScript_IFunctionBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerBSScript_IFunctionBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSFixedStringBSTSmartPointerBSScript_IFunctionBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSFixedStringBSTSmartPointerBSScript_IFunctionBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_IFunction
 
@@ -13158,18 +13158,18 @@ struct BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusi
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_BSScript_StructTypeInfo_BSTSmartPointerIntrusiveRefCount(BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_StructTypeInfo_BSTSmartPointerIntrusiveRefCount
 
@@ -13244,17 +13244,17 @@ typedef BSTScatterTableTraits<BSFixedString, BSScript::PropertyTypeInfo,
 // src: PC_PDB_2019 0x1427a9e00
 template <> PropertyEntry* BSTScatterTableKernel<PropertyTraits>::GetNewEntry(PropertyEntry* apTable)
 {
-    Entry* result = nullptr;
+    Entry* presult = nullptr;
     if (uiFree) {
-        const unsigned mask = uiSize - 1;
+        const unsigned uimask = uiSize - 1;
         do {
-            Entry* entry = apTable + (uiLastFree = (uiLastFree - 1) & mask);
-            if (!entry->pNext)
-                result = entry;
-        } while (!result);
+            Entry* pentry = apTable + (uiLastFree = (uiLastFree - 1) & uimask);
+            if (!pentry->pNext)
+                presult = pentry;
+        } while (!presult);
         --uiFree;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PropertyTypeInfo
 
@@ -13276,18 +13276,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_TypeInfo(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TypeInfo
 

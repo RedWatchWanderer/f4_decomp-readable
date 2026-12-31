@@ -45,52 +45,52 @@ inline void* operator new[](size_t bytes, FormAllocation) {
 }
 // src: TESSpellList RTTI and the component copy virtual.
 void TESSpellList::CopyComponent(BaseFormComponent* apCopyFC) {
-    TESSpellList* from = dynamic_cast<TESSpellList*>(apCopyFC);
-    if (from) {
-        if (from->data) {
+    TESSpellList* pCopy = dynamic_cast<TESSpellList*>(apCopyFC);
+    if (pCopy) {
+        if (pCopy->data) {
             if (!data)
                 data = new SpellData();
-            if (from->data->count != data->count) {
+            if (pCopy->data->count != data->count) {
                 operator_delete_array(data->spells);
                 data->spells = 0;
             }
-            if (from->data->count) {
-                if (from->data->count != data->count) {
-                    data->spells = new (formArray) SpellItem*[from->data->count];
-                    data->count = from->data->count;
+            if (pCopy->data->count) {
+                if (pCopy->data->count != data->count) {
+                    data->spells = new (formArray) SpellItem*[pCopy->data->count];
+                    data->count = pCopy->data->count;
                 }
-                for (unsigned i = 0; i < from->data->count; ++i)
-                    data->spells[i] = from->data->spells[i];
+                for (unsigned i = 0; i < pCopy->data->count; ++i)
+                    data->spells[i] = pCopy->data->spells[i];
             } else {
                 data->count = 0;
             }
-            if (from->data->leveledCount != data->leveledCount) {
+            if (pCopy->data->leveledCount != data->leveledCount) {
                 void* old = data->leveled;
                 spellMemory().MemoryManager_Deallocate(old, false);
                 data->leveled = 0;
             }
-            if (from->data->leveledCount) {
-                if (from->data->leveledCount != data->leveledCount) {
-                    data->leveled = new (spellArray) TESLevSpell*[from->data->leveledCount];
-                    data->leveledCount = from->data->leveledCount;
+            if (pCopy->data->leveledCount) {
+                if (pCopy->data->leveledCount != data->leveledCount) {
+                    data->leveled = new (spellArray) TESLevSpell*[pCopy->data->leveledCount];
+                    data->leveledCount = pCopy->data->leveledCount;
                 }
-                for (unsigned i = 0; i < from->data->leveledCount; ++i)
-                    data->leveled[i] = from->data->leveled[i];
+                for (unsigned i = 0; i < pCopy->data->leveledCount; ++i)
+                    data->leveled[i] = pCopy->data->leveled[i];
             } else {
                 data->leveledCount = 0;
             }
-            if (from->data->shoutCount != data->shoutCount) {
+            if (pCopy->data->shoutCount != data->shoutCount) {
                 void* old = data->shouts;
                 spellMemory().MemoryManager_Deallocate(old, false);
                 data->shouts = 0;
             }
-            if (from->data->shoutCount) {
-                if (from->data->shoutCount != data->shoutCount) {
-                    data->shouts = new (spellArray) TESShout*[from->data->shoutCount];
-                    data->shoutCount = from->data->shoutCount;
+            if (pCopy->data->shoutCount) {
+                if (pCopy->data->shoutCount != data->shoutCount) {
+                    data->shouts = new (spellArray) TESShout*[pCopy->data->shoutCount];
+                    data->shoutCount = pCopy->data->shoutCount;
                 }
-                for (unsigned i = 0; i < from->data->shoutCount; ++i)
-                    data->shouts[i] = from->data->shouts[i];
+                for (unsigned i = 0; i < pCopy->data->shoutCount; ++i)
+                    data->shouts[i] = pCopy->data->shouts[i];
             } else {
                 data->shoutCount = 0;
             }

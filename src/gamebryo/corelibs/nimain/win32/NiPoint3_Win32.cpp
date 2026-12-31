@@ -171,8 +171,8 @@ struct BlendPoint {
 
 void NiPoint3_WeightedPointsPlusWeightedPoints(BlendPoint* points, float weight, const BlendPoint* target, unsigned count)
 {
-    const float other = 1.0f - weight;
+    const float fOneMinusWeight = 1.0f - weight;
     for (unsigned i = 0; i < count; ++i) {
-        points[i] = target[i] * other + points[i] * weight;
+        points[i] = target[i] * fOneMinusWeight + points[i] * weight;
     }
 }

@@ -785,21 +785,21 @@ struct Cls {
 extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_BSFixedString(Cls* self, const char* str)
 {
     int len = BSFixedString_QLength(str);
-    uint32_t size = static_cast<uint32_t>(len + 1);
+    uint32_t uilength = static_cast<uint32_t>(len + 1);
     uint64_t cap = self->unk18;
     uint64_t r8 = cap + self->unk08;
     char* cur = self->unk10;
-    r8 -= size;
+    r8 -= uilength;
     r8 -= 4;
-    bool ok = cur < reinterpret_cast<char*>(r8);
-    if (ok) {
-        *reinterpret_cast<uint32_t*>(cur) = size;
+    bool bret = cur < reinterpret_cast<char*>(r8);
+    if (bret) {
+        *reinterpret_cast<uint32_t*>(cur) = uilength;
         self->unk10 += 4;
         const char* src = BSFixedString_QString(str);
-        reinterpret_cast<int(__cdecl*)(char*, size_t, const char*)>(imp_strcpy_s)(self->unk10, size, src);
-        self->unk10 += size;
+        reinterpret_cast<int(__cdecl*)(char*, size_t, const char*)>(imp_strcpy_s)(self->unk10, uilength, src);
+        self->unk10 += uilength;
     }
-    return ok;
+    return bret;
 }
 
 // @f4 0x1424f9cb0  bspathfinding/BSPathingStreamSimpleBuffer.h:61

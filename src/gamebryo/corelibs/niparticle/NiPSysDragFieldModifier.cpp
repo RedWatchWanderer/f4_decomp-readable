@@ -205,15 +205,15 @@ void NiPSysDragFieldModifier_SaveBinary(int64_t self,int64_t kStream)
 
   int64_t value2;
 
-  uint8_t auStackX_8 [8];
+  uint8_t bBool [8];
 
   NiPSysFieldModifier_SaveBinary();
 
-  auStackX_8[0] = *(uint8_t *)&((fields::NiPSysDragFieldModifier *)self)->m_bUseDirection;
+  bBool[0] = *(uint8_t *)&((fields::NiPSysDragFieldModifier *)self)->m_bUseDirection;
 
   value1 = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(auStackX_8), (uint64_t)(1));
+  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(bBool), (uint64_t)(1));
 
   value1[1] = value1[1] + value2;
 
@@ -475,20 +475,20 @@ void Effect_FadeParticles(Effect* self, float fTime, ParticleArray* pkData)
     const float limit = real_3f800000;
 
     do {
-        Particle* particle = &pkData->particles[i];
+        Particle* pkCurrentParticle = &pkData->particles[i];
 
-        float weight = fTime - particle->offset;
+        float weight = fTime - pkCurrentParticle->offset;
         if (!(weight >= 0.0f))
             weight = 0.0f;
         weight = weight * self->scale;
 
         if (!(weight >= limit)) {
             float scale = limit - weight;
-            particle->position = particle->position * scale;
+            pkCurrentParticle->position = pkCurrentParticle->position * scale;
         } else {
-            particle->position.x = NiPoint3_ZERO;
-            particle->position.y = NiPoint3_ZERO_y;
-            particle->position.z = NiPoint3_ZERO_z;
+            pkCurrentParticle->position.x = NiPoint3_ZERO;
+            pkCurrentParticle->position.y = NiPoint3_ZERO_y;
+            pkCurrentParticle->position.z = NiPoint3_ZERO_z;
         }
 
         ++i;

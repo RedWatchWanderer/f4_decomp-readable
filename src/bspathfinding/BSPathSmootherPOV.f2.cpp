@@ -931,9 +931,9 @@ void AngleSinCosArc::GetMidAngle(AngleSinCos& arOutMidAngle) const
         iQuadrant ^= 1;
     }
 
-    bool bFlip = (iQuadrant >= 2) == (Dir == AD_CCW);
+    bool baddPI = (iQuadrant >= 2) == (Dir == AD_CCW);
     arOutMidAngle.DivideBy2();
-    if (bFlip)
+    if (baddPI)
     {
         float fOldCos = arOutMidAngle.fCos;
         float fOldSin = arOutMidAngle.fSin;

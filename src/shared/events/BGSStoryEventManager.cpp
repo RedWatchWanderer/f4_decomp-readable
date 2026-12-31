@@ -571,13 +571,13 @@ void BGSStoryEventManager_BuildDisplayStringForEvent(void* self, char* buffer, u
     Parts parts;
     buffer[0] = 0;
     BGSStoryEventManager_BuildDisplayStringsForEvent(self, &parts, arEvent);
-    for (uint32_t i = 0; i < 6; ++i)
+    for (uint32_t I = 0; I < 6; ++I)
     {
-        if (parts.text[i][0])
+        if (parts.text[I][0])
         {
-            if (i)
+            if (I)
                 strcat_s(buffer, size, str_empty_14);
-            strcat_s(buffer, size, parts.text[i]);
+            strcat_s(buffer, size, parts.text[I]);
         }
     }
 }

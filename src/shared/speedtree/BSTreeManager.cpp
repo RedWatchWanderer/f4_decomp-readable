@@ -265,10 +265,10 @@ public:
 // Orders the objects by rising height in the world.
 int CompareHeight(const NiAVObject* apOp1, const NiAVObject* apOp2)
 {
-    const float difference = apOp1->worldPosition.z - apOp2->worldPosition.z;
-    if (!(difference >= 0.0f))
+    const float fdif = apOp1->worldPosition.z - apOp2->worldPosition.z;
+    if (!(fdif >= 0.0f))
         return -1;
-    return difference > 0.0f;
+    return fdif > 0.0f;
 }
 }   // namespace ns_BSTreeManager_SortBranches
 

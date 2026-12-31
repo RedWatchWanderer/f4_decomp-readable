@@ -28,7 +28,7 @@ void NormalizePlaneComponents(NormalizedPlaneStorage* output, const PlaneCompone
     float x = input->x;
     float y = input->y;
     float z = input->z;
-    float distance = input->distance;
+    float fConstant = input->distance;
     float length = sqrtf(x * x + y * y + z * z);
     if (length > 0.000001f) {
         float reciprocal = 1.0f / length;
@@ -44,7 +44,7 @@ void NormalizePlaneComponents(NormalizedPlaneStorage* output, const PlaneCompone
     output->plane.x = x;
     output->plane.y = y;
     output->plane.z = z;
-    output->plane.distance = distance / length;
+    output->plane.distance = fConstant / length;
 }
 
 // @f4 0x141bee7e0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:48
@@ -169,22 +169,22 @@ bool NiHalfSpaceBV::HalfSpaceSphereTestIntersect(float fTime, const NiBoundingVo
     const NiSphereBV& sphere = static_cast<const NiSphereBV&>(kABV1);
     const NiPlane& plane = halfSpace.m_kPlane;
 
-    float signedDistance = plane.Distance(sphere.GetCenter());
-    if (signedDistance >= -sphere.GetSphere().m_fRadius)
+    float fSignedDistance = plane.Distance(sphere.GetCenter());
+    if (fSignedDistance >= -sphere.GetSphere().m_fRadius)
     {
         return true;
     }
 
     // in the plane's frame: the plane stands still and the sphere moves at the difference of the velocities
-    NiPoint3 relativeVelocity = kV1 - kV0;
-    float approach = plane.GetNormal().Dot(relativeVelocity);
+    NiPoint3 kDeltaV = kV1 - kV0;
+    float fNdV = plane.GetNormal().Dot(kDeltaV);
 
-    if (approach <= 0.0f)
+    if (fNdV <= 0.0f)
     {
         return false;
     }
 
-    return signedDistance + fTime * approach >= -sphere.GetSphere().m_fRadius;
+    return fSignedDistance + fTime * fNdV >= -sphere.GetSphere().m_fRadius;
 }
 }   // namespace ns_NiHalfSpaceBV_HalfSpaceSphereTestIntersect
 
@@ -285,28 +285,28 @@ bool NiHalfSpaceBV::HalfSpaceBoxTestIntersect(float fTime, const NiBoundingVolum
     const NiPlane& plane = halfSpace.m_kPlane;
     const NiBox& box = boxVolume.GetBox();
 
-    float projected[3] = {box.m_afExtent[0] * plane.GetNormal().Dot(box.m_akAxis[0]),
+    float afAxisNormalProjLength[3] = {box.m_afExtent[0] * plane.GetNormal().Dot(box.m_akAxis[0]),
                           box.m_afExtent[1] * plane.GetNormal().Dot(box.m_akAxis[1]),
                           box.m_afExtent[2] * plane.GetNormal().Dot(box.m_akAxis[2])};
 
-    float reach = NiAbs(projected[0]) + NiAbs(projected[1]) + NiAbs(projected[2]);
+    float fRadius = NiAbs(afAxisNormalProjLength[0]) + NiAbs(afAxisNormalProjLength[1]) + NiAbs(afAxisNormalProjLength[2]);
 
-    float signedDistance = plane.Distance(boxVolume.GetCenter());
-    if (signedDistance >= -reach)
+    float fSignedDistance = plane.Distance(boxVolume.GetCenter());
+    if (fSignedDistance >= -fRadius)
     {
         return true;
     }
 
     // in the plane's frame: the plane stands still and the box moves at the difference of the velocities
-    NiPoint3 relativeVelocity = kV1 - kV0;
-    float approach = plane.GetNormal().Dot(relativeVelocity);
+    NiPoint3 kDeltaV = kV1 - kV0;
+    float fNdV = plane.GetNormal().Dot(kDeltaV);
 
-    if (approach <= 0.0f)
+    if (fNdV <= 0.0f)
     {
         return false;
     }
 
-    return signedDistance + fTime * approach >= -reach;
+    return fSignedDistance + fTime * fNdV >= -fRadius;
 }
 }   // namespace ns_NiHalfSpaceBV_HalfSpaceBoxTestIntersect
 
@@ -408,29 +408,29 @@ bool NiHalfSpaceBV::HalfSpaceCapsuleTestIntersect(float fTime, const NiBoundingV
     const NiPlane& plane = halfSpace.m_kPlane;
     const NiCapsule& shape = capsule.GetCapsule();
 
-    float startDistance = plane.Distance(shape.m_kSegment.m_kOrigin);
-    if (startDistance >= -shape.m_fRadius)
+    float fSignedDistance0 = plane.Distance(shape.m_kSegment.m_kOrigin);
+    if (fSignedDistance0 >= -shape.m_fRadius)
     {
         return true;
     }
 
-    float endDistance = startDistance + plane.GetNormal().Dot(shape.m_kSegment.m_kDirection);
-    if (endDistance >= -shape.m_fRadius)
+    float fSignedDistance1 = fSignedDistance0 + plane.GetNormal().Dot(shape.m_kSegment.m_kDirection);
+    if (fSignedDistance1 >= -shape.m_fRadius)
     {
         return true;
     }
 
     // in the plane's frame: the plane stands still and the capsule moves at the difference of the velocities
-    NiPoint3 relativeVelocity = kV1 - kV0;
-    float approach = plane.GetNormal().Dot(relativeVelocity);
+    NiPoint3 kDeltaV = kV1 - kV0;
+    float fNdV = plane.GetNormal().Dot(kDeltaV);
 
-    if (approach <= 0.0f)
+    if (fNdV <= 0.0f)
     {
         return false;
     }
 
-    float reach = -(shape.m_fRadius + fTime * approach);
-    return startDistance >= reach || endDistance >= reach;
+    float fRHS = -(shape.m_fRadius + fTime * fNdV);
+    return fSignedDistance0 >= fRHS || fSignedDistance1 >= fRHS;
 }
 }   // namespace ns_NiHalfSpaceBV_HalfSpaceCapsuleTestIntersect
 
@@ -525,13 +525,13 @@ bool NiHalfSpaceBV_HalfSpaceBoxFindIntersect(float fTime, const CollisionHalfSpa
     float projection[3];
     for (int i = 0; i < 3; ++i)
         projection[i] = surface.normal.Dot(bounds.axis[i]) * bounds.extent[i];
-    const float radius = fabsf(projection[0]) + fabsf(projection[1]) + fabsf(projection[2]);
-    const float distance = surface.Distance(center);
+    const float fRadius = fabsf(projection[0]) + fabsf(projection[1]) + fabsf(projection[2]);
+    const float fSignedDistance = surface.Distance(center);
 
-    if (distance >= -radius) {
+    if (fSignedDistance >= -fRadius) {
         fIntrTime = 0.0f;
         kIntrPt = surface.normal;
-        kIntrPt *= -distance;
+        kIntrPt *= -fSignedDistance;
         kIntrPt += center;
         if (bCalcNormals) {
             kNormal1 = surface.normal;
@@ -542,13 +542,13 @@ bool NiHalfSpaceBV_HalfSpaceBoxFindIntersect(float fTime, const CollisionHalfSpa
         return true;
     }
 
-    NiPoint3 relative;
-    relative = kV1;
-    relative -= kV0;
-    const float speed = surface.normal.Dot(relative);
-    if (speed <= 0.0f || distance + speed * fTime < -radius)
+    NiPoint3 kDeltaV;
+    kDeltaV = kV1;
+    kDeltaV -= kV0;
+    const float fNdV = surface.normal.Dot(kDeltaV);
+    if (fNdV <= 0.0f || fSignedDistance + fNdV * fTime < -fRadius)
         return false;
-    fIntrTime = (distance + radius) * (-1.0f / speed);
+    fIntrTime = (fSignedDistance + fRadius) * (-1.0f / fNdV);
     kIntrPt = kV1;
     kIntrPt *= fIntrTime;
     kIntrPt += center;
@@ -653,14 +653,14 @@ bool FindHalfSpaceHalfSpaceContact(float fTime, const CollisionHalfSpace& kABV0,
 {
     const CollisionPlane& a = kABV0.plane;
     const CollisionPlane& b = kABV1.plane;
-    float dot = a.normal.Dot(b.normal);
-    if (dot > -0.999999f) {
-        float inverse = 1.0f / (1.0f - dot * dot);
-        float weightA = (a.constant - dot * b.constant) * inverse;
-        float weightB = (b.constant - dot * a.constant) * inverse;
+    float fDot = a.normal.Dot(b.normal);
+    if (fDot > -0.999999f) {
+        float inverse = 1.0f / (1.0f - fDot * fDot);
+        float fU0 = (a.constant - fDot * b.constant) * inverse;
+        float weightB = (b.constant - fDot * a.constant) * inverse;
         fIntrTime = 0.0f;
         kIntrPt = a.normal;
-        kIntrPt *= weightA;
+        kIntrPt *= fU0;
         kIntrPt += b.normal * weightB;
         if (bCalcNormals) {
             kNormal0 = a.normal;
@@ -672,22 +672,22 @@ bool FindHalfSpaceHalfSpaceContact(float fTime, const CollisionHalfSpace& kABV0,
     }
     if (a.constant <= -b.constant) {
         fIntrTime = 0.0f;
-        float separation = a.constant - b.constant;
+        float fDiff = a.constant - b.constant;
         kIntrPt = a.normal;
-        kIntrPt *= separation;
+        kIntrPt *= fDiff;
         if (bCalcNormals) {
             kNormal1 = a.normal;
             kNormal0 = b.normal;
         }
         return true;
     }
-    CollisionVector relative;
-    relative = kV1;
-    relative -= kV0;
-    float speed = a.normal.Dot(relative);
-    if (speed <= 0.0f || a.constant > fTime * speed - b.constant)
+    CollisionVector kDeltaV;
+    kDeltaV = kV1;
+    kDeltaV -= kV0;
+    float fNdV = a.normal.Dot(kDeltaV);
+    if (fNdV <= 0.0f || a.constant > fTime * fNdV - b.constant)
         return false;
-    fIntrTime = (a.constant + b.constant) / speed;
+    fIntrTime = (a.constant + b.constant) / fNdV;
     kIntrPt = kV0;
     kIntrPt *= fIntrTime;
     kIntrPt += a.normal * a.constant;
@@ -772,8 +772,8 @@ bool FindHalfSpaceTriangleContact(float fTime, const CollisionHalfSpace& kABV0,
                                   CollisionVector& kNormal0, CollisionVector& kNormal1)
 {
     const CollisionPlane& plane = kABV0.plane;
-    float distanceA = plane.Distance(kVert0);
-    if (distanceA >= 0.0f) {
+    float fSignedDistance0 = plane.Distance(kVert0);
+    if (fSignedDistance0 >= 0.0f) {
         fIntrTime = 0.0f;
         kIntrPt = kVert0;
         if (bCalcNormals) {
@@ -783,8 +783,8 @@ bool FindHalfSpaceTriangleContact(float fTime, const CollisionHalfSpace& kABV0,
         }
         return true;
     }
-    float distanceB = plane.Distance(kVert1);
-    if (distanceB >= 0.0f) {
+    float fSignedDistance1 = plane.Distance(kVert1);
+    if (fSignedDistance1 >= 0.0f) {
         fIntrTime = 0.0f;
         kIntrPt = kVert1;
         if (bCalcNormals) {
@@ -794,8 +794,8 @@ bool FindHalfSpaceTriangleContact(float fTime, const CollisionHalfSpace& kABV0,
         }
         return true;
     }
-    float distanceC = plane.Distance(kVert2);
-    if (distanceC >= 0.0f) {
+    float fSignedDistance2 = plane.Distance(kVert2);
+    if (fSignedDistance2 >= 0.0f) {
         fIntrTime = 0.0f;
         kIntrPt = kVert2;
         if (bCalcNormals) {
@@ -806,35 +806,35 @@ bool FindHalfSpaceTriangleContact(float fTime, const CollisionHalfSpace& kABV0,
         return true;
     }
 
-    CollisionVector relative;
-    relative = kV1;
-    relative -= kV0;
-    float speed = plane.normal.Dot(relative);
-    if (speed <= 0.0f)
+    CollisionVector kDeltaV;
+    kDeltaV = kV1;
+    kDeltaV -= kV0;
+    float fNdV = plane.normal.Dot(kDeltaV);
+    if (fNdV <= 0.0f)
         return false;
-    float threshold = -(speed * fTime);
-    if (distanceA < threshold && distanceB < threshold && distanceC < threshold)
+    float threshold = -(fNdV * fTime);
+    if (fSignedDistance0 < threshold && fSignedDistance1 < threshold && fSignedDistance2 < threshold)
         return false;
 
-    if (distanceA >= distanceB) {
-        if (distanceA >= distanceC) {
-            fIntrTime = -distanceA / speed;
+    if (fSignedDistance0 >= fSignedDistance1) {
+        if (fSignedDistance0 >= fSignedDistance2) {
+            fIntrTime = -fSignedDistance0 / fNdV;
             kIntrPt = kV1;
             kIntrPt *= fTime;
             kIntrPt += kVert0;
         } else {
-            fIntrTime = -distanceC / speed;
+            fIntrTime = -fSignedDistance2 / fNdV;
             kIntrPt = kV1;
             kIntrPt *= fTime;
             kIntrPt += kVert2;
         }
-    } else if (distanceB >= distanceC) {
-        fIntrTime = -distanceB / speed;
+    } else if (fSignedDistance1 >= fSignedDistance2) {
+        fIntrTime = -fSignedDistance1 / fNdV;
         kIntrPt = kV1;
         kIntrPt *= fTime;
         kIntrPt += kVert1;
     } else {
-        fIntrTime = -distanceC / speed;
+        fIntrTime = -fSignedDistance2 / fNdV;
         kIntrPt = kV1;
         kIntrPt *= fTime;
         kIntrPt += kVert2;

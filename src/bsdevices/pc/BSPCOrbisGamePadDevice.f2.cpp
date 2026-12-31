@@ -125,8 +125,8 @@ void BSPCOrbisGamepadDevice::SetVibration(float low, float high)
         high = real_437f0000;
     else if (high < 0.0f)
         high = 0.0f;
-    Rumble rumble;
-    rumble.low = (uint8_t)low;
-    rumble.high = (uint8_t)high;
-    scePadSetVibration(handle, &rumble);
+    Rumble param;
+    param.low = (uint8_t)low;
+    param.high = (uint8_t)high;
+    scePadSetVibration(handle, &param);
 }

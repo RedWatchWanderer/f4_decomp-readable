@@ -210,24 +210,24 @@ struct BSGameSound {
 };
 
 float BSGameSound::BSGameSound_UpdateFrequencyModifier() {
-  Actor *a = pCategory;
-  float minimum = real_3dcccccd;
-  bool locked = false;
-  if (a) {
-    minimum = a->GetMin();
-    locked = a->IsLocked();
+  Actor *pcategory = pCategory;
+  float fminMult = real_3dcccccd;
+  bool bblockChange = false;
+  if (pcategory) {
+    fminMult = pcategory->GetMin();
+    bblockChange = pcategory->IsLocked();
   }
   float fmodifier = real_3f800000;
-  if (HasFlag() && locked)
+  if (HasFlag() && bblockChange)
     return fCurrentFreqModifier;
   unsigned __int64 k = pOutputModel;
   float result;
-  if (!BSAudioManager_GetOPMFrequencyOverride(BSAudioManager_QInstance(), k, &fmodifier) && a)
-    result = a->GetDefault();
+  if (!BSAudioManager_GetOPMFrequencyOverride(BSAudioManager_QInstance(), k, &fmodifier) && pcategory)
+    result = pcategory->GetDefault();
   else
     result = fmodifier;
-  if (!(result >= minimum))
-    result = minimum;
+  if (!(result >= fminMult))
+    result = fminMult;
   fCurrentFreqModifier = result;
   return result;
 }
@@ -539,11 +539,11 @@ struct ReadyOwner {
 // src: reasoned name (ready when the delegate is active and ready, else the owner's own flag)
 bool BSGameSound_Is3DSound(ReadyOwner* owner)
 {
-    bool result = (owner->flags & 1) != 0;
+    bool bresult = (owner->flags & 1) != 0;
     if (owner->check) {
-        result = owner->check->IsActive() && owner->check->IsReady();
+        bresult = owner->check->IsActive() && owner->check->IsReady();
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x141aef300  bsaudio/BSGameSound.cpp:395
@@ -1205,12 +1205,12 @@ private:
 // Randomize the playback frequency by a small percentage around the base value.
 void BSGameSound::CalcInitialFrequency()
 {
-    float fBase = ucFreqBase * 0.01f;
-    float fVariance = ucFreqVariance * 0.01f;
+    float ffreq = ucFreqBase * 0.01f;
+    float fvariance = ucFreqVariance * 0.01f;
 
-    if (fVariance > 0.0f)
-        fBase += BSRandom::Float(0.0f, fVariance * 2.0f) - fVariance;
-    fInitialFrequencyMult = fBase;
+    if (fvariance > 0.0f)
+        ffreq += BSRandom::Float(0.0f, fvariance * 2.0f) - fvariance;
+    fInitialFrequencyMult = ffreq;
 }
 }   // namespace ns_BSGameSound_CalcInitialFrequency
 
@@ -1467,12 +1467,12 @@ public:
 unsigned short BSGameSound::Calc2DAttenuation() const
 {
     float maxDistance = real_7f7fffff;
-    float volume = real_3727c5ac;
+    float fcurrVol = real_3727c5ac;
     if (pOutputModel && pOutputModel->HasAttenuation())
         maxDistance = pOutputModel->GetCurve()->GetMax();
     if (maxDistance > fDistanceToListener && pOutputModel && pOutputModel->HasAttenuation())
-        volume = pOutputModel->GetCurve()->Evaluate(fDistanceToListener);
-    return -BSAudioUtil::AmplitudeToMillibels(volume);
+        fcurrVol = pOutputModel->GetCurve()->Evaluate(fDistanceToListener);
+    return -BSAudioUtil::AmplitudeToMillibels(fcurrVol);
 }
 }   // namespace ns_BSGameSound_Calc2DAttenuation
 

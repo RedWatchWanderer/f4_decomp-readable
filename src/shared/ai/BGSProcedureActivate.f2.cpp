@@ -10,17 +10,17 @@ extern float TWOPI_BGSProcedureActivate; // 2 pi
 // where the distance is taken the short way round.
 float GetAngleDelta(float afStartAngle, float afTargetAngle)
 {
-    float direction = 0.0f;
+    float fdir = 0.0f;
     float diff = afTargetAngle - afStartAngle;
     if (diff != 0.0f)
     {
-        direction = 1.0f;
+        fdir = 1.0f;
         if (!(diff >= 0.0f))
         {
             if (diff > -3.1415927f)
             {
                 diff = -diff;
-                direction = -1.0f;
+                fdir = -1.0f;
             }
             else
             {
@@ -30,10 +30,10 @@ float GetAngleDelta(float afStartAngle, float afTargetAngle)
         else if (diff > 3.1415927f)
         {
             diff = TWOPI_BGSProcedureActivate - diff;
-            direction = -1.0f;
+            fdir = -1.0f;
         }
     }
-    return direction * diff;
+    return fdir * diff;
 }
 
 // @f4 0x1406c7e70  bspathfinding/BSPathingSpline.h:237

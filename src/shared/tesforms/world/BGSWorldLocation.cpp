@@ -131,12 +131,12 @@ extern uint64_t tes_2;
 
 uint64_t BGSWorldLocation_IsLocationLoaded()
 {
-    const uint64_t callResult1 = BGSWorldLocation_GetCell();
-    if (!(callResult1 != 0)) {
-        return callResult1;
+    const uint64_t pcell = BGSWorldLocation_GetCell();
+    if (!(pcell != 0)) {
+        return pcell;
     }
     const uint64_t value2 = tes_2;
-    return TES_IsCellLoaded(value2, callResult1, 0);
+    return TES_IsCellLoaded(value2, pcell, 0);
 }
 
 // @f4 0x140390d70  shared/tesforms/world/BGSWorldLocation.cpp:102
@@ -148,12 +148,12 @@ extern uint64_t tes_2;
 
 uint64_t BGSWorldLocation_IsLocationAttached()
 {
-    const uint64_t callResult1 = BGSWorldLocation_GetCell();
-    if (!(callResult1 != 0)) {
-        return callResult1;
+    const uint64_t pcell = BGSWorldLocation_GetCell();
+    if (!(pcell != 0)) {
+        return pcell;
     }
     const uint64_t value2 = tes_2;
-    return TES_IsCellLoaded(value2, callResult1, 1);
+    return TES_IsCellLoaded(value2, pcell, 1);
 }
 }   // namespace ns_BGSWorldLocation_IsLocationAttached
 

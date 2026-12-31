@@ -3273,10 +3273,10 @@ struct EffectItemArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void EffectItemArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    EffectItem* item = &static_cast<EffectItem*>(data)[aiStartIndex];
+    EffectItem* ploc = &static_cast<EffectItem*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->EffectItem_dtor();
-        ++item;
+        ploc->EffectItem_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_DestructItems
@@ -3353,19 +3353,19 @@ struct Table {
     uint32_t cursor;
 };
 Entry* BSTScatterTableKernel_GetNewEntry_BGSCreatedObjectManager(Table* t, Entry* apTable) {
-    Entry* found = 0;
+    Entry* presult = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &apTable[t->cursor];
-            if (!e->next) {
-                found = e;
+            Entry* pentry = &apTable[t->cursor];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!found);
+        } while (!presult);
         t->freeCount--;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCreatedObjectManager
 
@@ -3388,19 +3388,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_MagicItem_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_MagicItem_BSTSetKeyValuePolicy
 
@@ -3530,7 +3530,7 @@ void BSTScatterTableKernel_InitializeTable_BGSCreatedObjectManager(char* apThis,
 {
 	if (!apEntries)
 		return;
-	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apEntries)
+	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apEntries)
 		apEntries->pD = 0;
 }
 
@@ -3553,7 +3553,7 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slot
 {
     if (slots)
     {
-        for (unsigned int i = table->capacity; i != 0; --i, ++slots)
+        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++slots)
             slots->next = 0;
     }
 }
@@ -3996,9 +3996,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BGSCreatedObjectManager(Arg* a, A
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_BGSCreatedObjectManager(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSCreatedObjectManager(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSCreatedObjectManager(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSCreatedObjectManager
 

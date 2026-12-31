@@ -571,7 +571,7 @@ inline bool IsTransformController(const char* apcType)
 // src: PC_PDB_2019 0x141c136f0
 void NiControllerSequence::SetPhase(float afPhase, bool abUpdateControllers)
 {
-    const float fOffset = afPhase + m_fBeginKeyTime;
+    const float fnewOffset = afPhase + m_fBeginKeyTime;
     if (abUpdateControllers) {
         for (unsigned int ui = 0; ui < m_uiArraySize; ui++) {
             IDTag& kTag = m_pkIDTagArray[ui];
@@ -581,7 +581,7 @@ void NiControllerSequence::SetPhase(float afPhase, bool abUpdateControllers)
             }
         }
     }
-    m_fOffset = fOffset;
+    m_fOffset = fnewOffset;
 }
 }   // namespace ns_NiControllerSequence_SetPhase
 
@@ -757,34 +757,34 @@ public:
 // src: PC_PDB_2019 0x141c14300
 float NiControllerSequence::GetTimeAt(NiTextKeyMatch* pkMatchObject, float fCurrentTime)
 {
-    float fMatchTime = m_fBeginKeyTime;
-    const float fScaledTime = ComputeScaledTime(fCurrentTime + m_fOffset, false);
+    float fMatchFrame = m_fBeginKeyTime;
+    const float fCurrentFrame = ComputeScaledTime(fCurrentTime + m_fOffset, false);
     bool bFirstMatch = m_eCycleType == LOOP;
-    bool bFound = false;
+    bool bFoundMatch = false;
     if (m_spTextKeys) {
         unsigned int uiNumKeys;
         NiTextKey* pkKeys = m_spTextKeys->GetKeys(uiNumKeys);
         bool bAhead = false;
-        for (unsigned int ui = 0; ui < uiNumKeys; ui++) {
-            if (pkMatchObject->IsKeyMatch(pkKeys[ui].GetText())) {
-                const float fKeyTime = pkKeys[ui].GetTime();
-                bFound = true;
-                if (fKeyTime >= fScaledTime) {
-                    fMatchTime = fKeyTime;
+        for (unsigned int i = 0; i < uiNumKeys; i++) {
+            if (pkMatchObject->IsKeyMatch(pkKeys[i].GetText())) {
+                const float fTime = pkKeys[i].GetTime();
+                bFoundMatch = true;
+                if (fTime >= fCurrentFrame) {
+                    fMatchFrame = fTime;
                     bAhead = true;
                     break;
                 }
                 if (bFirstMatch) {
-                    fMatchTime = fKeyTime;
+                    fMatchFrame = fTime;
                     bFirstMatch = false;
                 }
             }
         }
-        if (bFound) {
+        if (bFoundMatch) {
             if (!bAhead && m_eCycleType == LOOP) {
-                fMatchTime += m_fEndKeyTime - m_fBeginKeyTime;
+                fMatchFrame += m_fEndKeyTime - m_fBeginKeyTime;
             }
-            return (fMatchTime - fScaledTime) / m_fFrequency + fCurrentTime;
+            return (fMatchFrame - fCurrentFrame) / m_fFrequency + fCurrentTime;
         }
     }
     return -FLT_MAX;
@@ -956,11 +956,11 @@ struct NiControllerSequence {
 float NiControllerSequence::NiControllerSequence_GetKeyTimeAt_NiTextKeyMatch(NiTextKeyMatch* pkMatchObject)
 {
 	if (pkMatchObject && m_spTextKeys) {
-		NiTextKey* pairs = m_spTextKeys->pairs;
-		uint32_t count = m_spTextKeys->count;
-		for (uint32_t i = 0; i < count; ++i) {
-			if (pkMatchObject->Matches(pairs[i].key))
-				return pairs[i].m_fTime;
+		NiTextKey* pkKeys = m_spTextKeys->pairs;
+		uint32_t uiNumKeys = m_spTextKeys->count;
+		for (uint32_t ui = 0; ui < uiNumKeys; ++ui) {
+			if (pkMatchObject->Matches(pkKeys[ui].key))
+				return pkKeys[ui].m_fTime;
 		}
 		return real_ff7fffff;
 	}
@@ -1008,16 +1008,16 @@ void NiControllerSequence::GetObjectNameAt(uint32_t uiIndex, char* pcObjectName)
         return;
     }
 
-    IDTag* entry = &m_pkIDTagArray[uiIndex];
-    size_t size = strlen(BSFixedString_QString(&entry->first)) + 1;
+    IDTag* kIDTag = &m_pkIDTagArray[uiIndex];
+    size_t uiStrLen = strlen(BSFixedString_QString(&kIDTag->first)) + 1;
 
-    if (BSFixedString_QString(&entry->second) != nullptr) {
-        size += (uint32_t)strlen(BSFixedString_QString(&entry->second)) + 6;
-        FormatTextBuffer(pcObjectName, size, str_s_s_s_4,
-                         BSFixedString_QString(&entry->first), str_PROP,
-                         BSFixedString_QString(&entry->second));
+    if (BSFixedString_QString(&kIDTag->second) != nullptr) {
+        uiStrLen += (uint32_t)strlen(BSFixedString_QString(&kIDTag->second)) + 6;
+        FormatTextBuffer(pcObjectName, uiStrLen, str_s_s_s_4,
+                         BSFixedString_QString(&kIDTag->first), str_PROP,
+                         BSFixedString_QString(&kIDTag->second));
     } else {
-        strcpy_s(pcObjectName, size, BSFixedString_QString(&entry->first));
+        strcpy_s(pcObjectName, uiStrLen, BSFixedString_QString(&kIDTag->first));
     }
 }
 }   // namespace ns_NiControllerSequence_GetObjectNameAt
@@ -1238,37 +1238,37 @@ static inline void DecRefCount(NiInterpolator* object)
 int NiControllerSequence::AddInterpolator(NiInterpolator* pkInterpolator, IDTag* kIDTag, uint8_t ucPriority)
 {
     uint32_t count = m_uiArraySize;
-    uint32_t index = 0;
+    uint32_t uiIndex = 0;
 
-    while (index < count && m_pkInterpArray[index].m_pkBlendInterp != 0)
-        ++index;
+    while (uiIndex < count && m_pkInterpArray[uiIndex].m_pkBlendInterp != 0)
+        ++uiIndex;
 
-    if (index == count)
+    if (uiIndex == count)
     {
         if (!NiControllerSequence_ReallocateArrays(this))
             return -1;
     }
 
     InterpArrayItem* items = m_pkInterpArray;
-    NiInterpolator* previous = items[index].m_pkBlendInterp;
+    NiInterpolator* previous = items[uiIndex].m_pkBlendInterp;
     if (previous != pkInterpolator)
     {
         if (pkInterpolator != 0)
             _InterlockedIncrement(&pkInterpolator->m_uiRefCount);
-        items[index].m_pkBlendInterp = pkInterpolator;
+        items[uiIndex].m_pkBlendInterp = pkInterpolator;
         if (previous != 0)
             DecRefCount(previous);
     }
 
-    IDTag* destTag = &m_pkIDTagArray[index];
+    IDTag* destTag = &m_pkIDTagArray[uiIndex];
     BSFixedString_operator_assign((Slot*)&destTag->name, (const Slot*)&kIDTag->name);
     BSFixedString_operator_assign((Slot*)&destTag->unk08, (const Slot*)&kIDTag->unk08);
     BSFixedString_operator_assign((Slot*)&destTag->unk10, (const Slot*)&kIDTag->unk10);
     BSFixedString_operator_assign((Slot*)&destTag->unk18, (const Slot*)&kIDTag->unk18);
     BSFixedString_operator_assign((Slot*)&destTag->unk20, (const Slot*)&kIDTag->unk20);
 
-    m_pkInterpArray[index].priority = ucPriority;
-    return (int)index;
+    m_pkInterpArray[uiIndex].priority = ucPriority;
+    return (int)uiIndex;
 }
 }   // namespace ns_NiControllerSequence_AddInterpolator_IDTag
 
@@ -3116,12 +3116,12 @@ struct NiControllerSequence
 
 void NiControllerSequence::NiControllerSequence_SetInterpsWeightAndTime(float fWeight, float fEaseSpinner, float fTime)
 {
-	for (uint32_t i = 0; i < m_uiArraySize; ++i) {
-		InterpArrayItem* entry = &m_pkInterpArray[i];
-		NiBlendInterpolator* target = entry->m_pkBlendInterp;
+	for (uint32_t ui = 0; ui < m_uiArraySize; ++ui) {
+		InterpArrayItem* kItem = &m_pkInterpArray[ui];
+		NiBlendInterpolator* target = kItem->m_pkBlendInterp;
 		if (!target)
 			continue;
-		uint8_t index = entry->index;
+		uint8_t index = kItem->index;
 		if (target->kind == 1 && index == target->index) {
 			target->m_fSingleTime = fTime;
 		} else {
@@ -3150,12 +3150,12 @@ public:
 
 bool NiControllerSequence::VerifyDependencies(NiControllerSequence* pkSequence)
 {
-    NiControllerSequence* current = pkSequence->m_pkPartnerSequence;
-    while (current != NULL)
+    NiControllerSequence* pkPartnerSequence = pkSequence->m_pkPartnerSequence;
+    while (pkPartnerSequence != NULL)
     {
-        if (current == this)
+        if (pkPartnerSequence == this)
             return false;
-        current = current->m_pkPartnerSequence;
+        pkPartnerSequence = pkPartnerSequence->m_pkPartnerSequence;
     }
     return true;
 }
@@ -3577,14 +3577,14 @@ uint64_t NiTextKeyMatch_dtor(uint64_t self)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSAnimNote_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -3609,16 +3609,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3646,16 +3646,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSMultiTargetTreadTransfController_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3668,14 +3668,14 @@ RefCell42a* NiPointer_BSMultiTargetTreadTransfController_operator_assign(RefCell
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiInterpController_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -3700,16 +3700,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiInterpController_operator_assign_NiControllerSequence_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3738,13 +3738,13 @@ struct NiPointer {
 NiPointer* NiPointer_Assign(NiPointer* self, const NiPointer* arPtr)
 {
     NiRefObject* object = arPtr->object;
-    NiRefObject* old = self->object;
-    if (old != object) {
+    NiRefObject* ptmp = self->object;
+    if (ptmp != object) {
         if (object != NULL)
             _InterlockedIncrement(&object->refCount);
         self->object = object;
-        if (old != NULL && _InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis();
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->refCount) == 0)
+            ptmp->DeleteThis();
     }
     return self;
 }
@@ -3769,16 +3769,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiInterpolator_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3806,16 +3806,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiMultiTargetTransformController_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3843,16 +3843,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiStringPalette_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3882,18 +3882,18 @@ struct LocalNiPointer
 // Assignment: takes a reference to the other object and releases the current one.
 LocalNiPointer& LocalNiPointer::NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence(const LocalNiPointer& other)
 {
-    LocalNiRefObject* previous = object;
+    LocalNiRefObject* ptmp = object;
     LocalNiRefObject* next = other.object;
-    if (previous != next)
+    if (ptmp != next)
     {
         if (next)
         {
             _InterlockedIncrement(&next->refCount);
         }
         object = next;
-        if (previous && _InterlockedDecrement(&previous->refCount) == 0)
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
         {
-            previous->DeleteThis();
+            ptmp->DeleteThis();
         }
     }
     return *this;
@@ -3918,16 +3918,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4594,8 +4594,8 @@ Result0* BSFixedString_QString(void*);
 
 unsigned char IDTag::IsTransformController()
 {
-	Result0* k102 = BSFixedString_QString(&k10);
-	Result0* v0 = k102;
+	Result0* pc = BSFixedString_QString(&k10);
+	Result0* v0 = pc;
 	if (v0)
 	{
 	if (v0->u2 == 0x54)
@@ -4704,28 +4704,28 @@ void NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Realloc(IntArray* array
     if (uiNewSize == array->capacity)
         return;
 
-    uint32_t* newData;
+    uint32_t* pNewBase;
     if (uiNewSize != 0)
     {
         uint64_t bytes = (uint64_t)uiNewSize << 2;
-        newData = (uint32_t*)NiMalloc_uint64(bytes);
+        pNewBase = (uint32_t*)NiMalloc_uint64(bytes);
         uint32_t i = 0;
         if (array->size > 0)
         {
             do
             {
-                newData[i] = array->data[i];
+                pNewBase[i] = array->data[i];
                 ++i;
             } while (i < array->size);
         }
     }
     else
     {
-        newData = 0;
+        pNewBase = 0;
     }
 
     NiFree(array->data);
-    array->data = newData;
+    array->data = pNewBase;
     array->capacity = uiNewSize;
 }
 }   // namespace ns_NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Realloc
@@ -4749,20 +4749,20 @@ void NiTSet_Realloc_NiTMallocInterface(PointerArray* self, uint32_t uiNewSize)
     if (uiNewSize == self->m_uSize)
         return;
 
-    void** data;
+    void** pNewBase;
     if (uiNewSize)
     {
-        data = (void**)NiMalloc_uint64((size_t)uiNewSize * 8);
+        pNewBase = (void**)NiMalloc_uint64((size_t)uiNewSize * 8);
         for (uint32_t i = 0; i < self->m_uCount; ++i)
-            data[i] = self->m_pData[i];
+            pNewBase[i] = self->m_pData[i];
     }
     else
     {
-        data = NULL;
+        pNewBase = NULL;
     }
 
     NiFree_NiMemoryDefines(self->m_pData);
-    self->m_pData = data;
+    self->m_pData = pNewBase;
     self->m_uSize = uiNewSize;
 }
 }   // namespace ns_NiTSet_Realloc_NiTMallocInterface
@@ -4793,10 +4793,10 @@ void NiControllerManager_NotifySequenceActivate(void* target, NiControllerSequen
 
 void NiControllerSequence::SetState(uint32_t mode)
 {
-    bool changed = m_eState == 0 && mode != 0;
+    bool bActivating = m_eState == 0 && mode != 0;
     m_eState = mode;
 
-    if (changed)
+    if (bActivating)
         NiControllerManager_NotifySequenceActivate(m_pkOwner, this);
 
     if (mode == 1)

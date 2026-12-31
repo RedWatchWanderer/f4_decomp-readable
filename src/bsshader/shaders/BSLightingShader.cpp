@@ -1814,23 +1814,23 @@ void BSLightingShader::GeometrySetupConstantProjectedUVData(BSGraphics::Constant
 {
     using BSGraphics::PixelShader;
     float* params = apPerGeometryPS->GetPixelConstant(PixelShader::ProjectedUVParams);
-    const NiPoint4& point = apTriShape ? apTriShape->projectedUVParams : apProperty->projectedUVParams;
-    const float scale = 1.0f - point.w;
-    params[0] = scale * point.x;
-    params[2] = point.z;
-    params[3] = scale * point.y + point.w;
+    const NiPoint4& projUVparams = apTriShape ? apTriShape->projectedUVParams : apProperty->projectedUVParams;
+    const float finvrange = 1.0f - projUVparams.w;
+    params[0] = finvrange * projUVparams.x;
+    params[2] = projUVparams.z;
+    params[3] = finvrange * projUVparams.y + projUVparams.w;
 
     float* color = apPerGeometryPS->GetPixelConstant(PixelShader::ProjectedUVColor);
     if (apTriShape) {
         color[0] = apTriShape->projectedUVColorParameters[1];
         color[1] = apTriShape->projectedUVColorParameters[0];
     } else {
-        NiColorA converted;
-        converted.SetLinear(apProperty->projectedUVColor);
-        color[0] = converted.r;
-        color[1] = converted.g;
-        color[2] = converted.b;
-        color[3] = converted.a;
+        NiColorA kcolorA;
+        kcolorA.SetLinear(apProperty->projectedUVColor);
+        color[0] = kcolorA.r;
+        color[1] = kcolorA.g;
+        color[2] = kcolorA.b;
+        color[3] = kcolorA.a;
     }
 }
 }   // namespace ns_BSLightingShader_GeometrySetupConstantProjectedUVData

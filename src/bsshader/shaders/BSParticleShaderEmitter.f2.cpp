@@ -79,12 +79,12 @@ void BSParticleShaderEmitter::InitParticleData()
     float fScaleVariance = 0.0f;
     if (pProp->fParticleScaleBase != 0.0f)
         fScaleVariance = pProp->fParticleScaleVariance / pProp->fParticleScaleBase;
-    float fRotationMin = pProp->fRotationInitial - pProp->fRotationInitialVariance;
-    float fRotationMax = pProp->fRotationInitial + pProp->fRotationInitialVariance;
-    float fRotationSpeedMin = pProp->fRotationSpeed - pProp->fRotationSpeedVariance;
-    float fRotationSpeedMax = pProp->fRotationSpeed + pProp->fRotationSpeedVariance;
-    int iTextureCountU = pProp->iTextureCountU;
-    int iTextureCountV = pProp->iTextureCountV;
+    float frotateMin = pProp->fRotationInitial - pProp->fRotationInitialVariance;
+    float frotateMax = pProp->fRotationInitial + pProp->fRotationInitialVariance;
+    float frotateSpeedMin = pProp->fRotationSpeed - pProp->fRotationSpeedVariance;
+    float frotateSpeedMax = pProp->fRotationSpeed + pProp->fRotationSpeedVariance;
+    int uitextureCountX = pProp->iTextureCountU;
+    int uitextureCountY = pProp->iTextureCountV;
 
     for (unsigned int i = 0; i < 78; ++i) {
         InstanceDataA[i].kPosition.x = FLT_MAX;
@@ -96,12 +96,12 @@ void BSParticleShaderEmitter::InitParticleData()
         InstanceDataA[i].kVelocity.z = 0.0f;
         InstanceDataA[i].fSize = BSRandom::Float(1.0f - fSizeVariance, 1.0f + fSizeVariance);
         InstanceDataA[i].fRotation =
-            DegToRad(BSRandom::Float(fRotationMin, fRotationMax));
-        InstanceDataA[i].fRotationSpeed = DegToRad(BSRandom::Float(fRotationSpeedMin, fRotationSpeedMax));
+            DegToRad(BSRandom::Float(frotateMin, frotateMax));
+        InstanceDataA[i].fRotationSpeed = DegToRad(BSRandom::Float(frotateSpeedMin, frotateSpeedMax));
         InstanceDataA[i].fScale = BSRandom::Float(1.0f - fScaleVariance, 1.0f + fScaleVariance);
         InstanceDataA[i].usFlags = 0;
-        InstanceDataA[i].ucTextureU = static_cast<unsigned char>(BSRandom::Int(0, iTextureCountU));
-        InstanceDataA[i].ucTextureV = static_cast<unsigned char>(BSRandom::Int(0, iTextureCountV));
+        InstanceDataA[i].ucTextureU = static_cast<unsigned char>(BSRandom::Int(0, uitextureCountX));
+        InstanceDataA[i].ucTextureV = static_cast<unsigned char>(BSRandom::Int(0, uitextureCountY));
     }
     uiParticleCount = 0;
 }
@@ -183,16 +183,16 @@ void BSParticleShaderEmitter::UpdateParticles(float afDelta)
 
     const float absoluteDelta = fabsf(afDelta);
     const float invalidPosition = real_7f7fffff;
-    float emission = ((absoluteDelta / pProperty->fLifetime) * (float)maxParticleCount) + fGenerateRemainder;
-    __int64 particlesToGenerate = (__int64)emission;
-    fGenerateRemainder = emission - (float)(unsigned int)particlesToGenerate;
+    float fgenerate = ((absoluteDelta / pProperty->fLifetime) * (float)maxParticleCount) + fGenerateRemainder;
+    __int64 particlesToGenerate = (__int64)fgenerate;
+    fGenerateRemainder = fgenerate - (float)(unsigned int)particlesToGenerate;
 
-    unsigned int particleIndex = 0;
+    unsigned int i = 0;
     ParticleData* particle = InstanceDataA;
     do
     {
-        const float updatedAge = afDelta + particle->fAge;
-        if (updatedAge < 0.0f || updatedAge * particle->fLifeAdjust > pProperty->fLifetime)
+        const float fage = afDelta + particle->fAge;
+        if (fage < 0.0f || fage * particle->fLifeAdjust > pProperty->fLifetime)
         {
             if (particle->fXPos != invalidPosition)
             {
@@ -212,27 +212,27 @@ void BSParticleShaderEmitter::UpdateParticles(float afDelta)
                 NiPoint3 vectPosition;
                 if (Generate(pProperty->bWorldspace, &vectPosition, &vectNormal))
                 {
-                    InitParticle(particleIndex, vectPosition, vectNormal);
+                    InitParticle(i, vectPosition, vectNormal);
                     ++uiParticleCount;
                 }
             }
         }
         else
         {
-            particle->fAge = updatedAge;
+            particle->fAge = fage;
         }
-        ++particleIndex;
+        ++i;
         ++particle;
     }
-    while (particleIndex < particleLimit);
+    while (i < particleLimit);
 
     if (pTextureAnims != nullptr)
     {
         BSParticleShaderProperty* property = pProperty;
         unsigned int loopStartVar = property->uiLoopStartVar;
-        unsigned int loopStartFrame = property->uiLoopStartFrame;
-        float endFrame = (float)property->uiEndFrame;
-        unsigned int textureCountX = property->uiTextureCountX;
+        unsigned int uiloopStartFrame = property->uiLoopStartFrame;
+        float fendFrame = (float)property->uiEndFrame;
+        unsigned int uitextureCountX = property->uiTextureCountX;
         // Q14: Walk the texture coordinates at the particle record stride.
         unsigned char* texCoords = reinterpret_cast<unsigned char*>(&InstanceDataA) + offsetof(ParticleData, ucTexCoord);
         for (unsigned int index = 0; index < particleLimit; ++index, texCoords += sizeof(ParticleData))
@@ -242,18 +242,18 @@ void BSParticleShaderEmitter::UpdateParticles(float afDelta)
             if (data->fXPos != invalidPosition)
             {
                 TextureAnimInfo& animation = pTextureAnims[index];
-                float currentFrame = (float)animation.usTotalFrames / pProperty->fLifetime
+                float fnewFrame = (float)animation.usTotalFrames / pProperty->fLifetime
                     * absoluteDelta + animation.fCurrentFrame;
-                if (currentFrame > endFrame)
+                if (fnewFrame > fendFrame)
                 {
-                    currentFrame = (float)(BSRandom::UnsignedInt(0, loopStartVar) + loopStartFrame)
-                        + (currentFrame - endFrame);
+                    fnewFrame = (float)(BSRandom::UnsignedInt(0, loopStartVar) + uiloopStartFrame)
+                        + (fnewFrame - fendFrame);
                 }
 
-                pTextureAnims[index].fCurrentFrame = currentFrame;
-                const unsigned int frame = (unsigned int)currentFrame;
-                texCoords[0] = (unsigned char)(frame % textureCountX);
-                texCoords[1] = (unsigned char)(frame / textureCountX);
+                pTextureAnims[index].fCurrentFrame = fnewFrame;
+                const unsigned int frame = (unsigned int)fnewFrame;
+                texCoords[0] = (unsigned char)(frame % uitextureCountX);
+                texCoords[1] = (unsigned char)(frame / uitextureCountX);
             }
         }
     }

@@ -662,12 +662,12 @@ struct PointerTripleEntry {
 // src: reasoned construction of a range of empty three-pointer entries.
 void ConstructPointerTripleRange(PointerTripleEntry *const *storage,
                                   uint32_t aiStartIndex, uint32_t aiCount) {
-  PointerTripleEntry *entry = *storage + aiStartIndex;
+  PointerTripleEntry *ploc = *storage + aiStartIndex;
   if (aiCount) {
     uint64_t remaining = aiCount;
     do {
-      new (entry) PointerTripleEntry();
-      ++entry;
+      new (ploc) PointerTripleEntry();
+      ++ploc;
     } while (--remaining);
   }
 }
@@ -712,16 +712,16 @@ void ClearArrayElements16(void* storage, uint32_t aiStartIndex, uint32_t aiCount
             static_cast<unsigned char*>(storage) + 8);
     }
 
-    uint64_t* element = reinterpret_cast<uint64_t*>(
+    uint64_t* ploc = reinterpret_cast<uint64_t*>(
         reinterpret_cast<uintptr_t>(storage) + static_cast<uintptr_t>(aiStartIndex) * 16);
     if (aiCount != 0) {
         size_t remaining = aiCount;
         do {
-            if (element) {
-                element[0] = 0;
-                element[1] = 0;
+            if (ploc) {
+                ploc[0] = 0;
+                ploc[1] = 0;
             }
-            element += 2;
+            ploc += 2;
         } while (--remaining);
     }
 }
@@ -1829,18 +1829,18 @@ struct BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5EntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5Entry* BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5EntryKernel::BSTScatterTableKernel_GetNewEntry_BSMagicShaderParticles(BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5Entry* apTable)
 {
-    BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5Entry* entry = nullptr;
+    BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5Entry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSMagicShaderParticles
 
@@ -1867,18 +1867,18 @@ struct BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntru
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds(BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds
 
@@ -2432,16 +2432,16 @@ struct ListEntry {
 
 int BSSimpleList_REF_ACTIVATE_DATA_ItemsInList(ListEntry* entry)
 {
-    int count = 0;
+    int uiItems = 0;
     while (entry != nullptr)
     {
         if (entry->data != nullptr)
         {
-            count++;
+            uiItems++;
         }
         entry = entry->next;
     }
-    return count;
+    return uiItems;
 }
 }   // namespace ns_BSSimpleList_REF_ACTIVATE_DATA_ItemsInList
 
@@ -2454,16 +2454,16 @@ struct ListEntry {
 
 int BSSimpleList_TESObjectREFR_ItemsInList(ListEntry* entry)
 {
-    int count = 0;
+    int uiItems = 0;
     while (entry != nullptr)
     {
         if (entry->data != nullptr)
         {
-            count++;
+            uiItems++;
         }
         entry = entry->next;
     }
-    return count;
+    return uiItems;
 }
 }   // namespace ns_BSSimpleList_TESObjectREFR_ItemsInList
 
@@ -3377,13 +3377,13 @@ void BSSimpleList_SayOnceTopicInfos_RemoveAll(OwnedList* list, void (*apDealloca
     {
         do
         {
-            ListNode* next = list->head->next;
+            ListNode* pkSave = list->head->next;
             list->head->next = 0;
             if (apDeallocateFn)
                 apDeallocateFn(list->head, apArg);
             else if (list->head)
                 BSSimpleList_SayOnceTopicInfos_scalar_deleting_dtor(list->head, 1);
-            list->head = next;
+            list->head = pkSave;
         } while (list->head);
     }
     list->tail = 0;
@@ -4037,23 +4037,23 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    ListNode* node = list->head;
-    if (node != NULL)
+    ListNode* pkNext = list->head;
+    if (pkNext != NULL)
     {
-        list->head = node->next;
-        list->current = node->item;
-        node->next = NULL;
+        list->head = pkNext->next;
+        list->current = pkNext->item;
+        pkNext->next = NULL;
 
         if (apDeallocateFn != NULL)
         {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(node, 0, 0);
+            BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(pkNext, 0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
         }
     }
     else
@@ -4100,20 +4100,20 @@ struct SimpleList
 
 void SimpleList::BSSimpleList_SayOnceTopicInfos_RemoveHead(NodeDeleter apDeallocateFn, void* apArg)
 {
-    ListNode* second = head.next;
-    if (second)
+    ListNode* pkNext = head.next;
+    if (pkNext)
     {
-        head.next = second->next;
-        head.item = second->item;
-        second->next = 0;
+        head.next = pkNext->next;
+        head.item = pkNext->item;
+        pkNext->next = 0;
         if (apDeallocateFn)
         {
-            apDeallocateFn(second, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            BSSimpleList_SayOnceTopicInfos_dtor(second);
-            GetMemoryManager().Deallocate(second, false);
+            BSSimpleList_SayOnceTopicInfos_dtor(pkNext);
+            GetMemoryManager().Deallocate(pkNext, false);
         }
     }
     else
@@ -4637,9 +4637,9 @@ void BSPathingSpline_SetKeys_NiPoint3(BSPathingSpline& segment, const NiPoint3& 
         segment.fOneOverDeltaSqrXYLength = FLT_MAX;
         return;
     }
-    const float lengthSquared = segment.displacement.PlanarLengthSquared();
-    if (lengthSquared > 0.001f)
-        segment.fOneOverDeltaSqrXYLength = 1.0f / lengthSquared;
+    const float fdeltaSqrXYLength = segment.displacement.PlanarLengthSquared();
+    if (fdeltaSqrXYLength > 0.001f)
+        segment.fOneOverDeltaSqrXYLength = 1.0f / fdeltaSqrXYLength;
     else
         segment.fOneOverDeltaSqrXYLength = FLT_MAX;
 }

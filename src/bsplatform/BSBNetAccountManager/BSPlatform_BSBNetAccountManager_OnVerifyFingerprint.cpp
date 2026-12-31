@@ -56,24 +56,24 @@ void BSBNetAccountManager::BSPlatform_BSBNetAccountManager_OnVerifyFingerprint(u
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-    void* request = BSPlatform_BSBethesdaPlatform_GetRequest(this->pParent, aOperationId);
-    if (request != nullptr)
+    void* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(this->pParent, aOperationId);
+    if (prequestBase != nullptr)
     {
         int bnetResult = 0;  // BNET_SUCCESS
-        VerifyRequest* verifyRequest = (VerifyRequest*)RTDynamicCast(request, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor, BSPlatform_BSAsyncRequest, bnetResult);
-        if (verifyRequest != nullptr)
+        VerifyRequest* prequest = (VerifyRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor, BSPlatform_BSAsyncRequest, bnetResult);
+        if (prequest != nullptr)
         {
             if (!abResult || aeErrorCode != 0)
                 bnetResult = BSPlatform_GetBNetResult(aeErrorCode);
 
-            if (verifyRequest->callback)
+            if (prequest->callback)
             {
                 __int64 ids[1];
                 std::atomic_signal_fence(std::memory_order_seq_cst);
                 __int64 t2 = aOperationId;
                 ids[0] = t2;
                 int resultSlot = bnetResult;
-                verifyRequest->callback(&resultSlot, ids);
+                prequest->callback(&resultSlot, ids);
             }
         }
         BSPlatform_BSBethesdaPlatform_DeleteRequest(this->pParent, aOperationId);

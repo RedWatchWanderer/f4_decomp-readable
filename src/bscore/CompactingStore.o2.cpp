@@ -62,29 +62,29 @@ namespace CompactingStore
     // top of the store, committing another 64 KB page of it when it runs out.
     StoreBlock* Store::NewStoreBlock()
     {
-        StoreBlock* pBlock = pFreeStoreBlockList;
-        if (pBlock)
+        StoreBlock* pblock = pFreeStoreBlockList;
+        if (pblock)
         {
-            pFreeStoreBlockList = pBlock->pNext;
+            pFreeStoreBlockList = pblock->pNext;
         }
         else if (pNextStoreBlock > pStoreBlockMin)
         {
-            pBlock = pNextStoreBlock;
-            pNextStoreBlock = pBlock - 1;
+            pblock = pNextStoreBlock;
+            pNextStoreBlock = pblock - 1;
         }
         else
         {
-            char* pCommit = reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(pStoreBlockMin) - 0x10000) & 0xFFFF0000u);
-            if (pCommit >= pAllocEnd && VirtualAlloc(pCommit, 0x10000, MEM_COMMIT, PAGE_READWRITE))
+            char* uicommitStart = reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(pStoreBlockMin) - 0x10000) & 0xFFFF0000u);
+            if (uicommitStart >= pAllocEnd && VirtualAlloc(uicommitStart, 0x10000, MEM_COMMIT, PAGE_READWRITE))
             {
-                pStoreBlockMin -= pStoreBlockMin - reinterpret_cast<StoreBlock*>(pCommit);
-                pBlock = pNextStoreBlock;
-                pNextStoreBlock = pBlock - 1;
+                pStoreBlockMin -= pStoreBlockMin - reinterpret_cast<StoreBlock*>(uicommitStart);
+                pblock = pNextStoreBlock;
+                pNextStoreBlock = pblock - 1;
             }
         }
-        if (pBlock)
-            pBlock->pNext = 0;
-        return pBlock;
+        if (pblock)
+            pblock->pNext = 0;
+        return pblock;
     }
 }
 }   // namespace ns_CompactingStore_Store_NewStoreBlock

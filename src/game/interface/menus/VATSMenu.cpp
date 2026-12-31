@@ -2108,11 +2108,11 @@ extern "C" float VatsEffectControl_ScreenEffects_fBurstFadeRate;
 
 extern "C" void VATSMenuPrivate_VatsMenuObj_CycleBodyPart(void* self, bool aDirection)
 {
-    int index = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(self, aDirection == 0 ? 1 : 0);
-    if (index == -1) {
+    int uinewIndex = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(self, aDirection == 0 ? 1 : 0);
+    if (uinewIndex == -1) {
         return;
     }
-    VATSMenuPrivate_VatsMenuObj_SelectPart(self, index);
+    VATSMenuPrivate_VatsMenuObj_SelectPart(self, uinewIndex);
     VATSMenuPrivate_VatsMenuObj_SetMenuState(self, VATSMenuPrivate::STATE_TARGET_SELECT);
     VatsEffectControl_ScreenEffects_fBurstState = fVatsEffectBurstIntensity_uValue_str;
     VatsEffectControl_ScreenEffects_fBurstFadeRate = fVatsEffectBurstFadeRate_uValue_str;
@@ -2171,9 +2171,9 @@ void VATSMenuPrivate_VatsMenuObj_PlayCriticalEffects()
     SendHUDMessage_ShowVATSCritAppliedAnimation();
     char* value2 = VATSCriticalButtonImageSpaceModifier_pForm;
     float value3 = real_3f800000;
-    char* result4 = ImageSpaceModifierInstanceForm_Trigger(value2, value3, 0);
-    if (result4 != 0) {
-        *reinterpret_cast<uint32_t*>((result4 + 0x24)) |= 0x8;
+    char* pimod = ImageSpaceModifierInstanceForm_Trigger(value2, value3, 0);
+    if (pimod != 0) {
+        *reinterpret_cast<uint32_t*>((pimod + 0x24)) |= 0x8;
     }
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_PlayCriticalEffects
@@ -5022,8 +5022,8 @@ void Camera::ActivateState(unsigned __int64 arData, float afTransitionSec)
 	{
 	p802->Deactivate();
 	}
-	unsigned __int64 actorLookCameraState = VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState(this);
-	unsigned __int64 v1 = actorLookCameraState;
+	unsigned __int64 pactivatingState = VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState(this);
+	unsigned __int64 v1 = pactivatingState;
 	VATSCamera_ActorLookCameraState_Activate(v1, arData);
 	VATSCamera_BaseCamera_SetCurrentState(this, v1, afTransitionSec);
 }
@@ -5062,8 +5062,8 @@ void Camera::ActivateState(unsigned __int64 arData, float afTransitionSec)
 	{
 	p802->Deactivate();
 	}
-	unsigned __int64 lookAtCameraState = VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(this);
-	unsigned __int64 v1 = lookAtCameraState;
+	unsigned __int64 pactivatingState = VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(this);
+	unsigned __int64 v1 = pactivatingState;
 	VATSCamera_LookAtCameraState_Activate(v1, arData);
 	VATSCamera_BaseCamera_SetCurrentState(this, v1, afTransitionSec);
 }
@@ -6014,9 +6014,9 @@ template<> template<>
 void BSTArray<PartInfo, BSTSmallArrayHeapAllocator<896>>::ConstructItems<const BGSBodyPart*, NiAVObject*>(
     unsigned aiStartIndex, unsigned aiCount, const BGSBodyPart* aP0, NiAVObject* aP1)
 {
-    PartInfo* next = static_cast<PartInfo*>(QBuffer()) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) PartInfo(aP0, aP1);
+    PartInfo* ploc = static_cast<PartInfo*>(QBuffer()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) PartInfo(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_PartInfo
 
@@ -6063,9 +6063,9 @@ void BSTArray<VATSMenuPrivate::PotentialVATSTarget, BSTArrayHeapAllocator>::Cons
     unsigned aiStartIndex, unsigned aiCount, ObjectRefHandle aP0, float aP1)
 {
     typedef VATSMenuPrivate::PotentialVATSTarget Target;
-    Target* next = static_cast<Target*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Target(aP0, aP1);
+    Target* ploc = static_cast<Target*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Target(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_PotentialVATSTarget
 
@@ -9393,13 +9393,13 @@ void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(char*);
 char* BSTSmartPointer_operator_assign_VATSCommand_BSTSmartPointerIntrusiveRefCount_VATSMenu(char* self, char* aRhs)
 {
     char* value1 = *reinterpret_cast<char**>(aRhs);
-    char* value2 = *reinterpret_cast<char**>(self);
-    if (value1 != value2) {
+    char* ptmp = *reinterpret_cast<char**>(self);
+    if (value1 != ptmp) {
         if (value1 != 0) {
             long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value1));
         }
         *reinterpret_cast<char**>(self) = value1;
-        BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(value2);
+        BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(ptmp);
     }
     return self;
 }
@@ -9421,13 +9421,13 @@ void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(RefObject* object);
 
 RefPtr* BSTSmartPointer_operator_assign_VATSCommand_BSTSmartPointerIntrusiveRefCount_VATSMenu_2(RefPtr* self, RefObject* apRhs)
 {
-    RefObject* previous = self->object;
-    if (apRhs != previous)
+    RefObject* ptmp = self->object;
+    if (apRhs != ptmp)
     {
         if (apRhs != NULL)
             _InterlockedIncrement(&apRhs->refCount);
         self->object = apRhs;
-        BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(previous);
+        BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(ptmp);
     }
     return self;
 }
@@ -12515,17 +12515,17 @@ struct Weights
 
 uint32_t BSWeightedRandom_BGSBodyPartDefs_LIMB_ENUM_26_PickResult(Weights* self)
 {
-    uint32_t roll = BSRandom_UnsignedInt_uint(self->seed);
+    uint32_t irandom = BSRandom_UnsignedInt_uint(self->seed);
     uint32_t result = 0;
     for (uint32_t i = 0; i < self->count; ++i)
     {
         uint32_t c = self->counts[i];
-        if (roll < c)
+        if (irandom < c)
         {
             result = self->values[i];
             break;
         }
-        roll -= c;
+        irandom -= c;
     }
     return result;
 }

@@ -1530,21 +1530,21 @@ struct ScatterTable {
 // link is null.
 ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(ScatterTable* table, ScatterTableEntry* apTable)
 {
-    ScatterTableEntry* found = nullptr;
+    ScatterTableEntry* presult = nullptr;
     uint32_t freeCount = table->freeCount;
     if (freeCount != 0) {
         uint32_t mask = table->bucketCount - 1;
         uint32_t index = table->freeCursor;
         do {
             table->freeCursor = (index - 1) & mask;
-            ScatterTableEntry* entry = &apTable[table->freeCursor];
+            ScatterTableEntry* pentry = &apTable[table->freeCursor];
             index = table->freeCursor;
-            if (!entry->next)
-                found = entry;
-        } while (!found);
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAttractionRule
 

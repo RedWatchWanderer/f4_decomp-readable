@@ -748,29 +748,29 @@ public:
 void BSXAudio2GameSound::SeekForClone(const BSGameSound& source) {
     const BSXAudio2GameSound& original = static_cast<const BSXAudio2GameSound&>(source);
     const uint32_t originalSample = original.GetCurrentPlaybackSamples();
-    uint32_t sample = originalSample;
+    uint32_t dstSampleOffset = originalSample;
     if (!originalSample && static_cast<uint8_t>((playbackFlags >> kPlaying) & 1) &&
         !static_cast<uint8_t>((playbackFlags >> kResumeFromCursor) & 1)) {
-        sample = dataSource->GetTotalSamples();
+        dstSampleOffset = dataSource->GetTotalSamples();
     } else if (original.UsesLoopPoints() && UsesLoopPoints() && original.dataSource && dataSource) {
         uint32_t srcLoopBegin = 0;
-        uint32_t sourceEnd = 0;
-        original.dataSource->GetLoopPoints(srcLoopBegin, sourceEnd);
+        uint32_t srcLoopEnd = 0;
+        original.dataSource->GetLoopPoints(srcLoopBegin, srcLoopEnd);
         uint32_t dstLoopBegin = 0;
         uint32_t dstLoopEnd = 0;
         dataSource->GetLoopPoints(dstLoopBegin, dstLoopEnd);
 
-        if (originalSample >= srcLoopBegin && originalSample < sourceEnd) {
+        if (originalSample >= srcLoopBegin && originalSample < srcLoopEnd) {
             const uint32_t lastLoopSample = dstLoopEnd - 2;
             const uint32_t cloneLoopLength = dstLoopEnd - dstLoopBegin;
-            const float fraction = static_cast<float>(originalSample - srcLoopBegin) / static_cast<float>(sourceEnd - srcLoopBegin);
+            const float fraction = static_cast<float>(originalSample - srcLoopBegin) / static_cast<float>(srcLoopEnd - srcLoopBegin);
             const uint32_t remapped = dstLoopBegin + static_cast<uint32_t>(fraction * static_cast<float>(cloneLoopLength));
-            sample = remapped < lastLoopSample ? remapped : lastLoopSample;
-        } else if (originalSample >= sourceEnd) {
-            sample += dstLoopEnd - sourceEnd;
+            dstSampleOffset = remapped < lastLoopSample ? remapped : lastLoopSample;
+        } else if (originalSample >= srcLoopEnd) {
+            dstSampleOffset += dstLoopEnd - srcLoopEnd;
         }
     }
-    SeekInSamples(sample);
+    SeekInSamples(dstSampleOffset);
 }
 }   // namespace ns_BSXAudio2GameSound_SeekForClone
 
@@ -1963,16 +1963,16 @@ void HandleCenterOnlyInput(const float (&arLevelA)[8], float *apOutLevels)
     float center = arLevelA[2];
     float maxLevel = 1.0f;
     float scaled = center * 0.708f;
-    float left = scaled + arLevelA[0];
-    float right = scaled + arLevelA[1];
+    float fleft = scaled + arLevelA[0];
+    float fright = scaled + arLevelA[1];
 
-    if (left > maxLevel)
-        left = maxLevel;
-    if (right > maxLevel)
-        right = maxLevel;
+    if (fleft > maxLevel)
+        fleft = maxLevel;
+    if (fright > maxLevel)
+        fright = maxLevel;
 
-    apOutLevels[0] = left;
-    apOutLevels[1] = right;
+    apOutLevels[0] = fleft;
+    apOutLevels[1] = fright;
 }
 
 // @f4 0x141afef00  bsaudio/xaudio2/BSXAudio2GameSound.cpp:1019
@@ -3037,19 +3037,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_uint_float_BSTScatterTableScrapAllocator(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_float_BSTScatterTableScrapAllocator
 
@@ -3206,7 +3206,7 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slot
 {
     if (slots)
     {
-        for (unsigned int i = table->capacity; i != 0; --i, ++slots)
+        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++slots)
             slots->next = 0;
     }
 }

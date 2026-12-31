@@ -291,11 +291,11 @@ struct HavokReferenceOwner {
 // src: reasoned name (drops the reference and clears the pointer; true when there was one)
 bool HavokReferenceOwner::ReleaseReference()
 {
-    bool had = object != 0;
+    bool breleased = object != 0;
     if (object)
         object->removeReference();
     object = 0;
-    return had;
+    return breleased;
 }
 
 // @f4 0x141d83ce0  bshavok/bhkPhysicsSystem.cpp:240
@@ -395,10 +395,10 @@ public:
 // src: PC_PDB_2019 0x141d83d40
 bool bhkPhysicsSystem::ContainsBodyId(hknpBodyId aBodyId) const
 {
-    bool contains = false;
+    bool containsBody = false;
     if (instance)
-        contains = instance->bodyIds.indexOf(aBodyId) != -1;
-    return contains;
+        containsBody = instance->bodyIds.indexOf(aBodyId) != -1;
+    return containsBody;
 }
 }   // namespace ns_bhkPhysicsSystem_ContainsBodyId
 
@@ -519,11 +519,11 @@ struct Acc6d0_uint64_t {
 
 bool bhkPhysicsSystem_RemoveFromWorld(uint8_t* self)
 {
-    uint64_t v0;
+    uint64_t pworld;
     if ((*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr != (uint64_t)0)) {
-            v0 = (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18) != (uint64_t)0) ? ((const Acc6d0_uint64_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18)))->Get() : (uint64_t)0;
-        if ((v0 != (uint64_t)0)) {
-            bhkWorld_RemovePhysicsSystem((uint8_t*)v0, (uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr);
+            pworld = (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18) != (uint64_t)0) ? ((const Acc6d0_uint64_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18)))->Get() : (uint64_t)0;
+        if ((pworld != (uint64_t)0)) {
+            bhkWorld_RemovePhysicsSystem((uint8_t*)pworld, (uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr);
             return true;
         } else {
             return false;
@@ -595,9 +595,9 @@ bool bhkPhysicsSystem::ChangeWorld(bhkWorld& arWorld, const hkTransformf& arInit
         hknpWorld* pOldNPWorld = spSystemInstance->m_world;
         if (pOldNPWorld != arWorld.spWorldNP)
         {
-            bhkWorld* pOldWorld = pOldNPWorld ? static_cast<hknpBSWorld*>(pOldNPWorld)->GetBhkWorld() : 0;
-            if (pOldWorld)
-                pOldWorld->RemovePhysicsSystem(*spSystemInstance);
+            bhkWorld* pworld = pOldNPWorld ? static_cast<hknpBSWorld*>(pOldNPWorld)->GetBhkWorld() : 0;
+            if (pworld)
+                pworld->RemovePhysicsSystem(*spSystemInstance);
             else
                 spSystemInstance->removeFromWorld();
 
@@ -1159,8 +1159,8 @@ template <>
 void hkArrayUtil::destruct<hknpShapeScalingUtil::ShapePair>(
     hknpShapeScalingUtil::ShapePair* t, int n, hkTrait::TraitBool<0>)
 {
-    for (int index = n - 1; index >= 0; --index)
-        t[index].~ShapePair();
+    for (int i = n - 1; i >= 0; --i)
+        t[i].~ShapePair();
 }
 }   // namespace ns_hkArrayUtil_destruct_hknpShapeScalingUtil_ShapePair
 
@@ -1185,15 +1185,15 @@ struct hkMemoryRouter {
 struct ShapePair { uint64_t d[2]; };
 
 ShapePair* hkAllocateStack_hknpShapeScalingUtil_ShapePair(int n) {
-    hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter* mem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bytes = ((n * (int)sizeof(ShapePair)) + 0x7f) & ~0x7f;
-    uint8_t* cur = r->m_stack.m_cur;
+    uint8_t* cur = mem->m_stack.m_cur;
     uint8_t* next = cur + bytes;
-    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
-        r->m_stack.m_cur = next;
+    if (bytes <= mem->m_stack.m_maxAllocSize && next <= mem->m_stack.m_end) {
+        mem->m_stack.m_cur = next;
         return (ShapePair*)cur;
     }
-    return (ShapePair*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (ShapePair*)hkLifoAllocator_allocateFromNewSlab(&mem->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_hknpShapeScalingUtil_ShapePair
 

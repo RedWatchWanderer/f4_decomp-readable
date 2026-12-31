@@ -150,12 +150,12 @@ void* RTDynamicCast(void*,int,const void*,const void*,int);
 struct String {unsigned BSFixedString_QLength();const char* BSFixedString_QString();};
 struct Component {void* vtable;String name;bool TESTexture_CompareComponent(Component*);};
 bool Component::TESTexture_CompareComponent(Component* apCompareFC){
- Component* compared=(Component*)RTDynamicCast(apCompareFC,0,&BaseFormComponent_RTTI_Type_Descriptor,&TESTexture_RTTI_Type_Descriptor,0);
- if(!compared)return true;
- if(name.BSFixedString_QLength()||compared->name.BSFixedString_QLength()){
+ Component* pcompare=(Component*)RTDynamicCast(apCompareFC,0,&BaseFormComponent_RTTI_Type_Descriptor,&TESTexture_RTTI_Type_Descriptor,0);
+ if(!pcompare)return true;
+ if(name.BSFixedString_QLength()||pcompare->name.BSFixedString_QLength()){
   unsigned length=name.BSFixedString_QLength();
-  if(length!=compared->name.BSFixedString_QLength())return true;
-  if(_stricmp(name.BSFixedString_QString(),compared->name.BSFixedString_QString()))return true;
+  if(length!=pcompare->name.BSFixedString_QLength())return true;
+  if(_stricmp(name.BSFixedString_QString(),pcompare->name.BSFixedString_QString()))return true;
  }
  return false;
 }
@@ -216,9 +216,9 @@ void BuildNormalMapPath(const char* sourcePath, char* texturePath)
 {
     const size_t pathCapacity = 260;
     strcpy_s(texturePath, pathCapacity, sourcePath);
-    char* extension = strrchr(texturePath, '.');
-    if (extension)
-        strcpy_s(extension, pathCapacity - (extension - texturePath), "_n.dds");
+    char* pextension = strrchr(texturePath, '.');
+    if (pextension)
+        strcpy_s(pextension, pathCapacity - (pextension - texturePath), "_n.dds");
 }
 
 // @f4 0x140169430  shared/formcomponents/TESTexture.cpp:259
@@ -248,9 +248,9 @@ const char* TESTexture_NormalFileToRegularFile(BSString& aOutFilename, const cha
 
     *dot = 0;
 
-    size_t length = strlen(porigFilename);
-    if (length >= 2) {
-        char* end = porigFilename + length;
+    size_t ilen = strlen(porigFilename);
+    if (ilen >= 2) {
+        char* end = porigFilename + ilen;
         if (end[-2] == '_' && isalpha((unsigned char)end[-1]))
             end[-2] = 0;
     }
@@ -266,9 +266,9 @@ void BuildSkTexturePath(const char* sourcePath, char* texturePath)
 {
     const size_t pathCapacity = 260;
     strcpy_s(texturePath, pathCapacity, sourcePath);
-    char* extension = strrchr(texturePath, '.');
-    if (extension)
-        strcpy_s(extension, pathCapacity - (extension - texturePath), "_sk.dds");
+    char* pextension = strrchr(texturePath, '.');
+    if (pextension)
+        strcpy_s(pextension, pathCapacity - (pextension - texturePath), "_sk.dds");
 }
 
 // @f4 0x140169570  shared/formcomponents/TESTexture.cpp:90
@@ -339,11 +339,11 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint64_t TESTexture_GetTextureNameLength_TESForm(uint64_t apObj)
 {
-    const uint64_t callResult1 = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESTexture_RTTI_Type_Descriptor), 0);
-    if (!(callResult1 == 0)) {
-        return BSFixedString_QLength(callResult1 + 0x8);
+    const uint64_t pTexture = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESTexture_RTTI_Type_Descriptor), 0);
+    if (!(pTexture == 0)) {
+        return BSFixedString_QLength(pTexture + 0x8);
     }
-    return callResult1;
+    return pTexture;
 }
 }   // namespace ns_TESTexture_GetTextureNameLength_TESForm
 
@@ -370,12 +370,12 @@ const char* TESBipedModelForm_GetIcon_TESForm(TESForm* form, void* owner);
 // Returns the form's texture path when it has a texture component, otherwise its model path or an empty string.
 const char* TESTexture_GetTextureName_TESForm(TESForm* apObj, TESObjectREFR* apRef)
 {
-    TESTexture* texture = dynamic_cast<TESTexture*>(apObj);
-    if (!texture) {
-        const char* path = TESBipedModelForm_GetIcon_TESForm(apObj, apRef);
-        return path ? path : "";
+    TESTexture* ptexture = dynamic_cast<TESTexture*>(apObj);
+    if (!ptexture) {
+        const char* piconFilename = TESBipedModelForm_GetIcon_TESForm(apObj, apRef);
+        return piconFilename ? piconFilename : "";
     }
-    return texture->textureName.BSFixedString_QString();
+    return ptexture->textureName.BSFixedString_QString();
 }
 }   // namespace ns_TESTexture_GetTextureName_TESForm
 
@@ -391,12 +391,12 @@ extern unsigned char str_empty[];
 
 uint64_t TESTexture_GetMessageIconName(uint64_t apObj, uint64_t apRef)
 {
-    const uint64_t callResult1 = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSMessageIcon_RTTI_Type_Descriptor), 0);
-    if (!(callResult1 != 0)) {
-        const uint64_t callResult2 = TESBipedModelForm_GetMessageIcon(apObj, apRef);
-        return (callResult2 != 0) ? callResult2 : reinterpret_cast<uintptr_t>(str_empty);
+    const uint64_t picon = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSMessageIcon_RTTI_Type_Descriptor), 0);
+    if (!(picon != 0)) {
+        const uint64_t piconFilename = TESBipedModelForm_GetMessageIcon(apObj, apRef);
+        return (piconFilename != 0) ? piconFilename : reinterpret_cast<uintptr_t>(str_empty);
     }
-    return BSFixedString_QString(callResult1 + 0x10);
+    return BSFixedString_QString(picon + 0x10);
 }
 }   // namespace ns_TESTexture_GetMessageIconName
 

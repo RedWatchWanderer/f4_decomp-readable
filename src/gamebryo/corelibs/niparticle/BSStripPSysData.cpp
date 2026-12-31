@@ -136,20 +136,20 @@ void BSStripPSysData::CopyMembers(BSStripPSysData* pkDest, NiCloningProcess& kCl
     pkDest->bDoZPrePass = bDoZPrePass;
     pkDest->fPointAge = fPointAge;
 
-    unsigned short usStripCount = m_usID;
-    StripData* pNewList = (StripData*)NiMalloc(usStripCount * sizeof(StripData));
-    for (unsigned int i = 0; i < usStripCount; i++)
+    unsigned short usmaxNumParticles = m_usID;
+    StripData* pnewStripList = (StripData*)NiMalloc(usmaxNumParticles * sizeof(StripData));
+    for (unsigned int i = 0; i < usmaxNumParticles; i++)
     {
-        pNewList[i].fLastUpdateTime = pStripList[i].fLastUpdateTime;
-        pNewList[i].iPointCount = pStripList[i].iPointCount;
-        pNewList[i].iUnknown0C = pStripList[i].iUnknown0C;
-        pNewList[i].iMaxPointCount = pStripList[i].iMaxPointCount;
-        pNewList[i].iUnknown14 = pStripList[i].iUnknown14;
-        pNewList[i].iUnknown18 = pStripList[i].iUnknown18;
-        pNewList[i].pPoints = (StripPoint*)NiMalloc(pNewList[i].iMaxPointCount * sizeof(StripPoint));
-        memcpy(pNewList[i].pPoints, pStripList[i].pPoints, pStripList[i].iPointCount * sizeof(StripPoint));
+        pnewStripList[i].fLastUpdateTime = pStripList[i].fLastUpdateTime;
+        pnewStripList[i].iPointCount = pStripList[i].iPointCount;
+        pnewStripList[i].iUnknown0C = pStripList[i].iUnknown0C;
+        pnewStripList[i].iMaxPointCount = pStripList[i].iMaxPointCount;
+        pnewStripList[i].iUnknown14 = pStripList[i].iUnknown14;
+        pnewStripList[i].iUnknown18 = pStripList[i].iUnknown18;
+        pnewStripList[i].pPoints = (StripPoint*)NiMalloc(pnewStripList[i].iMaxPointCount * sizeof(StripPoint));
+        memcpy(pnewStripList[i].pPoints, pStripList[i].pPoints, pStripList[i].iPointCount * sizeof(StripPoint));
     }
-    pkDest->pStripList = pNewList;
+    pkDest->pStripList = pnewStripList;
 }
 }   // namespace ns_BSStripPSysData_CopyMembers
 
@@ -226,13 +226,13 @@ void BSStripPSysData::LoadBinary(NiStream& kStream)
     kStream.Read(&m_uiDataCount, 4);
     kStream.Read(&m_ucStripFlags, 1);
 
-    uint16_t usNumVertices = m_usNumVertices;
+    uint16_t usmaxNumParticles = m_usNumVertices;
 
     m_fPointSpacing = (float)m_usPointCount * (1.0f / 60.0f);
     m_usPointCount += 3;
 
-    m_pkPointData = (StripData*)NiMalloc(sizeof(StripData) * usNumVertices);
-    CreatePointData(usNumVertices);
+    m_pkPointData = (StripData*)NiMalloc(sizeof(StripData) * usmaxNumParticles);
+    CreatePointData(usmaxNumParticles);
 }
 }   // namespace ns_BSStripPSysData_LoadBinary
 
@@ -421,13 +421,13 @@ void NiPSysData_RemoveParticle(BSStripPSysData* self, uint16_t index);
 void BSStripPSysData_RemoveParticle(BSStripPSysData* self, uint16_t ausParticle) {
     if (self->particles[ausParticle].usPointCount > 1)
         return;
-    uint16_t last = self->particleCount - 1;
+    uint16_t uslastParticle = self->particleCount - 1;
     NiPSysData_RemoveParticle(self, ausParticle);
-    if (ausParticle == last)
+    if (ausParticle == uslastParticle)
         return;
-    StripData tmp = self->particles[ausParticle];
-    self->particles[ausParticle] = self->particles[last];
-    self->particles[last] = tmp;
+    StripData koldParticle = self->particles[ausParticle];
+    self->particles[ausParticle] = self->particles[uslastParticle];
+    self->particles[uslastParticle] = koldParticle;
 }
 }   // namespace ns_BSStripPSysData_RemoveParticle
 
@@ -803,15 +803,15 @@ struct Particles_141c7e940 {
 
 void BSStripPSysData_CreatePointData(Particles_141c7e940* self, uint16_t count)
 {
-    for (uint16_t i = 0; i < count; i++) {
-        self->blocks[i].data = NiMalloc_uint64((uint64_t)self->stride * 0xb8);
-        self->blocks[i].unk08 = 0;
-        self->blocks[i].unk0c = 0;
-        self->blocks[i].stride = self->stride;
-        self->blocks[i].unk1c = -FLT_MAX;
-        self->blocks[i].unk14 = 0xffffffff;
-        self->blocks[i].unk18 = 0;
-        self->blocks[i].unk20 = 0;
+    for (uint16_t ui = 0; ui < count; ui++) {
+        self->blocks[ui].data = NiMalloc_uint64((uint64_t)self->stride * 0xb8);
+        self->blocks[ui].unk08 = 0;
+        self->blocks[ui].unk0c = 0;
+        self->blocks[ui].stride = self->stride;
+        self->blocks[ui].unk1c = -FLT_MAX;
+        self->blocks[ui].unk14 = 0xffffffff;
+        self->blocks[ui].unk18 = 0;
+        self->blocks[ui].unk20 = 0;
     }
 }
 

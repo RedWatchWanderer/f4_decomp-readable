@@ -120,12 +120,12 @@ void ImageSpaceShaderParam_SetPixelConstant_2(void* shader, int index, float x, 
 bool ImageSpaceEffectRadialBlur_UpdateParams(ImageSpaceEffectRadialBlurView* effect, void* parameters)
 {
     RadialBlurParameters* blur = ImageSpaceManager_pInstance;
-    void* shader = effect->shaders[0];
-    float z = blur->constant1Z;
-    float x = blur->constant1X;
-    float y = blur->constant1Y;
-    ImageSpaceShaderParam_SetPixelConstant_2(shader, 0, blur->constant0X, blur->constant0Y, blur->constant0Z, blur->constant0W);
-    ImageSpaceShaderParam_SetPixelConstant_2(shader, 1, x, y, z, BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
+    void* pparam = effect->shaders[0];
+    float fdownstart = blur->constant1Z;
+    float fcenterx = blur->constant1X;
+    float fcentery = blur->constant1Y;
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, blur->constant0X, blur->constant0Y, blur->constant0Z, blur->constant0W);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, fcenterx, fcentery, fdownstart, BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
     return true;
 }
 

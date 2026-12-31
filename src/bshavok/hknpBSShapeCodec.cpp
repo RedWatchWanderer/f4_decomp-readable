@@ -71,13 +71,13 @@ void hknpBSShapeCodec_decode(const hknpBSShapeCodec* apArg1, unsigned short aSha
     }
     if ((value2 != 0 && value2->m18 > 0) && aShapeTag != 0xffff)
     {
-        Object5* value4 = (Object5*)((uint8_t*)value2->m10 + (((unsigned __int64)(unsigned int)aShapeTag) * 3) * 8);
+        Object5* rmaterial = (Object5*)((uint8_t*)value2->m10 + (((unsigned __int64)(unsigned int)aShapeTag) * 3) * 8);
         apDecodedDataOut->m_userData = (void*)(unsigned __int64)(unsigned int)(*(int*)((uint8_t*)value2->m10 + (((unsigned __int64)(unsigned int)aShapeTag) * 3) * 8 + 0x14));
         if ((apDecodedDataOut->m_collisionFilterInfo & 0x7f) != 0x1e)
         {
             return;
         }
-        apDecodedDataOut->m_collisionFilterInfo = value4->m10;
+        apDecodedDataOut->m_collisionFilterInfo = rmaterial->m10;
         return;
     }
     if (apShape != 0)

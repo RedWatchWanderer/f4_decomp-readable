@@ -414,9 +414,9 @@ inline void DestroyFront(RefObjectList* list) {
 
 // src: PC_PDB_2019 0x1404e7a30
 void ScriptCompileData::ClearAllReferenceObjects() {
-    RefObjectList* list = &listRefObjects;
-    while (list && !BSSimpleList_SCRIPT_REFERENCED_OBJECT_IsEmpty(list))
-        DestroyFront(list);
+    RefObjectList* pList = &listRefObjects;
+    while (pList && !BSSimpleList_SCRIPT_REFERENCED_OBJECT_IsEmpty(pList))
+        DestroyFront(pList);
 }
 }   // namespace ns_ScriptCompileData_ClearAllReferenceObjects
 
@@ -468,10 +468,10 @@ void BSSimpleList_ScriptVariable_RemoveAll(Node* node, int a, int b);
 
 void ScriptCompileData::ClearAllVariables()
 {
-    NodeList* list = &listVariables;
+    NodeList* pList = &listVariables;
     {
-        while (list && !BSSimpleList_ScriptVariable_IsEmpty(list)) {
-            ScriptVariable* cur = list->current;
+        while (pList && !BSSimpleList_ScriptVariable_IsEmpty(pList)) {
+            ScriptVariable* cur = pList->current;
             if (cur) {
                 void* buf = cur->cName_pString;
                 if (buf) {
@@ -480,15 +480,15 @@ void ScriptCompileData::ClearAllVariables()
                 }
                 HeapFree(cur);
             }
-            Node* node = list->top;
+            Node* node = pList->top;
             if (node) {
-                list->top = node->link;
-                list->current = node->current;
+                pList->top = node->link;
+                pList->current = node->current;
                 node->link = 0;
                 BSSimpleList_ScriptVariable_RemoveAll(node, 0, 0);
                 HeapFree(node);
             } else {
-                list->current = 0;
+                pList->current = 0;
             }
         }
     }
@@ -2463,19 +2463,19 @@ SCRIPT_OUTPUT ScriptCompiler::GetNextExpression(ScriptCompileData* apCompileData
     SCRIPT_LINE* line = ::new (MemoryManager::Instance().Allocate(sizeof(SCRIPT_LINE), 0, false)) SCRIPT_LINE;
     line->uiLineNumber = apCompileData->uiLastLineNumber + 1;
 
-    int lineResult = GetNextLine(apCompileData, line);
-    if (lineResult == 0)
+    int iOffset = GetNextLine(apCompileData, line);
+    if (iOffset == 0)
     {
         apCompileData->eLastError = line->eScriptError;
         MemoryManager::Instance().Deallocate(line, false);
         return (SCRIPT_OUTPUT)0xffff;
     }
-    apCompileData->uiInputOffset += lineResult;
+    apCompileData->uiInputOffset += iOffset;
 
     SCRIPT_WORD currentWord;
     char* pLine = line->pLine; // the line text pointer, read again below
-    int wordResult = GetNextWord(apCompileData, &currentWord, pLine, line->uiOffset, true, true);
-    if (wordResult == 0)
+    int currentWordSize = GetNextWord(apCompileData, &currentWord, pLine, line->uiOffset, true, true);
+    if (currentWordSize == 0)
     {
         char cleanedLine[512];
         CleanLineText(cleanedLine, line->pLine);
@@ -2485,8 +2485,8 @@ SCRIPT_OUTPUT ScriptCompiler::GetNextExpression(ScriptCompileData* apCompileData
     }
 
     line->uiRefObjectIndex = currentWord.uiRefObjectIndex;
-    bool bIsFunctionCode = currentWord.cVariableType == 0x58; // tested again for the not-found branch below
-    if (bIsFunctionCode && (uint32_t)currentWord.eFunctionCode - 0x100 <= 0x208 && apCompileData->eCompilerIndex != SYSTEM_WINDOW_COMPILER)
+    bool bFound = currentWord.cVariableType == 0x58; // tested again for the not-found branch below
+    if (bFound && (uint32_t)currentWord.eFunctionCode - 0x100 <= 0x208 && apCompileData->eCompilerIndex != SYSTEM_WINDOW_COMPILER)
     {
         char cleanedLine[512];
         CleanText(cleanedLine, currentWord.pText);
@@ -2494,7 +2494,7 @@ SCRIPT_OUTPUT ScriptCompiler::GetNextExpression(ScriptCompileData* apCompileData
         delete line;
         return (SCRIPT_OUTPUT)0xffff;
     }
-    if (!bIsFunctionCode)
+    if (!bFound)
     {
         ++apCompileData->uiLastLineNumber;
         char cleanedLine[512];
@@ -2570,21 +2570,21 @@ protected:
 int ScriptCompiler::GetNextLine(ScriptCompileData* apCompileData, SCRIPT_LINE* pScriptLine)
 {
     const char* pInput = apCompileData->input + apCompileData->inputOffset;
-    int iLength = 0;
-    bool bEmpty = true;
+    int offset = 0;
+    bool blankLine = true;
     for (;;) {
-        char c = pInput[iLength++];
+        char ch = pInput[offset++];
 
-        switch (c) {
+        switch (ch) {
         case '\0':
         case '\n':
             break;
         case ';':
-            while (c != '\0' && c != '\n')
-                c = pInput[iLength++];
+            while (ch != '\0' && ch != '\n')
+                ch = pInput[offset++];
         case '\r':
-            if (c != '\0' && pInput[iLength] == '\n')
-                ++iLength;
+            if (ch != '\0' && pInput[offset] == '\n')
+                ++offset;
             break;
         default:
             if (pScriptLine->size + 1 >= 512) {
@@ -2592,21 +2592,21 @@ int ScriptCompiler::GetNextLine(ScriptCompileData* apCompileData, SCRIPT_LINE* p
                 pScriptLine->scriptError = 16;
                 return 0;
             }
-            if (isalnum((unsigned char)c) || c == '"')
-                bEmpty = false;
-            else if (bEmpty)
+            if (isalnum((unsigned char)ch) || ch == '"')
+                blankLine = false;
+            else if (blankLine)
                 continue;
-            pScriptLine->line[pScriptLine->size++] = c;
+            pScriptLine->line[pScriptLine->size++] = ch;
             continue;
         }
-        if (!bEmpty) {
+        if (!blankLine) {
             while (pScriptLine->size && (pScriptLine->line[pScriptLine->size - 1] == ' ' || pScriptLine->line[pScriptLine->size - 1] == '\t'))
                 pScriptLine->line[--pScriptLine->size] = '\0';
             if (pScriptLine->size) {
                 pScriptLine->line[pScriptLine->size] = '\0';
-                return iLength;
+                return offset;
             }
-        } else if (c == '\0')
+        } else if (ch == '\0')
             return 0;
         ++pScriptLine->lineNumber;
         pScriptLine->size = 0;
@@ -2858,24 +2858,24 @@ void ScriptCompiler_ScriptError(ScriptCompiler* compiler, const char* message, .
 
 int32_t ScriptCompiler_CountBlockLines(ScriptBlock* block, ScriptCompiler* apCompileData, const uint32_t& apStartingLine)
 {
-    int32_t statementCount = 0;
-    int32_t foundEnd = 0;
-    for (ScriptLineNode* node = &apCompileData->lines;
-         node && (node->next || node->line); node = node->next)
+    int32_t count = 0;
+    int32_t done = 0;
+    for (ScriptLineNode* pList = &apCompileData->lines;
+         pList && (pList->next || pList->line); pList = pList->next)
     {
-        if (foundEnd)
-            return statementCount;
+        if (done)
+            return count;
 
-        ScriptLine* line = node->line;
-        if (line->number > apStartingLine)
+        ScriptLine* pCurrentLine = pList->line;
+        if (pCurrentLine->number > apStartingLine)
         {
-            switch (line->opcode)
+            switch (pCurrentLine->opcode)
             {
             case 0x10:
                 ScriptCompiler_ScriptError(apCompileData, "Nested begin/end blocks are not allowed.");
                 return -1;
             case 0x11:
-                foundEnd = 1;
+                done = 1;
                 break;
             case 0x12:
             case 0x13:
@@ -2885,13 +2885,13 @@ int32_t ScriptCompiler_CountBlockLines(ScriptBlock* block, ScriptCompiler* apCom
                 ScriptCompiler_ScriptError(apCompileData, "Begin without matching end starting on line %u.", apStartingLine);
                 return -1;
             default:
-                ++statementCount;
+                ++count;
                 break;
             }
         }
     }
-    if (foundEnd)
-        return statementCount;
+    if (done)
+        return count;
 
     ScriptCompiler_ScriptError(apCompileData, "Mismatched begin/end block starting on line %u.", apStartingLine);
     return -1;
@@ -2930,36 +2930,36 @@ void ScriptCompiler_ScriptError(ScriptCompiler* compiler, const char* format, ..
 int ScriptCompiler::CountIfLines(ScriptCompiler* apCompileData, const uint32_t* apStartingLine)
 {
     int count = 0;
-    int depth = 0;
-    int found = 0;
-    for (ScriptLineNode* node = &apCompileData->lines; node && (node->next || node->item) && !found; node = node->next) {
-        ScriptLine* current = node->item;
-        if (current->lineNumber > *apStartingLine) {
-            switch (current->token) {
+    int nested = 0;
+    int done = 0;
+    for (ScriptLineNode* pList = &apCompileData->lines; pList && (pList->next || pList->item) && !done; pList = pList->next) {
+        ScriptLine* pCurrentLine = pList->item;
+        if (pCurrentLine->lineNumber > *apStartingLine) {
+            switch (pCurrentLine->token) {
             case 0x12:
             case 0x13:
             case 0x14:
                 break;
             case 0x16:
-                ++depth;
+                ++nested;
                 ++count;
-                if (depth >= 10) {
+                if (nested >= 10) {
                     ScriptCompiler_ScriptError(apCompileData, "Max nesting of %d exceeded.", 10);
                     return -1;
                 }
                 break;
             case 0x17:
             case 0x18:
-                if (depth == 0)
-                    found = 1;
+                if (nested == 0)
+                    done = 1;
                 else
                     ++count;
                 break;
             case 0x19:
-                if (depth == 0) {
-                    found = 1;
+                if (nested == 0) {
+                    done = 1;
                 } else {
-                    --depth;
+                    --nested;
                     ++count;
                 }
                 break;
@@ -2972,7 +2972,7 @@ int ScriptCompiler::CountIfLines(ScriptCompiler* apCompileData, const uint32_t* 
             }
         }
     }
-    if (found)
+    if (done)
         return count;
     ScriptCompiler_ScriptError(apCompileData, str_Mismatched_if_else_endif_block_starting, *apStartingLine);
     return -1;
@@ -3068,29 +3068,29 @@ struct DiagnosticName {
 
 unsigned ScriptCompiler_ReplaceVariablesAndFunctions(ScriptCompiler*, ScriptCompileData* apCompileData, const ScriptLine* apScriptLine,
                        const char* apPostfix, char* apExpLine) {
-    size_t length = strlen(apPostfix);
-    unsigned written = 0;
-    for (unsigned n = 0; n < length; ++n) {
+    size_t inSize = strlen(apPostfix);
+    unsigned expCount = 0;
+    for (unsigned n = 0; n < inSize; ++n) {
         if (isalpha(static_cast<unsigned char>(apPostfix[n])) || apPostfix[n] == '"') {
             ScriptToken currentWord;
             if (!ScriptCompiler_GetNextWord(apCompileData, &currentWord, apPostfix, &n, true, true))
                 return 0;
             if (currentWord.reference) {
                 if (currentWord.kind == 'G')
-                    apExpLine[written++] = currentWord.kind;
+                    apExpLine[expCount++] = currentWord.kind;
                 else
-                    apExpLine[written++] = 'r';
-                *reinterpret_cast<unsigned short*>(apExpLine + written) = static_cast<unsigned short>(currentWord.reference);
-                written += 2;
+                    apExpLine[expCount++] = 'r';
+                *reinterpret_cast<unsigned short*>(apExpLine + expCount) = static_cast<unsigned short>(currentWord.reference);
+                expCount += 2;
             }
             if (currentWord.variable > 0) {
-                apExpLine[written++] = currentWord.kind;
-                *reinterpret_cast<unsigned short*>(apExpLine + written) = static_cast<unsigned short>(currentWord.variable);
-                written += 2;
+                apExpLine[expCount++] = currentWord.kind;
+                *reinterpret_cast<unsigned short*>(apExpLine + expCount) = static_cast<unsigned short>(currentWord.variable);
+                expCount += 2;
             } else if (currentWord.kind == 'X') {
-                apExpLine[written++] = currentWord.kind;
-                *reinterpret_cast<unsigned short*>(apExpLine + written) = static_cast<unsigned short>(currentWord.opcode);
-                written += 2;
+                apExpLine[expCount++] = currentWord.kind;
+                *reinterpret_cast<unsigned short*>(apExpLine + expCount) = static_cast<unsigned short>(currentWord.opcode);
+                expCount += 2;
                 ScriptFunction* function = 0;
                 if (currentWord.opcode >= 0x100 && currentWord.opcode < 0x309)
                     function = &scriptConsole[currentWord.opcode - 0x100];
@@ -3105,40 +3105,40 @@ unsigned ScriptCompiler_ReplaceVariablesAndFunctions(ScriptCompiler*, ScriptComp
                     return 0;
                 }
                 if (function->parameters) {
-                    const ScriptParameter* parameters = function->parameters;
-                    CompileFunction compile = function->compile;
-                    unsigned short paramCount = function->paramCount;
+                    const ScriptParameter* pParameterDef = function->parameters;
+                    CompileFunction pCompile = function->compile;
+                    unsigned short sCount = function->paramCount;
                     ScriptLine tempLine;
                     strcpy_s(tempLine.line, sizeof(tempLine.line), apPostfix + n);
                     tempLine.outputSize = 0;
                     tempLine.lineNumber = apScriptLine->lineNumber;
-                    if (!compile(paramCount, parameters, &tempLine, apCompileData))
+                    if (!pCompile(sCount, pParameterDef, &tempLine, apCompileData))
                         return 0;
                     unsigned size = tempLine.outputSize;
-                    *reinterpret_cast<unsigned short*>(apExpLine + written) = static_cast<unsigned short>(size);
-                    written += 2;
-                    memcpy(apExpLine + written, tempLine.output, size);
-                    written += size;
+                    *reinterpret_cast<unsigned short*>(apExpLine + expCount) = static_cast<unsigned short>(size);
+                    expCount += 2;
+                    memcpy(apExpLine + expCount, tempLine.output, size);
+                    expCount += size;
                     n += tempLine.offset;
                 } else {
-                    *reinterpret_cast<unsigned short*>(apExpLine + written) = 0;
-                    written += 2;
+                    *reinterpret_cast<unsigned short*>(apExpLine + expCount) = 0;
+                    expCount += 2;
                 }
             } else if (currentWord.kind != 'G') {
                 if (currentWord.reference || !ScriptCompileData_GetReferencedObject_SCRIPT_WORD(apCompileData, &currentWord, false, false)) {
                     ScriptCompiler_ScriptError(apCompileData, "Syntax Error.  Unknown command '%s'.", DiagnosticName(currentWord.text).text);
                     return 0;
                 }
-                apExpLine[written++] = 'Z';
-                *reinterpret_cast<unsigned short*>(apExpLine + written) = static_cast<unsigned short>(currentWord.reference);
-                written += 2;
+                apExpLine[expCount++] = 'Z';
+                *reinterpret_cast<unsigned short*>(apExpLine + expCount) = static_cast<unsigned short>(currentWord.reference);
+                expCount += 2;
             }
         }
-        if (n < length)
-            apExpLine[written++] = apPostfix[n];
+        if (n < inSize)
+            apExpLine[expCount++] = apPostfix[n];
     }
-    apExpLine[written + 1] = 0;
-    return written;
+    apExpLine[expCount + 1] = 0;
+    return expCount;
 }
 }   // namespace ns_ScriptCompiler_ReplaceVariablesAndFunctions
 
@@ -3342,15 +3342,15 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
                 ScriptCompiler_ScriptError(apCompileData, str_Unknown_variable_or_function_s, cleanedLine);
                 return 0;
             }
-            ScriptReference* ref = ScriptCompileData_GetReferencedObject_uint(apCompileData, apNextWord->uiRefObjectIndex);
-            TESObjectREFR* object = dynamic_cast<TESObjectREFR*>(ref->form);
-            TESQuest* quest = dynamic_cast<TESQuest*>(ref->form);
-            if (!object && !quest && !abAllowUnknownRef) {
-                if (ref->form)
-                    ScriptCompiler_ScriptError(apCompileData, str_Syntax_error_Invalid_reference_s_only_qu, ref->form->GetFormEditorID());
+            ScriptReference* pScriptRefObj = ScriptCompileData_GetReferencedObject_uint(apCompileData, apNextWord->uiRefObjectIndex);
+            TESObjectREFR* pRefTest = dynamic_cast<TESObjectREFR*>(pScriptRefObj->form);
+            TESQuest* pQuestTest = dynamic_cast<TESQuest*>(pScriptRefObj->form);
+            if (!pRefTest && !pQuestTest && !abAllowUnknownRef) {
+                if (pScriptRefObj->form)
+                    ScriptCompiler_ScriptError(apCompileData, str_Syntax_error_Invalid_reference_s_only_qu, pScriptRefObj->form->GetFormEditorID());
                 return 0;
             }
-            if (quest && apNextWord->cVariableType == 'X') {
+            if (pQuestTest && apNextWord->cVariableType == 'X') {
                 ScriptCompiler_ScriptError(apCompileData, str_Syntax_error_Functions_may_not_be_called);
                 return 0;
             }
@@ -3382,15 +3382,15 @@ void SkipArgumentSeparators(const char* text, uint32_t& position)
 // @f4 0x1404ed9f0  shared/tesforms/gameplay/TESScriptCompiler.cpp:2180
 // src: reasoned balanced-quote check
 bool CheckQuotes(const char* base, int offset) {
-    int quotes = 0;
+    int count = 0;
     const char* p = base + (long long)offset;
-    if (*(base + offset) == quotes) goto fail;
+    if (*(base + offset) == count) goto fail;
 loop:
-    if (*p == '"') ++quotes;
+    if (*p == '"') ++count;
     ++p;
     if (*p != 0) goto loop;
-    if (quotes < 2) goto fail;
-    if ((quotes & 1) != 0) goto fail;
+    if (count < 2) goto fail;
+    if ((count & 1) != 0) goto fail;
     return true;
 fail:
     return false;
@@ -3401,20 +3401,20 @@ fail:
 // null-terminated string form a balanced sequence.
 bool AreParenthesesBalanced(const char* str, int pos) // src: reasoned (balances '(' and ')' from an index to end of string; parser helper near script argument parsing)
 {
-    int balance = 0;
+    int count = 0;
     for (int i = pos; str[i]; ++i)
     {
         switch (str[i])
         {
         case '(':
-            ++balance;
+            ++count;
             break;
         case ')':
-            --balance;
+            --count;
             break;
         }
     }
-    if (balance == 0) return true;
+    if (count == 0) return true;
     return false;
 }
 
@@ -4009,16 +4009,16 @@ void ListNode::BSSimpleList_SCRIPT_LINE_AddTail(void* const& value, ListNode* (*
     {
         return;
     }
-    ListNode* node = this;
-    while (node->next != NULL)
+    ListNode* pkCur = this;
+    while (pkCur->next != NULL)
     {
-        node = node->next;
+        pkCur = pkCur->next;
     }
-    if (node->item != NULL)
+    if (pkCur->item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            node->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4026,10 +4026,10 @@ void ListNode::BSSimpleList_SCRIPT_LINE_AddTail(void* const& value, ListNode* (*
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        node->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
         return;
     }
-    node->item = value;
+    pkCur->item = value;
 }
 }   // namespace ns_BSSimpleList_SCRIPT_LINE_AddTail
 
@@ -4111,23 +4111,23 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_SCRIPT_LINE_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    ListNode* node = list->head;
-    if (node != NULL)
+    ListNode* pkNext = list->head;
+    if (pkNext != NULL)
     {
-        list->head = node->next;
-        list->current = node->item;
-        node->next = NULL;
+        list->head = pkNext->next;
+        list->current = pkNext->item;
+        pkNext->next = NULL;
 
         if (apDeallocateFn != NULL)
         {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            BSSimpleList_SCRIPT_LINE_RemoveAll(node, 0, 0);
+            BSSimpleList_SCRIPT_LINE_RemoveAll(pkNext, 0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
         }
     }
     else

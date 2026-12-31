@@ -159,25 +159,25 @@ namespace BSAnimGraphVisit
 
     BSVisitControl BShkbVisitor::TraverseAnimationGraphNodes(hkbNode* apNode)
     {
-        BSVisitControl control = Continue;
-        const hkbBehaviorGraph* rootBehavior = pCharacter ? pCharacter->getBehavior() : nullptr;
+        BSVisitControl econtrol = Continue;
+        const hkbBehaviorGraph* apRootGraph = pCharacter ? pCharacter->getBehavior() : nullptr;
 
-        if (apNode && rootBehavior)
+        if (apNode && apRootGraph)
         {
-            control = Visit(apNode);
-            const int maxChildren = apNode->getMaxNumChildren(QChildFlags());
-            hkLocalArray<hkbNodeChildInfo> childInfoA(maxChildren);
+            econtrol = Visit(apNode);
+            const int inumChildren = apNode->getMaxNumChildren(QChildFlags());
+            hkLocalArray<hkbNodeChildInfo> childInfoA(inumChildren);
             hkbNode::ChildrenInfo childrenInfo(childInfoA);
             apNode->getChildren(QChildFlags(), childrenInfo);
 
-            for (int i = 0; i < childrenInfo.m_childInfos.getSize() && control != Stop; ++i)
+            for (int i = 0; i < childrenInfo.m_childInfos.getSize() && econtrol != Stop; ++i)
             {
-                hkbNode* clone = rootBehavior->getNodeClone(childrenInfo.m_childInfos[i].m_node);
-                if (!clone)
-                    clone = childrenInfo.m_childInfos[i].m_node;
-                control = TraverseAnimationGraphNodes(clone);
+                hkbNode* pnode = apRootGraph->getNodeClone(childrenInfo.m_childInfos[i].m_node);
+                if (!pnode)
+                    pnode = childrenInfo.m_childInfos[i].m_node;
+                econtrol = TraverseAnimationGraphNodes(pnode);
             }
         }
-        return control;
+        return econtrol;
     }
 }

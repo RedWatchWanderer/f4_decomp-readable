@@ -1165,18 +1165,18 @@ uint64_t PlayerControls_SetupHeldStatesForForceRelease(uint64_t);
 
 uint64_t PlayerControls_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    uint8_t outputValue1;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 1, 1);
+    uint8_t bflag;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x1f0);
-    const uint8_t value3 = outputValue1;
+    const uint8_t value3 = bflag;
     reinterpret_cast<HeldStateHandler*>(value2)->SetHeldStateActive(static_cast<uint32_t>(value3));
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x220);
-    const uint8_t value8 = outputValue1;
+    const uint8_t value8 = bflag;
     reinterpret_cast<AttackBlockHandler*>(value7)->SetHeldStateActive(static_cast<uint32_t>(value8));
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self + 0x228);
-    const uint8_t value13 = outputValue1;
+    const uint8_t value13 = bflag;
     reinterpret_cast<DispatchInterface_85*>(value12)->SetHeldStateActive(static_cast<uint32_t>(value13));
     const uint64_t callResult7 = PlayerControls_SetupHeldStatesForForceRelease(self);
     return callResult7;

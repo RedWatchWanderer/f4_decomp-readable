@@ -303,38 +303,38 @@ void NiQuaternionInterpolator::Collapse()
 {
     if (m_spQuaternionData)
     {
-        unsigned int keyCount;
-        NiAnimationKey::KeyType keyType;
-        unsigned char keySize;
-        NiRotKey* keys = m_spQuaternionData->GetAnim(keyCount, keyType, keySize);
-        if (keyCount == 0)
+        unsigned int uiNumKeys;
+        NiAnimationKey::KeyType eType;
+        unsigned char ucSize;
+        NiRotKey* pkKeys = m_spQuaternionData->GetAnim(uiNumKeys, eType, ucSize);
+        if (uiNumKeys == 0)
         {
             m_spQuaternionData = 0;
             m_kQuaternionValue = NiInterpolator_INVALID_QUATERNION;
         }
         else
         {
-            NiQuaternion firstRotation = keys->GetKeyAt(0, keySize)->GetQuaternion();
-            bool posed;
-            if (keyCount == 1 && keyType != NiAnimationKey::EULERKEY)
+            NiQuaternion firstRotation = pkKeys->GetKeyAt(0, ucSize)->GetQuaternion();
+            bool bCollapse;
+            if (uiNumKeys == 1 && eType != NiAnimationKey::EULERKEY)
             {
-                posed = true;
+                bCollapse = true;
             }
-            else if (keyType == NiAnimationKey::LINKEY || keyType == NiAnimationKey::STEPKEY)
+            else if (eType == NiAnimationKey::LINKEY || eType == NiAnimationKey::STEPKEY)
             {
-                posed = true;
-                for (unsigned int index = 1; posed && index < keyCount; index++)
+                bCollapse = true;
+                for (unsigned int ui = 1; bCollapse && ui < uiNumKeys; ui++)
                 {
-                    if (keys->GetKeyAt(index, keySize)->GetQuaternion() != firstRotation)
-                        posed = false;
+                    if (pkKeys->GetKeyAt(ui, ucSize)->GetQuaternion() != firstRotation)
+                        bCollapse = false;
                 }
             }
             else
             {
-                posed = false;
+                bCollapse = false;
             }
 
-            if (posed)
+            if (bCollapse)
             {
                 m_spQuaternionData = 0;
                 m_kQuaternionValue = firstRotation;

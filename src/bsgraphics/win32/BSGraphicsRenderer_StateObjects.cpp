@@ -1206,11 +1206,11 @@ namespace BSGraphics
 // src: PC_PDB_2019 0x141d510d0
 void BSGraphics::CreateSamplerStateObjects()
 {
-    unsigned int maxAnisotropy = BSGraphics_iMaxAnisotropy_uValue_str;
-    if (maxAnisotropy > 16)
-        maxAnisotropy = 16;
-    else if (maxAnisotropy < 1)
-        maxAnisotropy = 1;
+    unsigned int maxAniso = BSGraphics_iMaxAnisotropy_uValue_str;
+    if (maxAniso > 16)
+        maxAniso = 16;
+    else if (maxAniso < 1)
+        maxAniso = 1;
 
     D3D11_SAMPLER_DESC desc;
     desc.MipLODBias = 0.0f;
@@ -1219,10 +1219,10 @@ void BSGraphics::CreateSamplerStateObjects()
     desc.BorderColor[2] = 0.0f;
     desc.BorderColor[3] = 0.0f;
     desc.BorderColor[1] = 0.0f;
-    for (unsigned int lod = 0; lod < 16; ++lod) {
-        desc.MinLOD = (float)lod;
-        for (unsigned int address = 0; address < 4; ++address) {
-            switch (address) {
+    for (unsigned int k = 0; k < 16; ++k) {
+        desc.MinLOD = (float)k;
+        for (unsigned int i = 0; i < 4; ++i) {
+            switch (i) {
             case 0:
                 desc.AddressU = D3D11_TEXTURE_ADDRESS_CLAMP;
                 desc.AddressV = D3D11_TEXTURE_ADDRESS_CLAMP;
@@ -1247,17 +1247,17 @@ void BSGraphics::CreateSamplerStateObjects()
                 DebugBreak();
                 break;
             }
-            for (unsigned int filter = 0; filter < 5; ++filter) {
+            for (unsigned int j = 0; j < 5; ++j) {
                 desc.ComparisonFunc = D3D11_COMPARISON_NEVER;
-                switch (filter) {
+                switch (j) {
                 case 0:
                     desc.Filter = D3D11_FILTER_MIN_MAG_MIP_POINT;
-                    desc.MaxLOD = (float)lod;
+                    desc.MaxLOD = (float)k;
                     desc.MaxAnisotropy = 1;
                     break;
                 case 1:
                     desc.Filter = D3D11_FILTER_MIN_MAG_LINEAR_MIP_POINT;
-                    desc.MaxLOD = (float)lod;
+                    desc.MaxLOD = (float)k;
                     desc.MaxAnisotropy = 1;
                     break;
                 case 2:
@@ -1267,12 +1267,12 @@ void BSGraphics::CreateSamplerStateObjects()
                     break;
                 case 3:
                     desc.Filter = D3D11_FILTER_ANISOTROPIC;
-                    desc.MaxAnisotropy = maxAnisotropy;
+                    desc.MaxAnisotropy = maxAniso;
                     desc.MaxLOD = 3.402823466e+38f;
                     break;
                 case 4:
                     desc.Filter = D3D11_FILTER_COMPARISON_MIN_MAG_LINEAR_MIP_POINT;
-                    desc.MaxAnisotropy = maxAnisotropy;
+                    desc.MaxAnisotropy = maxAniso;
                     desc.MaxLOD = 3.402823466e+38f;
                     desc.ComparisonFunc = D3D11_COMPARISON_LESS;
                     break;
@@ -1281,7 +1281,7 @@ void BSGraphics::CreateSamplerStateObjects()
                     break;
                 }
                 ID3D11Device* device = *reinterpret_cast<ID3D11Device**>(BSGraphics_pData + 0x48);
-                device->CreateSamplerState(&desc, &BSGraphics_SamplerStateObject[address][filter][lod]);
+                device->CreateSamplerState(&desc, &BSGraphics_SamplerStateObject[i][j][k]);
             }
         }
     }

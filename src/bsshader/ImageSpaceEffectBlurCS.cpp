@@ -162,22 +162,22 @@ bool ImageSpaceEffectBlurCS::UpdateParams(ImageSpaceEffectParam* apParam)
     const float fWidth = static_cast<float>(iwidth);
     const float fHeight = static_cast<float>(iheight);
 
-    ImageSpaceShaderParam* param = pShaderParams[0];
-    param->SetBlurClearMode();
-    param->SetPixelConstant(1, ImageSpaceEffectBlurCS_fBrightPassThresh, ImageSpaceEffectBlurCS_fBrightPassOffset, 0.0f, 0.0f);
+    ImageSpaceShaderParam* pparam = pShaderParams[0];
+    pparam->SetBlurClearMode();
+    pparam->SetPixelConstant(1, ImageSpaceEffectBlurCS_fBrightPassThresh, ImageSpaceEffectBlurCS_fBrightPassOffset, 0.0f, 0.0f);
     const float fInvHeight = 1.0f / fHeight;
-    param->SetPixelConstant(2, 0.0f, fInvHeight, 0.0f, 0.0f);
+    pparam->SetPixelConstant(2, 0.0f, fInvHeight, 0.0f, 0.0f);
     const float fInvWidth = 1.0f / fWidth;
-    param->SetPixelConstant(0, static_cast<float>(iwidth), static_cast<float>(iheight), fInvWidth, fInvHeight);
-    param->iDispatchX = iwidth;
-    param->iDispatchY = 1;
+    pparam->SetPixelConstant(0, static_cast<float>(iwidth), static_cast<float>(iheight), fInvWidth, fInvHeight);
+    pparam->iDispatchX = iwidth;
+    pparam->iDispatchY = 1;
 
-    param = pShaderParams[1];
-    param->SetBlurClearMode();
-    param->SetPixelConstant(1, fInvWidth, 0.0f, 0.0f, 0.0f);
-    param->SetPixelConstant(0, static_cast<float>(iwidth), static_cast<float>(iheight), fInvWidth, fInvHeight);
-    param->iDispatchX = 1;
-    param->iDispatchY = iheight;
+    pparam = pShaderParams[1];
+    pparam->SetBlurClearMode();
+    pparam->SetPixelConstant(1, fInvWidth, 0.0f, 0.0f, 0.0f);
+    pparam->SetPixelConstant(0, static_cast<float>(iwidth), static_cast<float>(iheight), fInvWidth, fInvHeight);
+    pparam->iDispatchX = 1;
+    pparam->iDispatchY = iheight;
     return false;
 }
 }   // namespace ns_ImageSpaceEffectBlurCS_UpdateParams

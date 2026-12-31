@@ -181,7 +181,7 @@ void IFormFactory_VisitFormFactories(uint64_t arVisitor)
         return;
     } else {
         uint64_t loopValue1 = static_cast<uint64_t>(1);
-        uint32_t loopValue2 = 0;
+        uint32_t i = 0;
         uint64_t loopValue3 = reinterpret_cast<uintptr_t>(pFormFactoriesA);
         for (;;) {
             if (static_cast<uint32_t>(loopValue1) != 1) {
@@ -194,9 +194,9 @@ void IFormFactory_VisitFormFactories(uint64_t arVisitor)
                     const uint64_t callResult671 = reinterpret_cast<IFactoryVisitor*>(arVisitor)->VisitFactory(value531);
                     loopValue1 = callResult671;
                 }
-                loopValue2 = (loopValue2 + 1);
+                i = (i + 1);
                 loopValue3 = (loopValue3 + 8);
-                if (loopValue2 < 0x9f) {
+                if (i < 0x9f) {
                     continue;
                 } else {
                     return;
@@ -651,16 +651,16 @@ public:
 };
 
 int TESForm_GetDataSizeAdded(TESForm* form) {
-    TESValueForm* v = dynamic_cast<TESValueForm*>(form);
-    TESHealthForm* h = dynamic_cast<TESHealthForm*>(form);
-    TESWeightForm* w = dynamic_cast<TESWeightForm*>(form);
-    TESAttackDamageForm* a = dynamic_cast<TESAttackDamageForm*>(form);
-    int size = 0;
-    if (v) size += 4;
-    if (h) size += 4;
-    if (w) size += 4;
-    if (a) size += 2;
-    return size;
+    TESValueForm* pValue = dynamic_cast<TESValueForm*>(form);
+    TESHealthForm* pHealth = dynamic_cast<TESHealthForm*>(form);
+    TESWeightForm* pWeight = dynamic_cast<TESWeightForm*>(form);
+    TESAttackDamageForm* pAttack = dynamic_cast<TESAttackDamageForm*>(form);
+    int iretsize = 0;
+    if (pValue) iretsize += 4;
+    if (pHealth) iretsize += 4;
+    if (pWeight) iretsize += 4;
+    if (pAttack) iretsize += 2;
+    return iretsize;
 }
 
 // @f4 0x140152770  shared/formcomponents/TESForm.cpp:5373
@@ -1933,19 +1933,19 @@ uint32_t TESForm_GetFormTypeFromFormString(uint32_t aiFormString)
     if (aiFormString == ilastformstring)
         return lasttype;
 
-    uint32_t index = 0;
+    uint32_t i = 0;
     Entry* entry = formEnumString_0_iFormString;
     int64_t end = (int64_t)ppStaggerMagnitudeNames_2;
     do
     {
         if (entry->value == aiFormString)
         {
-            lasttype = index;
+            lasttype = i;
             ilastformstring = aiFormString;
-            return index;
+            return i;
         }
         ++entry;
-        ++index;
+        ++i;
     }
     while ((int64_t)entry < end);
     return NO_FORM;
@@ -1967,13 +1967,13 @@ uint32_t TESForm_GetFormTypeFromString(const char* apFormTypeString)
     uint32_t result = 0;
     if (apFormTypeString != 0)
     {
-        uint32_t index = 0;
+        uint32_t i = 0;
         Entry* entry = formEnumString_0_pFormString;
-        while (index < 0x9f && result == 0)
+        while (i < 0x9f && result == 0)
         {
             if (_stricmp(apFormTypeString, entry->name) == 0)
-                result = index;
-            ++index;
+                result = i;
+            ++i;
             ++entry;
         }
     }
@@ -3577,11 +3577,11 @@ void TESFile_AdjustFormIDFileIndex(TESFile* file, uint32_t& id);
 void TESForm::AddCompileIndex(uint32_t& id, TESFile* file)
 {
     if (id - 1 > 0x7FE && file) {
-        TESFile* master = TESFile_GetIndexFile(file, (id >> 24) + 1);
-        if (!master) {
-            master = file;
+        TESFile* pownerfile = TESFile_GetIndexFile(file, (id >> 24) + 1);
+        if (!pownerfile) {
+            pownerfile = file;
         }
-        TESFile_AdjustFormIDFileIndex(master, id);
+        TESFile_AdjustFormIDFileIndex(pownerfile, id);
     }
 }
 
@@ -4505,7 +4505,7 @@ namespace
 {
     IFormFactory* GetFormFactory(const char* apName)
     {
-        IFormFactory* pFactory = nullptr;
+        IFormFactory* presult = nullptr;
         if (!bFormFactoriesInitialized)
         {
             memset(pFormFactoriesA, 0, sizeof(pFormFactoriesA));
@@ -4516,16 +4516,16 @@ namespace
         {
             if (pFormFactoriesA[i])
             {
-                const char* pName = pFormFactoriesA[i]->GetName();
-                if (pName && _stricmp(apName, pName) == 0)
+                const char* pformName = pFormFactoriesA[i]->GetName();
+                if (pformName && _stricmp(apName, pformName) == 0)
                 {
-                    pFactory = pFormFactoriesA[i];
+                    presult = pFormFactoriesA[i];
                     i = 0x9F;
                 }
             }
         }
 
-        return pFactory;
+        return presult;
     }
 }
 }   // namespace ns_GetFormFactory
@@ -7060,18 +7060,18 @@ struct UintTESFormEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintTESFormEntry* UintTESFormEntryKernel::BSTScatterTableKernel_GetNewEntry_uint_TESForm(UintTESFormEntry* apTable)
 {
-    UintTESFormEntry* entry = nullptr;
+    UintTESFormEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_TESForm
 
@@ -7098,18 +7098,18 @@ struct TESFormTESFormEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 TESFormTESFormEntry* TESFormTESFormEntryKernel::BSTScatterTableKernel_GetNewEntry_TESForm_BSTScatterTableHeapAllocator(TESFormTESFormEntry* apTable)
 {
-    TESFormTESFormEntry* entry = nullptr;
+    TESFormTESFormEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESForm_BSTScatterTableHeapAllocator
 
@@ -7500,9 +7500,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFu
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_TESForm_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_TESForm_BSTScatterTableHeapAllocator
 

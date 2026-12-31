@@ -28,10 +28,10 @@ bool BSAudioEffects::BSOverdriveParams::IsEqual(const BSIAudioEffectParameters& 
 	const int otherId = arOther.GetParameterId();
 	const int ownId = GetParameterId();
 	const BSOverdriveParams& other = static_cast<const BSOverdriveParams&>(arOther);
-	bool result = otherId == ownId;
-	if (result)
-		result = fInGain == other.fInGain && fOutGain == other.fOutGain && fHighThresh == other.fHighThresh && fLowThresh == other.fLowThresh;
-	return result;
+	bool bequal = otherId == ownId;
+	if (bequal)
+		bequal = fInGain == other.fInGain && fOutGain == other.fOutGain && fHighThresh == other.fHighThresh && fLowThresh == other.fLowThresh;
+	return bequal;
 }
 }   // namespace ns_BSAudioEffects_BSOverdriveParams_IsEqual
 
@@ -69,14 +69,14 @@ namespace BSAudioEffects
 bool BSAudioEffects::BSStateVariableFilterParams::IsEqual(const BSIAudioEffectParameters& arOther) const
 {
     const BSStateVariableFilterParams& other = static_cast<const BSStateVariableFilterParams&>(arOther);
-    bool bEqual = arOther.GetType() == GetType();
-    if (bEqual)
+    bool bequal = arOther.GetType() == GetType();
+    if (bequal)
     {
-        bEqual = fCenterFreq == other.fCenterFreq
+        bequal = fCenterFreq == other.fCenterFreq
               && fQValue == other.fQValue
               && eFilterMode == other.eFilterMode;
     }
-    return bEqual;
+    return bequal;
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_IsEqual
 
@@ -100,14 +100,14 @@ struct BSDelayEffectParams : BSIAudioEffectParameters
 bool BSAudioEffects_BSDelayEffectParams_IsEqual(BSDelayEffectParams *aThis, const BSIAudioEffectParameters& arOther)
 {
     unsigned int otherKey = arOther.GetKey();
-    bool result = (otherKey == aThis->GetKey());
-    if (result)
+    bool equal = (otherKey == aThis->GetKey());
+    if (equal)
     {
         const BSDelayEffectParams *other = static_cast<const BSDelayEffectParams *>(&arOther);
-        result = aThis->WetPct == other->WetPct
+        equal = aThis->WetPct == other->WetPct
               && aThis->FeedbackPct == other->FeedbackPct
               && aThis->DelayMS == other->DelayMS;
     }
-    return result;
+    return equal;
 }
 }   // namespace ns_BSAudioEffects_BSDelayEffectParams_IsEqual

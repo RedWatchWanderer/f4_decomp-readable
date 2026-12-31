@@ -162,14 +162,14 @@ template <> const Data *Compiler<2048>::Run(const char *apString) {
         continue;
       Push(operand0A);
       OP scannedType;
-      const char *next = ScanAndType(operand1A, tmpA, scannedType);
+      const char *pstring = ScanAndType(operand1A, tmpA, scannedType);
       OP eoperand1Type = scannedType;
       if (eoperand1Type == End)
         result = Invalid;
       else {
         Push(eoperand1Type, tmpA);
         if (op == Range) {
-          if (next) {
+          if (pstring) {
             OP eoperand2Type;
             ScanAndType(apString, tmpA, eoperand2Type);
             if (eoperand1Type == eoperand2Type)

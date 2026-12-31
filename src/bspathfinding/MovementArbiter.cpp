@@ -653,18 +653,18 @@ struct UcharBSFixedStringEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UcharBSFixedStringEntry* UcharBSFixedStringEntryKernel::BSTScatterTableKernel_GetNewEntry_uchar_6(UcharBSFixedStringEntry* apTable)
 {
-    UcharBSFixedStringEntry* entry = nullptr;
+    UcharBSFixedStringEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uchar_6
 

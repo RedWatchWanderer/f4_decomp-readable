@@ -50,19 +50,19 @@ float DirectX_D3DX_BC6H_MapColorsQuantized(const BC6HEncoder* encoder, const BC6
     BC6HIntegerColor aPalette[16];
     DirectX_D3DX_BC6H_GeneratePaletteQuantized(encoder, pEP, endPts, aPalette);
 
-    float totalError = 0.0f;
+    float fTotErr = 0.0f;
     for (size_t i = 0; i < np; ++i) {
-        float bestError = ColorDistance(aColors[i], aPalette[0]);
-        for (int j = 1; j < paletteSize && bestError > 0.0f; ++j) {
-            const float error = ColorDistance(aColors[i], aPalette[j]);
-            if (error > bestError)
+        float fBestErr = ColorDistance(aColors[i], aPalette[0]);
+        for (int j = 1; j < paletteSize && fBestErr > 0.0f; ++j) {
+            const float fErr = ColorDistance(aColors[i], aPalette[j]);
+            if (fErr > fBestErr)
                 break;
-            if (error < bestError)
-                bestError = error;
+            if (fErr < fBestErr)
+                fBestErr = fErr;
         }
-        totalError += bestError;
+        fTotErr += fBestErr;
     }
-    return totalError;
+    return fTotErr;
 }
 }   // namespace ns_DirectX_D3DX_BC6H_MapColorsQuantized
 
@@ -117,40 +117,40 @@ void DirectX::D3DX_BC6H::OptimizeOne( const EncodeParams* pEP, const INTColor* a
 
     *aOptEndPts = *aOrgEndPts;
 
-    for( unsigned __int8 i = 0; i < 3; ++i )
+    for( unsigned __int8 ch = 0; ch < 3; ++ch )
     {
-        float err_a = DirectX_D3DX_BC6H_PerturbOne( this, pEP, aColors, np, i, aOptEndPts, &new_a, aOrgErr, 0 );
-        float err_b = DirectX_D3DX_BC6H_PerturbOne( this, pEP, aColors, np, i, aOptEndPts, &new_b, aOrgErr, 1 );
+        float fErr0 = DirectX_D3DX_BC6H_PerturbOne( this, pEP, aColors, np, ch, aOptEndPts, &new_a, aOrgErr, 0 );
+        float fErr1 = DirectX_D3DX_BC6H_PerturbOne( this, pEP, aColors, np, ch, aOptEndPts, &new_b, aOrgErr, 1 );
         int do_b;
 
-        if( err_a < err_b )
+        if( fErr0 < fErr1 )
         {
-            if( err_a >= aOrgErr )
+            if( fErr0 >= aOrgErr )
                 continue;
 
-            aOrgErr = err_a;
+            aOrgErr = fErr0;
             do_b = 1;
-            (&aOptEndPts->A.r)[i] = (&new_a.A.r)[i];
+            (&aOptEndPts->A.r)[ch] = (&new_a.A.r)[ch];
         }
         else
         {
-            if( err_b >= aOrgErr )
+            if( fErr1 >= aOrgErr )
                 continue;
 
-            aOrgErr = err_b;
+            aOrgErr = fErr1;
             do_b = 0;
-            (&aOptEndPts->B.r)[i] = (&new_b.B.r)[i];
+            (&aOptEndPts->B.r)[ch] = (&new_b.B.r)[ch];
         }
 
-        for( float j = DirectX_D3DX_BC6H_PerturbOne( this, pEP, aColors, np, i, aOptEndPts, &newEndPts, aOrgErr, do_b );
-             j < aOrgErr; j = DirectX_D3DX_BC6H_PerturbOne( this, pEP, aColors, np, i, aOptEndPts, &newEndPts, j, do_b ) )
+        for( float fErr = DirectX_D3DX_BC6H_PerturbOne( this, pEP, aColors, np, ch, aOptEndPts, &newEndPts, aOrgErr, do_b );
+             fErr < aOrgErr; fErr = DirectX_D3DX_BC6H_PerturbOne( this, pEP, aColors, np, ch, aOptEndPts, &newEndPts, fErr, do_b ) )
         {
             if( do_b == 0 )
-                (&aOptEndPts->A.r)[i] = (&newEndPts.A.r)[i];
+                (&aOptEndPts->A.r)[ch] = (&newEndPts.A.r)[ch];
             else
-                (&aOptEndPts->B.r)[i] = (&newEndPts.B.r)[i];
+                (&aOptEndPts->B.r)[ch] = (&newEndPts.B.r)[ch];
 
-            aOrgErr = j;
+            aOrgErr = fErr;
             do_b = 1 - do_b;
         }
     }
@@ -913,8 +913,8 @@ private:
 
 // src: PC_PDB_2019 0x141d5f110
 void D3DX_BC7::Encode(const HDRColorA* const pIn) {
-    D3DX_BC7 Best = *this;
-    float fBestErr = FLT_MAX;
+    D3DX_BC7 final = *this;
+    float fMSEBest = FLT_MAX;
 
     EncodeParams EP(pIn);
     for (size_t i = 0; i < 16; ++i) {
@@ -924,14 +924,14 @@ void D3DX_BC7::Encode(const HDRColorA* const pIn) {
         EP.aLDRPixels[i].a = static_cast<uint8_t>(std::max<float>(0.0f, std::min<float>(255.0f, pIn[i].a * 255.0f + 0.01f)));
     }
 
-    for (EP.uMode = 0; EP.uMode < 8 && fBestErr > 0.0f; ++EP.uMode) {
+    for (EP.uMode = 0; EP.uMode < 8 && fMSEBest > 0.0f; ++EP.uMode) {
         size_t uShapes = static_cast<size_t>(1 << DirectX_D3DX_BC7_ms_aInfo[EP.uMode].uPartitionBits);
-        size_t uRotations = static_cast<size_t>(1 << DirectX_D3DX_BC7_ms_aInfo[EP.uMode].uRotationBits);
-        size_t uIndexModes = static_cast<size_t>(1 << DirectX_D3DX_BC7_ms_aInfo[EP.uMode].uIndexModeBits);
-        size_t uBest = std::max<size_t>(1, uShapes >> 2);
+        size_t uNumRots = static_cast<size_t>(1 << DirectX_D3DX_BC7_ms_aInfo[EP.uMode].uRotationBits);
+        size_t uNumIdxMode = static_cast<size_t>(1 << DirectX_D3DX_BC7_ms_aInfo[EP.uMode].uIndexModeBits);
+        size_t uItems = std::max<size_t>(1, uShapes >> 2);
 
-        for (size_t uRot = 0; uRot < uRotations && fBestErr > 0.0f; ++uRot) {
-            switch (uRot) {
+        for (size_t r = 0; r < uNumRots && fMSEBest > 0.0f; ++r) {
+            switch (r) {
             case 1:
                 for (size_t i = 0; i < 16; ++i) std::swap(EP.aLDRPixels[i].r, EP.aLDRPixels[i].a);
                 break;
@@ -943,15 +943,15 @@ void D3DX_BC7::Encode(const HDRColorA* const pIn) {
                 break;
             }
 
-            for (size_t uIndexMode = 0; uIndexMode < uIndexModes && fBestErr > 0.0f; ++uIndexMode) {
+            for (size_t im = 0; im < uNumIdxMode && fMSEBest > 0.0f; ++im) {
                 float afRoughMSE[64];
                 size_t auShape[64];
-                for (size_t uShape = 0; uShape < uShapes; ++uShape) {
-                    afRoughMSE[uShape] = RoughMSE(&EP, uShape, uIndexMode);
-                    auShape[uShape] = uShape;
+                for (size_t s = 0; s < uShapes; ++s) {
+                    afRoughMSE[s] = RoughMSE(&EP, s, im);
+                    auShape[s] = s;
                 }
 
-                for (size_t i = 0; i < uBest; ++i) {
+                for (size_t i = 0; i < uItems; ++i) {
                     for (size_t j = i + 1; j < uShapes; ++j) {
                         if (afRoughMSE[i] > afRoughMSE[j]) {
                             std::swap(afRoughMSE[i], afRoughMSE[j]);
@@ -960,16 +960,16 @@ void D3DX_BC7::Encode(const HDRColorA* const pIn) {
                     }
                 }
 
-                for (size_t i = 0; i < uBest && fBestErr > 0.0f; ++i) {
-                    float fErr = Refine(&EP, auShape[i], uRot, uIndexMode);
-                    if (fErr < fBestErr) {
-                        fBestErr = fErr;
-                        Best = *this;
+                for (size_t i = 0; i < uItems && fMSEBest > 0.0f; ++i) {
+                    float fMSE = Refine(&EP, auShape[i], r, im);
+                    if (fMSE < fMSEBest) {
+                        fMSEBest = fMSE;
+                        final = *this;
                     }
                 }
             }
 
-            switch (uRot) {
+            switch (r) {
             case 1:
                 for (size_t i = 0; i < 16; ++i) std::swap(EP.aLDRPixels[i].r, EP.aLDRPixels[i].a);
                 break;
@@ -983,7 +983,7 @@ void D3DX_BC7::Encode(const HDRColorA* const pIn) {
         }
     }
 
-    *this = Best;
+    *this = final;
 }
 
 } // namespace DirectX
@@ -1092,8 +1092,8 @@ void DirectX::D3DX_BC7::Exhaustive(
     int blow = (std::max<int>)(0, optEndPt.B[ch] - 5);
     int bhigh = (std::min<int>)((1 << uPrec) - 1, optEndPt.B[ch] + 5);
 
-    int aopt = 0;
-    int bopt = 0;
+    int amin = 0;
+    int bmin = 0;
     if (optEndPt.A[ch] <= optEndPt.B[ch])
     {
         for (int a = alow; a <= ahigh; ++a)
@@ -1110,8 +1110,8 @@ void DirectX::D3DX_BC7::Exhaustive(
                     float fErr = MapColors(pEP, aColors, np, uIndexMode, tmpEndPt, fBestErr);
                     if (fErr < fBestErr)
                     {
-                        aopt = a;
-                        bopt = b;
+                        amin = a;
+                        bmin = b;
                         fBestErr = fErr;
                     }
                     ++b;
@@ -1135,8 +1135,8 @@ void DirectX::D3DX_BC7::Exhaustive(
                     float fErr = MapColors(pEP, aColors, np, uIndexMode, tmpEndPt, fBestErr);
                     if (fErr < fBestErr)
                     {
-                        aopt = a;
-                        bopt = b;
+                        amin = a;
+                        bmin = b;
                         fBestErr = fErr;
                     }
                     ++a;
@@ -1147,8 +1147,8 @@ void DirectX::D3DX_BC7::Exhaustive(
 
     if (fBestErr < fOrgErr)
     {
-        optEndPt.A[ch] = static_cast<unsigned char>(aopt);
-        optEndPt.B[ch] = static_cast<unsigned char>(bopt);
+        optEndPt.A[ch] = static_cast<unsigned char>(amin);
+        optEndPt.B[ch] = static_cast<unsigned char>(bmin);
         fOrgErr = fBestErr;
     }
 }

@@ -8889,12 +8889,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_099db766(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 32;
+    const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_099db766
 
@@ -8914,12 +8914,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_10a9a02b(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 24;
+    const size_t uiallocSizeC = aiCount * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_10a9a02b
 
@@ -8939,12 +8939,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_443487bc(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 32;
+    const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_443487bc
 
@@ -9014,12 +9014,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_5b7ab3e5(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 24;
+    const size_t uiallocSizeC = aiCount * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_5b7ab3e5
 
@@ -9039,12 +9039,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_672a9e28(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 32;
+    const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_672a9e28
 
@@ -9114,12 +9114,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_837b3483(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 24;
+    const size_t uiallocSizeC = aiCount * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_837b3483
 
@@ -9139,12 +9139,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_c7271046(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 24;
+    const size_t uiallocSizeC = aiCount * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_c7271046
 
@@ -9189,12 +9189,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_SingleSimpleArgument_uint(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 32;
+    const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_SingleSimpleArgument_uint
 
@@ -9214,12 +9214,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_SingleActorArgument(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 32;
+    const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_SingleActorArgument
 
@@ -9239,12 +9239,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_SingleObjectRefrHandleArgument(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 32;
+    const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_SingleObjectRefrHandleArgument
 
@@ -9264,12 +9264,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_TopicInfoEventArguments(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 40;
+    const size_t uiallocSizeC = aiCount * 40;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_TopicInfoEventArguments
 

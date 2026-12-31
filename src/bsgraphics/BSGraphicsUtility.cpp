@@ -504,22 +504,22 @@ BSDynamicTriShape* CreateDynamicTriShape(unsigned int auiDynamicFlags, unsigned 
   NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, unsigned char* apSkinBoneIndices,
   NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, float* apEyeData)
 {
-  ScrapHeap* heap = MemoryManager::GetSingleton().GetThreadScrapHeap();
+  ScrapHeap* pscrapheap = MemoryManager::GetSingleton().GetThreadScrapHeap();
   unsigned int uibufsize = 0;
-  unsigned long long desc = PackVertexData(auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors,
+  unsigned long long uivertexdesc = PackVertexData(auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors,
     apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, 0, uibufsize, 0, auiDynamicFlags, 0, 0);
-  unsigned int stride = (unsigned int)((desc >> 2) & 0x3c);
-  char* buf = (char*)heap->Allocate(uibufsize, 8);
-  BSDynamicTriShape* result = new BSDynamicTriShape(desc, auiNumVertices, auiNumTriangles, stride * auiNumVertices);
-  unsigned short* dyn = (unsigned short*)BSDynamicTriShape_LockDynamicData(result) + 3;
+  unsigned int stride = (unsigned int)((uivertexdesc >> 2) & 0x3c);
+  char* pdata = (char*)pscrapheap->Allocate(uibufsize, 8);
+  BSDynamicTriShape* pgeom = new BSDynamicTriShape(uivertexdesc, auiNumVertices, auiNumTriangles, stride * auiNumVertices);
+  unsigned short* dyn = (unsigned short*)BSDynamicTriShape_LockDynamicData(pgeom) + 3;
   PackVertexData(auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors,
-    apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, buf, uibufsize, 0, auiDynamicFlags, dyn, stride);
-  DynamicTriShape* shape = BSGraphics_gRenderer.CreateDynamicTriShape(buf, uibufsize, desc, auiNumVertices, apIndices, auiNumTriangles * 3);
-  BSGeometry_SetRendererData(result, shape);
-  if (apPositions) result->kBound.ComputeFromData(auiNumVertices, apPositions);
-  heap->Deallocate(buf);
-  result->UnlockDynamicData();
-  return result;
+    apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, pdata, uibufsize, 0, auiDynamicFlags, dyn, stride);
+  DynamicTriShape* ptrishape = BSGraphics_gRenderer.CreateDynamicTriShape(pdata, uibufsize, uivertexdesc, auiNumVertices, apIndices, auiNumTriangles * 3);
+  BSGeometry_SetRendererData(pgeom, ptrishape);
+  if (apPositions) pgeom->kBound.ComputeFromData(auiNumVertices, apPositions);
+  pscrapheap->Deallocate(pdata);
+  pgeom->UnlockDynamicData();
+  return pgeom;
 }
 }
 }
@@ -797,27 +797,27 @@ namespace Utility {
         NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, uint8_t* apSkinBoneIndices,
         NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, float* apEyeData)
     {
-        ScrapHeap* scrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+        ScrapHeap* pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
         uint32_t bufferSize = 0;
-        uint64_t vertexDesc = PackVertexData(auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals,
+        uint64_t uivertexdesc = PackVertexData(auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals,
             apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, 0, bufferSize, 0,
             auiDynamicFlags, 0, 0);
-        uint32_t stride = (vertexDesc >> 2) & 0x3C;
-        char* buffer = static_cast<char*>(scrapHeap->Allocate(bufferSize, 8));
-        BSDynamicLines* lines = new BSDynamicLines(vertexDesc, auiNumVertices, indexLineCount, stride * auiNumVertices);
-        uint16_t* dynamicData = static_cast<uint16_t*>(lines->LockDynamicData()) + 3;
+        uint32_t stride = (uivertexdesc >> 2) & 0x3C;
+        char* pdata = static_cast<char*>(pscrapheap->Allocate(bufferSize, 8));
+        BSDynamicLines* pgeom = new BSDynamicLines(uivertexdesc, auiNumVertices, indexLineCount, stride * auiNumVertices);
+        uint16_t* dynamicData = static_cast<uint16_t*>(pgeom->LockDynamicData()) + 3;
         PackVertexData(auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors,
-            apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, buffer, bufferSize, 0, auiDynamicFlags,
+            apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, pdata, bufferSize, 0, auiDynamicFlags,
             dynamicData, stride);
-        BSGraphics::DynamicLineShape* shape = BSGraphics_gRenderer.CreateDynamicLineShape(buffer, bufferSize, vertexDesc,
+        BSGraphics::DynamicLineShape* ptrishape = BSGraphics_gRenderer.CreateDynamicLineShape(pdata, bufferSize, uivertexdesc,
             auiNumVertices, apIndices, indexLineCount * 2);
-        BSGeometry_SetRendererData(lines, shape);
-        lines->UnlockDynamicData();
+        BSGeometry_SetRendererData(pgeom, ptrishape);
+        pgeom->UnlockDynamicData();
         if (apPositions) {
-            lines->bound.ComputeFromData(auiNumVertices, apPositions);
+            pgeom->bound.ComputeFromData(auiNumVertices, apPositions);
         }
-        scrapHeap->Deallocate(buffer);
-        return lines;
+        pscrapheap->Deallocate(pdata);
+        return pgeom;
     }
 
 }
@@ -903,8 +903,8 @@ namespace BSGraphics
             unsigned int destStep = auiDestStride / 2;
             for (unsigned int i = 0; i < auiCount; ++i)
             {
-                unsigned int source = apVertexMap ? apVertexMap[i] : i;
-                *apDestBuffer = ConvertFloatToHalf(apSourceBuffer[source * sourceStep]);
+                unsigned int uiindex = apVertexMap ? apVertexMap[i] : i;
+                *apDestBuffer = ConvertFloatToHalf(apSourceBuffer[uiindex * sourceStep]);
                 apDestBuffer += destStep;
             }
         }
@@ -930,8 +930,8 @@ void ConvertFloatToUByteStream(unsigned char* apDestBuffer, unsigned int auiDest
     unsigned char* pDest = apDestBuffer;
 
     for (; i < auiCount; ++i) {
-        const unsigned int uiIndex = apVertexMap ? apVertexMap[i] : i;
-        *pDest = (unsigned char)(__int64)((apSourceBuffer[uiIndex * uiSrcStride] - afMin) * fScale);
+        const unsigned int uiindex = apVertexMap ? apVertexMap[i] : i;
+        *pDest = (unsigned char)(__int64)((apSourceBuffer[uiindex * uiSrcStride] - afMin) * fScale);
         pDest += auiDestStride;
     }
 }
@@ -952,8 +952,8 @@ void ConvertUByteToFloatStream(float* apDestBuffer, unsigned int auiDestStride,
 {
     float fScale = 255.0f / (afMax - afMin);
     for (unsigned int i = 0; i < auiCount; i++) {
-        unsigned int uiIndex = apVertexMap ? apVertexMap[i] : i;
-        *apDestBuffer = (float)apSourceBuffer[uiIndex * auiSourceStride] * (1.0f / fScale) + afMin;
+        unsigned int uiindex = apVertexMap ? apVertexMap[i] : i;
+        *apDestBuffer = (float)apSourceBuffer[uiindex * auiSourceStride] * (1.0f / fScale) + afMin;
         apDestBuffer += auiDestStride;
     }
 }
@@ -1448,7 +1448,7 @@ void ConvertBSDynamicTriShapeToBSTriShape(NiNode* node)
 // @f4 0x141d28760  bsgraphics/BSGraphicsUtility.cpp:899
 uint32_t BSGraphics_Utility_ConvertLineConnectivityListToIndexList(uint32_t count, const uint8_t* flags, uint16_t* out)
 {
-    uint32_t outIndex = 0;
+    uint32_t uinumindices = 0;
     uint32_t i = 0;
 
     if (count != 0)
@@ -1457,16 +1457,16 @@ uint32_t BSGraphics_Utility_ConvertLineConnectivityListToIndexList(uint32_t coun
         {
             if (*flags != 0)
             {
-                out[outIndex] = (uint16_t)i;
-                out[outIndex + 1] = (uint16_t)(i + 1);
-                outIndex += 2;
+                out[uinumindices] = (uint16_t)i;
+                out[uinumindices + 1] = (uint16_t)(i + 1);
+                uinumindices += 2;
             }
             ++i;
             ++flags;
         } while (i < count);
     }
 
-    return outIndex;
+    return uinumindices;
 }
 
 // @f4 0x141d29fa0  bsgraphics/BSGraphicsUtility.cpp:2134
@@ -1515,12 +1515,12 @@ void GetSSFMetadataFilename(const char* apNIFName, char* apSSFBuffer, unsigned _
     BSStaticStringT<260> crootName;
     BSStaticStringT<260> cext;
     FilePathUtilities::SplitExt(apNIFName, crootName, cext);
-    const char* pName = crootName.c_str();
+    const char* pname = crootName.c_str();
     const char* pPrefix = "";
-    const char* pFound = BSstristr(pName, pstartPrefix);
-    pName = pFound ? pFound : pName;
-    pPrefix = !pFound ? "meshes\\" : pPrefix;
-    FormatTextBuffer(apSSFBuffer, auiBufferSize, "%s%s.ssf", pPrefix, pName);
+    const char* pmeshes = BSstristr(pname, pstartPrefix);
+    pname = pmeshes ? pmeshes : pname;
+    pPrefix = !pmeshes ? "meshes\\" : pPrefix;
+    FormatTextBuffer(apSSFBuffer, auiBufferSize, "%s%s.ssf", pPrefix, pname);
 }
 
 } }
@@ -1894,15 +1894,15 @@ void ApplySkinningToGeometry(BSTriShape *apTriShape, NiPoint3 *apVerticesOut, Ni
 void BSGraphics::Utility::ApplySkinningToGeometry(BSTriShape *apTriShape, NiPoint3 *apVerticesOut,
                                                   NiPoint3 *apNormalsOut,
                                                   TriShapeDataAccess *apTriShapeDataAccess) {
-  unsigned int uiVertexCount = apTriShape->usVertexCount;
+  unsigned int uivertcount = apTriShape->usVertexCount;
   __m128 *pVertices = static_cast<__m128 *>(
-      GetMemoryManager().GetThreadScrapHeap()->Allocate(uiVertexCount * sizeof(__m128), 16));
+      GetMemoryManager().GetThreadScrapHeap()->Allocate(uivertcount * sizeof(__m128), 16));
   __m128 *pNormals = 0;
   if (apNormalsOut)
     pNormals = static_cast<__m128 *>(
-        GetMemoryManager().GetThreadScrapHeap()->Allocate(uiVertexCount * sizeof(__m128), 16));
+        GetMemoryManager().GetThreadScrapHeap()->Allocate(uivertcount * sizeof(__m128), 16));
   ApplySkinningToGeometry(apTriShape, pVertices, pNormals, apTriShapeDataAccess);
-  for (unsigned int i = 0; i < uiVertexCount; ++i) {
+  for (unsigned int i = 0; i < uivertcount; ++i) {
     XMStoreFloat3(&apVerticesOut[i], pVertices[i]);
     if (apNormalsOut)
       XMStoreFloat3(&apNormalsOut[i], pNormals[i]);
@@ -4170,13 +4170,13 @@ void BSGraphics::Utility::FindSpecialGeometry(NiAVObject* apObject, EmitTarget* 
     if (apObject->IsParticleSystem())
     {
         NiParticleSystem* pSystem = static_cast<NiParticleSystem*>(apObject);
-        NiTListItem<NiPSysModifier*>* pPos = pSystem->m_kModifierList.GetHeadPos();
-        while (pPos)
+        NiTListItem<NiPSysModifier*>* itr = pSystem->m_kModifierList.GetHeadPos();
+        while (itr)
         {
-            NiPSysModifier* pModifier = pSystem->m_kModifierList.GetNext(pPos);
-            if (pModifier && IsMeshEmitter(pModifier))
+            NiPSysModifier* pmod = pSystem->m_kModifierList.GetNext(itr);
+            if (pmod && IsMeshEmitter(pmod))
             {
-                NiPSysMeshEmitter* pEmitter = static_cast<NiPSysMeshEmitter*>(pModifier);
+                NiPSysMeshEmitter* pEmitter = static_cast<NiPSysMeshEmitter*>(pmod);
                 for (unsigned int i = 0; i < pEmitter->GetGeometryEmitterCount(); ++i)
                 {
                     apEmitTargets[auiNumEmitTargets].pEmitter = pEmitter;
@@ -4192,9 +4192,9 @@ void BSGraphics::Utility::FindSpecialGeometry(NiAVObject* apObject, EmitTarget* 
         NiNode* pNode = static_cast<NiNode*>(apObject);
         for (unsigned int i = 0; i < pNode->m_kChildren.GetSize(); ++i)
         {
-            NiAVObject* pChild = pNode->m_kChildren.GetAt(i);
-            if (pChild)
-                FindSpecialGeometry(pChild, apEmitTargets, auiNumEmitTargets);
+            NiAVObject* pchild = pNode->m_kChildren.GetAt(i);
+            if (pchild)
+                FindSpecialGeometry(pchild, apEmitTargets, auiNumEmitTargets);
         }
     }
 }
@@ -4502,7 +4502,7 @@ void BSGraphics::Utility::SkinVertex(__m128& avOut, const __m128& avIn, unsigned
     using namespace DirectX;
     using namespace DirectX::PackedVector;
 
-    const unsigned char* pIndices = apVertBoneData + 8;
+    const unsigned char* pindices = apVertBoneData + 8;
     const XMHALF4* pHalfWeights = reinterpret_cast<const XMHALF4*>(apVertBoneData);
     XMVECTORF32 vWeights = {
         XMConvertHalfToFloat(pHalfWeights->x),
@@ -4518,20 +4518,20 @@ void BSGraphics::Utility::SkinVertex(__m128& avOut, const __m128& avIn, unsigned
     xmskinxform.r[2] = XMVectorZero();
     xmskinxform.r[3] = XMVectorSetW(XMVectorZero(), 1.0f);
 
-    float totalWeight = 0.0f;
-    for (unsigned int i = 0; i < 4; ++i) {
-        unsigned int boneIdx = pIndices[i];
-        float w;
-        if (i != 3) {
-            w = weights.m128_f32[i];
-            totalWeight += w;
+    float ftotalweight = 0.0f;
+    for (unsigned int uib = 0; uib < 4; ++uib) {
+        unsigned int uiboneindex = pindices[uib];
+        float fweight;
+        if (uib != 3) {
+            fweight = weights.m128_f32[uib];
+            ftotalweight += fweight;
         } else {
-            w = 1.0f - totalWeight;
+            fweight = 1.0f - ftotalweight;
         }
-        if (w > 0.0f) {
-            xmskinxform.r[0] = XMVectorAdd(xmskinxform.r[0], XMVectorScale(apBoneTransforms[boneIdx].r[0], w));
-            xmskinxform.r[1] = XMVectorAdd(xmskinxform.r[1], XMVectorScale(apBoneTransforms[boneIdx].r[1], w));
-            xmskinxform.r[2] = XMVectorAdd(xmskinxform.r[2], XMVectorScale(apBoneTransforms[boneIdx].r[2], w));
+        if (fweight > 0.0f) {
+            xmskinxform.r[0] = XMVectorAdd(xmskinxform.r[0], XMVectorScale(apBoneTransforms[uiboneindex].r[0], fweight));
+            xmskinxform.r[1] = XMVectorAdd(xmskinxform.r[1], XMVectorScale(apBoneTransforms[uiboneindex].r[1], fweight));
+            xmskinxform.r[2] = XMVectorAdd(xmskinxform.r[2], XMVectorScale(apBoneTransforms[uiboneindex].r[2], fweight));
         }
     }
 
@@ -4541,11 +4541,11 @@ void BSGraphics::Utility::SkinVertex(__m128& avOut, const __m128& avIn, unsigned
         xmskinxform = xmskininv;
     }
 
-    XMVECTOR x = XMVector4Dot(avIn, xmskinxform.r[0]);
-    XMVECTOR y = XMVector4Dot(avIn, xmskinxform.r[1]);
-    XMVECTOR z = XMVector4Dot(avIn, xmskinxform.r[2]);
-    XMVECTOR yz = XMVectorPermute<0, 1, 6, 3>(y, z);
-    avOut = XMVectorPermute<0, 5, 6, 3>(x, yz);
+    XMVECTOR transfx = XMVector4Dot(avIn, xmskinxform.r[0]);
+    XMVECTOR transfy = XMVector4Dot(avIn, xmskinxform.r[1]);
+    XMVECTOR transfz = XMVector4Dot(avIn, xmskinxform.r[2]);
+    XMVECTOR yz = XMVectorPermute<0, 1, 6, 3>(transfy, transfz);
+    avOut = XMVectorPermute<0, 5, 6, 3>(transfx, yz);
 }
 }   // namespace ns_BSGraphics_Utility_SkinVertex
 
@@ -4585,8 +4585,8 @@ void BSGraphics_Utility_ReleaseSkinningData(SoftwareSkinningData* apSkinningData
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, apSkinningData->pbonetransf);
+    void* pscrapheap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap_Deallocate(pscrapheap, apSkinningData->pbonetransf);
 
     if (apSkinningData->uiposstream != 0)
         BSDynamicTriShape_UnlockDynamicData(apSkinningData->pdtrishape);
@@ -4996,10 +4996,10 @@ public:
     template <class U>
     uint32_t Add(U aP0)
     {
-        uint32_t index = AddUninitialized(HeapAllocatorFunctor(this), this->capacity, sizeof(T));
-        if (index != 0xffffffff)
-            new (&static_cast<T*>(this->data)[index]) T(aP0);
-        return index;
+        uint32_t iindex = AddUninitialized(HeapAllocatorFunctor(this), this->capacity, sizeof(T));
+        if (iindex != 0xffffffff)
+            new (&static_cast<T*>(this->data)[iindex]) T(aP0);
+        return iindex;
     }
 };
 
@@ -5983,15 +5983,15 @@ public:
 
 template <>
 uint32_t BSTArray<BSTriShape*, BSScrapArrayAllocator>::Add(BSTriShape* const& aValue) {
-    uint32_t idx;
+    uint32_t iindex;
     {
         LocalFunctor func(this);
-        idx = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(BSTriShape*));
+        iindex = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(BSTriShape*));
     }
-    if (idx != 0xffffffffu) {
-        ::new (static_cast<BSTriShape**>(data) + idx) BSTriShape*(aValue);
+    if (iindex != 0xffffffffu) {
+        ::new (static_cast<BSTriShape**>(data) + iindex) BSTriShape*(aValue);
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Add_BSGraphicsUtility
 
@@ -6208,42 +6208,42 @@ bool BSGraphics_Utility_IntersectTriangle(const __m128& origin, const __m128& di
                           float& baryU, float& baryV)
 {
     __m128 edge1 = _mm_sub_ps(vV2, vV1);
-    __m128 edge2 = _mm_sub_ps(vV3, vV1);
-    __m128 p = cross3(direction, edge2);
-    __m128 det = dot3(edge1, p);
+    __m128 vEdge2 = _mm_sub_ps(vV3, vV1);
+    __m128 vPt = cross3(direction, vEdge2);
+    __m128 vdet = dot3(edge1, vPt);
     __m128 zero = _mm_setzero_ps();
     __m128 u, v, t;
-    if (_mm_cvtss_f32(det) >= 0.00001f) {
-        __m128 s = _mm_sub_ps(origin, vV1);
-        u = dot3(s, p);
-        if (firstLaneSet(either(_mm_cmplt_ps(u, zero), _mm_cmplt_ps(det, u))))
+    if (_mm_cvtss_f32(vdet) >= 0.00001f) {
+        __m128 vS = _mm_sub_ps(origin, vV1);
+        u = dot3(vS, vPt);
+        if (firstLaneSet(either(_mm_cmplt_ps(u, zero), _mm_cmplt_ps(vdet, u))))
             return false;
-        __m128 q = cross3(s, edge1);
+        __m128 q = cross3(vS, edge1);
         v = dot3(direction, q);
-        if (firstLaneSet(either(_mm_cmplt_ps(v, zero), _mm_cmpgt_ps(_mm_add_ps(u, v), det))))
+        if (firstLaneSet(either(_mm_cmplt_ps(v, zero), _mm_cmpgt_ps(_mm_add_ps(u, v), vdet))))
             return false;
-        t = dot3(edge2, q);
+        t = dot3(vEdge2, q);
         if (firstLaneSet(_mm_cmplt_ps(t, zero)))
             return false;
-    } else if (!(_mm_cvtss_f32(det) > -0.00001f) && !cullBackFaces) {
-        __m128 s = _mm_sub_ps(origin, vV1);
-        u = dot3(s, p);
-        if (firstLaneSet(either(_mm_cmpgt_ps(u, zero), _mm_cmpgt_ps(det, u))))
+    } else if (!(_mm_cvtss_f32(vdet) > -0.00001f) && !cullBackFaces) {
+        __m128 vS = _mm_sub_ps(origin, vV1);
+        u = dot3(vS, vPt);
+        if (firstLaneSet(either(_mm_cmpgt_ps(u, zero), _mm_cmpgt_ps(vdet, u))))
             return false;
-        __m128 q = cross3(s, edge1);
+        __m128 q = cross3(vS, edge1);
         v = dot3(direction, q);
-        if (firstLaneSet(either(_mm_cmpgt_ps(v, zero), _mm_cmplt_ps(_mm_add_ps(u, v), det))))
+        if (firstLaneSet(either(_mm_cmpgt_ps(v, zero), _mm_cmplt_ps(_mm_add_ps(u, v), vdet))))
             return false;
-        t = dot3(edge2, q);
+        t = dot3(vEdge2, q);
         if (firstLaneSet(_mm_cmpgt_ps(t, zero)))
             return false;
     } else {
         return false;
     }
-    __m128 inverse = _mm_div_ps(_mm_set1_ps(1.0f), det);
-    t = _mm_mul_ps(t, inverse);
-    baryU = _mm_cvtss_f32(_mm_mul_ps(u, inverse));
-    baryV = _mm_cvtss_f32(_mm_mul_ps(v, inverse));
+    __m128 vinvDet = _mm_div_ps(_mm_set1_ps(1.0f), vdet);
+    t = _mm_mul_ps(t, vinvDet);
+    baryU = _mm_cvtss_f32(_mm_mul_ps(u, vinvDet));
+    baryV = _mm_cvtss_f32(_mm_mul_ps(v, vinvDet));
     distance = _mm_cvtss_f32(t);
     hit = _mm_add_ps(_mm_mul_ps(direction, _mm_shuffle_ps(t, t, 0)), origin);
     return true;
@@ -6667,11 +6667,11 @@ __m128 DirectX_PackedVector_XMLoadHalf2(const Half2* value)
             float    y;
             uint64_t zw;
         } f;
-    } result;
-    result.f.x = DirectX_PackedVector_XMConvertHalfToFloat(value->x);
-    result.f.y = DirectX_PackedVector_XMConvertHalfToFloat(value->y);
-    result.f.zw = 0;
-    return result.m;
+    } vResult;
+    vResult.f.x = DirectX_PackedVector_XMConvertHalfToFloat(value->x);
+    vResult.f.y = DirectX_PackedVector_XMConvertHalfToFloat(value->y);
+    vResult.f.zw = 0;
+    return vResult.m;
 }
 
 // @f4 0x141d307f0  WindowsKits/8.0/include/um/directxmathmisc.inl:732

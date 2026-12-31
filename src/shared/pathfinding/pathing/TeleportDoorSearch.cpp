@@ -222,8 +222,8 @@ struct TeleportDoorSearch {
 
 bool TeleportDoorSearch_IsGoalNode(TeleportDoorSearch* self, const SearchNode* apNode) {
     if (self->eRestriction == 3) {
-        WORLD_MAP_DATA* pMap = apNode->Space.pSpace ? TESWorldSpace_GetWorldMapData(apNode->Space.pSpace) : 0;
-        if (!apNode->Space.bInterior || !pMap || !pMap->iUsableWidth || !pMap->iUsableHeight) {
+        WORLD_MAP_DATA* pworlddata = apNode->Space.pSpace ? TESWorldSpace_GetWorldMapData(apNode->Space.pSpace) : 0;
+        if (!apNode->Space.bInterior || !pworlddata || !pworlddata->iUsableWidth || !pworlddata->iUsableHeight) {
             return false;
         }
     } else if (apNode->Space.bInterior != self->GoalNode.bInterior || apNode->Space.pCell != self->GoalNode.pCell || apNode->Space.pSpace != self->GoalNode.pSpace) {
@@ -434,10 +434,10 @@ void SwapElements(void* first, void* second, void* temp, uint32_t itemSize);
 template <class T, class Allocator>
 void ArrayReverse(BSTArray<T, Allocator>& arArray, uint32_t auiStart, uint32_t auiEnd)
 {
-    for (uint32_t front = auiStart, back = auiEnd; front < back; ++front, --back)
+    for (uint32_t i = auiStart, j = auiEnd; i < j; ++i, --j)
     {
         char temp[sizeof(T)];
-        BSTArrayInternal::SwapElements(&arArray[front], &arArray[back], temp, sizeof(T));
+        BSTArrayInternal::SwapElements(&arArray[i], &arArray[j], temp, sizeof(T));
     }
 }
 
@@ -456,18 +456,18 @@ void ArrayReverse_TeleportLink_BSTArrayHeapAllocator(BSTArray<TeleportLink, BSTA
     if (auiStart >= auiEnd)
         return;
 
-    unsigned int v4 = auiStart;
-    unsigned int v3 = auiEnd;
+    unsigned int i = auiStart;
+    unsigned int j = auiEnd;
 
     do
     {
         char temp[0x18];
         BSTArrayInternal_SwapElements(
-            (TeleportLink*)arArray->data + v4++,
-            (TeleportLink*)arArray->data + v3--,
+            (TeleportLink*)arArray->data + i++,
+            (TeleportLink*)arArray->data + j--,
             temp,
             0x18u);
-    } while (v4 < v3);
+    } while (i < j);
 }
 }   // namespace ns_ArrayReverse_TeleportLink_BSTArrayHeapAllocator
 
@@ -481,10 +481,10 @@ void BSTBTreePolicy_ClearEachImpl_ParentSpaceNode(void* self, void* arFunctor, b
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_ParentSpaceNode(self, base + 0x8, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x10); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x540);
-            BSTObjectArenaHeapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x10); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x540);
+            BSTObjectArenaHeapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x0) = 0;
@@ -1201,7 +1201,7 @@ bool AStarSearch_ParentSpaceNode_TeleportLink_1_Search_BSTArrayHeapAllocator(ASt
     aThis->bIsRunningInTasklet = BSPathManagerUtils_QIsTaskletThread();
     AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStart(aThis);
 
-    bool bResult = abReturnBestPathIfFailed;
+    bool bretValue = abReturnBestPathIfFailed;
     void* pBestNodeSoFar;
 
     while (aThis->pLastSearchedNode != nullptr
@@ -1213,16 +1213,16 @@ bool AStarSearch_ParentSpaceNode_TeleportLink_1_Search_BSTArrayHeapAllocator(ASt
         pBestNodeSoFar = aThis->pBestNodeSoFar;
         if (pBestNodeSoFar != nullptr)
         {
-            bResult = true;
+            bretValue = true;
             goto checkPath;
         }
         break;
     }
 
-    if (bResult)
+    if (bretValue)
     {
         pBestNodeSoFar = aThis->pBestNodeSoFar;
-        bResult = false;
+        bretValue = false;
         goto checkPath;
     }
     return false;
@@ -1230,7 +1230,7 @@ bool AStarSearch_ParentSpaceNode_TeleportLink_1_Search_BSTArrayHeapAllocator(ASt
 checkPath:
     if (pBestNodeSoFar != nullptr && aThis->pLastSearchedNode == nullptr)
         AStarSearch_GetPathToNode_ParentSpaceNode(aThis, pBestNodeSoFar, aReturnArray, aReturnLinkArray);
-    return bResult;
+    return bretValue;
 
     return false;
 }
@@ -1979,12 +1979,12 @@ struct Queue
 void Queue::AStarQueue_ParentSpaceNode_TeleportLink_AddNode(Item* apNode)
 {
     float due = apNode->duration + apNode->start;
-    uint32_t index;
+    uint32_t ibucket;
     if (due >= span)
-        index = 19;
+        ibucket = 19;
     else
-        index = (uint32_t)(due * 19.0f / span);
-    Item** link = &buckets[index];
+        ibucket = (uint32_t)(due * 19.0f / span);
+    Item** link = &buckets[ibucket];
     while (*link)
     {
         Item* current = *link;
@@ -2920,20 +2920,20 @@ extern Object* BSTObjectArenaHeapAlloc_Allocate(Container* container, uint32_t s
 
 Object* BSTBTreePolicy_NewNode_ParentSpaceNode(Container* container)
 {
-    Object* object = container->unknown010;
-    if (object != NULL)
+    Object* presult = container->unknown010;
+    if (presult != NULL)
     {
-        container->unknown010 = object->unknown540;
+        container->unknown010 = presult->unknown540;
     }
     else
     {
         Object* allocated = BSTObjectArenaHeapAlloc_Allocate(container, 0x800);
         container->unknown004 += 0x54;
-        object = allocated;
+        presult = allocated;
     }
-    object->unknown540 = NULL;
-    object->unknown7e8 = 0;
-    return object;
+    presult->unknown540 = NULL;
+    presult->unknown7e8 = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_ParentSpaceNode
 

@@ -3284,9 +3284,9 @@ bool VATS_CanPlayerStartVATS(uint64_t self)
             const uint64_t callResult311 = Actor_IsOnMount(value241);
             if (!(static_cast<uint8_t>(callResult311) != 0)) {
                 const uint64_t value401 = pPlayer_2;
-                const uint64_t callResult471 = Actor_GetCharController(value401);
-                if (!(callResult471 == 0)) {
-                    const uint32_t value571 = *reinterpret_cast<const uint32_t*>(callResult471 + 0x300);
+                const uint64_t pcon = Actor_GetCharController(value401);
+                if (!(pcon == 0)) {
+                    const uint32_t value571 = *reinterpret_cast<const uint32_t*>(pcon + 0x300);
                     if (!((static_cast<uint8_t>((value571 >> 8)) & 1) == 0)) {
                         const uint64_t value701 = *reinterpret_cast<const uint64_t*>(self + 0xa8);
                         result = value701 == 0;
@@ -5158,12 +5158,12 @@ unsigned AddUnique<BSPointerHandle<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32>
 {
     typedef BSPointerHandle<TESObjectREFR> Handle;
     const ArrayEqualFunctor<Handle, Handle> equal;
-    unsigned index = Find(arena, value, equal);
-    if (index == unsigned(-1)) {
-        index = arena.size();
+    unsigned uielementIndex = Find(arena, value, equal);
+    if (uielementIndex == unsigned(-1)) {
+        uielementIndex = arena.size();
         arena.Allocate(value);
     }
-    return index;
+    return uielementIndex;
 }
 }   // namespace ns_AddUnique_BSTObjectArenaScrapAlloc_32
 
@@ -5773,10 +5773,10 @@ int CombatManager::ForEachCombatGroupTargetingActor(void* arFunctor, void* apTar
         {
             break;
         }
-        Item* item = CombatGroups_m_pBase[i];
-        if (item && CombatGroup_IsTarget(item, apTarget))
+        Item* pgroup = CombatGroups_m_pBase[i];
+        if (pgroup && CombatGroup_IsTarget(pgroup, apTarget))
         {
-            result = IdentifyNearestCombatantFunctor_operator_call(arFunctor, item);
+            result = IdentifyNearestCombatantFunctor_operator_call(arFunctor, pgroup);
         }
         else
         {
@@ -5811,10 +5811,10 @@ int CombatManager::ForEachCombatGroupTargetingActor(void* arFunctor, void* apTar
         {
             break;
         }
-        Item* item = CombatGroups_m_pBase[i];
-        if (item && CombatGroup_IsTarget(item, apTarget))
+        Item* pgroup = CombatGroups_m_pBase[i];
+        if (pgroup && CombatGroup_IsTarget(pgroup, apTarget))
         {
-            result = WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call(arFunctor, item);
+            result = WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call(arFunctor, pgroup);
         }
         else
         {
@@ -5849,10 +5849,10 @@ int CombatManager::ForEachCombatGroupTargetingActor(void* arFunctor, void* apTar
         {
             break;
         }
-        Item* item = CombatGroups_m_pBase[i];
-        if (item && CombatGroup_IsTarget(item, apTarget))
+        Item* pgroup = CombatGroups_m_pBase[i];
+        if (pgroup && CombatGroup_IsTarget(pgroup, apTarget))
         {
-            result = WouldKillAllCombatantsIdentifyNearestTargetFunctor_operator_call(arFunctor, item);
+            result = WouldKillAllCombatantsIdentifyNearestTargetFunctor_operator_call(arFunctor, pgroup);
         }
         else
         {
@@ -6490,8 +6490,8 @@ int32_t MatchCounter_Sample(MatchCounter* self, void** aspCommand)
 {
     TargetEntry* entry = (TargetEntry*)*aspCommand;
     if (entry != NULL && entry->type == self->type) {
-        float value = HitData_PredictVATSCommandHealthDamage(aspCommand);
-        self->total += Actor_DifficultyLevelAdjustHealthModifier(self->target, value);
+        float fdamage = HitData_PredictVATSCommandHealthDamage(aspCommand);
+        self->total += Actor_DifficultyLevelAdjustHealthModifier(self->target, fdamage);
     }
     return BSContainer::Continue;
 }
@@ -7259,18 +7259,18 @@ struct List
 
 void* VATSCameraContext_GetNextCamera(List* list, void* key)
 {
-    Node* node = list->head;
+    Node* plist = list->head;
     if (key)
     {
-        while (node)
+        while (plist)
         {
-            Node* current = node;
-            node = node->next;
+            Node* current = plist;
+            plist = plist->next;
             if (current->item == key)
                 break;
         }
     }
-    return node ? node->item : 0;
+    return plist ? plist->item : 0;
 }
 
 // @f4 0x140fec370  shared/tesforms/gameplay/BGSCameraShot.h:182
@@ -8626,8 +8626,8 @@ bool VATSCameraContext::UseNextCamera()
             }
         }
     }
-    BGSCameraShot* pNextCamera = pNode ? pNode->m_item : 0;
-    if (pNextCamera) {
+    BGSCameraShot* pnewCamera = pNode ? pNode->m_item : 0;
+    if (pnewCamera) {
         if (pCurrent)
             pCurrent->FreeCamera();
         fCameraTimer = 0.0f;
@@ -8637,9 +8637,9 @@ bool VATSCameraContext::UseNextCamera()
         fDynamicCamActionTime = 0.0f;
         fDynamicCamIntroTime = 0.0f;
         fDynamicCamOutroTime = 0.0f;
-        pCamera = pNextCamera;
+        pCamera = pnewCamera;
     }
-    bCameraPathFinished = pNextCamera == 0;
+    bCameraPathFinished = pnewCamera == 0;
     return !bCameraPathFinished;
 }
 

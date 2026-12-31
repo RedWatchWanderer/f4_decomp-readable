@@ -137,12 +137,12 @@ template<>
 // src: PC_PDB_2019 0x1404a68a0
 void BSSpring::SpringState<float>::Simulate(float afTimeDeltaSec, const float& arTarget)
 {
-    const float delta = Position - arTarget;
+    const float initialPos = Position - arTarget;
     const float omega = sqrtf(fSpringConstant);
     const float decay = expf(-(omega * afTimeDeltaSec));
-    const float offset = (delta + (Velocity + omega * delta) * afTimeDeltaSec) * decay;
-    Velocity = (Velocity - (Velocity * omega + fSpringConstant * delta) * afTimeDeltaSec) * decay;
-    Position = arTarget + offset;
+    const float newPos = (initialPos + (Velocity + omega * initialPos) * afTimeDeltaSec) * decay;
+    Velocity = (Velocity - (Velocity * omega + fSpringConstant * initialPos) * afTimeDeltaSec) * decay;
+    Position = arTarget + newPos;
 }
 }   // namespace ns_BSSpring_SpringState_float_Simulate
 
@@ -191,11 +191,11 @@ template<>
 // src: PC_PDB_2019 0x1404a6960
 void SpringState<NiPoint3>::Simulate(float afTimeDeltaSec, const NiPoint3& arTarget) {
     const float omega = sqrtf(fSpringConstant);
-    const NiPoint3 delta(Position.x - arTarget.x, Position.y - arTarget.y, Position.z - arTarget.z);
+    const NiPoint3 initialPos(Position.x - arTarget.x, Position.y - arTarget.y, Position.z - arTarget.z);
     const float decay = expf(-(omega * afTimeDeltaSec));
-    const NiPoint3 offset = (delta + (Velocity + delta * omega) * afTimeDeltaSec) * decay;
-    Velocity = (Velocity - (Velocity * omega + delta * fSpringConstant) * afTimeDeltaSec) * decay;
-    Position = arTarget + offset;
+    const NiPoint3 newPos = (initialPos + (Velocity + initialPos * omega) * afTimeDeltaSec) * decay;
+    Velocity = (Velocity - (Velocity * omega + initialPos * fSpringConstant) * afTimeDeltaSec) * decay;
+    Position = arTarget + newPos;
 }
 }
 }   // namespace ns_BSSpring_SpringState_NiPoint3_Simulate

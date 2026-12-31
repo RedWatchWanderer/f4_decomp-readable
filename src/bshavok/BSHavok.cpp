@@ -1047,19 +1047,19 @@ struct HashEntry
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BSThread(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* found = 0;
+    HashEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* entry = &apTable[table->freeCursor];
-            if (!entry->next)
-                found = entry;
-        } while (!found);
+            HashEntry* pentry = &apTable[table->freeCursor];
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         table->freeCount = count - 1;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSThread
 

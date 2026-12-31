@@ -532,12 +532,12 @@ struct Container {
 
 extern "C" void BSThreadStages_ForEach_void_cdecl_void(Container* self, void (*fn)(void*))
 {
-    uint32_t i = 0;
+    uint32_t I = 0;
     if (self->size > 0) {
         do {
-            fn(&self->data[i]);
-            ++i;
-        } while (i < self->size);
+            fn(&self->data[I]);
+            ++I;
+        } while (I < self->size);
     }
 }
 
@@ -847,11 +847,11 @@ extern "C" void BSStaticArray_void_AllocateElements(BSStaticArray_TESFile_Alloca
 {
     uint32_t count = self->count;
     if (count != 0) {
-        uint64_t size = static_cast<uint64_t>(count) << 3;
+        uint64_t uisize = static_cast<uint64_t>(count) << 3;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uisize, 0, false);
     } else {
         self->data = nullptr;
     }

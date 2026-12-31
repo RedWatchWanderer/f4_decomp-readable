@@ -268,14 +268,14 @@ float LerpByFactor(float t, float start, float end)
 // Blends between the two ranges depending on the factor.  src: reasoned name
 float CombatAIFormulas_Interpolate_3(float fFactor, float fFrom, float fMiddle, float fTo)
 {
-    float fResult;
+    float foutput;
 
     if (fFactor > 0.0f)
-        fResult = (fTo - fMiddle) * fFactor + fMiddle;
+        foutput = (fTo - fMiddle) * fFactor + fMiddle;
     else
-        fResult = (fMiddle - fFrom) * (fFactor + 1.0f) + fFrom;
+        foutput = (fMiddle - fFrom) * (fFactor + 1.0f) + fFrom;
 
-    return fResult;
+    return foutput;
 }
 
 // @f4 0x14123bb50  game/ai/combat/CombatAIFormulas.cpp:185

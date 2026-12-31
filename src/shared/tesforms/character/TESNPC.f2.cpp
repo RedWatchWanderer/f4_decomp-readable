@@ -1127,19 +1127,19 @@ const PointAdjustment* TESRace_GetBodyMorphBoneModifiers(ShapeIndex*, unsigned, 
 float TESNPC_GetBodyMorphRegionValue_BSFixedString(ShapeContext*, Shape*);
 
 void TESNPC_lambda_ded00be0_operator_call(VertexBlend& blend, Shape* arBoneName, const Point3* arBoneBaseScales) {
-    Point3 center = (arBoneBaseScales[0] + arBoneBaseScales[1] + arBoneBaseScales[2]) * (1.0f / 3.0f);
-    center = center - NiPoint3_UNIT_ALL;
+    Point3 average = (arBoneBaseScales[0] + arBoneBaseScales[1] + arBoneBaseScales[2]) * (1.0f / 3.0f);
+    average = average - NiPoint3_UNIT_ALL;
     const Point3& weights = **blend.weights;
     Point3 point = arBoneBaseScales[0] * weights.x + arBoneBaseScales[1] * weights.y + arBoneBaseScales[2] * weights.z;
     ShapeContext* context = blend.context;
-    *blend.output = point - center * *blend.scale;
-    const PointAdjustment* adj = TESRace_GetBodyMorphBoneModifiers(*blend.index, TESActorBase_GetSex(context), arBoneName);
-    if (adj) {
-        float value = TESNPC_GetBodyMorphRegionValue_BSFixedString(blend.context, arBoneName);
-        float dy = value < 0.0f ? fabsf(value) * adj->negativeY : fabsf(value) * adj->positiveY;
-        float dz = value < 0.0f ? fabsf(value) * adj->negativeZ : fabsf(value) * adj->positiveZ;
-        blend.output->y += dy;
-        blend.output->z += dz;
+    *blend.output = point - average * *blend.scale;
+    const PointAdjustment* pmodifiers = TESRace_GetBodyMorphBoneModifiers(*blend.index, TESActorBase_GetSex(context), arBoneName);
+    if (pmodifiers) {
+        float sliderValue = TESNPC_GetBodyMorphRegionValue_BSFixedString(blend.context, arBoneName);
+        float interpY = sliderValue < 0.0f ? fabsf(sliderValue) * pmodifiers->negativeY : fabsf(sliderValue) * pmodifiers->positiveY;
+        float interpZ = sliderValue < 0.0f ? fabsf(sliderValue) * pmodifiers->negativeZ : fabsf(sliderValue) * pmodifiers->positiveZ;
+        blend.output->y += interpY;
+        blend.output->z += interpZ;
     }
 }
 }   // namespace ns_TESNPC_lambda_ded00be0_operator_call

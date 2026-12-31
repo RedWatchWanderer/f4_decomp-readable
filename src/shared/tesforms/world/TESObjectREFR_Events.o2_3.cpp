@@ -2025,14 +2025,14 @@ struct BSStorage {
 
 ErrorCode BSStorage::BSStorage_FlushStreamBuffer()
 {
-    ErrorCode err = kNone;
+    ErrorCode result = kNone;
     if (streamBuffer->Used() != 0) {
         usingStreamBuffer = false;
-        err = Write(streamBuffer->Used(), streamBuffer->Data());
+        result = Write(streamBuffer->Used(), streamBuffer->Data());
         usingStreamBuffer = true;
         streamBuffer->Clear();
     }
-    return err;
+    return result;
 }
 }   // namespace ns_BSStorage_FlushStreamBuffer
 
@@ -15362,14 +15362,14 @@ public:
 // src: PC_PDB_2019 0x140466520
 BSStorageDefs::ErrorCode BSStorage::PrepareStreamBuffer(unsigned __int64 aSize)
 {
-	BSStorageDefs::ErrorCode error = BSStorageDefs::kSuccess;
+	BSStorageDefs::ErrorCode result = BSStorageDefs::kSuccess;
 	if (upStreamBuffer->Remaining() < aSize)
 	{
-		error = FlushStreamBuffer();
-		if (error == BSStorageDefs::kSuccess && upStreamBuffer->Remaining() < aSize)
-			error = BSStorageDefs::kNoSpace;
+		result = FlushStreamBuffer();
+		if (result == BSStorageDefs::kSuccess && upStreamBuffer->Remaining() < aSize)
+			result = BSStorageDefs::kNoSpace;
 	}
-	return error;
+	return result;
 }
 }   // namespace ns_BSStorage_PrepareStreamBuffer
 

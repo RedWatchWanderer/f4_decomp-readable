@@ -24,7 +24,7 @@ struct NiSwitchStringExtraData
 void NiSwitchStringExtraData::NiSwitchStringExtraData_CopyMembers(NiSwitchStringExtraData* pDest,void* kCloning)
 {
     unsigned int i;
-    size_t length;
+    size_t uiLen;
     NiExtraData_CopyMembers(pDest,kCloning);
     if(strings && m_uiSize>0)
     {
@@ -37,9 +37,9 @@ void NiSwitchStringExtraData::NiSwitchStringExtraData_CopyMembers(NiSwitchString
         {
             if(strings[i])
             {
-                length=strlen(strings[i])+1;
-                pDest->strings[i]=static_cast<char*>(NiMalloc_uint64(length));
-                strcpy_s(pDest->strings[i],length,strings[i]);
+                uiLen=strlen(strings[i])+1;
+                pDest->strings[i]=static_cast<char*>(NiMalloc_uint64(uiLen));
+                strcpy_s(pDest->strings[i],uiLen,strings[i]);
             }
             else pDest->strings[i]=0;
         }
@@ -384,9 +384,9 @@ void NiSwitchStringExtraData::SetValue(unsigned int uiSize, const char** ppcData
         m_ppcData = static_cast<char**>(NiMalloc(sizeof(char*) * uiSize));
         for (unsigned int i = 0; i < uiSize; ++i) {
             if (ppcData[i]) {
-                size_t stLen = strlen(ppcData[i]) + 1;
-                m_ppcData[i] = static_cast<char*>(NiMalloc(stLen));
-                strcpy_s(m_ppcData[i], stLen, ppcData[i]);
+                size_t uiLen = strlen(ppcData[i]) + 1;
+                m_ppcData[i] = static_cast<char*>(NiMalloc(uiLen));
+                strcpy_s(m_ppcData[i], uiLen, ppcData[i]);
             } else {
                 m_ppcData[i] = 0;
             }

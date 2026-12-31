@@ -642,23 +642,23 @@ static int FloorFloat(float afVal)
 // src: PC_PDB_2019 0x1400fa2e0
 TESLandTexture* TES::GetLandTexture(const NiPoint3& aCoord)
 {
-    LandTextureCache* pCache = GetOptimizationData();
-    int gridX = FloorFloat(aCoord.x);
-    int gridY = FloorFloat(aCoord.y);
-    int cacheX = gridX - (gridX % 128);
-    int cacheY = gridY - (gridY % 128);
-    if (cacheX == pCache->x && cacheY == pCache->y) {
-        return pCache->tex;
+    LandTextureCache* poptData = GetOptimizationData();
+    int ix = FloorFloat(aCoord.x);
+    int iy = FloorFloat(aCoord.y);
+    int ishiftedx = ix - (ix % 128);
+    int ishiftedy = iy - (iy % 128);
+    if (ishiftedx == poptData->x && ishiftedy == poptData->y) {
+        return poptData->tex;
     }
-    TESObjectCELL* pCell = GetGridCellCell(gridX >> 12, gridY >> 12);
-    if (!pCell) {
+    TESObjectCELL* ptestcell = GetGridCellCell(ix >> 12, iy >> 12);
+    if (!ptestcell) {
         return 0;
     }
-    TESLandTexture* pTex = pCell->GetLand()->GetMainTexture(aCoord);
+    TESLandTexture* pTex = ptestcell->GetLand()->GetMainTexture(aCoord);
     if (pTex) {
-        pCache->tex = pTex;
-        pCache->x = cacheX;
-        pCache->y = cacheY;
+        poptData->tex = pTex;
+        poptData->x = ishiftedx;
+        poptData->y = ishiftedy;
     }
     return pTex;
 }

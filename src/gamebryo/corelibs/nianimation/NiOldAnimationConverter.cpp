@@ -25,15 +25,15 @@ inline bool IsKind(Root* object,Type* wanted) { Type* type=object->GetType(); wh
 struct NiStream { void NiOldAnimationConverter_RecurseScene(Object* object); };
 void NiStream::NiOldAnimationConverter_RecurseScene(Object* object) {
  if(object && IsKind(object,&NiAVObject_ms_RTTI)) {
-  Controller* controller=object->controller;
-  while(controller) {
-   Controller* next=controller->next;
-   if(IsKind(controller,&NiRollController_ms_RTTI))controller->NiOldAnimationConverter_ConvertRollController();
-   else if(IsKind(controller,&NiLookAtController_ms_RTTI))controller->NiOldAnimationConverter_ConvertLookAtController();
-   else if(IsKind(controller,&NiPathController_ms_RTTI))controller->NiOldAnimationConverter_ConvertPathController();
-   controller=next;
+  Controller* pkController=object->controller;
+  while(pkController) {
+   Controller* pkNextController=pkController->next;
+   if(IsKind(pkController,&NiRollController_ms_RTTI))pkController->NiOldAnimationConverter_ConvertRollController();
+   else if(IsKind(pkController,&NiLookAtController_ms_RTTI))pkController->NiOldAnimationConverter_ConvertLookAtController();
+   else if(IsKind(pkController,&NiPathController_ms_RTTI))pkController->NiOldAnimationConverter_ConvertPathController();
+   pkController=pkNextController;
   }
-  if(object->GetNode())for(unsigned i=0;i<object->end;++i)NiOldAnimationConverter_RecurseScene(object->children[i]);
+  if(object->GetNode())for(unsigned ui=0;ui<object->end;++ui)NiOldAnimationConverter_RecurseScene(object->children[ui]);
  }
 }
 
@@ -177,16 +177,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiTransformController_operator_assign_NiOldAnimationConverter(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

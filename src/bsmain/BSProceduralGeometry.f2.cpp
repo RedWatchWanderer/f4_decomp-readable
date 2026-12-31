@@ -215,11 +215,11 @@ static inline float Len(const NiPoint3& a)
 void GetMidpoint(const GenerationParams& arParams, NiPoint3& arMidpoint)
 {
     NiPoint3 delta = Sub(arParams.EndPos, arParams.StartPos);
-    float drop = Len(delta) * fBendableSplineSagPct_uValue_str * arParams.fSlack;
+    float fsagC = Len(delta) * fBendableSplineSagPct_uValue_str * arParams.fSlack;
     NiPoint3 mid = Scale(Add(arParams.StartPos, arParams.EndPos), 0.5f);
     arMidpoint = mid;
     if (arParams.StartPos.x != arParams.EndPos.x || arParams.StartPos.y != arParams.EndPos.y)
-        arMidpoint.z = mid.z - drop;
+        arMidpoint.z = mid.z - fsagC;
 }
 }
 }

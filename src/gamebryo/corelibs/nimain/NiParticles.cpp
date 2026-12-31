@@ -774,9 +774,9 @@ extern float NiParticles_fGlobalEmissionScaleS;
 // src: reasoned name from the atomic reset and squared count ratio.
 void UpdateSquaredCountRatio(uint32_t count)
 {
-    const uint32_t accumulatedCount = static_cast<uint32_t>(_InterlockedExchange(&NiParticles_uiParticlesUpdatedThisFrameS, 0));
-    if (accumulatedCount > count) {
-        const float ratio = static_cast<float>(count) / static_cast<float>(accumulatedCount);
+    const uint32_t uiTotalUpdated = static_cast<uint32_t>(_InterlockedExchange(&NiParticles_uiParticlesUpdatedThisFrameS, 0));
+    if (uiTotalUpdated > count) {
+        const float ratio = static_cast<float>(count) / static_cast<float>(uiTotalUpdated);
         NiParticles_fGlobalEmissionScaleS = ratio * ratio;
     } else {
         NiParticles_fGlobalEmissionScaleS = 1.0f;
@@ -795,11 +795,11 @@ void NiParticles_RecordParticleUpdate(int32_t count)
 {
     if (count)
     {
-        long previous;
+        long uiPrevCount;
         do
         {
-            previous = NiParticles_uiParticlesUpdatedThisFrameS;
-        } while (_InterlockedCompareExchange(&NiParticles_uiParticlesUpdatedThisFrameS, previous + count, previous) != previous);
+            uiPrevCount = NiParticles_uiParticlesUpdatedThisFrameS;
+        } while (_InterlockedCompareExchange(&NiParticles_uiParticlesUpdatedThisFrameS, uiPrevCount + count, uiPrevCount) != uiPrevCount);
     }
 }
 
@@ -877,13 +877,13 @@ struct NiRefPointer
 
 NiRefPointer& NiRefPointer::NiPointer_NiParticlesData_operator_assign(NiRefObject* apObject)
 {
-	NiRefObject* old = object;
-	if (old != apObject) {
+	NiRefObject* ptmp = object;
+	if (ptmp != apObject) {
 		if (apObject)
 			_InterlockedIncrement(&apObject->refCount);
 		object = apObject;
-		if (old && _InterlockedDecrement(&old->refCount) == 0)
-			old->DeleteThis();
+		if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+			ptmp->DeleteThis();
 	}
 	return *this;
 }

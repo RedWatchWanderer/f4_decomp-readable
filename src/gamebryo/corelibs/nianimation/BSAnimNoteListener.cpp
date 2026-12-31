@@ -71,16 +71,16 @@ void NiFree_NiMemoryDefines(__int64);
 
 void BSAnimNoteListener_dtor(__int64 obj)
 {
-    unsigned int value;
+    unsigned int uiRecASize;
     __int64 count;
     unsigned int value2;
     __int64 value3;
     __int64 value4;
     __int64 ptr;
     __int64 value5;
-    value = *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
-    if (value != 0) {
-        count = value;
+    uiRecASize = *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
+    if (uiRecASize != 0) {
+        count = uiRecASize;
         do {
             value2 = *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
             if ((unsigned short)value2 == 0) {
@@ -195,14 +195,14 @@ bool BSAnimNoteListener::Register(BSAnimNote::AnimNoteType aeType, IBSAnimNoteRe
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    BSAnimReceiverType* pkNew = (BSAnimReceiverType*)MemoryManager_Instance_cbuffer.Allocate(sizeof(BSAnimReceiverType), 0, false);
-    if (pkNew)
+    BSAnimReceiverType* pReceiverType = (BSAnimReceiverType*)MemoryManager_Instance_cbuffer.Allocate(sizeof(BSAnimReceiverType), 0, false);
+    if (pReceiverType)
     {
-        pkNew->eType = aeType;
-        pkNew->pkReceiver = apReceiver;
+        pReceiverType->eType = aeType;
+        pReceiverType->pkReceiver = apReceiver;
     }
     else
-        pkNew = nullptr;
+        pReceiverType = nullptr;
 
     unsigned int uiOld = ReceiverA.usUsed;
     if (uiOld >= (unsigned int)ReceiverA.usSize)
@@ -212,12 +212,12 @@ bool BSAnimNoteListener::Register(BSAnimNote::AnimNoteType aeType, IBSAnimNoteRe
     if (uiOld >= uiNewUsed)
     {
         ReceiverA.usUsed = (unsigned short)(uiOld + 1);
-        if (pkNew)
+        if (pReceiverType)
             ++ReceiverA.usActive;
     }
     else
     {
-        if (pkNew)
+        if (pReceiverType)
         {
             if (ReceiverA.m_pBase[uiOld] == nullptr)
                 ++ReceiverA.usActive;
@@ -226,7 +226,7 @@ bool BSAnimNoteListener::Register(BSAnimNote::AnimNoteType aeType, IBSAnimNoteRe
             --ReceiverA.usActive;
     }
 
-    ReceiverA.m_pBase[uiOld] = pkNew;
+    ReceiverA.m_pBase[uiOld] = pReceiverType;
     return false;
 }
 }   // namespace ns_BSAnimNoteListener_Register
@@ -278,7 +278,7 @@ bool BSAnimNoteListener::Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNote
     uint32_t count = ReceiverA.count;
     uint32_t index = 0xffffffff;
     uint32_t i = 0;
-    void* removed = 0;
+    void* pReceiverType = 0;
 
     if (count != 0)
     {
@@ -303,12 +303,12 @@ bool BSAnimNoteListener::Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNote
             uint32_t last = static_cast<uint16_t>(ReceiverA.count - 1);
             if (index == last)
                 ReceiverA.count = last;
-            removed = ptr;
+            pReceiverType = ptr;
         }
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, removed, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pReceiverType, false);
         NiTArray_Compact(this);
         return true;
     }
@@ -350,9 +350,9 @@ struct BSAnimNoteListener {
 
 bool BSAnimNoteListener::BSAnimNoteListener_UnregisterAll()
 {
-    uint32_t c = ReceiverA_m_usSize;
-    if (c) {
-        size_t n = c;
+    uint32_t uiRecASize = ReceiverA_m_usSize;
+    if (uiRecASize) {
+        size_t n = uiRecASize;
         do {
             void* item = Pop();
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -592,31 +592,31 @@ void NiTArrayRecv::NiTArray_Compact()
     if (usE == usS)
         return;
     if (usE != 0)
-    for (unsigned short i = 0, usDest = 0; i < m_usSize; i++)
+    for (unsigned short i = 0, j = 0; i < m_usSize; i++)
     {
         BSAnimReceiverType* e = m_pBase[i];
         if (e)
         {
-            if (m_pBase[usDest] != e)
-                m_pBase[usDest] = e;
-            usDest++;
+            if (m_pBase[j] != e)
+                m_pBase[j] = e;
+            j++;
         }
     }
     unsigned short usNew = m_usESize;
-    BSAnimReceiverType** pOld = m_pBase;
+    BSAnimReceiverType** pSaveBase = m_pBase;
     m_usSize = usNew;
     m_usMaxSize = usNew;
     if (usNew > 0)
     {
         m_pBase = (BSAnimReceiverType**)NiMalloc(usNew * sizeof(void*));
         for (unsigned short i = 0; i < m_usSize; i++)
-            m_pBase[i] = pOld[i];
+            m_pBase[i] = pSaveBase[i];
     }
     else
     {
         m_pBase = 0;
     }
-    NiFree(pOld);
+    NiFree(pSaveBase);
 }
 }   // namespace ns_NiTArray_Compact_BSAnimNoteListener
 
@@ -711,14 +711,14 @@ void NiTArray_SetSize_BSAnimNoteListener(NiTArray* array, uint16_t uiMaxSize)
         array->size = uiMaxSize;
     }
 
-    void** oldData = array->data;
+    void** pSaveBase = array->data;
     array->capacity = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
         array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = oldData[i];
+            array->data[i] = pSaveBase[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
             array->data[j] = 0;
     }
@@ -727,6 +727,6 @@ void NiTArray_SetSize_BSAnimNoteListener(NiTArray* array, uint16_t uiMaxSize)
         array->data = 0;
     }
 
-    NiFree_NiMemoryDefines(oldData);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTArray_SetSize_BSAnimNoteListener

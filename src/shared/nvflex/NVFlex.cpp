@@ -552,10 +552,10 @@ template <class T, class Allocator>
 template <class A0>
 void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
 {
-    T* p = static_cast<T*>(this->data) + aiStartIndex;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) T(aP0);
-        ++p;
+        ::new (ploc) T(aP0);
+        ++ploc;
     }
 }
 
@@ -643,10 +643,10 @@ template <class T, class Allocator>
 template <class A0>
 void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
 {
-    T* p = static_cast<T*>(this->data) + aiStartIndex;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) T(aP0);
-        ++p;
+        ::new (ploc) T(aP0);
+        ++ploc;
     }
 }
 
@@ -1018,16 +1018,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NVFlex_DebrisInstanceManager_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

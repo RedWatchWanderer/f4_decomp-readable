@@ -65,12 +65,12 @@ uint16_t* hkTaskGraph::hkTaskGraph_addTaskAndDontIncrementReference(uint16_t* ou
     if (*sizePtr == (int)(m_tasks_m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, 0x10);
     new (&m_tasks_m_data[*sizePtr]) TaskInfo();
-    TaskInfo* e = &m_tasks_m_data[*sizePtr];
+    TaskInfo* taskInfo = &m_tasks_m_data[*sizePtr];
     ++*sizePtr;
-    hkTask* old = e->ptr;
+    hkTask* old = taskInfo->ptr;
     if (old && old != task)
         old->Release();
-    e->ptr = task;
-    e->m_multiplicity = multiplicity;
+    taskInfo->ptr = task;
+    taskInfo->m_multiplicity = multiplicity;
     return outSize;
 }

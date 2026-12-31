@@ -286,16 +286,16 @@ public:
 // src: PC_PDB_2019 0x14065cb60
 int AiFormulas::GetSoundLevelValue(SOUND_LEVEL aeSoundLevel, float afSoundLevelMult)
 {
-    int iValue = 0;
+    int isoundLevel = 0;
     switch (aeSoundLevel)
     {
-    case SOUND_LEVEL_LOUD: iValue = iSoundLevelLoud.uValue.i; break;
-    case SOUND_LEVEL_NORMAL: iValue = iSoundLevelNormal.uValue.i; break;
-    case SOUND_LEVEL_SILENT: iValue = iSoundLevelSilent.uValue.i; break;
-    case SOUND_LEVEL_VERY_LOUD: iValue = iSoundLevelVeryLoud.uValue.i; break;
-    case SOUND_LEVEL_QUIET: iValue = iSoundLevelQuiet.uValue.i; break;
+    case SOUND_LEVEL_LOUD: isoundLevel = iSoundLevelLoud.uValue.i; break;
+    case SOUND_LEVEL_NORMAL: isoundLevel = iSoundLevelNormal.uValue.i; break;
+    case SOUND_LEVEL_SILENT: isoundLevel = iSoundLevelSilent.uValue.i; break;
+    case SOUND_LEVEL_VERY_LOUD: isoundLevel = iSoundLevelVeryLoud.uValue.i; break;
+    case SOUND_LEVEL_QUIET: isoundLevel = iSoundLevelQuiet.uValue.i; break;
     }
-    return (int)(iValue * afSoundLevelMult);
+    return (int)(isoundLevel * afSoundLevelMult);
 }
 }   // namespace ns_AiFormulas_GetSoundLevelValue
 
@@ -562,16 +562,16 @@ void __fastcall AiFormulas_ComputeRandomSandboxActivityStartAndDuration(
     float* afStartOut,
     float* afDurationOut)
 {
-    PerActivitySettings* pSettings = &SandboxActivitySettings[aiActivity];
-    float fStartMax = pSettings->StartMax->f;
-    float fStartMin = pSettings->StartMin->f;
+    PerActivitySettings* settings = &SandboxActivitySettings[aiActivity];
+    float fStartMax = settings->StartMax->f;
+    float fStartMin = settings->StartMin->f;
     if (fStartMin > fStartMax)
         fStartMax = fStartMax + 24.0f;
     float fStart = BSRandom_Float(fStartMin, fStartMax);
     if ((fStart - 24.0f) >= 0.0f)
         fStart = fStart - 24.0f;
     *afStartOut = fStart;
-    *afDurationOut = BSRandom_Float(pSettings->DurMin->f, pSettings->DurMax->f);
+    *afDurationOut = BSRandom_Float(settings->DurMin->f, settings->DurMax->f);
 }
 }   // namespace ns_AiFormulas_ComputeRandomSandboxActivityStartAndDuration
 
@@ -909,15 +909,15 @@ public:
 unsigned int AiFormulas::GetIntelligenceLevel(unsigned int auiIntelligenceValue)
 {
     unsigned int level = 0;
-    unsigned int remaining = 3;
+    unsigned int i = 3;
     IntelligenceThreshold** entry = &pActorIntelligenceArray_3;
 loop:
     if (level != 0) return level;
     IntelligenceThreshold* p = *entry;
-    if (auiIntelligenceValue >= p->threshold) level = remaining;
+    if (auiIntelligenceValue >= p->threshold) level = i;
     --entry;
-    --remaining;
-    if (remaining != 0) goto loop;
+    --i;
+    if (i != 0) goto loop;
     return level;
 }
 }   // namespace ns_AiFormulas_GetIntelligenceLevel

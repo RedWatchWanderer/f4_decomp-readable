@@ -124,8 +124,8 @@ inline void *QueryOptionalObject(void *object) {
 
 // src: reasoned optional virtual result with a caller-provided fallback.
 void *QueryObjectOrFallback(void *fallback, void *object) {
-  void *value = QueryOptionalObject(object);
-  return value ? value : fallback;
+  void *pkwform = QueryOptionalObject(object);
+  return pkwform ? pkwform : fallback;
 }
 
 // @f4 0x1401413c0  shared/formcomponents/BGSKeywordForm.cpp:238
@@ -347,12 +347,12 @@ extern "C" void BGSKeywordForm_RemoveKeyword(BGSKeywordForm* self, BGSKeyword* a
     if (apKeyword == nullptr) {
         return;
     }
-    uint32_t index = KeywordIndex(self, apKeyword);
-    if (index != 0xFFFFFFFF) {
+    uint32_t uiindex = KeywordIndex(self, apKeyword);
+    if (uiindex != 0xFFFFFFFF) {
         uint32_t count = self->uiNumKeywords;
         void** data = self->pKeywordsA;
         void* last = data[count - 1];
-        data[index] = last;
+        data[uiindex] = last;
         --self->uiNumKeywords;
     }
 }
@@ -719,10 +719,10 @@ void BGSKeywordForm_ForEachKeyword_FindKeywordFTor(BGSKeywordForm *form, FindKey
     }
     while (idx < form->uiNumKeywords);
   }
-  const BGSKeyword *defaultKeyword = ((const BGSKeyword *(*)(BGSKeywordForm *))((void **)form->vtable1)[0x38 / 8])(form);
-  if (defaultKeyword != nullptr)
+  const BGSKeyword *pdef = ((const BGSKeyword *(*)(BGSKeywordForm *))((void **)form->vtable1)[0x38 / 8])(form);
+  if (pdef != nullptr)
   {
-    if (defaultKeyword == arFunc->pKeyword)
+    if (pdef == arFunc->pKeyword)
       arFunc->uiIndex = arFunc->uiRunningIndex;
     ++arFunc->uiRunningIndex;
   }
@@ -769,9 +769,9 @@ void BGSKeywordForm::BGSKeywordForm_ForEachKeyword_lambda_2134234a(VisitContext*
             BGSKeywordForm_AddKeyword(arFunc->holder->visitor, form);
         }
     }
-    VisitedForm* extra = GetExtra();
-    if (extra) {
-        BGSKeywordForm_AddKeyword(arFunc->holder->visitor, extra);
+    VisitedForm* pdef = GetExtra();
+    if (pdef) {
+        BGSKeywordForm_AddKeyword(arFunc->holder->visitor, pdef);
     }
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_2134234a

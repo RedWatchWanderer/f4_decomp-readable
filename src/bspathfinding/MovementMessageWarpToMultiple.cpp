@@ -712,11 +712,11 @@ struct ElementArray
 
 void BSTArray_DestructItems_MovementMessageWarpToLocation(ElementArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    MovementMessageWarpToLocation* element = &array->elements[aiStartIndex];
+    MovementMessageWarpToLocation* ploc = &array->elements[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        element->unk00(0);
-        ++element;
+        ploc->unk00(0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_MovementMessageWarpToLocation

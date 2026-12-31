@@ -210,18 +210,18 @@ public:
 bool ImageSpaceEffectPipboyScreen::UpdateParams(ImageSpaceEffectParam* apParam)
 {
     ImageSpaceTexture_SetFilterMode(pTextures[1], BSGraphics::TEXTURE_FILTER_MODE_BILERP);
-    ImageSpaceShaderParam* param = pShaderParams[0];
-    param->SetPixelConstant(1, ImageSpaceEffectPipboyScreen_fBurstAmount, ImageSpaceEffectPipboyScreen_fVScanState, ImageSpaceEffectPipboyScreen_fVHoldAmount, ImageSpaceEffectPipboyScreen_fBrightness);
-    param->SetPixelConstant(2, ImageSpaceEffectPipboyScreen_fFlickerAmount, ImageSpaceEffectPipboyScreen_fScanlineFrequency, 0.0f, 0.0f);
-    const int iTarget = ImageSpaceTexture_GetRenderTarget(pTextures[0]);
-    param->SetPixelConstant(0,
-                            1.0f / static_cast<float>(static_cast<unsigned int>(static_cast<float>(BSGraphics_gRenderTargetManager[iTarget].uiWidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio)),
-                            1.0f / static_cast<float>(static_cast<unsigned int>(static_cast<float>(BSGraphics_gRenderTargetManager[iTarget].uiHeight) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio)),
+    ImageSpaceShaderParam* pparam = pShaderParams[0];
+    pparam->SetPixelConstant(1, ImageSpaceEffectPipboyScreen_fBurstAmount, ImageSpaceEffectPipboyScreen_fVScanState, ImageSpaceEffectPipboyScreen_fVHoldAmount, ImageSpaceEffectPipboyScreen_fBrightness);
+    pparam->SetPixelConstant(2, ImageSpaceEffectPipboyScreen_fFlickerAmount, ImageSpaceEffectPipboyScreen_fScanlineFrequency, 0.0f, 0.0f);
+    const int uidest = ImageSpaceTexture_GetRenderTarget(pTextures[0]);
+    pparam->SetPixelConstant(0,
+                            1.0f / static_cast<float>(static_cast<unsigned int>(static_cast<float>(BSGraphics_gRenderTargetManager[uidest].uiWidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio)),
+                            1.0f / static_cast<float>(static_cast<unsigned int>(static_cast<float>(BSGraphics_gRenderTargetManager[uidest].uiHeight) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio)),
                             0.0f, 0.0f);
     if (ImageSpaceEffectPipboyScreen_bPowerArmorPipboy) {
-        param->SetPixelConstant(3, fPAEffectColorR_uValue_str, fPAEffectColorG_uValue_str, fPAEffectColorB_uValue_str, 0.0f);
+        pparam->SetPixelConstant(3, fPAEffectColorR_uValue_str, fPAEffectColorG_uValue_str, fPAEffectColorB_uValue_str, 0.0f);
     } else {
-        param->SetPixelConstant(3, fPipboyEffectColorR_uValue_str, fPipboyEffectColorG_uValue_str, fPipboyEffectColorB_uValue_str, 0.0f);
+        pparam->SetPixelConstant(3, fPipboyEffectColorR_uValue_str, fPipboyEffectColorG_uValue_str, fPipboyEffectColorB_uValue_str, 0.0f);
     }
     return true;
 }

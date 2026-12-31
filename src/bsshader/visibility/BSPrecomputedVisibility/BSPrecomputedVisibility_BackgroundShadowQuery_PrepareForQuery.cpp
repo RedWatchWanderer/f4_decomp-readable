@@ -21,14 +21,14 @@ uint8_t Umbra_Query_init_TomeCollection();
 
 void BSPrecomputedVisibility_BackgroundShadowQuery_PrepareForQuery(uint8_t *self,uint8_t *apTome,uint8_t *apShadowCuller)
 {
-    int objectCount;
+    int newObjectCount;
     uint8_t *v2;
     uint64_t v3;
     uint8_t s28 [32];
 
     Umbra_Query_init_TomeCollection();
-    objectCount = Umbra_TomeCollection_getObjectCount(apTome);
-    if (objectCount > *(int *)(self + 0x19030)) {
+    newObjectCount = Umbra_TomeCollection_getObjectCount(apTome);
+    if (newObjectCount > *(int *)(self + 0x19030)) {
         if (*(int64_t *)(self + 0x19028) != 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
@@ -38,12 +38,12 @@ void BSPrecomputedVisibility_BackgroundShadowQuery_PrepareForQuery(uint8_t *self
         if (MemoryManager_Instance_uiinitFence != 2) {
             ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
-        v2 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate((int64_t)objectCount << 2, 0x10, true)));
+        v2 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate((int64_t)newObjectCount << 2, 0x10, true)));
         *(uint8_t **)(self + 0x19028) = v2;
-        v3 = Umbra_IndexList_ctor_int(s28,v2,objectCount,0);
+        v3 = Umbra_IndexList_ctor_int(s28,v2,newObjectCount,0);
         Umbra_IndexList_operator_assign(self + 0x19008,v3);
     }
-    *(int *)(self + 0x19030) = objectCount;
+    *(int *)(self + 0x19030) = newObjectCount;
     *(uint8_t **)(self + 0x19000) = apShadowCuller;
     return;
 }

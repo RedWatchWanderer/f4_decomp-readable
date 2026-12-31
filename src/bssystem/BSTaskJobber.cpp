@@ -129,11 +129,11 @@ BSTaskJobber::BSTaskJobber(bool abSharedSlots, unsigned int auiMaxJobs)
     uiAddedCount[1] = 0;
 
     if (abSharedSlots) {
-        size_t uiSize = static_cast<size_t>(auiMaxJobs) * 16;
-        void* pMem = MemoryManager::GetSingleton()->Allocate(uiSize, 0, false);
+        size_t uitotalsize = static_cast<size_t>(auiMaxJobs) * 16;
+        void* pMem = MemoryManager::GetSingleton()->Allocate(uitotalsize, 0, false);
         pJobListAddingHeads = static_cast<Task**>(pMem);
         ppJobListAddingTails = reinterpret_cast<Task***>(static_cast<Task**>(pMem) + uiMaxJobs);
-        memset(pMem, 0, uiSize);
+        memset(pMem, 0, uitotalsize);
     }
 }
 }   // namespace ns_BSTaskJobber_ctor
@@ -539,14 +539,14 @@ struct Node {
 
 extern "C" void BSTaskJobber_JobFn(Node* self)
 {
-    Node* node = self;
+    Node* ptask = self;
     do {
-        Node* next = node->next;
-        void** vtable = reinterpret_cast<void**>(node->vtable);
-        node->next = nullptr;
-        reinterpret_cast<void(*)(Node*)>(vtable[1])(node);
-        node = next;
-    } while (node != nullptr);
+        Node* pnext = ptask->next;
+        void** vtable = reinterpret_cast<void**>(ptask->vtable);
+        ptask->next = nullptr;
+        reinterpret_cast<void(*)(Node*)>(vtable[1])(ptask);
+        ptask = pnext;
+    } while (ptask != nullptr);
 }
 
 // @f4 0x141b61340  bssystem/BSTaskJobber.cpp:309
@@ -581,8 +581,8 @@ struct TaskJobberLambda {
 
 // src: PC_PDB_2019 0x141b61340
 bool BSTaskJobber_lambda_224d95ed_operator_call(const TaskJobberLambda* self, BSTaskJobber::Task* apTask) {
-    bool added = self->jobber->AddTaskJob(apTask);
-    if (!added) {
+    bool bresult = self->jobber->AddTaskJob(apTask);
+    if (!bresult) {
         BSTaskJobber* jobber = self->jobber;
         uint32_t idx = jobber->activeListIndex;
         if (jobber->listCounts[idx] != 0) {
@@ -594,7 +594,7 @@ bool BSTaskJobber_lambda_224d95ed_operator_call(const TaskJobberLambda* self, BS
             return self->jobber->AddTaskJob(apTask);
         }
     }
-    return added;
+    return bresult;
 }
 }   // namespace ns_BSTaskJobber_lambda_224d95ed_operator_call
 
@@ -738,10 +738,10 @@ bool BSTaskJobber::AddTaskJob(Task* apTask)
 
 	if (bSharedSlots)
 	{
-		unsigned int uiBucket = (uiMaxJobs - 1) & uiAdded;
-		Task** ppTail = ppJobListAddingTails[uiBucket];
+		unsigned int uipos = (uiMaxJobs - 1) & uiAdded;
+		Task** ppTail = ppJobListAddingTails[uipos];
 		*ppTail = apTask;
-		ppJobListAddingTails[uiBucket] = &apTask->pNext;
+		ppJobListAddingTails[uipos] = &apTask->pNext;
 		uiAddedCount[uiWhichJoblistAdding] = uiAdded + 1;
 		apTask->pNext = 0;
 		apTask->pOwner = this;
@@ -766,19 +766,19 @@ struct BSTaskJobber {
 
 extern "C" bool BSTaskJobber_GetJobListAvailable(BSTaskJobber* self)
 {
-    uint32_t edi = self->uiWhichJoblistAdding;
+    uint32_t uiwhich = self->uiWhichJoblistAdding;
     BSTaskJobber* rbx = self;
-    void** rsi = &self->pad0 + edi;
-    if (BSJobs_JobList_IsSubmitted(self->slots[edi])) {
+    void** rsi = &self->pad0 + uiwhich;
+    if (BSJobs_JobList_IsSubmitted(self->slots[uiwhich])) {
         if (!BSJobs_JobList_TryWait(rsi[1])) {
-            edi ^= 1;
-            if (BSJobs_JobList_IsSubmitted(rbx->slots[edi])) {
-                if (!BSJobs_JobList_TryWait(rbx->slots[edi])) {
+            uiwhich ^= 1;
+            if (BSJobs_JobList_IsSubmitted(rbx->slots[uiwhich])) {
+                if (!BSJobs_JobList_TryWait(rbx->slots[uiwhich])) {
                     return false;
                 }
             }
-            rbx->unk40[edi] = 0;
-            rbx->uiWhichJoblistAdding = edi;
+            rbx->unk40[uiwhich] = 0;
+            rbx->uiWhichJoblistAdding = uiwhich;
         }
     }
     return true;

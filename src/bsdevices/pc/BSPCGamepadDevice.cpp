@@ -70,10 +70,10 @@ uint64_t BSPCGamepadDevice_SetVibration(uint64_t self, float afBigMotor, float a
         uint16_t value1;
         uint16_t value2;
     };
-    LocalHelperState1 localState1;
-    localState1.value1 = static_cast<uint16_t>(static_cast<int64_t>(afBigMotor));
-    localState1.value2 = static_cast<uint16_t>(static_cast<int64_t>(afSmallMotor));
-    const uint64_t callResult1 = XInputSetState_2(0, reinterpret_cast<uintptr_t>(&localState1));
+    LocalHelperState1 XInput;
+    XInput.value1 = static_cast<uint16_t>(static_cast<int64_t>(afBigMotor));
+    XInput.value2 = static_cast<uint16_t>(static_cast<int64_t>(afSmallMotor));
+    const uint64_t callResult1 = XInputSetState_2(0, reinterpret_cast<uintptr_t>(&XInput));
     return callResult1;
 }
 

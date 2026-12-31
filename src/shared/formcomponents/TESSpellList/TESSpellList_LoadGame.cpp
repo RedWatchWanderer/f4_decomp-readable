@@ -63,56 +63,56 @@ public:
 void TESSpellList::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   if (!apLoadGameBuffer->HasChange(4))
     return;
-  unsigned count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-  if (!count) {
+  unsigned iloadCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+  if (!iloadCount) {
     if (pSpellData) {
       operator_delete_array(pSpellData->spells);
       pSpellData->spells = 0;
       pSpellData->spellCount = 0;
     }
   } else {
-    if (count != pSpellData->spellCount) {
+    if (iloadCount != pSpellData->spellCount) {
       operator_delete_array(pSpellData->spells);
-      pSpellData->spells = new (formArray) SpellItem *[count];
-      pSpellData->spellCount = count;
+      pSpellData->spells = new (formArray) SpellItem *[iloadCount];
+      pSpellData->spellCount = iloadCount;
     }
-    for (unsigned i = 0; i < count; ++i) {
+    for (unsigned i = 0; i < iloadCount; ++i) {
       SpellItem *&slot = pSpellData->spells[i];
       slot = apLoadGameBuffer->LoadForm<SpellItem>();
     }
   }
-  count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-  if (!count) {
+  iloadCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+  if (!iloadCount) {
     if (pSpellData) {
       FreeSpellArray(pSpellData->leveledSpells);
       pSpellData->leveledSpells = 0;
       pSpellData->leveledSpellCount = 0;
     }
   } else {
-    if (count != pSpellData->leveledSpellCount) {
+    if (iloadCount != pSpellData->leveledSpellCount) {
       FreeSpellArray(pSpellData->leveledSpells);
-      pSpellData->leveledSpells = new (spellArray) TESLevSpell *[count];
-      pSpellData->leveledSpellCount = count;
+      pSpellData->leveledSpells = new (spellArray) TESLevSpell *[iloadCount];
+      pSpellData->leveledSpellCount = iloadCount;
     }
-    for (unsigned i = 0; i < count; ++i) {
+    for (unsigned i = 0; i < iloadCount; ++i) {
       TESLevSpell *&slot = pSpellData->leveledSpells[i];
       slot = apLoadGameBuffer->LoadForm<TESLevSpell>();
     }
   }
-  count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-  if (!count) {
+  iloadCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+  if (!iloadCount) {
     if (pSpellData) {
       FreeSpellArray(pSpellData->shouts);
       pSpellData->shouts = 0;
       pSpellData->shoutCount = 0;
     }
   } else {
-    if (count != pSpellData->shoutCount) {
+    if (iloadCount != pSpellData->shoutCount) {
       FreeSpellArray(pSpellData->shouts);
-      pSpellData->shouts = new (spellArray) TESShout *[count];
-      pSpellData->shoutCount = count;
+      pSpellData->shouts = new (spellArray) TESShout *[iloadCount];
+      pSpellData->shoutCount = iloadCount;
     }
-    for (unsigned i = 0; i < count; ++i) {
+    for (unsigned i = 0; i < iloadCount; ++i) {
       TESShout *&slot = pSpellData->shouts[i];
       slot = apLoadGameBuffer->LoadForm<TESShout>();
     }

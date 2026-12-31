@@ -138,19 +138,19 @@ struct EscortComparison {
 };
 bool EscortComparison::TESEscortPackageData_Compare(TESPackageData* apCompare)
 {
-    EscortComparison* other = reinterpret_cast<EscortComparison*>(dynamic_cast<TESEscortPackageData*>(apCompare));
-    if (!other)
+    EscortComparison* pcomp = reinterpret_cast<EscortComparison*>(dynamic_cast<TESEscortPackageData*>(apCompare));
+    if (!pcomp)
         return true;
     if (m_pPackageTarget)
     {
-        if (reinterpret_cast<EscortLocationComparison*>(m_pPackageTarget)->PackageLocation_Compare(other->m_pPackageTarget))
+        if (reinterpret_cast<EscortLocationComparison*>(m_pPackageTarget)->PackageLocation_Compare(pcomp->m_pPackageTarget))
             return true;
     }
-    else if (other->m_pPackageTarget)
+    else if (pcomp->m_pPackageTarget)
     {
         return true;
     }
-    if (m_iValue != other->m_iValue)
+    if (m_iValue != pcomp->m_iValue)
         return true;
     return false;
 }

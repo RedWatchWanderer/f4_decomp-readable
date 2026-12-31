@@ -132,9 +132,9 @@ void EtherealizationEffect::Start()
 {
     if (target)
     {
-        Actor* actor = target->GetTargetAsActor();
-        if (actor)
-            actor->SetGhost(true);
+        Actor* ptargetActor = target->GetTargetAsActor();
+        if (ptargetActor)
+            ptargetActor->SetGhost(true);
     }
 }
 }   // namespace ns_EtherealizationEffect_Start
@@ -170,9 +170,9 @@ void EtherealizationEffect::Finish()
 {
     if (target)
     {
-        Actor* actor = target->GetTargetAsActor();
-        if (actor)
-            actor->SetGhost(false);
+        Actor* ptargetActor = target->GetTargetAsActor();
+        if (ptargetActor)
+            ptargetActor->SetGhost(false);
     }
 }
 }   // namespace ns_EtherealizationEffect_Finish

@@ -568,26 +568,26 @@ namespace BSResource
     // notifications of every bucket back onto the queue and signals it.
     bool IEntryDB::LoadIfSameOrBetter(unsigned int aPriority, bool abSignalPostFlushIfEmpty)
     {
-        bool bLoaded = DoLoadIfSameOrBetter(aPriority);
-        if (!bLoaded && abSignalPostFlushIfEmpty)
+        bool bresult = DoLoadIfSameOrBetter(aPriority);
+        if (!bresult && abSignalPostFlushIfEmpty)
         {
-            for (uint32_t i = 0; i < 8; ++i)
+            for (uint32_t ui = 0; ui < 8; ++ui)
             {
                 PostFlushNotify* pHead = 0;
                 PostFlushNotify** ppTail = &pHead;
                 uint32_t uiCount = 0;
                 {
                     CollectEntries<PostFlushNotify> kFunc = { pHead, ppTail, uiCount };
-                    BSResource_EntryBucketQueue_LooseProcessAbsolute(&PostFlushNotifyQueue, i, kFunc);
+                    BSResource_EntryBucketQueue_LooseProcessAbsolute(&PostFlushNotifyQueue, ui, kFunc);
                 }
                 if (uiCount != 0)
                 {
-                    PostFlushNotifyQueue.GetBucket(i).Join(pHead, ppTail);
+                    PostFlushNotifyQueue.GetBucket(ui).Join(pHead, ppTail);
                     BSResource_IEntryDB_QRequestQueuedCB_instance();
                 }
             }
         }
-        return bLoaded;
+        return bresult;
     }
 }
 }   // namespace ns_BSResource_IEntryDB_LoadIfSameOrBetter
@@ -598,9 +598,9 @@ extern void* BSResource_IEntryDB_QRequestQueuedCB_instance;
 // src: reasoned; replaces the global pointer and returns the previous one. Name unknown.
 void* BSResource_IEntryDB_SetRequestQueuedCB(void* value)
 {
-    void* previous = BSResource_IEntryDB_QRequestQueuedCB_instance;
+    void* result = BSResource_IEntryDB_QRequestQueuedCB_instance;
     BSResource_IEntryDB_QRequestQueuedCB_instance = value;
-    return previous;
+    return result;
 }
 
 // @f4 0x141b6d690  bsresource/BSResourceEntryDB.cpp:93
@@ -1302,51 +1302,51 @@ struct EntryDBBaseUtil
 // src: PC_PDB_2019 0x141b6e290
 RequestAction EntryDBBaseUtil::DemandUserCreateAction(EntryBase* apEntry)
 {
-    RequestAction eResult = REQUEST_NONE;
-    unsigned int uiSpins = 0;
-    bool bDone = false;
+    RequestAction eresult = REQUEST_NONE;
+    unsigned int sleeper = 0;
+    bool bdone = false;
     unsigned int uiOld = apEntry->uiCtrl.value;
-    unsigned int uiPrev = uiOld;
-    unsigned int uiState = uiOld & 0x70000000u;
-    while (!bDone)
+    unsigned int witness = uiOld;
+    unsigned int state = uiOld & 0x70000000u;
+    while (!bdone)
     {
-        if (uiState == 0 || uiState == 0x50000000u || uiState == 0x20000000u || uiState == 0x10000000u)
+        if (state == 0 || state == 0x50000000u || state == 0x20000000u || state == 0x10000000u)
         {
             unsigned int uiExpected = uiOld & 0x7FFFFFFFu;
-            uiPrev = apEntry->uiCtrl.CompareExchange(uiExpected, (uiExpected & 0x7FFFFFFu) | 0xA0000000u);
-            if (uiPrev == uiExpected)
+            witness = apEntry->uiCtrl.CompareExchange(uiExpected, (uiExpected & 0x7FFFFFFu) | 0xA0000000u);
+            if (witness == uiExpected)
             {
-                eResult = REQUEST_ONE;
-                bDone = true;
+                eresult = REQUEST_ONE;
+                bdone = true;
             }
         }
         else
         {
-            switch (uiState)
+            switch (state)
             {
             case 0x30000000u:
             case 0x40000000u:
-                eResult = REQUEST_NONE;
-                bDone = true;
+                eresult = REQUEST_NONE;
+                bdone = true;
                 break;
             case 0x70000000u:
-                if (uiSpins < 10000)
+                if (sleeper < 10000)
                 {
-                    ++uiSpins;
+                    ++sleeper;
                     Sleep(0);
                 }
                 else
                 {
                     Sleep(1);
                 }
-                uiPrev = apEntry->uiCtrl.value;
+                witness = apEntry->uiCtrl.value;
                 break;
             }
         }
-        uiOld = uiPrev;
-        uiState = uiOld & 0x70000000u;
+        uiOld = witness;
+        state = uiOld & 0x70000000u;
     }
-    return eResult;
+    return eresult;
 }
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_DemandUserCreateAction
@@ -1407,41 +1407,41 @@ struct EntryDBBaseUtil
 // src: PC_PDB_2019 0x141b6e370
 TryFailAction EntryDBBaseUtil::TryFailEntryAction(EntryBase* apEntry)
 {
-    BSSafeSleep kSleeper;
+    BSSafeSleep sleeper;
     bool bDone = false;
-    TryFailAction eResult = TRYFAIL_NONE;
-    unsigned int uiOld = apEntry->uiCtrl.value & 0x7FFFFFFFu;
-    unsigned int uiPrev = uiOld;
-    unsigned int uiState = uiOld & 0x70000000u;
+    TryFailAction eresult = TRYFAIL_NONE;
+    unsigned int oldCtrl = apEntry->uiCtrl.value & 0x7FFFFFFFu;
+    unsigned int witness = oldCtrl;
+    unsigned int state = oldCtrl & 0x70000000u;
     while (!bDone)
     {
-        if (uiOld == 0x30000000u)
+        if (oldCtrl == 0x30000000u)
         {
-            uiPrev = apEntry->uiCtrl.CompareExchange(uiOld, 0x40000000u);
-            if (uiPrev == uiOld)
+            witness = apEntry->uiCtrl.CompareExchange(oldCtrl, 0x40000000u);
+            if (witness == oldCtrl)
             {
-                eResult = TRYFAIL_ONE;
+                eresult = TRYFAIL_ONE;
                 bDone = true;
             }
         }
-        else if (uiState == 0 || uiState == 0x10000000u || uiState == 0x20000000u)
+        else if (state == 0 || state == 0x10000000u || state == 0x20000000u)
         {
-            uiPrev = apEntry->uiCtrl.CompareExchange(uiOld, (uiOld & 0x7FFFFFFu) | 0x50000000u);
-            bDone = (uiPrev == uiOld);
+            witness = apEntry->uiCtrl.CompareExchange(oldCtrl, (oldCtrl & 0x7FFFFFFu) | 0x50000000u);
+            bDone = (witness == oldCtrl);
             if (!bDone)
             {
-                kSleeper.DoSleep();
+                sleeper.DoSleep();
             }
         }
-        else if (uiState == 0x30000000u || uiState == 0x40000000u || uiState == 0x50000000u)
+        else if (state == 0x30000000u || state == 0x40000000u || state == 0x50000000u)
         {
-            if (uiState != 0x60000000u)
+            if (state != 0x60000000u)
                 bDone = true;
         }
-        uiOld = uiPrev & 0x7FFFFFFFu;
-        uiState = uiPrev & 0x70000000u;
+        oldCtrl = witness & 0x7FFFFFFFu;
+        state = witness & 0x70000000u;
     }
-    return eResult;
+    return eresult;
 }
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_TryFailEntryAction

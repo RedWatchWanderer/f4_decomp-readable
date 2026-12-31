@@ -1415,9 +1415,9 @@ struct Node {
 
 int BSTBTreePolicy_IterateNode_hkRefPtr(Node* apNode, void** arFunctor)
 {
-    uint32_t count = *(uint32_t*)((uint8_t*)apNode + 0x68);
-    int r = 1;
-    if (count != 0)
+    uint32_t uientry = *(uint32_t*)((uint8_t*)apNode + 0x68);
+    int eresult = 1;
+    if (uientry != 0)
     {
         Node** kid = (Node**)((uint8_t*)apNode + 0x30);
         void** item = (void**)apNode;
@@ -1425,20 +1425,20 @@ int BSTBTreePolicy_IterateNode_hkRefPtr(Node* apNode, void** arFunctor)
         {
             if (*kid)
             {
-                r = BSTBTreePolicy_IterateNode_hkRefPtr(*kid, arFunctor);
-                if (r != 1)
-                    return r;
+                eresult = BSTBTreePolicy_IterateNode_hkRefPtr(*kid, arFunctor);
+                if (eresult != 1)
+                    return eresult;
             }
-            r = BSClothExtraData_lambda_85e82267_operator_call(*arFunctor, *item);
-            if (r != 1)
-                return r;
+            eresult = BSClothExtraData_lambda_85e82267_operator_call(*arFunctor, *item);
+            if (eresult != 1)
+                return eresult;
             kid++;
             item++;
-            count--;
-        } while (count != 0);
+            uientry--;
+        } while (uientry != 0);
         if (*kid)
-            r = BSTBTreePolicy_IterateNode_hkRefPtr(*kid, arFunctor);
-        return r;
+            eresult = BSTBTreePolicy_IterateNode_hkRefPtr(*kid, arFunctor);
+        return eresult;
     }
     return BSContainer::Continue;
 }
@@ -2945,19 +2945,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_hkRefPtr(HashTable* table, HashEntry* entries)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &entries[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &entries[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x141daa330  bscore/BSTScatterTable.h:171

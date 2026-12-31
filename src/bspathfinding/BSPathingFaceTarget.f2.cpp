@@ -58,8 +58,8 @@ void BSPathingFaceTarget::ComputeTargetAngle(const NiPoint3A &arSourceLocationC,
         float distance = sqrtf(dx * dx + dy * dy);
         float y = separation.m128_f32[1];
         float x = separation.m128_f32[0];
-        float limit = sqrtf(y * y + x * x) * fPathingFaceTargetLenToSourcePadScaleSC_uValue_str;
-        if (!(distance > limit)) {
+        float flenToSourceC = sqrtf(y * y + x * x) * fPathingFaceTargetLenToSourcePadScaleSC_uValue_str;
+        if (!(distance > flenToSourceC)) {
             sourcLocAdj = actor;
             sourceOrientAdj = arActorEulerC;
         }
@@ -70,12 +70,12 @@ void BSPathingFaceTarget::ComputeTargetAngle(const NiPoint3A &arSourceLocationC,
         vec.z = Point.z - sourcLocAdj.z;
         float length = VectorLength(_mm_load_ps(&vec.x));
         if (length >= 0.1f) {
-            float angle = arActorEulerC.z - sourceOrientAdj.z;
+            float fsourceZOffsetC = arActorEulerC.z - sourceOrientAdj.z;
             float pi;
             if (vec.x != 0 || vec.y != 0) {
                 float yaw = vec.GetZAngleFromVector();
                 pi = real_40490fdb;
-                arRetAngle.z = angle + yaw;
+                arRetAngle.z = fsourceZOffsetC + yaw;
                 BSWrap(arRetAngle.z, -3.14159265f, pi);
             } else {
                 pi = real_40490fdb;
@@ -84,8 +84,8 @@ void BSPathingFaceTarget::ComputeTargetAngle(const NiPoint3A &arSourceLocationC,
             if (type == FacePoint) {
                 float pitch = -NiASin(vec.z / length);
                 if (abAllowRoll) {
-                    arRetAngle.x = fabsf(cosf(angle)) * pitch;
-                    arRetAngle.y = fabsf(sinf(angle)) * pitch;
+                    arRetAngle.x = fabsf(cosf(fsourceZOffsetC)) * pitch;
+                    arRetAngle.y = fabsf(sinf(fsourceZOffsetC)) * pitch;
                     BSWrap(arRetAngle.y, -3.14159265f, pi);
                 } else {
                     arRetAngle.x = pitch;
@@ -134,12 +134,12 @@ bool BSPathingFaceTarget::BSPathingFaceTarget_IsWithinTolerance(IMovementState* 
     Vec euler;
     BSPathingFaceTarget_ComputeTargetAngle_IMovementState(this, arState, &targetAngle);
     arState->GetRotation(&euler);
-    float d = targetAngle.z - euler.z;
-    if (d > real_40490fdb)
-        d = fmodf(d - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-    else if (d < real_c0490fdb)
-        d = fmodf(d - real_c0490fdb, real_40c90fdb) + real_40490fdb;
-    if (-fAngleToleranceCCW > d || d > fAngleToleranceCW)
+    float fdeltaAngle = targetAngle.z - euler.z;
+    if (fdeltaAngle > real_40490fdb)
+        fdeltaAngle = fmodf(fdeltaAngle - real_c0490fdb, real_40c90fdb) - real_40490fdb;
+    else if (fdeltaAngle < real_c0490fdb)
+        fdeltaAngle = fmodf(fdeltaAngle - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+    if (-fAngleToleranceCCW > fdeltaAngle || fdeltaAngle > fAngleToleranceCW)
         return false;
     return true;
 }

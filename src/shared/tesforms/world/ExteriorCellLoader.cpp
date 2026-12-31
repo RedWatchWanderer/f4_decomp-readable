@@ -1676,10 +1676,10 @@ extern "C" void TESObjectDOOR_AttachTransitionCell(void* self);
 extern "C" int ExteriorCellLoader_lambda_eac3d95a_operator_call(void** self, void* arg)
 {
     if (BGSOpenCloseForm_GetOpenState(arg) == 1) {
-        void* p = TESObjectREFR_GetTeleport(arg);
-        if (p != nullptr) {
+        void* ptel = TESObjectREFR_GetTeleport(arg);
+        if (ptel != nullptr) {
             void* v = *static_cast<void**>(*self);
-            if (*static_cast<void**>(p) == v) {
+            if (*static_cast<void**>(ptel) == v) {
                 TESObjectDOOR_AttachTransitionCell(arg);
             }
         }
@@ -3697,18 +3697,18 @@ struct UintNiPointerCellLoaderTaskEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintNiPointerCellLoaderTaskEntry* UintNiPointerCellLoaderTaskEntryKernel::BSTScatterTableKernel_GetNewEntry_CellLoaderTask(UintNiPointerCellLoaderTaskEntry* apTable)
 {
-    UintNiPointerCellLoaderTaskEntry* entry = nullptr;
+    UintNiPointerCellLoaderTaskEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CellLoaderTask
 
@@ -4000,9 +4000,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMa
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_CellLoaderTask(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_CellLoaderTask
 

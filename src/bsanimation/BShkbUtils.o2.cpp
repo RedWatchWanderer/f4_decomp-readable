@@ -32,10 +32,10 @@ struct WeightArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t WeightArray::BSTArray_Add_BSBoneLODSetting(float aP0, uint16_t aP1, uint8_t aP2)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t slot = AddUninitialized(functor, capacity, sizeof(WeightEntry));
-    if (slot != 0xFFFFFFFF)
-        new (static_cast<WeightEntry*>(data) + slot) WeightEntry(aP0, aP1, aP2);
-    return slot;
+    uint32_t iindex = AddUninitialized(functor, capacity, sizeof(WeightEntry));
+    if (iindex != 0xFFFFFFFF)
+        new (static_cast<WeightEntry*>(data) + iindex) WeightEntry(aP0, aP1, aP2);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSBoneLODSetting
 
@@ -53,11 +53,11 @@ struct RefPtrScrapArray {
 
 // Appends a reference to object and returns its index (or -1).
 uint32_t RefPtrScrapArray::BSTArray_Add_hkRefPtr_hkbBehaviorGraph(hkReferencedObject* object) {
-    uint32_t index = base.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&allocator), allocator.capacity, sizeof(void*));
-    if (index != static_cast<uint32_t>(-1)) {
-        new (&static_cast<hkRefPtr<hkReferencedObject>*>(allocator.data)[index]) hkRefPtr<hkReferencedObject>(object);
+    uint32_t iindex = base.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&allocator), allocator.capacity, sizeof(void*));
+    if (iindex != static_cast<uint32_t>(-1)) {
+        new (&static_cast<hkRefPtr<hkReferencedObject>*>(allocator.data)[iindex]) hkRefPtr<hkReferencedObject>(object);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x141709090  bscore/BSTArray.inl:665
@@ -83,10 +83,10 @@ unsigned int BSTArray_Add_StateRecursionData(Object* apThis, unsigned __int64 au
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->u0 = auiArg1;
@@ -95,7 +95,7 @@ unsigned int BSTArray_Add_StateRecursionData(Object* apThis, unsigned __int64 au
 	v1->u10 = (unsigned int)auiArg3;
 	}
 	}
-	return r0;
+	return iindex;
 }
 
 // @f4 0x141709180  bscore/bstarrayalg.h:162

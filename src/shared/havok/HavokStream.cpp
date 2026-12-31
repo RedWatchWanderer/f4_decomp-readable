@@ -960,8 +960,8 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 uint64_t hkDeallocate_char(uint64_t ptr)
 {
     const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
-    const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
+    const uint64_t a = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(a + 0x58);
     return hkMemoryRouter_easyFree(value3, ptr);
 }
 }   // namespace ns_hkDeallocate_char
@@ -2179,10 +2179,10 @@ void HavokError::enableReport(const char* apFile, int aiLine)
 
 	for (int i = 0; i < m_disabledReports.getSize(); ++i)
 	{
-		hkFileLine entry = m_disabledReports[i];
-		if (hkString::strCasecmp(pfile, entry.m_file) == 0 && aiLine == entry.m_line)
+		hkFileLine ap = m_disabledReports[i];
+		if (hkString::strCasecmp(pfile, ap.m_file) == 0 && aiLine == ap.m_line)
 		{
-			hkMemoryRouter::easyFree(hkMemoryRouter::getInstance().heap(), const_cast<char*>(entry.m_file));
+			hkMemoryRouter::easyFree(hkMemoryRouter::getInstance().heap(), const_cast<char*>(ap.m_file));
 			m_disabledReports.removeAt(i);
 			break;
 		}
@@ -2345,15 +2345,15 @@ bool FileFilter::HavokError_isReportEnabled(const char* path, uint32_t id) const
 {
     if (count)
     {
-        char extension[32];
-        char fileName[128];
-        _splitpath_s(path, 0, 0, 0, 0, fileName, sizeof(fileName), extension, sizeof(extension));
-        strcat_s(fileName, sizeof(fileName), extension);
+        char pext[32];
+        char pfile[128];
+        _splitpath_s(path, 0, 0, 0, 0, pfile, sizeof(pfile), pext, sizeof(pext));
+        strcat_s(pfile, sizeof(pfile), pext);
 
-        for (int32_t index = 0; index < count; ++index)
+        for (int32_t i = 0; i < count; ++i)
         {
-            FileEntry entry = entries[index];
-            if (hkString_strCasecmp(fileName, entry.name) == 0 && id == static_cast<uint32_t>(entry.id))
+            FileEntry ap = entries[i];
+            if (hkString_strCasecmp(pfile, ap.name) == 0 && id == static_cast<uint32_t>(ap.id))
                 return false;
         }
     }

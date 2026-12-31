@@ -109,10 +109,10 @@ public:
 
 void BGSBlockBashData::CopyComponent(BaseFormComponent* source)
 {
-    if (const BGSBlockBashData* data = dynamic_cast<BGSBlockBashData*>(source))
+    if (const BGSBlockBashData* pcopy = dynamic_cast<BGSBlockBashData*>(source))
     {
-        bashImpact = data->bashImpact;
-        blockSound = data->blockSound;
+        bashImpact = pcopy->bashImpact;
+        blockSound = pcopy->blockSound;
     }
 }
 

@@ -1140,15 +1140,15 @@ T* NiDynamicCast(const NiRTTI* type, NiObject* object) {
 // src: PC_PDB_2019 0x141c5e8d0
 NiFloatInterpolator* NiPSysEmitterCtlr::GetBirthRateInterpolator() const {
     static_assert(sizeof(NiTimeController) == 0x48, "NiTimeController layout");
-    NiFloatInterpolator* interpolator = NiDynamicCast<NiFloatInterpolator>(&NiFloatInterpolator_ms_RTTI, m_spInterpolator);
-    if (interpolator)
-        return interpolator;
+    NiFloatInterpolator* pkFloatInterp = NiDynamicCast<NiFloatInterpolator>(&NiFloatInterpolator_ms_RTTI, m_spInterpolator);
+    if (pkFloatInterp)
+        return pkFloatInterp;
 
-    NiBlendFloatInterpolator* blend = NiDynamicCast<NiBlendFloatInterpolator>(&NiBlendFloatInterpolator_ms_RTTI, m_spInterpolator);
-    if (blend) {
-        const unsigned char index = blend->GetHighestWeightedIndex();
-        if (index != NiBlendInterpolator_INVALID_INDEX)
-            return static_cast<NiFloatInterpolator*>(blend->GetInterpolator(index));
+    NiBlendFloatInterpolator* pkBlendInterp = NiDynamicCast<NiBlendFloatInterpolator>(&NiBlendFloatInterpolator_ms_RTTI, m_spInterpolator);
+    if (pkBlendInterp) {
+        const unsigned char ucIndex = pkBlendInterp->GetHighestWeightedIndex();
+        if (ucIndex != NiBlendInterpolator_INVALID_INDEX)
+            return static_cast<NiFloatInterpolator*>(pkBlendInterp->GetInterpolator(ucIndex));
     }
     return nullptr;
 }

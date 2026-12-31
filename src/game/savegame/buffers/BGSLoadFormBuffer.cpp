@@ -118,9 +118,9 @@ void BGSLoadFormData::LoadHeader(BGSSaveLoadFile* apFile)
     FormInfo = header.FormInfo;
     unsigned int cData = header.FormInfo.cData;
 
-    SIZE_TYPE sizeType = (SIZE_TYPE)(cData >> 6);
-    LoadGameSizeFromFile(apFile, uiDataSize, sizeType);
-    LoadGameSizeFromFile(apFile, uiUncompressedSize, sizeType);
+    SIZE_TYPE esizeType = (SIZE_TYPE)(cData >> 6);
+    LoadGameSizeFromFile(apFile, uiDataSize, esizeType);
+    LoadGameSizeFromFile(apFile, uiUncompressedSize, esizeType);
 }
 }   // namespace ns_BGSLoadFormData_LoadHeader
 
@@ -213,8 +213,8 @@ public:
 // src: PC_PDB_2019 0x140d06470
 TESObjectREFR* BGSLoadFormData::GetReference()
 {
-    TESForm* form = GetForm();
-    return form ? form->AsReference() : 0;
+    TESForm* pform = GetForm();
+    return pform ? pform->AsReference() : 0;
 }
 }   // namespace ns_BGSLoadFormData_GetReference
 

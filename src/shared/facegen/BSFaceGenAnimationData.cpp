@@ -674,14 +674,14 @@ extern const char str_PreDead[];
 
 const char* BSFaceGenAnimationData_GetBlinkStateString(BlinkStateOwner* owner)
 {
-    const char* names[6];
-    names[0] = str_PreBlink;
-    names[1] = str_BlinkDown;
-    names[2] = str_BlinkUp;
-    names[3] = str_NoBlink_LookingDown;
-    names[4] = str_BlinkDead;
-    names[5] = str_PreDead;
-    return names[owner->blinkState];
+    const char* pBlinkStateString[6];
+    pBlinkStateString[0] = str_PreBlink;
+    pBlinkStateString[1] = str_BlinkDown;
+    pBlinkStateString[2] = str_BlinkUp;
+    pBlinkStateString[3] = str_NoBlink_LookingDown;
+    pBlinkStateString[4] = str_BlinkDead;
+    pBlinkStateString[5] = str_PreDead;
+    return pBlinkStateString[owner->blinkState];
 }
 
 // @f4 0x140668fa0  shared/facegen/BSFaceGenAnimationData.cpp:472

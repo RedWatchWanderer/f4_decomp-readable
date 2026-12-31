@@ -181,15 +181,15 @@ unsigned char BSFlattenedBoneTree_RemoveAVObjectFromScenegraph(unsigned __int64 
 	{
 	if (apObject)
 	{
-	unsigned __int64 find = BSFlattenedBoneTree_Find_2(apRoot, 1);
-	if (find)
+	unsigned __int64 pboneTree = BSFlattenedBoneTree_Find_2(apRoot, 1);
+	if (pboneTree)
 	{
-	unsigned int k102 = BSFlattenedBoneTree_GetBoneIndex(find, &apObject->m_kName);
-	if ((int)((unsigned int)k102) < 0)
+	unsigned int boneIndex = BSFlattenedBoneTree_GetBoneIndex(pboneTree, &apObject->m_kName);
+	if ((int)((unsigned int)boneIndex) < 0)
 	{
 	return 0;
 	}
-	BSFlattenedBoneTree_RemoveBone(find, (unsigned int)k102);
+	BSFlattenedBoneTree_RemoveBone(pboneTree, (unsigned int)boneIndex);
 	return 1;
 	}
 	NiAVObject_DetachFromScenegraph(apObject);
@@ -569,9 +569,9 @@ extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode_int(void* self, uint32_
 
 extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode_BSFixedString(void* self, void* out, void* out2)
 {
-    int index = BSFlattenedBoneTree_GetBoneIndex(self);
-    if (index >= 0) {
-        return BSFlattenedBoneTree_GetOrCreateBoneNode_int(self, static_cast<uint32_t>(index), out2);
+    int iboneIndex = BSFlattenedBoneTree_GetBoneIndex(self);
+    if (iboneIndex >= 0) {
+        return BSFlattenedBoneTree_GetOrCreateBoneNode_int(self, static_cast<uint32_t>(iboneIndex), out2);
     }
     return nullptr;
 }
@@ -736,10 +736,10 @@ NiAVObject* BSFlattenedBoneTree::GetObjectByName(const BSFixedString& arName)
     int index = GetBoneIndex(arName);
     if (index >= 0)
         result = GetOrCreateBoneNode(index, bdefer);
-    NiNode* final_result = result;
+    NiNode* pboneObj = result;
     if (result == nullptr)
-        final_result = (NiNode*)NiNode::GetObjectByName(arName);
-    return final_result;
+        pboneObj = (NiNode*)NiNode::GetObjectByName(arName);
+    return pboneObj;
 }
 }   // namespace ns_BSFlattenedBoneTree_GetObjectByName
 
@@ -1006,15 +1006,15 @@ static_assert(offsetof(NiAVObject, m_kWorld) == 0x70, "world transform offset");
 static_assert(offsetof(BSFlattenedBoneTree, pBoneA) == 0x148, "bone array offset");
 // src: PC_PDB_2019 0x141ba2090
 void BSFlattenedBoneTree::UpdateBoneArray() {
-  unsigned int uiCount = iBoneCount;
-  for (unsigned int i = 0; i < uiCount; ++i) {
-    FlattenedBone &rBone = pBoneA[i];
-    if (!rBone.spGBNode) {
-      const NiTransform &rParent =
-          rBone.iParent >= 0 ? pBoneA[rBone.iParent].World : m_kWorld;
-      rBone.World = rParent * rBone.Local;
+  unsigned int uicount = iBoneCount;
+  for (unsigned int i = 0; i < uicount; ++i) {
+    FlattenedBone &rbone = pBoneA[i];
+    if (!rbone.spGBNode) {
+      const NiTransform &rparentTransf =
+          rbone.iParent >= 0 ? pBoneA[rbone.iParent].World : m_kWorld;
+      rbone.World = rparentTransf * rbone.Local;
     } else {
-      rBone.World = rBone.spGBNode->m_kWorld;
+      rbone.World = rbone.spGBNode->m_kWorld;
     }
   }
 }
@@ -1678,18 +1678,18 @@ int BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(TraversalVisitor* visitor,
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(TraversalNode* node, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (node) {
         result = BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(visitor, node);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+            TraversalChildren* pnode = node->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(child, visitor);
                 }
             }
@@ -1706,18 +1706,18 @@ int BSFlattenedBoneTree_lambda_697500f7_operator_call(TraversalVisitor* visitor,
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(TraversalNode* node, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (node) {
         result = BSFlattenedBoneTree_lambda_697500f7_operator_call(visitor, node);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+            TraversalChildren* pnode = node->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(child, visitor);
                 }
             }
@@ -2277,9 +2277,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(Arg* a, Arg* b,
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_BSFixedString_int(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_int
 

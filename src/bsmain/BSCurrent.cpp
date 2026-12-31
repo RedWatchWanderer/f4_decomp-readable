@@ -80,13 +80,13 @@ public:
 void Point::Finalize(bool abApplied, const Velocities& arVels)
 {
     if (abApplied) {
-        XMVECTOR scale = XMVectorSplatW(FinalLinear);
+        XMVECTOR massV = XMVectorSplatW(FinalLinear);
         XMVECTOR linear = arVels.Linear;
         XMVECTOR angular = arVels.Angular;
-        XMVECTOR linearZero = XMVectorEqual(linear, ZeroC);
-        XMVECTOR angularZero = XMVectorEqual(angular, ZeroC);
-        FinalLinear = XMVectorSelect(XMVectorMultiply(XMVectorSubtract(linear, FinalLinear), scale), ZeroC, linearZero);
-        FinalAngular = XMVectorSelect(XMVectorMultiply(XMVectorSubtract(angular, FinalAngular), scale), ZeroC, angularZero);
+        XMVECTOR linMask = XMVectorEqual(linear, ZeroC);
+        XMVECTOR angMask = XMVectorEqual(angular, ZeroC);
+        FinalLinear = XMVectorSelect(XMVectorMultiply(XMVectorSubtract(linear, FinalLinear), massV), ZeroC, linMask);
+        FinalAngular = XMVectorSelect(XMVectorMultiply(XMVectorSubtract(angular, FinalAngular), massV), ZeroC, angMask);
     } else {
         FinalLinear = ZeroC;
         FinalAngular = ZeroC;
@@ -301,17 +301,17 @@ char Action::TestAndApply(const Point* arPoint, Velocities* arAccum)
     ShapeBits shapeBits;
     shapeBits.asFloat = thisAction->ParamA[0].m128_f32[3];
     int shape = shapeBits.asInt;
-    char hit;
+    char bres;
     switch (shape)
     {
     case 1:
-        hit = BSCurrent_Action_SphereVsPoint(thisAction, arPoint, &res);
+        bres = BSCurrent_Action_SphereVsPoint(thisAction, arPoint, &res);
         break;
     case 2:
-        hit = BSCurrent_Action_CapsuleVsPoint(thisAction, arPoint, &res);
+        bres = BSCurrent_Action_CapsuleVsPoint(thisAction, arPoint, &res);
         break;
     case 3:
-        hit = BSCurrent_Action_PlaneVsPoint(thisAction, arPoint, &res);
+        bres = BSCurrent_Action_PlaneVsPoint(thisAction, arPoint, &res);
         break;
     default:
     {
@@ -321,8 +321,8 @@ char Action::TestAndApply(const Point* arPoint, Velocities* arAccum)
         return 1;
     }
     }
-    char result = hit;
-    if (hit)
+    char result = bres;
+    if (bres)
         BSCurrent_Action_Apply(thisAction, arAccum, &res);
     return result;
 }
@@ -510,14 +510,14 @@ bool BSCurrent::Action::SphereVsPoint(const Point& arPoint, __m128& arResult) co
     VectorU32 normal;
     normal.v = Vector2Normalize(delta);
     __m128 len = _mm_sqrt_ps(Vector2Dot(delta, delta));
-    __m128 recip = _mm_div_ps(DirectX_g_XMOne, ParamA);
+    __m128 radrec = _mm_div_ps(DirectX_g_XMOne, ParamA);
     __m128 diff = _mm_sub_ps(ParamA, len);
     diff = _mm_shuffle_ps(diff, diff, 0xaa);
     uint32_t cr = Vector4GreaterOrEqualR(diff, ZeroC);
-    __m128 mask = _mm_cmpge_ps(diff, ZeroC);
-    __m128 scaled = _mm_mul_ps(diff, recip);
-    __m128 sel = _mm_or_ps(_mm_and_ps(mask, scaled), _mm_andnot_ps(mask, ZeroC));
-    __m128 res = SetIntW(normal, GetIntZ(mask));
+    __m128 collisionQ = _mm_cmpge_ps(diff, ZeroC);
+    __m128 scaled = _mm_mul_ps(diff, radrec);
+    __m128 sel = _mm_or_ps(_mm_and_ps(collisionQ, scaled), _mm_andnot_ps(collisionQ, ZeroC));
+    __m128 res = SetIntW(normal, GetIntZ(collisionQ));
     arResult = _mm_or_ps(_mm_and_ps(sel, x0y0z1w0C), _mm_andnot_ps(x0y0z1w0C, res));
     return (cr & 0x80u) == 0x80u;
 }
@@ -579,23 +579,23 @@ static inline XMVECTOR Normalize2(const XMVECTOR V)
 // src: PC_PDB_2019 0x141ca9600
 bool BSCurrent::Action::PlaneVsPoint(const Point& arPoint, __m128& arResult) const
 {
-    const __m128 plane = ParamA[1];
+    const __m128 pn = ParamA[1];
     const __m128 delta = _mm_sub_ps(arPoint.Position, ParamA[0]);
     const __m128 zero = ZeroC;   // Q14: one named zero for both compares and the select, kept for the bytes
     uint32_t uiSideCR;
-    DirectX::XMVectorGreaterR(&uiSideCR, DirectX::XMVector3Dot(delta, plane), zero);
+    DirectX::XMVectorGreaterR(&uiSideCR, DirectX::XMVector3Dot(delta, pn), zero);
     const bool bSide = !DirectX::XMComparisonAllTrue(uiSideCR);
     if (bSide)
     {
         const __m128 normal = Normalize2(delta);
         const __m128 falloffLength = DirectX::XMVector2Length(delta);
-        const __m128 invPlane = DirectX::XMVectorReciprocal(plane);
-        const __m128 falloffNum = DirectX::XMVectorSplatW(DirectX::XMVectorSubtract(plane, falloffLength));
+        const __m128 radrec = DirectX::XMVectorReciprocal(pn);
+        const __m128 falloffNum = DirectX::XMVectorSplatW(DirectX::XMVectorSubtract(pn, falloffLength));
         uint32_t uiRangeCR;
-        const __m128 inside = DirectX::XMVectorGreaterOrEqualR(&uiRangeCR, falloffNum, zero);
-        const __m128 product = DirectX::XMVectorMultiply(falloffNum, invPlane);
-        const __m128 result = DirectX::XMVectorPermute(normal, inside, DirectX::XM_PERMUTE_0X, DirectX::XM_PERMUTE_0Y, DirectX::XM_PERMUTE_0Z, DirectX::XM_PERMUTE_1Z);
-        const __m128 falloff = DirectX::XMVectorSelect(zero, product, inside);
+        const __m128 collisionQ = DirectX::XMVectorGreaterOrEqualR(&uiRangeCR, falloffNum, zero);
+        const __m128 product = DirectX::XMVectorMultiply(falloffNum, radrec);
+        const __m128 result = DirectX::XMVectorPermute(normal, collisionQ, DirectX::XM_PERMUTE_0X, DirectX::XM_PERMUTE_0Y, DirectX::XM_PERMUTE_0Z, DirectX::XM_PERMUTE_1Z);
+        const __m128 falloff = DirectX::XMVectorSelect(zero, product, collisionQ);
         arResult = product;   // Q14: overwritten by the permute below; the store is kept for the bytes
         arResult = DirectX::XMVectorPermute(result, falloff, DirectX::XM_PERMUTE_0X, DirectX::XM_PERMUTE_0Y, DirectX::XM_PERMUTE_1W, DirectX::XM_PERMUTE_0W);
         return DirectX::XMComparisonAllTrue(uiRangeCR);

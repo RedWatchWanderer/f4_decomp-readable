@@ -309,30 +309,30 @@ void MagicCaster_ExplodeHitBody(void* self, ContactPoint* contact, void* space, 
 
     const float magnitudeScale = fMagicUnitsPerFoot_uValue_str;
     const int32_t magnitude = static_cast<int32_t>(EffectItem_GetArea(settings) * magnitudeScale);
-    float strength = MagicFormulas_CheckExplosionStrength(static_cast<int32_t>(skill), magnitude, distance, 0, 0);
-    if (strength > 0.0f) {
-        if (strength > fMagicExplosionPowerMax_uValue_str)
-            strength = fMagicExplosionPowerMax_uValue_str;
-        strength *= fMagicExplosionClutterMult_uValue_str;
+    float fmagnitude = MagicFormulas_CheckExplosionStrength(static_cast<int32_t>(skill), magnitude, distance, 0, 0);
+    if (fmagnitude > 0.0f) {
+        if (fmagnitude > fMagicExplosionPowerMax_uValue_str)
+            fmagnitude = fMagicExplosionPowerMax_uValue_str;
+        fmagnitude *= fMagicExplosionClutterMult_uValue_str;
         direction.z += real_3f000000;
-        direction.x *= strength;
-        direction.y *= strength;
-        direction.z *= strength;
+        direction.x *= fmagnitude;
+        direction.y *= fmagnitude;
+        direction.z *= fmagnitude;
         direction.x *= fBS2HkScaleSC_MagicCaster;
         direction.y *= fBS2HkScaleSC_MagicCaster;
         direction.z *= fBS2HkScaleSC_MagicCaster;
-        ImpulseVector impulse;
-        impulse.x = direction.x;
-        impulse.y = direction.y;
-        impulse.z = direction.z;
-        impulse.w = 0.0f;
+        ImpulseVector forceHK;
+        forceHK.x = direction.x;
+        forceHK.y = direction.y;
+        forceHK.z = direction.z;
+        forceHK.w = 0.0f;
         if (space) {
-            ImpulseBody* body = bhkNPCollisionObject_Getbhk_bhkWorld(space, &contact->bodyKey);
-            const float scale = bhkNPCollisionObject_GetMass(body);
+            ImpulseBody* pcol = bhkNPCollisionObject_Getbhk_bhkWorld(space, &contact->bodyKey);
+            const float scale = bhkNPCollisionObject_GetMass(pcol);
             const bool activate = true;
-            impulse.quad = _mm_mul_ps(impulse.quad, _mm_load1_ps(&scale));
-            bhkWorld_Activate(body->owner, activate, activate, 0);
-            bhkNPCollisionObject_ApplyLinearImpulse(body, &impulse);
+            forceHK.quad = _mm_mul_ps(forceHK.quad, _mm_load1_ps(&scale));
+            bhkWorld_Activate(pcol->owner, activate, activate, 0);
+            bhkNPCollisionObject_ApplyLinearImpulse(pcol, &forceHK);
         }
     }
 }

@@ -2096,15 +2096,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_TESObjectSTAT(FormReference<TESObjectSTAT>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<TESObjectSTAT*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_TESObjectSTAT
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -2766,14 +2766,14 @@ bool OLD_DATA_IsFlagSet(uint8_t* flags, uint32_t aeFlag)
 // src: reasoned — recognizes the three even operation codes at the start of the
 // range.
 bool IsInitialEvenOperation(uint32_t operation) {
-  bool supported = false;
+  bool bisTeachingFlag = false;
   switch (operation) {
   case 0:
   case 2:
   case 4:
-    supported = true;
+    bisTeachingFlag = true;
   }
-  return supported;
+  return bisTeachingFlag;
 }
 
 // @f4 0x1403381c0  shared/tesforms/objects/TESObjectBOOK.cpp:182
@@ -3197,10 +3197,10 @@ void OBJ_BOOK_SetFlag(OBJ_BOOK* flags, int32_t mode, bool enable);
 
 void OBJ_BOOK::TurnOffTeachingFlagsExcept(int32_t keepMode)
 {
-    for (int32_t mode = 0; mode < 5; ++mode)
+    for (int32_t eflag = 0; eflag < 5; ++eflag)
     {
-        if ((mode == 0 || mode == 2 || mode == 4) && mode != keepMode)
-            OBJ_BOOK_SetFlag(this, mode, false);
+        if ((eflag == 0 || eflag == 2 || eflag == 4) && eflag != keepMode)
+            OBJ_BOOK_SetFlag(this, eflag, false);
     }
 }
 

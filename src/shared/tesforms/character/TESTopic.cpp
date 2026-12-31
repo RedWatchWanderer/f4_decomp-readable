@@ -512,15 +512,15 @@ struct Rec { int key; char rest[0x24]; };
 int TESTopic_GetDialogueSubtypeFrom4CC(unsigned int key)
 {
     const Rec* table = (const Rec*)pTopicSubtypeData_0_uiUniqueID;
-    int found = 0x7d;
-    unsigned int index = 0;
+    int esubtype = 0x7d;
+    unsigned int i = 0;
 loop:
-    if (index >= 0x7d) goto done;
-    if (table[index].key == key) found = (int)index;
-    ++index;
-    if (found == 0x7d) goto loop;
+    if (i >= 0x7d) goto done;
+    if (table[i].key == key) esubtype = (int)i;
+    ++i;
+    if (esubtype == 0x7d) goto loop;
 done:
-    return found;
+    return esubtype;
 }
 
 // @f4 0x1406195e0  shared/tesforms/character/TESTopic.cpp:537
@@ -737,10 +737,10 @@ struct Object
 // The localised name's length, or the type's default name length.
 uint32_t Object::Sun_GetSunOcclusionPercent()
 {
-    uint32_t length = GetLocalizedFullNameLength(*(const detail::BSFixedString<char, true>*)name);
-    if (length)
+    uint32_t uiret = GetLocalizedFullNameLength(*(const detail::BSFixedString<char, true>*)name);
+    if (uiret)
     {
-        return length;
+        return uiret;
     }
     return (uint32_t)strlen(pTopicSubtypeData_0_pDefaultTopicTextSetting[type].info->name);
 }
@@ -1017,34 +1017,34 @@ void TESTopic_AddTopicToSortedList(SortedItem* apTopic, SortedItemList* apTopicL
         apTopicList->item = value;
         return;
     }
-    SortedItemList* node = apTopicList;
-    while (!node->IsEmpty()) {
-        if (node->item == value)
+    SortedItemList* plist = apTopicList;
+    while (!plist->IsEmpty()) {
+        if (plist->item == value)
             return;
-        if (TESTopic_CompareTopics(node->item, value, abUsePriority)) {
-            if (node->item) {
+        if (TESTopic_CompareTopics(plist->item, value, abUsePriority)) {
+            if (plist->item) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(SortedItemList), 0, false);
                 SortedItemList* moved;
                 if (memory) {
                     moved = static_cast<SortedItemList*>(memory);
-                    moved->item = node->item;
+                    moved->item = plist->item;
                     moved->next = 0;
                 } else {
                     moved = 0;
                 }
-                moved->next = node->next;
-                node->next = moved;
+                moved->next = plist->next;
+                plist->next = moved;
             }
-            node->item = value;
+            plist->item = value;
             return;
         }
-        if (!node->next) {
-            node->BSSimpleList_TESTopic_AddTail(apTopic, 0, 0);
+        if (!plist->next) {
+            plist->BSSimpleList_TESTopic_AddTail(apTopic, 0, 0);
             return;
         }
-        node = node->next;
+        plist = plist->next;
     }
 }
 }   // namespace ns_TESTopic_AddTopicToSortedList
@@ -1119,9 +1119,9 @@ uint64_t TESTopic_GetMatchingInfo(uint64_t self, uint64_t apSpeaker, uint64_t ap
 {
     uint8_t bInfoRefusal;
     bInfoRefusal = 0;
-    const uint64_t callResult1 = TESTopic_GetMatchingInfo_TESTopicInfo(self, reinterpret_cast<uintptr_t>(&bInfoRefusal), apSpeaker, apTarget, static_cast<uint8_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0));
+    const uint64_t info = TESTopic_GetMatchingInfo_TESTopicInfo(self, reinterpret_cast<uintptr_t>(&bInfoRefusal), apSpeaker, apTarget, static_cast<uint8_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0));
     const uint8_t value3 = bInfoRefusal;
-    return (value3 != static_cast<uint8_t>(0)) ? static_cast<uint64_t>(0) : callResult1;
+    return (value3 != static_cast<uint8_t>(0)) ? static_cast<uint64_t>(0) : info;
 }
 }   // namespace ns_TESTopic_GetMatchingInfo
 
@@ -2814,16 +2814,16 @@ void ListNode::BSSimpleList_TESTopic_AddTail(void* const& value, ListNode* (*apA
     {
         return;
     }
-    ListNode* node = this;
-    while (node->next != NULL)
+    ListNode* pkCur = this;
+    while (pkCur->next != NULL)
     {
-        node = node->next;
+        pkCur = pkCur->next;
     }
-    if (node->item != NULL)
+    if (pkCur->item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            node->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2831,10 +2831,10 @@ void ListNode::BSSimpleList_TESTopic_AddTail(void* const& value, ListNode* (*apA
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        node->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
         return;
     }
-    node->item = value;
+    pkCur->item = value;
 }
 }   // namespace ns_BSSimpleList_TESTopic_AddTail
 
@@ -3250,20 +3250,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESTopic_uint(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESTopic_uint
 
@@ -3846,16 +3846,16 @@ void BSSimpleList_TESTopic_Remove(ListNode* list, void** itemPointer, NodeCallba
     if (second == 0 && list->item == 0)
         return;
     ListNode* previous = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == item)
+        if (pkFirst->item == item)
             break;
-        previous = node;
-        node = node->next;
-    } while (node);
-    if (node == 0)
+        previous = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (pkFirst == 0)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -3871,16 +3871,16 @@ void BSSimpleList_TESTopic_Remove(ListNode* list, void** itemPointer, NodeCallba
         } else {
             list->item = 0;
         }    } else {
-        previous->next = node->next;
-        node->next = 0;
+        previous->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn) {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
             return;
         }
-        BSSimpleList_TESTopic_dtor(node);
+        BSSimpleList_TESTopic_dtor(pkFirst);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
     }
 }
 }   // namespace ns_BSSimpleList_TESTopic_Remove
@@ -3944,13 +3944,13 @@ void BSSimpleList_TESTopic_RemoveAll(ItemList* list, NodeCallback apDeallocateFn
 {
     while (list->head != NULL)
     {
-        ListNode* next = list->head->next;
+        ListNode* pkSave = list->head->next;
         list->head->next = NULL;
         if (apDeallocateFn != NULL)
             apDeallocateFn(list->head, apArg);
         else if (list->head != NULL)
             BSSimpleList_TESTopic_scalar_deleting_dtor(list->head, 1);
-        list->head = next;
+        list->head = pkSave;
     }
     list->current = NULL;
 }
@@ -3976,20 +3976,20 @@ struct List {
 
 extern "C" void BSSimpleList_TESTopic_RemoveHead(List* self, void (*apDeallocateFn)(void*, void*), void* apArg)
 {
-    Node* node = self->tail;
-    if (node != nullptr) {
-        self->tail = node->prev;
-        self->head = node->next;
-        node->prev = nullptr;
+    Node* pkNext = self->tail;
+    if (pkNext != nullptr) {
+        self->tail = pkNext->prev;
+        self->head = pkNext->next;
+        pkNext->prev = nullptr;
         if (apDeallocateFn != nullptr) {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
             return;
         }
-        BSSimpleList_TESTopic_dtor(node);
+        BSSimpleList_TESTopic_dtor(pkNext);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
         return;
     }
     self->head = nullptr;

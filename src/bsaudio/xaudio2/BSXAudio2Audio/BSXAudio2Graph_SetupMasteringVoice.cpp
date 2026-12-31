@@ -61,24 +61,24 @@ namespace
     {
         UINT32 uidevices = 0;
         engine->GetDeviceCount(&uidevices);
-        UINT32 deviceIndex = 0;
-        bool success = uidevices != 0;
-        if (success)
+        UINT32 uigameDeviceIndex = 0;
+        bool bretVal = uidevices != 0;
+        if (bretVal)
         {
-            bool found = false;
-            for (UINT32 i = 0; !found && i < uidevices; ++i)
+            bool bfoundGameDevice = false;
+            for (UINT32 ui = 0; !bfoundGameDevice && ui < uidevices; ++ui)
             {
                 XAUDIO2_DEVICE_DETAILS deviceDetails = {0};
-                engine->GetDeviceDetails(i, &deviceDetails);
+                engine->GetDeviceDetails(ui, &deviceDetails);
                 if (deviceDetails.Role & DefaultGameDevice)
                 {
-                    deviceIndex = i;
-                    found = true;
+                    uigameDeviceIndex = ui;
+                    bfoundGameDevice = true;
                     channelMask = deviceDetails.OutputFormat.dwChannelMask;
                     channels = deviceDetails.OutputFormat.Format.nChannels;
                 }
             }
-            if (!found)
+            if (!bfoundGameDevice)
             {
                 XAUDIO2_DEVICE_DETAILS deviceDetails = {0};
                 engine->GetDeviceDetails(0, &deviceDetails);
@@ -86,8 +86,8 @@ namespace
                 channels = deviceDetails.OutputFormat.Format.nChannels;
             }
         }
-        if (success && SUCCEEDED(engine->CreateMasteringVoice(&masteringVoice, channels,
-            48000, 0, deviceIndex, NULL)))
+        if (bretVal && SUCCEEDED(engine->CreateMasteringVoice(&masteringVoice, channels,
+            48000, 0, uigameDeviceIndex, NULL)))
             return true;
         return false;
     }

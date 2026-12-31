@@ -13,9 +13,9 @@ void ArrayReverse(BSTArray<T, Allocator>& array, unsigned first, unsigned last);
 template <>
 void ArrayReverse(BSTArray<void*, BSTArrayHeapAllocator>& arArray, unsigned auiStart, unsigned auiEnd)
 {
-    for (unsigned leftIndex = auiStart, rightIndex = auiEnd; leftIndex < rightIndex; ++leftIndex, --rightIndex) {
-        void*& left = arArray[leftIndex];
-        void*& right = arArray[rightIndex];
+    for (unsigned i = auiStart, j = auiEnd; i < j; ++i, --j) {
+        void*& left = arArray[i];
+        void*& right = arArray[j];
         void* value = left;
         left = right;
         right = value;

@@ -559,34 +559,34 @@ void ThirdPersonState::SearchForClosestCollisionPoint(NiPoint3& arCasterOrigin, 
 {
     NiPoint3 playerToCameraDir = Translation - arCasterOrigin;
     const float fCameraDist = playerToCameraDir.UnitizeGetLength();
-    uint32_t uiNumHits = 0;
+    uint32_t numHits = 0;
     float hitDistances[3];
     NiPoint3 hits[3];
     NiPoint3 dirs[3];
     if ((LastTranslation - playerToCameraDir).Length() > 0.01f) {
         LastTranslation = playerToCameraDir;
-        const float fMinYaw = arTargetAngles.z - 0.3f;
-        const float fMaxYaw = arTargetAngles.z + 3.7f;
-        const float fMinPitch = arTargetAngles.x - 0.2f;
-        const float fMaxPitch = arTargetAngles.x + 0.2f;
+        const float lowHeading = arTargetAngles.z - 0.3f;
+        const float highHeading = arTargetAngles.z + 3.7f;
+        const float lowPitch = arTargetAngles.x - 0.2f;
+        const float highPitch = arTargetAngles.x + 0.2f;
         const float fCastDist = fCameraDist + 8.0f;
         dirs[0] = NearestHitDir;
         for (uint32_t i = 1; i < 3; ++i) {
-            const float fYaw = BSRandom::Float(fMinYaw, fMaxYaw);
-            const float fPitch = BSRandom::Float(fMinPitch, fMaxPitch);
-            const float fCosPitch = cosf(fPitch);
-            dirs[i] = NiPoint3(sinf(fYaw) * fCosPitch, cosf(fYaw) * fCosPitch, sinf(fPitch));
+            const float heading = BSRandom::Float(lowHeading, highHeading);
+            const float pitch = BSRandom::Float(lowPitch, highPitch);
+            const float fCosPitch = cosf(pitch);
+            dirs[i] = NiPoint3(sinf(heading) * fCosPitch, cosf(heading) * fCosPitch, sinf(pitch));
         }
         for (uint32_t i = 0; i < 3; ++i) {
             NiPoint3 castPos = arCasterOrigin + dirs[i] * fCastDist;
             if (CameraCaster::CastRay(apWorld, arCasterOrigin, castPos))
-                hits[uiNumHits++] = castPos;
+                hits[numHits++] = castPos;
         }
-        for (uint32_t i = 0; i < uiNumHits; ++i)
+        for (uint32_t i = 0; i < numHits; ++i)
             hitDistances[i] = CalcCameraDistanceFromSearchHitPoint(arCasterOrigin, Translation, playerToCameraDir, fCameraDist, hits[i]);
     }
     arClosestDistance = CalcCameraDistanceFromSearchHitPoint(arCasterOrigin, Translation, playerToCameraDir, fCameraDist, NearestHit);
-    for (uint32_t i = 0; i < uiNumHits; ++i) {
+    for (uint32_t i = 0; i < numHits; ++i) {
         const float fHitDistance = hitDistances[i];
         if (fHitDistance < arClosestDistance) {
             arClosestDistance = fHitDistance;
@@ -595,9 +595,9 @@ void ThirdPersonState::SearchForClosestCollisionPoint(NiPoint3& arCasterOrigin, 
         }
     }
 
-    float fYawDelta = fCurrentYaw - fSearchLastCameraYaw;
-    fYawDelta = WrapAngle(fYawDelta, -3.1415927f, 3.1415927f);
-    float fYawBlend = fabsf(fYawDelta) * 30.0f;
+    float cameraYawDiff = fCurrentYaw - fSearchLastCameraYaw;
+    cameraYawDiff = WrapAngle(cameraYawDiff, -3.1415927f, 3.1415927f);
+    float fYawBlend = fabsf(cameraYawDiff) * 30.0f;
     if (fYawBlend > 1.0f)
         fYawBlend = 1.0f;
     else if (fYawBlend < 0.0f)
@@ -669,17 +669,17 @@ public:
 float CalcCameraDistanceFromSearchHitPoint(const NiPoint3& arCasterOrigin, const NiPoint3& arCasterEnd, const NiPoint3& arPlayerToCameraDir, float aCameraDist, const NiPoint3& arHitPoint)
 {
     NiPoint3 pointOnLine = NiPoint3_ZERO;
-    float fDistFromLine = BSNavmeshMath::DistanceFromSegment(arHitPoint, arCasterOrigin, arCasterEnd, 0, &pointOnLine);
-    NiPoint3 hitDir = arHitPoint - arCasterOrigin;
-    hitDir.Unitize();
+    float fdist = BSNavmeshMath::DistanceFromSegment(arHitPoint, arCasterOrigin, arCasterEnd, 0, &pointOnLine);
+    NiPoint3 dirToHit = arHitPoint - arCasterOrigin;
+    dirToHit.Unitize();
 
-    float fDot = hitDir.Dot(arPlayerToCameraDir);
+    float dotValue = dirToHit.Dot(arPlayerToCameraDir);
     float fLineDist = (pointOnLine - arCasterOrigin).Length();
-    if (fDot < 0.0f)
-        fDot = 0.0f;
-    float fOffLine = 0.0f;
-    if (fDistFromLine >= real_41700000)
-        fOffLine = fDistFromLine - real_41700000;
-    return (fLineDist - real_41700000) * fDot + (real_3f800000 - fDot) * aCameraDist + fOffLine * 1.7f;
+    if (dotValue < 0.0f)
+        dotValue = 0.0f;
+    float t1 = 0.0f;
+    if (fdist >= real_41700000)
+        t1 = fdist - real_41700000;
+    return (fLineDist - real_41700000) * dotValue + (real_3f800000 - dotValue) * aCameraDist + t1 * 1.7f;
 }
 }   // namespace ns_CalcCameraDistanceFromSearchHitPoint

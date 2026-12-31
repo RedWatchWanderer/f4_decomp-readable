@@ -9509,9 +9509,9 @@ struct Array
 
 void Array::BSTArray_ConstructItems_TESObjectREFR_Actor(uint32_t aiStartIndex, int aiCount, float aP0, const int* aP1)
 {
-    Elem* p = data + aiStartIndex;
-    for (uint32_t i = 0; i < (uint32_t)aiCount; ++i, ++p)
-        new (p) Elem(aP0, *aP1);
+    Elem* ploc = data + aiStartIndex;
+    for (uint32_t i = 0; i < (uint32_t)aiCount; ++i, ++ploc)
+        new (ploc) Elem(aP0, *aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPointerHandle_TESObjectREFR_Actor
 
@@ -11660,12 +11660,12 @@ void BSTArray_ForEach_PrintPapyrusObjectsOnMagicEffectToConsole(Target* target, 
 
 void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
-    Target* target = GetActiveEffectList();
-    if (target != NULL)
+    Target* plist = GetActiveEffectList();
+    if (plist != NULL)
     {
-        ++target->counter;
-        BSTArray_ForEach_PrintPapyrusObjectsOnMagicEffectToConsole(target, arFunc);
-        --target->counter;
+        ++plist->counter;
+        BSTArray_ForEach_PrintPapyrusObjectsOnMagicEffectToConsole(plist, arFunc);
+        --plist->counter;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_PrintPapyrusObjectsOnMagicEffectToConsole

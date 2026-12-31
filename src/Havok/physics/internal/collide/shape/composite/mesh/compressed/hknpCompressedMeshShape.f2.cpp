@@ -118,9 +118,9 @@ begin:
             if (i != j) {
                 Quad& a = pArr[i];
                 Quad& b = pArr[j];
-                __declspec(align(16)) Quad t = a;
+                __declspec(align(16)) Quad zal = a;
                 a = b;
-                b = t;
+                b = zal;
             }
             i--;
             j++;

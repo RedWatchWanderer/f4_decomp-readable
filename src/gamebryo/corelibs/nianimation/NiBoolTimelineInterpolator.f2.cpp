@@ -136,40 +136,40 @@ bool NiBoolTimelineInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget
         return true;
     }
 
-    unsigned int keyCount;
-    unsigned char keySize;
-    NiAnimationKey::KeyType keyType;
-    NiBoolKey* keys = GetKeys(keyCount, keyType, keySize);
-    if (keyCount > 0)
+    unsigned int uiNumKeys;
+    unsigned char ucSize;
+    NiAnimationKey::KeyType eType;
+    NiBoolKey* pkKeys = GetKeys(uiNumKeys, eType, ucSize);
+    if (uiNumKeys > 0)
     {
         m_uiPreviousIdx = m_uiLastIdx;
-        bool interpolated = NiBoolKey::GenInterp(fTime, keys, keyType, keyCount, m_uiLastIdx, keySize);
-        unsigned int current = m_uiLastIdx;
-        bool value = interpolated;
+        bool bInterpValue = NiBoolKey::GenInterp(fTime, pkKeys, eType, uiNumKeys, m_uiLastIdx, ucSize);
+        unsigned int uiCurrentIdx = m_uiLastIdx;
+        bool bBoolValue = bInterpValue;
 
-        if (value == m_bPreviousValue)
+        if (bBoolValue == m_bPreviousValue)
         {
-            bool wanted = !value;
+            bool bValueToFind = !bBoolValue;
 
-            if (m_uiPreviousIdx != current && m_uiPreviousIdx + 1 > current)
+            if (m_uiPreviousIdx != uiCurrentIdx && m_uiPreviousIdx + 1 > uiCurrentIdx)
             {
                 // looped: from the previous key to the end, then from the start to the current key
-                for (unsigned int i = m_uiPreviousIdx + 1; i < keyCount; i++)
+                for (unsigned int i = m_uiPreviousIdx + 1; i < uiNumKeys; i++)
                 {
-                    if (keys->GetKeyAt(i, keySize)->GetBool() == wanted)
+                    if (pkKeys->GetKeyAt(i, ucSize)->GetBool() == bValueToFind)
                     {
-                        value = wanted;
+                        bBoolValue = bValueToFind;
                         break;
                     }
                 }
 
-                if (value != wanted)
+                if (bBoolValue != bValueToFind)
                 {
-                    for (unsigned int i = 0; i < current; i++)
+                    for (unsigned int i = 0; i < uiCurrentIdx; i++)
                     {
-                        if (keys->GetKeyAt(i, keySize)->GetBool() == wanted)
+                        if (pkKeys->GetKeyAt(i, ucSize)->GetBool() == bValueToFind)
                         {
-                            value = wanted;
+                            bBoolValue = bValueToFind;
                             break;
                         }
                     }
@@ -177,19 +177,19 @@ bool NiBoolTimelineInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget
             }
             else
             {
-                for (unsigned int i = m_uiPreviousIdx + 1; i < current && i < keyCount; i++)
+                for (unsigned int i = m_uiPreviousIdx + 1; i < uiCurrentIdx && i < uiNumKeys; i++)
                 {
-                    if (keys->GetKeyAt(i, keySize)->GetBool() == wanted)
+                    if (pkKeys->GetKeyAt(i, ucSize)->GetBool() == bValueToFind)
                     {
-                        value = wanted;
+                        bBoolValue = bValueToFind;
                         break;
                     }
                 }
             }
         }
 
-        m_bBoolValue = (value != 0);
-        m_bPreviousValue = interpolated;
+        m_bBoolValue = (bBoolValue != 0);
+        m_bPreviousValue = bInterpValue;
     }
 
     if (m_bBoolValue == NiInterpolator_INVALID_BOOL)

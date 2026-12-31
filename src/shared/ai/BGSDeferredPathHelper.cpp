@@ -1603,20 +1603,20 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* arena, HandleStateWor
 // Moves the handle out of its pending state; non-zero when it ends up free.
 uint32_t BSResource_EntryDB_BSModelDB_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
-    HandleStateWord* object = *arHandle;
-    uint32_t result = 0;
+    HandleStateWord* pentry = *arHandle;
+    uint32_t eresult = 0;
 
-    uint32_t state = object->state0c & 0x70000000;
+    uint32_t state = pentry->state0c & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(arena + 0x100, object);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(arena + 0x100, pentry);
 
-        state = object->state0c & 0x70000000;
+        state = pentry->state0c & 0x70000000;
         if (state != 0x30000000 && state != 0x40000000)
-            result = 1;
+            eresult = 1;
     }
 
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Force
 
@@ -1780,32 +1780,32 @@ struct QueueE4 {
 
 void* BSTLocklessQueue_PtrMultiProdCons_Next_NiNode(QueueE4* self)
 {
-    long pos = self->head;
-    while (pos != self->tail) {
-        if (_InterlockedCompareExchange(&self->head, pos + 1, pos) == pos)
+    long i = self->head;
+    while (i != self->tail) {
+        if (_InterlockedCompareExchange(&self->head, i + 1, i) == i)
             goto got;
-        pos = self->head;
+        i = self->head;
     }
     return nullptr;
 
 got:
-    void* result = self->slots[(uint32_t)pos & 0x1fff];
-    self->slots[(uint32_t)pos & 0x1fff] = nullptr;
+    void* pelement = self->slots[(uint32_t)i & 0x1fff];
+    self->slots[(uint32_t)i & 0x1fff] = nullptr;
 
-    long cc = self->c;
+    long j = self->c;
     if (self->slots[(uint32_t)self->c & 0x1fff] == nullptr) {
         for (;;) {
             if (self->c == self->head)
                 break;
-            if (_InterlockedCompareExchange(&self->c, cc + 1, cc) != cc)
+            if (_InterlockedCompareExchange(&self->c, j + 1, j) != j)
                 break;
-            cc = self->c;
+            j = self->c;
             if (self->slots[(uint32_t)self->c & 0x1fff] == nullptr)
                 continue;
             break;
         }
     }
-    return result;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_NiNode
 
@@ -2542,9 +2542,9 @@ void Streamer::BSResource_Streamer_ScheduleRequest_NiNode(StreamRequest* apReq)
 void BSPathingLocation_operator_assign(void*);
 void BSPathingStart::SetLocation()
 {
-    uint8_t saved = flag;
+    uint8_t byte = flag;
     BSPathingLocation_operator_assign(this);
-    flag = saved;
+    flag = byte;
 }
 
 // @f4 0x14000f170  bspathfinding/BSPathingRequest.h:125
@@ -2564,32 +2564,32 @@ void BSPathingRequest_SetOrigin(void* p)
 namespace ns_BSResource_Streamer_TableFind_NiNode {
 void* BSResource_Streamer_TableFind_NiNode(const uint8_t* table, uint64_t apEntry)
 {
-    uint32_t remaining = *reinterpret_cast<const uint32_t*>(table + 0x884a0);
+    uint32_t active = *reinterpret_cast<const uint32_t*>(table + 0x884a0);
     uint32_t index = static_cast<uint32_t>(apEntry >> 4) & 0x1fff;
-    void* result = 0;
-    uint32_t probes = 0x2000;
+    void* preq = 0;
+    uint32_t count = 0x2000;
 
-    while (remaining != 0) {
-        if (probes == 0)
+    while (active != 0) {
+        if (count == 0)
             break;
 
         void* entry = reinterpret_cast<void* const*>(table)[index];
         if (entry == 0) {
-            remaining = 0;
+            active = 0;
         } else if (entry != *reinterpret_cast<void* const*>(table + 0x88498)) {
             if (*reinterpret_cast<const uint64_t*>(static_cast<const uint8_t*>(entry) + 0x38) == apEntry) {
-                result = entry;
-                remaining = 0;
+                preq = entry;
+                active = 0;
             } else {
-                --remaining;
+                --active;
             }
         }
 
         index = (index * 5 + 1) & 0x1fff;
-        --probes;
+        --count;
     }
 
-    return result;
+    return preq;
 }
 }   // namespace ns_BSResource_Streamer_TableFind_NiNode
 

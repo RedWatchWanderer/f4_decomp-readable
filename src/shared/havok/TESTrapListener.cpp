@@ -84,19 +84,19 @@ void TrapEntry_Run(int64_t self,uint64_t arWorld,uint64_t abShouldDelete)
 
 {
 
-  int64_t *value1;
+  int64_t *pnext;
 
-  int64_t *value2;
+  int64_t *pentry;
 
-  value2 = *(int64_t * *)&((fields::TrapEntry *)self)->pTargets;
+  pentry = *(int64_t * *)&((fields::TrapEntry *)self)->pTargets;
 
-  while (value2 != (int64_t *)0x0) {
+  while (pentry != (int64_t *)0x0) {
 
-    value1 = (int64_t *)value2[2];
+    pnext = (int64_t *)pentry[2];
 
-    (*reinterpret_cast<const StoredCallback1*>((*value2 + 8)))((uint64_t)(value2), (uint64_t)(arWorld), (uint64_t)(self), (uint64_t)(abShouldDelete));
+    (*reinterpret_cast<const StoredCallback1*>((*pentry + 8)))((uint64_t)(pentry), (uint64_t)(arWorld), (uint64_t)(self), (uint64_t)(abShouldDelete));
 
-    value2 = value1;
+    pentry = pnext;
 
   }
 

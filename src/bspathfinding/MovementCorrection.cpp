@@ -380,9 +380,9 @@ struct Source142537e00 {
 // Read the source's value into `*value` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementCorrection_CORRECTION_TYPE(Source142537e00* source, uint32_t* value)
 {
-    uint32_t result;
-    void* status = source->GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = source->GetValue(&ivalue);
+    *value = ivalue;
     return status;
 }
 

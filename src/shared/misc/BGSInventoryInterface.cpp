@@ -150,11 +150,11 @@ extern "C" void* BGSInventoryInterface_RequestInventoryItem();
 
 extern "C" void* BGSInventoryInterface_GetObjectA()
 {
-    void* ptr = BGSInventoryInterface_RequestInventoryItem();
+    void* pitem = BGSInventoryInterface_RequestInventoryItem();
 
-    if (ptr != nullptr)
+    if (pitem != nullptr)
     {
-        return *(void**)ptr;
+        return *(void**)pitem;
     }
 
     return nullptr;
@@ -171,10 +171,10 @@ extern "C" {
 
 void BGSInventoryInterface_GetInstanceData(void* self, void* arHandleID, uint32_t auiStackID) {
     uint32_t arg_ebx = auiStackID;
-    void* arg_rax = BGSInventoryInterface_RequestInventoryItem(self, arHandleID, arg_ebx);
+    void* pitem = BGSInventoryInterface_RequestInventoryItem(self, arHandleID, arg_ebx);
 
-    if (arg_rax != nullptr) {
-        BGSInventoryItem_GetInstanceData(arg_rax, arg_ebx);
+    if (pitem != nullptr) {
+        BGSInventoryItem_GetInstanceData(pitem, arg_ebx);
     }
 }
 }   // namespace ns_BGSInventoryInterface_GetInstanceData
@@ -189,10 +189,10 @@ extern "C" {
 
 void BGSInventoryInterface_GetDisplayFullName(void* self, void* arHandleID, uint32_t auiStackID) {
     uint32_t arg_ebx = auiStackID;
-    void* arg_rax = BGSInventoryInterface_RequestInventoryItem(self, arHandleID, arg_ebx);
+    void* pitem = BGSInventoryInterface_RequestInventoryItem(self, arHandleID, arg_ebx);
 
-    if (arg_rax != nullptr) {
-        BGSInventoryItem_GetDisplayFullName_uint(arg_rax, arg_ebx);
+    if (pitem != nullptr) {
+        BGSInventoryItem_GetDisplayFullName_uint(pitem, arg_ebx);
     }
 }
 }   // namespace ns_BGSInventoryInterface_GetDisplayFullName
@@ -204,10 +204,10 @@ void BGSInventoryItem_SumStackCounts(void*);
 
 void BGSInventoryInterface_GetItemCount(void)
 {
-    void* result = BGSInventoryInterface_RequestInventoryItem();
-    if (result != 0)
+    void* pitem = BGSInventoryInterface_RequestInventoryItem();
+    if (pitem != 0)
     {
-        BGSInventoryItem_SumStackCounts(result);
+        BGSInventoryItem_SumStackCounts(pitem);
     }
 }
 }   // namespace ns_BGSInventoryInterface_GetItemCount
@@ -218,9 +218,9 @@ extern "C" bool BGSInventoryItem_HasExtra_uint(void* self, uint32_t arg1, uint32
 
 extern "C" bool BGSInventoryInterface_GetItemHasExtra(void* self, uint32_t arHandleID, uint32_t auiStackID, uint32_t aeExtra)
 {
-    void* result = BGSInventoryInterface_RequestInventoryItem(self);
-    if (result != nullptr) {
-        if (BGSInventoryItem_HasExtra_uint(result, auiStackID, aeExtra)) {
+    void* pitem = BGSInventoryInterface_RequestInventoryItem(self);
+    if (pitem != nullptr) {
+        if (BGSInventoryItem_HasExtra_uint(pitem, auiStackID, aeExtra)) {
             return true;
         }
     }
@@ -251,8 +251,8 @@ extern "C" bool BGSInventoryItem_IsQuestObject(void* self, uint32_t value);
 
 extern "C" bool BGSInventoryInterface_IsItemQuestObject(void* self, uint32_t arHandleID, uint32_t auiStackID)
 {
-    void* result = BGSInventoryInterface_RequestInventoryItem(self);
-    if (result != nullptr && BGSInventoryItem_IsQuestObject(result, auiStackID)) {
+    void* pitem = BGSInventoryInterface_RequestInventoryItem(self);
+    if (pitem != nullptr && BGSInventoryItem_IsQuestObject(pitem, auiStackID)) {
         return true;
     }
     return false;
@@ -266,10 +266,10 @@ void BGSInventoryItem_GetOwnerForm(void*);
 
 void BGSInventoryInterface_GetItemOwnership(void)
 {
-    void* result = BGSInventoryInterface_RequestInventoryItem();
-    if (result != 0)
+    void* pitem = BGSInventoryInterface_RequestInventoryItem();
+    if (pitem != 0)
     {
-        BGSInventoryItem_GetOwnerForm(result);
+        BGSInventoryItem_GetOwnerForm(pitem);
     }
 }
 }   // namespace ns_BGSInventoryInterface_GetItemOwnership
@@ -326,8 +326,8 @@ unsigned char BGSInventoryItem_GetQuickkeyIndex(unsigned __int64, unsigned int);
 
 unsigned char BGSInventoryInterface_GetQuickkeyIndex(void*, void*, unsigned int auiStackID)
 {
-	unsigned __int64 requestInventoryItem = BGSInventoryInterface_RequestInventoryItem();
-	unsigned __int64 v0 = requestInventoryItem;
+	unsigned __int64 pitem = BGSInventoryInterface_RequestInventoryItem();
+	unsigned __int64 v0 = pitem;
 	if (v0)
 	{
 	return BGSInventoryItem_GetQuickkeyIndex(v0, (unsigned int)auiStackID);
@@ -345,9 +345,9 @@ extern "C" uint8_t BGSInventoryItem_GetQuickkeyIndex(void* self, uint32_t index)
 
 extern "C" bool BGSInventoryInterface_IsFavorite(BGSInventoryInterface* self, uint32_t arHandleID, uint32_t auiStackID)
 {
-    void* p = BGSInventoryInterface_RequestInventoryItem(self);
-    if (p != nullptr) {
-        if (BGSInventoryItem_GetQuickkeyIndex(p, auiStackID) != 0xFE) {
+    void* pitem = BGSInventoryInterface_RequestInventoryItem(self);
+    if (pitem != nullptr) {
+        if (BGSInventoryItem_GetQuickkeyIndex(pitem, auiStackID) != 0xFE) {
             return true;
         }
     }
@@ -383,15 +383,15 @@ void BGSInventoryItem_ForEachStack_lambda_e2efda42(Entry* entry, Query* query);
 int32_t BGSInventoryInterface_FindFeaturedItemStack(BGSInventoryInterface* id, void* arHandleID)
 {
     int32_t uifeaturedStack = -1;
-    Entry* entry = BGSInventoryInterface_RequestInventoryItem(id, arHandleID);
-    if (entry)
+    Entry* pitem = BGSInventoryInterface_RequestInventoryItem(id, arHandleID);
+    if (pitem)
     {
         uint32_t uicurrentStack = 0;
-        void* pbaseKeywords = BGSKeywordForm_GetFormAsKeywordForm(entry->key);
+        void* pbaseKeywords = BGSKeywordForm_GetFormAsKeywordForm(pitem->key);
         if (pbaseKeywords)
         {
             Query query = { &pbaseKeywords, &uifeaturedStack, &uicurrentStack };
-            BGSInventoryItem_ForEachStack_lambda_e2efda42(entry, &query);
+            BGSInventoryItem_ForEachStack_lambda_e2efda42(pitem, &query);
         }
     }
     return uifeaturedStack;
@@ -464,11 +464,11 @@ struct BGSInventoryList
 
 void BGSInventoryList::SetPlayerHasTakenStack(TESBoundObject* arHandleID, uint32_t aStackID)
 {
-    BGSInventoryItem* item = BGSInventoryInterface_RequestInventoryItem(arHandleID);
-    if (item) {
+    BGSInventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(arHandleID);
+    if (pitem) {
         SetPlayerHasTakenStackFunctor writeControl;
         BGSInventoryItem::CheckStackIDFunctor comparitor(aStackID);
-        item->BGSInventoryItem_FindAndWriteStackData(comparitor, writeControl, false, BSUntypedPointerHandle_21_5_hNull);
+        pitem->BGSInventoryItem_FindAndWriteStackData(comparitor, writeControl, false, BSUntypedPointerHandle_21_5_hNull);
     }
 }
 }   // namespace ns_BGSInventoryInterface_SetPlayerHasTakenStack
@@ -596,9 +596,9 @@ extern void BGSInventoryItem_SetEquipState(void *item, bool enabled, void *conte
 void UpdateResolvedItemState(void *owner, const void *arHandleID, uint32_t auiNumber,
                              void *apExtra, bool abEquip, void *apEquipSlot,
                              bool abForceEquip) {
-  void *item = BGSInventoryInterface_RequestInventoryItem(owner, arHandleID);
-  if (item)
-    BGSInventoryItem_SetEquipState(item, abEquip, apExtra, apEquipSlot, auiNumber, false, abForceEquip);
+  void *pitem = BGSInventoryInterface_RequestInventoryItem(owner, arHandleID);
+  if (pitem)
+    BGSInventoryItem_SetEquipState(pitem, abEquip, apExtra, apEquipSlot, auiNumber, false, abForceEquip);
 }
 }   // namespace ns_BGSInventoryInterface_EquipItem
 
@@ -637,11 +637,11 @@ void BGSInventoryInterface_RemoveItemExtra_ExtraDataList(void* apThis, void* arH
     comparitor.m0 = BGSInventoryItem_CheckExtraDataFunctor_vftable;
     writeControl.m10 = aeExtraType;
     writeControl.m0 = RemoveExtraFunctor_vftable;
-    void* result = BGSInventoryInterface_RequestInventoryItem(apThis, arHandleID, aeExtraType, apExtra);
-    if (result != 0)
+    void* pitem = BGSInventoryInterface_RequestInventoryItem(apThis, arHandleID, aeExtraType, apExtra);
+    if (pitem != 0)
     {
         tmp3 = BSUntypedPointerHandle_21_5_hNull;
-        BGSInventoryItem_FindAndWriteStackData(result, &comparitor, &writeControl, 0, &tmp3);
+        BGSInventoryItem_FindAndWriteStackData(pitem, &comparitor, &writeControl, 0, &tmp3);
     }
 }
 }   // namespace ns_BGSInventoryInterface_RemoveItemExtra_ExtraDataList
@@ -687,11 +687,11 @@ void BGSInventoryInterface_RemoveItemExtra(InventoryList* inventory, const FormI
 {
     const CheckStackID comparitor = {BGSInventoryItem_CheckStackIDFunctor_vftable, auiStackID};
     RemoveExtra writeControl = {{RemoveExtraFunctor_vftable, true, false}, extraType};
-    InventoryItem* item = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
-    if (item)
+    InventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
+    if (pitem)
     {
         const ReferenceHandle owner = {BSUntypedPointerHandle_21_5_hNull};
-        BGSInventoryItem_FindAndWriteStackData(item, comparitor, writeControl, false, owner);
+        BGSInventoryItem_FindAndWriteStackData(pitem, comparitor, writeControl, false, owner);
     }
 
     const uint32_t uniqueIDExtra = 0x49;
@@ -743,11 +743,11 @@ void BGSInventoryInterface_ModItemCount(InventoryList* inventory, const FormID& 
 {
     const CheckStackID comparitor = {BGSInventoryItem_CheckStackIDFunctor_vftable, auiStackID};
     ModifyStackCount writeControl = {{BGSInventoryItem_ModCountFunctor_vftable, false, false}, countDelta};
-    InventoryItem* item = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
-    if (item)
+    InventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
+    if (pitem)
     {
         const ReferenceHandle owner = {BSUntypedPointerHandle_21_5_hNull};
-        BGSInventoryItem_FindAndWriteStackData(item, comparitor, writeControl, false, owner);
+        BGSInventoryItem_FindAndWriteStackData(pitem, comparitor, writeControl, false, owner);
     }
 }
 }   // namespace ns_BGSInventoryInterface_ModItemCount
@@ -765,10 +765,10 @@ struct BGSInventoryInterface {
 
 extern "C" void BGSInventoryInterface_SetQuickkeyIndex(BGSInventoryInterface* self, uint32_t arHandleID, uint32_t auiStackID, char acSetting)
 {
-    void* rbx = BGSInventoryInterface_RequestInventoryItem(self);
-    if (rbx != nullptr) {
-        BGSInventoryItem_SetQuickkeyIndex(rbx, auiStackID, acSetting);
-        void* tmp = rbx;
+    void* pitem = BGSInventoryInterface_RequestInventoryItem(self);
+    if (pitem != nullptr) {
+        BGSInventoryItem_SetQuickkeyIndex(pitem, auiStackID, acSetting);
+        void* tmp = pitem;
         BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify(&self->unk60, &tmp);
     }
 }
@@ -786,10 +786,10 @@ void BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify(void* slot, v
 // Resolves a child, configures it, and links it into the object's slot.
 void BGSInventoryInterface::ToggleFavorite(void* arHandleID, unsigned int auiStackID)
 {
-    void* p = BGSInventoryInterface_RequestInventoryItem(this);
-    if (p) {
-        BGSInventoryItem_ToggleFavorite(p, auiStackID);
-        void* slot = p;
+    void* pitem = BGSInventoryInterface_RequestInventoryItem(this);
+    if (pitem) {
+        BGSInventoryItem_ToggleFavorite(pitem, auiStackID);
+        void* slot = pitem;
         BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify(&f60, &slot);
     }
 }
@@ -807,12 +807,12 @@ void BGSInventoryItem_MergeStacks(InventoryEntry* entry);
 
 bool BGSInventoryInterface_ForceMergeStacks(Inventory* inventory, const InventoryHandle& arHandleID)
 {
-    InventoryEntry* entry = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
-    if (entry)
+    InventoryEntry* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
+    if (pitem)
     {
-        const uint32_t previousCount = BGSInventoryItem_GetStackCount(entry);
-        BGSInventoryItem_MergeStacks(entry);
-        return BGSInventoryItem_GetStackCount(entry) != previousCount;
+        const uint32_t uibefore = BGSInventoryItem_GetStackCount(pitem);
+        BGSInventoryItem_MergeStacks(pitem);
+        return BGSInventoryItem_GetStackCount(pitem) != uibefore;
     }
     return false;
 }

@@ -91,13 +91,13 @@ void BGSAudioMonitors_KillSDM()
     if (bInitialized_2)
     {
         BSAudioManager_QInstance();
-        ResourceRegistry* registry = BSAudioManager_QPlatformInstance();
+        ResourceRegistry* rplatform = BSAudioManager_QPlatformInstance();
         if (bAudioRumbleEnabled_uValue_str)
         {
-            registry->Update(uiSmallRumbleMonitorID);
-            registry->Update(uiBigRumbleMonitorID);
+            rplatform->Update(uiSmallRumbleMonitorID);
+            rplatform->Update(uiBigRumbleMonitorID);
         }
-        registry->Update(uiSidechainMonitorID);
+        rplatform->Update(uiSidechainMonitorID);
         bInitialized_2 = false;
     }
 }
@@ -123,16 +123,16 @@ void BGSAudio_UpdateSidechainCompression(float volume);
 void BGSAudioMonitors_Update(float afExponentAdjustment) {
     if (bInitialized_2) {
         if (bAudioRumbleEnabled_uValue_str) {
-            float first = fAudioRumbleSmallExponent_uValue_str + afExponentAdjustment;
-            if (!(first > real_3c23d70a)) {
-                first = real_3c23d70a;
+            float fsmallAdjust = fAudioRumbleSmallExponent_uValue_str + afExponentAdjustment;
+            if (!(fsmallAdjust > real_3c23d70a)) {
+                fsmallAdjust = real_3c23d70a;
             }
-            float second = fAudioRumbleBigExponent_uValue_str + afExponentAdjustment;
-            if (!(second > real_3c23d70a)) {
-                second = real_3c23d70a;
+            float fbigAdjust = fAudioRumbleBigExponent_uValue_str + afExponentAdjustment;
+            if (!(fbigAdjust > real_3c23d70a)) {
+                fbigAdjust = real_3c23d70a;
             }
-            Rumble_ModifyContinuous(uiSmallRumbleID, powf(*smallAmp, first));
-            Rumble_ModifyContinuous(uiBigRumbleID, powf(*bigAmp, second));
+            Rumble_ModifyContinuous(uiSmallRumbleID, powf(*smallAmp, fsmallAdjust));
+            Rumble_ModifyContinuous(uiBigRumbleID, powf(*bigAmp, fbigAdjust));
         }
         BGSAudio_UpdateSidechainCompression(*SidechainMR);
     }

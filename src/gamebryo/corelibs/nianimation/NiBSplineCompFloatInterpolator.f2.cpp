@@ -59,9 +59,9 @@ bool NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_IsEqual(NiOb
     if (!NiBSplineFloatInterpolator::NiBSplineFloatInterpolator_IsEqual(pkObject))
         return false;
     NiBSplineCompFloatInterpolator* other = static_cast<NiBSplineCompFloatInterpolator*>(pkObject);
-    for (uint32_t i = 0; i < 2; ++i)
+    for (uint32_t ui = 0; ui < 2; ++ui)
     {
-        if (compressionScalars[i] != other->compressionScalars[i])
+        if (compressionScalars[ui] != other->compressionScalars[ui])
             return false;
     }
     return true;

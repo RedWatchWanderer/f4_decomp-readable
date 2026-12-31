@@ -508,21 +508,21 @@ void hknpInternalMotionUtil::_integrateMotionTransform(
     hkMxSingle<N> halfDeltaTime;
     halfDeltaTime.setSimdReal(h);
 
-    hkMxQuaternion<N> deltaQ;
-    deltaQ.setMul(angVel, halfDeltaTime);
+    hkMxQuaternion<N> dq;
+    dq.setMul(angVel, halfDeltaTime);
 
     hkMxSingle<N> one;
     one.setConstant<HK_QUADREAL_1>();
-    deltaQ.setW(one);
+    dq.setW(one);
 
     const hkUint32 oriOffset = offsetof(hknpMotion, m_orientation);
     const hkUint32 comOffset = offsetof(hknpMotion, m_centerOfMass);
 
-    hkMxQuaternion<N> orientations;
-    orientations.gatherWithOffset<oriOffset>((const void**)motionsInOut);
+    hkMxQuaternion<N> orientation;
+    orientation.gatherWithOffset<oriOffset>((const void**)motionsInOut);
 
-    orientations.setMulQ(orientations, deltaQ);
-    orientations.normalize<4, HK_ACC_FULL, HK_SQRT_IGNORE>();
+    orientation.setMulQ(orientation, dq);
+    orientation.normalize<4, HK_ACC_FULL, HK_SQRT_IGNORE>();
 
     massCenterOut.gatherWithOffset<comOffset>((const void**)motionsInOut);
 
@@ -530,7 +530,7 @@ void hknpInternalMotionUtil::_integrateMotionTransform(
     deltaTimeMx.setSimdReal(deltaTime);
     massCenterOut.addMul(linVel, deltaTimeMx);
 
-    orientations.scatterWithOffset<oriOffset>((void**)motionsInOut);
+    orientation.scatterWithOffset<oriOffset>((void**)motionsInOut);
     massCenterOut.scatterWithOffset<comOffset>((void**)motionsInOut);
 }
 

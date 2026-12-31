@@ -2152,13 +2152,13 @@ void Tree<Storage>::copyTo(Destination& output) const
         do {
             const Node& srcPtr = this->m_nodes[srcIndex];
             const DestinationIndex dstParent = parents[srcIndex];
-            hkAabb bounds;
-            srcPtr.getAabb(bounds);
+            hkAabb srcAabb;
+            srcPtr.getAabb(srcAabb);
 
             const DestinationIndex index = output.allocateNode();
             typename Destination::Node& dstNode = output.m_nodes[index];
             dstNode.setParent(dstParent);
-            dstNode.setAabb(bounds);
+            dstNode.setAabb(srcAabb);
             if (dstParent) {
                 output.m_nodes[dstParent].child(side) = index;
             } else {

@@ -1634,15 +1634,15 @@ void* RTDynamicCast(void*, int, void*, void*, int);
 
 void BGSSaveLoadGlobalData_LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    int result = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    int uiextraCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     {
         int fstrength;
         int fage;
         int uiflags;
         int tmp4;
-        if (result != 0)
+        if (uiextraCount != 0)
         {
-            unsigned __int64 cur = (unsigned int)result;
+            unsigned __int64 cur = (unsigned int)uiextraCount;
             do
             {
                 fstrength = 0;
@@ -1654,21 +1654,21 @@ void BGSSaveLoadGlobalData_LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
                 tmp4 = 0;
                 BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &tmp4);
                 void* result6 = TESForm_GetFormByNumericID(tmp4);
-                void* result7 = RTDynamicCast(result6, 0, TESForm_RTTI_Type_Descriptor, TESImageSpaceModifier_RTTI_Type_Descriptor, 0);
-                if (result7 != 0)
+                void* pmod = RTDynamicCast(result6, 0, TESForm_RTTI_Type_Descriptor, TESImageSpaceModifier_RTTI_Type_Descriptor, 0);
+                if (pmod != 0)
                 {
-                    Object* result8 = (Object*)(ImageSpaceModifierInstanceForm_Trigger(result7, (*(float*)&fstrength), 0));
-                    if (result8 != 0)
+                    Object* pinstance = (Object*)(ImageSpaceModifierInstanceForm_Trigger(pmod, (*(float*)&fstrength), 0));
+                    if (pinstance != 0)
                     {
-                        result8->m20 = (*(float*)&fage);
-                        result8->m24 = uiflags;
+                        pinstance->m20 = (*(float*)&fage);
+                        pinstance->m24 = uiflags;
                         if ((uiflags & 2) != 0)
                         {
-                            ImageSpaceModifierInstanceForm_SetCrossFadeFromSaveGame(result8);
+                            ImageSpaceModifierInstanceForm_SetCrossFadeFromSaveGame(pinstance);
                         }
                         if ((uiflags & 4) != 0)
                         {
-                            ImageSpaceModifierInstanceForm_SetPreviousCrossFadeFromSaveGame(result8);
+                            ImageSpaceModifierInstanceForm_SetPreviousCrossFadeFromSaveGame(pinstance);
                         }
                     }
                 }
@@ -2254,10 +2254,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a TESImageSpaceModifier; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_TESImageSpaceModifier(Reader* reader, TESImageSpaceModifier** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<TESImageSpaceModifier*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<TESImageSpaceModifier*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESImageSpaceModifier
 
@@ -2726,18 +2726,18 @@ struct TESGlobalBoolEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 TESGlobalBoolEntry* TESGlobalBoolEntryKernel::GetNewEntry(TESGlobalBoolEntry* entries)
 {
-    TESGlobalBoolEntry* entry = nullptr;
+    TESGlobalBoolEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x140ce7f40  bscore/BSTScatterTable.h:1634

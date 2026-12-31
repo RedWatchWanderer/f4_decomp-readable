@@ -56,10 +56,10 @@ public:
 BNetResult BSBNetAccountManager::VerifyLink(BNetPlatform aePlatform) {
     BNetResult eresult = kBNetResult_Error;
     if (IsLoggedIn(false)) {
-        uint64_t uiRequestId = VerifyLinkAsync(
+        uint64_t uirequestId = VerifyLinkAsync(
             aePlatform,
             std::bind(&BSBNetAccountManager::VerifyLinkSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pParent->FlushRequest(uiRequestId);
+        pParent->FlushRequest(uirequestId);
         return eresult;
     }
     return kBNetResult_NotLoggedIn;

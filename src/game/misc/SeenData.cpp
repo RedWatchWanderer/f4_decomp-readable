@@ -60,10 +60,10 @@ struct Bits
 
 bool SeenData_IsSeenBitTrue(Bits* object, uint32_t index, uint32_t slot)
 {
-    uint32_t position = (slot << 4) + index;
-    uint32_t word_index = position >> 5;
+    uint32_t iwhichbit = (slot << 4) + index;
+    uint32_t word_index = iwhichbit >> 5;
     uint32_t word = object->words[word_index];
-    uint32_t bit = position - (word_index << 5);
+    uint32_t bit = iwhichbit - (word_index << 5);
     return (word & (1u << bit)) != 0;
 }
 
@@ -78,10 +78,10 @@ struct SeenData {
 
 bool SeenData::IsSeenBitTrue(unsigned int aiPos)
 {
-    int wordIndex = (int)((uint32_t)aiPos >> 5);
-    int bitIndex = (int)(aiPos - ((uint32_t)wordIndex << 5));
+    int iwhichint = (int)((uint32_t)aiPos >> 5);
+    int ibitoffset = (int)(aiPos - ((uint32_t)iwhichint << 5));
 
-    return (words[wordIndex] & (1 << bitIndex)) != 0;
+    return (words[iwhichint] & (1 << ibitoffset)) != 0;
 }
 }   // namespace ns_SeenData_IsSeenBitTrue_2
 
@@ -99,9 +99,9 @@ public:
 // src: PC_PDB_2019 0x140d56c20
 bool SeenData::SetSeenBit(unsigned int aiX, unsigned int aiY, bool abVal)
 {
-    unsigned int uiIndex = aiX + (aiY << 4);
-    unsigned int uiWord = uiIndex / 32;
-    unsigned int uiBit = uiIndex - uiWord * 32;
+    unsigned int iwhichbit = aiX + (aiY << 4);
+    unsigned int uiWord = iwhichbit / 32;
+    unsigned int uiBit = iwhichbit - uiWord * 32;
     unsigned int* pBits = &pSeenBits[uiWord];
     bool bWasSet = (*pBits & (1 << uiBit)) != 0;
     if (abVal)
@@ -124,15 +124,15 @@ struct SeenData
 
 bool SeenData::SeenData_SetSeenBit(uint32_t aiPos, bool abVal)
 {
-    uint32_t word = aiPos >> 5;
-    uint32_t bit = aiPos - (word << 5);
-    uint32_t* p = &words[word];
-    bool old = (*p & (1 << bit)) != 0;
+    uint32_t iwhichint = aiPos >> 5;
+    uint32_t ibitoffset = aiPos - (iwhichint << 5);
+    uint32_t* p = &words[iwhichint];
+    bool bret = (*p & (1 << ibitoffset)) != 0;
     if (abVal)
-        *p |= 1 << bit;
+        *p |= 1 << ibitoffset;
     else
-        *p &= ~(1 << bit);
-    return old;
+        *p &= ~(1 << ibitoffset);
+    return bret;
 }
 }   // namespace ns_SeenData_SetSeenBit_2
 
@@ -316,26 +316,26 @@ public:
 
 void IntSeenData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    uint32_t count = 0;
-    int marker = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
-    for (IntSeenData* node = this; node; node = node->next)
+    uint32_t icount = 0;
+    int icountPosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+    for (IntSeenData* pseenData = this; pseenData; pseenData = pseenData->next)
     {
-        uint8_t value = node->flag28;
+        uint8_t value = pseenData->flag28;
         uint32_t newSize = apSaveGameBuffer->iBufferPosition + 1;
         if (newSize > apSaveGameBuffer->iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
         apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = value;
         apSaveGameBuffer->iBufferPosition = newSize;
-        value = node->flag29;
+        value = pseenData->flag29;
         newSize = apSaveGameBuffer->iBufferPosition + 1;
         if (newSize > apSaveGameBuffer->iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
         apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = value;
         apSaveGameBuffer->iBufferPosition = newSize;
-        BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &node->pad08, 0x20, 4, 0);
-        ++count;
+        BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &pseenData->pad08, 0x20, 4, 0);
+        ++icount;
     }
-    BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, count, marker);
+    BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, icount, icountPosition);
 }
 }   // namespace ns_IntSeenData_SaveGame
 

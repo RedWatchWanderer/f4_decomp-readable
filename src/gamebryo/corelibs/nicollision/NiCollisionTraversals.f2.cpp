@@ -86,13 +86,13 @@ bool NiCollisionTraversals_FindIntersectionsTriBasedGeom(const Vector*,const Vec
 bool NiCollisionTraversals_FindIntersections(const Vector* kOrigin,const Vector* kDir,Context* kPick,Node* pkRoot){
  if(!pkRoot)return false;
  if(kPick->ignoreHidden&&(pkRoot->flags&1))return false;
- Node* ref=pkRoot->GetReference();if(ref&&(unsigned char)(ref->flags>>44)&1)return false;
- if(!NiCollisionUtils_FindBoundIntersect(pkRoot,kOrigin,kDir)&&(!ref||(!((unsigned char)(ref->flags>>13)&1)&&!ref->GetFallback())))return false;
- if(ref)return NiCollisionTraversals_FindIntersectionsNode(kOrigin,kDir,kPick,pkRoot);
+ Node* pnode=pkRoot->GetReference();if(pnode&&(unsigned char)(pnode->flags>>44)&1)return false;
+ if(!NiCollisionUtils_FindBoundIntersect(pkRoot,kOrigin,kDir)&&(!pnode||(!((unsigned char)(pnode->flags>>13)&1)&&!pnode->GetFallback())))return false;
+ if(pnode)return NiCollisionTraversals_FindIntersectionsNode(kOrigin,kDir,kPick,pkRoot);
  if(pkRoot->GetShape())return NiCollisionTraversals_FindIntersectionsTriBasedGeom(kOrigin,kDir,kPick,pkRoot);
  if(NiCollisionTraversals_sbPickParticles){if(pkRoot->IsKindOf(&NiParticles_ms_RTTI)){Vector delta=pkRoot->position-*kOrigin;if(kDir->Dot(delta)<0.0f)return false;
- Entry* entry=kPick->list.NiPick_Results_AddNew(pkRoot);float length=(float)sqrt(delta.Dot(delta));entry->distance=length;
- if(kPick->mode==1)entry->position=*kOrigin+*kDir*length;
+ Entry* pkRecord=kPick->list.NiPick_Results_AddNew(pkRoot);float length=(float)sqrt(delta.Dot(delta));pkRecord->distance=length;
+ if(kPick->mode==1)pkRecord->position=*kOrigin+*kDir*length;
  }}
  return false;
 }

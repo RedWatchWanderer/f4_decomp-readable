@@ -187,10 +187,10 @@ struct ByteVector
 void appendToBuffer(ByteVector* buf, const unsigned char* val,
                    uint32_t unitSize, uint32_t numUnits)
 {
-    for (uint32_t group = 0; group < numUnits; ++group)
+    for (uint32_t yy = 0; yy < numUnits; ++yy)
     {
-        for (uint32_t index = 0; index < unitSize; ++index)
-            buf->Append(val[index]);
+        for (uint32_t xx = 0; xx < unitSize; ++xx)
+            buf->Append(val[xx]);
         val += unitSize;
     }
 }

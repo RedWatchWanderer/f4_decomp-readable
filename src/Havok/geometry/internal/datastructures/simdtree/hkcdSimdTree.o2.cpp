@@ -246,13 +246,13 @@ void hkcdSimdTreeUtils::Build::IRefit::_refitBranch<hkcdSimdTreeUtils::Build::IR
 {
 	if (numNodes != 0)
 	{
-		hkcdSimdTree::Node* first = nodes + firstNode;
-		hkcdSimdTree::Node* cur = nodes + firstNode + numNodes - 1;
+		hkcdSimdTree::Node* stopNode = nodes + firstNode;
+		hkcdSimdTree::Node* currentNode = nodes + firstNode + numNodes - 1;
 		do
 		{
-			_refitNode(getLeafAabb, nodes, cur);
-			--cur;
-		} while (cur >= first);
+			_refitNode(getLeafAabb, nodes, currentNode);
+			--currentNode;
+		} while (currentNode >= stopNode);
 	}
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAabbFromICustomRefit
@@ -499,13 +499,13 @@ void hkcdSimdTreeUtils::Build::IRefit::_refitBranch<hkcdSimdTreeUtils::Build::Ge
 {
 	if (numNodes != 0)
 	{
-		hkcdSimdTree::Node* first = nodes + firstNode;
-		hkcdSimdTree::Node* cur = nodes + firstNode + numNodes - 1;
+		hkcdSimdTree::Node* stopNode = nodes + firstNode;
+		hkcdSimdTree::Node* currentNode = nodes + firstNode + numNodes - 1;
 		do
 		{
-			_refitNode(getLeafAabb, nodes, cur);
-			--cur;
-		} while (cur >= first);
+			_refitNode(getLeafAabb, nodes, currentNode);
+			--currentNode;
+		} while (currentNode >= stopNode);
 	}
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromICustomRefit
@@ -728,19 +728,19 @@ void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Build::IRef
 	const hkcdSimdTree::Node* base,
 	hkcdSimdTree::Node* __restrict node)
 {
-	hkAabb a0, a1, a2, a3;
-	_getAabb<0>(getLeafAabb, base, node, &a0);
-	_getAabb<1>(getLeafAabb, base, node, &a1);
-	_getAabb<2>(getLeafAabb, base, node, &a2);
-	_getAabb<3>(getLeafAabb, base, node, &a3);
-	_MM_TRANSPOSE4_PS(a0.m_min.m_quad, a1.m_min.m_quad, a2.m_min.m_quad, a3.m_min.m_quad);
-	_MM_TRANSPOSE4_PS(a0.m_max.m_quad, a1.m_max.m_quad, a2.m_max.m_quad, a3.m_max.m_quad);
-	node->m_lx = a0.m_min;
-	node->m_hx = a0.m_max;
-	node->m_ly = a1.m_min;
-	node->m_hy = a1.m_max;
-	node->m_lz = a2.m_min;
-	node->m_hz = a2.m_max;
+	hkAabb aabb0, aabb1, aabb2, aabb3;
+	_getAabb<0>(getLeafAabb, base, node, &aabb0);
+	_getAabb<1>(getLeafAabb, base, node, &aabb1);
+	_getAabb<2>(getLeafAabb, base, node, &aabb2);
+	_getAabb<3>(getLeafAabb, base, node, &aabb3);
+	_MM_TRANSPOSE4_PS(aabb0.m_min.m_quad, aabb1.m_min.m_quad, aabb2.m_min.m_quad, aabb3.m_min.m_quad);
+	_MM_TRANSPOSE4_PS(aabb0.m_max.m_quad, aabb1.m_max.m_quad, aabb2.m_max.m_quad, aabb3.m_max.m_quad);
+	node->m_lx = aabb0.m_min;
+	node->m_hx = aabb0.m_max;
+	node->m_ly = aabb1.m_min;
+	node->m_hy = aabb1.m_max;
+	node->m_lz = aabb2.m_min;
+	node->m_hz = aabb2.m_max;
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetClusterAabb_GetLeafAabbFromICustomRefit
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -962,19 +962,19 @@ void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Build::GetL
 	const hkcdSimdTree::Node* base,
 	hkcdSimdTree::Node* __restrict node)
 {
-	hkAabb a0, a1, a2, a3;
-	_getAabb<0>(getLeafAabb, base, node, &a0);
-	_getAabb<1>(getLeafAabb, base, node, &a1);
-	_getAabb<2>(getLeafAabb, base, node, &a2);
-	_getAabb<3>(getLeafAabb, base, node, &a3);
-	_MM_TRANSPOSE4_PS(a0.m_min.m_quad, a1.m_min.m_quad, a2.m_min.m_quad, a3.m_min.m_quad);
-	_MM_TRANSPOSE4_PS(a0.m_max.m_quad, a1.m_max.m_quad, a2.m_max.m_quad, a3.m_max.m_quad);
-	node->m_lx = a0.m_min;
-	node->m_hx = a0.m_max;
-	node->m_ly = a1.m_min;
-	node->m_hy = a1.m_max;
-	node->m_lz = a2.m_min;
-	node->m_hz = a2.m_max;
+	hkAabb aabb0, aabb1, aabb2, aabb3;
+	_getAabb<0>(getLeafAabb, base, node, &aabb0);
+	_getAabb<1>(getLeafAabb, base, node, &aabb1);
+	_getAabb<2>(getLeafAabb, base, node, &aabb2);
+	_getAabb<3>(getLeafAabb, base, node, &aabb3);
+	_MM_TRANSPOSE4_PS(aabb0.m_min.m_quad, aabb1.m_min.m_quad, aabb2.m_min.m_quad, aabb3.m_min.m_quad);
+	_MM_TRANSPOSE4_PS(aabb0.m_max.m_quad, aabb1.m_max.m_quad, aabb2.m_max.m_quad, aabb3.m_max.m_quad);
+	node->m_lx = aabb0.m_min;
+	node->m_hx = aabb0.m_max;
+	node->m_ly = aabb1.m_min;
+	node->m_hy = aabb1.m_max;
+	node->m_lz = aabb2.m_min;
+	node->m_hz = aabb2.m_max;
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetLeafAabbFromAabbs16
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1196,19 +1196,19 @@ void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Build::GetL
 	const hkcdSimdTree::Node* base,
 	hkcdSimdTree::Node* __restrict node)
 {
-	hkAabb a0, a1, a2, a3;
-	_getAabb<0>(getLeafAabb, base, node, &a0);
-	_getAabb<1>(getLeafAabb, base, node, &a1);
-	_getAabb<2>(getLeafAabb, base, node, &a2);
-	_getAabb<3>(getLeafAabb, base, node, &a3);
-	_MM_TRANSPOSE4_PS(a0.m_min.m_quad, a1.m_min.m_quad, a2.m_min.m_quad, a3.m_min.m_quad);
-	_MM_TRANSPOSE4_PS(a0.m_max.m_quad, a1.m_max.m_quad, a2.m_max.m_quad, a3.m_max.m_quad);
-	node->m_lx = a0.m_min;
-	node->m_hx = a0.m_max;
-	node->m_ly = a1.m_min;
-	node->m_hy = a1.m_max;
-	node->m_lz = a2.m_min;
-	node->m_hz = a2.m_max;
+	hkAabb aabb0, aabb1, aabb2, aabb3;
+	_getAabb<0>(getLeafAabb, base, node, &aabb0);
+	_getAabb<1>(getLeafAabb, base, node, &aabb1);
+	_getAabb<2>(getLeafAabb, base, node, &aabb2);
+	_getAabb<3>(getLeafAabb, base, node, &aabb3);
+	_MM_TRANSPOSE4_PS(aabb0.m_min.m_quad, aabb1.m_min.m_quad, aabb2.m_min.m_quad, aabb3.m_min.m_quad);
+	_MM_TRANSPOSE4_PS(aabb0.m_max.m_quad, aabb1.m_max.m_quad, aabb2.m_max.m_quad, aabb3.m_max.m_quad);
+	node->m_lx = aabb0.m_min;
+	node->m_hx = aabb0.m_max;
+	node->m_ly = aabb1.m_min;
+	node->m_hy = aabb1.m_max;
+	node->m_lz = aabb2.m_min;
+	node->m_hz = aabb2.m_max;
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetLeafAabbFromICustomRefit
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

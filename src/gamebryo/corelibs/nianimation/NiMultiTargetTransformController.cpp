@@ -509,11 +509,11 @@ uint16_t NiMultiTargetTransformController::NiMultiTargetTransformController_GetI
     if (!pcID)
         return NiInterpController_INVALID_INDEX;
 
-    for (uint16_t index = 0; index < targetCount; ++index)
+    for (uint16_t us = 0; us < targetCount; ++us)
     {
-        const NiAVObject* target = targets[index];
+        const NiAVObject* target = targets[us];
         if (target && strcmp(BSFixedString_QString(&target->name), pcID) == 0)
-            return index;
+            return us;
     }
     return NiInterpController_INVALID_INDEX;
 }
@@ -560,11 +560,11 @@ public:
 
 uint16_t NiMultiTargetTransformController::NiMultiTargetTransformController_GetInterpolatorIndexFx(const BSFixedString& arName) const
 {
-    for (uint16_t i = 0; i < numExtraTargets; ++i)
+    for (uint16_t us = 0; us < numExtraTargets; ++us)
     {
-        NiAVObject* target = extraTargets[i];
+        NiAVObject* target = extraTargets[us];
         if (target && target->name == arName)
-            return i;
+            return us;
     }
     return NiInterpController_INVALID_INDEX;
 }

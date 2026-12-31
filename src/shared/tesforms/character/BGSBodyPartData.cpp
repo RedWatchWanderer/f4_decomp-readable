@@ -838,9 +838,9 @@ void BodyPartData::BGSBodyPartData_QueueModelsImpl(FormLoadContext* context, uin
 {
     for (size_t index = 0; index < 26; ++index)
     {
-        BodyPart* part = parts[index];
-        if (part)
-            BGSBodyPart_QueueModels(part, context, flags, state);
+        BodyPart* ppart = parts[index];
+        if (ppart)
+            BGSBodyPart_QueueModels(ppart, context, flags, state);
     }
 }
 

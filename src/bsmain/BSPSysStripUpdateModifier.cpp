@@ -213,9 +213,9 @@ bool Update(BSPSysStripUpdateModifier* modifier, float afTime, NiPSysData* apDat
             NiColorA* apColors)
 {
     int count = apData->m_usActive;
-    for (uint16_t i = 0; i < count; ++i) {
-        if (afTime - BSStripPSysData_GetPointLastUpdateTime(apData, i) > modifier->updateDelta) {
-            BSStripPSysData_UpdatePoints(apData, i, afTime, apVerts, apColors);
+    for (uint16_t usi = 0; usi < count; ++usi) {
+        if (afTime - BSStripPSysData_GetPointLastUpdateTime(apData, usi) > modifier->updateDelta) {
+            BSStripPSysData_UpdatePoints(apData, usi, afTime, apVerts, apColors);
         }
     }
     return true;

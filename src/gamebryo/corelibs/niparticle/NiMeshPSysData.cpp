@@ -528,9 +528,9 @@ void NiMeshPSysData::SaveBinary(NiStream& kStream)
     kStream.WriteBytes(&defaultPoolSize, 4);
     kStream.WriteValue(fillPoolsOnLoad);
     kStream.WriteValue<uint32_t>(poolCount);
-    for (uint32_t i = 0; i < poolCount; ++i) {
-        if (pools[i]) {
-            kStream.WriteValue<uint32_t>(pools[i]->maxSize);
+    for (uint32_t uiLoop = 0; uiLoop < poolCount; ++uiLoop) {
+        if (pools[uiLoop]) {
+            kStream.WriteValue<uint32_t>(pools[uiLoop]->maxSize);
         } else {
             kStream.WriteValue<uint32_t>(0);
         }
@@ -1000,13 +1000,13 @@ void* NiTArray_RemoveEnd_NiTObjectArray(ObjectPool* self)
     size_t index = m;
     self->count = (unsigned short)index;
 
-    void* p = self->base[index];
+    void* element = self->base[index];
     self->base[index] = 0;
 
-    if (p)
+    if (element)
         self->highWater += 0xffff;
 
-    return p;
+    return element;
 }
 
 // @f4 0x141c673d0  gamebryo/corelibs/nimain/NiTArray.inl:151
@@ -1082,14 +1082,14 @@ void NiTArray_SetSize_NiTObjectArray(PointerArray* array, uint16_t uiMaxSize)
         array->size = uiMaxSize;
     }
 
-    void** oldData = array->data;
+    void** pSaveBase = array->data;
     array->capacity = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
         array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = oldData[i];
+            array->data[i] = pSaveBase[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
             array->data[j] = 0;
     }
@@ -1098,7 +1098,7 @@ void NiTArray_SetSize_NiTObjectArray(PointerArray* array, uint16_t uiMaxSize)
         array->data = 0;
     }
 
-    NiFree_NiMemoryDefines(oldData);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTArray_SetSize_NiTObjectArray
 

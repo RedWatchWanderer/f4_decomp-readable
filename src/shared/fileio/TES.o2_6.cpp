@@ -167,10 +167,10 @@ void TESLandTexture_GetHavokMaterialType(void*);
 
 void TES_GetLandMaterialType(void)
 {
-    void* result = TES_GetLandTexture();
-    if (result != 0)
+    void* ptex = TES_GetLandTexture();
+    if (ptex != 0)
     {
-        TESLandTexture_GetHavokMaterialType(result);
+        TESLandTexture_GetHavokMaterialType(ptex);
     }
 }
 
@@ -184,9 +184,9 @@ extern const float real_3e99999a;
 // src: reasoned name; reads the available provider or returns the shared default value.
 float QueryPrimaryValueOrDefault(ValueProviderOwner* owner)
 {
-    ValueProvider* provider = TES_GetLandTexture(owner);
-    if (provider)
-        return TESLandTexture_GetHavokFrictionValue(provider);
+    ValueProvider* ptex = TES_GetLandTexture(owner);
+    if (ptex)
+        return TESLandTexture_GetHavokFrictionValue(ptex);
     return real_3e99999a;
 }
 
@@ -200,9 +200,9 @@ extern const float real_3e99999a;
 // src: reasoned name; reads the available provider or returns the shared default value.
 float QuerySecondaryValueOrDefault(ValueProviderOwner* owner)
 {
-    ValueProvider* provider = TES_GetLandTexture(owner);
-    if (provider)
-        return TESLandTexture_GetHavokRestitutionValue(provider);
+    ValueProvider* ptex = TES_GetLandTexture(owner);
+    if (ptex)
+        return TESLandTexture_GetHavokRestitutionValue(ptex);
     return real_3e99999a;
 }
 
@@ -344,10 +344,10 @@ void* BGSMaterialType_GetMaterialFromID(int value);
 
 void* TES_GetMaterial(void* a)
 {
-    int value = TES_GetMaterialType(a);
-    if (value != 0)
+    int ematerial = TES_GetMaterialType(a);
+    if (ematerial != 0)
     {
-        return BGSMaterialType_GetMaterialFromID(value);
+        return BGSMaterialType_GetMaterialFromID(ematerial);
     }
     return 0;
 }

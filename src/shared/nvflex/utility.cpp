@@ -113,23 +113,23 @@ void expandPredictedAabb(NiPoint3 &lower, NiPoint3 &upper, float pad, const NiPo
 // src: PC_PDB_2019 0x1402747a0
 void expandPredictedAabb(NiPoint3 &lower, NiPoint3 &upper, float pad, const NiPoint3 &pos, const NiPoint3 &vel,
                          float dt) {
-  NiPoint3 hi = pos;
-  NiPoint3 lo = pos;
-  hi.x += vel.x > 0.0f ? vel.x * dt + pad : pad;
-  hi.y += vel.y > 0.0f ? vel.y * dt + pad : pad;
-  hi.z += vel.z > 0.0f ? vel.z * dt + pad : pad;
-  lo.x += !(vel.x >= 0.0f) ? vel.x * dt - pad : -pad;
-  lo.y += !(vel.y >= 0.0f) ? vel.y * dt - pad : -pad;
-  lo.z += !(vel.z >= 0.0f) ? vel.z * dt - pad : -pad;
-  float lx = Min(lower.x, lo.x);
-  float ly = Min(lower.y, lo.y);
-  float lz = Min(lower.z, lo.z);
+  NiPoint3 pmax = pos;
+  NiPoint3 pmin = pos;
+  pmax.x += vel.x > 0.0f ? vel.x * dt + pad : pad;
+  pmax.y += vel.y > 0.0f ? vel.y * dt + pad : pad;
+  pmax.z += vel.z > 0.0f ? vel.z * dt + pad : pad;
+  pmin.x += !(vel.x >= 0.0f) ? vel.x * dt - pad : -pad;
+  pmin.y += !(vel.y >= 0.0f) ? vel.y * dt - pad : -pad;
+  pmin.z += !(vel.z >= 0.0f) ? vel.z * dt - pad : -pad;
+  float lx = Min(lower.x, pmin.x);
+  float ly = Min(lower.y, pmin.y);
+  float lz = Min(lower.z, pmin.z);
   lower.x = lx;
   lower.y = ly;
   lower.z = lz;
-  float ux = Max(upper.x, hi.x);
-  float uy = Max(upper.y, hi.y);
-  float uz = Max(upper.z, hi.z);
+  float ux = Max(upper.x, pmax.x);
+  float uy = Max(upper.y, pmax.y);
+  float uz = Max(upper.z, pmax.z);
   upper.x = ux;
   upper.y = uy;
   upper.z = uz;
@@ -638,9 +638,9 @@ struct BSCRC32 {
 template <>
 uint32_t BSCRC32::CRC<NiPoint3, 12>(NiPoint3& data, uint32_t seed, BSIntToType<12>)
 {
-    uint32_t result;
-    BSCRC32_GenerateCRC(result, &data, 12, seed);
-    return result;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC(uiCRC, &data, 12, seed);
+    return uiCRC;
 }
 
 // @f4 0x14027d4f0  bscore/BSTArray.inl:1352
@@ -664,9 +664,9 @@ template <>
 void BSTArray<NiPoint3, BSTArrayHeapAllocator>::ConstructItems<const NiPoint3&>(
     unsigned aiStartIndex, unsigned aiCount, const NiPoint3& aP0)
 {
-    NiPoint3* next = static_cast<NiPoint3*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) NiPoint3(aP0);
+    NiPoint3* ploc = static_cast<NiPoint3*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) NiPoint3(aP0);
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ConstructItems_NiPoint3
 
@@ -764,7 +764,7 @@ struct hkMemoryAllocator {
 };
 // Returns byte storage and the actual allocated capacity.
 unsigned char* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_unsigned_char(int& reqNumInOut) {
- int n=reqNumInOut; void* data=allocate(n); reqNumInOut=n; return static_cast<unsigned char*>(data);
+ int n=reqNumInOut; void* p=allocate(n); reqNumInOut=n; return static_cast<unsigned char*>(p);
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_unsigned_char
 
@@ -786,9 +786,9 @@ Element* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_hkVector4f(int& reqNumInO
 {
     const int stride = sizeof(Element);
     int n = reqNumInOut * stride;
-    void* buffer = AllocateBufferWithSize(n);
+    void* p = AllocateBufferWithSize(n);
     reqNumInOut = n / stride;
-    return static_cast<Element*>(buffer);
+    return static_cast<Element*>(p);
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkVector4f
 
@@ -1667,9 +1667,9 @@ struct TriangleArrayData
 // Builds new triangles in place; called by the SetSize function of the triangle array when it grows.
 void BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ConstructDefaultItems(TriangleArrayData* triangles, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    NVFlex::Triangle* triangle = triangles->items + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++triangle)
-        new (triangle) NVFlex::Triangle();
+    NVFlex::Triangle* ploc = triangles->items + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) NVFlex::Triangle();
 }
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ConstructDefaultItems
 
@@ -1765,20 +1765,20 @@ public:
 
 ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_NiPoint3_uint(Entry* apTable)
 {
-    Entry* entry = 0;
+    Entry* presult = 0;
     if (freeCount != 0)
     {
         uint32_t mask = capacity - 1;
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* candidate = &apTable[freeIndex];
-            if (candidate->next == 0)
-                entry = candidate;
-        } while (entry == 0);
+            Entry* pentry = &apTable[freeIndex];
+            if (pentry->next == 0)
+                presult = pentry;
+        } while (presult == 0);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiPoint3_uint
 
@@ -2684,19 +2684,19 @@ void hknpShapeCollector::prepareShape(int index)
     if ((m_flags & 0x10) != 0)
     {
         // The shipped SDK writes restrict on local pointers of this kind; without it the text differs (528 vs 556 bytes).
-        hknpTriangleShape* __restrict prototype = m_triangleShapePrototype;
+        hknpTriangleShape* __restrict triangleShape = m_triangleShapePrototype;
         int vertexIndex = index * 4; // Q14: first vertex of the indexed quad, kept for the bytes (556 B with it, 542 B without, writing the index times four at the call; the PDB lists no such local)
-        unsigned short triangleFlags = m_trianglesFlags[index]; // Q14: the indexed triangle's flags, kept for the bytes (556 B with it, 553 B without, reading the flags again at each use; the PDB lists no such local)
-        prototype->_setVertices(m_vertices[vertexIndex], m_vertices[vertexIndex + 1], m_vertices[vertexIndex + 2], m_vertices[vertexIndex + 3]);
-        prototype->m_flags = triangleFlags;
-        prototype->m_convexRadius = m_convexRadius;
-        prototype->m_userData = m_parentShape->m_userData;
-        if ((triangleFlags & 0x1000) == 0)
+        unsigned short flags = m_trianglesFlags[index]; // Q14: the indexed triangle's flags, kept for the bytes (556 B with it, 553 B without, reading the flags again at each use; the PDB lists no such local)
+        triangleShape->_setVertices(m_vertices[vertexIndex], m_vertices[vertexIndex + 1], m_vertices[vertexIndex + 2], m_vertices[vertexIndex + 3]);
+        triangleShape->m_flags = flags;
+        triangleShape->m_convexRadius = m_convexRadius;
+        triangleShape->m_userData = m_parentShape->m_userData;
+        if ((flags & 0x1000) == 0)
         {
-            hkcdVertex* verts = prototype->m_vertices.begin();
+            hkcdVertex* verts = triangleShape->m_vertices.begin();
             verts[3] = verts[0];
         }
-        m_shapeOut = prototype;
+        m_shapeOut = triangleShape;
         m_shapeTagOut = m_shapeTags[index];
     }
     else

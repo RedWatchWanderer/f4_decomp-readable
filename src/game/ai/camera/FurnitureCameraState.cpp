@@ -648,11 +648,11 @@ struct Object {
 
 extern "C" void FurnitureCameraState_GetTranslation(Object* self, void* arg)
 {
-    uint8_t buf20[0x10];
-    uint8_t buf30[0x30];
-    self->vtable->func60(self, buf20);
-    NiQuaternion_ToRotation(buf20, buf30);
-    FurnitureCameraState_GetTranslation_NiMatrix3(self, arg, buf30);
+    uint8_t rotation[0x10];
+    uint8_t rotMatrix[0x30];
+    self->vtable->func60(self, rotation);
+    NiQuaternion_ToRotation(rotation, rotMatrix);
+    FurnitureCameraState_GetTranslation_NiMatrix3(self, arg, rotMatrix);
 }
 
 // @f4 0x141246e10  game/ai/camera/FurnitureCameraState.cpp:312

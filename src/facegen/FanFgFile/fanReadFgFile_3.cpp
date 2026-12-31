@@ -46,8 +46,8 @@ bool fanReadFgFile(FutBinaryFileC& ff, FanFgFileDataS& fgData);
 bool fanReadFgFile(const std::string& fname, FanFgFileDataS& fgData)
 {
     FutBinaryFileC file(std::string("FRFG0001"));
-    const bool bOpened = file.openForRead(fname);
-    if (bOpened)
+    const bool bresult = file.openForRead(fname);
+    if (bresult)
         fanReadFgFile(file, fgData);
-    return bOpened;
+    return bresult;
 }

@@ -979,14 +979,14 @@ void BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(RegistrationEntry* apSink,
 
 void BSTArray_ConstructItems_BGSSoundCategoryUtils(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
 {
-    void** slot = static_cast<void**>(block->data) + index;
+    void** ploc = static_cast<void**>(block->data) + index;
     if (count != 0)
     {
         uint64_t remaining = count;
         do
         {
-            new (slot) void*(*value);
-            ++slot;
+            new (ploc) void*(*value);
+            ++ploc;
         } while (--remaining != 0);
     }
 }

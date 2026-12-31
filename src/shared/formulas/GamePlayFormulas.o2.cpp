@@ -161,16 +161,16 @@ extern float fMoveWeightMax_uValue_str;
 extern float fMoveWeightMin_uValue_str;
 extern float fMoveWeightFactorSpeedPercentageMin_uValue_str;
 float GamePlayFormulas_GetHavokMovementMult(float afDrawnWeaponWeight) {
-    float result = real_3f800000;
+    float fresult = real_3f800000;
     if (afDrawnWeaponWeight > 0.0f) {
         float hi = fMoveWeightMax_uValue_str;
-        float w = afDrawnWeaponWeight;
-        if (w >= hi) w = hi;
+        float fweightC = afDrawnWeaponWeight;
+        if (fweightC >= hi) fweightC = hi;
         float lo = fMoveWeightMin_uValue_str;
-        if (!(w > lo)) w = lo;
-        result = (real_3f800000 - (w - lo) / (hi - lo)) * (real_3f800000 - fMoveWeightFactorSpeedPercentageMin_uValue_str) + fMoveWeightFactorSpeedPercentageMin_uValue_str;
+        if (!(fweightC > lo)) fweightC = lo;
+        fresult = (real_3f800000 - (fweightC - lo) / (hi - lo)) * (real_3f800000 - fMoveWeightFactorSpeedPercentageMin_uValue_str) + fMoveWeightFactorSpeedPercentageMin_uValue_str;
     }
-    return result;
+    return fresult;
 }
 }   // namespace ns_GamePlayFormulas_GetHavokMovementMult
 
@@ -264,8 +264,8 @@ extern "C" float fActorStrengthEncumbranceMult_uValue_str;
 
 extern "C" float GamePlayFormulas_GetActorMaxEncumbrance(float a)
 {
-    float b = fActorStrengthEncumbranceMult_uValue_str * a;
-    return b >= 0.0f ? b : 0.0f;
+    float fMaxEncumbrance = fActorStrengthEncumbranceMult_uValue_str * a;
+    return fMaxEncumbrance >= 0.0f ? fMaxEncumbrance : 0.0f;
 }
 
 // @f4 0x140663e70  shared/formulas/GamePlayFormulas.cpp:731
@@ -328,22 +328,22 @@ float GamePlayFormulas::GetRepairedCondition(int aiRepairSkill, float afConditio
     float fSkill = (float)aiRepairSkill;
     afCondition2 = afCondition2 * 0.1f;
     afCondition1 = afCondition1 * 0.1f;
-    float skillBonus = (fRepairMax_uValue_str - fRepairMin_uValue_str) * fSkill * 0.01f;
+    float fskillFactor = (fRepairMax_uValue_str - fRepairMin_uValue_str) * fSkill * 0.01f;
     float lo = !(afCondition1 >= afCondition2) ? afCondition1 : afCondition2;
     lo = lo * fRepairScavengeMult_uValue_str;
     float range = fRepairSkillMax_uValue_str - fRepairSkillBase_uValue_str;
-    float cap = range * fSkill * 0.01f + fRepairSkillBase_uValue_str;
-    float hi = afCondition1 > afCondition2 ? afCondition1 : afCondition2;
-    float result = fRepairMin_uValue_str + hi + skillBonus + lo;
-    if (result >= cap)
-        result = cap;
+    float fskillCap = range * fSkill * 0.01f + fRepairSkillBase_uValue_str;
+    float fbestCondition = afCondition1 > afCondition2 ? afCondition1 : afCondition2;
+    float fresult = fRepairMin_uValue_str + fbestCondition + fskillFactor + lo;
+    if (fresult >= fskillCap)
+        fresult = fskillCap;
     if (apiMinSkillNeeded) {
-        int hh = (int)RoundHalfUp(hi * 100.0f);
-        int rr = (int)RoundHalfUp(result * 100.0f);
+        int hh = (int)RoundHalfUp(fbestCondition * 100.0f);
+        int rr = (int)RoundHalfUp(fresult * 100.0f);
         if (rr <= hh)
-            *apiMinSkillNeeded = (int)((hi + 0.1f - fRepairSkillBase_uValue_str) * 100.0f / range);
+            *apiMinSkillNeeded = (int)((fbestCondition + 0.1f - fRepairSkillBase_uValue_str) * 100.0f / range);
     }
-    return result * 10.0f;
+    return fresult * 10.0f;
 }
 }   // namespace ns_GamePlayFormulas_GetRepairedCondition
 
@@ -541,9 +541,9 @@ void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, float* value);
 
 bool GamePlayFormulas_CanPickLockGateCheck(uint32_t threshold)
 {
-    float value = real_bf800000;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_PLAYER_GATE_LOCKPICK, pPlayer_2, &value);
-    return value >= (float)(int)threshold;
+    float fplayerLevel = real_bf800000;
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_PLAYER_GATE_LOCKPICK, pPlayer_2, &fplayerLevel);
+    return fplayerLevel >= (float)(int)threshold;
 }
 }   // namespace ns_GamePlayFormulas_CanPickLockGateCheck
 
@@ -551,8 +551,8 @@ bool GamePlayFormulas_CanPickLockGateCheck(uint32_t threshold)
 // Returns 4 + 2 * index, plus one when the flag is set, capped at 12.  src: reasoned name
 unsigned int GetClampedSlot(unsigned int index, bool flag)
 {
-    unsigned int slot = index * 2 + (flag ? 1 : 0) + 4;
-    return slot > 12 ? 12 : slot;
+    unsigned int uilockval = index * 2 + (flag ? 1 : 0) + 4;
+    return uilockval > 12 ? 12 : uilockval;
 }
 
 // @f4 0x1406648f0  shared/formulas/GamePlayFormulas.cpp:1364
@@ -563,9 +563,9 @@ extern "C" void* pPlayer_2;
 
 extern "C" bool GamePlayFormulas_CanHackGateCheck(int value)
 {
-    float result = real_bf800000;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_PLAYER_GATE_HACKING, pPlayer_2, &result);
-    return result >= static_cast<float>(value);
+    float fplayerLevel = real_bf800000;
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_PLAYER_GATE_HACKING, pPlayer_2, &fplayerLevel);
+    return fplayerLevel >= static_cast<float>(value);
 }
 }   // namespace ns_GamePlayFormulas_CanHackGateCheck
 
@@ -602,8 +602,8 @@ extern "C" float GamePlayFormulas_CalcSprintingActionPoints(float x, float y, fl
 {
     float a = fSprintActionPointsWeightMult_uValue_str * x + fSprintActionPointsWeightBase_uValue_str;
     a *= y;
-    float b = fSprintActionPointsEndMult_uValue_str * z + fSprintActionPointsEndBase_uValue_str;
-    return a * b * fSprintActionPointsDrainMult_uValue_str;
+    float fenduranceFactor = fSprintActionPointsEndMult_uValue_str * z + fSprintActionPointsEndBase_uValue_str;
+    return a * fenduranceFactor * fSprintActionPointsDrainMult_uValue_str;
 }
 
 // @f4 0x1406649d0  shared/formulas/GamePlayFormulas.cpp:1662
@@ -740,24 +740,24 @@ extern float fSweetSpotVeryHard_uValue_str;
 
 float GamePlayFormulas_GetSweetSpotAngle(float a_value, int a_kind, unsigned int a_count, float a_scale)
 {
-    float base = (fLockpickSkillSweetSpotMult_uValue_str * a_value + fLockpickSkillSweetSpotBase_uValue_str) * a_scale;
-    float bonus = static_cast<float>(a_count) * fLockpickBrokenPicksMult_uValue_str;
-    float multiplier = 0.0f;
+    float fsweetSpotSkillFactor = (fLockpickSkillSweetSpotMult_uValue_str * a_value + fLockpickSkillSweetSpotBase_uValue_str) * a_scale;
+    float fbrokenPickFactor = static_cast<float>(a_count) * fLockpickBrokenPicksMult_uValue_str;
+    float fsweetSpotSetting = 0.0f;
     switch (a_kind) {
     case 0:
-        multiplier = fSweetSpotEasy_uValue_str;
+        fsweetSpotSetting = fSweetSpotEasy_uValue_str;
         break;
     case 1:
-        multiplier = fSweetSpotAverage_uValue_str;
+        fsweetSpotSetting = fSweetSpotAverage_uValue_str;
         break;
     case 2:
-        multiplier = fSweetSpotHard_uValue_str;
+        fsweetSpotSetting = fSweetSpotHard_uValue_str;
         break;
     case 3:
-        multiplier = fSweetSpotVeryHard_uValue_str;
+        fsweetSpotSetting = fSweetSpotVeryHard_uValue_str;
         break;
     }
-    return multiplier * base + bonus;
+    return fsweetSpotSetting * fsweetSpotSkillFactor + fbrokenPickFactor;
 }
 
 // @f4 0x140664eb0  shared/formulas/GamePlayFormulas.cpp:1481
@@ -806,16 +806,16 @@ extern const float fLockpickBreakMaster_uValue_str;
 
 float GamePlayFormulas_GetPickBreakSeconds(float input, int32_t level, float scale)
 {
-    float levelScale = 0.0f;
+    float flockBreakSecs = 0.0f;
     switch (level)
     {
-    case 0: levelScale = fLockpickBreakApprentice_uValue_str; break;
-    case 1: levelScale = fLockpickBreakAdept_uValue_str; break;
-    case 2: levelScale = fLockpickBreakExpert_uValue_str; break;
-    case 3: levelScale = fLockpickBreakMaster_uValue_str; break;
+    case 0: flockBreakSecs = fLockpickBreakApprentice_uValue_str; break;
+    case 1: flockBreakSecs = fLockpickBreakAdept_uValue_str; break;
+    case 2: flockBreakSecs = fLockpickBreakExpert_uValue_str; break;
+    case 3: flockBreakSecs = fLockpickBreakMaster_uValue_str; break;
     }
 
-    return (fLockpickBreakSkillMult_uValue_str * input + fLockpickBreakSkillBase_uValue_str) * (levelScale * scale);
+    return (fLockpickBreakSkillMult_uValue_str * input + fLockpickBreakSkillBase_uValue_str) * (flockBreakSecs * scale);
 }
 
 // @f4 0x140664f80  shared/formulas/GamePlayFormulas.cpp:1529
@@ -844,10 +844,10 @@ extern SettingT<GameSettingCollection> fEnchantingSkillFactor;
 namespace GamePlayFormulas {
 float CalculateEnchantingPower(float afBasePower, float afEnchantingSkill)  // src: PC_PDB_2019 0x140664fd0
 {
-    const float skillPower = (afEnchantingSkill * 0.01f) * (fEnchantingSkillFactor.uValue.f - 1.0f) + 1.0f;
+    const float fskillFactor = (afEnchantingSkill * 0.01f) * (fEnchantingSkillFactor.uValue.f - 1.0f) + 1.0f;
     const float skillScale = (afEnchantingSkill - 14.0f) * (1.0f / 85.0f);
     const float scale = skillScale > 0.01f ? skillScale : 0.01f;
-    return ((skillPower - 1.0f) * scale + 1.0f) * afBasePower;
+    return ((fskillFactor - 1.0f) * scale + 1.0f) * afBasePower;
 }
 }
 }   // namespace ns_GamePlayFormulas_CalculateEnchantingPower

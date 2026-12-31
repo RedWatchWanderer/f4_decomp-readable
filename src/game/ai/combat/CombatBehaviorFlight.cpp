@@ -4889,10 +4889,10 @@ void Shuffle(BSTArray<T, Allocator>& arArray)
     {
         for (uint32_t i = uiSize - 1; i > 0; --i)
         {
-            uint32_t j = BSRandom::UnsignedInt(i + 1);
+            uint32_t uirandomIndex = BSRandom::UnsignedInt(i + 1);
             T* pBuffer = static_cast<T*>(arArray._allocator.pBuffer);
             T* pItem = pBuffer + i;
-            T* pOther = pBuffer + j;
+            T* pOther = pBuffer + uirandomIndex;
             T tTemp = *pItem;
             *pItem = *pOther;
             *pOther = tTemp;
@@ -4932,8 +4932,8 @@ void Shuffle(BSTArray<T, A>& arArray)
     {
         for (uint32_t i = count - 1; 0 < i; --i)
         {
-            uint32_t j = BSRandom::UnsignedInt(i + 1);
-            arArray.Swap(i, j);
+            uint32_t uirandomIndex = BSRandom::UnsignedInt(i + 1);
+            arArray.Swap(i, uirandomIndex);
         }
     }
 }
@@ -6330,16 +6330,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_CombatTargetSelectorFixed_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -8630,9 +8630,9 @@ template <>
 void BSTArray<BSPathingGoal, BSScrapArrayAllocator>::DestructItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
-    BSPathingGoal* first = static_cast<BSPathingGoal*>(data) + aiStartIndex;
+    BSPathingGoal* ploc = static_cast<BSPathingGoal*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
-        first[i].~BSPathingGoal();
+        ploc[i].~BSPathingGoal();
 }
 }   // namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_DestructItems
 
@@ -11943,10 +11943,10 @@ bool WeightedRandomChildSelector_Validate(void* apThis);
 
 bool CombatBehaviorChildSelector_WeightedRandomChildSelector_Validate(void* apNode)
 {
-	bool bA = CombatBehaviorNode_Validate(apNode);
+	bool bresult = CombatBehaviorNode_Validate(apNode);
 	if (!WeightedRandomChildSelector_Validate(apNode))
-		bA = false;
-	return bA;
+		bresult = false;
+	return bresult;
 }
 }   // namespace ns_CombatBehaviorChildSelector_WeightedRandomChildSelector_Validate
 

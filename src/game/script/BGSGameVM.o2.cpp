@@ -359,15 +359,15 @@ public:
 template <class T>
 bool BSTCommonMessageQueue<T>::TryPop(T& aMessage)
 {
-    bool result = false;
+    bool bResult = false;
     bool acquired = _InterlockedCompareExchange((long*)&uiLock, 1, 0) == 0;
     if (acquired) {
         _mm_mfence();
-        result = DoTryPop(aMessage);
+        bResult = DoTryPop(aMessage);
         _mm_mfence();
         _InterlockedCompareExchange((long*)&uiLock, 0, 1);
     }
-    return result;
+    return bResult;
 }
 
 template bool BSTCommonMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> >::TryPop(
@@ -418,12 +418,12 @@ typedef BSTSmartPointer<GameScript::DelayFunctor> DelayFunctorPtr;
 // src: PC_PDB_2019 0x141383f50
 template <>
 bool BSTCommonMessageQueue<DelayFunctorPtr>::TryPush(const DelayFunctorPtr& aMessage) {
-    bool pushed = false;
+    bool bResult = false;
     if (TryLock()) {
-        pushed = PushImpl(aMessage);
+        bResult = PushImpl(aMessage);
         Unlock();
     }
-    return pushed;
+    return bResult;
 }
 }   // namespace ns_BSTCommonMessageQueue_TryPush
 
@@ -883,12 +883,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_f3f42e8e(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 24;
+    const size_t uiallocSizeC = aiCount * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_f3f42e8e
 

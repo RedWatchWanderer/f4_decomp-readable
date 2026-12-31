@@ -753,8 +753,8 @@ void LoadStringHelper_BSFixedString(NiBinaryStream& arStream, BSFixedString& arS
     }
 
     MemoryManager::AutoScrapBuffer stringBuffer(ucsize, 8);
-    char* pchBuffer = stringBuffer.pData;
-    arStream.Read(pchBuffer, ucsize);
-    arString = pchBuffer;
+    char* preadString = stringBuffer.pData;
+    arStream.Read(preadString, ucsize);
+    arString = preadString;
 }
 }   // namespace ns_LoadStringHelper_BSFixedString

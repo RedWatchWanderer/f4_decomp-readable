@@ -30,11 +30,11 @@ extern "C" Vector3* BSAudio_GetListenerPosition(BSAudio* aHolder);
 // src: reasoned name
 float BSAudioManager_GetListenerDistance(void* self, const Vector3* arEmitterPosition)
 {
-    Vector3* origin = BSAudio_GetListenerPosition(tPlatformInstanceS);
+    Vector3* klistenerPos = BSAudio_GetListenerPosition(tPlatformInstanceS);
 
-    float dx = arEmitterPosition->m_fX - origin->m_fX;
-    float dy = arEmitterPosition->m_fY - origin->m_fY;
-    float dz = arEmitterPosition->m_fZ - origin->m_fZ;
+    float dx = arEmitterPosition->m_fX - klistenerPos->m_fX;
+    float dy = arEmitterPosition->m_fY - klistenerPos->m_fY;
+    float dz = arEmitterPosition->m_fZ - klistenerPos->m_fZ;
 
     float distanceSquared = dx * dx;
     distanceSquared += dy * dy;
@@ -359,8 +359,8 @@ struct Obj {
 void Obj::BSGameSound_SetFrequency(float afNewFrequency)
 {
     float scale = real_42c80000;
-    float v = afNewFrequency > real_40000000 ? real_40000000 : (afNewFrequency < real_3dcccccd ? real_3dcccccd : afNewFrequency);
-    value = (uint8_t)(int64_t)(v * scale);
+    float flimitedFreq = afNewFrequency > real_40000000 ? real_40000000 : (afNewFrequency < real_3dcccccd ? real_3dcccccd : afNewFrequency);
+    value = (uint8_t)(int64_t)(flimitedFreq * scale);
     if (IsBit7()) {
         BSGameSound_CalcInitialFrequency(this);
         flags |= 0x8000;

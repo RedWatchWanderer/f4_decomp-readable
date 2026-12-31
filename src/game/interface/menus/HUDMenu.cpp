@@ -725,10 +725,10 @@ extern float fHUDOpacity_uValue_str;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void HUDMenu_UpdateHUDOpacity(char* self)
 {
-    char* result1 = Interface3D_Renderer_GetByName((self + 0x48));
-    if (result1 != 0) {
+    char* pHUDRenderer = Interface3D_Renderer_GetByName((self + 0x48));
+    if (pHUDRenderer != 0) {
         float value2 = fHUDOpacity_uValue_str;
-        *reinterpret_cast<float*>((result1 + 0x48)) = value2;
+        *reinterpret_cast<float*>((pHUDRenderer + 0x48)) = value2;
     }
 }
 }   // namespace ns_HUDMenu_UpdateHUDOpacity
@@ -2379,10 +2379,10 @@ void Interface3D_Renderer_Create(unsigned __int64, unsigned int, float, unsigned
 
 void PowerArmorGeometry_GetRenderer(void*, unsigned __int64 astrName)
 {
-	unsigned __int64 byName = Interface3D_Renderer_GetByName(astrName);
-	if (!byName)
+	unsigned __int64 retVal = Interface3D_Renderer_GetByName(astrName);
+	if (!retVal)
 	{
-	Interface3D_Renderer_Create(astrName, (unsigned int)byName + 6, 0.0f, 0);
+	Interface3D_Renderer_Create(astrName, (unsigned int)retVal + 6, 0.0f, 0);
 	return;
 	}
 }

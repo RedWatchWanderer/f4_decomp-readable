@@ -334,13 +334,13 @@ float BSRandom_Float(float low, float high);  // a random number in [low, high] 
 // the fraction at +0x5C, the low end clamped to [0, FLT_MAX]) to the new particle's velocity.
 void Initialize(BSPSysInheritVelocityModifier* modifier, NiPSysData* apData, unsigned short ausNewParticle)
 {
-    NiPoint3& velocity = apData->m_pkParticleInfo[ausNewParticle].velocity;
+    NiPoint3& rparticle = apData->m_pkParticleInfo[ausNewParticle].velocity;
     if (!(BSRandom_Float(0.0f, 100.0f) >= modifier->value54)) {
-        float variation = modifier->value58 * modifier->value5C;
-        float low = modifier->value58 - variation;
+        float fvar = modifier->value58 * modifier->value5C;
+        float low = modifier->value58 - fvar;
         float clamped = Clamp(low, 0.0f, FLT_MAX);
-        float factor = BSRandom_Float(clamped, modifier->value58 + variation);
-        velocity = velocity + modifier->value44 * factor;
+        float factor = BSRandom_Float(clamped, modifier->value58 + fvar);
+        rparticle = rparticle + modifier->value44 * factor;
     }
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_Initialize

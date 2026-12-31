@@ -150,20 +150,20 @@ static inline PointNode* NewPointNode()
 // src: PC_PDB_2019 0x140297510
 bool TESRegionPointList::AddBetweenPoints(TESRegionPoint* apPoint, float afDelta)
 {
-    PointNode* pNode = this;
+    PointNode* pcurrent = this;
     if (!apPoint || afDelta < 0.0f)
         return false;
     if (Find(apPoint, afDelta))
         return false;
 
-    for (; pNode && pNode->m_item; pNode = pNode->m_pkNext) {
-        PointNode* pNext = pNode->m_pkNext;
+    for (; pcurrent && pcurrent->m_item; pcurrent = pcurrent->m_pkNext) {
+        PointNode* pNext = pcurrent->m_pkNext;
         if (pNext && pNext->m_item) {
-            if (TESRegionPoint::PointLiesOnLine(pNode->m_item, pNode->m_pkNext->m_item, apPoint, afDelta)) {
+            if (TESRegionPoint::PointLiesOnLine(pcurrent->m_item, pcurrent->m_pkNext->m_item, apPoint, afDelta)) {
                 PointNode* pNew = NewPointNode();
                 pNew->m_item = apPoint;
-                pNew->m_pkNext = pNode->m_pkNext;
-                pNode->m_pkNext = pNew;
+                pNew->m_pkNext = pcurrent->m_pkNext;
+                pcurrent->m_pkNext = pNew;
                 ++iCount;
                 if (apPoint->Point.x < Minimums.x)
                     Minimums.x = apPoint->Point.x;
@@ -175,11 +175,11 @@ bool TESRegionPointList::AddBetweenPoints(TESRegionPoint* apPoint, float afDelta
                     Maximums.y = apPoint->Point.y;
                 return true;
             }
-        } else if (TESRegionPoint::PointLiesOnLine(pNode->m_item, m_item, apPoint, afDelta)) {
+        } else if (TESRegionPoint::PointLiesOnLine(pcurrent->m_item, m_item, apPoint, afDelta)) {
             PointNode* pNew = NewPointNode();
             pNew->m_item = apPoint;
             pNew->m_pkNext = 0;
-            pNode->m_pkNext = pNew;
+            pcurrent->m_pkNext = pNew;
             ++iCount;
             if (apPoint->Point.x < Minimums.x)
                 Minimums.x = apPoint->Point.x;
@@ -230,20 +230,20 @@ bool TESRegionPointList::Move(TESRegionPoint* apOldPointToFind, TESRegionPoint* 
         return false;
 
 
-    TESRegionPoint* pPoint = Find(apOldPointToFind, afMaxDeltaFind);
-    if (pPoint)
+    TESRegionPoint* pmove = Find(apOldPointToFind, afMaxDeltaFind);
+    if (pmove)
     {
-        pPoint->Point.x = apNewPoint->Point.x;
-        pPoint->Point.y = apNewPoint->Point.y;
+        pmove->Point.x = apNewPoint->Point.x;
+        pmove->Point.y = apNewPoint->Point.y;
 
-        if (pPoint->Point.x < Minimums.x)
-            Minimums.x = pPoint->Point.x;
-        if (pPoint->Point.y < Minimums.y)
-            Minimums.y = pPoint->Point.y;
-        if (pPoint->Point.x > Maximums.x)
-            Maximums.x = pPoint->Point.x;
-        if (pPoint->Point.y > Maximums.y)
-            Maximums.y = pPoint->Point.y;
+        if (pmove->Point.x < Minimums.x)
+            Minimums.x = pmove->Point.x;
+        if (pmove->Point.y < Minimums.y)
+            Minimums.y = pmove->Point.y;
+        if (pmove->Point.x > Maximums.x)
+            Maximums.x = pmove->Point.x;
+        if (pmove->Point.y > Maximums.y)
+            Maximums.y = pmove->Point.y;
 
         return true;
     }
@@ -394,48 +394,48 @@ public:
 // src: PC_PDB_2019 0x140297c10
 bool TESRegionPointList::IntersectsRect(const NiPoint2 &aRectMin,
                                         const NiPoint2 &aRectMax) const {
-  bool intersects = false;
+  bool bintersect = false;
   if (Validate(true)) {
     TESRegionPoint test1, test2;
-    int xMin = int(GetMinX()), xMax = int(GetMaxX());
-    int yMin = int(GetMinY()), yMax = int(GetMaxY());
-    float left = aRectMin.x, bottom = aRectMin.y;
-    float right = aRectMax.x, top = aRectMax.y;
-    if (xMin >= left && xMax < right && yMin >= bottom && yMax < top) {
-      intersects = true;
+    int ixRegionMin = int(GetMinX()), ixRegionMax = int(GetMaxX());
+    int iyRegionMin = int(GetMinY()), yMax = int(GetMaxY());
+    float fxRectMin = aRectMin.x, fyRectMin = aRectMin.y;
+    float fxRectMax = aRectMax.x, fyRectMax = aRectMax.y;
+    if (ixRegionMin >= fxRectMin && ixRegionMax < fxRectMax && iyRegionMin >= fyRectMin && yMax < fyRectMax) {
+      bintersect = true;
     } else {
-      test1.Set((left + right) * 0.5f, (bottom + top) * 0.5f);
+      test1.Set((fxRectMin + fxRectMax) * 0.5f, (fyRectMin + fyRectMax) * 0.5f);
       if (IsInsideRegion(&test1)) {
-        intersects = true;
+        bintersect = true;
       } else {
 
-        test1.Set(left, bottom);
-        test2.Set(right - 0.001f, bottom);
+        test1.Set(fxRectMin, fyRectMin);
+        test2.Set(fxRectMax - 0.001f, fyRectMin);
         if (SegmentIntersects(&test1, &test2)) {
-          intersects = true;
+          bintersect = true;
         } else {
 
-          test1.Set(left, bottom);
-          test2.Set(left, top - 0.001f);
+          test1.Set(fxRectMin, fyRectMin);
+          test2.Set(fxRectMin, fyRectMax - 0.001f);
           if (SegmentIntersects(&test1, &test2)) {
-            intersects = true;
+            bintersect = true;
           } else {
-            test1.Set(right - 0.001f, bottom);
-            test2.Set(right - 0.001f, top - 0.001f);
+            test1.Set(fxRectMax - 0.001f, fyRectMin);
+            test2.Set(fxRectMax - 0.001f, fyRectMax - 0.001f);
             if (SegmentIntersects(&test1, &test2)) {
-              intersects = true;
+              bintersect = true;
             } else {
-              test1.Set(left, top - 0.001f);
-              test2.Set(right - 0.001f, top - 0.001f);
+              test1.Set(fxRectMin, fyRectMax - 0.001f);
+              test2.Set(fxRectMax - 0.001f, fyRectMax - 0.001f);
               if (SegmentIntersects(&test1, &test2))
-                intersects = true;
+                bintersect = true;
             }
           }
         }
       }
     }
   }
-  return intersects;
+  return bintersect;
 }
 }   // namespace ns_TESRegionPointList_IntersectsRect
 
@@ -522,47 +522,47 @@ __forceinline float TESRegionPointList::GetMaxY() const
 // src: PC_PDB_2019 0x1402982e0
 bool TESRegionPointList::IsInsideRegion(const TESRegionPoint* apTest) const
 {
-    int iCrossings = 0;
+    int icrossings = 0;
 
     if (!apTest || iCount < 3)
         return false;
 
-    const float fTestX = apTest->Point.x;
-    const float fTestY = apTest->Point.y;
+    const float fxtest = apTest->Point.x;
+    const float fytest = apTest->Point.y;
 
-    if (fTestX < GetMinX() || fTestX > GetMaxX() ||
-        fTestY < GetMinY() || fTestY > GetMaxY())
+    if (fxtest < GetMinX() || fxtest > GetMaxX() ||
+        fytest < GetMinY() || fytest > GetMaxY())
         return false;
 
-    const BSSimpleList<TESRegionPoint*>* pNode = this;
-    const BSSimpleList<TESRegionPoint*>* pNext;
+    const BSSimpleList<TESRegionPoint*>* pcurrent = this;
+    const BSSimpleList<TESRegionPoint*>* pnext;
     do
     {
-        pNext = pNode->m_pkNext;
-        if (!pNext)
-            pNext = this;
-        const TESRegionPoint* pVertex1 = pNode->m_item;
-        const TESRegionPoint* pVertex2 = pNext->m_item;
+        pnext = pcurrent->m_pkNext;
+        if (!pnext)
+            pnext = this;
+        const TESRegionPoint* pcurrentItem = pcurrent->m_item;
+        const TESRegionPoint* pnextItem = pnext->m_item;
 
-        const float fX1 = pVertex1->Point.x;
-        const float fX2 = pVertex2->Point.x;
+        const float fX1 = pcurrentItem->Point.x;
+        const float fX2 = pnextItem->Point.x;
 
-        if ((fX1 > fTestX && fX2 > fTestX) ||
-            ((fX1 > fTestX || fX2 > fTestX) &&
-             TESRegionPoint::XIntercept(pVertex1, pVertex2, fTestY) > fTestX))
+        if ((fX1 > fxtest && fX2 > fxtest) ||
+            ((fX1 > fxtest || fX2 > fxtest) &&
+             TESRegionPoint::XIntercept(pcurrentItem, pnextItem, fytest) > fxtest))
         {
-            const float fY1 = pVertex1->Point.y;
-            const float fY2 = pVertex2->Point.y;
+            const float fY1 = pcurrentItem->Point.y;
+            const float fY2 = pnextItem->Point.y;
 
-            if ((fY1 > fTestY && fTestY >= fY2) ||
-                (fY1 <= fTestY && fTestY < fY2))
-                ++iCrossings;
+            if ((fY1 > fytest && fytest >= fY2) ||
+                (fY1 <= fytest && fytest < fY2))
+                ++icrossings;
         }
 
-        pNode = pNext;
-    } while (pNode != this);
+        pcurrent = pnext;
+    } while (pcurrent != this);
 
-    return iCrossings % 2 ? true : false;
+    return icrossings % 2 ? true : false;
 }
 
 // @f4 0x1402984f0  shared/regions/TESRegionPointList.cpp:846
@@ -670,23 +670,23 @@ float TESRegionPoint_GetDistanceSquared(Point* from, Point* to);
 // Returns the listed point closest to target (other than target itself), or null.
 Point* TESRegionPointList_GetNearestPoint(const TESRegionPointList* node, Point* apTest)
 {
-    Point* closest = 0;
-    float closestDistance = real_7f7fffff;
+    Point* pclosest = 0;
+    float fcurrentMin = real_7f7fffff;
     if (!apTest)
         return 0;
     for (; node && node->m_item; node = node->m_pkNext)
     {
         if (node->m_item != apTest)
         {
-            float distance = TESRegionPoint_GetDistanceSquared(node->m_item, apTest);
-            if (distance < closestDistance)
+            float fdistance = TESRegionPoint_GetDistanceSquared(node->m_item, apTest);
+            if (fdistance < fcurrentMin)
             {
-                closest = node->m_item;
-                closestDistance = distance;
+                pclosest = node->m_item;
+                fcurrentMin = fdistance;
             }
         }
     }
-    return closest;
+    return pclosest;
 }
 }   // namespace ns_TESRegionPointList_GetNearestPoint
 
@@ -704,26 +704,26 @@ float TESRegionPoint_GetDistance(void* first, void* second);
 
 float TESRegionPointList::CalcDistanceToPoint(void* apTest)
 {
-    float best = real_7f7fffff;
+    float fminDistPI = real_7f7fffff;
     float two = real_40000000;
-    bool wrapped = false;
-    TESRegionPointList* current = this;
+    bool bQuit = false;
+    TESRegionPointList* pcurrent = this;
     do
     {
-        TESRegionPointList* next = current->unk08;
-        if (next == 0) { next = this; wrapped = true; }
-        float da = TESRegionPoint_GetDistanceSquared(apTest, current->unk00);
-        float db = TESRegionPoint_GetDistanceSquared(apTest, next->unk00);
-        float len = TESRegionPoint_GetDistance(current->unk00, next->unk00);
-        float lensq = TESRegionPoint_GetDistanceSquared(current->unk00, next->unk00);
-        float proj = (lensq - db + da) / (len * two);
-        float mn = da;
-        if (!(proj < len)) mn = db;
-        else if (!(proj > 0.0f)) mn = da;
-        else mn = da - proj * proj;
-        if (mn < best) best = mn;
-        current = next;
-    } while (!wrapped);
-    return sqrtf(best);
+        TESRegionPointList* pnext = pcurrent->unk08;
+        if (pnext == 0) { pnext = this; bQuit = true; }
+        float fdistsqPV1 = TESRegionPoint_GetDistanceSquared(apTest, pcurrent->unk00);
+        float db = TESRegionPoint_GetDistanceSquared(apTest, pnext->unk00);
+        float fdistV1V2 = TESRegionPoint_GetDistance(pcurrent->unk00, pnext->unk00);
+        float fdistsqV1V2 = TESRegionPoint_GetDistanceSquared(pcurrent->unk00, pnext->unk00);
+        float proj = (fdistsqV1V2 - db + fdistsqPV1) / (fdistV1V2 * two);
+        float mn = fdistsqPV1;
+        if (!(proj < fdistV1V2)) mn = db;
+        else if (!(proj > 0.0f)) mn = fdistsqPV1;
+        else mn = fdistsqPV1 - proj * proj;
+        if (mn < fminDistPI) fminDistPI = mn;
+        pcurrent = pnext;
+    } while (!bQuit);
+    return sqrtf(fminDistPI);
 }
 }   // namespace ns_TESRegionPointList_CalcDistanceToPoint

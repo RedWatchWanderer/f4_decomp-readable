@@ -287,8 +287,8 @@ struct BGSProcessContext {
 
 extern "C" void BGSProcedureActivate_InitActorLocation(BGSProcedureActivate* self, BGSProcessContext* arContext, void* arVisitor)
 {
-    Inner* inner = arContext->rExecState;
-    void* obj40 = inner->unk40;
+    Inner* rexecState = arContext->rExecState;
+    void* obj40 = rexecState->unk40;
     bool flag = false;
     if (obj40 != nullptr) {
         VTable* vt = *reinterpret_cast<VTable**>(obj40);
@@ -298,11 +298,11 @@ extern "C" void BGSProcedureActivate_InitActorLocation(BGSProcedureActivate* sel
         VTable* vt = self->vtable;
         reinterpret_cast<void (*)(BGSProcedureActivate*, BGSProcessContext*)>(vt->func48)(self, arContext);
     }
-    void* obj40b = inner->unk40;
+    void* obj40b = rexecState->unk40;
     if (obj40b != nullptr) {
         VTable* vt = *reinterpret_cast<VTable**>(obj40b);
         if (vt->func98(obj40b)) {
-            BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, inner->unk40);
+            BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, rexecState->unk40);
         }
     }
 }
@@ -330,17 +330,17 @@ struct BGSProcessContext {
 
 extern "C" void BGSProcedureActivate_Process(BGSProcedureActivate* self, BGSProcessContext* arContext)
 {
-    Inner* inner = arContext->rExecState;
-    if (inner->unk30 != nullptr && inner->unk38 != nullptr && inner->unk40 != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(inner->unk40);
-        if (reinterpret_cast<bool(*)(void*)>(vtbl[0x13])(inner->unk40)) {
-            BGSProcedureActivateExecState_Process(inner, arContext);
+    Inner* rexecState = arContext->rExecState;
+    if (rexecState->unk30 != nullptr && rexecState->unk38 != nullptr && rexecState->unk40 != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(rexecState->unk40);
+        if (reinterpret_cast<bool(*)(void*)>(vtbl[0x13])(rexecState->unk40)) {
+            BGSProcedureActivateExecState_Process(rexecState, arContext);
             return;
         }
     }
     void** vtbl2 = *reinterpret_cast<void***>(self);
     reinterpret_cast<void(*)(void*, void*)>(vtbl2[9])(self, arContext);
-    BGSProcedureActivateExecState_Process(inner, arContext);
+    BGSProcedureActivateExecState_Process(rexecState, arContext);
 }
 }   // namespace ns_BGSProcedureActivate_Process
 

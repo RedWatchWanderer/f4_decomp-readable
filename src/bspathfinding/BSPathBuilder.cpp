@@ -1824,9 +1824,9 @@ void BSTArray<BSPathBuilderMeander::NodeData, BSScrapArrayAllocator>::ConstructI
     unsigned int aiStartIndex, unsigned int aiCount, const BSPathBuilderMeander::NodeData& aP0)
 {
     typedef BSPathBuilderMeander::NodeData Item;
-    Item* next = static_cast<Item*>(pData) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++next)
-        new (next) Item(aP0);
+    Item* ploc = static_cast<Item*>(pData) + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Item(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathBuilder
 
@@ -3473,10 +3473,10 @@ struct BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationDataArrayScrap : BS
 // Runs the destructor of count items from start (the block stays).
 void BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationDataArrayScrap::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData* item = &static_cast<BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData*>(data)[aiStartIndex];
+    BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData* ploc = &static_cast<BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->BSPathingLocation_dtor();
-        ++item;
+        ploc->BSPathingLocation_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_BSPathBuilder

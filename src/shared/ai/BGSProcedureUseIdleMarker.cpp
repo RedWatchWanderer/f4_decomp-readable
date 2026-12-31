@@ -348,15 +348,15 @@ public:
 // Uses the idle marker once its handle is valid (refreshing it once if needed), otherwise marks the procedure failed.
 void BGSProcedureUseIdleMarker::Process(BGSProcessContext& arContext)
 {
-    BGSProcedureUseIdleMarkerExecState* rExecState = arContext.rExecState;
-    if (IsHandleValid(rExecState->markerHandle))
+    BGSProcedureUseIdleMarkerExecState* rexecState = arContext.rExecState;
+    if (IsHandleValid(rexecState->markerHandle))
     {
-        BGSProcedureUseIdleMarkerExecState_Process(rExecState, &arContext);
+        BGSProcedureUseIdleMarkerExecState_Process(rexecState, &arContext);
         return;
     }
     BGSProcedureUseIdleMarker_InitExecState(&arContext);
-    if (IsHandleValid(rExecState->markerHandle))
-        BGSProcedureUseIdleMarkerExecState_Process(rExecState, &arContext);
+    if (IsHandleValid(rexecState->markerHandle))
+        BGSProcedureUseIdleMarkerExecState_Process(rexecState, &arContext);
     else
         BGSProcessContext_SetNodeFailed(&arContext);
 }
@@ -1663,10 +1663,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 
 bool BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedureUseIdleMarker(void* a_stream, TESIdleForm** a_spell)
 {
-	uint32_t formID = 0;
-	bool result = BGSLoadGameBuffer_LoadFormID(a_stream, &formID);
-	*a_spell = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(formID));
-	return result;
+	uint32_t iformID = 0;
+	bool bresult = BGSLoadGameBuffer_LoadFormID(a_stream, &iformID);
+	*a_spell = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(iformID));
+	return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedureUseIdleMarker
 

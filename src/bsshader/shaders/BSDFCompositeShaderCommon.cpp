@@ -109,130 +109,130 @@ extern bool BSShaderManager_St_bDeferredRGBSpec;   // specular output goes to it
 // Fills the define list for a deferred lighting shader technique from its flag bits and the output settings, and returns the list.
 ShaderMacro* BSDFCompositeShaderMacros_Get(uint32_t auiTechniqueID, ShaderMacro* apMacros)
 {
-    uint32_t count = 0;
+    uint32_t uicurrentMacro = 0;
 
     if (auiTechniqueID & 0x1)
     {
-        count = 1;
+        uicurrentMacro = 1;
         apMacros[0].Name = "TEXTURE";
         apMacros[0].Definition = "";
     }
     if (auiTechniqueID & 0x8)
     {
-        apMacros[count].Name = "BASE";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "BASE";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x10)
     {
-        apMacros[count].Name = "GEOMETRY";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "GEOMETRY";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x20)
     {
-        apMacros[count].Name = "ENVMAP";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "ENVMAP";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x40)
     {
-        apMacros[count].Name = "FOG";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "FOG";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x800)
     {
-        apMacros[count].Name = "SSLR";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "SSLR";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x80)
     {
-        apMacros[count].Name = "SSSSS_FIRST_PASS";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "SSSSS_FIRST_PASS";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x100)
     {
-        apMacros[count].Name = "SSSSS_SECOND_PASS";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "SSSSS_SECOND_PASS";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x10000)
     {
-        apMacros[count].Name = "TILED_LIGHTS";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "TILED_LIGHTS";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x1000)
     {
-        apMacros[count].Name = "DECAL";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "DECAL";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x2000)
     {
-        apMacros[count].Name = "DECALPROJ_NORMAL";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "DECALPROJ_NORMAL";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x4000)
     {
-        apMacros[count].Name = "DEBUG_SIMPLELIGHTING";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "DEBUG_SIMPLELIGHTING";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x20000)
     {
-        apMacros[count].Name = "WETNESS";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "WETNESS";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x40000)
     {
-        apMacros[count].Name = "PARALLAX_OCCLUSION_MAPPING";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "PARALLAX_OCCLUSION_MAPPING";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x80000)
     {
-        apMacros[count].Name = "PARALLAX_OCCLUSION_MAPPING_SHADOWS";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "PARALLAX_OCCLUSION_MAPPING_SHADOWS";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x100000)
     {
-        apMacros[count].Name = "WRITE_ALPHA_MASK";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "WRITE_ALPHA_MASK";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x8000)
     {
-        apMacros[count].Name = "UNDERWATER";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "UNDERWATER";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (auiTechniqueID & 0x200)
     {
-        apMacros[count].Name = "APPLY_AO";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "APPLY_AO";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (BSShaderManager_St_bDeferredRGBEmit)
     {
-        apMacros[count].Name = "RGBEMIT";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "RGBEMIT";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
     if (BSShaderManager_St_bDeferredRGBSpec)
     {
-        apMacros[count].Name = "RGBSPEC";
-        apMacros[count].Definition = "";
-        ++count;
+        apMacros[uicurrentMacro].Name = "RGBSPEC";
+        apMacros[uicurrentMacro].Definition = "";
+        ++uicurrentMacro;
     }
-    apMacros[count].Name = NULL;
-    apMacros[count].Definition = NULL;
+    apMacros[uicurrentMacro].Name = NULL;
+    apMacros[uicurrentMacro].Definition = NULL;
     return apMacros;
 }
 

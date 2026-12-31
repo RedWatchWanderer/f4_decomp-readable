@@ -914,10 +914,10 @@ void BSTBTreePolicy_ClearEachImpl_BGSImpactData(void* self, void* arg, bool free
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_BGSImpactData(self, base + 0x10, arg, freeNodes);
     if (freeNodes) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x30);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x30);
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
@@ -933,10 +933,10 @@ void BSTBTreePolicy_ClearEachImpl_BGSTextureSet(void* self, void* arFunctor, boo
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_BGSTextureSet(self, base + 0x10, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x30);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x30);
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
@@ -2691,18 +2691,18 @@ struct BGSMaterialTypeBGSImpactDataEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BGSMaterialTypeBGSImpactDataEntry* BGSMaterialTypeBGSImpactDataEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSImpactData(BGSMaterialTypeBGSImpactDataEntry* apTable)
 {
-    BGSMaterialTypeBGSImpactDataEntry* entry = nullptr;
+    BGSMaterialTypeBGSImpactDataEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSImpactData
 
@@ -2850,8 +2850,8 @@ void BSTScatterTableKernel_InitializeTable_BGSImpactData(ArrayObject* obj, void*
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);
@@ -2954,17 +2954,17 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_BGSTextureSet(void* pool)
 {
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
+    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    if (presult != nullptr) {
         *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x30);
+            *reinterpret_cast<void**>(presult + 0x30);
     } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
+        presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
         *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
     }
-    *reinterpret_cast<void**>(node + 0x30) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
-    return node;
+    *reinterpret_cast<void**>(presult + 0x30) = nullptr;
+    *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_BGSTextureSet
 

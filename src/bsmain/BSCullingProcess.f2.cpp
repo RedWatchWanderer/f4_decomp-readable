@@ -240,13 +240,13 @@ public:
 // src: PC_PDB_2019 0x141cce7a0
 bool BSCullingProcess::TestBaseVisibility(const NiBound& aBound) const
 {
-    const NiFrustumPlanes& kPlanes = m_bUseCustomPlanes ? m_kCustomPlanes : m_kPlanes;
+    const NiFrustumPlanes& kplanes = m_bUseCustomPlanes ? m_kCustomPlanes : m_kPlanes;
     bool bVisible = true;
     for (unsigned int i = 0; i < NiFrustumPlanes::MAX_PLANES && bVisible; ++i)
     {
-        if (kPlanes.IsPlaneActive(i))
+        if (kplanes.IsPlaneActive(i))
         {
-            bVisible = aBound.WhichSide(kPlanes.GetPlane(i)) != NiPlane::NEGATIVE_SIDE;
+            bVisible = aBound.WhichSide(kplanes.GetPlane(i)) != NiPlane::NEGATIVE_SIDE;
         }
     }
     return bVisible;
@@ -331,20 +331,20 @@ int32_t BSCullingProcess_lambda_e672c220_operator_call(Context* context, Item* i
         goto done;
     }
 
-    Node* node = item->getLinked();
-    if (node == 0)
+    Node* pnode = item->getLinked();
+    if (pnode == 0)
         goto done;
 
-    if (node->TestFlag(14))
+    if (pnode->TestFlag(14))
     {
-        Node* child = node->getChild();
-        if (child != 0)
+        Node* pfade = pnode->getChild();
+        if (pfade != 0)
         {
             if (context->unk00->unk169 != 0)
-                BSFadeNode_OnVisible_NiCamera(child, context->unk00->unk160, 0);
+                BSFadeNode_OnVisible_NiCamera(pfade, context->unk00->unk160, 0);
             else
-                BSFadeNode_OnVisibleFadeInOnly(child);
-            BSCullingGroup_AddP1FadeNode(context->unk00, child, *context->unk08);
+                BSFadeNode_OnVisibleFadeInOnly(pfade);
+            BSCullingGroup_AddP1FadeNode(context->unk00, pfade, *context->unk08);
             goto done;
         }
     }
@@ -353,7 +353,7 @@ int32_t BSCullingProcess_lambda_e672c220_operator_call(Context* context, Item* i
     Local local;
     local.unk00 = context->unk00;
     local.unk08 = &value;
-    NiNode_ForEachChild_lambda_e672c220(node, &local);
+    NiNode_ForEachChild_lambda_e672c220(pnode, &local);
 done:
     return 1;
 }
@@ -469,13 +469,13 @@ template <class F>
 BSContainer::ForEachResult NiNode::ForEachChild(const F& aFunctor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    unsigned int i = 0;
-    while (eResult == BSContainer::kContinue && i < m_kChildren.GetSize())
+    unsigned int uicurChild = 0;
+    while (eResult == BSContainer::kContinue && uicurChild < m_kChildren.GetSize())
     {
-        NiAVObject* pChild = m_kChildren.GetAt(i);
-        if (pChild)
-            eResult = aFunctor(pChild);
-        ++i;
+        NiAVObject* pchild = m_kChildren.GetAt(uicurChild);
+        if (pchild)
+            eResult = aFunctor(pchild);
+        ++uicurChild;
     }
     return eResult;
 }

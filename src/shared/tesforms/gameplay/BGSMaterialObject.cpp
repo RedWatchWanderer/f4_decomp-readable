@@ -1146,16 +1146,16 @@ struct SlotArrayOwner
 
 void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems(SlotArrayOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Slot16* slot = &owner->slots[aiStartIndex];
+    Slot16* ploc = &owner->slots[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        void* block = slot->unk00;
+        void* block = ploc->unk00;
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(block, false);
-        ++slot;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems

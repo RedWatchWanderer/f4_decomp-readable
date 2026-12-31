@@ -115,21 +115,21 @@ bool DisableHeavyItemsFunc::IsItemTooHeavy(const BGSInventoryItem& arItem, unsig
                                            unsigned int auiAmount, unsigned int& auiValidAmount,
                                            bool abIsDestPlayer) const
 {
-    float fCurrEncumbrance;
+    float fDestCurrEncumbrance;
     float fMaxEncumbrance;
     if (abIsDestPlayer) {
-        fCurrEncumbrance = fPlayerCurrEncumbrance;
+        fDestCurrEncumbrance = fPlayerCurrEncumbrance;
         fMaxEncumbrance = fPlayerMaxEncumbrance;
     } else {
-        fCurrEncumbrance = fContainerCurrEncumbrance;
+        fDestCurrEncumbrance = fContainerCurrEncumbrance;
         fMaxEncumbrance = fContainerMaxEncumbrance;
     }
 
     const TESForm* pForm = (const TESForm*)arItem.pObject;
-    float fWeight = TESWeightForm::GetFormWeight(pForm, arItem.GetInstanceData(auiStackID));
-    bool bTooHeavy = fWeight > 0.0f && (float)auiAmount * fWeight + fCurrEncumbrance > fMaxEncumbrance;
+    float fobjWeight = TESWeightForm::GetFormWeight(pForm, arItem.GetInstanceData(auiStackID));
+    bool bTooHeavy = fobjWeight > 0.0f && (float)auiAmount * fobjWeight + fDestCurrEncumbrance > fMaxEncumbrance;
     if (bTooHeavy)
-        auiValidAmount = (unsigned int)((fMaxEncumbrance - fCurrEncumbrance) / fWeight);
+        auiValidAmount = (unsigned int)((fMaxEncumbrance - fDestCurrEncumbrance) / fobjWeight);
     else
         auiValidAmount = auiAmount;
     return bTooHeavy;
@@ -965,16 +965,16 @@ uint64_t BGSInventoryItem_GetDisplayFullName_uint(uint64_t, uint32_t);
 uint32_t ContainerMenuBase_lambda_617a4a14_operator_call(uint64_t self, uint64_t apItem1, uint64_t auiStackID1, uint64_t apItem2, uint64_t auiStackID2)
 {
     uint32_t result;
-    const uint64_t callResult191 = BGSInventoryItem_GetDisplayFullName_uint(apItem1, static_cast<uint32_t>(auiStackID1));
-    const uint64_t callResult341 = BGSInventoryItem_GetDisplayFullName_uint(apItem2, static_cast<uint32_t>(auiStackID2));
-    if (!(callResult191 == 0)) {
-        if (!(callResult341 == 0)) {
-            result = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(callResult191), reinterpret_cast<const char*>(callResult341), static_cast<size_t>(0x104)));
+    const uint64_t pname1 = BGSInventoryItem_GetDisplayFullName_uint(apItem1, static_cast<uint32_t>(auiStackID1));
+    const uint64_t pname2 = BGSInventoryItem_GetDisplayFullName_uint(apItem2, static_cast<uint32_t>(auiStackID2));
+    if (!(pname1 == 0)) {
+        if (!(pname2 == 0)) {
+            result = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(pname1), reinterpret_cast<const char*>(pname2), static_cast<size_t>(0x104)));
         } else {
-            result = (static_cast<uint32_t>(callResult341) | 0xffffffffu);
+            result = (static_cast<uint32_t>(pname2) | 0xffffffffu);
         }
     } else {
-        result = static_cast<uint32_t>(callResult341 != 0);
+        result = static_cast<uint32_t>(pname2 != 0);
     }
     return result;
 }
@@ -1015,27 +1015,27 @@ Object* BGSInventoryItem_GetStackAt(void*, uint32_t);
 
 int ContainerMenuBase_lambda_0a5a10cb_operator_call(void* apArg1, void* apItem1, uint32_t auiStackID1, void* apItem2, uint32_t auiStackID2)
 {
-    int result = 0;
-    Object* stack1 = BGSInventoryItem_GetStackAt(apItem1, auiStackID1);
-    Object* stack2 = BGSInventoryItem_GetStackAt(apItem2, auiStackID2);
-    if (stack1 != 0 && stack2 != 0)
+    int iretVal = 0;
+    Object* pstack1 = BGSInventoryItem_GetStackAt(apItem1, auiStackID1);
+    Object* pstack2 = BGSInventoryItem_GetStackAt(apItem2, auiStackID2);
+    if (pstack1 != 0 && pstack2 != 0)
     {
-        unsigned int count2 = stack2->m20;
-        unsigned int count1 = stack1->m20;
+        unsigned int count2 = pstack2->m20;
+        unsigned int count1 = pstack1->m20;
         if (count2 > count1)
         {
-            result = result + 1;
+            iretVal = iretVal + 1;
         }
         else
         {
             int neg = -1;
             if (count1 > count2)
             {
-                result = neg;
+                iretVal = neg;
             }
         }
     }
-    return result;
+    return iretVal;
 }
 }   // namespace ns_ContainerMenuBase_lambda_0a5a10cb_operator_call
 
@@ -1059,12 +1059,12 @@ extern "C" int BGSInventoryItem_GetInventoryValue_uint(void* self, uint32_t a, u
 
 extern "C" int ContainerMenuBase_lambda_0310f5cb_operator_call(void* self, void* apItem1, uint32_t auiStackID1, void* apItem2, uint32_t auiStackID2)
 {
-    int uint = BGSInventoryItem_GetInventoryValue_uint(apItem1, auiStackID1, 0);
-    int uint2 = BGSInventoryItem_GetInventoryValue_uint(apItem2, auiStackID2, 0);
-    if (uint2 > uint) {
+    int ivalue1 = BGSInventoryItem_GetInventoryValue_uint(apItem1, auiStackID1, 0);
+    int ivalue2 = BGSInventoryItem_GetInventoryValue_uint(apItem2, auiStackID2, 0);
+    if (ivalue2 > ivalue1) {
         return 1;
     }
-    return (uint <= uint2) ? 0 : -1;
+    return (ivalue1 <= ivalue2) ? 0 : -1;
 }
 }   // namespace ns_ContainerMenuBase_lambda_0310f5cb_operator_call
 
@@ -1139,16 +1139,16 @@ struct ContainerMenuBaseLambda
 
 int ContainerMenuBaseLambda::ContainerMenuBase_lambda_6b86165f_operator_call(const BGSInventoryItem* apItem1, uint32_t auiStackID1, const BGSInventoryItem* apItem2, uint32_t auiStackID2) const
 {
-    TBO_InstanceData* pData1 = apItem1 ? apItem1->BGSInventoryItem_GetInstanceData(auiStackID1) : 0;
-    TBO_InstanceData* pData2 = apItem2 ? apItem2->BGSInventoryItem_GetInstanceData(auiStackID2) : 0;
+    TBO_InstanceData* pinst1 = apItem1 ? apItem1->BGSInventoryItem_GetInstanceData(auiStackID1) : 0;
+    TBO_InstanceData* pinst2 = apItem2 ? apItem2->BGSInventoryItem_GetInstanceData(auiStackID2) : 0;
     int iResult = 0;
-    if (pData1 && pData2)
+    if (pinst1 && pinst2)
     {
-        uint32_t uiValue1 = pData1->GetValue();
-        uint32_t uiValue2 = pData2->GetValue();
-        if (uiValue2 > uiValue1)
+        uint32_t ihealth1 = pinst1->GetValue();
+        uint32_t ihealth2 = pinst2->GetValue();
+        if (ihealth2 > ihealth1)
             return 1;
-        if (uiValue1 > uiValue2)
+        if (ihealth1 > ihealth2)
             iResult = -1;
     }
     return iResult;

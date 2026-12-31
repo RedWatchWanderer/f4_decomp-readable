@@ -132,14 +132,14 @@ struct BSNavmeshTriangleEdgePortal
 // src: PC_PDB_2019 0x142510040
 bool BSNavmeshTriangleEdgePortal::IsValid() const
 {
-    bool valid = true;
+    bool bvalid = true;
     if (meshID == 0)
-        valid = false;
+        bvalid = false;
     else if (triangleIndex == UINT16_MAX)
-        valid = false;
+        bvalid = false;
     else if (edgeIndex >= 3)
-        valid = false;
-    return valid;
+        bvalid = false;
+    return bvalid;
 }
 
 // @f4 0x142510070  bspathfinding/BSNavmeshPortal.cpp:103
@@ -233,10 +233,10 @@ struct BSNavmeshTriangleDoorPortal
 
 bool BSNavmeshTriangleDoorPortal::IsValid()
 {
-    bool result = true;
+    bool bvalid = true;
     if (spDoor == 0)
         return false;
     if (iOwningTriangleIndex == 0xffff)
-        result = false;
-    return result;
+        bvalid = false;
+    return bvalid;
 }

@@ -643,13 +643,13 @@ void Case0(const NiBox &kBox, int i0, int i1, int i2, float rkPnt[3], const floa
                    float &fLParam, float &rfSqrDistance) {
     float deltaI = rkPnt[i0] - kBox.extent[i0];
     float deltaJ = rkPnt[i1] - kBox.extent[i1];
-    float crossI = rkDir[i1] * deltaI;
-    float crossJ = rkDir[i0] * deltaJ;
+    float fProd0 = rkDir[i1] * deltaI;
+    float fProd1 = rkDir[i0] * deltaJ;
 
-    if (crossI >= crossJ) {
+    if (fProd0 >= fProd1) {
         rkPnt[i0] = kBox.extent[i0];
         float opposite = rkPnt[i1] + kBox.extent[i1];
-        float residual = crossI - rkDir[i0] * opposite;
+        float residual = fProd0 - rkDir[i0] * opposite;
         if (residual >= 0.0f) {
             float lengthSquared = rkDir[i0] * rkDir[i0];
             lengthSquared += rkDir[i1] * rkDir[i1];
@@ -659,13 +659,13 @@ void Case0(const NiBox &kBox, int i0, int i1, int i2, float rkPnt[3], const floa
             fLParam = -(rkDir[i0] * deltaI + rkDir[i1] * opposite) * inverse;
         } else {
             float inverse = 1.0f / rkDir[i0];
-            rkPnt[i1] -= crossI * inverse;
+            rkPnt[i1] -= fProd0 * inverse;
             fLParam = -deltaI * inverse;
         }
     } else {
         rkPnt[i1] = kBox.extent[i1];
         float opposite = rkPnt[i0] + kBox.extent[i0];
-        float residual = crossJ - rkDir[i1] * opposite;
+        float residual = fProd1 - rkDir[i1] * opposite;
         if (residual >= 0.0f) {
             float lengthSquared = rkDir[i0] * rkDir[i0];
             lengthSquared += rkDir[i1] * rkDir[i1];
@@ -675,7 +675,7 @@ void Case0(const NiBox &kBox, int i0, int i1, int i2, float rkPnt[3], const floa
             fLParam = -(rkDir[i1] * deltaJ + rkDir[i0] * opposite) * inverse;
         } else {
             float inverse = 1.0f / rkDir[i1];
-            rkPnt[i0] -= crossJ * inverse;
+            rkPnt[i0] -= fProd1 * inverse;
             fLParam = -deltaJ * inverse;
         }
     }

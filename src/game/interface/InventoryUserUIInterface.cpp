@@ -4953,9 +4953,9 @@ template<> template<>
 void BSTArray<Entry, BSTArrayHeapAllocator>::ConstructItems<const Entry&>(
     unsigned aiStartIndex, unsigned aiCount, const Entry& aP0)
 {
-    Entry* next = static_cast<Entry*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Entry(aP0);
+    Entry* ploc = static_cast<Entry*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Entry(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_float_TESForm
 
@@ -5913,22 +5913,22 @@ void InventoryUserUIInterface_lambda_e5574e48_operator_call(Output* output, void
 // Casts the form, passes a target and a value to the output.
 void TESEnchantableForm_ForEachEnchantingOnForm_lambda_e5574e48(TESForm* apForm, ExtraDataList* apExtra, TBO_InstanceData* apData, Output* arFunc)
 {
-    TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(apForm);
-    if (enchantable) {
+    TESEnchantableForm* pEF = dynamic_cast<TESEnchantableForm*>(apForm);
+    if (pEF) {
         if (!apData && apExtra) {
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* target = apData->GetTarget();
-            if (target) {
-                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e5574e48(target, arFunc);
+            void* pencharray = apData->GetTarget();
+            if (pencharray) {
+                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e5574e48(pencharray, arFunc);
             }
         }
-        void* value = enchantable->field_08;
-        if (!value && apExtra) {
-            value = ExtraDataList_GetEnchantment(apExtra);
+        void* pench = pEF->field_08;
+        if (!pench && apExtra) {
+            pench = ExtraDataList_GetEnchantment(apExtra);
         }
-        InventoryUserUIInterface_lambda_e5574e48_operator_call(arFunc, value);
+        InventoryUserUIInterface_lambda_e5574e48_operator_call(arFunc, pench);
     }
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_e5574e48
@@ -7844,9 +7844,9 @@ template<>
 // src: PC_PDB_2019 0x140af7d80
 void BSTArray<String, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    String* item = static_cast<String*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++item)
-        item->~String();
+    String* ploc = static_cast<String*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~String();
 }
 }   // namespace ns_BSTArray_DestructItems_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator
 

@@ -2886,15 +2886,15 @@ extern "C" void TESRace_SetCanUseEquipType(TESRace* rcx, uint32_t auiEquipType, 
     };
 
     TargetStruct* target = (TargetStruct*)rcx;
-    uint32_t mask = 1 << auiEquipType;
+    uint32_t uimask = 1 << auiEquipType;
 
     if (abValue != 0)
     {
-        target->value |= mask;
+        target->value |= uimask;
     }
     else
     {
-        target->value &= ~mask;
+        target->value &= ~uimask;
     }
 }
 }   // namespace ns_TESRace_SetCanUseEquipType
@@ -4298,13 +4298,13 @@ struct TESRace {
 int BSFixedString_QLength(void** slot);
 
 uint32_t TESRace::GetBipedObjectCount() {
-    uint32_t matches = 0;
+    uint32_t icount = 0;
     for (uint32_t index = 0; index < 32; ++index) {
         if (BSFixedString_QLength(&slots[index]) != 0) {
-            ++matches;
+            ++icount;
         }
     }
-    return matches;
+    return icount;
 }
 }   // namespace ns_TESRace_GetBipedObjectCount
 
@@ -12843,7 +12843,7 @@ struct ScatterTable
 
 ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_Slider(ScatterEntry* apTable)
 {
-    ScatterEntry* available = 0;
+    ScatterEntry* presult = 0;
     const uint32_t freeSlots = freeCount;
     if (freeSlots)
     {
@@ -12851,13 +12851,13 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_Slider(ScatterEntr
         do
         {
             freeHint = (freeHint - 1) & mask;
-            ScatterEntry* candidate = &apTable[freeHint];
-            if (!candidate->next)
-                available = candidate;
-        } while (!available);
+            ScatterEntry* pentry = &apTable[freeHint];
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         freeCount = freeSlots - 1;
     }
-    return available;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Slider
 
@@ -12882,20 +12882,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESRace(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESRace
 
@@ -12920,20 +12920,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BONE_MODIFIER_MIN_MAX(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BONE_MODIFIER_MIN_MAX
 
@@ -12958,20 +12958,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BoneBaseScales(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BoneBaseScales
 

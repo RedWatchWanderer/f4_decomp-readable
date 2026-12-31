@@ -79,48 +79,48 @@ BSResource::FileID::FileID(const char* apPath)
 	: uiFile(0)
 	, uiExt(0)
 {
-	const RemapTable& kTable = BSTSingletonImplicit<RemapTable>::QInstance();  // src: reasoned (remap table reference)
+	const RemapTable& premap = BSTSingletonImplicit<RemapTable>::QInstance();  // src: reasoned (remap table reference)
 	const char* pCur = apPath;  // src: reasoned (scan position); Q14: own scan pointer copy, picks the register order
-	const char* pStart = apPath;  // src: reasoned (start of the not yet hashed part)
+	const char* pext = apPath;  // src: reasoned (start of the not yet hashed part)
 	const unsigned int* __restrict puiCRCTable = 0;  // src: reasoned (CRC table pointer)
 	unsigned int uiCRC = 0;  // src: reasoned (running file name CRC)
-	unsigned int uiExtension = 0;  // src: reasoned (packed extension chars)
+	unsigned int uiext = 0;  // src: reasoned (packed extension chars)
 	BSCRC32::GetCRCTable(puiCRCTable);
 	for (int iChar = *pCur; iChar; iChar = *++pCur)  // src: reasoned (current char)
 	{
 		if (iChar == '.')
 		{
-			while (pStart < pCur)
+			while (pext < pCur)
 			{
-				const int iRemap = kTable.TableA[*pStart++];  // src: reasoned (remapped char)
-				uiCRC = (uiCRC >> 8) ^ puiCRCTable[(iRemap ^ uiCRC) & 0xFF];
+				const int cc = premap.TableA[*pext++];  // src: reasoned (remapped char)
+				uiCRC = (uiCRC >> 8) ^ puiCRCTable[(cc ^ uiCRC) & 0xFF];
 			}
 		}
 	}
 	uiFile = uiCRC;
-	if (pStart < pCur)
+	if (pext < pCur)
 	{
-		const int iDot = *pStart++;  // src: reasoned (char after the file name)
+		const int iDot = *pext++;  // src: reasoned (char after the file name)
 		if (iDot == '.')
 		{
-			if (pStart < pCur)
+			if (pext < pCur)
 			{
-				uiExtension = kTable.TableA[*pStart++];
-				if (pStart < pCur)
+				uiext = premap.TableA[*pext++];
+				if (pext < pCur)
 				{
-					uiExtension |= kTable.TableA[*pStart++] << 8;
-					if (pStart < pCur)
+					uiext |= premap.TableA[*pext++] << 8;
+					if (pext < pCur)
 					{
-						uiExtension |= kTable.TableA[*pStart++] << 16;
-						if (pStart < pCur)
+						uiext |= premap.TableA[*pext++] << 16;
+						if (pext < pCur)
 						{
-							uiExtension |= kTable.TableA[*pStart] << 24;
+							uiext |= premap.TableA[*pext] << 24;
 						}
 					}
 				}
 			}
 		}
-		uiExt = uiExtension;
+		uiExt = uiext;
 	}
 }
 }   // namespace ns_BSResource_FileID_ctor_char
@@ -217,18 +217,18 @@ void BSResource_ID_GenerateFromPath(ID& aResult, const char* __restrict apPath)
 {
     int c = static_cast<signed char>(*apPath);
     const char* pFile = apPath;
-    const char* pSeparator = apPath;
-    const char* pExtension = apPath;
+    const char* ppath = apPath;
+    const char* pext = apPath;
 
     if ((&c)[0] != 0) {
         do {
             switch (c) {
             case '.':
-                pExtension = pFile;
+                pext = pFile;
                 break;
             case '/':
             case '\\':
-                pSeparator = pFile;
+                ppath = pFile;
                 break;
             }
             c = static_cast<signed char>(pFile[1]);
@@ -237,49 +237,49 @@ void BSResource_ID_GenerateFromPath(ID& aResult, const char* __restrict apPath)
 
         if (pFile > apPath) {
             uint32_t uifile = 0;
-            uint32_t uiExt = 0;
-            const char* remap = BSTSingletonImplicit_BSResource_RemapTable_QInstance();
+            uint32_t uiext = 0;
+            const char* premap = BSTSingletonImplicit_BSResource_RemapTable_QInstance();
 
-            c = static_cast<signed char>(*pSeparator);
+            c = static_cast<signed char>(*ppath);
             if (c == '\\' || c == '/') {
-                BSCRC32_GenerateCRC_char_uint64(aResult.uiDir, apPath, static_cast<uint32_t>(pSeparator - apPath), remap, 0);
-                c = static_cast<signed char>(pSeparator[1]);
-                ++pSeparator;
+                BSCRC32_GenerateCRC_char_uint64(aResult.uiDir, apPath, static_cast<uint32_t>(ppath - apPath), premap, 0);
+                c = static_cast<signed char>(ppath[1]);
+                ++ppath;
             }
 
             if (c != '.' && c != 0) {
                 uint32_t end = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pFile));
-                if (pExtension > pSeparator) {
-                    end = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pExtension));
+                if (pext > ppath) {
+                    end = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pext));
                 }
-                BSCRC32_GenerateCRC_char_uint64(uifile, pSeparator,
-                    static_cast<uint32_t>(end - static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pSeparator))),
-                    remap, 0);
+                BSCRC32_GenerateCRC_char_uint64(uifile, ppath,
+                    static_cast<uint32_t>(end - static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ppath))),
+                    premap, 0);
             }
 
-            c = static_cast<signed char>(*pExtension);
-            ++pExtension;
-            if (c == '.' && pExtension < pFile) {
-                uiExt = static_cast<uint32_t>(static_cast<int32_t>(
-                    static_cast<signed char>(remap[static_cast<signed char>(*pExtension)])));
-                ++pExtension;
-                if (pExtension < pFile) {
-                    uiExt |= static_cast<uint32_t>(static_cast<int32_t>(
-                        static_cast<signed char>(remap[static_cast<signed char>(*pExtension)]))) << 8;
-                    ++pExtension;
-                    if (pExtension < pFile) {
-                        uiExt |= static_cast<uint32_t>(static_cast<int32_t>(
-                            static_cast<signed char>(remap[static_cast<signed char>(*pExtension)]))) << 16;
-                        ++pExtension;
-                        if (pExtension < pFile) {
-                            uiExt |= static_cast<uint32_t>(static_cast<int32_t>(
-                                static_cast<signed char>(remap[static_cast<signed char>(*pExtension)]))) << 24;
+            c = static_cast<signed char>(*pext);
+            ++pext;
+            if (c == '.' && pext < pFile) {
+                uiext = static_cast<uint32_t>(static_cast<int32_t>(
+                    static_cast<signed char>(premap[static_cast<signed char>(*pext)])));
+                ++pext;
+                if (pext < pFile) {
+                    uiext |= static_cast<uint32_t>(static_cast<int32_t>(
+                        static_cast<signed char>(premap[static_cast<signed char>(*pext)]))) << 8;
+                    ++pext;
+                    if (pext < pFile) {
+                        uiext |= static_cast<uint32_t>(static_cast<int32_t>(
+                            static_cast<signed char>(premap[static_cast<signed char>(*pext)]))) << 16;
+                        ++pext;
+                        if (pext < pFile) {
+                            uiext |= static_cast<uint32_t>(static_cast<int32_t>(
+                                static_cast<signed char>(premap[static_cast<signed char>(*pext)]))) << 24;
                         }
                     }
                 }
             }
 
-            aResult.uiExt = uiExt;
+            aResult.uiExt = uiext;
             aResult.uiFile = uifile;
         }
     }

@@ -665,12 +665,12 @@ private:
 // src: PC_PDB_2019 0x141e17f30
 void hknpBSQuadOrientationCollector::addHit(const hknpCollisionResult& arHit)
 {
-    const hkPadSpu<hkUint32> filterInfo = arHit.m_hitBodyInfo.m_collisionFilterInfo;
+    const hkPadSpu<hkUint32> bodyFilter = arHit.m_hitBodyInfo.m_collisionFilterInfo;
     const hknpBody& body = m_world->getWorld()->getBody(arHit.m_hitBodyInfo.m_bodyId);
     if (body.isTriggerVolume())
         return;
 
-    switch (static_cast<CollisionLayer>(filterInfo.val() & LAYER_MASK))
+    switch (static_cast<CollisionLayer>(bodyFilter.val() & LAYER_MASK))
     {
     case CLUTTER:
     case WEAPON:

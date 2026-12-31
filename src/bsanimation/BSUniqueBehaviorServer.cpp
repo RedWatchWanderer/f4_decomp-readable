@@ -2533,11 +2533,11 @@ void BSTSmartPointer_operator_assign_hkbBehaviorGraph(void*, void*);
 void BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRefCount(void*, void*);
 bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTSmartPointerHavokRefCount(Context* context, void* apObj)
 {
-    void* item = BSTLocklessQueue_PtrMultiProdCons_Next_BSTSmartPointerHavokRefCount(&context->pool);
-    if (!item)
+    void* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_Next_BSTSmartPointerHavokRefCount(&context->pool);
+    if (!pallocedObj)
         return false;
-    BSTSmartPointer_operator_assign_hkbBehaviorGraph(item, apObj);
-    BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRefCount(&context->collection, item);
+    BSTSmartPointer_operator_assign_hkbBehaviorGraph(pallocedObj, apObj);
+    BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRefCount(&context->collection, pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTSmartPointerHavokRefCount
@@ -2652,9 +2652,9 @@ bool CleanupQueue_CleanNextItem_BehaviorGraphQueuePolicy(CleanupQueue* self)
 {
     BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> topItem;
     topItem.pPtr = 0;
-    const bool popped = QueueWithOverflow_Pop_hkbBehaviorGraph(&self->ItemQueue, &topItem);
+    const bool bretVal = QueueWithOverflow_Pop_hkbBehaviorGraph(&self->ItemQueue, &topItem);
     topItem.release();
-    return popped;
+    return bretVal;
 }
 }   // namespace ns_CleanupQueue_CleanNextItem_BehaviorGraphQueuePolicy
 
@@ -3287,18 +3287,18 @@ struct HkbBehaviorGraphHkbBehaviorGraphEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 HkbBehaviorGraphHkbBehaviorGraphEntry* HkbBehaviorGraphHkbBehaviorGraphEntryKernel::GetNewEntry(HkbBehaviorGraphHkbBehaviorGraphEntry* entries)
 {
-    HkbBehaviorGraphHkbBehaviorGraphEntry* entry = nullptr;
+    HkbBehaviorGraphHkbBehaviorGraphEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x14171a3b0  bscore/BSTScatterTable.h:236
@@ -3319,18 +3319,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_UniqueBehaviorServerHelper(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_UniqueBehaviorServerHelper
 
@@ -3381,11 +3381,11 @@ bool HasRingEntries128WithPendingAtE38(const int* fields) {
     const int to = fields[448];
     const int from = fields[384];
     const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
+    bool bretVal = count > 0;
+    if (!bretVal) {
+        bretVal = fields[910] != 0;
     }
-    return present;
+    return bretVal;
 }
 }   // namespace ns_QueueWithOverflow_HasItems_BSTSmartPointerHavokRefCount
 
@@ -3689,32 +3689,32 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0x7f);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0x7f);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0x7f] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSTSmartPointerHavokRefCount
 

@@ -65,17 +65,17 @@ bool getBestFitPlane(unsigned int vcount, const float* points, unsigned int vstr
         source += vstride;
     }
 
-    float reciprocal = 1.0f / weightTotal;
-    originX *= reciprocal;
-    originY *= reciprocal;
-    originZ *= reciprocal;
+    float recip = 1.0f / weightTotal;
+    originX *= recip;
+    originY *= recip;
+    originZ *= recip;
 
-    float sumXX = 0;
-    float sumXY = 0;
-    float sumXZ = 0;
-    float sumYY = 0;
-    float sumYZ = 0;
-    float sumZZ = 0;
+    float fSumXX = 0;
+    float fSumXY = 0;
+    float fSumXZ = 0;
+    float fSumYY = 0;
+    float fSumYZ = 0;
+    float fSumZZ = 0;
 
     source = (const char*)points;
     weightSource = (const char*)weights;
@@ -91,32 +91,32 @@ bool getBestFitPlane(unsigned int vcount, const float* points, unsigned int vstr
         float diffX = weight * (point[0] - originX);
         float diffY = weight * (point[1] - originY);
         float diffZ = weight * (point[2] - originZ);
-        sumXX += diffX * diffX;
-        sumXY += diffX * diffY;
-        sumXZ += diffX * diffZ;
-        sumYY += diffY * diffY;
-        sumYZ += diffY * diffZ;
-        sumZZ += diffZ * diffZ;
+        fSumXX += diffX * diffX;
+        fSumXY += diffX * diffY;
+        fSumXZ += diffX * diffZ;
+        fSumYY += diffY * diffY;
+        fSumYZ += diffY * diffZ;
+        fSumZZ += diffZ * diffZ;
         source += vstride;
     }
 
-    sumXX *= reciprocal;
-    sumXY *= reciprocal;
-    sumXZ *= reciprocal;
-    sumYY *= reciprocal;
-    sumYZ *= reciprocal;
-    sumZZ *= reciprocal;
+    fSumXX *= recip;
+    fSumXY *= recip;
+    fSumXZ *= recip;
+    fSumYY *= recip;
+    fSumYZ *= recip;
+    fSumZZ *= recip;
 
     SinglePrecision::Eigen kES;
-    kES.mElement[0][0] = sumXX;
-    kES.mElement[0][1] = sumXY;
-    kES.mElement[0][2] = sumXZ;
-    kES.mElement[1][0] = sumXY;
-    kES.mElement[1][1] = sumYY;
-    kES.mElement[1][2] = sumYZ;
-    kES.mElement[2][0] = sumXZ;
-    kES.mElement[2][1] = sumYZ;
-    kES.mElement[2][2] = sumZZ;
+    kES.mElement[0][0] = fSumXX;
+    kES.mElement[0][1] = fSumXY;
+    kES.mElement[0][2] = fSumXZ;
+    kES.mElement[1][0] = fSumXY;
+    kES.mElement[1][1] = fSumYY;
+    kES.mElement[1][2] = fSumYZ;
+    kES.mElement[2][0] = fSumXZ;
+    kES.mElement[2][1] = fSumYZ;
+    kES.mElement[2][2] = fSumZZ;
     kES.DecrSortEigenStuff();
 
     float normalX = kES.mElement[0][2];

@@ -2252,9 +2252,9 @@ template <class T, class Allocator>
 template <class P0>
 void BSTArray<T, Allocator>::ConstructItems(uint32_t aiStartIndex, uint32_t aiCount, P0 aP0)
 {
-	T* item = static_cast<T*>(this->data) + aiStartIndex;
-	for (uint32_t i = 0; i < aiCount; ++i, ++item) {
-		new (item) T(aP0);
+	T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+	for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
+		new (ploc) T(aP0);
 	}
 }
 
@@ -2286,9 +2286,9 @@ template<> template<>
 void BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator>::ConstructItems<const BSNavmeshWaypoint&>(
     unsigned aiStartIndex, unsigned aiCount, const BSNavmeshWaypoint& aP0)
 {
-    BSNavmeshWaypoint* next = static_cast<BSNavmeshWaypoint*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSNavmeshWaypoint(aP0);
+    BSNavmeshWaypoint* ploc = static_cast<BSNavmeshWaypoint*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSNavmeshWaypoint(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSNavmeshWaypoint
 
@@ -4610,14 +4610,14 @@ RefPtr* RefPtr::BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operato
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSNavmeshObstacleData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -4627,14 +4627,14 @@ OwnedRef** NiPointer_BSNavmeshObstacleData_operator_assign(OwnedRef** destinatio
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSNavmeshObstacleUndoData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -6038,9 +6038,9 @@ struct ClosedDoorArrayData
 // Builds new entries in place; called by BSTArray<BSNavmeshClosedDoorInfo>::SetSize when the array grows.
 void BSTArray_ConstructDefaultItems_BSNavmeshClosedDoorInfo(ClosedDoorArrayData* doors, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    BSNavmeshClosedDoorInfo* door = doors->items + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++door)
-        new (door) BSNavmeshClosedDoorInfo();
+    BSNavmeshClosedDoorInfo* ploc = doors->items + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSNavmeshClosedDoorInfo();
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshClosedDoorInfo
 
@@ -6117,18 +6117,18 @@ struct DoorPortalArray : BSTArrayHeapAllocator, BSTArrayBase
 
 void DoorPortalArray::BSTArray_ConstructDefaultItems_BSNavmeshTriangleDoorPortal(unsigned int aiStartIndex, unsigned int aiCount)
 {
-    BSNavmeshTriangleDoorPortal* items = (BSNavmeshTriangleDoorPortal*)data + aiStartIndex;
+    BSNavmeshTriangleDoorPortal* ploc = (BSNavmeshTriangleDoorPortal*)data + aiStartIndex;
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
         do
         {
-            if (items != nullptr)
+            if (ploc != nullptr)
             {
-                items->spDoor = nullptr;
-                items->iOwningTriangleIndex = (uint16_t)0xFFFF;
+                ploc->spDoor = nullptr;
+                ploc->iOwningTriangleIndex = (uint16_t)0xFFFF;
             }
-            ++items;
+            ++ploc;
             --remaining;
         } while (remaining != 0);
     }
@@ -6522,19 +6522,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_ushort_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ushort_BSTScatterTableHeapAllocator
 
@@ -6559,20 +6559,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_ushort_BSNavmeshObstacleData(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ushort_BSNavmeshObstacleData
 
@@ -6597,20 +6597,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSTArray_ushort(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTArray_ushort
 
@@ -7369,9 +7369,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFun
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_ushort(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_ushort
 

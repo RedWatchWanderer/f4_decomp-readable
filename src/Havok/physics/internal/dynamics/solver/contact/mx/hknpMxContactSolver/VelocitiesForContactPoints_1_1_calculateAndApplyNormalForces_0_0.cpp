@@ -105,9 +105,9 @@ template <>
 template <>
 void VelocitiesForContactPoints<1, 1>::calculateAndApplyNormalForces<0, 0>(
     int contactPointIdx, const hkVector4fComparison *__restrict filter, hkVector4f *__restrict maxDv) {
-    hkVector4f angularA, angularB;
+    hkVector4f angular0, angularB;
     hkSimdFloat32 rhs, impulseApplied, maxcheck;
-    hkSimdFloat32 dv = getLinearDv0ForBatch(contactPointIdx, angularA, angularB);
+    hkSimdFloat32 dv = getLinearDv0ForBatch(contactPointIdx, angular0, angularB);
     rhs.load<1>(m_jac->m_contactPointData[contactPointIdx].m_rhs);
     rhs.sub(dv);
     impulseApplied.load<1>(m_temps->m_impulseApplied[contactPointIdx]);
@@ -120,7 +120,7 @@ void VelocitiesForContactPoints<1, 1>::calculateAndApplyNormalForces<0, 0>(
         effMass.load<1>(m_jac->m_contactPointData[contactPointIdx].m_effectiveMass);
         impulse.setMax(lower, effMass * rhs);
         clipImpulse(impulse);
-        applyImpulseBatch(angularA, angularB, impulse);
+        applyImpulseBatch(angular0, angularB, impulse);
         (impulseApplied + impulse).store<1>(m_temps->m_impulseApplied[contactPointIdx]);
     }
 }

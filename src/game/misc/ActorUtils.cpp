@@ -245,8 +245,8 @@ bool TESObjectREFR_HasObjectId(void* owner, uint32_t formID, void* extra);
 // src: reasoned name (the tracked form is active and known to the owner)
 bool IsTrackedFormActiveForOwner(void* arActor)
 {
-    TrackedForm* form = StimpakObject_pForm;
-    if (form && form->vtable->IsActive(form) && TESObjectREFR_HasObjectId(arActor, form->formID, 0)) {
+    TrackedForm* pstimpak = StimpakObject_pForm;
+    if (pstimpak && pstimpak->vtable->IsActive(pstimpak) && TESObjectREFR_HasObjectId(arActor, pstimpak->formID, 0)) {
         return true;
     }
     return false;
@@ -568,8 +568,8 @@ struct TESObjectREFR
 // Whether the reference belongs to the running current quest.
 bool TESObjectREFR::ActorUtils_HasRepairKits()
 {
-    TESForm* quest = RepairKitObject_pForm;
-    if (quest && quest->IsRunning() && TESObjectREFR_HasObjectId(quest->iFormID, NULL))
+    TESForm* prepairKit = RepairKitObject_pForm;
+    if (prepairKit && prepairKit->IsRunning() && TESObjectREFR_HasObjectId(prepairKit->iFormID, NULL))
         return true;
     return false;
 }
@@ -4841,7 +4841,7 @@ namespace ns_BSTScatterTableKernel_GetNewEntry_BGSDamageType {
 
 HashEntry* BSTScatterTableKernel_GetNewEntry_BGSDamageType(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* freeEntry = nullptr;
+    HashEntry* presult = nullptr;
     const uint32_t freeCount = table->freeCount;
     if (freeCount != 0)
     {
@@ -4852,13 +4852,13 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BGSDamageType(HashTable* table, Has
             const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
-            HashEntry* entry = &apTable[index];
-            freeEntry = entry->next == nullptr ? entry : freeEntry;
+            HashEntry* pentry = &apTable[index];
+            presult = pentry->next == nullptr ? pentry : presult;
         }
-        while (freeEntry == nullptr);
+        while (presult == nullptr);
         table->freeCount = freeCount - 1;
     }
-    return freeEntry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSDamageType
 

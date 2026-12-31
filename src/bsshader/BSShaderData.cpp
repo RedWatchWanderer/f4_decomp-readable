@@ -376,16 +376,16 @@ extern void BSShaderProperty_SetFlag(BSShaderProperty *, unsigned int, bool);
 
 void BSShaderData_SetupShaderFlags(BSShaderData &options, BSShaderProperty *apShaderProp,
                    NiAVObject *apObject, bool abCheckVertexColors, bool abSwap) {
-  bool skinned = false;
+  bool bskinned = false;
   if (apObject) {
     if (apObject->dispatch->asNiTriShape(apObject)) {
       NiTriShape *geometry = static_cast<NiTriShape *>(apObject);
-      skinned = geometry->skin != 0;
+      bskinned = geometry->skin != 0;
       if (abCheckVertexColors)
         options.bVertexColors = geometry->data->colors != 0;
     } else if (apObject->dispatch->asTriShape(apObject)) {
       BSTriShape *geometry = static_cast<BSTriShape *>(apObject);
-      skinned = geometry->skin != 0;
+      bskinned = geometry->skin != 0;
       if (abCheckVertexColors)
         options.bVertexColors = geometry->ColorOffset() != 0;
     }
@@ -394,7 +394,7 @@ void BSShaderData_SetupShaderFlags(BSShaderData &options, BSShaderProperty *apSh
     else
       apObject->m_uFlags &= ~(1ULL << 48);
   }
-  BSShaderProperty_SetFlag(apShaderProp, 1, skinned);
+  BSShaderProperty_SetFlag(apShaderProp, 1, bskinned);
   if (abCheckVertexColors)
     BSShaderProperty_SetFlag(apShaderProp, 37, options.bVertexColors);
   BSShaderProperty_SetFlag(apShaderProp, 7,
@@ -2560,23 +2560,23 @@ extern float real_3b808081;
 
 float ParseColorHelper(const uint8_t* apColorDef)
 {
-    uint8_t high = apColorDef[1];
-    if ((uint8_t)(high - 'A') <= 5)
-        high = (uint8_t)(high + 0xC9);
-    else if ((uint8_t)(high - 'a') <= 5)
-        high = (uint8_t)(high + 0xA9);
+    uint8_t ones = apColorDef[1];
+    if ((uint8_t)(ones - 'A') <= 5)
+        ones = (uint8_t)(ones + 0xC9);
+    else if ((uint8_t)(ones - 'a') <= 5)
+        ones = (uint8_t)(ones + 0xA9);
     else
-        high = (uint8_t)(high + 0xD0);
+        ones = (uint8_t)(ones + 0xD0);
 
-    uint8_t low = apColorDef[0];
-    if ((uint8_t)(low - 'A') <= 5)
-        low = (uint8_t)(low + 0xC9);
-    else if ((uint8_t)(low - 'a') <= 5)
-        low = (uint8_t)(low + 0xA9);
+    uint8_t sixteens = apColorDef[0];
+    if ((uint8_t)(sixteens - 'A') <= 5)
+        sixteens = (uint8_t)(sixteens + 0xC9);
+    else if ((uint8_t)(sixteens - 'a') <= 5)
+        sixteens = (uint8_t)(sixteens + 0xA9);
     else
-        low = (uint8_t)(low + 0xD0);
+        sixteens = (uint8_t)(sixteens + 0xD0);
 
-    int value = ((int8_t)low << 4) + (int8_t)high;
+    int value = ((int8_t)sixteens << 4) + (int8_t)ones;
     return (float)value * real_3b808081;
 }
 }   // namespace ns_ParseColorHelper
@@ -4486,14 +4486,14 @@ int TraverseScenegraphGeometries(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->IsGeometry()) {
-            BSShaderData_LoadAndApplyMaterialData(leaf);
-        } else if (Node* node = apAVObject->unk20()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
+            BSShaderData_LoadAndApplyMaterialData(pgeom);
+        } else if (Node* pnode = apAVObject->unk20()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = node->children[i];
+                NiAVObject* child = pnode->children[i];
                 result = TraverseScenegraphGeometries(child, visitor);
             }
         }

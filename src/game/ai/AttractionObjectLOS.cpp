@@ -875,14 +875,14 @@ void Table::BSTScatterTableBase_dtor_AttractionObjectLOSUtils() throw()
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -908,14 +908,14 @@ struct NiPointer {
 // stores it and drops the old reference, deleting the old object when it was the last.
 NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2(NiPointer* self, NiRefObject* apObject)
 {
-    NiRefObject* old = self->object;
-    if (old != apObject) {
+    NiRefObject* ptmp = self->object;
+    if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->refCount);
         }
         self->object = apObject;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+            ptmp->DeleteThis();
         }
     }
     return self;
@@ -1134,12 +1134,12 @@ struct CountedSlotArray {
 // releasing its reference).
 void BSTArray_DestructItems_AttractionObjectLOSUtils(CountedSlotArray* array, uint32_t index, uint32_t count)
 {
-    CountedSlot* slot = array->data + index;
+    CountedSlot* ploc = array->data + index;
     if (count) {
         uint64_t i = count;
         do {
-            slot->~CountedSlot();
-            ++slot;
+            ploc->~CountedSlot();
+            ++ploc;
         } while (--i);
     }
 }
@@ -1257,18 +1257,18 @@ struct UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntryKernel::GetNewEntry(UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* entries)
 {
-    UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* entry = nullptr;
+    UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x140836dd0  bscore/BSTArray.inl:745

@@ -890,10 +890,10 @@ void BSTBTreePolicy_ClearEachImpl_uint64_BSTScrapSet(void* self, void* arFunctor
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(self, base + 0x10, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x30);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x30);
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
@@ -922,25 +922,25 @@ extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node
 // Recursively releases a node and its children, either freeing or recycling it.
 void BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* node = *appNode;
-    if (node != 0) {
-        unsigned int count = node->count;
-        if (count != 0) {
-            TreeNode** child = node->children;
+    TreeNode* pnode = *appNode;
+    if (pnode != 0) {
+        unsigned int uientry = pnode->count;
+        if (uientry != 0) {
+            TreeNode** ppcurr = pnode->children;
             do {
-                BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(owner, child, arFunctor, abFreeMemory);
-                ++child;
-                --count;
-            } while (count != 0);
-            BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(owner, child, arFunctor, abFreeMemory);
+                BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(owner, ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
+                --uientry;
+            } while (uientry != 0);
+            BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(owner, ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(owner, node);
+            BSTObjectArenaScrapAlloc_Deallocate(owner, pnode);
             owner->total -= 6;
         } else {
-            node->children[0] = owner->free_list;
-            node->count = 0;
-            owner->free_list = node;
+            pnode->children[0] = owner->free_list;
+            pnode->count = 0;
+            owner->free_list = pnode;
         }
     }
     *appNode = 0;
@@ -2933,17 +2933,17 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_uint64_BSTScrapSet(void* pool)
 {
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
+    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    if (presult != nullptr) {
         *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x30);
+            *reinterpret_cast<void**>(presult + 0x30);
     } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
+        presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
         *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
     }
-    *reinterpret_cast<void**>(node + 0x30) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
-    return node;
+    *reinterpret_cast<void**>(presult + 0x30) = nullptr;
+    *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_uint64_BSTScrapSet
 

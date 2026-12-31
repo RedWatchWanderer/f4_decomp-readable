@@ -132,12 +132,12 @@ bool NavmeshSearchHideFilter::CanCrossEdge(const NavmeshSearchTraversalData& arT
     // Cost for staying close to the threat (flat distance, falls off over 512 units).
     float fDeltaX = arTraversalData.ToNodeCenter.x - rThreatLocation.x;
     float fDeltaY = arTraversalData.ToNodeCenter.y - rThreatLocation.y;
-    float fNearCost = 1.0f - sqrtf(fDeltaX * fDeltaX + fDeltaY * fDeltaY) * (1.0f / 512.0f);
-    if (fNearCost <= 0.0f)
+    float fpositionalPenalty = 1.0f - sqrtf(fDeltaX * fDeltaX + fDeltaY * fDeltaY) * (1.0f / 512.0f);
+    if (fpositionalPenalty <= 0.0f)
     {
-        fNearCost = 0.0f;
+        fpositionalPenalty = 0.0f;
     }
-    arfInOutCost += fNearCost;
+    arfInOutCost += fpositionalPenalty;
 
     // Cost for moving toward the threat.
     NiPoint3 edgeVector = arTraversalData.ToNodeCenter - arTraversalData.FromNodeCenter;

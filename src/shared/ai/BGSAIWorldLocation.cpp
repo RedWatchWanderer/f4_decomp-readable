@@ -2810,20 +2810,20 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* arena, HandleStateWo
 // Moves the handle out of its pending state; non-zero when it ends up free.
 uint32_t BSResource_EntryDB_BShkbHkxDB_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
-    HandleStateWord* object = *arHandle;
-    uint32_t result = 0;
+    HandleStateWord* pentry = *arHandle;
+    uint32_t eresult = 0;
 
-    uint32_t state = object->state0c & 0x70000000;
+    uint32_t state = pentry->state0c & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(arena + 0x100, object);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(arena + 0x100, pentry);
 
-        state = object->state0c & 0x70000000;
+        state = pentry->state0c & 0x70000000;
         if (state != 0x30000000 && state != 0x40000000)
-            result = 1;
+            eresult = 1;
     }
 
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_Force
 
@@ -3347,10 +3347,10 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 // yields while spinning, sleeps a millisecond once the spin budget is spent.
 void BSNonReentrantSpinLock_Lock(BSSpinLock* lock)
 {
-    uint32_t spinCount = 0;
+    uint32_t sleeper = 0;
     while (_InterlockedCompareExchange((long*)&lock->owningThread, 1, 0) != 0) {
-        if (spinCount < 10000) {
-            ++spinCount;
+        if (sleeper < 10000) {
+            ++sleeper;
             Sleep(0);
         } else {
             Sleep(1);
@@ -3375,32 +3375,32 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0x7fff);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0x7fff);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0x7fff] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 
 // @f4 0x140004df0  bscore/bstlocklessqueue.h:289
@@ -3420,29 +3420,29 @@ struct PointerRingQueue {
 void* PopPointerRingQueue(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
-    long claimed = queue->readClaimed.sequence;
-    while (claimed != queue->writeCompleted.sequence) {
-        const long next = static_cast<long>(static_cast<uint32_t>(claimed) + 1);
-        if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, claimed) == claimed) {
-            const uint32_t index = static_cast<uint32_t>(claimed) & slotMask;
+    long i = queue->readClaimed.sequence;
+    while (i != queue->writeCompleted.sequence) {
+        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
+            const uint32_t index = static_cast<uint32_t>(i) & slotMask;
             void*& slot = queue->slots[index];
-            void* item = slot;
+            void* pelement = slot;
             slot = nullptr;
 
-            long completed = queue->readCompleted.sequence;
+            long j = queue->readCompleted.sequence;
             while (!queue->slots[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
-                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(completed) + 1);
-                if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, completed) != completed) {
+                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(j) + 1);
+                if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, j) != j) {
                     break;
                 }
-                completed = queue->readCompleted.sequence;
+                j = queue->readCompleted.sequence;
             }
-            return item;
+            return pelement;
         }
-        claimed = queue->readClaimed.sequence;
+        i = queue->readClaimed.sequence;
     }
 
     return nullptr;
@@ -5420,29 +5420,29 @@ namespace ns_BSResource_Streamer_TableFind_BSStaticTriShapeDB {
 void* BSResource_Streamer_TableFind_BSStaticTriShapeDB(const void* self, uintptr_t apEntry)
 {
     const uint8_t* const base = static_cast<const uint8_t*>(self);
-    uint32_t remaining = *reinterpret_cast<const uint32_t*>(base + 0x2404a0);
-    void* result = 0;
-    uint32_t probes = 0x8000;
+    uint32_t active = *reinterpret_cast<const uint32_t*>(base + 0x2404a0);
+    void* preq = 0;
+    uint32_t count = 0x8000;
     uint32_t index = static_cast<uint32_t>(apEntry >> 4) & 0x7fff;
 
-    while (remaining != 0 && probes != 0) {
+    while (active != 0 && count != 0) {
         void* entry = reinterpret_cast<void* const*>(base)[index];
         if (entry == 0) {
-            remaining = 0;
+            active = 0;
         } else if (entry != *reinterpret_cast<void* const*>(base + 0x240498)) {
             if (*reinterpret_cast<const uintptr_t*>(static_cast<const uint8_t*>(entry) + 0x38) == apEntry) {
-                result = entry;
-                remaining = 0;
+                preq = entry;
+                active = 0;
             } else {
-                --remaining;
+                --active;
             }
         }
 
         index = (index * 5 + 1) & 0x7fff;
-        --probes;
+        --count;
     }
 
-    return result;
+    return preq;
 }
 }   // namespace ns_BSResource_Streamer_TableFind_BSStaticTriShapeDB
 
@@ -5451,35 +5451,35 @@ namespace ns_BSResource_Streamer_TableFind_BSAnimationDBData {
 void* BSResource_Streamer_TableFind_BSAnimationDBData(void* self, uintptr_t apEntry)
 {
     unsigned char* table = static_cast<unsigned char*>(self);
-    uint32_t remaining = *reinterpret_cast<const uint32_t*>(table + 0x224a0);
+    uint32_t active = *reinterpret_cast<const uint32_t*>(table + 0x224a0);
     uint32_t index = static_cast<uint32_t>(apEntry >> 4) & 0x7ff;
-    void* result = 0;
-    uint32_t probes = 0x800;
+    void* preq = 0;
+    uint32_t count = 0x800;
 
-    while (remaining != 0) {
-        if (probes == 0)
+    while (active != 0) {
+        if (count == 0)
             break;
 
         void* entry = reinterpret_cast<void* const*>(table)[index];
         if (entry == 0) {
-            remaining = 0;
+            active = 0;
         } else if (entry != *reinterpret_cast<void* const*>(table + 0x22498)) {
             if (*reinterpret_cast<const uintptr_t*>(
                     static_cast<const unsigned char*>(entry) + 0x38) == apEntry) {
-                result = entry;
-                remaining = 0;
+                preq = entry;
+                active = 0;
             } else {
-                --remaining;
+                --active;
             }
         }
 
         index *= 5;
-        --probes;
+        --count;
         ++index;
         index &= 0x7ff;
     }
 
-    return result;
+    return preq;
 }
 }   // namespace ns_BSResource_Streamer_TableFind_BSAnimationDBData
 

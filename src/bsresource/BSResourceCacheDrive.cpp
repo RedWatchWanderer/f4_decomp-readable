@@ -598,14 +598,14 @@ uint64_t BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(uint64_t, 
 
 void BSResource_CacheDrive_Task_CleanFilesFromDrive(uint64_t self, uint64_t arCtx)
 {
-    uint64_t outputValue1;
+    uint64_t functor;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (value1 == 0) {
         return;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arCtx + 0x20);
-    outputValue1 = value2;
-    BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    functor = value2;
+    BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(value1, reinterpret_cast<uintptr_t>(&functor));
     return;
 }
 }   // namespace ns_BSResource_CacheDrive_Task_CleanFilesFromDrive
@@ -1434,19 +1434,19 @@ uint32_t CacheDrive::BSResource_CacheDrive_DoCreateStream(const char* apPath, St
                                             Location*& arpLocation, bool abWritable,
                                             LocationTraverser* apTraverser)
 {
-    uint32_t remaining = uiLocations;
-    Location* location = pLocations;
+    uint32_t uicount = uiLocations;
+    Location* ppart = pLocations;
     uint32_t result = 1;
-    while (remaining)
+    while (uicount)
     {
-        --remaining;
+        --uicount;
         if (result == 0)
             break;
         if (apPath)
-            result = location->DoCreateStream(apPath, arspResult, arpLocation, abWritable, apTraverser);
+            result = ppart->DoCreateStream(apPath, arspResult, arpLocation, abWritable, apTraverser);
         else
             result = 2;
-        ++location;
+        ++ppart;
     }
     return result;
 }
@@ -1476,20 +1476,20 @@ struct BatchedHandlerList {
 // src: reasoned name (runs each handler in turn until one returns 0; 2 when there is no target)
 uint32_t BatchedHandlerList::ProcessAll(void* target, void* arg2, void* arg3, bool flag, void* arg5)
 {
-    uint32_t remaining = count;
-    BatchedHandler* handler = handlers;
+    uint32_t uicount = count;
+    BatchedHandler* ppart = handlers;
     uint32_t result = 1;
-    while (remaining) {
-        --remaining;
+    while (uicount) {
+        --uicount;
         if (!result) {
             break;
         }
         if (target) {
-            result = handler->Process(target, arg2, arg3, flag, arg5);
+            result = ppart->Process(target, arg2, arg3, flag, arg5);
         } else {
             result = 2;
         }
-        ++handler;
+        ++ppart;
     }
     return result;
 }
@@ -1504,17 +1504,17 @@ struct CacheDrive {
 
 extern "C" uint32_t BSResource_CacheDrive_DoTraversePrefix(CacheDrive* self, void* apPrefix, void* arTraverser)
 {
-    uint32_t count = self->count;
-    uint8_t* item = static_cast<uint8_t*>(self->items);
-    if (count != 0) {
+    uint32_t uicount = self->count;
+    uint8_t* ppart = static_cast<uint8_t*>(self->items);
+    if (uicount != 0) {
         do {
-            void** vtable = *reinterpret_cast<void***>(item);
+            void** vtable = *reinterpret_cast<void***>(ppart);
             typedef void (*Fn)(void*, void*, void*);
             Fn fn = reinterpret_cast<Fn>(vtable[5]);
-            fn(item, apPrefix, arTraverser);
-            item += 0x20;
-            --count;
-        } while (count != 0);
+            fn(ppart, apPrefix, arTraverser);
+            ppart += 0x20;
+            --uicount;
+        } while (uicount != 0);
     }
     return BSResource::EC_NONE;
 }
@@ -1544,18 +1544,18 @@ struct CacheDrive {
 // Processes the elements until the callback returns false.  src: reasoned name
 int BSResource_CacheDrive_DoGetInfo_LocationTraverser(CacheDrive* self, void* apPath, void* arResult, void* apTraverser)
 {
-    uint32_t remaining = self->count;
-    LooseFileLocation* element = self->data;
+    uint32_t uicount = self->count;
+    LooseFileLocation* ppart = self->data;
     int keepGoing = 1;
 
-    if (remaining != 0) {
+    if (uicount != 0) {
         do {
-            --remaining;
+            --uicount;
             if (keepGoing == 0)
                 break;
-            keepGoing = ((ElementVtbl*)element->vtable)->process(element, apPath, arResult, apTraverser);
-            element = (LooseFileLocation*)((char*)element + 0x20);
-        } while (remaining != 0);
+            keepGoing = ((ElementVtbl*)ppart->vtable)->process(ppart, apPath, arResult, apTraverser);
+            ppart = (LooseFileLocation*)((char*)ppart + 0x20);
+        } while (uicount != 0);
     }
     return keepGoing;
 }
@@ -1600,19 +1600,19 @@ struct CacheDrive {
 int BSResource_CacheDrive_DoGetInfo_Location(CacheDrive* drive, void* apPath, void* arResult, CacheRecord** arpLocation)
 {
     int allAccepted = 1;
-    uint32_t remaining = drive->count;
-    CacheRecord* record = drive->records;
+    uint32_t uicount = drive->count;
+    CacheRecord* ppart = drive->records;
 
-    if (remaining != 0) {
+    if (uicount != 0) {
         do {
-            --remaining;
+            --uicount;
             if (!allAccepted)
                 break;
-            allAccepted = record->vtable->accepts(record, apPath, arResult, 0);
+            allAccepted = ppart->vtable->accepts(ppart, apPath, arResult, 0);
             if (!allAccepted)
-                *arpLocation = record;
-            ++record;
-        } while (remaining != 0);
+                *arpLocation = ppart;
+            ++ppart;
+        } while (uicount != 0);
     }
 
     return allAccepted;
@@ -1645,16 +1645,16 @@ struct CacheDrive
 
 void BSResource_CacheDrive_DoDelete(CacheDrive* object, LooseFileLocation* apPath)
 {
-    uint32_t count = object->count;
-    LooseFileLocation* current = object->element;
+    uint32_t uicount = object->count;
+    LooseFileLocation* ppart = object->element;
     int keepGoing = 1;
-    while (count != 0)
+    while (uicount != 0)
     {
-        --count;
+        --uicount;
         if (keepGoing == 0)
             break;
-        keepGoing = current->unknown040(apPath);
-        ++current;
+        keepGoing = ppart->unknown040(apPath);
+        ++ppart;
     }
 }
 }   // namespace ns_BSResource_CacheDrive_DoDelete
@@ -1697,24 +1697,24 @@ struct CacheDrive {
 };
 
 int CacheDrive::CreateStreamInternal(void* apPath, void* arspResult, LooseFileLocation** arpLocation) {
-    LooseFileLocation* entry = entries;
-    unsigned int remaining = count;
+    LooseFileLocation* ppart = entries;
+    unsigned int uicount = count;
     int result = 1;
-    if (remaining != 0) {
+    if (uicount != 0) {
         do {
-            --remaining;
+            --uicount;
             if (result == 0)
                 break;
             if (apPath) {
                 void* pscratch;
-                result = entry->Visit(apPath, arspResult, &pscratch, false, 0);
+                result = ppart->Visit(apPath, arspResult, &pscratch, false, 0);
                 if (result == 0)
-                    *arpLocation = entry;
+                    *arpLocation = ppart;
             } else {
                 result = 2;
             }
-            ++entry;
-        } while (remaining != 0);
+            ++ppart;
+        } while (uicount != 0);
     }
     return result;
 }
@@ -1740,7 +1740,7 @@ struct WriteCursor {
 
 void BSResource_MakeDirectoryTree(const BSFixedString& arPrefix, BSFixedString& arPath) {
     char buffer[260];
-    WriteCursor cursor = { buffer + arPrefix.QLength() };
+    WriteCursor pdest = { buffer + arPrefix.QLength() };
     const char* pRead = arPath.QString();
     unsigned int uiSep = BSResource::QPathSeparator();
     strcpy_s(buffer, arPrefix.QString());
@@ -1748,14 +1748,14 @@ void BSResource_MakeDirectoryTree(const BSFixedString& arPrefix, BSFixedString& 
     while (c != 0) {
         ++pRead;
         if (c == '/' || c == '\\') {
-            *cursor.p = '\0';
+            *pdest.p = '\0';
             BSSystemDir::MakeDir(buffer);
-            *cursor.p = static_cast<char>(uiSep);
+            *pdest.p = static_cast<char>(uiSep);
         } else {
-            *cursor.p = static_cast<char>(c);
+            *pdest.p = static_cast<char>(c);
         }
         c = *pRead;
-        ++cursor.p;
+        ++pdest.p;
     }
 }
 
@@ -1849,14 +1849,14 @@ unsigned int ArrayPartitionRecursive_BSResource(SortedRange* range, void* items,
 void ArrayQuickSortRecursive_BSResource(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_BSResource(range, items, low, high);
-        if (split != 0) {
-            ArrayQuickSortRecursive_BSResource(range, items, low, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_BSResource(range, items, low, high);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_BSResource(range, items, low, pivotPosition - 1);
         }
-        if (split >= range->count - 1) {
+        if (pivotPosition >= range->count - 1) {
             break;
         }
-        low = split + 1;
+        low = pivotPosition + 1;
     }
 }
 
@@ -3293,11 +3293,11 @@ struct Holder
 // Calls the element method for each element.
 extern "C" void BSResource_CleanFilesFunctor_operator_call(Holder* holder, void* apPath)
 {
-    uint32_t count = holder->container->count;
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t uipartCount = holder->container->count;
+    for (uint32_t uipart = 0; uipart < uipartCount; ++uipart)
     {
         Container* container = holder->container;
-        Element* element = (i < container->count) ? &container->data[i] : 0;
+        Element* element = (uipart < container->count) ? &container->data[uipart] : 0;
         void** vtable = *(void***)element;
         reinterpret_cast<void(__fastcall*)(Element*, void*)>(vtable[8])(element, apPath);
     }
@@ -3540,18 +3540,18 @@ namespace BSResource {
 	// src: PC_PDB_2019 0x141b8bf10
 	LooseFileLocation* CacheDrive::ValidateContext::AllocatePartition(unsigned __int64 auiSize)
 	{
-		unsigned __int64 uiBestSize = (unsigned __int64)-1;
-		unsigned __int64 uiBestIndex = (unsigned __int64)-1;
+		unsigned __int64 uibestSize = (unsigned __int64)-1;
+		unsigned __int64 uibest = (unsigned __int64)-1;
 		LooseFileLocation* pResult = 0;
 		for (unsigned int i = 0; i < uiNumPartitions; ++i) {
-			if (uiPartitionFreeSpace[i] >= auiSize && uiPartitionFreeSpace[i] < uiBestSize) {
-				uiBestSize = uiPartitionFreeSpace[i];
-				uiBestIndex = i;
+			if (uiPartitionFreeSpace[i] >= auiSize && uiPartitionFreeSpace[i] < uibestSize) {
+				uibestSize = uiPartitionFreeSpace[i];
+				uibest = i;
 			}
 		}
-		if (uiBestIndex != (unsigned __int64)-1) {
-			uiPartitionFreeSpace[uiBestIndex] -= auiSize;
-			pResult = pPartitionsA[uiBestIndex];
+		if (uibest != (unsigned __int64)-1) {
+			uiPartitionFreeSpace[uibest] -= auiSize;
+			pResult = pPartitionsA[uibest];
 		}
 		return pResult;
 	}
@@ -3756,14 +3756,14 @@ void CacheDrive::ValidateContext::InitPartitionInfo()
 
     const unsigned int capacity = sizeof(pPartitionsA) / sizeof(pPartitionsA[0]);
     CacheDrive& drive = rCacheDrive;
-    unsigned int count = drive.partitionCount;
-    count = count > capacity ? capacity : count;
+    unsigned int uicount = drive.partitionCount;
+    uicount = uicount > capacity ? capacity : uicount;
 
-    if (count != 0)
+    if (uicount != 0)
     {
         LooseFileLocation* partition = drive.partitions;
         LooseFileLocation** destination = pPartitionsA;
-        unsigned int remaining = count;
+        unsigned int remaining = uicount;
         do
         {
             *destination = partition;
@@ -3772,16 +3772,16 @@ void CacheDrive::ValidateContext::InitPartitionInfo()
         } while (--remaining != 0);
     }
 
-    uiNumPartitions = count;
+    uiNumPartitions = uicount;
 
     LooseFileLocation* const* partitions = pPartitionsA;
-    uint64_t* freeSpace = uiPartitionFreeSpace;
+    uint64_t* pfree = uiPartitionFreeSpace;
     int index = 0;
-    while (count-- != 0)
+    while (uicount-- != 0)
     {
         uint64_t uiout = 0;
         partitions[index]->GetLocationFreeSpace(uiout);
-        *freeSpace++ = uiout;
+        *pfree++ = uiout;
         ++index;
     }
 }

@@ -234,10 +234,10 @@ public:
 
 bool BSMultiBoundOBB::IsEqual(NiObject* apObject)
 {
-    bool equal = BSMultiBoundAABB_IsEqual(apObject);
-    if (equal)
-        equal = rotation.NiMatrix3_operator_eq(static_cast<BSMultiBoundOBB*>(apObject)->rotation);
-    return equal;
+    bool bres = BSMultiBoundAABB_IsEqual(apObject);
+    if (bres)
+        bres = rotation.NiMatrix3_operator_eq(static_cast<BSMultiBoundOBB*>(apObject)->rotation);
+    return bres;
 }
 }   // namespace ns_BSMultiBoundOBB_IsEqual
 
@@ -337,39 +337,39 @@ struct BSMultiBoundOBB {
 // src: reasoned from the eight corners and RTTI-identified BSMultiBoundOBB
 // callers
 void GetOrientedBoxCorners(const BSMultiBoundOBB &box, BoxCorner *apPoints) {
-  BoxCorner xAxis =
+  BoxCorner kX =
       BoxCorner(box.axes[0].value.x, box.axes[0].value.y, box.axes[0].value.z);
-  xAxis *= box.halfExtents.value.x;
-  BoxCorner yAxis =
+  kX *= box.halfExtents.value.x;
+  BoxCorner kY =
       BoxCorner(box.axes[1].value.x, box.axes[1].value.y, box.axes[1].value.z);
-  yAxis *= box.halfExtents.value.y;
-  BoxCorner zAxis =
+  kY *= box.halfExtents.value.y;
+  BoxCorner kZ =
       BoxCorner(box.axes[2].value.x, box.axes[2].value.y, box.axes[2].value.z);
-  zAxis *= box.halfExtents.value.z;
-  BoxCorner positive = box.center.value;
-  positive += xAxis;
-  BoxCorner negative = box.center.value;
-  negative -= xAxis;
-  BoxCorner sum = zAxis;
-  sum += yAxis;
-  BoxCorner difference = yAxis;
-  difference -= zAxis;
-  apPoints[0] = positive;
-  apPoints[0] += sum;
-  apPoints[1] = positive;
-  apPoints[1] += difference;
-  apPoints[2] = positive;
-  apPoints[2] -= difference;
-  apPoints[3] = positive;
-  apPoints[3] -= sum;
-  apPoints[4] = negative;
-  apPoints[4] += sum;
-  apPoints[5] = negative;
-  apPoints[5] += difference;
-  apPoints[6] = negative;
-  apPoints[6] -= difference;
-  apPoints[7] = negative;
-  apPoints[7] -= sum;
+  kZ *= box.halfExtents.value.z;
+  BoxCorner kCpX = box.center.value;
+  kCpX += kX;
+  BoxCorner kCmX = box.center.value;
+  kCmX -= kX;
+  BoxCorner kYpZ = kZ;
+  kYpZ += kY;
+  BoxCorner kYmZ = kY;
+  kYmZ -= kZ;
+  apPoints[0] = kCpX;
+  apPoints[0] += kYpZ;
+  apPoints[1] = kCpX;
+  apPoints[1] += kYmZ;
+  apPoints[2] = kCpX;
+  apPoints[2] -= kYmZ;
+  apPoints[3] = kCpX;
+  apPoints[3] -= kYpZ;
+  apPoints[4] = kCmX;
+  apPoints[4] += kYpZ;
+  apPoints[5] = kCmX;
+  apPoints[5] += kYmZ;
+  apPoints[6] = kCmX;
+  apPoints[6] -= kYmZ;
+  apPoints[7] = kCmX;
+  apPoints[7] -= kYpZ;
 }
 }   // namespace ns_BSMultiBoundOBB_GetVertices
 
@@ -424,19 +424,19 @@ bool BSMultiBoundOBB::WithinFrustum(const NiFrustumPlanes& aPlanes) const {
     GetOrientedBoxCorners(*this, kboxpoints);
 
     bool visible = true;
-    unsigned int planeBit = 1;
-    int cornerStep = 1;
-    int firstCorner = 0;
+    unsigned int iplaneActiveFlag = 1;
+    int jstride = 1;
+    int jstart = 0;
     uint32_t depthBits;
     std::memcpy(&depthBits, &halfExtents.z, sizeof(depthBits));
     if (depthBits == 0) {
-        cornerStep = 2;
-        firstCorner = 1;
+        jstride = 2;
+        jstart = 1;
     }
-    const int64_t start = firstCorner;
-    const int64_t step = cornerStep;
-    for (int plane = 0; plane < 6 && visible; ++plane, planeBit <<= 1) {
-        if (aPlanes.activePlanes & planeBit) {
+    const int64_t start = jstart;
+    const int64_t step = jstride;
+    for (int plane = 0; plane < 6 && visible; ++plane, iplaneActiveFlag <<= 1) {
+        if (aPlanes.activePlanes & iplaneActiveFlag) {
             bool allOutside = true;
             for (int64_t corner = start; corner < 8 && allOutside; corner += step)
                 allOutside = aPlanes.planes[plane].WhichSide(kboxpoints[corner].point) == NiPlane::Negative;

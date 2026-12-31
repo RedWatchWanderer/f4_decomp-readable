@@ -3182,18 +3182,18 @@ struct UintBSTArrayBGSLargeRefData_REF_CELL_DATABSTArrayHeapAllocatorEntryKernel
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSTArrayBGSLargeRefData_REF_CELL_DATABSTArrayHeapAllocatorEntry* UintBSTArrayBGSLargeRefData_REF_CELL_DATABSTArrayHeapAllocatorEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSLargeRefData(UintBSTArrayBGSLargeRefData_REF_CELL_DATABSTArrayHeapAllocatorEntry* apTable)
 {
-    UintBSTArrayBGSLargeRefData_REF_CELL_DATABSTArrayHeapAllocatorEntry* entry = nullptr;
+    UintBSTArrayBGSLargeRefData_REF_CELL_DATABSTArrayHeapAllocatorEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSLargeRefData
 
@@ -3220,18 +3220,18 @@ struct UintNiPointerQueuedPromoteLargeReferencesTaskEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintNiPointerQueuedPromoteLargeReferencesTaskEntry* UintNiPointerQueuedPromoteLargeReferencesTaskEntryKernel::BSTScatterTableKernel_GetNewEntry_QueuedPromoteLargeReferencesTask(UintNiPointerQueuedPromoteLargeReferencesTaskEntry* apTable)
 {
-    UintNiPointerQueuedPromoteLargeReferencesTaskEntry* entry = nullptr;
+    UintNiPointerQueuedPromoteLargeReferencesTaskEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_QueuedPromoteLargeReferencesTask
 

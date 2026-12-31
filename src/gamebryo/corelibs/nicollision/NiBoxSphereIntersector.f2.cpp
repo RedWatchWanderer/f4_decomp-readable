@@ -106,9 +106,9 @@ void NiBoxSphereIntersector::ComputeContactInformation(const NiPoint3& kV0, cons
         contactPoint *= contactTime;
         contactPoint += box->center;
         for (int i = 0; i < 3; ++i) {
-            NiPoint3 step = box->axis[i];
-            step *= coordinates[i];
-            contactPoint += step;
+            NiPoint3 scratch = box->axis[i];
+            scratch *= coordinates[i];
+            contactPoint += scratch;
         }
         for (int i = 0; i < 3; ++i) {
             contactPoint += box->axis[i] * coordinates[i];
@@ -119,8 +119,8 @@ void NiBoxSphereIntersector::ComputeContactInformation(const NiPoint3& kV0, cons
         contactNormal -= contactPoint;
         contactNormal.Unitize();
     } else {
-        float delta = kV1.SquaredLength() - kV0.SquaredLength();
-        if (delta < -1.0e-5f) {
+        float fDeltaVSqr = kV1.SquaredLength() - kV0.SquaredLength();
+        if (fDeltaVSqr < -1.0e-5f) {
             NiPoint3 direction = kV0;
             direction.Unitize();
             direction *= -2.0f * sphere->radius;
@@ -132,12 +132,12 @@ void NiBoxSphereIntersector::ComputeContactInformation(const NiPoint3& kV0, cons
             contactPoint += sphere->center;
             contactNormal = direction * -1.0f;
         } else {
-            if (delta > 1.0e-5f) {
+            if (fDeltaVSqr > 1.0e-5f) {
                 contactPoint = box->center;
                 for (int i = 0; i < 3; ++i) {
-                    NiPoint3 step = box->axis[i];
-                    step *= coordinates[i];
-                    contactPoint += step;
+                    NiPoint3 scratch = box->axis[i];
+                    scratch *= coordinates[i];
+                    contactPoint += scratch;
                 }
                 contactPoint = box->center;
                 for (int i = 0; i < 3; ++i) {

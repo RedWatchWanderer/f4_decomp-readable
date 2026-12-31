@@ -1056,16 +1056,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -1567,10 +1567,10 @@ bool BGSShaderParticleGeometryData_IsFloatData(uint32_t kind)
 // Reasoned: whether a value is in 7..10.
 bool BGSShaderParticleGeometryData_IsUIntData(int32_t value)
 {
-    bool result = false;
+    bool buint = false;
     if (value >= 7 && value <= 10)
-        result = true;
-    return result;
+        buint = true;
+    return buint;
 }
 
 // @f4 0x140390960  shared/tesforms/world/BGSShaderParticleGeometryData.h:81

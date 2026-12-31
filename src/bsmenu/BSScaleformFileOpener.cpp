@@ -2923,11 +2923,11 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_ScaleformFile(void* a_map, cons
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_ScaleformFile(a_map, arID, &BSResource_REntryCache_deadbeef_ScaleformFile);
     if (slot) {
-        Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_ScaleformFile && entry->key == *arID) {
-            _InterlockedIncrement(&entry->refCount);
+        Entry* pentry = *slot;
+        if (pentry && pentry != &BSResource_REntryCache_deadbeef_ScaleformFile && pentry->key == *arID) {
+            _InterlockedIncrement(&pentry->refCount);
             _mm_mfence();
-            result = entry;
+            result = pentry;
         }
     }
     return result;
@@ -2989,19 +2989,19 @@ private:
 template <>
 void REntryCache<EntryCacheTraits>::AcquireReadCtrl(BSSafeSleep& arSleeper)
 {
-    uint32_t val = Ctrl.Value;
+    uint32_t oldCount = Ctrl.Value;
     for (;;) {
-        val &= COUNT_MASK;
-        uint32_t prev = Ctrl.CAS(val, val + 1);
-        if (prev == val) {
+        oldCount &= COUNT_MASK;
+        uint32_t prev = Ctrl.CAS(oldCount, oldCount + 1);
+        if (prev == oldCount) {
             return;
         }
         if (static_cast<int32_t>(prev) < 0) {
             arSleeper.SafeSleep();
-            val = Ctrl.Value;
+            oldCount = Ctrl.Value;
         } else {
             std::atomic_signal_fence(std::memory_order_seq_cst);
-            val = prev;
+            oldCount = prev;
         }
     }
 }
@@ -4643,24 +4643,24 @@ namespace BSTLocklessQueue
 	template <class T, int SIZE, int FLAGS>
 	T* PtrMultiProdCons<T, SIZE, FLAGS>::Next()
 	{
-		long index = iConsumeIndex;
-		while (index != iProduceIndex)
+		long i = iConsumeIndex;
+		while (i != iProduceIndex)
 		{
-			if (_InterlockedCompareExchange(&iConsumeIndex, index + 1, index) == index)
+			if (_InterlockedCompareExchange(&iConsumeIndex, i + 1, i) == i)
 			{
-				T* pItem = Buffer[index & (SIZE - 1)];
-				Buffer[index & (SIZE - 1)] = 0;
+				T* pelement = Buffer[i & (SIZE - 1)];
+				Buffer[i & (SIZE - 1)] = 0;
 
-				for (long release = iReleaseIndex; Buffer[iReleaseIndex & (SIZE - 1)] == 0; release = iReleaseIndex)
+				for (long j = iReleaseIndex; Buffer[iReleaseIndex & (SIZE - 1)] == 0; j = iReleaseIndex)
 				{
 					if (iReleaseIndex == iConsumeIndex)
 						break;
-					if (_InterlockedCompareExchange(&iReleaseIndex, release + 1, release) != release)
+					if (_InterlockedCompareExchange(&iReleaseIndex, j + 1, j) != j)
 						break;
 				}
-				return pItem;
+				return pelement;
 			}
-			index = iConsumeIndex;
+			i = iConsumeIndex;
 		}
 		return 0;
 	}
@@ -5993,25 +5993,25 @@ struct KeyRef {
 
 TreeNode* BSTIntrusiveRBTree_Search_LipSynchAnim(TreeNode* apTreeRoot, const TreeKey* const& arKey)
 {
-    TreeNode* result = 0;
-    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_ScaleformFile);
+    TreeNode* pbestNode = 0;
+    KeyRef kbest(&BSResource_StreamerTraits_MaxKeyValue_ScaleformFile);
     while (apTreeRoot) {
         const TreeKey& key = *arKey;
-        bool sameHigh = best.key->high == key.high;
-        bool sameLow = best.key->low == key.low;
+        bool sameHigh = kbest.key->high == key.high;
+        bool sameLow = kbest.key->low == key.low;
         if (sameHigh & sameLow)
             break;
         const KeyRef& ref = apTreeRoot ? KeyRef(&apTreeRoot->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_ScaleformFile);
-        if (!(*ref.key < key) && *ref.key < *best.key) {
-            result = apTreeRoot;
-            best = ref;
+        if (!(*ref.key < key) && *ref.key < *kbest.key) {
+            pbestNode = apTreeRoot;
+            kbest = ref;
         }
         if (key < *ref.key)
             apTreeRoot = apTreeRoot->left;
         else if (key > *ref.key)
             apTreeRoot = apTreeRoot->right;
     }
-    return result;
+    return pbestNode;
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_ScaleformFile
 
@@ -6048,8 +6048,8 @@ struct EntryCache {
 CacheEntry** EntryCache::BSResource_REntryCache_Search_ScaleformFile(const ID& arID, const CacheEntry* const apTombstone) const
 {
     CacheEntry** result = 0;
-    uint32_t remaining = capacity;
-    uint32_t mask = remaining - 1;
+    uint32_t toexamine = capacity;
+    uint32_t mask = toexamine - 1;
     uint32_t index = arID.file & mask;
     do {
         CacheEntry** slot = &entries[index];
@@ -6058,7 +6058,7 @@ CacheEntry** EntryCache::BSResource_REntryCache_Search_ScaleformFile(const ID& a
             if (!result) {
                 result = slot;
             }
-            remaining = 1;
+            toexamine = 1;
         } else if (entry == apTombstone) {
             if (!result) {
                 result = slot;
@@ -6066,11 +6066,11 @@ CacheEntry** EntryCache::BSResource_REntryCache_Search_ScaleformFile(const ID& a
             index = (index * 5 + 1) & mask;
         } else if (entry->id == arID) {
             result = slot;
-            remaining = 1;
+            toexamine = 1;
         } else {
             index = (index * 5 + 1) & mask;
         }
-    } while (--remaining != 0);
+    } while (--toexamine != 0);
     return result;
 }
 

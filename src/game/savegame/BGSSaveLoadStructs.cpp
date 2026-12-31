@@ -192,8 +192,8 @@ void BGSSaveLoadFormInfo::InitSaveGameFormTypes()
 {
     memset(cSaveGameFormTypeArray, kUnsupportedFormType, sizeof(cSaveGameFormTypeArray));
     iSaveGameFormTypeCount = kSaveFormTypeCount;
-    for (uint8_t index = 0; index < iSaveGameFormTypeCount; ++index)
-        cSaveGameFormTypeArray[cSaveGameFormTypes[index]] = index;
+    for (uint8_t i = 0; i < iSaveGameFormTypeCount; ++i)
+        cSaveGameFormTypeArray[cSaveGameFormTypes[i]] = i;
 }
 
 // @f4 0x140cff640  game/savegame/BGSSaveLoadStructs.cpp:208
@@ -3189,17 +3189,17 @@ struct NiTMapBase
 
 bool __thiscall NiTMapBase::GetAt(unsigned int key, CombatThreatRecord*& val)
 {
-    NiTMapItem* item;
-    unsigned int index = GetHash(key);
-    item = m_ppkHashTable[index];
-    while (item)
+    NiTMapItem* pkItem;
+    unsigned int uiIndex = GetHash(key);
+    pkItem = m_ppkHashTable[uiIndex];
+    while (pkItem)
     {
-        if (Matches(key, item->uiHash))
+        if (Matches(key, pkItem->uiHash))
         {
-            val = item->pkData;
+            val = pkItem->pkData;
             return true;
         }
-        item = item->pkNext;
+        pkItem = pkItem->pkNext;
     }
     return false;
 }
@@ -3308,19 +3308,19 @@ struct Table {
     uint32_t cursor;
 };
 Entry* BSTScatterTableKernel_GetNewEntry_BGSFormChanges_BSTScatterTableScrapAllocator(Table* t, Entry* apTable) {
-    Entry* found = 0;
+    Entry* presult = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &apTable[t->cursor];
-            if (!e->next) {
-                found = e;
+            Entry* pentry = &apTable[t->cursor];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!found);
+        } while (!presult);
         t->freeCount--;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSFormChanges_BSTScatterTableScrapAllocator
 
@@ -3345,20 +3345,20 @@ public:
 
 ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats(Entry* apTable)
 {
-    Entry* entry = 0;
+    Entry* presult = 0;
     if (freeCount != 0)
     {
         uint32_t mask = capacity - 1;
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* candidate = &apTable[freeIndex];
-            if (candidate->next == 0)
-                entry = candidate;
-        } while (entry == 0);
+            Entry* pentry = &apTable[freeIndex];
+            if (pentry->next == 0)
+                presult = pentry;
+        } while (presult == 0);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats
 
@@ -3381,25 +3381,25 @@ struct PointerMap
 };
 void PointerMap::NiTMapBase_GetNext_ENUM_FORM_ID(MapEntry** pos, unsigned int* outKey, void** val)
 {
-    unsigned int bucket;
+    unsigned int i;
     {
-        MapEntry* current = *pos;
-        *outKey = current->key;
-        *val = current->value;
-        if (current->next != 0)
+        MapEntry* pkItem = *pos;
+        *outKey = pkItem->key;
+        *val = pkItem->value;
+        if (pkItem->next != 0)
         {
-            *pos = current->next;
+            *pos = pkItem->next;
         }
         else
         {
-            bucket = GetBucket(current->key);
-            ++bucket;
-            for (; bucket < bucketCount; ++bucket)
+            i = GetBucket(pkItem->key);
+            ++i;
+            for (; i < bucketCount; ++i)
             {
-                current = buckets[bucket];
-                if (current != 0)
+                pkItem = buckets[i];
+                if (pkItem != 0)
                 {
-                    *pos = current;
+                    *pos = pkItem;
                     return;
                 }
             }
@@ -3484,29 +3484,29 @@ extern "C" void BSSimpleList_MiscSaveStat_Insert(BSSimpleList<void*>* self, void
         return;
     }
     void* val = apNewItem;
-    bool inserted = false;
+    bool bdone = false;
     BSSimpleList<void*>* prev = 0;
-    BSSimpleList<void*>* cur = self;
-    while (cur && !inserted) {
-        if (!cur->m_item) {
-            cur->m_item = val;
-            inserted = true;
-        } else if (apCompareFn(val, cur->m_item) <= 0) {
+    BSSimpleList<void*>* pkCur = self;
+    while (pkCur && !bdone) {
+        if (!pkCur->m_item) {
+            pkCur->m_item = val;
+            bdone = true;
+        } else if (apCompareFn(val, pkCur->m_item) <= 0) {
             if (!prev) {
                 BSSimpleList_MiscSaveStat_AddHead(self, &apNewItem, apAllocateFn, apArg);
             } else {
                 BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
                 prev->m_pkNext = n;
-                n->m_pkNext = cur;
+                n->m_pkNext = pkCur;
             }
-            inserted = true;
-        } else if (!cur->m_pkNext) {
+            bdone = true;
+        } else if (!pkCur->m_pkNext) {
             BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
-            cur->m_pkNext = n;
-            inserted = true;
+            pkCur->m_pkNext = n;
+            bdone = true;
         }
-        prev = cur;
-        cur = cur->m_pkNext;
+        prev = pkCur;
+        pkCur = pkCur->m_pkNext;
     }
 }
 }   // namespace ns_BSSimpleList_MiscSaveStat_Insert
@@ -3545,29 +3545,29 @@ extern "C" void BSSimpleList_SavedFormData_Insert(BSSimpleList<void*>* self, voi
         return;
     }
     void* val = apNewItem;
-    bool inserted = false;
+    bool bdone = false;
     BSSimpleList<void*>* prev = 0;
-    BSSimpleList<void*>* cur = self;
-    while (cur && !inserted) {
-        if (!cur->m_item) {
-            cur->m_item = val;
-            inserted = true;
-        } else if (apCompareFn(val, cur->m_item) <= 0) {
+    BSSimpleList<void*>* pkCur = self;
+    while (pkCur && !bdone) {
+        if (!pkCur->m_item) {
+            pkCur->m_item = val;
+            bdone = true;
+        } else if (apCompareFn(val, pkCur->m_item) <= 0) {
             if (!prev) {
                 BSSimpleList_SavedFormData_AddHead(self, &apNewItem, apAllocateFn, apArg);
             } else {
                 BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
                 prev->m_pkNext = n;
-                n->m_pkNext = cur;
+                n->m_pkNext = pkCur;
             }
-            inserted = true;
-        } else if (!cur->m_pkNext) {
+            bdone = true;
+        } else if (!pkCur->m_pkNext) {
             BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
-            cur->m_pkNext = n;
-            inserted = true;
+            pkCur->m_pkNext = n;
+            bdone = true;
         }
-        prev = cur;
-        cur = cur->m_pkNext;
+        prev = pkCur;
+        pkCur = pkCur->m_pkNext;
     }
 }
 }   // namespace ns_BSSimpleList_SavedFormData_Insert
@@ -3985,16 +3985,16 @@ struct PointerMap
 };
 void __thiscall PointerMap::NiTMapBase_RemoveAll_ENUM_FORM_ID()
 {
-    unsigned int index;
+    unsigned int i;
 
-    for (index = 0; index < this->m_uiHashSize; ++index)
+    for (i = 0; i < this->m_uiHashSize; ++i)
     {
-        while (this->m_ppkHashTable[index] != 0)
+        while (this->m_ppkHashTable[i] != 0)
         {
-            MapEntry* item = this->m_ppkHashTable[index];
-            this->m_ppkHashTable[index] = this->m_ppkHashTable[index]->next;
-            this->ClearValue(item);
-            this->DeleteItem(item);
+            MapEntry* pkSave = this->m_ppkHashTable[i];
+            this->m_ppkHashTable[i] = this->m_ppkHashTable[i]->next;
+            this->ClearValue(pkSave);
+            this->DeleteItem(pkSave);
         }
     }
 
@@ -4180,23 +4180,23 @@ struct PointerMap
 
 void PointerMap::NiTMapBase_SetAt_ENUM_FORM_ID(unsigned int key, AnimSequenceBase* val)
 {
-    unsigned int index = Hash(key);
-    MapEntry* item = m_ppkHashTable[index];
+    unsigned int uiIndex = Hash(key);
+    MapEntry* pkItem = m_ppkHashTable[uiIndex];
     unsigned int n = 0;
-    while (item != 0)
+    while (pkItem != 0)
     {
         n++;
-        if (Equal(key, item->m_uiKey))
+        if (Equal(key, pkItem->m_uiKey))
         {
-            item->m_pkValue = val;
+            pkItem->m_pkValue = val;
             return;
         }
-        item = item->m_pkNext;
+        pkItem = pkItem->m_pkNext;
     }
-    item = NewItem();
-    SetValue(item, key, val);
-    item->m_pkNext = m_ppkHashTable[index];
-    m_ppkHashTable[index] = item;
+    pkItem = NewItem();
+    SetValue(pkItem, key, val);
+    pkItem->m_pkNext = m_ppkHashTable[uiIndex];
+    m_ppkHashTable[uiIndex] = pkItem;
     m_uiCount++;
 }
 }   // namespace ns_NiTMapBase_SetAt_ENUM_FORM_ID

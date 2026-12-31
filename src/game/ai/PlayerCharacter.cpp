@@ -4882,21 +4882,21 @@ struct MismatchInfo
 
 void PlayerCharacter_CheckedAddRelationshipRankChangeEvent(PlayerCharacter* self, Actor* apActor, unsigned int aiOldLevel)
 {
-    void* gotA = Actor_GetNPC(apActor);
-    void* gotB = Actor_GetNPC(self);
-    unsigned int actual = BGSRelationship_GetRelationshipLevel_TESNPC(gotB, gotA);
-    if (actual == aiOldLevel)
+    void* pnpc = Actor_GetNPC(apActor);
+    void* pplayerNPC = Actor_GetNPC(self);
+    unsigned int inewlevel = BGSRelationship_GetRelationshipLevel_TESNPC(pplayerNPC, pnpc);
+    if (inewlevel == aiOldLevel)
         return;
 
     MismatchInfo changerelationshipEvent;
-    BGSRelationshipChangeRankEvent_ctor(&changerelationshipEvent, self, apActor, BGSRelationship_iNumericValueForRelationShip[aiOldLevel], BGSRelationship_iNumericValueForRelationShip[actual]);
+    BGSRelationshipChangeRankEvent_ctor(&changerelationshipEvent, self, apActor, BGSRelationship_iNumericValueForRelationShip[aiOldLevel], BGSRelationship_iNumericValueForRelationShip[inewlevel]);
     void* sink = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     BGSStoryEventManager_AddEvent(sink, BGSRelationshipChangeRankEvent_uiIndex, &changerelationshipEvent);
 
     MismatchInfo report;
-    report.obj = gotA;
+    report.obj = pnpc;
     report.expected = aiOldLevel;
-    report.actual = actual;
+    report.actual = inewlevel;
     BSTEventSource_RelationshipChange_Event_Notify(RelationshipChange_QEventSource(), &report);
 }
 }   // namespace ns_PlayerCharacter_CheckedAddRelationshipRankChangeEvent
@@ -7341,9 +7341,9 @@ extern "C" float GamePlayFormulas_GetRequiredExperiencePoints(uint32_t index);
 
 extern "C" float PlayerCharacter_GetLevelThreshold()
 {
-    uint16_t v = Actor_GetLevel();
-    float a = GamePlayFormulas_GetRequiredExperiencePoints(static_cast<uint32_t>(v) + 1);
-    float b = GamePlayFormulas_GetRequiredExperiencePoints(v);
+    uint16_t uslevel = Actor_GetLevel();
+    float a = GamePlayFormulas_GetRequiredExperiencePoints(static_cast<uint32_t>(uslevel) + 1);
+    float b = GamePlayFormulas_GetRequiredExperiencePoints(uslevel);
     return a - b;
 }
 
@@ -19179,9 +19179,9 @@ void SendHUDMessage_OnPlayerSetWeaponState();
 
 bool PlayerCharacter_SetWeaponState()
 {
-    bool result = ActorState_SetWeaponState();
+    bool retVal = ActorState_SetWeaponState();
     SendHUDMessage_OnPlayerSetWeaponState();
-    return result;
+    return retVal;
 }
 
 // @f4 0x140eb5c30  game/ai/PlayerCharacter.cpp:10265

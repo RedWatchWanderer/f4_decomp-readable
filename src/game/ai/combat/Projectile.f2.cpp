@@ -425,12 +425,12 @@ extern "C" float TESObjectREFR_SetAngleOnReferenceX(void* aSelf, float aValue);
 // src: reasoned name
 float Projectile_SetLooking(void* self, float afAngle)
 {
-    float limit = real_42b20000 * DEG_1_Projectile;
-    if (afAngle < -limit)
-        return TESObjectREFR_SetAngleOnReferenceX(self, -limit);
+    float fmaxLookingDown = real_42b20000 * DEG_1_Projectile;
+    if (afAngle < -fmaxLookingDown)
+        return TESObjectREFR_SetAngleOnReferenceX(self, -fmaxLookingDown);
 
-    if (afAngle > limit)
-        return TESObjectREFR_SetAngleOnReferenceX(self, limit);
+    if (afAngle > fmaxLookingDown)
+        return TESObjectREFR_SetAngleOnReferenceX(self, fmaxLookingDown);
 
     return TESObjectREFR_SetAngleOnReferenceX(self, afAngle);
 }

@@ -42,11 +42,11 @@ float Actor::GetDamagePerSecond(ValueSource* apTarget)
 {
     float value;
     if (apTarget) {
-        CachedValue* cached = Actor_CreateActorKnowledge(apTarget);
-        if (cached) {
-            value = cached->GetValue();
+        CachedValue* pactorKnowledge = Actor_CreateActorKnowledge(apTarget);
+        if (pactorKnowledge) {
+            value = pactorKnowledge->GetValue();
             if (value == real_ff7fffff) {
-                value = cached->ActorKnowledge_CalculateDamagePerSecond();
+                value = pactorKnowledge->ActorKnowledge_CalculateDamagePerSecond();
             }
         } else {
             value = Actor_CalculateDamagePerSecond(apTarget);
@@ -139,13 +139,13 @@ bool Actor_IsMovementAnimationDriven(void* self);
 
 void Actor_CheckInCombat(Actor* self)
 {
-    bhkCharacterController* object = Actor_GetCharController(self);
-    if (object && !object->IsLocked())
+    bhkCharacterController* pcon = Actor_GetCharController(self);
+    if (pcon && !pcon->IsLocked())
     {
         if (Actor_GetSpeedMult(self) != 0.0f && !Actor_IsMovementAnimationDriven(self))
-            object->iFlags &= ~0x4000;
+            pcon->iFlags &= ~0x4000;
         else
-            object->iFlags |= 0x4000;
+            pcon->iFlags |= 0x4000;
     }
 }
 }   // namespace ns_Actor_CheckInCombat

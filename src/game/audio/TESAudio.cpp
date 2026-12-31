@@ -2537,12 +2537,12 @@ extern "C" void PauseUnpauseCategory(uint8_t aPause, void* arg, uint8_t aExclusi
     if (arg == nullptr) {
         return;
     }
-    uint8_t local[8];
-    BSSoundCategoryHandle_ctor(local);
+    uint8_t catHandle[8];
+    BSSoundCategoryHandle_ctor(catHandle);
     if (aPause != 0) {
-        BSSoundCategoryHandle_Pause(local, aExclusive, aFadeMS);
+        BSSoundCategoryHandle_Pause(catHandle, aExclusive, aFadeMS);
     } else {
-        BSSoundCategoryHandle_Unpause(local, aExclusive, aFadeMS);
+        BSSoundCategoryHandle_Unpause(catHandle, aExclusive, aFadeMS);
     }
 }
 }   // namespace ns_PauseUnpauseCategory
@@ -8512,10 +8512,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a BGSSoundCategorySnapshot; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_BGSSoundCategorySnapshot(Reader* reader, BGSSoundCategorySnapshot** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<BGSSoundCategorySnapshot*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<BGSSoundCategorySnapshot*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSSoundCategorySnapshot
 
@@ -8532,10 +8532,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a BGSMusicType; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_BGSMusicType(Reader* reader, BGSMusicType** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<BGSMusicType*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<BGSMusicType*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSMusicType
 
@@ -14261,18 +14261,18 @@ struct UintBSSoundHandleEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSSoundHandleEntry* UintBSSoundHandleEntryKernel::GetNewEntry(UintBSSoundHandleEntry* apTable)
 {
-    UintBSSoundHandleEntry* entry = nullptr;
+    UintBSSoundHandleEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSSoundHandle
 
@@ -14295,19 +14295,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BGSSoundCategory_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSoundCategory_BSTSetKeyValuePolicy
 
@@ -14329,18 +14329,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_SnapTransitionData(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_SnapTransitionData
 
@@ -14367,18 +14367,18 @@ struct BGSSceneFloatEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BGSSceneFloatEntry* BGSSceneFloatEntryKernel::GetNewEntry(BGSSceneFloatEntry* apTable)
 {
-    BGSSceneFloatEntry* entry = nullptr;
+    BGSSceneFloatEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSScene_float_BSTScatterTableScrapAllocator
 
@@ -14388,7 +14388,7 @@ namespace ns_BSTScatterTableKernel_GetNewEntry_DuckingMgmt {
 
 HashEntry* BSTScatterTableKernel_GetNewEntry_DuckingMgmt(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* freeEntry = nullptr;
+    HashEntry* presult = nullptr;
     const uint32_t freeCount = table->freeCount;
     if (freeCount != 0)
     {
@@ -14399,13 +14399,13 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_DuckingMgmt(HashTable* table, HashE
             const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
-            HashEntry* entry = &apTable[index];
-            freeEntry = entry->next == nullptr ? entry : freeEntry;
+            HashEntry* pentry = &apTable[index];
+            presult = pentry->next == nullptr ? pentry : presult;
         }
-        while (freeEntry == nullptr);
+        while (presult == nullptr);
         table->freeCount = freeCount - 1;
     }
-    return freeEntry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_DuckingMgmt
 
@@ -14432,18 +14432,18 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnony
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_ChildMarkerSetBSTSmartPointerIntrusiveRefCountEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_ChildMarkerSetBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_ChildMarkerSetBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_ChildMarkerSetBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_ChildMarkerSetBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ChildMarkerSet
 
@@ -14470,18 +14470,18 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerTESAu
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerTESAudio_Anonymous_namespace_RepeaterDataBSTSmartPointerIntrusiveRefCountEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerTESAudio_Anonymous_namespace_RepeaterDataBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerTESAudio_Anonymous_namespace_RepeaterDataBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerTESAudio_Anonymous_namespace_RepeaterDataBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerTESAudio_Anonymous_namespace_RepeaterDataBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESAudio_RepeaterData
 
@@ -14504,19 +14504,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_CategoryDuckingType(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CategoryDuckingType
 
@@ -15284,11 +15284,11 @@ struct Resolved {
 // src: reasoned name
 int32_t Request_Resolve(void* self, Request* request)
 {
-    void* result = NULL;
+    void* psliderSetting = NULL;
     if (request->object != NULL
-        && GetSliderSettingFor(((Resolved*)request->object)->id, &result)
-        && result != NULL) {
-        ((Resolved*)result)->field20 = request->word08;
+        && GetSliderSettingFor(((Resolved*)request->object)->id, &psliderSetting)
+        && psliderSetting != NULL) {
+        ((Resolved*)psliderSetting)->field20 = request->word08;
     }
     return 0;
 }

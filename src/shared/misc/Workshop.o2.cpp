@@ -12520,14 +12520,14 @@ struct IdList
 // Returns the index of the id that resolves to object, or 0xffffffff.
 uint32_t BGSTypedKeywordValueArray_9_FindKeyword(IdList* list, void* apKeyword)
 {
-    uint32_t found = (uint32_t)-1;
+    uint32_t uiindex = (uint32_t)-1;
     for (uint32_t i = 0; i < list->count; ++i) {
         if (BGSKeyword_GetTypedKeywordByIndex(9, list->ids[i]) == apKeyword) {
-            found = i;
+            uiindex = i;
             i = list->count;
         }
     }
-    return found;
+    return uiindex;
 }
 }   // namespace ns_BGSTypedKeywordValueArray_9_FindKeyword
 
@@ -13318,18 +13318,18 @@ struct UintBSTSetPowerUtils_GridConnectionBSTScatterTableDefaultHashPolicyEntryK
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSTSetPowerUtils_GridConnectionBSTScatterTableDefaultHashPolicyEntry* UintBSTSetPowerUtils_GridConnectionBSTScatterTableDefaultHashPolicyEntryKernel::BSTScatterTableKernel_GetNewEntry_BSTSet(UintBSTSetPowerUtils_GridConnectionBSTScatterTableDefaultHashPolicyEntry* apTable)
 {
-    UintBSTSetPowerUtils_GridConnectionBSTScatterTableDefaultHashPolicyEntry* entry = nullptr;
+    UintBSTSetPowerUtils_GridConnectionBSTScatterTableDefaultHashPolicyEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTSet
 
@@ -13356,18 +13356,18 @@ struct TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocator
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocatorEntry* TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocatorEntryKernel::BSTScatterTableKernel_GetNewEntry_BSTTuple3(TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocatorEntry* apTable)
 {
-    TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocatorEntry* entry = nullptr;
+    TESObjectREFRBSTArrayBSTTuple3TESObjectREFRFloatUintBSTArrayHeapAllocatorEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTTuple3
 
@@ -13390,19 +13390,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_PowerUtils_GridConnection(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PowerUtils_GridConnection
 

@@ -797,32 +797,32 @@ int hknpHeightFieldShape::getLeafShapes(const hkUint32* keys, int numKeys, hknpS
 
         do
         {
-            hkVector4f v0, v2, v1;
+            hkVector4f v0, v1, v2;
             if (triIndex == 0)
             {
                 v0 = corn00;
-                v2 = corn01;
-                v1 = evaluator.m_diagonal ? corn11 : corn10;
+                v1 = corn01;
+                v2 = evaluator.m_diagonal ? corn11 : corn10;
             }
             else
             {
                 v0 = corn11;
-                v2 = corn10;
-                v1 = evaluator.m_diagonal ? corn00 : corn01;
+                v1 = corn10;
+                v2 = evaluator.m_diagonal ? corn00 : corn01;
             }
 
             hkVector4f* __restrict vertices = &collector->m_vertices[hknpShapeCollector::VERTICES_PER_TRIANGLE * numKeysProcessed];
             v0.mul(intToFloatScale);
-            v2.mul(intToFloatScale);
             v1.mul(intToFloatScale);
+            v2.mul(intToFloatScale);
             v0.mul(scale);
-            v2.mul(scale);
             v1.mul(scale);
+            v2.mul(scale);
             collector->m_trianglesFlags[numKeysProcessed] = hknpShapeCollector::TRIANGLE_SHAPE_FLAGS;
             collector->m_shapeTags[numKeysProcessed] = evaluator.m_shapeTag;
             vertices[0] = v0;
-            vertices[1] = v2;
-            vertices[2] = v1;
+            vertices[1] = v1;
+            vertices[2] = v2;
 
             ++numKeysProcessed;
             if (numKeysProcessed == maxKeys)
@@ -4074,18 +4074,18 @@ void hknpAabbQueryUtil::addHit(const hknpBody* __restrict queryBody, const hknpQ
 	const hknpBody* __restrict targetBody, hkUint32 shapeKey, const hknpQueryFilterData& targetFilterData,
 	hknpCollisionQueryCollector* collector)
 {
-	hknpCollisionResult hit;
-	hit.m_queryType = hknpCollisionQueryType::QUERY_AABB;
-	hit.m_queryBodyInfo.m_bodyId = getBodyId(queryBody);
-	hit.m_queryBodyInfo.m_shapeMaterialId = queryFilterData.m_materialId;
-	hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = queryFilterData.m_collisionFilterInfo;
-	hit.m_queryBodyInfo.m_shapeUserData = queryFilterData.m_userData;
-	hit.m_hitBodyInfo.m_bodyId = getBodyId(targetBody);
-	hit.m_hitBodyInfo.m_shapeKey = shapeKey;
-	hit.m_hitBodyInfo.m_shapeMaterialId = targetFilterData.m_materialId;
-	hit.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetFilterData.m_collisionFilterInfo;
-	hit.m_hitBodyInfo.m_shapeUserData = targetFilterData.m_userData;
-	collector->addHit(hit);
+	hknpCollisionResult result;
+	result.m_queryType = hknpCollisionQueryType::QUERY_AABB;
+	result.m_queryBodyInfo.m_bodyId = getBodyId(queryBody);
+	result.m_queryBodyInfo.m_shapeMaterialId = queryFilterData.m_materialId;
+	result.m_queryBodyInfo.m_shapeCollisionFilterInfo = queryFilterData.m_collisionFilterInfo;
+	result.m_queryBodyInfo.m_shapeUserData = queryFilterData.m_userData;
+	result.m_hitBodyInfo.m_bodyId = getBodyId(targetBody);
+	result.m_hitBodyInfo.m_shapeKey = shapeKey;
+	result.m_hitBodyInfo.m_shapeMaterialId = targetFilterData.m_materialId;
+	result.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetFilterData.m_collisionFilterInfo;
+	result.m_hitBodyInfo.m_shapeUserData = targetFilterData.m_userData;
+	collector->addHit(result);
 }
 }   // namespace ns_hknpAabbQueryUtil_addHit_hknpQueryFilterData_hknpCollisionQueryCollector
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")

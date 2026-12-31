@@ -136,19 +136,19 @@ void BSFadeNodeCuller::Process(NiAVObject* apObject)
     if (!apObject->QTopFadeNode())
         return;
 
-    BSFadeNode* fadeNode = apObject->IsFadeNode();
-    if (!fadeNode)
+    BSFadeNode* pn = apObject->IsFadeNode();
+    if (!pn)
         return;
 
-    fadeNode->SetPreProcessedNode(true);
+    pn->SetPreProcessedNode(true);
 
-    const NiBound& bound = fadeNode->GetWorldBound();
-    unsigned int plane = 0;
-    for (; plane < 6; ++plane)
+    const NiBound& bound = pn->GetWorldBound();
+    unsigned int i = 0;
+    for (; i < 6; ++i)
     {
-        if (m_kPlanes.GetPlane(plane).Distance(bound.GetCenter()) <= -bound.GetRadius())
+        if (m_kPlanes.GetPlane(i).Distance(bound.GetCenter()) <= -bound.GetRadius())
             break;
     }
-    fadeNode->SetNotVisible(plane != 6);
+    pn->SetNotVisible(i != 6);
 }
 }   // namespace ns_BSFadeNodeCuller_Process

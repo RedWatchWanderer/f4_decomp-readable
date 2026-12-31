@@ -472,18 +472,18 @@ struct GuardActorPackageDataView {
 // context's buffer on each member that is set: +0x20, +0x18, +0x28, then +0x38.
 void GuardActorPackageData_InitLoadGame(GuardActorPackageDataView* data, GuardPackageContext* context)
 {
-    GuardPackageBuffer* buffer = context->buffer;
+    GuardPackageBuffer* pbuffer = context->buffer;
     if (data->unk20) {
-        data->unk20->v26(buffer);
+        data->unk20->v26(pbuffer);
     }
     if (data->unk18) {
-        data->unk18->v26(buffer);
+        data->unk18->v26(pbuffer);
     }
     if (data->unk28) {
-        data->unk28->v26(buffer);
+        data->unk28->v26(pbuffer);
     }
     if (data->unk38) {
-        data->unk38->v26(buffer);
+        data->unk38->v26(pbuffer);
     }
 }
 

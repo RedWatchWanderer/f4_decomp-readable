@@ -78,9 +78,9 @@ void NiFormArray::InsertFormAt(unsigned int aiIndex, TESForm* apForm)
     if (aiIndex > m_uiSize) {
         SetAtGrow(aiIndex, apForm);
     } else {
-        unsigned int newSize = m_uiSize + 1;
-        if (m_uiMaxSize < newSize) {
-            SetSize(newSize + m_uiGrowBy);
+        unsigned int newsize = m_uiSize + 1;
+        if (m_uiMaxSize < newsize) {
+            SetSize(newsize + m_uiGrowBy);
         }
         memmove(&m_pBase[aiIndex + 1], &m_pBase[aiIndex], (m_uiSize - aiIndex) * sizeof(TESForm*));
         m_uiSize++;
@@ -123,9 +123,9 @@ void NiFormArray::InsertArrayAt(unsigned int aiIndex, NiFormArray* apArray)
 {
     Compact();
     apArray->Compact();
-    unsigned int uiNewSize = m_uiSize + apArray->m_uiSize;
-    if (m_uiMaxSize < uiNewSize)
-        SetSize(m_uiGrowBy + uiNewSize);
+    unsigned int newsize = m_uiSize + apArray->m_uiSize;
+    if (m_uiMaxSize < newsize)
+        SetSize(m_uiGrowBy + newsize);
     memmove(m_pBase + (aiIndex + apArray->m_uiSize), m_pBase + aiIndex, (size_t)(m_uiSize - aiIndex) * sizeof(TESForm*));
     m_uiSize += apArray->m_uiSize;
     m_uiESize = m_uiSize;
@@ -223,18 +223,18 @@ void LargePtrArray::NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact()
 		}
 	}
 
-	void** saveBase = base;
+	void** pSaveBase = base;
 	size = usedSize;
 	maxSize = size;
 	if (maxSize > 0) {
 		base = static_cast<void**>(NiMalloc_uint64(sizeof(void*) * maxSize));
 		for (uint32_t i = 0; i < size; i++)
-			base[i] = saveBase[i];
+			base[i] = pSaveBase[i];
 	} else {
 		base = 0;
 	}
 
-	NiFree_NiMemoryDefines(saveBase);
+	NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact
 
@@ -308,7 +308,7 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
 {
     int cur;
     void* value2;
-    void* value3;
+    void* pSaveBase;
     int cur2;
     int value5;
     int cur3;
@@ -329,7 +329,7 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
             } while (((unsigned int)(cur)) < uiMaxSize->m14);
             uiMaxSize->m14 = apArg1;
         }
-        value3 = uiMaxSize->m8;
+        pSaveBase = uiMaxSize->m8;
         uiMaxSize->m10 = apArg1;
         if (apArg1 != 0)
         {
@@ -339,7 +339,7 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
             {
                 do
                 {
-                    (*(void**)((uint8_t*)uiMaxSize->m8 + (((unsigned __int64)(unsigned int)cur2) * 8))) = (*(void**)((uint8_t*)value3 + (((unsigned __int64)(unsigned int)cur2) * 8)));
+                    (*(void**)((uint8_t*)uiMaxSize->m8 + (((unsigned __int64)(unsigned int)cur2) * 8))) = (*(void**)((uint8_t*)pSaveBase + (((unsigned __int64)(unsigned int)cur2) * 8)));
                     cur2 = cur2 + 1;
                 } while (((unsigned int)(cur2)) < uiMaxSize->m14);
             }
@@ -360,7 +360,7 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
             uiMaxSize->m8 = 0;
         }
         L_b7: ;
-        NiFree_NiMemoryDefines(value3);
+        NiFree_NiMemoryDefines(pSaveBase);
     }
 }
 }   // namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize

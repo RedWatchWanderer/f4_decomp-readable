@@ -244,12 +244,12 @@ void BSLeafAnimNode_OnVisible(LeafAnimNodeView* node, LeafAnimUpdateData* data)
 {
     if (BSFadeNode_bFadeEnabled && data->animate) {
         LeafAnimCamera* camera = data->camera;
-        float amount = 0.0f;
+        float fadjusteddist = 0.0f;
         LeafAnimBound bound;
         bound.center = camera->worldPosition;
         bound.radius = camera->radius;
-        BSFadeNode_ComputeFadeAmount(node, &bound, &amount);
-        BSFadeNode_DetermineMeshLODLevel(node, amount);
+        BSFadeNode_ComputeFadeAmount(node, &bound, &fadjusteddist);
+        BSFadeNode_DetermineMeshLODLevel(node, fadjusteddist);
         node->unk1B0 = BSFadeNode_iFadeCounter;
     }
     BSFadeNode_OnVisible_NiCullingProcess(node, data);

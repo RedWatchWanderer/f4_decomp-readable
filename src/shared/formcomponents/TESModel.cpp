@@ -236,9 +236,9 @@ public:
 // CopyComponent: takes the model path from another model component.
 void TESModelRDT::TESModel_CopyComponent(BaseFormComponent* apCopyFC)
 {
-    TESModel* model = dynamic_cast<TESModel*>(apCopyFC);
-    if (model)
-        SetModel(model->GetModel());
+    TESModel* pcopy = dynamic_cast<TESModel*>(apCopyFC);
+    if (pcopy)
+        SetModel(pcopy->GetModel());
 }
 }   // namespace ns_TESModel_CopyComponent
 
@@ -313,8 +313,8 @@ void TESModel::GetDistantModelName(char* apModelName)
 {
     const size_t pathCapacity = 260;
     strcpy_s(apModelName, pathCapacity, ModelPath());
-    if (char* extension = strrchr(apModelName, '.'))
-        strcpy_s(extension, pathCapacity - (extension - apModelName), "_far.NIF");
+    if (char* pext = strrchr(apModelName, '.'))
+        strcpy_s(pext, pathCapacity - (pext - apModelName), "_far.NIF");
 }
 }   // namespace ns_TESModel_GetDistantModelName
 
@@ -456,9 +456,9 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 void TESModel_GetDistantModelName_TESForm(uint64_t apModelName, uint64_t apForm)
 {
     if (!(apForm == 0)) {
-        const uint64_t callResult431 = RTDynamicCast(apForm, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESModel_RTTI_Type_Descriptor), 0);
-        if (!(callResult431 == 0)) {
-            TESModel_GetDistantModelName(callResult431, apModelName);
+        const uint64_t pmodel = RTDynamicCast(apForm, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESModel_RTTI_Type_Descriptor), 0);
+        if (!(pmodel == 0)) {
+            TESModel_GetDistantModelName(pmodel, apModelName);
         }
     }
 }

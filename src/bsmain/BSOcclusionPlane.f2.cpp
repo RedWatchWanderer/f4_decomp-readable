@@ -205,14 +205,14 @@ bool BSOcclusionPlane::TestIntersection(const NiBound &aBound) {
   kLocal.y = kRotation.m_pEntry[1][0] * kDiff.x + kRotation.m_pEntry[1][1] * kDiff.y + kRotation.m_pEntry[1][2] * kDiff.z;
   kLocal.z = kRotation.m_pEntry[2][0] * kDiff.x + kRotation.m_pEntry[2][1] * kDiff.y + kRotation.m_pEntry[2][2] * kDiff.z;
   float r = aBound.m_fRadius;
-  NiPoint3 kExcess;
-  kExcess.x = fabsf(kLocal.x) - r;
-  kExcess.z = fabsf(kLocal.z) - r;
-  kExcess.y = fabsf(kLocal.y) - r;
-  if (kExcess.x > kHalfExtents[0] || kExcess.z > kHalfExtents[1] || kExcess.y > 0.0f)
+  NiPoint3 kvect;
+  kvect.x = fabsf(kLocal.x) - r;
+  kvect.z = fabsf(kLocal.z) - r;
+  kvect.y = fabsf(kLocal.y) - r;
+  if (kvect.x > kHalfExtents[0] || kvect.z > kHalfExtents[1] || kvect.y > 0.0f)
     return false;
-  float fScale = cosf(fabsf(kExcess.y) / r) * r;
-  return fabsf(kLocal.x) - fScale <= kHalfExtents[0] && fabsf(kLocal.y) - fScale <= kHalfExtents[1];
+  float frad = cosf(fabsf(kvect.y) / r) * r;
+  return fabsf(kLocal.x) - frad <= kHalfExtents[0] && fabsf(kLocal.y) - frad <= kHalfExtents[1];
 }
 }   // namespace ns_BSOcclusionPlane_TestIntersection
 
@@ -281,7 +281,7 @@ public:
 // src: PC_PDB_2019 0x141ccae00
 bool BSOcclusionPlane::ViewerOnCorrectSide(const NiPoint3& akViewPoint)
 {
-    bool bResult = true;
+    bool bresult = true;
     if (!bTwoSided)
     {
         NiFrustumPlanes ktempplanes;
@@ -290,8 +290,8 @@ bool BSOcclusionPlane::ViewerOnCorrectSide(const NiPoint3& akViewPoint)
         NiPoint3 kPoints[4];
         memcpy_s(kPoints, sizeof(kPoints), kCachedVertices, sizeof(kCachedVertices));
         NiPlane koccplane(kPoints[0], kPoints[1], kPoints[2]);
-        bResult = koccplane.WhichSide(akViewPoint) == NiPlane::NEGATIVE_SIDE;
+        bresult = koccplane.WhichSide(akViewPoint) == NiPlane::NEGATIVE_SIDE;
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_BSOcclusionPlane_ViewerOnCorrectSide

@@ -45,8 +45,8 @@ void UpdateClampedSampleRow(uint32_t auiPhoneme, const float* apData, int aeSex)
     }
     const ptrdiff_t index = static_cast<ptrdiff_t>(aeSex) * rowsPerGroup + auiPhoneme;
     auto destination = pOldPhonemeTranslationTable + index * samplesPerRow;
-    const auto end = destination + samplesPerRow;
-    for (; destination != end; ++destination, ++apData) {
+    const auto pend = destination + samplesPerRow;
+    for (; destination != pend; ++destination, ++apData) {
         float sample = *apData;
         if (!(sample >= real_3f800000)) {
             if (!(sample >= 0.0f)) {
@@ -330,29 +330,29 @@ struct FloatTable
 // Writes the table into the buffer, optionally preceded by a one-byte tag; fails when the buffer is too small.
 bool FloatTable::LipSynchAnim_Gather(uint8_t* buffer, uint32_t bufferSize, bool tagged)
 {
-    int rowLength = columnCount;
-    uint8_t* end = buffer + bufferSize;
+    int uitotalTargets = columnCount;
+    uint8_t* pEnd = buffer + bufferSize;
     if (extendedRows)
-        rowLength += 0x11;
+        uitotalTargets += 0x11;
 
-    if (buffer + (tagged ? 1 : 0) + 3 * sizeof(uint32_t) + rowCount * rowLength * sizeof(float) <= end)
+    if (buffer + (tagged ? 1 : 0) + 3 * sizeof(uint32_t) + rowCount * uitotalTargets * sizeof(float) <= pEnd)
     {
         if (tagged)
         {
             *buffer = 2;
             ++buffer;
         }
-        memcpy_s(buffer, end - buffer, &rowCount, sizeof(uint32_t));
+        memcpy_s(buffer, pEnd - buffer, &rowCount, sizeof(uint32_t));
         buffer += sizeof(uint32_t);
-        memcpy_s(buffer, end - buffer, &version, sizeof(uint32_t));
+        memcpy_s(buffer, pEnd - buffer, &version, sizeof(uint32_t));
         buffer += sizeof(uint32_t);
-        memcpy_s(buffer, end - buffer, &columnCount, sizeof(uint32_t));
+        memcpy_s(buffer, pEnd - buffer, &columnCount, sizeof(uint32_t));
         buffer += sizeof(uint32_t);
 
-        for (uint32_t row = 0; row < rowCount; ++row)
+        for (uint32_t nFrame = 0; nFrame < rowCount; ++nFrame)
         {
-            memcpy_s(buffer, end - buffer, rows[row], rowLength * 4);
-            buffer += rowLength * 4;
+            memcpy_s(buffer, pEnd - buffer, rows[nFrame], uitotalTargets * 4);
+            buffer += uitotalTargets * 4;
         }
         return true;
     }
@@ -407,14 +407,14 @@ bool LipSynchAnim::Compress(char* pBuffer, unsigned int& nBufferSize) const
         return false;
 
     MemoryManager::AutoScrapBuffer scrap(nBufferSize * 2, 8);
-    char* output = static_cast<char*>(scrap.pPtr);
-    const char* end = pBuffer + nBufferSize;
-    char* const input = pBuffer;
+    char* pTemp = static_cast<char*>(scrap.pPtr);
+    const char* pEnd = pBuffer + nBufferSize;
+    char* const pStart = pBuffer;
     const char* zeroStart = nullptr;
-    memset(output, 0, nBufferSize);
+    memset(pTemp, 0, nBufferSize);
 
-    unsigned int written = 0;
-    for (++pBuffer; pBuffer < end; ++pBuffer)
+    unsigned int nCompressedBufferSize = 0;
+    for (++pBuffer; pBuffer < pEnd; ++pBuffer)
     {
         if (*pBuffer == 0)
         {
@@ -425,33 +425,33 @@ bool LipSynchAnim::Compress(char* pBuffer, unsigned int& nBufferSize) const
         {
             if (zeroStart)
             {
-                output[written++] = 0;
+                pTemp[nCompressedBufferSize++] = 0;
                 const unsigned short length = static_cast<unsigned short>(pBuffer - zeroStart);
-                char* lengthSlot = output + written;
-                written += sizeof(length); // Q14: Advance the count before writing the run length.
+                char* lengthSlot = pTemp + nCompressedBufferSize;
+                nCompressedBufferSize += sizeof(length); // Q14: Advance the count before writing the run length.
                 zeroStart = nullptr; // Q14: Clear the run pointer before writing its saved length.
                 memcpy(lengthSlot, &length, sizeof(length));
             }
-            output[written++] = *pBuffer;
+            pTemp[nCompressedBufferSize++] = *pBuffer;
         }
     }
 
     if (zeroStart)
     {
-        output[written++] = 0;
+        pTemp[nCompressedBufferSize++] = 0;
         const unsigned short length = static_cast<unsigned short>(pBuffer - zeroStart);
-        char* const& lengthSlot = output + written; // Q14: Preserve the separate address calculation for the final run.
+        char* const& lengthSlot = pTemp + nCompressedBufferSize; // Q14: Preserve the separate address calculation for the final run.
         memcpy(lengthSlot, &length, sizeof(length));
-        written += sizeof(length);
+        nCompressedBufferSize += sizeof(length);
     }
 
-    const bool compressed = written < nBufferSize;
-    if (compressed)
+    const bool bOK = nCompressedBufferSize < nBufferSize;
+    if (bOK)
     {
-        memcpy(input, output, written);
-        nBufferSize = written;
+        memcpy(pStart, pTemp, nCompressedBufferSize);
+        nBufferSize = nCompressedBufferSize;
     }
-    return compressed;
+    return bOK;
 }
 
 // @f4 0x1401d6a10  shared/misc/LipSynchAnim.cpp:1861
@@ -829,8 +829,8 @@ void LipSynchUtility::TranslateFrameFromOldLipToNewMorphs(
         float weight = apSourcePhonemes[phoneme];
         if (weight > 0.0f) {
             const float* apMorphs = pOldPhonemeTranslationTable[aeSex][phoneme];
-            for (unsigned int morph = 0; morph < auiTargetCount; ++morph)
-                apDestMorphs[morph] += weight * apMorphs[morph];
+            for (unsigned int j = 0; j < auiTargetCount; ++j)
+                apDestMorphs[j] += weight * apMorphs[j];
         }
     }
 }
@@ -2950,11 +2950,11 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_LipSynchAnim(void* a_map, const
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_LipSynchAnim(a_map, arID, &BSResource_REntryCache_deadbeef_LipSynchAnim);
     if (slot) {
-        Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_LipSynchAnim && entry->key == *arID) {
-            _InterlockedIncrement(&entry->refCount);
+        Entry* pentry = *slot;
+        if (pentry && pentry != &BSResource_REntryCache_deadbeef_LipSynchAnim && pentry->key == *arID) {
+            _InterlockedIncrement(&pentry->refCount);
             _mm_mfence();
-            result = entry;
+            result = pentry;
         }
     }
     return result;
@@ -2972,14 +2972,14 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
 
 void BSResource_REntryCache_AcquireReadCtrl_LipSynchAnim(volatile long* lock, uint32_t* arSleeper)
 {
-    long cur = *lock;
-    cur &= 0x7fffffff;
+    long oldCount = *lock;
+    oldCount &= 0x7fffffff;
     for (;;)
     {
-        long comparand = cur;
-        long exchange = cur + 1;
+        long comparand = oldCount;
+        long exchange = oldCount + 1;
         long prev = CompareExchange(lock, exchange, comparand);
-        if (prev == cur)
+        if (prev == oldCount)
         {
             break;
         }
@@ -2990,19 +2990,19 @@ void BSResource_REntryCache_AcquireReadCtrl_LipSynchAnim(volatile long* lock, ui
             {
                 *arSleeper = n + 1;
                 Sleep(0);
-                cur = *lock;
+                oldCount = *lock;
             }
             else
             {
                 Sleep(1);
-                cur = *lock;
+                oldCount = *lock;
             }
         }
         else
         {
-            cur = prev;
+            oldCount = prev;
         }
-        cur &= 0x7fffffff;
+        oldCount &= 0x7fffffff;
     }
 }
 }   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_LipSynchAnim
@@ -4041,25 +4041,25 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long reserved = ring->readReserveIndex;
+    long i = ring->readReserveIndex;
     for (;;) {
-        if (reserved == ring->publishIndex)
+        if (i == ring->publishIndex)
             return 0;
-        if (_InterlockedCompareExchange(&ring->readReserveIndex, reserved + 1, reserved) == reserved)
+        if (_InterlockedCompareExchange(&ring->readReserveIndex, i + 1, i) == i)
             break;
-        reserved = ring->readReserveIndex;
+        i = ring->readReserveIndex;
     }
-    void* item = ring->slots[reserved & 0x7f];
-    ring->slots[reserved & 0x7f] = 0;
-    long read = ring->readIndex;
+    void* pelement = ring->slots[i & 0x7f];
+    ring->slots[i & 0x7f] = 0;
+    long j = ring->readIndex;
     while (!ring->slots[ring->readIndex & 0x7f]) {
         if (ring->readIndex == ring->readReserveIndex)
             break;
-        if (_InterlockedCompareExchange(&ring->readIndex, read + 1, read) != read)
+        if (_InterlockedCompareExchange(&ring->readIndex, j + 1, j) != j)
             break;
-        read = ring->readIndex;
+        j = ring->readIndex;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_LipSynchAnim
 
@@ -4605,12 +4605,12 @@ uint32_t BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(uint
 
 uint32_t BSResource_EntryDB_LipSynchAnimDB_DBTraits_Request(Object* object, uint64_t arNameID, uint64_t arResult, uint8_t abCreateIfNotExist, uint32_t aPriority, uint64_t aArgs)
 {
-    uint32_t result = BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(&object->unknown100, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
-    if (result == 6)
+    uint32_t eresult = BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(&object->unknown100, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
+    if (eresult == 6)
     {
         BSResource_IEntryDB_QRequestQueuedCB_instance();
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_Request
 
@@ -5219,25 +5219,25 @@ struct KeyRef {
 
 TreeNode* BSTIntrusiveRBTree_Search_LipSynchAnim(TreeNode* apTreeRoot, const TreeKey* const& arKey)
 {
-    TreeNode* result = 0;
-    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim);
+    TreeNode* pbestNode = 0;
+    KeyRef kbest(&BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim);
     while (apTreeRoot) {
         const TreeKey& key = *arKey;
-        bool sameHigh = best.key->high == key.high;
-        bool sameLow = best.key->low == key.low;
+        bool sameHigh = kbest.key->high == key.high;
+        bool sameLow = kbest.key->low == key.low;
         if (sameHigh & sameLow)
             break;
         const KeyRef& ref = apTreeRoot ? KeyRef(&apTreeRoot->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim);
-        if (!(*ref.key < key) && *ref.key < *best.key) {
-            result = apTreeRoot;
-            best = ref;
+        if (!(*ref.key < key) && *ref.key < *kbest.key) {
+            pbestNode = apTreeRoot;
+            kbest = ref;
         }
         if (key < *ref.key)
             apTreeRoot = apTreeRoot->left;
         else if (key > *ref.key)
             apTreeRoot = apTreeRoot->right;
     }
-    return result;
+    return pbestNode;
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_LipSynchAnim
 
@@ -5264,8 +5264,8 @@ static unsigned long long CombineKey(const HashKey* key)
 
 HashKey** BSResource_REntryCache_Search_LipSynchAnim(HashTable* table, const HashKey* arID, HashKey* apTombstone)
 {
-    unsigned int probes = table->capacity;
-    unsigned int mask = probes - 1;
+    unsigned int toexamine = table->capacity;
+    unsigned int mask = toexamine - 1;
     HashKey** result = 0;
     unsigned int index = arID->low & mask;
     do {
@@ -5275,7 +5275,7 @@ HashKey** BSResource_REntryCache_Search_LipSynchAnim(HashTable* table, const Has
             if (result == 0) {
                 result = slot;
             }
-            probes = 1;
+            toexamine = 1;
         } else if (entry == apTombstone) {
             if (result == 0) {
                 result = slot;
@@ -5286,12 +5286,12 @@ HashKey** BSResource_REntryCache_Search_LipSynchAnim(HashTable* table, const Has
             bool sameExtra = entry->extra == arID->extra;
             if (sameId & sameExtra) {
                 result = slot;
-                probes = 1;
+                toexamine = 1;
             } else {
                 index = (index * 5 + 1) & mask;
             }
         }
-    } while (--probes != 0);
+    } while (--toexamine != 0);
     return result;
 }
 }   // namespace ns_BSResource_REntryCache_Search_LipSynchAnim

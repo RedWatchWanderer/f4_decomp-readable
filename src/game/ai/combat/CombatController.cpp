@@ -8481,14 +8481,14 @@ struct NiPointer {
 // stores it and drops the old reference, deleting the old object when it was the last.
 NiPointer* NiPointer_CombatArea_operator_assign_CombatController(NiPointer* self, NiRefObject* apObject)
 {
-    NiRefObject* old = self->object;
-    if (old != apObject) {
+    NiRefObject* ptmp = self->object;
+    if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->refCount);
         }
         self->object = apObject;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+            ptmp->DeleteThis();
         }
     }
     return self;
@@ -8515,14 +8515,14 @@ struct NiPointer {
 // stores it and drops the old reference, deleting the old object when it was the last.
 NiPointer* NiPointer_CombatObject_operator_assign(NiPointer* self, NiRefObject* apObject)
 {
-    NiRefObject* old = self->object;
-    if (old != apObject) {
+    NiRefObject* ptmp = self->object;
+    if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->refCount);
         }
         self->object = apObject;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+            ptmp->DeleteThis();
         }
     }
     return self;
@@ -8549,14 +8549,14 @@ struct NiPointer {
 // stores it and drops the old reference, deleting the old object when it was the last.
 NiPointer* NiPointer_CombatTargetSelector_operator_assign(NiPointer* self, NiRefObject* apObject)
 {
-    NiRefObject* old = self->object;
-    if (old != apObject) {
+    NiRefObject* ptmp = self->object;
+    if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->refCount);
         }
         self->object = apObject;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+            ptmp->DeleteThis();
         }
     }
     return self;
@@ -9579,17 +9579,17 @@ extern "C" void BSTArray_ConstructDefaultItems_CombatDelegateBase(BSTArray_Const
     } else {
         base = static_cast<BSTArray_ConstructDefaultItems_CombatDelegateBase_Element*>(self->data);
     }
-    BSTArray_ConstructDefaultItems_CombatDelegateBase_Element* elem = reinterpret_cast<BSTArray_ConstructDefaultItems_CombatDelegateBase_Element*>(
+    BSTArray_ConstructDefaultItems_CombatDelegateBase_Element* ploc = reinterpret_cast<BSTArray_ConstructDefaultItems_CombatDelegateBase_Element*>(
         reinterpret_cast<uint8_t*>(base) + static_cast<uint64_t>(index) * 0x18);
     if (count != 0) {
         uint64_t n = count;
         do {
-            if (elem != nullptr) {
-                elem->unk00 = 0;
-                elem->unk08 = 0xFFFFFFFFU;
-                elem->unk10 = 0;
+            if (ploc != nullptr) {
+                ploc->unk00 = 0;
+                ploc->unk08 = 0xFFFFFFFFU;
+                ploc->unk10 = 0;
             }
-            elem = reinterpret_cast<BSTArray_ConstructDefaultItems_CombatDelegateBase_Element*>(reinterpret_cast<uint8_t*>(elem) + 0x18);
+            ploc = reinterpret_cast<BSTArray_ConstructDefaultItems_CombatDelegateBase_Element*>(reinterpret_cast<uint8_t*>(ploc) + 0x18);
             --n;
         } while (n != 0);
     }
@@ -9700,12 +9700,12 @@ struct CountedSlotArray {
 // releasing its reference).
 void BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_DestructItems(CountedSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    CountedSlot* slot = array->data + aiStartIndex;
+    CountedSlot* ploc = array->data + aiStartIndex;
     if (aiCount) {
         uint64_t i = aiCount;
         do {
-            slot->~CountedSlot();
-            ++slot;
+            ploc->~CountedSlot();
+            ++ploc;
         } while (--i);
     }
 }
@@ -9744,12 +9744,12 @@ struct CountedSlotArray {
 // releasing its reference).
 void BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_DestructItems(CountedSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    CountedSlot* slot = array->data + aiStartIndex;
+    CountedSlot* ploc = array->data + aiStartIndex;
     if (aiCount) {
         uint64_t i = aiCount;
         do {
-            slot->~CountedSlot();
-            ++slot;
+            ploc->~CountedSlot();
+            ++ploc;
         } while (--i);
     }
 }
@@ -9772,11 +9772,11 @@ struct ElementOwner
 
 void BSTArray_BSPathingStart_BSScrapArrayAllocator_DestructItems(ElementOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element56* element = &owner->elements[aiStartIndex];
+    Element56* ploc = &owner->elements[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BSPathingLocation_dtor(element);
-        ++element;
+        BSPathingLocation_dtor(ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_DestructItems
@@ -9900,18 +9900,18 @@ struct BSFixedStringCombatBehaviorTreeEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringCombatBehaviorTreeEntry* BSFixedStringCombatBehaviorTreeEntryKernel::GetNewEntry(BSFixedStringCombatBehaviorTreeEntry* entries)
 {
-    BSFixedStringCombatBehaviorTreeEntry* entry = nullptr;
+    BSFixedStringCombatBehaviorTreeEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x1408a9290  game/ai/combat/CombatGroup.h:449
@@ -10877,9 +10877,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorTree(Arg* a, Arg* b
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_CombatBehaviorTree(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorTree(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorTree(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_CombatBehaviorTree
 

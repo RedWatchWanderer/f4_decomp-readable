@@ -23,16 +23,16 @@ inline float SqrLength(const NiPoint3& v)
 float BSNavmeshMath::ProjectPointOntoSegment(const NiPoint3& arPoint, const NiPoint3& arSegmentStart, const NiPoint3& arSegmentEnd)
 {
     float fT = 0.0f;
-    NiPoint3 kSeg = arSegmentEnd - arSegmentStart;
-    NiPoint3 kDiff = arPoint - arSegmentStart;
-    float fDot = Dot(kDiff, kSeg);
-    if (fDot > fT)
+    NiPoint3 segmentVector = arSegmentEnd - arSegmentStart;
+    NiPoint3 vec = arPoint - arSegmentStart;
+    float fdot = Dot(vec, segmentVector);
+    if (fdot > fT)
     {
-        float fLenSq = SqrLength(kSeg);
-        if (fDot >= fLenSq)
+        float fsegmentLengthSquared = SqrLength(segmentVector);
+        if (fdot >= fsegmentLengthSquared)
             fT = 1.0f;
         else
-            fT = fDot / fLenSq;
+            fT = fdot / fsegmentLengthSquared;
     }
     return fT;
 }

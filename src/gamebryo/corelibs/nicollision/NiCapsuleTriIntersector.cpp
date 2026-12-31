@@ -264,11 +264,11 @@ private:
 // src: Gamebryo 2.6 source (CoreLibs/NiCollision/NiCapsuleTriIntersector.cpp:51)
 void NiCapsuleTriIntersector::ComputeContactInformation(const NiPoint3&, const NiPoint3& kV1)
 {
-    NiPoint3 kScaledEdge1 = m_kTri.m_kEdge1;
-    kScaledEdge1 *= m_fParameter1;
+    NiPoint3 scratch = m_kTri.m_kEdge1;
+    scratch *= m_fParameter1;
     m_kContactPoint = m_kTri.m_kEdge0;
     m_kContactPoint *= m_fParameter0;
-    m_kContactPoint += kScaledEdge1;
+    m_kContactPoint += scratch;
     m_kContactPoint += m_kTri.m_kOrigin;
 
     m_kContactNormal = m_kTri.GetNormal();

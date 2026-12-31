@@ -1756,14 +1756,14 @@ extern "C" bool RefrInteraction_BeginInteractionHelper(RefrInteraction* self, ui
 {
     typedef uint32_t (__fastcall *Fn88)(RefrInteraction*);
     typedef void (__fastcall *Fn70)(RefrInteraction*);
-    uint32_t result = reinterpret_cast<Fn88>(self->vtable[0x88 / 8])(self);
-    if (result != 2) {
+    uint32_t estatus = reinterpret_cast<Fn88>(self->vtable[0x88 / 8])(self);
+    if (estatus != 2) {
         RefrInteraction_AssignHelper(self, true);
-        if (abInstant != 0 && result == 0) {
+        if (abInstant != 0 && estatus == 0) {
             reinterpret_cast<Fn70>(self->vtable[0x70 / 8])(self);
         }
     }
-    return result != 2;
+    return estatus != 2;
 }
 }   // namespace ns_RefrInteraction_BeginInteractionHelper
 

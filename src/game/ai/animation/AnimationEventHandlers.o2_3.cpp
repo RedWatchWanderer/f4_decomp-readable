@@ -4442,18 +4442,18 @@ struct BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* entries)
 {
-    BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x140f8bee0  shared/ai/ActorValue.h:204

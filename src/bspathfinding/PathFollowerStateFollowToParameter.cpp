@@ -235,8 +235,8 @@ void PathFollowerStateFollowPathToParameter_SaveGame(Settings* self, Writer* wri
     writer->unk08(self->value30);
     writer->unk50(self->unk3a);
     writer->unk08(self->value34);
-    int value = reader->unk08(self->value20);
-    writer->unk20(value);
+    int uifunctorIndex = reader->unk08(self->value20);
+    writer->unk20(uifunctorIndex);
     writer->unk50(self->unk38);
     writer->unk50(self->unk39);
     writer->unk08(self->value10);

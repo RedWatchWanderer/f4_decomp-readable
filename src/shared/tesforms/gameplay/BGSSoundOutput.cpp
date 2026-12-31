@@ -799,10 +799,10 @@ bool BGSSoundOutput::DoGetAudibility(float afDistance) const
 {
     if (DoGetAttenuatesWithDistance())
     {
-        const BSIAttenuationCharacteristics* attenuation = DoGetAttenuation();
-        if (attenuation)
+        const BSIAttenuationCharacteristics* patten = DoGetAttenuation();
+        if (patten)
         {
-            if (!(attenuation->unknown018(afDistance) > 0.00001f))
+            if (!(patten->unknown018(afDistance) > 0.00001f))
                 return false;
             return true;
         }
@@ -1092,11 +1092,11 @@ uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
 uint64_t TESFile_GetChunkFormID_BGSAudioEffectChain(uint64_t self, uint64_t arpFormPtr)
 {
-    uint32_t outputValue1;
-    outputValue1 = 0;
-    const uint64_t callResult1 = TESFile_GetChunkData_uint(self, reinterpret_cast<uintptr_t>(&outputValue1), 4);
+    uint32_t uiformID;
+    uiformID = 0;
+    const uint64_t callResult1 = TESFile_GetChunkData_uint(self, reinterpret_cast<uintptr_t>(&uiformID), 4);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint32_t value3 = outputValue1;
+        const uint32_t value3 = uiformID;
         *reinterpret_cast<uint64_t*>(arpFormPtr) = static_cast<uint64_t>(value3);
         return callResult1;
     }
@@ -1127,15 +1127,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSAudioEffectChain(FormReference<BGSAudioEffectChain>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSAudioEffectChain*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSAudioEffectChain
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")

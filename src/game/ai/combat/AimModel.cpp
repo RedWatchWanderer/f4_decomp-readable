@@ -431,9 +431,9 @@ struct Blend
 float Blend::AimModel_GetFireConeRadius()
 {
     float to = 0.0f;
-    float from = 0.0f;
-    AimModel_GetFireConeRadiusExtents(&to, &from);
-    return (to - from) * amount + from;
+    float fminRadius = 0.0f;
+    AimModel_GetFireConeRadiusExtents(&to, &fminRadius);
+    return (to - fminRadius) * amount + fminRadius;
 }
 
 // @f4 0x140843130  game/ai/AIProcess.h:1380

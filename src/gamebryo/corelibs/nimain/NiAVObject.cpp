@@ -1903,11 +1903,11 @@ public:
 void NiAVObject::SetScenegraphChange()
 {
     Flags() |= 0x20000000;
-    for (NiAVObject* node = GetParent(); node; node = node->GetParent()) {
-        if (node->GetFlag(29)) {
+    for (NiAVObject* pobj = GetParent(); pobj; pobj = pobj->GetParent()) {
+        if (pobj->GetFlag(29)) {
             break;
         }
-        node->Flags() |= 0x20000000;
+        pobj->Flags() |= 0x20000000;
     }
 }
 }   // namespace ns_NiAVObject_SetScenegraphChange
@@ -1953,8 +1953,8 @@ public:
 bool NiObjectNET::HasControllerWithFlag100() const
 {
     bool found = false;
-    for (NiTimeController* controller = controllers; controller && !found; controller = controller->next) {
-        found = (controller->flags & 0x100) != 0;
+    for (NiTimeController* pcontroller = controllers; pcontroller && !found; pcontroller = pcontroller->next) {
+        found = (pcontroller->flags & 0x100) != 0;
     }
     return found;
 }

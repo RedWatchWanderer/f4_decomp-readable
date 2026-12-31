@@ -94,13 +94,13 @@ extern "C" int32_t BSSystemFile_DoSetEndOfFile(void* pFile);
 // out-parameter lives in the second parameter's home slot.
 int32_t BSSystemFile_DoTruncate(void* self, int64_t iDistance)
 {
-    int64_t iNewPosition;
+    int64_t uiPos;
 
-    int32_t iResult = BSSystemFile_DoSeek(self, -iDistance, 2, &iNewPosition);
-    if (iResult == 0)
-        iResult = BSSystemFile_DoSetEndOfFile(self);
+    int32_t eResult = BSSystemFile_DoSeek(self, -iDistance, 2, &uiPos);
+    if (eResult == 0)
+        eResult = BSSystemFile_DoSetEndOfFile(self);
 
-    return iResult;
+    return eResult;
 }
 
 // @f4 0x141b47070  bssystem/BSSystemFile.cpp:119

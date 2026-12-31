@@ -175,10 +175,10 @@ struct ActorMediator {
 
 extern "C" void ActorMediator_ProcessEvent(ActorMediator* self, void* arEvent, void* apSource)
 {
-    void* rbx = BGSAnimationSequencer_TriggerNextAnim(arEvent, apSource);
-    if (rbx != nullptr) {
-        ActorMediator_DoAction(self, rbx);
-        delete reinterpret_cast<BGSActionData*>(rbx);
+    void* pdata = BGSAnimationSequencer_TriggerNextAnim(arEvent, apSource);
+    if (pdata != nullptr) {
+        ActorMediator_DoAction(self, pdata);
+        delete reinterpret_cast<BGSActionData*>(pdata);
     }
     void (*fn)(void*, void*) = self->unk10;
     if (fn != nullptr) {

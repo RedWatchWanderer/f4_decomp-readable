@@ -124,27 +124,27 @@ void NiFrustumPlanes::Set(const NiFrustum& kFrust, const NiTransform& kXform)
     } else {
         NiPoint3 kNormal;
         float invLength = 1.0f / sqrtf(kFrust.left * kFrust.left + 1.0f);
-        float axial = kFrust.left * invLength;
+        float fC0 = kFrust.left * invLength;
         const NiPoint3 leftSide = kRVector * invLength;
-        SetPointOnAxis(kNormal, kDVector, -axial, leftSide);
+        SetPointOnAxis(kNormal, kDVector, -fC0, leftSide);
         planes[kLeft] = NiPlane(kNormal, kLoc);
 
         invLength = 1.0f / sqrtf(kFrust.right * kFrust.right + 1.0f);
-        axial = kFrust.right * invLength;
+        fC0 = kFrust.right * invLength;
         const NiPoint3 rightSide = kRVector * -invLength;
-        SetPointOnAxis(kNormal, kDVector, axial, rightSide);
+        SetPointOnAxis(kNormal, kDVector, fC0, rightSide);
         planes[kRight] = NiPlane(kNormal, kLoc);
 
         invLength = 1.0f / sqrtf(kFrust.top * kFrust.top + 1.0f);
-        axial = kFrust.top * invLength;
+        fC0 = kFrust.top * invLength;
         const NiPoint3 topSide = kUVector * -invLength;
-        SetPointOnAxis(kNormal, kDVector, axial, topSide);
+        SetPointOnAxis(kNormal, kDVector, fC0, topSide);
         planes[kTop] = NiPlane(kNormal, kLoc);
 
         invLength = 1.0f / sqrtf(kFrust.bottom * kFrust.bottom + 1.0f);
-        axial = kFrust.bottom * invLength;
+        fC0 = kFrust.bottom * invLength;
         const NiPoint3 bottomSide = kUVector * invLength;
-        SetPointOnAxis(kNormal, kDVector, -axial, bottomSide);
+        SetPointOnAxis(kNormal, kDVector, -fC0, bottomSide);
         planes[kBottom] = NiPlane(kNormal, kLoc);
     }
 }

@@ -464,18 +464,18 @@ void NiPoint3Interpolator_SetPoseValue(NiInterpolator* interpolator, const Point
 // the interpolator (when it is a NiPoint3Interpolator) the three controlled floats as its pose value.
 void NiFloatsExtraDataPoint3Controller_SynchronizePoseInterpolator(NiFloatsExtraDataPoint3Controller* controller, NiInterpolator* pkInterp)
 {
-    NiInterpolator* target;
+    NiInterpolator* pkFloatInterp;
     if (!pkInterp) {
-        target = 0;
+        pkFloatInterp = 0;
     } else {
         bool kind = IsKindOf(&NiPoint3Interpolator_ms_RTTI, pkInterp);
-        target = kind ? pkInterp : 0;
+        pkFloatInterp = kind ? pkInterp : 0;
     }
-    FloatsExtraDataView* data = controller->m_spExtraData;
-    float z = NiFloatsExtraData_GetValue(data, controller->m_iFloatsExtraDataIndex + 2);
-    float y = NiFloatsExtraData_GetValue(data, controller->m_iFloatsExtraDataIndex + 1);
-    float x = NiFloatsExtraData_GetValue(data, controller->m_iFloatsExtraDataIndex);
-    NiPoint3Interpolator_SetPoseValue(target, Point3PoseValue(x, y, z));
+    FloatsExtraDataView* pkFloatsED = controller->m_spExtraData;
+    float z = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex + 2);
+    float y = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex + 1);
+    float x = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex);
+    NiPoint3Interpolator_SetPoseValue(pkFloatInterp, Point3PoseValue(x, y, z));
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_SynchronizePoseInterpolator
 

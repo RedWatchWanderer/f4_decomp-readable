@@ -1756,18 +1756,18 @@ struct UintCombatBlackboardFlagEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintCombatBlackboardFlagEntry* UintCombatBlackboardFlagEntryKernel::GetNewEntry(UintCombatBlackboardFlagEntry* apTable)
 {
-    UintCombatBlackboardFlagEntry* entry = nullptr;
+    UintCombatBlackboardFlagEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBlackboardFlag
 
@@ -1794,18 +1794,18 @@ struct BSFixedStringCombatBlackboardMemberBaseEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringCombatBlackboardMemberBaseEntry* BSFixedStringCombatBlackboardMemberBaseEntryKernel::GetNewEntry(BSFixedStringCombatBlackboardMemberBaseEntry* apTable)
 {
-    BSFixedStringCombatBlackboardMemberBaseEntry* entry = nullptr;
+    BSFixedStringCombatBlackboardMemberBaseEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_CombatBlackboardMemberBase
 

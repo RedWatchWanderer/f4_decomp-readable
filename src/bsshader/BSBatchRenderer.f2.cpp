@@ -43,33 +43,33 @@ void PersistentPassList::AlphaSort(const NiCamera* apCamera, bool abGetSortByClo
     float fY = apCamera->m_kWorldRotate[0][1];
     float fZ = apCamera->m_kWorldRotate[0][2];
     bool bDone = pHead == 0;
-    unsigned int uiInSize = 1;
+    unsigned int uisubsize = 1;
     while (!bDone) {
-        BSRenderPass* p = pHead;
-        unsigned int uiMerges = 0;
+        BSRenderPass* psublist1 = pHead;
+        unsigned int uinummerges = 0;
         BSRenderPass** ppTail = &pHead;
         pHead = 0;
-        while (p) {
-            ++uiMerges;
-            BSRenderPass* q = p;
-            unsigned int uiPSize = 0;
-            for (unsigned int i = 0; i < uiInSize && q; ++i) {
-                ++uiPSize;
+        while (psublist1) {
+            ++uinummerges;
+            BSRenderPass* q = psublist1;
+            unsigned int uisublist1size = 0;
+            for (unsigned int i = 0; i < uisubsize && q; ++i) {
+                ++uisublist1size;
                 q = q->pNext;
             }
-            unsigned int uiQSize = uiInSize;
-            while (uiPSize > 0 || (uiQSize > 0 && q != 0)) {
+            unsigned int uisublist2size = uisubsize;
+            while (uisublist1size > 0 || (uisublist2size > 0 && q != 0)) {
                 BSRenderPass* e;
-                if (uiPSize == 0) {
+                if (uisublist1size == 0) {
                     e = q;
                     q = q->pNext;
-                    --uiQSize;
-                } else if (uiQSize == 0 || !q) {
-                    e = p;
-                    p = p->pNext;
-                    --uiPSize;
+                    --uisublist2size;
+                } else if (uisublist2size == 0 || !q) {
+                    e = psublist1;
+                    psublist1 = psublist1->pNext;
+                    --uisublist1size;
                 } else {
-                    const NiBound& kP = p->pGeometry->m_kWorldBound;
+                    const NiBound& kP = psublist1->pGeometry->m_kWorldBound;
                     const NiBound& kQ = q->pGeometry->m_kWorldBound;
                     float fP = fX * kP.m_kCenter.x + fY * kP.m_kCenter.y + fZ * kP.m_kCenter.z;
                     float fQ = fX * kQ.m_kCenter.x + fY * kQ.m_kCenter.y + fZ * kQ.m_kCenter.z;
@@ -81,25 +81,25 @@ void PersistentPassList::AlphaSort(const NiCamera* apCamera, bool abGetSortByClo
                     if (fP != fQ)
                         iResult = fQ > fP ? 1 : -1;
                     if (iResult <= 0) {
-                        e = p;
-                        p = p->pNext;
-                        --uiPSize;
+                        e = psublist1;
+                        psublist1 = psublist1->pNext;
+                        --uisublist1size;
                     } else {
                         e = q;
                         q = q->pNext;
-                        --uiQSize;
+                        --uisublist2size;
                     }
                 }
                 *ppTail = e;
                 pTail = e;
                 ppTail = &e->pNext;
             }
-            p = q;
+            psublist1 = q;
         }
         pTail->pNext = 0;
-        if (uiMerges <= 1)
+        if (uinummerges <= 1)
             bDone = true;
-        uiInSize *= 2;
+        uisubsize *= 2;
     }
 }
 }   // namespace ns_PersistentPassList_AlphaSort

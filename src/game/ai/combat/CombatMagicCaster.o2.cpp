@@ -416,12 +416,12 @@ extern "C" bool CombatMagicCaster_CheckAlreadyCast_CombatController(void* self, 
 // src: reasoned name
 bool Pair_Compare(void* self, void* apCombatController)
 {
-    bool result = false;
+    bool bresult = false;
     if (CombatMagicCaster_CheckCost(self, apCombatController)) {
         if (!CombatMagicCaster_CheckAlreadyCast_CombatController(self, apCombatController))
-            result = true;
+            bresult = true;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterParalyze_CheckStartCast
 
@@ -658,13 +658,13 @@ extern "C" bool CombatMagicCaster_CheckAlreadyCast_CombatController(void* pThis,
 
 bool CombatMagicCasterScript_CheckStartCast(void* pThis, void* apCombatController)
 {
-    bool bResult = false;
+    bool bresult = false;
     if (CombatMagicCaster_CheckCost(pThis, apCombatController))
     {
         if (!CombatMagicCaster_CheckAlreadyCast_CombatController(pThis, apCombatController))
-            bResult = true;
+            bresult = true;
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterScript_CheckStartCast
 

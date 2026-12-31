@@ -695,10 +695,10 @@ extern "C" int TESWaterDisplacement_SetStencilBit(TESWaterDisplacement* self)
             void* p = self->spDisplacementGeometry;
             if (p != nullptr) {
                 Vtbl* vtbl = *reinterpret_cast<Vtbl**>(p);
-                void* r = vtbl->fn40(p);
-                if (r != nullptr) {
+                void* pdispgeom = vtbl->fn40(p);
+                if (pdispgeom != nullptr) {
                     uint32_t ecx = self->uiStencilBit;
-                    Obj* o = *reinterpret_cast<Obj**>(static_cast<uint8_t*>(r) + 0x138);
+                    Obj* o = *reinterpret_cast<Obj**>(static_cast<uint8_t*>(pdispgeom) + 0x138);
                     int edx = 1;
                     edx = edx << ecx;
                     *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(o) + 0x74) = edx;
@@ -4138,13 +4138,13 @@ extern unsigned char BSWaterShaderProperty_ms_RTTI[];
 
 uint8_t MovePlane(uint64_t apGeometry, uint64_t arPos)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apGeometry + 0x138);
-    if (!(value1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-        const uint64_t callResult1 = reinterpret_cast<NiObject*>(value1)->Invoke();
+    const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apGeometry + 0x138);
+    if (!(pprop == 0)) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pprop);
+        const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->Invoke();
         if (!(callResult1 != reinterpret_cast<uintptr_t>(BSWaterShaderProperty_ms_RTTI))) {
             const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
-            *reinterpret_cast<uint32_t*>(value1 + 0x84) = value4;
+            *reinterpret_cast<uint32_t*>(pprop + 0x84) = value4;
             return 1;
         }
         return 0;
@@ -4311,11 +4311,11 @@ struct ReflectionFace
 // src: reasoned name (the qsort callback for the six entries TESWaterReflections::Update sorts)
 int CompareReflectionFaces(const void* left, const void* right)
 {
-    const float leftPriority = static_cast<const ReflectionFace*>(left)->priority;
+    const float fp1 = static_cast<const ReflectionFace*>(left)->priority;
     const float rightPriority = static_cast<const ReflectionFace*>(right)->priority;
-    if (!(leftPriority >= rightPriority))
+    if (!(fp1 >= rightPriority))
         return -1;
-    return leftPriority > rightPriority;
+    return fp1 > rightPriority;
 }
 
 // @f4 0x1407e2dd0  bsmain/BSQueuedResourceCollection.h:216
@@ -5242,16 +5242,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSCubeMapCamera_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5264,14 +5264,14 @@ RefCell42a* NiPointer_BSCubeMapCamera_operator_assign(RefCell42a* self, NiRefObj
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_TESWaterDisplacement_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -5296,16 +5296,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_TESWaterDisplacement_operator_assign_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5318,14 +5318,14 @@ RefCell42a* NiPointer_TESWaterDisplacement_operator_assign_2(RefCell42a* self, N
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_TESWaterNormals_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -5335,14 +5335,14 @@ OwnedRef** NiPointer_TESWaterNormals_operator_assign(OwnedRef** destination, Own
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_TESWaterNormals_operator_assign_2(OwnedRef** destination, OwnedRef* other) {
     auto next = other;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -5352,14 +5352,14 @@ OwnedRef** NiPointer_TESWaterNormals_operator_assign_2(OwnedRef** destination, O
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_TESWaterReflections_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -5384,16 +5384,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_TESWaterReflections_operator_assign_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -7985,14 +7985,14 @@ struct HashTable
 
 void HashTable::NiTMapBase_RemoveAll_Actor()
 {
-    for (uint32_t bucket = 0; bucket < bucketCount; ++bucket)
+    for (uint32_t i = 0; i < bucketCount; ++i)
     {
-        while (buckets[bucket])
+        while (buckets[i])
         {
-            HashEntry* entry = buckets[bucket];
-            buckets[bucket] = entry->next;
-            ClearEntry(entry);
-            DeleteEntry(entry);
+            HashEntry* pkSave = buckets[i];
+            buckets[i] = pkSave->next;
+            ClearEntry(pkSave);
+            DeleteEntry(pkSave);
         }
     }
     entryCount = 0;
@@ -8021,12 +8021,12 @@ extern void BSPointerAllocator_Deallocate(uint32_t*, Node*);
 
 void Owner::NiTPointerListBase_RemoveAll_BSPointerHandle()
 {
-    Node* node = head;
-    while (node) {
-        Node* cur = node;
-        node = node->next;
-        cur->f10 = 0;
-        BSPointerAllocator_Deallocate(&f10, cur);
+    Node* pkCurr = head;
+    while (pkCurr) {
+        Node* pkDel = pkCurr;
+        pkCurr = pkCurr->next;
+        pkDel->f10 = 0;
+        BSPointerAllocator_Deallocate(&f10, pkDel);
     }
     f10 = 0;
     head = 0;
@@ -8101,13 +8101,13 @@ typedef NiTMapBase<NiTPointerAllocator<unsigned __int64>, ActorHandle, WadingWat
 template <>
 bool WadingWaterMap::RemoveAt(ActorHandle key)
 {
-    unsigned int bucket = hash_function(key);
-    value_type* item = m_ppkHashTable[bucket];
+    unsigned int uiIndex = hash_function(key);
+    value_type* item = m_ppkHashTable[uiIndex];
     if (item == 0)
         return false;
 
     if (key_eq(key, item->first)) {
-        m_ppkHashTable[bucket] = item->next;
+        m_ppkHashTable[uiIndex] = item->next;
         clear_value(item);
         free_value(item);
         --m_kAllocator.size;
@@ -8410,17 +8410,17 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 // BSSpinLock::try_lock: takes the lock without waiting; the owning thread may take it again.  src: CommonLibF4 (BSLock.h)
 bool BSSpinLock_TryLock(BSSpinLock* lock)
 {
-    const uint32_t id = GetCurrentThreadId();
-    if (lock->owningThread == id) {
+    const uint32_t currentThread = GetCurrentThreadId();
+    if (lock->owningThread == currentThread) {
         _InterlockedIncrement((long*)&lock->lockCount);
         return true;
     }
-    const bool locked = _InterlockedCompareExchange((long*)&lock->lockCount, 1, 0) == 0;
-    if (locked) {
-        lock->owningThread = id;
+    const bool blocked = _InterlockedCompareExchange((long*)&lock->lockCount, 1, 0) == 0;
+    if (blocked) {
+        lock->owningThread = currentThread;
         _mm_mfence();
     }
-    return locked;
+    return blocked;
 }
 
 // @f4 0x142a685e0  shared/water/TESWater.cpp:162

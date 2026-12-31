@@ -74,10 +74,10 @@ void BSShaderUtil_SetMaterialAlpha(NiAVObject* target, float afAlpha, bool abOnl
 {
     if (target && target->m_kWorldBound_m_fRadius)
     {
-        Arguments arguments;
-        arguments.value = afAlpha;
-        arguments.flag = abOnlyFade;
-        BSVisit_TraverseScenegraphGeometries_lambda_053cdb09(target, &arguments);
+        Arguments alphaFunc;
+        alphaFunc.value = afAlpha;
+        alphaFunc.flag = abOnlyFade;
+        BSVisit_TraverseScenegraphGeometries_lambda_053cdb09(target, &alphaFunc);
     }
 }
 }   // namespace ns_BSShaderUtil_SetMaterialAlpha
@@ -709,9 +709,9 @@ void BSVisit_TraverseScenegraphAVObjects_FindBloodDecalGeometryVisitor(void* obj
 // Asks BSVisit_TraverseScenegraphAVObjects_FindBloodDecalGeometryVisitor for a pointer, starting from null.
 void* BSShaderUtil_FindBloodDecalGeometry(void* object)
 {
-    void* value = 0;
-    BSVisit_TraverseScenegraphAVObjects_FindBloodDecalGeometryVisitor(object, &value);
-    return value;
+    void* visitor = 0;
+    BSVisit_TraverseScenegraphAVObjects_FindBloodDecalGeometryVisitor(object, &visitor);
+    return visitor;
 }
 
 // @f4 0x14281cc70  bsshader/BSShaderUtil.cpp:2458
@@ -772,9 +772,9 @@ struct BSShaderUtil_GetEditorAlphaTestRef_Object
 
 uint16_t BSShaderUtil_GetEditorAlphaTestRef_Object::BSShaderUtil_GetEditorAlphaTestRef()
 {
-    int16_t value = -1;
-    BSVisit_TraverseScenegraphGeometries_DoGetEditorAlphaTestRef(this, &value);
-    return value;
+    int16_t getTestRef = -1;
+    BSVisit_TraverseScenegraphGeometries_DoGetEditorAlphaTestRef(this, &getTestRef);
+    return getTestRef;
 }
 
 // @f4 0x14281cd30  bsshader/BSShaderUtil.cpp:2519
@@ -1073,22 +1073,22 @@ NiAVObject* NiSwitchNode_GetActiveChild(NiAVObject* node);
 
 bool BSShaderUtil_IsCulled(NiAVObject* apObject)
 {
-    bool flag = apObject->m_uFlags.bits.flag0;
-    NiAVObject* parent = apObject->m_pkParent;
+    bool bculled = apObject->m_uFlags.bits.flag0;
+    NiAVObject* pparent = apObject->m_pkParent;
 
-    if (parent != 0) {
+    if (pparent != 0) {
         if (((uint8_t)(apObject->m_uFlags.value >> 14) & 1) != 0 && apObject->IsFadeNode() != 0)
-            return flag;
-        if (flag)
-            return flag;
-        if (parent->GetRTTI() == &NiSwitchNode_ms_RTTI) {
-            if (NiSwitchNode_GetActiveChild(parent) != apObject)
+            return bculled;
+        if (bculled)
+            return bculled;
+        if (pparent->GetRTTI() == &NiSwitchNode_ms_RTTI) {
+            if (NiSwitchNode_GetActiveChild(pparent) != apObject)
                 return true;
         }
         bool (*const recurse)(NiAVObject*) = BSShaderUtil_IsCulled;
-        return recurse(parent);
+        return recurse(pparent);
     }
-    return flag;
+    return bculled;
 }
 }   // namespace ns_BSShaderUtil_IsCulled
 
@@ -1715,8 +1715,8 @@ void BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(void* owner, vo
 
 void BSShaderUtil_RecursiveSetProjectedUVParams(NiAVObject* apObject, void* value)
 {
-    void* saved = value;
-    BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(apObject, &saved);
+    void* setfunc = value;
+    BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(apObject, &setfunc);
 }
 }   // namespace ns_BSShaderUtil_RecursiveSetProjectedUVParams
 
@@ -1728,8 +1728,8 @@ void BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(void* owner, voi
 
 void BSShaderUtil_RecursiveSetProjectedUVColor(NiAVObject* apObject, void* value)
 {
-    void* saved = value;
-    BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(apObject, &saved);
+    void* setfunc = value;
+    BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(apObject, &setfunc);
 }
 }   // namespace ns_BSShaderUtil_RecursiveSetProjectedUVColor
 
@@ -2398,23 +2398,23 @@ void BSShaderUtil_UndoTintGeometry(BSGeometry* apGeom, void* unused)
 {
     if (!apGeom)
         return;
-    Ext* ext = NiObjectNET_GetExtraData(apGeom, &UndoTintExtraTag);
-    if (!ext)
+    Ext* pextra = NiObjectNET_GetExtraData(apGeom, &UndoTintExtraTag);
+    if (!pextra)
         return;
-    NiRefObject* incoming = ext->ref;
+    NiRefObject* prawdata = pextra->ref;
     NiRefObject* old = apGeom->ref;
-    if (old != incoming)
+    if (old != prawdata)
     {
-        if (incoming)
-            _InterlockedIncrement(&incoming->refCount);
-        apGeom->ref = incoming;
+        if (prawdata)
+            _InterlockedIncrement(&prawdata->refCount);
+        apGeom->ref = prawdata;
         if (old && AtomicDecrement(&old->refCount) == 0)
             old->Destroy();
     }
-    if (incoming && AtomicDecrement(&incoming->refCount) == 0)
-        incoming->Destroy();
-    ext->value = 0;
-    ext->ref = 0;
+    if (prawdata && AtomicDecrement(&prawdata->refCount) == 0)
+        prawdata->Destroy();
+    pextra->value = 0;
+    pextra->ref = 0;
     NiObjectNET_RemoveExtraData(apGeom, &UndoTintExtraTag);
 }
 }   // namespace ns_BSShaderUtil_UndoTintGeometry
@@ -2853,9 +2853,9 @@ int SetModelSpaceProjectionFlag(ShaderOwner* apAVObject)
     if ((apAVObject->shader != 0 && apAVObject->shader->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) ||
         (apAVObject->shader != 0 && apAVObject->shader->GetRTTI() == &BSGrassShaderProperty_ms_RTTI))
     {
-        BSShaderProperty* shader = apAVObject->shader;
-        if (shader != 0)
-            shader->SetFlag(0x17, true);
+        BSShaderProperty* plprop = apAVObject->shader;
+        if (plprop != 0)
+            plprop->SetFlag(0x17, true);
     }
     return BSVisit::Continue;
 }
@@ -2905,9 +2905,9 @@ void BSShaderProperty_ClearRenderPasses(void* target);
 // Runs BSShaderProperty_ClearRenderPasses on the target at +0x138 when there is one; answers 0.
 uint32_t DoClearRenderPasses(Object* apAVObject)
 {
-    void* target = apAVObject->target;
-    if (target) {
-        BSShaderProperty_ClearRenderPasses(target);
+    void* pprop = apAVObject->target;
+    if (pprop) {
+        BSShaderProperty_ClearRenderPasses(pprop);
     }
     return BSVisit::Continue;
 }
@@ -3833,18 +3833,18 @@ int DoEnableWeaponBlood_operator_call(TraversalVisitor* visitor, TraversalNode* 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         result = DoEnableWeaponBlood_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(child, visitor);
                 }
             }
@@ -3913,12 +3913,12 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(NiAVObject* apAVObject
                 }
             }
         }
-        if (Node* node = apAVObject->unk20()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+        if (Node* pnode = apAVObject->unk20()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = node->children[i];
+                NiAVObject* child = pnode->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(child, visitor);
             }
         }
@@ -4020,7 +4020,7 @@ VisitResult FindGeometryByShaderFlags(NiAVObject* apAVObject, NiAVObject*& visit
 {
     const uint64_t decalFlag = 1ULL << 26;
     const uint64_t secondaryShaderFlag = 1ULL << 49;
-    VisitResult result = kContinue;
+    VisitResult econtrol = kContinue;
     if (apAVObject) {
         BSGeometry* geometry = apAVObject->AsGeometry();
         if (geometry && geometry->shaderProperty) {
@@ -4031,25 +4031,25 @@ VisitResult FindGeometryByShaderFlags(NiAVObject* apAVObject, NiAVObject*& visit
         }
 
 
-        result = visitor ? kStop : kContinue;
-        if (result == kSkipChildren) {
-            result = kContinue;
+        econtrol = visitor ? kStop : kContinue;
+        if (econtrol == kSkipChildren) {
+            econtrol = kContinue;
         } else {
-            NiNode* node = apAVObject->AsNode();
-            if (node) {
-                const uint32_t numChildren = node->children.size;
-                for (uint32_t childIndex = 0; childIndex < numChildren; ++childIndex) {
-                    if (result == kStop) {
+            NiNode* pnode = apAVObject->AsNode();
+            if (pnode) {
+                const uint32_t icount = pnode->children.size;
+                for (uint32_t childIndex = 0; childIndex < icount; ++childIndex) {
+                    if (econtrol == kStop) {
                         break;
                     }
-                    NiAVObject* child = node->children.data[childIndex].pointer;
-                    result = FindGeometryByShaderFlags(child, visitor);
+                    NiAVObject* child = pnode->children.data[childIndex].pointer;
+                    econtrol = FindGeometryByShaderFlags(child, visitor);
                 }
             }
         }
     }
 
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_FindBloodDecalGeometryVisitor
 
@@ -4126,29 +4126,29 @@ typedef int (*GeometryVisitor)(SceneGeometry* a_geometry);
 // Visits every geometry under an object until the visitor returns 1.
 int BSVisit_TraverseScenegraphGeometries_BSVisitControl(NiAVObject* apAVObject, GeometryVisitor visitor)
 {
-	int result = 0;
+	int econtrol = 0;
 	if (apAVObject)
 	{
-		SceneGeometry* geometry = apAVObject->AsGeometry();
-		if (geometry)
+		SceneGeometry* pgeom = apAVObject->AsGeometry();
+		if (pgeom)
 		{
-			result = visitor(geometry);
+			econtrol = visitor(pgeom);
 		}
 		else
 		{
-			SceneNode* node = apAVObject->AsNode();
-			if (node)
+			SceneNode* pnode = apAVObject->AsNode();
+			if (pnode)
 			{
-				unsigned int count = node->m_children.m_size;
-				for (unsigned int i = 0; i < count && result != 1; ++i)
+				unsigned int icount = pnode->m_children.m_size;
+				for (unsigned int i = 0; i < icount && econtrol != 1; ++i)
 				{
-					NiAVObject* child = node->m_children.m_data[i];
-					result = BSVisit_TraverseScenegraphGeometries_BSVisitControl(child, visitor);
+					NiAVObject* child = pnode->m_children.m_data[i];
+					econtrol = BSVisit_TraverseScenegraphGeometries_BSVisitControl(child, visitor);
 				}
 			}
 		}
 	}
-	return result;
+	return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_BSVisitControl
 
@@ -4184,21 +4184,21 @@ int BSShaderUtil_lambda_053cdb09_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_053cdb09(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BSShaderUtil_lambda_053cdb09_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            econtrol = BSShaderUtil_lambda_053cdb09_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->AsNode()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_053cdb09(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_053cdb09(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_053cdb09
 
@@ -4434,21 +4434,21 @@ namespace BSVisit
     template <class T>
     BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, T& visitor)
     {
-        BSVisitControl eResult = BSVISIT_CONTINUE;
+        BSVisitControl econtrol = BSVISIT_CONTINUE;
         if (apAVObject) {
-            BSGeometry* pGeom = apAVObject->IsGeometry();
-            if (pGeom) {
-                eResult = visitor(pGeom);
+            BSGeometry* pgeom = apAVObject->IsGeometry();
+            if (pgeom) {
+                econtrol = visitor(pgeom);
             } else {
-                NiNode* pNode = apAVObject->IsNode();
-                if (pNode) {
-                    unsigned int uiCount = pNode->GetArrayCount();
-                    for (unsigned int i = 0; i < uiCount && eResult != BSVISIT_STOP; ++i)
-                        eResult = TraverseScenegraphGeometries(pNode->GetAt(i), visitor);
+                NiNode* pnode = apAVObject->IsNode();
+                if (pnode) {
+                    unsigned int icount = pnode->GetArrayCount();
+                    for (unsigned int i = 0; i < icount && econtrol != BSVISIT_STOP; ++i)
+                        econtrol = TraverseScenegraphGeometries(pnode->GetAt(i), visitor);
                 }
             }
         }
-        return eResult;
+        return econtrol;
     }
 
     // src: PC_PDB_2019 0x142823a80
@@ -4488,21 +4488,21 @@ int DoSetProjectedUVColor_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = DoSetProjectedUVColor_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            econtrol = DoSetProjectedUVColor_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->AsNode()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor
 
@@ -4538,21 +4538,21 @@ int DoSetProjectedUVData_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = DoSetProjectedUVData_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            econtrol = DoSetProjectedUVData_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->AsNode()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData
 
@@ -4588,21 +4588,21 @@ int DoSetProjectedUVParams_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = DoSetProjectedUVParams_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            econtrol = DoSetProjectedUVParams_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->AsNode()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams
 
@@ -4657,20 +4657,20 @@ int BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(NiAVObject* a
     int result = 0;
 
     if (apAVObject) {
-        if (Geometry* geometry = apAVObject->IsGeometry()) {
-            uint64_t flags = geometry->holder->flags;
+        if (Geometry* pgeom = apAVObject->IsGeometry()) {
+            uint64_t flags = pgeom->holder->flags;
             if (!((flags & 0x4000000) > 0 || (flags & 0x8000000) > 0)) {
                 visitor->bShadowCasterFound |= (flags & 0x200) > 0;
             }
             if (visitor->bShadowReceiverFound != 0 && visitor->bShadowCasterFound != 0)
                 return BSVisit::Stop;
-        } else if (Node* node = apAVObject->unk20()) {
-            uint32_t count = node->count;
-            uint32_t index = 0;
-            for (; index < count; ++index) {
+        } else if (Node* pnode = apAVObject->unk20()) {
+            uint32_t icount = pnode->count;
+            uint32_t i = 0;
+            for (; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = node->children[index];
+                NiAVObject* child = pnode->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(child, visitor);
             }
         }
@@ -5122,12 +5122,12 @@ public:
 // src: PC_PDB_2019 0x142824490
 BSVisit::BSVisitControl DoSetAlphaTestRef::operator()(NiAVObject* apAVObject)
 {
-    NiAVObject* parent = apAVObject->vtable->GetParent(apAVObject);
-    if (parent) {
-        NiAVObject* geometry = *(NiAVObject**)((uint8_t*)parent + 0x130);
-        if (geometry && fpGeometryTest(parent) && (!BlendedGeomOnly || (*(uint16_t*)((uint8_t*)geometry + 0x28) & 1))) {
-            *(uint16_t*)((uint8_t*)geometry + 0x28) |= 0x200;
-            *(uint8_t*)((uint8_t*)geometry + 0x2a) = uiRef;
+    NiAVObject* pgeom = apAVObject->vtable->GetParent(apAVObject);
+    if (pgeom) {
+        NiAVObject* pprop = *(NiAVObject**)((uint8_t*)pgeom + 0x130);
+        if (pprop && fpGeometryTest(pgeom) && (!BlendedGeomOnly || (*(uint16_t*)((uint8_t*)pprop + 0x28) & 1))) {
+            *(uint16_t*)((uint8_t*)pprop + 0x28) |= 0x200;
+            *(uint8_t*)((uint8_t*)pprop + 0x2a) = uiRef;
         }
     }
     return BSVisit::BSVisitControl_Continue;
@@ -5154,37 +5154,37 @@ extern unsigned char BSGrassShaderProperty_ms_RTTI[];
 
 uint32_t DoSetProjectedUVColor_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
-    if (value1 == 0) {
+    const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
+    if (pprop == 0) {
         return BSVisit::Continue;
     }
-    const uint64_t callResult1 = reinterpret_cast<NiObject*>(value1)->GetRTTI();
+    const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->GetRTTI();
     if (callResult1 == reinterpret_cast<uintptr_t>(BSLightingShaderProperty_ms_RTTI)) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
         const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4);
-        *reinterpret_cast<uint32_t*>(value1 + 0x80) = value5;
+        *reinterpret_cast<uint32_t*>(pprop + 0x80) = value5;
         const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value4 + 0x4);
-        *reinterpret_cast<uint32_t*>(value1 + 0x84) = value7;
+        *reinterpret_cast<uint32_t*>(pprop + 0x84) = value7;
         const uint32_t value9 = *reinterpret_cast<const uint32_t*>(value4 + 0x8);
-        *reinterpret_cast<uint32_t*>(value1 + 0x88) = value9;
+        *reinterpret_cast<uint32_t*>(pprop + 0x88) = value9;
         const uint32_t value11 = *reinterpret_cast<const uint32_t*>(value4 + 0xc);
-        *reinterpret_cast<uint32_t*>(value1 + 0x8c) = value11;
+        *reinterpret_cast<uint32_t*>(pprop + 0x8c) = value11;
         return BSVisit::Continue;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_34*>(value1)->GetRTTI();
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(pprop);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_34*>(pprop)->GetRTTI();
     if (callResult2 != reinterpret_cast<uintptr_t>(BSGrassShaderProperty_ms_RTTI)) {
         return BSVisit::Continue;
     }
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value6);
-    *reinterpret_cast<uint32_t*>(value1 + 0x80) = value7;
+    *reinterpret_cast<uint32_t*>(pprop + 0x80) = value7;
     const uint32_t value9 = *reinterpret_cast<const uint32_t*>(value6 + 0x4);
-    *reinterpret_cast<uint32_t*>(value1 + 0x84) = value9;
+    *reinterpret_cast<uint32_t*>(pprop + 0x84) = value9;
     const uint32_t value11 = *reinterpret_cast<const uint32_t*>(value6 + 0x8);
-    *reinterpret_cast<uint32_t*>(value1 + 0x88) = value11;
+    *reinterpret_cast<uint32_t*>(pprop + 0x88) = value11;
     const uint32_t value13 = *reinterpret_cast<const uint32_t*>(value6 + 0xc);
-    *reinterpret_cast<uint32_t*>(value1 + 0x8c) = value13;
+    *reinterpret_cast<uint32_t*>(pprop + 0x8c) = value13;
     return BSVisit::Continue;
 }
 }   // namespace ns_DoSetProjectedUVColor_operator_call
@@ -5319,10 +5319,10 @@ struct ColorVisitor
 // Sets the colour on the geometry's property when it is one of the two matching classes. Always continues.
 int32_t ColorVisitor::DoSetProjectedUVParams_operator_call(Geometry* apAVObject)
 {
-    Property_14282464* property = apAVObject->property;
-    if (property && (property->GetRTTI() == &BSLightingShaderProperty_ms_RTTI || property->GetRTTI() == &BSGrassShaderProperty_ms_RTTI))
+    Property_14282464* pprop = apAVObject->property;
+    if (pprop && (pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI || pprop->GetRTTI() == &BSGrassShaderProperty_ms_RTTI))
     {
-        property->color = *color;
+        pprop->color = *color;
     }
     return BSVisit::Continue;
 }
@@ -5344,9 +5344,9 @@ public:
 
 bool FindBloodDecalGeometryVisitor_operator_call(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t callResult221 = reinterpret_cast<DispatchInterface_16*>(arg2)->Invoke();
-    if (!(callResult221 == 0)) {
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(callResult221 + 0x138);
+    const uint64_t pgeom = reinterpret_cast<DispatchInterface_16*>(arg2)->Invoke();
+    if (!(pgeom == 0)) {
+        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(pgeom + 0x138);
         if (!(value301 == 0)) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301 + 0x30);
             if ((value421 & 0x4000000) > 0) {
@@ -5667,20 +5667,20 @@ struct SourceObject
 ResultPair* BSTObjectArena_End_BSShaderUtil(SourceObject* source, ResultPair* result)
 {
     uint64_t base = source->unk18;
-    uint64_t value = source->unk28;
+    uint64_t pcurrPos = source->unk28;
 
     if (base != 0)
     {
         uint64_t candidate = base + 0x20100;
-        if (value >= candidate)
+        if (pcurrPos >= candidate)
         {
             uint64_t deref = *(uint64_t*)candidate;
             if (deref != 0)
-                value = deref;
+                pcurrPos = deref;
         }
     }
 
-    result->value = value;
+    result->value = pcurrPos;
     result->unk08 = 0;
     return result;
 }

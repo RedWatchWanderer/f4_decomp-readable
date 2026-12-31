@@ -68,7 +68,7 @@ float NiSqrDistance::Compute(const NiSegment& kSeg,
     {
         NiPoint3 kDiff = kPgm.m_kOrigin;
         kDiff -= kSeg.m_kOrigin;
-        float fDet = kSeg.m_kDirection.Dot(kSeg.m_kDirection);
+        float fA00 = kSeg.m_kDirection.Dot(kSeg.m_kDirection);
         float fA01 = -(kSeg.m_kDirection.Dot(kPgm.m_kEdge0));
         float fA02 = -(kSeg.m_kDirection.Dot(kPgm.m_kEdge1));
         float fCof00 = kPgm.m_kEdge0.Dot(kPgm.m_kEdge0);
@@ -81,21 +81,21 @@ float NiSqrDistance::Compute(const NiSegment& kSeg,
         float fCof01;
         fCof01 = fA02 * fA12 - fA01 * fA22;
         float fCof02 = fA01 * fA12 - fA02 * fCof00;
-        float fA00 = fDet * fTmpPgmParam1 + fA01 * fCof01 + fA02 * fCof02;
+        float fDet = fA00 * fTmpPgmParam1 + fA01 * fCof01 + fA02 * fCof02;
 
-        if (NiAbs(fA00) >= fTolerance)
+        if (NiAbs(fDet) >= fTolerance)
         {
-            float fRhs1 = fDet * fA22 - fA02 * fA02;
-            float fCof12 = fA02 * fA01 - fDet * fA12;
-            float fRhs0 = fDet * fCof00 - fA01 * fA01;
-            float fInvDet = 1.0f / fA00;
-            float fCof22 = -fB0 * fInvDet;
-            float fCof11 = -fB1 * fInvDet;
+            float fCof11 = fA00 * fA22 - fA02 * fA02;
+            float fCof12 = fA02 * fA01 - fA00 * fA12;
+            float fCof22 = fA00 * fCof00 - fA01 * fA01;
+            float fInvDet = 1.0f / fDet;
+            float fRhs0 = -fB0 * fInvDet;
+            float fRhs1 = -fB1 * fInvDet;
 
             float fRhs2 = -fB2 * fInvDet;
-            fSegParam = fTmpPgmParam1 * fCof22 + fCof01 * fCof11 + fCof02 * fRhs2;
-            fPgmParam0 = fCof01 * fCof22 + fRhs1 * fCof11 + fCof12 * fRhs2;
-            fPgmParam1 = fCof02 * fCof22 + fCof12 * fCof11 + fRhs0 * fRhs2;
+            fSegParam = fTmpPgmParam1 * fRhs0 + fCof01 * fRhs1 + fCof02 * fRhs2;
+            fPgmParam0 = fCof01 * fRhs0 + fCof11 * fRhs1 + fCof12 * fRhs2;
+            fPgmParam1 = fCof02 * fRhs0 + fCof12 * fRhs1 + fCof22 * fRhs2;
 
             if (fSegParam < 0)
             {
@@ -380,7 +380,7 @@ float NiSqrDistance::Compute(const NiSegment& kSeg,
                     else if (fPgmParam1 <= 1)  // region 0
                     {
                         fMin = NiAbs(fSegParam *
-                            (fDet * fSegParam + fA01 * fPgmParam0 +
+                            (fA00 * fSegParam + fA01 * fPgmParam0 +
                             fA02 * fPgmParam1 + 2.0f * fB0) +
                             fPgmParam0 *
                             (fA01 * fSegParam + fCof00 * fPgmParam0 +

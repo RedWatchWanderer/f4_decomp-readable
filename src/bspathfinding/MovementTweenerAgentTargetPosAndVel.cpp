@@ -774,9 +774,9 @@ void MovementTweenerAgentTargetPosAndVel::GetCorrectionLocations(
 
     IMovementControllerRegisterInterface* const reg = pRegisterInterface;
     if (reg) {
-        void* const controller = reg->GetController(&IMovementQueryAnimDeltas_TypeString);
-        if (controller) {
-            static_cast<IMovementQueryAnimDeltas*>(controller)->GetAnimDeltas(
+        void* const pqueryAnimDeltas = reg->GetController(&IMovementQueryAnimDeltas_TypeString);
+        if (pqueryAnimDeltas) {
+            static_cast<IMovementQueryAnimDeltas*>(pqueryAnimDeltas)->GetAnimDeltas(
                 fClipTime - State.f24, remainingAnimDelta, remainingAnimRotDelta);
         }
     }

@@ -10913,12 +10913,12 @@ struct Element70Array {
 // src: reasoned name (one instance of an array template). Destroys count elements from the index.
 void BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_DestructItems(Element70Array* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element70* element = array->data + aiStartIndex;
+    Element70* ploc = array->data + aiStartIndex;
     if (aiCount) {
         uint64_t left = aiCount;
         do {
-            nsHUDTypes_NotificationInfo_dtor(element);
-            ++element;
+            nsHUDTypes_NotificationInfo_dtor(ploc);
+            ++ploc;
         } while (--left);
     }
 }

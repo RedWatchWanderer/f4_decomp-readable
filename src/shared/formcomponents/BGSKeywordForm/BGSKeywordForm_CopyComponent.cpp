@@ -38,18 +38,18 @@ inline void* operator new[](size_t size)
 
 void BGSKeywordForm::CopyComponent(BaseFormComponent* apCopyFC)
 {
-    BGSKeywordForm* pCopy = dynamic_cast<BGSKeywordForm*>(apCopyFC);
-    if (!pCopy)
+    BGSKeywordForm* pcopy = dynamic_cast<BGSKeywordForm*>(apCopyFC);
+    if (!pcopy)
         return;
 
     ClearAllKeywords();
 
-    uiNumKeywords = pCopy->uiNumKeywords;
+    uiNumKeywords = pcopy->uiNumKeywords;
     if (uiNumKeywords == 0)
         return;
 
     pKeywordsA = new BGSKeyword*[uiNumKeywords];
 
     for (unsigned int i = 0; i < uiNumKeywords; ++i)
-        pKeywordsA[i] = pCopy->pKeywordsA[i];
+        pKeywordsA[i] = pcopy->pKeywordsA[i];
 }

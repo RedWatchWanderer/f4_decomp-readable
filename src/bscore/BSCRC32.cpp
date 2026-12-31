@@ -37,8 +37,8 @@ enum ForceCaseMode
 
 unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, ForceCaseMode eForceCase, unsigned int aInitialValue)
 {
-    unsigned int len = 0;
-    unsigned int crc = aInitialValue;
+    unsigned int uilen = 0;
+    unsigned int uiCRC = aInitialValue;
 
     if (apString)
     {
@@ -50,8 +50,8 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, F
             {
                 ++apString;
                 int ch = tolower(c);
-                ++len;
-                crc = uiCRCTable[(ch ^ crc) & 0xff] ^ (crc >> 8);
+                ++uilen;
+                uiCRC = uiCRCTable[(ch ^ uiCRC) & 0xff] ^ (uiCRC >> 8);
             }
             break;
         case FORCE_CASE_UPPER:
@@ -59,23 +59,23 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, F
             {
                 ++apString;
                 int ch = toupper(c);
-                ++len;
-                crc = uiCRCTable[(ch ^ crc) & 0xff] ^ (crc >> 8);
+                ++uilen;
+                uiCRC = uiCRCTable[(ch ^ uiCRC) & 0xff] ^ (uiCRC >> 8);
             }
             break;
         default:
             while ((c = *apString) != 0)
             {
                 ++apString;
-                ++len;
-                crc = uiCRCTable[(c ^ crc) & 0xff] ^ (crc >> 8);
+                ++uilen;
+                uiCRC = uiCRCTable[(c ^ uiCRC) & 0xff] ^ (uiCRC >> 8);
             }
             break;
         }
     }
 
-    aiCRC = crc;
-    return len;
+    aiCRC = uiCRC;
+    return uilen;
 }
 }
 }   // namespace ns_BSCRC32_GenerateCRC_char_ForceCaseMode
@@ -148,23 +148,23 @@ namespace BSCRC32 {
 }
 // src: PC_PDB_2019 0x141b106b0
 unsigned int BSCRC32::GenerateCRC(unsigned int& aiCRC,const char* apString,uint64_t auiNBytes,const char* apRemappingTable,unsigned int aInitialValue) {
-    unsigned int count=0;
-    unsigned int currentCRC=aInitialValue;
+    unsigned int uilen=0;
+    unsigned int uiCRC=aInitialValue;
     if(auiNBytes) {
         do {
-            unsigned int mapped=apRemappingTable[*apString];
+            unsigned int c=apRemappingTable[*apString];
             --auiNBytes;
             ++apString;
-            if(mapped==0) break;
-            unsigned int shifted=currentCRC>>8;
-            size_t tableIndex=mapped;
-            tableIndex^=currentCRC;
-            ++count;
-            currentCRC=uiCRCTable[tableIndex & 0xff]^shifted;
+            if(c==0) break;
+            unsigned int shifted=uiCRC>>8;
+            size_t tableIndex=c;
+            tableIndex^=uiCRC;
+            ++uilen;
+            uiCRC=uiCRCTable[tableIndex & 0xff]^shifted;
         } while(auiNBytes);
     }
-    aiCRC=currentCRC;
-    return count;
+    aiCRC=uiCRC;
+    return uilen;
 }
 }   // namespace ns_BSCRC32_GenerateCRC_char_uint64
 
@@ -181,13 +181,13 @@ public:
 // src: PC_PDB_2019 0x141b10740
 void BSCRC32::GenerateCRC(unsigned int& aiCRC, const void* apData, unsigned int aiByteCount, unsigned int aInitialValue)
 {
-    const char* data = static_cast<const char*>(apData);
-    unsigned int crc = aInitialValue;
+    const char* p = static_cast<const char*>(apData);
+    unsigned int uiCRC = aInitialValue;
     while (aiByteCount--) {
-        char byte = *data++;
-        crc = uiCRCTable[(crc ^ byte) & 0xff] ^ (crc >> 8);
+        char c = *p++;
+        uiCRC = uiCRCTable[(uiCRC ^ c) & 0xff] ^ (uiCRC >> 8);
     }
-    aiCRC = crc;
+    aiCRC = uiCRC;
 }
 }   // namespace ns_BSCRC32_GenerateCRC
 
@@ -197,12 +197,12 @@ void BSCRC32::GenerateCRC(unsigned int& aiCRC, const void* apData, unsigned int 
 extern "C" extern const uint32_t uiCRCTable[];
 
 void BSCRC32_GenerateCRC_2(uint32_t& out, uint32_t val, uint32_t seed) {
-    uint32_t c = seed;
+    uint32_t uiCRC = seed;
     for (int i = 0; i < 4; ++i) {
-        c = uiCRCTable[(c ^ val) & 0xff] ^ (c >> 8);
+        uiCRC = uiCRCTable[(uiCRC ^ val) & 0xff] ^ (uiCRC >> 8);
         val >>= 8;
     }
-    out = c;
+    out = uiCRC;
 }
 
 // @f4 0x141b10830  bscore/BSCRC32.cpp:229

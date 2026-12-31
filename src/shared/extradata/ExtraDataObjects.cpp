@@ -1616,17 +1616,17 @@ extern "C" void TESFile_GetChunkData_uint(void* reader, void* buffer, uint32_t s
 // src: reasoned name
 void ReadRecordFields(void* record, void* reader)
 {
-    uint32_t fields[3];
-    fields[0] = 0;
-    fields[1] = 0;
-    reinterpret_cast<uint8_t*>(fields)[8] = 0;
+    uint32_t loadData[3];
+    loadData[0] = 0;
+    loadData[1] = 0;
+    reinterpret_cast<uint8_t*>(loadData)[8] = 0;
 
-    TESFile_GetChunkData_uint(reader, fields, sizeof(fields));
+    TESFile_GetChunkData_uint(reader, loadData, sizeof(loadData));
 
     uint8_t* destination = static_cast<uint8_t*>(record);
-    *reinterpret_cast<uint64_t*>(destination + 0x18) = fields[0];
-    *reinterpret_cast<uint32_t*>(destination + 0x20) = fields[1];
-    destination[0x24] = reinterpret_cast<const uint8_t*>(fields)[8];
+    *reinterpret_cast<uint64_t*>(destination + 0x18) = loadData[0];
+    *reinterpret_cast<uint32_t*>(destination + 0x20) = loadData[1];
+    destination[0x24] = reinterpret_cast<const uint8_t*>(loadData)[8];
 }
 
 // @f4 0x1400b8520  shared/extradata/ExtraDataObjects.cpp:972
@@ -4046,9 +4046,9 @@ extern void* WorkshopStackedItemParentObject_pForm;
 extern void* WorkshopAcousticSpaceKeyword_DO_pForm;
 
 bool ExtraLinkedRef::IsTransientLinkedRefKeyword(const BGSKeyword* p) {
-    void* a = WorkshopStackedItemParentObject_pForm;
-    void* b = WorkshopAcousticSpaceKeyword_DO_pForm;
-    if ((a && p == a) || (b && p == b))
+    void* pcheck1 = WorkshopStackedItemParentObject_pForm;
+    void* pcheck2 = WorkshopAcousticSpaceKeyword_DO_pForm;
+    if ((pcheck1 && p == pcheck1) || (pcheck2 && p == pcheck2))
         return true;
     return false;
 }
@@ -4063,15 +4063,15 @@ bool CompareArrays_ExtraLinkedRef(void* lhs, void* rhs);
 // src: reasoned name
 bool DifferInValueOrData(uint8_t* lhs, uint8_t* rhs)
 {
-    bool different = *reinterpret_cast<const uint32_t*>(lhs + 0x30) !=
+    bool bmismatch = *reinterpret_cast<const uint32_t*>(lhs + 0x30) !=
                      *reinterpret_cast<const uint32_t*>(rhs + 0x30);
-    if (!different) {
+    if (!bmismatch) {
         uint8_t* lhsData = lhs + 0x18;
         QuickSort_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16(lhsData);
         QuickSort_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16(rhs + 0x18);
-        different = !CompareArrays_ExtraLinkedRef(lhsData, rhs + 0x18);
+        bmismatch = !CompareArrays_ExtraLinkedRef(lhsData, rhs + 0x18);
     }
-    return different;
+    return bmismatch;
 }
 
 // @f4 0x1400ba4a0  shared/extradata/ExtraDataObjects.cpp:1892
@@ -4287,13 +4287,13 @@ REF_ACTIVATE_DATA* GetActivateDataFromList(TESObjectREFR* apRef, BSSimpleList<RE
     if (apList == NULL)
         return NULL;
 
-    BSSimpleList<REF_ACTIVATE_DATA*>* node = apList;
-    while (node && (node->m_pkNext || node->m_item))
+    BSSimpleList<REF_ACTIVATE_DATA*>* plist = apList;
+    while (plist && (plist->m_pkNext || plist->m_item))
     {
-        REF_ACTIVATE_DATA* item = node->m_item;
-        if (item->hActivateRef.m_handle.m_handle == href.m_handle.m_handle)
-            return item;
-        node = node->m_pkNext;
+        REF_ACTIVATE_DATA* pdata = plist->m_item;
+        if (pdata->hActivateRef.m_handle.m_handle == href.m_handle.m_handle)
+            return pdata;
+        plist = plist->m_pkNext;
     }
     return NULL;
 }
@@ -5186,15 +5186,15 @@ bool ExtraWaterLightRefs::CompareImpl(const BSExtraData& arCompare) const
             ++countB;
     if (countA != countB)
         return true;
-    const BSSimpleList<TESObjectREFR*>* b = &other.RefList;
-    while (b && (b->m_pkNext || b->m_item))
+    const BSSimpleList<TESObjectREFR*>* plist = &other.RefList;
+    while (plist && (plist->m_pkNext || plist->m_item))
     {
         const BSSimpleList<TESObjectREFR*>* a = &RefList;
-        while (a && a->m_item != b->m_item)
+        while (a && a->m_item != plist->m_item)
             a = a->m_pkNext;
         if (!a)
             return true;
-        b = b->m_pkNext;
+        plist = plist->m_pkNext;
     }
     return false;
 }
@@ -7966,56 +7966,56 @@ private:
 bool ExtraRoomRefData::CompareImpl(const BSExtraData& arCompare) const
 {
     const ExtraRoomRefData& kOther = static_cast<const ExtraRoomRefData&>(arCompare);
-    bool bDifferent = false;
+    bool bdifferent = false;
 
     if (pData || kOther.pData)
     {
         if (!pData || !kOther.pData)
-            bDifferent = true;
+            bdifferent = true;
 
-        if (!bDifferent)
+        if (!bdifferent)
         {
             // Q14: bitwise xor matches the original's byte xor instruction on cMaster
             if (kOther.pData->cMaster ^ pData->cMaster)
-                bDifferent = true;
+                bdifferent = true;
         }
 
-        if (!bDifferent)
+        if (!bdifferent)
         {
-            const BSSimpleList<ObjectRefHandle>* pThisNode = &pData->RoomList;
-            const BSSimpleList<ObjectRefHandle>* pOtherNode = &kOther.pData->RoomList;
+            const BSSimpleList<ObjectRefHandle>* plist1 = &pData->RoomList;
+            const BSSimpleList<ObjectRefHandle>* plist2 = &kOther.pData->RoomList;
 
-            if ((pThisNode == nullptr) != (pOtherNode == nullptr))
-                bDifferent = true;
+            if ((plist1 == nullptr) != (plist2 == nullptr))
+                bdifferent = true;
 
-            if (!bDifferent)
+            if (!bdifferent)
             {
-                while (!bDifferent)
+                while (!bdifferent)
                 {
-                    if (!pThisNode || !pOtherNode)
+                    if (!plist1 || !plist2)
                         break;
-                    if (!(pThisNode->m_item == pOtherNode->m_item))
-                        bDifferent = true;
-                    pOtherNode = pOtherNode->m_pkNext;
-                    pThisNode = pThisNode->m_pkNext;
+                    if (!(plist1->m_item == plist2->m_item))
+                        bdifferent = true;
+                    plist2 = plist2->m_pkNext;
+                    plist1 = plist1->m_pkNext;
                 }
             }
         }
 
-        if (!bDifferent)
+        if (!bdifferent)
         {
             if (pData->pLightingTemplate != kOther.pData->pLightingTemplate)
-                bDifferent = true;
+                bdifferent = true;
         }
 
-        if (!bDifferent)
+        if (!bdifferent)
         {
             if (pData->pImageSpace != kOther.pData->pImageSpace)
-                bDifferent = true;
+                bdifferent = true;
         }
     }
 
-    return bDifferent;
+    return bdifferent;
 }
 
 // @f4 0x1400be080  shared/extradata/ExtraDataObjects.cpp:665
@@ -11084,11 +11084,11 @@ void DataItem::FadeOut()
         unsigned __int64 flags = pObject->m_uFlags.Flags64;
         if ((unsigned char)(flags >> 0xE) & 1)
         {
-            NiAVObject* fadeNode = pObject->IsFadeNode();
-            if (fadeNode != nullptr)
+            NiAVObject* pfadeNode = pObject->IsFadeNode();
+            if (pfadeNode != nullptr)
             {
-                fadeNode->m_uFlags.Flags64 &= ~0x8000ULL;
-                fadeNode->m_uFlags.Flags64 |= 0x4000000000ULL;
+                pfadeNode->m_uFlags.Flags64 &= ~0x8000ULL;
+                pfadeNode->m_uFlags.Flags64 |= 0x4000000000ULL;
             }
         }
     }
@@ -11729,15 +11729,15 @@ public:
 // src: PC_PDB_2019 0x1400c24e0
 bool ExtraAttachedArrows3D::DataItem::GetTreeIndex(NiAVObject* ap3DRoot, unsigned short& arusIndex) const
 {
-    bool bResult = false;
+    bool bfound = false;
     if (spArrow3D && ap3DRoot)
     {
-        bhkNPCollisionObject* pCollision = bhkUtilFunctions::FindFirstCollisionObject(spArrow3D->m_pkParent);
-        int iIndex = GetCollisionObjectIndexInSceneGraph(ap3DRoot, pCollision, true, true, true);
-        bResult = iIndex >= 0;
-        arusIndex = (unsigned short)iIndex;
+        bhkNPCollisionObject* pcol = bhkUtilFunctions::FindFirstCollisionObject(spArrow3D->m_pkParent);
+        int iindex = GetCollisionObjectIndexInSceneGraph(ap3DRoot, pcol, true, true, true);
+        bfound = iindex >= 0;
+        arusIndex = (unsigned short)iindex;
     }
-    return bResult;
+    return bfound;
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_GetTreeIndex
 
@@ -11828,12 +11828,12 @@ struct S_2620 {
 
 bool ExtraUniqueID_CompareImpl(S_2620* a, S_2620* b)
 {
-    bool ret = false;
+    bool bretVal = false;
     if (b->w18 != a->w18)
         return true;
     if (b->d1c != a->d1c)
-        ret = true;
-    return ret;
+        bretVal = true;
+    return bretVal;
 }
 
 // @f4 0x1400c2650  shared/extradata/ExtraDataObjects.cpp:836

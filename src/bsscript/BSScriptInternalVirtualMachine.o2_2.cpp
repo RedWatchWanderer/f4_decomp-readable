@@ -1190,11 +1190,11 @@ void BSScript_Internal_VirtualMachine_CallOnInit(VirtualMachine* object, void* v
 // Offers the item to the handler at +0x10 (slot 9); when accepted, records the value (BSScript_Internal_VirtualMachine_CallOnInit).
 bool BSScript_Internal_VirtualMachine_CreateObject_BSScriptInternalVirtualMachine(VirtualMachine* object, void* asObjectTypeName, void* arNewObj)
 {
-    bool accepted = object->handler.Accept(asObjectTypeName, 0, arNewObj);
-    if (accepted) {
+    bool bretVal = object->handler.Accept(asObjectTypeName, 0, arNewObj);
+    if (bretVal) {
         BSScript_Internal_VirtualMachine_CallOnInit(object, arNewObj);
     }
-    return accepted;
+    return bretVal;
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_CreateObject_BSScriptInternalVirtualMachine
 
@@ -3972,13 +3972,13 @@ void BSScript_Stack_PopFrame(Stack* object);
 // For each node: releases the handle its key resolves to (BSScript_Object_UnlockForRunning), then runs BSScript_Stack_PopFrame.
 void BSScript_Internal_VirtualMachine_EmptyStack(void* self, Stack* apStack)
 {
-    Node* node = apStack->nodes;
-    while (node) {
-        void** handle = BSScript_Variable_AsObjectReference(node->key);
+    Node* pcurFrame = apStack->nodes;
+    while (pcurFrame) {
+        void** handle = BSScript_Variable_AsObjectReference(pcurFrame->key);
         if (*handle) {
             BSScript_Object_UnlockForRunning(*handle, apStack);
         }
-        node = node->next;
+        pcurFrame = pcurFrame->next;
         BSScript_Stack_PopFrame(apStack);
     }
 }
@@ -6950,10 +6950,10 @@ void BSTBTreePolicy_ClearEachImpl_BSScript(void* self, void* arFunctor, bool abF
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_BSScript(self, base + 0x10, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x30);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x30);
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
@@ -6973,24 +6973,24 @@ int BSScript_Object_DecRef(void*);
 void BSTBTreePolicy_ClearNode_BSScript(__int64 obj, __int64 appNode, __int64 arFunctor, bool abFreeMemory)
 {
     unsigned int value2;
-    __int64 index;
+    __int64 ppcurr;
     __int64 ptr4;
-    unsigned int count;
+    unsigned int uientry;
     __int64 ptr5;
     __int64 value3;
-    __int64 ptr = *(__int64*)appNode;
+    __int64 pnode = *(__int64*)appNode;
     __int64 ptr2 = appNode;
-    __int64 ptr3 = ptr;
-    if (ptr != 0) {
-        value2 = *(int*)(ptr + 0x68);
+    __int64 ptr3 = pnode;
+    if (pnode != 0) {
+        value2 = *(int*)(pnode + 0x68);
         if (value2 != 0) {
-            index = ptr + 48;
-            ptr4 = ptr - index;
-            count = value2;
+            ppcurr = pnode + 48;
+            ptr4 = pnode - ppcurr;
+            uientry = value2;
             ptr5 = ptr4;
             do {
-                BSTBTreePolicy_ClearNode_BSScript(obj, index, arFunctor, abFreeMemory);
-                value3 = *(__int64*)(ptr4 + index);
+                BSTBTreePolicy_ClearNode_BSScript(obj, ppcurr, arFunctor, abFreeMemory);
+                value3 = *(__int64*)(ptr4 + ppcurr);
                 if (value3 != 0) {
                     if ((unsigned int)BSScript_Object_DecRef((void*)value3) == 0) {
                         BSScript_Object_dtor((void*)value3);
@@ -7000,22 +7000,22 @@ void BSTBTreePolicy_ClearNode_BSScript(__int64 obj, __int64 appNode, __int64 arF
                         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (void*)value3, 0);
                     }
                 }
-                index += 8;
-                --count;
-            } while (count != 0);
-            BSTBTreePolicy_ClearNode_BSScript(obj, index, arFunctor, abFreeMemory);
-            ptr = ptr3;
+                ppcurr += 8;
+                --uientry;
+            } while (uientry != 0);
+            BSTBTreePolicy_ClearNode_BSScript(obj, ppcurr, arFunctor, abFreeMemory);
+            pnode = ptr3;
             ptr2 = appNode;
         }
         if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate((void*)obj, (void*)ptr);
+            BSTObjectArenaScrapAlloc_Deallocate((void*)obj, (void*)pnode);
             *(int*)(obj + 0xc) += -6;
             *(__int64*)ptr2 = 0;
             return;
         }
-        *(__int64*)(ptr + 0x30) = *(__int64*)(obj + 0x18);
-        *(int*)(ptr + 0x68) = 0;
-        *(__int64*)(obj + 0x18) = ptr;
+        *(__int64*)(pnode + 0x30) = *(__int64*)(obj + 0x18);
+        *(int*)(pnode + 0x68) = 0;
+        *(__int64*)(obj + 0x18) = pnode;
         *(__int64*)ptr2 = 0;
         return;
     }
@@ -8258,15 +8258,15 @@ struct ValueList {
 void BSTSmallSharedArray_ForEach_lambda_2f92f184(ValueList* list, FunctionWrapper* arFunctor)
 {
     uint32_t count = list->count;
-    uint64_t* values = count > 1 ? list->data.values : &list->data.value;
+    uint64_t* plist = count > 1 ? list->data.values : &list->data.value;
 
     uint32_t result = 1;
-    for (uint32_t i = 0; i < list->count; ++i)
+    for (uint32_t uiindex = 0; uiindex < list->count; ++uiindex)
     {
         if (result != 1)
             break;
 
-        uint64_t masked = values[i];
+        uint64_t masked = plist[uiindex];
         FunctionState* state = arFunctor->state;
         uint64_t arg = masked & ~1ULL;
         Callable* target = state->target;
@@ -8433,8 +8433,8 @@ uint32_t SmallArray::BSTSmallSharedArray_ForEach_BSScript_Internal_AttachedScrip
 {
     AttachedScript* elements = data();
     uint32_t result = 1;
-    for (uint32_t i = 0; i < count && result == 1; ++i)
-        result = BSScriptInternalVirtualMachine_lambda_930cba5d_operator_call(arFunctor, &elements[i]);
+    for (uint32_t uiindex = 0; uiindex < count && result == 1; ++uiindex)
+        result = BSScriptInternalVirtualMachine_lambda_930cba5d_operator_call(arFunctor, &elements[uiindex]);
     return result;
 }
 }   // namespace ns_BSTSmallSharedArray_ForEach_BSScript_Internal_AttachedScript_BSScriptInternalVirtualMachine
@@ -9128,15 +9128,15 @@ extern "C" void BSTCommonLLMessageQueue_ForEach_PreSaveFunctor(Cls* self, void**
         done = _InterlockedCompareExchange(&self->lock, one, 0) == 0;
     } while (!done);
     _mm_mfence();
-    Node* node = static_cast<Node*>(self->head);
-    if (node != nullptr) {
+    Node* pelem = static_cast<Node*>(self->head);
+    if (pelem != nullptr) {
         do {
-            void* p = node->unk10;
+            void* p = pelem->unk10;
             if (p != nullptr) {
                 BSScript_Internal_IFuncCallQuery_PreSave(p, *akFunctor);
             }
-            node = node->next;
-        } while (node != nullptr);
+            pelem = pelem->next;
+        } while (pelem != nullptr);
     }
     _mm_mfence();
     _InterlockedCompareExchange(&self->lock, 0, one);
@@ -9174,7 +9174,7 @@ struct Ring_BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor {
 
 void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t self,uint64_t *akFunctor)
 {
-    bool v1;
+    bool bcontinue;
     uint8_t *v2;
     Ring_BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor *ring;
     uint32_t w;
@@ -9201,22 +9201,22 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t self,uint64_t *a
                 if (*(uint8_t **)(v2 + 8) != (uint8_t *)0x0) {
                     ((BSScript::Internal::IFuncCallQuery *)(*(uint8_t **)(v2 + 8)))->PreSave(*(BSScript::IVMSaveLoadInterface *)((uint8_t *)*akFunctor));
                 }
-                v1 = true;
+                bcontinue = true;
                 BSTLocklessQueue_PtrMultiProdCons_Add_BSScript((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800),v2);
             }
             else {
-                v1 = false;
+                bcontinue = false;
             }
             v5 = v5 + -1;
-        } while ((v5 != 0) && (v1));
-        v1 = true;
-        while ((v5 != 0 && (v5 = v5 + -1, v1))) {
+        } while ((v5 != 0) && (bcontinue));
+        bcontinue = true;
+        while ((v5 != 0 && (v5 = v5 + -1, bcontinue))) {
             v2 = ((uint8_t *)(PopPointer((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
             if (v2 != (uint8_t *)0x0) {
                 BSTLocklessQueue_PtrMultiProdCons_Add_BSScript((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800),v2);
             }
             else {
-                v1 = false;
+                bcontinue = false;
             }
         }
     }
@@ -9306,22 +9306,22 @@ BSContainer::ForEachResult BSTSmallSharedArray_ForEach_PreSaveFunctor(
     BSScript::Internal::PreSaveFunctor& arFunctor)
 {
     unsigned int uiSize = a_this->uiSize;
-    const BSScript::Internal::AttachedScript* pData;
+    const BSScript::Internal::AttachedScript* plist;
 
     if (uiSize > 1)
-        pData = a_this->pExternalStorage;
+        plist = a_this->pExternalStorage;
     else
-        pData = (const BSScript::Internal::AttachedScript*)a_this->InternalStorage;
+        plist = (const BSScript::Internal::AttachedScript*)a_this->InternalStorage;
 
-    unsigned int uiIndex = 0;
+    unsigned int uiindex = 0;
     if (uiSize != 0)
     {
         do
         {
-            if (arFunctor(pData[uiIndex]) == BSContainer::ForEachStop)
+            if (arFunctor(plist[uiindex]) == BSContainer::ForEachStop)
                 return BSContainer::ForEachStop;
-            ++uiIndex;
-        } while (uiIndex < a_this->uiSize);
+            ++uiindex;
+        } while (uiindex < a_this->uiSize);
     }
 
     return BSContainer::ForEachContinue;
@@ -9498,8 +9498,8 @@ void NodeList::BSTCommonLLMessageQueue_ForEach_WriteFunctionMsgFunctor(WriteFunc
         acquired = _InterlockedCompareExchange(&lock, 1, 0) == 0;
     } while (!acquired);
     _mm_mfence();
-    for (ListNode* node = head; node; node = node->next) {
-        akFunctor.bSuccess = akFunctor.bSuccess && node->BSScript_Internal_FunctionMessage_WriteMessage(akFunctor.rkStorage, akFunctor.kSaveLoadInterface);
+    for (ListNode* pelem = head; pelem; pelem = pelem->next) {
+        akFunctor.bSuccess = akFunctor.bSuccess && pelem->BSScript_Internal_FunctionMessage_WriteMessage(akFunctor.rkStorage, akFunctor.kSaveLoadInterface);
         if (!akFunctor.bSuccess) {
             break;
         }
@@ -9542,8 +9542,8 @@ uint32_t SmallArray::BSTSmallSharedArray_ForEach_WriteObjectTableEntryFunctor(El
 {
     AttachedScript* elements = data();
     uint32_t result = 1;
-    for (uint32_t i = 0; i < count && result == 1; ++i)
-        result = BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(arFunctor, &elements[i]);
+    for (uint32_t uiindex = 0; uiindex < count && result == 1; ++uiindex)
+        result = BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(arFunctor, &elements[uiindex]);
     return result;
 }
 }   // namespace ns_BSTSmallSharedArray_ForEach_WriteObjectTableEntryFunctor
@@ -9624,26 +9624,26 @@ struct Cls {
 
 extern "C" void BSTSmallSharedArray_ForEach_WriteSingleObjectFunctor(Cls* self, void* arFunctor)
 {
-    void** data2;
+    void** plist;
     uint32_t ecx = self->count;
     if (ecx > 1) {
-        data2 = static_cast<void**>(self->data);
+        plist = static_cast<void**>(self->data);
     } else {
-        data2 = &self->data;
+        plist = &self->data;
     }
     uint32_t eax = 1;
-    uint32_t ebx = 0;
+    uint32_t uiindex = 0;
     if (ecx != 0) {
         do {
             if (eax != 1) {
                 break;
             }
-            void* rdx = data2[ebx];
+            void* rdx = plist[uiindex];
             rdx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(rdx) & 0xFFFFFFFFFFFFFFFEULL);
             BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk(arFunctor, rdx);
             eax = (static_cast<uint8_t*>(arFunctor)[0x28] != 0) ? 1U : 0U;
-            ++ebx;
-        } while (ebx < self->count);
+            ++uiindex;
+        } while (uiindex < self->count);
     }
 }
 }   // namespace ns_BSTSmallSharedArray_ForEach_WriteSingleObjectFunctor
@@ -12289,24 +12289,24 @@ struct Node
 
 int Node::BSTBTreePolicy_IterateNode_lambda_51394d9e(VisitContext* arFunctor)
 {
-    uint32_t remaining = count;
-    if (remaining)
+    uint32_t uientry = count;
+    if (uientry)
     {
-        Node** child = children;
+        Node** ppcurr = children;
         Node** value = values;
         do
         {
-            if (*child)
+            if (*ppcurr)
             {
-                int result = (*child)->BSTBTreePolicy_IterateNode_lambda_51394d9e(arFunctor);
+                int result = (*ppcurr)->BSTBTreePolicy_IterateNode_lambda_51394d9e(arFunctor);
                 if (result != 1)
                     return result;
             }
             (*arFunctor->bindings)->callbacks[19]->Visit(*value);
-            ++child;
+            ++ppcurr;
             ++value;
-        } while (--remaining);
-        int result = *child ? (*child)->BSTBTreePolicy_IterateNode_lambda_51394d9e(arFunctor) : 1;
+        } while (--uientry);
+        int result = *ppcurr ? (*ppcurr)->BSTBTreePolicy_IterateNode_lambda_51394d9e(arFunctor) : 1;
         return result;
     }
     return BSContainer::Continue;

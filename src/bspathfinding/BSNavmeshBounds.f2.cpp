@@ -34,10 +34,10 @@ bool BSNavmeshBounds::IsPointInBounds(const NiPoint3 &aPoint) const {
     bResult = false;
     for (unsigned int i = 0; i < uiNumTriangles && !bResult; ++i) {
       const NavMeshBoundsTriangle &tri = pTriangles[i];
-      const NiPoint3 &v1 = pVertices[tri.indices[0]];
-      const NiPoint3 &v2 = pVertices[tri.indices[1]];
-      const NiPoint3 &v3 = pVertices[tri.indices[2]];
-      bResult = BSNavmeshMath_IsPointInsideTriangle(v1, v2, v3, aPoint, zdiff, 180.0f, 64.0f);
+      const NiPoint3 &rTriVert1 = pVertices[tri.indices[0]];
+      const NiPoint3 &rTriVert2 = pVertices[tri.indices[1]];
+      const NiPoint3 &rTriVert3 = pVertices[tri.indices[2]];
+      bResult = BSNavmeshMath_IsPointInsideTriangle(rTriVert1, rTriVert2, rTriVert3, aPoint, zdiff, 180.0f, 64.0f);
     }
   }
   return bResult;
@@ -78,55 +78,55 @@ struct BSNavmeshBounds {
 };
 NiPoint3 BSNavmeshBounds::BSNavmeshBounds_DistanceFromPointToBounds(const NiPoint3 &aPoint) const {
   if (pVertices) {
-    NiPoint3 nearest;
-    float distance = FLT_MAX;
+    NiPoint3 bestPoint;
+    float fbestDistanceSqr = FLT_MAX;
     for (unsigned i = 0; i < uiNumTriangles; ++i) {
       const NavMeshBoundsTriangle &tri = pTriangles[i];
       NiPoint3 TriVerts[3] = {pVertices[tri.index[0]], pVertices[tri.index[1]],
                              pVertices[tri.index[2]]};
       float zdiff;
-      float height = high.z - low.z;
-      if (BSNavmeshMath_IsPointInsideTriangle(TriVerts[0], TriVerts[1], TriVerts[2], aPoint, zdiff, height,
-                        height))
+      float maxzdelta = high.z - low.z;
+      if (BSNavmeshMath_IsPointInsideTriangle(TriVerts[0], TriVerts[1], TriVerts[2], aPoint, zdiff, maxzdelta,
+                        maxzdelta))
         return NiPoint3(0, 0, zdiff);
       for (int j = 0; j < 3; ++j) {
-        NiPoint3 candidate = NiPoint3_INFINITY_POINT3;
-        int next = j + 1;
-        if (next == 3)
-          next = 0;
-        BSNavmeshMath_ProjectPointOntoSegment(aPoint, TriVerts[j], TriVerts[next], candidate);
-        float d = (aPoint - candidate).squared();
-        if (d < distance) {
-          nearest = candidate;
-          distance = d;
+        NiPoint3 pointOnEdge = NiPoint3_INFINITY_POINT3;
+        int f = j + 1;
+        if (f == 3)
+          f = 0;
+        BSNavmeshMath_ProjectPointOntoSegment(aPoint, TriVerts[j], TriVerts[f], pointOnEdge);
+        float fdistSqr = (aPoint - pointOnEdge).squared();
+        if (fdistSqr < fbestDistanceSqr) {
+          bestPoint = pointOnEdge;
+          fbestDistanceSqr = fdistSqr;
         }
       }
     }
-    return nearest - aPoint;
+    return bestPoint - aPoint;
   }
   if (aPoint.x >= low.x && aPoint.x <= high.x && aPoint.y >= low.y &&
       aPoint.y <= high.y && aPoint.z >= low.z && aPoint.z <= high.z)
     return NiPoint3_ZERO;
-  NiPoint3 result;
+  NiPoint3 retVal;
   if (aPoint.x > high.x)
-    result.x = aPoint.x - high.x;
+    retVal.x = aPoint.x - high.x;
   else if (aPoint.x < low.x)
-    result.x = aPoint.x - low.x;
+    retVal.x = aPoint.x - low.x;
   else
-    result.x = 0.f;
+    retVal.x = 0.f;
   if (aPoint.y > high.y)
-    result.y = aPoint.y - high.y;
+    retVal.y = aPoint.y - high.y;
   else if (aPoint.y < low.y)
-    result.y = aPoint.y - low.y;
+    retVal.y = aPoint.y - low.y;
   else
-    result.y = 0.f;
+    retVal.y = 0.f;
   if (aPoint.z > high.z)
-    result.z = aPoint.z - high.z;
+    retVal.z = aPoint.z - high.z;
   else if (aPoint.z < low.z)
-    result.z = aPoint.z - low.z;
+    retVal.z = aPoint.z - low.z;
   else
-    result.z = 0.f;
-  return result;
+    retVal.z = 0.f;
+  return retVal;
 }
 }   // namespace ns_BSNavmeshBounds_DistanceFromPointToBounds
 
@@ -146,8 +146,8 @@ extern void BSNavmeshMath_ComputeTriangleNormalAndXYArea(const Point3&, const Po
 extern bool BSNavmeshMath_Find2DIntersection_NiPoint3(const Point3&, const Point3&, const Point3&, const Point3&, Point3&);
 
 bool EditorNavMeshBounds_CheckEdgeAgainstTriangle(void*, const Point3& start, const Point3& end, const Point3* const* vertices) {
-    Point3 from(start), to(end);
-    Point3 offset = to - from;
+    Point3 vert1Loc(start), vert3Loc(end);
+    Point3 offset = vert3Loc - vert1Loc;
     float squared = offset.dot(offset);
     if (squared > 1.0f) {
         float length = sqrtf(squared);
@@ -163,20 +163,20 @@ bool EditorNavMeshBounds_CheckEdgeAgainstTriangle(void*, const Point3& start, co
     offset.x *= 0.1f;
     offset.y *= 0.1f;
     offset.z *= 0.1f;
-    from.x += offset.x;
-    from.y += offset.y;
-    from.z += offset.z;
-    to.x -= offset.x;
-    to.y -= offset.y;
-    to.z -= offset.z;
+    vert1Loc.x += offset.x;
+    vert1Loc.y += offset.y;
+    vert1Loc.z += offset.z;
+    vert3Loc.x -= offset.x;
+    vert3Loc.y -= offset.y;
+    vert3Loc.z -= offset.z;
     Point3 normal;
-    float area;
-    BSNavmeshMath_ComputeTriangleNormalAndXYArea(*vertices[0], *vertices[1], *vertices[2], normal, area);
+    float dummy;
+    BSNavmeshMath_ComputeTriangleNormalAndXYArea(*vertices[0], *vertices[1], *vertices[2], normal, dummy);
     bool clear = true;
-    for (unsigned i = 0; i < 3 && clear; ++i) {
-        Point3 first(*vertices[i]), second(*vertices[(i+1)%3]), hit;
-        if (BSNavmeshMath_Find2DIntersection_NiPoint3(from, to, first, second, hit)) {
-            float height = normal.dot(hit - *vertices[0]) / normal.dot(NiPoint3_UNIT_Z);
+    for (unsigned v = 0; v < 3 && clear; ++v) {
+        Point3 triVert1(*vertices[v]), triVert2(*vertices[(v+1)%3]), intersection;
+        if (BSNavmeshMath_Find2DIntersection_NiPoint3(vert1Loc, vert3Loc, triVert1, triVert2, intersection)) {
+            float height = normal.dot(intersection - *vertices[0]) / normal.dot(NiPoint3_UNIT_Z);
             clear = !(height < 180.0f && height > -64.0f);
         }
     }

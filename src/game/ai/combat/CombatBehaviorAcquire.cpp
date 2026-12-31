@@ -2531,9 +2531,9 @@ template<> template<>
 void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<RefHandle, float>(
     unsigned aiStartIndex, unsigned aiCount, RefHandle aP0, float aP1)
 {
-    Entry* next = static_cast<Entry*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Entry(aP0, aP1);
+    Entry* ploc = static_cast<Entry*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Entry(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator
 

@@ -2665,15 +2665,15 @@ struct TESReactionForm
 // Visits every item of the list in order until the visitor asks to stop.
 void TESReactionForm::TESReactionForm_ForEachReaction_ReactionsFunctor(ReactionsFunctor* arFunc)
 {
-	ListNode* node = &m_reactionList;
-	if (node->m_next == 0 && node->m_item == 0)
+	ListNode* plist = &m_reactionList;
+	if (plist->m_next == 0 && plist->m_item == 0)
 		return;
 	do
 	{
-		if (arFunc->ReactionsFunctor_operator_call(node->m_item) != 1)
+		if (arFunc->ReactionsFunctor_operator_call(plist->m_item) != 1)
 			return;
-		node = node->m_next;
-	} while (node);
+		plist = plist->m_next;
+	} while (plist);
 }
 }   // namespace ns_TESReactionForm_ForEachReaction_ReactionsFunctor
 
@@ -2726,7 +2726,7 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 bool TESForm_InitItemTT_BGSOutfit_TESForm_DefaultFormIDResolver_BGSOutfit(uint64_t apData, uint64_t auiID, uint64_t apOwner)
 {
-    bool result;
+    bool bresult;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(apData);
     *reinterpret_cast<uint32_t*>(auiID) = value101;
     if (!(value101 == 0)) {
@@ -2737,14 +2737,14 @@ bool TESForm_InitItemTT_BGSOutfit_TESForm_DefaultFormIDResolver_BGSOutfit(uint64
             const uint64_t callResult531 = TESForm_GetFormByNumericID(value511);
             const uint64_t callResult851 = RTDynamicCast(callResult531, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSOutfit_RTTI_Type_Descriptor), 0);
             *reinterpret_cast<uint64_t*>(apData) = callResult851;
-            result = callResult851 != 0;
+            bresult = callResult851 != 0;
         } else {
-            result = static_cast<bool>(1);
+            bresult = static_cast<bool>(1);
         }
     } else {
-        result = static_cast<bool>(1);
+        bresult = static_cast<bool>(1);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSOutfit_TESForm_DefaultFormIDResolver_BGSOutfit
 
@@ -3431,26 +3431,26 @@ void BSSimpleList_RANK_DATA_AddTail(ListNode* list, void** itemSlot, NodeFactory
     {
         return;
     }
-    ListNode* last = list;
-    while (last->next)
+    ListNode* pkCur = list;
+    while (pkCur->next)
     {
-        last = last->next;
+        pkCur = pkCur->next;
     }
-    if (last->item)
+    if (pkCur->item)
     {
         if (apAllocateFn)
         {
-            last->next = apAllocateFn(*itemSlot, apArg);
+            pkCur->next = apAllocateFn(*itemSlot, apArg);
         }
         else
         {
             void* memory = AllocateNode(sizeof(ListNode));
-            last->next = memory ? ConstructNode(memory, *itemSlot) : 0;
+            pkCur->next = memory ? ConstructNode(memory, *itemSlot) : 0;
         }
     }
     else
     {
-        last->item = *itemSlot;
+        pkCur->item = *itemSlot;
     }
 }
 }   // namespace ns_BSSimpleList_RANK_DATA_AddTail
@@ -3671,20 +3671,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESNPC_uint(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESNPC_uint
 
@@ -4120,16 +4120,16 @@ void BSSimpleList_RANK_DATA_Remove(ListNode* list, void* const* item, NodeDelete
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -4147,16 +4147,16 @@ void BSSimpleList_RANK_DATA_Remove(ListNode* list, void* const* item, NodeDelete
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_RANK_DATA_RemoveAll(node, 0);
+            BSSimpleList_RANK_DATA_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }
@@ -4270,23 +4270,23 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_RANK_DATA_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    ListNode* node = list->head;
-    if (node != NULL)
+    ListNode* pkNext = list->head;
+    if (pkNext != NULL)
     {
-        list->head = node->next;
-        list->current = node->item;
-        node->next = NULL;
+        list->head = pkNext->next;
+        list->current = pkNext->item;
+        pkNext->next = NULL;
 
         if (apDeallocateFn != NULL)
         {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            BSSimpleList_RANK_DATA_RemoveAll(node, 0, 0);
+            BSSimpleList_RANK_DATA_RemoveAll(pkNext, 0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
         }
     }
     else

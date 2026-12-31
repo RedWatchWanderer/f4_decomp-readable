@@ -12,61 +12,61 @@ struct Eigen {
 
 bool Eigen::QLAlgorithm()
 {
-    for (int root = 0; root < 3; ++root) {
-        int iteration;
-        for (iteration = 0; iteration < 32; ++iteration) {
+    for (int i0 = 0; i0 < 3; ++i0) {
+        int i1;
+        for (i1 = 0; i1 < 32; ++i1) {
             int split;
-            for (split = root; split <= 1; ++split) {
-                float scale = fabsf(diagonal[split]) + fabsf(diagonal[split + 1]);
-                if (fabsf(subdiagonal[split]) + scale == scale)
+            for (split = i0; split <= 1; ++split) {
+                float fTmp = fabsf(diagonal[split]) + fabsf(diagonal[split + 1]);
+                if (fabsf(subdiagonal[split]) + fTmp == fTmp)
                     break;
             }
-            if (split == root)
+            if (split == i0)
                 break;
 
-            float shift = (diagonal[root + 1] - diagonal[root]) /
-                          (2.0f * subdiagonal[root]);
-            float radius = sqrtf(shift * shift + 1.0f);
-            if (shift < 0.0f)
-                shift = diagonal[split] - diagonal[root] +
-                        subdiagonal[root] / (shift - radius);
+            float fG = (diagonal[i0 + 1] - diagonal[i0]) /
+                          (2.0f * subdiagonal[i0]);
+            float radius = sqrtf(fG * fG + 1.0f);
+            if (fG < 0.0f)
+                fG = diagonal[split] - diagonal[i0] +
+                        subdiagonal[i0] / (fG - radius);
             else
-                shift = diagonal[split] - diagonal[root] +
-                        subdiagonal[root] / (shift + radius);
+                fG = diagonal[split] - diagonal[i0] +
+                        subdiagonal[i0] / (fG + radius);
 
             float sine = 1.0f, cosine = 1.0f, correction = 0.0f;
-            for (int col = split - 1; col >= root; --col) {
+            for (int col = split - 1; col >= i0; --col) {
                 float rotated = sine * subdiagonal[col];
-                float projected = cosine * subdiagonal[col];
-                if (fabsf(rotated) >= fabsf(shift)) {
-                    cosine = shift / rotated;
+                float fB = cosine * subdiagonal[col];
+                if (fabsf(rotated) >= fabsf(fG)) {
+                    cosine = fG / rotated;
                     radius = sqrtf(cosine * cosine + 1.0f);
                     subdiagonal[col + 1] = rotated * radius;
                     sine = 1.0f / radius;
                     cosine *= sine;
                 } else {
-                    sine = rotated / shift;
+                    sine = rotated / fG;
                     radius = sqrtf(sine * sine + 1.0f);
-                    subdiagonal[col + 1] = shift * radius;
+                    subdiagonal[col + 1] = fG * radius;
                     cosine = 1.0f / radius;
                     sine *= cosine;
                 }
-                shift = diagonal[col + 1] - correction;
-                radius = (diagonal[col] - shift) * sine + 2.0f * projected * cosine;
+                fG = diagonal[col + 1] - correction;
+                radius = (diagonal[col] - fG) * sine + 2.0f * fB * cosine;
                 correction = sine * radius;
-                diagonal[col + 1] = shift + correction;
-                shift = cosine * radius - projected;
+                diagonal[col + 1] = fG + correction;
+                fG = cosine * radius - fB;
                 for (int row = 0; row < 3; ++row) {
                     float next = vectors[row][col + 1];
                     vectors[row][col + 1] = sine * vectors[row][col] + cosine * next;
                     vectors[row][col] = cosine * vectors[row][col] - sine * next;
                 }
             }
-            diagonal[root] -= correction;
-            subdiagonal[root] = shift;
+            diagonal[i0] -= correction;
+            subdiagonal[i0] = fG;
             subdiagonal[split] = 0.0f;
         }
-        if (iteration == 32)
+        if (i1 == 32)
             return false;
     }
     return true;

@@ -386,23 +386,23 @@ private:
 // src: PC_PDB_2019 0x141c3c680
 void NiLightColorController::GetTargetPoint3Value(NiPoint3& kValue)
 {
-    NiLightColorData* lightData = data;
-    if (lightData != 0)
+    NiLightColorData* pLight = data;
+    if (pLight != 0)
     {
         if ((flags & 1) != 0)
         {
             NiPoint3 value;
-            value.x = lightData->target0[0];
-            value.y = lightData->target0[1];
-            value.z = lightData->target0[2];
+            value.x = pLight->target0[0];
+            value.y = pLight->target0[1];
+            value.z = pLight->target0[2];
             kValue = value;
         }
         else
         {
             NiPoint3 value;
-            value.x = lightData->target1[0];
-            value.y = lightData->target1[1];
-            value.z = lightData->target1[2];
+            value.x = pLight->target1[0];
+            value.y = pLight->target1[1];
+            value.z = pLight->target1[2];
             kValue = value;
         }
     }

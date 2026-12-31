@@ -38,8 +38,8 @@ float NiTCBPosKey_ComputeMaxCurvature(const CubicPositionKey *pkKeys, unsigned u
     for (unsigned i = 0; i < uiNumKeys - 1; ++i) {
         const CubicPositionKey &key = pkKeys[i];
         CurvePoint velocity, acceleration, normal;
-        for (int sample = 0; sample <= NiPosKey_ms_iSampleSize; ++sample) {
-            float t = sample * NiPosKey_ms_fSampleDelta;
+        for (int uiJ = 0; uiJ <= NiPosKey_ms_iSampleSize; ++uiJ) {
+            float t = uiJ * NiPosKey_ms_fSampleDelta;
             velocity = key.outgoing + (key.quadratic * 2.0f + key.cubic * (3.0f * t)) * t;
             acceleration = key.quadratic * 2.0f + key.cubic * (6.0f * t);
             normal = velocity.cross(acceleration);

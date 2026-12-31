@@ -2550,15 +2550,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSDualCastData(FormReference<BGSDualCastData>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSDualCastData*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSDualCastData
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -2588,15 +2588,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSPerk_TESForm_DefaultFormIDResolver_BGSPerk(FormReference<BGSPerk>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSPerk*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSPerk_TESForm_DefaultFormIDResolver_BGSPerk
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -2626,15 +2626,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSReferenceEffect(FormReference<BGSReferenceEffect>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSReferenceEffect*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSReferenceEffect
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -2697,15 +2697,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_TESImageSpaceModifier(FormReference<TESImageSpaceModifier>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<TESImageSpaceModifier*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_TESImageSpaceModifier
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -2736,15 +2736,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_TESObjectLIGH(FormReference<TESObjectLIGH>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<TESObjectLIGH*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_TESObjectLIGH
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -3288,13 +3288,13 @@ void BSSimpleList_EffectSetting_AddHead(EffectNode* head, const EffectNode& item
     {
         if (head->effect)
         {
-            EffectNode* saved;
+            EffectNode* pkTmp;
             if (apAllocateFn)
-                saved = apAllocateFn(head->effect, apArg);
+                pkTmp = apAllocateFn(head->effect, apArg);
             else
-                saved = new (AllocateEffectNode()) EffectNode(head->effect);
-            saved->next = head->next;
-            head->next = saved;
+                pkTmp = new (AllocateEffectNode()) EffectNode(head->effect);
+            pkTmp->next = head->next;
+            head->next = pkTmp;
             incoming = item.effect;
         }
         head->effect = incoming;
@@ -3671,12 +3671,12 @@ struct Node { uint64_t data; Node* next; };
 
 int FUN_140071C40(Node* p)
 {
-    int n = 0;
+    int uiItems = 0;
     while (p) {
-        if (p->data) ++n;
+        if (p->data) ++uiItems;
         p = p->next;
     }
-    return n;
+    return uiItems;
 }
 
 // @f4 0x140071c60  shared/formcomponents/TESForm.h:649

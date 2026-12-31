@@ -85,10 +85,10 @@ struct Record
 // src: reasoned - stores a percentage up to one hundred and returns whether it was accepted.
 bool SetPercentageIfValid(Record* record, unsigned char value)
 {
-    bool accepted = value <= 100;
-    if (accepted)
+    bool blegit = value <= 100;
+    if (blegit)
         record->value = value;
-    return accepted;
+    return blegit;
 }
 
 // @f4 0x14028c530

@@ -438,12 +438,12 @@ bool MovementCorrection_ComputeCorrection(void* tweener, void* agent, void* data
 // tween data for the owner (the pointer just before this base) and publishes it on the blackboard, then calls slot 2.
 void MovementTweenerArbiter_InitTweeningCorrection(MovementTweenerArbiterView* arbiter)
 {
-    uint8_t data[0x80];
+    uint8_t correctionData[0x80];
     if (bUseTweenedAnimationsSC_uValue_str) {
-        if (MovementCorrection_ComputeCorrection(arbiter->unk38, reinterpret_cast<void**>(arbiter)[-1], data) && arbiter->blackboard) {
-            TweenerBlackboardValue* value = arbiter->blackboard->v03(&IMovementSetCorrectionData_TypeString);
-            if (value) {
-                value->v01(data);
+        if (MovementCorrection_ComputeCorrection(arbiter->unk38, reinterpret_cast<void**>(arbiter)[-1], correctionData) && arbiter->blackboard) {
+            TweenerBlackboardValue* psetCorrectionData = arbiter->blackboard->v03(&IMovementSetCorrectionData_TypeString);
+            if (psetCorrectionData) {
+                psetCorrectionData->v01(correctionData);
             }
         }
     }
@@ -588,9 +588,9 @@ bool MovementTweenerArbiter_GetTweenerActive(MovementTweenerArbiter* object)
 {
     IMovementControllerRegisterInterface* registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0xE0);
     if (registry) {
-        IMovementQueryTweenerState* tweener = registry->Find(&IMovementQueryTweenerState_TypeString);
-        if (tweener) {
-            return tweener->IsActive();
+        IMovementQueryTweenerState* pquery = registry->Find(&IMovementQueryTweenerState_TypeString);
+        if (pquery) {
+            return pquery->IsActive();
         }
     }
     return false;
@@ -651,9 +651,9 @@ float MovementTweenerArbiter::GetTweenerTimeRemaining() const
 {
     if (pRegisterInterface)
     {
-        IMovementQueryTweener* pTweener = (IMovementQueryTweener*)pRegisterInterface->QueryInterface(IMovementQueryTweenerState_TypeString);
-        if (pTweener)
-            return pTweener->GetTweenerTimeRemaining();
+        IMovementQueryTweener* pquery = (IMovementQueryTweener*)pRegisterInterface->QueryInterface(IMovementQueryTweenerState_TypeString);
+        if (pquery)
+            return pquery->GetTweenerTimeRemaining();
     }
     if (ErrorCorrection.iCorrectionCount != 0)
     {

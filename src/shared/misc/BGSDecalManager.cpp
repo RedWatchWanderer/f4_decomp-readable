@@ -638,11 +638,11 @@ BGSDecalNode* BGSDecalManager::FindBGSDecalNode(NiNode* apRoot, bool abSkinnedNo
     {
         for (unsigned int i = 0; i < apRoot->m_kChildren.m_usESize && !result; ++i)
         {
-            BGSDecalNode* node = (BGSDecalNode*)apRoot->m_kChildren.m_pBase[i].m_pObject;
-            if (node && node->GetRTTI() == &BGSDecalNode_ms_RTTI)
+            BGSDecalNode* pchild = (BGSDecalNode*)apRoot->m_kChildren.m_pBase[i].m_pObject;
+            if (pchild && pchild->GetRTTI() == &BGSDecalNode_ms_RTTI)
             {
-                result = node;
-                if ((abSkinnedNode && !node->bSkinnedNode) || (!abSkinnedNode && node->bSkinnedNode))
+                result = pchild;
+                if ((abSkinnedNode && !pchild->bSkinnedNode) || (!abSkinnedNode && pchild->bSkinnedNode))
                     result = 0;
             }
         }
@@ -1072,26 +1072,26 @@ void BGSDecalManager::RemoveAllDecalsFrom3D(const BSGeometry* apGeom)
 {
     if (apGeom)
     {
-        bool bSkinned = apGeom->spSkinInstance != 0;
-        NiNode* pNode;
-        if (bSkinned)
+        bool bskinned = apGeom->spSkinInstance != 0;
+        NiNode* pnode;
+        if (bskinned)
         {
-            void* pOwner = apGeom->pSkinProperty;
-            if (pOwner)
-                pOwner = apGeom->pSkinProperty->pOwner;
-            pNode = apGeom->pParent;
-            while (pNode && pNode->GetObjectOwner() != pOwner)
-                pNode = pNode->pParent;
+            void* pprop = apGeom->pSkinProperty;
+            if (pprop)
+                pprop = apGeom->pSkinProperty->pOwner;
+            pnode = apGeom->pParent;
+            while (pnode && pnode->GetObjectOwner() != pprop)
+                pnode = pnode->pParent;
         }
         else
         {
-            pNode = apGeom->pParent;
+            pnode = apGeom->pParent;
         }
-        if (pNode)
+        if (pnode)
         {
-            BGSDecalNode* pDecalNode = FindBGSDecalNode(pNode, bSkinned);
-            if (pDecalNode)
-                BGSDecalNode_RemoveTempDecals(pDecalNode, apGeom);
+            BGSDecalNode* pdecalnode = FindBGSDecalNode(pnode, bskinned);
+            if (pdecalnode)
+                BGSDecalNode_RemoveTempDecals(pdecalnode, apGeom);
         }
     }
 }
@@ -2465,11 +2465,11 @@ int Closure::BGSDecalManager_lambda_021bdc3a_operator_call(LocalB* apDecal)
         LocalA* self = a;
         if ((c->count > 0) == self->flag)
         {
-            float radiusB2 = Max_(c->radiusA, c->radiusB);
+            float radius = Max_(c->radiusA, c->radiusB);
             __m128 deltaSquared = _mm_sub_ps(self->pos, c->pos);
             deltaSquared = _mm_mul_ps(deltaSquared, deltaSquared);
             float r2 = Max_(self->rA, self->rB);
-            float lim = (r2 + radiusB2) * (r2 + radiusB2) / self->divisor;
+            float lim = (r2 + radius) * (r2 + radius) / self->divisor;
             float dist = deltaSquared.m128_f32[0] + deltaSquared.m128_f32[1] + deltaSquared.m128_f32[2];
             if (!(dist > lim)) { *result = 0; return BSContainer::Stop; }
         }
@@ -2509,15 +2509,15 @@ struct Captures
 int BGSDecalManager_lambda_25264f67_operator_call(void* self, Leaf* apGeometry)
 {
     Captures* captures = (Captures*)self;
-    ShaderProperty* property = apGeometry->shaderProperty;
-    bool sameType = false;
-    if (property)
+    ShaderProperty* pprop = apGeometry->shaderProperty;
+    bool bisLightingShaderProp = false;
+    if (pprop)
     {
-        sameType = property->GetRTTI() == &BSLightingShaderProperty_ms_RTTI;
+        bisLightingShaderProp = pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI;
     }
-    if (sameType && property->count > 1)
+    if (bisLightingShaderProp && pprop->count > 1)
     {
-        *captures->count = property->count;
+        *captures->count = pprop->count;
         *captures->last = (*captures->count >> 1) - 1;
         return BSVisit::Stop;
     }
@@ -2571,11 +2571,11 @@ struct SetPassIndexVisitor
 
 int SetPassIndexVisitor::BGSDecalManager_lambda_09e6c714_operator_call(VisitedObject* apGeometry)
 {
-    BSLightingShaderProperty* target = apGeometry->target;
-    if (IsExactKindOf(BSLightingShaderProperty_ms_RTTI, target) && target->uiStencilRef != *passIndex)
+    BSLightingShaderProperty* pprop = apGeometry->target;
+    if (IsExactKindOf(BSLightingShaderProperty_ms_RTTI, pprop) && pprop->uiStencilRef != *passIndex)
     {
-        target->uiStencilRef = *passIndex;
-        BSLightingShaderProperty_UpdateStencilRef(target, *passIndex);
+        pprop->uiStencilRef = *passIndex;
+        BSLightingShaderProperty_UpdateStencilRef(pprop, *passIndex);
     }
     return BSVisit::Continue;
 }
@@ -2822,10 +2822,10 @@ bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(Source* source, RawHolder* 
 
 // Fetches the object into result.
 bool BSLoadGameAVObject_NiAVObject(Source* source, NiPointer<NiRefObject>& result) {
-    RawHolder holder;
-    holder.object = 0;
-    bool found = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(source, &holder);
-    result = holder.object;
+    RawHolder pobject;
+    pobject.object = 0;
+    bool found = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(source, &pobject);
+    result = pobject.object;
     return found;
 }
 
@@ -4310,16 +4310,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSDeferredDecal_BSDFDecal_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4332,14 +4332,14 @@ RefCell42a* NiPointer_BSDeferredDecal_BSDFDecal_operator_assign(RefCell42a* self
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTempEffect_operator_assign_BGSDecalManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -4364,16 +4364,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSTempEffect_operator_assign_BGSDecalManager_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4401,16 +4401,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSTempEffectParticle_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4424,14 +4424,14 @@ namespace ns_NiPointer_BSTriShape_operator_assign_BGSDecalManager {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTriShape_operator_assign_BGSDecalManager(OwnedRef** destination, OwnedRef* const* arPtr) {
     auto next = *arPtr;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -4457,16 +4457,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSTriShape_operator_assign_BGSDecalManager_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -6875,25 +6875,25 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long reserved = ring->readReserveIndex;
+    long i = ring->readReserveIndex;
     for (;;) {
-        if (reserved == ring->publishIndex)
+        if (i == ring->publishIndex)
             return 0;
-        if (_InterlockedCompareExchange(&ring->readReserveIndex, reserved + 1, reserved) == reserved)
+        if (_InterlockedCompareExchange(&ring->readReserveIndex, i + 1, i) == i)
             break;
-        reserved = ring->readReserveIndex;
+        i = ring->readReserveIndex;
     }
-    void* item = ring->slots[reserved & 0xff];
-    ring->slots[reserved & 0xff] = 0;
-    long read = ring->readIndex;
+    void* pelement = ring->slots[i & 0xff];
+    ring->slots[i & 0xff] = 0;
+    long j = ring->readIndex;
     while (!ring->slots[ring->readIndex & 0xff]) {
         if (ring->readIndex == ring->readReserveIndex)
             break;
-        if (_InterlockedCompareExchange(&ring->readIndex, read + 1, read) != read)
+        if (_InterlockedCompareExchange(&ring->readIndex, j + 1, j) != j)
             break;
-        read = ring->readIndex;
+        j = ring->readIndex;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BGSDecalManager
 
@@ -8458,12 +8458,12 @@ public:
 template <>
 bool BSTCommonStaticMessageQueue<PendingSkinnedDecal, 128>::TryPush(const PendingSkinnedDecal& aMessage)
 {
-    PendingSkinnedDecal* slot = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDecalManager(pLLQueue->FreeA);
-    bool pushed = slot != nullptr;
-    if (pushed) {
-        BSTLocklessQueue_PtrMultiProdCons_Add_BGSDecalManager(pLLQueue->QueuedA, new (slot) PendingSkinnedDecal(aMessage));
+    PendingSkinnedDecal* pmessage = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDecalManager(pLLQueue->FreeA);
+    bool bresult = pmessage != nullptr;
+    if (bresult) {
+        BSTLocklessQueue_PtrMultiProdCons_Add_BGSDecalManager(pLLQueue->QueuedA, new (pmessage) PendingSkinnedDecal(aMessage));
     }
-    return pushed;
+    return bresult;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_TryPush_BGSDecalManager
 
@@ -8869,10 +8869,10 @@ void NiMatrix3_XMStore(Value* destination, const Value* arSource)
 float Dot(const __m128& a, const __m128& b)
 {
     __m128 products = _mm_mul_ps(a, b);
-    __m128 partial = _mm_shuffle_ps(b, products, _MM_SHUFFLE(1, 0, 0, 0));
-    partial = _mm_add_ps(partial, products);
-    __m128 total = _mm_shuffle_ps(products, partial, _MM_SHUFFLE(0, 3, 0, 0));
-    total = _mm_add_ps(total, partial);
+    __m128 vTemp2 = _mm_shuffle_ps(b, products, _MM_SHUFFLE(1, 0, 0, 0));
+    vTemp2 = _mm_add_ps(vTemp2, products);
+    __m128 total = _mm_shuffle_ps(products, vTemp2, _MM_SHUFFLE(0, 3, 0, 0));
+    total = _mm_add_ps(total, vTemp2);
     return _mm_cvtss_f32(_mm_shuffle_ps(total, total, 0xAA));
 }
 
@@ -8882,11 +8882,11 @@ __m128 DirectX_XMVector4Length(__m128* V)
 {
     __m128 value = _mm_load_ps((float*)V);
     value = _mm_mul_ps(value, value);
-    __m128 swapped = _mm_shuffle_ps(value, value, 0xee);
-    value = _mm_add_ps(value, swapped);
+    __m128 vTemp = _mm_shuffle_ps(value, value, 0xee);
+    value = _mm_add_ps(value, vTemp);
     value = _mm_shuffle_ps(value, value, 0x40);
-    swapped = _mm_shuffle_ps(swapped, value, 0xf0);
-    value = _mm_add_ps(value, swapped);
+    vTemp = _mm_shuffle_ps(vTemp, value, 0xf0);
+    value = _mm_add_ps(value, vTemp);
     value = _mm_shuffle_ps(value, value, 0xaa);
     return _mm_sqrt_ps(value);
 }

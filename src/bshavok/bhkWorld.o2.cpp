@@ -41,19 +41,19 @@ struct hkMultiMapU32 { hkPair* m_elem; int m_numElems; int m_hashMod; };
 void hkMultiMap_insert_uint(hkMultiMapU32* self, uint32_t key, uint32_t value);
 hkResult* hkMultiMap_resizeTable_uint(hkMultiMapU32* self, hkResult* ret, int newcap)
 {
-  int numElems = self->m_numElems & 0x80000000;
+  int dontDeallocate = self->m_numElems & 0x80000000;
   int oldcap = self->m_hashMod + 1;
   hkPair* oldElem = self->m_elem;
-  hkPair* e = (hkPair*)hkContainerHeapAllocator_s_alloc.vt->bufAlloc(&hkContainerHeapAllocator_s_alloc, newcap * 8);
-  if (!e) { ret->res = 1; return ret; }
-  self->m_elem = e;
+  hkPair* newelem = (hkPair*)hkContainerHeapAllocator_s_alloc.vt->bufAlloc(&hkContainerHeapAllocator_s_alloc, newcap * 8);
+  if (!newelem) { ret->res = 1; return ret; }
+  self->m_elem = newelem;
   for (int64_t i = 0; i < newcap; i++) self->m_elem[i].key = 0xffffffff;
   self->m_numElems = 0;
   self->m_hashMod = newcap - 1;
   for (int64_t i = 0; i < oldcap; i++) {
     if (oldElem[i].key != 0xffffffff) hkMultiMap_insert_uint(self, oldElem[i].key, oldElem[i].value);
   }
-  if (!numElems) hkContainerHeapAllocator_s_alloc.vt->bufFree(&hkContainerHeapAllocator_s_alloc, oldElem, oldcap * 8);
+  if (!dontDeallocate) hkContainerHeapAllocator_s_alloc.vt->bufFree(&hkContainerHeapAllocator_s_alloc, oldElem, oldcap * 8);
   ret->res = 0;
   return ret;
 }

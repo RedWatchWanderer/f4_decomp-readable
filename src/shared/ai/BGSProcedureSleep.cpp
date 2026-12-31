@@ -1557,8 +1557,8 @@ void BGSProcedureSitSleepExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 {
     uint8_t uifurnDataUID = 0xff;
     if (apCustomData) {
-        const BGSPackageDataList& list = apCustomData->PackageData;
-        uifurnDataUID = list.GetUIDForData(pFurniture);
+        const BGSPackageDataList& rpackageData = apCustomData->PackageData;
+        uifurnDataUID = rpackageData.GetUIDForData(pFurniture);
     }
     apSaveGameBuffer->Write(uifurnDataUID);
     apSaveGameBuffer->Write(bSleep);

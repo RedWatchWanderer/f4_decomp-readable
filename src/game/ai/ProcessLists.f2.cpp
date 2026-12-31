@@ -677,21 +677,21 @@ void ActorRelativeToPlayer::Add(Actor* apActor)
     unsigned int uiCount = ActorRelativeToPlayer_uiCount[1 - ActorRelativeToPlayer_uiFront];
     if (apActor && apActor != pPlayer_2 && uiCount < 64)
     {
-        float fDistanceSq = apActor->GetDistanceSqFromReference(pPlayer_2, false, false, true);
-        NearbyActor* pEntry = ActorRelativeToPlayer_ActorsA[1 - ActorRelativeToPlayer_uiFront];
-        unsigned int i = 0;
-        for (; i < uiCount; ++i, ++pEntry)
+        float fdist = apActor->GetDistanceSqFromReference(pPlayer_2, false, false, true);
+        NearbyActor* psrc = ActorRelativeToPlayer_ActorsA[1 - ActorRelativeToPlayer_uiFront];
+        unsigned int I = 0;
+        for (; I < uiCount; ++I, ++psrc)
         {
-            if (fDistanceSq < pEntry->fDistanceSq)
+            if (fdist < psrc->fDistanceSq)
                 break;
         }
-        if (i < uiCount)
+        if (I < uiCount)
         {
-            unsigned int uiBytes = (uiCount - i) * sizeof(NearbyActor);
-            memmove_s(pEntry + 1, uiBytes, pEntry, uiBytes);
+            unsigned int uisize = (uiCount - I) * sizeof(NearbyActor);
+            memmove_s(psrc + 1, uisize, psrc, uisize);
         }
-        pEntry->hActor = apActor->GetActorHandle();
-        pEntry->fDistanceSq = fDistanceSq;
+        psrc->hActor = apActor->GetActorHandle();
+        psrc->fDistanceSq = fdist;
         ++ActorRelativeToPlayer_uiCount[1 - ActorRelativeToPlayer_uiFront];
     }
 }

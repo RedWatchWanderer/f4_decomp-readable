@@ -143,12 +143,12 @@ public:
 
 void TESEnchantableForm::TESEnchantableForm_CopyComponent(BaseFormComponent* apCopyFC)
 {
-    TESEnchantableForm* form = dynamic_cast<TESEnchantableForm*>(apCopyFC);
-    if (form)
+    TESEnchantableForm* pCopy = dynamic_cast<TESEnchantableForm*>(apCopyFC);
+    if (pCopy)
     {
-        formEnchanting = form->formEnchanting;
-        amountOfEnchantment = form->amountOfEnchantment;
-        castingType = static_cast<uint16_t>(form->GetCastingType());
+        formEnchanting = pCopy->formEnchanting;
+        amountOfEnchantment = pCopy->amountOfEnchantment;
+        castingType = static_cast<uint16_t>(pCopy->GetCastingType());
     }
 }
 }   // namespace ns_TESEnchantableForm_CopyComponent
@@ -165,9 +165,9 @@ extern "C" void* ExtraDataList_GetEnchantment(void* self);
 extern "C" void* TESEnchantableForm_GetFormEnchanting(TESForm* apForm, void* apExtra)
 {
     void* rbx = nullptr;
-    void* rax = RTDynamicCast(apForm, nullptr, &TESForm_RTTI_Type_Descriptor, &TESEnchantableForm_RTTI_Type_Descriptor, 0);
-    if (rax != nullptr) {
-        rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 8);
+    void* pEF = RTDynamicCast(apForm, nullptr, &TESForm_RTTI_Type_Descriptor, &TESEnchantableForm_RTTI_Type_Descriptor, 0);
+    if (pEF != nullptr) {
+        rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pEF) + 8);
         if (rbx != nullptr) {
             return rbx;
         }
@@ -200,10 +200,10 @@ uint16_t ExtraDataList_GetBaseCharge(void* form);
 uint16_t TESEnchantableForm_GetFormBaseCharge(TESForm* apForm, void* apExtra)
 {
     uint16_t enchantmentId = 0;
-    EnchantableFormData_140150610* enchantable =
+    EnchantableFormData_140150610* pEF =
         (EnchantableFormData_140150610*)__RTDynamicCast(apForm, 0, TESForm_RTTI_Type_Descriptor, TESEnchantableForm_RTTI_Type_Descriptor, 0);
-    if (enchantable != 0) {
-        enchantmentId = enchantable->enchantmentId;
+    if (pEF != 0) {
+        enchantmentId = pEF->enchantmentId;
     }
     if (enchantmentId == 0 && apExtra != 0) {
         return ExtraDataList_GetBaseCharge(apExtra);

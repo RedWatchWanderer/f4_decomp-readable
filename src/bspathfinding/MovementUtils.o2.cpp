@@ -38,9 +38,9 @@ extern "C" void MovementUtils_ComputeDirectionFromEulerAngles(const float* src, 
     float x = src[2];
     float y = src[0];
     float z = src[1];
-    uint8_t out[0x30];
-    MovementUtils_ComputeRotationFromEulerAngles(x, y, z, out);
-    float* result = reinterpret_cast<float*>(out + 0x10);
+    uint8_t rot[0x30];
+    MovementUtils_ComputeRotationFromEulerAngles(x, y, z, rot);
+    float* result = reinterpret_cast<float*>(rot + 0x10);
     dst[0] = result[0];
     dst[1] = result[1];
     dst[2] = result[2];
@@ -203,12 +203,12 @@ extern const float real_41f00000;  // a scale factor
 // Returns the product of the two values and the scale real_41f00000, clamped to [0, real_3f800000].
 float MovementUtils_CalcTimeDeltaAdjustedGain(float afGain, float afTimeStep)
 {
-    float value = afGain * afTimeStep * real_41f00000;
-    if (value > real_3f800000) {
+    float fadjustedGain = afGain * afTimeStep * real_41f00000;
+    if (fadjustedGain > real_3f800000) {
         return real_3f800000;
     }
-    if (value >= 0.0f) {
-        return value;
+    if (fadjustedGain >= 0.0f) {
+        return fadjustedGain;
     }
     return 0.0f;
 }

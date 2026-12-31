@@ -3658,14 +3658,14 @@ struct ObjectPointer
 
 ObjectPointer& ObjectPointer::NiPointer_CombatMagicCaster_operator_assign(RefCountedObject* replacement)
 {
-    RefCountedObject* previous = object;
-    if (previous != replacement)
+    RefCountedObject* ptmp = object;
+    if (ptmp != replacement)
     {
         if (replacement)
             _InterlockedIncrement(&replacement->references);
         object = replacement;
-        if (previous && !_InterlockedDecrement(&previous->references))
-            previous->DeleteThis();
+        if (ptmp && !_InterlockedDecrement(&ptmp->references))
+            ptmp->DeleteThis();
     }
     return *this;
 }

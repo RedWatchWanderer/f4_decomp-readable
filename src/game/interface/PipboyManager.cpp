@@ -1900,13 +1900,13 @@ void* InterfaceStrings_QPipboyMenu();
 
 void PipboyManager_EnableRenderer(void*, bool abEnable)
 {
-    void* result = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
-    if (result != 0) {
+    void* prenderer = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
+    if (prenderer != 0) {
         if (abEnable != 0) {
-            Interface3D_Renderer_Enable(result, 0);
+            Interface3D_Renderer_Enable(prenderer, 0);
             return;
         }
-        Interface3D_Renderer_Disable(result);
+        Interface3D_Renderer_Disable(prenderer);
     }
 }
 }   // namespace ns_PipboyManager_EnableRenderer
@@ -1919,12 +1919,12 @@ uint64_t Interface3D_Renderer_GetByName(uint64_t);
 uint64_t PipboyManager_GetRendererEnabled()
 {
     const uint64_t callResult1 = InterfaceStrings_QPipboyMenu();
-    const uint64_t callResult2 = Interface3D_Renderer_GetByName(callResult1);
-    if (!(callResult2 == 0)) {
-        const uint8_t value3 = *reinterpret_cast<const uint8_t*>(callResult2 + 0x4c);
+    const uint64_t prenderer = Interface3D_Renderer_GetByName(callResult1);
+    if (!(prenderer == 0)) {
+        const uint8_t value3 = *reinterpret_cast<const uint8_t*>(prenderer + 0x4c);
         return static_cast<uint64_t>(static_cast<uint32_t>(value3));
     }
-    return callResult2;
+    return prenderer;
 }
 }   // namespace ns_PipboyManager_GetRendererEnabled
 
@@ -2039,13 +2039,13 @@ extern int iPipboyCategoryVariationChance_uValue_str;
 
 void PipboyManager_TriggerScreenEffect(PipBoyScreen* screen, int aeType)
 {
-    int value = BSRandom_Int_2(0, 100);
+    int rand = BSRandom_Int_2(0, 100);
     switch (aeType) {
     case 0:
         PipboyManager_TriggerVHold(screen);
         break;
     case 1:
-        if (value < iPipboyTabVariationChance_uValue_str) {
+        if (rand < iPipboyTabVariationChance_uValue_str) {
             PipboyManager_TriggerShudder(screen);
         } else {
             PipboyManager_TriggerSmallBurst(screen);
@@ -2053,7 +2053,7 @@ void PipboyManager_TriggerScreenEffect(PipBoyScreen* screen, int aeType)
         UIUtils_PlayPipboySound("UIPipBoyScreenBurstStatic");
         break;
     case 2:
-        if (value < iPipboyCategoryVariationChance_uValue_str) {
+        if (rand < iPipboyCategoryVariationChance_uValue_str) {
             PipboyManager_TriggerVHold(screen);
         } else {
             PipboyManager_TriggerLargeBurst(screen);
@@ -2061,7 +2061,7 @@ void PipboyManager_TriggerScreenEffect(PipBoyScreen* screen, int aeType)
         UIUtils_PlayPipboySound("UIPipBoyScreenBurstStatic");
         break;
     case 3:
-        if (value < iPipboyTabVariationChance_uValue_str) {
+        if (rand < iPipboyTabVariationChance_uValue_str) {
             PipboyManager_TriggerShudder(screen);
         }
         break;
@@ -2084,11 +2084,11 @@ extern "C" float fPipboyLargeBurstFadeRate_uValue_str;
 
 extern "C" void PipboyManager_TriggerLargeBurst()
 {
-    void* obj = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
-    if (obj != nullptr) {
+    void* prenderer = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
+    if (prenderer != nullptr) {
         float one = fPipboyLargeBurstIntensity_uValue_str;
         float four = fPipboyLargeBurstFadeRate_uValue_str;
-        void* result = Interface3D_Renderer_Offscreen_QPipboyEffectControl(obj);
+        void* result = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
         *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x44) = one;
         *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x48) = four;
     }
@@ -2106,11 +2106,11 @@ extern "C" float fPipboySmallBurstFadeRate_uValue_str;
 
 extern "C" void PipboyManager_TriggerSmallBurst()
 {
-    void* obj = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
-    if (obj != nullptr) {
+    void* prenderer = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
+    if (prenderer != nullptr) {
         float one = fPipboySmallBurstIntensity_uValue_str;
         float four = fPipboySmallBurstFadeRate_uValue_str;
-        void* result = Interface3D_Renderer_Offscreen_QPipboyEffectControl(obj);
+        void* result = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
         *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x44) = one;
         *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x48) = four;
     }
@@ -2136,11 +2136,11 @@ struct Cls {
 extern "C" void PipboyManager_TriggerShudder()
 {
     void* a = InterfaceStrings_QPipboyMenu();
-    void* b = Interface3D_Renderer_GetByName(a);
-    if (b != nullptr) {
+    void* prenderer = Interface3D_Renderer_GetByName(a);
+    if (prenderer != nullptr) {
         float f6 = fPipboyShudderIntensity_uValue_str;
         float f7 = fPipboyShudderDuration_uValue_str;
-        Cls* c = static_cast<Cls*>(Interface3D_Renderer_Offscreen_QPipboyEffectControl(b));
+        Cls* c = static_cast<Cls*>(Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer));
         c->f5c = f6;
         c->f60 = f7;
         c->u4c = 0;
@@ -2159,11 +2159,11 @@ extern "C" float fPipboyVerticalHoldRate_uValue_str;
 extern "C" void PipboyManager_TriggerVHold()
 {
     void* a = InterfaceStrings_QPipboyMenu();
-    void* b = Interface3D_Renderer_GetByName(a);
-    if (b != nullptr) {
+    void* prenderer = Interface3D_Renderer_GetByName(a);
+    if (prenderer != nullptr) {
         float f6 = fPipboyVerticalHoldCount_uValue_str;
         float f7 = fPipboyVerticalHoldRate_uValue_str;
-        void* c = Interface3D_Renderer_Offscreen_QPipboyEffectControl(b);
+        void* c = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
         *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(c) + 0x58) = f6;
         *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(c) + 0x64) = f7;
     }
@@ -2180,9 +2180,9 @@ char* Interface3D_Renderer_Offscreen_QPipboyEffectControl(char*);
 void PipboyManager_TriggerVScan()
 {
     char* result1 = InterfaceStrings_QPipboyMenu();
-    char* result2 = Interface3D_Renderer_GetByName(result1);
-    if (result2 != 0) {
-        char* result3 = Interface3D_Renderer_Offscreen_QPipboyEffectControl(result2);
+    char* prenderer = Interface3D_Renderer_GetByName(result1);
+    if (prenderer != 0) {
+        char* result3 = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
         *reinterpret_cast<uint32_t*>((result3 + 0x50)) = 0;
     }
 }
@@ -2198,9 +2198,9 @@ char* Interface3D_Renderer_Offscreen_QPipboyEffectControl(char*);
 void PipboyManager_TriggerFlicker()
 {
     char* result1 = InterfaceStrings_QPipboyMenu();
-    char* result2 = Interface3D_Renderer_GetByName(result1);
-    if (result2 != 0) {
-        char* result3 = Interface3D_Renderer_Offscreen_QPipboyEffectControl(result2);
+    char* prenderer = Interface3D_Renderer_GetByName(result1);
+    if (prenderer != 0) {
+        char* result3 = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
         *reinterpret_cast<uint32_t*>((result3 + 0x54)) = 0;
     }
 }

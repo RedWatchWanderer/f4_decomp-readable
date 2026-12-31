@@ -93,14 +93,14 @@ public:
 // src: RTTI (vtable slot 1 of BGSSceneActionNPCResponseDialogue)
 bool BGSSceneActionNPCResponseDialogue::Load(TESFile* apFile)
 {
-    bool result = BGSSceneAction_Load(apFile);
+    bool bsuccess = BGSSceneAction_Load(apFile);
     bool done = false;
-    while (!done && result) {
+    while (!done && bsuccess) {
         apFile->NextChunk();
         if (!BGSSceneActionConversationBase_LoadChunk(apFile) && apFile->TESFile_GetTESChunk() == CHUNK_ANAM)
             done = true;
     }
-    return result;
+    return bsuccess;
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_Load
 

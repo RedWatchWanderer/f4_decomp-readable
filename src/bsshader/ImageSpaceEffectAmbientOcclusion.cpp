@@ -337,10 +337,10 @@ extern "C" float ImageSpaceEffectAmbientOcclusion_fBlurSigma;
 
 extern "C" bool ImageSpaceEffectAmbientOcclusion_SetBlurSigma(float afValue)
 {
-    float saved = ImageSpaceEffectAmbientOcclusion_fBlurSigma;
+    float fold = ImageSpaceEffectAmbientOcclusion_fBlurSigma;
     ImageSpaceEffectAmbientOcclusion_fBlurSigma = afValue;
     if (!ComputeKernel()) {
-        ImageSpaceEffectAmbientOcclusion_fBlurSigma = saved;
+        ImageSpaceEffectAmbientOcclusion_fBlurSigma = fold;
         return false;
     }
     return true;

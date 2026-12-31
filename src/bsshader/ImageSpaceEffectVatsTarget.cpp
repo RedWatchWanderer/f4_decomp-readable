@@ -169,17 +169,17 @@ struct ImageSpaceEffectVatsTarget {
 bool ImageSpaceEffectVatsTarget::ImageSpaceEffectVatsTarget_UpdateParams() {
     ImageSpaceTexture_SetFilterMode(holder->source, 1);
     void* stage = *pEffectParamList_m_pBase;
-    int index = ImageSpaceTexture_GetRenderTarget(holder->mode);
+    int uidest = ImageSpaceTexture_GetRenderTarget(holder->mode);
     float one = real_3f800000;
-    uint32_t h = (uint32_t)((float)BSGraphics_gRenderTargetManager[index].height * BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
-    uint32_t w = (uint32_t)((float)BSGraphics_gRenderTargetManager[index].width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
-    float invH = one / (float)h;
-    float invW = one / (float)w;
-    ImageSpaceShaderParam_SetPixelConstant_2(stage, 0, invW, invH, 0.0f, 0.0f);
-    const Vec3f* color = ImageSpaceEffectVatsTarget_UseOverrideColor ? &ImageSpaceEffectVatsTarget_OverrideColor_Linearized : &ImageSpaceEffectVatsTarget_VatsEffectColor_Linearized;
+    uint32_t h = (uint32_t)((float)BSGraphics_gRenderTargetManager[uidest].height * BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
+    uint32_t w = (uint32_t)((float)BSGraphics_gRenderTargetManager[uidest].width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
+    float ftexelSizeY = one / (float)h;
+    float ftexelSizeX = one / (float)w;
+    ImageSpaceShaderParam_SetPixelConstant_2(stage, 0, ftexelSizeX, ftexelSizeY, 0.0f, 0.0f);
+    const Vec3f* rcolor = ImageSpaceEffectVatsTarget_UseOverrideColor ? &ImageSpaceEffectVatsTarget_OverrideColor_Linearized : &ImageSpaceEffectVatsTarget_VatsEffectColor_Linearized;
     void* stage2 = *pEffectParamList_m_pBase;
     ImageSpaceShaderParam_SetPixelConstant_2(stage2, 1, ImageSpaceEffectVatsTarget_fBurstAmount, ImageSpaceEffectVatsTarget_fVScanState, ImageSpaceEffectVatsTarget_fBrightness, fVatsEffectScanlineFrequency_uValue_str);
-    ImageSpaceShaderParam_SetPixelConstant_2(stage2, 2, color->x, color->y, color->z, one);
+    ImageSpaceShaderParam_SetPixelConstant_2(stage2, 2, rcolor->x, rcolor->y, rcolor->z, one);
     return true;
 }
 }   // namespace ns_ImageSpaceEffectVatsTarget_UpdateParams

@@ -13,31 +13,31 @@
 // src: PC_PDB_2019 0x140722930
 bool TESDialoguePackageData::Compare(TESPackageData* apCompare)
 {
-    TESDialoguePackageData* pOther = dynamic_cast<TESDialoguePackageData*>(apCompare);
-    if (!pOther)
+    TESDialoguePackageData* pcomp = dynamic_cast<TESDialoguePackageData*>(apCompare);
+    if (!pcomp)
         return true;
-    if (fFov != pOther->fFov)
+    if (fFov != pcomp->fFov)
         return true;
-    if (fDistanceStartTalking != pOther->fDistanceStartTalking)
+    if (fDistanceStartTalking != pcomp->fDistanceStartTalking)
         return true;
-    if (bNOHeadtracking != pOther->bNOHeadtracking)
+    if (bNOHeadtracking != pcomp->bNOHeadtracking)
         return true;
-    if (ptopic != pOther->ptopic)
+    if (ptopic != pcomp->ptopic)
         return true;
     if (pTargetLocation)
     {
-        if (pTargetLocation->Compare(pOther->pTargetLocation))
+        if (pTargetLocation->Compare(pcomp->pTargetLocation))
             return true;
     }
-    else if (pOther->pTargetLocation)
+    else if (pcomp->pTargetLocation)
     {
         return true;
     }
-    if (bDoNotControlTarget != pOther->bDoNotControlTarget)
+    if (bDoNotControlTarget != pcomp->bDoNotControlTarget)
         return true;
-    if (bSayTo != pOther->bSayTo)
+    if (bSayTo != pcomp->bSayTo)
         return true;
-    if (eTriggerType != pOther->eTriggerType)
+    if (eTriggerType != pcomp->eTriggerType)
         return true;
     return false;
 }

@@ -21,16 +21,16 @@ inline bool GeneratorMatchesName(const hkbManualSelectorGenerator& selector,unsi
 // src: PC_PDB_2019 0x141730ac0
 unsigned int GetManualSelectorIndexFromIndexAndName(const hkbManualSelectorGenerator& arManualSelector,unsigned int aIndex,const BSFixedString& arGeneratorName)
 {
-    const unsigned int count=arManualSelector.m_generators.getSize();
+    const unsigned int numGenerators=arManualSelector.m_generators.getSize();
     unsigned int result=aIndex;
     if(!GeneratorMatchesName(arManualSelector,aIndex,arGeneratorName)) result=0xffffffff;
-    unsigned int index=0;
+    unsigned int ui=0;
     if(result==0xffffffff) {
         while(result==0xffffffff) {
-            if(index>=count) break;
-            const hkbGenerator* generator=arManualSelector.m_generators[static_cast<int>(index)];
-            if(generator && arGeneratorName==generator->getName()) result=index;
-            ++index;
+            if(ui>=numGenerators) break;
+            const hkbGenerator* generator=arManualSelector.m_generators[static_cast<int>(ui)];
+            if(generator && arGeneratorName==generator->getName()) result=ui;
+            ++ui;
         }
     }
     return result;

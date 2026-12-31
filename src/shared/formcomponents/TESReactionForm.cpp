@@ -339,18 +339,18 @@ struct TESReactionForm
 int32_t TESReactionForm::TESReactionForm_GetLowestReaction(void** retForm, bool (*apfnFilter)(void* object, void* aiFilterData), void* aiFilterData)
 {
     int32_t best = 0x7FFFFFFF;
-    for (RankedItemNode* node = &m_reactionList; node; node = node->next)
+    for (RankedItemNode* pList = &m_reactionList; pList; pList = pList->next)
     {
-        GROUP_REACTION* item = node->item;
-        if (!item)
+        GROUP_REACTION* fr = pList->item;
+        if (!fr)
             break;
-        if (!apfnFilter || apfnFilter(item->pForm, aiFilterData))
+        if (!apfnFilter || apfnFilter(fr->pForm, aiFilterData))
         {
-            if (item->iReaction < best)
+            if (fr->iReaction < best)
             {
-                best = item->iReaction;
+                best = fr->iReaction;
                 if (retForm)
-                    *retForm = item->pForm;
+                    *retForm = fr->pForm;
             }
         }
     }
@@ -379,23 +379,23 @@ struct TESReactionForm {
 
 // Returns the highest priority accepted by the filter (0 when none) and its object.
 int32_t TESReactionForm::TESReactionForm_GetHighestReaction(void** retForm, PriorityFilter apfnFilter, void* aiFilterData) {
-    int32_t highest = static_cast<int32_t>(0x80000000);
-    for (PriorityNode* node = &m_reactionList; node; node = node->next) {
-        GROUP_REACTION* entry = node->entry;
-        if (!entry) {
+    int32_t retVal = static_cast<int32_t>(0x80000000);
+    for (PriorityNode* pList = &m_reactionList; pList; pList = pList->next) {
+        GROUP_REACTION* fr = pList->entry;
+        if (!fr) {
             break;
         }
-        if (!apfnFilter || apfnFilter(entry->pForm, aiFilterData)) {
-            if (entry->iReaction > highest) {
-                highest = entry->iReaction;
+        if (!apfnFilter || apfnFilter(fr->pForm, aiFilterData)) {
+            if (fr->iReaction > retVal) {
+                retVal = fr->iReaction;
                 if (retForm) {
-                    *retForm = entry->pForm;
+                    *retForm = fr->pForm;
                 }
             }
         }
     }
-    if (highest != static_cast<int32_t>(0x80000000)) {
-        return highest;
+    if (retVal != static_cast<int32_t>(0x80000000)) {
+        return retVal;
     }
     return 0;
 }
@@ -421,15 +421,15 @@ uint32_t TESReactionForm::GetReaction(TESForm* apForm)
 {
     if (apForm == nullptr)
         return 0;
-    Link* link = &m_reactionList;
-    while (link != nullptr)
+    Link* pList = &m_reactionList;
+    while (pList != nullptr)
     {
-        GROUP_REACTION* node = link->node;
-        if (node == nullptr)
+        GROUP_REACTION* fr = pList->node;
+        if (fr == nullptr)
             return 0;
-        if (node->pForm == apForm)
-            return node->iReaction;
-        link = link->next;
+        if (fr->pForm == apForm)
+            return fr->iReaction;
+        pList = pList->next;
     }
     return 0;
 }
@@ -572,15 +572,15 @@ uint32_t TESReactionForm::GetFactionCombatRelation(TESForm* apForm)
 {
     if (apForm == nullptr)
         return FIGHT_REACTION_NEUTRAL;
-    Node* node = &m_reactionList;
-    while (node != nullptr)
+    Node* pList = &m_reactionList;
+    while (pList != nullptr)
     {
-        GROUP_REACTION* entry = node->unknown000;
-        if (entry == nullptr)
+        GROUP_REACTION* fr = pList->unknown000;
+        if (fr == nullptr)
             return FIGHT_REACTION_NEUTRAL;
-        if (entry->pForm == apForm)
-            return entry->iFightReaction;
-        node = node->unknown008;
+        if (fr->pForm == apForm)
+            return fr->iFightReaction;
+        pList = pList->unknown008;
     }
     return FIGHT_REACTION_NEUTRAL;
 }
@@ -646,18 +646,18 @@ public:
 // src: PC_PDB_2019 0x140165d30
 void TESReactionForm::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
     if (apSaveGameBuffer->Header.GetChangeFlag(2)) {
-        unsigned int uiCount = 0;
-        unsigned int uiStart = apSaveGameBuffer->StartVariableSizedValue();
-        for (BSSimpleList<GROUP_REACTION*>* pNode = &m_reactionList; pNode; pNode = pNode->m_pkNext) {
-            GROUP_REACTION* pReaction = pNode->m_item;
-            if (pReaction) {
-                apSaveGameBuffer->SaveFormID(pReaction->pGroup, 0);
-                apSaveGameBuffer->SaveData(pReaction->iModifier);
-                apSaveGameBuffer->SaveData(pReaction->iGroupCombatReaction);
-                ++uiCount;
+        unsigned int isaveGameCount = 0;
+        unsigned int isaveGameBufferPos = apSaveGameBuffer->StartVariableSizedValue();
+        for (BSSimpleList<GROUP_REACTION*>* plist = &m_reactionList; plist; plist = plist->m_pkNext) {
+            GROUP_REACTION* preaction = plist->m_item;
+            if (preaction) {
+                apSaveGameBuffer->SaveFormID(preaction->pGroup, 0);
+                apSaveGameBuffer->SaveData(preaction->iModifier);
+                apSaveGameBuffer->SaveData(preaction->iGroupCombatReaction);
+                ++isaveGameCount;
             }
         }
-        apSaveGameBuffer->SaveVariableSizedValue(uiCount, uiStart);
+        apSaveGameBuffer->SaveVariableSizedValue(isaveGameCount, isaveGameBufferPos);
     }
 }
 }   // namespace ns_TESReactionForm_SaveGame
@@ -1023,25 +1023,25 @@ void BSSimpleList_GROUP_REACTION_AddTail(ListNode* list, void* const* item, Node
 {
     if (*item)
     {
-        ListNode* node = list;
-        while (node->next)
-            node = node->next;
+        ListNode* pkCur = list;
+        while (pkCur->next)
+            pkCur = pkCur->next;
 
-        if (node->item)
+        if (pkCur->item)
         {
             if (apAllocateFn)
             {
-                node->next = apAllocateFn(*item, apArg);
+                pkCur->next = apAllocateFn(*item, apArg);
             }
             else
             {
                 void* memory = GameHeapAlloc(sizeof(ListNode));
-                node->next = memory ? new (memory) ListNode(*item) : 0;
+                pkCur->next = memory ? new (memory) ListNode(*item) : 0;
             }
         }
         else
         {
-            node->item = *item;
+            pkCur->item = *item;
         }
     }
 }
@@ -1076,16 +1076,16 @@ void BSSimpleList_GROUP_REACTION_Remove(ListNode* list, void* const* item, NodeD
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -1103,16 +1103,16 @@ void BSSimpleList_GROUP_REACTION_Remove(ListNode* list, void* const* item, NodeD
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_GROUP_REACTION_RemoveAll(node, 0);
+            BSSimpleList_GROUP_REACTION_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }
@@ -1198,23 +1198,23 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_GROUP_REACTION_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    ListNode* node = list->head;
-    if (node != NULL)
+    ListNode* pkNext = list->head;
+    if (pkNext != NULL)
     {
-        list->head = node->next;
-        list->current = node->item;
-        node->next = NULL;
+        list->head = pkNext->next;
+        list->current = pkNext->item;
+        pkNext->next = NULL;
 
         if (apDeallocateFn != NULL)
         {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            BSSimpleList_GROUP_REACTION_RemoveAll(node, 0, 0);
+            BSSimpleList_GROUP_REACTION_RemoveAll(pkNext, 0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
         }
     }
     else

@@ -166,58 +166,58 @@ extern const char* BSFixedString_QString(const void* material);
 
 int NVFlex_CalculateBaseDebrisType(const char* path, const void* material, const char* model)
 {
-    int type = 25;
+    int returnType = 25;
     if (_strnicmp("Explosion", path, 9) == 0)
         return 16;
 
     if (_strnicmp("Effects\\ImpactBallistic", path, 23) == 0) {
         path += 23;
         if (_strnicmp("Dirt", path, 4) == 0) {
-            type = 3;
+            returnType = 3;
         } else if (_strnicmp("Glass", path, 5) == 0) {
-            type = 5;
+            returnType = 5;
             if (BSstristr_BGSModelMaterialSwap(model, "Egg"))
-                type = 4;
+                returnType = 4;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Ceramic"))
-                type = 6;
+                returnType = 6;
         } else if (_strnicmp("Metal", path, 5) == 0) {
-            type = 8;
+            returnType = 8;
         } else if (_strnicmp("Generic", path, 7) == 0) {
             if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Plastic"))
-                type = 10;
+                returnType = 10;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Bone"))
-                type = 0;
+                returnType = 0;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "cloth"))
-                type = 1;
+                returnType = 1;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Tire"))
-                type = 14;
+                returnType = 14;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Paper"))
-                type = 9;
+                returnType = 9;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "wood"))
-                type = 15;
+                returnType = 15;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "stone"))
-                type = 11;
+                returnType = 11;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "concrete"))
-                type = 13;
+                returnType = 13;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "brick"))
-                type = 12;
+                returnType = 12;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Ceramic"))
-                type = 6;
+                returnType = 6;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "metal"))
-                type = 8;
+                returnType = 8;
         } else if (_strnicmp("Stone", path, 5) == 0) {
-            type = 11;
+            returnType = 11;
             if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Brick"))
-                type = 12;
+                returnType = 12;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Concrete"))
-                type = 13;
+                returnType = 13;
         } else if (_strnicmp("Wood", path, 4) == 0) {
-            type = 15;
+            returnType = 15;
         }
     } else {
         printf("UNKNOWN NIF %s : %s\n", path, BSFixedString_QString(material));
     }
-    return type;
+    return returnType;
 }
 
 // @f4 0x14025eca0  shared/nvflex/Debris.cpp:609
@@ -2011,8 +2011,8 @@ int ArePairedFlagsEqual(uint64_t flags, unsigned int index)
 {
     uint64_t mask = (uint64_t(1) << (44 + index)) |
                     (uint64_t(1) << (54 + index));
-    uint64_t selected = flags & mask;
-    return selected == mask || selected == 0;
+    uint64_t uimaskeddesc = flags & mask;
+    return uimaskeddesc == mask || uimaskeddesc == 0;
 }
 
 // @f4 0x140261a80  bscore/BSTArray.inl:1188

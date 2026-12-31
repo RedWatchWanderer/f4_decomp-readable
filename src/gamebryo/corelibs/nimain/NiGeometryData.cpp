@@ -636,9 +636,9 @@ void NiGeometryData::StoreNormalBinormalTangent(DataFlags eNBTMethod)
     unsigned int uiSize = m_usVertices * uiFactor * sizeof(NiPoint3);
     TPtrAllocation<NiPoint3> pkNormal;
     pkNormal.m_pData = static_cast<NiPoint3*>(MemoryManager::Instance().Allocate(uiSize, 4, true));
-    TPtrAllocation<NiPoint3> pkSource = NormalA;
+    TPtrAllocation<NiPoint3> oldAccess = NormalA;
     for (unsigned int uiIndex = 0; uiIndex < m_usVertices; uiIndex++)
-        pkNormal[uiIndex] = pkSource[uiIndex];
+        pkNormal[uiIndex] = oldAccess[uiIndex];
 
     if (eNBTMethod != NBT_METHOD_NONE)
         memset(&pkNormal[m_usVertices], 0, sizeof(NiPoint3) * m_usVertices * 2);
@@ -731,9 +731,9 @@ void NiGeometryData::CreateColors(bool bInitialize)
         ColorA.ptr = colors;
     }
     if (bInitialize) {
-        const TPtrAllocation<NiColorA> allocation = ColorA;
-        for (unsigned short i = 0; i < m_usVertices; ++i) {
-            allocation.ptr[i] = NiColorA_BLACK;
+        const TPtrAllocation<NiColorA> colorAccess = ColorA;
+        for (unsigned short usIndex = 0; usIndex < m_usVertices; ++usIndex) {
+            colorAccess.ptr[usIndex] = NiColorA_BLACK;
         }
     }
 }
@@ -1119,50 +1119,50 @@ struct NiGeometryData {
 
 extern "C" void NiGeometryData_IndexSort(NiGeometryData* self, void** pusIndex0, void** pusIndex1, uint8_t mask)
 {
-    uint32_t count = self->m_usVertices;
-    uint64_t size = static_cast<uint64_t>(count) * 2;
+    uint32_t usVertices = self->m_usVertices;
+    uint64_t size = static_cast<uint64_t>(usVertices) * 2;
     void* p1 = NiMalloc_uint64(size);
     *pusIndex0 = p1;
     void* p2 = NiMalloc_uint64(size);
     *pusIndex1 = p2;
 
     uint16_t i = 0;
-    if (static_cast<int32_t>(count) > 0) {
+    if (static_cast<int32_t>(usVertices) > 0) {
         do {
             uint16_t* arr = static_cast<uint16_t*>(*pusIndex0);
             arr[i] = i;
             ++i;
-        } while (static_cast<int32_t>(i) < static_cast<int32_t>(count));
+        } while (static_cast<int32_t>(i) < static_cast<int32_t>(usVertices));
     }
 
-    uint64_t a = 0;
-    uint64_t b = 0;
-    uint64_t c = 0;
-    uint64_t d = 0;
+    uint64_t vertices = 0;
+    uint64_t normals = 0;
+    uint64_t colors = 0;
+    uint64_t textures = 0;
     if (mask & 1) {
-        a = self->VertexA;
+        vertices = self->VertexA;
     }
     if (mask & 2) {
-        b = self->NormalA;
+        normals = self->NormalA;
     }
     if (mask & 4) {
-        c = self->ColorA;
+        colors = self->ColorA;
     }
     if (mask & 8) {
-        d = self->TextureA;
+        textures = self->TextureA;
     }
 
-    NiGeometryData_IndexQSort(self, *pusIndex0, 0, count - 1, a, b, c, d);
+    NiGeometryData_IndexQSort(self, *pusIndex0, 0, usVertices - 1, vertices, normals, colors, textures);
 
     uint16_t j = 0;
-    if (static_cast<int32_t>(count) > 0) {
+    if (static_cast<int32_t>(usVertices) > 0) {
         do {
             uint16_t* arr1 = static_cast<uint16_t*>(*pusIndex0);
             uint16_t v = arr1[j];
             uint16_t* arr2 = static_cast<uint16_t*>(*pusIndex1);
             arr2[v] = j;
             ++j;
-        } while (static_cast<int32_t>(j) < static_cast<int32_t>(count));
+        } while (static_cast<int32_t>(j) < static_cast<int32_t>(usVertices));
     }
 }
 }   // namespace ns_NiGeometryData_IndexSort
@@ -1342,10 +1342,10 @@ struct Obj { void* p0; };
 // Returns the held pointer to the cache and clears the slot.
 void NiGeometryData_DeallocateVertices(Obj* arData)
 {
-    void* p0 = arData->p0;
+    void* access = arData->p0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p0, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, access, true);
     arData->p0 = 0;
 }
 }   // namespace ns_NiGeometryData_DeallocateVertices
@@ -1361,10 +1361,10 @@ struct Obj { void* p0; };
 // Returns the held pointer to the cache and clears the slot.
 void NiGeometryData_DeallocateNormals(Obj* arData)
 {
-    void* p0 = arData->p0;
+    void* access = arData->p0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p0, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, access, true);
     arData->p0 = 0;
 }
 }   // namespace ns_NiGeometryData_DeallocateNormals
@@ -1380,10 +1380,10 @@ struct Obj { void* p0; };
 // Returns the held pointer to the cache and clears the slot.
 void NiGeometryData_DeallocateColors(Obj* arData)
 {
-    void* p0 = arData->p0;
+    void* access = arData->p0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p0, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, access, true);
     arData->p0 = 0;
 }
 }   // namespace ns_NiGeometryData_DeallocateColors
@@ -1399,10 +1399,10 @@ struct Obj { void* p0; };
 // Returns the held pointer to the cache and clears the slot.
 void NiGeometryData_DeallocateTextures(Obj* arData)
 {
-    void* p0 = arData->p0;
+    void* access = arData->p0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p0, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, access, true);
     arData->p0 = 0;
 }
 }   // namespace ns_NiGeometryData_DeallocateTextures
@@ -1418,28 +1418,28 @@ int NiGeometryData_ChoosePivot(void* owner, uint16_t* items, int left, int right
 void NiGeometryData_IndexQSort(void* owner, uint16_t* pusIndex, int l, int r, const float* apVertices, const float* apNormals, const float* apColors, const float* apTextures)
 {
     if (r > l) {
-        int low = l - 1;
-        int high = r + 1;
-        int pivot = NiGeometryData_ChoosePivot(owner, pusIndex, l, r, apVertices, apNormals, apColors, apTextures);
+        int i = l - 1;
+        int j = r + 1;
+        int iPivot = NiGeometryData_ChoosePivot(owner, pusIndex, l, r, apVertices, apNormals, apColors, apTextures);
         for (;;) {
             do {
-                --high;
-            } while (NiGeometryData_VertexCompare(owner, pivot, pusIndex[high], apVertices, apNormals, apColors, apTextures) < 0);
+                --j;
+            } while (NiGeometryData_VertexCompare(owner, iPivot, pusIndex[j], apVertices, apNormals, apColors, apTextures) < 0);
             do {
-                ++low;
-            } while (NiGeometryData_VertexCompare(owner, pusIndex[low], pivot, apVertices, apNormals, apColors, apTextures) < 0);
-            if (low >= high) {
+                ++i;
+            } while (NiGeometryData_VertexCompare(owner, pusIndex[i], iPivot, apVertices, apNormals, apColors, apTextures) < 0);
+            if (i >= j) {
                 break;
             }
-            uint16_t temp = pusIndex[low];
-            pusIndex[low] = pusIndex[high];
-            pusIndex[high] = temp;
+            uint16_t usTmp = pusIndex[i];
+            pusIndex[i] = pusIndex[j];
+            pusIndex[j] = usTmp;
         }
-        if (high == r) {
-            NiGeometryData_IndexQSort(owner, pusIndex, l, high - 1, apVertices, apNormals, apColors, apTextures);
+        if (j == r) {
+            NiGeometryData_IndexQSort(owner, pusIndex, l, j - 1, apVertices, apNormals, apColors, apTextures);
         }
-        NiGeometryData_IndexQSort(owner, pusIndex, l, high, apVertices, apNormals, apColors, apTextures);
-        NiGeometryData_IndexQSort(owner, pusIndex, high + 1, r, apVertices, apNormals, apColors, apTextures);
+        NiGeometryData_IndexQSort(owner, pusIndex, l, j, apVertices, apNormals, apColors, apTextures);
+        NiGeometryData_IndexQSort(owner, pusIndex, j + 1, r, apVertices, apNormals, apColors, apTextures);
     }
 }
 }   // namespace ns_NiGeometryData_IndexQSort
@@ -1507,16 +1507,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiAdditionalGeometryData_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

@@ -3059,13 +3059,13 @@ struct Pointer {
 Pointer* BSTSmartPointer_operator_assign_GameScript_Internal_StatsEventList_BGSGameScriptTrackedStatsEventHandler(Pointer* pointer, const Pointer* aRhs)
 {
     Counted* incoming = aRhs->object;
-    Counted* old = pointer->object;
-    if (incoming != old) {
+    Counted* ptmp = pointer->object;
+    if (incoming != ptmp) {
         if (incoming) {
             _InterlockedIncrement(&incoming->refCount);
         }
         pointer->object = incoming;
-        BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(old);
+        BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(ptmp);
     }
     return pointer;
 }
@@ -3087,13 +3087,13 @@ void BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(RefObject* object);
 
 RefPtr* BSTSmartPointer_operator_assign_GameScript_Internal_StatsEventList_BGSGameScriptTrackedStatsEventHandler_2(RefPtr* self, RefObject* apRhs)
 {
-    RefObject* previous = self->object;
-    if (apRhs != previous)
+    RefObject* ptmp = self->object;
+    if (apRhs != ptmp)
     {
         if (apRhs != NULL)
             _InterlockedIncrement(&apRhs->refCount);
         self->object = apRhs;
-        BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(previous);
+        BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(ptmp);
     }
     return self;
 }
@@ -3601,9 +3601,9 @@ struct Table {
 
 void BSTArray_DestructItems_int(Table* table, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* e = table->entries + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++e) {
-            void* block = e->block;
+    Entry* ploc = table->entries + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
+            void* block = ploc->block;
             if (block && !BSScript_Object_DecRef(block)) {
                 BSScript_Object_dtor(block);
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -3876,18 +3876,18 @@ struct BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPoi
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntry* entries)
 {
-    BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x1414795e0  bscore/BSTArray.inl:1478

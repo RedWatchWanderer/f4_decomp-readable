@@ -63,9 +63,9 @@ bool NiBSplineCompTransformInterpolator::NiBSplineCompTransformInterpolator_IsEq
     if (!NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_IsEqual(pkObject))
         return false;
     NiBSplineCompTransformInterpolator* other = static_cast<NiBSplineCompTransformInterpolator*>(pkObject);
-    for (uint32_t i = 0; i < 6; ++i)
+    for (uint32_t ui = 0; ui < 6; ++ui)
     {
-        if (compressionScalars[i] != other->compressionScalars[i])
+        if (compressionScalars[ui] != other->compressionScalars[ui])
             return false;
     }
     return true;

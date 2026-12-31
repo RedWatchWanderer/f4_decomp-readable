@@ -2507,9 +2507,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_float(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_float(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESObjectCELL, void, float>::MarshallAndDispatch(
@@ -2560,18 +2560,18 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESFaction(Call
 bool BSScript_NativeFunction1_MarshallAndDispatch_TESObjectCELL(CallTarget* target, CallContext* arSelf, VirtualMachine* arVM,
     uint32_t auiStackID, ScriptValue* arRetVal, StackFrame* arStackFrame)
 {
-    const uint32_t cursor = BSScript_Stack_GetPageForFrame(arStackFrame->storage, arStackFrame);
-    ScriptObject* object;
+    const uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->storage, arStackFrame);
+    ScriptObject* p1;
     if (arStackFrame->count > 0)
     {
-        ScriptValue* value = BSScript_Stack_GetStackFrameVariable(arStackFrame->storage, arStackFrame, 0, cursor);
-        object = BSScript_TypeTraits_TESFaction_ExtractFromVariable(value, arVM);
+        ScriptValue* value = BSScript_Stack_GetStackFrameVariable(arStackFrame->storage, arStackFrame, 0, uipageHint);
+        p1 = BSScript_TypeTraits_TESFaction_ExtractFromVariable(value, arVM);
     }
     else
     {
-        object = 0;
+        p1 = 0;
     }
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESFaction(arSelf, target->binding, object, arVM, auiStackID, arRetVal);
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESFaction(arSelf, target->binding, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESObjectCELL
 
@@ -2635,9 +2635,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESNPC_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESNPC(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESNPC_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESNPC(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESObjectCELL, void, TESNPC*>::MarshallAndDispatch(
@@ -2722,9 +2722,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_bool(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_bool(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESObjectCELL, void, bool>::MarshallAndDispatch(
@@ -2929,10 +2929,10 @@ bool NativeFunction2<TESObjectCELL, void, float, float >::MarshallAndDispatch(
     uint32_t auiStackID,
     Variable& arRetVal,
     const StackFrame& arStackFrame) const {
-    uint32_t page = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
-    float arg1 = TypeTraits<float >::GetFromStackFrame(arStackFrame, 0, page, arVM);
-    float arg2 = TypeTraits<float >::GetFromStackFrame(arStackFrame, 1, page, arVM);
-    return StubHandler<void, float, float, 0, DummyStruct >::CallStub(arSelf, pStub, arg1, arg2, &arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
+    float p1 = TypeTraits<float >::GetFromStackFrame(arStackFrame, 0, uipageHint, arVM);
+    float p2 = TypeTraits<float >::GetFromStackFrame(arStackFrame, 1, uipageHint, arVM);
+    return StubHandler<void, float, float, 0, DummyStruct >::CallStub(arSelf, pStub, p1, p2, &arVM, auiStackID, arRetVal);
 }
 
 }  // namespace BSScript
@@ -3008,14 +3008,14 @@ bool BSScript::NativeFunction6<TESObjectCELL, void, unsigned int, unsigned int, 
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : 0u;
-    uint32_t arg2 = 1 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page)) : 0u;
-    uint32_t arg3 = 2 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 2, page)) : 0u;
-    uint32_t arg4 = 3 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 3, page)) : 0u;
-    uint32_t arg5 = 4 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 4, page)) : 0u;
-    uint32_t arg6 = 5 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 5, page)) : 0u;
-    return BSScript_NativeFunction6_StubHandler_CallStub_TESObjectCELL(arSelf, callback, arg1, arg2, arg3, arg4, arg5, arg6, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t p1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : 0u;
+    uint32_t p2 = 1 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint)) : 0u;
+    uint32_t p3 = 2 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 2, uipageHint)) : 0u;
+    uint32_t p4 = 3 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 3, uipageHint)) : 0u;
+    uint32_t p5 = 4 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 4, uipageHint)) : 0u;
+    uint32_t p6 = 5 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 5, uipageHint)) : 0u;
+    return BSScript_NativeFunction6_StubHandler_CallStub_TESObjectCELL(arSelf, callback, p1, p2, p3, p4, p5, p6, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction6_MarshallAndDispatch_TESObjectCELL
 
@@ -3037,8 +3037,8 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
-    const bool& cond = ok;
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x3f, BSScript_Object_GetHandle(sub))) {

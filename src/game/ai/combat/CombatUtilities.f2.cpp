@@ -191,7 +191,7 @@ public:
 NiPoint3 CombatUtilities::GetAngleToProjectedPoint(NiPoint3 aStartLocation, NiPoint3 aProjectedPoint)
 {
     NiPoint3 finalDirection = aProjectedPoint - aStartLocation;
-    const float fZ = finalDirection.z;
+    const float fo = finalDirection.z;
     float fLength = sqrtf(finalDirection.x * finalDirection.x + finalDirection.y * finalDirection.y + finalDirection.z * finalDirection.z);
     if (fLength > 1e-06f)
     {
@@ -207,12 +207,12 @@ NiPoint3 CombatUtilities::GetAngleToProjectedPoint(NiPoint3 aStartLocation, NiPo
         finalDirection.z = 0.0f;
         fLength = 0.0f;
     }
-    float fPitch = -NiASin(fZ / fLength);
-    NormalizeAngle(fPitch);
-    float fHeading = 0.0f;
+    float fangleXdelta = -NiASin(fo / fLength);
+    NormalizeAngle(fangleXdelta);
+    float fangleZ = 0.0f;
     if (finalDirection.x != 0.0f || finalDirection.y != 0.0f)
-        fHeading = finalDirection.GetUnclampedZAngleFromVector();
-    return NiPoint3(fPitch, 0.0f, GetNormalizedAngle(fHeading));
+        fangleZ = finalDirection.GetUnclampedZAngleFromVector();
+    return NiPoint3(fangleXdelta, 0.0f, GetNormalizedAngle(fangleZ));
 }
 }   // namespace ns_CombatUtilities_GetAngleToProjectedPoint
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -264,25 +264,25 @@ public:
 NiPoint3 CombatUtilities::GetProjectedPointForTarget(NiPoint3 aStartLocation, NiPoint3 aTargetLocation,
                                                      NiPoint3 aTargetVelocity, float afProjectileSpeed,
                                                      float afProjectileGravity, bool abHighArc) {
-  int iNumIterations = iAimingNumIterations_uValue_str;
+  int inumIterations = iAimingNumIterations_uValue_str;
   if (aTargetVelocity.x == 0.0f && aTargetVelocity.y == 0.0f && aTargetVelocity.z == 0.0f)
-    iNumIterations = 1;
+    inumIterations = 1;
   NiPoint3 kResult = aTargetLocation;
   if (afProjectileGravity == 0.0f) {
-    for (int i = 0; i < iNumIterations; ++i) {
-      float fDistance = (kResult - aStartLocation).Length();
-      if (fDistance < 1.0f || fDistance > 8192.0f)
+    for (int i = 0; i < inumIterations; ++i) {
+      float fprojectedDistance = (kResult - aStartLocation).Length();
+      if (fprojectedDistance < 1.0f || fprojectedDistance > 8192.0f)
         break;
-      float fTime = fDistance / afProjectileSpeed;
+      float fTime = fprojectedDistance / afProjectileSpeed;
       kResult = aTargetLocation + aTargetVelocity * fTime;
     }
     return kResult;
   }
   float fAngle = 0.0f;
-  for (int i = 0; i < iNumIterations; ++i) {
-    NiPoint3 kDelta = kResult - aStartLocation;
-    float fDeltaXY = kDelta.XYLength();
-    float fDeltaZ = kDelta.z;
+  for (int i = 0; i < inumIterations; ++i) {
+    NiPoint3 projectedVector = kResult - aStartLocation;
+    float fDeltaXY = projectedVector.XYLength();
+    float fDeltaZ = projectedVector.z;
     if (fDeltaZ > 8192.0f || fDeltaXY < 1.0f || fDeltaXY > 8192.0f)
       break;
     fAngle = CombatUtilities_FindAngleOfProjectile(fDeltaXY, fDeltaZ, afProjectileSpeed, afProjectileGravity, abHighArc);
@@ -307,21 +307,21 @@ extern const float DEG_45_CombatUtilities;
 // CombatUtilities::FindAngleOfProjectile
 float CombatUtilities_FindAngleOfProjectile(float afDeltaXY, float afDeltaZ, float afSpeed, float afGravity, bool abLargeRoot)
 {
-    float speedSq = afSpeed * afSpeed;
+    float fspeedSquared = afSpeed * afSpeed;
     float gx = afDeltaXY * afGravity;
-    float discriminant = speedSq * speedSq - (afDeltaZ * 2.0f * (afSpeed * afSpeed) + gx * afDeltaXY) * afGravity;
-    if (discriminant > 0.0f)
+    float frootInterior = fspeedSquared * fspeedSquared - (afDeltaZ * 2.0f * (afSpeed * afSpeed) + gx * afDeltaXY) * afGravity;
+    if (frootInterior > 0.0f)
     {
-        float root = sqrtf(discriminant);
+        float root = sqrtf(frootInterior);
         float inv = 1.0f / gx;
-        float lowSlope = (speedSq - root) * inv;
-        float highSlope = (root + speedSq) * inv;
-        float slope;
+        float lowSlope = (fspeedSquared - root) * inv;
+        float froot2 = (root + fspeedSquared) * inv;
+        float fchosenRoot;
         if (abLargeRoot)
-            slope = lowSlope > highSlope ? lowSlope : highSlope;
+            fchosenRoot = lowSlope > froot2 ? lowSlope : froot2;
         else
-            slope = lowSlope < highSlope ? lowSlope : highSlope;
-        return atanf(slope);
+            fchosenRoot = lowSlope < froot2 ? lowSlope : froot2;
+        return atanf(fchosenRoot);
     }
     return DEG_45_CombatUtilities;
 }
@@ -343,10 +343,10 @@ void CombatUtilities_FindAngleOfProjectile_NiPoint3(FloatVector3* akToTarget, fl
 {
     float y = akToTarget->y;
     float x = akToTarget->x;
-    float z = akToTarget->z;
+    float fVDistance = akToTarget->z;
     akToTarget->z = 0.0f;
     float length = sqrtf(x * x + y * y);
-    CombatUtilities_FindAngleOfProjectile(length, z, afSpeed, CombatUtilities_fWorldGravity * afProjectileGravity, abHighArc);
+    CombatUtilities_FindAngleOfProjectile(length, fVDistance, afSpeed, CombatUtilities_fWorldGravity * afProjectileGravity, abHighArc);
 }
 }   // namespace ns_CombatUtilities_FindAngleOfProjectile_NiPoint3
 
@@ -1946,12 +1946,12 @@ extern float Actor_GetHeight(PathActor *);
 
 float CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(PathActor *apAttacker, const NiPoint3 &arAttackerLocation, PathActor *apTarget,
                     const NiPoint3 &arTargetLocation) {
-  NiPoint3 a =
+  NiPoint3 modifiedAttackerLocation =
       arAttackerLocation - (Actor_GetFloatHeight(apAttacker) > 0.0f
                ? NiPoint3(0, 0, fCombatPathingFloatHeightOffset.value)
                : (Actor_IsOnCeiling(apAttacker) ? NiPoint3(0, 0, Actor_GetHeight(apAttacker))
                                        : NiPoint3_ZERO));
-  NiPoint3 b =
+  NiPoint3 modifiedTargetLocation =
       arTargetLocation - (Actor_GetFloatHeight(apTarget) > 0.0f
                ? NiPoint3(0, 0, fCombatPathingFloatHeightOffset.value)
                : (Actor_IsOnCeiling(apTarget) ? NiPoint3(0, 0, Actor_GetHeight(apTarget))
@@ -1959,12 +1959,12 @@ float CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(PathActor *apAttack
   float secondHeight = Actor_GetHeight(apTarget);
   float firstHeight = Actor_GetHeight(apAttacker);
 
-  NiPoint3 delta = a - b;
+  NiPoint3 delta = modifiedAttackerLocation - modifiedTargetLocation;
 
-  if (a.z + firstHeight < b.z)
-    delta.z = b.z - a.z - firstHeight;
-  else if (b.z + secondHeight < a.z)
-    delta.z = a.z - b.z - secondHeight;
+  if (modifiedAttackerLocation.z + firstHeight < modifiedTargetLocation.z)
+    delta.z = modifiedTargetLocation.z - modifiedAttackerLocation.z - firstHeight;
+  else if (modifiedTargetLocation.z + secondHeight < modifiedAttackerLocation.z)
+    delta.z = modifiedAttackerLocation.z - modifiedTargetLocation.z - secondHeight;
   else
     delta.z = 0.0f;
   delta.z = delta.z * fCombatPathingHeightOffsetMult.value;
@@ -2469,11 +2469,11 @@ struct NiPoint2 {
 // src: reasoned name (angle at origin between the directions to the two points, in radians)
 float AngleBetween2D(const NiPoint2& arLocation, const NiPoint2& arDestination, const NiPoint2& arReferenceLocation)
 {
-    NiPoint2 b = arReferenceLocation - arLocation;
-    NiPoint2 a = arDestination - arLocation;
-    a.Unitize();
-    b.Unitize();
-    float cosine = a.Dot(b);
+    NiPoint2 referenceVec = arReferenceLocation - arLocation;
+    NiPoint2 directionVec = arDestination - arLocation;
+    directionVec.Unitize();
+    referenceVec.Unitize();
+    float cosine = directionVec.Dot(referenceVec);
     float clamped;
     if (cosine > 1.0f) {
         clamped = 1.0f;
@@ -2594,7 +2594,7 @@ public:
 bool CombatUtilities::CheckFiringArc(const NiPoint3& arFireLocation, const NiPoint3& arTargetLocation,
                                      float afHeading, float afMaxHorizontalAngle) // src: PC_PDB_2019 0x1410b8b10
 {
-    bool result = true;
+    bool bresult = true;
     if (afMaxHorizontalAngle < TWOPI_CombatUtilities)
     {
         NiPoint3 v14;
@@ -2632,9 +2632,9 @@ bool CombatUtilities::CheckFiringArc(const NiPoint3& arFireLocation, const NiPoi
         float absDiff = fabsf(diff);
         afMaxHorizontalAngle *= 0.5f;
         if (absDiff > afMaxHorizontalAngle)
-            result = false;
+            bresult = false;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatUtilities_CheckFiringArc
 

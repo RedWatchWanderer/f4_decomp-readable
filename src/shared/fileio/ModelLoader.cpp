@@ -210,13 +210,13 @@ uint64_t TESModelDB_TESQueuedHandles_AddRequest();
 
 uint64_t QueuedModel_RequestBaseModel(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0xc0);
+    const uint32_t uioldSize = *reinterpret_cast<const uint32_t*>(self + 0xc0);
     const uint64_t callResult1 = TESModelDB_TESQueuedHandles_AddRequest();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0xc0);
-    if (value1 >= value3) {
+    if (uioldSize >= value3) {
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(self + 0xd0) = value1;
+    *reinterpret_cast<uint32_t*>(self + 0xd0) = uioldSize;
     return callResult1;
 }
 }   // namespace ns_QueuedModel_RequestBaseModel
@@ -2252,14 +2252,14 @@ int FileFinder_BuildFileList(const char* path, const char* name, int flag, int z
 
 int ModelLoader_BuildNIFFileList(void* unused, const char* name)
 {
-    char path[260];
-    strcpy_s(path, "Data\\Meshes\\");
-    strcat_s(path, name);
-    char* slash = strrchr(path, '\\');
-    if (!slash)
+    char psearchName[260];
+    strcpy_s(psearchName, "Data\\Meshes\\");
+    strcat_s(psearchName, name);
+    char* pslash = strrchr(psearchName, '\\');
+    if (!pslash)
         return 0;
-    strcpy_s(slash, path + sizeof(path) - slash, "\\*.NIF");
-    return FileFinder_BuildFileList(path, name, 1, 0);
+    strcpy_s(pslash, psearchName + sizeof(psearchName) - pslash, "\\*.NIF");
+    return FileFinder_BuildFileList(psearchName, name, 1, 0);
 }
 
 // @f4 0x1400e51a0  shared/fileio/ModelLoader.cpp:2374
@@ -2289,9 +2289,9 @@ void ModelLoader_LoadAddonNodes(uint64_t self, uint64_t apRef, uint64_t apNode)
         if (!(apRef == 0)) {
             const uint32_t value261 = *reinterpret_cast<const uint32_t*>(apRef + 0x10);
             if (!((static_cast<uint8_t>((value261 >> 7)) & 1) != 0)) {
-                const uint64_t callResult391 = BSXFlags_Find(apNode);
-                if (!(callResult391 == 0)) {
-                    const uint32_t value491 = *reinterpret_cast<const uint32_t*>(callResult391 + 0x18);
+                const uint64_t pbsx = BSXFlags_Find(apNode);
+                if (!(pbsx == 0)) {
+                    const uint32_t value491 = *reinterpret_cast<const uint32_t*>(pbsx + 0x18);
                     if (!((static_cast<uint8_t>((value491 >> 4)) & 1) == 0)) {
                         ModelLoader_LoadAddons(self, apNode);
                     }
@@ -10351,10 +10351,10 @@ void BSSimpleList_char_AddHead(StringList* apList, const char* const& item, Stri
     if (!apList->m_item) {
         apList->m_item = item;
     } else {
-        StringList* pNode = apAllocateFn ? apAllocateFn(apList->m_item, apArg)
+        StringList* pkTmp = apAllocateFn ? apAllocateFn(apList->m_item, apArg)
                                        : new (MemoryManager::GetSingleton().Allocate(sizeof(StringList), 0, false)) StringListNode(apList->m_item);
-        pNode->m_pkNext = apList->m_pkNext;
-        apList->m_pkNext = pNode;
+        pkTmp->m_pkNext = apList->m_pkNext;
+        apList->m_pkNext = pkTmp;
         apList->m_item = item;
     }
 }
@@ -11208,19 +11208,19 @@ void** BSTHashMapBase_End_TESObjectREFR(char* apThis, void** apOut)
 uint64_t BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_End(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t pcurrPos = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
     if (value1 == 0) {
-        *reinterpret_cast<uint64_t*>(arg2) = value2;
+        *reinterpret_cast<uint64_t*>(arg2) = pcurrPos;
         *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
         return arg2;
     }
-    if (value2 < (value1 + 0xc00)) {
-        *reinterpret_cast<uint64_t*>(arg2) = value2;
+    if (pcurrPos < (value1 + 0xc00)) {
+        *reinterpret_cast<uint64_t*>(arg2) = pcurrPos;
         *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
         return arg2;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>((value1 + 0xc00));
-    *reinterpret_cast<uint64_t*>(arg2) = (value3 != 0) ? value3 : value2;
+    *reinterpret_cast<uint64_t*>(arg2) = (value3 != 0) ? value3 : pcurrPos;
     *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
     return arg2;
 }
@@ -11230,19 +11230,19 @@ namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_End {
 uint64_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_End(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t pcurrPos = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
     if (value1 == 0) {
-        *reinterpret_cast<uint64_t*>(arg2) = value2;
+        *reinterpret_cast<uint64_t*>(arg2) = pcurrPos;
         *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
         return arg2;
     }
-    if (value2 < (value1 + 0x30)) {
-        *reinterpret_cast<uint64_t*>(arg2) = value2;
+    if (pcurrPos < (value1 + 0x30)) {
+        *reinterpret_cast<uint64_t*>(arg2) = pcurrPos;
         *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
         return arg2;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>((value1 + 0x30));
-    *reinterpret_cast<uint64_t*>(arg2) = (value3 != 0) ? value3 : value2;
+    *reinterpret_cast<uint64_t*>(arg2) = (value3 != 0) ? value3 : pcurrPos;
     *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
     return arg2;
 }
@@ -11343,20 +11343,20 @@ void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* arena
 // Moves the handle out of its pending state; non-zero when it ends up free.
 uint32_t BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
-    HandleStateWord* object = *arHandle;
-    uint32_t result = 0;
+    HandleStateWord* pentry = *arHandle;
+    uint32_t eresult = 0;
 
-    uint32_t state = object->state0c & 0x70000000;
+    uint32_t state = pentry->state0c & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(arena + 0x100, object);
+        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(arena + 0x100, pentry);
 
-        state = object->state0c & 0x70000000;
+        state = pentry->state0c & 0x70000000;
         if (state != 0x30000000 && state != 0x40000000)
-            result = 1;
+            eresult = 1;
     }
 
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Force
 
@@ -11376,20 +11376,20 @@ void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* arena, HandleStateW
 // Moves the handle out of its pending state; non-zero when it ends up free.
 uint32_t BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
-    HandleStateWord* object = *arHandle;
-    uint32_t result = 0;
+    HandleStateWord* pentry = *arHandle;
+    uint32_t eresult = 0;
 
-    uint32_t state = object->state0c & 0x70000000;
+    uint32_t state = pentry->state0c & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(arena + 0x100, object);
+        BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(arena + 0x100, pentry);
 
-        state = object->state0c & 0x70000000;
+        state = pentry->state0c & 0x70000000;
         if (state != 0x30000000 && state != 0x40000000)
-            result = 1;
+            eresult = 1;
     }
 
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_Force
 
@@ -11758,18 +11758,18 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedRefer
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntryKernel::BSTScatterTableKernel_GetNewEntry_QueuedReference(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntry* apTable)
 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntry* entry = nullptr;
+    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_QueuedReference
 
@@ -12357,32 +12357,32 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0x1fff);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0x1fff);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0x1fff] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 
 // @f4 0x1400efd80  bscore/bstlocklessqueue.h:289
@@ -12409,27 +12409,27 @@ struct EntryQueue
 
 QueueEntry* EntryQueue::BSTLocklessQueue_PtrMultiProdCons_Next_TRI()
 {
-    long index = read.index;
+    long i = read.index;
     for (;;)
     {
-        if (index == published.index)
+        if (i == published.index)
             return 0;
-        const long next = static_cast<long>(static_cast<uint32_t>(index) + 1);
-        if (_InterlockedCompareExchange(&read.index, next, index) == index)
+        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        if (_InterlockedCompareExchange(&read.index, next, i) == i)
             break;
-        index = read.index;
+        i = read.index;
     }
 
-    QueueEntry* entry = 0;
-    std::swap(entry, slots[index & slotMask]);
-    long completed = retired.index;
+    QueueEntry* pelement = 0;
+    std::swap(pelement, slots[i & slotMask]);
+    long j = retired.index;
     while (!slots[retired.index & slotMask] && retired.index != read.index &&
            _InterlockedCompareExchange(&retired.index,
-               static_cast<long>(static_cast<uint32_t>(completed) + 1), completed) == completed)
+               static_cast<long>(static_cast<uint32_t>(j) + 1), j) == j)
     {
-        completed = retired.index;
+        j = retired.index;
     }
-    return entry;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_TRI
 
@@ -12450,29 +12450,29 @@ struct PointerRingQueue {
 void* PopPointerRingQueue(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
-    long claimed = queue->readClaimed.sequence;
-    while (claimed != queue->writeCompleted.sequence) {
-        const long next = static_cast<long>(static_cast<uint32_t>(claimed) + 1);
-        if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, claimed) == claimed) {
-            const uint32_t index = static_cast<uint32_t>(claimed) & slotMask;
+    long i = queue->readClaimed.sequence;
+    while (i != queue->writeCompleted.sequence) {
+        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
+            const uint32_t index = static_cast<uint32_t>(i) & slotMask;
             void*& slot = queue->slots[index];
-            void* item = slot;
+            void* pelement = slot;
             slot = nullptr;
 
-            long completed = queue->readCompleted.sequence;
+            long j = queue->readCompleted.sequence;
             while (!queue->slots[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
-                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(completed) + 1);
-                if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, completed) != completed) {
+                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(j) + 1);
+                if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, j) != j) {
                     break;
                 }
-                completed = queue->readCompleted.sequence;
+                j = queue->readCompleted.sequence;
             }
-            return item;
+            return pelement;
         }
-        claimed = queue->readClaimed.sequence;
+        i = queue->readClaimed.sequence;
     }
 
     return nullptr;
@@ -13297,10 +13297,10 @@ void* Scaleform_SysAllocMalloc_Realloc(SysAllocMalloc* self, void* oldPtr, unsig
 {
     if (newSize == oldSize)
         return oldPtr;
-    void* p = LocalMemoryManager::Alloc((unsigned char)newSize, (unsigned char)align);
-    if (p)
+    void* newPtr = LocalMemoryManager::Alloc((unsigned char)newSize, (unsigned char)align);
+    if (newPtr)
     {
-        memcpy(p, oldPtr, oldSize < newSize ? oldSize : newSize);
+        memcpy(newPtr, oldPtr, oldSize < newSize ? oldSize : newSize);
         if (oldPtr)
         {
             if (MemoryManager_Instance_uiinitFence_address != 2)
@@ -13308,7 +13308,7 @@ void* Scaleform_SysAllocMalloc_Realloc(SysAllocMalloc* self, void* oldPtr, unsig
             MemoryManager_Instance_cbuffer_address.Deallocate(oldPtr, true);
         }
     }
-    return p;
+    return newPtr;
 }
 }   // namespace ns_Scaleform_SysAllocMalloc_Realloc
 #pragma pop_macro("LocalMemoryManager")
@@ -15084,9 +15084,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader(Arg* a, Arg* b, Arg* 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_QueuedReference(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_QueuedReference
 
@@ -16069,24 +16069,24 @@ struct PooledEntryTable
 
 PooledEntry* PooledEntryTable::BSResource_Streamer_TableFind_BGSCombinedCellGeometryDB(uint64_t apEntry)
 {
-	uint32_t remaining = count;
+	uint32_t active = count;
 	uint32_t index = (uint32_t)(apEntry >> 4) & 0x1FFF;
-	PooledEntry* result = 0;
-	for (uint32_t tries = 0x2000; remaining != 0 && tries != 0; --tries) {
+	PooledEntry* preq = 0;
+	for (uint32_t tries = 0x2000; active != 0 && tries != 0; --tries) {
 		PooledEntry* entry = slots[index];
 		if (!entry) {
-			remaining = 0;
+			active = 0;
 		} else if (entry != removed) {
 			if (entry->key == apEntry) {
-				result = entry;
-				remaining = 0;
+				preq = entry;
+				active = 0;
 			} else {
-				--remaining;
+				--active;
 			}
 		}
 		index = (index * 5 + 1) & 0x1FFF;
 	}
-	return result;
+	return preq;
 }
 }   // namespace ns_BSResource_Streamer_TableFind_BGSCombinedCellGeometryDB
 
@@ -16124,35 +16124,35 @@ struct AllocationTable
 
 AllocationRecord* BSResource_Streamer_TableFind_TRI(const AllocationTable* table, const void* apEntry)
 {
-    uint32_t remaining = table->GetState().count;
+    uint32_t active = table->GetState().count;
     uint32_t bucket = (reinterpret_cast<uintptr_t>(apEntry) >> 4) & 1023;
-    AllocationRecord* result = 0;
-    uint32_t probes = 1024;
-    while (remaining)
+    AllocationRecord* preq = 0;
+    uint32_t count = 1024;
+    while (active)
     {
-        if (!probes)
+        if (!count)
             break;
         AllocationRecord* record = table->buckets[bucket];
         if (!record)
         {
-            remaining = 0;
+            active = 0;
         }
         else if (record != table->GetState().deletedBucket)
         {
             if (record->address == apEntry)
             {
-                result = record;
-                remaining = 0;
+                preq = record;
+                active = 0;
             }
             else
             {
-                --remaining;
+                --active;
             }
         }
         bucket = (bucket * 5 + 1) & 1023;
-        --probes;
+        --count;
     }
-    return result;
+    return preq;
 }
 }   // namespace ns_BSResource_Streamer_TableFind_TRI
 
@@ -16177,24 +16177,24 @@ struct HashTable2048 {
 
 HashEntry* HashTable2048::BSResource_Streamer_TableFind_NiTexture(uint64_t apEntry) {
     const uint8_t* raw = reinterpret_cast<const uint8_t*>(this);
-    uint32_t remaining = *reinterpret_cast<const uint32_t*>(raw + 0x224A0);
+    uint32_t active = *reinterpret_cast<const uint32_t*>(raw + 0x224A0);
     uint32_t idx = static_cast<uint32_t>((apEntry >> 4) & 0x7FF);
-    HashEntry* result = 0;
-    for (uint32_t probes = 0x800; remaining != 0 && probes != 0; --probes) {
+    HashEntry* preq = 0;
+    for (uint32_t count = 0x800; active != 0 && count != 0; --count) {
         HashEntry* entry = buckets[idx];
         if (!entry) {
-            remaining = 0;
+            active = 0;
         } else if (entry != *reinterpret_cast<HashEntry* const*>(raw + 0x22498)) {
             if (entry->key == apEntry) {
-                result = entry;
-                remaining = 0;
+                preq = entry;
+                active = 0;
             } else {
-                --remaining;
+                --active;
             }
         }
         idx = (idx * 5 + 1) & 0x7FF;
     }
-    return result;
+    return preq;
 }
 }   // namespace ns_BSResource_Streamer_TableFind_NiTexture
 
@@ -16627,7 +16627,7 @@ bool Scaleform_SysAlloc_shutdownHeapEngine();
 
 bool Scaleform_SysAllocBase_SingletonSupport_shutdownHeapEngine(CallbackHolder* holder)
 {
-    bool result = Scaleform_SysAlloc_shutdownHeapEngine();
+    bool hasNoLeaks = Scaleform_SysAlloc_shutdownHeapEngine();
     CallbackTarget* target = holder->target;
     if (target != nullptr)
     {
@@ -16636,7 +16636,7 @@ bool Scaleform_SysAllocBase_SingletonSupport_shutdownHeapEngine(CallbackHolder* 
         table->callback(holder, 0);
         holder->target = nullptr;
     }
-    return result;
+    return hasNoLeaks;
 }
 }   // namespace ns_Scaleform_SysAllocBase_SingletonSupport_shutdownHeapEngine
 

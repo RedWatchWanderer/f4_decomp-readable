@@ -188,14 +188,14 @@ float powf_2(float, float);
 float BSBezierCurve_GetBernsteinValue(void* aSelf, unsigned int auiN, unsigned int auiI, float afTime)
 {
     float v4 = 1.0f;
-    float v8;
+    float fti;
     if (afTime == 0.0f && (float)auiI == 0.0f)
-        v8 = 1.0f;
+        fti = 1.0f;
     else
-        v8 = powf_2(afTime, (float)auiI);
+        fti = powf_2(afTime, (float)auiI);
     if (auiN != auiI || afTime != 1.0f)
         v4 = powf_2(1.0f - afTime, (float)(auiN - auiI));
-    return BSBezierCurve_stFactorialTableS[auiN] / (BSBezierCurve_stFactorialTableS[auiN - auiI] * BSBezierCurve_stFactorialTableS[auiI]) * v8 * v4;
+    return BSBezierCurve_stFactorialTableS[auiN] / (BSBezierCurve_stFactorialTableS[auiN - auiI] * BSBezierCurve_stFactorialTableS[auiI]) * fti * v4;
 }
 
 // @f4 0x141cf8440  bsmain/BSBezierCurve.cpp:107

@@ -2185,9 +2185,9 @@ struct hkMemoryAllocator
 
 RootToSectionData* hkMemoryAllocator_bufAlloc_RootToSectionData(hkMemoryAllocator* object, uint32_t& reqNumInOut)
 {
-    int bytes = (int)(reqNumInOut * 0x830);
-    void* p = object->bufAlloc(bytes);
-    reqNumInOut = bytes / 0x830;
+    int n = (int)(reqNumInOut * 0x830);
+    void* p = object->bufAlloc(n);
+    reqNumInOut = n / 0x830;
     return static_cast<RootToSectionData*>(p);
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_RootToSectionData
@@ -2203,9 +2203,9 @@ struct hkMemoryAllocator {
 
 void* hkMemoryAllocator_bufAlloc_VertexMap(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
-    uint32_t bytes = *reqNumInOut << 3;
-    void* p = allocator->unk18(&bytes);
-    *reqNumInOut = (int)bytes / 8;
+    uint32_t n = *reqNumInOut << 3;
+    void* p = allocator->unk18(&n);
+    *reqNumInOut = (int)n / 8;
     return p;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_VertexMap
@@ -3448,7 +3448,7 @@ template<> struct hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int
                 int di = (int)tree->getNode(leaf)->m_children[1];
                 int indices[4] = { 0, 0, 0, 0 };
                 int numQuads = m_quads.getSize();
-                int cnt = 0;
+                int n = 0;
                 if (di >= numQuads)
                 {
                     if (di >= numQuads + m_provider.m_provider.m_cInfo.getNumTriangles())
@@ -3458,8 +3458,8 @@ template<> struct hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int
                         const int curQuads = m_quads.getSize();
                         const int numTris = m_provider.m_provider.m_cInfo.getNumTriangles();
                         m_provider.m_provider.getCustomPrimitiveInfos(di - curQuads - numTris, bci);
-                        int count = bci.m_tags.getSize() + 2;
-                        for (int i = 0; i < count; i++)
+                        int cnt = bci.m_tags.getSize() + 2;
+                        for (int i = 0; i < cnt; i++)
                         {
                             if (m_vertices.isFull()) break;
                             m_vertices.pushBack(-1);
@@ -3473,7 +3473,7 @@ template<> struct hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int
                         {
                             indices[j] = provider.m_vMap[indices[j]];
                         }
-                        cnt = 3;
+                        n = 3;
                     }
                 }
                 else
@@ -3483,9 +3483,9 @@ template<> struct hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int
                     indices[1] = quad.index(m_provider, 1);
                     indices[2] = quad.index(m_provider, 2);
                     indices[3] = quad.index(m_provider, 3);
-                    cnt = 4;
+                    n = 4;
                 }
-                for (int i = 0; i < cnt; i++)
+                for (int i = 0; i < n; i++)
                 {
                     if (m_vertices.indexOf(indices[i]) == -1)
                     {
@@ -11479,12 +11479,12 @@ int AabbCastWrapperUnscaled::processChildren<hkcdStaticMeshTreeBase::Section, hk
     hkSimdReal entry0, entry1;
     const hkBool32 hit0 = hkcdIntersectRayAabb(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0);
     const hkBool32 hit1 = hkcdIntersectRayAabb(m_ray, aabbs[1], this->m_query->m_collector->m_earlyOutHitFraction, entry1);
-    const int result = hit0 | (hit1 ? 2 : 0);
-    if (result == 3)
+    const int ret = hit0 | (hit1 ? 2 : 0);
+    if (ret == 3)
     {
         m_selectResult = (bool)entry1.isLess(entry0);
     }
-    return result;
+    return ret;
 }
 }   // namespace ns_hkcdTreeQueries_AabbCastWrapperExternal_processChildren_hkcdStaticMeshTreeBase
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -12231,12 +12231,12 @@ int AabbCastWrapperUnscaled::processChildren<hknpCompressedMeshShapeTree, hknpCo
     hkSimdReal entry0, entry1;
     const hkBool32 hit0 = hkcdIntersectRayAabb(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0);
     const hkBool32 hit1 = hkcdIntersectRayAabb(m_ray, aabbs[1], this->m_query->m_collector->m_earlyOutHitFraction, entry1);
-    const int result = hit0 | (hit1 ? 2 : 0);
-    if (result == 3)
+    const int ret = hit0 | (hit1 ? 2 : 0);
+    if (ret == 3)
     {
         m_selectResult = (bool)entry1.isLess(entry0);
     }
-    return result;
+    return ret;
 }
 }   // namespace ns_hkcdTreeQueries_AabbCastWrapperExternal_processChildren_hknpCompressedMeshShapeTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -21089,13 +21089,13 @@ uint32_t hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScal
     uint32_t calcClosestDistanceSquaredLowerEstimateWithScale;
     __m128 v2;
     __m128 s48;
-    uint8_t s38[16];
-    uint8_t s28[32];
+    uint8_t d0[16];
+    uint8_t aabb[32];
 
     v2 = _mm_max_ps(g_vectorfConstants_2_m128_f32_0, *(__m128 *)(*(int64_t *)(self + 0xe0) + 0x10));
     s48 = _mm_mul_ps(v2, v2);
-    hkAabbUtil_calcAabb_hkTransformf(*(uint8_t **)(*(int64_t *)(self + 0xd8) + 0x20),node,s28);
-    calcClosestDistanceSquaredLowerEstimateWithScale = hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimateWithScale (*(uint8_t **)(self + 0xb0),(uint8_t *)(self + 0x1b0), (uint8_t *)(self + 0x1f0),s28,(uint8_t *)&s48,s38);
+    hkAabbUtil_calcAabb_hkTransformf(*(uint8_t **)(*(int64_t *)(self + 0xd8) + 0x20),node,aabb);
+    calcClosestDistanceSquaredLowerEstimateWithScale = hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimateWithScale (*(uint8_t **)(self + 0xb0),(uint8_t *)(self + 0x1b0), (uint8_t *)(self + 0x1f0),aabb,(uint8_t *)&s48,d0);
     return calcClosestDistanceSquaredLowerEstimateWithScale;
 }
 
@@ -28438,9 +28438,9 @@ begin:
             if (i != j) {
                 HalfEdge& pi = pArr[i];
                 HalfEdge& pj = pArr[j];
-                __declspec(align(16)) HalfEdge t = pi;
+                __declspec(align(16)) HalfEdge zal = pi;
                 pi = pj;
-                pj = t;
+                pj = zal;
             }
             i--;
             j++;

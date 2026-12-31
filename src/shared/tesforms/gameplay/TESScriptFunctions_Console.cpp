@@ -404,16 +404,16 @@ void bhkCharacterController_SetShapeType(ActorMode* target, uint32_t mode);
 bool ToggleActorMode(void* context, void* arguments, TESObjectREFR* ref)
 {
     if (ref) {
-        Actor* actor = dynamic_cast<Actor*>(ref);
-        if (actor) {
-            ActorMode* target = Actor_GetCharController(actor);
+        Actor* pactor = dynamic_cast<Actor*>(ref);
+        if (pactor) {
+            ActorMode* target = Actor_GetCharController(pactor);
             if (target) {
-                uint32_t mode = target->mode;
-                if (mode == 0)
-                    mode = 1;
-                else if (mode == 1)
-                    mode = 0;
-                bhkCharacterController_SetShapeType(target, mode);
+                uint32_t etype = target->mode;
+                if (etype == 0)
+                    etype = 1;
+                else if (etype == 1)
+                    etype = 0;
+                bhkCharacterController_SetShapeType(target, etype);
             }
         }
     }
@@ -16216,8 +16216,8 @@ unsigned char Script_HasSharedPowerGridFunction(unsigned __int64 apParameters, u
 	if ((unsigned char)parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&pCompareRefr.k10, apRefObject);
-	unsigned char hasSharedPowerGridConditionFunction = Script_HasSharedPowerGridConditionFunction(&pCompareRefr.k10, pCompareRefr.u0, 0, afReturnValue);
-	return (unsigned char)hasSharedPowerGridConditionFunction;
+	unsigned char bresult = Script_HasSharedPowerGridConditionFunction(&pCompareRefr.k10, pCompareRefr.u0, 0, afReturnValue);
+	return (unsigned char)bresult;
 	}
 	return 1;
 }

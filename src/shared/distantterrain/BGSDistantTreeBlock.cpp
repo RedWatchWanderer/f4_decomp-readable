@@ -3645,16 +3645,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSMultiStreamInstanceTriShape_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -4168,11 +4168,11 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSDistantTreeBlock(void* a_map
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_BGSDistantTreeBlock(a_map, arID, &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock);
     if (slot) {
-        Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock && entry->key == *arID) {
-            _InterlockedIncrement(&entry->refCount);
+        Entry* pentry = *slot;
+        if (pentry && pentry != &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock && pentry->key == *arID) {
+            _InterlockedIncrement(&pentry->refCount);
             _mm_mfence();
-            result = entry;
+            result = pentry;
         }
     }
     return result;
@@ -4193,9 +4193,9 @@ inline uint32_t AtomicCompareExchange(volatile uint32_t* target, volatile uint32
 // While a writer holds it, yields with Sleep(0) for the first 10000 tries and Sleep(1) after that.
 void BSResource_REntryCache_AcquireReadCtrl_BGSDistantTreeBlock(volatile uint32_t* lockWord, uint32_t* arSleeper)
 {
-    uint32_t expected = *lockWord & 0x7fffffff;
+    uint32_t oldCount = *lockWord & 0x7fffffff;
     uint32_t previous;
-    while ((previous = AtomicCompareExchange(lockWord, expected + 1, expected)) != expected)
+    while ((previous = AtomicCompareExchange(lockWord, oldCount + 1, oldCount)) != oldCount)
     {
         if (previous & 0x80000000)
         {
@@ -4208,11 +4208,11 @@ void BSResource_REntryCache_AcquireReadCtrl_BGSDistantTreeBlock(volatile uint32_
             {
                 Sleep(1);
             }
-            expected = *lockWord & 0x7fffffff;
+            oldCount = *lockWord & 0x7fffffff;
         }
         else
         {
-            expected = previous & 0x7fffffff;
+            oldCount = previous & 0x7fffffff;
         }
     }
 }
@@ -5340,20 +5340,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_InstanceData(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_InstanceData
 
@@ -5378,20 +5378,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TreeGroup(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TreeGroup
 
@@ -5643,29 +5643,29 @@ struct PointerRingQueue {
 void* PopPointerRingQueue(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
-    long claimed = queue->readClaimed.sequence;
-    while (claimed != queue->writeCompleted.sequence) {
-        const long next = static_cast<long>(static_cast<uint32_t>(claimed) + 1);
-        if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, claimed) == claimed) {
-            const uint32_t index = static_cast<uint32_t>(claimed) & slotMask;
+    long i = queue->readClaimed.sequence;
+    while (i != queue->writeCompleted.sequence) {
+        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
+            const uint32_t index = static_cast<uint32_t>(i) & slotMask;
             void*& slot = queue->slots[index];
-            void* item = slot;
+            void* pelement = slot;
             slot = nullptr;
 
-            long completed = queue->readCompleted.sequence;
+            long j = queue->readCompleted.sequence;
             while (!queue->slots[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
-                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(completed) + 1);
-                if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, completed) != completed) {
+                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(j) + 1);
+                if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, j) != j) {
                     break;
                 }
-                completed = queue->readCompleted.sequence;
+                j = queue->readCompleted.sequence;
             }
-            return item;
+            return pelement;
         }
-        claimed = queue->readClaimed.sequence;
+        i = queue->readClaimed.sequence;
     }
 
     return nullptr;
@@ -7188,25 +7188,25 @@ struct KeyRef {
 
 TreeNode* BSTIntrusiveRBTree_Search_BGSDistantTreeBlock(TreeNode* apTreeRoot, const TreeKey* const& arKey)
 {
-    TreeNode* result = 0;
-    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock);
+    TreeNode* pbestNode = 0;
+    KeyRef kbest(&BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock);
     while (apTreeRoot) {
         const TreeKey& key = *arKey;
-        bool sameHigh = best.key->high == key.high;
-        bool sameLow = best.key->low == key.low;
+        bool sameHigh = kbest.key->high == key.high;
+        bool sameLow = kbest.key->low == key.low;
         if (sameHigh & sameLow)
             break;
         const KeyRef& ref = apTreeRoot ? KeyRef(&apTreeRoot->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock);
-        if (!(*ref.key < key) && *ref.key < *best.key) {
-            result = apTreeRoot;
-            best = ref;
+        if (!(*ref.key < key) && *ref.key < *kbest.key) {
+            pbestNode = apTreeRoot;
+            kbest = ref;
         }
         if (key < *ref.key)
             apTreeRoot = apTreeRoot->left;
         else if (key > *ref.key)
             apTreeRoot = apTreeRoot->right;
     }
-    return result;
+    return pbestNode;
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_BGSDistantTreeBlock
 
@@ -7233,8 +7233,8 @@ static unsigned long long CombineKey(const HashKey* key)
 
 HashKey** BSResource_REntryCache_Search_BGSDistantTreeBlock(HashTable* table, const HashKey* arID, HashKey* apTombstone)
 {
-    unsigned int probes = table->capacity;
-    unsigned int mask = probes - 1;
+    unsigned int toexamine = table->capacity;
+    unsigned int mask = toexamine - 1;
     HashKey** result = 0;
     unsigned int index = arID->low & mask;
     do {
@@ -7244,7 +7244,7 @@ HashKey** BSResource_REntryCache_Search_BGSDistantTreeBlock(HashTable* table, co
             if (result == 0) {
                 result = slot;
             }
-            probes = 1;
+            toexamine = 1;
         } else if (entry == apTombstone) {
             if (result == 0) {
                 result = slot;
@@ -7255,12 +7255,12 @@ HashKey** BSResource_REntryCache_Search_BGSDistantTreeBlock(HashTable* table, co
             bool sameExtra = entry->extra == arID->extra;
             if (sameId & sameExtra) {
                 result = slot;
-                probes = 1;
+                toexamine = 1;
             } else {
                 index = (index * 5 + 1) & mask;
             }
         }
-    } while (--probes != 0);
+    } while (--toexamine != 0);
     return result;
 }
 }   // namespace ns_BSResource_REntryCache_Search_BGSDistantTreeBlock

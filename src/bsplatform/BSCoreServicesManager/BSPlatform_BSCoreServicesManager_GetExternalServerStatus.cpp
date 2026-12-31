@@ -158,10 +158,10 @@ BSPlatform::BNetResult BSPlatform::BSCoreServicesManager::GetExternalServerStatu
     arStatusInfoOut.eModsStatus = static_cast<BSExternalServerStatusInfo::Status>(2);
     if (pParent && pParent->bFlag0A)
     {
-        const uint64_t uiRequestID = GetExternalServerStatusAsync(ExternalServerStatusLambda(eresult, arStatusInfoOut));
-        if (uiRequestID != (uint64_t)-1)
+        const uint64_t uirequestId = GetExternalServerStatusAsync(ExternalServerStatusLambda(eresult, arStatusInfoOut));
+        if (uirequestId != (uint64_t)-1)
         {
-            pParent->FlushRequest(uiRequestID);
+            pParent->FlushRequest(uirequestId);
             eReturn = eresult;
         }
     }

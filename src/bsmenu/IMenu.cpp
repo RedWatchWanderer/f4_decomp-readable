@@ -672,9 +672,9 @@ public:
 // Re-evaluates whether the menu passes the top-menu test after the menu stack changed, and reacts if that changed.  src: modding community (F4SE 0.6.23)
 void GameMenuBase::OnMenuStackChanged(const BSFixedString& arTopMenuName, bool abPassesTopMenuTest)
 {
-    bool passes = abPassesTopMenuTest || (arTopMenuName == InterfaceStrings_QPauseMenu() && (menuFlags & 0x200000) > 0);
-    if (passesTopMenuTest != passes) {
-        passesTopMenuTest = passes;
+    bool bCalculatedPassesTopMenuTest = abPassesTopMenuTest || (arTopMenuName == InterfaceStrings_QPauseMenu() && (menuFlags & 0x200000) > 0);
+    if (passesTopMenuTest != bCalculatedPassesTopMenuTest) {
+        passesTopMenuTest = bCalculatedPassesTopMenuTest;
         OnMenuDisplayStateChanged();
     }
 }

@@ -128,10 +128,10 @@ bool BSOcclusionBox_UpdateFrustumPlanes(BSOcclusionBox* self, void* argument);
 bool BSOcclusionBox::GetFrustumPlanes(void* aCamera, NiFrustumPlanes* akPlanes0,
                    NiFrustumPlanes* akPlanes1)
 {
-    bool result = BSOcclusionBox_UpdateFrustumPlanes(this, aCamera);
+    bool bret = BSOcclusionBox_UpdateFrustumPlanes(this, aCamera);
     *akPlanes0 = unk70;
     *akPlanes1 = unke0;
-    return result;
+    return bret;
 }
 }   // namespace ns_BSOcclusionBox_GetFrustumPlanes
 

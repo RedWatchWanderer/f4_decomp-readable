@@ -77,11 +77,11 @@ struct CombatRequestFlags
 // CombatSharedPath::FindPartner  // src: PDB 1.10.155
 extern "C" bool CombatSharedPath_FindPartner(Actor& arActor, CombatRequestFlags aParameters, PartnerArray* arPartnerArray)
 {
-    const float range = static_cast<float>(static_cast<unsigned int>((aParameters.Flags >> 48) & 0xFFFF));
+    const float fpartnerSearchDistance = static_cast<float>(static_cast<unsigned int>((aParameters.Flags >> 48) & 0xFFFF));
     const uint32_t lowOption = static_cast<uint32_t>((static_cast<uint64_t>(aParameters.Flags) >> 32) & 1) * 2;
     const uint32_t highOption = static_cast<uint32_t>((static_cast<uint64_t>(aParameters.Flags) >> 33) & 1);
     const uint32_t options = (2 * (lowOption | highOption)) | 1;
-    return CombatTacticalUtilities_FindPartner(&arActor, range, options, arPartnerArray);
+    return CombatTacticalUtilities_FindPartner(&arActor, fpartnerSearchDistance, options, arPartnerArray);
 }
 }   // namespace ns_CombatSharedPath_FindPartner
 

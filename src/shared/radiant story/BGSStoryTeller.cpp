@@ -2306,8 +2306,8 @@ void ArrayBuildHeap_TESQuest(HeapSort_TESQuest_int_cdecl_TESQuest_TESQuest_BSTAr
 void HeapSort_TESQuest_int_cdecl_TESQuest_TESQuest_BSTArrayHeapAllocator_Heap::HeapSort_TESQuest_int_cdecl_TESQuest_TESQuest_BSTArrayHeapAllocator(void* arFunctor)
 {
     if (count > 1) {
-        for (int index = (int)(count >> 1) - 1; index >= 0; index--) {
-            ArrayBuildHeap_TESQuest(this, index, count, arFunctor);
+        for (int i = (int)(count >> 1) - 1; i >= 0; i--) {
+            ArrayBuildHeap_TESQuest(this, i, count, arFunctor);
         }
         for (int last = (int)count - 1; last > 0; last--) {
             Exchange(items[0], items[last]);

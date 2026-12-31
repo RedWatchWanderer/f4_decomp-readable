@@ -485,10 +485,10 @@ struct TESLevCharacter {
 
 bool TESLevCharacter::GetLevel(unsigned int aucType)
 {
-    bool result = false;
+    bool bret = false;
     if ((aucType - 0x2d) <= 1)
-        result = true;
-    return result;
+        bret = true;
+    return bret;
 }
 }   // namespace ns_TESLevCharacter_GetCanContainFormsOfType
 

@@ -153,18 +153,18 @@ struct BSBloodSplatterShaderProperty {
 
 int BSBloodSplatterShaderProperty::ForEachTexture(ForEachVisitor* arVisitor)
 {
-    unsigned index = 0;
+    unsigned i = 0;
     BloodSplatterTexture* const* texture = textures;
-    int result;
+    int ires;
     do {
-        result = arVisitor->Visit(*texture);
-        if (result <= 0) {
+        ires = arVisitor->Visit(*texture);
+        if (ires <= 0) {
             break;
         }
-        ++index;
+        ++i;
         ++texture;
-    } while (index < 3);
-    return result;
+    } while (i < 3);
+    return ires;
 }
 }   // namespace ns_BSBloodSplatterShaderProperty_ForEachTexture
 
@@ -185,11 +185,11 @@ struct Node{unsigned long long unk000; unsigned long long unk008; unsigned long 
 void BSBloodSplatterShaderProperty_SetFadeSourceRecurse(Object* apObject,void* apfAlphaSource){
  if(!apObject)return;
  if(apObject->AsGeometry()){
-  Property* property=apObject->property;
-  if(property&&property->GetType()==&BSBloodSplatterShaderProperty_ms_RTTI)property->value=apfAlphaSource;
+  Property* pproperty=apObject->property;
+  if(pproperty&&pproperty->GetType()==&BSBloodSplatterShaderProperty_ms_RTTI)pproperty->value=apfAlphaSource;
  }else{
-  Node* node=apObject->AsNode();
-  if(node){unsigned count=node->count;for(unsigned i=0;i<count;++i){Object* child=node->children[i];if(child)BSBloodSplatterShaderProperty_SetFadeSourceRecurse(child,apfAlphaSource);}}
+  Node* pnode=apObject->AsNode();
+  if(pnode){unsigned uicount=pnode->count;for(unsigned i=0;i<uicount;++i){Object* pchild=pnode->children[i];if(pchild)BSBloodSplatterShaderProperty_SetFadeSourceRecurse(pchild,apfAlphaSource);}}
  }
 }
 }   // namespace ns_BSBloodSplatterShaderProperty_SetFadeSourceRecurse

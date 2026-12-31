@@ -598,8 +598,8 @@ struct BSTreeNode_GetMultiBoundNode_Owner
 
 void* BSTreeNode_GetMultiBoundNode_Owner::BSTreeNode_GetMultiBoundNode()
 {
-    if (BSTreeNode_GetMultiBoundNode_Object* o = *handle)
-        return o->Get();
+    if (BSTreeNode_GetMultiBoundNode_Object* ptreeChild = *handle)
+        return ptreeChild->Get();
     return NULL;
 }
 
@@ -774,8 +774,8 @@ void BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(void* object, void*
 void* FindFirstBoneWithCollision(void* object)
 {
     void* value = 0;
-    void** slot = &value;
-    BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(object, &slot);
+    void** findBoneCollisionFunctor = &value;
+    BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(object, &findBoneCollisionFunctor);
     return value;
 }
 
@@ -902,18 +902,18 @@ int DoFindBones_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_DoFindBones(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         result = DoFindBones_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_DoFindBones(child, visitor);
                 }
             }
@@ -970,25 +970,25 @@ struct DoFindBoneWithCollision
 
 VisitResult BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(NiAVObject* ap3D, const DoFindBoneWithCollision& visitor)
 {
-    VisitResult result = ContinueVisit;
+    VisitResult econtrol = ContinueVisit;
     if (ap3D)
     {
-        NiNode* node = ap3D->AsNode();
-        if (node)
+        NiNode* pnode = ap3D->AsNode();
+        if (pnode)
         {
-            result = visitor.Visit(node);
-            const uint32_t count = node->m_kChildren_m_usSize;
-            for (uint32_t index = 0; index < count; ++index)
+            econtrol = visitor.Visit(pnode);
+            const uint32_t icount = pnode->m_kChildren_m_usSize;
+            for (uint32_t i = 0; i < icount; ++i)
             {
-                if (result == StopVisit)
+                if (econtrol == StopVisit)
                     break;
-                NiAVObject* child = node->m_kChildren_m_pBase[index];
-                if (child)
-                    result = BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(child, visitor);
+                NiAVObject* pthing = pnode->m_kChildren_m_pBase[i];
+                if (pthing)
+                    econtrol = BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(pthing, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision
 
@@ -1051,13 +1051,13 @@ int Owner::DoFindBones_operator_call(NiAVObject* apAVObject)
     NiAVObject* n = apAVObject;
     if (n && n->GetObject())
     {
-        void* str = n->m_kName.BSFixedString_QString();
-        bool trunk = BSstristr_BGSModelMaterialSwap(str, "trunk") != 0;
-        bool branch = BSstristr_BGSModelMaterialSwap(str, "branch") != 0;
-        bool bone = BSstristr_BGSModelMaterialSwap(str, "bone") != 0;
-        if (trunk && bone)
+        void* pname = n->m_kName.BSFixedString_QString();
+        bool btrunk = BSstristr_BGSModelMaterialSwap(pname, "trunk") != 0;
+        bool bbranch = BSstristr_BGSModelMaterialSwap(pname, "branch") != 0;
+        bool bbone = BSstristr_BGSModelMaterialSwap(pname, "bone") != 0;
+        if (btrunk && bbone)
             BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_ExtraDataList(first, &apAVObject);
-        else if (branch && bone)
+        else if (bbranch && bbone)
             BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_ExtraDataList(second, &apAVObject);
     }
     return BSVisit::Continue;

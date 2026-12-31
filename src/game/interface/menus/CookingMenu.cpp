@@ -2337,10 +2337,10 @@ struct BSPathingStartArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void BSPathingStartArray::BSTArray_DestructItems_WorkbenchMenuBase(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathingStart* item = &static_cast<BSPathingStart*>(data)[aiStartIndex];
+    BSPathingStart* ploc = &static_cast<BSPathingStart*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->WorkbenchMenuBase_ModChoiceData_dtor();
-        ++item;
+        ploc->WorkbenchMenuBase_ModChoiceData_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_WorkbenchMenuBase

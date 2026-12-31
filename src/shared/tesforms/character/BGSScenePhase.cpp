@@ -194,20 +194,20 @@ public:
 // src: PC_PDB_2019 0x14059edc0
 bool BGSScenePhase::Load(TESFile* apFile)
 {
-    uint32_t conditionSet = 0;
-    bool result = true;
+    uint32_t iconditions = 0;
+    bool bsuccess = true;
     bool done = false;
-    while (!done && result) {
+    while (!done && bsuccess) {
         apFile->NextChunk();
         switch (apFile->GetTESChunk()) {
         case kPhaseEndChunk:
             done = true;
             break;
         case 0:
-            result = false;
+            bsuccess = false;
             break;
         case kConditionChunk:
-            if (conditionSet) {
+            if (iconditions) {
                 completeConditions.Load(apFile);
             } else {
                 startConditions.Load(apFile);
@@ -223,13 +223,13 @@ bool BGSScenePhase::Load(TESFile* apFile)
             break;
         }
         case kNextChunk:
-            if (!conditionSet) {
-                conditionSet = 1;
+            if (!iconditions) {
+                iconditions = 1;
             }
             break;
         }
     }
-    return result;
+    return bsuccess;
 }
 }   // namespace ns_BGSScenePhase_Load
 
@@ -1689,10 +1689,10 @@ ScatterSlot* FindFreeScatterSlot(ScatterState* state, ScatterSlot* slots) {
     do {
         uint32_t index = uint32_t(hint - 1) & mask;
         hint = index;
-        ScatterSlot* slot = &slots[index];
+        ScatterSlot* pentry = &slots[index];
         state->hint = uint32_t(hint);
-        if (slot->link == nullptr) {
-            result = slot;
+        if (pentry->link == nullptr) {
+            result = pentry;
         }
     } while (result == nullptr);
     --state->count;
@@ -2076,10 +2076,10 @@ public:
 
 bool ScenePhaseResultsCallBack::ScenePhaseResultsCallBack_Save(BSStorage& arkStorage)
 {
-    bool saved = REFREventCallbacks_IEventCallback_Save(&arkStorage);
+    bool bretVal = REFREventCallbacks_IEventCallback_Save(&arkStorage);
     FormIndex formIDIndex;
     formIDIndex.BGSNumericIDIndex_SetNumericID(uiSceneFormID);
-    if (saved && arkStorage.Write(3, &formIDIndex) == 0) {
+    if (bretVal && arkStorage.Write(3, &formIDIndex) == 0) {
         uint32_t v = uiPhaseID;
         if (arkStorage.WriteValue(v) == 0) {
             return true;

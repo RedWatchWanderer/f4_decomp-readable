@@ -932,10 +932,10 @@ TESForm* TESForm_GetFormByNumericID(unsigned int a_formID);
 // Reads a form ID and looks the form up as a global variable; returns whether the read succeeded.
 bool BGSLoadGameBuffer_LoadFormID_TESGlobal_BGSQuestInstanceText(ScriptReader* a_reader, TESGlobal** a_global)
 {
-	unsigned int formID = 0;
-	bool result = BGSLoadGameBuffer_LoadFormID(a_reader, &formID);
-	*a_global = dynamic_cast<TESGlobal*>(TESForm_GetFormByNumericID(formID));
-	return result;
+	unsigned int iformID = 0;
+	bool bresult = BGSLoadGameBuffer_LoadFormID(a_reader, &iformID);
+	*a_global = dynamic_cast<TESGlobal*>(TESForm_GetFormByNumericID(iformID));
+	return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESGlobal_BGSQuestInstanceText
 
@@ -1429,13 +1429,13 @@ extern NiRTTI BGSRefAlias_CollType;
 // Returns the object when its exact runtime type is one of two classes, else null.
 NiObject* BGSRefAlias_IsRefAlias(NiObject* apBase)
 {
-    NiObject* result = 0;
+    NiObject* pretalias = 0;
     if (apBase)
     {
         if (apBase->GetRTTI()->name == BGSRefAlias_Type.name || apBase->GetRTTI()->name == BGSRefAlias_CollType.name)
-            result = apBase;
+            pretalias = apBase;
     }
-    return result;
+    return pretalias;
 }
 }   // namespace ns_BGSRefAlias_IsRefAlias_BGSQuestInstanceText
 
@@ -1482,13 +1482,13 @@ public:
 
 BGSRefAlias const* BGSRefAlias::IsRefAlias(BGSBaseAlias const* apBase)
 {
-    BGSRefAlias const* pResult = NULL;
+    BGSRefAlias const* pretalias = NULL;
     if (apBase != NULL)
     {
         if (apBase->QType() == BGSRefAlias_Type || apBase->QType() == BGSRefAlias_CollType)
-            pResult = (BGSRefAlias const*)apBase;
+            pretalias = (BGSRefAlias const*)apBase;
     }
-    return pResult;
+    return pretalias;
 }
 }   // namespace ns_BGSRefAlias_IsRefAlias_BGSQuestInstanceText_2
 

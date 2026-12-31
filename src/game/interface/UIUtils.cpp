@@ -2916,11 +2916,11 @@ void BSTArray_ForEach_UpdateHPGainFunctor(char*, char*);
 void MagicTarget_ForEachActiveEffect_UpdateHPGainFunctor(char* self, char* arFunc)
 {
     char* value1 = *reinterpret_cast<char**>(self);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
-    if (result2 != 0) {
-        *((result2 + 0x18)) += 1;
-        BSTArray_ForEach_UpdateHPGainFunctor(result2, arFunc);
-        *((result2 + 0x18)) -= 1;
+    char* plist = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
+    if (plist != 0) {
+        *((plist + 0x18)) += 1;
+        BSTArray_ForEach_UpdateHPGainFunctor(plist, arFunc);
+        *((plist + 0x18)) -= 1;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_UpdateHPGainFunctor
@@ -4099,8 +4099,8 @@ uint32_t Scaleform_UTF8Util_DecodeNextChar_Advance0();
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void Scaleform_UTF8Util_DecodeNextChar(char* putf8Buffer)
 {
-    uint32_t result1 = Scaleform_UTF8Util_DecodeNextChar_Advance0();
-    if (result1 == 0) {
+    uint32_t ch = Scaleform_UTF8Util_DecodeNextChar_Advance0();
+    if (ch == 0) {
         *reinterpret_cast<uint64_t*>(putf8Buffer) -= 1;
     }
 }
@@ -4272,18 +4272,18 @@ struct BSFixedStringCSCharEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringCSCharEntry* BSFixedStringCSCharEntryKernel::GetNewEntry(BSFixedStringCSCharEntry* apTable)
 {
-    BSFixedStringCSCharEntry* entry = nullptr;
+    BSFixedStringCSCharEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_char
 

@@ -2158,18 +2158,18 @@ struct UintBGSMod_Attachment_ModEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBGSMod_Attachment_ModEntry* UintBGSMod_Attachment_ModEntryKernel::BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod(UintBGSMod_Attachment_ModEntry* apTable)
 {
-    UintBGSMod_Attachment_ModEntry* entry = nullptr;
+    UintBGSMod_Attachment_ModEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod
 
@@ -2262,8 +2262,8 @@ void BSTScatterTableKernel_InitializeTable_BGSMod(ArrayObject* obj, void** data)
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);

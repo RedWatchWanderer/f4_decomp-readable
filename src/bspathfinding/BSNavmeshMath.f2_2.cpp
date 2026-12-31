@@ -9,20 +9,20 @@
 bool BSNavmeshMath::CheckSegmentsOverlap(const NiPoint3& arSegment1Start, const NiPoint3& arSegment1End,
                                          const NiPoint3& arSegment2Start, const NiPoint3& arSegment2End)
 {
-    const NiPoint3 direction = {arSegment1End.x - arSegment1Start.x, arSegment1End.y - arSegment1Start.y,
+    const NiPoint3 segment1Vec = {arSegment1End.x - arSegment1Start.x, arSegment1End.y - arSegment1Start.y,
                                 arSegment1End.z - arSegment1Start.z};
-    const NiPoint3 start = {arSegment2Start.x - arSegment1Start.x, arSegment2Start.y - arSegment1Start.y,
+    const NiPoint3 vec1 = {arSegment2Start.x - arSegment1Start.x, arSegment2Start.y - arSegment1Start.y,
                             arSegment2Start.z - arSegment1Start.z};
-    const float startProjection = start.x * direction.x + start.y * direction.y + start.z * direction.z;
-    const float lengthSquared = direction.x * direction.x + direction.y * direction.y + direction.z * direction.z;
+    const float fdot1 = vec1.x * segment1Vec.x + vec1.y * segment1Vec.y + vec1.z * segment1Vec.z;
+    const float fsegment1LengthSquared = segment1Vec.x * segment1Vec.x + segment1Vec.y * segment1Vec.y + segment1Vec.z * segment1Vec.z;
 
     // Q14: Accumulate the overlap result rather than returning from each comparison.
-    bool overlap = false;
-    if (startProjection < lengthSquared)
+    bool bresult = false;
+    if (fdot1 < fsegment1LengthSquared)
     {
-        const NiPoint3 end = {arSegment2End.x - arSegment1Start.x, arSegment2End.y - arSegment1Start.y,
+        const NiPoint3 vec2 = {arSegment2End.x - arSegment1Start.x, arSegment2End.y - arSegment1Start.y,
                               arSegment2End.z - arSegment1Start.z};
-        overlap = end.x * direction.x + end.y * direction.y + end.z * direction.z > 0.0f;
+        bresult = vec2.x * segment1Vec.x + vec2.y * segment1Vec.y + vec2.z * segment1Vec.z > 0.0f;
     }
-    return overlap;
+    return bresult;
 }

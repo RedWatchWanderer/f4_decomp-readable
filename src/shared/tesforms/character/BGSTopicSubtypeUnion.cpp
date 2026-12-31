@@ -244,8 +244,8 @@ struct BGSTopicSubtypeUnion
 int BGSTopicSubtypeUnion::BGSTopicSubtypeUnion_GetDescription(BSString* arBuf)
 {
     if (eMode == 0) {
-        TESTopic* object = TESForm_GetFormByNumericID(index);
-        const char* name = object ? object->GetName() : "NONE";
+        TESTopic* ptopic = TESForm_GetFormByNumericID(index);
+        const char* name = ptopic ? ptopic->GetName() : "NONE";
         return FormatBSString(arBuf, str_s, name);
     }
     return FormatBSString(arBuf, "(%s)", pTopicSubtypeData[index].name);
@@ -351,17 +351,17 @@ Referenced* TESForm_GetFormByNumericID(uint32_t id);
 bool BGSTopicSubtypeUnion::Compare(const BGSTopicSubtypeUnion* b) const
 {
     uint32_t kind = eMode;
-    bool result = kind != b->eMode;
-    if (!result) {
+    bool bdifferent = kind != b->eMode;
+    if (!bdifferent) {
         if (kind == 0) {
             Referenced* first = TESForm_GetFormByNumericID(eGeneralTopicSubtype);
             Referenced* second = b->eMode == 0 ? TESForm_GetFormByNumericID(b->eGeneralTopicSubtype) : 0;
-            result = first != second;
+            bdifferent = first != second;
         } else {
-            result = eGeneralTopicSubtype != b->eGeneralTopicSubtype;
+            bdifferent = eGeneralTopicSubtype != b->eGeneralTopicSubtype;
         }
     }
-    return result;
+    return bdifferent;
 }
 
 // @f4 0x1405a1170  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:228

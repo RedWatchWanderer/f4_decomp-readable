@@ -80,14 +80,14 @@ void RagdollFurnitureModifier::manifoldProcessCallback(const hknpSimulationThrea
                                                        const hknpCdBody& arCdBodyA, const hknpCdBody& arCdBodyB,
                                                        hknpManifold* __restrict apManifold)
 {
-    const hknpCdBody* body = &arCdBodyA;
+    const hknpCdBody* rCdBody = &arCdBodyA;
     if (arCdBodyA.m_body->m_flags & 0x20000)
-        body = &arCdBodyB;
-    uint32_t flags = body->m_body->m_flags;
+        rCdBody = &arCdBodyB;
+    uint32_t flags = rCdBody->m_body->m_flags;
     if (~(flags >> 17) & 1)
     {
-        if ((flags & 8) && !(AllEqual3(body->m_motion->m_linearVelocity, g_vectorfConstants_2_m128_f32_0, xmm_3dcccccd3dcccccd3dcccccd3dcccccd) &&
-                             AllEqual3(body->m_motion->m_angularVelocity, g_vectorfConstants_2_m128_f32_0, xmm_40000000400000004000000040000000)))
+        if ((flags & 8) && !(AllEqual3(rCdBody->m_motion->m_linearVelocity, g_vectorfConstants_2_m128_f32_0, xmm_3dcccccd3dcccccd3dcccccd3dcccccd) &&
+                             AllEqual3(rCdBody->m_motion->m_angularVelocity, g_vectorfConstants_2_m128_f32_0, xmm_40000000400000004000000040000000)))
             apManifold->m_collisionCache->m_flags &= ~0x200u;
         else
             apManifold->m_collisionCache->m_flags |= 0x200;

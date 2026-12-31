@@ -1044,9 +1044,9 @@ template<class T, class Allocator>
 template<class P>
 // src: PC_PDB_2019 0x141609de0
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0) {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0);
 }
 
 template void BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator>::ConstructItems<const BSTTuple<BSFixedString, BSFixedString>&>(
@@ -1085,11 +1085,11 @@ struct NamePairArray
 // Copy-constructs count elements from value, starting at index.
 void NamePairArray::BSTArray_ConstructItems_BSTTuple_BSAnimationGraphManager(uint32_t aiStartIndex, uint32_t aiCount, const NamePair& aP0)
 {
-    NamePair* item = data + aiStartIndex;
+    NamePair* ploc = data + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (item) NamePair(aP0);
-        ++item;
+        new (ploc) NamePair(aP0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BSTTuple_BSAnimationGraphManager
@@ -2250,19 +2250,19 @@ uint32_t BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_Add
     functor.m_pAllocator = &self->m_kAllocator;
     functor.m_pVtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
-    uint32_t index = self->m_kBase.AddUninitialized(
+    uint32_t iindex = self->m_kBase.AddUninitialized(
         *(BSTArrayBase::IAllocatorFunctor*)&functor, capacity, sizeof(NamePair));
 
     functor.m_pVtable = BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (index != 0xffffffffu)
+    if (iindex != 0xffffffffu)
     {
-        NamePair* element = (NamePair*)((char*)self->m_kAllocator.m_pData + index * sizeof(NamePair));
+        NamePair* element = (NamePair*)((char*)self->m_kAllocator.m_pData + iindex * sizeof(NamePair));
         if (element)
             new (element) NamePair(*aValue);
     }
 
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_Add
 
@@ -2311,12 +2311,12 @@ uint32_t Unknown_Array::Push(const Unknown_Item& aValue)
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = &allocator;
-    uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, kUnknown_ItemSize);
+    uint32_t iindex = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, kUnknown_ItemSize);
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (&Data()[index]) Unknown_Item(aValue);
+    if (iindex != 0xffffffff) {
+        new (&Data()[iindex]) Unknown_Item(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_Add
 
@@ -2362,10 +2362,10 @@ struct EntryPointerScrapArray : BSScrapArrayAllocator {
 uint32_t EntryPointerScrapArray::BSTArray_Add_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(const EntryPointer8& aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(EntryPointer8));
-    if (index != 0xFFFFFFFF)
-        new (&static_cast<EntryPointer8*>(data)[index]) EntryPointer8(aValue);
-    return index;
+    uint32_t iindex = base.AddUninitialized(functor, GetCapacity(), sizeof(EntryPointer8));
+    if (iindex != 0xFFFFFFFF)
+        new (&static_cast<EntryPointer8*>(data)[iindex]) EntryPointer8(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator
 
@@ -2383,9 +2383,9 @@ struct CountedArray {
 
 uint32_t BSTArray_Add_BSAnimationGraphManager(CountedArray* array, Counted** aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        Counted** slot = &static_cast<Counted**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        Counted** slot = &static_cast<Counted**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *aValue;
             if (*aValue) {
@@ -2393,7 +2393,7 @@ uint32_t BSTArray_Add_BSAnimationGraphManager(CountedArray* array, Counted** aVa
             }
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSAnimationGraphManager
 
@@ -2441,12 +2441,12 @@ struct EntryPointerSmallArray : BSTSmallArrayHeapAllocator<8> {
 uint32_t EntryPointerSmallArray::BSTArray_Add_BShkbAnimationGraph_8(const EntryPointer8& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > functor(this);
-    uint32_t index = base.AddUninitialized(functor, capacity, sizeof(EntryPointer8));
-    if (index != 0xFFFFFFFF) {
+    uint32_t iindex = base.AddUninitialized(functor, capacity, sizeof(EntryPointer8));
+    if (iindex != 0xFFFFFFFF) {
         EntryPointer8* items = local ? reinterpret_cast<EntryPointer8*>(data.inlineData) : static_cast<EntryPointer8*>(data.heap);
-        new (&items[index]) EntryPointer8(aValue);
+        new (&items[iindex]) EntryPointer8(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BShkbAnimationGraph_8
 
@@ -2789,9 +2789,9 @@ template<>
 // src: PC_PDB_2019 0x14160cdf0
 void BSTArray<StringArena, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    StringArena* next = static_cast<StringArena*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) StringArena;
+    StringArena* ploc = static_cast<StringArena*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) StringArena;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSTObjectArena
 

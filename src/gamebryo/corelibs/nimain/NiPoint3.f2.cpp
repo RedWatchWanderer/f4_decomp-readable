@@ -78,17 +78,17 @@ extern void* NiMalloc_uint64(size_t bytes);
 
 unsigned*NiPoint3::InitSqrtTable()
 {
-    unsigned* table = static_cast<unsigned*>(NiMalloc_uint64(256 * sizeof(unsigned)));
+    unsigned* pSqrtTable = static_cast<unsigned*>(NiMalloc_uint64(256 * sizeof(unsigned)));
     float f;
     unsigned* bits = reinterpret_cast<unsigned*>(&f);
-    for (unsigned index = 0; index < 128; ++index) {
-        *bits = (index << 16) | 0x3f800000;
+    for (unsigned i = 0; i < 128; ++i) {
+        *bits = (i << 16) | 0x3f800000;
         f = sqrtf(f);
-        table[index] = *bits & 0x007fffff;
+        pSqrtTable[i] = *bits & 0x007fffff;
 
-        *bits = (index << 16) | 0x40000000;
+        *bits = (i << 16) | 0x40000000;
         f = sqrtf(f);
-        table[index + 128] = *bits & 0x007fffff;
+        pSqrtTable[i + 128] = *bits & 0x007fffff;
     }
-    return table;
+    return pSqrtTable;
 }

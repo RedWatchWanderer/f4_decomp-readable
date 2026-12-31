@@ -13,7 +13,7 @@ template <>
 void BSTArray<float, BSTArrayHeapAllocator>::ConstructItems<const float&>(
     unsigned aiStartIndex, unsigned aiCount, const float& aP0)
 {
-    float* next = static_cast<float*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) float(aP0);
+    float* ploc = static_cast<float*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) float(aP0);
 }

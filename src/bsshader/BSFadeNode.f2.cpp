@@ -371,14 +371,14 @@ static inline float fadeStep(float duration) {
 
 bool BSFadeNode::UpdateFadeAmount(float afMaxAlpha, const FadeUpdateData &arData) {
   float fadjusteddist = 0.0f;
-  float visibility = ComputeFadeAmount(arData, fadjusteddist);
+  float ffadeperc = ComputeFadeAmount(arData, fadjusteddist);
   if (flag(12))
     BSFadeNode_DetermineMeshLODLevel(fadjusteddist);
   const unsigned __int64 visible = 1ull << 37;
   if (multType != 8 && frameCounter < BSFadeNode_iFadeCounter - 20 &&
       boundRadius < 600.0f) {
-    if (visibility > BSFadeNode_fFadeInAlphaThreshold ||
-        (flag(37) && visibility > BSFadeNode_fFadeOutAlphaThreshold)) {
+    if (ffadeperc > BSFadeNode_fFadeInAlphaThreshold ||
+        (flag(37) && ffadeperc > BSFadeNode_fFadeOutAlphaThreshold)) {
       previousMaxA = 1.0f;
       currentDecalFade = 1.0f;
       currentFade = 1.0f;
@@ -394,32 +394,32 @@ bool BSFadeNode::UpdateFadeAmount(float afMaxAlpha, const FadeUpdateData &arData
     if (multType == 3 && afMaxAlpha <= 1.0f) {
       currentFade = afMaxAlpha;
     } else {
-      float step = fadeStep(BSFadeNode_fActorAlphaFadeSeconds);
+      float fstep = fadeStep(BSFadeNode_fActorAlphaFadeSeconds);
       if (afMaxAlpha > 1.5f) {
         currentFade = afMaxAlpha - 2.0f;
       } else if (afMaxAlpha < previousMaxA) {
-        float next = previousMaxA - step;
+        float next = previousMaxA - fstep;
         currentFade = next > afMaxAlpha ? next : afMaxAlpha;
       } else {
-        float next = previousMaxA + step;
+        float next = previousMaxA + fstep;
         currentFade = next < afMaxAlpha ? next : afMaxAlpha;
       }
     }
     previousMaxA = currentFade;
     return true;
   }
-  if (!flag(38) && ((!flag(37) && visibility > BSFadeNode_fFadeInAlphaThreshold) ||
+  if (!flag(38) && ((!flag(37) && ffadeperc > BSFadeNode_fFadeInAlphaThreshold) ||
                     (currentFade > 0.0f && currentFade < 1.0f &&
-                     visibility > BSFadeNode_fFadeOutAlphaThreshold))) {
+                     ffadeperc > BSFadeNode_fFadeOutAlphaThreshold))) {
     float next = currentFade + fadeStep(BSFadeNode_fFadeInTime);
     if (next > 1.0f)
       next = 1.0f;
     currentFade = next;
     if (currentFade >= 1.0f)
       flags |= visible;
-  } else if ((flag(37) && (flag(38) || visibility < BSFadeNode_fFadeOutAlphaThreshold)) ||
+  } else if ((flag(37) && (flag(38) || ffadeperc < BSFadeNode_fFadeOutAlphaThreshold)) ||
              (currentFade > 0.0f && currentFade < 1.0f &&
-              (flag(38) || visibility < BSFadeNode_fFadeInAlphaThreshold))) {
+              (flag(38) || ffadeperc < BSFadeNode_fFadeInAlphaThreshold))) {
     float next = currentFade - fadeStep(BSFadeNode_fFadeOutTime);
     if (next < 0.0f)
       next = 0.0f;

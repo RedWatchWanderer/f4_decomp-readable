@@ -424,9 +424,9 @@ struct MovementSample {
 void ConstructMovementHistorySamples(BSTArrayHeapAllocator* storage, unsigned first, unsigned count,
                    const MovementSample& value)
 {
-    MovementSample* next = static_cast<MovementSample*>(storage->data) + first;
-    for (unsigned index = 0; index < count; ++index, ++next)
-        new (next) MovementSample(value);
+    MovementSample* ploc = static_cast<MovementSample*>(storage->data) + first;
+    for (unsigned i = 0; i < count; ++i, ++ploc)
+        new (ploc) MovementSample(value);
 }
 
 // @f4 0x14256b370  bspathfinding/bspathingstream.h:122
@@ -645,9 +645,9 @@ template<>
 // src: PC_PDB_2019 0x14256b840
 void BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    MovementErrorFrame* next = static_cast<MovementErrorFrame*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) MovementErrorFrame;
+    MovementErrorFrame* ploc = static_cast<MovementErrorFrame*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) MovementErrorFrame;
 }
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructDefaultItems
 

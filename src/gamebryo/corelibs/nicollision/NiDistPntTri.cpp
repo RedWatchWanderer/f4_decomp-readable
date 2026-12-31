@@ -22,143 +22,143 @@ float NiSqrDistance::Compute(const NiPoint3& kPnt, const NiTrigon& kTri, float& 
     offset.x -= kPnt.x;
     offset.y -= kPnt.y;
     offset.z -= kPnt.z;
-    const float edge0Sq = kTri.edge0.squaredLength();
-    const float edgeDot = kTri.edge0.dot(kTri.edge1);
-    const float edge1Sq = kTri.edge1.squaredLength();
+    const float fA = kTri.edge0.squaredLength();
+    const float fB = kTri.edge0.dot(kTri.edge1);
+    const float fC = kTri.edge1.squaredLength();
     const float offset0 = kTri.edge0.dot(offset);
     const float offset1 = kTri.edge1.dot(offset);
-    const float offsetSq = offset.squaredLength();
-    const float det = fabsf(edge0Sq * edge1Sq - edgeDot * edgeDot);
-    fTriParam0 = edgeDot * offset1 - edge1Sq * offset0;
-    fTriParam1 = edgeDot * offset0 - edge0Sq * offset1;
+    const float fF = offset.squaredLength();
+    const float det = fabsf(fA * fC - fB * fB);
+    fTriParam0 = fB * offset1 - fC * offset0;
+    fTriParam1 = fB * offset0 - fA * offset1;
     if (fTriParam0 + fTriParam1 <= det) {
         if (fTriParam0 < 0.0f) {
             if (fTriParam1 < 0.0f) {
                 if (offset0 < 0.0f) {
                     fTriParam1 = 0.0f;
-                    if (-offset0 >= edge0Sq) {
+                    if (-offset0 >= fA) {
                         fTriParam0 = 1.0f;
-                        return fabsf(edge0Sq + 2.0f * offset0 + offsetSq);
+                        return fabsf(fA + 2.0f * offset0 + fF);
                     } else {
-                        fTriParam0 = -offset0 / edge0Sq;
-                        return fabsf(offset0 * fTriParam0 + offsetSq);
+                        fTriParam0 = -offset0 / fA;
+                        return fabsf(offset0 * fTriParam0 + fF);
                     }
                 } else {
                     fTriParam0 = 0.0f;
                     if (offset1 >= 0.0f) {
                         fTriParam1 = 0.0f;
-                        return fabsf(offsetSq);
-                    } else if (-offset1 >= edge1Sq) {
+                        return fabsf(fF);
+                    } else if (-offset1 >= fC) {
                         fTriParam1 = 1.0f;
-                        return fabsf(edge1Sq + 2.0f * offset1 + offsetSq);
+                        return fabsf(fC + 2.0f * offset1 + fF);
                     } else {
-                        fTriParam1 = -offset1 / edge1Sq;
-                        return fabsf(offset1 * fTriParam1 + offsetSq);
+                        fTriParam1 = -offset1 / fC;
+                        return fabsf(offset1 * fTriParam1 + fF);
                     }
                 }
             } else {
                 fTriParam0 = 0.0f;
                 if (offset1 >= 0.0f) {
                     fTriParam1 = 0.0f;
-                    return fabsf(offsetSq);
-                } else if (-offset1 >= edge1Sq) {
+                    return fabsf(fF);
+                } else if (-offset1 >= fC) {
                     fTriParam1 = 1.0f;
-                    return fabsf(edge1Sq + 2.0f * offset1 + offsetSq);
+                    return fabsf(fC + 2.0f * offset1 + fF);
                 } else {
-                    fTriParam1 = -offset1 / edge1Sq;
-                    return fabsf(offset1 * fTriParam1 + offsetSq);
+                    fTriParam1 = -offset1 / fC;
+                    return fabsf(offset1 * fTriParam1 + fF);
                 }
             }
         } else if (fTriParam1 < 0.0f) {
             fTriParam1 = 0.0f;
             if (offset0 >= 0.0f) {
                 fTriParam0 = 0.0f;
-                return fabsf(offsetSq);
-            } else if (-offset0 >= edge0Sq) {
+                return fabsf(fF);
+            } else if (-offset0 >= fA) {
                 fTriParam0 = 1.0f;
-                return fabsf(edge0Sq + 2.0f * offset0 + offsetSq);
+                return fabsf(fA + 2.0f * offset0 + fF);
             } else {
-                fTriParam0 = -offset0 / edge0Sq;
-                return fabsf(offset0 * fTriParam0 + offsetSq);
+                fTriParam0 = -offset0 / fA;
+                return fabsf(offset0 * fTriParam0 + fF);
             }
         } else {
-            const float invDet = 1.0f / det;
-            fTriParam0 *= invDet;
-            fTriParam1 *= invDet;
-            return fabsf(fTriParam0 * (edge0Sq * fTriParam0 + edgeDot * fTriParam1 + 2.0f * offset0) + fTriParam1 * (edgeDot * fTriParam0 + edge1Sq * fTriParam1 + 2.0f * offset1) + offsetSq);
+            const float fInvDet = 1.0f / det;
+            fTriParam0 *= fInvDet;
+            fTriParam1 *= fInvDet;
+            return fabsf(fTriParam0 * (fA * fTriParam0 + fB * fTriParam1 + 2.0f * offset0) + fTriParam1 * (fB * fTriParam0 + fC * fTriParam1 + 2.0f * offset1) + fF);
         }
     } else if (fTriParam0 < 0.0f) {
-        const float start = edgeDot + offset0;
-        const float end = edge1Sq + offset1;
+        const float start = fB + offset0;
+        const float end = fC + offset1;
         if (end > start) {
             const float num = end - start;
-            const float denom = edge0Sq - 2.0f * edgeDot + edge1Sq;
+            const float denom = fA - 2.0f * fB + fC;
             if (num >= denom) {
                 fTriParam0 = 1.0f;
                 fTriParam1 = 0.0f;
-                return fabsf(edge0Sq + 2.0f * offset0 + offsetSq);
+                return fabsf(fA + 2.0f * offset0 + fF);
             } else {
                 fTriParam0 = num / denom;
                 fTriParam1 = 1.0f - fTriParam0;
-                return fabsf(edge1Sq + 2.0f * offset1 + offsetSq - num * fTriParam0);
+                return fabsf(fC + 2.0f * offset1 + fF - num * fTriParam0);
             }
         } else {
             fTriParam0 = 0.0f;
             if (end <= 0.0f) {
                 fTriParam1 = 1.0f;
-                return fabsf(edge1Sq + 2.0f * offset1 + offsetSq);
+                return fabsf(fC + 2.0f * offset1 + fF);
             } else if (offset1 >= 0.0f) {
                 fTriParam1 = 0.0f;
-                return fabsf(offsetSq);
+                return fabsf(fF);
             } else {
-                fTriParam1 = -offset1 / edge1Sq;
-                return fabsf(fTriParam1 * offset1 + offsetSq);
+                fTriParam1 = -offset1 / fC;
+                return fabsf(fTriParam1 * offset1 + fF);
             }
         }
     } else if (fTriParam1 < 0.0f) {
-        const float start = edgeDot + offset1;
-        const float end = edge0Sq + offset0;
+        const float start = fB + offset1;
+        const float end = fA + offset0;
         if (end > start) {
             const float num = end - start;
-            const float denom = edge0Sq - 2.0f * edgeDot + edge1Sq;
+            const float denom = fA - 2.0f * fB + fC;
             if (num >= denom) {
                 fTriParam1 = 1.0f;
                 fTriParam0 = 0.0f;
-                return fabsf(edge1Sq + 2.0f * offset1 + offsetSq);
+                return fabsf(fC + 2.0f * offset1 + fF);
             } else {
                 fTriParam1 = num / denom;
                 fTriParam0 = 1.0f - fTriParam1;
-                return fabsf(edge0Sq + 2.0f * offset0 + offsetSq - num * fTriParam1);
+                return fabsf(fA + 2.0f * offset0 + fF - num * fTriParam1);
             }
         } else {
             fTriParam1 = 0.0f;
             if (end <= 0.0f) {
                 fTriParam0 = 1.0f;
-                return fabsf(edge0Sq + 2.0f * offset0 + offsetSq);
+                return fabsf(fA + 2.0f * offset0 + fF);
             } else if (offset0 >= 0.0f) {
                 fTriParam0 = 0.0f;
-                return fabsf(offsetSq);
+                return fabsf(fF);
             } else {
-                fTriParam0 = -offset0 / edge0Sq;
-                return fabsf(fTriParam0 * offset0 + offsetSq);
+                fTriParam0 = -offset0 / fA;
+                return fabsf(fTriParam0 * offset0 + fF);
             }
         }
     } else {
-        const float num = (edge1Sq + offset1) - (edgeDot + offset0);
+        const float num = (fC + offset1) - (fB + offset0);
         if (num <= 0.0f) {
             fTriParam0 = 0.0f;
             fTriParam1 = 1.0f;
-            return fabsf(edge1Sq + 2.0f * offset1 + offsetSq);
+            return fabsf(fC + 2.0f * offset1 + fF);
         } else {
-            const float denom = edge0Sq - 2.0f * edgeDot + edge1Sq;
+            const float denom = fA - 2.0f * fB + fC;
             if (num >= denom) {
                 fTriParam0 = 1.0f;
                 fTriParam1 = 0.0f;
-                return fabsf(edge0Sq + 2.0f * offset0 + offsetSq);
+                return fabsf(fA + 2.0f * offset0 + fF);
             } else {
                 fTriParam0 = num / denom;
                 fTriParam1 = 1.0f - fTriParam0;
-                return fabsf(edge1Sq + 2.0f * offset1 + offsetSq - num * fTriParam0);
+                return fabsf(fC + 2.0f * offset1 + fF - num * fTriParam0);
             }
         }
     }

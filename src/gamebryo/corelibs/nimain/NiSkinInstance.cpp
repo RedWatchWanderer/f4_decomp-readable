@@ -870,25 +870,25 @@ struct NiSkinInstance
 
 void NiSkinInstance::GetBoneToRootParentTransform(NiTransform& kTransform, unsigned int uiBone) const
 {
-    NiAVObject* bone = bones[uiBone];
+    NiAVObject* pkBone = bones[uiBone];
     NiAVObject* ancestor;
 
     if (!skeleton)
         ancestor = 0;
     else
     {
-        ancestor = bone;
+        ancestor = pkBone;
         while (ancestor)
         {
             if (ancestor == skeleton)
                 goto done;
             ancestor = ancestor->parent;
         }
-        ancestor = GetLowestCommonAncestor(bone, skeleton->parent);
+        ancestor = GetLowestCommonAncestor(pkBone, skeleton->parent);
     }
 
 done:
-    GetBoneToRPHelper(bone, ancestor, kTransform);
+    GetBoneToRPHelper(pkBone, ancestor, kTransform);
 }
 }   // namespace ns_NiSkinInstance_GetBoneToRootParentTransform
 
@@ -941,13 +941,13 @@ struct Node
 Node* NiSkinInstance_GetLowestCommonAncestor(Node* object, Node* first, Node* second)
 {
     while (second != 0) {
-        Node* current = first;
+        Node* pkSearch = first;
         if (first != 0) {
             do {
-                if (current == second)
-                    return current;
-                current = current->next;
-            } while (current != 0);
+                if (pkSearch == second)
+                    return pkSearch;
+                pkSearch = pkSearch->next;
+            } while (pkSearch != 0);
         }
         second = second->next;
     }
@@ -1721,14 +1721,14 @@ void NiSkinInstance_operator_delete(void* block)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiSkinData_operator_assign_NiSkinInstance(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -1753,16 +1753,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiSkinData_operator_assign_NiSkinInstance_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1775,14 +1775,14 @@ RefCell42a* NiPointer_NiSkinData_operator_assign_NiSkinInstance_2(RefCell42a* se
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiSkinPartition_operator_assign_NiSkinInstance(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -1807,16 +1807,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiSkinPartition_operator_assign_NiSkinInstance_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

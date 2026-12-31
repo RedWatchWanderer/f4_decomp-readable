@@ -4178,8 +4178,8 @@ public:
 // src: PC_PDB_2019 0x1405d9520
 void TESQuest::LoadGameStaticData(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    const uint32_t uicount = apLoadGameBuffer->LoadVariableSizedValue();
-    for (uint32_t i = 0; i < uicount; ++i) {
+    const uint32_t saveGameMapCount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (uint32_t i = 0; i < saveGameMapCount; ++i) {
         uint32_t uiformID;
         apLoadGameBuffer->LoadFormID(uiformID);
         uint32_t uireservecount;
@@ -6646,13 +6646,13 @@ bool TESQuest::GetAllMatchingInfos(DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubt
     dos.speaker = apActor->GetHandle();
     dos.listener = apTarget->GetHandle();
     dos.topic = apPrevTopic;
-    const BGSKeyword* firstKeyword = HelloTopicSubtypeKeyword_DO_pForm;
-    const BGSKeyword* secondKeyword = IdleSubtypeKeyword_DO_pForm;
-    if (firstKeyword && apKeyword == firstKeyword) {
+    const BGSKeyword* phelloKeyword = HelloTopicSubtypeKeyword_DO_pForm;
+    const BGSKeyword* pidleKeyword = IdleSubtypeKeyword_DO_pForm;
+    if (phelloKeyword && apKeyword == phelloKeyword) {
         dos.subtype = kDialogueSubtypeFirstKeyword;
         dos.type = kDialogueKeywordOverride;
         dos.keyword = nullptr;
-    } else if (secondKeyword && apKeyword == secondKeyword) {
+    } else if (pidleKeyword && apKeyword == pidleKeyword) {
         dos.subtype = kDialogueSubtypeSecondKeyword;
         dos.type = kDialogueKeywordOverride;
         dos.keyword = nullptr;
@@ -9794,8 +9794,8 @@ unsigned int TESQuest_lambda_cb75554c_operator_call(void*, BGSBaseAlias* apAlias
 	{
 	if (((unsigned char)(apAlias->uiFlags >> 0x14) & 1))
 	{
-	unsigned __int64 r0 = apAlias->GetLinkedAlias();
-	unsigned __int64 v0 = r0;
+	unsigned __int64 plink = apAlias->GetLinkedAlias();
+	unsigned __int64 v0 = plink;
 	if (v0)
 	{
 	BGSBaseAlias_DetachFromAlias(apAlias, v0);
@@ -10160,19 +10160,19 @@ namespace
 {
     unsigned int MaxInitialHelper(BGSRefAlias* apAlias, unsigned int auiValidCount, ObjectRefHandleSmallArray* apOutRefA)
     {
-        unsigned int uiMaxInitial = 1;
+        unsigned int uiget = 1;
         if (auiValidCount && apAlias)
         {
             const BSFixedString& kType = apAlias->QType();
             if (kType == BGSRefAlias_CollType && apOutRefA)
             {
-                uiMaxInitial = static_cast<BGSRefCollectionAlias*>(apAlias)->ucMaxInitialFillCount;
-                if (!uiMaxInitial)
-                    uiMaxInitial = auiValidCount;
-                AllocateSufficient_TESObjectREFR(*apOutRefA, uiMaxInitial < auiValidCount ? uiMaxInitial : auiValidCount);
+                uiget = static_cast<BGSRefCollectionAlias*>(apAlias)->ucMaxInitialFillCount;
+                if (!uiget)
+                    uiget = auiValidCount;
+                AllocateSufficient_TESObjectREFR(*apOutRefA, uiget < auiValidCount ? uiget : auiValidCount);
             }
         }
-        return uiMaxInitial;
+        return uiget;
     }
 }
 }   // namespace ns_MaxInitialHelper
@@ -10381,11 +10381,11 @@ uint32_t TESQuest_lambda_8ecbb0c9_operator_call(uint64_t self, uint64_t apAlias)
     if ((static_cast<uint8_t>((value1 >> 0x14)) & 1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t callResult1 = reinterpret_cast<BGSBaseAlias*>(apAlias)->GetLinkedAlias();
-    if (callResult1 == 0) {
+    const uint64_t plink = reinterpret_cast<BGSBaseAlias*>(apAlias)->GetLinkedAlias();
+    if (plink == 0) {
         return BSContainer::Continue;
     }
-    BGSBaseAlias_LinkToAlias(apAlias, callResult1);
+    BGSBaseAlias_LinkToAlias(apAlias, plink);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_8ecbb0c9_operator_call
@@ -12231,13 +12231,13 @@ void EntryTable_Release(EntryTable* self, void* arFunctor, bool abFreeMemory)
     BSTBTreePolicy_ClearNode_TESQuest(self, &self->m_block, arFunctor, abFreeMemory);
     if (abFreeMemory)
     {
-        EntryNode* pNode = self->m_pHead;
-        while (pNode)
+        EntryNode* pavail = self->m_pHead;
+        while (pavail)
         {
             // Take the node out of the list before the free call can touch it.
-            EntryNode* pCur = pNode;
-            pNode = pNode->m_pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(self, pCur);
+            EntryNode* pcurr = pavail;
+            pavail = pavail->m_pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     self->m_iCount = 0;
@@ -18068,24 +18068,24 @@ public:
 
 template <class F> BSContainer::ForEachResult TESDataHandler::ForEachInteriorCell(const F& arFunc, TESObjectCELL* apStartInt)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    unsigned int uiCount = interiorCells.m_usSize;
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    unsigned int uicount = interiorCells.m_usSize;
     unsigned int i = 0;
     if (apStartInt)
     {
-        for (; i < uiCount; i++)
+        for (; i < uicount; i++)
         {
             if (apStartInt == interiorCells.m_pBase[i])
                 break;
         }
     }
-    for (; i < uiCount && result == BSContainer::kContinue; i++)
+    for (; i < uicount && eresult == BSContainer::kContinue; i++)
     {
-        TESObjectCELL* pCell = interiorCells.m_pBase[i];
-        if (pCell)
-            result = arFunc(pCell);
+        TESObjectCELL* pcell = interiorCells.m_pBase[i];
+        if (pcell)
+            eresult = arFunc(pcell);
     }
-    return result;
+    return eresult;
 }
 
 template BSContainer::ForEachResult TESDataHandler::ForEachInteriorCell<ForEachReferenceFunc<CheckRefAgainstConditionsFunc> >(const ForEachReferenceFunc<CheckRefAgainstConditionsFunc>&, TESObjectCELL*);

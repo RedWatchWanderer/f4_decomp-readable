@@ -35,196 +35,196 @@ float NiSqrDistance_Compute_NiSegment(const Segment &kSeg0, const Segment &kSeg1
     offset.z -= kSeg1.origin.z;
 
     // Coefficients of the squared distance between points at parameters s and t.
-    const float a00 = kSeg0.direction.squared();
+    const float fA = kSeg0.direction.squared();
     const float a01 = -kSeg0.direction.dot(kSeg1.direction);
-    const float a11 = kSeg1.direction.squared();
+    const float fC = kSeg1.direction.squared();
     const float b0 = offset.dot(kSeg0.direction);
     const float b1 = -offset.dot(kSeg1.direction);
-    const float c = offset.squared();
-    const float det = fabsf(a00 * a11 - a01 * a01);
+    const float fF = offset.squared();
+    const float fDet = fabsf(fA * fC - a01 * a01);
 
     // Nonparallel segments have a unique minimum before clamping to the endpoints.
     if (kSeg0.direction.cross(kSeg1.direction).squared() > 1e-6f) {
-        fSeg0Param = a01 * b1 - a11 * b0;
-        fSeg1Param = a01 * b0 - a00 * b1;
+        fSeg0Param = a01 * b1 - fC * b0;
+        fSeg1Param = a01 * b0 - fA * b1;
         if (fSeg0Param >= 0.0f) {
-            if (fSeg0Param <= det) {
+            if (fSeg0Param <= fDet) {
                 if (fSeg1Param >= 0.0f) {
-                    if (fSeg1Param <= det) {
-                        const float invDet = 1.0f / det;
-                        fSeg0Param *= invDet;
-                        fSeg1Param *= invDet;
-                        return fabsf(fSeg0Param * (a00 * fSeg0Param + a01 * fSeg1Param + 2.0f * b0) +
-                                     fSeg1Param * (a01 * fSeg0Param + a11 * fSeg1Param + 2.0f * b1) + c);
+                    if (fSeg1Param <= fDet) {
+                        const float fInvDet = 1.0f / fDet;
+                        fSeg0Param *= fInvDet;
+                        fSeg1Param *= fInvDet;
+                        return fabsf(fSeg0Param * (fA * fSeg0Param + a01 * fSeg1Param + 2.0f * b0) +
+                                     fSeg1Param * (a01 * fSeg0Param + fC * fSeg1Param + 2.0f * b1) + fF);
                     }
                     fSeg1Param = 1.0f;
                     const float tmp = a01 + b0;
                     if (tmp >= 0.0f) {
                         fSeg0Param = 0.0f;
-                        return fabsf(a11 + 2.0f * b1 + c);
-                    } else if (-tmp >= a00) {
+                        return fabsf(fC + 2.0f * b1 + fF);
+                    } else if (-tmp >= fA) {
                         fSeg0Param = 1.0f;
-                        return fabsf(a00 + a11 + c + 2.0f * (tmp + b1));
+                        return fabsf(fA + fC + fF + 2.0f * (tmp + b1));
                     }
-                    fSeg0Param = -tmp / a00;
-                    return fabsf(fSeg0Param * tmp + a11 + 2.0f * b1 + c);
+                    fSeg0Param = -tmp / fA;
+                    return fabsf(fSeg0Param * tmp + fC + 2.0f * b1 + fF);
                 } else {
                     fSeg1Param = 0.0f;
                     if (b0 >= 0.0f) {
                         fSeg0Param = 0.0f;
-                        return fabsf(c);
-                    } else if (-b0 >= a00) {
+                        return fabsf(fF);
+                    } else if (-b0 >= fA) {
                         fSeg0Param = 1.0f;
-                        return fabsf(a00 + 2.0f * b0 + c);
+                        return fabsf(fA + 2.0f * b0 + fF);
                     }
-                    fSeg0Param = -b0 / a00;
-                    return fabsf(b0 * fSeg0Param + c);
+                    fSeg0Param = -b0 / fA;
+                    return fabsf(b0 * fSeg0Param + fF);
                 }
             } else if (fSeg1Param >= 0.0f) {
-                if (fSeg1Param <= det) {
+                if (fSeg1Param <= fDet) {
                     fSeg0Param = 1.0f;
                     const float tmp = a01 + b1;
                     if (tmp >= 0.0f) {
                         fSeg1Param = 0.0f;
-                        return fabsf(a00 + 2.0f * b0 + c);
-                    } else if (-tmp >= a11) {
+                        return fabsf(fA + 2.0f * b0 + fF);
+                    } else if (-tmp >= fC) {
                         fSeg1Param = 1.0f;
-                        return fabsf(a00 + a11 + c + 2.0f * (tmp + b0));
+                        return fabsf(fA + fC + fF + 2.0f * (tmp + b0));
                     }
-                    fSeg1Param = -tmp / a11;
-                    return fabsf(fSeg1Param * tmp + a00 + 2.0f * b0 + c);
+                    fSeg1Param = -tmp / fC;
+                    return fabsf(fSeg1Param * tmp + fA + 2.0f * b0 + fF);
                 } else {
                     float tmp = a01 + b0;
-                    if (-tmp <= a00) {
+                    if (-tmp <= fA) {
                         fSeg1Param = 1.0f;
                         if (tmp >= 0.0f) {
                             fSeg0Param = 0.0f;
-                            return fabsf(a11 + 2.0f * b1 + c);
+                            return fabsf(fC + 2.0f * b1 + fF);
                         }
-                        fSeg0Param = -tmp / a00;
-                        return fabsf(fSeg0Param * tmp + a11 + 2.0f * b1 + c);
+                        fSeg0Param = -tmp / fA;
+                        return fabsf(fSeg0Param * tmp + fC + 2.0f * b1 + fF);
                     } else {
                         fSeg0Param = 1.0f;
                         tmp = a01 + b1;
-                        if (-tmp >= a11) {
+                        if (-tmp >= fC) {
                             fSeg1Param = 1.0f;
-                            return fabsf(a00 + a11 + c + 2.0f * (tmp + b0));
+                            return fabsf(fA + fC + fF + 2.0f * (tmp + b0));
                         } else if (tmp > 0.0f) {
                             fSeg1Param = 0.0f;
-                            return fabsf(a00 + 2.0f * b0 + c);
+                            return fabsf(fA + 2.0f * b0 + fF);
                         }
-                        fSeg1Param = -tmp / a11;
-                        return fabsf(fSeg1Param * tmp + a00 + 2.0f * b0 + c);
+                        fSeg1Param = -tmp / fC;
+                        return fabsf(fSeg1Param * tmp + fA + 2.0f * b0 + fF);
                     }
                 }
-            } else if (-b0 < a00) {
+            } else if (-b0 < fA) {
                 fSeg1Param = 0.0f;
                 if (b0 >= 0.0f) {
                     fSeg0Param = 0.0f;
-                    return fabsf(c);
+                    return fabsf(fF);
                 }
-                fSeg0Param = -b0 / a00;
-                return fabsf(b0 * fSeg0Param + c);
+                fSeg0Param = -b0 / fA;
+                return fabsf(b0 * fSeg0Param + fF);
             } else {
                 fSeg0Param = 1.0f;
                 const float tmp = a01 + b1;
                 if (tmp >= 0.0f) {
                     fSeg1Param = 0.0f;
-                    return fabsf(a00 + 2.0f * b0 + c);
-                } else if (-tmp >= a11) {
+                    return fabsf(fA + 2.0f * b0 + fF);
+                } else if (-tmp >= fC) {
                     fSeg1Param = 1.0f;
-                    return fabsf(a00 + a11 + c + 2.0f * (tmp + b0));
+                    return fabsf(fA + fC + fF + 2.0f * (tmp + b0));
                 }
-                fSeg1Param = -tmp / a11;
-                return fabsf(fSeg1Param * tmp + a00 + 2.0f * b0 + c);
+                fSeg1Param = -tmp / fC;
+                return fabsf(fSeg1Param * tmp + fA + 2.0f * b0 + fF);
             }
         } else if (fSeg1Param >= 0.0f) {
-            if (fSeg1Param <= det) {
+            if (fSeg1Param <= fDet) {
                 fSeg0Param = 0.0f;
                 if (b1 >= 0.0f) {
                     fSeg1Param = 0.0f;
-                    return fabsf(c);
-                } else if (-b1 >= a11) {
+                    return fabsf(fF);
+                } else if (-b1 >= fC) {
                     fSeg1Param = 1.0f;
-                    return fabsf(a11 + 2.0f * b1 + c);
+                    return fabsf(fC + 2.0f * b1 + fF);
                 }
-                fSeg1Param = -b1 / a11;
-                return fabsf(b1 * fSeg1Param + c);
+                fSeg1Param = -b1 / fC;
+                return fabsf(b1 * fSeg1Param + fF);
             } else {
                 const float tmp = a01 + b0;
                 if (tmp < 0.0f) {
                     fSeg1Param = 1.0f;
-                    if (-tmp >= a00) {
+                    if (-tmp >= fA) {
                         fSeg0Param = 1.0f;
-                        return fabsf(a00 + a11 + c + 2.0f * (tmp + b1));
+                        return fabsf(fA + fC + fF + 2.0f * (tmp + b1));
                     }
-                    fSeg0Param = -tmp / a00;
-                    return fabsf(fSeg0Param * tmp + a11 + 2.0f * b1 + c);
+                    fSeg0Param = -tmp / fA;
+                    return fabsf(fSeg0Param * tmp + fC + 2.0f * b1 + fF);
                 } else {
                     fSeg0Param = 0.0f;
-                    if (a11 + b1 <= 0.0f) {
+                    if (fC + b1 <= 0.0f) {
                         fSeg1Param = 1.0f;
-                        return fabsf(a11 + 2.0f * b1 + c);
+                        return fabsf(fC + 2.0f * b1 + fF);
                     } else if (b1 >= 0.0f) {
                         fSeg1Param = 0.0f;
-                        return fabsf(c);
+                        return fabsf(fF);
                     }
-                    fSeg1Param = -b1 / a11;
-                    return fabsf(b1 * fSeg1Param + c);
+                    fSeg1Param = -b1 / fC;
+                    return fabsf(b1 * fSeg1Param + fF);
                 }
             }
         } else if (b0 < 0.0f) {
             fSeg1Param = 0.0f;
-            if (-b0 >= a00) {
+            if (-b0 >= fA) {
                 fSeg0Param = 1.0f;
-                return fabsf(a00 + 2.0f * b0 + c);
+                return fabsf(fA + 2.0f * b0 + fF);
             }
-            fSeg0Param = -b0 / a00;
-            return fabsf(b0 * fSeg0Param + c);
+            fSeg0Param = -b0 / fA;
+            return fabsf(b0 * fSeg0Param + fF);
         } else {
             fSeg0Param = 0.0f;
             if (b1 >= 0.0f) {
                 fSeg1Param = 0.0f;
-                return fabsf(c);
-            } else if (-b1 >= a11) {
+                return fabsf(fF);
+            } else if (-b1 >= fC) {
                 fSeg1Param = 1.0f;
-                return fabsf(a11 + 2.0f * b1 + c);
+                return fabsf(fC + 2.0f * b1 + fF);
             }
-            fSeg1Param = -b1 / a11;
-            return fabsf(b1 * fSeg1Param + c);
+            fSeg1Param = -b1 / fC;
+            return fabsf(b1 * fSeg1Param + fF);
         }
     } else if (a01 > 0.0f) {
         if (b0 >= 0.0f) {
             fSeg0Param = 0.0f;
             fSeg1Param = 0.0f;
-            return fabsf(c);
-        } else if (-b0 <= a00) {
-            fSeg0Param = -b0 / a00;
+            return fabsf(fF);
+        } else if (-b0 <= fA) {
+            fSeg0Param = -b0 / fA;
             fSeg1Param = 0.0f;
-            return fabsf(b0 * fSeg0Param + c);
+            return fabsf(b0 * fSeg0Param + fF);
         }
         fSeg0Param = 1.0f;
-        const float tmp = a00 + b0;
+        const float tmp = fA + b0;
         if (-tmp >= a01) {
             fSeg1Param = 1.0f;
-            return fabsf(a00 + a11 + c + 2.0f * (a01 + b0 + b1));
+            return fabsf(fA + fC + fF + 2.0f * (a01 + b0 + b1));
         }
         fSeg1Param = -tmp / a01;
-        return fabsf(a00 + 2.0f * b0 + c + fSeg1Param * (a11 * fSeg1Param + 2.0f * (a01 + b1)));
-    } else if (-b0 >= a00) {
+        return fabsf(fA + 2.0f * b0 + fF + fSeg1Param * (fC * fSeg1Param + 2.0f * (a01 + b1)));
+    } else if (-b0 >= fA) {
         fSeg0Param = 1.0f;
         fSeg1Param = 0.0f;
-        return fabsf(a00 + 2.0f * b0 + c);
+        return fabsf(fA + 2.0f * b0 + fF);
     } else if (b0 <= 0.0f) {
-        fSeg0Param = -b0 / a00;
+        fSeg0Param = -b0 / fA;
         fSeg1Param = 0.0f;
-        return fabsf(b0 * fSeg0Param + c);
+        return fabsf(b0 * fSeg0Param + fF);
     }
     fSeg0Param = 0.0f;
     if (b0 >= -a01) {
         fSeg1Param = 1.0f;
-        return fabsf(a11 + 2.0f * b1 + c);
+        return fabsf(fC + 2.0f * b1 + fF);
     }
     fSeg1Param = -b0 / a01;
-    return fabsf(fSeg1Param * (a11 * fSeg1Param + 2.0f * b1) + c);
+    return fabsf(fSeg1Param * (fC * fSeg1Param + 2.0f * b1) + fF);
 }

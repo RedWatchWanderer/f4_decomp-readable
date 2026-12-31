@@ -153,13 +153,13 @@ bool NiFloatInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float
         return true;
     }
 
-    unsigned int keyCount;
-    NiAnimationKey::KeyType keyType;
-    unsigned char keySize;
-    NiFloatKey* keys = GetKeys(keyCount, keyType, keySize);
-    if (keyCount > 0)
+    unsigned int uiNumKeys;
+    NiAnimationKey::KeyType eType;
+    unsigned char ucSize;
+    NiFloatKey* pkKeys = GetKeys(uiNumKeys, eType, ucSize);
+    if (uiNumKeys > 0)
     {
-        m_fFloatValue = NiFloatKey::GenInterp(fTime, keys, keyType, keyCount, m_uiLastIdx, keySize);
+        m_fFloatValue = NiFloatKey::GenInterp(fTime, pkKeys, eType, uiNumKeys, m_uiLastIdx, ucSize);
     }
 
     if (m_fFloatValue == NiInterpolator_INVALID_FLOAT)
@@ -246,36 +246,36 @@ void NiFloatInterpolator_Collapse(NiFloatInterpolator* self)
     NiFloatData* data = self->m_spFloatData.p;
     if (!data)
         return;
-    uint32_t count = data->m_uiNumKeys;
-    uint32_t type = data->m_eType;
-    uint8_t size = data->m_ucKeySize;
-    char* keys = data->m_pkKeys;
-    if (count == 0)
+    uint32_t uiNumKeys = data->m_uiNumKeys;
+    uint32_t eType = data->m_eType;
+    uint8_t ucSize = data->m_ucKeySize;
+    char* pkKeys = data->m_pkKeys;
+    if (uiNumKeys == 0)
     {
         self->m_spFloatData.Reset();
         self->m_fFloatValue = NiInterpolator_INVALID_FLOAT;
         return;
     }
-    float first = *(float*)(keys + 4);
-    if (count != 1)
+    float fValue = *(float*)(pkKeys + 4);
+    if (uiNumKeys != 1)
     {
-        if (((type - 1) & ~4u) != 0)
+        if (((eType - 1) & ~4u) != 0)
             return;
-        bool same = true;
-        uint32_t i = 1;
+        bool bCollapse = true;
+        uint32_t ui = 1;
         do
         {
-            if (i >= count)
+            if (ui >= uiNumKeys)
                 break;
-            if (first != *(float*)(keys + size * i + 4))
-                same = false;
-            ++i;
-        } while (same);
-        if (!same)
+            if (fValue != *(float*)(pkKeys + ucSize * ui + 4))
+                bCollapse = false;
+            ++ui;
+        } while (bCollapse);
+        if (!bCollapse)
             return;
     }
     self->m_spFloatData.Reset();
-    self->m_fFloatValue = first;
+    self->m_fFloatValue = fValue;
 }
 }   // namespace ns_NiFloatInterpolator_Collapse
 

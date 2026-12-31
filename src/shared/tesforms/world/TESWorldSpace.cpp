@@ -743,16 +743,16 @@ inline float FloorF(float afValue)
 // Returns the linear index of cell (aiX, aiY) within the file's offset grid, or -1.
 int TESWorldSpace::GetIndexForCellCoord(TESFile* apFile, int aiX, int aiY)
 {
-    LocalOFFSET_DATA* pData = GetOffsetData(apFile);
-    if (!pData)
+    LocalOFFSET_DATA* pdata = GetOffsetData(apFile);
+    if (!pdata)
         return -1;
 
-    int iMinX = (int)FloorF(pData->fMinX) >> 12;
-    int iMinY = (int)FloorF(pData->fMinY) >> 12;
-    int iMaxX = (int)FloorF(pData->fMaxX) >> 12;
-    int iMaxY = (int)FloorF(pData->fMaxY) >> 12;
-    if (aiX <= iMaxX && aiX >= iMinX && aiY <= iMaxY && aiY >= iMinY)
-        return (iMaxX - iMinX + 1) * (aiY - iMinY) - iMinX + aiX;
+    int iminX = (int)FloorF(pdata->fMinX) >> 12;
+    int iminY = (int)FloorF(pdata->fMinY) >> 12;
+    int imaxX = (int)FloorF(pdata->fMaxX) >> 12;
+    int imaxY = (int)FloorF(pdata->fMaxY) >> 12;
+    if (aiX <= imaxX && aiX >= iminX && aiY <= imaxY && aiY >= iminY)
+        return (imaxX - iminX + 1) * (aiY - iminY) - iminX + aiX;
     return -1;
 }
 }   // namespace ns_TESWorldSpace_GetIndexForCellCoord
@@ -766,7 +766,7 @@ class TESFile;extern const float real_3f800000;
 struct GridOffsets{unsigned*offsets;void*field8;float minX,minY,maxX,maxY;unsigned base;};
 inline int Coordinate(float value){float integer=(float)(int)value;return(int)(value-integer>=0.f?integer:integer-1.f)>>12;}
 class TESWorldSpace{public:GridOffsets*TESWorldSpace_GetOffsetData(TESFile*);int GetIndexForCellCoord(TESFile*,int,int);void AdjustCellOffsets(TESFile*,int);};
-void TESWorldSpace::AdjustCellOffsets(TESFile*apFile,int aiDelta){GridOffsets*grid=TESWorldSpace_GetOffsetData(apFile);if(grid&&grid->offsets&&aiDelta){int startX=Coordinate(grid->minX),startY=Coordinate(grid->minY),endX=Coordinate(grid->maxX),endY=Coordinate(grid->maxY);for(int x=startX;x<=endX;++x){for(int y=startY;y<=endY;++y){int index=GetIndexForCellCoord(apFile,x,y);if(index<0)continue;unsigned offset=grid->offsets[index];if(offset)grid->offsets[index]=offset+aiDelta;}}}}
+void TESWorldSpace::AdjustCellOffsets(TESFile*apFile,int aiDelta){GridOffsets*pdata=TESWorldSpace_GetOffsetData(apFile);if(pdata&&pdata->offsets&&aiDelta){int iminX=Coordinate(pdata->minX),iminY=Coordinate(pdata->minY),imaxX=Coordinate(pdata->maxX),imaxY=Coordinate(pdata->maxY);for(int x=iminX;x<=imaxX;++x){for(int iy=iminY;iy<=imaxY;++iy){int index=GetIndexForCellCoord(apFile,x,iy);if(index<0)continue;unsigned offset=pdata->offsets[index];if(offset)pdata->offsets[index]=offset+aiDelta;}}}}
 }   // namespace ns_TESWorldSpace_AdjustCellOffsets
 
 // @f4 0x1404924d0  shared/tesforms/world/TESWorldSpace.cpp:1841
@@ -1971,9 +1971,9 @@ inline float Floor(float value)
 // Packs the 4096-unit cell coordinates of a point into one key: x in the high half, y in the low half.
 uint32_t TESWorldSpace_GetKeyForWorldCoord(const NiPoint3& point)
 {
-    int cellX = static_cast<int>(Floor(point.x)) >> 12;
-    int cellY = static_cast<int>(Floor(point.y)) >> 12;
-    return (cellX << 16) | static_cast<uint16_t>(cellY);
+    int icellx = static_cast<int>(Floor(point.x)) >> 12;
+    int icelly = static_cast<int>(Floor(point.y)) >> 12;
+    return (icellx << 16) | static_cast<uint16_t>(icelly);
 }
 
 // @f4 0x140493df0  shared/tesforms/world/TESWorldSpace.cpp:3003
@@ -2952,10 +2952,10 @@ struct PositionQuery {
 extern void TESWorldSpace_ForEachPerch_FindClosestPerchFunctor(void *owner, PositionQuery *query);
 // src: reasoned — resolves a result from a position and the shared query scale.
 void *QueryResultAtPosition(void *owner, const float *position) {
-  PositionQuery query = {{position[0], position[1], position[2], real_7f7fffff},
+  PositionQuery functor = {{position[0], position[1], position[2], real_7f7fffff},
                          0};
-  TESWorldSpace_ForEachPerch_FindClosestPerchFunctor(owner, &query);
-  return query.result;
+  TESWorldSpace_ForEachPerch_FindClosestPerchFunctor(owner, &functor);
+  return functor.result;
 }
 
 // @f4 0x140495980  shared/tesforms/world/TESWorldSpace.cpp:3573
@@ -8860,13 +8860,13 @@ struct Rec { void* f0; uint32_t f8; uint8_t unknownc[4]; };
 // Zeroes count 16-byte records starting at data[index].
 void BSTArray_ConstructDefaultItems_WorldSkyCellSaveData(Arr* arr, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Rec* p = (Rec*)((char*)arr->data + (size_t)aiStartIndex * 16);
+    Rec* ploc = (Rec*)((char*)arr->data + (size_t)aiStartIndex * 16);
     for (uint32_t i = 0; i < aiCount; ++i) {
-        if (p) {
-            p->f0 = 0;
-            p->f8 = 0;
+        if (ploc) {
+            ploc->f0 = 0;
+            ploc->f8 = 0;
         }
-        p = (Rec*)((char*)p + 0x10);
+        ploc = (Rec*)((char*)ploc + 0x10);
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_WorldSkyCellSaveData
@@ -9231,10 +9231,10 @@ public:
 
 bool HashMap::NiTMapBase_GetAt_TESFile(void* key, void** val)
 {
-    uint32_t index = Hash(key);
-    for (HashNode* node = buckets[index]; node; node = node->next) {
-        if (KeysEqual(key, node->key)) {
-            *val = node->value;
+    uint32_t uiIndex = Hash(key);
+    for (HashNode* pkItem = buckets[uiIndex]; pkItem; pkItem = pkItem->next) {
+        if (KeysEqual(key, pkItem->key)) {
+            *val = pkItem->value;
             return true;
         }
     }
@@ -9468,18 +9468,18 @@ struct IntTESObjectCELLEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 IntTESObjectCELLEntry* IntTESObjectCELLEntryKernel::BSTScatterTableKernel_GetNewEntry_int_TESObjectCELL(IntTESObjectCELLEntry* apTable)
 {
-    IntTESObjectCELLEntry* entry = nullptr;
+    IntTESObjectCELLEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_int_TESObjectCELL
 
@@ -9506,18 +9506,18 @@ struct UintBSSimpleListTESObjectREFREntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSSimpleListTESObjectREFREntry* UintBSSimpleListTESObjectREFREntryKernel::BSTScatterTableKernel_GetNewEntry_BSSimpleList_TESObjectREFR(UintBSSimpleListTESObjectREFREntry* apTable)
 {
-    UintBSSimpleListTESObjectREFREntry* entry = nullptr;
+    UintBSSimpleListTESObjectREFREntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSSimpleList_TESObjectREFR
 
@@ -9544,18 +9544,18 @@ struct UintBSTArrayNiPointerTESObjectREFRBSTArrayHeapAllocatorEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSTArrayNiPointerTESObjectREFRBSTArrayHeapAllocatorEntry* UintBSTArrayNiPointerTESObjectREFRBSTArrayHeapAllocatorEntryKernel::BSTScatterTableKernel_GetNewEntry_BSTArray_NiPointer(UintBSTArrayNiPointerTESObjectREFRBSTArrayHeapAllocatorEntry* apTable)
 {
-    UintBSTArrayNiPointerTESObjectREFRBSTArrayHeapAllocatorEntry* entry = nullptr;
+    UintBSTArrayNiPointerTESObjectREFRBSTArrayHeapAllocatorEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTArray_NiPointer
 
@@ -9582,18 +9582,18 @@ struct UintBGSLocationEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBGSLocationEntry* UintBGSLocationEntryKernel::BSTScatterTableKernel_GetNewEntry_uint_BGSLocation(UintBGSLocationEntry* apTable)
 {
-    UintBGSLocationEntry* entry = nullptr;
+    UintBGSLocationEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSLocation
 
@@ -9622,19 +9622,19 @@ public:
 // bucket, else the first of the next bucket that has any, else null.
 void NiTMapBase::GetNext(Item*& pos, void*& key, void*& val) const
 {
-    Item* item = pos;
-    key = item->key;
-    val = item->value;
-    if (item->next) {
-        pos = item->next;
+    Item* pkItem = pos;
+    key = pkItem->key;
+    val = pkItem->value;
+    if (pkItem->next) {
+        pos = pkItem->next;
         return;
     }
 
-    uint32_t index = KeyToHashIndex(item->key);
-    for (++index; index < hashSize; ++index) {
-        item = hashTable[index];
-        if (item) {
-            pos = item;
+    uint32_t i = KeyToHashIndex(pkItem->key);
+    for (++i; i < hashSize; ++i) {
+        pkItem = hashTable[i];
+        if (pkItem) {
+            pos = pkItem;
             return;
         }
     }
@@ -10400,10 +10400,10 @@ void LocalNiTMapBase::NiTMapBase_RemoveAll_TESWorldSpace()
     {
         while (buckets[i])
         {
-            MapItem* item = buckets[i];
-            buckets[i] = item->next;
-            ClearValue(item);
-            FreeItem(item);
+            MapItem* pkSave = buckets[i];
+            buckets[i] = pkSave->next;
+            ClearValue(pkSave);
+            FreeItem(pkSave);
         }
     }
     count = 0;
@@ -10664,7 +10664,7 @@ bool BSTScatterTableKernel_SetAt_BGSLocation_BSTScatterTableHeapAllocator(Scatte
 namespace ns_NiTMapBase_SetAt_TESWorldSpace {
 struct Entry{Entry* next;void* key;void* value;};
 struct Map{virtual void slot0();virtual unsigned Hash(void*);virtual bool Equal(void*,void*);virtual void Set(Entry*,void*,void*);virtual void ClearValue();virtual Entry* Allocate();unsigned capacity;Entry** buckets;unsigned count;void NiTMapBase_SetAt_TESWorldSpace(void*,void*);};
-void Map::NiTMapBase_SetAt_TESWorldSpace(void* key,void* val){unsigned index=Hash(key);Entry* item=buckets[index];while(item){if(Equal(key,item->key)){item->value=val;return;}item=item->next;}item=Allocate();Set(item,key,val);item->next=buckets[index];buckets[index]=item;++count;}
+void Map::NiTMapBase_SetAt_TESWorldSpace(void* key,void* val){unsigned uiIndex=Hash(key);Entry* pkItem=buckets[uiIndex];while(pkItem){if(Equal(key,pkItem->key)){pkItem->value=val;return;}pkItem=pkItem->next;}pkItem=Allocate();Set(pkItem,key,val);pkItem->next=buckets[uiIndex];buckets[uiIndex]=pkItem;++count;}
 }   // namespace ns_NiTMapBase_SetAt_TESWorldSpace
 
 // @f4 0x14049e500  bscore/BSTScatterTable.h:1077

@@ -14,7 +14,7 @@ void GridCellArray::ClearItemForCell(::TESObjectCELL * apCell)
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apCell;
     uint32_t v1;
-    int64_t *v2;
+    int64_t *pgridcell;
     uint32_t index2;
     uint32_t index;
 
@@ -26,12 +26,12 @@ void GridCellArray::ClearItemForCell(::TESObjectCELL * apCell)
             if (v1 != 0) {
                 do {
                     if ((index < v1) && (index2 < v1)) {
-                        v2 = (int64_t *)(*(int64_t *)(self + 0x18) + (uint64_t)(index2 + v1 * index) * 8);
+                        pgridcell = (int64_t *)(*(int64_t *)(self + 0x18) + (uint64_t)(index2 + v1 * index) * 8);
                     }
                     else {
-                        v2 = (int64_t *)0x0;
+                        pgridcell = (int64_t *)0x0;
                     }
-                    if ((uint8_t *)*v2 == a1) {
+                    if ((uint8_t *)*pgridcell == a1) {
                         (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x30)))(self,index,index2);
                     }
                     v1 = *(uint32_t *)(self + 0x10);

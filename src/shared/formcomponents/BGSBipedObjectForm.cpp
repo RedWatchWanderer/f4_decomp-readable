@@ -115,11 +115,11 @@ extern unsigned char BaseFormComponent_RTTI_Type_Descriptor[];
 
 void BGSBipedObjectForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
 {
-    const uint64_t callResult1 = RTDynamicCast(apCopyFC, 0, reinterpret_cast<uintptr_t>(BaseFormComponent_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSBipedObjectForm_RTTI_Type_Descriptor), 0);
-    if (callResult1 == 0) {
+    const uint64_t pCopy = RTDynamicCast(apCopyFC, 0, reinterpret_cast<uintptr_t>(BaseFormComponent_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSBipedObjectForm_RTTI_Type_Descriptor), 0);
+    if (pCopy == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x8);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pCopy + 0x8);
     *reinterpret_cast<uint32_t*>(self + 0x8) = value2;
     return;
 }
@@ -165,15 +165,15 @@ extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t edx, ui
     };
 
     TargetStruct* target = (TargetStruct*)rcx;
-    uint32_t mask = 1 << edx;
+    uint32_t imask = 1 << edx;
 
     if (r8b != 0)
     {
-        target->value |= mask;
+        target->value |= imask;
     }
     else
     {
-        target->value &= ~mask;
+        target->value &= ~imask;
     }
 }
 

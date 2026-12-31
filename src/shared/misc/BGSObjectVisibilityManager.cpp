@@ -568,9 +568,9 @@ void TESForm_SetInGameFormFlags(TESForm* form, int16_t kind, bool flag);
 // Resolves the form, asks it whether it may be handled, and passes it on with mode 2.
 int32_t BGSObjectVisibilityManager_lambda_731d8674_operator_call(void* context, uint32_t auiObjectID)
 {
-    TESForm* form = TESForm_GetFormByNumericID(auiObjectID);
-    if (form && form->IsBoundObject())
-        TESForm_SetInGameFormFlags(form, 2, true);
+    TESForm* pform = TESForm_GetFormByNumericID(auiObjectID);
+    if (pform && pform->IsBoundObject())
+        TESForm_SetInGameFormFlags(pform, 2, true);
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSObjectVisibilityManager_lambda_731d8674_operator_call
@@ -2085,20 +2085,20 @@ public:
 
 ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(Entry* apTable)
 {
-    Entry* entry = 0;
+    Entry* presult = 0;
     if (freeCount != 0)
     {
         uint32_t mask = capacity - 1;
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* candidate = &apTable[freeIndex];
-            if (candidate->next == 0)
-                entry = candidate;
-        } while (entry == 0);
+            Entry* pentry = &apTable[freeIndex];
+            if (pentry->next == 0)
+                presult = pentry;
+        } while (presult == 0);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager
 
@@ -2125,28 +2125,28 @@ struct Self
 extern "C" void* BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(Self* self, void* apTable)
 {
     uint32_t count = self->count;
-    void* result = 0;
+    void* presult = 0;
 
     if (count != 0)
     {
-        uint32_t limit = self->mask - 1;
+        uint32_t uimask = self->mask - 1;
         size_t cursor = self->cursor;
         do
         {
-            uint32_t index = (uint32_t)((cursor - 1) & limit);
+            uint32_t index = (uint32_t)((cursor - 1) & uimask);
             cursor = index;
             self->cursor = (uint32_t)cursor;
 
-            Slot* slot = (Slot*)((char*)apTable + (size_t)index * 0x90);
-            if (slot->field80 == 0)
-                result = slot;
+            Slot* pentry = (Slot*)((char*)apTable + (size_t)index * 0x90);
+            if (pentry->field80 == 0)
+                presult = pentry;
         }
-        while (result == 0);
+        while (presult == 0);
 
         self->count = count - 1;
     }
 
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatMathUtilities
 
@@ -2300,14 +2300,14 @@ void BSTScatterTableKernel_InitializeTable_BGSObjectVisibilityManager(Object* ap
     if (apTable != 0 && apArg1->m4 != 0)
     {
         int value = apArg1->m4;
-        int cur = value;
+        int uisize = value;
         Object3* cur2 = (Object3*)&apTable->m20;
         do
         {
             cur2->m0 = 0;
-            cur = cur - 1;
+            uisize = uisize - 1;
             cur2 = (Object3*)((uint8_t*)cur2 + 0x28);
-        } while ((cur) != 0);
+        } while ((uisize) != 0);
     }
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSObjectVisibilityManager
@@ -2366,14 +2366,14 @@ void BSTScatterTableKernel<RefrBoxTraits>::InitializeTable(EntryType* apTable)
 {
     if (apTable != 0 && uiSize != 0)
     {
-        unsigned int count = uiSize;
+        unsigned int uisize = uiSize;
         EntryType* entry = apTable;
         do
         {
             entry->pNext = 0;
-            --count;
+            --uisize;
             ++entry;
-        } while (count != 0);
+        } while (uisize != 0);
     }
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_CombatMathUtilities
@@ -2708,8 +2708,8 @@ uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(void* se
 
 uintptr_t BSTScatterTableKernel_Remove_CombatMathUtilities(void* self, void* a, void* b, void* c)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(self, a, b, c, functor);
 }
 
 // @f4 0x1401bb5b0  bscore/BSTScatterTable.h:1159

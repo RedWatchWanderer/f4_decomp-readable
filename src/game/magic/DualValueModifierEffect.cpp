@@ -453,17 +453,17 @@ void ValueModifierEffect_ModifyActorValue(DualValueModifierEffect*, void*, float
 // src: PDB 1.10.155 (function name, parameter names, class names)
 void DualValueModifierEffect::ModifyActorValue(void* actor, float modifier, void* overrideActorValue)
 {
-    void* object;
+    void* padditionalAV;
     float amount;
 
     if (actor != NULL)
     {
         ValueModifierEffect_ModifyActorValue(this, actor, modifier, overrideActorValue);
-        object = this->GetAdditionalActorValue();
-        if (object != NULL)
+        padditionalAV = this->GetAdditionalActorValue();
+        if (padditionalAV != NULL)
         {
             amount = this->GetSecondaryAVWeight();
-            ValueModifierEffect_ModifyActorValue(this, actor, amount * modifier, object);
+            ValueModifierEffect_ModifyActorValue(this, actor, amount * modifier, padditionalAV);
         }
     }
 }

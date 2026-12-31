@@ -1917,15 +1917,15 @@ struct ItemVisitor {
 
 // Applies BGSInventoryItem_FindAndWriteStackData to items passing the filter.
 uint32_t ItemVisitor::BGSInventoryList_lambda_e0581ae2_operator_call(void** arItem) {
-    uint32_t result = 1;
+    uint32_t eresult = 1;
     if (!*filter || (*filter)(*arItem, *data)) {
         uint32_t current = *id;
         BGSInventoryItem_FindAndWriteStackData(arItem, a, b, 0, &current);
         if (!*keepGoing) {
-            result = 0;
+            eresult = 0;
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BGSInventoryList_lambda_e0581ae2_operator_call
 
@@ -4246,12 +4246,12 @@ static inline bool HasStack(Stack* p, Stack* q)
 uint32_t BGSInventoryItem::ForEachStack(const Functor& arFunctor) const
 {
     uint64_t* pCount = 0;
-    Stack* stack = spStackData;
-    while (HasStack(stack, stack))
+    Stack* pstack = spStackData;
+    while (HasStack(pstack, pstack))
     {
         pCount = 0;
-        BGSInventoryList_AddItem_Stack(arFunctor.m0, *arFunctor.m8, stack, 0, pCount);
-        stack = stack->m10;
+        BGSInventoryList_AddItem_Stack(arFunctor.m0, *arFunctor.m8, pstack, 0, pCount);
+        pstack = pstack->m10;
     }
     return BSContainer::Continue;
 }
@@ -5075,11 +5075,11 @@ struct Owner
 
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[aiStartIndex];
+    Entry* ploc = &owner->entries[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BGSInventoryItem_dtor(entry);
-        ++entry;
+        BGSInventoryItem_dtor(ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_DestructItems

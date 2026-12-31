@@ -303,16 +303,16 @@ namespace BSNavmeshCoverUtilities
 unsigned short FindConnectedCoverEdge(const BSNavmesh* apNavmesh, unsigned short ausCoverEdgeIndex, unsigned int auiDirection)
 {
     unsigned short usRetIndex = 0xffff;
-    const BSNavmeshCoverEdge& rCoverEdge = apNavmesh->QCoverEdge(ausCoverEdgeIndex);  // Q14: the cover edge reference, kept for the bytes (the PDB lists no such local; QCoverEdge written out at each use the target DIFFERS)
-    if (rCoverEdge.QConnected(auiDirection))
+    const BSNavmeshCoverEdge& coverEdge = apNavmesh->QCoverEdge(ausCoverEdgeIndex);  // Q14: the cover edge reference, kept for the bytes (the PDB lists no such local; QCoverEdge written out at each use the target DIFFERS)
+    if (coverEdge.QConnected(auiDirection))
     {
         if (auiDirection == 0)
         {
-            if (rCoverEdge.QConnectedStart() != 0)
+            if (coverEdge.QConnectedStart() != 0)
             {
-                unsigned short usCoverEdgeCount = apNavmesh->QCoverEdgeCount();  // Q14: the edge count read once, kept for the bytes (the PDB lists no such local; QCoverEdgeCount written out in the two places the target DIFFERS)
-                usRetIndex = usCoverEdgeCount - 1;
-                for (unsigned short usIndex = ausCoverEdgeIndex + 1; usIndex < usCoverEdgeCount; ++usIndex)
+                unsigned short uscoverEdgeCount = apNavmesh->QCoverEdgeCount();  // Q14: the edge count read once, kept for the bytes (the PDB lists no such local; QCoverEdgeCount written out in the two places the target DIFFERS)
+                usRetIndex = uscoverEdgeCount - 1;
+                for (unsigned short usIndex = ausCoverEdgeIndex + 1; usIndex < uscoverEdgeCount; ++usIndex)
                 {
                     if (apNavmesh->QCoverEdge(usIndex).QConnectedStart() != 0)
                     {
@@ -438,19 +438,19 @@ public:
 
 unsigned char BSNavmeshCoverUtilities::GetConnectionHeight(BSNavmesh const* apNavmesh, unsigned short ausCoverEdgeIndex, unsigned short ausConnectedCoverEdgeIndex, unsigned int auiDirection)
 {
-    BSNavmeshCoverEdge const& edge = apNavmesh->QCoverEdge(ausCoverEdgeIndex);
-    BSNavmeshCoverEdge const& connected = apNavmesh->QCoverEdge(ausConnectedCoverEdgeIndex);
+    BSNavmeshCoverEdge const& navmeshCoverEdge = apNavmesh->QCoverEdge(ausCoverEdgeIndex);
+    BSNavmeshCoverEdge const& connectedNavmeshCoverEdge = apNavmesh->QCoverEdge(ausConnectedCoverEdgeIndex);
 
     // Compare the connection indices; the masked height is only needed on equality.
-    if (edge.Connections[auiDirection] == connected.Connections[auiDirection == 0])
+    if (navmeshCoverEdge.Connections[auiDirection] == connectedNavmeshCoverEdge.Connections[auiDirection == 0])
     {
-        unsigned char altHeight = MaskLow(connected.Height);
-        unsigned char dirHeight = MaskLow(edge.Height);
+        unsigned char altHeight = MaskLow(connectedNavmeshCoverEdge.Height);
+        unsigned char dirHeight = MaskLow(navmeshCoverEdge.Height);
         return dirHeight < altHeight ? dirHeight : altHeight;
     }
 
     ConnectionMask const* table = BSNavmeshCoverEdgeBase_CONNECTED_MASK;
-    unsigned int flags = edge.Flags;
+    unsigned int flags = navmeshCoverEdge.Flags;
     unsigned int mask = table[auiDirection].mask;
     unsigned int shift = table[auiDirection].shift;
     return (unsigned char)((flags & mask) >> shift);
@@ -483,13 +483,13 @@ inline unsigned char UpperHeight(unsigned char a, unsigned char b) { return a > 
 // src: PC_PDB_2019 0x1424fa400
 void GetConnectedCoverHeight(const BSNavmesh* apNavmesh, unsigned short ausCoverEdgeStartIndex,
     unsigned short ausCoverEdgeEndIndex, unsigned auiDirection, unsigned char& arucMinHeight, unsigned char& arucMaxHeight) {
-    unsigned short current = ausCoverEdgeStartIndex;
-    arucMinHeight = apNavmesh->QCoverEdge(current).Height();
+    unsigned short uscurrentCoverEdgeIndex = ausCoverEdgeStartIndex;
+    arucMinHeight = apNavmesh->QCoverEdge(uscurrentCoverEdgeIndex).Height();
     arucMaxHeight = arucMinHeight;
-    while (current != ausCoverEdgeEndIndex) {
-        unsigned short next = FindConnectedCoverEdge(apNavmesh, current, auiDirection);
-        const BSNavmeshCoverEdge& edge = apNavmesh->QCoverEdge(current);
-        const BSNavmeshCoverEdge& neighbor = apNavmesh->QCoverEdge(next);
+    while (uscurrentCoverEdgeIndex != ausCoverEdgeEndIndex) {
+        unsigned short usnextCoverEdgeIndex = FindConnectedCoverEdge(apNavmesh, uscurrentCoverEdgeIndex, auiDirection);
+        const BSNavmeshCoverEdge& edge = apNavmesh->QCoverEdge(uscurrentCoverEdgeIndex);
+        const BSNavmeshCoverEdge& neighbor = apNavmesh->QCoverEdge(usnextCoverEdgeIndex);
         unsigned char height;
         if (edge.vertex[auiDirection] == neighbor.vertex[!auiDirection]) {
             height = LowerHeight(edge.Height(), neighbor.Height());
@@ -498,7 +498,7 @@ void GetConnectedCoverHeight(const BSNavmesh* apNavmesh, unsigned short ausCover
         }
         arucMinHeight = LowerHeight(arucMinHeight, height);
         arucMaxHeight = UpperHeight(arucMaxHeight, height);
-        current = next;
+        uscurrentCoverEdgeIndex = usnextCoverEdgeIndex;
     }
 }
 }

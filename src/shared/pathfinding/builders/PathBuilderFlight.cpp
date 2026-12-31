@@ -602,10 +602,10 @@ template <class T, class Allocator>
 template <class A0>
 void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
 {
-    T* p = static_cast<T*>(this->data) + aiStartIndex;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) T(aP0);
-        ++p;
+        ::new (ploc) T(aP0);
+        ++ploc;
     }
 }
 
@@ -1545,13 +1545,13 @@ bool BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_AddBack(Link
 {
     if (self->m_pHead || BSTList_CreateList_PathBuilderFlight(self))
     {
-        LinkNode* node = (LinkNode*)BSTList_CreateNode_PathBuilderFlight(self, aValue);
-        if (node)
+        LinkNode* pnewNode = (LinkNode*)BSTList_CreateNode_PathBuilderFlight(self, aValue);
+        if (pnewNode)
         {
-            node->m_pNext = self->m_pHead;
-            node->m_pPrev = self->m_pHead->m_pPrev;
-            self->m_pHead->m_pPrev->m_pNext = node;
-            self->m_pHead->m_pPrev = node;
+            pnewNode->m_pNext = self->m_pHead;
+            pnewNode->m_pPrev = self->m_pHead->m_pPrev;
+            self->m_pHead->m_pPrev->m_pNext = pnewNode;
+            self->m_pHead->m_pPrev = pnewNode;
             return true;
         }
     }
@@ -1916,10 +1916,10 @@ struct BSPathingNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void BSPathingNodeArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathingNode* item = &static_cast<BSPathingNode*>(data)[aiStartIndex];
+    BSPathingNode* ploc = &static_cast<BSPathingNode*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->BSPathingNode_dtor();
-        ++item;
+        ploc->BSPathingNode_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_DestructItems

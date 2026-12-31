@@ -17,10 +17,10 @@ __m128 _TableEncodeGamma22(const __m128& v)
 
     for (int i = 0; i < 4; ++i)
     {
-        float x = sqrtf(f[i]) * 254.0f;
-        unsigned int tmp = static_cast<unsigned int>(x);
+        float f2 = sqrtf(f[i]) * 254.0f;
+        unsigned int tmp = static_cast<unsigned int>(f2);
         unsigned int i2 = std::min(tmp, 254u);
-        f[i] = g_fEncodeGamma22[i2] + (g_fEncodeGamma22[i2 + 1] - g_fEncodeGamma22[i2]) * (x - static_cast<float>(i2));
+        f[i] = g_fEncodeGamma22[i2] + (g_fEncodeGamma22[i2 + 1] - g_fEncodeGamma22[i2]) * (f2 - static_cast<float>(i2));
     }
 
     return _mm_loadu_ps(f);

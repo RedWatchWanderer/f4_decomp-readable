@@ -5288,11 +5288,11 @@ extern "C" void BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert(voi
 extern "C" int32_t SortedInsert_CombatThreat(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t index = FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool(arArray, arValue, arFunctor, &local);
-    if (index != -1) {
-        BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert(arArray, (uint32_t)index, arValue);
+    int32_t uiindex = FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool(arArray, arValue, arFunctor, &local);
+    if (uiindex != -1) {
+        BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert(arArray, (uint32_t)uiindex, arValue);
     }
-    return index;
+    return uiindex;
 }
 }   // namespace ns_SortedInsert_CombatThreat
 
@@ -7973,18 +7973,18 @@ struct UintNiPointerCombatThreatEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintNiPointerCombatThreatEntry* UintNiPointerCombatThreatEntryKernel::GetNewEntry(UintNiPointerCombatThreatEntry* apTable)
 {
-    UintNiPointerCombatThreatEntry* entry = nullptr;
+    UintNiPointerCombatThreatEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatThreat
 
@@ -8465,9 +8465,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(Arg* a, Arg* b, Arg*
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_CombatThreat(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_CombatThreat
 

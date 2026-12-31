@@ -752,23 +752,23 @@ public:
 // src: PC_PDB_2019 0x1403080b0
 LOCK_LEVEL BGSTerminal::GetHackDifficultyLockLevel(TESObjectREFR* apRef)
 {
-    REFR_LOCK* lock = apRef->GetLock();
-    int difficulty = kLockLevel_Unlocked;
-    if (lock != nullptr)
+    REFR_LOCK* plock = apRef->GetLock();
+    int ilevel = kLockLevel_Unlocked;
+    if (plock != nullptr)
     {
-        difficulty = lock->GetLockLevel(apRef);
-        if (lock->IsLeveled())
+        ilevel = plock->GetLockLevel(apRef);
+        if (plock->IsLeveled())
         {
             const unsigned short level = apRef ? apRef->GetCalcLevel(false) : pPlayer_2->GetLevel();
             const int maxDifficulty = kLockLevel_VeryHard;
             const int adjustment = static_cast<int>(static_cast<unsigned int>(
                 fHackLevelMult.uValue.f * level));
-            difficulty += adjustment;
-            if (difficulty > maxDifficulty)
-                difficulty = maxDifficulty;
+            ilevel += adjustment;
+            if (ilevel > maxDifficulty)
+                ilevel = maxDifficulty;
         }
     }
-    return static_cast<LOCK_LEVEL>(difficulty);
+    return static_cast<LOCK_LEVEL>(ilevel);
 }
 }   // namespace ns_BGSTerminal_GetHackDifficultyLockLevel
 
@@ -1040,18 +1040,18 @@ bool TESObjectREFR_HasFreeMarker(Object* reference, bool flag);
 
 bool BGSTerminal_IsTerminalRefInUse(Object* apRef)
 {
-    bool result = false;
+    bool bretval = false;
     if (apRef != 0)
     {
-        Object* linked = TESObjectREFR_GetLinkedRef(apRef, 0);
-        if (linked != 0 && TESObjectREFR_IsFurniture(linked))
+        Object* plinkedref = TESObjectREFR_GetLinkedRef(apRef, 0);
+        if (plinkedref != 0 && TESObjectREFR_IsFurniture(plinkedref))
         {
-            bool keep = TESObjectREFR_HasFreeMarker(linked, true);
+            bool keep = TESObjectREFR_HasFreeMarker(plinkedref, true);
             if (!keep)
-                result = true;
+                bretval = true;
         }
     }
-    return result;
+    return bretval;
 }
 }   // namespace ns_BGSTerminal_IsTerminalRefInUse
 
@@ -1506,15 +1506,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote(FormReference<BGSNote>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSNote*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")

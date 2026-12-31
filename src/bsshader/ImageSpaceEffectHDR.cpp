@@ -312,37 +312,37 @@ bool ImageSpaceEffectHDR::UpdateParams(ImageSpaceEffectParam*)
     }
 
     const ImageSpaceManager& settings = *ImageSpaceManager_pInstance;
-    float saturation = settings.cinematic.saturation;
-    float brightness = settings.cinematic.brightness;
-    float contrast = settings.cinematic.contrast;
-    float tintAmount = settings.tint.amount;
-    float red = settings.tint.r, green = settings.tint.g, blue = settings.tint.b;
-    float fadeAmount = settings.fade.amount;
-    float fadeRed = settings.fade.r, fadeGreen = settings.fade.g, fadeBlue = settings.fade.b;
+    float fsaturation = settings.cinematic.saturation;
+    float fbrightness = settings.cinematic.brightness;
+    float fcontrast = settings.cinematic.contrast;
+    float ftinta = settings.tint.amount;
+    float ftintr = settings.tint.r, ftintg = settings.tint.g, ftintb = settings.tint.b;
+    float ffadea = settings.fade.amount;
+    float fadeRed = settings.fade.r, fadeGreen = settings.fade.g, ffadeb = settings.fade.b;
 
-    float blur = settings.hdr.bloomBlurRadius;
-    float threshold = settings.hdr.receiveBloomThreshold;
-    float white = settings.hdr.white;
-    float strength = settings.hdr.eyeAdaptStrength;
-    if (blur > 1.0f)
-        blur = 0.02f;
+    float fTonemapE = settings.hdr.bloomBlurRadius;
+    float fautoexposuremax = settings.hdr.receiveBloomThreshold;
+    float fautoexposuremin = settings.hdr.white;
+    float fmiddlegray = settings.hdr.eyeAdaptStrength;
+    if (fTonemapE > 1.0f)
+        fTonemapE = 0.02f;
     ImageSpaceEffectParam* pass;
-    if (fadeAmount > 0.0f) {
+    if (ffadea > 0.0f) {
         pass = effectParamList.data[3];
-        ImageSpaceShaderParam_SetPixelConstant_2(pass, 4, fadeRed, fadeGreen, fadeBlue, fadeAmount);
+        ImageSpaceShaderParam_SetPixelConstant_2(pass, 4, fadeRed, fadeGreen, ffadeb, ffadea);
     } else {
         pass = effectParamList.data[2];
     }
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, threshold, white, strength, blur);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, saturation, 0.0f, contrast, brightness);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, red, green, blue, tintAmount);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, fautoexposuremax, fautoexposuremin, fmiddlegray, fTonemapE);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, fsaturation, 0.0f, fcontrast, fbrightness);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, ftintr, ftintg, ftintb, ftinta);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 3, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
 
     ImageSpaceEffectParam* adapt = effectParamList.data[8];
-    float frameTime = BSShaderManager_St_fTimerValues_1;
+    float timer = BSShaderManager_St_fTimerValues_1;
     ImageSpaceShaderParam_SetBlurClearMode(adapt);
-    float fraction = 1.0f - powf(1.0f - ImageSpaceManager_pInstance->hdr.eyeAdaptSpeed * 0.01f, frameTime * 30.0f);
-    ImageSpaceShaderParam_SetPixelConstant_2(adapt, 1, 0.0f, 0.0f, fraction, fraction);
+    float fadaptspeed = 1.0f - powf(1.0f - ImageSpaceManager_pInstance->hdr.eyeAdaptSpeed * 0.01f, timer * 30.0f);
+    ImageSpaceShaderParam_SetPixelConstant_2(adapt, 1, 0.0f, 0.0f, fadaptspeed, fadaptspeed);
     return true;
 }
 }   // namespace ns_ImageSpaceEffectHDR_UpdateParams

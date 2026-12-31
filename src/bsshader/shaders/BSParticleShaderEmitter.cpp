@@ -616,27 +616,27 @@ class BSParticleShaderCollisionEmitter {
 bool BSParticleShaderCollisionEmitter::Generate(bool abWorldSpace, NiPoint3 &arOutPosition,
                                                 NiPoint3 &arOutNormal) {
     if (Objects.m_usSize > 0u) {
-        NiNode *node;
+        NiNode *pbone;
         do {
             const unsigned draw = BSRandom::UnsignedInt(~0u);
             const auto &list = Objects;
-            node = list.m_pBase[draw % list.m_usSize].m_pObject;
-        } while (!node);
+            pbone = list.m_pBase[draw % list.m_usSize].m_pObject;
+        } while (!pbone);
 
-        if (node->m_kChildren.m_usESize > 0u && node->m_pkParent) {
-            const NiNode *parent = node->m_pkParent;
+        if (pbone->m_kChildren.m_usESize > 0u && pbone->m_pkParent) {
+            const NiNode *pbone2 = pbone->m_pkParent;
             const float nodeWeight = BSRandom::Float0To1();
             const float parentWeight = 1.0f - nodeWeight;
-            const NiPoint3 weightedParent = parent->m_kWorld.m_Translate * parentWeight;
-            const NiPoint3 weightedNode = node->m_kWorld.m_Translate * nodeWeight;
+            const NiPoint3 weightedParent = pbone2->m_kWorld.m_Translate * parentWeight;
+            const NiPoint3 weightedNode = pbone->m_kWorld.m_Translate * nodeWeight;
             arOutPosition = NiPoint3(weightedNode.x + weightedParent.x, weightedParent.y + weightedNode.y,
                                      weightedNode.z + weightedParent.z);
 
             arOutNormal = NiPoint3(randomSigned(), 0.0f, randomSigned());
             arOutNormal.Unitize();
-            arOutNormal = node->m_kWorld.m_Rotate * arOutNormal;
+            arOutNormal = pbone->m_kWorld.m_Rotate * arOutNormal;
         } else {
-            arOutPosition = node->m_kWorld.m_Translate;
+            arOutPosition = pbone->m_kWorld.m_Translate;
             arOutNormal = NiPoint3(randomSigned(), randomSigned(), randomSigned());
             arOutNormal.Unitize();
         }
@@ -1276,12 +1276,12 @@ public:
 
 void BSFlattenedBoneSmartRef_ClearRef(uint64_t self)
 {
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value91 == 0)) {
-        const uint32_t atomicValue171 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value91)->value));
+    const uint64_t pobj = *reinterpret_cast<const uint64_t*>(self);
+    if (!(pobj == 0)) {
+        const uint32_t atomicValue171 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pobj)->value));
         if (!(atomicValue171 != 0)) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value91);
-            reinterpret_cast<DispatchInterface_1f*>(value91)->Invoke();
+            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(pobj);
+            reinterpret_cast<DispatchInterface_1f*>(pobj)->Invoke();
         }
         const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self);
         if (!(value341 == 0)) {
@@ -1602,9 +1602,9 @@ struct Counted {
 // Adds a reference to the object the holder points to, if any.
 void BSFlattenedBoneSmartRef_IncRef(Counted** holder)
 {
-    Counted* object = *holder;
-    if (object) {
-        _InterlockedIncrement(&object->refCount);
+    Counted* pobj = *holder;
+    if (pobj) {
+        _InterlockedIncrement(&pobj->refCount);
     }
 }
 

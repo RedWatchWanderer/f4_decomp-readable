@@ -81,17 +81,17 @@ struct Object
 
 void* BGSPackageDataList_GetByUID(Object* object, uint8_t key)
 {
-    void* result = nullptr;
+    void* presult = nullptr;
     uint16_t count = object->count;
     for (uint32_t i = 0; i < count; ++i)
     {
         if (object->keys[i] == key)
         {
-            result = object->values[i];
+            presult = object->values[i];
             i = count;
         }
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x1406a7160  shared/ai/BGSNamedPackageData.cpp:242
@@ -110,22 +110,22 @@ struct PackageDataList
 void BGSPackageDataList_Remove(PackageDataList* list, PackageData* entry)
 {
     const uint32_t count = list->count;
-    uint32_t index = 0;
+    uint32_t i = 0;
     if (count)
     {
         PackageData** entries = list->entries;
         do
         {
-            if (entries[index] == entry)
+            if (entries[i] == entry)
                 goto removeEntry;
-        } while (++index < count);
+        } while (++i < count);
         return;
 
     removeEntry:
-        for (uint32_t next = index + 1; next < list->count; ++next)
+        for (uint32_t j = i + 1; j < list->count; ++j)
         {
-            list->entries[next - 1] = list->entries[next];
-            list->entryFlags[next - 1] = list->entryFlags[next];
+            list->entries[j - 1] = list->entries[j];
+            list->entryFlags[j - 1] = list->entryFlags[j];
         }
         delete entry;
         --list->count;
@@ -148,23 +148,23 @@ public:
 // src: PC_PDB_2019 0x1406a71f0
 void BGSPackageDataList::RemoveByUID(unsigned char aiUid)
 {
-    uint32_t index = 0;
-    while (index < uiDataSize)
+    uint32_t i = 0;
+    while (i < uiDataSize)
     {
-        if (pUIDsA[index] == aiUid)
+        if (pUIDsA[i] == aiUid)
         {
-            IPackageData* data = pDataA[index];
-            for (uint32_t i = index + 1; i < uiDataSize; ++i)
+            IPackageData* data = pDataA[i];
+            for (uint32_t j = i + 1; j < uiDataSize; ++j)
             {
-                pDataA[i - 1] = pDataA[i];
-                pUIDsA[i - 1] = pUIDsA[i];
+                pDataA[j - 1] = pDataA[j];
+                pUIDsA[j - 1] = pUIDsA[j];
             }
             if (data)
                 delete data;
             --uiDataSize;
             return;
         }
-        ++index;
+        ++i;
     }
 }
 }   // namespace ns_BGSPackageDataList_RemoveByUID
@@ -180,17 +180,17 @@ struct List {
 };
 bool BGSPackageDataList_SetByUID(List* self, uint8_t uid, Data* value)
 {
-    bool found = false;
+    bool bfound = false;
     for (unsigned int i = 0; i < self->count; ++i) {
         if (self->uids[i] == uid) {
             if (self->items[i])
                 self->items[i]->Destroy(1);
             self->items[i] = value;
-            found = true;
+            bfound = true;
             i = self->count;
         }
     }
-    return found;
+    return bfound;
 }
 
 // @f4 0x1406a74d0  shared/ai/BGSNamedPackageData.cpp:326
@@ -395,9 +395,9 @@ struct BGSPackageDataList
 
 void BGSPackageDataList::RemapInterruptData(unsigned int aeTargetData, unsigned int aeLocationData, const unsigned int* ahRef)
 {
-    for (unsigned int index = 0; index < uiDataSize; ++index)
+    for (unsigned int i = 0; i < uiDataSize; ++i)
     {
-        IPackageData* element = items[index];
+        IPackageData* element = items[i];
         if (element != 0)
         {
             unsigned int argument = *ahRef;

@@ -448,9 +448,9 @@ void VatsEffectControl::Disable(bool abClearTargets)
         ClearTargets();
     }
     VatsEffectControl_bEffectEnabled = 0;
-    Flag* flag = LocalGetFlag();
-    if (flag) {
-        flag->enabled = 0;
+    Flag* peffect = LocalGetFlag();
+    if (peffect) {
+        peffect->enabled = 0;
     }
 }
 }   // namespace ns_VatsEffectControl_Disable
@@ -1350,17 +1350,17 @@ void AccumulateSceneWithoutSkinnedDecals(SceneOperation* apCamera, NiAVObject* p
     if (!pCurrentTarget)
         return;
 
-    SceneNode* node = pCurrentTarget->AsNode();
-    if (node)
+    SceneNode* pnode = pCurrentTarget->AsNode();
+    if (pnode)
     {
-        const uint32_t childSlots = node->childSlots;
-        if (childSlots)
+        const uint32_t childCount = pnode->childSlots;
+        if (childCount)
         {
             size_t index = 0;
-            size_t remaining = childSlots;
+            size_t remaining = childCount;
             do
             {
-                pCurrentTarget = *reinterpret_cast<NiAVObject**>(reinterpret_cast<unsigned char*>(node->children) + index);
+                pCurrentTarget = *reinterpret_cast<NiAVObject**>(reinterpret_cast<unsigned char*>(pnode->children) + index);
                 if (!pCurrentTarget || pCurrentTarget->GetType() != &BGSDecalNode_ms_RTTI)
                     BSShaderUtil_AccumulateScene(apCamera, pCurrentTarget, arCuller, false);
                 index += sizeof(NiAVObject*);
@@ -3996,14 +3996,14 @@ uint64_t VatsEffectTarget_GeometrySegmentState_dtor(uint64_t self)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSGeometrySegmentData_operator_assign_VatsEffectControl(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;

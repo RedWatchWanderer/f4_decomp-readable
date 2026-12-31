@@ -31,7 +31,7 @@ struct NiStringsExtraData
 void NiStringsExtraData::NiStringsExtraData_CopyMembers(NiStringsExtraData* pDest,void* kCloning)
 {
     unsigned int i;
-    size_t length;
+    size_t uiLen;
     NiExtraData_CopyMembers(pDest,kCloning);
     if(m_ppcValue && m_uiSize>0)
     {
@@ -41,9 +41,9 @@ void NiStringsExtraData::NiStringsExtraData_CopyMembers(NiStringsExtraData* pDes
         {
             if(m_ppcValue[i])
             {
-                length=strlen(m_ppcValue[i])+1;
-                pDest->m_ppcValue[i]=static_cast<char*>(NiMalloc_uint64(length));
-                strcpy_s(pDest->m_ppcValue[i],length,m_ppcValue[i]);
+                uiLen=strlen(m_ppcValue[i])+1;
+                pDest->m_ppcValue[i]=static_cast<char*>(NiMalloc_uint64(uiLen));
+                strcpy_s(pDest->m_ppcValue[i],uiLen,m_ppcValue[i]);
             }
             else pDest->m_ppcValue[i]=0;
         }
@@ -394,9 +394,9 @@ void NiStringsExtraData::SetArray(uint32_t uiSize, const char** ppcValue) {
         m_ppcValue = (char**)NiMalloc(sizeof(char*) * uiSize);
         for (uint32_t i = 0; i < uiSize; ++i) {
             if (ppcValue[i]) {
-                size_t len = strlen(ppcValue[i]) + 1;
-                m_ppcValue[i] = (char*)NiMalloc(len);
-                strcpy_s(m_ppcValue[i], len, ppcValue[i]);
+                size_t uiLen = strlen(ppcValue[i]) + 1;
+                m_ppcValue[i] = (char*)NiMalloc(uiLen);
+                strcpy_s(m_ppcValue[i], uiLen, ppcValue[i]);
             } else {
                 m_ppcValue[i] = 0;
             }
@@ -429,9 +429,9 @@ bool NiStringsExtraData::NiStringsExtraData_SetValue(uint32_t uiIndex, const cha
             m_ppcValue[uiIndex] = 0;
         }
         if (pcValue && strlen(pcValue)) {
-            size_t size = strlen(pcValue) + 1;
-            m_ppcValue[uiIndex] = static_cast<char*>(NiMalloc_uint64(size));
-            strcpy_s(m_ppcValue[uiIndex], size, pcValue);
+            size_t uiLen = strlen(pcValue) + 1;
+            m_ppcValue[uiIndex] = static_cast<char*>(NiMalloc_uint64(uiLen));
+            strcpy_s(m_ppcValue[uiIndex], uiLen, pcValue);
         }
         return true;
     }

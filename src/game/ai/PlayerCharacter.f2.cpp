@@ -757,14 +757,14 @@ extern float fLowHealthIModTimer;
 
 bool PlayerCharacter_UpdateLowHealthIMod(PlayerCharacter* object, float afHealthPct)
 {
-    bool enabled = bLowHealthIModEnabled_uValue_str != 0 && afHealthPct <= fPlayerHealthHeartbeatSlow_uValue_str;
-    if (enabled != bshouldPlayLowHealthIMod)
+    bool btemp = bLowHealthIModEnabled_uValue_str != 0 && afHealthPct <= fPlayerHealthHeartbeatSlow_uValue_str;
+    if (btemp != bshouldPlayLowHealthIMod)
     {
-        bshouldPlayLowHealthIMod = enabled;
-        if (enabled)
+        bshouldPlayLowHealthIMod = btemp;
+        if (btemp)
             fLowHealthIModTimer = real_bf800000;
     }
-    return enabled;
+    return btemp;
 }
 }   // namespace ns_PlayerCharacter_UpdateLowHealthIMod
 
@@ -2618,15 +2618,15 @@ public:
 // src: PC_PDB_2019 0x140ec9100
 int lambda_09d1b6570448e4977e391e4cdb580d88::operator()(TESObjectCELL* arCell) const
 {
-    const CellCoord kCellCoord(arCell->GetDataX(), arCell->GetDataY());
-    const NiPoint3 kClosestPoint(
-        (kCellCoord.x > pkCenterCell->x) ? static_cast<float>(kCellCoord.x << 12)
-            : ((kCellCoord.x < pkCenterCell->x) ? static_cast<float>((kCellCoord.x + 1) << 12) : pkPosition->x),
-        (kCellCoord.y > pkCenterCell->y) ? static_cast<float>(kCellCoord.y << 12)
-            : ((kCellCoord.y < pkCenterCell->y) ? static_cast<float>((kCellCoord.y + 1) << 12) : pkPosition->y),
+    const CellCoord cellCoord(arCell->GetDataX(), arCell->GetDataY());
+    const NiPoint3 cellClosestPoint(
+        (cellCoord.x > pkCenterCell->x) ? static_cast<float>(cellCoord.x << 12)
+            : ((cellCoord.x < pkCenterCell->x) ? static_cast<float>((cellCoord.x + 1) << 12) : pkPosition->x),
+        (cellCoord.y > pkCenterCell->y) ? static_cast<float>(cellCoord.y << 12)
+            : ((cellCoord.y < pkCenterCell->y) ? static_cast<float>((cellCoord.y + 1) << 12) : pkPosition->y),
         pkPosition->z);
 
-    if ((kClosestPoint - *pkPosition).SqrXYLength() <= *pfRadius * *pfRadius)
+    if ((cellClosestPoint - *pkPosition).SqrXYLength() <= *pfRadius * *pfRadius)
         return PlayerCharacter_lambda_50357a28_operator_call(pkVisitor, arCell);
 
     return 1;

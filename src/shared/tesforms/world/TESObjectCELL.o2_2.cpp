@@ -168,15 +168,15 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_FOCollisionListener(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* arg, uint32_t type)
 {
-    uint8_t typeMatch = (type == 0x10);
+    uint8_t sizeMatch = (type == 0x10);
     uint64_t value = arg->unk00;
-    uint8_t match;
+    uint8_t addrMatch;
     if (value == self->unk18 && (value == 0 || arg->unk08 == self->unk20)) {
-        match = 1;
+        addrMatch = 1;
     } else {
-        match = 0;
+        addrMatch = 0;
     }
-    if (typeMatch && match) {
+    if (sizeMatch && addrMatch) {
         return 1;
     }
     return 0;

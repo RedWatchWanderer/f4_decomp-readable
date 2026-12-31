@@ -379,13 +379,13 @@ uint32_t BGSCompoundSoundDef_DoAudibilityTest(uint64_t self, float afDistance)
         float value1;
         uint8_t value2;
     };
-    LocalHelperState1 localState1;
+    LocalHelperState1 kfunctor;
     uint64_t localState2;
-    localState1.value1 = afDistance;
-    localState1.value2 = 0;
-    localState2 = reinterpret_cast<uintptr_t>(&localState1);
+    kfunctor.value1 = afDistance;
+    kfunctor.value2 = 0;
+    localState2 = reinterpret_cast<uintptr_t>(&kfunctor);
     BSTScatterTableBase_ForEachImpl_AudibilityTestFunctor((self + 0x20), reinterpret_cast<uintptr_t>(&localState2));
-    const uint8_t value22 = localState1.value2;
+    const uint8_t value22 = kfunctor.value2;
     return static_cast<uint32_t>(value22);
 }
 
@@ -3013,9 +3013,9 @@ template <>
 void BSTArray<BSAudioMonitor::Request, BSTSmallArrayHeapAllocator<24>>::ConstructDefaultItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
-    BSAudioMonitor::Request* next = static_cast<BSAudioMonitor::Request*>(GetData()) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSAudioMonitor::Request;
+    BSAudioMonitor::Request* ploc = static_cast<BSAudioMonitor::Request*>(GetData()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSAudioMonitor::Request;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSAudioMonitor
 
@@ -3297,22 +3297,22 @@ struct ScatterTable
 
 Bucket* BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(ScatterTable* table, Bucket* apTable)
 {
-    Bucket* freeBucket = 0;
+    Bucket* presult = 0;
     if (table->freeCount)
     {
         const uint32_t mask = table->capacity - 1;
         do
         {
             table->freeHint = (table->freeHint - 1) & mask;
-            Bucket* bucket = apTable + table->freeHint;
-            if (!bucket->next)
+            Bucket* pentry = apTable + table->freeHint;
+            if (!pentry->next)
             {
-                freeBucket = bucket;
+                presult = pentry;
             }
-        } while (!freeBucket);
+        } while (!presult);
         --table->freeCount;
     }
-    return freeBucket;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy
 

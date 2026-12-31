@@ -1071,22 +1071,22 @@ extern "C" void BSXAudio2StreamState_OnPacketReady(BSXAudio2StreamState* self, S
     local.ptr = arPacket;
     local.count = 1;
     BSTEventSource_BSXAudio2StreamEvent_Notify(&self->unk08, &local);
-    uint32_t edx = self->uiCurrentDataOffset;
-    uint32_t ecx = arPacket->uiPlaybackBufferUtilization + edx;
+    uint32_t uithisPacketStart = self->uiCurrentDataOffset;
+    uint32_t uithisPacketEnd = arPacket->uiPlaybackBufferUtilization + uithisPacketStart;
     if (self->LoopState == Prologue) {
         uint32_t eax2 = self->uiLoopStartDataOffset;
-        if (edx <= eax2 && ecx > eax2) {
+        if (uithisPacketStart <= eax2 && uithisPacketEnd > eax2) {
             self->LoopState = Active;
         }
     }
     if (self->LoopState == Active) {
         uint32_t eax3 = self->uiLoopEndDataOffset;
-        if (edx < eax3 && ecx >= eax3) {
+        if (uithisPacketStart < eax3 && uithisPacketEnd >= eax3) {
             self->uiCurrentDataOffset = self->uiLoopStartDataOffset;
             return;
         }
     }
-    self->uiCurrentDataOffset = ecx;
+    self->uiCurrentDataOffset = uithisPacketEnd;
 }
 }   // namespace ns_BSXAudio2StreamState_OnPacketReady
 
@@ -1326,19 +1326,19 @@ extern "C" uint32_t BSXAudio2StreamState_GetActivePacketCount(BSXAudio2StreamSta
 {
     uint8_t* begin = self->unk60;
     uint8_t* end = begin + 0x18;
-    uint32_t count = 0;
+    uint32_t uiactivePackets = 0;
     if (begin != end) {
         do {
             Elem* elem = *reinterpret_cast<Elem**>(begin);
             uint32_t v = elem->flags;
             v = v >> 1;
             if (static_cast<uint8_t>(v) & 1) {
-                ++count;
+                ++uiactivePackets;
             }
             begin += 8;
         } while (begin != end);
     }
-    return count;
+    return uiactivePackets;
 }
 }   // namespace ns_BSXAudio2StreamState_GetActivePacketCount
 
@@ -3702,18 +3702,18 @@ struct BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntry* BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntryKernel::GetNewEntry(BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntry* apTable)
 {
-    BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntry* entry = nullptr;
+    BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSXAudio2DataSrc
 

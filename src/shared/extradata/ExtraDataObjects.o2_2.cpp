@@ -1301,13 +1301,13 @@ REF_ACTIVATE_DATA* GetActivateDataFromList(TESObjectREFR* apRef, BSSimpleList<RE
     if (apList == NULL)
         return NULL;
 
-    BSSimpleList<REF_ACTIVATE_DATA*>* node = apList;
-    while (node && (node->m_pkNext || node->m_item))
+    BSSimpleList<REF_ACTIVATE_DATA*>* plist = apList;
+    while (plist && (plist->m_pkNext || plist->m_item))
     {
-        REF_ACTIVATE_DATA* item = node->m_item;
-        if (item->hActivateRef.m_handle.m_handle == href.m_handle.m_handle)
-            return item;
-        node = node->m_pkNext;
+        REF_ACTIVATE_DATA* pdata = plist->m_item;
+        if (pdata->hActivateRef.m_handle.m_handle == href.m_handle.m_handle)
+            return pdata;
+        plist = plist->m_pkNext;
     }
     return NULL;
 }
@@ -2212,10 +2212,10 @@ struct KeyCollector
 
 int32_t ExtraDataObjects_lambda_eee3c07a_operator_call(KeyCollector* collector, const KeySource* apColObj)
 {
-    const Key key = apColObj->bhkNPCollisionObject_GetBodyId();
-    if (collector->filter->Find(key) != -1)
+    const Key childBodyId = apColObj->bhkNPCollisionObject_GetBodyId();
+    if (collector->filter->Find(childBodyId) != -1)
     {
-        collector->matches->Append(hkContainerHeapAllocator_s_alloc, key);
+        collector->matches->Append(hkContainerHeapAllocator_s_alloc, childBodyId);
     }
     return BSVisit::Continue;
 }
@@ -5673,10 +5673,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 
 bool BGSLoadGameBuffer_LoadFormID_BGSKeyword_ExtraDataObjects(void* a_stream, BGSKeyword** a_spell)
 {
-	uint32_t formID = 0;
-	bool result = BGSLoadGameBuffer_LoadFormID(a_stream, &formID);
-	*a_spell = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(formID));
-	return result;
+	uint32_t iformID = 0;
+	bool bresult = BGSLoadGameBuffer_LoadFormID(a_stream, &iformID);
+	*a_spell = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(iformID));
+	return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSKeyword_ExtraDataObjects
 
@@ -5688,10 +5688,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 
 bool BGSLoadGameBuffer_LoadFormID_BGSKeyword_ExtraDataObjects_2(void* a_stream, BGSKeyword** a_spell)
 {
-	uint32_t formID = 0;
-	bool result = BGSLoadGameBuffer_LoadFormID(a_stream, &formID);
-	*a_spell = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(formID));
-	return result;
+	uint32_t iformID = 0;
+	bool bresult = BGSLoadGameBuffer_LoadFormID(a_stream, &iformID);
+	*a_spell = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(iformID));
+	return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSKeyword_ExtraDataObjects_2
 
@@ -5719,10 +5719,10 @@ struct BGSLoadGameBuffer
 
 bool BGSLoadGameBuffer::LoadFormID(BGSProjectile** a_projectile)
 {
-	uint32_t formID = 0;
-	bool ok = BGSLoadGameBuffer_LoadFormID(&formID);
-	*a_projectile = dynamic_cast<BGSProjectile*>(TESForm_GetFormByNumericID(formID));
-	return ok;
+	uint32_t iformID = 0;
+	bool bresult = BGSLoadGameBuffer_LoadFormID(&iformID);
+	*a_projectile = dynamic_cast<BGSProjectile*>(TESForm_GetFormByNumericID(iformID));
+	return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSProjectile
 
@@ -5734,10 +5734,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 
 bool BGSLoadGameBuffer_LoadFormID_BGSSoundOutput_ExtraDataObjects(void* a_stream, BGSSoundOutput** a_spell)
 {
-	uint32_t formID = 0;
-	bool result = BGSLoadGameBuffer_LoadFormID(a_stream, &formID);
-	*a_spell = dynamic_cast<BGSSoundOutput*>(TESForm_GetFormByNumericID(formID));
-	return result;
+	uint32_t iformID = 0;
+	bool bresult = BGSLoadGameBuffer_LoadFormID(a_stream, &iformID);
+	*a_spell = dynamic_cast<BGSSoundOutput*>(TESForm_GetFormByNumericID(iformID));
+	return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSSoundOutput_ExtraDataObjects
 
@@ -5754,10 +5754,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 
 bool BGSLoadGameBuffer_LoadFormID_BGSVoiceType(void* a_stream, BGSVoiceType** a_spell)
 {
-	uint32_t formID = 0;
-	bool result = BGSLoadGameBuffer_LoadFormID(a_stream, &formID);
-	*a_spell = dynamic_cast<BGSVoiceType*>(TESForm_GetFormByNumericID(formID));
-	return result;
+	uint32_t iformID = 0;
+	bool bresult = BGSLoadGameBuffer_LoadFormID(a_stream, &iformID);
+	*a_spell = dynamic_cast<BGSVoiceType*>(TESForm_GetFormByNumericID(iformID));
+	return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSVoiceType
 
@@ -6283,11 +6283,11 @@ void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t required
 // Appends an 8-byte value, growing the buffer first when it would not fit.
 void BGSSaveGameBuffer::SaveSimpleData(uint64_t aData)
 {
-	uint32_t end = iBufferPosition + sizeof(uint64_t);
-	if (end > iBufferSize)
-		BGSSaveGameBuffer_ExpandBuffer(this, end);
+	uint32_t newSize = iBufferPosition + sizeof(uint64_t);
+	if (newSize > iBufferSize)
+		BGSSaveGameBuffer_ExpandBuffer(this, newSize);
 	*reinterpret_cast<uint64_t*>(Buffer + iBufferPosition) = aData;
-	iBufferPosition = end;
+	iBufferPosition = newSize;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_int64
 
@@ -6307,11 +6307,11 @@ void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t required
 // Appends an 8-byte value, growing the buffer first when it would not fit.
 void BGSSaveGameBuffer::SaveSimpleData(uint64_t aData)
 {
-	uint32_t end = iBufferPosition + sizeof(uint64_t);
-	if (end > iBufferSize)
-		BGSSaveGameBuffer_ExpandBuffer(this, end);
+	uint32_t newSize = iBufferPosition + sizeof(uint64_t);
+	if (newSize > iBufferSize)
+		BGSSaveGameBuffer_ExpandBuffer(this, newSize);
 	*reinterpret_cast<uint64_t*>(Buffer + iBufferPosition) = aData;
-	iBufferPosition = end;
+	iBufferPosition = newSize;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_unsigned_int64
 
@@ -7198,13 +7198,13 @@ void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* allocator, int32_t byt
 
 void* hkAllocateStack_hknpBodyId(int32_t n)
 {
-    StackAllocator* allocator = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    StackAllocator* mem = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     const int32_t bytes = (n * 4 + 127) & ~127;
-    char* start = allocator->cursor;
+    char* start = mem->cursor;
     char* next = start + bytes;
-    if (bytes > allocator->slabSize || next > allocator->end)
-        return hkLifoAllocator_allocateFromNewSlab(allocator, bytes);
-    allocator->cursor = next;
+    if (bytes > mem->slabSize || next > mem->end)
+        return hkLifoAllocator_allocateFromNewSlab(mem, bytes);
+    mem->cursor = next;
     return start;
 }
 }   // namespace ns_hkAllocateStack_hknpBodyId
@@ -10340,19 +10340,19 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 // src: reasoned name from the reference count update and zero-count cleanup.
 void** AssignIntrusiveReference(void** reference, void* apRhs)
 {
-    void* previous = *reference;
-    if (apRhs != previous) {
+    void* ptmp = *reference;
+    if (apRhs != ptmp) {
         if (apRhs) {
             _InterlockedIncrement(reinterpret_cast<long*>(
                 static_cast<unsigned char*>(apRhs) + 4));
         }
 
         *reference = apRhs;
-        if (previous && BSInputEnableLayer_DecRef(previous) == 0) {
+        if (ptmp && BSInputEnableLayer_DecRef(ptmp) == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, 0);
         }
     }
 
@@ -10577,16 +10577,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSLines_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -10635,12 +10635,12 @@ struct KeyComparator
 // src: reasoned name; three-way comparison built from the greater-than test.
 int KeyComparator::ArrayQuickSortFunctor_ExtraLinkedRef_LinkedRef_operator_call(const CompareKey* arP0, const CompareKey* arP1)
 {
-    int result = 0;
+    int iret = 0;
     if (IsGreater(arP0, arP1))
         return 1;
     if (IsGreater(arP1, arP0))
-        result = -1;
-    return result;
+        iret = -1;
+    return iret;
 }
 }   // namespace ns_ArrayQuickSortFunctor_ExtraLinkedRef_LinkedRef_operator_call
 

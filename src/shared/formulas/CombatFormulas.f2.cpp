@@ -305,12 +305,12 @@ float BSRandom_Float(float, float);
 
 float CombatFormulas_GetRandomBetween(float first, float second)
 {
-    float low = first < second ? first : second;
-    float high = first > second ? first : second;
-    if (low != high) {
-        return BSRandom_Float(low, high);
+    float fuseMin = first < second ? first : second;
+    float fuseMax = first > second ? first : second;
+    if (fuseMin != fuseMax) {
+        return BSRandom_Float(fuseMin, fuseMax);
     }
-    return low;
+    return fuseMin;
 }
 
 // @f4 0x140660850  shared/formulas/CombatFormulas.cpp:2053
@@ -336,24 +336,24 @@ public:
 // src: PC_PDB_2019 0x140660850
 float CombatFormulas::GetDeathForce(float afDamage, bool abRanged)
 {
-    float damageMin, damageMax, forceMin, forceMax;
+    float fdamageMin, fdamageMax, fforceMin, fforceMax;
     if (abRanged)
     {
-        damageMin = fDeathForceRangedDamageMin.uValue.f;
-        damageMax = fDeathForceRangedDamageMax.uValue.f;
-        forceMin = fDeathForceRangedForceMin.uValue.f;
-        forceMax = fDeathForceRangedForceMax.uValue.f;
+        fdamageMin = fDeathForceRangedDamageMin.uValue.f;
+        fdamageMax = fDeathForceRangedDamageMax.uValue.f;
+        fforceMin = fDeathForceRangedForceMin.uValue.f;
+        fforceMax = fDeathForceRangedForceMax.uValue.f;
     }
     else
     {
-        damageMin = fDeathForceDamageMin.uValue.f;
-        damageMax = fDeathForceDamageMax.uValue.f;
-        forceMin = fDeathForceForceMin.uValue.f;
-        forceMax = fDeathForceForceMax.uValue.f;
+        fdamageMin = fDeathForceDamageMin.uValue.f;
+        fdamageMax = fDeathForceDamageMax.uValue.f;
+        fforceMin = fDeathForceForceMin.uValue.f;
+        fforceMax = fDeathForceForceMax.uValue.f;
     }
-    float t = (fabsf(afDamage) - damageMin) / (damageMax - damageMin);
-    t = Min(1.0f,Max(t,0.0f));
-    return (forceMax - forceMin) * t + forceMin;
+    float fdamage = (fabsf(afDamage) - fdamageMin) / (fdamageMax - fdamageMin);
+    fdamage = Min(1.0f,Max(fdamage,0.0f));
+    return (fforceMax - fforceMin) * fdamage + fforceMin;
 }
 }   // namespace ns_CombatFormulas_GetDeathForce
 
@@ -421,10 +421,10 @@ extern float real_3f800000;
 
 float CombatFormulas_CalcExplosionPowerDistance(float first, float second, float third)
 {
-    float difference = real_3f800000 - third;
-    if (difference < 0.0f)
+    float fresult = real_3f800000 - third;
+    if (fresult < 0.0f)
         return 0.0f;
-    return sqrtf(difference) * (second - first) + first;
+    return sqrtf(fresult) * (second - first) + first;
 }
 
 // @f4 0x140660b60  shared/formulas/CombatFormulas.cpp:1129

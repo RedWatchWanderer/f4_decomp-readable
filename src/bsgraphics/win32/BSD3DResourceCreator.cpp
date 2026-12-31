@@ -231,18 +231,18 @@ private:
 // src: PC_PDB_2019 0x141d48fb0
 void BSD3DResourceCreator::EscalatePriorityForResource(const void* apResourcePtr, EscalationResourceId aResourceId)
 {
-    ResourceToEscalatePriority* request = freeEscalations.Next();
-    if (request) {
-        request->resourceId = aResourceId;
+    ResourceToEscalatePriority* pResourceToEscalate = freeEscalations.Next();
+    if (pResourceToEscalate) {
+        pResourceToEscalate->resourceId = aResourceId;
         switch (aResourceId) {
         case kBuffer:
-            request->buffer = static_cast<const BSGraphics::Buffer*>(apResourcePtr);
+            pResourceToEscalate->buffer = static_cast<const BSGraphics::Buffer*>(apResourcePtr);
             break;
         case kStructuredBuffer:
-            request->structuredBuffer = static_cast<const BSGraphics::StructuredBuffer*>(apResourcePtr);
+            pResourceToEscalate->structuredBuffer = static_cast<const BSGraphics::StructuredBuffer*>(apResourcePtr);
             break;
         }
-        pendingEscalations.Add(request);
+        pendingEscalations.Add(pResourceToEscalate);
     }
 }
 }   // namespace ns_BSD3DResourceCreator_EscalatePriorityForResource
@@ -2708,8 +2708,8 @@ namespace BSGraphics {
 // Creates a D3D11 structured buffer, optional UAV, SRV, and optional staging buffer, then frees initial data and
 // releases the creation reference.  // src: reasoned name
 void CreateStructuredBuffer(void*, CreateComputeBufferData* arRequestData) {
-    StructuredBuffer* buffer = arRequestData->buffer;
-    if (buffer->refCount > 1) {
+    StructuredBuffer* pbuffer = arRequestData->buffer;
+    if (pbuffer->refCount > 1) {
         D3D11_BUFFER_DESC desc;
         desc.ByteWidth = arRequestData->elementCount * arRequestData->elementSize;
         desc.Usage = arRequestData->isDynamic ? D3D11_USAGE_DYNAMIC : D3D11_USAGE_DEFAULT;
@@ -2721,13 +2721,13 @@ void CreateStructuredBuffer(void*, CreateComputeBufferData* arRequestData) {
         D3D11_SUBRESOURCE_DATA srd;
         srd.pSysMem = arRequestData->initialData;
 
-        GetD3DDevice()->CreateBuffer(&desc, arRequestData->initialData ? &srd : 0, &buffer->d3dBuffer);
+        GetD3DDevice()->CreateBuffer(&desc, arRequestData->initialData ? &srd : 0, &pbuffer->d3dBuffer);
 
         if (arRequestData->createUAV) {
-            GetD3DDevice()->CreateUnorderedAccessView(buffer->d3dBuffer, 0, &buffer->uav);
+            GetD3DDevice()->CreateUnorderedAccessView(pbuffer->d3dBuffer, 0, &pbuffer->uav);
         }
 
-        GetD3DDevice()->CreateShaderResourceView(buffer->d3dBuffer, 0, &buffer->srv);
+        GetD3DDevice()->CreateShaderResourceView(pbuffer->d3dBuffer, 0, &pbuffer->srv);
 
         if (arRequestData->createStaging) {
             D3D11_BUFFER_DESC readbackdesc;
@@ -2737,14 +2737,14 @@ void CreateStructuredBuffer(void*, CreateComputeBufferData* arRequestData) {
             readbackdesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE | D3D11_CPU_ACCESS_READ;
             readbackdesc.MiscFlags = D3D11_RESOURCE_MISC_BUFFER_STRUCTURED;
             readbackdesc.StructureByteStride = arRequestData->elementSize;
-            GetD3DDevice()->CreateBuffer(&readbackdesc, 0, &buffer->stagingBuffer);
+            GetD3DDevice()->CreateBuffer(&readbackdesc, 0, &pbuffer->stagingBuffer);
         }
     }
 
     void* initialData = arRequestData->initialData;
     GetMemoryManager()->Deallocate(initialData, false);
-    _InterlockedDecrement(&buffer->pendingCount);
-    BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, buffer);
+    _InterlockedDecrement(&pbuffer->pendingCount);
+    BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, pbuffer);
 }
 
 }
@@ -2775,8 +2775,8 @@ struct Cls_b {
 
 extern "C" void BSD3DResourceCreator_CreateTextureRequested(Cls_b* self, Cls_b* arRequestData)
 {
-    Cls* rdi = static_cast<Cls*>(arRequestData->unk00);
-    if (rdi->unk34 > 1) {
+    Cls* pTexture = static_cast<Cls*>(arRequestData->unk00);
+    if (pTexture->unk34 > 1) {
         int eax = BSGraphics_PresentBarrier;
         if (eax != 0) {
             do {
@@ -2785,11 +2785,11 @@ extern "C" void BSD3DResourceCreator_CreateTextureRequested(Cls_b* self, Cls_b* 
             } while (eax != 0);
         }
         void** vtbl = *reinterpret_cast<void***>(pDeviceProxy);
-        reinterpret_cast<void(*)(void*, void*, void*, void*)>(vtbl[5])(pDeviceProxy, arRequestData->unk10, arRequestData->unk08, &rdi->unk08);
-        BSGraphics_RegisterD3DTexture(rdi->unk08);
+        reinterpret_cast<void(*)(void*, void*, void*, void*)>(vtbl[5])(pDeviceProxy, arRequestData->unk10, arRequestData->unk08, &pTexture->unk08);
+        BSGraphics_RegisterD3DTexture(pTexture->unk08);
     }
-    _InterlockedDecrement(&rdi->refCount30);
-    BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, rdi);
+    _InterlockedDecrement(&pTexture->refCount30);
+    BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, pTexture);
 }
 }   // namespace ns_BSD3DResourceCreator_CreateTextureRequested
 
@@ -4017,49 +4017,49 @@ struct ReqQueue {
 };
 
 void target(const ReqDesc* apResourceToEscalate, ReqQueue* apDeferredRequestQueue) {
-    ReqNode* cur = apDeferredRequestQueue->head;
-    ReqNode* head = cur;
+    ReqNode* prequest = apDeferredRequestQueue->head;
+    ReqNode* pdeferredRequestHead = prequest;
     ReqNode* prev = nullptr;
-    ReqNode* escHead = nullptr;
+    ReqNode* pnewDeferredRequestHead = nullptr;
     ReqNode* escTail = nullptr;
-    while (cur) {
+    while (prequest) {
         switch (apResourceToEscalate->type) {
         case 0:
-            if (cur->type != 0 && cur->type != 5 && cur->type != 6) {
+            if (prequest->type != 0 && prequest->type != 5 && prequest->type != 6) {
                 goto next_node;
             }
             break;
         case 1:
-            if (cur->type != 2) {
+            if (prequest->type != 2) {
                 goto next_node;
             }
             break;
         default:
             goto next_node;
         }
-        if (cur->key == apResourceToEscalate->key) {
-            if (cur == head) {
-                head = cur->next;
+        if (prequest->key == apResourceToEscalate->key) {
+            if (prequest == pdeferredRequestHead) {
+                pdeferredRequestHead = prequest->next;
             }
             if (prev) {
-                prev->next = cur->next;
+                prev->next = prequest->next;
             }
             if (escTail) {
-                escTail->next = cur;
+                escTail->next = prequest;
             } else {
-                escHead = cur;
+                pnewDeferredRequestHead = prequest;
             }
-            escTail = cur;
-            cur = cur->next;
+            escTail = prequest;
+            prequest = prequest->next;
             continue;
         }
     next_node:
-        prev = cur;
-        cur = cur->next;
+        prev = prequest;
+        prequest = prequest->next;
     }
-    if (escHead) {
-        escTail->next = head;
-        apDeferredRequestQueue->head = escHead;
+    if (pnewDeferredRequestHead) {
+        escTail->next = pdeferredRequestHead;
+        apDeferredRequestQueue->head = pnewDeferredRequestHead;
         if (prev) {
             while (prev->next) {
                 prev = prev->next;
@@ -6279,12 +6279,12 @@ struct Ring
 
 void Ring::BSTLocklessQueue_PtrSingleProdCons_Add_BSGraphics(void* element)
 {
-    uint32_t tries = 0;
+    uint32_t sleeper = 0;
     while (((writeIndex + 1) & 0x7fff) == (readIndex & 0x7fff))
     {
-        if (tries < 10000)
+        if (sleeper < 10000)
         {
-            ++tries;
+            ++sleeper;
             Sleep(0);
         }
         else
@@ -8397,27 +8397,27 @@ struct LockFreeQueue {
 // src: reasoned name
 void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Next_Request() {
     for (;;) {
-        long head = readHead;
-        if (head == writeHead) {
+        long i = readHead;
+        if (i == writeHead) {
             return nullptr;
         }
-        if (_InterlockedCompareExchange(&readHead, head + 1, head) == head) {
-            void* item = items[head & 0x1fff];
-            items[head & 0x1fff] = nullptr;
+        if (_InterlockedCompareExchange(&readHead, i + 1, i) == i) {
+            void* pelement = items[i & 0x1fff];
+            items[i & 0x1fff] = nullptr;
             _mm_mfence();
-            long tail = readTail;
+            long j = readTail;
             if (!items[readTail & 0x1fff]) {
                 do {
                     if (readTail == readHead) {
                         break;
                     }
-                    if (_InterlockedCompareExchange(&readTail, tail + 1, tail) != tail) {
+                    if (_InterlockedCompareExchange(&readTail, j + 1, j) != j) {
                         break;
                     }
-                    tail = readTail;
+                    j = readTail;
                 } while (!items[readTail & 0x1fff]);
             }
-            return item;
+            return pelement;
         }
     }
 }
@@ -8438,26 +8438,26 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long reserved = ring->readReserveIndex;
+    long i = ring->readReserveIndex;
     for (;;) {
-        if (reserved == ring->publishIndex)
+        if (i == ring->publishIndex)
             return 0;
-        if (_InterlockedCompareExchange(&ring->readReserveIndex, reserved + 1, reserved) == reserved)
+        if (_InterlockedCompareExchange(&ring->readReserveIndex, i + 1, i) == i)
             break;
-        reserved = ring->readReserveIndex;
+        i = ring->readReserveIndex;
     }
-    void* item = ring->slots[reserved & 0x3f];
-    ring->slots[reserved & 0x3f] = 0;
+    void* pelement = ring->slots[i & 0x3f];
+    ring->slots[i & 0x3f] = 0;
     _mm_mfence();
-    long read = ring->readIndex;
+    long j = ring->readIndex;
     while (!ring->slots[ring->readIndex & 0x3f]) {
         if (ring->readIndex == ring->readReserveIndex)
             break;
-        if (_InterlockedCompareExchange(&ring->readIndex, read + 1, read) != read)
+        if (_InterlockedCompareExchange(&ring->readIndex, j + 1, j) != j)
             break;
-        read = ring->readIndex;
+        j = ring->readIndex;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_ResourceToEscalatePriority
 
@@ -8481,10 +8481,10 @@ void* Ring::BSTLocklessQueue_PtrSingleProdCons_Next_BSGraphics()
     {
         return NULL;
     }
-    void* item = items[read];
+    void* pelement = items[read];
     read = (read + 1) & 0x7fff;
     _mm_mfence();
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_Next_BSGraphics
 
@@ -9244,13 +9244,13 @@ bool D3DBufferHeap::BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_TryAlloc(
     {
         if (!current)
             BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_AllocateD3DBuffer();
-        Block* block = BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_AllocateBlock(apBuffer->size, 0x10);
-        if (block)
+        Block* pblock = BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_AllocateBlock(apBuffer->size, 0x10);
+        if (pblock)
         {
             apBuffer->owner = current;
             apBuffer->flag4d = true;
-            apBuffer->size = block->sizeAndFlags & 0x1fffffff;
-            apBuffer->field48 = block->field50;
+            apBuffer->size = pblock->sizeAndFlags & 0x1fffffff;
+            apBuffer->field48 = pblock->field50;
             result = true;
         }
     }

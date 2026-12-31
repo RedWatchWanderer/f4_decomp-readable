@@ -179,8 +179,8 @@ float TESRegionObject::GetDimension(bool abX, bool abY) const
 	if (!pForm)
 		return 0.0f;
 
-	TESBoundObject *pObject = dynamic_cast<TESBoundObject *>(pForm);
-	if (!pObject)
+	TESBoundObject *pbound = dynamic_cast<TESBoundObject *>(pForm);
+	if (!pbound)
 		return 0.0f;
 
 	float fXDim = 0.0f;

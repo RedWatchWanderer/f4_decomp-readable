@@ -21,18 +21,18 @@ public:
 // src: PC_PDB_2019 0x140749df0
 bool NavMesh::BelongsInGroup(FORM* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly)
 {
-    bool result = false;
+    bool bretval = false;
     if (apGroupFORM && apGroupFORM->form == formEnumString_2_iFormString) {
-        TESObjectCELL* cell = GetParentCell();
+        TESObjectCELL* pparentcell = GetParentCell();
         unsigned int groupType = apGroupFORM->iFormID;
         if (groupType == 6 || groupType - 8 <= 1) {
             if (groupType != 6 || abAllowParentGroups) {
-                if (cell->TESForm_FormIDMatchesWithoutIndex(apGroupFORM->flags))
-                    result = apGroupFORM->iFormID != 8;
+                if (pparentcell->TESForm_FormIDMatchesWithoutIndex(apGroupFORM->flags))
+                    bretval = apGroupFORM->iFormID != 8;
             }
         } else if (abAllowParentGroups) {
-            result = cell->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
+            bretval = pparentcell->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
         }
     }
-    return result;
+    return bretval;
 }

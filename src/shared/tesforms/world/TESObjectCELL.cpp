@@ -6765,9 +6765,9 @@ extern "C" bool TESObjectLAND_GetLandHeight_NiPoint3(void* self, void* a, void* 
 
 extern "C" bool TESObjectCELL_GetLandHeight(TESObjectCELL* self, void* arPos, uint32_t* arHeight)
 {
-    void* result = TESObjectCELL_GetLand(self);
-    if (result != nullptr) {
-        return TESObjectLAND_GetLandHeight_NiPoint3(result, arPos, arHeight);
+    void* pland = TESObjectCELL_GetLand(self);
+    if (pland != nullptr) {
+        return TESObjectLAND_GetLandHeight_NiPoint3(pland, arPos, arHeight);
     }
     *arHeight = 0;
     return false;
@@ -17857,10 +17857,10 @@ extern "C" int TESObjectCELL_lambda_5939b18c_operator_call(void** out, void* obj
         bhkNPCollisionObject_GetBody(obj) != nullptr)
     {
         void* rax = bhkNPCollisionObject_GetBody(obj);
-        uint32_t ecx = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 0x44) & 0x7f;
-        if (ecx == 0xb) {
+        uint32_t layer = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 0x44) & 0x7f;
+        if (layer == 0xb) {
             *reinterpret_cast<void**>(*out) = obj;
-            return static_cast<int>(ecx - 0xa);
+            return static_cast<int>(layer - 0xa);
         }
     }
     return 0;
@@ -18178,9 +18178,9 @@ uint64_t TESObjectREFR_QBoundInsideMultibound(uint64_t, uint64_t);
 bool CheckRefAgainstBound(uint64_t apRef, uint64_t aspBoundRef, uint64_t aspBoundNode)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspBoundNode);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x140);
-    if (!(value2 == 0)) {
-        const uint64_t callResult1 = TESObjectREFR_QBoundInsideMultibound(apRef, value2);
+    const uint64_t pbound = *reinterpret_cast<const uint64_t*>(value1 + 0x140);
+    if (!(pbound == 0)) {
+        const uint64_t callResult1 = TESObjectREFR_QBoundInsideMultibound(apRef, pbound);
         return static_cast<uint8_t>(callResult1) != 0;
     }
     return static_cast<bool>(0);
@@ -19224,13 +19224,13 @@ int TESObjectCELL_lambda_bda5cc1b_operator_call(void*, SceneObject* object)
     const unsigned enabledBit = 14;
     if (object && static_cast<uint8_t>((object->Flags().lowFlags >> enabledBit) & 1))
     {
-        WeightedObject* weighted = object->AsWeightedObject();
-        if (weighted)
+        WeightedObject* pfadeNode = object->AsWeightedObject();
+        if (pfadeNode)
         {
-            weighted->Weights().blendWeight = 1.0f;
-            weighted->Weights().secondary = 1.0f;
-            weighted->Weights().primary = 1.0f;
-            weighted->Flags().hasUnitWeights = 1;
+            pfadeNode->Weights().blendWeight = 1.0f;
+            pfadeNode->Weights().secondary = 1.0f;
+            pfadeNode->Weights().primary = 1.0f;
+            pfadeNode->Flags().hasUnitWeights = 1;
         }
     }
     return 1;
@@ -19545,10 +19545,10 @@ uint32_t SkipVisibleDistantFadeFunc(const ReferenceVisit* aspRef)
 {
     if (aspRef->reference && TESObjectREFR_GetVisibleDistant(aspRef->reference))
     {
-        NiAVObject* model = TESObjectREFR_Get3D(aspRef->reference);
-        if (model && model->HasFadeNodeFlag())
+        NiAVObject* pNav = TESObjectREFR_Get3D(aspRef->reference);
+        if (pNav && pNav->HasFadeNodeFlag())
         {
-            if (BSFadeNode* node = model->IsFadeNode())
+            if (BSFadeNode* node = pNav->IsFadeNode())
             {
                 node->previousMaxAlpha = 1.0f;
                 node->currentDecalFade = 1.0f;
@@ -21137,10 +21137,10 @@ void BSTBTreePolicy_ClearEachImpl_CollectedObjectData(void* self, void* arFuncto
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_CollectedObjectData(self, base + 0x10, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0xa0);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0xa0);
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
@@ -21697,9 +21697,9 @@ template <> template <>
 // src: PC_PDB_2019 0x1403ce0d0
 void BSTArray<NiPoint3, BSScrapArrayAllocator>::ConstructItems<const NiPoint3&>(unsigned aiStartIndex, unsigned aiCount, const NiPoint3& aP0)
 {
-    NiPoint3* next = static_cast<NiPoint3*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) NiPoint3(aP0);
+    NiPoint3* ploc = static_cast<NiPoint3*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) NiPoint3(aP0);
 }
 }   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ConstructItems_NiPoint3
 

@@ -1067,12 +1067,12 @@ struct TargetHeading
 // Sort comparison of the V.A.T.S. targets: smallest heading first.
 int VATSMenuPrivate_TargetHeadingComparator(const VATSMenuPrivate::TargetHeading& arTarget1, const VATSMenuPrivate::TargetHeading& arTarget2)
 {
-    int order = 0;
+    int icompareResult = 0;
     if (arTarget1.heading < arTarget2.heading)
-        order = -1;
+        icompareResult = -1;
     else if (arTarget1.heading > arTarget2.heading)
-        order = 1;
-    return order;
+        icompareResult = 1;
+    return icompareResult;
 }
 }   // namespace ns_VATSMenuPrivate_TargetHeadingComparator
 

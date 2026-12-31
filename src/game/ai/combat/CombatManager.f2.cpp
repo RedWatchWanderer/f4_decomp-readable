@@ -346,31 +346,31 @@ static float CalculatePlayerCombatStrength(CombatGroup* pGroup, bool bRequireDet
 // src: PC_PDB_2019 0x141085810
 bool CombatManager::ShouldPlayCombatMusic() const
 {
-    bool bShouldPlayCombatMusic = false;
-    bool bCombatMusicStarted = real_ff7fffff != fCombatMusicStartedTimeStamp.fTimeStamp;
-    float fCombatStrength = 0.0f;
+    bool bplayCombatMusic = false;
+    bool bmusicPlaying = real_ff7fffff != fCombatMusicStartedTimeStamp.fTimeStamp;
+    float fnearbyThreatRatio = 0.0f;
     bool bPlayerDetected = false;
     for (unsigned int i = 0; i < CombatGroups.m_usSize; ++i)
     {
-        if (bShouldPlayCombatMusic)
+        if (bplayCombatMusic)
             break;
-        CombatGroup* pGroup = CombatGroups[i];
-        if (pGroup == nullptr)
+        CombatGroup* pgroup = CombatGroups[i];
+        if (pgroup == nullptr)
             continue;
-        if (pGroup->uiSearchCount > 0 || pGroup->GetTargetCount() == 0 || pGroup->IsFleeing())
+        if (pgroup->uiSearchCount > 0 || pgroup->GetTargetCount() == 0 || pgroup->IsFleeing())
             continue;
-        if (pGroup->IsTarget(pPlayer_2))
+        if (pgroup->IsTarget(pPlayer_2))
         {
-            if (pGroup->GetTargetLost(pPlayer_2))
+            if (pgroup->GetTargetLost(pPlayer_2))
                 continue;
-            if (bCombatMusicStarted)
+            if (bmusicPlaying)
             {
-                bShouldPlayCombatMusic = true;
+                bplayCombatMusic = true;
                 continue;
             }
             float fplayerCombatStrength = 0.0f;
             float fgroupCombatStrength = 0.0f;
-            float fTotalHealth = CalculatePlayerCombatStrength(pGroup, true, fgroupCombatStrength, fplayerCombatStrength); // Q14: total health returned by the member walk, kept for the bytes (the PDB lists no such local)
+            float fTotalHealth = CalculatePlayerCombatStrength(pgroup, true, fgroupCombatStrength, fplayerCombatStrength); // Q14: total health returned by the member walk, kept for the bytes (the PDB lists no such local)
             float fStrengthRatio;
             if (fTotalHealth > 0.0f)
                 fStrengthRatio = fplayerCombatStrength / fTotalHealth;
@@ -381,35 +381,35 @@ bool CombatManager::ShouldPlayCombatMusic() const
             else
                 fStrengthRatio = real_7f7fffff;
             if (fStrengthRatio < fCombatMusicPlayerTargetedThreatRatio_uValue_str)
-                bShouldPlayCombatMusic = true;
+                bplayCombatMusic = true;
         }
-        else if (pGroup->cCombatMusicState == 1)
+        else if (pgroup->cCombatMusicState == 1)
         {
-            if (bCombatMusicStarted)
+            if (bmusicPlaying)
             {
-                if (pGroup->FindMemberNearActor(pPlayer_2, fCombatMusicNearCombatOuterRadius_uValue_str) != nullptr)
-                    bShouldPlayCombatMusic = true;
+                if (pgroup->FindMemberNearActor(pPlayer_2, fCombatMusicNearCombatOuterRadius_uValue_str) != nullptr)
+                    bplayCombatMusic = true;
             }
-            else if (pGroup->FindMemberNearActor(pPlayer_2, fCombatMusicNearCombatInnerRadius_uValue_str) != nullptr)
+            else if (pgroup->FindMemberNearActor(pPlayer_2, fCombatMusicNearCombatInnerRadius_uValue_str) != nullptr)
             {
                 if (!bPlayerDetected)
-                    bPlayerDetected = CombatGroup_ForEachMemberT_lambda_92949aaf(pGroup, PlayerDetectedCapture(), nullptr) == 0;
+                    bPlayerDetected = CombatGroup_ForEachMemberT_lambda_92949aaf(pgroup, PlayerDetectedCapture(), nullptr) == 0;
                 float fplayerCombatStrength = 0.0f;
                 float fgroupCombatStrength = 0.0f;
-                float fTotalHealth = CalculatePlayerCombatStrength(pGroup, false, fgroupCombatStrength, fplayerCombatStrength); // Q14: total health returned by the member walk, kept for the bytes (the PDB lists no such local)
+                float fTotalHealth = CalculatePlayerCombatStrength(pgroup, false, fgroupCombatStrength, fplayerCombatStrength); // Q14: total health returned by the member walk, kept for the bytes (the PDB lists no such local)
                 float fContribution;
                 fplayerCombatStrength = fTotalHealth > 0.0f ? fplayerCombatStrength / fTotalHealth : 0.0f;
                 if (fplayerCombatStrength > 0.0f)
                     fContribution = fgroupCombatStrength / (fplayerCombatStrength * fCombatMusicPlayerNearStrengthMult_uValue_str);
                 else
                     fContribution = 0.0f;
-                fCombatStrength += fContribution;
-                if (bPlayerDetected && fCombatStrength > 1.0f)
-                    bShouldPlayCombatMusic = true;
+                fnearbyThreatRatio += fContribution;
+                if (bPlayerDetected && fnearbyThreatRatio > 1.0f)
+                    bplayCombatMusic = true;
             }
         }
     }
-    return bShouldPlayCombatMusic;
+    return bplayCombatMusic;
 }
 }   // namespace ns_CombatManager_ShouldPlayCombatMusic
 

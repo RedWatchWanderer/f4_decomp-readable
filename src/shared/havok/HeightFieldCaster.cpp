@@ -1681,8 +1681,8 @@ BSContainer::ForEachResult CollectCellsMarkedHiRes(TESObjectCELL* apCell)
     TESObjectCELL* cell = apCell;
     if (apCell != nullptr)
     {
-        TESObjectLAND* land = TESObjectCELL_GetLand(cell);
-        if (land != nullptr && TESObjectLAND_IsLandMarkedHiRes(land))
+        TESObjectLAND* pland = TESObjectCELL_GetLand(cell);
+        if (pland != nullptr && TESObjectLAND_IsLandMarkedHiRes(pland))
         {
             unsigned int crc;
             BSCRC32_GenerateCRC_uint64(&crc, (unsigned __int64)cell, 0);
@@ -2009,11 +2009,11 @@ void BSTBTreePolicy_ClearEachImpl_TESObjectREFR_BSTScrapSet(Policy* self, void* 
 {
     BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(self, &self->root, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        Node* node = self->nodes;
-        while (node) {
-            Node* current = node;
-            node = node->next;
-            BSTObjectArenaScrapAlloc_Deallocate(self, current);
+        Node* pavail = self->nodes;
+        while (pavail) {
+            Node* pcurr = pavail;
+            pavail = pavail->next;
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     self->size = 0;
@@ -3056,16 +3056,16 @@ extern "C" int hkMemoryRouter_s_memoryRouter;
 template <typename T>
 T* hkAllocateStack(int n, const char* what)
 {
-	hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+	hkLifoAllocator* mem = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	int size = (n * sizeof(T) + 127) & ~127;
-	char* p = allocator->m_cur;
+	char* p = mem->m_cur;
 	char* end = p + size;
-	if (size <= allocator->m_slabSize && end <= allocator->m_end)
+	if (size <= mem->m_slabSize && end <= mem->m_end)
 	{
-		allocator->m_cur = end;
+		mem->m_cur = end;
 		return (T*)p;
 	}
-	return (T*)allocator->allocateFromNewSlab(size);
+	return (T*)mem->allocateFromNewSlab(size);
 }
 
 template hkcdVertex* hkAllocateStack<hkcdVertex>(int n, const char* what);
@@ -4567,20 +4567,20 @@ public:
 
 ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer(Entry* apTable)
 {
-    Entry* entry = 0;
+    Entry* presult = 0;
     if (freeCount != 0)
     {
         uint32_t mask = capacity - 1;
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* candidate = &apTable[freeIndex];
-            if (candidate->next == 0)
-                entry = candidate;
-        } while (entry == 0);
+            Entry* pentry = &apTable[freeIndex];
+            if (pentry->next == 0)
+                presult = pentry;
+        } while (presult == 0);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer
 
@@ -4611,20 +4611,20 @@ public:
 
 ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolicy(Entry* apTable)
 {
-    Entry* entry = 0;
+    Entry* presult = 0;
     if (freeCount != 0)
     {
         uint32_t mask = capacity - 1;
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* candidate = &apTable[freeIndex];
-            if (candidate->next == 0)
-                entry = candidate;
-        } while (entry == 0);
+            Entry* pentry = &apTable[freeIndex];
+            if (pentry->next == 0)
+                presult = pentry;
+        } while (presult == 0);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolicy
 
@@ -4749,16 +4749,16 @@ typedef BSTBTreePolicy<TESObjectREFR*, TESObjectREFR*, BSTScrapSet<TESObjectREFR
 // src: PC_PDB_2019 0x140066d70
 template <>
 RefTreePolicy::Node* RefTreePolicy::NewNode() {
-    Node* pNode = pFreeNodes;
-    if (pNode) {
-        pFreeNodes = pNode->pChildren[0];
+    Node* presult = pFreeNodes;
+    if (presult) {
+        pFreeNodes = presult->pChildren[0];
     } else {
-        pNode = static_cast<Node*>(Allocate(sizeof(Node)));
+        presult = static_cast<Node*>(Allocate(sizeof(Node)));
         uiAllocatedQwords += 6;
     }
-    pNode->pChildren[0] = 0;
-    pNode->uiCount = 0;
-    return pNode;
+    presult->pChildren[0] = 0;
+    presult->uiCount = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_TESObjectREFR_BSTScrapSet
 
@@ -5745,20 +5745,20 @@ bool hknpConvexShapeUtil::getClosestPoints(const hkcdVertex* queryVertices,int n
     hkSimdFloat32* distance,hkVector4f* __restrict normal,hkVector4f* __restrict pointOnTarget)
 {
     const hkSimdFloat32 radiusA=hkSimdFloat32::fromFloat(queryRadius);
-    const hkSimdFloat32 radiusB=hkSimdFloat32::fromFloat(targetRadius);
-    const hkSimdFloat32 radii=radiusA+radiusB;
+    const hkSimdFloat32 tRad=hkSimdFloat32::fromFloat(targetRadius);
+    const hkSimdFloat32 radii=radiusA+tRad;
     if (numQueryVertices==1 && numTargetVertices==3) {
-        hkVector4f p,closest,dir;
-        p._setTransformedPos(queryToTarget,queryVertices[0]);
-        closestOnTriangle(p,targetVertices,closest);
-        dir.setSub(p,closest);
-        const hkSimdFloat32 d=dir.normalizeWithLength<3>()-radii;
+        hkVector4f org,projection,newNormal;
+        org._setTransformedPos(queryToTarget,queryVertices[0]);
+        closestOnTriangle(org,targetVertices,projection);
+        newNormal.setSub(org,projection);
+        const hkSimdFloat32 d=newNormal.normalizeWithLength<3>()-radii;
         if (d.isLess(*distance)) {
             hkVector4f hit;
-            hit.setAddMul(closest,dir,radiusB);
+            hit.setAddMul(projection,newNormal,tRad);
             *pointOnTarget=hit;
             *distance=d;
-            *normal=dir;
+            *normal=newNormal;
             return true;
         }
         return false;
@@ -5776,7 +5776,7 @@ bool hknpConvexShapeUtil::getClosestPoints(const hkcdVertex* queryVertices,int n
         d.setSub(output.m_distance,radii);
         if (status<=hkcdGsk::LAST_USABLE && d.isLess(*distance)) {
             hkVector4f hit;
-            hit.setSubMul(output.m_pointAinA,output.m_normalInA,radiusB);
+            hit.setSubMul(output.m_pointAinA,output.m_normalInA,tRad);
             *pointOnTarget=hit;
             *distance=d;
             normal->setNeg<4>(output.m_normalInA);
@@ -6052,12 +6052,12 @@ bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShape
     targetRadiusValue = targetShapeInfo.m_shapeConvexRadius;
     queryRadiusValue = queryShapeInfo.m_shapeConvexRadius;
     hkSimdFloat32 distance = collector->m_earlyOutThreshold;
-    hkVector4f position, normal;
-    normal.setZero();
-    position.setZero();
+    hkVector4f pointOnTarget, targetToQueryNormal;
+    targetToQueryNormal.setZero();
+    pointOnTarget.setZero();
     const hkSimdFloat32 targetRadius = hkSimdFloat32::fromFloat(targetRadiusValue);
     const hkSimdFloat32 radiusSum = hkSimdFloat32::fromFloat(queryRadiusValue) + targetRadius;
-    bool hasHit;
+    bool result;
 
     if (numQueryVertices == 1 && numTargetShapeVertices == 3) {
         hkVector4f point, pointOnTriangle, direction;
@@ -6066,12 +6066,12 @@ bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShape
         direction.setSub(point, pointOnTriangle);
         const hkSimdFloat32 separation = direction.normalizeWithLength<3>() - radiusSum;
         if (separation.isLess(distance)) {
-            normal = direction;
+            targetToQueryNormal = direction;
             distance = separation;
-            hasHit = true;
-            position.setAddMul(pointOnTriangle, direction, targetRadius);
+            result = true;
+            pointOnTarget.setAddMul(pointOnTriangle, direction, targetRadius);
         } else {
-            hasHit = false;
+            result = false;
         }
     } else {
         hkcdGsk::GetClosestPointInput input;
@@ -6087,13 +6087,13 @@ bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShape
         separation.setSub(output.m_distance, radiusSum);
         if (status <= hkcdGsk::LAST_HIT_STATUS && separation.isLess(distance)) {
             const hkVector4f& normalInA = output.m_normalInA;
-            position = output.m_pointInA;
-            hasHit = true;
-            position.subMul(normalInA, targetRadius);
+            pointOnTarget = output.m_pointInA;
+            result = true;
+            pointOnTarget.subMul(normalInA, targetRadius);
             distance = separation;
-            normal.setNeg<4>(normalInA);
+            targetToQueryNormal.setNeg<4>(normalInA);
         } else {
-            hasHit = false;
+            result = false;
         }
     }
 
@@ -6104,15 +6104,15 @@ bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShape
         hkDeallocateStack(const_cast<hkcdVertex*>(queryShapeVertices), numQueryVertices);
     }
 
-    if (hasHit) {
-        hknpCollisionResult hit;
-        hit.m_fraction = distance.getReal();
-        hit.m_queryType = hknpCollisionQueryType::CLOSEST_POINTS;
-        hit.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld, position);
-        hit.m_normal._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(), normal);
-        hit.m_queryBodyInfo.set(queryShapeInfo, queryShapeFilterData);
-        hit.m_hitBodyInfo.set(targetShapeInfo, targetShapeFilterData);
-        collector->addHit(hit);
+    if (result) {
+        hknpCollisionResult collisionResult;
+        collisionResult.m_fraction = distance.getReal();
+        collisionResult.m_queryType = hknpCollisionQueryType::CLOSEST_POINTS;
+        collisionResult.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld, pointOnTarget);
+        collisionResult.m_normal._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(), targetToQueryNormal);
+        collisionResult.m_queryBodyInfo.set(queryShapeInfo, queryShapeFilterData);
+        collisionResult.m_hitBodyInfo.set(targetShapeInfo, targetShapeFilterData);
+        collector->addHit(collisionResult);
         return true;
     }
     return false;

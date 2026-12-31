@@ -3520,11 +3520,11 @@ void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(uint64_t *self,ui
 void hkArray_hkVector4f_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
-  uint64_t value2;
+  uint64_t d;
 
-  value2 = *self;
+  d = *self;
   *self = *a;
-  *a = value2;
+  *a = d;
   value1 = *(uint32_t *)(self + 1);
   *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
   *(uint32_t *)(a + 1) = value1;

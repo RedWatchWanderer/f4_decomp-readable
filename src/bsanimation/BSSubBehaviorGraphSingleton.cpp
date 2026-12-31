@@ -921,15 +921,15 @@ extern "C" uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BSFixedStri
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     functor.allocator = reinterpret_cast<BSTArrayHeapAllocator*>(self);
     *reinterpret_cast<void**>(&functor) = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t index = reinterpret_cast<BSTArrayBase*>(&self->size)->AddUninitialized(functor, self->capacity, 8);
+    uint32_t iindex = reinterpret_cast<BSTArrayBase*>(&self->size)->AddUninitialized(functor, self->capacity, 8);
     *reinterpret_cast<void**>(&functor) = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFFU) {
-        void* slot = reinterpret_cast<uint8_t*>(self->data) + static_cast<uint64_t>(index) * 8;
+    if (iindex != 0xFFFFFFFFU) {
+        void* slot = reinterpret_cast<uint8_t*>(self->data) + static_cast<uint64_t>(iindex) * 8;
         if (slot != nullptr) {
             BSFixedString_ctor_2(slot, aP0);
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BSFixedString
 
@@ -971,12 +971,12 @@ int BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_hkStringPtr(Object* apArg1,
     int value = apArg1->m8;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    unsigned int result = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 8);
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 8);
     tmp.m0 = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (result != -1)
+    if (iindex != -1)
     {
         Object2* result2 = hkStringPtr_ctor_2(&tmp2, aP0);
-        void** dest = apArg1->m0 + result;
+        void** dest = apArg1->m0 + iindex;
         Object2* result3 = result2;
         if (dest)
         {
@@ -985,7 +985,7 @@ int BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_hkStringPtr(Object* apArg1,
         hkStringPtr_dtor(result3);
     }
     hkStringPtr_dtor((Object2*)aP0);
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_hkStringPtr
 
@@ -1181,17 +1181,17 @@ extern void BSFixedString_ctor_char(uint64_t, uint64_t);
 
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_hkStringPtr(int64_t *self,uint32_t aiStartIndex,uint32_t aiCount,uint64_t *aP0)
 {
-  int64_t value1;
+  int64_t ploc;
   uint64_t value2;
 
-  value1 = *self + (uint64_t)aiStartIndex * 8;
+  ploc = *self + (uint64_t)aiStartIndex * 8;
   if (aiCount != 0) {
     value2 = (uint64_t)aiCount;
     do {
-      if (value1 != 0) {
-        BSFixedString_ctor_char((uint64_t)(value1), (uint64_t)(*aP0 & 0xfffffffffffffffe));
+      if (ploc != 0) {
+        BSFixedString_ctor_char((uint64_t)(ploc), (uint64_t)(*aP0 & 0xfffffffffffffffe));
       }
-      value1 = value1 + 8;
+      ploc = ploc + 8;
       value2 = value2 - 1;
     } while (value2 != 0);
   }
@@ -2978,14 +2978,14 @@ struct Reference {
 
 Reference* Reference::BSTSmartPointer_operator_assign_BSSubBehaviorGraphSingleton(hkReferencedObject* apRhs)
 {
-    hkReferencedObject* old = object;
-    if (apRhs != old)
+    hkReferencedObject* ptmp = object;
+    if (apRhs != ptmp)
     {
         if (apRhs)
             apRhs->AddReference();
         object = apRhs;
-        if (old)
-            old->RemoveReference();
+        if (ptmp)
+            ptmp->RemoveReference();
     }
     return this;
 }
@@ -3534,11 +3534,11 @@ uint32_t UcharArray::Add(const uint8_t& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint8_t));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<uint8_t*>(data)[index]) uint8_t(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint8_t));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<uint8_t*>(data)[iindex]) uint8_t(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_Add
 
@@ -4453,18 +4453,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_SubgraphHandle(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphHandle
 
@@ -4491,18 +4491,18 @@ struct BSFixedStringBSTSmartPointerHkbAnimationBindingWithTriggersBSTSmartPointe
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTSmartPointerHkbAnimationBindingWithTriggersBSTSmartPointerHavokRefCountEntry* BSFixedStringBSTSmartPointerHkbAnimationBindingWithTriggersBSTSmartPointerHavokRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerHkbAnimationBindingWithTriggersBSTSmartPointerHavokRefCountEntry* apTable)
 {
-    BSFixedStringBSTSmartPointerHkbAnimationBindingWithTriggersBSTSmartPointerHavokRefCountEntry* entry = nullptr;
+    BSFixedStringBSTSmartPointerHkbAnimationBindingWithTriggersBSTSmartPointerHavokRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_hkbAnimationBindingWithTriggers
 
@@ -4550,11 +4550,11 @@ bool HasRingEntries128WithPendingAtE38(const int* fields) {
     const int to = fields[448];
     const int from = fields[384];
     const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
+    bool bretVal = count > 0;
+    if (!bretVal) {
+        bretVal = fields[910] != 0;
     }
-    return present;
+    return bretVal;
 }
 }   // namespace ns_QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_HasItems
 
@@ -4764,32 +4764,32 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0x7f);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0x7f);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0x7f] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSSubBehaviorGraphSingletonData
 

@@ -404,16 +404,16 @@ extern "C" bool Actor_IsUndead(void* apObject);
 // of its checks.  src: reasoned name
 bool CheckedThing_Check(CheckedThing* arArgs)
 {
-    bool result = TargetValueModifierEffect_CheckTarget(arArgs);
-    if (result)
+    bool bret = TargetValueModifierEffect_CheckTarget(arArgs);
+    if (bret)
     {
-        void* object = MagicTarget_GetTargetAsActor(arArgs->object);
-        if (object && Actor_IsUndead(object))
-            result = true;
+        void* ptargetActor = MagicTarget_GetTargetAsActor(arArgs->object);
+        if (ptargetActor && Actor_IsUndead(ptargetActor))
+            bret = true;
         else
-            result = false;
+            bret = false;
     }
-    return result;
+    return bret;
 }
 }   // namespace ns_TurnUndeadEffect_CheckTarget
 

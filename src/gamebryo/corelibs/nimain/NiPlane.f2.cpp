@@ -49,8 +49,8 @@ public:
 // src: PC_PDB_2019 0x141baad10
 NiPlane::NiPlane(const NiPoint3& kP0, const NiPoint3& kP1, const NiPoint3& kP2)
 {
-    NiPoint3 edge0 = kP1 - kP0;
-    NiPoint3 edge1 = kP2 - kP1;
-    m_kNormal = edge0.UnitCross(edge1);
+    NiPoint3 kDif1 = kP1 - kP0;
+    NiPoint3 kDif2 = kP2 - kP1;
+    m_kNormal = kDif1.UnitCross(kDif2);
     m_fConstant = m_kNormal.Dot(kP0);
 }

@@ -433,9 +433,9 @@ int FormatFixedString260(FixedStringBuffer260* output, const char* format, ...)
 {
     va_list args;
     va_start(args, format);
-    int length = BSStringT_char_260_FixedLengthMemoryManagementPol_VSPrintF(output, format, args);
+    int ires = BSStringT_char_260_FixedLengthMemoryManagementPol_VSPrintF(output, format, args);
     va_end(args);
-    return length;
+    return ires;
 }
 
 // @f4 0x140046bc0  bscore/bsstring.h:779

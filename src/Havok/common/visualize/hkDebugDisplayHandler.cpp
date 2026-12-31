@@ -872,8 +872,8 @@ void hkArrayBase_hkDisplayGeometry_clearAndDeallocate(ValueBuffer* buffer, Alloc
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        allocator->Deallocate(buffer->data, numBytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

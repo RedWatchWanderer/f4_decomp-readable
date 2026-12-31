@@ -2495,9 +2495,9 @@ void TESObjectLAND_GetVertex(void* a, void* b, void* c, TESObjectLAND_GetLandHei
 // Reasoned: condition-style getter: the value of the computed result.
 bool TESObjectLAND_GetLandHeight_int(void* a, void* b, void* c, float* value)
 {
-    TESObjectLAND_GetLandHeight_int_Result result;
-    TESObjectLAND_GetVertex(a, b, c, &result);
-    *value = result.value;
+    TESObjectLAND_GetLandHeight_int_Result v0;
+    TESObjectLAND_GetVertex(a, b, c, &v0);
+    *value = v0.value;
     return true;
 }
 
@@ -2641,7 +2641,7 @@ bool TESObjectLAND::GetLandColor(const NiPoint3& aCoord, NiColorA& aColor)
         return false;
 
     NiColorA c0, c1, c2;
-    const float x = fmodf(aCoord.x, 128.0f) * (1.0f / 128.0f);
+    const float fpx = fmodf(aCoord.x, 128.0f) * (1.0f / 128.0f);
     const float y = fmodf(aCoord.y, 128.0f) * (1.0f / 128.0f);
     const int quadrant = cdata.quadrant;
     GetColorA(quadrant, cdata.corner, c0);
@@ -2649,13 +2649,13 @@ bool TESObjectLAND::GetLandColor(const NiPoint3& aCoord, NiColorA& aColor)
     GetColorA(quadrant, cdata.edgeEnd, c2);
 
     if (!cdata.oppositeDiagonal && !cdata.secondTriangle)
-        aColor = (c1 * (1.0f - x) + c0 * x) * (1.0f - y) + c2 * y;
+        aColor = (c1 * (1.0f - fpx) + c0 * fpx) * (1.0f - y) + c2 * y;
     if (!cdata.oppositeDiagonal && cdata.secondTriangle)
-        aColor = (c0 * (1.0f - x) + c2 * x) * y + c1 * (1.0f - y);
+        aColor = (c0 * (1.0f - fpx) + c2 * fpx) * y + c1 * (1.0f - y);
     if (cdata.oppositeDiagonal && !cdata.secondTriangle)
-        aColor = (c0 * (1.0f - x) + c1 * x) * (1.0f - y) + c2 * y;
+        aColor = (c0 * (1.0f - fpx) + c1 * fpx) * (1.0f - y) + c2 * y;
     if (cdata.oppositeDiagonal && cdata.secondTriangle)
-        aColor = (c2 * (1.0f - x) + c0 * x) * y + c1 * (1.0f - y);
+        aColor = (c2 * (1.0f - fpx) + c0 * fpx) * y + c1 * (1.0f - y);
     return true;
 }
 }   // namespace ns_TESObjectLAND_GetLandColor_NiPoint3
@@ -5063,9 +5063,9 @@ extern "C" void* TESObjectCELL_GetLandNode(void* self, uint32_t index)
     Top* p = static_cast<Top*>(TESObjectCELL_Get3D(self));
     if (p != nullptr && static_cast<uint16_t>(2) < p->unk132) {
         Mid* m = static_cast<Mid*>(p->unk128);
-        void* q = m->unk10;
-        if (q != nullptr) {
-            void** table = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(q) + 0x128);
+        void* pn = m->unk10;
+        if (pn != nullptr) {
+            void** table = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(pn) + 0x128);
             return table[index];
         }
     }

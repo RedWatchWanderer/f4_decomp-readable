@@ -395,8 +395,8 @@ extern "C" void BGSProcedureGuard_Process(BGSProcedureGuard* self, BGSProcessCon
     }
 
     Arg* a = reinterpret_cast<Arg*>(arContext);
-    Inner* inner = a->inner08;
-    BGSProcedureGuard* obj = inner->obj10;
+    Inner* rexecState = a->inner08;
+    BGSProcedureGuard* obj = rexecState->obj10;
 
     bool flag = false;
     if (obj != nullptr) {
@@ -405,7 +405,7 @@ extern "C" void BGSProcedureGuard_Process(BGSProcedureGuard* self, BGSProcessCon
 
     if (!flag) {
         self->vtable->func48(self, arContext);
-        obj = inner->obj10;
+        obj = rexecState->obj10;
         if (obj == nullptr) {
             return;
         }
@@ -480,11 +480,11 @@ bool BGSProcedureGuardExecState_CheckGuardWarnTargets(Node* node, BGSProcessCont
 
 bool BGSProcedureGuard_CheckGuardWarnTargets(BGSProcedureGuard* object, BGSProcessContext* arContext, void* arFormList)
 {
-    Node* node = arContext->rExecState;
-    IAIWorldLocation* checkable = node->unknown010;
+    Node* rguardExecState = arContext->rExecState;
+    IAIWorldLocation* checkable = rguardExecState->unknown010;
     if (!checkable || !checkable->IsValid())
         object->InitExecState(arContext);
-    return BGSProcedureGuardExecState_CheckGuardWarnTargets(node, arContext, arFormList);
+    return BGSProcedureGuardExecState_CheckGuardWarnTargets(rguardExecState, arContext, arFormList);
 }
 }   // namespace ns_BGSProcedureGuard_CheckGuardWarnTargets
 
@@ -767,8 +767,8 @@ struct BGSProcessContext {
 
 extern "C" void BGSProcedureGuardArea_InitExecState(void* self, BGSProcessContext* arContext)
 {
-    Cls* s = arContext->rExecState;
-    void* p = s->unk10;
+    Cls* rexecState = arContext->rExecState;
+    void* p = rexecState->unk10;
     if (p != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(p);
         bool r = reinterpret_cast<bool(*)(void*)>(vtbl[0x13])(p);
@@ -776,12 +776,12 @@ extern "C" void BGSProcedureGuardArea_InitExecState(void* self, BGSProcessContex
             return;
         }
     }
-    BGSProcedureBase_AllocateLocation(self, arContext, 0, &s->unk10);
-    BGSProcedureBase_AllocateLocation(self, arContext, 2, &s->unk08);
-    BGSProcedureBase_AllocateLocation(self, arContext, 3, &s->unk18);
-    BGSProcedureBase_AllocateLocation(self, arContext, 4, &s->unk20);
-    if (s->unk20 == nullptr) {
-        s->unk20 = s->unk10;
+    BGSProcedureBase_AllocateLocation(self, arContext, 0, &rexecState->unk10);
+    BGSProcedureBase_AllocateLocation(self, arContext, 2, &rexecState->unk08);
+    BGSProcedureBase_AllocateLocation(self, arContext, 3, &rexecState->unk18);
+    BGSProcedureBase_AllocateLocation(self, arContext, 4, &rexecState->unk20);
+    if (rexecState->unk20 == nullptr) {
+        rexecState->unk20 = rexecState->unk10;
     }
 }
 }   // namespace ns_BGSProcedureGuardArea_InitExecState
@@ -829,8 +829,8 @@ extern "C" void BGSProcedureGuardArea_Process(BGSProcedureGuardArea* self, BGSPr
     }
 
     Arg* a = reinterpret_cast<Arg*>(arContext);
-    Inner* inner = a->inner08;
-    BGSProcedureGuardArea* obj = inner->obj10;
+    Inner* rexecState = a->inner08;
+    BGSProcedureGuardArea* obj = rexecState->obj10;
 
     bool flag = false;
     if (obj != nullptr) {
@@ -839,7 +839,7 @@ extern "C" void BGSProcedureGuardArea_Process(BGSProcedureGuardArea* self, BGSPr
 
     if (!flag) {
         self->vtable->func48(self, arContext);
-        obj = inner->obj10;
+        obj = rexecState->obj10;
         if (obj == nullptr) {
             return;
         }
@@ -914,11 +914,11 @@ bool BGSProcedureGuardExecState_CheckGuardWarnTargets(Node* node, BGSProcessCont
 
 bool BGSProcedureGuardArea_CheckGuardWarnTargets(BGSProcedureGuardArea* object, BGSProcessContext* arContext, void* arFormList)
 {
-    Node* node = arContext->rExecState;
-    IAIWorldLocation* checkable = node->unknown010;
+    Node* rguardExecState = arContext->rExecState;
+    IAIWorldLocation* checkable = rguardExecState->unknown010;
     if (!checkable || !checkable->IsValid())
         object->InitExecState(arContext);
-    return BGSProcedureGuardExecState_CheckGuardWarnTargets(node, arContext, arFormList);
+    return BGSProcedureGuardExecState_CheckGuardWarnTargets(rguardExecState, arContext, arFormList);
 }
 }   // namespace ns_BGSProcedureGuardArea_CheckGuardWarnTargets
 

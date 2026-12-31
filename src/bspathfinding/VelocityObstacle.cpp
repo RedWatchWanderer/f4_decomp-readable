@@ -935,9 +935,9 @@ template <> template <>
 // src: PC_PDB_2019 0x142564ec0
 void BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>::ConstructItems<const NiPoint3&>(unsigned aiStartIndex, unsigned aiCount, const NiPoint3& aP0)
 {
-    NiPoint3* next = static_cast<NiPoint3*>(QBuffer()) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) NiPoint3(aP0);
+    NiPoint3* ploc = static_cast<NiPoint3*>(QBuffer()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) NiPoint3(aP0);
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ConstructItems_NiPoint3
 
@@ -954,9 +954,9 @@ struct Source {
 // Read the source's value into `*value` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_VelocityObstacle_ObstaclePolygon_VO_TYPE(Source* source, uint32_t* value)
 {
-    uint32_t result;
-    void* status = source->GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = source->GetValue(&ivalue);
+    *value = ivalue;
     return status;
 }
 
@@ -1424,13 +1424,13 @@ extern "C" void* BSScrapArray_BSFastNavmeshVertHandle_operator_new(void* auiByte
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* result = ScrapHeap_Allocate(heap, (uint8_t*)auiBytes + 8, 8);
-    if (result != nullptr) {
-        *(void**)result = heap;
-        result = (uint8_t*)result + 8;
+    void* pscrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* pmem = ScrapHeap_Allocate(pscrapHeap, (uint8_t*)auiBytes + 8, 8);
+    if (pmem != nullptr) {
+        *(void**)pmem = pscrapHeap;
+        pmem = (uint8_t*)pmem + 8;
     }
-    return result;
+    return pmem;
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshVertHandle_operator_new
 

@@ -999,18 +999,18 @@ void CombatSearchLocation::LoadGame(unsigned __int64 apLoadGameBuffer)
 extern void *pCombatSearchLocationPriorityScoreArray[];
 
 int CombatSearchLocation::CalculatePriority(float value) const {
-  int remaining = 3;
+  int i = 3;
   __int64 cursor = reinterpret_cast<__int64>(&pCombatSearchLocationPriorityScoreArray[3]);
   __int64 end = reinterpret_cast<__int64>(&pCombatSearchLocationPriorityScoreArray[0]);
   int result = 0;
   do {
     const char *object = *reinterpret_cast<const char *const *>(cursor);
     if (value >= *reinterpret_cast<const float *>(object + 8)) {
-      result = remaining;
+      result = i;
       break;
     }
     cursor -= 8;
-    --remaining;
+    --i;
   } while (cursor > end);
   return result;
 }
@@ -5199,9 +5199,9 @@ FlagHolder* CombatGroup_GetCombatSearchDoor();
 
 void CombatGroup_InvestigatedSearchDoor()
 {
-    FlagHolder* holder = CombatGroup_GetCombatSearchDoor();
-    if (holder)
-        holder->flag = 1;
+    FlagHolder* psearchDoor = CombatGroup_GetCombatSearchDoor();
+    if (psearchDoor)
+        psearchDoor->flag = 1;
 }
 }   // namespace ns_CombatGroup_InvestigatedSearchDoor
 
@@ -5218,12 +5218,12 @@ extern "C" UnkStruct* CombatGroup_GetCombatSearchDoor();
 
 void CombatGroup_FailedToInvestigateSearchDoor()
 {
-    UnkStruct* ptr = CombatGroup_GetCombatSearchDoor();
+    UnkStruct* psearchDoor = CombatGroup_GetCombatSearchDoor();
 
-    if (ptr != nullptr)
+    if (psearchDoor != nullptr)
     {
-        ptr->unk08++;
-        ptr->unk0a = 0;
+        psearchDoor->unk08++;
+        psearchDoor->unk0a = 0;
     }
 }
 }   // namespace ns_CombatGroup_FailedToInvestigateSearchDoor
@@ -5243,9 +5243,9 @@ LookupResult* CombatGroup_GetCombatSearchDoor(void* self, void* arg);
 // Marks the looked-up object.  src: reasoned name
 void CombatGroup_ReserveSearchDoor(CombatGroup* self, TESObjectREFR* apDoor)
 {
-    LookupResult* result = CombatGroup_GetCombatSearchDoor(self, apDoor);
-    if (result != NULL)
-        result->flag = 1;
+    LookupResult* psearchDoor = CombatGroup_GetCombatSearchDoor(self, apDoor);
+    if (psearchDoor != NULL)
+        psearchDoor->flag = 1;
 }
 }   // namespace ns_CombatGroup_ReserveSearchDoor
 
@@ -5262,9 +5262,9 @@ CombatGroup_UnreserveSearchDoor_Entry* CombatGroup_GetCombatSearchDoor(void* key
 // Reasoned: clears the active flag of the entry for the key, if there is one.
 void CombatGroup_UnreserveSearchDoor(void* key)
 {
-    CombatGroup_UnreserveSearchDoor_Entry* entry = CombatGroup_GetCombatSearchDoor(key);
-    if (entry)
-        entry->active = false;
+    CombatGroup_UnreserveSearchDoor_Entry* psearchDoor = CombatGroup_GetCombatSearchDoor(key);
+    if (psearchDoor)
+        psearchDoor->active = false;
 }
 }   // namespace ns_CombatGroup_UnreserveSearchDoor
 
@@ -7387,9 +7387,9 @@ uint32_t CombatGroup_lambda_69579594_operator_call(const PointQuery* query, Poin
     StoredFloat secondScore;
     firstScore.bits = candidate->firstScore.bits;
     secondScore.bits = candidate->secondScore.bits;
-    const BGSWorldLocation* closest = firstScore.value > secondScore.value ? &candidate->first : &candidate->second;
+    const BGSWorldLocation* lastSuspectedLocation = firstScore.value > secondScore.value ? &candidate->first : &candidate->second;
     const float radius = fCombatSearchLocationInvestigateDistance_uValue_str;
-    const float distanceSquared = BGSWorldLocation_GetModifiedDistanceSquared(closest, query->origin, query->scale);
+    const float distanceSquared = BGSWorldLocation_GetModifiedDistanceSquared(lastSuspectedLocation, query->origin, query->scale);
     if (!(distanceSquared >= radius * radius))
     {
         candidate->flags |= 0x400000;
@@ -8664,9 +8664,9 @@ template<> template<>
 void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<const Entry&>(
     unsigned aiStartIndex, unsigned aiCount, const Entry& aP0)
 {
-    Entry* next = static_cast<Entry*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Entry(aP0);
+    Entry* ploc = static_cast<Entry*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Entry(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_Actor_float
 
@@ -8703,10 +8703,10 @@ template <class T, class Allocator>
 template <class A0>
 void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
 {
-    T* p = static_cast<T*>(this->data) + aiStartIndex;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) T(aP0);
-        ++p;
+        ::new (ploc) T(aP0);
+        ++ploc;
     }
 }
 
@@ -8784,10 +8784,10 @@ template <class T, class Allocator>
 template <class A0>
 void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
 {
-    T* p = static_cast<T*>(this->data) + aiStartIndex;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) T(aP0);
-        ++p;
+        ::new (ploc) T(aP0);
+        ++ploc;
     }
 }
 
@@ -8815,9 +8815,9 @@ template<class A, class B>
 // src: PC_PDB_2019 0x141033bb0
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, A aP0, B aP1)
 {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0, aP1);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0, aP1);
 }
 
 template void BSTArray<BSTTuple<float, BGSWorldLocation>, BSScrapArrayAllocator>::ConstructItems(
@@ -8882,9 +8882,9 @@ template<class A, class B, class C>
 // src: PC_PDB_2019 0x141033d00
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, A aP0, B aP1, C aP2)
 {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0, aP1, aP2);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0, aP1, aP2);
 }
 
 template void BSTArray<ClusterMember, BSScrapArrayAllocator>::ConstructItems(
@@ -8965,11 +8965,11 @@ template <class T, class Allocator>
 template <class U>
 void BSTArray<T, Allocator>::ConstructItems(uint32_t aiStartIndex, uint32_t aiCount, U aP0)
 {
-    T* item = this->data + aiStartIndex;
+    T* ploc = this->data + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (item) T(aP0);
-        ++item;
+        new (ploc) T(aP0);
+        ++ploc;
     }
 }
 
@@ -15087,14 +15087,14 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_CombatGroup(RefObject* other)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatCluster_operator_assign_CombatGroup(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -15119,16 +15119,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_CombatCluster_operator_assign_CombatGroup_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -15156,16 +15156,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_CombatGroupDetectionListener_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -17621,9 +17621,9 @@ struct SearchDoorArrayData
 // Builds new entries in place; called by BSTArray<CombatSearchDoor>::SetSize when the array grows.
 void BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_ConstructDefaultItems(SearchDoorArrayData* doors, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    CombatSearchDoor* door = doors->items + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++door)
-        new (door) CombatSearchDoor();
+    CombatSearchDoor* ploc = doors->items + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) CombatSearchDoor();
 }
 }   // namespace ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_ConstructDefaultItems
 
@@ -17644,19 +17644,19 @@ struct ItemPointer
 
 void BSTArray_CombatMember_BSTArrayHeapAllocator_ConstructDefaultItems(ItemPointer* object, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Item* item = &object->items[aiStartIndex];
+    Item* ploc = &object->items[aiStartIndex];
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
         do
         {
-            if (item != nullptr)
+            if (ploc != nullptr)
             {
-                item->unknown000 = 0;
-                item->unknown00c = 0;
-                item->unknown010 = 0;
+                ploc->unknown000 = 0;
+                ploc->unknown00c = 0;
+                ploc->unknown010 = 0;
             }
-            ++item;
+            ++ploc;
         } while (--remaining != 0);
     }
 }
@@ -17695,9 +17695,9 @@ template <>
 // src: PC_PDB_2019 0x14103b220
 void BSTArray<CombatSearchLocation, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    CombatSearchLocation* next = static_cast<CombatSearchLocation*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) CombatSearchLocation;
+    CombatSearchLocation* ploc = static_cast<CombatSearchLocation*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) CombatSearchLocation;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_CombatSearchLocation
 
@@ -17741,9 +17741,9 @@ template <class T, class Allocator> class BSTArray : public Allocator, public BS
 
 // src: PC_PDB_2019 0x14103b280
 template <> void BSTArray<CombatTarget, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
-    CombatTarget* next = static_cast<CombatTarget*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) CombatTarget;
+    CombatTarget* ploc = static_cast<CombatTarget*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) CombatTarget;
 }
 }   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_ConstructDefaultItems
 

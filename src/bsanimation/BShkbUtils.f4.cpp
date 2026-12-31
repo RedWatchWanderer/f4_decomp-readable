@@ -1268,32 +1268,32 @@ namespace BShkbUtils
     bool IsGraphInTransition(const hkbCharacter& arCharacter)
     {
         bool bInTransition = false;
-        hkbBehaviorGraph* pGraph = arCharacter.m_behaviorGraph.val();
-        if (pGraph && pGraph->m_isActive)
+        hkbBehaviorGraph* prootBehavior = arCharacter.m_behaviorGraph.val();
+        if (prootBehavior && prootBehavior->m_isActive)
         {
-            hkArray<hkbNodeInfo*, hkContainerHeapAllocator>& activeNodes = *pGraph->m_activeNodes;
-            for (int i = 0; !bInTransition && i < activeNodes.getSize(); ++i)
+            hkArray<hkbNodeInfo*, hkContainerHeapAllocator>& ractiveNodes = *prootBehavior->m_activeNodes;
+            for (int i = 0; !bInTransition && i < ractiveNodes.getSize(); ++i)
             {
-                hkbNodeInfo* pNodeInfo = activeNodes[i];
+                hkbNodeInfo* pNodeInfo = ractiveNodes[i];
                 if (!pNodeInfo || !pNodeInfo->m_nodeTemplate || !pNodeInfo->m_nodeTemplate->isTransitionEffect())
                 {
                     bInTransition = false;
                     continue;
                 }
-                hkbNode* pNodeClone = pNodeInfo->m_nodeClone;
+                hkbNode* peffect = pNodeInfo->m_nodeClone;
                 bInTransition = true;
-                if (!pNodeClone || pNodeClone->m_type != HKB_NODE_TYPE_GENERATOR_TRANSITION_EFFECT)
+                if (!peffect || peffect->m_type != HKB_NODE_TYPE_GENERATOR_TRANSITION_EFFECT)
                     continue;
-                hkLocalArray<hkbNodeChildInfo> childInfos(pNodeClone->getMaxNumChildren(1));
+                hkLocalArray<hkbNodeChildInfo> childInfos(peffect->getMaxNumChildren(1));
                 hkbNode::ChildrenInfo childInfo(childInfos);
-                pNodeClone->getChildren(1, childInfo);
-                unsigned int uiNumNotStopped = 0;
+                peffect->getChildren(1, childInfo);
+                unsigned int uinumActive = 0;
                 const int numChildren = childInfo.m_childInfos.getSize();
                 for (int j = 0; j < numChildren; ++j)
                 {
-                    uiNumNotStopped += childInfo.m_childInfos[j].m_stopped == false;
+                    uinumActive += childInfo.m_childInfos[j].m_stopped == false;
                 }
-                bInTransition = uiNumNotStopped > 1;
+                bInTransition = uinumActive > 1;
             }
         }
         return bInTransition;
@@ -2587,27 +2587,27 @@ namespace
 {
 bool LoadRagdoll(hkbCharacter& arhkbCharacter, hkRootLevelContainer const& arRootContainer)
 {
-    hknpRagdollData* ragdollData =
+    hknpRagdollData* pragdollData =
         static_cast<hknpRagdollData*>(arRootContainer.findObjectByType(hknpRagdollDataClass.getName(), nullptr));
-    const hkaSkeleton* ragdollSkeleton = ragdollData ? ragdollData->m_skeleton : nullptr;
+    const hkaSkeleton* pragdollSkel = pragdollData ? pragdollData->m_skeleton : nullptr;
     bool loaded = false;
-    bool result = ragdollSkeleton != nullptr;
-    if (ragdollSkeleton)
+    bool bragdollFound = pragdollSkel != nullptr;
+    if (pragdollSkel)
     {
-        hkbRagdollInterface* ragdollInterface = new hkbnpSerializedRagdollInterface(ragdollData);
-        arhkbCharacter.setRagdollInterface(ragdollInterface);
-        ragdollInterface->removeReference();
+        hkbRagdollInterface* pserializedInterface = new hkbnpSerializedRagdollInterface(pragdollData);
+        arhkbCharacter.setRagdollInterface(pserializedInterface);
+        pserializedInterface->removeReference();
 
-        for (hkaSkeletonMapper* mapper =
+        for (hkaSkeletonMapper* pobjectFound =
                  static_cast<hkaSkeletonMapper*>(arRootContainer.findObjectByType(hkaSkeletonMapperClass.getName(), nullptr));
-             mapper != nullptr;
-             mapper = static_cast<hkaSkeletonMapper*>(
-                 arRootContainer.findObjectByType(hkaSkeletonMapperClass.getName(), mapper)))
+             pobjectFound != nullptr;
+             pobjectFound = static_cast<hkaSkeletonMapper*>(
+                 arRootContainer.findObjectByType(hkaSkeletonMapperClass.getName(), pobjectFound)))
         {
-            if (mapper->m_mapping.m_skeletonA == ragdollSkeleton)
-                arhkbCharacter.m_setup->m_ragdollToAnimationSkeletonMapper = mapper;
-            if (mapper->m_mapping.m_skeletonB == ragdollSkeleton)
-                arhkbCharacter.m_setup->m_animationToRagdollSkeletonMapper = mapper;
+            if (pobjectFound->m_mapping.m_skeletonA == pragdollSkel)
+                arhkbCharacter.m_setup->m_ragdollToAnimationSkeletonMapper = pobjectFound;
+            if (pobjectFound->m_mapping.m_skeletonB == pragdollSkel)
+                arhkbCharacter.m_setup->m_animationToRagdollSkeletonMapper = pobjectFound;
         }
 
         if (arhkbCharacter.m_ragdollDriver)
@@ -2617,7 +2617,7 @@ bool LoadRagdoll(hkbCharacter& arhkbCharacter, hkRootLevelContainer const& arRoo
         }
         loaded = true;
     }
-    return loaded || result;
+    return loaded || bragdollFound;
 }
 }  // namespace
 }   // namespace ns_LoadRagdoll

@@ -1323,9 +1323,9 @@ extern uint64_t pZeroAddress;
 // Toggle bit 4 of the flags; returns the old flags.
 uint64_t AllocZero()
 {
-    uint64_t flags = pZeroAddress;
+    uint64_t pret = pZeroAddress;
     pZeroAddress ^= 0x10;
-    return flags;
+    return pret;
 }
 }   // namespace ns_AllocZero
 
@@ -1360,14 +1360,14 @@ namespace ns_BSTArray_ConstructItems_MemoryManagement {
 
 void BSTArray_ConstructItems_MemoryManagement(BSTArrayHeapAllocator* block, uint32_t aiStartIndex, uint32_t aiCount, void* const* aP0)
 {
-    void** slot = static_cast<void**>(block->data) + aiStartIndex;
+    void** ploc = static_cast<void**>(block->data) + aiStartIndex;
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
         do
         {
-            new (slot) void*(*aP0);
-            ++slot;
+            new (ploc) void*(*aP0);
+            ++ploc;
         } while (--remaining != 0);
     }
 }

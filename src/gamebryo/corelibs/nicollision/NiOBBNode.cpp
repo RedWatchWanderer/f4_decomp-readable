@@ -164,15 +164,15 @@ bool OBBNode::CompareTreeRecursive(OBBNode* other, SceneData* apThisData, SceneD
     if (!this->leftChild || !this->rightChild)
         return true;
 
-    int iChildDepthA = depthA - 1;
-    int iChildDepthB = depthB - 1;
-    return this->leftChild->CompareTreeRecursive(other->leftChild, apThisData, apOtherData, iChildDepthA, iChildDepthB, idA,
+    int iMDm1 = depthA - 1;
+    int iTMDm1 = depthB - 1;
+    return this->leftChild->CompareTreeRecursive(other->leftChild, apThisData, apOtherData, iMDm1, iTMDm1, idA,
                                               idB) ||
-           this->leftChild->CompareTreeRecursive(other->rightChild, apThisData, apOtherData, iChildDepthA, iChildDepthB, idA,
+           this->leftChild->CompareTreeRecursive(other->rightChild, apThisData, apOtherData, iMDm1, iTMDm1, idA,
                                               idB) ||
-           this->rightChild->CompareTreeRecursive(other->leftChild, apThisData, apOtherData, iChildDepthA, iChildDepthB, idA,
+           this->rightChild->CompareTreeRecursive(other->leftChild, apThisData, apOtherData, iMDm1, iTMDm1, idA,
                                               idB) ||
-           this->rightChild->CompareTreeRecursive(other->rightChild, apThisData, apOtherData, iChildDepthA, iChildDepthB, idA,
+           this->rightChild->CompareTreeRecursive(other->rightChild, apThisData, apOtherData, iMDm1, iTMDm1, idA,
                                               idB);
 }
 
@@ -236,26 +236,26 @@ int NiOBBNode::FindCollisions(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVObj
     if (iMaxDepth == 0 || iTestMaxDepth == 0)
         return BoxBoxCollision(pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, bCollision);
 
-    int iRet;
+    int ret;
     if (IsLeaf())
     {
         if (pTestNode->IsLeaf() || (!pTestNode->m_pLeft && !pTestNode->m_pRight))
         {
-            iRet = BoxBoxCollision(pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, bCollision);
-            if (iRet >= 1)
-                return iRet;
+            ret = BoxBoxCollision(pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, bCollision);
+            if (ret >= 1)
+                return ret;
         }
         else
         {
-            int iNextTestDepth = iTestMaxDepth - 1;
-            iRet = FindCollisions(pTestNode->m_pLeft, pkRoot0, pkRoot1, pkObj0, pkObj1, iMaxDepth, iNextTestDepth,
+            int iTMDm1 = iTestMaxDepth - 1;
+            ret = FindCollisions(pTestNode->m_pLeft, pkRoot0, pkRoot1, pkObj0, pkObj1, iMaxDepth, iTMDm1,
                 uiChangeStamp0, uiChangeStamp1, bCollision);
-            if (iRet >= 1)
-                return iRet;
-            iRet = FindCollisions(pTestNode->m_pRight, pkRoot0, pkRoot1, pkObj0, pkObj1, iMaxDepth, iNextTestDepth,
+            if (ret >= 1)
+                return ret;
+            ret = FindCollisions(pTestNode->m_pRight, pkRoot0, pkRoot1, pkObj0, pkObj1, iMaxDepth, iTMDm1,
                 uiChangeStamp0, uiChangeStamp1, bCollision);
-            if (iRet >= 1)
-                return iRet;
+            if (ret >= 1)
+                return ret;
         }
     }
     else if (pTestNode->IsLeaf())
@@ -263,30 +263,30 @@ int NiOBBNode::FindCollisions(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVObj
         if (!m_pLeft || !m_pRight)
             return BoxBoxCollision(pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, bCollision);
 
-        int iNextDepth = iMaxDepth - 1;
-        iRet = m_pLeft->FindCollisions(pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, iNextDepth, iTestMaxDepth,
+        int iMDm1 = iMaxDepth - 1;
+        ret = m_pLeft->FindCollisions(pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, iMDm1, iTestMaxDepth,
             uiChangeStamp0, uiChangeStamp1, bCollision);
-        if (iRet >= 1)
-            return iRet;
-        iRet = m_pRight->FindCollisions(pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, iNextDepth, iTestMaxDepth,
+        if (ret >= 1)
+            return ret;
+        ret = m_pRight->FindCollisions(pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, iMDm1, iTestMaxDepth,
             uiChangeStamp0, uiChangeStamp1, bCollision);
-        if (iRet >= 1)
-            return iRet;
+        if (ret >= 1)
+            return ret;
     }
     else
     {
-        int iNextDepth = iMaxDepth - 1;
+        int iMDm1 = iMaxDepth - 1;
         if (!m_pLeft || !m_pRight)
             return BoxBoxCollision(pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, bCollision);
 
-        iRet = m_pLeft->FindCollisions(pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, iNextDepth, iTestMaxDepth,
+        ret = m_pLeft->FindCollisions(pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, iMDm1, iTestMaxDepth,
             uiChangeStamp0, uiChangeStamp1, bCollision);
-        if (iRet >= 1)
-            return iRet;
-        iRet = m_pRight->FindCollisions(pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, iNextDepth, iTestMaxDepth,
+        if (ret >= 1)
+            return ret;
+        ret = m_pRight->FindCollisions(pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, iMDm1, iTestMaxDepth,
             uiChangeStamp0, uiChangeStamp1, bCollision);
-        if (iRet >= 1)
-            return iRet;
+        if (ret >= 1)
+            return ret;
     }
     return 0;
 }
@@ -364,17 +364,17 @@ int RayNode::NiOBBNode_FindIntersections(void* self, void* origin, void* dir, vo
 
         return 0;
 
-    int result;
+    int ret;
 
     if (m_0x80 != 0)
 
     {
 
-        result = m_0x80->Test(self, origin, dir, pick, bIntersects, pObj);
+        ret = m_0x80->Test(self, origin, dir, pick, bIntersects, pObj);
 
-        if (result >= 1)
+        if (ret >= 1)
 
-            return result;
+            return ret;
 
     }
 
@@ -382,11 +382,11 @@ int RayNode::NiOBBNode_FindIntersections(void* self, void* origin, void* dir, vo
 
     {
 
-        result = m_0x84->Test(self, origin, dir, pick, bIntersects, pObj);
+        ret = m_0x84->Test(self, origin, dir, pick, bIntersects, pObj);
 
-        if (result >= 1)
+        if (ret >= 1)
 
-            return result;
+            return ret;
 
     }
 
@@ -588,8 +588,8 @@ inline ContactData* FindData(NiAVObject* object, NiAVObject* const& fallback)
 
 uint32_t NiOBBNode_CollisionCallback(NiOBBNode* dispatcher, Intersect& intr)
 {
-    uint32_t firstResult = 0;
-    uint32_t secondResult = 0;
+    uint32_t ret0 = 0;
+    uint32_t ret1 = 0;
     if (intr.pkRoot0)
     {
         ContactData* data = FindData(intr.pkRoot0, intr.pkObj0);
@@ -597,7 +597,7 @@ uint32_t NiOBBNode_CollisionCallback(NiOBBNode* dispatcher, Intersect& intr)
         {
             ContactCallback callback = data->Callback();
             if (callback)
-                firstResult = callback(&intr);
+                ret0 = callback(&intr);
         }
     }
 
@@ -610,21 +610,21 @@ uint32_t NiOBBNode_CollisionCallback(NiOBBNode* dispatcher, Intersect& intr)
             ContactCallback callback = data->Callback();
             if (callback)
             {
-                NiAVObject* first = intr.pkRoot0;
+                NiAVObject* pSaveRoot = intr.pkRoot0;
                 intr.pkRoot0 = second;
-                intr.pkRoot1 = first;
+                intr.pkRoot1 = pSaveRoot;
 
-                NiPoint3 point;
-                point.CopyFrom(intr.kNormal0);
+                NiPoint3 saveNormal;
+                saveNormal.CopyFrom(intr.kNormal0);
                 intr.kNormal0.CopyFrom(intr.kNormal1);
-                intr.kNormal1.CopyFrom(point);
-                secondResult = callback(&intr);
+                intr.kNormal1.CopyFrom(saveNormal);
+                ret1 = callback(&intr);
             }
         }
     }
 
-    if (firstResult || secondResult)
-        return firstResult == 2 || secondResult == 2 ? 2 : 1;
+    if (ret0 || ret1)
+        return ret0 == 2 || ret1 == 2 ? 2 : 1;
     return 0;
 }
 }   // namespace ns_NiOBBNode_CollisionCallback

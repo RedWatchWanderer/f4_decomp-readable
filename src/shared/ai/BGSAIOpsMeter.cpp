@@ -143,27 +143,27 @@ void BGSAIOperationsMeter::LogPathing() { uiPathRequestsAllowedThisFrame++; }
 bool BGSAIOperationsMeter::CheckAndLogPermissionForPathing()
 {
     uint32_t cur = uiPathRequestsAllowedThisFrame;
-    bool ok = cur < uiPathRequestsAllowedPerFrame;
-    if (ok) {
+    bool bresult = cur < uiPathRequestsAllowedPerFrame;
+    if (bresult) {
         uiPathRequestsAllowedThisFrame = cur + 1;
     } else {
         uiPathRequestsDeniedThisFrame++;
         uiPathRequestsDeniedTotal++;
     }
-    return ok;
+    return bresult;
 }
 
 // @f4 0x1406a2e20  shared/ai/BGSAIOpsMeter.cpp:205
 
 bool BGSAIOperationsMeter::CheckPermissionForEnumRefs()
 {
-    bool limitExceeded = uiEnumRefsAllowedThisFrame < uiEnumRefsAllowedPerFrame;
-    if (!limitExceeded)
+    bool bresult = uiEnumRefsAllowedThisFrame < uiEnumRefsAllowedPerFrame;
+    if (!bresult)
     {
         ++uiEnumRefsDeniedThisFrame;
         ++uiEnumRefsDeniedTotal;
     }
-    return limitExceeded;
+    return bresult;
 }
 
 // @f4 0x1406a2e40  shared/ai/BGSAIOpsMeter.cpp:222
@@ -189,15 +189,15 @@ struct Obj
 
 bool BGSAIOperationsMeter_CheckAndLogPermissionForEnumRefs(Obj* self)
 {
-    bool less = self->a1C < self->a20;
-    if (less)
+    bool bresult = self->a1C < self->a20;
+    if (bresult)
         self->a1C++;
     else
     {
         self->a24++;
         self->a28++;
     }
-    return less;
+    return bresult;
 }
 
 // @f4 0x1406a2e70  shared/ai/BGSAIOpsMeter.cpp:240

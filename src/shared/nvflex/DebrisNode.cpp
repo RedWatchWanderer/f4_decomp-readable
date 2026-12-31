@@ -213,10 +213,10 @@ struct Holder {
 // Marks the referenced object when it is of the expected kind.  src: reasoned name
 int DebrisNode_lambda_16cc9d12_operator_call(void* self, Holder* geom)
 {
-    Object* object = geom->object;
-    if (object != NULL) {
-        if (object->vtable->kind(object) == &BSLightingShaderProperty_ms_RTTI)
-            object->flags = 1;
+    Object* prop = geom->object;
+    if (prop != NULL) {
+        if (prop->vtable->kind(prop) == &BSLightingShaderProperty_ms_RTTI)
+            prop->flags = 1;
     }
 
     return BSVisit::Continue;
@@ -262,18 +262,18 @@ int NiNode_ForEachChild_lambda_e306b361(__int64 self, __int64 aFunctor)
 {
     uint64_t functor = (uint64_t)aFunctor;
     uint64_t node = (uint64_t)self;
-    uint32_t index = 0;
-    while (HasMoreChildren(index, *(uint16_t*)(node + 0x132)))
+    uint32_t uicurChild = 0;
+    while (HasMoreChildren(uicurChild, *(uint16_t*)(node + 0x132)))
     {
         uint64_t* children = (uint64_t*)(*(uint64_t*)(node + 0x128));
-        uint64_t child = children[index];
-        if (child != 0)
+        uint64_t pchild = children[uicurChild];
+        if (pchild != 0)
         {
             uint64_t holder = *(uint64_t*)functor;
             uint64_t target = *(uint64_t*)(holder + 0x140);
-            NVFlex_DebrisInstanceManager_RemoveDebrisInstance((__int64)target, (__int64)child);
+            NVFlex_DebrisInstanceManager_RemoveDebrisInstance((__int64)target, (__int64)pchild);
         }
-        ++index;
+        ++uicurChild;
     }
     return BSContainer::Continue;
 }

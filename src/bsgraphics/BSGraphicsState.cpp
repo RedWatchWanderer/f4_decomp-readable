@@ -1287,7 +1287,7 @@ int BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(__int64 self)
     unsigned int v1005;
     unsigned int v1006;
     __int64 v1007;
-    unsigned int addUninitialized;
+    unsigned int iindex;
     unsigned int v1021;
     __int64 v1022;
     __int64 v1023;
@@ -1303,10 +1303,10 @@ int BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(__int64 self)
         v1005 = (unsigned int)((int)592);
         v1006 = (unsigned int)(*(int*)((char*)(v1002) + 8));
         v1007 = (__int64)((__int64)&lframe);
-        addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1004), (__int64)(v1007), (int)((int)(v1006)), (int)((int)(v1005)));
-        v1021 = (unsigned int)(addUninitialized);
+        iindex = (int)BSTArrayBase_AddUninitialized((__int64)(v1004), (__int64)(v1007), (int)((int)(v1006)), (int)((int)(v1005)));
+        v1021 = (unsigned int)(iindex);
     }
-    if (addUninitialized != (unsigned int)(-1)) {
+    if (iindex != (unsigned int)(-1)) {
         v1022 = (unsigned int)(v1021);
         v1023 = (__int64)(v1022 * (__int64)592);
         v1024 = (__int64)(v1023 + (__int64)*(__int64*)((char*)(v1002)));

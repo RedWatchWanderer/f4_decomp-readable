@@ -68,9 +68,9 @@ void BSLog_FlushBuffer(Obj* p, uint32_t v, bool flag);
 // Resolves the current object and forwards it with its field set.
 void GameScript_Logger_Flush()
 {
-    Obj* p = GameScript_Logger_GetLog();
-    if (p)
-        BSLog_FlushBuffer(p, p->f28, true);
+    Obj* plog = GameScript_Logger_GetLog();
+    if (plog)
+        BSLog_FlushBuffer(plog, plog->f28, true);
 }
 
 // @f4 0x14131bba0  game/script/BGSGameScriptLogger.cpp:35

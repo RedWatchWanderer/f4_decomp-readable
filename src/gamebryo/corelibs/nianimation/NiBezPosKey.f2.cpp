@@ -47,11 +47,11 @@ float MaxBezierTangentRate(const BezierPositionKey* pkKeys, unsigned uiNumKeys) 
     float maximum = 0.0f;
     for (unsigned segment = 0; segment < uiNumKeys - 1; ++segment) {
         const BezierPositionKey& key = pkKeys[segment];
-        for (int sample = 0; sample <= NiPosKey_ms_iSampleSize; ++sample) {
-            float t = float(sample) * NiPosKey_ms_fSampleDelta;
+        for (int uiJ = 0; uiJ <= NiPosKey_ms_iSampleSize; ++uiJ) {
+            float fTime = float(uiJ) * NiPosKey_ms_fSampleDelta;
             CurveVector velocity, acceleration;
-            BezierPositionKey::firstDerivative(t, key, pkKeys[segment + 1], velocity);
-            BezierPositionKey::secondDerivative(t, key, pkKeys[segment + 1], acceleration);
+            BezierPositionKey::firstDerivative(fTime, key, pkKeys[segment + 1], velocity);
+            BezierPositionKey::secondDerivative(fTime, key, pkKeys[segment + 1], acceleration);
             float rate = sqrtf(velocity.cross(acceleration).lengthSquared()) / velocity.lengthSquared();
             if (rate > maximum)
                 maximum = rate;

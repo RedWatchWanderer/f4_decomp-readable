@@ -317,9 +317,9 @@ void ThirdPersonState::Init3D(void* ar3DRoot)
     p3rdPersonCameraObj = created;
 
     bool enabled = true;
-    NiAVObject* found = BSUtilities_GetObjectByName(ar3DRoot, &FixedStrings_strCameraControlNode, enabled, enabled);
-    if (found != 0)
-        p3rdPersonFOVControl = found->unk20();
+    NiAVObject* pcameraControlObj = BSUtilities_GetObjectByName(ar3DRoot, &FixedStrings_strCameraControlNode, enabled, enabled);
+    if (pcameraControlObj != 0)
+        p3rdPersonFOVControl = pcameraControlObj->unk20();
     else
         p3rdPersonFOVControl = 0;
 }

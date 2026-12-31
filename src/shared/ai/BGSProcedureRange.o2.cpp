@@ -125,14 +125,14 @@ namespace ns_hkcdRay_setDirection {
 // src: PC_PDB_2019 0x140027280
 void hkcdRay_setDirection(const hkVector4f& direction, const hkSimdFloat32& fraction, hkcdRay* __restrict ray)
 {
-    hkVector4f packedDirection;
-    packedDirection.setXYZ_W(direction, fraction);
-    packedDirection.zeroIfTrue(packedDirection.equalZero());
+    hkVector4f directionV;
+    directionV.setXYZ_W(direction, fraction);
+    directionV.zeroIfTrue(directionV.equalZero());
     hkVector4f invDirection;
-    invDirection.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(packedDirection);
-    invDirection.setInt24W(packedDirection.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>());
+    invDirection.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(directionV);
+    invDirection.setInt24W(directionV.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>());
     // Q14: Keep the direction local until both ray fields are ready to store.
-    ray->m_direction = packedDirection;
+    ray->m_direction = directionV;
     ray->m_invDirection = invDirection;
 }
 }   // namespace ns_hkcdRay_setDirection

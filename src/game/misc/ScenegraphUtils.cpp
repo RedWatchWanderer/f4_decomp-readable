@@ -57,24 +57,24 @@ namespace ScenegraphUtils {
 BSFadeNode::AppFrustrumResult IsRigidBodyActive(BSFadeNode* apScene)
 {
     BSFadeNode::AppFrustrumResult eResult = BSFadeNode::kNotActive;
-    bhkNPCollisionObject* pCollision = bhkNPCollisionObject::GetbhkNPCollisionObject((NiAVObject*)apScene);
-    if (!pCollision)
+    bhkNPCollisionObject* pcol = bhkNPCollisionObject::GetbhkNPCollisionObject((NiAVObject*)apScene);
+    if (!pcol)
     {
         BSXFlags* pFlags = BSXFlags::Find((NiObjectNET*)apScene);
         if (pFlags && (pFlags->uiFlags & 2))
         {
-            NiAVObject* pChild;
+            NiAVObject* pchild;
             if (apScene->usChildCount <= 0)
-                pChild = 0;
+                pchild = 0;
             else
-                pChild = apScene->ppChildren[0];
-            pCollision = FindbhkNiCollisionObject(pChild);
+                pchild = apScene->ppChildren[0];
+            pcol = FindbhkNiCollisionObject(pchild);
         }
     }
-    if (pCollision && pCollision->GetBodyId().value != 0x7fffffff)
+    if (pcol && pcol->GetBodyId().value != 0x7fffffff)
     {
-        const hknpBody* pBody = pCollision->GetBody();
-        if (pBody && (pBody->uiFlags & 8))
+        const hknpBody* pbody = pcol->GetBody();
+        if (pbody && (pbody->uiFlags & 8))
             eResult = BSFadeNode::kActive;
     }
     return eResult;

@@ -192,10 +192,10 @@ BSPlatform::BSLegalDocument::BSLegalDocument(const BSLegalDocument& rhs)
       sInternalType(rhs.sInternalType), sInternalURL(rhs.sInternalURL), upBody()
 {
     if (rhs.upBody.pText && rhs.upBody.pText[0]) {
-        size_t uiSize = strlen(rhs.upBody.pText) + 1;
-        char* pNew = (char*)::operator new[](uiSize);
+        size_t length = strlen(rhs.upBody.pText) + 1;
+        char* pNew = (char*)::operator new[](length);
         upBody.Reset(pNew);
-        strcpy_s(upBody.pText, uiSize, rhs.upBody.pText);
+        strcpy_s(upBody.pText, length, rhs.upBody.pText);
     }
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_ctor_2
@@ -513,15 +513,15 @@ void BSPlatform::BSLegalDocument::SetDocument(const bnet::LegalDocument& arLegal
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&sInternalType, arLegalDocument.m_type.c_str(), 0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&sInternalURL, arLegalDocument.m_url.c_str(), 0);
     if (arLegalDocument.m_contentDownloaded) {
-        const bnet::LegalDocumentContent* pContent = arLegalDocument.m_docContent;
-        if (pContent && pContent->pText && pContent->pText[0]) {
-            size_t uiSize = strlen(pContent->pText) + 1;
-            char* pNew = (char*)::operator new[](uiSize);
+        const bnet::LegalDocumentContent* pcontent = arLegalDocument.m_docContent;
+        if (pcontent && pcontent->pText && pcontent->pText[0]) {
+            size_t length = strlen(pcontent->pText) + 1;
+            char* pNew = (char*)::operator new[](length);
             if (pNew != upBody) {
                 ::operator delete[](upBody);
                 upBody = pNew;
             }
-            strcpy_s(upBody, uiSize, pContent->pText);
+            strcpy_s(upBody, length, pcontent->pText);
         }
     }
 }
@@ -574,7 +574,7 @@ extern "C" const char str_BETA[];
 
 extern "C" int BSPlatform_BSLegalDocument_GetDocumentType(const char* self, const char* name)
 {
-    int result = 5;
+    int edocumentType = 5;
     if (name != nullptr && name[0] != '\0') {
         if (_stricmp(name, str_ToS) == 0) {
             return 0;
@@ -589,10 +589,10 @@ extern "C" int BSPlatform_BSLegalDocument_GetDocumentType(const char* self, cons
             return 3;
         }
         if (_stricmp(name, str_BETA) == 0) {
-            result = 4;
+            edocumentType = 4;
         }
     }
-    return result;
+    return edocumentType;
 }
 
 // @f4 0x14256ca60  VC/Memory:1517

@@ -2058,13 +2058,13 @@ struct Sky
 // src: reasoned name
 void Sky::StopPlayingAllWeatherSounds()
 {
-    Node* node = pSkySoundList;
-    while (node != NULL)
+    Node* pCurrentNode = pSkySoundList;
+    while (pCurrentNode != NULL)
     {
-        if (node->m_pFirst == NULL)
+        if (pCurrentNode->m_pFirst == NULL)
             break;
-        BSSoundHandle_Stop(node->m_pFirst);
-        node = node->m_pNext;
+        BSSoundHandle_Stop(pCurrentNode->m_pFirst);
+        pCurrentNode = pCurrentNode->m_pNext;
     }
 }
 }   // namespace ns_Sky_StopPlayingAllWeatherSounds
@@ -4262,10 +4262,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a TESClimate; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_TESClimate(Reader* reader, TESClimate** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<TESClimate*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<TESClimate*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESClimate
 
@@ -4282,10 +4282,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a TESRegion; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_TESRegion(Reader* reader, TESRegion** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<TESRegion*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<TESRegion*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESRegion
 
@@ -4302,10 +4302,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a TESWeather; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_TESWeather(Reader* reader, TESWeather** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<TESWeather*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<TESWeather*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESWeather
 
@@ -4580,14 +4580,14 @@ void PlayerRegionState_Data_dtor(Data* pair)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_ReferenceEffect_operator_assign_Sky(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -4611,16 +4611,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_ReferenceEffect_operator_assign_Sky_2(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -5687,13 +5687,13 @@ void BSSimpleList_SkySound_RemoveAll(ItemList* list, NodeCallback apDeallocateFn
 {
     while (list->head != NULL)
     {
-        ListNode* next = list->head->next;
+        ListNode* pkSave = list->head->next;
         list->head->next = NULL;
         if (apDeallocateFn != NULL)
             apDeallocateFn(list->head, apArg);
         else if (list->head != NULL)
             BSSimpleList_SkySound_scalar_deleting_dtor(list->head, 1);
-        list->head = next;
+        list->head = pkSave;
     }
     list->current = NULL;
 }

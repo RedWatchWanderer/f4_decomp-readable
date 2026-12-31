@@ -100,9 +100,9 @@ uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo(uint64_t* out, u
         union {
             uint32_t code;
             uint64_t value;
-        } temp;
-        temp.code = setBit ? 0x11 : 7;
-        *out = temp.value;
+        } newType;
+        newType.code = setBit ? 0x11 : 7;
+        *out = newType.value;
     }
     return out;
 }
@@ -325,9 +325,9 @@ void BSScript_IComplexType_dtor(void* self)
 // src: REASONED exchanges the selected fields after reading both values.
 void ExchangeQwordFieldsAt0And0(uint64_t* a, uint64_t* b) {
     const uint64_t first = a[0];
-    const uint64_t second = b[0];
+    const uint64_t temp = b[0];
     b[0] = first;
-    a[0] = second;
+    a[0] = temp;
 }
 
 // @f4 0x1426fcde0  VC/type_traits:1790

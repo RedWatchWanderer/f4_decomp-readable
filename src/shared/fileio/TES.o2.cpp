@@ -341,26 +341,26 @@ struct LockFreeQueue {
 // src: reasoned name
 void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData() {
     for (;;) {
-        long head = readHead;
-        if (head == writeHead) {
+        long i = readHead;
+        if (i == writeHead) {
             return nullptr;
         }
-        if (_InterlockedCompareExchange(&readHead, head + 1, head) == head) {
-            void* item = items[head & 0x3fff];
-            items[head & 0x3fff] = nullptr;
-            long tail = readTail;
+        if (_InterlockedCompareExchange(&readHead, i + 1, i) == i) {
+            void* pelement = items[i & 0x3fff];
+            items[i & 0x3fff] = nullptr;
+            long j = readTail;
             if (!items[readTail & 0x3fff]) {
                 do {
                     if (readTail == readHead) {
                         break;
                     }
-                    if (_InterlockedCompareExchange(&readTail, tail + 1, tail) != tail) {
+                    if (_InterlockedCompareExchange(&readTail, j + 1, j) != j) {
                         break;
                     }
-                    tail = readTail;
+                    j = readTail;
                 } while (!items[readTail & 0x3fff]);
             }
-            return item;
+            return pelement;
         }
     }
 }
@@ -2806,24 +2806,24 @@ struct HashTable2048 {
 
 HashEntry* HashTable2048::BSResource_Streamer_TableFind_BSShaderData(uint64_t apEntry) {
     const uint8_t* raw = reinterpret_cast<const uint8_t*>(this);
-    uint32_t remaining = *reinterpret_cast<const uint32_t*>(raw + 0x1004a0);
+    uint32_t active = *reinterpret_cast<const uint32_t*>(raw + 0x1004a0);
     uint32_t idx = static_cast<uint32_t>((apEntry >> 4) & 0x3fff);
-    HashEntry* result = 0;
-    for (uint32_t probes = 0x4000; remaining != 0 && probes != 0; --probes) {
+    HashEntry* preq = 0;
+    for (uint32_t count = 0x4000; active != 0 && count != 0; --count) {
         HashEntry* entry = buckets[idx];
         if (!entry) {
-            remaining = 0;
+            active = 0;
         } else if (entry != *reinterpret_cast<HashEntry* const*>(raw + 0x100498)) {
             if (entry->key == apEntry) {
-                result = entry;
-                remaining = 0;
+                preq = entry;
+                active = 0;
             } else {
-                --remaining;
+                --active;
             }
         }
         idx = (idx * 5 + 1) & 0x3fff;
     }
-    return result;
+    return preq;
 }
 }   // namespace ns_BSResource_Streamer_TableFind_BSShaderData
 

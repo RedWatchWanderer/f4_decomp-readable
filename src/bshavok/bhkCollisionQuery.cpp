@@ -183,29 +183,29 @@ void bhkCollisionQueryRequest_Cancel(void* entry);
 bool bhkCollisionQuery_CancelQuery(const bhkCollisionQueryResultHandle& arRequestHandle)
 {
     uint64_t value = arRequestHandle.ullData;
-    uint64_t index = value & 0x1fffffffffffffffULL;
+    uint64_t ullrequestHandleID = value & 0x1fffffffffffffffULL;
     uint8_t type = (uint8_t)((value >> 0x3d) & 7);
-    bool result = false;
+    bool bcancelled = false;
 
-    if (type == 0 && index >= ullRayCastRequestedBegin && index <= ullRayCastRequestedEnd)
+    if (type == 0 && ullrequestHandleID >= ullRayCastRequestedBegin && ullrequestHandleID <= ullRayCastRequestedEnd)
     {
-        uint8_t low = (uint8_t)index;
+        uint8_t low = (uint8_t)ullrequestHandleID;
         void* entry = &RayCastRequestA + (uint64_t)low * 0x50;
         bhkCollisionQueryRequest_Cancel(entry);
-        result = true;
+        bcancelled = true;
     }
 
     uint64_t value3 = arRequestHandle.ullData;
     uint8_t type2 = (uint8_t)((value3 >> 0x3d) & 7);
-    if (type2 == 1 && index >= ullShapeCastRequestedBegin && index <= ullShapeCastRequestedEnd)
+    if (type2 == 1 && ullrequestHandleID >= ullShapeCastRequestedBegin && ullrequestHandleID <= ullShapeCastRequestedEnd)
     {
-        uint8_t low = (uint8_t)index;
+        uint8_t low = (uint8_t)ullrequestHandleID;
         void* entry = &ShapeCastRequestA + (uint64_t)low * 0x50;
         bhkCollisionQueryRequest_Cancel(entry);
         return true;
     }
 
-    return result;
+    return bcancelled;
 }
 }   // namespace ns_bhkCollisionQuery_CancelQuery
 
@@ -855,8 +855,8 @@ bool bhkCollisionQueryResult::HasHit() const
 {
     bool found = false;
     if (uiResultSize && pCollisionResultA) {
-        for (uint32_t i = 0; i < uiResultSize && !found; ++i) {
-            found = pCollisionResultA[i].active != 0;
+        for (uint32_t ui = 0; ui < uiResultSize && !found; ++ui) {
+            found = pCollisionResultA[ui].active != 0;
         }
     }
     return found;
@@ -879,20 +879,20 @@ struct CountedArray
 
 int bhkCollisionQueryResult_GetHitCount(CountedArray* array)
 {
-    int result = 0;
+    int uihitCount = 0;
     uint32_t count = array->count;
     if (count == 0)
-        return result;
+        return uihitCount;
     CountedItem* item = array->items;
     if (item == 0)
-        return result;
+        return uihitCount;
     for (uint32_t i = 0; i < count; ++i)
     {
         if (item->flag != 0)
-            ++result;
+            ++uihitCount;
         item = (CountedItem*)((char*)item + 0x60);
     }
-    return result;
+    return uihitCount;
 }
 
 // @f4 0x141dbf580  bshavok/bhkCollisionQuery.cpp:216
@@ -1355,16 +1355,16 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(ScrapHeap* heap, int32_t si
 // heap to grow when the run is too large or does not fit.  src: reasoned name
 void* ScrapHeap_Allocate(int32_t n)
 {
-    ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    ScrapHeap* mem = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 
     int32_t size = (n * 128 + 0x7f) & ~0x7f;
 
-    char* pOld = heap->m_pBump;
+    char* pOld = mem->m_pBump;
     char* pNew = pOld + size;
-    if (size > heap->m_iThreshold || pNew > heap->m_pEnd)
-        return hkLifoAllocator_allocateFromNewSlab(heap, size);
+    if (size > mem->m_iThreshold || pNew > mem->m_pEnd)
+        return hkLifoAllocator_allocateFromNewSlab(mem, size);
 
-    heap->m_pBump = pNew;
+    mem->m_pBump = pNew;
     return pOld;
 }
 }   // namespace ns_hkAllocateStack_hknpShapeCastQuery
@@ -1476,15 +1476,15 @@ struct ThreadScratchArena {
 // Allocates a scratch block from the caller's thread-local arena.  src: reasoned name.
 void* hkAllocateStack_hkTransformf(int n)
 {
-    ThreadScratchArena* arena = (ThreadScratchArena*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    ThreadScratchArena* mem = (ThreadScratchArena*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bytes = n * 64;
     bytes += 0x7f;
     bytes &= ~0x7f;
-    char* old = arena->cur;
+    char* old = mem->cur;
     char* next = old + bytes;
-    if (bytes > arena->limit || (uintptr_t)next > (uintptr_t)arena->end)
-        return hkLifoAllocator_allocateFromNewSlab(arena, bytes);
-    arena->cur = next;
+    if (bytes > mem->limit || (uintptr_t)next > (uintptr_t)mem->end)
+        return hkLifoAllocator_allocateFromNewSlab(mem, bytes);
+    mem->cur = next;
     return old;
 }
 }   // namespace ns_hkAllocateStack_hkTransformf
@@ -2900,8 +2900,8 @@ void hkArrayBase_hknpShape_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAlloc
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        alloc->Deallocate(buffer->data, numBytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2931,8 +2931,8 @@ void hkArrayBase_hknpClosestPointsQuery_clearAndDeallocate(Object2* buffer, hkMe
     buffer->field08 = 0;
     if (count >= 0)
     {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x38;
-        alloc->bufFree(buffer->data, bytes);
+        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x38;
+        alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

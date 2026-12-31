@@ -823,36 +823,36 @@ void hkMatrix3f_setInverseSymmetric(hkMatrix3f* matrix, const hkMatrix3f& src)
     const hkVector4f& col1 = input.getColumn<1>();
     const hkVector4f& col2 = input.getColumn<2>();
 
-    hkVector4f cofactor0;
-    hkVector4f cofactor1;
-    hkVector4f cofactor2;
-    cofactor0.setCross(col1, col2);
-    cofactor1.setCross(col2, col0);
-    cofactor2.setCross(col0, col1);
+    hkVector4f r0;
+    hkVector4f r1;
+    hkVector4f r2;
+    r0.setCross(col1, col2);
+    r1.setCross(col2, col0);
+    r2.setCross(col0, col1);
 
-    const hkSimdFloat32 determinant = col0.dot<3>(cofactor0);
+    const hkSimdFloat32 determinant = col0.dot<3>(r0);
     hkSimdFloat32 absDeterminant;
     absDeterminant.setAbs(determinant);
 
-    hkVector4f absCol0;
-    hkVector4f absCol1;
-    hkVector4f absCol2;
-    absCol0.setAbs(col0);
-    absCol1.setAbs(col1);
-    absCol2.setAbs(col2);
+    hkVector4f c0_abs;
+    hkVector4f c1_abs;
+    hkVector4f c2_abs;
+    c0_abs.setAbs(col0);
+    c1_abs.setAbs(col1);
+    c2_abs.setAbs(col2);
 
     const hkSimdFloat32 tolerance = hkSimdFloat32::getConstant<HK_QUADREAL_EPS>() *
-                                    absCol0.horizontalAdd<3>() * absCol1.horizontalAdd<3>() *
-                                    absCol2.horizontalAdd<3>();
+                                    c0_abs.horizontalAdd<3>() * c1_abs.horizontalAdd<3>() *
+                                    c2_abs.horizontalAdd<3>();
     const hkVector4fComparison isInvertible = absDeterminant.greater(tolerance);
 
-    hkSimdFloat32 inverseDeterminant;
-    inverseDeterminant.setReciprocal(determinant);
-    inverseDeterminant.zeroIfFalse(isInvertible);
+    hkSimdFloat32 dInv;
+    dInv.setReciprocal(determinant);
+    dInv.zeroIfFalse(isInvertible);
 
-    matrix->getColumn<0>().setMul(cofactor0, inverseDeterminant);
-    matrix->getColumn<1>().setMul(cofactor1, inverseDeterminant);
-    matrix->getColumn<2>().setMul(cofactor2, inverseDeterminant);
+    matrix->getColumn<0>().setMul(r0, dInv);
+    matrix->getColumn<1>().setMul(r1, dInv);
+    matrix->getColumn<2>().setMul(r2, dInv);
 }
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")

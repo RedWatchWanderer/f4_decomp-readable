@@ -4351,24 +4351,24 @@ namespace CreationClub {
 CreationClub::DownloadedTextureData* CreationClub::GetFreeDownloadedTexture()
 {
     DownloadedTextureData* textures = CreationClub_DownloadedTexturesA;
-    DownloadedTextureData* best = 0;
+    DownloadedTextureData* preturnVal = 0;
     uint32_t oldest = 0;
-    for (uint32_t i = 0; i < 125; ++i) {
-        best = DownloadedTextureData::GetBestDataToUse(best, &textures[i]);
-        if (best && best->_Usage == DownloadedTextureData::kFreed) {
+    for (uint32_t thumbIdx = 0; thumbIdx < 125; ++thumbIdx) {
+        preturnVal = DownloadedTextureData::GetBestDataToUse(preturnVal, &textures[thumbIdx]);
+        if (preturnVal && preturnVal->_Usage == DownloadedTextureData::kFreed) {
             break;
         }
-        if (textures[oldest]._Usage == DownloadedTextureData::kUnused && textures[oldest]._CurrAge > textures[i]._CurrAge) {
-            oldest = i;
+        if (textures[oldest]._Usage == DownloadedTextureData::kUnused && textures[oldest]._CurrAge > textures[thumbIdx]._CurrAge) {
+            oldest = thumbIdx;
         }
     }
-    if (!best) {
-        best = &textures[oldest];
+    if (!preturnVal) {
+        preturnVal = &textures[oldest];
     }
-    if (best) {
-        best->FreeTexture();
+    if (preturnVal) {
+        preturnVal->FreeTexture();
     }
-    return best;
+    return preturnVal;
 }
 }   // namespace ns_CreationClub_GetFreeDownloadedTexture
 
@@ -4390,12 +4390,12 @@ static inline bool IsEmpty(const char* s)
 DownloadedTextureData* CreationClub_GetDownloadedTexture(const char* astrTextureName)
 {
     DownloadedTextureData* result = nullptr;
-    for (uint32_t i = 0; !result && i < 0x7d; ++i) {
-        DownloadedTextureData* entry = &CreationClub_DownloadedTexturesA[i];
+    for (uint32_t thumbIdx = 0; !result && thumbIdx < 0x7d; ++thumbIdx) {
+        DownloadedTextureData* entry = &CreationClub_DownloadedTexturesA[thumbIdx];
         if ((!IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && _stricmp(BSScaleformExternalTexture_GetTextureName(entry), astrTextureName) == 0) ||
             (IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && (!astrTextureName || !*astrTextureName)))
         {
-            result = &CreationClub_DownloadedTexturesA[i];
+            result = &CreationClub_DownloadedTexturesA[thumbIdx];
         }
     }
     return result;
@@ -5501,9 +5501,9 @@ extern "C" void BSSystemFile_DeleteFileA(const char* path);
 
 extern "C" int CreationClubMenu_lambda_056534fd_operator_call(void* self, const char* apFilePath)
 {
-    char* dot = const_cast<char*>(strrchr(apFilePath, '.'));
-    if (dot != nullptr) {
-        if (_stricmp(dot, ".ckm") == 0) {
+    char* pext = const_cast<char*>(strrchr(apFilePath, '.'));
+    if (pext != nullptr) {
+        if (_stricmp(pext, ".ckm") == 0) {
             BSSystemFile_DeleteFileA(apFilePath);
         }
     }
@@ -10967,9 +10967,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 template<>
 // src: PC_PDB_2019 0x140b5d2c0
 void BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount) {
-    BSPlatform::BNetImage* next = static_cast<BSPlatform::BNetImage*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~BNetImage();
+    BSPlatform::BNetImage* ploc = static_cast<BSPlatform::BNetImage*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~BNetImage();
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_DestructItems
 
@@ -11021,10 +11021,10 @@ struct BSPlatform_BSLegalDocumentArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void BSPlatform_BSLegalDocumentArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPlatform_BSLegalDocument* item = &static_cast<BSPlatform_BSLegalDocument*>(data)[aiStartIndex];
+    BSPlatform_BSLegalDocument* ploc = &static_cast<BSPlatform_BSLegalDocument*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->BSPlatform_BSLegalDocument_dtor();
-        ++item;
+        ploc->BSPlatform_BSLegalDocument_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_DestructItems

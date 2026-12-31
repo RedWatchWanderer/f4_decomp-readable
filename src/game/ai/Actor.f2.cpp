@@ -2682,12 +2682,12 @@ extern "C" float Actor_IsPointDeepUnderWater(void* self, NiPoint3* range, void* 
     }
     if (value > range->z)
     {
-        float span = Actor_GetHeight(self);
-        if (span == 0.0f)
+        float factorHeight = Actor_GetHeight(self);
+        if (factorHeight == 0.0f)
         {
             return 0.0f;
         }
-        return (value - range->z) / span;
+        return (value - range->z) / factorHeight;
     }
     return 0.0f;
 }
@@ -8120,12 +8120,12 @@ struct DirectionMatchesFunctor
 
 bool DirectionMatchesFunctor::operator()(const float& arDirectionToRequestedSpeed, float afDirectionC) const
 {
-    float fDirection;
+    float fdataPointDirection;
     if (afDirectionC == DEG_180_Actor)
-        fDirection = WrapToRange(arDirectionToRequestedSpeed, 0.0f, TWOPI_Actor);
+        fdataPointDirection = WrapToRange(arDirectionToRequestedSpeed, 0.0f, TWOPI_Actor);
     else
-        fDirection = WrapToRange(arDirectionToRequestedSpeed, -3.1415927f, 3.1415927f);
-    return fabsf(fDirection - afDirectionC) < fSmallAngleS_Actor;
+        fdataPointDirection = WrapToRange(arDirectionToRequestedSpeed, -3.1415927f, 3.1415927f);
+    return fabsf(fdataPointDirection - afDirectionC) < fSmallAngleS_Actor;
 }
 }   // namespace ns_Actor_lambda_8485bb64_operator_call
 
@@ -8792,27 +8792,27 @@ void MaxSpeeds::ModifyRunTranslationSpeeds(float afMultiplier)
     if (afMultiplier < 0.0f)
         return;
 
-    float value = afMultiplier * unk08;
-    if (value > unk04)
-        unk08 = value;
+    float fnewRunSpeed = afMultiplier * unk08;
+    if (fnewRunSpeed > unk04)
+        unk08 = fnewRunSpeed;
     else
         unk08 = unk04;
 
-    value = afMultiplier * unk18;
-    if (value > unk14)
-        unk18 = value;
+    fnewRunSpeed = afMultiplier * unk18;
+    if (fnewRunSpeed > unk14)
+        unk18 = fnewRunSpeed;
     else
         unk18 = unk14;
 
-    value = afMultiplier * unk28;
-    if (value > unk24)
-        unk28 = value;
+    fnewRunSpeed = afMultiplier * unk28;
+    if (fnewRunSpeed > unk24)
+        unk28 = fnewRunSpeed;
     else
         unk28 = unk24;
 
-    value = afMultiplier * unk38;
-    if (value > unk34)
-        unk38 = value;
+    fnewRunSpeed = afMultiplier * unk38;
+    if (fnewRunSpeed > unk34)
+        unk38 = fnewRunSpeed;
     else
         unk38 = unk34;
 }

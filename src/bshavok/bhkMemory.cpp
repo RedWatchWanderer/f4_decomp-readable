@@ -916,9 +916,9 @@ struct hkThreadMemory {
 // thirteenth virtual function of the context's object at +0x70, when there is one.
 void bhkMemorySystem_garbageCollectThread(bhkMemorySystem* object, const char* arRouter)
 {
-    hkThreadMemory* target = *reinterpret_cast<hkThreadMemory* const*>(arRouter + 0x70);
-    if (target) {
-        target->Run();
+    hkThreadMemory* puser = *reinterpret_cast<hkThreadMemory* const*>(arRouter + 0x70);
+    if (puser) {
+        puser->Run();
     }
 }
 }   // namespace ns_bhkMemorySystem_garbageCollectThread

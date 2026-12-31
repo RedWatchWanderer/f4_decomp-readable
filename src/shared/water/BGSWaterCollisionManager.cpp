@@ -605,10 +605,10 @@ public:
 void BGSWaterCollisionManager::BGSWaterUpdateI::RemoveFromList()
 {
     BGSWaterUpdateI* prev = nullptr;
-    BGSWaterUpdateI* cur = (BGSWaterUpdateI*)BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
-    while (cur)
+    BGSWaterUpdateI* piter = (BGSWaterUpdateI*)BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
+    while (piter)
     {
-        if (cur == this)
+        if (piter == this)
         {
             BGSWaterUpdateI* next = pNext;
             if (prev)
@@ -618,8 +618,8 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::RemoveFromList()
             pNext = nullptr;
             return;
         }
-        prev = cur;
-        cur = cur->pNext;
+        prev = piter;
+        piter = piter->pNext;
     }
 }
 }   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_RemoveFromList
@@ -3091,8 +3091,8 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(ScatterTable64* table,
 // Removes the key, discarding the removed entry.
 bool BSTScatterTableKernel_Remove_hknpBodyId(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
 {
-    RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(table, entries, count, key, &removed);
+    RemovedEntry functor;
+    return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(table, entries, count, key, &functor);
 }
 
 // @f4 0x1407dabd0  shared/water/BGSWaterCollisionManager.cpp:635
@@ -3508,15 +3508,15 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_AutoWater(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t typeMatch = (methodLength == 0x10);
+    uint8_t sizeMatch = (methodLength == 0x10);
     uint64_t value = methodData->unk00;
-    uint8_t match;
+    uint8_t addrMatch;
     if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
-        match = 1;
+        addrMatch = 1;
     } else {
-        match = 0;
+        addrMatch = 0;
     }
-    if (typeMatch && match) {
+    if (sizeMatch && addrMatch) {
         return 1;
     }
     return 0;
@@ -3541,15 +3541,15 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_bhkPlaceableWater(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t typeMatch = (methodLength == 0x10);
+    uint8_t sizeMatch = (methodLength == 0x10);
     uint64_t value = methodData->unk00;
-    uint8_t match;
+    uint8_t addrMatch;
     if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
-        match = 1;
+        addrMatch = 1;
     } else {
-        match = 0;
+        addrMatch = 0;
     }
-    if (typeMatch && match) {
+    if (sizeMatch && addrMatch) {
         return 1;
     }
     return 0;
@@ -3574,15 +3574,15 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_bhkWaterfall(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t typeMatch = (methodLength == 0x10);
+    uint8_t sizeMatch = (methodLength == 0x10);
     uint64_t value = methodData->unk00;
-    uint8_t match;
+    uint8_t addrMatch;
     if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
-        match = 1;
+        addrMatch = 1;
     } else {
-        match = 0;
+        addrMatch = 0;
     }
-    if (typeMatch && match) {
+    if (sizeMatch && addrMatch) {
         return 1;
     }
     return 0;

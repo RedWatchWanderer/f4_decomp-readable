@@ -168,9 +168,9 @@ extern "C" void* ProjecthkxDBDataName;
 // src: reasoned name
 bool Resolver_IsAccepted(Resolver* arDBData)
 {
-    void* value = arDBData->vtable->Resolve(arDBData);
-    return *(void**)value == hkxDBDataName
-        || *(void**)value == ProjecthkxDBDataName;
+    void* rdataType = arDBData->vtable->Resolve(arDBData);
+    return *(void**)rdataType == hkxDBDataName
+        || *(void**)rdataType == ProjecthkxDBDataName;
 }
 }   // namespace ns_BShkbHkxDBUtils_IsHkxDerivativeDBData
 
@@ -5429,23 +5429,23 @@ extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 // Finds or creates an entry and stores it through the output pointer.
 bool BSResource_EntryDBBase_GetEntry_BShkbHkxDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
 {
-    void* entry;
+    void* pentry;
     if (abCreateIfNotExist) {
-        entry = BSResource_REntryCache_Acquire_BSAnimationDBData_BShkbHkxDB(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_BSAnimationDBData);
+        pentry = BSResource_REntryCache_Acquire_BSAnimationDBData_BShkbHkxDB(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_BSAnimationDBData);
     } else {
-        entry = BSResource_REntryCache_AcquireIfExist_BSAnimationDBData(&owner->table, arNameID);
-        if (!entry) {
+        pentry = BSResource_REntryCache_AcquireIfExist_BSAnimationDBData(&owner->table, arNameID);
+        if (!pentry) {
             Handle handle;
             BSResource_SDirectory2_GetReader(&handle);
             if (BSResource_SDirectory2_Exists(handle.value, arNameID)) {
                 Handle* createStream = &handle;
-                entry = BSResource_REntryCache_Acquire_lambda_4bc9d576(&owner->table, arNameID, &createStream);
+                pentry = BSResource_REntryCache_Acquire_lambda_4bc9d576(&owner->table, arNameID, &createStream);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
     }
-    *output = entry;
-    return entry != 0;
+    *output = pentry;
+    return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BShkbHkxDB
 
@@ -5519,18 +5519,18 @@ struct BSFixedStringIBSTCreatorBSAnimationDBDataEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorBSAnimationDBDataEntry* BSFixedStringIBSTCreatorBSAnimationDBDataEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorBSAnimationDBDataEntry* entries)
 {
-    BSFixedStringIBSTCreatorBSAnimationDBDataEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorBSAnimationDBDataEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x1414ac840  bscore/bstsingleton.h:184
@@ -6095,12 +6095,12 @@ uint32_t BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(uin
 
 uint32_t BSResource_EntryDB_BShkbHkxDB_DBTraits_Request_ID(Object* object, uint64_t arNameID, uint64_t arResult, uint8_t abCreateIfNotExist, uint32_t aPriority, uint64_t aArgs)
 {
-    uint32_t result = BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(&object->unknown100, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
-    if (result == 6)
+    uint32_t eresult = BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(&object->unknown100, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
+    if (eresult == 6)
     {
         BSResource_IEntryDB_QRequestQueuedCB_instance();
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_Request_ID
 

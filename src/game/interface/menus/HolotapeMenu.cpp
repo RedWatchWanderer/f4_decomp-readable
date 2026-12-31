@@ -800,21 +800,21 @@ bool TESFile_GetSmallFile(TESFile* file);
 
 void HolotapeMenu_GetTextReplaceFormID(HolotapeMenu* a, void* apStringKey, Value* apReturnVal)
 {
-    TESForm* form = HolotapeMenu_GetTextReplaceForm(a, apStringKey);
-    if (form) {
-        TESFile* file = form->GetFile(0);
+    TESForm* pvalueForm = HolotapeMenu_GetTextReplaceForm(a, apStringKey);
+    if (pvalueForm) {
+        TESFile* pownerFile = pvalueForm->GetFile(0);
         uint32_t mask;
-        if (file && TESFile_GetSmallFile(file))
+        if (pownerFile && TESFile_GetSmallFile(pownerFile))
             mask = 0xfff;
         else
             mask = 0xffffff;
-        uint32_t id = form->formID & mask;
+        uint32_t valueID = pvalueForm->formID & mask;
         if ((bool)((apReturnVal->Type >> 6) & 1)) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(apReturnVal->pObjectInterface, apReturnVal, apReturnVal->value.data);
             apReturnVal->pObjectInterface = 0;
         }
         apReturnVal->Type = 4;
-        apReturnVal->value.number = id;
+        apReturnVal->value.number = valueID;
     }
 }
 }   // namespace ns_HolotapeMenu_GetTextReplaceFormID

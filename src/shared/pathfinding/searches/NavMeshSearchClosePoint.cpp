@@ -193,13 +193,13 @@ struct ReverseOwner {
 void ReverseItems(ReverseOwner* arArray, uint32_t auiStart, uint32_t auiEnd)
 {
     if (auiStart < auiEnd) {
-        uint32_t lo = auiStart;
-        uint32_t hi = auiEnd;
-        while (lo < hi) {
+        uint32_t i = auiStart;
+        uint32_t j = auiEnd;
+        while (i < j) {
             char scratch[0x18];
-            BSTArrayInternal_SwapElements(&arArray->items[lo], &arArray->items[hi], scratch, 0x18);
-            ++lo;
-            --hi;
+            BSTArrayInternal_SwapElements(&arArray->items[i], &arArray->items[j], scratch, 0x18);
+            ++i;
+            --j;
         }
     }
 }
@@ -256,12 +256,12 @@ void BSTBTreePolicy_ClearEachImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHand
     BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(state, &state->root, arFunctor, abFreeMemory);
     if (abFreeMemory)
     {
-        TraversalNode* pending = state->allocatedNodes;
-        while (pending)
+        TraversalNode* pavail = state->allocatedNodes;
+        while (pavail)
         {
-            TraversalNode* node = pending;
-            pending = node->next;
-            BSTObjectArenaHeapAlloc_Deallocate(state, node);
+            TraversalNode* pcurr = pavail;
+            pavail = pcurr->next;
+            BSTObjectArenaHeapAlloc_Deallocate(state, pcurr);
         }
     }
     state->status = 0;
@@ -361,9 +361,9 @@ template<> template<>
 void BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::ConstructItems<const BSFastNavmeshTriLocation&>(
     unsigned aiStartIndex, unsigned aiCount, const BSFastNavmeshTriLocation& aP0)
 {
-    BSFastNavmeshTriLocation* next = static_cast<BSFastNavmeshTriLocation*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSFastNavmeshTriLocation(aP0);
+    BSFastNavmeshTriLocation* ploc = static_cast<BSFastNavmeshTriLocation*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSFastNavmeshTriLocation(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSFastNavmeshTriLocation_BSScrapArrayAllocator
 
@@ -1025,7 +1025,7 @@ void   AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandl
 
 bool AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(TargetObj* self, void* aReturnArray, void* aReturnLinkArray, bool abReturnBestPathIfFailed)
 {
-    bool flag = abReturnBestPathIfFailed;
+    bool bretValue = abReturnBestPathIfFailed;
     self->field_160 = BSPathManagerUtils_QIsTaskletThread(self, aReturnArray, aReturnLinkArray, abReturnBestPathIfFailed);
     AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(self);
 
@@ -1038,7 +1038,7 @@ bool AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(TargetObj
         if (!AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(self)) continue;
         p = self->field_110;
         if (p == 0) break;
-        flag = true;
+        bretValue = true;
         ok = true;
         break;
     }
@@ -1047,10 +1047,10 @@ bool AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(TargetObj
     {
         // the successful path has already set the return flag
     }
-    else if (flag)
+    else if (bretValue)
     {
         p = self->field_110;
-        flag = false;
+        bretValue = false;
     }
     else
     {
@@ -1059,7 +1059,7 @@ bool AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(TargetObj
 
     if (p != 0 && self->field_118 == 0)
         AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator(self, p, aReturnArray, aReturnLinkArray);
-    return flag;
+    return bretValue;
 }
 }   // namespace ns_AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_BSScrapArrayAllocator
 
@@ -2497,13 +2497,13 @@ template <class T_LOCATION, class T_EDGE>
 void AStarQueue<T_LOCATION, T_EDGE>::AddNode(AStarNode<T_LOCATION, T_EDGE>* apNode)
 {
     float fFitness = apNode->GetFitness();
-    unsigned int uiBucket;
+    unsigned int ibucket;
     if (fFitness >= fMaxFitness)
-        uiBucket = NUM_BUCKETS - 1;
+        ibucket = NUM_BUCKETS - 1;
     else
-        uiBucket = (unsigned int)(fFitness * (NUM_BUCKETS - 1) / fMaxFitness);
+        ibucket = (unsigned int)(fFitness * (NUM_BUCKETS - 1) / fMaxFitness);
 
-    AStarNode<T_LOCATION, T_EDGE>** ppNode = &Buckets[uiBucket];
+    AStarNode<T_LOCATION, T_EDGE>** ppNode = &Buckets[ibucket];
     while (*ppNode)
     {
         if ((*ppNode)->GetFitness() >= fFitness)
@@ -3364,9 +3364,9 @@ int BSNavmesh_GetEdgeType(EntryLookup* entry);
 
 bool NavmeshSearchLedgeFilter_CanCrossEdge(void* notConsulted, EntryHolder* holder)
 {
-    int state = BSNavmesh_GetEdgeType((EntryLookup*)((char*)holder + 0x18));
+    int edgeType = BSNavmesh_GetEdgeType((EntryLookup*)((char*)holder + 0x18));
 
-    return state == -1 || state == 0 || state == 2;
+    return edgeType == -1 || edgeType == 0 || edgeType == 2;
 }
 
 // @f4 0x1407847b0  bspathfinding/BSNavmeshFlagFilters.h:139
@@ -4055,20 +4055,20 @@ extern Object* BSTObjectArenaHeapAlloc_Allocate(Container* container, uint32_t s
 
 Object* BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Container* container)
 {
-    Object* object = container->unknown010;
-    if (object != NULL)
+    Object* presult = container->unknown010;
+    if (presult != NULL)
     {
-        container->unknown010 = object->unknown540;
+        container->unknown010 = presult->unknown540;
     }
     else
     {
         Object* allocated = BSTObjectArenaHeapAlloc_Allocate(container, 0x800);
         container->unknown004 += 0x54;
-        object = allocated;
+        presult = allocated;
     }
-    object->unknown540 = NULL;
-    object->unknown7e8 = 0;
-    return object;
+    presult->unknown540 = NULL;
+    presult->unknown7e8 = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 

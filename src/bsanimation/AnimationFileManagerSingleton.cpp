@@ -680,7 +680,7 @@ void AnimationFileManagerSingleton_DeactivateDynamicClipImpl(AnimationFileManage
     if (!LoadedHandleAndBindingA_iSize)
         return;
 
-    BShkbAnimationGraph* graph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
+    BShkbAnimationGraph* panimGraph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
 
     hkbBehaviorGraph* behaviorGraph;
     if (arContext.behaviorGraph)
@@ -688,8 +688,8 @@ void AnimationFileManagerSingleton_DeactivateDynamicClipImpl(AnimationFileManage
     else
         behaviorGraph = arContext.generator->behaviorGraph;
 
-    hkbNode* templateNode = behaviorGraph->getNodeTemplate(arClipGen);
-    MarkLoadedIdleForRemoval(graph, templateNode);
+    hkbNode* uitemplate = behaviorGraph->getNodeTemplate(arClipGen);
+    MarkLoadedIdleForRemoval(panimGraph, uitemplate);
 }
 }   // namespace ns_AnimationFileManagerSingleton_DeactivateDynamicClipImpl
 
@@ -1472,12 +1472,12 @@ int BSTArray_Add_LoadingIdleAnimData(Object* apArg1, void* aP0, void* aP1, void*
     int value = apArg1->m8;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    int result = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x28);
-    if (result != -1)
+    int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x28);
+    if (iindex != -1)
     {
-        BSTArray_ConstructItems_BSAnimationGraphManager(apArg1, result, 1, aP0, aP1, aP2, aP3, aP4);
+        BSTArray_ConstructItems_BSAnimationGraphManager(apArg1, iindex, 1, aP0, aP1, aP2, aP3, aP4);
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_LoadingIdleAnimData
 
@@ -2472,11 +2472,11 @@ uint32_t InsertHeapArrayValueOfSize28(uint8_t* fields, const void* aValue) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0x28);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_LoadingIdleAnimData(fields, index, 1, aValue);
+    uint32_t iindex = entries->AddUninitialized(callback, heap->capacity, 0x28);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructItems_LoadingIdleAnimData(fields, iindex, 1, aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Add
 

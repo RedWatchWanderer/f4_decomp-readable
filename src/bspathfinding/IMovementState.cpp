@@ -504,9 +504,9 @@ struct ValueOwner
 
 bool IMovementState_CanStrafe(ValueOwner* self)
 {
-    unsigned long buffer[0x1c];
-    __stosd(buffer, 0, 0x1c);
-    if (self->Check(buffer) && MovementUtils_CanStrafe(buffer))
+    unsigned long maxSpeeds[0x1c];
+    __stosd(maxSpeeds, 0, 0x1c);
+    if (self->Check(maxSpeeds) && MovementUtils_CanStrafe(maxSpeeds))
         return true;
     return false;
 }
@@ -665,8 +665,8 @@ struct IMovementState {
 // Answers whether the state the object reports (its virtual function at +0xA8) is between 3 and 6.
 bool IMovementState::CanMoveVertical()
 {
-    int32_t state = GetState();
-    return state >= 3 && state <= 6;
+    int32_t echaracterState = GetState();
+    return echaracterState >= 3 && echaracterState <= 6;
 }
 }   // namespace ns_IMovementState_CanMoveVertical
 
@@ -760,13 +760,13 @@ float CurveSource::IMovementState_DenormalizeSpeed(float a_time)
 {
     CurveInfo info;
     __stosd(reinterpret_cast<unsigned long*>(info.data), 0, 0x1c);
-    float value;
+    float fretSpeed;
     if (GetCurveInfo(&info)) {
-        value = MovementUtils_DenormalizeSpeed(a_time, &info, GetMode());
+        fretSpeed = MovementUtils_DenormalizeSpeed(a_time, &info, GetMode());
     } else {
-        value = 0.0f;
+        fretSpeed = 0.0f;
     }
-    return value;
+    return fretSpeed;
 }
 
 // @f4 0x1424cbcb0  bspathfinding/IMovementState.cpp:331
@@ -2256,9 +2256,9 @@ void MovementStateTransformOverride_DoGetPathingLocation(SpatialObject* object, 
 {
     LocationProvider* provider = object->dispatch->getLocationProvider(object);
     provider->Describe(location);
-    Position position;
-    object->dispatch->readPosition(object, &position);
-    BSPathingLocation_SetLocation(location, &position);
+    Position unrotatedLocation;
+    object->dispatch->readPosition(object, &unrotatedLocation);
+    BSPathingLocation_SetLocation(location, &unrotatedLocation);
 }
 
 // @f4 0x1424cc4b0  bspathfinding/IMovementState.cpp:755

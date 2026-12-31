@@ -445,7 +445,7 @@ void BGSMod::Container::Set(Data const& arData)
 {
 	unsigned int uiAttachmentCount = arData.uiAttachmentCount;
 	unsigned int uiPropertyModCount = arData.uiPropertyModCount;
-	unsigned int uiValidPropertyMods = uiPropertyModCount;
+	unsigned int uinonEmptyPropMods = uiPropertyModCount;
 
 	if (arData.AttachmentA)
 	{
@@ -466,7 +466,7 @@ void BGSMod::Container::Set(Data const& arData)
 				&& arData.PropertyModA[i].uiValue1 >= 0xFFFFFFFFu
 				&& arData.PropertyModA[i].uiValue2 >= 0xFFFFFFFFu)
 			{
-				--uiValidPropertyMods;
+				--uinonEmptyPropMods;
 			}
 		}
 	}
@@ -474,7 +474,7 @@ void BGSMod::Container::Set(Data const& arData)
 	if (Allocate((uiPropertyModCount + uiAttachmentCount) * 16))
 	{
 		BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBlock(this, 0, uiAttachmentCount * 16);
-		BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBlock(this, 1, uiValidPropertyMods * 16);
+		BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBlock(this, 1, uinonEmptyPropMods * 16);
 
 		if (arData.AttachmentA)
 		{
@@ -602,21 +602,21 @@ uint64_t BGSMod_Container_Compare(uint64_t self, uint64_t arComp)
         uint64_t value2;
         uint64_t value3;
     };
-    LocalHelperState1 localState1;
+    LocalHelperState1 compData;
     struct LocalHelperState2 {
         uint64_t value1;
         uint64_t value2;
         uint64_t value3;
     };
-    LocalHelperState2 localState2;
-    localState2.value1 = static_cast<uint64_t>(0);
-    localState2.value2 = static_cast<uint64_t>(0);
-    localState2.value3 = static_cast<uint64_t>(0);
-    localState1.value1 = static_cast<uint64_t>(0);
-    localState1.value2 = static_cast<uint64_t>(0);
-    localState1.value3 = static_cast<uint64_t>(0);
-    const uint64_t callResult1 = BGSMod_Container_GetData(arComp, reinterpret_cast<uintptr_t>(&localState1));
-    const uint64_t callResult2 = BGSMod_Container_GetData(self, reinterpret_cast<uintptr_t>(&localState2));
+    LocalHelperState2 ourData;
+    ourData.value1 = static_cast<uint64_t>(0);
+    ourData.value2 = static_cast<uint64_t>(0);
+    ourData.value3 = static_cast<uint64_t>(0);
+    compData.value1 = static_cast<uint64_t>(0);
+    compData.value2 = static_cast<uint64_t>(0);
+    compData.value3 = static_cast<uint64_t>(0);
+    const uint64_t callResult1 = BGSMod_Container_GetData(arComp, reinterpret_cast<uintptr_t>(&compData));
+    const uint64_t callResult2 = BGSMod_Container_GetData(self, reinterpret_cast<uintptr_t>(&ourData));
     const uint64_t callResult3 = BGSMod_Container_Data_Compare(callResult2, callResult1);
     return callResult3;
 }
@@ -950,10 +950,10 @@ void Container::SortPropertyMods(Property::BridgeI const* apBridge)
 
     Property::Mod swap;
 
-    bool swapped;
+    bool bsomethingHappened;
     do
     {
-        swapped = false;
+        bsomethingHappened = false;
         for (int i = 0; i < (int)uiCount - 1; ++i)
         {
             int iPriority = (int)pMods[i].uiPriority;
@@ -965,10 +965,10 @@ void Container::SortPropertyMods(Property::BridgeI const* apBridge)
                          sizeof(Property::Mod));
                 memcpy_s(&pMods[i + 1], sizeof(Property::Mod), &swap,
                          sizeof(Property::Mod));
-                swapped = true;
+                bsomethingHappened = true;
             }
         }
-    } while (swapped);
+    } while (bsomethingHappened);
 }
 } // namespace BGSMod
 }   // namespace ns_BGSMod_Container_SortPropertyMods
@@ -4057,10 +4057,10 @@ extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void* a
 
 bool BSTDataBuffer_2_BSDataBufferHeapAllocator_SetSize(uint32_t* self)
 {
-    bool empty = (*(uint32_t*)((char*)self + 8) == 0);
-    if (empty)
+    bool bret = (*(uint32_t*)((char*)self + 8) == 0);
+    if (bret)
         BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self);
-    return empty;
+    return bret;
 }
 
 // @f4 0x14004eaa0  bsmain/bsdatabuffer.h:369

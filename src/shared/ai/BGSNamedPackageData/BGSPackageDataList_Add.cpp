@@ -36,22 +36,22 @@ public:
 // src: PC_PDB_2019 0x1406a7320
 uint8_t BGSPackageDataList::Add(IPackageData* apData, uint8_t aiUID)
 {
-    uint8_t uiUID = aiUID;
-    if (uiUID == 0xff) uiUID = GetNextUID();
-    if (uiUID < 0xff) {
-        IPackageData** pNewData = new IPackageData*[uiDataSize + 1];
-        uint8_t* pNewUIDs = new uint8_t[uiDataSize + 1];
+    uint8_t ucresult = aiUID;
+    if (ucresult == 0xff) ucresult = GetNextUID();
+    if (ucresult < 0xff) {
+        IPackageData** pnewDataA = new IPackageData*[uiDataSize + 1];
+        uint8_t* pnewUIDsA = new uint8_t[uiDataSize + 1];
         for (uint32_t i = 0; i < uiDataSize; ++i) {
-            pNewData[i] = pDataA[i];
-            pNewUIDs[i] = pUIDsA[i];
+            pnewDataA[i] = pDataA[i];
+            pnewUIDsA[i] = pUIDsA[i];
         }
-        pNewData[uiDataSize] = apData;
-        pNewUIDs[uiDataSize] = uiUID;
+        pnewDataA[uiDataSize] = apData;
+        pnewUIDsA[uiDataSize] = ucresult;
         ++uiDataSize;
         delete[] pDataA;
         delete[] pUIDsA;
-        pDataA = pNewData;
-        pUIDsA = pNewUIDs;
+        pDataA = pnewDataA;
+        pUIDsA = pnewUIDsA;
     }
-    return uiUID;
+    return ucresult;
 }

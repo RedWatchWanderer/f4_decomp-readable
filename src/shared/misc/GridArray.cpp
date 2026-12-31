@@ -124,10 +124,10 @@ public:
 
 bool GridArray::GridArray_SetCenter(int32_t aiX, int32_t aiY)
 {
-    int32_t dx = aiX - iCenterX;
-    int32_t dy = aiY - iCenterY;
-    Shift(dx, dy);
-    return dx || dy;
+    int32_t ioffX = aiX - iCenterX;
+    int32_t ioffY = aiY - iCenterY;
+    Shift(ioffX, ioffY);
+    return ioffX || ioffY;
 }
 }   // namespace ns_GridArray_SetCenter
 

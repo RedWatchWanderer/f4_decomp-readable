@@ -249,24 +249,24 @@ void BSGraphics_RenderTargetManager_AcquireDepthStencil(void* manager, int32_t h
 
 void ImageSpaceEffect::AcquireRenderTargets()
 {
-    uint32_t count = pTextures_m_usSize;
-    for (uint32_t i = 2; i < count; ++i) {
-        ImageSpaceTexture* entry = pTextures_m_pBase[i];
-        if (entry->iRenderTarget >= 0) {
-            bool done = !BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(&BSGraphics_gRenderTargetManager, entry->iRenderTarget);
-            entry->AcquiredTarget = done;
+    uint32_t textureCount = pTextures_m_usSize;
+    for (uint32_t i = 2; i < textureCount; ++i) {
+        ImageSpaceTexture* ptexture = pTextures_m_pBase[i];
+        if (ptexture->iRenderTarget >= 0) {
+            bool done = !BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(&BSGraphics_gRenderTargetManager, ptexture->iRenderTarget);
+            ptexture->AcquiredTarget = done;
             if (done)
-                BSGraphics_RenderTargetManager_AcquireRenderTarget(&BSGraphics_gRenderTargetManager, entry->iRenderTarget);
-        } else if (entry->iDepthBuffer >= 0) {
-            bool done = !BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(&BSGraphics_gRenderTargetManager, entry->iDepthBuffer);
-            entry->AcquiredTarget = done;
+                BSGraphics_RenderTargetManager_AcquireRenderTarget(&BSGraphics_gRenderTargetManager, ptexture->iRenderTarget);
+        } else if (ptexture->iDepthBuffer >= 0) {
+            bool done = !BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(&BSGraphics_gRenderTargetManager, ptexture->iDepthBuffer);
+            ptexture->AcquiredTarget = done;
             if (done)
-                BSGraphics_RenderTargetManager_AcquireDepthStencil(&BSGraphics_gRenderTargetManager, entry->iDepthBuffer);
-        } else if (entry->iStencilBuffer >= 0) {
-            bool done = !BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(&BSGraphics_gRenderTargetManager, entry->iStencilBuffer);
-            entry->AcquiredTarget = done;
+                BSGraphics_RenderTargetManager_AcquireDepthStencil(&BSGraphics_gRenderTargetManager, ptexture->iDepthBuffer);
+        } else if (ptexture->iStencilBuffer >= 0) {
+            bool done = !BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(&BSGraphics_gRenderTargetManager, ptexture->iStencilBuffer);
+            ptexture->AcquiredTarget = done;
             if (done)
-                BSGraphics_RenderTargetManager_AcquireDepthStencil(&BSGraphics_gRenderTargetManager, entry->iStencilBuffer);
+                BSGraphics_RenderTargetManager_AcquireDepthStencil(&BSGraphics_gRenderTargetManager, ptexture->iStencilBuffer);
         }
     }
 }
@@ -311,20 +311,20 @@ struct ImageSpaceEffect
 
 void ImageSpaceEffect::ImageSpaceEffect_ReleaseRenderTargets()
 {
-    uint32_t total = pTextures_m_usSize;
-    for (uint32_t i = 2; i < total; ++i)
+    uint32_t textureCount = pTextures_m_usSize;
+    for (uint32_t i = 2; i < textureCount; ++i)
     {
-        ImageSpaceTexture* entry = pTextures_m_pBase[i];
-        if (entry->AcquiredTarget)
+        ImageSpaceTexture* ptexture = pTextures_m_pBase[i];
+        if (ptexture->AcquiredTarget)
         {
-            if (entry->iRenderTarget >= 0)
-                BSGraphics_RenderTargetManager_ReleaseRenderTarget(&BSGraphics_gRenderTargetManager, entry->iRenderTarget);
-            else if (entry->iDepthBuffer >= 0)
-                BSGraphics_RenderTargetManager_ReleaseDepthStencil(&BSGraphics_gRenderTargetManager, entry->iDepthBuffer);
-            else if (entry->iStencilBuffer >= 0)
-                BSGraphics_RenderTargetManager_ReleaseDepthStencil(&BSGraphics_gRenderTargetManager, entry->iStencilBuffer);
+            if (ptexture->iRenderTarget >= 0)
+                BSGraphics_RenderTargetManager_ReleaseRenderTarget(&BSGraphics_gRenderTargetManager, ptexture->iRenderTarget);
+            else if (ptexture->iDepthBuffer >= 0)
+                BSGraphics_RenderTargetManager_ReleaseDepthStencil(&BSGraphics_gRenderTargetManager, ptexture->iDepthBuffer);
+            else if (ptexture->iStencilBuffer >= 0)
+                BSGraphics_RenderTargetManager_ReleaseDepthStencil(&BSGraphics_gRenderTargetManager, ptexture->iStencilBuffer);
         }
-        entry->AcquiredTarget = false;
+        ptexture->AcquiredTarget = false;
     }
 }
 }   // namespace ns_ImageSpaceEffect_ReleaseRenderTargets
@@ -395,27 +395,27 @@ void ImageSpaceTexture_SetFilterMode(void* object, int32_t arg);
 
 void ImageSpaceEffect::ApplyEffectTextures(uint32_t aiEffectIndex)
 {
-    Node* node = (Node*)pEffectList.base[aiEffectIndex];
+    Node* peffect = (Node*)pEffectList.base[aiEffectIndex];
     ChildLink* links = (ChildLink*)pEffectInputs.base[aiEffectIndex];
-    uint32_t* indices = (uint32_t*)pEffectOutput.base[aiEffectIndex];
-    uint32_t first = node->first;
-    int32_t count = node->children.maxSize;
-    for (int32_t i = first; i < count; ++i)
+    uint32_t* ioutputs = (uint32_t*)pEffectOutput.base[aiEffectIndex];
+    uint32_t ioutputcount = peffect->first;
+    int32_t itexturecount = peffect->children.maxSize;
+    for (int32_t i = ioutputcount; i < itexturecount; ++i)
     {
-        ChildLink* link = &links[i - first];
+        ChildLink* link = &links[i - ioutputcount];
         if ((int32_t)link->object >= 0)
         {
             int32_t arg = link->arg;
             void* object = pTextures.base[link->object];
-            node->children.SetAt(i, object);
+            peffect->children.SetAt(i, object);
             if (object)
                 ImageSpaceTexture_SetFilterMode(object, arg);
         }
     }
-    for (uint32_t i = 0; i < first; ++i)
+    for (uint32_t i = 0; i < ioutputcount; ++i)
     {
-        void* object = pTextures.base[indices[i]];
-        node->children.SetAt(i, object);
+        void* object = pTextures.base[ioutputs[i]];
+        peffect->children.SetAt(i, object);
         if (object)
             ImageSpaceTexture_SetFilterMode(object, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
@@ -596,16 +596,16 @@ void ImageSpaceEffect_SetEffect_2(ImageSpaceEffect* owner, uint32_t aiEffectInde
 {
     owner->pEffectList.SetAt(aiEffectIndex, apEffect);
     owner->pEffectParamList.SetAt(aiEffectIndex, apParam);
-    int* rec = (int*)owner->pEffectOutput.base[aiEffectIndex];
-    if (rec == 0)
+    int* piOutputTex = (int*)owner->pEffectOutput.base[aiEffectIndex];
+    if (piOutputTex == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        rec = (int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+        piOutputTex = (int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
     }
-    rec[0] = aiOutput1;
-    rec[1] = aiOutput2;
-    owner->pEffectOutput.SetAt(aiEffectIndex, rec);
+    piOutputTex[0] = aiOutput1;
+    piOutputTex[1] = aiOutput2;
+    owner->pEffectOutput.SetAt(aiEffectIndex, piOutputTex);
     apEffect->dirty = 2;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect_2
@@ -670,17 +670,17 @@ void ImageSpaceEffect_SetEffect_3(ImageSpaceEffect* owner, uint32_t aiEffectInde
 {
     owner->pEffectList.SetAt(aiEffectIndex, apEffect);
     owner->pEffectParamList.SetAt(aiEffectIndex, apParam);
-    int* rec = (int*)owner->pEffectOutput.base[aiEffectIndex];
-    if (rec == 0)
+    int* piOutputTex = (int*)owner->pEffectOutput.base[aiEffectIndex];
+    if (piOutputTex == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        rec = (int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+        piOutputTex = (int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
     }
-    rec[0] = aiOutput1;
-    rec[1] = aiOutput2;
-    rec[2] = aiOutput3;
-    owner->pEffectOutput.SetAt(aiEffectIndex, rec);
+    piOutputTex[0] = aiOutput1;
+    piOutputTex[1] = aiOutput2;
+    piOutputTex[2] = aiOutput3;
+    owner->pEffectOutput.SetAt(aiEffectIndex, piOutputTex);
     apEffect->dirty = 3;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect_3
@@ -745,18 +745,18 @@ void ImageSpaceEffect_SetEffect_4(ImageSpaceEffect* owner, uint32_t aiEffectInde
 {
     owner->pEffectList.SetAt(aiEffectIndex, apEffect);
     owner->pEffectParamList.SetAt(aiEffectIndex, apParam);
-    int* rec = (int*)owner->pEffectOutput.base[aiEffectIndex];
-    if (rec == 0)
+    int* piOutputTex = (int*)owner->pEffectOutput.base[aiEffectIndex];
+    if (piOutputTex == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        rec = (int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+        piOutputTex = (int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
     }
-    rec[0] = aiOutput1;
-    rec[1] = aiOutput2;
-    rec[2] = aiOutput3;
-    rec[3] = aiOutput4;
-    owner->pEffectOutput.SetAt(aiEffectIndex, rec);
+    piOutputTex[0] = aiOutput1;
+    piOutputTex[1] = aiOutput2;
+    piOutputTex[2] = aiOutput3;
+    piOutputTex[3] = aiOutput4;
+    owner->pEffectOutput.SetAt(aiEffectIndex, piOutputTex);
     apEffect->dirty = 4;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect_4
@@ -781,10 +781,10 @@ extern "C" void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffect* self, uint32_
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* rax = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 8, 0, false);
-    void* rdx = rax;
-    *reinterpret_cast<uint32_t*>(rax) = aiInput1;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 4) = aiFilterMode1;
+    void* piinputtex = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 8, 0, false);
+    void* rdx = piinputtex;
+    *reinterpret_cast<uint32_t*>(piinputtex) = aiInput1;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(piinputtex) + 4) = aiFilterMode1;
     uint16_t cx = self->pEffectInputs_m_usSize;
     if (aiEffectIndex >= cx) {
         self->pEffectInputs_m_usSize = static_cast<uint16_t>(aiEffectIndex + 1);
@@ -835,11 +835,11 @@ void ImageSpaceEffect::SetEffectInputs(uint32_t aiEffectIndex, uint32_t aiInput1
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    TableEntry* entry = (TableEntry*)MemoryManager_Instance_cbuffer.Allocate(sizeof(TableEntry), 0, false);
-    entry->unk04 = aiFilterMode1;
-    entry->unk00 = aiInput1;
-    entry->unk08 = aiInput2;
-    entry->unk0c = aiFilterMode2;
+    TableEntry* piinputtex = (TableEntry*)MemoryManager_Instance_cbuffer.Allocate(sizeof(TableEntry), 0, false);
+    piinputtex->unk04 = aiFilterMode1;
+    piinputtex->unk00 = aiInput1;
+    piinputtex->unk08 = aiInput2;
+    piinputtex->unk0c = aiFilterMode2;
 
     if (aiEffectIndex >= pEffectInputs_m_usSize)
     {
@@ -851,7 +851,7 @@ void ImageSpaceEffect::SetEffectInputs(uint32_t aiEffectIndex, uint32_t aiInput1
         ++pEffectInputs_m_usESize;
     }
 
-    pEffectInputs_m_pBase[aiEffectIndex] = entry;
+    pEffectInputs_m_pBase[aiEffectIndex] = piinputtex;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_2
 
@@ -887,13 +887,13 @@ void ImageSpaceEffect::SetEffectInputs(uint32_t aiEffectIndex, uint32_t aiInput1
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    Entry* entry = (Entry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
-    entry->unk04 = aiFilterMode1;
-    entry->unk00 = aiInput1;
-    entry->unk0c = aiFilterMode2;
-    entry->unk08 = aiInput2;
-    entry->unk10 = aiInput3;
-    entry->unk14 = aiFilterMode3;
+    Entry* piinputtex = (Entry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    piinputtex->unk04 = aiFilterMode1;
+    piinputtex->unk00 = aiInput1;
+    piinputtex->unk0c = aiFilterMode2;
+    piinputtex->unk08 = aiInput2;
+    piinputtex->unk10 = aiInput3;
+    piinputtex->unk14 = aiFilterMode3;
 
     uint16_t capacity = pEffectInputs_m_usSize;
     if (aiEffectIndex >= capacity) {
@@ -905,7 +905,7 @@ void ImageSpaceEffect::SetEffectInputs(uint32_t aiEffectIndex, uint32_t aiInput1
     ++pEffectInputs_m_usESize;
 
 store:
-    pEffectInputs_m_pBase[aiEffectIndex] = entry;
+    pEffectInputs_m_pBase[aiEffectIndex] = piinputtex;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_3
 
@@ -993,16 +993,16 @@ void ImageSpaceEffect::SetEffectInputs(int aiEffectIndex, int aiInput1, int aiIn
                                        BSGraphics::TextureFilterMode aiFilterMode1, BSGraphics::TextureFilterMode aiFilterMode2,
                                        BSGraphics::TextureFilterMode aiFilterMode3, BSGraphics::TextureFilterMode aiFilterMode4)
 {
-    EffectInput* pInput = (EffectInput*)MemoryManager_Instance_cbuffer.AllocateObject(sizeof(EffectInput));
+    EffectInput* piinputtex = (EffectInput*)MemoryManager_Instance_cbuffer.AllocateObject(sizeof(EffectInput));
 
-    pInput->iInput1 = aiInput1;
-    pInput->eFilterMode1 = aiFilterMode1;
-    pInput->iInput2 = aiInput2;
-    pInput->eFilterMode2 = aiFilterMode2;
-    pInput->iInput3 = aiInput3;
-    pInput->eFilterMode3 = aiFilterMode3;
-    pInput->iInput4 = aiInput4;
-    pInput->eFilterMode4 = aiFilterMode4;
+    piinputtex->iInput1 = aiInput1;
+    piinputtex->eFilterMode1 = aiFilterMode1;
+    piinputtex->iInput2 = aiInput2;
+    piinputtex->eFilterMode2 = aiFilterMode2;
+    piinputtex->iInput3 = aiInput3;
+    piinputtex->eFilterMode3 = aiFilterMode3;
+    piinputtex->iInput4 = aiInput4;
+    piinputtex->eFilterMode4 = aiFilterMode4;
 
     const unsigned int uiIndex = (unsigned int)aiEffectIndex;
 
@@ -1017,7 +1017,7 @@ void ImageSpaceEffect::SetEffectInputs(int aiEffectIndex, int aiInput1, int aiIn
         ++pEffectInputs.m_usESize;
     }
 
-    pEffectInputs.m_pBase[uiIndex] = pInput;
+    pEffectInputs.m_pBase[uiIndex] = piinputtex;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_4
 
@@ -1071,17 +1071,17 @@ void ImageSpaceEffect::SetEffectInputs(unsigned int aiEffectIndex,
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    EffectInput* inputs = (EffectInput*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, nullptr, false);
-    inputs[0].iFilterMode = aiFilterMode1;
-    inputs[1].iFilterMode = aiFilterMode2;
-    inputs[0].iTexIndex = aiInput1;
-    inputs[2].iTexIndex = aiInput3;
-    inputs[1].iTexIndex = aiInput2;
-    inputs[2].iFilterMode = aiFilterMode3;
-    inputs[3].iTexIndex = aiInput4;
-    inputs[3].iFilterMode = aiFilterMode4;
-    inputs[4].iTexIndex = aiInput5;
-    inputs[4].iFilterMode = aiFilterMode5;
+    EffectInput* piinputtex = (EffectInput*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, nullptr, false);
+    piinputtex[0].iFilterMode = aiFilterMode1;
+    piinputtex[1].iFilterMode = aiFilterMode2;
+    piinputtex[0].iTexIndex = aiInput1;
+    piinputtex[2].iTexIndex = aiInput3;
+    piinputtex[1].iTexIndex = aiInput2;
+    piinputtex[2].iFilterMode = aiFilterMode3;
+    piinputtex[3].iTexIndex = aiInput4;
+    piinputtex[3].iFilterMode = aiFilterMode4;
+    piinputtex[4].iTexIndex = aiInput5;
+    piinputtex[4].iFilterMode = aiFilterMode5;
 
     if (aiEffectIndex >= pEffectInputs.m_usSize)
     {
@@ -1092,7 +1092,7 @@ void ImageSpaceEffect::SetEffectInputs(unsigned int aiEffectIndex,
     {
         ++pEffectInputs.m_usESize;
     }
-    pEffectInputs.m_pBase[aiEffectIndex] = inputs;
+    pEffectInputs.m_pBase[aiEffectIndex] = piinputtex;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_5
 
@@ -1175,20 +1175,20 @@ void ImageSpaceEffect::SetEffectInputs(int aiEffectIndex, int aiInput1, int aiIn
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    EffectInput* pInput = (EffectInput*)MemoryManager_Instance_cbuffer.Allocate(sizeof(EffectInput), 0, false);
+    EffectInput* piinputtex = (EffectInput*)MemoryManager_Instance_cbuffer.Allocate(sizeof(EffectInput), 0, false);
 
-    pInput->iInput1 = aiInput1;
-    pInput->eFilterMode1 = aiFilterMode1;
-    pInput->iInput2 = aiInput2;
-    pInput->eFilterMode2 = aiFilterMode2;
-    pInput->iInput3 = aiInput3;
-    pInput->eFilterMode3 = aiFilterMode3;
-    pInput->iInput4 = aiInput4;
-    pInput->eFilterMode4 = aiFilterMode4;
-    pInput->iInput5 = aiInput5;
-    pInput->eFilterMode5 = aiFilterMode5;
-    pInput->iInput6 = aiInput6;
-    pInput->eFilterMode6 = aiFilterMode6;
+    piinputtex->iInput1 = aiInput1;
+    piinputtex->eFilterMode1 = aiFilterMode1;
+    piinputtex->iInput2 = aiInput2;
+    piinputtex->eFilterMode2 = aiFilterMode2;
+    piinputtex->iInput3 = aiInput3;
+    piinputtex->eFilterMode3 = aiFilterMode3;
+    piinputtex->iInput4 = aiInput4;
+    piinputtex->eFilterMode4 = aiFilterMode4;
+    piinputtex->iInput5 = aiInput5;
+    piinputtex->eFilterMode5 = aiFilterMode5;
+    piinputtex->iInput6 = aiInput6;
+    piinputtex->eFilterMode6 = aiFilterMode6;
 
     unsigned int uiIndex = (unsigned int)aiEffectIndex;
 
@@ -1202,7 +1202,7 @@ void ImageSpaceEffect::SetEffectInputs(int aiEffectIndex, int aiInput1, int aiIn
         ++m_EffectInputs.m_usESize;
     }
 
-    m_EffectInputs.m_pBase[uiIndex] = pInput;
+    m_EffectInputs.m_pBase[uiIndex] = piinputtex;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_6
 
@@ -1979,14 +1979,14 @@ void NiTArray_int_NiTMallocInterface_int_SetSize(PointerArray* array, uint16_t u
         array->size = uiMaxSize;
     }
 
-    void** oldData = array->data;
+    void** pSaveBase = array->data;
     array->capacity = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
         array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = oldData[i];
+            array->data[i] = pSaveBase[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
             array->data[j] = 0;
     }
@@ -1995,7 +1995,7 @@ void NiTArray_int_NiTMallocInterface_int_SetSize(PointerArray* array, uint16_t u
         array->data = 0;
     }
 
-    NiFree_NiMemoryDefines(oldData);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTArray_int_NiTMallocInterface_int_SetSize
 
@@ -2035,14 +2035,14 @@ void NiTArray_SetSize_ImageSpaceEffect(PointerArray* array, uint16_t uiMaxSize)
         array->size = uiMaxSize;
     }
 
-    void** oldData = array->data;
+    void** pSaveBase = array->data;
     array->capacity = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
         array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = oldData[i];
+            array->data[i] = pSaveBase[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
             array->data[j] = 0;
     }
@@ -2051,7 +2051,7 @@ void NiTArray_SetSize_ImageSpaceEffect(PointerArray* array, uint16_t uiMaxSize)
         array->data = 0;
     }
 
-    NiFree_NiMemoryDefines(oldData);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTArray_SetSize_ImageSpaceEffect
 
@@ -2091,14 +2091,14 @@ void NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_SetSize(Point
         array->size = uiMaxSize;
     }
 
-    void** oldData = array->data;
+    void** pSaveBase = array->data;
     array->capacity = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
         array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = oldData[i];
+            array->data[i] = pSaveBase[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
             array->data[j] = 0;
     }
@@ -2107,7 +2107,7 @@ void NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_SetSize(Point
         array->data = 0;
     }
 
-    NiFree_NiMemoryDefines(oldData);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_SetSize
 
@@ -2147,14 +2147,14 @@ void NiTArray_SetSize_ImageSpaceEffectParam(PointerArray* array, uint16_t uiMaxS
         array->size = uiMaxSize;
     }
 
-    void** oldData = array->data;
+    void** pSaveBase = array->data;
     array->capacity = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
         array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = oldData[i];
+            array->data[i] = pSaveBase[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
             array->data[j] = 0;
     }
@@ -2163,6 +2163,6 @@ void NiTArray_SetSize_ImageSpaceEffectParam(PointerArray* array, uint16_t uiMaxS
         array->data = 0;
     }
 
-    NiFree_NiMemoryDefines(oldData);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTArray_SetSize_ImageSpaceEffectParam

@@ -77,7 +77,7 @@ void BSTArray<AnimBoundDataTemp, BSScrapArrayAllocator>::ConstructItems<
         unsigned aiStartIndex, unsigned aiCount, const char* aP0, float aP1,
         Translations& aP2, Rotations& aP3, Events& aP4)
 {
-    AnimBoundDataTemp* next = static_cast<AnimBoundDataTemp*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) AnimBoundDataTemp(aP0, aP1, aP2, aP3, aP4);
+    AnimBoundDataTemp* ploc = static_cast<AnimBoundDataTemp*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) AnimBoundDataTemp(aP0, aP1, aP2, aP3, aP4);
 }

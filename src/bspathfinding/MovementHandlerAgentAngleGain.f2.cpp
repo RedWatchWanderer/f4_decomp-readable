@@ -169,11 +169,11 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(MovementHandlerAgentUpdateD
 
         Movement::MaxSpeeds maxSpeeds;
         pMovementState->DoGetCurrentMaxSpeeds(maxSpeeds);
-        float fMaxSpeed = maxSpeeds.fSpeeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN];
+        float fmaxSpeedC = maxSpeeds.fSpeeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN];
         float fGain = pMovementState->DoGetFlightAngleGain();
         fGain = MovementUtils::CalcTimeDeltaAdjustedGain(fGain, arUpdateData.rUpdateData.fTimeDelta);
         float fSpeedScale = pMovementState->GetMovementSpeed();
-        fSpeedScale = fMaxSpeed > 0.0f ? fSpeedScale / fMaxSpeed : fAngleGainSpeedMinScaleC_uValue_str;
+        fSpeedScale = fmaxSpeedC > 0.0f ? fSpeedScale / fmaxSpeedC : fAngleGainSpeedMinScaleC_uValue_str;
         if (fSpeedScale > 1.0f)
             fSpeedScale = 1.0f;
         else if (fSpeedScale < fAngleGainSpeedMinScaleC_uValue_str)
@@ -191,8 +191,8 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(MovementHandlerAgentUpdateD
         MovementUtils::WrapEulerAngleVector(anglesResult);
         MovementUtils::WrapEulerAngleVector(anglesCurrent);
 
-        bool bTooSlow = pMovementState->GetMovementSpeed() < pMovementState->GetMinSpeed();
-        if (pMovementState->IsHovering() || bTooSlow)
+        bool belowMinSpeedC = pMovementState->GetMovementSpeed() < pMovementState->GetMinSpeed();
+        if (pMovementState->IsHovering() || belowMinSpeedC)
         {
             WrapAngles(anglesCurrent.x, anglesResult.x);
             WrapAngles(anglesCurrent.y, anglesResult.y);
@@ -254,16 +254,16 @@ void Interpolate(const NiQuaternion& arQuat0, const NiQuaternion& arQuat1, float
     else if (afTime < 0.0f)
         afTime = 0.0f;
 
-    float sign = one;
+    float fsignOfT1 = one;
     const float dot = _mm_cvtss_f32(_mm_mul_ss(_mm_load_ss(&arQuat1.w), _mm_set_ss(arQuat0.w)))
         + _mm_cvtss_f32(_mm_load_ss(&arQuat1.x)) * arQuat0.x
         + _mm_cvtss_f32(_mm_load_ss(&arQuat1.y)) * arQuat0.y
         + _mm_cvtss_f32(_mm_load_ss(&arQuat1.z)) * arQuat0.z;
     if (dot < 0.0f)
-        sign = -1.0f;
-    const float right = sign * afTime;
-    const float left = one - afTime;
-    arResult = (left * arQuat0) + (right * arQuat1);
+        fsignOfT1 = -1.0f;
+    const float right = fsignOfT1 * afTime;
+    const float ft0 = one - afTime;
+    arResult = (ft0 * arQuat0) + (right * arQuat1);
     const float inverseLength = one / sqrtf(Dot(arResult, arResult));
     arResult.w *= inverseLength;
     arResult.x *= inverseLength;

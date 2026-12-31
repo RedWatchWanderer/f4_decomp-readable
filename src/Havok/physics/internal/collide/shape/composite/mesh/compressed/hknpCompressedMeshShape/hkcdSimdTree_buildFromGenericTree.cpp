@@ -154,19 +154,19 @@ void hkcdSimdTree::buildFromGenericTree<hkcdDynamicTree::Tree<hkcdDynamicTree::D
 			m_nodes.popBack();
 			do
 			{
-				const int parentCode = parents.back();
+				const int index = parents.back();
 				parents.popBack();
-				TREE::NodeContext nodeCtx = contexts.back();
+				TREE::NodeContext context = contexts.back();
 				contexts.popBack();
 				const int nodeIdx = m_nodes.getSize();
 				Node* node = &m_nodes.expandOne();
 				node->clear();
-				if (parentCode != -1)
+				if (index != -1)
 				{
-					m_nodes[parentCode >> 8].setChildData(parentCode & 0xff, nodeIdx << 1);
+					m_nodes[index >> 8].setChildData(index & 0xff, nodeIdx << 1);
 				}
 				TREE::NodeContext children[4];
-				tree.fetchChildren(nodeCtx, children, false);
+				tree.fetchChildren(context, children, false);
 				int numChildren = 2;
 				bool expanded = true;
 				while (expanded && (numChildren << 1) <= 4)

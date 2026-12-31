@@ -563,7 +563,7 @@ struct MovementAgentPathFollowerVirtual
 
 void MovementAgentPathFollowerVirtual_PathManagerUpdate(MovementAgentPathFollowerVirtual* self, uint32_t* result, uint32_t* arReturnData)
 {
-    ScopedLock guard(&self->lock);
+    ScopedLock readLock(&self->lock);
 
     *arReturnData = 0;
     if (self->unk20 == 3)
@@ -716,7 +716,7 @@ struct BSAutoReadLock {
 bool MovementAgentPathFollowerVirtual_QLastGoalReached(MovementAgentPathFollowerVirtual* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    BSAutoReadLock locker(reinterpret_cast<BSReadWriteLock*>(bytes + 0x10));
+    BSAutoReadLock readLock(reinterpret_cast<BSReadWriteLock*>(bytes + 0x10));
     uint32_t state = *reinterpret_cast<uint32_t*>(bytes + 0x18);
     return state == 0 || state == 2;
 }
@@ -748,7 +748,7 @@ struct BSAutoReadLock {
 bool MovementAgentPathFollowerVirtual_QLastPathInterrupted(MovementAgentPathFollowerVirtual* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    BSAutoReadLock locker(reinterpret_cast<BSReadWriteLock*>(bytes + 0x10));
+    BSAutoReadLock readLock(reinterpret_cast<BSReadWriteLock*>(bytes + 0x10));
     return *reinterpret_cast<uint32_t*>(bytes + 0x18) == 3;
 }
 }   // namespace ns_MovementAgentPathFollowerVirtual_QLastPathInterrupted
@@ -785,7 +785,7 @@ struct BSAutoReadLock {
 bool MovementAgentPathFollowerVirtual_IsPathing(MovementAgentPathFollowerVirtual* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    BSAutoReadLock locker(reinterpret_cast<BSReadWriteLock*>(bytes + 0x10));
+    BSAutoReadLock readLock(reinterpret_cast<BSReadWriteLock*>(bytes + 0x10));
     return *reinterpret_cast<uint32_t*>(bytes + 0x18) == 1;
 }
 }   // namespace ns_MovementAgentPathFollowerVirtual_IsPathing
@@ -1047,9 +1047,9 @@ struct Source {
 // Read the source's value into `*value` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerVirtual(Source* source, uint32_t* value)
 {
-    uint32_t result;
-    void* status = source->GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = source->GetValue(&ivalue);
+    *value = ivalue;
     return status;
 }
 

@@ -231,22 +231,22 @@ struct NiBSplineData {
 
 extern "C" uint32_t NiBSplineData_InsertControlPoints(NiBSplineData* self, const void* pafControlPoints, uint32_t uiCount, uint32_t uiDimension)
 {
-    uint32_t newCount = uiCount * uiDimension + self->m_uiControlPointCount;
-    void* buf = NiMalloc_uint64(static_cast<uint64_t>(newCount) * 4);
+    uint32_t uiNewSize = uiCount * uiDimension + self->m_uiControlPointCount;
+    void* pafNewCPArray = NiMalloc_uint64(static_cast<uint64_t>(uiNewSize) * 4);
     uint32_t oldCount = self->m_uiControlPointCount;
     void* oldData = self->m_pafControlPoints;
-    uint32_t newBytes = newCount * 4;
+    uint32_t newBytes = uiNewSize * 4;
     uint32_t oldBytes = oldCount * 4;
-    void* r14 = buf;
-    imp_memcpy_s(buf, newBytes, oldData, oldBytes);
+    void* r14 = pafNewCPArray;
+    imp_memcpy_s(pafNewCPArray, newBytes, oldData, oldBytes);
     uint32_t cnt = self->m_uiControlPointCount;
-    uint8_t* rsi = static_cast<uint8_t*>(r14) + static_cast<uint64_t>(cnt) * 4;
+    uint8_t* pafNewCPInsert = static_cast<uint8_t*>(r14) + static_cast<uint64_t>(cnt) * 4;
     uint32_t remain = newBytes - oldBytes;
-    imp_memcpy_s(rsi, remain, pafControlPoints, remain);
+    imp_memcpy_s(pafNewCPInsert, remain, pafControlPoints, remain);
     void* old = self->m_pafControlPoints;
-    self->m_uiControlPointCount = newCount;
+    self->m_uiControlPointCount = uiNewSize;
     NiFree_NiMemoryDefines(old);
-    uint32_t result = static_cast<uint32_t>((rsi - static_cast<uint8_t*>(r14)) >> 2);
+    uint32_t result = static_cast<uint32_t>((pafNewCPInsert - static_cast<uint8_t*>(r14)) >> 2);
     self->m_pafControlPoints = r14;
     return result;
 }
@@ -282,22 +282,22 @@ struct NiBSplineData
 // returns the index where the new entries start.
 unsigned int NiBSplineData::NiBSplineData_InsertAndCompactControlPoints(const void* pafControlPoints, unsigned int uiCount, unsigned int uiDimension, float* fOffset, float* fHalfRange)
 {
-	unsigned int newCount = m_uiCompactControlPointCount + uiCount * uiDimension;
-	unsigned short* newBuffer = (unsigned short*)NiMalloc_uint64((size_t)newCount * sizeof(unsigned short));
+	unsigned int uiNewSize = m_uiCompactControlPointCount + uiCount * uiDimension;
+	unsigned short* pasNewCPArray = (unsigned short*)NiMalloc_uint64((size_t)uiNewSize * sizeof(unsigned short));
 	ConvertedBlock kArray = NiCompUtility_CompressFloatArray(pafControlPoints, uiCount * uiDimension);
 	*fHalfRange = kArray.height;
 	*fOffset = kArray.width;
-	unsigned int newBytes = newCount * sizeof(unsigned short);
-	unsigned int oldBytes = m_uiCompactControlPointCount * sizeof(unsigned short);
-	memcpy_s(newBuffer, newBytes, m_pasCompactControlPoints, oldBytes);
-	unsigned short* appended = newBuffer + m_uiCompactControlPointCount;
-	memcpy_s(appended, newBytes - oldBytes, kArray.data, newBytes - oldBytes);
+	unsigned int newBytes = uiNewSize * sizeof(unsigned short);
+	unsigned int uiOldSizeInBytes = m_uiCompactControlPointCount * sizeof(unsigned short);
+	memcpy_s(pasNewCPArray, newBytes, m_pasCompactControlPoints, uiOldSizeInBytes);
+	unsigned short* pasNewCPInsert = pasNewCPArray + m_uiCompactControlPointCount;
+	memcpy_s(pasNewCPInsert, newBytes - uiOldSizeInBytes, kArray.data, newBytes - uiOldSizeInBytes);
 	unsigned short* oldBuffer = m_pasCompactControlPoints;
-	m_uiCompactControlPointCount = newCount;
+	m_uiCompactControlPointCount = uiNewSize;
 	NiFree_NiMemoryDefines(oldBuffer);
-	m_pasCompactControlPoints = newBuffer;
+	m_pasCompactControlPoints = pasNewCPArray;
 	NiFree_NiMemoryDefines(kArray.data);
-	return (unsigned int)(appended - newBuffer);
+	return (unsigned int)(pasNewCPInsert - pasNewCPArray);
 }
 }   // namespace ns_NiBSplineData_InsertAndCompactControlPoints
 
@@ -331,21 +331,21 @@ public:
 void NiBSplineData::GetValueDegree3(float fTime, float* afPos, unsigned int dimension,
                    NiBSplineBasisData* pkBasisData, unsigned int kControlPointHandle)
 {
-    int minIndex = 0;
+    int iMin = 0;
     int iMax = 0;
-    CubicSplineBasis* basis = NiBSplineBasisData_GetDegree3Basis(pkBasisData);
-    basis->ComputeBasisWeights(fTime, minIndex, iMax);
+    CubicSplineBasis* kBasis = NiBSplineBasisData_GetDegree3Basis(pkBasisData);
+    kBasis->ComputeBasisWeights(fTime, iMin, iMax);
 
-    const float* src = controlPoints + kControlPointHandle + minIndex * dimension;
-    float weight = basis->values[0];
+    const float* pfSource = controlPoints + kControlPointHandle + iMin * dimension;
+    float fBasisValue = kBasis->values[0];
     for (unsigned int i = 0; i < dimension; ++i)
-        afPos[i] = weight * *src++;
+        afPos[i] = fBasisValue * *pfSource++;
 
-    for (int k = minIndex + 1, j = 1; k <= iMax; ++k, ++j)
+    for (int k = iMin + 1, j = 1; k <= iMax; ++k, ++j)
     {
-        weight = basis->values[j];
+        fBasisValue = kBasis->values[j];
         for (unsigned int i = 0; i < dimension; ++i)
-            afPos[i] += weight * *src++;
+            afPos[i] += fBasisValue * *pfSource++;
     }
 }
 }   // namespace ns_NiBSplineData_GetValueDegree3
@@ -806,38 +806,38 @@ void CubicSplineBasis::ComputeBasisWeights(float fTime, int& iMin, int& iMax)
         return;
     }
     *reinterpret_cast<unsigned int*>(&lastTime) = *reinterpret_cast<unsigned int*>(&fTime);
-    int iSpanCount = count - 3;
-    int span = !(fTime >= 1.0f) ? int(fTime * iSpanCount) + 3 : count - 1;
-    first = iMin = span - 3;
-    last = iMax = span;
-    float scaledTime = float(iSpanCount) * fTime;
+    int iQm3 = count - 3;
+    int i = !(fTime >= 1.0f) ? int(fTime * iQm3) + 3 : count - 1;
+    first = iMin = i - 3;
+    last = iMax = i;
+    float scaledTime = float(iQm3) * fTime;
     const float third = 1.0f / 3.0f;
     if (count >= 7)
     {
-        int n1 = iSpanCount + 1;
-        int n2 = n1 + 1;
-        float a = span > 5 ? float(span - 5) : 0.0f;
-        float b = span > 4 ? float(span - 4) : 0.0f;
-        float c = float(span - 3);
-        float d = float(span - 2);
-        float e = span < n1 ? float(span - 1) : float(iSpanCount);
-        float f = span < iSpanCount ? float(span) : float(iSpanCount);
-        float invDB = span == 3 ? 1.0f : 0.5f;
-        float invEC = span == n2 ? 1.0f : 0.5f;
-        float invDA = span == 3 ? 1.0f : span == 4 ? 0.5f : third;
-        float invEB = span == 3 || span == n2 ? 0.5f : third;
-        float invFC = span == n2 ? 1.0f : span == n1 ? 0.5f : third;
+        int iQm2 = iQm3 + 1;
+        int iQm1 = iQm2 + 1;
+        float fG0 = i > 5 ? float(i - 5) : 0.0f;
+        float b = i > 4 ? float(i - 4) : 0.0f;
+        float c = float(i - 3);
+        float d = float(i - 2);
+        float fG4 = i < iQm2 ? float(i - 1) : float(iQm3);
+        float f = i < iQm3 ? float(i) : float(iQm3);
+        float invDB = i == 3 ? 1.0f : 0.5f;
+        float invEC = i == iQm1 ? 1.0f : 0.5f;
+        float fInvG3mG0 = i == 3 ? 1.0f : i == 4 ? 0.5f : third;
+        float invEB = i == 3 || i == iQm1 ? 0.5f : third;
+        float fInvG5mG2 = i == iQm1 ? 1.0f : i == iQm2 ? 0.5f : third;
         float tb = scaledTime - b;
         float tc = scaledTime - c;
         float dt = d - scaledTime;
-        float et = e - scaledTime;
+        float et = fG4 - scaledTime;
         float lower = dt * invDB;
         float upper = tc * invEC;
-        float left = dt * invDA * lower;
+        float left = dt * fInvG3mG0 * lower;
         float middle = (lower * tb + upper * et) * invEB;
-        float right = upper * (tc * invFC);
+        float right = upper * (tc * fInvG5mG2);
         weight0 = dt * left;
-        float ta = scaledTime - a;
+        float ta = scaledTime - fG0;
         weight1 = et * middle + left * ta;
         float ft = f - scaledTime;
         weight2 = middle * tb + ft * right;
@@ -845,7 +845,7 @@ void CubicSplineBasis::ComputeBasisWeights(float fTime, int& iMin, int& iMax)
     }
     else if (count == 6)
     {
-        if (span == 3)
+        if (i == 3)
         {
             float dt = 1.0f - scaledTime;
             float et = 2.0f - scaledTime;
@@ -859,12 +859,12 @@ void CubicSplineBasis::ComputeBasisWeights(float fTime, int& iMin, int& iMax)
             weight2 = middle * scaledTime + ft * right;
             weight3 = scaledTime * right;
         }
-        else if (span == 4)
+        else if (i == 4)
         {
             float tc = scaledTime - 1.0f;
             float et = 3.0f - scaledTime;
-            float halfTime = scaledTime * 0.5f;
-            float lower = 1.0f - halfTime;
+            float fHalfT = scaledTime * 0.5f;
+            float lower = 1.0f - fHalfT;
             float upper = 0.5f * tc;
             float left = lower * lower;
             float middle = (lower * scaledTime + upper * et) * third;
@@ -892,7 +892,7 @@ void CubicSplineBasis::ComputeBasisWeights(float fTime, int& iMin, int& iMax)
     }
     else if (count == 5)
     {
-        if (span == 3)
+        if (i == 3)
         {
             float dt = 1.0f - scaledTime;
             float et = 2.0f - scaledTime;
@@ -909,11 +909,11 @@ void CubicSplineBasis::ComputeBasisWeights(float fTime, int& iMin, int& iMax)
         {
             float tc = scaledTime - 1.0f;
             float dt = 2.0f - scaledTime;
-            float halfTime = scaledTime * 0.5f;
+            float fHalfT = scaledTime * 0.5f;
             float right = tc * tc;
-            float lower = 1.0f - halfTime;
+            float lower = 1.0f - fHalfT;
             float left = lower * lower;
-            float middle = (halfTime + tc) * lower;
+            float middle = (fHalfT + tc) * lower;
             weight0 = left * dt;
             weight1 = left * scaledTime + middle * dt;
             weight2 = scaledTime * middle + dt * right;

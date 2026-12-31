@@ -3051,16 +3051,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_CombatBehaviorResource_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -3517,18 +3517,18 @@ struct UintCombatBehaviorThreadEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintCombatBehaviorThreadEntry* UintCombatBehaviorThreadEntryKernel::GetNewEntry(UintCombatBehaviorThreadEntry* apTable)
 {
-    UintCombatBehaviorThreadEntry* entry = nullptr;
+    UintCombatBehaviorThreadEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBehaviorThread
 
@@ -3546,23 +3546,23 @@ struct ScatterTable
 
 ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_CombatBehaviorResource(ScatterEntry* apTable)
 {
-    ScatterEntry* entry = 0;
+    ScatterEntry* presult = 0;
     if (freeCount)
     {
         const uint32_t mask = capacity - 1;
         do
         {
             freeHint = (freeHint - 1) & mask;
-            ScatterEntry* candidate = &apTable[freeHint];
-            if (!candidate->next)
+            ScatterEntry* pentry = &apTable[freeHint];
+            if (!pentry->next)
             {
-                entry = candidate;
+                presult = pentry;
             }
         }
-        while (!entry);
+        while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBehaviorResource
 

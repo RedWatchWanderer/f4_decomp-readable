@@ -99,16 +99,16 @@ class TESEatPackageData : public TESPackageData
 
 bool TESEatPackageData::Compare(TESPackageData* apCompare)
 {
-    TESEatPackageData* pkOther = dynamic_cast<TESEatPackageData*>(apCompare);
-    if (!pkOther)
+    TESEatPackageData* pcomp = dynamic_cast<TESEatPackageData*>(apCompare);
+    if (!pcomp)
         return true;
 
     if (m_pkLocation)
     {
-        if (m_pkLocation->PackageLocation_Compare(pkOther->m_pkLocation))
+        if (m_pkLocation->PackageLocation_Compare(pcomp->m_pkLocation))
             return true;
     }
-    else if (pkOther->m_pkLocation)
+    else if (pcomp->m_pkLocation)
     {
         return true;
     }

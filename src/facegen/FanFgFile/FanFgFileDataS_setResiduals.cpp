@@ -65,10 +65,10 @@ public:
 // src: PC_PDB_2019 0x14292ece0
 void FanFgFileDataS::setResiduals(const FR2MatrixVTC<float>& mat)
 {
-    unsigned int numCtrls = mat.numRows();
+    unsigned int num = mat.numRows();
     if (!(mat.numCols() > 0))
         fr2Assert("FanFgFile.cpp", 0x2c);
-    if (!(numCtrls > 0))
+    if (!(num > 0))
         fr2Assert("FanFgFile.cpp", 0x2d);
 
     FR2MatrixVTC<float> posCV = concatCols(concatCols(coord[0][0], coord[0][1]), concatCols(coord[1][0], coord[1][1]));
@@ -77,19 +77,19 @@ void FanFgFileDataS::setResiduals(const FR2MatrixVTC<float>& mat)
 
     FR2MatrixVTC<float> offsetCV = mat * posCV;
 
-    unsigned int w0 = coord[0][0].numRows();
-    unsigned int w1 = coord[0][1].numRows();
-    unsigned int w2 = coord[1][0].numRows();
-    unsigned int w3 = coord[1][1].numRows();
+    unsigned int gs = coord[0][0].numRows();
+    unsigned int ga = coord[0][1].numRows();
+    unsigned int ts = coord[1][0].numRows();
+    unsigned int ta = coord[1][1].numRows();
 
-    residualCtrls.resize(numCtrls);
+    residualCtrls.resize(num);
     unsigned int r = 0;
-    for (unsigned int i = 0; i < numCtrls; ++i, ++r) {
-        residualCtrls[i].resMode[0][0] = mat.subMatrix(i, 0, 1, w0);
-        residualCtrls[i].resMode[0][1] = mat.subMatrix(i, w0, 1, w1);
-        residualCtrls[i].resMode[1][0] = mat.subMatrix(i, w0 + w1, 1, w2);
-        residualCtrls[i].resMode[1][1] = mat.subMatrix(i, w0 + w1 + w2, 1, w3);
+    for (unsigned int ii = 0; ii < num; ++ii, ++r) {
+        residualCtrls[ii].resMode[0][0] = mat.subMatrix(ii, 0, 1, gs);
+        residualCtrls[ii].resMode[0][1] = mat.subMatrix(ii, gs, 1, ga);
+        residualCtrls[ii].resMode[1][0] = mat.subMatrix(ii, gs + ga, 1, ts);
+        residualCtrls[ii].resMode[1][1] = mat.subMatrix(ii, gs + ga + ts, 1, ta);
         const float& v = offsetCV.rc(r, 0);
-        residualCtrls[i].resOffset = v;
+        residualCtrls[ii].resOffset = v;
     }
 }

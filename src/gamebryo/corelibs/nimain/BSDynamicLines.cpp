@@ -399,11 +399,11 @@ void BSDynamicLines::UpdateDynamicPositions(NiPoint3* apPositions, bool abComput
 {
     using namespace DirectX::PackedVector;
 
-    HALF* pData = (HALF*)pDynamicData;
+    HALF* pdata = (HALF*)pDynamicData;
     unsigned int uiStride = GetDynamicVertexSize();
-    XMConvertFloatToHalfStream(pData, uiStride, &apPositions->x, sizeof(NiPoint3), usVertexCount);
-    XMConvertFloatToHalfStream(pData + 1, uiStride, &apPositions->y, sizeof(NiPoint3), usVertexCount);
-    XMConvertFloatToHalfStream(pData + 2, uiStride, &apPositions->z, sizeof(NiPoint3), usVertexCount);
+    XMConvertFloatToHalfStream(pdata, uiStride, &apPositions->x, sizeof(NiPoint3), usVertexCount);
+    XMConvertFloatToHalfStream(pdata + 1, uiStride, &apPositions->y, sizeof(NiPoint3), usVertexCount);
+    XMConvertFloatToHalfStream(pdata + 2, uiStride, &apPositions->z, sizeof(NiPoint3), usVertexCount);
     if (abComputeBound)
         kModelBound.ComputeFromData(usVertexCount, apPositions);
 }

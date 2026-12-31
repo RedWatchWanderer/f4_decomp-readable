@@ -222,11 +222,11 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToConvex(
           : 0;
   const hknpCompressedMeshShapeTree &smt = targetShape->m_data->m_meshTree;
   if (!targetShapeInfo.m_shapeIsScaled) {
-    hkAabb aabb;
+    hkAabb localQueryAabb;
     {
-      hkTransformf transform;
-      queryShapeInfo.setTransformWithScale(queryToTarget, transform);
-      query.m_shape->calcAabb(transform, aabb);
+      hkTransformf queryToTargetWithScale;
+      queryShapeInfo.setTransformWithScale(queryToTarget, queryToTargetWithScale);
+      query.m_shape->calcAabb(queryToTargetWithScale, localQueryAabb);
     }
     GetClosestPointsToConvexQueryUnscaled cmsQuery;
     cmsQuery.m_decoder.initialize(smt);
@@ -245,17 +245,17 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToConvex(
     cmsQuery.m_collector = collector;
     cmsQuery.m_isQueryShapePoint =
         targetShape->m_convexRadius == 0 &&
-        aabb.m_min.equal(aabb.m_max)
+        localQueryAabb.m_min.equal(localQueryAabb.m_max)
             .allAreSet<hkVector4ComparisonMask::MASK_XYZ>();
     hkSimdFloat32 threshold = collector->m_earlyOutThreshold;
     const hkcdSimdTree::Node *nodes =
         targetShape->m_data->m_simdTree.m_nodes.begin();
     hkSimdFloat32 maxDistSquared = threshold * threshold;
     if (nodes[1].m_bounds[0].lessEqual(nodes[1].m_bounds[1]).anyIsSet())
-      targetShape->m_data->m_simdTree.closestFromAabb(aabb, maxDistSquared,
+      targetShape->m_data->m_simdTree.closestFromAabb(localQueryAabb, maxDistSquared,
                                                       cmsQuery, 1);
     else
-      MeshQueries::closest(smt, aabb, cmsQuery, maxDistSquared);
+      MeshQueries::closest(smt, localQueryAabb, cmsQuery, maxDistSquared);
   } else {
     GetClosestPointsToConvexQueryScaled cmsQuery;
     cmsQuery.m_decoder.initialize(smt);
@@ -273,10 +273,10 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToConvex(
     cmsQuery.m_queryAndTargetSwapped = queryAndTargetSwapped;
     cmsQuery.m_collector = collector;
     cmsQuery.m_isQueryShapePoint = false;
-    hkTransformf queryToWorld;
+    hkTransformf queryToWorldWithScale;
     queryShapeInfo.setTransformWithScale(*queryShapeInfo.m_shapeToWorld,
-                                      queryToWorld);
-    query.m_shape->calcAabb(queryToWorld, cmsQuery.m_queryAabb);
+                                      queryToWorldWithScale);
+    query.m_shape->calcAabb(queryToWorldWithScale, cmsQuery.m_queryAabb);
     targetShapeInfo.setTransformWithScale(*targetShapeInfo.m_shapeToWorld,
                                        cmsQuery.m_targetToWorldWithScale);
     hkcdTreeQueriesStacks::Dynamic<

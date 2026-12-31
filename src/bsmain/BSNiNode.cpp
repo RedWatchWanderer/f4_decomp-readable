@@ -161,13 +161,13 @@ const char* BSFixedString_QString(const BSFixedString* name);
 // src: PC_PDB_2019 0x141cd4a40
 void BSNiNode::SetNewName(NiNode* apNode, const char* apAppend)
 {
-    const char* name = BSFixedString_QString(&apNode->m_kName);
-    size_t nameLength;
-    if (name) nameLength = static_cast<unsigned int>(strlen(name)); else nameLength = 0;
-    size_t size = nameLength + strlen(apAppend) + 1;
-    char* newName = static_cast<char*>(MemoryManager::Instance().Allocate(size, 0, false));
-    if (name) strcpy_s(newName, size, name);
-    strcat_s(newName, size, apAppend);
+    const char* poldName = BSFixedString_QString(&apNode->m_kName);
+    size_t ilen;
+    if (poldName) ilen = static_cast<unsigned int>(strlen(poldName)); else ilen = 0;
+    size_t ilen2 = ilen + strlen(apAppend) + 1;
+    char* pnewName = static_cast<char*>(MemoryManager::Instance().Allocate(ilen2, 0, false));
+    if (poldName) strcpy_s(pnewName, ilen2, poldName);
+    strcat_s(pnewName, ilen2, apAppend);
 }
 
 // @f4 0x141cd4b00

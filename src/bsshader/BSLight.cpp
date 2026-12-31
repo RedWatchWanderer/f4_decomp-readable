@@ -859,14 +859,14 @@ struct Owner {
 // Pushes a new node holding the value onto the front of the list.  src: reasoned name
 void NiTPointerListBase_AddHead_BSFadeNode(Owner* self, Ref** element)
 {
-    Node* node = (Node*)BSPointerAllocator_Allocate((char*)self + 0x10);
+    Node* pkNode = (Node*)BSPointerAllocator_Allocate((char*)self + 0x10);
 
-    Ref* old = node->value;
+    Ref* old = pkNode->value;
     Ref* nv = *element;
     if (old != nv) {
         if (nv)
             _InterlockedIncrement(&nv->refs);
-        node->value = nv;
+        pkNode->value = nv;
         if (old) {
             long refs = _InterlockedDecrement(&old->refs);
             if (refs == 0)
@@ -874,14 +874,14 @@ void NiTPointerListBase_AddHead_BSFadeNode(Owner* self, Ref** element)
         }
     }
 
-    node->prev = 0;
-    node->next = self->head;
+    pkNode->prev = 0;
+    pkNode->next = self->head;
     if (self->head)
-        self->head->prev = node;
+        self->head->prev = pkNode;
     else
-        self->tail = node;
+        self->tail = pkNode;
     self->count++;
-    self->head = node;
+    self->head = pkNode;
 }
 }   // namespace ns_NiTPointerListBase_AddHead_BSFadeNode
 
@@ -910,14 +910,14 @@ extern ListNode* BSPointerAllocator_Allocate(unsigned int* pool);
 // Appends a node holding a counted reference to the list.
 void NiTPointerListBase_AddTail_BSFadeNode(List* list, BSFadeNode** element)
 {
-    ListNode* node = BSPointerAllocator_Allocate(&list->count);
-    BSFadeNode* old = node->item;
+    ListNode* pkNode = BSPointerAllocator_Allocate(&list->count);
+    BSFadeNode* old = pkNode->item;
     BSFadeNode* item = *element;
     if (old != item) {
         if (item) {
             _InterlockedIncrement(&item->m_uiRefCount);
         }
-        node->item = item;
+        pkNode->item = item;
         if (old) {
             unsigned int newRefCount = _InterlockedDecrement(&old->m_uiRefCount);
             if (newRefCount == 0) {
@@ -925,15 +925,15 @@ void NiTPointerListBase_AddTail_BSFadeNode(List* list, BSFadeNode** element)
             }
         }
     }
-    node->next = 0;
-    node->previous = list->tail;
+    pkNode->next = 0;
+    pkNode->previous = list->tail;
     if (list->tail) {
-        list->tail->next = node;
+        list->tail->next = pkNode;
     } else {
-        list->head = node;
+        list->head = pkNode;
     }
     ++list->count;
-    list->tail = node;
+    list->tail = pkNode;
 }
 }   // namespace ns_NiTPointerListBase_AddTail_BSFadeNode
 
@@ -1012,15 +1012,15 @@ void FadeNodeListT_NiPointer_BSFadeNode_RemoveItem(Manager_FadeNodeListT_NiPoint
 void FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence(Manager_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* self, Node_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence** arIter, void* apLight) {
     FadeNodeListT_NiPointer_BSFadeNode_DetachFence(self);
     while (*arIter) {
-        Node_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* node = *arIter;
-        *arIter = node->next;
-        BSFadeNode* object = node->object;
-        if (object) {
-            BSShaderPropertyLightData_RemoveLight(&object->kLightData, apLight);
-            if (object->m_uiRefCount == 1 && BSShaderManager_pGarbageCollectorCallback) {
-                BSShaderManager_pGarbageCollectorCallback(object);
+        Node_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* kprev = *arIter;
+        *arIter = kprev->next;
+        BSFadeNode* pfn = kprev->object;
+        if (pfn) {
+            BSShaderPropertyLightData_RemoveLight(&pfn->kLightData, apLight);
+            if (pfn->m_uiRefCount == 1 && BSShaderManager_pGarbageCollectorCallback) {
+                BSShaderManager_pGarbageCollectorCallback(pfn);
             }
-            FadeNodeListT_NiPointer_BSFadeNode_RemoveItem(self, object, node);
+            FadeNodeListT_NiPointer_BSFadeNode_RemoveItem(self, pfn, kprev);
         }
     }
 }
@@ -1151,11 +1151,11 @@ Node* List::NiTPointerListBase_FindPos(const uint64_t& element, Node* kStart)
         do
         {
             const uint64_t& item = kStart->value;
-            Node* current = kStart;
+            Node* kPos = kStart;
             kStart = kStart->next;
             if (target == item)
             {
-                return current;
+                return kPos;
             }
         } while (kStart);
     }
@@ -1237,9 +1237,9 @@ struct ListEntry {
 // Detach the head entry of the list and return the payload it carries.
 ListPayload* NiTPointerListBase_GetNext(void* unused, ListEntry** kPos)
 {
-    ListPayload* payload = &(*kPos)->payload;
+    ListPayload* element = &(*kPos)->payload;
     *kPos = (*kPos)->next;
-    return payload;
+    return element;
 }
 }   // namespace ns_NiTPointerListBase_GetNext
 
@@ -1457,20 +1457,20 @@ extern void BSPointerAllocator_Deallocate(NiTListPool* pool, NiTListItem* item);
 // src: reasoned name (list node storage)
 void NiTPointerListBase_RemoveAll_BSFadeNode(NiTList* list)
 {
-    NiTListItem* next = list->m_pkFirst;
-    while (next)
+    NiTListItem* pkCurr = list->m_pkFirst;
+    while (pkCurr)
     {
-        NiTListItem* item = next;
-        next = next->m_pkNext;
+        NiTListItem* pkDel = pkCurr;
+        pkCurr = pkCurr->m_pkNext;
 
-        if (item->m_spObject)
+        if (pkDel->m_spObject)
         {
-            NiRefObject* object = item->m_spObject;
-            item->m_spObject = 0;
+            NiRefObject* object = pkDel->m_spObject;
+            pkDel->m_spObject = 0;
             object->DecRefCount();
         }
 
-        BSPointerAllocator_Deallocate(&list->m_kPool, item);
+        BSPointerAllocator_Deallocate(&list->m_kPool, pkDel);
     }
 
     list->m_kPool.m_uiCount = 0;
@@ -1854,24 +1854,24 @@ void BSLight::AddObjectCullVis(NiAVObject* apAVObject, BSCullingProcess* apCulli
     if (!apAVObject)
         return;
 
-    NiNode* pNode = apAVObject->IsNode();
-    if (!pNode || !apCullingProcess->TestBaseVisibility(apAVObject->m_kWorldBound))
+    NiNode* pnode = apAVObject->IsNode();
+    if (!pnode || !apCullingProcess->TestBaseVisibility(apAVObject->m_kWorldBound))
         return;
 
-    unsigned int uiCount = pNode->m_kChildren.m_usSize;
-    for (unsigned int i = 0; i < uiCount; ++i) {
-        NiAVObject* pChild = pNode->m_kChildren.m_pBase[i];
-        if (!pChild)
+    unsigned int iarraycount = pnode->m_kChildren.m_usSize;
+    for (unsigned int i = 0; i < iarraycount; ++i) {
+        NiAVObject* pchild = pnode->m_kChildren.m_pBase[i];
+        if (!pchild)
             continue;
-        if (pChild->GetFlag(14)) {
-            BSFadeNode* pFadeNode = pChild->IsFadeNode();
-            if (pFadeNode) {
+        if (pchild->GetFlag(14)) {
+            BSFadeNode* pfn = pchild->IsFadeNode();
+            if (pfn) {
                 if (apCullingProcess->TestBaseVisibility(apAVObject->m_kWorldBound))
-                    AddFadeNode(pFadeNode);
+                    AddFadeNode(pfn);
                 continue;
             }
         }
-        AddObjectCullVis(pChild, apCullingProcess, abActiveOnly);
+        AddObjectCullVis(pchild, apCullingProcess, abActiveOnly);
     }
 }
 }   // namespace ns_BSLight_AddObjectCullVis
@@ -1920,9 +1920,9 @@ void BSLight_ParseObjectRemove(void* object, void* value);
 void BSLight_RemoveObject(void* object, Item* item)
 {
     if (item) {
-        void* value = item->Get();
-        if (value) {
-            BSLight_ParseObjectRemove(object, value);
+        void* pnode = item->Get();
+        if (pnode) {
+            BSLight_ParseObjectRemove(object, pnode);
         }
     }
 }

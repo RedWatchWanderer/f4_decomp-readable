@@ -581,14 +581,14 @@ extern "C" const char* BSFixedString_QString(void* aObj);
 
 bool QueuedNamedFile::GetName(char* aDest, uint32_t aBufferSize)
 {
-    bool named = true;
+    bool bresult = true;
     const char* name = BSFixedString_QString(this + 0x60);
     if (!name) {
         name = "Unnamed QueuedNamedFile";
-        named = false;
+        bresult = false;
     }
     strncpy_s(aDest, (size_t)aBufferSize + 1, name, aBufferSize);
-    return named;
+    return bresult;
 }
 
 // @f4 0x141ca82d0  bscore/BSTArray.inl:43

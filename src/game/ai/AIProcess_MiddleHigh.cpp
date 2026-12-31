@@ -10441,8 +10441,8 @@ void BSFaceGenAnimationData_SetDead(Result0*, unsigned int, unsigned int);
 
 void AIProcess_OpenEyes()
 {
-	Result0* faceAnimationData = AIProcess_GetFaceAnimationData();
-	Result0* v0 = faceAnimationData;
+	Result0* panimData = AIProcess_GetFaceAnimationData();
+	Result0* v0 = panimData;
 	if (v0)
 	{
 	if (v0->u2db)
@@ -10469,8 +10469,8 @@ void BSFaceGenAnimationData_SetDead(Result0*, unsigned char, unsigned int);
 
 void AIProcess_CloseEyes()
 {
-	Result0* faceAnimationData = AIProcess_GetFaceAnimationData();
-	Result0* v0 = faceAnimationData;
+	Result0* panimData = AIProcess_GetFaceAnimationData();
+	Result0* v0 = panimData;
 	if (v0)
 	{
 	if (!v0->u2db)
@@ -10653,8 +10653,8 @@ unsigned char BSFaceGenAnimationData_TransitionToExpression(unsigned __int64, un
 
 unsigned char AIProcess_TransitionToExpression(void*, void*, unsigned __int64 arExpression)
 {
-	unsigned __int64 faceAnimationData = AIProcess_GetFaceAnimationData();
-	unsigned __int64 v0 = faceAnimationData;
+	unsigned __int64 panimData = AIProcess_GetFaceAnimationData();
+	unsigned __int64 v0 = panimData;
 	if (v0)
 	{
 	return BSFaceGenAnimationData_TransitionToExpression(v0, arExpression);
@@ -10698,8 +10698,8 @@ void BSFaceGenAnimationData_ResetCurrentMorphs(unsigned __int64, float);
 
 void AIProcess_ResetFaceData(void*, void*, float afOverTime)
 {
-	unsigned __int64 faceAnimationData = AIProcess_GetFaceAnimationData();
-	unsigned __int64 v0 = faceAnimationData;
+	unsigned __int64 panimData = AIProcess_GetFaceAnimationData();
+	unsigned __int64 v0 = panimData;
 	if (v0)
 	{
 	BSFaceGenAnimationData_ResetCurrentMorphs(v0, afOverTime);
@@ -10718,11 +10718,11 @@ extern "C" UnkStruct* AIProcess_GetFaceAnimationData();
 
 extern "C" uint8_t AIProcess_DidFaceChangeLastUpdate()
 {
-    UnkStruct* ptr = AIProcess_GetFaceAnimationData();
+    UnkStruct* panimData = AIProcess_GetFaceAnimationData();
 
-    if (ptr != nullptr)
+    if (panimData != nullptr)
     {
-        return ptr->unk2d8;
+        return panimData->unk2d8;
     }
 
     return 0;
@@ -12186,7 +12186,7 @@ extern "C" void AIProcess_HandleExtraArrow3DUpdate(AIProcess* self, void* apActo
     if (apActor == nullptr) {
         return;
     }
-    unsigned long long now = GetTickCount64();
+    unsigned long long uinow = GetTickCount64();
     void* r8 = self->pMiddleHigh;
     unsigned long long limit;
     if (r8 != nullptr) {
@@ -12194,11 +12194,11 @@ extern "C" void AIProcess_HandleExtraArrow3DUpdate(AIProcess* self, void* apActo
     } else {
         limit = 0xFFFFFFFFFFFFFFFFULL;
     }
-    if (now >= limit) {
+    if (uinow >= limit) {
         Actor_UpdateExtraArrows3D(apActor, 0);
         void* rcx = self->pMiddleHigh;
         if (rcx != nullptr) {
-            reinterpret_cast<Cls_ctx*>(rcx)->unk480 = now + 0x3e8ULL;
+            reinterpret_cast<Cls_ctx*>(rcx)->unk480 = uinow + 0x3e8ULL;
         }
     }
 }
@@ -15503,9 +15503,9 @@ void AIProcess_AddToProcedureIndexRunning(void*, void*, uint32_t);
 
 uint8_t AIProcess_ProcessEatOneHour_MiddleHigh(AIProcess* object, Actor* apActor)
 {
-    void* result = Actor_GetBestFoodItem(apActor);
-    if (result != 0) {
-        Actor_Eat(apActor, result, 0);
+    void* pfood = Actor_GetBestFoodItem(apActor);
+    if (pfood != 0) {
+        Actor_Eat(apActor, pfood, 0);
         AIProcess_AddToProcedureIndexRunning(object, apActor, 1);
     }
     return 0;
@@ -16595,7 +16595,7 @@ struct BGSSaveFormBuffer {
 
 extern "C" uint32_t MiddleHighUtil_SaveQueuedItems(QueuedItem* apHead, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    uint32_t count = 0;
+    uint32_t uicount = 0;
     if (apHead != nullptr) {
         do {
             BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, apHead->pObject, 0);
@@ -16619,10 +16619,10 @@ extern "C" uint32_t MiddleHighUtil_SaveQueuedItems(QueuedItem* apHead, BGSSaveFo
             apSaveGameBuffer->iBufferPosition = edi;
             ObjectEquipParams_SaveGame(&apHead->EquipParams_uiStackID, apSaveGameBuffer);
             apHead = apHead->pNext;
-            ++count;
+            ++uicount;
         } while (apHead != nullptr);
     }
-    return count;
+    return uicount;
 }
 }   // namespace ns_MiddleHighUtil_SaveQueuedItems
 
@@ -16679,8 +16679,8 @@ public:
 // src: PC_PDB_2019 0x140e85440
 void MiddleHighUtil::LoadQueuedItems(QueuedItem*& arpItem, unsigned int auiCount, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    QueuedItem* head = arpItem;
-    QueuedItem* item = head;
+    QueuedItem* pcurrhead = arpItem;
+    QueuedItem* item = pcurrhead;
 
     if (auiCount != 0)
     {
@@ -16718,12 +16718,12 @@ void MiddleHighUtil::LoadQueuedItems(QueuedItem*& arpItem, unsigned int auiCount
             buf->LoadDataEndian(&item->EquipParams, 4, 4);
             buf->LoadDataEndian(&item->bEquip, 1, 1);
             item->EquipParams.LoadGame(buf);
-            item->pNext = head;
-            head = item;
+            item->pNext = pcurrhead;
+            pcurrhead = item;
         } while (remaining != 0);
     }
 
-    arpItem = head;
+    arpItem = pcurrhead;
 }
 }   // namespace ns_MiddleHighUtil_LoadQueuedItems
 
@@ -17110,8 +17110,8 @@ void QueuedItem_QueueFiles(unsigned __int64, unsigned __int64);
 
 void QueuedItem_InitLoadGame(unsigned __int64 auiArg0, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-	unsigned __int64 k282 = BGSLoadFormData_GetActor(&apLoadGameBuffer->k28);
-	QueuedItem_QueueFiles(auiArg0, k282);
+	unsigned __int64 pactor = BGSLoadFormData_GetActor(&apLoadGameBuffer->k28);
+	QueuedItem_QueueFiles(auiArg0, pactor);
 }
 }   // namespace ns_QueuedItem_InitLoadGame
 
@@ -17757,18 +17757,18 @@ struct ChainRoot {
 // Adds one movement sample to the accumulated value.  src: reasoned name
 int AIProcess_MiddleHigh_lambda_de09f20b_operator_call(float** accum, ChainRoot* arEquippedWeapon)
 {
-    SampleNode* node = arEquippedWeapon->link->node;
-    if (!node)
+    SampleNode* pmuzzleFlash = arEquippedWeapon->link->node;
+    if (!pmuzzleFlash)
         return BSContainer::Continue;
 
-    SampleSource* src = node->source;
+    SampleSource* src = pmuzzleFlash->source;
     if (!src)
         return BSContainer::Continue;
 
     // Inactive nodes are skipped unless they are still closer than the limit.
-    if (!node->active) {
+    if (!pmuzzleFlash->active) {
         float limit = -fLightLevelMuzzleFlashTimeThreshold_uValue_str;
-        if (limit >= node->limit)
+        if (limit >= pmuzzleFlash->limit)
             return BSContainer::Continue;
     }
 
@@ -17975,9 +17975,9 @@ void DeferredDeleter_Add_MuzzleFlash(void* value);   // releases the value
 // src: the function's name is not known. Releases the holder's +0x28 value (DeferredDeleter_Add_MuzzleFlash), clears it and returns 1.
 uint32_t AIProcess_MiddleHigh_lambda_72b2000f_operator_call(void* owner, ReleasedValueEvent* arEquippedWeapon)
 {
-    ReleasedValueHolder* holder = arEquippedWeapon->holder;
-    DeferredDeleter_Add_MuzzleFlash(holder->value);
-    holder->value = 0;
+    ReleasedValueHolder* pweaponData = arEquippedWeapon->holder;
+    DeferredDeleter_Add_MuzzleFlash(pweaponData->value);
+    pweaponData->value = 0;
     return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_72b2000f_operator_call
@@ -18005,8 +18005,8 @@ extern unsigned char BSClothExtraData_ExtraDataStr[];
 
 uint32_t AIProcess_MiddleHigh_lambda_c0f2f1cc_operator_call(uint64_t self, uint64_t apObj)
 {
-    const uint64_t callResult1 = NiObjectNET_GetExtraData(apObj, reinterpret_cast<uintptr_t>(BSClothExtraData_ExtraDataStr));
-    if (callResult1 == 0) {
+    const uint64_t pclothExtraData = NiObjectNET_GetExtraData(apObj, reinterpret_cast<uintptr_t>(BSClothExtraData_ExtraDataStr));
+    if (pclothExtraData == 0) {
         return BSVisit::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -18014,7 +18014,7 @@ uint32_t AIProcess_MiddleHigh_lambda_c0f2f1cc_operator_call(uint64_t self, uint6
     if (callResult2 == 0) {
         return BSVisit::Continue;
     }
-    *reinterpret_cast<uint64_t*>(callResult2) = callResult1;
+    *reinterpret_cast<uint64_t*>(callResult2) = pclothExtraData;
     return BSVisit::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_c0f2f1cc_operator_call

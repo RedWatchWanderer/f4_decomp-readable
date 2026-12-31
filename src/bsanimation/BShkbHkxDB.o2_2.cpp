@@ -47,25 +47,25 @@ struct KeyRef {
 
 TreeNode* BSTIntrusiveRBTree_Search_BSAnimationDBData(TreeNode* node, const TreeKey* const& keyRef)
 {
-    TreeNode* result = 0;
-    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData);
+    TreeNode* pbestNode = 0;
+    KeyRef kbest(&BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData);
     while (node) {
         const TreeKey& key = *keyRef;
-        bool sameHigh = best.key->high == key.high;
-        bool sameLow = best.key->low == key.low;
+        bool sameHigh = kbest.key->high == key.high;
+        bool sameLow = kbest.key->low == key.low;
         if (sameHigh & sameLow)
             break;
         const KeyRef& ref = node ? KeyRef(&node->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData);
-        if (!(*ref.key < key) && *ref.key < *best.key) {
-            result = node;
-            best = ref;
+        if (!(*ref.key < key) && *ref.key < *kbest.key) {
+            pbestNode = node;
+            kbest = ref;
         }
         if (key < *ref.key)
             node = node->left;
         else if (key > *ref.key)
             node = node->right;
     }
-    return result;
+    return pbestNode;
 }
 
 // @f4 0x1414ae1e0  bsresource/bsresourceentrycache.h:814
@@ -90,8 +90,8 @@ static unsigned long long CombineKey(const HashKey* key)
 
 HashKey** BSResource_REntryCache_Search_BSAnimationDBData(HashTable* table, const HashKey* key, HashKey* removed)
 {
-    unsigned int probes = table->capacity;
-    unsigned int mask = probes - 1;
+    unsigned int toexamine = table->capacity;
+    unsigned int mask = toexamine - 1;
     HashKey** result = 0;
     unsigned int index = key->low & mask;
     do {
@@ -101,7 +101,7 @@ HashKey** BSResource_REntryCache_Search_BSAnimationDBData(HashTable* table, cons
             if (result == 0) {
                 result = slot;
             }
-            probes = 1;
+            toexamine = 1;
         } else if (entry == removed) {
             if (result == 0) {
                 result = slot;
@@ -112,12 +112,12 @@ HashKey** BSResource_REntryCache_Search_BSAnimationDBData(HashTable* table, cons
             bool sameExtra = entry->extra == key->extra;
             if (sameId & sameExtra) {
                 result = slot;
-                probes = 1;
+                toexamine = 1;
             } else {
                 index = (index * 5 + 1) & mask;
             }
         }
-    } while (--probes != 0);
+    } while (--toexamine != 0);
     return result;
 }
 

@@ -2054,19 +2054,19 @@ struct Table {
     uint32_t cursor;
 };
 Entry* BSTScatterTableKernel_GetNewEntry_BSFixedString_NiPoint3(Table* t, Entry* apTable) {
-    Entry* found = 0;
+    Entry* presult = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &apTable[t->cursor];
-            if (!e->next) {
-                found = e;
+            Entry* pentry = &apTable[t->cursor];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!found);
+        } while (!presult);
         t->freeCount--;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_NiPoint3
 
@@ -2144,7 +2144,7 @@ void BSTScatterTableKernel_InitializeTable_NiPoint3(char* apThis, Entry20* apEnt
 {
 	if (!apEntries)
 		return;
-	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apEntries)
+	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apEntries)
 		apEntries->pD = 0;
 }
 

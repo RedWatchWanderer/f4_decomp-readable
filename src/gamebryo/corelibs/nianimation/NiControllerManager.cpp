@@ -555,16 +555,16 @@ void NiControllerManager::Update(NiUpdateData& UpdateData)
         return;
     }
 
-    for (unsigned int i = 0; i < m_kActiveSequences.GetSize(); i++)
+    for (unsigned int ui = 0; ui < m_kActiveSequences.GetSize(); ui++)
     {
-        NiControllerSequence* sequence = m_kActiveSequences.GetAt(i);
-        sequence->Update(UpdateData.fTime, true);
+        NiControllerSequence* pkSequence = m_kActiveSequences.GetAt(ui);
+        pkSequence->Update(UpdateData.fTime, true);
 
-        if (sequence->GetState() == NiControllerSequence::INACTIVE)
+        if (pkSequence->GetState() == NiControllerSequence::INACTIVE)
         {
             // the last sequence moves into this slot: look at it again
-            m_kActiveSequences.RemoveAt(i);
-            i--;
+            m_kActiveSequences.RemoveAt(ui);
+            ui--;
         }
     }
 }
@@ -2793,12 +2793,12 @@ bool NiControllerSequence_StartBlend_char(void*, void*, float, void*, int, float
 bool NiControllerManager_BlendFromPose_BSFixedString(NiControllerManager* object, NiControllerSequence* pkSequence, void* kDestTextKey, float fDuration, int iPriority, NiControllerSequence* pkSequenceToSynchronize)
 {
     bool flag;
-    void* record;
+    void* pkTempSequence;
     void* element;
 
-    record = NiControllerManager_CreateTempBlendSequence(object, pkSequence, pkSequenceToSynchronize);
+    pkTempSequence = NiControllerManager_CreateTempBlendSequence(object, pkSequence, pkSequenceToSynchronize);
     element = BSFixedString_QString(kDestTextKey);
-    flag = NiControllerSequence_StartBlend_char(record, pkSequence, fDuration, element, iPriority, 1.0, 1.0, NULL);
+    flag = NiControllerSequence_StartBlend_char(pkTempSequence, pkSequence, fDuration, element, iPriority, 1.0, 1.0, NULL);
     return flag;
 }
 }   // namespace ns_NiControllerManager_BlendFromPose_NiControllerSequence_BSFixedString
@@ -2812,14 +2812,14 @@ bool NiControllerSequence_StartBlend(void*, NiControllerSequence*, float, float,
 bool NiControllerManager::BlendFromPose(NiControllerSequence* object2, float amount, float scale, int value, NiControllerSequence* entry)
 {
     bool flag;
-    void* node;
+    void* pkTempSequence;
 
     if (object2->m_eState != 0)
     {
         return false;
     }
-    node = NiControllerManager_CreateTempBlendSequence(this, object2, entry);
-    flag = NiControllerSequence_StartBlend(node, object2, scale, amount, value, 1.0, 1.0, NULL);
+    pkTempSequence = NiControllerManager_CreateTempBlendSequence(this, object2, entry);
+    flag = NiControllerSequence_StartBlend(pkTempSequence, object2, scale, amount, value, 1.0, 1.0, NULL);
     return flag;
 }
 
@@ -4433,14 +4433,14 @@ Object* BSTScatterTableEntry_operator_assign_NiControllerSequence(Object* apThis
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiControllerSequence_operator_assign_NiControllerManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -4464,16 +4464,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiControllerSequence_operator_assign_NiControllerManager_2(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -4800,19 +4800,19 @@ unsigned int NiTArray<T, Alloc>::AddLastEmpty(const T& element)
 
     if (m_usESize < m_usSize)
     {
-        short index = (short)m_usSize;
+        short iempty = (short)m_usSize;
         for (short i = (short)m_usSize - 1; i >= 0; i--)
         {
             bool bEmpty = m_pBase[i].m_pObject == 0;
             if (bEmpty & bEmpty)
-                index = i;
-            else if (index != m_usSize)
+                iempty = i;
+            else if (iempty != m_usSize)
                 break;
         }
 
-        if (index != m_usSize)
+        if (iempty != m_usSize)
         {
-            NiControllerSequence** slot = &m_pBase[index].m_pObject;
+            NiControllerSequence** slot = &m_pBase[iempty].m_pObject;
             NiControllerSequence* oldObject = *slot;
             NiControllerSequence* newObject = element.m_pObject;
             if (oldObject != newObject)
@@ -4828,7 +4828,7 @@ unsigned int NiTArray<T, Alloc>::AddLastEmpty(const T& element)
                 }
             }
             ++m_usESize;
-            return (unsigned int)index;
+            return (unsigned int)iempty;
         }
     }
 
@@ -5081,18 +5081,18 @@ struct BSFixedStringNiControllerSequenceEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringNiControllerSequenceEntry* BSFixedStringNiControllerSequenceEntryKernel::GetNewEntry(BSFixedStringNiControllerSequenceEntry* entries)
 {
-    BSFixedStringNiControllerSequenceEntry* entry = nullptr;
+    BSFixedStringNiControllerSequenceEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x141c11180  gamebryo/corelibs/nianimation/NiControllerManager.h:61
@@ -5214,8 +5214,8 @@ void BSTScatterTableKernel_InitializeTable_NiControllerSequence(ArrayObject* obj
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);

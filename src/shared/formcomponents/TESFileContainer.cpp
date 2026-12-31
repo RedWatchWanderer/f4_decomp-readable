@@ -189,13 +189,13 @@ struct TESFileArray_IndexInArray_Array
 
 uint32_t TESFileArray_IndexInArray_Array::TESFileArray_IndexInArray(void* value) const
 {
-    uint32_t i = 0;
-    for (; i < count; ++i)
+    uint32_t I = 0;
+    for (; I < count; ++I)
     {
-        if (data[i] == value)
+        if (data[I] == value)
             break;
     }
-    return i;
+    return I;
 }
 
 // @f4 0x140150f20  shared/formcomponents/TESFileContainer.cpp:187
@@ -248,12 +248,12 @@ extern "C" TESFileArray* TESFileArray_ctor_uint(TESFileArray* self, uint64_t* ap
     self->uiNumElements = auiSize;
     BSStaticArray_TESFile_AllocateElements(self);
     if (self->uiNumElements > 0) {
-        uint32_t i = 0;
+        uint32_t I = 0;
         do {
             uint64_t* dst = static_cast<uint64_t*>(self->pElements);
-            dst[i] = appFileA[i];
-            ++i;
-        } while (i < self->uiNumElements);
+            dst[I] = appFileA[I];
+            ++I;
+        } while (I < self->uiNumElements);
     }
     return self;
 }
@@ -274,18 +274,18 @@ struct TESFileArray {
 bool TESFileArray::WouldEqual(const TESFileArray& arArray, TESFile* apLast) const
 {
     uint32_t otherSize = arArray.size;
-    bool equal = (size - 1 == otherSize);
-    uint32_t index = 0;
-    if (equal) {
-        while (equal && index < otherSize) {
-            equal = (data[index] == arArray.data[index]);
-            ++index;
+    bool bres = (size - 1 == otherSize);
+    uint32_t I = 0;
+    if (bres) {
+        while (bres && I < otherSize) {
+            bres = (data[I] == arArray.data[I]);
+            ++I;
         }
-        if (equal) {
-            equal = (data[index] == apLast);
+        if (bres) {
+            bres = (data[I] == apLast);
         }
     }
-    return equal;
+    return bres;
 }
 }   // namespace ns_TESFileArray_WouldEqual
 
@@ -351,20 +351,20 @@ bool TESFile_GetMaster(void* item);
 
 void* TESFileContainer::GetMaster(bool abFirst)
 {
-    void* found = 0;
+    void* pfile = 0;
     if (pArray != 0) {
-        uint32_t index = 0;
-        while (index < pArray->uiNumElements) {
-            void* item = pArray->pElements[index];
-            if (item != 0 && TESFile_GetMaster(item)) {
-                found = item;
+        uint32_t I = 0;
+        while (I < pArray->uiNumElements) {
+            void* pcheck = pArray->pElements[I];
+            if (pcheck != 0 && TESFile_GetMaster(pcheck)) {
+                pfile = pcheck;
                 if (abFirst)
                     break;
             }
-            ++index;
+            ++I;
         }
     }
-    return found;
+    return pfile;
 }
 }   // namespace ns_TESFileContainer_GetMaster
 
@@ -624,11 +624,11 @@ extern "C" void BSStaticArray_TESFile_AllocateElements(BSStaticArray_TESFile_All
 {
     uint32_t count = self->count;
     if (count != 0) {
-        uint64_t size = static_cast<uint64_t>(count) << 3;
+        uint64_t uisize = static_cast<uint64_t>(count) << 3;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uisize, 0, false);
     } else {
         self->data = nullptr;
     }

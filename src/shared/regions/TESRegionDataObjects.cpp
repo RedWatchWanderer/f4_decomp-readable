@@ -254,10 +254,10 @@ struct TESRegionDataGrass_Blend_Object {
 
 extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataObjects_Blend(TESRegionDataGrass_Blend_Object* self, void* param)
 {
-    TESRegionDataGrass_Blend_Object* result = self->vtable->func20(self);
-    TESRegionDataGrass_Blend_Vtable* vt = result->vtable;
-    vt->func30(result, param, 2);
-    return result;
+    TESRegionDataGrass_Blend_Object* pdata = self->vtable->func20(self);
+    TESRegionDataGrass_Blend_Vtable* vt = pdata->vtable;
+    vt->func30(pdata, param, 2);
+    return pdata;
 }
 
 // @f4 0x14028f4e0  shared/regions/TESRegionDataObjects.cpp:460

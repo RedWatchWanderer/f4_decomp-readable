@@ -39,12 +39,12 @@ inline void operator delete(void*, void*) {}
 void BSTArray_ConstructItems_PushedSpeedContourInfo(PushedSpeedContourArray* self, unsigned int aiStartIndex, unsigned int aiCount,
                    const PushedSpeedContourInfo& aP0)
 {
-    PushedSpeedContourInfo* dst = &self->data()[aiStartIndex];
+    PushedSpeedContourInfo* ploc = &self->data()[aiStartIndex];
     if (aiCount != 0) {
         size_t n = aiCount;
         do {
-            new (dst) PushedSpeedContourInfo(aP0);
-            ++dst;
+            new (ploc) PushedSpeedContourInfo(aP0);
+            ++ploc;
         } while (--n != 0);
     }
 }

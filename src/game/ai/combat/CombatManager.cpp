@@ -666,9 +666,9 @@ void CombatManager_StopCombatWithActor(ItemTable* table, void* arg)
 {
     uint32_t i = 0;
     while (i < table->count) {
-        void* item = table->items[i];
-        if (item != 0)
-            CombatGroup_RemoveTarget_Actor(item, arg);
+        void* pcombatGroup = table->items[i];
+        if (pcombatGroup != 0)
+            CombatGroup_RemoveTarget_Actor(pcombatGroup, arg);
         i++;
     }
 }
@@ -708,17 +708,17 @@ bool CombatGroup_IsTarget(RegisteredGroup* group, const Reference* reference);
 
 uint32_t CombatManager_CountCombatants(const RegisteredGroups* registry, const Reference* reference)
 {
-    uint32_t total = 0;
+    uint32_t icount = 0;
     if (reference)
     {
-        for (uint32_t index = 0; index < registry->groups.extent; ++index)
+        for (uint32_t i = 0; i < registry->groups.extent; ++i)
         {
-            RegisteredGroup* group = registry->groups.entries[index];
-            if (group && CombatGroup_IsTarget(group, reference))
-                total += group->memberCount;
+            RegisteredGroup* pgroup = registry->groups.entries[i];
+            if (pgroup && CombatGroup_IsTarget(pgroup, reference))
+                icount += pgroup->memberCount;
         }
     }
-    return total;
+    return icount;
 }
 
 // @f4 0x141084f90  game/ai/combat/CombatManager.cpp:1241
@@ -743,18 +743,18 @@ public:
 // src: PC_PDB_2019 0x141084f90
 float CombatManager::GetTargetLostPercentage(Actor* apTarget) const
 {
-    float fLowest = real_7f7fffff;
+    float flastKnownTime = real_7f7fffff;
     for (uint32_t i = 0; i < usSize; i++)
     {
-        CombatGroup* pGroup = pCombatGroups[i];
-        if (pGroup && !pGroup->GetTargetLost(apTarget))
+        CombatGroup* pgroup = pCombatGroups[i];
+        if (pgroup && !pgroup->GetTargetLost(apTarget))
         {
-            float fTime = pGroup->GetTargetLastKnownTime(apTarget);
-            if (fLowest >= fTime)
-                fLowest = fTime;
+            float fgroupLastKnownTime = pgroup->GetTargetLastKnownTime(apTarget);
+            if (flastKnownTime >= fgroupLastKnownTime)
+                flastKnownTime = fgroupLastKnownTime;
         }
     }
-    float fResult = fLowest / fCombatDetectionLostTimeLimit_uValue_str;
+    float fResult = flastKnownTime / fCombatDetectionLostTimeLimit_uValue_str;
     return fResult >= real_3f800000 ? real_3f800000 : fResult;
 }
 }   // namespace ns_CombatManager_GetTargetLostPercentage
@@ -778,18 +778,18 @@ struct CombatManager
 
 float CombatManager::GetStealthPoints(Actor* apTarget)
 {
-    float result = fCombatStealthPointMax_uValue_str;
-    for (uint32_t index = 0; index < groupCount; ++index)
+    float fstealthPoints = fCombatStealthPointMax_uValue_str;
+    for (uint32_t i = 0; i < groupCount; ++i)
     {
-        CombatGroup* group = groups[index];
-        if (group != nullptr)
+        CombatGroup* pgroup = groups[i];
+        if (pgroup != nullptr)
         {
-            float points = group->GetTargetStealthPoints(apTarget);
-            if (result >= points)
-                result = points;
+            float fgroupStealthPoints = pgroup->GetTargetStealthPoints(apTarget);
+            if (fstealthPoints >= fgroupStealthPoints)
+                fstealthPoints = fgroupStealthPoints;
         }
     }
-    return result;
+    return fstealthPoints;
 }
 }   // namespace ns_CombatManager_GetStealthPoints
 
@@ -1670,16 +1670,16 @@ unsigned int CombatManager_lambda_f5130914_operator_call(Object* apThis, unsigne
 	return BSContainer::Continue;
 	}
 	}
-	float health = TESObjectREFR_GetHealth(apMember);
+	float fmemberHealth = TESObjectREFR_GetHealth(apMember);
 	Type3_10* p102 = apThis->p10;
-	float v1 = health + apThis->p8->f0;
+	float v1 = fmemberHealth + apThis->p8->f0;
 	apThis->p8->f0 = v1;
 	float calculateCombatStrength = Actor_CalculateCombatStrength(apMember, pPlayer_2);
 	float v2 = calculateCombatStrength + p102->f0;
 	p102->f0 = v2;
 	Type4_18* p182 = apThis->p18;
 	float calculateCombatStrength2 = Actor_CalculateCombatStrength(pPlayer_2, apMember);
-	float v4 = (calculateCombatStrength2 * health) + p182->f0;
+	float v4 = (calculateCombatStrength2 * fmemberHealth) + p182->f0;
 	p182->f0 = v4;
 	return BSContainer::Continue;
 }
@@ -3322,13 +3322,13 @@ public:
 
         if (usedSize != 0)
         {
-            for (uint16_t i = 0, newIndex = 0; i < size; ++i)
+            for (uint16_t i = 0, j = 0; i < size; ++i)
             {
                 if (base[i] != T(0))
                 {
-                    if (base[newIndex] != base[i])
-                        base[newIndex] = base[i];
-                    ++newIndex;
+                    if (base[j] != base[i])
+                        base[j] = base[i];
+                    ++j;
                 }
             }
         }
@@ -3614,18 +3614,18 @@ struct BSPointerHandleActorBSUntypedPointerHandle215Int64EntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleActorBSUntypedPointerHandle215Int64Entry* BSPointerHandleActorBSUntypedPointerHandle215Int64EntryKernel::GetNewEntry(BSPointerHandleActorBSUntypedPointerHandle215Int64Entry* apTable)
 {
-    BSPointerHandleActorBSUntypedPointerHandle215Int64Entry* entry = nullptr;
+    BSPointerHandleActorBSUntypedPointerHandle215Int64Entry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_int64
 
@@ -4615,14 +4615,14 @@ void NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_SetSize(PointerArray* a
         array->size = uiMaxSize;
     }
 
-    void** oldData = array->data;
+    void** pSaveBase = array->data;
     array->capacity = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
         array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = oldData[i];
+            array->data[i] = pSaveBase[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
             array->data[j] = 0;
     }
@@ -4631,7 +4631,7 @@ void NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_SetSize(PointerArray* a
         array->data = 0;
     }
 
-    NiFree_NiMemoryDefines(oldData);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_SetSize
 

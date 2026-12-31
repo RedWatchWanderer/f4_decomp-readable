@@ -848,12 +848,12 @@ void BSShaderPropertyLightData_RemoveFromLights(void* list, BSFadeNode* object);
 bool ShadowSceneNode_RemoveLightsFromObject(ShadowSceneNode* self, BSFadeNode* apFadeNode)
 {
     uint32_t count = apFadeNode->m_uiRefCount;
-    bool more = true;
+    bool bret = true;
     if (count <= BSShaderPropertyLightData_GetNumberofLights(apFadeNode->list)) {
-        more = false;
+        bret = false;
     }
     BSShaderPropertyLightData_RemoveFromLights(apFadeNode->list, apFadeNode);
-    return more;
+    return bret;
 }
 }   // namespace ns_ShadowSceneNode_RemoveLightsFromObject
 
@@ -1192,7 +1192,7 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apSSLight;
-    int64_t *v1;
+    int64_t *child;
     uint8_t *v2;
     uint32_t v3;
     uint32_t index;
@@ -1200,9 +1200,9 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
     ((BSLight *)(a1))->RemoveAllObjects();
     index = 0;
     for (v3 = 0; v3 < *(uint16_t *)(self + 0x132); v3 = v3 + 1) {
-        v1 = *(int64_t **)(*(int64_t *)(self + 0x128) + (uint64_t)v3 * 8);
-        if (v1 != (int64_t *)0x0) {
-            v2 = (uint8_t *)(*(uint64_t (**)(int64_t *))(*v1 + 0x20))(v1);
+        child = *(int64_t **)(*(int64_t *)(self + 0x128) + (uint64_t)v3 * 8);
+        if (child != (int64_t *)0x0) {
+            v2 = (uint8_t *)(*(uint64_t (**)(int64_t *))(*child + 0x20))(child);
             if (v2 != (uint8_t *)0x0) {
                 ((BSLight *)(a1))->AddObject((NiAVObject *)(v2), (BSCullingProcess *)((uint8_t *)0x0), false);
             }
@@ -1268,8 +1268,8 @@ void ShadowSceneNode_UpdateQueuedDynamicLight(ShadowSceneNode* owner, BSLight* a
     if (!apSSLight->bDynamicLight)
         return;
 
-    NiLight* settings = apSSLight->spLight;
-    if ((settings->shadowFlag & 1) != 0) {
+    NiLight* plight = apSSLight->spLight;
+    if ((plight->shadowFlag & 1) != 0) {
         BSLight_RemoveAllObjects(apSSLight);
         return;
     }
@@ -1277,7 +1277,7 @@ void ShadowSceneNode_UpdateQueuedDynamicLight(ShadowSceneNode* owner, BSLight* a
     if (apSSLight->usFrustumCull == 0xff)
         return;
 
-    apSSLight->lightDirection = NiPoint3A(settings->lightDirection);
+    apSSLight->lightDirection = NiPoint3A(plight->lightDirection);
     ShadowSceneNode_UpdateQueuedLight(owner, apSSLight);
 }
 }   // namespace ns_ShadowSceneNode_UpdateQueuedDynamicLight
@@ -2587,16 +2587,16 @@ void ShadowSceneNode::RemoveQueuedObject(NiAVObject* apObject) throw()
 {
     if (apObject->IsFadeEnabled())
     {
-        BSFadeNode* pFadeNode = apObject->AsFadeNode();
-        if (pFadeNode)
+        BSFadeNode* pfn = apObject->AsFadeNode();
+        if (pfn)
         {
-            pFadeNode->kLightData.RemoveFromLights(pFadeNode);
+            pfn->kLightData.RemoveFromLights(pfn);
             return;
         }
     }
-    NiNode* pNode = apObject->AsNode();
-    if (pNode)
-        RemoveObjectRecurse(pNode);
+    NiNode* pnode = apObject->AsNode();
+    if (pnode)
+        RemoveObjectRecurse(pnode);
 }
 }   // namespace ns_ShadowSceneNode_RemoveQueuedObject
 
@@ -2680,12 +2680,12 @@ void ShadowSceneNode::RemoveObjectRecurse(BSFadeNode *apNode)
 
     for (uint32_t i = 0; i < apNode->m_usSize; ++i)
     {
-        NiAVObject *pObject = apNode->m_pChildrenBase[i].m_pObject;
-        if (pObject != nullptr)
+        NiAVObject *child = apNode->m_pChildrenBase[i].m_pObject;
+        if (child != nullptr)
         {
-            NiAVObject *pNode = pObject->m_pVtbl->IsNode_2(pObject);
-            if (pNode != nullptr)
-                RemoveObjectRecurse((BSFadeNode *)pNode);
+            NiAVObject *node = child->m_pVtbl->IsNode_2(child);
+            if (node != nullptr)
+                RemoveObjectRecurse((BSFadeNode *)node);
         }
     }
 }
@@ -3080,10 +3080,10 @@ struct QueuedObject
 int CompareLightLum(const void* left, const void* right)
 {
     float leftPriority = static_cast<const QueuedObject*>(left)->priority;
-    float rightPriority = static_cast<const QueuedObject*>(right)->priority;
-    if (leftPriority > rightPriority)
+    float fp2 = static_cast<const QueuedObject*>(right)->priority;
+    if (leftPriority > fp2)
         return -1;
-    return rightPriority > leftPriority;
+    return fp2 > leftPriority;
 }
 
 // @f4 0x142814180  bsmain/BSQueuedResourceCollection.h:216
@@ -3579,16 +3579,16 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingListT_1(BSFadeNode* apFadeNode, L
     BSShaderPropertyLightData_FenceAllLights(&apFadeNode->lock);
 
     LightListEntry* entry = apLightList;
-    BSLight* light = entry->pLight;
-    while (light)
+    BSLight* pscenelight = entry->pLight;
+    while (pscenelight)
     {
         if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
-            BSDynamicObjectQueryManager_AddFadeNodeToLight(light, apFadeNode);
+            BSDynamicObjectQueryManager_AddFadeNodeToLight(pscenelight, apFadeNode);
         else
-            BSLight_AddFadeNodeLocked(light, apFadeNode);
+            BSLight_AddFadeNodeLocked(pscenelight, apFadeNode);
 
         ++entry;
-        light = entry->pLight;
+        pscenelight = entry->pLight;
     }
 
     if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
@@ -3636,16 +3636,16 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingListT_0(BSFadeNode* apFadeNode, L
     BSShaderPropertyLightData_FenceAllLights(&apFadeNode->lock);
 
     LightListEntry* entry = apLightList;
-    BSLight* light = entry->pLight;
-    while (light)
+    BSLight* pscenelight = entry->pLight;
+    while (pscenelight)
     {
         if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
-            BSDynamicObjectQueryManager_AddFadeNodeToLight(light, apFadeNode);
+            BSDynamicObjectQueryManager_AddFadeNodeToLight(pscenelight, apFadeNode);
         else
-            BSLight_AddFadeNode(light, apFadeNode);
+            BSLight_AddFadeNode(pscenelight, apFadeNode);
 
         ++entry;
-        light = entry->pLight;
+        pscenelight = entry->pLight;
     }
 
     if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
@@ -4132,14 +4132,14 @@ void BSDeferredDecal_BSDFDecal_operator_delete(void* ptr)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;

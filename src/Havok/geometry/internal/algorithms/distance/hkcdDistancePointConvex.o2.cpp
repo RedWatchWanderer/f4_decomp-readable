@@ -114,13 +114,13 @@ void projectPointOntoTwoPlanes(
     hkSimdFloat32 dinv;
     dinv.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_ZERO>(determinant);
 
-    hkMatrix3f mInv;
-    mInv.getColumn<0>().setMul(dinv, r0);
-    mInv.getColumn<1>().setMul(dinv, r1);
-    mInv.getColumn<2>().setMul(dinv, plane3);
-
     hkMatrix3f mInvT;
-    mInvT._setTranspose(mInv);
+    mInvT.getColumn<0>().setMul(dinv, r0);
+    mInvT.getColumn<1>().setMul(dinv, r1);
+    mInvT.getColumn<2>().setMul(dinv, plane3);
+
+    hkMatrix3f mInv;
+    mInv._setTranspose(mInvT);
 
     hkVector4f rhs;
     rhs.set(
@@ -130,12 +130,12 @@ void projectPointOntoTwoPlanes(
         hkSimdFloat32::getConstant<HK_QUADREAL_0>());
 
     hkVector4f result;
-    result._setRotatedDir(mInv, rhs);
+    result._setRotatedDir(mInvT, rhs);
 
     hkVector4f diff;
     diff.setSub(x, result);
 
-    lambdas._setRotatedDir(mInvT, diff);
+    lambdas._setRotatedDir(mInv, diff);
     *intersectingPointOut = result;
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

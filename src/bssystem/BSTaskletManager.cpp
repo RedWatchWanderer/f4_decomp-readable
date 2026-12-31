@@ -122,10 +122,10 @@ bool BSTaskletManager_CreateTaskGroup(Object* object, void** result)
 {
     if (object->unknown008 != 0)
     {
-        void* value;
-        bool success = object->unknown020(&value);
-        *result = value;
-        return success;
+        void* pData;
+        bool bResult = object->unknown020(&pData);
+        *result = pData;
+        return bResult;
     }
     *result = NULL;
     return false;

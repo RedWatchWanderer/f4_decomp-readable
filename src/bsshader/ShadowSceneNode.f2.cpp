@@ -274,10 +274,10 @@ static inline bool DistanceWithin(const Float4* bound, const Float4* offset, flo
 // src: PC_PDB_2019 0x1428140d0
 bool BoundLightRadiusTest(const Float4* aBoundCenter, float aBoundRadius, const Float4* aLightingOffset, NiLight* apLight)
 {
-    bool equal = apLight->GetRTTI() == &NiDirectionalLight_ms_RTTI;
-    if (!equal)
-        equal = DistanceWithin(aBoundCenter, aLightingOffset, aBoundRadius, apLight);
-    return equal;
+    bool bresult = apLight->GetRTTI() == &NiDirectionalLight_ms_RTTI;
+    if (!bresult)
+        bresult = DistanceWithin(aBoundCenter, aLightingOffset, aBoundRadius, apLight);
+    return bresult;
 }
 }   // namespace ns_BoundLightRadiusTest
 

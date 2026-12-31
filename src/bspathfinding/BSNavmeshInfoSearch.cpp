@@ -905,7 +905,7 @@ void AStarSearch_GetPathToNode_BSNavmeshInfo(WaitContext* self, void* item, void
 
 bool AStarSearch_Search_BSNavmeshInfo(WaitContext* self, void* aReturnArray, void* aReturnLinkArray, bool abReturnBestPathIfFailed)
 {
-    bool flag = abReturnBestPathIfFailed;
+    bool bretValue = abReturnBestPathIfFailed;
     void* item = nullptr;
     self->state = BSPathManagerUtils_QIsTaskletThread(self);
     AStarSearch_BuildPathStart_BSNavmeshInfo(self);
@@ -920,17 +920,17 @@ bool AStarSearch_Search_BSNavmeshInfo(WaitContext* self, void* aReturnArray, voi
         item = self->pending;
         if (!item)
             break;
-        flag = true;
+        bretValue = true;
         goto common;
     }
-    if (flag)
+    if (bretValue)
     {
         item = self->pending;
-        flag = false;
+        bretValue = false;
 common:
         if (item != nullptr && self->active == NVAPI_INACTIVE)
             AStarSearch_GetPathToNode_BSNavmeshInfo(self, item, aReturnArray, aReturnLinkArray);
-        return flag;
+        return bretValue;
     }
     return false;
 }
@@ -1878,13 +1878,13 @@ public:
 void BucketedList::AStarQueue_AddNode(SortedNode* apNode)
 {
 	float key = apNode->length + apNode->start;
-	uint32_t index;
+	uint32_t ibucket;
 	if (key >= maxKey) {
-		index = 19;
+		ibucket = 19;
 	} else {
-		index = static_cast<uint32_t>(key * 19.0f / maxKey);
+		ibucket = static_cast<uint32_t>(key * 19.0f / maxKey);
 	}
-	SortedNode** slot = &buckets[index];
+	SortedNode** slot = &buckets[ibucket];
 	while (*slot && !((*slot)->length + (*slot)->start >= key))
 		slot = &(*slot)->next;
 	if (*slot)
@@ -2722,20 +2722,20 @@ extern Object* BSTObjectArenaHeapAlloc_Allocate(Container* container, uint32_t s
 
 Object* BSTBTreePolicy_NewNode_BSNavmeshInfo(Container* container)
 {
-    Object* object = container->unknown010;
-    if (object != NULL)
+    Object* presult = container->unknown010;
+    if (presult != NULL)
     {
-        container->unknown010 = object->unknown540;
+        container->unknown010 = presult->unknown540;
     }
     else
     {
         Object* allocated = BSTObjectArenaHeapAlloc_Allocate(container, 0x800);
         container->unknown004 += 0x54;
-        object = allocated;
+        presult = allocated;
     }
-    object->unknown540 = NULL;
-    object->unknown7e8 = 0;
-    return object;
+    presult->unknown540 = NULL;
+    presult->unknown7e8 = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_BSNavmeshInfo
 

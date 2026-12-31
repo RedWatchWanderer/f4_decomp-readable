@@ -604,18 +604,18 @@ void hknpBSMoveLimitModifier::manifoldProcessCallback(const hknpSimulationThread
                                                      const hknpCdBody& arCDBodyB, hknpManifold* __restrict apManifold)
 {
     const hknpBody* const body1 = arCDBodyA.m_body;
-    const bool limitedA = body1 && (body1->m_flags & hknpBody::MOVE_LIMIT);
+    const bool bodyAUseMoveLimit = body1 && (body1->m_flags & hknpBody::MOVE_LIMIT);
     const hknpBody* const body2 = arCDBodyB.m_body;
-    const bool limitedB = body2 && (body2->m_flags & hknpBody::MOVE_LIMIT);
-    if (limitedA == limitedB) {
+    const bool bodyBUseMoveLimit = body2 && (body2->m_flags & hknpBody::MOVE_LIMIT);
+    if (bodyAUseMoveLimit == bodyBUseMoveLimit) {
         return;
     }
 
     const float minimumMass = 95.0f;
     const unsigned int nonDynamic = hknpBody::IS_STATIC | hknpBody::IS_KEYFRAMED;
-    if (limitedA && body2 && !(body2->m_flags & nonDynamic) && arCDBodyB.m_motion->getMass() > minimumMass) {
+    if (bodyAUseMoveLimit && body2 && !(body2->m_flags & nonDynamic) && arCDBodyB.m_motion->getMass() > minimumMass) {
         apManifold->m_inverseMassFactors[1].setZero();
-    } else if (limitedB && body1 && !(body1->m_flags & nonDynamic) && arCDBodyA.m_motion->getMass() > minimumMass) {
+    } else if (bodyBUseMoveLimit && body1 && !(body1->m_flags & nonDynamic) && arCDBodyA.m_motion->getMass() > minimumMass) {
         apManifold->m_inverseMassFactors[0].setZero();
     }
 }
@@ -2204,7 +2204,7 @@ struct bhkCharacterController {
 
 void bhkCharacterController::bhkCharacterController_SetTrueState(uint32_t aeType)
 {
-    uint32_t old = state;
+    uint32_t eprevWant = state;
     state = aeType;
     if (aeType != hknpCharacterState::HK_CHARACTER_MAX_STATE_ID) {
         Pair p;
@@ -2216,7 +2216,7 @@ void bhkCharacterController::bhkCharacterController_SetTrueState(uint32_t aeType
         list.BSTEventSource_bhkCharacterStateChangeEvent_Notify(&p);
         state = 0xb;
     }
-    state = old;
+    state = eprevWant;
 }
 }   // namespace ns_bhkCharacterController_SetTrueState
 
@@ -2273,12 +2273,12 @@ struct bhkCharacterController
 
 float bhkCharacterController::bhkCharacterController_GetRadius()
 {
-    float result = fRadius;
+    float frad = fRadius;
     if (target && target->GetKind() == 3)
     {
-        result = target->m_convexRadius;
+        frad = target->m_convexRadius;
     }
-    return result;
+    return frad;
 }
 }   // namespace ns_bhkCharacterController_GetRadius
 
@@ -2784,14 +2784,14 @@ extern "C" void bhkCharacterController_UpdateState(bhkCharacterController* self)
     if (self->eWantState == hknpCharacterState::HK_CHARACTER_MAX_STATE_ID) {
         return;
     }
-    uint32_t v = hknpCharacterContext_getState(&self->field0e0[0x1c0]);
+    uint32_t eprevState = hknpCharacterContext_getState(&self->field0e0[0x1c0]);
     uint32_t edx = self->eWantState;
     self->Context_m_currentState = edx;
     struct {
         uint32_t a;
         uint32_t b;
     } arg;
-    arg.a = v;
+    arg.a = eprevState;
     arg.b = edx;
     BSTEventSource_bhkCharacterStateChangeEvent_Notify(&self->unk00[0xe0], &arg);
     self->eWantState = hknpCharacterState::HK_CHARACTER_MAX_STATE_ID;
@@ -2844,11 +2844,11 @@ void bhkCharacterController::SetVelocityModifier(const __m128* input, float time
 {
     if (time > 0.0f) {
         __m128 scale = _mm_set1_ps(real_3f800000 / time);
-        __m128 v = _mm_and_ps(_mm_mul_ps(*input, vBS2HkScaleSC_bhkCharacterController), DirectX_g_XMMask3);
-        v = _mm_mul_ps(v, scale);
-        if (_mm_ucomigt_ss(SumOfSquares(v), SumOfSquares(velocity))) {
+        __m128 nvm = _mm_and_ps(_mm_mul_ps(*input, vBS2HkScaleSC_bhkCharacterController), DirectX_g_XMMask3);
+        nvm = _mm_mul_ps(nvm, scale);
+        if (_mm_ucomigt_ss(SumOfSquares(nvm), SumOfSquares(velocity))) {
             fVelocityTime = time;
-            velocity = v;
+            velocity = nvm;
         }
     }
 }
@@ -5508,21 +5508,21 @@ int FindCharacterWorldObjFunctor_operator_call(Context* context, Node* node);
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = FindCharacterWorldObjFunctor_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = FindCharacterWorldObjFunctor_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
-            if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = pnode->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(item, visitor);
                 }
             }
@@ -5670,12 +5670,12 @@ template <class T>
 T* hknpBodyManager::getProperty(hknpBodyId bodyId, unsigned short key) const
 {
     typedef hkMapBase<unsigned short, PropertyBuffer*, hkMapOperations<unsigned short> > Map;
-    PropertyBuffer* buffer = ((const Map*)propertyMap)->getWithDefault(key, 0);
+    PropertyBuffer* buf = ((const Map*)propertyMap)->getWithDefault(key, 0);
     uint32_t id = bodyId.value;
-    if (buffer && buffer->numBits > id)
+    if (buf && buf->numBits > id)
     {
-        if ((buffer->bitWords[(int)id >> 5] >> (id & 31)) & 1)
-            return (T*)buffer->data + id;
+        if ((buf->bitWords[(int)id >> 5] >> (id & 31)) & 1)
+            return (T*)buf->data + id;
     }
     return 0;
 }
@@ -5829,21 +5829,21 @@ public:
 template <>
 void hknpBodyManager::setProperty<void*>(hknpBodyId bodyId, unsigned short key, void* const& value)
 {
-    PropertyBuffer* buffer = m_propertyMap.getWithDefault(key, 0);
-    if (!buffer)
+    PropertyBuffer* buf = m_propertyMap.getWithDefault(key, 0);
+    if (!buf)
     {
-        buffer = PropertyBuffer::construct(sizeof(void*), m_bodies.getCapacity(), 0);
-        m_propertyMap.insert(hkContainerHeapAllocator_s_alloc, key, buffer);
+        buf = PropertyBuffer::construct(sizeof(void*), m_bodies.getCapacity(), 0);
+        m_propertyMap.insert(hkContainerHeapAllocator_s_alloc, key, buf);
     }
-    else if (bodyId.value() >= buffer->m_numBodies)
+    else if (bodyId.value() >= buf->m_numBodies)
     {
-        PropertyBuffer* newBuffer = PropertyBuffer::construct(sizeof(void*), m_bodies.getCapacity(), buffer);
-        PropertyBuffer::destruct(buffer);
-        buffer = newBuffer;
-        m_propertyMap.insert(hkContainerHeapAllocator_s_alloc, key, buffer);
+        PropertyBuffer* buf2 = PropertyBuffer::construct(sizeof(void*), m_bodies.getCapacity(), buf);
+        PropertyBuffer::destruct(buf);
+        buf = buf2;
+        m_propertyMap.insert(hkContainerHeapAllocator_s_alloc, key, buf);
     }
-    buffer->m_occupancy.set(bodyId.value());
-    ((void**)buffer->m_properties)[bodyId.value()] = value;
+    buf->m_occupancy.set(bodyId.value());
+    ((void**)buf->m_properties)[bodyId.value()] = value;
 }
 }   // namespace ns_hknpBodyManager_setProperty_void
 
@@ -7510,16 +7510,16 @@ BSVisit::BSVisitControl FindCharacterWorldObjFunctor::operator()(bhkNPCollisionO
     if ((apColObj->GetCollisionFilterInfo().uiFilterInfo & 0x7F) != 0x1E)
         return BSVisit::BSVC_Continue;
 
-    const hknpShape* pShape = apColObj->GetShape();
+    const hknpShape* ptestShape = apColObj->GetShape();
 
-    if (!pShape || pShape->m_typeId != (unsigned __int64)bhkCharacterController_uiBumperMaterialIDS)
+    if (!ptestShape || ptestShape->m_typeId != (unsigned __int64)bhkCharacterController_uiBumperMaterialIDS)
     {
         CollisionObjects.Add(apColObj);
         return BSVisit::BSVC_Continue;
     }
 
-    if (pShape->GetShapeType() == 3 ||
-        (pShape->GetShapeType() == 11 && pShape->pChild && pShape->pChild->GetShapeType() == 3))
+    if (ptestShape->GetShapeType() == 3 ||
+        (ptestShape->GetShapeType() == 11 && ptestShape->pChild && ptestShape->pChild->GetShapeType() == 3))
     {
         if (spFoundObject.pObject)
             bFoundMultiple = true;
@@ -8590,12 +8590,12 @@ public:
 template <>
 void BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
-	NiPointer<bhkNPCollisionObject>* pItem = static_cast<NiPointer<bhkNPCollisionObject>*>(pData) + aiStartIndex;
+	NiPointer<bhkNPCollisionObject>* ploc = static_cast<NiPointer<bhkNPCollisionObject>*>(pData) + aiStartIndex;
 	if (aiCount) {
 		size_t i = aiCount;
 		do {
-			pItem->~NiPointer<bhkNPCollisionObject>();
-			++pItem;
+			ploc->~NiPointer<bhkNPCollisionObject>();
+			++ploc;
 		} while (--i);
 	}
 }
@@ -8721,18 +8721,18 @@ typedef BSTScatterTableTraits<bhkNPCollisionObject*, DamageImpactData*, BSTScatt
 // src: PC_PDB_2019 0x141da4480
 template <>
 ImpactTraits::EntryType* BSTScatterTableKernel<ImpactTraits>::GetNewEntry(EntryType* apTable) {
-    EntryType* pEntry = 0;
+    EntryType* presult = 0;
     if (uiFree != 0) {
         const uint32_t uiMask = uiSize - 1;
         do {
             uiLastFree = (uiLastFree - 1) & uiMask;
-            EntryType* p = &apTable[uiLastFree];
-            if (!p->pNext)
-                pEntry = p;
-        } while (!pEntry);
+            EntryType* pentry = &apTable[uiLastFree];
+            if (!pentry->pNext)
+                presult = pentry;
+        } while (!presult);
         --uiFree;
     }
-    return pEntry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_DamageImpactData
 
@@ -9208,8 +9208,8 @@ private:
 
 bool bhkCharacterController::QUseZ() const
 {
-    const hknpCharacterState::hknpCharacterStateType state = Context.getState();
-    return state >= hknpCharacterState::STATE_QUERY && state <= hknpCharacterState::STATE_LAST;
+    const hknpCharacterState::hknpCharacterStateType estate = Context.getState();
+    return estate >= hknpCharacterState::STATE_QUERY && estate <= hknpCharacterState::STATE_LAST;
 }
 }   // namespace ns_bhkCharacterController_QUseZ
 
@@ -9586,12 +9586,12 @@ void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capaci
 
 HashSlot* hkArrayBase_hknpShapeInstance_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < n)
+    const int capacity = table->count & 0x3FFFFFFF;
+    if (capacity < n)
     {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
+        const int cap2 = capacity * 2;
+        if (n < cap2)
+            n = cap2;
         hkArrayUtil_reserve(slot, alloc, table, n, 0x80);
     }
     else

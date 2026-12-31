@@ -3130,14 +3130,14 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 int hkcdStaticMeshTree_BuildGeometryProvider_getIndex(int64_t self,uint64_t ti,int vi)
 {
   int64_t value1;
-  int buffer18 [4];
+  int i [4];
 
-  ((Callback3V)(*(uint64_t *)(*(int64_t *)**(uint64_t **)(self + 8) + 0x20)))((uint64_t)((int64_t *)**(uint64_t **)(self + 8)), (uint64_t)(ti), (uint64_t)(buffer18));
+  ((Callback3V)(*(uint64_t *)(*(int64_t *)**(uint64_t **)(self + 8) + 0x20)))((uint64_t)((int64_t *)**(uint64_t **)(self + 8)), (uint64_t)(ti), (uint64_t)(i));
   value1 = *(int64_t *)(self + 0x10);
-  buffer18[0] = *(int *)(value1 + (int64_t)buffer18[0] * 4);
-  buffer18[1] = *(uint32_t *)(value1 + (int64_t)buffer18[1] * 4);
-  buffer18[2] = *(uint32_t *)(value1 + (int64_t)buffer18[2] * 4);
-  return buffer18[vi];
+  i[0] = *(int *)(value1 + (int64_t)i[0] * 4);
+  i[1] = *(uint32_t *)(value1 + (int64_t)i[1] * 4);
+  i[2] = *(uint32_t *)(value1 + (int64_t)i[2] * 4);
+  return i[vi];
 }
 
 // @f4 0x1415e6150  Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtreebuildtypes.inl:53

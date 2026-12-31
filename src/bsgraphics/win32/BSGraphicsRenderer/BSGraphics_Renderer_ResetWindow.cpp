@@ -99,19 +99,19 @@ void Renderer::ResetWindow(unsigned int auiIndex)
     desc.ScanlineOrdering = BSGraphics_pData->ScanlineMode;
 
     DXGI_SWAP_CHAIN_DESC curdesc;
-    bool bResize = false;
+    bool doResize = false;
     window.pSwapChain->GetDesc(&curdesc);
     if (desc.Width != curdesc.BufferDesc.Width || desc.Height != curdesc.BufferDesc.Height)
-        bResize = true;
+        doResize = true;
 
     int isFullScreen = 0;
     Data.RenderWindowA[0].pSwapChain->GetFullscreenState(&isFullScreen, 0);
-    HWND hForeground = GetForegroundWindow();
-    if (Data.bAppFullScreen && !isFullScreen && hForeground == Data.RenderWindowA[0].hWnd) {
+    HWND curActive = GetForegroundWindow();
+    if (Data.bAppFullScreen && !isFullScreen && curActive == Data.RenderWindowA[0].hWnd) {
         window.pSwapChain->SetFullscreenState(1, 0);
-        bResize = true;
+        doResize = true;
     }
-    if (bResize)
+    if (doResize)
         window.pSwapChain->ResizeTarget(&desc);
 
     if (!IsIconic(window.hWnd))

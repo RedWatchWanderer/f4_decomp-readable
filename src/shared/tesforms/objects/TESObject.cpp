@@ -107,10 +107,10 @@ namespace TESObjectUtil
 const char* GetObjectLabelByType(OBJECT_TYPE aeType)
 {
     const char* label = "UNKNOWN";
-    const ObjectTypeInfo* info = static_cast<const ObjectTypeInfo*>(ObjectType_FindByType(static_cast<int>(aeType)));
-    if (info)
+    const ObjectTypeInfo* pfactory = static_cast<const ObjectTypeInfo*>(ObjectType_FindByType(static_cast<int>(aeType)));
+    if (pfactory)
     {
-        label = info->GetLabel();
+        label = pfactory->GetLabel();
     }
     return label;
 }
@@ -555,9 +555,9 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // src: reasoned name (the "%s.%.2f" literal; the string is later completed with a path and extension)
 int TESObject_GetScaledModelFileName(TESObject* self, TESObjectREFR* apRef, char* apScaledFileName)
 {
-    const char* name = TESObject_GetModelFileName(self, apRef);
+    const char* pworldFilename = TESObject_GetModelFileName(self, apRef);
     float value = TESObjectREFR_GetScale(apRef);
-    return FormatTextBuffer(apScaledFileName, 0x104, "%s.%.2f", name, value);
+    return FormatTextBuffer(apScaledFileName, 0x104, "%s.%.2f", pworldFilename, value);
 }
 }   // namespace ns_TESObject_GetScaledModelFileName
 
@@ -567,9 +567,9 @@ int TESObject_GetScaledModelFileName(TESObject* self, TESObjectREFR* apRef, char
 // src: PC_PDB_2019 0x140323970
 void TESObject::GetLODFlatFileName(TESObjectREFR* apRef, char* pnewFileName)
 {
-    const char* model = GetModelFileName(apRef);
+    const char* pworldFilename = GetModelFileName(apRef);
     strcpy_s(pnewFileName, 0x104, "Data\\Meshes\\");
-    strcat_s(pnewFileName, 0x104, model);
+    strcat_s(pnewFileName, 0x104, pworldFilename);
     size_t len = strlen(pnewFileName);
     strcpy_s(pnewFileName + len - 4, 0x104 - strlen(pnewFileName), "_lod_flat.NIF");
 }
@@ -586,9 +586,9 @@ const char* TESObject_GetModelFileName(void*, void*);
 
 void TESObject::GetDirectionalMaterialFilename(TESObjectREFR* b, char* buf, bool flag)
 {
-    const char* name = TESObject_GetModelFileName(this, b);
+    const char* pworldFilename = TESObject_GetModelFileName(this, b);
     strcpy_s(buf, 0x104, "Data\\Meshes\\");
-    strcat_s(buf, 0x104, name);
+    strcat_s(buf, 0x104, pworldFilename);
     if (!flag)
         strcpy_s(&buf[strlen(buf)], 0x104 - strlen(buf), ".Dm");
     else
@@ -790,11 +790,11 @@ public:
 // src: PC_PDB_2019 0x140324280
 void TBO_InstanceData::PostAttach3D(NiAVObject* ap3D, TESObjectREFR* apRef) const
 {
-    BGSKeywordForm* pKeywordForm = GetKeywordData();
-    if (pKeywordForm) {
-        for (uint32_t i = 0; i < pKeywordForm->uiNumKeywords; ++i)
-            BGSKeywordFunc::InterpretKeyword(ap3D, pKeywordForm->pKeywords[i]);
-        BGSKeyword* pDefault = pKeywordForm->GetDefaultKeyword();
+    BGSKeywordForm* pkeywords = GetKeywordData();
+    if (pkeywords) {
+        for (uint32_t i = 0; i < pkeywords->uiNumKeywords; ++i)
+            BGSKeywordFunc::InterpretKeyword(ap3D, pkeywords->pKeywords[i]);
+        BGSKeyword* pDefault = pkeywords->GetDefaultKeyword();
         if (pDefault)
             BGSKeywordFunc::InterpretKeyword(ap3D, pDefault);
     }
@@ -2173,15 +2173,15 @@ extern void BGSKeywordFunc_InterpretKeyword(void* collector, void* child);
 void CollectObjectChildren(void* object, void*** arFunc)
 {
     char* state = static_cast<char*>(object);
-    for (unsigned int index = 0; index < *reinterpret_cast<unsigned int*>(state + 0x18); ++index) {
+    for (unsigned int i = 0; i < *reinterpret_cast<unsigned int*>(state + 0x18); ++i) {
         void** children = *reinterpret_cast<void***>(state + 0x10);
-        BGSKeywordFunc_InterpretKeyword(**arFunc, children[index]);
+        BGSKeywordFunc_InterpretKeyword(**arFunc, children[i]);
     }
     typedef void* (*GetAdditionalChild)(void*);
     void** vtable = *static_cast<void***>(object);
-    void* child = ((GetAdditionalChild)vtable[7])(object);
-    if (child)
-        BGSKeywordFunc_InterpretKeyword(**arFunc, child);
+    void* pdef = ((GetAdditionalChild)vtable[7])(object);
+    if (pdef)
+        BGSKeywordFunc_InterpretKeyword(**arFunc, pdef);
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_1f6c621a
 

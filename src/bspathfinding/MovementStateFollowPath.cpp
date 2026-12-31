@@ -338,14 +338,14 @@ void MovementStateFollowPath::DoGetLocation(NiPoint3* arRetLocation)
     NiPoint3A actorLoc;
     NiPoint3A tempLocation;
     NiPoint3A ignoreTangent;
-    IMovementQueryPathFollowing* pQuery;
+    IMovementQueryPathFollowing* pqueryFollowPath;
 
     pMovementState->DoGetLocation(&actorLoc);
 
     if (pRegisterInterface != nullptr &&
-        ((pQuery = reinterpret_cast<IMovementQueryPathFollowing*>(pRegisterInterface->GetInterface(
+        ((pqueryFollowPath = reinterpret_cast<IMovementQueryPathFollowing*>(pRegisterInterface->GetInterface(
               (const BSFixedString*)IMovementQueryPathFollowing_TypeString))) != nullptr) &&
-        pQuery->FindClosestPointOnPath(&actorLoc, 0.0f, &tempLocation, &ignoreTangent)) {
+        pqueryFollowPath->FindClosestPointOnPath(&actorLoc, 0.0f, &tempLocation, &ignoreTangent)) {
         arRetLocation->x = tempLocation.x;
         arRetLocation->y = tempLocation.y;
         arRetLocation->z = tempLocation.z;
@@ -607,12 +607,12 @@ void MovementStateFollowPath::DoGetRotationSpeed(NiPoint3& arOutRotationSpeed) c
     arOutRotationSpeed = NiPoint3_ZERO;
     if (pRegisterInterface)
     {
-        IMovementQueryTweener* pQuery = (IMovementQueryTweener*)pRegisterInterface->QueryInterface(IMovementQueryTweener_TypeString);
-        if (pQuery)
+        IMovementQueryTweener* pqueryTweener = (IMovementQueryTweener*)pRegisterInterface->QueryInterface(IMovementQueryTweener_TypeString);
+        if (pqueryTweener)
         {
             NiPoint3 dummy = NiPoint3_ZERO;
             float ftweenRotSpeed = 0.0f;
-            pQuery->GetDelta(dummy, ftweenRotSpeed);
+            pqueryTweener->GetDelta(dummy, ftweenRotSpeed);
             NiPoint3 rotationSpeed;
             pBaseTransform->DoGetRotationSpeed(rotationSpeed);
             arOutRotationSpeed.x = rotationSpeed.x;

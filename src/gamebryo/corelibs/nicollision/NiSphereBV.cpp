@@ -94,9 +94,9 @@ public:
 
 NiBoundingVolume* NiSphereBV::CreateFromStream(NiStream& kStream)
 {
-    NiSphereBV* pkSphereBV = new NiSphereBV;
-    pkSphereBV->LoadBinary(kStream);
-    return pkSphereBV;
+    NiSphereBV* pkSphABV = new NiSphereBV;
+    pkSphABV->LoadBinary(kStream);
+    return pkSphABV;
 }
 }   // namespace ns_NiSphereBV_CreateFromStream
 
@@ -403,12 +403,12 @@ public:
 // engine heap with this volume's sphere.
 NiSphereBV* Clone(const NiSphereBV* volume)
 {
-    NiSphereBV* clone = new NiSphereBV;
-    if (clone) {
-        clone->sphere.center = volume->sphere.center;
-        clone->sphere.radius = volume->sphere.radius;
+    NiSphereBV* pkClone = new NiSphereBV;
+    if (pkClone) {
+        pkClone->sphere.center = volume->sphere.center;
+        pkClone->sphere.radius = volume->sphere.radius;
     }
-    return clone;
+    return pkClone;
 }
 }   // namespace ns_NiSphereBV_Clone
 
@@ -492,24 +492,24 @@ bool NiSphereBV::SphereSphereTestIntersect(float fTime, const NiBoundingVolume& 
 {
     const NiSphereBV& firstSphere = static_cast<const NiSphereBV&>(kABV0);
     const NiSphereBV& secondSphere = static_cast<const NiSphereBV&>(kABV1);
-    const NiPoint3 velocity = kV1 - kV0;
-    const float speedSquared = velocity.SqrLength();
-    const NiPoint3 separation = secondSphere.center - firstSphere.center;
-    const float distanceSquared = separation.SqrLength();
+    const NiPoint3 kDeltaV = kV1 - kV0;
+    const float speedSquared = kDeltaV.SqrLength();
+    const NiPoint3 kDeltaC = secondSphere.center - firstSphere.center;
+    const float fC = kDeltaC.SqrLength();
     const float radiusSum = firstSphere.radius + secondSphere.radius;
-    const float radiusSquared = radiusSum * radiusSum;
+    const float fRadiusSumSqr = radiusSum * radiusSum;
     if (speedSquared > 0.0f) {
-        const float projection = separation.Dot(velocity);
-        if (!(projection > 0.0f)) {
+        const float fB = kDeltaC.Dot(kDeltaV);
+        if (!(fB > 0.0f)) {
             const float scaledTime = speedSquared * fTime;
-            if (!(-scaledTime > projection)) {
-                return distanceSquared * speedSquared - projection * projection <=
-                    radiusSquared * speedSquared;
+            if (!(-scaledTime > fB)) {
+                return fC * speedSquared - fB * fB <=
+                    fRadiusSumSqr * speedSquared;
             }
-            return (projection * 2.0f + scaledTime) * fTime + distanceSquared <= radiusSquared;
+            return (fB * 2.0f + scaledTime) * fTime + fC <= fRadiusSumSqr;
         }
     }
-    return radiusSquared >= distanceSquared;
+    return fRadiusSumSqr >= fC;
 }
 }   // namespace ns_NiSphereBV_SphereSphereTestIntersect
 

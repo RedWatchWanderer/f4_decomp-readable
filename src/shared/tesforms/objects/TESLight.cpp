@@ -511,12 +511,12 @@ inline SceneNode* FindNamedNode(NiAVObject* owner, const FixedString& name)
 
 SceneNode* NiAVObject::TESObjectLIGH_GetLightAttachNode()
 {
-    SceneNode* found = FindNamedNode(this, FixedStrings_strAttachLightOverride);
-    if (!found)
-        found = FindNamedNode(this, FixedStrings_strAttachLight);
-    if (!found)
+    SceneNode* plightAttachNode = FindNamedNode(this, FixedStrings_strAttachLightOverride);
+    if (!plightAttachNode)
+        plightAttachNode = FindNamedNode(this, FixedStrings_strAttachLight);
+    if (!plightAttachNode)
         return GetRoot();
-    return found;
+    return plightAttachNode;
 }
 }   // namespace ns_TESObjectLIGH_GetLightAttachNode
 
@@ -1094,15 +1094,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSLensFlare(FormReference<BGSLensFlare>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSLensFlare*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSLensFlare
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -1247,16 +1247,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSLight_operator_assign_TESLight(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

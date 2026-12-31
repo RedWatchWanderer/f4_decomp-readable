@@ -6913,18 +6913,18 @@ struct MapMarkerDataPipboyObjectEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 MapMarkerDataPipboyObjectEntry* MapMarkerDataPipboyObjectEntryKernel::GetNewEntry(MapMarkerDataPipboyObjectEntry* entries)
 {
-    MapMarkerDataPipboyObjectEntry* entry = nullptr;
+    MapMarkerDataPipboyObjectEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x140c2e750  bscore/BSTScatterTable.h:236
@@ -6939,19 +6939,19 @@ struct ScatterTable {
 
 ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPointerHandle_PipboyObject(ScatterTable* table, ScatterEntry* apTable)
 {
-    ScatterEntry* entry = 0;
+    ScatterEntry* presult = 0;
     if (table->free) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            ScatterEntry* candidate = &apTable[table->freeOffset];
-            if (!candidate->next) {
-                entry = candidate;
+            ScatterEntry* pentry = &apTable[table->freeOffset];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!entry);
+        } while (!presult);
         table->free--;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPointerHandle_PipboyObject
 
@@ -6974,19 +6974,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_PipboyMapData(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyMapData
 

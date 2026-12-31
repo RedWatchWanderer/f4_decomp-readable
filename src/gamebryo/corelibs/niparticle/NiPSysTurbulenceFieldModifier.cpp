@@ -423,14 +423,14 @@ void NiPSysTurbulenceFieldModifier::UpateNoAttenuationNoDistance(float, NiPSysDa
 {
     for (unsigned short us = 0; us < pkData->m_usVertices; us++)
     {
-        NiParticleInfo* pkInfo = &pkData->m_pkParticleInfo[us];
+        NiParticleInfo* pkCurrentParticle = &pkData->m_pkParticleInfo[us];
         float fX = BSRandom::Float(-1.0f, 1.0f);
         float fY = BSRandom::Float(-1.0f, 1.0f);
         float fZ = BSRandom::Float(-1.0f, 1.0f);
         const float magnitude = m_fMagnitude;
         NiPoint3 delta(magnitude * fX, magnitude * fY, magnitude * fZ);
-        delta += pkInfo->m_kVelocity;
-        pkInfo->m_kVelocity = delta;
+        delta += pkCurrentParticle->m_kVelocity;
+        pkCurrentParticle->m_kVelocity = delta;
     }
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_UpateNoAttenuationNoDistance

@@ -515,23 +515,23 @@ void BGSBodyPart_InitItem(BodyPart* part, FormSource* source)
 {
     if (!source || source->IsDeleted())
         return;
-    uint32_t formID;
-    part->effects[0].explosion.Resolve(source, formID);
-    part->effects[0].debris.Resolve(source, formID);
-    part->effects[1].explosion.Resolve(source, formID);
-    part->effects[2].explosion.Resolve(source, formID);
-    part->effects[1].debris.Resolve(source, formID);
-    part->impactSets[0].Resolve(source, formID);
-    part->effects[2].debris.Resolve(source, formID);
-    part->impactSets[2].Resolve(source, formID);
-    part->impactSets[1].Resolve(source, formID);
-    part->materials[0].Resolve(source, formID);
-    part->materials[1].Resolve(source, formID);
-    part->replacementArt.Resolve(source, formID);
-    part->textures[0].Resolve(source, formID);
-    part->textures[1].Resolve(source, formID);
-    part->healthValue.Resolve(source, formID);
-    part->hitArt.Resolve(source, formID);
+    uint32_t uitempInt;
+    part->effects[0].explosion.Resolve(source, uitempInt);
+    part->effects[0].debris.Resolve(source, uitempInt);
+    part->effects[1].explosion.Resolve(source, uitempInt);
+    part->effects[2].explosion.Resolve(source, uitempInt);
+    part->effects[1].debris.Resolve(source, uitempInt);
+    part->impactSets[0].Resolve(source, uitempInt);
+    part->effects[2].debris.Resolve(source, uitempInt);
+    part->impactSets[2].Resolve(source, uitempInt);
+    part->impactSets[1].Resolve(source, uitempInt);
+    part->materials[0].Resolve(source, uitempInt);
+    part->materials[1].Resolve(source, uitempInt);
+    part->replacementArt.Resolve(source, uitempInt);
+    part->textures[0].Resolve(source, uitempInt);
+    part->textures[1].Resolve(source, uitempInt);
+    part->healthValue.Resolve(source, uitempInt);
+    part->hitArt.Resolve(source, uitempInt);
 }
 }   // namespace ns_BGSBodyPart_InitItem
 
@@ -1764,15 +1764,15 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* block);
 void BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear(ListOwner* self)
 {
     if (self->m_pHead != 0) {
-        ListNode* node = self->m_pHead->m_pNext;
-        while (node != self->m_pHead) {
-            ListNode* next = node->m_pNext;
+        ListNode* pcurrent = self->m_pHead->m_pNext;
+        while (pcurrent != self->m_pHead) {
+            ListNode* pnext = pcurrent->m_pNext;
 
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-            ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), node);
-            node = next;
+            ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), pcurrent);
+            pcurrent = pnext;
         }
 
         self->m_pHead->m_pPrev = self->m_pHead;
@@ -1901,8 +1901,8 @@ void OLD_PART_DATA_CopyTo(const DecalRecord* record, DecalState* state)
     state->unknown_9f = record->unknown_6d;
     state->unknown_a0 = record->unknown_6e;
 
-    DecalForm* form = ActorValue_RemapActorValueIndex(record->form_type);
-    state->form_id = form ? form->form_id : 0;
+    DecalForm* pinfo = ActorValue_RemapActorValueIndex(record->form_type);
+    state->form_id = pinfo ? pinfo->form_id : 0;
 }
 
 // @f4 0x14055e800  bscore/bstlist.inl:1057

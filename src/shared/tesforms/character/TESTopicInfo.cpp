@@ -172,19 +172,19 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 extern "C" void ResponseListWrapper_ClearResponseList(ResponseListWrapper* self)
 {
-    TESResponse* node = self->pHead;
-    if (node != nullptr) {
-        TESResponse* next;
+    TESResponse* pres = self->pHead;
+    if (pres != nullptr) {
+        TESResponse* pnext;
         do {
-            next = node->pNext;
-            TESResponse_dtor(node);
+            pnext = pres->pNext;
+            TESResponse_dtor(pres);
             if (MemoryManager_Instance_uiinitFence != 2U) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
-            node = next;
-        } while (next != nullptr);
-        self->pHead = next;
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pres, false);
+            pres = pnext;
+        } while (pnext != nullptr);
+        self->pHead = pnext;
         return;
     }
     self->pHead = nullptr;
@@ -2659,16 +2659,16 @@ extern "C" int TESTopicInfo_GetChallengeLevel(void);
 bool TESTopicInfo_IsRepeatableSpeechChallenge()
 {
     int result = TESTopicInfo_GetChallengeLevel();
-    bool flag = false;
+    bool bflag = false;
     switch (result)
     {
     case 5:
     case 6:
     case 7:
-        flag = true;
+        bflag = true;
         break;
     }
-    return flag;
+    return bflag;
 }
 
 // @f4 0x140621d50  shared/tesforms/character/TESTopicInfo.cpp:248
@@ -7430,10 +7430,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a TESTopicInfo; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_TESTopicInfo(Reader* reader, TESTopicInfo** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<TESTopicInfo*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<TESTopicInfo*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESTopicInfo
 
@@ -11655,20 +11655,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESTopicInfo_uint(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESTopicInfo_uint
 
@@ -11693,20 +11693,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSTScatterTableHeapAllocator(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSTScatterTableHeapAllocator
 
@@ -11731,20 +11731,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSTArray(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSTArray
 
@@ -11769,20 +11769,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSSoundOutput(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSoundOutput
 
@@ -11807,20 +11807,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESActorBase(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESActorBase
 
@@ -11845,20 +11845,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TOPIC_INFO_QUESTSTAGEDATA(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TOPIC_INFO_QUESTSTAGEDATA
 
@@ -11875,19 +11875,19 @@ struct Table {
     uint32_t cursor;
 };
 Entry* BSTScatterTableKernel_GetNewEntry_TOPIC_INFO_SCENEDATA(Table* t, Entry* apTable) {
-    Entry* found = 0;
+    Entry* presult = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &apTable[t->cursor];
-            if (!e->next) {
-                found = e;
+            Entry* pentry = &apTable[t->cursor];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!found);
+        } while (!presult);
         t->freeCount--;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TOPIC_INFO_SCENEDATA
 
@@ -11912,20 +11912,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BGSLocalizedString(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BGSLocalizedString
 
@@ -11951,7 +11951,7 @@ struct ProbeTable {
 // BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSFixedString (name unknown)
 ProbeEntry* BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSFixedString(ProbeTable* table, ProbeEntry* apTable)
 {
-    ProbeEntry* found = nullptr;
+    ProbeEntry* presult = nullptr;
     uint32_t count = table->count;
     if (count != 0) {
         uint32_t mask = table->mask - 1;
@@ -11961,14 +11961,14 @@ ProbeEntry* BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSFixedString(ProbeTa
             uint32_t next = ((uint32_t)index - 1) & mask;
             index = next;
             table->cursor = (uint32_t)index;
-            ProbeEntry* entry = &apTable[next];
-            if (entry->key == nullptr) {
-                found = entry;
+            ProbeEntry* pentry = &apTable[next];
+            if (pentry->key == nullptr) {
+                presult = pentry;
             }
-        } while (found == nullptr);
+        } while (presult == nullptr);
         table->count = count - 1;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSFixedString
 
@@ -11993,20 +11993,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_CHARISMA_CHALLENGE_DIFFICULTY(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CHARISMA_CHALLENGE_DIFFICULTY
 
@@ -12026,7 +12026,7 @@ struct ScatterTableState
 ScatterEntry* ScatterTableState::BSTScatterTableKernel_GetNewEntry_CHARISMA_CHALLENGE_SUCCESS(ScatterEntry* apTable)
 {
     const uint32_t available = freeCount;
-    ScatterEntry* result = 0;
+    ScatterEntry* presult = 0;
     if (available != 0)
     {
         const uint32_t mask = capacity - 1;
@@ -12035,14 +12035,14 @@ ScatterEntry* ScatterTableState::BSTScatterTableKernel_GetNewEntry_CHARISMA_CHAL
         {
             const uint32_t index = static_cast<uint32_t>(hint - 1) & mask;
             hint = index;
-            ScatterEntry* candidate = &apTable[index];
+            ScatterEntry* pentry = &apTable[index];
             freeSlotHint = static_cast<uint32_t>(hint);
-            if (!candidate->next)
-                result = candidate;
-        } while (!result);
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         freeCount = available - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CHARISMA_CHALLENGE_SUCCESS
 

@@ -256,8 +256,8 @@ bool NiPick::PickObjects(const NiPoint3& kOrigin, const NiPoint3& kDir, bool bAp
         m_kPickResults.ClearArray(false);
     }
 
-    bool bFound = NiCollisionTraversals::FindIntersections(kOrigin, kDir, *this, m_spRoot);
-    if (bFound && m_kPickResults.GetSize() > 0)
+    bool bRet = NiCollisionTraversals::FindIntersections(kOrigin, kDir, *this, m_spRoot);
+    if (bRet && m_kPickResults.GetSize() > 0)
     {
         if (m_eSortType != NO_SORT && m_eIntersectType != BOUND_INTERSECT && m_kPickResults.GetSize() > 1)
         {
@@ -338,15 +338,15 @@ void NiPick::Results::SortResults()
 {
     for (unsigned int i = 0; i < m_uiValidResults; i++)
     {
-        Record* pkI = GetAt(i);
+        Record* pRecord0 = GetAt(i);
         for (unsigned int j = i + 1; j < m_uiValidResults; j++)
         {
-            Record* pkJ = GetAt(j);
-            if (pkI->m_fDistance > pkJ->m_fDistance)
+            Record* pRecord1 = GetAt(j);
+            if (pRecord0->m_fDistance > pRecord1->m_fDistance)
             {
-                SetAt(j, pkI);
-                SetAt(i, pkJ);
-                pkI = pkJ;
+                SetAt(j, pRecord0);
+                SetAt(i, pRecord1);
+                pRecord0 = pRecord1;
             }
         }
     }

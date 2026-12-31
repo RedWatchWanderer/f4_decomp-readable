@@ -36,7 +36,7 @@ struct BSHash {
 
 unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* apBasePath, const char* apPath, FILETIME* apArchiveTime)
 {
-    unsigned int invalidated = 0;
+    unsigned int inumInvalidated = 0;
 
     char ppath[260];
     strcpy_s(ppath, 260, apBasePath);
@@ -44,8 +44,8 @@ unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* apB
     strcat_s(ppath, 260, &str_empty_70);
 
     WIN32_FIND_DATAA findData;
-    HANDLE findHandle = FindFirstFileA(ppath, &findData);
-    if (findHandle == INVALID_HANDLE_VALUE)
+    HANDLE handle = FindFirstFileA(ppath, &findData);
+    if (handle == INVALID_HANDLE_VALUE)
         return 0;
 
     char hashPath[260];
@@ -66,18 +66,18 @@ unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* apB
             strcpy_s(ppath, 260, apPath);
             strcat_s(ppath, 260, findData.cFileName);
             strcat_s(ppath, 260, &str_empty_3);
-            invalidated += Archive_InvalidateOlderFilesByPath(archive, apBasePath, ppath, apArchiveTime);
+            inumInvalidated += Archive_InvalidateOlderFilesByPath(archive, apBasePath, ppath, apArchiveTime);
         }
         else if (hasDirectory && CompareFileTime(&findData.ftLastWriteTime, apArchiveTime) > 0)
         {
             BSHash filenameHash(findData.cFileName, 0);
             if (Archive_InvalidateFile_uint64(archive, uidirectoryIndex, filenameHash, 0))
-                ++invalidated;
+                ++inumInvalidated;
         }
-    } while (FindNextFileA(findHandle, &findData));
+    } while (FindNextFileA(handle, &findData));
 
-    FindClose(findHandle);
-    return invalidated;
+    FindClose(handle);
+    return inumInvalidated;
 }
 }   // namespace ns_Archive_InvalidateOlderFilesByPath
 
@@ -125,28 +125,28 @@ public:
 // request is larger than the buffer); returns the number of bytes read.
 unsigned __int64 ArchiveFile::ReadFromBuffer(void* apReadBuffer, unsigned __int64 auiByteCount)
 {
-    unsigned __int64 uiAvailable = uiBufferReadSize - uiBufferOffset;
-    unsigned __int64 uiCopied = 0;
-    if (auiByteCount > uiAvailable)
+    unsigned __int64 uiAvailBufferBytes = uiBufferReadSize - uiBufferOffset;
+    unsigned __int64 uiRead = 0;
+    if (auiByteCount > uiAvailBufferBytes)
     {
-        if (uiAvailable)
+        if (uiAvailBufferBytes)
         {
-            memcpy_s(apReadBuffer, uiAvailable, pBuffer + uiBufferOffset, uiAvailable);
-            apReadBuffer = (char*)apReadBuffer + uiAvailable;
-            auiByteCount -= uiAvailable;
-            uiCopied = uiAvailable;
+            memcpy_s(apReadBuffer, uiAvailBufferBytes, pBuffer + uiBufferOffset, uiAvailBufferBytes);
+            apReadBuffer = (char*)apReadBuffer + uiAvailBufferBytes;
+            auiByteCount -= uiAvailBufferBytes;
+            uiRead = uiAvailBufferBytes;
         }
         uiBufferReadSize = 0;
         uiBufferOffset = 0;
         if (auiByteCount > uiBufferAllocSize)
-            return ReadFromArchive(apReadBuffer, auiByteCount, uiCopied) + uiCopied;
-        uiBufferReadSize = ReadFromArchive(pBuffer, uiBufferAllocSize, uiCopied);
+            return ReadFromArchive(apReadBuffer, auiByteCount, uiRead) + uiRead;
+        uiBufferReadSize = ReadFromArchive(pBuffer, uiBufferAllocSize, uiRead);
         if (uiBufferReadSize < auiByteCount)
             auiByteCount = uiBufferReadSize;
     }
     memcpy_s(apReadBuffer, auiByteCount, pBuffer + uiBufferOffset, auiByteCount);
     uiBufferOffset += auiByteCount;
-    return uiCopied + auiByteCount;
+    return uiRead + auiByteCount;
 }
 
 // @f4 0x141b69e60

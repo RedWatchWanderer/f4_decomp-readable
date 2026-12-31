@@ -36,20 +36,20 @@ void TESNPC::CopyHeadPartsFrom(BGSHeadPart* const* apFromHeadPartsA, unsigned in
 	if (auiFromNumHeadParts == 0)
 		return;
 
-	unsigned int oldCount = auiToNumHeadParts;
+	unsigned int uistartAt = auiToNumHeadParts;
 	if (apToHeadPartsA != 0) {
-		BGSHeadPart** newData = new BGSHeadPart*[oldCount + auiFromNumHeadParts];
+		BGSHeadPart** ppnew = new BGSHeadPart*[uistartAt + auiFromNumHeadParts];
 		for (unsigned int i = 0; i < auiToNumHeadParts; ++i)
-			newData[i] = apToHeadPartsA[i];
+			ppnew[i] = apToHeadPartsA[i];
 		delete[] apToHeadPartsA;
-		apToHeadPartsA = newData;
+		apToHeadPartsA = ppnew;
 	} else {
 		apToHeadPartsA = new BGSHeadPart*[auiFromNumHeadParts];
 	}
 
 	unsigned int remaining = auiFromNumHeadParts;
 	if (remaining > 0) {
-		unsigned __int64 offset = (unsigned __int64)oldCount * 8;
+		unsigned __int64 offset = (unsigned __int64)uistartAt * 8;
 		__int64 n = remaining;
 		char* source = (char*)apFromHeadPartsA - offset;
 		do {
@@ -58,5 +58,5 @@ void TESNPC::CopyHeadPartsFrom(BGSHeadPart* const* apFromHeadPartsA, unsigned in
 		} while (--n != 0);
 	}
 
-	auiToNumHeadParts = (unsigned char)(oldCount + auiFromNumHeadParts);
+	auiToNumHeadParts = (unsigned char)(uistartAt + auiFromNumHeadParts);
 }

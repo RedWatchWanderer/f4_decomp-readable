@@ -402,26 +402,26 @@ bool BSOcclusionPlane::WithinFrustumFullTest(const NiFrustumPlanes &aPlanes) {
     const unsigned &active = aPlanes.active;
     unsigned outside[4];
     outside[0] = outside[1] = outside[2] = outside[3] = 0;
-    bool visible = true;
+    bool bvis = true;
     for (int i = 0; i < 6; ++i) {
         if (active & (1u << i)) {
-            bool allOutside = true;
+            bool ballneg = true;
             for (int j = 0; j < 4; ++j) {
                 float side = aPlanes.planes[i].distance(kpoints[j]);
                 if (side >= 0.0f)
-                    allOutside = false;
+                    ballneg = false;
                 else
                     outside[j] |= 1u << i;
             }
-            if (allOutside)
-                visible = false;
+            if (ballneg)
+                bvis = false;
         }
     }
     clippedEdges[0] = (outside[0] & outside[1]) != 0;
     clippedEdges[1] = (outside[2] & outside[3]) != 0;
     clippedEdges[2] = (outside[0] & outside[3]) != 0;
     clippedEdges[3] = (outside[1] & outside[2]) != 0;
-    return visible;
+    return bvis;
 }
 }   // namespace ns_BSOcclusionPlane_WithinFrustumFullTest
 

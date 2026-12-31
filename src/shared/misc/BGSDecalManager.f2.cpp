@@ -27,15 +27,15 @@ bool BSTempEffectScreenSpaceDecal::Update()
     if (decal == nullptr)
         return false;
 
-    bool result = BSTempEffect_Update(this);
-    if (!result) {
-        float elapsed = endTime - startTime;
-        if (elapsed >= 0.0f && elapsed <= real_3f800000) {
-            static_cast<ScreenSpaceDecalState*>(decal)->lifetimeFraction = real_3f800000 - elapsed;
-            result = true;
+    bool bkeep = BSTempEffect_Update(this);
+    if (!bkeep) {
+        float ftimer = endTime - startTime;
+        if (ftimer >= 0.0f && ftimer <= real_3f800000) {
+            static_cast<ScreenSpaceDecalState*>(decal)->lifetimeFraction = real_3f800000 - ftimer;
+            bkeep = true;
         }
     }
-    return result;
+    return bkeep;
 }
 
 // @f4 0x14018a1b0  WindowsKits/8.0/include/um/directxmathmisc.inl:2307

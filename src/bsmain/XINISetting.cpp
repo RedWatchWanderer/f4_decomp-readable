@@ -50,12 +50,12 @@ void Setting::INISettingCollection_SubKey(char* apSubKey) {
         return;
     }
     *apSubKey = 0;
-    const char* text = pKey;
-    if (text) {
-        const char* colon = strchr(text, ':');
-        size_t span = colon ? static_cast<size_t>(colon - text) : strlen(text);
+    const char* pkey = pKey;
+    if (pkey) {
+        const char* pcolon = strchr(pkey, ':');
+        size_t span = pcolon ? static_cast<size_t>(pcolon - pkey) : strlen(pkey);
         uint32_t length = static_cast<uint32_t>(span);
-        strncpy_s(apSubKey, length + static_cast<size_t>(1), text, length);
+        strncpy_s(apSubKey, length + static_cast<size_t>(1), pkey, length);
         apSubKey[length] = 0;
     }
 }

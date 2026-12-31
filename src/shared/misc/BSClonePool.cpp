@@ -1531,13 +1531,13 @@ void BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(RefObject* 
 RefPtr* BSTSmartPointer_operator_assign_BSClonePool(RefPtr* self, RefPtr* aRhs)
 {
     RefObject* newObject = aRhs->object;
-    RefObject* oldObject = self->object;
-    if (newObject != oldObject)
+    RefObject* ptmp = self->object;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
             _InterlockedIncrement(&newObject->refCount);
         self->object = newObject;
-        BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(oldObject);
+        BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(ptmp);
     }
     return self;
 }
@@ -1559,13 +1559,13 @@ void BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(RefObject* 
 
 RefPtr* BSTSmartPointer_operator_assign_BSClonePool_2(RefPtr* self, RefObject* apRhs)
 {
-    RefObject* previous = self->object;
-    if (apRhs != previous)
+    RefObject* ptmp = self->object;
+    if (apRhs != ptmp)
     {
         if (apRhs != NULL)
             _InterlockedIncrement(&apRhs->refCount);
         self->object = apRhs;
-        BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(previous);
+        BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(ptmp);
     }
     return self;
 }
@@ -1840,18 +1840,18 @@ struct Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntru
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntry* Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_BSClonePools(Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSClonePools
 
@@ -2026,8 +2026,8 @@ uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(void* self, voi
 
 uintptr_t BSTScatterTableKernel_Remove_BSClonePools(void* self, void* a, void* b, void* c)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(self, a, b, c, functor);
 }
 
 // @f4 0x1401cc180  bscore/BSTArray.inl:1146

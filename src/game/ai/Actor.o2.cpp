@@ -3163,9 +3163,9 @@ bool Actor::CalculateLOS(TESObjectREFR* target, const NiPoint3& targetPosition, 
 {
     bool visible = false;
     if (target) {
-        NiPoint3 hitPosition;
-        NiAVObject* hit = CalculateLOS(targetPosition, hitPosition, range);
-        if (!hit || TESObjectREFR::FindReferenceFor3D(hit) == target) visible = true;
+        NiPoint3 hitLocation;
+        NiAVObject* phitObject = CalculateLOS(targetPosition, hitLocation, range);
+        if (!phitObject || TESObjectREFR::FindReferenceFor3D(phitObject) == target) visible = true;
     }
     return visible;
 }
@@ -3191,15 +3191,15 @@ public:
 bool Actor::Actor_CalculateLOS_NiPoint3(const NiPoint3& arTargetLocation, float afFOV)
 {
     NiPoint3 hitLocation;
-    bool result = true;
+    bool bresult = true;
     if (Actor_CalculateLOS_NiPoint3_2(&arTargetLocation, &hitLocation, afFOV))
     {
         float dx = hitLocation.x - arTargetLocation.x;
         float dy = hitLocation.y - arTargetLocation.y;
         float dz = hitLocation.z - arTargetLocation.z;
-        result = !(dx * dx + dy * dy + dz * dz >= real_41c80000);
+        bresult = !(dx * dx + dy * dy + dz * dz >= real_41c80000);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_Actor_CalculateLOS_NiPoint3
 
@@ -5890,9 +5890,9 @@ uint8_t ActorMover_IsPathValid(void*);
 
 bool Actor_HasActivePath()
 {
-    void* result = Actor_GetCurrentActorMover();
-    if (ActorMover_IsPathValid(result) != 0) {
-        if (ActorMover_IsStopping(result) == 0) {
+    void* pactorMover = Actor_GetCurrentActorMover();
+    if (ActorMover_IsPathValid(pactorMover) != 0) {
+        if (ActorMover_IsStopping(pactorMover) == 0) {
             return true;
         }
     }
@@ -12629,8 +12629,8 @@ bool Actor_ShouldApplyHelmetAudioEffect(char* self)
     uint8_t result1 = PowerArmor_QActorInPowerArmor();
     if (result1 != 0) {
         out1 = 0x1;
-        bool result2 = PowerArmor_IsLimbCoveredByPowerArmor(self, &out1);
-        return result2;
+        bool bretVal = PowerArmor_IsLimbCoveredByPowerArmor(self, &out1);
+        return bretVal;
     }
     return false;
 }
@@ -16916,9 +16916,9 @@ float Actor_DoGetMovementPitch(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x1D8));
     if (value1 != 0) {
-        char* result2 = AIProcess_GetCharController(value1);
-        if (result2 != 0) {
-            float value3 = *reinterpret_cast<float*>((result2 + 0x334));
+        char* pcon = AIProcess_GetCharController(value1);
+        if (pcon != 0) {
+            float value3 = *reinterpret_cast<float*>((pcon + 0x334));
             return value3;
         }
         return 0.0f;
@@ -17326,9 +17326,9 @@ uint32_t Actor_DoGetCharacterState(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x1D8));
     if (value1 != 0) {
-        char* result2 = AIProcess_GetCharController(value1);
-        if (result2 != 0) {
-            return hknpCharacterContext_getState((result2 + 0x2A0));
+        char* pcon = AIProcess_GetCharController(value1);
+        if (pcon != 0) {
+            return hknpCharacterContext_getState((pcon + 0x2A0));
         }
         return IMovementState::CS_ON_GROUND;
     }
@@ -17565,16 +17565,16 @@ public:
 // src: PC_PDB_2019 0x140dc3a30
 void Actor::DoGetFaceTargetSource(NiPoint3& arLocation, NiPoint3& arOrientation) const
 {
-    NiAVObject* pNode = 0;
+    NiAVObject* pfaceTargetSourceNodeC = 0;
     if (pCurrentProcess)
-        pNode = pCurrentProcess->GetFaceTargetSourceNode();
-    if (pNode)
+        pfaceTargetSourceNodeC = pCurrentProcess->GetFaceTargetSourceNode();
+    if (pfaceTargetSourceNodeC)
     {
-        arLocation = pNode->m_kWorld.m_Translate;
+        arLocation = pfaceTargetSourceNodeC->m_kWorld.m_Translate;
         if (flyState == 0 || flyState == 5)
             arOrientation = data.Angle;
         else
-            pNode->m_kWorld.m_Rotate.ToEulerAnglesZXY(arOrientation.z, arOrientation.x, arOrientation.y);
+            pfaceTargetSourceNodeC->m_kWorld.m_Rotate.ToEulerAnglesZXY(arOrientation.z, arOrientation.x, arOrientation.y);
     }
     else
     {

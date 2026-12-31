@@ -370,16 +370,16 @@ namespace GameScript {
     namespace {
         // src: PC_PDB_2019 0x141358650
         void ConvertObjNameToPath(const char* asObjName, BSFixedString& arsObjPath) {
-            const char* colon = strchr(asObjName, ':');
-            if (colon) {
+            const char* sfirstPositionChar = strchr(asObjName, ':');
+            if (sfirstPositionChar) {
                 const uint32_t len = static_cast<uint32_t>(strlen(asObjName));
-                char* buf = static_cast<char*>(MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(len + 1, 8));
-                strcpy_s(buf, len + 1, asObjName);
-                for (char* p = buf + (colon - asObjName); p; p = strchr(p, ':')) {
+                char* seditableBuffer = static_cast<char*>(MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(len + 1, 8));
+                strcpy_s(seditableBuffer, len + 1, asObjName);
+                for (char* p = seditableBuffer + (sfirstPositionChar - asObjName); p; p = strchr(p, ':')) {
                     *p = static_cast<char>(BSResource::QPathSeparator());
                 }
-                arsObjPath = buf;
-                MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(buf);
+                arsObjPath = seditableBuffer;
+                MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(seditableBuffer);
             } else {
                 arsObjPath = asObjName;
             }

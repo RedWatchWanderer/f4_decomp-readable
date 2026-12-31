@@ -639,9 +639,9 @@ template<> template<>
 void BSTArray<CombatTargetLocationData, BSTArrayHeapAllocator>::ConstructItems<unsigned, float, float, NiPoint3>(
     unsigned aiStartIndex, unsigned aiCount, unsigned aP0, float aP1, float aP2, NiPoint3 aP3)
 {
-    CombatTargetLocationData* next = static_cast<CombatTargetLocationData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) CombatTargetLocationData(aP0, aP1, aP2, aP3);
+    CombatTargetLocationData* ploc = static_cast<CombatTargetLocationData*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) CombatTargetLocationData(aP0, aP1, aP2, aP3);
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatTargetLocationData
 

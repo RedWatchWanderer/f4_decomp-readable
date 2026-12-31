@@ -1304,19 +1304,19 @@ void TESObjectREFR_lambda_4d9bb533_operator_call(uint8_t* context, Entry* arColO
     if (slot != 0)
         *(Entry**)slot = arColObj;
 
-    Entry* resolved = bhkNPCollisionObject_GetBody(arColObj);
+    Entry* pbody = bhkNPCollisionObject_GetBody(arColObj);
 
     owner = *(Owner**)context;
     if (arColObj == owner->unk50)
         owner->flags70 |= 2;
 
-    if (resolved->flags40 & 8) {
+    if (pbody->flags40 & 8) {
         ++(*(Owner**)context)->unk60;
     } else {
         ++(*(Owner**)context)->unk64;
     }
 
-    if (resolved->flags40 & 4)
+    if (pbody->flags40 & 4)
         ++(*(Owner**)context)->unk68;
 
     uint16_t bits = arColObj->flags18;
@@ -1351,9 +1351,9 @@ int TESObjectREFR_lambda_6f3742e5_operator_call(Context* context, Object* apObj)
         *context->found = apObj;
         return BSVisit::SkipChildren;
     }
-    void* item = bhkNPCollisionObject_GetbhkNPCollisionObject(apObj);
-    if (item)
-        TESObjectREFR_lambda_4d9bb533_operator_call(context->collection, item);
+    void* pcolObj = bhkNPCollisionObject_GetbhkNPCollisionObject(apObj);
+    if (pcolObj)
+        TESObjectREFR_lambda_4d9bb533_operator_call(context->collection, pcolObj);
     return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectREFR_lambda_6f3742e5_operator_call
@@ -1852,17 +1852,17 @@ uint32_t TESObjectREFR_lambda_e4ebf25c_operator_call(uint64_t self, uint64_t arI
 // src: PC_PDB_2019 0x140415bd0
 const char* GetNodeSuffix(const char* apNodeName)
 {
-    const char* pSuffix = strrchr(apNodeName, '|');
-    if (pSuffix) {
-        ++pSuffix;
-        if (pSuffix && *pSuffix && !pSuffix[1]) {
+    const char* psuffix = strrchr(apNodeName, '|');
+    if (psuffix) {
+        ++psuffix;
+        if (psuffix && *psuffix && !psuffix[1]) {
             char* pend = 0;
-            _strtoui64(pSuffix, &pend, 10);
+            _strtoui64(psuffix, &pend, 10);
             if (!pend || *pend)
-                pSuffix = 0;
+                psuffix = 0;
         }
     }
-    return pSuffix;
+    return psuffix;
 }
 
 // @f4 0x140415c60  shared/tesforms/world/TESObjectREFR.cpp:6996
@@ -2051,8 +2051,8 @@ public:
 
 int Functor::TESObjectREFR_lambda_6afb665b_operator_call(Object* apNode)
 {
-    Inner* inner = bhkNPCollisionObject_GetbhkNPCollisionObject(apNode);
-    *flag = inner && !bhkNPCollisionObject_IsBodyStatic(inner);
+    Inner* pcol = bhkNPCollisionObject_GetbhkNPCollisionObject(apNode);
+    *flag = pcol && !bhkNPCollisionObject_IsBodyStatic(pcol);
     if (*flag)
     {
         uint8_t out[1] = {};
@@ -2362,15 +2362,15 @@ void BSClothExtraData_SetWorld(BSClothExtraData* apExtraData, void* apWorld);
 
 __int64 TESObjectREFR_lambda_e7c79164_operator_call(void* aThis, NiAVObject* apObj)
 {
-    bhkNPCollisionObject* collision = bhkNPCollisionObject_GetbhkNPCollisionObject(apObj);
-    if (collision != nullptr)
+    bhkNPCollisionObject* pcol = bhkNPCollisionObject_GetbhkNPCollisionObject(apObj);
+    if (pcol != nullptr)
     {
-        bhkNPCollisionObject_ReleaseSystemInstance(collision);
-        collision->m_uFlags_Flags |= 0x80;
+        bhkNPCollisionObject_ReleaseSystemInstance(pcol);
+        pcol->m_uFlags_Flags |= 0x80;
     }
-    BSClothExtraData* extraData = NiObjectNET_GetExtraData(apObj, BSClothExtraData_ExtraDataStr);
-    if (extraData != nullptr)
-        BSClothExtraData_SetWorld(extraData, nullptr);
+    BSClothExtraData* pclothExtraData = NiObjectNET_GetExtraData(apObj, BSClothExtraData_ExtraDataStr);
+    if (pclothExtraData != nullptr)
+        BSClothExtraData_SetWorld(pclothExtraData, nullptr);
     return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectREFR_lambda_e7c79164_operator_call
@@ -2782,9 +2782,9 @@ uint32_t ProcessOptionalVirtualResource(void *context, void *apObj) {
   if (apObj) {
     typedef void *(*GetResource)(void *);
     GetResource *methods = *static_cast<GetResource **>(apObj);
-    void *resource = methods[20](apObj);
-    if (resource)
-      ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, resource);
+    void *ptestLight = methods[20](apObj);
+    if (ptestLight)
+      ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, ptestLight);
   }
   return BSVisit::Continue;
 }
@@ -7551,9 +7551,9 @@ struct EntryStorage {
 // src: reasoned from scrap array insertion
 void ConstructScrapArrayEntries(EntryStorage* storage, unsigned aiStartIndex, unsigned aiCount, const Entry& aP0)
 {
-    Entry* next = storage->entries + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Entry(aP0);
+    Entry* ploc = storage->entries + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Entry(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_ColObjSaveLoad
 
@@ -12018,19 +12018,19 @@ struct ConditionVisit {
 extern bool DoAttachedModsHavePhysicsRec(Condition* condition, uint8_t mode);
 
 uint32_t NiNode_ForEachChild_lambda_c3ffef73(const NiNode* conditions, const ConditionVisit* aFunctor) {
-    uint32_t index = 0;
-    uint32_t status = 1;
+    uint32_t uicurChild = 0;
+    uint32_t econtinue = 1;
     do {
-        if (index >= conditions->m_kChildren_m_usSize)
+        if (uicurChild >= conditions->m_kChildren_m_usSize)
             break;
-        Condition* condition = conditions->m_kChildren_m_pBase[index];
-        if (condition) {
-            *aFunctor->matched = DoAttachedModsHavePhysicsRec(condition, *aFunctor->mode);
-            status = *aFunctor->matched ? 0 : 1;
+        Condition* pchild = conditions->m_kChildren_m_pBase[uicurChild];
+        if (pchild) {
+            *aFunctor->matched = DoAttachedModsHavePhysicsRec(pchild, *aFunctor->mode);
+            econtinue = *aFunctor->matched ? 0 : 1;
         }
-        ++index;
-    } while (status == 1);
-    return status;
+        ++uicurChild;
+    } while (econtinue == 1);
+    return econtinue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_c3ffef73
 
@@ -14594,9 +14594,9 @@ void AddAliasContainerListFunctor_AddAliasContainerObject(InventoryTransfer* des
 
 uint32_t TESContainer_ForEachContainerObject_AddAliasContainerListFunctor(const InventoryTransfer* source, InventoryTransfer* arFunc)
 {
-    for (uint32_t index = 0; index < source->count; ++index)
+    for (uint32_t i = 0; i < source->count; ++i)
     {
-        const InventoryEntry* entry = source->entries[index];
+        const InventoryEntry* entry = source->entries[i];
         AddAliasContainerListFunctor_AddAliasContainerObject(arFunc, entry->item, entry->quantity, entry->extras,
                        arFunc->entries, arFunc->count, 0);
     }
@@ -18057,11 +18057,11 @@ bool AnimationSystemUtils_GetEventSourcePointersFromGraph_BSAnimationGraphEvent_
         struct {
             void* rEventSourceA;
             bool bSuccessful;
-        } functor;
-        functor.rEventSourceA = arpEventSourceA;
-        functor.bSuccessful = false;
-        BSAnimationGraphManager_ForEachAnimationGraph_BSAnimationGraphEvent(pPtr, &functor);
-        return functor.bSuccessful;
+        } getSourcePointersFunctor;
+        getSourcePointersFunctor.rEventSourceA = arpEventSourceA;
+        getSourcePointersFunctor.bSuccessful = false;
+        BSAnimationGraphManager_ForEachAnimationGraph_BSAnimationGraphEvent(pPtr, &getSourcePointersFunctor);
+        return getSourcePointersFunctor.bSuccessful;
     }
     return false;
 }

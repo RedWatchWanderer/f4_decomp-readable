@@ -331,12 +331,12 @@ extern "C" uint16_t NiInterpController_INVALID_INDEX;
 
 uint16_t BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(NiAVObject* apTarget)
 {
-    for (uint16_t i = 0; i < usNumLinks; ++i)
+    for (uint16_t us = 0; us < usNumLinks; ++us)
     {
         LinkAVObj** arr = pLinksA;
-        LinkAVObj* e = arr[i];
+        LinkAVObj* e = arr[us];
         if (e->pTarget == apTarget)
-            return i;
+            return us;
     }
     return NiInterpController_INVALID_INDEX;
 }
@@ -550,12 +550,12 @@ uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_
         return NiInterpController_INVALID_INDEX;
     }
 
-    for (uint16_t index = 0; index < Slots().count; ++index)
+    for (uint16_t us = 0; us < Slots().count; ++us)
     {
-        const NamedObject* object = Slots().entries[index]->object;
+        const NamedObject* object = Slots().entries[us]->object;
         if (object && strcmp(BSFixedString_QString(&object->name), pcID) == 0)
         {
-            return index;
+            return us;
         }
     }
     return NiInterpController_INVALID_INDEX;
@@ -590,11 +590,11 @@ extern uint16_t NiInterpController_INVALID_INDEX;   // invalid index
 
 uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_GetInterpolatorIndexFx(const uint64_t* arName)
 {
-	for (uint16_t i = 0; (int)i < (int)usNumInterps; ++i)
+	for (uint16_t us = 0; (int)us < (int)usNumInterps; ++us)
 	{
-		NiAVObject* t = pLinksA[i]->target;
+		NiAVObject* t = pLinksA[us]->target;
 		if (t && t->m_kName == *arName)
-			return i;
+			return us;
 	}
 	return NiInterpController_INVALID_INDEX;
 }
@@ -765,16 +765,16 @@ public:
 // src: PC_PDB_2019 0x141c1b170
 void BSMultiTargetTreadTransfController::ReAllocateStorage(unsigned short ausCount, unsigned short ausLinkCount)
 {
-    unsigned short usOldCount = usNumInterps;
-    if (usOldCount < ausCount) {
-        LinkAVObj** pOldLinks = pLinksA;
+    unsigned short usoldNumInterps = usNumInterps;
+    if (usoldNumInterps < ausCount) {
+        LinkAVObj** poldLinksA = pLinksA;
         delete[] BlendInterpsA;
         BlendInterpsA = 0;
         pLinksA = 0;
         AllocateStorage(ausCount, ausLinkCount);
-        for (unsigned short i = 0; i < usOldCount; ++i)
-            pLinksA[i] = pOldLinks[i];
-        NiFree(pOldLinks);
+        for (unsigned short us = 0; us < usoldNumInterps; ++us)
+            pLinksA[us] = poldLinksA[us];
+        NiFree(poldLinksA);
     }
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_ReAllocateStorage

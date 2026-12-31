@@ -17,19 +17,19 @@ struct Object
 void BSTArray_ConstructDefaultItems_BSProceduralGeometry(Object* object, uint32_t aiStartIndex, uint32_t aiCount)
 {
     uint64_t elementIndex = aiStartIndex;
-    Entry* entry = object->entries + elementIndex;
+    Entry* ploc = object->entries + elementIndex;
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
         uint64_t zero = 0;
         do
         {
-            if (entry != nullptr)
+            if (ploc != nullptr)
             {
-                entry->unknown000 = 0xffffffff;
-                entry->unknown004 = zero;
+                ploc->unknown000 = 0xffffffff;
+                ploc->unknown004 = zero;
             }
-            ++entry;
+            ++ploc;
         } while (--remaining != 0);
     }
 }

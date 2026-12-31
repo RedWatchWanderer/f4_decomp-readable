@@ -4862,18 +4862,18 @@ struct UintBSTSmallArrayCombatDelegateBase2EntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSTSmallArrayCombatDelegateBase2Entry* UintBSTSmallArrayCombatDelegateBase2EntryKernel::GetNewEntry(UintBSTSmallArrayCombatDelegateBase2Entry* entries)
 {
-    UintBSTSmallArrayCombatDelegateBase2Entry* entry = nullptr;
+    UintBSTSmallArrayCombatDelegateBase2Entry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x1408729d0  bscore/BSTScatterTable.h:236
@@ -4890,21 +4890,21 @@ struct ScatterTable
 
 ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_CombatObjectBase_512(ScatterEntry* apTable)
 {
-    ScatterEntry* entry = 0;
+    ScatterEntry* presult = 0;
     if (freeCount)
     {
         const uint32_t mask = capacity - 1;
         do
         {
             freeHint = (freeHint - 1) & mask;
-            ScatterEntry* candidate = &apTable[freeHint];
-            if (candidate->next == 0)
-                entry = candidate;
+            ScatterEntry* pentry = &apTable[freeHint];
+            if (pentry->next == 0)
+                presult = pentry;
         }
-        while (!entry);
+        while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatObjectBase_512
 
@@ -4927,19 +4927,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BSTTuple_uchar(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTTuple_uchar
 
@@ -5652,9 +5652,9 @@ public:
 // src: reasoned name. The object's value, or -1 when it gives none.
 float CombatPath_GetPathDistance_CombatBehaviorChargingMovement(FloatGiver* giver)
 {
-    float value = 0.0f;
-    if (giver->GetValue(&value)) {
-        return value;
+    float fpathDistance = 0.0f;
+    if (giver->GetValue(&fpathDistance)) {
+        return fpathDistance;
     }
     return -1.0f;
 }
@@ -7684,26 +7684,26 @@ public:
 CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyCharge::IsGoal(
     CombatNavmeshSearchNode const& arNode)
 {
-    RESULT eResult = RESULT_NONE;
+    RESULT eresult = RESULT_NONE;
     if (spLOSMap)
     {
         if (spLOSMap->eState == 3)
         {
-            eResult = RESULT_DONE;
+            eresult = RESULT_DONE;
         }
     }
     else
     {
-        eResult = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode)
+        eresult = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode)
                       ? RESULT_DONE
                       : RESULT_NONE;
     }
 
-    if (eResult == RESULT_DONE)
+    if (eresult == RESULT_DONE)
     {
         spSearchData->uiChargeState = spSearch->pLastSearchedNode->uiFlags & 0xF;
     }
-    return eResult;
+    return eresult;
 }
 }   // namespace ns_CombatPathingGoalPolicyCharge_IsGoal
 
@@ -10332,20 +10332,20 @@ extern Object* BSTObjectArenaHeapAlloc_Allocate(Container* container, uint32_t s
 
 Object* BSTBTreePolicy_NewNode_CombatNavmeshSearchNode(Container* container)
 {
-    Object* object = container->unknown010;
-    if (object != NULL)
+    Object* presult = container->unknown010;
+    if (presult != NULL)
     {
-        container->unknown010 = object->unknown540;
+        container->unknown010 = presult->unknown540;
     }
     else
     {
         Object* allocated = BSTObjectArenaHeapAlloc_Allocate(container, 0x800);
         container->unknown004 += 0x54;
-        object = allocated;
+        presult = allocated;
     }
-    object->unknown540 = NULL;
-    object->unknown7e8 = 0;
-    return object;
+    presult->unknown540 = NULL;
+    presult->unknown7e8 = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_CombatNavmeshSearchNode
 
@@ -10410,23 +10410,23 @@ public:
 template <>
 AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>*
 AStarQueue<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>::PopFront() {
-    Entry* front = nullptr;
+    Entry* pret = nullptr;
     Entry** head = buckets;
-    for (unsigned int bucket = 0; bucket < 20; ++bucket, ++head) {
+    for (unsigned int i = 0; i < 20; ++i, ++head) {
         if (*head) {
-            front = *head;
-            if (front->next) {
-                front->next->previousLink = head;
+            pret = *head;
+            if (pret->next) {
+                pret->next->previousLink = head;
                 *head = (*head)->next;
             } else {
                 *head = nullptr;
             }
-            front->previousLink = nullptr;
-            front->next = nullptr;
+            pret->previousLink = nullptr;
+            pret->next = nullptr;
             break;
         }
     }
-    return front;
+    return pret;
 }
 }   // namespace ns_AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_PopFront
 
@@ -12358,13 +12358,13 @@ void Cls::CombatSharedPathT_CombatCoveredPath_RetryPath()
         if (fB8 == 7) {
             int six = 6;
             bool b = CombatPath_StartRetryWaitTimer(this);
-            int s = b ? 9 : six;
+            int estate = b ? 9 : six;
             int arg = six;
-            if (s != six) {
+            if (estate != six) {
                 arg = f14;
             }
             CombatPath_SetState(this, arg);
-            fB8 = s;
+            fB8 = estate;
         } else {
             float d = AITimer_fTimer - f28;
             if (d >= f2c) {
@@ -12415,15 +12415,15 @@ void CombatSharedPathT_CombatPath_RetryPath(Object* apThis)
 	if (apThis->u80 == 7)
 	{
 	unsigned char startRetryWaitTimer = CombatPath_StartRetryWaitTimer(apThis);
-	unsigned int v0 = (unsigned char)startRetryWaitTimer ? 9 : 6;
+	unsigned int estate = (unsigned char)startRetryWaitTimer ? 9 : 6;
 	unsigned int u142;
 	u142 = 6;
-	if ((v0) != 6)
+	if ((estate) != 6)
 	{
 	u142 = apThis->u14;
 	}
 	CombatPath_SetState(apThis, u142);
-	apThis->u80 = v0;
+	apThis->u80 = estate;
 	return;
 	}
 	float f282 = AITimer_fTimer - apThis->f28;

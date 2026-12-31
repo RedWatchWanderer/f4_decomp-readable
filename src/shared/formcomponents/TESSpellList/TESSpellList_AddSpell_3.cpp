@@ -69,12 +69,12 @@ bool TESSpellList::AddSpell(TESShout* apShoutIn)
             if (!pSpellData)
                 pSpellData = new SpellData;
 
-            TESShout** pNewShouts = new TESShout*[pSpellData->uiNumShouts + 1];
+            TESShout** ppnewshouts = new TESShout*[pSpellData->uiNumShouts + 1];
             for (unsigned int i = 0; i < pSpellData->uiNumShouts; ++i)
-                pNewShouts[i] = pSpellData->pShoutsA[i];
-            pNewShouts[pSpellData->uiNumShouts] = apShoutIn;
+                ppnewshouts[i] = pSpellData->pShoutsA[i];
+            ppnewshouts[pSpellData->uiNumShouts] = apShoutIn;
             delete[] pSpellData->pShoutsA;
-            pSpellData->pShoutsA = pNewShouts;
+            pSpellData->pShoutsA = ppnewshouts;
             ++pSpellData->uiNumShouts;
             bAdded = true;
         }

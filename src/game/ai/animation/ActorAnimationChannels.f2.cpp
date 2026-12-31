@@ -291,9 +291,9 @@ float RotationSpeedQuadraticSmoother(float afLastVal, float afCurrentVal, float&
                                     float& arfZeroOutTime, float aMaxSpeedC, float aMaxAccelC,
                                     float aBlendOutTimeC)
 {
-    const float fDeltaTime = appTimer_fDelta;
+    const float fseconds = appTimer_fDelta;
     const float fEpsilon = FLT_EPSILON;
-    const float fSpeed = fDeltaTime > fEpsilon ? (afCurrentVal - afLastVal) / fDeltaTime : 0.0f;
+    const float fcurrentSpeed = fseconds > fEpsilon ? (afCurrentVal - afLastVal) / fseconds : 0.0f;
 
     if (!(fabsf(afCurrentVal) >= 1.0f))
     {
@@ -301,7 +301,7 @@ float RotationSpeedQuadraticSmoother(float afLastVal, float afCurrentVal, float&
         {
             if (fEpsilon >= arfZeroOutTime)
                 arfZeroOutValStart = afLastVal;
-            arfZeroOutTime += fDeltaTime;
+            arfZeroOutTime += fseconds;
 
             float fT;
             if (aBlendOutTimeC > 0.0f)
@@ -322,7 +322,7 @@ float RotationSpeedQuadraticSmoother(float afLastVal, float afCurrentVal, float&
         return afCurrentVal;
     }
     arfZeroOutTime = 0.0f;
-    return MovementUtils::QuadraticSmoothing(afLastVal, fSpeed, afCurrentVal, 0.0f, fDeltaTime, aMaxAccelC,
+    return MovementUtils::QuadraticSmoothing(afLastVal, fcurrentSpeed, afCurrentVal, 0.0f, fseconds, aMaxAccelC,
                                              aMaxSpeedC, 1.0f, aMaxSpeedC * 0.01f);
 }
 }
@@ -386,14 +386,14 @@ void PlayerDirectionSmoothedChannel<Actor, float>::operator()(
     }
 
     float fDelta = appTimer_fDelta;
-    float velocity;
+    float fspeed;
     if (fDelta > real_34000000)
-        velocity = (normalized - lastDirection) / fDelta;
+        fspeed = (normalized - lastDirection) / fDelta;
     else
-        velocity = 0.0f;
+        fspeed = 0.0f;
 
     float smoothed = MovementUtils::QuadraticSmoothing(
-        lastDirection, velocity, normalized, 0.0f, fDelta,
+        lastDirection, fspeed, normalized, 0.0f, fDelta,
         real_3dcccccd, fDirectionSmoothedAccelerationSC_uValue_str, real_3a83126f,
         real_3c23d70a * fDirectionSmoothedMaxSpeedSC_uValue_str);
 

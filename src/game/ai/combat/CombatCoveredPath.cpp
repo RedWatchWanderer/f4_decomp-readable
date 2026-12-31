@@ -1728,15 +1728,15 @@ void CombatCoveredPath::RetryPath()
 	if (eInternalState == 7)
 	{
 	unsigned char startRetryWaitTimer = CombatPath_StartRetryWaitTimer(this);
-	unsigned int v0 = (unsigned char)startRetryWaitTimer ? 9 : 6;
+	unsigned int estate = (unsigned char)startRetryWaitTimer ? 9 : 6;
 	unsigned int u142;
 	u142 = 6;
-	if ((v0) != 6)
+	if ((estate) != 6)
 	{
 	u142 = eState;
 	}
 	CombatPath_SetState(this, u142);
-	eInternalState = v0;
+	eInternalState = estate;
 	return;
 	}
 	float f282 = AITimer_fTimer - WaitTimer_fStartTime;
@@ -4158,12 +4158,12 @@ struct CombatNavmeshSearchNodeArray
 
 void BSTArray_ConstructItems_CombatNavmeshSearchNode_BSScrapArrayAllocator(CombatNavmeshSearchNodeArray* array, unsigned int aiStartIndex, int aiCount, const CombatNavmeshSearchNode* aP0)
 {
-    CombatNavmeshSearchNode* dest = (CombatNavmeshSearchNode*)array->allocator.data + aiStartIndex;
+    CombatNavmeshSearchNode* ploc = (CombatNavmeshSearchNode*)array->allocator.data + aiStartIndex;
     for (unsigned int i = 0; i < (unsigned int)aiCount; ++i)
     {
-        if (dest != nullptr)
-            new (dest) CombatNavmeshSearchNode(*aP0);
-        ++dest;
+        if (ploc != nullptr)
+            new (ploc) CombatNavmeshSearchNode(*aP0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatNavmeshSearchNode_BSScrapArrayAllocator
@@ -4208,9 +4208,9 @@ template <class T, class Allocator>
 template <class P0>
 void BSTArray<T, Allocator>::ConstructItems(uint32_t aiStartIndex, uint32_t aiCount, P0 aP0)
 {
-	T* item = static_cast<T*>(this->GetBuffer()) + aiStartIndex;
-	for (uint32_t i = 0; i < aiCount; ++i, ++item) {
-		new (item) T(aP0);
+	T* ploc = static_cast<T*>(this->GetBuffer()) + aiStartIndex;
+	for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
+		new (ploc) T(aP0);
 	}
 }
 
@@ -4243,9 +4243,9 @@ template <> template <>
 void ShapeArray::ConstructItems<CombatMathUtilities::Cone>(unsigned aiStartIndex, unsigned aiCount, CombatMathUtilities::Cone aP0)
 {
     using CombatMathUtilities::GenericShape;
-    GenericShape* next = static_cast<GenericShape*>(capacity & 0x80000000 ? static_cast<void*>(local) : heap) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) GenericShape(aP0);
+    GenericShape* ploc = static_cast<GenericShape*>(capacity & 0x80000000 ? static_cast<void*>(local) : heap) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) GenericShape(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_Cone
 
@@ -4284,9 +4284,9 @@ template <class T, class Allocator>
 template <class P0, class P1>
 void BSTArray<T, Allocator>::ConstructItems(uint32_t aiStartIndex, uint32_t aiCount, P0 aP0, P1 aP1)
 {
-	T* item = static_cast<T*>(this->data) + aiStartIndex;
-	for (uint32_t i = 0; i < aiCount; ++i, ++item) {
-		new (item) T(aP0, aP1);
+	T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+	for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
+		new (ploc) T(aP0, aP1);
 	}
 }
 
@@ -4315,9 +4315,9 @@ struct Storage
 void BSTArray_ConstructItems_Sphere(Storage* self, uint32_t aiStartIndex, uint32_t aiCount, const void* aP0)
 {
     Elem* base = (self->flags & 0x80000000) ? (Elem*)&self->heap : self->heap;
-    Elem* p = base + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++p)
-        new (p) Elem(aP0);
+    Elem* ploc = base + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Elem(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_Sphere
 
@@ -7644,14 +7644,14 @@ struct NiPointer {
 // stores it and drops the old reference, deleting the old object when it was the last.
 NiPointer* NiPointer_CombatCoverLocation_operator_assign_CombatCoveredPath(NiPointer* self, NiRefObject* apObject)
 {
-    NiRefObject* old = self->object;
-    if (old != apObject) {
+    NiRefObject* ptmp = self->object;
+    if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->refCount);
         }
         self->object = apObject;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+            ptmp->DeleteThis();
         }
     }
     return self;
@@ -7662,14 +7662,14 @@ NiPointer* NiPointer_CombatCoverLocation_operator_assign_CombatCoveredPath(NiPoi
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -7695,14 +7695,14 @@ struct NiPointer {
 // stores it and drops the old reference, deleting the old object when it was the last.
 NiPointer* NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath_2(NiPointer* self, NiRefObject* apObject)
 {
-    NiRefObject* old = self->object;
-    if (old != apObject) {
+    NiRefObject* ptmp = self->object;
+    if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->refCount);
         }
         self->object = apObject;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+            ptmp->DeleteThis();
         }
     }
     return self;
@@ -7729,14 +7729,14 @@ struct NiPointer {
 // stores it and drops the old reference, deleting the old object when it was the last.
 NiPointer* NiPointer_CombatCoverSearchDebugData_operator_assign(NiPointer* self, NiRefObject* apObject)
 {
-    NiRefObject* old = self->object;
-    if (old != apObject) {
+    NiRefObject* ptmp = self->object;
+    if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->refCount);
         }
         self->object = apObject;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+            ptmp->DeleteThis();
         }
     }
     return self;
@@ -7763,14 +7763,14 @@ struct NiPointer {
 // stores it and drops the old reference, deleting the old object when it was the last.
 NiPointer* NiPointer_CombatCoverSearchResult_operator_assign(NiPointer* self, NiRefObject* apObject)
 {
-    NiRefObject* old = self->object;
-    if (old != apObject) {
+    NiRefObject* ptmp = self->object;
+    if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->refCount);
         }
         self->object = apObject;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+            ptmp->DeleteThis();
         }
     }
     return self;
@@ -7797,14 +7797,14 @@ struct NiPointer {
 // stores it and drops the old reference, deleting the old object when it was the last.
 NiPointer* NiPointer_CombatPathingSearchArea_operator_assign(NiPointer* self, NiRefObject* apObject)
 {
-    NiRefObject* old = self->object;
-    if (old != apObject) {
+    NiRefObject* ptmp = self->object;
+    if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->refCount);
         }
         self->object = apObject;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+            ptmp->DeleteThis();
         }
     }
     return self;
@@ -7815,14 +7815,14 @@ NiPointer* NiPointer_CombatPathingSearchArea_operator_assign(NiPointer* self, Ni
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -7848,14 +7848,14 @@ struct NiPointer {
 // stores it and drops the old reference, deleting the old object when it was the last.
 NiPointer* NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath_2(NiPointer* self, NiRefObject* apObject)
 {
-    NiRefObject* old = self->object;
-    if (old != apObject) {
+    NiRefObject* ptmp = self->object;
+    if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->refCount);
         }
         self->object = apObject;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+            ptmp->DeleteThis();
         }
     }
     return self;
@@ -10653,12 +10653,12 @@ struct ClearedItemArray10 {
 // src: reasoned name (one instance of a construct-range template). Constructs count items in place from the index.
 void BSTArray_ConstructDefaultItems_NiPointer_CombatCoverSearchDebugData(ClearedItemArray10* array, uint32_t index, uint32_t count)
 {
-    ClearedItem10* item = &array->items[index];
+    ClearedItem10* ploc = &array->items[index];
     if (count) {
         uint64_t left = count;
         do {
-            new (item) ClearedItem10;
-            ++item;
+            new (ploc) ClearedItem10;
+            ++ploc;
         } while (--left);
     }
 }
@@ -10667,16 +10667,16 @@ void BSTArray_ConstructDefaultItems_NiPointer_CombatCoverSearchDebugData(Cleared
 void BSTArray_ConstructDefaultItems_CombatNavmeshSearchNode(uint8_t *self,uint32_t aiStartIndex,uint32_t aiCount)
 {
     struct { uint64_t v; } w_v1;
-    int64_t v2;
+    int64_t ploc;
 
-    v2 = *(int64_t *)self + (uint64_t)aiStartIndex * 0x28;
+    ploc = *(int64_t *)self + (uint64_t)aiStartIndex * 0x28;
     if (aiCount != 0) {
         w_v1.v = (uint64_t)aiCount;
         do {
-            if (v2 != 0) {
-                *(uint64_t *)(v2 + 0x20) = 0;
+            if (ploc != 0) {
+                *(uint64_t *)(ploc + 0x20) = 0;
             }
-            v2 = v2 + 0x28;
+            ploc = ploc + 0x28;
             w_v1.v = w_v1.v - 1;
         } while (w_v1.v != 0);
     }
@@ -10699,14 +10699,14 @@ extern "C" void BSTArray_ConstructDefaultItems_CombatMathUtilities(BSTArray_Cons
     } else {
         base = self->data;
     }
-    uint8_t* elem = base + static_cast<uint64_t>(aiStartIndex) * 0xA0;
+    uint8_t* ploc = base + static_cast<uint64_t>(aiStartIndex) * 0xA0;
     if (aiCount != 0) {
         uint64_t n = aiCount;
         do {
-            if (elem != nullptr) {
-                elem[2] = 0xFF;
+            if (ploc != nullptr) {
+                ploc[2] = 0xFF;
             }
-            elem += 0xA0;
+            ploc += 0xA0;
         } while (--n);
     }
 }
@@ -11135,9 +11135,9 @@ template <> class BSTArray<BSTTuple<unsigned int, NiPointer<CombatCoverSearchDeb
 void BSTArray<BSTTuple<unsigned int, NiPointer<CombatCoverSearchDebugData> >, BSTArrayHeapAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     typedef BSTTuple<unsigned int, NiPointer<CombatCoverSearchDebugData> > Element;
-    Element* first = static_cast<Element*>(data) + aiStartIndex;
+    Element* ploc = static_cast<Element*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
-        first[i].~Element();
+        ploc[i].~Element();
 }
 }   // namespace ns_BSTArray_DestructItems_NiPointer_CombatCoverSearchDebugData
 

@@ -932,14 +932,14 @@ extern "C" bool Actor_InitiateDismountPackage(void* self);
 
 extern "C" bool BGSProcedureBase_MountOrDismountHorse(void** self, bool flag)
 {
-    void* obj = *static_cast<void**>(*self);
+    void* ractor = *static_cast<void**>(*self);
     if (flag) {
-        if (Actor_CanUseMount(obj)) {
-            return Actor_InitiateMountPackage(obj, false);
+        if (Actor_CanUseMount(ractor)) {
+            return Actor_InitiateMountPackage(ractor, false);
         }
         return false;
     }
-    return Actor_InitiateDismountPackage(obj);
+    return Actor_InitiateDismountPackage(ractor);
 }
 
 // @f4 0x1406c0d50  shared/ai/BGSProcedure.cpp:33

@@ -1104,10 +1104,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formId) throw();
 
 bool BGSLoadGameBuffer::LoadFormID(EffectSetting** result)
 {
-    uint32_t formId = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(&formId);
-    *result = dynamic_cast<EffectSetting*>(TESForm_GetFormByNumericID(formId));
-    return ok;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(&iformID);
+    *result = dynamic_cast<EffectSetting*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_EffectSetting
 
@@ -1529,9 +1529,9 @@ int FormatBSString(BSString* output, const char* apFormat, ...)
 {
     va_list args;
     va_start(args, apFormat);
-    int length = BSStringT_char_1_DynamicMemoryManagementPol_VSPrintF(output, apFormat, args);
+    int ires = BSStringT_char_1_DynamicMemoryManagementPol_VSPrintF(output, apFormat, args);
     va_end(args);
-    return length;
+    return ires;
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_SPrintF
 

@@ -55,18 +55,18 @@ inline void* operator new(size_t auiSize)
 
 void IntSeenData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    unsigned int uiCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    IntSeenData* pData = this;
+    unsigned int icount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    IntSeenData* pseenData = this;
 
-    for (unsigned int uiIndex = 0; uiIndex < uiCount; ++uiIndex)
+    for (unsigned int i = 0; i < icount; ++i)
     {
-        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &pData->cSectionX, 1, 1);
-        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &pData->cSectionY, 1, 1);
-        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &pData->Data, 0x20, 4);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &pseenData->cSectionX, 1, 1);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &pseenData->cSectionY, 1, 1);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &pseenData->Data, 0x20, 4);
 
-        if (uiIndex < uiCount - 1)
-            pData->pNextSection = new IntSeenData(0, 0);
+        if (i < icount - 1)
+            pseenData->pNextSection = new IntSeenData(0, 0);
 
-        pData = pData->pNextSection;
+        pseenData = pseenData->pNextSection;
     }
 }

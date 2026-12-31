@@ -362,8 +362,8 @@ char* TESWorldSpace_GetCellFromKey(char*, uint32_t, uint16_t);
 bool ReferenceInitialData_GetOriginalLocationCellAndWorld(char* self, char* arpCell, char* arpWorld)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
-    char* result2 = TESForm_GetFormByNumericID(value1);
-    bool result3 = GetLocationCellOrWorld_TESForm_TESObjectCELL(result2, arpCell, arpWorld);
+    char* plocation = TESForm_GetFormByNumericID(value1);
+    bool bresult = GetLocationCellOrWorld_TESForm_TESObjectCELL(plocation, arpCell, arpWorld);
     char* value4 = *reinterpret_cast<char**>(arpWorld);
     if (value4 != 0) {
         int16_t value5 = *reinterpret_cast<int16_t*>((self + 0xC));
@@ -373,7 +373,7 @@ bool ReferenceInitialData_GetOriginalLocationCellAndWorld(char* self, char* arpC
         char* result9 = TESWorldSpace_GetCellFromKey(value4, value8, value6);
         *reinterpret_cast<char**>(arpCell) = result9;
     }
-    return result3;
+    return bresult;
 }
 }   // namespace ns_ReferenceInitialData_GetOriginalLocationCellAndWorld
 
@@ -641,13 +641,13 @@ uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer(uint
 
 {
   uint64_t value1;
-  uint8_t value2 [128];
+  uint8_t pbuffer [128];
 
   if (aeType == 0) {
     return 0;
   }
-  BGSUnloadedFormBuffer_CopyData((uint64_t)(arUnloadedFormBuffer),(uint64_t)(value2),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))));
-  value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(value2),(uint32_t)(aeType),(uint64_t)(apInitialDataBuffer));
+  BGSUnloadedFormBuffer_CopyData((uint64_t)(arUnloadedFormBuffer),(uint64_t)(pbuffer),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))));
+  value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(pbuffer),(uint32_t)(aeType),(uint64_t)(apInitialDataBuffer));
   return value1;
 }
 

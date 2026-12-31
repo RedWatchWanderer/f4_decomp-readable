@@ -2581,20 +2581,20 @@ static inline bool unpack(const StackFrame &frame, unsigned index, unsigned page
 template<>
 bool InputFunction::MarshallAndDispatch(Variable &arSelf, IVirtualMachine &arVM, unsigned auiStackID,
                                        Variable &arRetVal, const StackFrame &arStackFrame) const {
-    unsigned page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    bool first = unpack(arStackFrame, 0, page);
-    bool second = unpack(arStackFrame, 1, page);
-    bool third = unpack(arStackFrame, 2, page);
-    bool fourth = unpack(arStackFrame, 3, page);
-    bool fifth = unpack(arStackFrame, 4, page);
-    bool sixth = unpack(arStackFrame, 5, page);
-    bool seventh = unpack(arStackFrame, 6, page);
-    bool eighth = unpack(arStackFrame, 7, page);
-    bool ninth = unpack(arStackFrame, 8, page);
-    bool tenth = unpack(arStackFrame, 9, page);
-    bool eleventh = unpack(arStackFrame, 10, page);
-    return BSScript_NativeFunction11_StubHandler_CallStub_BSInputEnableLayer(arSelf, callback, first, second, third, fourth, fifth, sixth, seventh,
-                         eighth, ninth, tenth, eleventh, arVM, auiStackID, arRetVal);
+    unsigned uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    bool p1 = unpack(arStackFrame, 0, uipageHint);
+    bool p2 = unpack(arStackFrame, 1, uipageHint);
+    bool p3 = unpack(arStackFrame, 2, uipageHint);
+    bool p4 = unpack(arStackFrame, 3, uipageHint);
+    bool p5 = unpack(arStackFrame, 4, uipageHint);
+    bool p6 = unpack(arStackFrame, 5, uipageHint);
+    bool p7 = unpack(arStackFrame, 6, uipageHint);
+    bool p8 = unpack(arStackFrame, 7, uipageHint);
+    bool p9 = unpack(arStackFrame, 8, uipageHint);
+    bool p10 = unpack(arStackFrame, 9, uipageHint);
+    bool p11 = unpack(arStackFrame, 10, uipageHint);
+    return BSScript_NativeFunction11_StubHandler_CallStub_BSInputEnableLayer(arSelf, callback, p1, p2, p3, p4, p5, p6, p7,
+                         p8, p9, p10, p11, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction11_MarshallAndDispatch_BSInputEnableLayer
 
@@ -2627,19 +2627,19 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BSInputEnableLayer(void* fram
 bool BSScript_NativeFunction1_MarshallAndDispatch_BSInputEnableLayer(NativeFunctionOwner* self, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal,
                    StackFrame* arStackFrame)
 {
-    int32_t status = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame, arVM, auiStackID);
-    bool matches;
+    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame, arVM, auiStackID);
+    bool p1;
     if (arStackFrame->uiSize > 0) {
-        ScriptValueRef* ref = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, nullptr, status);
+        ScriptValueRef* ref = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, nullptr, uipageHint);
         if (BSScript_TypeInfo_GetRawType(ref) == 5) {
-            matches = ref->value != nullptr;
+            p1 = ref->value != nullptr;
         } else {
-            matches = false;
+            p1 = false;
         }
     } else {
-        matches = false;
+        p1 = false;
     }
-    return BSScript_NativeFunction1_StubHandler_CallStub_BSInputEnableLayer(arSelf, self->target, matches, arVM, auiStackID, arRetVal);
+    return BSScript_NativeFunction1_StubHandler_CallStub_BSInputEnableLayer(arSelf, self->target, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BSInputEnableLayer
 
@@ -2670,8 +2670,8 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
-    const bool& cond = ok;
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0xa4, BSScript_Object_GetHandle(sub))) {

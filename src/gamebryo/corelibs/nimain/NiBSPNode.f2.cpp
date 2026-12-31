@@ -128,11 +128,11 @@ struct NiPlane
 
 __int64 NiPlane::WhichSide(const NiPoint3& kPoint)
 {
-    float side = (kPoint.y * m_kNormal.y + kPoint.x * m_kNormal.x)
+    float fDistance = (kPoint.y * m_kNormal.y + kPoint.x * m_kNormal.x)
                + kPoint.z * m_kNormal.z - m_fConstant;
-    if (side < 0.0f)
+    if (fDistance < 0.0f)
         return 2;
-    return side > 0.0f;
+    return fDistance > 0.0f;
 }
 
 // @f4 0x142aefe90  gamebryo/corelibs/nimain/NiQuaternion.inl:220

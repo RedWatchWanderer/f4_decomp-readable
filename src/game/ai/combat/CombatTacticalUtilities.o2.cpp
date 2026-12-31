@@ -772,10 +772,10 @@ struct CombatTacticalUtilities_lambda_9172fddc_operator_call_Struct {
 
 extern "C" int CombatTacticalUtilities_lambda_9172fddc_operator_call(CombatTacticalUtilities_lambda_9172fddc_operator_call_Struct* self, void* arObject)
 {
-    float result = CombatTacticalUtilities_CalculateAlternateTargetDPS(self->unk00, self->unk08, arObject, self->unk10);
+    float falternateTargetDPS = CombatTacticalUtilities_CalculateAlternateTargetDPS(self->unk00, self->unk08, arObject, self->unk10);
     float* threshold = self->unk18;
-    if (result > *threshold) {
-        *threshold = result;
+    if (falternateTargetDPS > *threshold) {
+        *threshold = falternateTargetDPS;
         *self->unk20 = arObject;
     }
     return BSContainer::Continue;
@@ -1097,9 +1097,9 @@ template<> template<>
 void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<const Entry&>(
     unsigned aiStartIndex, unsigned aiCount, const Entry& aP0)
 {
-    Entry* next = static_cast<Entry*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Entry(aP0);
+    Entry* ploc = static_cast<Entry*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Entry(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPointerHandle_Actor_BSUntypedPointerHandle
 

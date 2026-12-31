@@ -914,14 +914,14 @@ ConstructedObject* DeepCopyStream_ctor(ConstructedObject* object)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiObject_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -1240,18 +1240,18 @@ struct NiObjectNiObjectEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 NiObjectNiObjectEntry* NiObjectNiObjectEntryKernel::GetNewEntry(NiObjectNiObjectEntry* apTable)
 {
-    NiObjectNiObjectEntry* entry = nullptr;
+    NiObjectNiObjectEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiObject_BSTScatterTableHeapAllocator_256
 
@@ -1278,18 +1278,18 @@ struct NiObjectBoolEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 NiObjectBoolEntry* NiObjectBoolEntryKernel::GetNewEntry(NiObjectBoolEntry* apTable)
 {
-    NiObjectBoolEntry* entry = nullptr;
+    NiObjectBoolEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiObject_bool_256
 

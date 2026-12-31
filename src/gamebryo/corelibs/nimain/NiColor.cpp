@@ -14,17 +14,17 @@ extern float real_3f800000;
 
 void NiColor_Scale(Vector3* vector)
 {
-    float maxComponent = vector->x;
-    if (vector->y > maxComponent)
-        maxComponent = vector->y;
-    if (vector->z > maxComponent)
-        maxComponent = vector->z;
-    if (maxComponent > real_3f800000)
+    float fMax = vector->x;
+    if (vector->y > fMax)
+        fMax = vector->y;
+    if (vector->z > fMax)
+        fMax = vector->z;
+    if (fMax > real_3f800000)
     {
-        float scale = real_3f800000 / maxComponent;
-        vector->x *= scale;
-        vector->y *= scale;
-        vector->z *= scale;
+        float fInvMax = real_3f800000 / fMax;
+        vector->x *= fInvMax;
+        vector->y *= fInvMax;
+        vector->z *= fInvMax;
     }
 }
 

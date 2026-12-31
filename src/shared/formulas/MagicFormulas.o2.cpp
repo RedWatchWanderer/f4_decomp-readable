@@ -269,9 +269,9 @@ extern "C" float MagicFormulas_GetWortcraftEffectStrength(float afAlchemyLuckMod
     float multiplier = fWortAlchmult_uValue_str;
     float scale = fWortStrMult_uValue_str;
 
-    float result = (afAlchemyLuckModded * multiplier) * scale;
+    float fstrength = (afAlchemyLuckModded * multiplier) * scale;
 
-    return result;
+    return fstrength;
 }
 }   // namespace ns_MagicFormulas_GetWortcraftEffectStrength
 
@@ -292,9 +292,9 @@ float MagicFormulas::CalcConstantEffectEnchantmentDrain(float scalar)
     float multiplier = fMagicEnchantmentDrainMult_uValue_str;
     float offset = fMagicEnchantmentDrainBase_uValue_str;
 
-    float result = (scalar * multiplier) + offset;
+    float fdrain = (scalar * multiplier) + offset;
 
-    return result;
+    return fdrain;
 }
 
 

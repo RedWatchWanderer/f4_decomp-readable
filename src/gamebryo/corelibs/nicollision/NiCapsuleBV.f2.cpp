@@ -49,21 +49,21 @@ bool NiCapsuleBV_CapsuleSphereTestIntersect(float fTime, const NiBoundingVolume&
                    const CollisionSphere* kABV1, const NiPoint3& end)
 {
     const NiPoint3 delta = end - kV0;
-    float movingTime;
+    float fS0;
     float targetTime;
-    float distanceSquared;
+    float fSqrDist;
     if (delta == NiPoint3_ZERO)
     {
-        distanceSquared = NiSqrDistance_Compute_NiPoint3_NiSegment(kABV1->center, capsule.Geometry().axis, movingTime);
+        fSqrDist = NiSqrDistance_Compute_NiPoint3_NiSegment(kABV1->center, capsule.Geometry().axis, fS0);
     }
     else
     {
         const Segment kSegment = {kABV1->center, delta * fTime};
-        distanceSquared = NiSqrDistance_Compute_NiSegment(kSegment, capsule.Geometry().axis, movingTime, targetTime);
+        fSqrDist = NiSqrDistance_Compute_NiSegment(kSegment, capsule.Geometry().axis, fS0, targetTime);
     }
 
-    const float radius = capsule.Geometry().radius + kABV1->radius;
-    return radius * radius >= distanceSquared;
+    const float fRadiusSum = capsule.Geometry().radius + kABV1->radius;
+    return fRadiusSum * fRadiusSum >= fSqrDist;
 }
 }   // namespace ns_NiCapsuleBV_CapsuleSphereTestIntersect
 
@@ -74,20 +74,20 @@ bool NiCapsuleBV::CapsuleCapsuleTestIntersect(float fTime,const NiBoundingVolume
  const NiCapsuleBV& a=static_cast<const NiCapsuleBV&>(kABV0);
  const NiCapsuleBV& b=static_cast<const NiCapsuleBV&>(kABV1);
  NiPoint3 velocity=kV1-kV0;
- float distance,fS0;
+ float fSqrDist,fS0;
  if(velocity==NiPoint3_ZERO) {
   float fS1;
-  distance=NiSqrDistance::Compute(a.m_kCapsule.m_kSegment,b.m_kCapsule.m_kSegment,fS0,fS1);
+  fSqrDist=NiSqrDistance::Compute(a.m_kCapsule.m_kSegment,b.m_kCapsule.m_kSegment,fS0,fS1);
  }else{
   float fP0,fP1;
   NiParallelogram kPgm;
   kPgm.m_kOrigin=b.m_kCapsule.m_kSegment.m_kOrigin;
   kPgm.m_kEdge0=b.m_kCapsule.m_kSegment.m_kDirection;
   kPgm.m_kEdge1=velocity*fTime;
-  distance=NiSqrDistance::Compute(a.m_kCapsule.m_kSegment,kPgm,fS0,fP0,fP1);
+  fSqrDist=NiSqrDistance::Compute(a.m_kCapsule.m_kSegment,kPgm,fS0,fP0,fP1);
  }
  float radius=a.m_kCapsule.m_fRadius+b.m_kCapsule.m_fRadius;
- return distance<=radius*radius;
+ return fSqrDist<=radius*radius;
 }
 
 

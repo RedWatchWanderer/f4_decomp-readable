@@ -350,13 +350,13 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self)
     __int64 v1009;
     __int64 v1010;
     __int64 v1011;
-    unsigned int v1012;
+    unsigned int emagicSchool;
     unsigned int v1013;
     unsigned int v1014;
     __int64 v1015;
     __int64 v1020;
     __int64 v1029;
-    __int64 v1030;
+    __int64 phead;
     __int64 v1031;
     __int64 v1032;
     __int64 v1033;
@@ -393,19 +393,19 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self)
     v1009 = (unsigned int)((unsigned int)0);
     v1010 = (__int64)((__int64)(self));
     v1011 = (unsigned int)((unsigned int)(v1009));
-    v1012 = (unsigned int)((unsigned int)(v1009));
+    emagicSchool = (unsigned int)((unsigned int)(v1009));
     do {
         v1013 = (unsigned int)((unsigned int)0);
-        v1014 = (unsigned int)(v1012);
+        v1014 = (unsigned int)(emagicSchool);
         v1015 = (__int64)(v1010);
         v1020 = (__int64)TESLevSpell_GetLeveledSpells_MagicSystem((__int64)(v1015), (int)((int)(v1014)), (int)((int)(v1013)));
         v1029 = (__int64)(v1020);
-        v1030 = (__int64)(v1020);
+        phead = (__int64)(v1020);
         if (v1020 != (__int64)0) {
             do {
                 v1031 = (__int64)(*(__int64*)((char*)(v1029)));
                 if (v1031 != (__int64)0) {
-                    bool notFound;
+                    bool baddIt;
                     if (v1011 == (__int64)0) {
                         if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
                             v1032 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
@@ -424,7 +424,7 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self)
                         } else {
                             v1011 = (__int64)(v1009);
                         }
-                        notFound = true;
+                        baddIt = true;
                     } else {
                         v1063 = (__int64)(v1011);
                         LocalL:;
@@ -432,9 +432,9 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self)
                             v1063 = (__int64)(*(__int64*)((char*)(v1063) + 8));
                             if (v1063 != (__int64)0) goto LocalL;
                         }
-                        notFound = (v1063 == (__int64)0);
+                        baddIt = (v1063 == (__int64)0);
                     }
-                    if (!notFound) goto LCopy;
+                    if (!baddIt) goto LCopy;
                     if ((__int64)*(__int64*)((char*)(v1011)) != v1009) {
                         if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
                             v1064 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
@@ -463,12 +463,12 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self)
                 LCopy:;
                 v1029 = (__int64)(*(__int64*)((char*)(v1029) + 8));
             } while (v1029 != (__int64)0);
-            if ((__int64)*(__int64*)((char*)(v1030) + 8) != v1009) {
+            if ((__int64)*(__int64*)((char*)(phead) + 8) != v1009) {
                 do {
-                    v1098 = (__int64)(*(__int64*)((char*)(v1030) + 8));
+                    v1098 = (__int64)(*(__int64*)((char*)(phead) + 8));
                     v1099 = (__int64)(*(__int64*)((char*)(v1098) + 8));
                     *(__int64*)((char*)(v1098) + 8) = (__int64)(v1009);
-                    v1100 = (__int64)(*(__int64*)((char*)(v1030) + 8));
+                    v1100 = (__int64)(*(__int64*)((char*)(phead) + 8));
                     if (v1100 != (__int64)0) {
                         v1101 = (__int64)(v1100);
                         BSSimpleList_SpellItem_dtor((__int64)(v1101));
@@ -482,11 +482,11 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self)
                         v1132 = (__int64)(v1100);
                         MemoryManager_Deallocate((__int64)(v1130), (__int64)(v1132), (int)((int)(v1131)));
                     }
-                    *(__int64*)((char*)(v1030) + 8) = (__int64)(v1099);
+                    *(__int64*)((char*)(phead) + 8) = (__int64)(v1099);
                 } while (v1099 != (__int64)0);
             }
-            v1146 = (__int64)(v1030);
-            *(__int64*)((char*)(v1030)) = (__int64)(v1009);
+            v1146 = (__int64)(phead);
+            *(__int64*)((char*)(phead)) = (__int64)(v1009);
             BSSimpleList_SpellItem_dtor((__int64)(v1146));
             if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
                 v1160 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
@@ -495,11 +495,11 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self)
             }
             v1175 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
             v1176 = (unsigned int)((unsigned int)0);
-            v1177 = (__int64)(v1030);
+            v1177 = (__int64)(phead);
             MemoryManager_Deallocate((__int64)(v1175), (__int64)(v1177), (int)((int)(v1176)));
         }
-        v1012 = (unsigned int)(v1012 + (unsigned int)1);
-    } while ((int)(v1012) < (int)5);
+        emagicSchool = (unsigned int)(emagicSchool + (unsigned int)1);
+    } while ((int)(emagicSchool) < (int)5);
     v1194 = (__int64)(v1011);
     return (__int64)(v1194);
 }
@@ -1220,13 +1220,13 @@ void BSSimpleList_SpellItem_RemoveAll(ItemList* list, NodeCallback apDeallocateF
 {
     while (list->head != NULL)
     {
-        ListNode* next = list->head->next;
+        ListNode* pkSave = list->head->next;
         list->head->next = NULL;
         if (apDeallocateFn != NULL)
             apDeallocateFn(list->head, apArg);
         else if (list->head != NULL)
             BSSimpleList_SpellItem_scalar_deleting_dtor(list->head, 1);
-        list->head = next;
+        list->head = pkSave;
     }
     list->current = NULL;
 }

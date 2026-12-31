@@ -261,12 +261,12 @@ bool Script_BuildMessageBoxStringFromParameters(const ScriptParameter *, const c
                    Script *apScript, ScriptLocals *apScriptLocals, void *,
                    unsigned *auiOffset, const char *apText, char *apBuffer,
                    size_t aBufferLength) {
-  short count = *reinterpret_cast<const short *>(apCompiledParams + *auiOffset);
+  short sVarCount = *reinterpret_cast<const short *>(apCompiledParams + *auiOffset);
   *auiOffset += sizeof(short);
   ScriptValue dValues[10] = {{}};
-  for (short i = 0; i < count; ++i) {
-    dValues[i].value = 0;
-    if (!Script_GetValue(&dValues[i].value, apCompiledParams, auiOffset, apRefObject, apContainer,
+  for (short n = 0; n < sVarCount; ++n) {
+    dValues[n].value = 0;
+    if (!Script_GetValue(&dValues[n].value, apCompiledParams, auiOffset, apRefObject, apContainer,
                        apScript, apScriptLocals, true))
       return false;
   }
@@ -440,15 +440,15 @@ extern uint32_t Script_m_iButtonOwner;                      // form id of the sc
 bool Cmd_GetButtonPressed_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    uint32_t ownerID;
+    uint32_t iRequester;
     if (apRefObject && !apRefObject->IsTemporary())
-        ownerID = apRefObject->m_formID;
+        iRequester = apRefObject->m_formID;
     else if (apScript)
-        ownerID = apScript->m_formID;
+        iRequester = apScript->m_formID;
     else
         return false;
 
-    if (Script_m_cButtonValue > -1 && ownerID == Script_m_iButtonOwner) {
+    if (Script_m_cButtonValue > -1 && iRequester == Script_m_iButtonOwner) {
         afReturnValue = Script_m_cButtonValue;
         Script_m_cButtonValue = -1;
         Script_m_iButtonOwner = 0;
@@ -820,8 +820,8 @@ bool Script_OnActivateFunction(const SCRIPT_PARAMETER* apParameters, const void*
                    unsigned int& auiOffset)
 {
     result = 0.0f;
-    TESForm* form = NULL;
-    if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &form))
+    TESForm* pActor = NULL;
+    if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pActor))
         return false;
     if (apRefObject)
     {
@@ -1491,8 +1491,8 @@ bool Script_SetSizeFunction(const ScriptParameter* apParameters, const uint8_t* 
         return extracted;
     }
 
-    if (Actor* actor = dynamic_cast<Actor*>(apRefObject)) {
-        if (ActorProcess* process = Actor_GetCharController(actor)) {
+    if (Actor* pActor = dynamic_cast<Actor*>(apRefObject)) {
+        if (ActorProcess* process = Actor_GetCharController(pActor)) {
             bhkCharacterController_SetSize(process, fvalue);
         }
     }
@@ -7132,9 +7132,9 @@ extern uint64_t pPlayer_2;
 void Script_SameFactionAsPC(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue)
 {
     uint8_t kdata[0x70];
-    uint64_t source = pPlayer_2;
+    uint64_t pTargActor = pPlayer_2;
     ConditionCheckParams_ctor_TESObjectREFR(kdata, apRefObject);
-    Script_SameFactionConditionFunction(kdata, source, 0, afReturnValue);
+    Script_SameFactionConditionFunction(kdata, pTargActor, 0, afReturnValue);
 }
 }   // namespace ns_Script_SameFactionAsPC
 
@@ -7148,9 +7148,9 @@ extern uint64_t pPlayer_2;
 void Script_SameRaceAsPC(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue)
 {
     uint8_t kdata[0x70];
-    uint64_t source = pPlayer_2;
+    uint64_t pTargActor = pPlayer_2;
     ConditionCheckParams_ctor_TESObjectREFR(kdata, apRefObject);
-    Script_SameRaceConditionFunction(kdata, source, 0, afReturnValue);
+    Script_SameRaceConditionFunction(kdata, pTargActor, 0, afReturnValue);
 }
 }   // namespace ns_Script_SameRaceAsPC
 
@@ -7164,9 +7164,9 @@ extern uint64_t pPlayer_2;
 void Script_SameSexAsPC(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue)
 {
     uint8_t kdata[0x70];
-    uint64_t source = pPlayer_2;
+    uint64_t pTargActor = pPlayer_2;
     ConditionCheckParams_ctor_TESObjectREFR(kdata, apRefObject);
-    Script_SameSexConditionFunction(kdata, source, 0, afReturnValue);
+    Script_SameSexConditionFunction(kdata, pTargActor, 0, afReturnValue);
 }
 }   // namespace ns_Script_SameSexAsPC
 
@@ -9204,9 +9204,9 @@ bool Cmd_SetFactionRank_Execute(const SCRIPT_PARAMETER* apParameters, const char
         return false;
 
     afReturnValue = 0;
-    Actor* actor = dynamic_cast<Actor*>(apRefObject);
-    if (actor && pFaction)
-        actor->SetFactionRank(pFaction, (int8_t)iRank);
+    Actor* pact = dynamic_cast<Actor*>(apRefObject);
+    if (pact && pFaction)
+        pact->SetFactionRank(pFaction, (int8_t)iRank);
     return true;
 }
 }   // namespace ns_Script_SetFactionRank
@@ -9230,9 +9230,9 @@ bool Cmd_ModFactionRank_Execute(const SCRIPT_PARAMETER* apParameters, const char
         return false;
 
     afReturnValue = 0;
-    Actor* actor = dynamic_cast<Actor*>(apRefObject);
-    if (actor && pFaction)
-        actor->ModFactionRank(pFaction, (int8_t)iModify, actor == pPlayer_2);
+    Actor* pact = dynamic_cast<Actor*>(apRefObject);
+    if (pact && pFaction)
+        pact->ModFactionRank(pFaction, (int8_t)iModify, pact == pPlayer_2);
     return true;
 }
 }   // namespace ns_Script_ModFactionRank
@@ -10849,12 +10849,12 @@ extern unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
 
 uint8_t Script_EvaluatePackageFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject)
 {
-    const uint64_t callResult1 = RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0);
-    if (!(callResult1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x10);
+    const uint64_t pactor = RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0);
+    if (!(pactor == 0)) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pactor + 0x10);
         if (!((static_cast<uint8_t>((value2 >> 11)) & 1) != 0)) {
             if (!((static_cast<uint8_t>((value2 >> 5)) & 1) != 0)) {
-                Actor_EvaluatePackage(callResult1, 0, 0);
+                Actor_EvaluatePackage(pactor, 0, 0);
                 return 1;
             }
             return 1;
@@ -10875,12 +10875,12 @@ extern unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
 
 uint8_t Script_ResetAIFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject)
 {
-    const uint64_t callResult1 = RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0);
-    if (!(callResult1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x10);
+    const uint64_t pactor = RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0);
+    if (!(pactor == 0)) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pactor + 0x10);
         if (!((static_cast<uint8_t>((value2 >> 11)) & 1) != 0)) {
             if (!((static_cast<uint8_t>((value2 >> 5)) & 1) != 0)) {
-                Actor_EvaluatePackage(callResult1, 0, 1);
+                Actor_EvaluatePackage(pactor, 0, 1);
                 return 1;
             }
             return 1;
@@ -11091,9 +11091,9 @@ bool Cmd_SetAlert_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iIsAlert))
         return false;
     if (apRefObject) {
-        Actor* actor = dynamic_cast<Actor*>(apRefObject);
-        if (actor)
-            actor->SetAlert(iIsAlert > 0);
+        Actor* pActor = dynamic_cast<Actor*>(apRefObject);
+        if (pActor)
+            pActor->SetAlert(iIsAlert > 0);
     }
     return true;
 }
@@ -12101,7 +12101,7 @@ bool Cmd_GetPlayerControlsDisabled_Execute(const SCRIPT_PARAMETER* apParameters,
     TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
     uint32_t& auiOffset)
 {
-    uint32_t controls = 0;
+    uint32_t ibit = 0;
     uint32_t imovement = 1;
     uint32_t iactivate = 1;
     uint32_t ifighting = 1;
@@ -12117,19 +12117,19 @@ bool Cmd_GetPlayerControlsDisabled_Execute(const SCRIPT_PARAMETER* apParameters,
         return false;
 
     if (imovement)
-        controls = 0x401;
+        ibit = 0x401;
     if (ifighting)
-        controls |= 0x40;
+        ibit |= 0x40;
     if (ilooking)
-        controls |= 0x2;
+        ibit |= 0x2;
     if (isneaking)
-        controls |= 0x80;
+        ibit |= 0x80;
     if (imenu)
-        controls |= 0x100;
+        ibit |= 0x100;
 
     ConditionCheckParams kdata;
     kdata.ConditionCheckParams_ctor_TESCondition();
-    Script_GetPlayerControlsDisabledConditionFunction(kdata, (void*)(uintptr_t)controls, 0, afReturnValue);
+    Script_GetPlayerControlsDisabledConditionFunction(kdata, (void*)(uintptr_t)ibit, 0, afReturnValue);
     return true;
 }
 }   // namespace ns_Script_GetPlayerControlsDisabledFunction
@@ -12766,15 +12766,15 @@ bool Cmd_GetCrime_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
 {
     result = 0;
     TESObjectREFR* pCriminal = 0;
-    int32_t crimeType = -1;
+    int32_t iCrime = -1;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pCriminal,
-            &crimeType))
+            &iCrime))
         return false;
 
     if (apRefObject) {
         ConditionCheckParams kdata;
         kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
-        return Script_GetCrimeConditionFunction(kdata, pCriminal, (void*)(intptr_t)crimeType, result);
+        return Script_GetCrimeConditionFunction(kdata, pCriminal, (void*)(intptr_t)iCrime, result);
     }
     return true;
 }
@@ -14461,12 +14461,12 @@ bool Cmd_HasLinkedRef_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& result, uint32_t& auiOffset)
 {
     result = 0;
-    BGSKeyword* keyword = 0;
-    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &keyword))
+    BGSKeyword* pkeyword = 0;
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pkeyword))
         return false;
     ConditionCheckParams kdata;
     kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
-    return Script_HasLinkedRefConditionFunction(kdata, keyword, 0, result);
+    return Script_HasLinkedRefConditionFunction(kdata, pkeyword, 0, result);
 }
 }   // namespace ns_Script_HasLinkedRefFunction
 
@@ -15382,9 +15382,9 @@ extern "C" void Actor_UnequipAll(void* self);
 extern "C" bool Script_UnequipAllFunction(void* apParameters, void* apCompiledParams, void* apRefObject)
 {
     if (apRefObject != nullptr) {
-        void* result = RTDynamicCast(apRefObject, nullptr, &TESObjectREFR_RTTI_Type_Descriptor, &Actor_RTTI_Type_Descriptor, 0);
-        if (result != nullptr) {
-            Actor_UnequipAll(result);
+        void* pactor = RTDynamicCast(apRefObject, nullptr, &TESObjectREFR_RTTI_Type_Descriptor, &Actor_RTTI_Type_Descriptor, 0);
+        if (pactor != nullptr) {
+            Actor_UnequipAll(pactor);
         }
     }
     return true;
@@ -15905,13 +15905,13 @@ bool Cmd_SetRestrained_Execute(const SCRIPT_PARAMETER* apParameters, const char*
         return false;
     }
     if (apRefObject) {
-        Actor* actor = dynamic_cast<Actor*>(apRefObject);
-        if (actor) {
+        Actor* pactor = dynamic_cast<Actor*>(apRefObject);
+        if (pactor) {
             if (iCount) {
-                Actor_SetRestrained(actor, true);
-                Actor_ClearPath(actor);
+                Actor_SetRestrained(pactor, true);
+                Actor_ClearPath(pactor);
             } else {
-                Actor_SetRestrained(actor, false);
+                Actor_SetRestrained(pactor, false);
             }
         }
     }

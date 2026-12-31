@@ -91,32 +91,32 @@ public:
 
 unsigned int Texture::FindIndexForTexture(BSGraphics::Texture* apTexture)
 {
-    unsigned int uiCount = BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame_uValue_str;
+    unsigned int maxNumberOfCubemapsPerFrameC = BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame_uValue_str;
     unsigned int uiOldestFrame = 0xffffffff;
-    bool bFound = false;
-    unsigned int uiIndex = 0xff;
+    bool bfound = false;
+    unsigned int bestIndex = 0xff;
 
-    for (unsigned int i = 0; i < uiCount && !bFound; ++i) {
+    for (unsigned int i = 0; i < maxNumberOfCubemapsPerFrameC && !bfound; ++i) {
         BSGraphics::Texture* pTexture = BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].pTexture;
         if (apTexture == pTexture) {
-            bFound = true;
-            uiIndex = i;
+            bfound = true;
+            bestIndex = i;
         } else if (pTexture == 0) {
             if (_InterlockedIncrement(&BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo[i]) == 1) {
-                bFound = true;
-                uiIndex = i;
+                bfound = true;
+                bestIndex = i;
             }
         } else if (BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].uiLastUsedFrame < uiOldestFrame) {
             if (_InterlockedIncrement(&BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo[i]) == 1) {
-                if (uiIndex < uiCount)
-                    _InterlockedExchange(&BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo[uiIndex], 0);
+                if (bestIndex < maxNumberOfCubemapsPerFrameC)
+                    _InterlockedExchange(&BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo[bestIndex], 0);
                 uiOldestFrame = BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].uiLastUsedFrame;
-                uiIndex = i;
+                bestIndex = i;
             }
         }
     }
 
-    return uiIndex;
+    return bestIndex;
 }
 }   // namespace ns_BSDFCompositeShaderEnvmapAccumulator_FindIndexForTexture
 
@@ -186,11 +186,11 @@ unsigned int Texture::AssignUsedTexture(BSGraphics::Texture* apTexture)
     {
         BSGraphics::Texture* current = BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
         unsigned int guard = 1;
-        bool allowed;
+        bool bIsCompatible;
 
         if (current != 0)
         {
-            allowed = apTexture->field28 == current->field28 &&
+            bIsCompatible = apTexture->field28 == current->field28 &&
                       apTexture->field2a == current->field2a &&
                       apTexture->field2d == current->field2d &&
                       apTexture->field2e == current->field2e &&
@@ -203,33 +203,33 @@ unsigned int Texture::AssignUsedTexture(BSGraphics::Texture* apTexture)
             {
                 uint32_t index = BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd[0];
                 UsedTextureEntry* candidateEntry = &BSDFCompositeShaderEnvmapAccumulator_sliceInfo[index];
-                BSGraphics::Texture* candidate = candidateEntry->texture;
-                if (candidate != 0)
-                    allowed = BSGraphics::Renderer::CheckCompatibleWithArray(apTexture, candidate);
+                BSGraphics::Texture* curTexture = candidateEntry->texture;
+                if (curTexture != 0)
+                    bIsCompatible = BSGraphics::Renderer::CheckCompatibleWithArray(apTexture, curTexture);
                 else
-                    allowed = apTexture->field2a == 0x80;
+                    bIsCompatible = apTexture->field2a == 0x80;
             }
             else
             {
-                allowed = apTexture->field2a == 0x80;
+                bIsCompatible = apTexture->field2a == 0x80;
             }
         }
 
         BSDFCompositeShaderEnvmapAccumulator_firstTextureAddedCount = guard;
 
-        if (allowed)
+        if (bIsCompatible)
         {
             unsigned int index = BSDFCompositeShaderEnvmapAccumulator_FindIndexForTexture(apTexture);
             result = index;
             if (index != 0xff)
             {
-                UsedTextureEntry* entry = &BSDFCompositeShaderEnvmapAccumulator_sliceInfo[index];
-                entry->creationFrame = BSShaderManager_St_uiFrameCount;
-                if (entry->texture != apTexture || entry->refCount != apTexture->uiRefCount)
+                UsedTextureEntry* cur = &BSDFCompositeShaderEnvmapAccumulator_sliceInfo[index];
+                cur->creationFrame = BSShaderManager_St_uiFrameCount;
+                if (cur->texture != apTexture || cur->refCount != apTexture->uiRefCount)
                 {
                     BSGraphics_gRenderer.IncRef(apTexture);
-                    entry->texture = apTexture;
-                    entry->refCount = apTexture->uiRefCount;
+                    cur->texture = apTexture;
+                    cur->refCount = apTexture->uiRefCount;
                     unsigned int slot = static_cast<unsigned int>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&BSDFCompositeShaderEnvmapAccumulator_currentTextureIdxValue), static_cast<long>(guard)));
                     BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd[slot] = index;
                 }
@@ -276,30 +276,30 @@ namespace BSDFCompositeShaderEnvmapAccumulator
 {
     void CopyPendingTexturesToArray()  // src: PC_PDB_2019 0x14289cb60
     {
-        const unsigned int textureCount = BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame_uValue_str;
-        const unsigned int pendingCount = BSDFCompositeShaderEnvmapAccumulator_currentTextureIdxValue;
+        const unsigned int maxNumberOfCubemapsPerFrameC = BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame_uValue_str;
+        const unsigned int nbTexturesToAdd = BSDFCompositeShaderEnvmapAccumulator_currentTextureIdxValue;
 
-        if (pendingCount)
+        if (nbTexturesToAdd)
         {
             if (!BSDFCompositeShaderEnvmapAccumulator_pTextureArray)
             {
                 BSGraphics::Texture* firstTexture = BSDFCompositeShaderEnvmapAccumulator_sliceInfo[BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd[0]].texture;
-                BSDFCompositeShaderEnvmapAccumulator_pTextureArray = BSGraphics_gRenderer.CreateTextureArrayEmpty(firstTexture, textureCount);
+                BSDFCompositeShaderEnvmapAccumulator_pTextureArray = BSGraphics_gRenderer.CreateTextureArrayEmpty(firstTexture, maxNumberOfCubemapsPerFrameC);
                 BSGraphics_gRenderer.IncRef(BSDFCompositeShaderEnvmapAccumulator_pTextureArray);
             }
 
-            for (unsigned int i = 0; i < pendingCount; ++i)
+            for (unsigned int i = 0; i < nbTexturesToAdd; ++i)
             {
                 const unsigned int index = BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd[i];
-                BSGraphics::Texture* texture = BSDFCompositeShaderEnvmapAccumulator_sliceInfo[index].texture;
-                BSGraphics_gRenderer.AddTextureToArray(texture, BSDFCompositeShaderEnvmapAccumulator_pTextureArray, index * 6);
-                BSGraphics_gRenderer.DecRef(texture);
+                BSGraphics::Texture* curTexture = BSDFCompositeShaderEnvmapAccumulator_sliceInfo[index].texture;
+                BSGraphics_gRenderer.AddTextureToArray(curTexture, BSDFCompositeShaderEnvmapAccumulator_pTextureArray, index * 6);
+                BSGraphics_gRenderer.DecRef(curTexture);
             }
 
             BSDFCompositeShaderEnvmapAccumulator_currentTextureIdxValue = 0;
         }
 
-        for (unsigned int i = 0; i < textureCount; ++i)
+        for (unsigned int i = 0; i < maxNumberOfCubemapsPerFrameC; ++i)
             _InterlockedExchange(&BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo[i], 0);
     }
 }

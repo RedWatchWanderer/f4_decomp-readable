@@ -2039,10 +2039,10 @@ template <class T, class Allocator>
 template <class A0>
 void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
 {
-    T* p = static_cast<T*>(this->data) + aiStartIndex;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) T(aP0);
-        ++p;
+        ::new (ploc) T(aP0);
+        ++ploc;
     }
 }
 
@@ -5406,11 +5406,11 @@ struct EntryOwner
 
 void BSTArray_DestructItems_AnimationSystemUtils(EntryOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    uint8_t* entry = owner->entries + ((uint64_t)aiStartIndex << 5);
+    uint8_t* ploc = owner->entries + ((uint64_t)aiStartIndex << 5);
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        AnimationSystemUtils_UtilsClipData_dtor(entry);
-        entry += 0x20;
+        AnimationSystemUtils_UtilsClipData_dtor(ploc);
+        ploc += 0x20;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_AnimationSystemUtils
@@ -6254,20 +6254,20 @@ void hknpSphereShape_init(void* rcx, void* rdx)
     uint8_t* basePtr = (uint8_t*)rcx + 0x30;
     __m128 xmm0 = *(__m128*)rdx;
     uint16_t offset = *((uint16_t*)(basePtr + 2));
-    uint8_t* __restrict destPtr = basePtr + offset;
+    uint8_t* __restrict vertices = basePtr + offset;
 
-    *(__m128*)(destPtr) = xmm0;
-    *(__m128*)(destPtr + 0x10) = xmm0;
-    *(__m128*)(destPtr + 0x20) = xmm0;
-    *(__m128*)(destPtr + 0x30) = xmm0;
+    *(__m128*)(vertices) = xmm0;
+    *(__m128*)(vertices + 0x10) = xmm0;
+    *(__m128*)(vertices + 0x20) = xmm0;
+    *(__m128*)(vertices + 0x30) = xmm0;
 
-    uint32_t* floatPtr = (uint32_t*)(destPtr + 0xc);
+    uint32_t* floatPtr = (uint32_t*)(vertices + 0xc);
     *floatPtr = 0x3f000000;
-    floatPtr = (uint32_t*)(destPtr + 0x1c);
+    floatPtr = (uint32_t*)(vertices + 0x1c);
     *floatPtr = 0x3f000000;
-    floatPtr = (uint32_t*)(destPtr + 0x2c);
+    floatPtr = (uint32_t*)(vertices + 0x2c);
     *floatPtr = 0x3f000000;
-    floatPtr = (uint32_t*)(destPtr + 0x3c);
+    floatPtr = (uint32_t*)(vertices + 0x3c);
     *floatPtr = 0x3f000000;
 }
 
@@ -6351,9 +6351,9 @@ void hkReferencedObject_setMemorySizeAndFlags(PackedFlags* flags, uint32_t high)
 {
     high <<= 16;
     for (;;) {
-        long old = flags->bits;
-        long updated = (old & 0xffff) | high;
-        if (_InterlockedCompareExchange(&flags->bits, updated, old) == old)
+        long oldVal = flags->bits;
+        long newVal = (oldVal & 0xffff) | high;
+        if (_InterlockedCompareExchange(&flags->bits, newVal, oldVal) == oldVal)
             break;
     }
 }

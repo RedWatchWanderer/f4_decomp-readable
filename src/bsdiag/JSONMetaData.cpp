@@ -716,27 +716,27 @@ public:
 // src: PC_PDB_2019 0x14296f8d0
 bool Value::GetIsTupleArrayType(Json::Value& arHelpData)
 {
-    bool isTuple = false;
+    bool bret = false;
     if (Json_Value_isMember_jsoncpp_2(&arHelpData, BGSJSONUtil_TYPE_JSON_NAME))
     {
-        const char* type = Json_Value_asCString(&Json_Value_operator_index_char_jsoncpp(&arHelpData, BGSJSONUtil_TYPE_JSON_NAME));
-        if (type)
+        const char* ptype = Json_Value_asCString(&Json_Value_operator_index_char_jsoncpp(&arHelpData, BGSJSONUtil_TYPE_JSON_NAME));
+        if (ptype)
         {
-            isTuple = _stricmp(type, BGSJSONUtil_TYPE_ARRAY_JSON_VALUE) == 0;
-            if (isTuple)
+            bret = _stricmp(ptype, BGSJSONUtil_TYPE_ARRAY_JSON_VALUE) == 0;
+            if (bret)
             {
                 if (Json_Value_isMember_jsoncpp_2(&arHelpData, BGSJSONUtil_TYPE_ARRAYTYPE_JSON_VALUE))
                 {
-                    type = Json_Value_asCString(&Json_Value_operator_index_char_jsoncpp(&arHelpData, BGSJSONUtil_TYPE_ARRAYTYPE_JSON_VALUE));
+                    ptype = Json_Value_asCString(&Json_Value_operator_index_char_jsoncpp(&arHelpData, BGSJSONUtil_TYPE_ARRAYTYPE_JSON_VALUE));
                 }
-                if (type)
+                if (ptype)
                 {
-                    isTuple = _stricmp(type, TYPE_TUPLE_JSON_VALUE) == 0;
+                    bret = _stricmp(ptype, TYPE_TUPLE_JSON_VALUE) == 0;
                 }
             }
         }
     }
-    return isTuple;
+    return bret;
 }
 }   // namespace ns_BGSJSONUtil_GetIsTupleArrayType
 
@@ -976,23 +976,23 @@ enum DataType
 // src: PC_PDB_2019 0x14296ff60
 DataType BGSJSONUtil_GetTypeFromHelpData(Json::Value& arHelpData)
 {
-	int result = 0;
+	int eret = 0;
 	if (arHelpData.isMember(P(BGSJSONUtil_TYPE_JSON_NAME)))
 	{
-		char const* s = arHelpData[P(BGSJSONUtil_TYPE_JSON_NAME)].asCString();
-		if (s)
+		char const* ptype = arHelpData[P(BGSJSONUtil_TYPE_JSON_NAME)].asCString();
+		if (ptype)
 		{
-			if (!_stricmp(s, P(TYPE_BOOLEAN_JSON_VALUE))) result = 1;
-			else if (!_stricmp(s, P(TYPE_FLOAT_JSON_VALUE))) result = 2;
-			else if (!_stricmp(s, P(TYPE_STRING_JSON_VALUE))) result = 3;
-			else if (!_stricmp(s, P(TYPE_INT_JSON_VALUE))) result = 4;
-			else if (!_stricmp(s, P(TYPE_UNSIGNED_JSON_VALUE))) result = 5;
-			else if (!_stricmp(s, P(TYPE_COLOR_JSON_VALUE))) result = 6;
-			else if (!_stricmp(s, P(TYPE_FILENAME_JSON_VALUE))) result = 7;
-			else if (!_stricmp(s, P(BGSJSONUtil_TYPE_ENUMERATION_JSON_VALUE))) result = 8;
+			if (!_stricmp(ptype, P(TYPE_BOOLEAN_JSON_VALUE))) eret = 1;
+			else if (!_stricmp(ptype, P(TYPE_FLOAT_JSON_VALUE))) eret = 2;
+			else if (!_stricmp(ptype, P(TYPE_STRING_JSON_VALUE))) eret = 3;
+			else if (!_stricmp(ptype, P(TYPE_INT_JSON_VALUE))) eret = 4;
+			else if (!_stricmp(ptype, P(TYPE_UNSIGNED_JSON_VALUE))) eret = 5;
+			else if (!_stricmp(ptype, P(TYPE_COLOR_JSON_VALUE))) eret = 6;
+			else if (!_stricmp(ptype, P(TYPE_FILENAME_JSON_VALUE))) eret = 7;
+			else if (!_stricmp(ptype, P(BGSJSONUtil_TYPE_ENUMERATION_JSON_VALUE))) eret = 8;
 		}
 	}
-	return (DataType)result;
+	return (DataType)eret;
 }
 }   // namespace ns_BGSJSONUtil_GetTypeFromHelpData
 #pragma pop_macro("P")
@@ -1183,10 +1183,10 @@ void BSTBTreePolicy_ClearEachImpl_Json(void* self, void* arFunctor, bool abFreeM
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_Json(self, base + 0x10, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x30);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x30);
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
@@ -1215,25 +1215,25 @@ extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node
 // Recursively releases a node and its children, either freeing or recycling it.
 void BSTBTreePolicy_ClearNode_Json(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* node = *appNode;
-    if (node != 0) {
-        unsigned int count = node->count;
-        if (count != 0) {
-            TreeNode** child = node->children;
+    TreeNode* pnode = *appNode;
+    if (pnode != 0) {
+        unsigned int uientry = pnode->count;
+        if (uientry != 0) {
+            TreeNode** ppcurr = pnode->children;
             do {
-                BSTBTreePolicy_ClearNode_Json(owner, child, arFunctor, abFreeMemory);
-                ++child;
-                --count;
-            } while (count != 0);
-            BSTBTreePolicy_ClearNode_Json(owner, child, arFunctor, abFreeMemory);
+                BSTBTreePolicy_ClearNode_Json(owner, ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
+                --uientry;
+            } while (uientry != 0);
+            BSTBTreePolicy_ClearNode_Json(owner, ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(owner, node);
+            BSTObjectArenaScrapAlloc_Deallocate(owner, pnode);
             owner->total -= 6;
         } else {
-            node->children[0] = owner->free_list;
-            node->count = 0;
-            owner->free_list = node;
+            pnode->children[0] = owner->free_list;
+            pnode->count = 0;
+            owner->free_list = pnode;
         }
     }
     *appNode = 0;
@@ -2039,17 +2039,17 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_Json(void* pool)
 {
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
+    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    if (presult != nullptr) {
         *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x30);
+            *reinterpret_cast<void**>(presult + 0x30);
     } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
+        presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
         *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
     }
-    *reinterpret_cast<void**>(node + 0x30) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
-    return node;
+    *reinterpret_cast<void**>(presult + 0x30) = nullptr;
+    *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
+    return presult;
 }
 
 // @f4 0x1429714b0  bscore/bstbtree.h:347

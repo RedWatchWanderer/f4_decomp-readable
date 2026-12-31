@@ -98,9 +98,9 @@ void LoadBinary(NiCollisionData* data, NiStream& kStream)
     NiCollisionObject_LoadBinary(data, kStream);
     CollisionLoadBinary(kStream, data->m_ePropagationMode);
     CollisionLoadBinary(kStream, data->m_eCollisionMode);
-    bool hasBound;
-    CollisionLoadBinary(kStream, hasBound);
-    if (hasBound) {
+    bool bABV;
+    CollisionLoadBinary(kStream, bABV);
+    if (bABV) {
         data->m_pkModelABV = NiBoundingVolume_CreateFromStream(kStream);
         data->m_pkWorldABV = data->m_pkModelABV->Create();
     }
@@ -633,25 +633,25 @@ public:
 
 int NiCollisionData::NiCollisionData_FindCollisionProcessing(Intersect* kIntr, uint32_t ePropagationMode1, uint32_t ePropagationMode2)
 {
-    int res1 = 0;
-    int res2 = 0;
-    bool run = true;
+    int iRet0 = 0;
+    int iRet1 = 0;
+    bool bExecCallback = true;
 
     if (!m_bAuxCallbacks && (ePropagationMode1 <= ::NiCollisionData::PROPAGATE_ON_FAILURE || ePropagationMode2 <= ::NiCollisionData::PROPAGATE_ON_FAILURE)) {
-        run = false;
+        bExecCallback = false;
     } else {
         if (kIntr->pkObj0) {
             SubObj* sub = kIntr->pkObj0->m_spCollisionObject;
             if (sub) {
                 CallbackFn fn = sub->fn;
                 if (fn) {
-                    res1 = fn(kIntr);
+                    iRet0 = fn(kIntr);
                 } else if (kIntr->pkRoot0) {
                     SubObj* objSub = kIntr->pkRoot0->m_spCollisionObject;
                     if (objSub) {
                         CallbackFn objFn = objSub->fn;
                         if (objFn) {
-                            res1 = objFn(kIntr);
+                            iRet0 = objFn(kIntr);
                         }
                     }
                 }
@@ -677,19 +677,19 @@ int NiCollisionData::NiCollisionData_FindCollisionProcessing(Intersect* kIntr, u
     kIntr->pkRoot0 = oldObjB;
     kIntr->pkRoot1 = oldObjA;
 
-    if (run) {
+    if (bExecCallback) {
         if (kIntr->pkObj0) {
             SubObj* sub = kIntr->pkObj0->m_spCollisionObject;
             if (sub) {
                 CallbackFn fn = sub->fn;
                 if (fn) {
-                    res2 = fn(kIntr);
+                    iRet1 = fn(kIntr);
                 } else if (kIntr->pkRoot0) {
                     SubObj* objSub = kIntr->pkRoot0->m_spCollisionObject;
                     if (objSub) {
                         CallbackFn objFn = objSub->fn;
                         if (objFn) {
-                            res2 = objFn(kIntr);
+                            iRet1 = objFn(kIntr);
                         }
                     }
                 }
@@ -706,10 +706,10 @@ int NiCollisionData::NiCollisionData_FindCollisionProcessing(Intersect* kIntr, u
     kIntr->pkRoot0 = oldObjA;
     kIntr->pkRoot1 = oldObjB;
 
-    if (res1 == 0 && res2 == 0) {
+    if (iRet0 == 0 && iRet1 == 0) {
         return 0;
     }
-    if (res1 == 1 || res2 == 1) {
+    if (iRet0 == 1 || iRet1 == 1) {
         return 1;
     }
     return 2;
@@ -742,9 +742,9 @@ struct NiBoundingVolume{virtual void LoadBinary();virtual void SaveBinary();virt
 struct NiCollisionData{void* vtable;void* field08;Object* scene;Point localVelocity;Point worldVelocity;void* field30;void* collision;NiBoundingVolume* target;void* field48;void* field50;void* field58;void* field60;void* field68;bool flag70,flag71;Object* NiCollisionData_FindAncestorWithCollisionData(Object*);void NiCollisionData_UpdateWorldData(Object*);};
 void NiCollisionData::NiCollisionData_UpdateWorldData(Object*){
  if(collision)target->Update(collision,scene->world);
- if(NiCollisionData_ms_bComputeWorldVelocity){Object* parent=scene->parent;if(parent){NiCollisionData* data=0;
- if(scene){Object* node=scene->parent;if(node){if(!node->collision)node=NiCollisionData_FindAncestorWithCollisionData(node);if(node)data=node->collision;}}
- if(data){worldVelocity=parent->world*localVelocity;worldVelocity+=data->worldVelocity;}else worldVelocity=parent->world*localVelocity;
+ if(NiCollisionData_ms_bComputeWorldVelocity){Object* pkParent=scene->parent;if(pkParent){NiCollisionData* pkParentData=0;
+ if(scene){Object* node=scene->parent;if(node){if(!node->collision)node=NiCollisionData_FindAncestorWithCollisionData(node);if(node)pkParentData=node->collision;}}
+ if(pkParentData){worldVelocity=pkParent->world*localVelocity;worldVelocity+=pkParentData->worldVelocity;}else worldVelocity=pkParent->world*localVelocity;
  }else worldVelocity=localVelocity;}
  flag71=flag70=true;
 }

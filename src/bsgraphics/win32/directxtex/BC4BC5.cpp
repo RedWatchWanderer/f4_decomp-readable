@@ -459,13 +459,13 @@ float DirectX::BC4_UNORM::DecodeFromIndex(unsigned long long uIndex) const
     if (uIndex == 1)
         return static_cast<float>(m_data[1]) * (1.0f / 255.0f);
 
-    float const value0 = static_cast<float>(m_data[0]) * (1.0f / 255.0f);
-    float const value1 = static_cast<float>(m_data[1]) * (1.0f / 255.0f);
+    float const fred_0 = static_cast<float>(m_data[0]) * (1.0f / 255.0f);
+    float const fred_1 = static_cast<float>(m_data[1]) * (1.0f / 255.0f);
 
     if (m_data[0] > m_data[1])
     {
         unsigned long long const step = uIndex - 1;
-        return (static_cast<float>(7 - step) * value0 + static_cast<float>(step) * value1) * (1.0f / 7.0f);
+        return (static_cast<float>(7 - step) * fred_0 + static_cast<float>(step) * fred_1) * (1.0f / 7.0f);
     }
 
     if (uIndex == 6)
@@ -475,7 +475,7 @@ float DirectX::BC4_UNORM::DecodeFromIndex(unsigned long long uIndex) const
         return 1.0f;
 
     unsigned long long const step = uIndex - 1;
-    return (static_cast<float>(5 - step) * value0 + static_cast<float>(step) * value1) * (1.0f / 5.0f);
+    return (static_cast<float>(5 - step) * fred_0 + static_cast<float>(step) * fred_1) * (1.0f / 5.0f);
 }
 }   // namespace ns_DirectX_BC4_UNORM_DecodeFromIndex
 

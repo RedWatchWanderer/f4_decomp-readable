@@ -284,7 +284,7 @@ char BSInputDevice_LoadButtonInfoFromStream(void* device, void* arStream)
 		buffer[0] = 0;
 		memset_2(&buffer[1], 0, 0x3ff);
 
-		int lineNumber = 1;
+		int uiFileLine = 1;
 		BSInputDevice_ClearButtonMap(device);
 
 		if (NiBinaryStream_GetLine(arStream, buffer, 0x400) != nullptr)
@@ -304,10 +304,10 @@ char BSInputDevice_LoadButtonInfoFromStream(void* device, void* arStream)
 					{
 						goto nextLine;
 					}
-					BSInputDevice_ParseFileLine(device, buffer, lineNumber);
+					BSInputDevice_ParseFileLine(device, buffer, uiFileLine);
 				}
 			nextLine:
-				++lineNumber;
+				++uiFileLine;
 			} while (NiBinaryStream_GetLine(arStream, buffer, 0x400) != nullptr);
 		}
 		return 1;
@@ -1264,18 +1264,18 @@ struct UintBSInputDevice_InputButtonEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSInputDevice_InputButtonEntry* UintBSInputDevice_InputButtonEntryKernel::GetNewEntry(UintBSInputDevice_InputButtonEntry* apTable)
 {
-    UintBSInputDevice_InputButtonEntry* entry = nullptr;
+    UintBSInputDevice_InputButtonEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSInputDevice
 
@@ -1302,18 +1302,18 @@ struct BSFixedStringCSUintEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringCSUintEntry* BSFixedStringCSUintEntryKernel::GetNewEntry(BSFixedStringCSUintEntry* apTable)
 {
-    BSFixedStringCSUintEntry* entry = nullptr;
+    BSFixedStringCSUintEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_uint
 

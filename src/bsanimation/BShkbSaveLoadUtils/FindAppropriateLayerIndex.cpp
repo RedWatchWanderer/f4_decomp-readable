@@ -40,16 +40,16 @@ namespace
     unsigned int FindAppropriateLayerIndex(const hkArray<hkbLayer*, hkContainerHeapAllocator>& arLayers,
                                            unsigned int aIndex, const BSFixedString& arLayersGeneratorName)
     {
-        const unsigned int uiNumLayers = arLayers.getSize();
-        unsigned int uiIndex = aIndex;
-        if (!(aIndex < uiNumLayers && IsLayerNamed(arLayers[aIndex], arLayersGeneratorName)))
-            uiIndex = (unsigned int)-1;
+        const unsigned int numLayers = arLayers.getSize();
+        unsigned int returnVal = aIndex;
+        if (!(aIndex < numLayers && IsLayerNamed(arLayers[aIndex], arLayersGeneratorName)))
+            returnVal = (unsigned int)-1;
 
-        for (unsigned int i = 0; uiIndex == (unsigned int)-1 && i < uiNumLayers; ++i)
+        for (unsigned int ui = 0; returnVal == (unsigned int)-1 && ui < numLayers; ++ui)
         {
-            if (IsLayerNamed(arLayers[i], arLayersGeneratorName))
-                uiIndex = i;
+            if (IsLayerNamed(arLayers[ui], arLayersGeneratorName))
+                returnVal = ui;
         }
-        return uiIndex;
+        return returnVal;
     }
 }

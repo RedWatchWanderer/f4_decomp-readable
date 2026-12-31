@@ -111,12 +111,12 @@ void BSNavmeshTriangle_Read(LoadedEntry* entry, BSPathingStreamRead& aStream)
 // src: PC_PDB_2019 0x14250fde0
 int BSNavmeshTriangle::Rotate(int aiManualDir)
 {
-    const bool bFirstEdge = (TriangleFlags & 1) != 0;
+    const bool bEdge0IsPortal = (TriangleFlags & 1) != 0;
     const bool bSecondEdge = (TriangleFlags & 2) != 0;
     const bool bThirdEdge = (TriangleFlags & 4) != 0;
-    const unsigned short usFirstTriangle = Triangles[0];
-    const unsigned short usSecondTriangle = Triangles[1];
-    const unsigned short usThirdTriangle = Triangles[2];
+    const unsigned short itriTemp0 = Triangles[0];
+    const unsigned short itriTemp1 = Triangles[1];
+    const unsigned short itriTemp2 = Triangles[2];
 
     if (((TriangleFlags & 0x10000) == 0 && aiManualDir != -1) || aiManualDir == 1)
     {
@@ -125,37 +125,37 @@ int BSNavmeshTriangle::Rotate(int aiManualDir)
         Vertices[1] = Vertices[2];
         Vertices[2] = usFirstVertex;
 
-        if (bFirstEdge)
+        if (bEdge0IsPortal)
         {
             TriangleFlags |= 4;
-            Triangles[2] = usFirstTriangle;  // Q14: Keep the store in both arms for register allocation.
+            Triangles[2] = itriTemp0;  // Q14: Keep the store in both arms for register allocation.
         }
         else
         {
             TriangleFlags &= ~4u;
-            Triangles[2] = usFirstTriangle;  // Q14: Keep the store in both arms for register allocation.
+            Triangles[2] = itriTemp0;  // Q14: Keep the store in both arms for register allocation.
         }
 
         if (bSecondEdge)
         {
             TriangleFlags |= 1;
-            Triangles[0] = usSecondTriangle;  // Q14: Keep the store in both arms for register allocation.
+            Triangles[0] = itriTemp1;  // Q14: Keep the store in both arms for register allocation.
         }
         else
         {
             TriangleFlags &= ~1u;
-            Triangles[0] = usSecondTriangle;  // Q14: Keep the store in both arms for register allocation.
+            Triangles[0] = itriTemp1;  // Q14: Keep the store in both arms for register allocation.
         }
 
         if (bThirdEdge)
         {
             TriangleFlags |= 2;
-            Triangles[1] = usThirdTriangle;  // Q14: Keep the store in both arms for register allocation.
+            Triangles[1] = itriTemp2;  // Q14: Keep the store in both arms for register allocation.
         }
         else
         {
             TriangleFlags &= ~2u;
-            Triangles[1] = usThirdTriangle;  // Q14: Keep the store in both arms for register allocation.
+            Triangles[1] = itriTemp2;  // Q14: Keep the store in both arms for register allocation.
         }
 
         if (TriangleFlags & 0x20000)
@@ -169,37 +169,37 @@ int BSNavmeshTriangle::Rotate(int aiManualDir)
         Vertices[1] = Vertices[0];
         Vertices[0] = usThirdVertex;
 
-        if (bFirstEdge)
+        if (bEdge0IsPortal)
         {
             TriangleFlags |= 2;
-            Triangles[1] = usFirstTriangle;  // Q14: Keep the store in both arms for register allocation.
+            Triangles[1] = itriTemp0;  // Q14: Keep the store in both arms for register allocation.
         }
         else
         {
             TriangleFlags &= ~2u;
-            Triangles[1] = usFirstTriangle;  // Q14: Keep the store in both arms for register allocation.
+            Triangles[1] = itriTemp0;  // Q14: Keep the store in both arms for register allocation.
         }
 
         if (bSecondEdge)
         {
             TriangleFlags |= 4;
-            Triangles[2] = usSecondTriangle;  // Q14: Keep the store in both arms for register allocation.
+            Triangles[2] = itriTemp1;  // Q14: Keep the store in both arms for register allocation.
         }
         else
         {
             TriangleFlags &= ~4u;
-            Triangles[2] = usSecondTriangle;  // Q14: Keep the store in both arms for register allocation.
+            Triangles[2] = itriTemp1;  // Q14: Keep the store in both arms for register allocation.
         }
 
         if (bThirdEdge)
         {
             TriangleFlags |= 1;
-            Triangles[0] = usThirdTriangle;  // Q14: Keep the store in both arms for register allocation.
+            Triangles[0] = itriTemp2;  // Q14: Keep the store in both arms for register allocation.
         }
         else
         {
             TriangleFlags &= ~1u;
-            Triangles[0] = usThirdTriangle;  // Q14: Keep the store in both arms for register allocation.
+            Triangles[0] = itriTemp2;  // Q14: Keep the store in both arms for register allocation.
         }
 
         if (TriangleFlags & 0x10000)

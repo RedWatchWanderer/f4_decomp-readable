@@ -4362,7 +4362,7 @@ void hknpHybridBroadPhaseUtils::update(hknpThreadContext*, HybridTree* tree, hkn
         }
 
         int numObjInChildTrees[2] = { 0, 0 };
-        int numOpenedInChild[2] = { 0, 0 };
+        int numObjOpened[2] = { 0, 0 };
         const HybridTree::Node* const* childLeaves[2] = {
             &leaves[tHelper.getLeftStartIdx(thisWork.m_tHelperIdx)],
             &leaves[tHelper.getRightStartIdx(thisWork.m_tHelperIdx)]
@@ -4411,7 +4411,7 @@ void hknpHybridBroadPhaseUtils::update(hknpThreadContext*, HybridTree* tree, hkn
                 if (uHelper.getAabb(leafIdx).m_max[majorAxis] > centerRPlus) {
                     const HybridTree::LeafData& leafData = tree->m_leafDatas[leafIdx];
                     fillKeysWithLeafData(leafData, &singleBodyBuffer[readBufferIdx][thisWork.m_bufferStartIdx + thisWork.m_numValidEntries]);
-                    numOpenedInChild[0] += leafData.m_numAabbs;
+                    numObjOpened[0] += leafData.m_numAabbs;
                     thisWork.m_numValidEntries += leafData.m_numAabbs;
                     tree->deallocateLeafDataIdx(leafIdx);
                     isOpened = 1;
@@ -4429,7 +4429,7 @@ void hknpHybridBroadPhaseUtils::update(hknpThreadContext*, HybridTree* tree, hkn
                 if (uHelper.getAabb(leafIdx).m_min[majorAxis] < centerR - centerMod) {
                     const HybridTree::LeafData& leafData = tree->m_leafDatas[leafIdx];
                     fillKeysWithLeafData(leafData, &singleBodyBuffer[readBufferIdx][thisWork.m_bufferStartIdx + thisWork.m_numValidEntries]);
-                    numOpenedInChild[1] += leafData.m_numAabbs;
+                    numObjOpened[1] += leafData.m_numAabbs;
                     thisWork.m_numValidEntries += leafData.m_numAabbs;
                     tree->deallocateLeafDataIdx(leafIdx);
                     isOpened = 1;
@@ -7157,49 +7157,49 @@ void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::castRay<RayCastVi
     if (tree->m_rootNodeIdx != INVALID_IDX)
     {
         hkInplaceArray<unsigned int, 128> stack;
-        unsigned int nodeIdx = rootNodeIdx;
+        unsigned int iIdx = rootNodeIdx;
 
         for (;;)
         {
-            const Node* node = &tree->m_nodeManager.m_nodes[nodeIdx];
+            const Node* node = &tree->m_nodeManager.m_nodes[iIdx];
             if (!node->isLeaf())
             {
-                const unsigned int child0 = node->getChildIdx(0);
-                const unsigned int child1 = node->getChildIdx(1);
-                const Node* node0 = &tree->m_nodeManager.m_nodes[child0];
-                const Node* node1 = &tree->m_nodeManager.m_nodes[child1];
+                const unsigned int iIdx0 = node->getChildIdx(0);
+                const unsigned int iIdx1 = node->getChildIdx(1);
+                const Node* node0 = &tree->m_nodeManager.m_nodes[iIdx0];
+                const Node* node1 = &tree->m_nodeManager.m_nodes[iIdx1];
 
                 hkAabb bounds0;
                 convertIntToFloatAabbIntSpace(node0->m_volume, bounds0);
                 hkAabb bounds1;
                 convertIntToFloatAabbIntSpace(node1->m_volume, bounds1);
                 hkSimdFloat32 near0;
-                const hkBool32 hit0 = hkcdIntersectRayAabb(rayInTreeSpace, bounds0, visitor.m_hitFraction, near0);
+                const hkBool32 intersect0 = hkcdIntersectRayAabb(rayInTreeSpace, bounds0, visitor.m_hitFraction, near0);
                 hkSimdFloat32 near1;
-                const hkBool32 hit1 = hkcdIntersectRayAabb(rayInTreeSpace, bounds1, visitor.m_hitFraction, near1);
+                const hkBool32 intersect1 = hkcdIntersectRayAabb(rayInTreeSpace, bounds1, visitor.m_hitFraction, near1);
 
-                if (hit0 & hit1)
+                if (intersect0 & intersect1)
                 {
                     if (near0.isLess(near1))
                     {
-                        nodeIdx = child0;
-                        stack.pushBack(child1);
+                        iIdx = iIdx0;
+                        stack.pushBack(iIdx1);
                     }
                     else
                     {
-                        nodeIdx = child1;
-                        stack.pushBack(child0);
+                        iIdx = iIdx1;
+                        stack.pushBack(iIdx0);
                     }
                     continue;
                 }
-                if (hit0)
+                if (intersect0)
                 {
-                    nodeIdx = child0;
+                    iIdx = iIdx0;
                     continue;
                 }
-                if (hit1)
+                if (intersect1)
                 {
-                    nodeIdx = child1;
+                    iIdx = iIdx1;
                     continue;
                 }
             }
@@ -7212,7 +7212,7 @@ void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::castRay<RayCastVi
 
             if (stack.getSize() == 0)
                 break;
-            nodeIdx = stack.back();
+            iIdx = stack.back();
             stack.popBack();
         }
     }
@@ -9491,7 +9491,7 @@ void hknpHybridBroadPhaseInternals::fullRebuild(hknpBody *bodies, unsigned char 
     HybridTree *tree = layers[layerIndex];
     hkLocalArray<unsigned> leafIndices(tree->leafCount);
     hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_collectLeaves(tree->root, tree, &leafIndices);
-    hkLocalArray<hknpBodyId> ids(tree->objectsPerLeaf * leafIndices.getSize());
+    hkLocalArray<hknpBodyId> bodyIndices(tree->objectsPerLeaf * leafIndices.getSize());
     for (int i = 0; i < leafIndices.getSize(); ++i) {
         unsigned iLeaf = tree->nodes[static_cast<int>(leafIndices[i])].leaf;
         int ib = 0;
@@ -9499,10 +9499,10 @@ void hknpHybridBroadPhaseInternals::fullRebuild(hknpBody *bodies, unsigned char 
         do {
             const PackedBodyBounds &bounds = tree->leaves[iLeaf].bounds[ib];
             hknpBodyId bIdx = {(unsigned(bounds.max[3]) << 16) | bounds.min[3]};
-            ids.pushBackUnchecked(bIdx);
+            bodyIndices.pushBackUnchecked(bIdx);
         } while (++ib < tree->leaves[iLeaf].count);
     }
-    hknpHybridBroadPhaseUtils_build(tree, bodies, ids.begin(), ids.getSize());
+    hknpHybridBroadPhaseUtils_build(tree, bodies, bodyIndices.begin(), bodyIndices.getSize());
 }
 }   // namespace ns_hknpHybridBroadPhaseInternals_fullRebuild
 

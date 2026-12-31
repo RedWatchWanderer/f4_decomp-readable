@@ -912,19 +912,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_uint_bool(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_bool
 
@@ -951,18 +951,18 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215CharEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleTESObjectREFRBSUntypedPointerHandle215CharEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215CharEntryKernel::BSTScatterTableKernel_GetNewEntry_BSPointerHandle_char(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215CharEntry* apTable)
 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215CharEntry* entry = nullptr;
+    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215CharEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPointerHandle_char
 
@@ -989,18 +989,18 @@ struct BSFixedStringTESFormEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringTESFormEntry* BSFixedStringTESFormEntryKernel::BSTScatterTableKernel_GetNewEntry_BSFixedString_TESForm(BSFixedStringTESFormEntry* apTable)
 {
-    BSFixedStringTESFormEntry* entry = nullptr;
+    BSFixedStringTESFormEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_TESForm
 
@@ -1027,18 +1027,18 @@ struct BSFixedStringBSTSmartPointerBSResource_StreamBSTSmartPointerIntrusiveRefC
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTSmartPointerBSResource_StreamBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerBSResource_StreamBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_Stream(BSFixedStringBSTSmartPointerBSResource_StreamBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSFixedStringBSTSmartPointerBSResource_StreamBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSFixedStringBSTSmartPointerBSResource_StreamBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Stream
 
@@ -3546,16 +3546,16 @@ void BSSimpleList_TESFile_Remove(ListNode* list, void* const* item, NodeDeleter 
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -3573,16 +3573,16 @@ void BSSimpleList_TESFile_Remove(ListNode* list, void* const* item, NodeDeleter 
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_TESFile_RemoveAll(node, 0);
+            BSSimpleList_TESFile_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }
@@ -3688,17 +3688,17 @@ struct Node {
 
 extern "C" void NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_RemoveAll(List* self)
 {
-    Node* node = static_cast<Node*>(self->head);
-    if (node != nullptr) {
+    Node* pkCurr = static_cast<Node*>(self->head);
+    if (pkCurr != nullptr) {
         do {
-            Node* cur = node;
-            node = node->next;
-            cur->unk10 = 0;
+            Node* pkDel = pkCurr;
+            pkCurr = pkCurr->next;
+            pkDel->unk10 = 0;
             if (MemoryManager_Instance_uiinitFence != 2U) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cur, false);
-        } while (node != nullptr);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkDel, false);
+        } while (pkCurr != nullptr);
     }
     self->count = 0;
     self->head = nullptr;
@@ -3777,9 +3777,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_Stream(Arg* a, Arg* b, Arg* c, Ar
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_Stream(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_Stream(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_Stream(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_Stream
 
@@ -4079,23 +4079,23 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_TESFile_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    ListNode* node = list->head;
-    if (node != NULL)
+    ListNode* pkNext = list->head;
+    if (pkNext != NULL)
     {
-        list->head = node->next;
-        list->current = node->item;
-        node->next = NULL;
+        list->head = pkNext->next;
+        list->current = pkNext->item;
+        pkNext->next = NULL;
 
         if (apDeallocateFn != NULL)
         {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            BSSimpleList_TESFile_RemoveAll(node, 0, 0);
+            BSSimpleList_TESFile_RemoveAll(pkNext, 0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
         }
     }
     else
@@ -4658,14 +4658,14 @@ void PointerArray::NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_SetSize
             firstFree = uiMaxSize;
         }
 
-        void** oldEntries = entries;
+        void** pSaveBase = entries;
         capacity = uiMaxSize;
         if (uiMaxSize)
         {
             entries = static_cast<void**>(NiMalloc_uint64(uiMaxSize * sizeof(*entries)));
             for (uint16_t index = 0; index < firstFree; ++index)
             {
-                entries[index] = oldEntries[index];
+                entries[index] = pSaveBase[index];
             }
             for (uint16_t index = firstFree; index < capacity; ++index)
             {
@@ -4676,7 +4676,7 @@ void PointerArray::NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_SetSize
         {
             entries = 0;
         }
-        NiFree_NiMemoryDefines(oldEntries);
+        NiFree_NiMemoryDefines(pSaveBase);
     }
 }
 }   // namespace ns_NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_SetSize
@@ -4717,14 +4717,14 @@ void NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_SetSize(PointerArra
         array->size = uiMaxSize;
     }
 
-    void** oldData = array->data;
+    void** pSaveBase = array->data;
     array->capacity = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
         array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = oldData[i];
+            array->data[i] = pSaveBase[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
             array->data[j] = 0;
     }
@@ -4733,7 +4733,7 @@ void NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_SetSize(PointerArra
         array->data = 0;
     }
 
-    NiFree_NiMemoryDefines(oldData);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_SetSize
 

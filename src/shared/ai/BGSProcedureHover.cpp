@@ -153,16 +153,16 @@ struct BGSProcessContext {
 
 extern "C" void BGSProcedureHover_InitExecState(void* self, BGSProcessContext* arContext)
 {
-    void* rdi = arContext->rExecState;
-    void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdi) + 8);
+    void* rexecState = arContext->rExecState;
+    void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rexecState) + 8);
     if (rcx != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(rcx);
         if (reinterpret_cast<bool(*)(void*)>(vtbl[0x13])(rcx)) {
             return;
         }
     }
-    BGSProcedureBase_AllocateLocation(self, arContext, 0, reinterpret_cast<uint8_t*>(rdi) + 8);
-    rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdi) + 8);
+    BGSProcedureBase_AllocateLocation(self, arContext, 0, reinterpret_cast<uint8_t*>(rexecState) + 8);
+    rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rexecState) + 8);
     if (rcx != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(rcx);
         if (reinterpret_cast<bool(*)(void*)>(vtbl[0x13])(rcx)) {

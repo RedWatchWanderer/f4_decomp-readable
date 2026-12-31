@@ -723,15 +723,15 @@ void __cdecl hknpMxContactSolverSetup::_buildContactJacobianForSingleManifold(
             invNum.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(numPointsSr);
             buildConfig->m_numPoints = num + 1;
             previousNormal.add(normalInWorldMx.getVector<0>());
-            hkVector4f delta;
-            delta.setSub(position.getVector<0>(), previousPos);
-            hkVector4f mu;
-            mu.setAddMul(previousPos, delta, invNum);
             hkVector4f delta_1;
-            delta_1.setSub(position.getVector<0>(), mu);
+            delta_1.setSub(position.getVector<0>(), previousPos);
+            hkVector4f mu;
+            mu.setAddMul(previousPos, delta_1, invNum);
+            hkVector4f delta;
+            delta.setSub(position.getVector<0>(), mu);
             // Q14: Compute the updated mean and second moment before writing either one.
             hkVector4f m2;
-            m2.setAddMul(buildConfig->m_M2, delta_1, delta);
+            m2.setAddMul(buildConfig->m_M2, delta, delta_1);
             buildConfig->m_contactAvgPosition = mu;
             buildConfig->m_M2 = m2;
             hkSimdFloat32 previousImpulses2;

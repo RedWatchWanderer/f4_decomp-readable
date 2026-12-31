@@ -1322,17 +1322,17 @@ struct List {
 
 extern "C" void ClearAvoidAreas(List* arpAvoidAreas)
 {
-    Node* node = arpAvoidAreas->head;
-    if (node != nullptr) {
+    Node* pcurr = arpAvoidAreas->head;
+    if (pcurr != nullptr) {
         do {
-            Node* cur = node;
-            node = node->next;
+            Node* todelete = pcurr;
+            pcurr = pcurr->next;
             if (MemoryManager_Instance_uiinitFence != 2U) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cur, false);
-        } while (node != nullptr);
-        arpAvoidAreas->head = node;
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, todelete, false);
+        } while (pcurr != nullptr);
+        arpAvoidAreas->head = pcurr;
     } else {
         arpAvoidAreas->head = nullptr;
     }
@@ -4871,26 +4871,26 @@ bool CheckShouldReactToDeadBody(Actor* apOwner, Actor* apTarget);
 // src: PC_PDB_2019 0x140e64d70
 bool CheckShouldListen(Actor* apOwner, Actor* apTarget)
 {
-    bool result = false;
+    bool breturn = false;
     if (CheckShouldSpectate(apOwner, apTarget))
-        result = true;
+        breturn = true;
     else if (CheckAggroRadius_Actor(apOwner, apTarget))
-        result = true;
+        breturn = true;
     else if (CheckShouldAggro(apOwner, apTarget))
-        result = true;
+        breturn = true;
     else if (CheckShouldHelp(apOwner, apTarget))
-        result = true;
+        breturn = true;
     else if (CheckShouldAvoid(apOwner, apTarget))
-        result = true;
+        breturn = true;
     else if (CheckShouldWarnToLeave(apOwner, apTarget))
-        result = true;
+        breturn = true;
     else if (CheckShouldCallTrespassAlarm_Actor(apOwner, apTarget))
-        result = true;
+        breturn = true;
     else if (CheckShouldArrest_Actor(apOwner, apTarget))
-        result = true;
+        breturn = true;
     else if (CheckShouldReactToDeadBody(apOwner, apTarget))
-        result = true;
-    return result;
+        breturn = true;
+    return breturn;
 }
 }   // namespace ns_CheckShouldListen
 
@@ -7265,10 +7265,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a BGSListForm; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_BGSListForm(Reader* reader, BGSListForm** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSListForm
 
@@ -8674,16 +8674,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_ActorKnowledge_operator_assign_AIProcess_High(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -8711,16 +8711,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_StandardDetectionListener_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -9686,16 +9686,16 @@ void ListNode::BSSimpleList_ObjectstoAcquire_AddTail(void* const& value, ListNod
     {
         return;
     }
-    ListNode* node = this;
-    while (node->next != NULL)
+    ListNode* pkCur = this;
+    while (pkCur->next != NULL)
     {
-        node = node->next;
+        pkCur = pkCur->next;
     }
-    if (node->item != NULL)
+    if (pkCur->item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            node->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -9703,10 +9703,10 @@ void ListNode::BSSimpleList_ObjectstoAcquire_AddTail(void* const& value, ListNod
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        node->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
         return;
     }
-    node->item = value;
+    pkCur->item = value;
 }
 }   // namespace ns_BSSimpleList_ObjectstoAcquire_AddTail
 
@@ -10257,9 +10257,9 @@ template <> class BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge> >, B
 void BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge> >, BSTArrayHeapAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     typedef BSTTuple<unsigned int, NiPointer<ActorKnowledge> > Element;
-    Element* first = static_cast<Element*>(data) + aiStartIndex;
+    Element* ploc = static_cast<Element*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
-        first[i].~Element();
+        ploc[i].~Element();
 }
 }   // namespace ns_BSTArray_DestructItems_ActorKnowledge
 
@@ -10302,11 +10302,11 @@ struct Owner_140e6c4b0 {
 
 void BSTArray_PathingCoverLocation_BSScrapArrayAllocator_DestructItems(Owner_140e6c4b0* owner, uint32_t index, uint32_t count)
 {
-    Item_140e6c4b0* item = owner->items + index;
+    Item_140e6c4b0* ploc = owner->items + index;
     for (uint32_t i = 0; i < count; ++i)
     {
-        item->unk00(0);
-        ++item;
+        ploc->unk00(0);
+        ++ploc;
     }
 }
 
@@ -10428,10 +10428,10 @@ struct PagedBuffer
 
 Position PagedBuffer::BSTObjectArena_End_AnimationSpeedInformationTypes() const
 {
-    unsigned char* where = start;
-    if (page && where >= page->data + 0x100 && page->next)
-        where = page->next->data;
-    return Position(where, 0);
+    unsigned char* pcurrPos = start;
+    if (page && pcurrPos >= page->data + 0x100 && page->next)
+        pcurrPos = page->next->data;
+    return Position(pcurrPos, 0);
 }
 
 // @f4 0x140e6c5e0  game/ai/AIProcess.h:789
@@ -10727,18 +10727,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSKeyword_AITimeStamp(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSKeyword_AITimeStamp
 
@@ -11112,16 +11112,16 @@ void BSSimpleList_Crime_Remove(ListNode* list, void** itemPointer, NodeCallback 
     if (second == 0 && list->item == 0)
         return;
     ListNode* previous = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == item)
+        if (pkFirst->item == item)
             break;
-        previous = node;
-        node = node->next;
-    } while (node);
-    if (node == 0)
+        previous = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (pkFirst == 0)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -11137,16 +11137,16 @@ void BSSimpleList_Crime_Remove(ListNode* list, void** itemPointer, NodeCallback 
         } else {
             list->item = 0;
         }    } else {
-        previous->next = node->next;
-        node->next = 0;
+        previous->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn) {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
             return;
         }
-        BSSimpleList_Crime_dtor(node);
+        BSSimpleList_Crime_dtor(pkFirst);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
     }
 }
 }   // namespace ns_BSSimpleList_Crime_Remove

@@ -337,12 +337,12 @@ public:
 void NiTransformController::SynchronizePoseInterpolator(NiInterpolator* pkInterp, unsigned short usIndex)
 {
     NiTransformInterpolator* pkTransformInterp = NiTransformInterpolator::DynamicCast(pkInterp);
-    NiAVObject* pkAVObject = (NiAVObject*)m_pkTarget;
+    NiAVObject* pkTarget = (NiAVObject*)m_pkTarget;
 
     NiQuaternion kRotate;
-    kRotate.FromRotation(pkAVObject->GetRotate());
-    NiQuatTransform kValue(pkAVObject->GetTranslate(), kRotate, pkAVObject->GetScale());
-    pkTransformInterp->SetPoseValue(kValue);
+    kRotate.FromRotation(pkTarget->GetRotate());
+    NiQuatTransform kTransform(pkTarget->GetTranslate(), kRotate, pkTarget->GetScale());
+    pkTransformInterp->SetPoseValue(kTransform);
 }
 }   // namespace ns_NiTransformController_SynchronizePoseInterpolator
 

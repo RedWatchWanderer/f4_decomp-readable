@@ -101,48 +101,48 @@ static __forceinline void SetPose(NiTransform &dest, const NiTransform &src)
 // src: PC_PDB_2019 0x141d7e3e0
 void bhkNPCollisionObjectBase::SetSceneGraphTransformAndNotify(const NiTransform &arTransf)
 {
-    NiAVObject *object = m_pkSceneObject;
-    if (!object)
+    NiAVObject *pobj = m_pkSceneObject;
+    if (!pobj)
         return;
     if (GetFlagBit(3))
     {
         NiTransform local;
         // Q14: Capture the parent once before initializing its inverse.
-        if (const NiAVObject *parent = object->m_pkParent)
+        if (const NiAVObject *pparent = pobj->m_pkParent)
         {
             NiTransform parentInvTransf;
             parentInvTransf.m_fScale = 1.0f;
-            InvertTransform(parentInvTransf, TransposePairs::Load(parent->m_kWorld));
+            InvertTransform(parentInvTransf, TransposePairs::Load(pparent->m_kWorld));
             SetPose(local, parentInvTransf * arTransf);
         }
         else
         {
             SetPose(local, arTransf);
         }
-        SetPose(object->m_kLocal, local);
+        SetPose(pobj->m_kLocal, local);
     }
-    unsigned changes = 0;
+    unsigned etf = 0;
     // Report translation and rotation independently unless every change is requested.
     if (bhkNPCollisionObjectBase_bAlwaysReportTransform)
     {
-        changes = 3;
+        etf = 3;
     }
     else
     {
         const float epsilon = 0.01f;
-        if (!object->m_kWorld.m_Rotate.CloseEnough(arTransf.m_Rotate, epsilon))
-            changes |= 2;
-        const NiPoint3 &current = object->m_kWorld.m_Translate;
+        if (!pobj->m_kWorld.m_Rotate.CloseEnough(arTransf.m_Rotate, epsilon))
+            etf |= 2;
+        const NiPoint3 &current = pobj->m_kWorld.m_Translate;
         const NiPoint3 &next = arTransf.m_Translate;
         if (fabsf(current.x - next.x) >= epsilon || fabsf(current.y - next.y) >= epsilon ||
             fabsf(current.z - next.z) >= epsilon)
-            changes |= 1;
+            etf |= 1;
     }
-    if (changes)
+    if (etf)
     {
-        SetPose(object->m_kWorld, arTransf);
+        SetPose(pobj->m_kWorld, arTransf);
         if (GetFlagBit(2) && bhkNPCollisionObjectBase_pTransChangeFunc)
-            bhkNPCollisionObjectBase_pTransChangeFunc(this, changes);
+            bhkNPCollisionObjectBase_pTransChangeFunc(this, etf);
     }
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -180,17 +180,17 @@ hknpMotionCinfo* bhkPhysicsSystem_GetMotionCinfo(RecordTable* table, uint32_t in
 // cursor, the record or the value is not usable.
 float bhkNPCollisionObject::GetMassFromSystemData()
 {
-    float result = 0.0f;
+    float fmass = 0.0f;
     uint32_t cursor = uiSystemBodyIdx;
-    hknpBodyCinfo* entry = bhkPhysicsSystem_GetBodyCinfo(spSystem, cursor);
-    uint32_t recordIndex = entry->m_motionId;
+    hknpBodyCinfo* bodyCInfo = bhkPhysicsSystem_GetBodyCinfo(spSystem, cursor);
+    uint32_t recordIndex = bodyCInfo->m_motionId;
     if (recordIndex != 0x7fffffffu) {
         hknpMotionCinfo* record = bhkPhysicsSystem_GetMotionCinfo(spSystem, recordIndex);
         if (record->m_inverseMass > 0.0f) {
-            record = bhkPhysicsSystem_GetMotionCinfo(spSystem, entry->m_motionId);
-            result = 1.0f / record->m_inverseMass;
+            record = bhkPhysicsSystem_GetMotionCinfo(spSystem, bodyCInfo->m_motionId);
+            fmass = 1.0f / record->m_inverseMass;
         }
     }
-    return result;
+    return fmass;
 }
 }

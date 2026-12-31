@@ -161,16 +161,16 @@ protected:
 // src: PC_PDB_2019 0x141c289d0
 bool NiBlendAccumTransformInterpolator::ReallocateArrays()
 {
-    uint8_t oldArraySize = arraySize;
-    bool reallocated = NiBlendInterpolator::ReallocateArrays();
-    if (reallocated) {
-        AccumArrayItem* newAccumArray = new AccumArrayItem[arraySize];
-        for (uint8_t i = 0; i < oldArraySize; i++) {
-            newAccumArray[i] = accumArray[i];
+    uint8_t ucOldArraySize = arraySize;
+    bool bReturn = NiBlendInterpolator::ReallocateArrays();
+    if (bReturn) {
+        AccumArrayItem* pkNewAccumArray = new AccumArrayItem[arraySize];
+        for (uint8_t uc = 0; uc < ucOldArraySize; uc++) {
+            pkNewAccumArray[uc] = accumArray[uc];
         }
         delete[] accumArray;
-        accumArray = newAccumArray;
+        accumArray = pkNewAccumArray;
     }
-    return reallocated;
+    return bReturn;
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_ReallocateArrays

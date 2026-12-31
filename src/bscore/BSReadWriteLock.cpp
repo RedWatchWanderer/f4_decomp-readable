@@ -177,21 +177,21 @@ struct BSReadWriteLock {
 // BSReadWriteLock::StartWriteLock
 void BSReadWriteLock::StartWriteLock()
 {
-    unsigned long currentThreadId = GetCurrentThreadId();
+    unsigned long uicurrentThread = GetCurrentThreadId();
 
-    if (uiWriterThread != currentThreadId) {
-        unsigned int spinCount = 0;
+    if (uiWriterThread != uicurrentThread) {
+        unsigned int sleeper = 0;
         while (_InterlockedCompareExchange((long*)&uiLock, BSReadWriteLock::kLockWrite | 1, 1) != 1) {
             unsigned long sleepMs;
-            if (spinCount < BSReadWriteLock::kFastSpinThreshold) {
-                ++spinCount;
+            if (sleeper < BSReadWriteLock::kFastSpinThreshold) {
+                ++sleeper;
                 sleepMs = 0;
             } else {
                 sleepMs = 1;
             }
             Sleep(sleepMs);
         }
-        uiWriterThread = (unsigned int)currentThreadId;
+        uiWriterThread = (unsigned int)uicurrentThread;
         _mm_mfence();
     }
 }

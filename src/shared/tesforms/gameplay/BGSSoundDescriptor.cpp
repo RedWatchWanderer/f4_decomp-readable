@@ -60,15 +60,15 @@ void BGSSoundDescriptor::BGSSoundDescriptor_Load(RecordReader* reader)
 {
     if (reader)
     {
-        const uint32_t tag = TESFile_GetTESChunk(reader);
+        const uint32_t cid = TESFile_GetTESChunk(reader);
         uint32_t savedManagerId;
-        if (tag == 'MANG')
+        if (cid == 'MANG')
         {
             savedManagerId = 0;
             TESFile_GetChunkData_uint(reader, &savedManagerId, sizeof(savedManagerId));
             pCategory = savedManagerId;
         }
-        else if (tag == 'MANS')
+        else if (cid == 'MANS')
         {
             TESFile_GetChunkData_uint(reader, &state, sizeof(state));
         }

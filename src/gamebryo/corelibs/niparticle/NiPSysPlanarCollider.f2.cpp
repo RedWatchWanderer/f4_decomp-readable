@@ -253,17 +253,17 @@ public:
 void NiPSysPlanarCollider::Update(float fTime, NiPSysData* pkData, unsigned short usCurParticle,
                                   NiPoint3* apVerts, NiPoint3* apNormals, NiColorA* apColors)
 {
-    NiParticleInfo& particle = pkData->m_pkParticleInfo[usCurParticle];
-    const NiPoint3& incoming = particle.QVelocity();
+    NiParticleInfo& pkCurParticle = pkData->m_pkParticleInfo[usCurParticle];
+    const NiPoint3& incoming = pkCurParticle.QVelocity();
     NiPoint3 correction = m_kPlane.m_kNormal;
-    float normalSpeed = incoming.Dot(correction);
-    correction *= -normalSpeed;
-    if (fTime == m_fCollisionTime && normalSpeed < 0.001f) {
-        particle.SetVelocity(incoming + correction);
+    float fDot = incoming.Dot(correction);
+    correction *= -fDot;
+    if (fTime == m_fCollisionTime && fDot < 0.001f) {
+        pkCurParticle.SetVelocity(incoming + correction);
     } else {
         correction *= 2.0f;
-        particle.SetVelocity(incoming + correction);
-        particle.SetVelocity(particle.QVelocity() * m_fBounce);
+        pkCurParticle.SetVelocity(incoming + correction);
+        pkCurParticle.SetVelocity(pkCurParticle.QVelocity() * m_fBounce);
     }
     NiPSysCollider::Update(fTime, pkData, usCurParticle, apVerts, apNormals, apColors);
 }

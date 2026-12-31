@@ -21,8 +21,8 @@ extern "C" bool NiPath_IsUniqueAbsolute(void* self)
     if (strstr(s, &str_empty_31) != nullptr) {
         return false;
     }
-    char buffer[0x110];
-    strcpy_s(buffer, 0x104, s);
+    char acTestStandardize[0x110];
+    strcpy_s(acTestStandardize, 0x104, s);
     return true;
 }
 
@@ -39,32 +39,32 @@ size_t NiPath_ConvertToRelative(char *relative, size_t capacity, const char *pat
   if (length >= 260)
     return 0;
 
-  char target[260];
-  char base[260];
-  strcpy_s(target, sizeof(target), path);
-  strcpy_s(base, sizeof(base), baseDirectory);
-  if (base[strlen(base) - 1] != '\\')
-    strcat_s(base, sizeof(base), "\\");
-  NiPath_RemoveDotDots(target);
-  NiPath_RemoveDotDots(base);
-  char *targetTail = NiPath_StripAbsoluteBase_NiPath_Win32(target);
-  char *baseTail = NiPath_StripAbsoluteBase_NiPath_Win32(base);
-  size_t rootLength = targetTail - target;
-  if (rootLength != size_t(baseTail - base))
+  char acAbsolutePath[260];
+  char acRelativeToHere[260];
+  strcpy_s(acAbsolutePath, sizeof(acAbsolutePath), path);
+  strcpy_s(acRelativeToHere, sizeof(acRelativeToHere), baseDirectory);
+  if (acRelativeToHere[strlen(acRelativeToHere) - 1] != '\\')
+    strcat_s(acRelativeToHere, sizeof(acRelativeToHere), "\\");
+  NiPath_RemoveDotDots(acAbsolutePath);
+  NiPath_RemoveDotDots(acRelativeToHere);
+  char *pcAbsoluteNoRoot = NiPath_StripAbsoluteBase_NiPath_Win32(acAbsolutePath);
+  char *pcRelativeNoRoot = NiPath_StripAbsoluteBase_NiPath_Win32(acRelativeToHere);
+  size_t dtRoot1Size = pcAbsoluteNoRoot - acAbsolutePath;
+  if (dtRoot1Size != size_t(pcRelativeNoRoot - acRelativeToHere))
     return 0;
-  if (_strnicmp(target, base, rootLength))
+  if (_strnicmp(acAbsolutePath, acRelativeToHere, dtRoot1Size))
     return 0;
 
   strcpy_s(relative, capacity, ".\\");
   char common[260];
-  strcpy_s(common, sizeof(common), baseTail);
+  strcpy_s(common, sizeof(common), pcRelativeNoRoot);
   length = strlen(common);
   if (length >= 1 && common[length - 1] == '\\')
     common[length - 1] = 0;
 
   char *separator;
   do {
-    if (_strnicmp(targetTail, common, strlen(common)) == 0)
+    if (_strnicmp(pcAbsoluteNoRoot, common, strlen(common)) == 0)
       break;
     strcat_s(relative, capacity, "..\\");
     separator = strrchr(common, '\\');
@@ -74,9 +74,9 @@ size_t NiPath_ConvertToRelative(char *relative, size_t capacity, const char *pat
       common[0] = 0;
   } while (separator);
   size_t prefix = strlen(common);
-  if (targetTail[prefix] == '\\')
+  if (pcAbsoluteNoRoot[prefix] == '\\')
     ++prefix;
-  strcat_s(relative, capacity, targetTail + prefix);
+  strcat_s(relative, capacity, pcAbsoluteNoRoot + prefix);
   return strlen(relative);
 }
 
@@ -92,23 +92,23 @@ size_t NiPath_ConvertToAbsolute(char *dst, size_t dstSize, const char *path)
     size_t nameLen = strlen(dst);
     size_t total = pathLen + nameLen + (addSep ? 1 : 0) + 1;
 
-    char buf[0x20a];
-    size_t bufLen;
+    char acAbsPath[0x20a];
+    size_t uiAbsBytes;
     if (total > 0x20a) {
-        buf[0] = 0;
-        bufLen = 0;
+        acAbsPath[0] = 0;
+        uiAbsBytes = 0;
     } else {
-        strcpy_s(buf, 0x20a, path);
+        strcpy_s(acAbsPath, 0x20a, path);
         if (addSep)
-            strcat_s(buf, 0x20a, str_empty_3);
-        strcat_s(buf, 0x20a, dst);
-        NiPath_RemoveDotDots(buf);
-        bufLen = strlen(buf);
+            strcat_s(acAbsPath, 0x20a, str_empty_3);
+        strcat_s(acAbsPath, 0x20a, dst);
+        NiPath_RemoveDotDots(acAbsPath);
+        uiAbsBytes = strlen(acAbsPath);
     }
 
-    if (bufLen < dstSize) {
-        strcpy_s(dst, dstSize, buf);
-        return bufLen;
+    if (uiAbsBytes < dstSize) {
+        strcpy_s(dst, dstSize, acAbsPath);
+        return uiAbsBytes;
     }
     dst[0] = 0;
     return 0;
@@ -124,10 +124,10 @@ extern "C" int NiPath_ConvertToAbsolute(void* aArg1, void* aArg2, const char* aB
 // Parses the request through a stack buffer.  src: reasoned name
 int NiPath_ConvertToAbsolute_2(void* aArg1, void* aArg2)
 {
-    char buffer[0x104];
-    if (!NiPath_GetCurrentWorkingDirectory(buffer, 0x104))
+    char acCWD[0x104];
+    if (!NiPath_GetCurrentWorkingDirectory(acCWD, 0x104))
         return 0;
-    return NiPath_ConvertToAbsolute(aArg1, aArg2, buffer);
+    return NiPath_ConvertToAbsolute(aArg1, aArg2, acCWD);
 }
 
 // @f4 0x141b3e250  gamebryo/corelibs/nisystem/NiPath.cpp:184
@@ -141,12 +141,12 @@ int NiPath_ConvertToAbsolute_2(void* aArg1, void* aArg2)
 unsigned __int64 NiPath::ConvertToAbsolute(char* pcAbsolutePath, unsigned __int64 stAbsBytes,
                                            char const* pcRelativePath, char const* pcRelativeToHere)
 {
-    unsigned __int64 uiHereLength = strlen(pcRelativeToHere);
-    bool bNeedSeparator = pcRelativeToHere[uiHereLength - 1] != '\\';
+    unsigned __int64 stLenRelativeToHere = strlen(pcRelativeToHere);
+    bool bInsertDelimiter = pcRelativeToHere[stLenRelativeToHere - 1] != '\\';
     unsigned __int64 uiRelativeLength = strlen(pcRelativePath);
 
-    unsigned __int64 uiTotalLength = uiHereLength + uiRelativeLength + (bNeedSeparator ? 1 : 0) + 1;
-    if (stAbsBytes < uiTotalLength)
+    unsigned __int64 stRequiredSize = stLenRelativeToHere + uiRelativeLength + (bInsertDelimiter ? 1 : 0) + 1;
+    if (stAbsBytes < stRequiredSize)
     {
         if (stAbsBytes)
             pcAbsolutePath[0] = 0;
@@ -154,7 +154,7 @@ unsigned __int64 NiPath::ConvertToAbsolute(char* pcAbsolutePath, unsigned __int6
     }
 
     strcpy_s(pcAbsolutePath, stAbsBytes, pcRelativeToHere);
-    if (bNeedSeparator)
+    if (bInsertDelimiter)
         strcat_s(pcAbsolutePath, stAbsBytes, "\\");
     strcat_s(pcAbsolutePath, stAbsBytes, pcRelativePath);
 
@@ -169,11 +169,11 @@ unsigned __int64 NiPath::ConvertToAbsolute(char* pcAbsolutePath, unsigned __int6
 void NiPath::RemoveSlashDotSlash(char* pcPath)
 {
     char acSlashDotSlash[4] = "\\.\\";
-    char* pcFound = strstr(pcPath, acSlashDotSlash);
-    while (pcFound)
+    char* pcNext = strstr(pcPath, acSlashDotSlash);
+    while (pcNext)
     {
-        strcpy_s(pcFound, strlen(pcFound), pcFound + 2);
-        pcFound = strstr(pcPath, acSlashDotSlash);
+        strcpy_s(pcNext, strlen(pcNext), pcNext + 2);
+        pcNext = strstr(pcPath, acSlashDotSlash);
     }
 }
 

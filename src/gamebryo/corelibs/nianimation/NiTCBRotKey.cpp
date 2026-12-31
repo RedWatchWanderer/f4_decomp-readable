@@ -379,12 +379,12 @@ void NiTCBRotKey::FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys
 
     NiTCBRotKey_CalculateDVals(keys, keys, reinterpret_cast<NiTCBRotKey*>(reinterpret_cast<uint8_t*>(keys) + 0x40));
 
-    unsigned int last = count - 1;
-    if (last <= 1)
+    unsigned int uiNumKeysM1 = count - 1;
+    if (uiNumKeysM1 <= 1)
         goto tail;
 
     NiTCBRotKey* current = keys;
-    uint64_t loopCount = static_cast<uint64_t>(last - 1);
+    uint64_t loopCount = static_cast<uint64_t>(uiNumKeysM1 - 1);
     do {
         NiTCBRotKey* next = reinterpret_cast<NiTCBRotKey*>(reinterpret_cast<uint8_t*>(current) + 0x40);
         NiTCBRotKey_CalculateDVals(next, current, reinterpret_cast<NiTCBRotKey*>(reinterpret_cast<uint8_t*>(current) + 0x80));
@@ -393,7 +393,7 @@ void NiTCBRotKey::FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys
     } while (loopCount != 0);
 
 tail:
-    NiTCBRotKey* tail = reinterpret_cast<NiTCBRotKey*>(reinterpret_cast<uint8_t*>(keys) + (static_cast<size_t>(last) << 6));
+    NiTCBRotKey* tail = reinterpret_cast<NiTCBRotKey*>(reinterpret_cast<uint8_t*>(keys) + (static_cast<size_t>(uiNumKeysM1) << 6));
     NiTCBRotKey* prev = reinterpret_cast<NiTCBRotKey*>(reinterpret_cast<uint8_t*>(keys) + (static_cast<size_t>(count - 2) << 6));
     NiTCBRotKey_CalculateDVals(tail, prev, tail);
 }
@@ -474,24 +474,24 @@ void NiTCBRotKey::CalculateDVals(const NiTCBRotKey* pPrev, const NiTCBRotKey* pN
 
     // the tension, continuity and bias factors
     float inverseSpan = 1.0f / (pNext->m_fTime - pPrev->m_fTime);
-    float tension = 1.0f - m_fTension;
-    float continuityLess = 1.0f - m_fContinuity;
-    float continuityMore = 1.0f + m_fContinuity;
+    float mt = 1.0f - m_fTension;
+    float mc = 1.0f - m_fContinuity;
+    float pc = 1.0f + m_fContinuity;
     float biasLess = 1.0f - m_fBias;
     float biasMore = 1.0f + m_fBias;
 
     // the outgoing tangent and the control quaternion after this key
-    float share = (m_fTime - pPrev->m_fTime) * inverseSpan;
-    float prevWeight = share * tension * continuityMore * biasMore;
-    float nextWeight = share * tension * continuityLess * biasLess;
-    NiQuaternion Tout = nextWeight * logNext + prevWeight * logPrev;
+    float adjVal = (m_fTime - pPrev->m_fTime) * inverseSpan;
+    float d0 = adjVal * mt * pc * biasMore;
+    float d1 = adjVal * mt * mc * biasLess;
+    NiQuaternion Tout = d1 * logNext + d0 * logPrev;
     m_A = m_quat * NiQuaternion::Exp(0.5f * (Tout - logNext));
 
     // the incoming tangent and the control quaternion before this key
-    share = (pNext->m_fTime - m_fTime) * inverseSpan;
-    prevWeight = share * tension * continuityLess * biasMore;
-    nextWeight = share * tension * continuityMore * biasLess;
-    NiQuaternion Tin = nextWeight * logNext + prevWeight * logPrev;
+    adjVal = (pNext->m_fTime - m_fTime) * inverseSpan;
+    d0 = adjVal * mt * mc * biasMore;
+    d1 = adjVal * mt * pc * biasLess;
+    NiQuaternion Tin = d1 * logNext + d0 * logPrev;
     m_B = m_quat * NiQuaternion::Exp(0.5f * (logPrev - Tin));
 }
 }   // namespace ns_NiTCBRotKey_CalculateDVals

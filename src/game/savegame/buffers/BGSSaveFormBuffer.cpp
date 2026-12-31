@@ -121,8 +121,8 @@ public:
 
 TESObjectREFR* BGSSaveFormBuffer::GetReference()
 {
-    TESForm* form = GetForm();
-    return form ? form->IsReference() : NULL;
+    TESForm* pform = GetForm();
+    return pform ? pform->IsReference() : NULL;
 }
 }   // namespace ns_BGSSaveFormBuffer_GetReference
 

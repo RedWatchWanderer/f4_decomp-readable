@@ -40,20 +40,20 @@ struct ScatterTableHeader
 // src: reasoned name (BSTScatterTable get_free_entry): walks down from the last free slot to the next unused one.
 ScatterTableEntry* ScatterTableHeader::GetFreeEntry(ScatterTableEntry* apTable)
 {
-    ScatterTableEntry* entry = 0;
+    ScatterTableEntry* presult = 0;
     if (freeCount)
     {
         uint32_t mask = capacity - 1;
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            ScatterTableEntry* candidate = &apTable[freeIndex];
-            if (!candidate->next)
-                entry = candidate;
-        } while (!entry);
+            ScatterTableEntry* pentry = &apTable[freeIndex];
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ScriptNode
 
@@ -69,19 +69,19 @@ struct HashEntry
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_VirtualMachine(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* found = 0;
+    HashEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* entry = &apTable[table->freeCursor];
-            if (!entry->next)
-                found = entry;
-        } while (!found);
+            HashEntry* pentry = &apTable[table->freeCursor];
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         table->freeCount = count - 1;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_VirtualMachine
 
@@ -97,19 +97,19 @@ struct HashEntry
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_AttachedScript(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* found = 0;
+    HashEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* entry = &apTable[table->freeCursor];
-            if (!entry->next)
-                found = entry;
-        } while (!found);
+            HashEntry* pentry = &apTable[table->freeCursor];
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         table->freeCount = count - 1;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_AttachedScript
 
@@ -136,18 +136,18 @@ struct UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusive
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCountEntry* UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Internal_EventRelay
 
@@ -158,7 +158,7 @@ namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_Object {
 HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_Object(HashTable* table, HashEntry* apTable)
 {
     const uint32_t freeCount = table->freeCount;
-    HashEntry* slot = 0;
+    HashEntry* presult = 0;
     if (freeCount)
     {
         const uint32_t mask = table->capacity - 1;
@@ -168,13 +168,13 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_Object(HashTable* table, Has
             const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
-            HashEntry* entry = apTable + index;
-            if (!entry->next)
-                slot = entry;
-        } while (!slot);
+            HashEntry* pentry = apTable + index;
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_Object
 
@@ -201,18 +201,18 @@ struct UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntry
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntry* UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Struct
 
@@ -239,18 +239,18 @@ struct UInt64UInt64EntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UInt64UInt64Entry* UInt64UInt64EntryKernel::GetNewEntry(UInt64UInt64Entry* apTable)
 {
-    UInt64UInt64Entry* entry = nullptr;
+    UInt64UInt64Entry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_BSTScatterTableHeapAllocator
 
@@ -386,17 +386,17 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_BSScript(void* pool)
 {
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
+    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    if (presult != nullptr) {
         *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x30);
+            *reinterpret_cast<void**>(presult + 0x30);
     } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
+        presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
         *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
     }
-    *reinterpret_cast<void**>(node + 0x30) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
-    return node;
+    *reinterpret_cast<void**>(presult + 0x30) = nullptr;
+    *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_BSScript
 
@@ -414,25 +414,25 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long reserved = ring->readReserveIndex;
+    long i = ring->readReserveIndex;
     for (;;) {
-        if (reserved == ring->publishIndex)
+        if (i == ring->publishIndex)
             return 0;
-        if (_InterlockedCompareExchange(&ring->readReserveIndex, reserved + 1, reserved) == reserved)
+        if (_InterlockedCompareExchange(&ring->readReserveIndex, i + 1, i) == i)
             break;
-        reserved = ring->readReserveIndex;
+        i = ring->readReserveIndex;
     }
-    void* item = ring->slots[reserved & 0xff];
-    ring->slots[reserved & 0xff] = 0;
-    long read = ring->readIndex;
+    void* pelement = ring->slots[i & 0xff];
+    ring->slots[i & 0xff] = 0;
+    long j = ring->readIndex;
     while (!ring->slots[ring->readIndex & 0xff]) {
         if (ring->readIndex == ring->readReserveIndex)
             break;
-        if (_InterlockedCompareExchange(&ring->readIndex, read + 1, read) != read)
+        if (_InterlockedCompareExchange(&ring->readIndex, j + 1, j) != j)
             break;
-        read = ring->readIndex;
+        j = ring->readIndex;
     }
-    return item;
+    return pelement;
 }
 
 // @f4 0x142767bb0  bscore/BSTScatterTable.h:148
@@ -664,10 +664,10 @@ bool Queue::BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_Pop(void* ou
         acquired = _InterlockedCompareExchange(&lock, 1, 0) == 0;
     } while (!acquired);
     _mm_mfence();
-    bool r = DoTryPop(out);
+    bool bResult = DoTryPop(out);
     _mm_mfence();
     _InterlockedCompareExchange(&lock, 0, 1);
-    return r;
+    return bResult;
 }
 
 // @f4 0x142767fe0  bssystem/BSTMessageQueue.h:298
@@ -777,9 +777,9 @@ template <class T>
 bool BSTCommonMessageQueue<T>::Push(const T& aMessage)
 {
     LockWord(queueLock);
-    bool pushed = DoTryPush(aMessage);
+    bool bResult = DoTryPush(aMessage);
     UnlockWord(queueLock);
-    return pushed;
+    return bResult;
 }
 
 // src: PC_PDB_2019 0x142768000
@@ -3401,9 +3401,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BSTSmartPointer_BSScript_Stack_BS
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_Stack(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSTSmartPointer_BSScript_Stack_BSScriptInternalVirtualMachine(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_BSTSmartPointer_BSScript_Stack_BSScriptInternalVirtualMachine(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_Stack
 
@@ -3421,9 +3421,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSScri
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_AttachedScript(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_AttachedScript
 
@@ -3441,9 +3441,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmartPointer_BSScript_B
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_EventRelay(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_EventRelay
 
@@ -5557,15 +5557,15 @@ struct BSTCommonMessageQueue_FunctionMessage_Vtbl {
 // src: PC_PDB_2019 0x14276c790
 bool BSTCommonMessageQueue_FunctionMessage::TryPush(const BSScript::Internal::FunctionMessage& aMessage)
 {
-    bool result = false;
+    bool bResult = false;
     bool acquired = _InterlockedCompareExchange(&uiLock, 1, 0) == 0;
     if (acquired) {
         _mm_mfence();
-        result = DoTryPush(aMessage);
+        bResult = DoTryPush(aMessage);
         _mm_mfence();
         _InterlockedCompareExchange(&uiLock, 0, 1);
     }
-    return result;
+    return bResult;
 }
 }   // namespace ns_BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_TryPush
 
@@ -5598,8 +5598,8 @@ extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128
     void* rcx = static_cast<uint8_t*>(self->unk1c80) + 0x1200;
     void* rax = BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(rcx);
     void* rdx = rax;
-    bool dil = (rax != nullptr);
-    if (dil) {
+    bool bresult = (rax != nullptr);
+    if (bresult) {
         if (rax != nullptr) {
             Stack* a = aMessage->pStack;
             *reinterpret_cast<Stack**>(rdx) = a;
@@ -5619,7 +5619,7 @@ extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128
         void* rcx2 = static_cast<uint8_t*>(self->unk1c80) + 0x800;
         BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(rcx2, rdx);
     }
-    return dil;
+    return bresult;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPush
 

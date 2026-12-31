@@ -43,33 +43,33 @@ bool NiBoolKey::GenInterp(float fTime, NiBoolKey* pkKeys, KeyType eType, unsigne
 	if (uiNumKeys == 1 || fTime == -3.402823466e+38f)
 		return pkKeys->m_bBool;
 
-	unsigned int uiIndex = uiLastIdx;
-	float fPrevTime = GetKeyAt(pkKeys, uiIndex, ucSize)->GetTime();
-	if (!(fTime >= fPrevTime)) {
-		fPrevTime = pkKeys->GetTime();
-		uiIndex = 0;
+	unsigned int uiLastIdxCopy = uiLastIdx;
+	float fLastTime = GetKeyAt(pkKeys, uiLastIdxCopy, ucSize)->GetTime();
+	if (!(fTime >= fLastTime)) {
+		fLastTime = pkKeys->GetTime();
+		uiLastIdxCopy = 0;
 	}
 
-	unsigned int uiNext = uiIndex + 1;
+	unsigned int uiNextIdx = uiLastIdxCopy + 1;
 	float fNextTime = 0.0f;
-	while (uiNext < uiNumKeys) {
-		fNextTime = GetKeyAt(pkKeys, uiNext, ucSize)->GetTime();
+	while (uiNextIdx < uiNumKeys) {
+		fNextTime = GetKeyAt(pkKeys, uiNextIdx, ucSize)->GetTime();
 		if (!(fTime > fNextTime))
 			break;
-		fPrevTime = fNextTime;
-		++uiNext;
-		++uiIndex;
+		fLastTime = fNextTime;
+		++uiNextIdx;
+		++uiLastIdxCopy;
 	}
-	if (uiNext >= uiNumKeys)
-		uiNext = uiNumKeys - 1;
+	if (uiNextIdx >= uiNumKeys)
+		uiNextIdx = uiNumKeys - 1;
 
-	NiBoolInterpFunction pfnInterp = NiAnimationKey_ms_interps_30[eType];
-	float fRatio = 1.0f;
-	if (fNextTime != fPrevTime)
-		fRatio = (fTime - fPrevTime) / (fNextTime - fPrevTime);
+	NiBoolInterpFunction interp = NiAnimationKey_ms_interps_30[eType];
+	float fNormTime = 1.0f;
+	if (fNextTime != fLastTime)
+		fNormTime = (fTime - fLastTime) / (fNextTime - fLastTime);
 
 	bool kResult;
-	pfnInterp(fRatio, GetKeyAt(pkKeys, uiIndex, ucSize), GetKeyAt(pkKeys, uiNext, ucSize), &kResult);
-	uiLastIdx = uiIndex;
+	interp(fNormTime, GetKeyAt(pkKeys, uiLastIdxCopy, ucSize), GetKeyAt(pkKeys, uiNextIdx, ucSize), &kResult);
+	uiLastIdx = uiLastIdxCopy;
 	return kResult;
 }

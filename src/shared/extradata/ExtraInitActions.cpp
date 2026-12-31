@@ -944,8 +944,8 @@ struct InitActionI
 
 void InitActionI::ForEach(EventPayload** arFunc)
 {
-	for (InitActionI* listener = this; listener; listener = listener->upNext)
-		listener->Notify((*arFunc)->data);
+	for (InitActionI* paction = this; paction; paction = paction->upNext)
+		paction->Notify((*arFunc)->data);
 }
 }   // namespace ns_InitActionI_ForEach_lambda_6acc13bd
 

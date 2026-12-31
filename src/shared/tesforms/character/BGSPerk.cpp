@@ -956,12 +956,12 @@ void BGSEntryPointPerkEntry_InitItem(BGSEntryPointPerkEntry* pThis, TESForm* apO
         TESCondition_InitItem(&pThis->m_pData[i], apOwner);
     if (pThis->m_pEffect != NULL)
     {
-        BGSEntryPointFunctionData* pNew = pThis->m_pEffect->Clone(pThis->ShouldRun());
-        if (pNew != NULL)
+        BGSEntryPointFunctionData* pconverted = pThis->m_pEffect->Clone(pThis->ShouldRun());
+        if (pconverted != NULL)
         {
             if (pThis->m_pEffect != NULL)
                 pThis->m_pEffect->DeleteThis(1);
-            pThis->m_pEffect = pNew;
+            pThis->m_pEffect = pconverted;
         }
         pThis->m_pEffect->Apply(apOwner);
     }
@@ -5066,11 +5066,11 @@ struct Owner
 
 void BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    ExtraInstanceData* element = (ExtraInstanceData*)((char*)owner->elements + (uint64_t)aiStartIndex * 40);
+    ExtraInstanceData* ploc = (ExtraInstanceData*)((char*)owner->elements + (uint64_t)aiStartIndex * 40);
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        element->unk00(0);
-        ++element;
+        ploc->unk00(0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems

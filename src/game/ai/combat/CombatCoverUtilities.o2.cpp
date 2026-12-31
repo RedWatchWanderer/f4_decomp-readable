@@ -4027,10 +4027,10 @@ public:
 
 void BSPathingStream_Trait_BSNavmeshInfo_Write_Object::BSPathingStream_Trait_BSNavmeshInfo_Write(const uint32_t* value)
 {
-    uint32_t v = 0;
+    uint32_t infoID = 0;
     if (value)
-        v = *value;
-    Set(v);
+        infoID = *value;
+    Set(infoID);
 }
 
 // @f4 0x1410222e0  bspathfinding/bspathingstreamhelper.h:161

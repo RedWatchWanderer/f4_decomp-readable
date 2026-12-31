@@ -84,8 +84,8 @@ BNetResult BSModsManager::CreateUGC(const BSUserContent& arContent, BSStringT<ch
     BNetResult eresult = static_cast<BNetResult>(4);
     arContentId.Clear();
     if (IsReady()) {
-        uint64_t reqId = CreateUGCAsync(arContent, std::bind(&BSModsManager::CreateUGCSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContentId));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = CreateUGCAsync(arContent, std::bind(&BSModsManager::CreateUGCSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContentId));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(7);

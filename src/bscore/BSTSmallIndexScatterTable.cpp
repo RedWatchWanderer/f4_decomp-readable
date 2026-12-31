@@ -109,10 +109,10 @@ uint32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t auiSize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    uint32_t* data = (uint32_t*)MemoryManager_Instance_cbuffer.Allocate((uint64_t)auiSize * sizeof(uint32_t), 0, false);
+    uint32_t* presult = (uint32_t*)MemoryManager_Instance_cbuffer.Allocate((uint64_t)auiSize * sizeof(uint32_t), 0, false);
     for (uint32_t i = 0; i < auiSize; ++i)
-        data[i] = 0xffffffff;
-    return data;
+        presult[i] = 0xffffffff;
+    return presult;
 }
 }   // namespace ns_BSTSmallIndexScatterTableUtil_NewTable
 

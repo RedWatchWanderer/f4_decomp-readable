@@ -64,8 +64,8 @@ public:
 BNetResult BSBNetAccountManager::VerifyCode(const char* apOTPCode) {
     BNetResult eresult = static_cast<BNetResult>(4);
     if (pPlatform && pPlatform->bInitialized) {
-        uint64_t reqId = VerifyCodeAsync(apOTPCode, std::bind(&BSBNetAccountManager::VerifyCodeSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = VerifyCodeAsync(apOTPCode, std::bind(&BSBNetAccountManager::VerifyCodeSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(6);

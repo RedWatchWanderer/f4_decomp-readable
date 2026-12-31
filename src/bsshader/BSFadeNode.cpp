@@ -571,9 +571,9 @@ void BSFadeNode_AddMovingSoundCallback(BSFlagObject* obj) {
     if (!obj)
         return;
     if (((uint32_t)(obj->flags >> 14) & 1) == 0) return;
-    BSFlagObject* related = obj->getRelated();
-    if (related)
-        related->flags |= (1ULL << 49);
+    BSFlagObject* pfadenode = obj->getRelated();
+    if (pfadenode)
+        pfadenode->flags |= (1ULL << 49);
 }
 
 // @f4 0x1427d2190  bsshader/BSFadeNode.cpp:303
@@ -789,12 +789,12 @@ public:
 // src: PC_PDB_2019 0x1427d2570
 BSFadeNode* BSFadeNode::FindParentFadeNode(NiAVObject* apObject)
 {
-    BSFadeNode* fadeNode = 0;
+    BSFadeNode* pfn = 0;
     while (apObject) {
-        fadeNode = apObject->GetFadeNode();
-        apObject = fadeNode ? 0 : apObject->GetParent();
+        pfn = apObject->GetFadeNode();
+        apObject = pfn ? 0 : apObject->GetParent();
     }
-    return fadeNode;
+    return pfn;
 }
 }   // namespace ns_BSFadeNode_FindParentFadeNode
 
@@ -1654,9 +1654,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 template<class T, class Allocator>
 // src: PC_PDB_2019 0x1427d3190
 void BSTArray<T, Allocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T;
 }
 
 template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned, unsigned);
@@ -1686,9 +1686,9 @@ template <> class BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAlloca
 void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     typedef BSFadeNode::FlattenedGeometryData Element;
-    Element* first = static_cast<Element*>(data) + aiStartIndex;
+    Element* ploc = static_cast<Element*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
-        first[i].~Element();
+        ploc[i].~Element();
 }
 }   // namespace ns_BSTArray_DestructItems_BSFadeNode
 

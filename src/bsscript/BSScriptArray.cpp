@@ -509,10 +509,10 @@ struct ArrayRecord {
 // the save game: the element index on the array's address.
 void BSScriptArray_lambda_b13012d6_operator_call(ArrayRecord* record, BSFixedString* arsError)
 {
-    unsigned __int64 elementId = record->source->vtbl->getElementId(record->source, record->formId);
+    unsigned __int64 uihandle = record->source->vtbl->getElementId(record->source, record->formId);
     char serrorText[0x400];
     FormatTextBuffer(serrorText, sizeof(serrorText), "Failed to write element %u on array 0x%016llX to save game",
-                     record->array->size, elementId);
+                     record->array->size, uihandle);
     *arsError = serrorText;
 }
 }   // namespace ns_BSScriptArray_lambda_b13012d6_operator_call
@@ -1120,11 +1120,11 @@ struct Owner
 
 void BSTArray_BSScript_Variable_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[aiStartIndex];
+    Entry* ploc = &owner->entries[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BSScript_Variable_Cleanup(entry);
-        ++entry;
+        BSScript_Variable_Cleanup(ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_DestructItems
@@ -1552,12 +1552,12 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_2f5407eb(ScrapAllocator*, size_t aiCount)
 {
-    const size_t bytes = aiCount * 32;
+    const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_2f5407eb
 

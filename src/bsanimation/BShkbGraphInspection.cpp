@@ -259,19 +259,19 @@ protected:
 // src: PC_PDB_2019 0x14172aa00
 bool SearchAllStateMachineChildrenFunctor::operator()(const hkbContext& arContext, hkbStateMachine& arStateMachine, RecursionParameters& arRecursionParams, BSScrapArray<StateRecursionData>& arNodesToRecurse)
 {
-    int numStates = arStateMachine.m_statesSize;
-    hkbBehaviorGraph* behavior = arContext.m_behavior;
-    if (arNodesToRecurse.size + numStates > arNodesToRecurse.capacity) {
-        arNodesToRecurse.Reserve(arNodesToRecurse.size + numStates);
+    int inumStates = arStateMachine.m_statesSize;
+    hkbBehaviorGraph* plocalBehavior = arContext.m_behavior;
+    if (arNodesToRecurse.size + inumStates > arNodesToRecurse.capacity) {
+        arNodesToRecurse.Reserve(arNodesToRecurse.size + inumStates);
     }
-    for (int i = 0; i < numStates; ++i) {
-        hkbStateMachine::StateInfo* state = arStateMachine.m_statesData[i];
+    for (int i = 0; i < inumStates; ++i) {
+        hkbStateMachine::StateInfo* rstateInfo = arStateMachine.m_statesData[i];
         hkbGenerator* generator = CheckStateInfo(arStateMachine, i);
         if (generator) {
             StateRecursionData data;
             data.pStateGenerator = generator;
-            data.pLocalBehavior = behavior;
-            data.iStateIDToActivate = state->m_stateId;
+            data.pLocalBehavior = plocalBehavior;
+            data.iStateIDToActivate = rstateInfo->m_stateId;
             data.usUserData = arRecursionParams.usUserData;
             arNodesToRecurse.Add(data);
         }
@@ -474,8 +474,8 @@ bool BShkbUtils_GraphInspection(const Query* query, WorldObject* object, QueryRe
 {
     QueryContext context;
     hkbContext_ctor_hkbCharacter(&context, object, 0, 0);
-    CollisionWorld* world = object->world;
-    const bool hit = world && BShkbUtils_GraphInspectionFromNode(query, result, &context, world);
+    CollisionWorld* pgraph = object->world;
+    const bool hit = pgraph && BShkbUtils_GraphInspectionFromNode(query, result, &context, pgraph);
     hkbContext_dtor(&context);
     return hit;
 }

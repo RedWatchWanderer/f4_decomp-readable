@@ -193,15 +193,15 @@ bool NiBlendQuaternionInterpolator_BlendValues(NiBlendQuaternionInterpolatorUpda
 // stores its value directly; several are weighted and blended; the time is remembered either way.
 bool Update(NiBlendQuaternionInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuaternion& value)
 {
-    bool result = false;
+    bool bReturnValue = false;
     if (interpolator->interpCount == 1) {
-        result = NiBlendQuaternionInterpolator_StoreSingleValue(interpolator, time, target, value);
+        bReturnValue = NiBlendQuaternionInterpolator_StoreSingleValue(interpolator, time, target, value);
     } else if (interpolator->interpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        result = NiBlendQuaternionInterpolator_BlendValues(interpolator, time, target, value);
+        bReturnValue = NiBlendQuaternionInterpolator_BlendValues(interpolator, time, target, value);
     }
     interpolator->lastTime = time;
-    return result;
+    return bReturnValue;
 }
 
 // @f4 0x141c32f60  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.cpp:36

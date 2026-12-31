@@ -1841,27 +1841,27 @@ int32_t DirectX_CopyImageInPlace(uint32_t options, ResourceSet* set)
     if (set->field_50 == 0) {
         return 0x80004005;
     }
-    ResourceEntry* entry = set->entries;
-    if (entry == 0) {
+    ResourceEntry* images = set->entries;
+    if (images == 0) {
         return 0x80004005;
     }
     int32_t flags = (options >> 1) & 1;
     if (options & 4) {
         flags |= 2;
     }
-    for (uint64_t i = 0; i < set->entryCount; ++i, ++entry) {
-        uint8_t* data = entry->data;
-        if (data == 0) {
+    for (uint64_t i = 0; i < set->entryCount; ++i, ++images) {
+        uint8_t* pPixels = images->data;
+        if (pPixels == 0) {
             return 0x80004003;
         }
-        uint64_t size = entry->elementSize;
-        for (uint64_t j = 0; j < entry->count; ++j) {
+        uint64_t rowPitch = images->elementSize;
+        for (uint64_t h = 0; h < images->count; ++h) {
             if (options & 4) {
-                DirectX_SwizzleScanline(data, size, data, size, set->sharedParam, flags);
+                DirectX_SwizzleScanline(pPixels, rowPitch, pPixels, rowPitch, set->sharedParam, flags);
             } else {
-                DirectX_CopyScanline(data, size, data, size, set->sharedParam, flags);
+                DirectX_CopyScanline(pPixels, rowPitch, pPixels, rowPitch, set->sharedParam, flags);
             }
-            data += size;
+            pPixels += rowPitch;
         }
     }
     return 0;

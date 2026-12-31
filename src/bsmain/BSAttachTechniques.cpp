@@ -778,18 +778,18 @@ struct BSFixedStringBSAttachTechniques_BSAttachTechniqueEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* BSFixedStringBSAttachTechniques_BSAttachTechniqueEntryKernel::GetNewEntry(BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* entries)
 {
-    BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* entry = nullptr;
+    BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x141cc12f0  bscore/BSTScatterTable.h:916

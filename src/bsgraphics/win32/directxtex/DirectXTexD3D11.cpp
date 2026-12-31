@@ -163,9 +163,9 @@ bool IsSupportedTexture(ID3D11Device* pDevice, const TexMetadata& metadata) {
         return false;
     }
 
-    const size_t width = metadata.width;
-    const size_t height = metadata.height;
-    const size_t depth = metadata.depth;
+    const size_t iWidth = metadata.width;
+    const size_t iHeight = metadata.height;
+    const size_t iDepth = metadata.depth;
     const size_t arraySize = metadata.arraySize;
 
     uint32_t formatSupport = 0;
@@ -176,19 +176,19 @@ bool IsSupportedTexture(ID3D11Device* pDevice, const TexMetadata& metadata) {
         if (!(formatSupport & D3D11_FORMAT_SUPPORT_TEXTURE1D)) {
             return false;
         }
-        if ((arraySize > 2048) || (width > 16384)) {
+        if ((arraySize > 2048) || (iWidth > 16384)) {
             return false;
         }
         if (fl < D3D_FEATURE_LEVEL_11_0) {
-            if ((arraySize > 512) || (width > 8192)) {
+            if ((arraySize > 512) || (iWidth > 8192)) {
                 return false;
             }
             if (fl < D3D_FEATURE_LEVEL_10_0) {
-                if ((arraySize > 1) || (width > 4096)) {
+                if ((arraySize > 1) || (iWidth > 4096)) {
                     return false;
                 }
                 if (fl < D3D_FEATURE_LEVEL_9_3) {
-                    if (width > 2048) {
+                    if (iWidth > 2048) {
                         return false;
                     }
                 }
@@ -201,11 +201,11 @@ bool IsSupportedTexture(ID3D11Device* pDevice, const TexMetadata& metadata) {
             if (!(formatSupport & D3D11_FORMAT_SUPPORT_TEXTURECUBE)) {
                 return false;
             }
-            if ((arraySize > 2048) || (width > 16384) || (height > 16384)) {
+            if ((arraySize > 2048) || (iWidth > 16384) || (iHeight > 16384)) {
                 return false;
             }
             if (fl < D3D_FEATURE_LEVEL_11_0) {
-                if ((arraySize > 512) || (width > 8192) || (height > 8192)) {
+                if ((arraySize > 512) || (iWidth > 8192) || (iHeight > 8192)) {
                     return false;
                 }
                 if (fl < D3D_FEATURE_LEVEL_10_1) {
@@ -214,11 +214,11 @@ bool IsSupportedTexture(ID3D11Device* pDevice, const TexMetadata& metadata) {
                     }
                 }
                 if (fl < D3D_FEATURE_LEVEL_10_0) {
-                    if ((width > 4096) || (height > 4096)) {
+                    if ((iWidth > 4096) || (iHeight > 4096)) {
                         return false;
                     }
                     if (fl < D3D_FEATURE_LEVEL_9_3) {
-                        if ((width > 512) || (height > 512)) {
+                        if ((iWidth > 512) || (iHeight > 512)) {
                             return false;
                         }
                     }
@@ -228,19 +228,19 @@ bool IsSupportedTexture(ID3D11Device* pDevice, const TexMetadata& metadata) {
             if (!(formatSupport & D3D11_FORMAT_SUPPORT_TEXTURE2D)) {
                 return false;
             }
-            if ((arraySize > 2048) || (width > 16384) || (height > 16384)) {
+            if ((arraySize > 2048) || (iWidth > 16384) || (iHeight > 16384)) {
                 return false;
             }
             if (fl < D3D_FEATURE_LEVEL_11_0) {
-                if ((arraySize > 512) || (width > 8192) || (height > 8192)) {
+                if ((arraySize > 512) || (iWidth > 8192) || (iHeight > 8192)) {
                     return false;
                 }
                 if (fl < D3D_FEATURE_LEVEL_10_0) {
-                    if ((arraySize > 1) || (width > 4096) || (height > 4096)) {
+                    if ((arraySize > 1) || (iWidth > 4096) || (iHeight > 4096)) {
                         return false;
                     }
                     if (fl < D3D_FEATURE_LEVEL_9_3) {
-                        if ((width > 2048) || (height > 2048)) {
+                        if ((iWidth > 2048) || (iHeight > 2048)) {
                             return false;
                         }
                     }
@@ -253,12 +253,12 @@ bool IsSupportedTexture(ID3D11Device* pDevice, const TexMetadata& metadata) {
         if (!(formatSupport & D3D11_FORMAT_SUPPORT_TEXTURE3D)) {
             return false;
         }
-        if ((arraySize > 1) || (width > 2048) || (height > 2048) || (depth > 2048)) {
+        if ((arraySize > 1) || (iWidth > 2048) || (iHeight > 2048) || (iDepth > 2048)) {
             return false;
         }
         if (fl < D3D_FEATURE_LEVEL_11_0) {
             if (fl < D3D_FEATURE_LEVEL_10_0) {
-                if ((width > 256) || (height > 256) || (depth > 256)) {
+                if ((iWidth > 256) || (iHeight > 256) || (iDepth > 256)) {
                     return false;
                 }
             }
@@ -413,11 +413,11 @@ long CreateTexture(ID3D11Device* pDevice, const Image* srcImages, size_t nimages
     }
 
     if (metadata.dimension == TEX_DIMENSION_TEXTURE3D) {
-        size_t d = metadata.depth;
-        if (!d) {
+        size_t depth = metadata.depth;
+        if (!depth) {
             return static_cast<long>(0x80070057u);
         }
-        if (d > 0xFFFFFFFFu) {
+        if (depth > 0xFFFFFFFFu) {
             return static_cast<long>(0x80070057u);
         }
         if (metadata.arraySize > 1) {
@@ -436,33 +436,33 @@ long CreateTexture(ID3D11Device* pDevice, const Image* srcImages, size_t nimages
             if (!img.pixels) {
                 return static_cast<long>(0x80004003u);
             }
-            const uint8_t* ptr = img.pixels + img.slicePitch;
-            for (size_t slice = 1; slice < d; ++slice) {
+            const uint8_t* pSlice = img.pixels + img.slicePitch;
+            for (size_t slice = 1; slice < depth; ++slice) {
                 size_t sidx = metadata.ComputeIndex(level, 0, slice);
                 if (sidx >= nimages) {
                     return static_cast<long>(0x80004005u);
                 }
-                const Image& simg = srcImages[sidx];
-                if (!simg.pixels) {
+                const Image& timg = srcImages[sidx];
+                if (!timg.pixels) {
                     return static_cast<long>(0x80004003u);
                 }
-                if (simg.pixels != ptr) {
+                if (timg.pixels != pSlice) {
                     return static_cast<long>(0x80004005u);
                 }
-                if (simg.format != metadata.format) {
+                if (timg.format != metadata.format) {
                     return static_cast<long>(0x80004005u);
                 }
-                if (simg.rowPitch != img.rowPitch || simg.slicePitch != img.slicePitch) {
+                if (timg.rowPitch != img.rowPitch || timg.slicePitch != img.slicePitch) {
                     return static_cast<long>(0x80004005u);
                 }
-                ptr = simg.pixels + img.slicePitch;
+                pSlice = timg.pixels + img.slicePitch;
             }
             initData.ptr[idx].pSysMem = img.pixels;
             initData.ptr[idx].SysMemPitch = static_cast<uint32_t>(img.rowPitch);
             initData.ptr[idx].SysMemSlicePitch = static_cast<uint32_t>(img.slicePitch);
             ++idx;
-            if (d > 1) {
-                d >>= 1;
+            if (depth > 1) {
+                depth >>= 1;
             }
         }
     } else {

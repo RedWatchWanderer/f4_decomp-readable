@@ -16,10 +16,10 @@
 
 bool BSParentVelocityModifier::IsEqual(NiObject* pkObject)
 {
-    bool bResult = NiPSysModifier::IsEqual(pkObject);
-    if (bResult)
-        bResult = static_cast<BSParentVelocityModifier*>(pkObject)->fDamping == fDamping;
-    return bResult;
+    bool bres = NiPSysModifier::IsEqual(pkObject);
+    if (bres)
+        bres = static_cast<BSParentVelocityModifier*>(pkObject)->fDamping == fDamping;
+    return bres;
 }
 
 // @f4 0x141cfc210  bsmain/BSParentVelocityModifier.cpp:78

@@ -428,11 +428,11 @@ private:
 // again among the items still in use; the single-interpolator shortcut and the weight sums are brought up to date.
 void NiBlendInterpolator::RemoveInterpInfo(unsigned char ucIndex)
 {
-    InterpArrayItem& item = m_pkInterpArray[ucIndex];
-    char priority = item.m_cPriority;
-    item.m_spInterpolator = 0;
+    InterpArrayItem& kItem = m_pkInterpArray[ucIndex];
+    char cPriority = kItem.m_cPriority;
+    kItem.m_spInterpolator = 0;
 
-    if (priority == m_cHighPriority || priority == m_cNextHighPriority)
+    if (cPriority == m_cHighPriority || cPriority == m_cNextHighPriority)
     {
         m_cHighPriority = m_cNextHighPriority = SCHAR_MIN;
         for (unsigned char other = 0; other < m_ucArraySize; other++)
@@ -610,16 +610,16 @@ uint8_t WeightedSelector::NiBlendInterpolator_GetHighestWeightedIndex() const
 	if (mode == 1)
 		return selected;
 	float bestWeight = 0.0f;
-	uint8_t best = 0xFF;
-	for (uint8_t i = 0; i < count; ++i) {
-		if (entries[i].object && entries[i].weight > bestWeight) {
-			best = i;
-			bestWeight = entries[i].weight;
+	uint8_t ucHighIndex = 0xFF;
+	for (uint8_t uc = 0; uc < count; ++uc) {
+		if (entries[uc].object && entries[uc].weight > bestWeight) {
+			ucHighIndex = uc;
+			bestWeight = entries[uc].weight;
 		}
 	}
-	if (best == 0xFF)
+	if (ucHighIndex == 0xFF)
 		return 0xFF;
-	return best;
+	return ucHighIndex;
 }
 
 // @f4 0x141c2a770  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:702

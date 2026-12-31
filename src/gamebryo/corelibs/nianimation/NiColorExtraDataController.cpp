@@ -346,14 +346,14 @@ void NiColorInterpolator_SetPoseValue(NiInterpolator* interpolator, NiColorA val
 // interpolator (when it is a NiColorInterpolator) the extra data's current color as its pose value.
 void NiColorExtraDataController_SynchronizePoseInterpolator(NiColorExtraDataController* controller, NiInterpolator* pkInterp)
 {
-    NiInterpolator* color;
+    NiInterpolator* pkColorInterp;
     if (!pkInterp) {
-        color = 0;
+        pkColorInterp = 0;
     } else {
         bool kind = IsKindOf(&NiColorInterpolator_ms_RTTI, pkInterp);
-        color = kind ? pkInterp : 0;
+        pkColorInterp = kind ? pkInterp : 0;
     }
-    NiColorInterpolator_SetPoseValue(color, controller->m_spExtraData->color);
+    NiColorInterpolator_SetPoseValue(pkColorInterp, controller->m_spExtraData->color);
 }
 }   // namespace ns_NiColorExtraDataController_SynchronizePoseInterpolator
 

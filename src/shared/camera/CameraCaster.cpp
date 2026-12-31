@@ -5833,18 +5833,18 @@ NiPoint2 CameraCollisionRigImpl::CameraCollisionRigImpl_CalculateAdjustment() {
   CameraCollisionRigImpl_ProcessSamples(this);
   if (eSampleState == 2) {
     NiPoint2 adjustment = NiPoint2_ZERO;
-    float count = 0.0f;
+    float ftotalSampleWeight = 0.0f;
     for (unsigned row = 0; row < 4; ++row) {
       for (unsigned column = 0; column < 5; ++column) {
         if (!(fractions[row][column] < 1.0f)) {
           adjustment.x += CameraCollisionRigImpl_fStartColOffsetRad + CameraCollisionRigImpl_fColSpreadRad * column;
           adjustment.y += CameraCollisionRigImpl_fStartRowOffsetRad + CameraCollisionRigImpl_fRowSpreadRad * row;
-          count += 1.0f;
+          ftotalSampleWeight += 1.0f;
         }
       }
     }
-    if (count > 0.0f) {
-      float scale = 1.0f / count;
+    if (ftotalSampleWeight > 0.0f) {
+      float scale = 1.0f / ftotalSampleWeight;
       adjustment.x *= scale;
       adjustment.y *= scale;
     }

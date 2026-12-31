@@ -255,12 +255,12 @@ void BSTBTreePolicy_ClearEachImpl_BSFastNavmeshTriLocation_3(TraversalState* sta
     BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(state, &state->root, arFunctor, abFreeMemory);
     if (abFreeMemory)
     {
-        TraversalNode* pending = state->allocatedNodes;
-        while (pending)
+        TraversalNode* pavail = state->allocatedNodes;
+        while (pavail)
         {
-            TraversalNode* node = pending;
-            pending = node->next;
-            BSTObjectArenaHeapAlloc_Deallocate(state, node);
+            TraversalNode* pcurr = pavail;
+            pavail = pcurr->next;
+            BSTObjectArenaHeapAlloc_Deallocate(state, pcurr);
         }
     }
     state->status = 0;
@@ -352,9 +352,9 @@ template<> template<>
 void BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::ConstructItems<const BSFastNavmeshTriLocation&>(
     unsigned aiStartIndex, unsigned aiCount, const BSFastNavmeshTriLocation& aP0)
 {
-    BSFastNavmeshTriLocation* next = static_cast<BSFastNavmeshTriLocation*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSFastNavmeshTriLocation(aP0);
+    BSFastNavmeshTriLocation* ploc = static_cast<BSFastNavmeshTriLocation*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSFastNavmeshTriLocation(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSFastNavmeshTriLocation
 
@@ -935,7 +935,7 @@ bool AStarSearch_BSFastNavmeshTriLocation_void_3_Search_BSTArrayHeapAllocator(Un
 {
     self->unk160 = BSPathManagerUtils_QIsTaskletThread();
     AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStart(self);
-    bool result;
+    bool bretValue;
     void* item;
     do {
         if (!self->unk118 || (self->unk130 && BSPrecisionTimer_GetTimer() - self->unk128 > self->unk130))
@@ -943,20 +943,20 @@ bool AStarSearch_BSFastNavmeshTriLocation_void_3_Search_BSTArrayHeapAllocator(Un
     } while (!AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep(self));
     item = self->unk110;
     if (item) {
-        result = true;
+        bretValue = true;
         goto process;
     }
 timeout:
     if (abReturnBestPathIfFailed) {
         item = self->unk110;
-        result = false;
+        bretValue = false;
     } else {
         return false;
     }
 process:
     if (item && !self->unk118)
         AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_3(self, item, aReturnArray, aReturnLinkArray);
-    return result;
+    return bretValue;
 }
 }   // namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_Search_BSTArrayHeapAllocator
 
@@ -1822,13 +1822,13 @@ struct TimedBuckets
 void TimedBuckets::AStarQueue_BSFastNavmeshTriLocation_void_AddNode(TimedNode* apNode)
 {
     float end = apNode->start + apNode->duration;
-    unsigned int bucket;
+    unsigned int ibucket;
     if (end >= span) {
-        bucket = 19;
+        ibucket = 19;
     } else {
-        bucket = static_cast<unsigned int>(static_cast<__int64>(end * 19.0f / span));
+        ibucket = static_cast<unsigned int>(static_cast<__int64>(end * 19.0f / span));
     }
-    TimedNode** link = &buckets[bucket];
+    TimedNode** link = &buckets[ibucket];
     if (*link) {
         do {
             TimedNode* node = *link;
@@ -2920,20 +2920,20 @@ extern Object* BSTObjectArenaHeapAlloc_Allocate(Container* container, uint32_t s
 
 Object* BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_3(Container* container)
 {
-    Object* object = container->unknown010;
-    if (object != NULL)
+    Object* presult = container->unknown010;
+    if (presult != NULL)
     {
-        container->unknown010 = object->unknown540;
+        container->unknown010 = presult->unknown540;
     }
     else
     {
         Object* allocated = BSTObjectArenaHeapAlloc_Allocate(container, 0x800);
         container->unknown004 += 0x54;
-        object = allocated;
+        presult = allocated;
     }
-    object->unknown540 = NULL;
-    object->unknown7e8 = 0;
-    return object;
+    presult->unknown540 = NULL;
+    presult->unknown7e8 = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_3
 
@@ -3175,12 +3175,12 @@ extern "C" void BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Swap(voi
 // src: reasoned name; flag predicate over two one-byte flag sets.
 bool TraversalFlagsAreCompatible(uint8_t c, uint8_t d)
 {
-    bool notC4 = !((c >> 4) & 1);
-    bool c3 = ((c >> 3) & 1) != 0;
+    bool bactorCanTraverseNoLargeCreature = !((c >> 4) & 1);
+    bool bactorCanTraverseFloat = ((c >> 3) & 1) != 0;
     bool c1 = ((c >> 1) & 1) != 0;
-    bool d0 = (d & 1) != 0;
-    bool d2 = ((d >> 2) & 1) != 0;
+    bool bnavmeshIsNoLargeCreature = (d & 1) != 0;
+    bool bnavmeshIsWater = ((d >> 2) & 1) != 0;
     bool d4 = (d & 0x10) != 0;
 
-    return (!d4 || c3) && (!d0 || notC4) && (!d2 || c1 || c3);
+    return (!d4 || bactorCanTraverseFloat) && (!bnavmeshIsNoLargeCreature || bactorCanTraverseNoLargeCreature) && (!bnavmeshIsWater || c1 || bactorCanTraverseFloat);
 }

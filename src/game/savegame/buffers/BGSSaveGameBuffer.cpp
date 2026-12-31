@@ -605,15 +605,15 @@ struct BGSSaveGameBuffer {
 
 extern "C" void BGSSaveGameBuffer_SaveDataToBuffer(BGSSaveGameBuffer* self, const void* apData, uint32_t aiSize, uint32_t aiPosition)
 {
-    uint32_t total = aiSize + aiPosition;
-    if (total > self->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(self, total);
+    uint32_t newSize = aiSize + aiPosition;
+    if (newSize > self->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(self, newSize);
     }
     if (pSaveLoadManager[0x3c] == 0) {
         memcpy_2(static_cast<uint8_t*>(self->Buffer) + aiPosition, apData, aiSize);
     }
-    if (total > self->iBufferPosition) {
-        self->iBufferPosition = total;
+    if (newSize > self->iBufferPosition) {
+        self->iBufferPosition = newSize;
     }
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveDataToBuffer

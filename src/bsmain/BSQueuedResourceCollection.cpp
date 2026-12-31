@@ -183,23 +183,23 @@ extern uint64_t pIOManager_2;
 
 void BSQueuedResourceCollectionBase_DoOnChildrenFinished(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x34);
-    if (!(value1 > 1)) {
-        uint32_t atomicValue2 = value1;
+    const uint32_t eoldState = *reinterpret_cast<const uint32_t*>(self + 0x34);
+    if (!(eoldState > 1)) {
+        uint32_t atomicValue2 = eoldState;
         const bool atomicSuccess3 = reinterpret_cast<std::atomic<uint32_t>*>(self + 0x34)->compare_exchange_strong(atomicValue2, 3);
         if (!(!atomicSuccess3)) {
             _mm_mfence();
             const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x78);
             if (!(value5 != 0)) {
                 *reinterpret_cast<uint32_t*>(self + 0x34) = 5;
-                if (!(value1 != 1)) {
+                if (!(eoldState != 1)) {
                     const uint64_t value7 = pIOManager_2;
                     IOManager_RemoveTask(value7, self, 3);
                     return;
                 }
                 return;
             }
-            *reinterpret_cast<uint32_t*>(self + 0x34) = value1;
+            *reinterpret_cast<uint32_t*>(self + 0x34) = eoldState;
             return;
         }
         return;
@@ -460,11 +460,11 @@ public:
 
 // Moves toward the target level; returns whether it succeeded.
 bool LODController::BSQueuedResourceCollectionBase_RunRequeueOrPoll() {
-    int32_t target = targetLevel;
+    int32_t ecurrPriority = targetLevel;
     int32_t current = currentLevel;
-    if (target < current) {
-        result = Decrease(current, target);
-        currentLevel = target;
+    if (ecurrPriority < current) {
+        result = Decrease(current, ecurrPriority);
+        currentLevel = ecurrPriority;
     } else {
         result = Refresh(current);
     }
@@ -497,12 +497,12 @@ public:
 // src: PC_PDB_2019 0x141ca8c00
 bool BSQueuedResourceCollectionBase::RunRequeueOrForce()
 {
-    uint32_t value = (uint32_t)field0F;
+    uint32_t ecurrPriority = (uint32_t)field0F;
     uint32_t old = ePreviousPriority;
-    if ((int)value < (int)old)
+    if ((int)ecurrPriority < (int)old)
     {
-        uint32_t result = vtbl->fn90(this, old, value);
-        ePreviousPriority = value;
+        uint32_t result = vtbl->fn90(this, old, ecurrPriority);
+        ePreviousPriority = ecurrPriority;
         uiBusyCount = result;
     }
     else

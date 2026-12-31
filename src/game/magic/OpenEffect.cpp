@@ -123,13 +123,13 @@ void TESObjectREFR_UnLock(OpenEffectReference* reference);        // unlocks the
 // is locked and the effect's magnitude ranks at least as high as the lock.
 void OpenEffect_Start(OpenEffectView* effect)
 {
-    OpenEffectReference* reference = effect->target->v02();
-    if (reference && !effect->target->v03()) {
-        void* lock = TESObjectREFR_GetLock(reference);
-        int32_t strength = REFR_LOCK_NumericValueToEnum(static_cast<int32_t>(ActiveEffect_GetMagnitude(effect)));
-        int32_t level = REFR_LOCK_NumericValueToEnum(TESObjectREFR_GetLockLevel(reference));
-        if (lock && strength >= level) {
-            TESObjectREFR_UnLock(reference);
+    OpenEffectReference* ptarget = effect->target->v02();
+    if (ptarget && !effect->target->v03()) {
+        void* plock = TESObjectREFR_GetLock(ptarget);
+        int32_t espellLevel = REFR_LOCK_NumericValueToEnum(static_cast<int32_t>(ActiveEffect_GetMagnitude(effect)));
+        int32_t elockLevel = REFR_LOCK_NumericValueToEnum(TESObjectREFR_GetLockLevel(ptarget));
+        if (plock && espellLevel >= elockLevel) {
+            TESObjectREFR_UnLock(ptarget);
         }
     }
 }

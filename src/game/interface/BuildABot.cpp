@@ -3495,9 +3495,9 @@ uint32_t BuildABot_lambda_0d46497f_operator_call(uint64_t self, uint8_t* apAVObj
     uint64_t t0;
     uint64_t r1;
     uint8_t* t2;
-    uint8_t* extraData;
+    uint8_t* pchildOrg;
     uint32_t t4;
-    uint8_t* modFromID;
+    uint8_t* pgeomMod;
     uint64_t t6;
     uint64_t r7;
     uint64_t t8;
@@ -3506,12 +3506,12 @@ uint32_t BuildABot_lambda_0d46497f_operator_call(uint64_t self, uint8_t* apAVObj
     r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x40))(apAVObj);
     t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x40);
     if ((r1 != (uint64_t)0)) {
-        extraData = NiObjectNET_GetExtraData((uint8_t*)r1, BSConnectPoint_ChildOrigin_TagS);
-        if (((uint64_t)extraData != (uint64_t)0)) {
-            t4 = *(uint32_t*)(extraData + 0x28);
-            modFromID = BGSObjectInstanceExtra_GetModFromID(t4);
-            if (((uint64_t)modFromID == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8)))) {
-                if ((*(uint8_t*)(extraData + 0x2c) == (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8) + 0x8))) {
+        pchildOrg = NiObjectNET_GetExtraData((uint8_t*)r1, BSConnectPoint_ChildOrigin_TagS);
+        if (((uint64_t)pchildOrg != (uint64_t)0)) {
+            t4 = *(uint32_t*)(pchildOrg + 0x28);
+            pgeomMod = BGSObjectInstanceExtra_GetModFromID(t4);
+            if (((uint64_t)pgeomMod == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8)))) {
+                if ((*(uint8_t*)(pchildOrg + 0x2c) == (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8) + 0x8))) {
                     BSTObjectArena_Add_BSGeometry(*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x10), r1);
                     return BSVisit::Continue;
                 } else {
@@ -5117,11 +5117,11 @@ struct EntryVisitor
 
 int32_t EntryVisitor::BuildABot_lambda_6698172e_operator_call(const Entry* arData)
 {
-    int32_t result = 1;
-    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
-    if (form)
-        result = context->Visit(form, arData);
-    return result;
+    int32_t eres = 1;
+    LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    if (pmod)
+        eres = context->Visit(pmod, arData);
+    return eres;
 }
 }   // namespace ns_BuildABot_lambda_6698172e_operator_call
 
@@ -5175,11 +5175,11 @@ struct EntryVisitor
 
 int32_t EntryVisitor::BuildABot_lambda_89f2ec48_operator_call(const Entry* arData)
 {
-    int32_t result = 1;
-    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
-    if (form)
-        result = context->Visit(form, arData);
-    return result;
+    int32_t eres = 1;
+    LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    if (pmod)
+        eres = context->Visit(pmod, arData);
+    return eres;
 }
 }   // namespace ns_BuildABot_lambda_89f2ec48_operator_call
 
@@ -12558,10 +12558,10 @@ struct PagedBuffer
 
 Position PagedBuffer::BSTObjectArena_End_BSConnectPoint() const
 {
-    unsigned char* where = start;
-    if (page && where >= page->data + 0x100 && page->next)
-        where = page->next->data;
-    return Position(where, 0);
+    unsigned char* pcurrPos = start;
+    if (page && pcurrPos >= page->data + 0x100 && page->next)
+        pcurrPos = page->next->data;
+    return Position(pcurrPos, 0);
 }
 }   // namespace ns_BSTObjectArena_End_BSConnectPoint
 
@@ -12569,12 +12569,12 @@ Position PagedBuffer::BSTObjectArena_End_BSConnectPoint() const
 // src: REASONED builds the current iterator state, following the next chunk when needed.
 uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
-    uintptr_t current = fields[5];
-    if (chunk && current >= chunk + 0x200) {
+    uintptr_t pcurrPos = fields[5];
+    if (chunk && pcurrPos >= chunk + 0x200) {
         const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x200);
-        current = next ? next : current;
+        pcurrPos = next ? next : pcurrPos;
     }
-    result[0] = current;
+    result[0] = pcurrPos;
     result[1] = 0;
     return result;
 }
@@ -12593,10 +12593,10 @@ struct PagedBuffer
 
 Position PagedBuffer::BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_End() const
 {
-    unsigned char* where = start;
-    if (page && where >= page->data + 0x100 && page->next)
-        where = page->next->data;
-    return Position(where, 0);
+    unsigned char* pcurrPos = start;
+    if (page && pcurrPos >= page->data + 0x100 && page->next)
+        pcurrPos = page->next->data;
+    return Position(pcurrPos, 0);
 }
 }   // namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_End
 
@@ -12629,12 +12629,12 @@ struct Container
 // Returns the position of the start of the storage in use, with no owner.
 Position Container::BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_End()
 {
-    void** item = first;
-    if (page && item >= reinterpret_cast<void**>(&page->overflow) && page->overflow)
+    void** pcurrPos = first;
+    if (page && pcurrPos >= reinterpret_cast<void**>(&page->overflow) && page->overflow)
     {
-        item = page->overflow;
+        pcurrPos = page->overflow;
     }
-    return Position(item, NULL);
+    return Position(pcurrPos, NULL);
 }
 }   // namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_End
 
@@ -13028,19 +13028,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_uint_uchar(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_uchar
 
@@ -13063,19 +13063,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BuildABot(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BuildABot
 
@@ -13098,19 +13098,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy
 
@@ -13133,19 +13133,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_NiPointer_BSGeometry(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiPointer_BSGeometry
 

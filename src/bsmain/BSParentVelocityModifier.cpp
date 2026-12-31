@@ -375,8 +375,8 @@ public:
 
 void BSParentVelocityModifier::Initialize(NiPSysData* apData, unsigned short aiNewParticle, NiPoint3* apVerts)
 {
-    NiParticleInfo& kInfo = apData->m_pkParticleInfo[aiNewParticle];
-    kInfo.m_kVelocity = velLast + kInfo.m_kVelocity;
+    NiParticleInfo& pnewParticle = apData->m_pkParticleInfo[aiNewParticle];
+    pnewParticle.m_kVelocity = velLast + pnewParticle.m_kVelocity;
     apVerts[aiNewParticle] -= velLast * fLastTimeDelta;
 }
 }   // namespace ns_BSParentVelocityModifier_Initialize

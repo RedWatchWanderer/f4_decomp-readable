@@ -130,24 +130,24 @@ void PhysicsWorldHandler::PhysicsWorldHandler_AddToWorld(Unknown_Entity* arObjec
         return;
     }
     bhkWorld_AddObjects(spWorld, arObject, true, true, uiCollisionGroup, true, nullptr);
-    bhkNPCollisionObject* body = bhkNPCollisionObject_GetbhkNPCollisionObject(arObject);
-    if (!body) {
+    bhkNPCollisionObject* pcolObj = bhkNPCollisionObject_GetbhkNPCollisionObject(arObject);
+    if (!pcolObj) {
         return;
     }
-    if (body->bhkNPCollisionObject_GetBodyId().value == 0x7fffffff) {
+    if (pcolObj->bhkNPCollisionObject_GetBodyId().value == 0x7fffffff) {
         return;
     }
-    if (bhkNPCollisionObject_IsTrigger(body)) {
+    if (bhkNPCollisionObject_IsTrigger(pcolObj)) {
         return;
     }
     if (*arLinearVelocity == NiPoint3_ZERO && *arAngularVelocity == NiPoint3_ZERO) {
-        bhkNPCollisionObject_SetLinearVelocity(body, &g_vectorfConstants_31_m128_f32_0);
+        bhkNPCollisionObject_SetLinearVelocity(pcolObj, &g_vectorfConstants_31_m128_f32_0);
     } else {
         float scale = fBS2HkScaleSC_BSTerrainEffect;
         hkVector4f linVel(arLinearVelocity->x * scale, arLinearVelocity->y * scale, arLinearVelocity->z * scale, 0.0f);
         hkVector4f angVel(arAngularVelocity->x * scale, arAngularVelocity->y * scale, arAngularVelocity->z * scale, 0.0f);
-        bhkNPCollisionObject_SetLinearVelocity(body, &linVel);
-        bhkNPCollisionObject_SetAngularVelocity(body, &angVel);
+        bhkNPCollisionObject_SetLinearVelocity(pcolObj, &linVel);
+        bhkNPCollisionObject_SetAngularVelocity(pcolObj, &angVel);
     }
 }
 }   // namespace ns_PhysicsWorldHandler_AddToWorld

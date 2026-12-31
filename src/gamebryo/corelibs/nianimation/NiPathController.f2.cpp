@@ -129,7 +129,7 @@ struct NiPathController {
 };
 void NiPathController_GetPercentLoc(NiPathController *controller, float fPercent,
                    unsigned &uiI1, unsigned &uiI2, float &fNormTime) {
-  unsigned count = controller->count();
+  unsigned uiNumPathKeys = controller->count();
   if (fPercent == 0.0f) {
     uiI1 = 0;
     uiI2 = 1;
@@ -139,27 +139,27 @@ void NiPathController_GetPercentLoc(NiPathController *controller, float fPercent
   if (fPercent < 0.0f)
     fPercent = fmodf(fPercent, 1.0f) + 1.0f;
   if (fPercent == 1.0f) {
-    uiI1 = count - 2;
-    uiI2 = count - 1;
+    uiI1 = uiNumPathKeys - 2;
+    uiI2 = uiNumPathKeys - 1;
     fNormTime = 1.0f;
     return;
   }
   if (fPercent > 1.0f)
     fPercent = fmodf(fPercent, 1.0f);
-  float distance = fPercent * controller->totalLength;
-  float localDistance = 0.0f, t = 0.0f;
-  unsigned lower = 0, upper = 1;
-  for (; lower < count - 1; ++lower, ++upper) {
-    if (distance <= controller->lengths[upper]) {
-      localDistance = distance - controller->lengths[lower];
-      t = localDistance /
-          (controller->lengths[upper] - controller->lengths[lower]);
+  float fLength = fPercent * controller->totalLength;
+  float fDist = 0.0f, fTime = 0.0f;
+  unsigned ui0 = 0, ui1 = 1;
+  for (; ui0 < uiNumPathKeys - 1; ++ui0, ++ui1) {
+    if (fLength <= controller->lengths[ui1]) {
+      fDist = fLength - controller->lengths[ui0];
+      fTime = fDist /
+          (controller->lengths[ui1] - controller->lengths[ui0]);
       break;
     }
   }
   for (int iteration = 0; iteration < 32; ++iteration) {
-    float error = controller->PathLength(lower, upper, t) - localDistance;
-    if (fabsf(error) <= 0.0001f)
+    float fDiff = controller->PathLength(ui0, ui1, fTime) - fDist;
+    if (fabsf(fDiff) <= 0.0001f)
       break;
     NiPosData *path = controller->path;
     unsigned char *keys;
@@ -175,13 +175,13 @@ void NiPathController_GetPercentLoc(NiPathController *controller, float fPercent
       stride = 0;
     }
     NiPoint3 velocity;
-    NiAnimationKey_ms_interpd1s_6[type](t, keys + lower * stride, keys + upper * stride,
+    NiAnimationKey_ms_interpd1s_6[type](fTime, keys + ui0 * stride, keys + ui1 * stride,
                         velocity);
-    t -= error / velocity.length();
+    fTime -= fDiff / velocity.length();
   }
-  uiI1 = lower;
-  uiI2 = upper;
-  fNormTime = t;
+  uiI1 = ui0;
+  uiI2 = ui1;
+  fNormTime = fTime;
 }
 }   // namespace ns_NiPathController_GetPercentLoc
 
@@ -225,53 +225,53 @@ void NiPathController::GetLoc(float fTime, unsigned &uiI1, unsigned &uiI2, float
         m_uiLastPathIdx = uiI1;
         return;
     }
-    unsigned count;
+    unsigned uiNumPathKeys;
     unsigned char stride;
-    const NiPosKey *keys;
+    const NiPosKey *pkPathKeys;
     if (m_spPathData) {
-        keys = m_spPathData->GetAnim(count, stride);
+        pkPathKeys = m_spPathData->GetAnim(uiNumPathKeys, stride);
     } else {
-        count = 0;
-        keys = 0;
+        uiNumPathKeys = 0;
+        pkPathKeys = 0;
         stride = 0;
     }
-    if (fTime <= keys->m_fTime) {
+    if (fTime <= pkPathKeys->m_fTime) {
         uiI1 = 0;
         uiI2 = 1;
         fNormTime = 0.0f;
         return;
     }
-    if (fTime >= keys->GetKeyAt(count - 1, stride)->m_fTime) {
-        uiI1 = count - 2;
-        uiI2 = count - 1;
+    if (fTime >= pkPathKeys->GetKeyAt(uiNumPathKeys - 1, stride)->m_fTime) {
+        uiI1 = uiNumPathKeys - 2;
+        uiI2 = uiNumPathKeys - 1;
         fNormTime = 1.0f;
         return;
     }
-    unsigned next = 0;
-    bool first = true;
+    unsigned ui2 = 0;
+    bool bFirstLoop = true;
     unsigned idx = m_uiLastPathIdx;
-    while (idx < count - 1) {
-        float start = keys->GetKeyAt(idx, stride)->m_fTime;
+    while (idx < uiNumPathKeys - 1) {
+        float start = pkPathKeys->GetKeyAt(idx, stride)->m_fTime;
         if (fTime == start) {
             m_uiLastPathIdx = idx;
-            next = idx + 1;
+            ui2 = idx + 1;
             break;
-        } else if (fTime > start && fTime < keys->GetKeyAt(idx + 1, stride)->m_fTime) {
+        } else if (fTime > start && fTime < pkPathKeys->GetKeyAt(idx + 1, stride)->m_fTime) {
             m_uiLastPathIdx = idx;
-            next = idx + 1;
+            ui2 = idx + 1;
             break;
         }
-        if (idx == count - 2 && first) {
+        if (idx == uiNumPathKeys - 2 && bFirstLoop) {
             idx = 0;
-            first = false;
+            bFirstLoop = false;
         } else {
             ++idx;
         }
     }
-    fNormTime = (fTime - keys->GetKeyAt(idx, stride)->m_fTime) /
-        (keys->GetKeyAt(next, stride)->m_fTime - keys->GetKeyAt(idx, stride)->m_fTime);
+    fNormTime = (fTime - pkPathKeys->GetKeyAt(idx, stride)->m_fTime) /
+        (pkPathKeys->GetKeyAt(ui2, stride)->m_fTime - pkPathKeys->GetKeyAt(idx, stride)->m_fTime);
     uiI1 = idx;
-    uiI2 = next;
+    uiI2 = ui2;
 }
 }   // namespace ns_NiPathController_GetLoc
 
@@ -330,22 +330,22 @@ private:
 float NiPathController::PathSpeed(int iI0, int iI1, float fTime) const
 {
     int type;
-    unsigned char stride;
-    const NiPosKey* keys;
+    unsigned char ucSize;
+    const NiPosKey* pkPathKeys;
     if (m_spPathData.ptr)
     {
         type = m_spPathData.ptr->m_eType;
-        stride = m_spPathData.ptr->m_ucKeySize;
-        keys = m_spPathData.ptr->m_pkKeys;
+        ucSize = m_spPathData.ptr->m_ucKeySize;
+        pkPathKeys = m_spPathData.ptr->m_pkKeys;
     }
     else
     {
         type = 0;
-        stride = 0;
-        keys = 0;
+        ucSize = 0;
+        pkPathKeys = 0;
     }
     NiPoint3 deriv;
-    NiAnimationKey_ms_interpd1s_6[type](fTime, &keys->At(iI0, stride), &keys->At(iI1, stride), &deriv);
+    NiAnimationKey_ms_interpd1s_6[type](fTime, &pkPathKeys->At(iI0, ucSize), &pkPathKeys->At(iI1, ucSize), &deriv);
     return sqrtf(deriv.y * deriv.y + deriv.x * deriv.x + deriv.z * deriv.z);
 }
 }   // namespace ns_NiPathController_PathSpeed

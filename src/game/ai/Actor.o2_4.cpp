@@ -758,18 +758,18 @@ struct UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperType
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntry* UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntryKernel::GetNewEntry(UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntry* apTable)
 {
-    UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntry* entry = nullptr;
+    UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTFreeListElem
 
@@ -796,18 +796,18 @@ struct BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNo
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSResponse
 
@@ -4434,9 +4434,9 @@ struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChanne
 extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
 {
     uint64_t unk20 = self->unk20;
-    float result;
-    ActorCCNormDotUpChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &result);
-    float copy = result;
+    float val;
+    ActorCCNormDotUpChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    float copy = val;
     self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel
@@ -4457,9 +4457,9 @@ void ActorDirectionChannel_Actor_float_operator_call(uint64_t* field, uint8_t* d
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorDirectionChannel(Object* object, uint8_t abAllowEventQueuesC)
 {
-    float result;
-    ActorDirectionChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &result);
-    float copy = result;
+    float val;
+    ActorDirectionChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &val);
+    float copy = val;
     object->unknown018 = *(uint32_t*)&copy;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorDirectionChannel
@@ -4480,9 +4480,9 @@ void ActorDirectionDegreesChannel_Actor_float_operator_call(uint64_t* field, uin
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorDirectionDegreesChannel(Object* object, uint8_t abAllowEventQueuesC)
 {
-    float result;
-    ActorDirectionDegreesChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &result);
-    float copy = result;
+    float val;
+    ActorDirectionDegreesChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &val);
+    float copy = val;
     object->unknown018 = *(uint32_t*)&copy;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorDirectionDegreesChannel
@@ -4504,9 +4504,9 @@ struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChanne
 extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorLeftWeaponSpeedChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
 {
     uint64_t unk20 = self->unk20;
-    float result;
-    ActorLeftWeaponSpeedChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &result);
-    float copy = result;
+    float val;
+    ActorLeftWeaponSpeedChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    float copy = val;
     self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorLeftWeaponSpeedChannel
@@ -4528,9 +4528,9 @@ struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChanne
 extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorPitchChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
 {
     uint64_t unk20 = self->unk20;
-    float result;
-    ActorPitchChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &result);
-    float copy = result;
+    float val;
+    ActorPitchChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    float copy = val;
     self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorPitchChannel
@@ -4552,9 +4552,9 @@ struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChanne
 extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorPitchDeltaChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
 {
     uint64_t unk20 = self->unk20;
-    float result;
-    ActorPitchDeltaChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &result);
-    float copy = result;
+    float val;
+    ActorPitchDeltaChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    float copy = val;
     self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorPitchDeltaChannel
@@ -4576,9 +4576,9 @@ struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChanne
 extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorRollChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
 {
     uint64_t unk20 = self->unk20;
-    float result;
-    ActorRollChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &result);
-    float copy = result;
+    float val;
+    ActorRollChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    float copy = val;
     self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorRollChannel
@@ -4599,9 +4599,9 @@ void ActorSpeedChannel_Actor_float_operator_call(uint64_t* field, uint8_t* data,
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorSpeedChannel(Object* object, uint8_t abAllowEventQueuesC)
 {
-    float result;
-    ActorSpeedChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &result);
-    float copy = result;
+    float val;
+    ActorSpeedChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &val);
+    float copy = val;
     object->unknown018 = *(uint32_t*)&copy;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorSpeedChannel
@@ -4623,9 +4623,9 @@ void ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* sub, void
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorSpeedSmoothedChannel(Smoother* self, uint8_t abAllowEventQueuesC)
 {
-    Val r;
-    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(self->sub, self->state, abAllowEventQueuesC, self->source, &r.v);
-    Val t; t.v = r.v;
+    Val val;
+    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(self->sub, self->state, abAllowEventQueuesC, self->source, &val.v);
+    Val t; t.v = val.v;
     self->val = t;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorSpeedSmoothedChannel
@@ -4647,9 +4647,9 @@ struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChanne
 extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTimeDeltaChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
 {
     uint64_t unk20 = self->unk20;
-    float result;
-    ActorTimeDeltaChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &result);
-    float copy = result;
+    float val;
+    ActorTimeDeltaChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    float copy = val;
     self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTimeDeltaChannel
@@ -4670,9 +4670,9 @@ void ActorTurnDeltaChannel_Actor_float_operator_call(uint64_t* field, uint8_t* d
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTurnDeltaChannel(Object* object, uint8_t abAllowEventQueuesC)
 {
-    float result;
-    ActorTurnDeltaChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &result);
-    float copy = result;
+    float val;
+    ActorTurnDeltaChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &val);
+    float copy = val;
     object->unknown018 = *(uint32_t*)&copy;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTurnDeltaChannel
@@ -4694,9 +4694,9 @@ void ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* sub, void
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTurnDeltaSmoothedChannel(Smoother* self, uint8_t abAllowEventQueuesC)
 {
-    Val r;
-    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(self->sub, self->state, abAllowEventQueuesC, self->source, &r.v);
-    Val t; t.v = r.v;
+    Val val;
+    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(self->sub, self->state, abAllowEventQueuesC, self->source, &val.v);
+    Val t; t.v = val.v;
     self->val = t;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTurnDeltaSmoothedChannel
@@ -4718,9 +4718,9 @@ struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChanne
 extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWeaponSpeedChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
 {
     uint64_t unk20 = self->unk20;
-    float result;
-    ActorWeaponSpeedChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &result);
-    float copy = result;
+    float val;
+    ActorWeaponSpeedChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    float copy = val;
     self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWeaponSpeedChannel
@@ -4740,9 +4740,9 @@ void ActorCCOnStairsChannel_Actor_bool_operator_call(uint64_t* field, uint8_t* d
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCOnStairsChannel(Object* object, uint8_t abAllowEventQueuesC)
 {
-    uint8_t result;
-    ActorCCOnStairsChannel_Actor_bool_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown020, &result);
-    object->unknown018 = result;
+    uint8_t val;
+    ActorCCOnStairsChannel_Actor_bool_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown020, &val);
+    object->unknown018 = val;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCOnStairsChannel
 
@@ -4761,9 +4761,9 @@ void ActorCCSuportChannel_Actor_bool_operator_call(uint64_t* field, uint8_t* dat
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCSuportChannel(Object* object, uint8_t abAllowEventQueuesC)
 {
-    uint8_t result;
-    ActorCCSuportChannel_Actor_bool_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown020, &result);
-    object->unknown018 = result;
+    uint8_t val;
+    ActorCCSuportChannel_Actor_bool_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown020, &val);
+    object->unknown018 = val;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCSuportChannel
 
@@ -7078,9 +7078,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem(Arg* a, Arg* b, A
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_BSTFreeListElem(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSTFreeListElem
 
@@ -10828,21 +10828,21 @@ uint64_t BSResponse_handleEvent(uint64_t self, uint64_t arEventType, uint64_t ar
 // @f4 0x140df5e20  Havok/common/base/math/quaternion/hkQuaternionf.inl:120
 void hkQuaternionf_mul(__m128* a, const __m128* b)
 {
-    __m128 va = *a;
+    __m128 thisImag = *a;
     __m128 vb = *b;
     __m128 cross = _mm_shuffle_ps(
-        _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(vb, vb, 0xc9), va),
-                   _mm_mul_ps(_mm_shuffle_ps(va, va, 0xc9), vb)),
-        _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(vb, vb, 0xc9), va),
-                   _mm_mul_ps(_mm_shuffle_ps(va, va, 0xc9), vb)),
+        _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(vb, vb, 0xc9), thisImag),
+                   _mm_mul_ps(_mm_shuffle_ps(thisImag, thisImag, 0xc9), vb)),
+        _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(vb, vb, 0xc9), thisImag),
+                   _mm_mul_ps(_mm_shuffle_ps(thisImag, thisImag, 0xc9), vb)),
         0xc9);
-    __m128 aw = _mm_shuffle_ps(va, va, 0xff);
-    __m128 bw = _mm_shuffle_ps(vb, vb, 0xff);
-    __m128 r = _mm_add_ps(_mm_add_ps(cross, _mm_mul_ps(aw, vb)), _mm_mul_ps(bw, va));
-    __m128 d = _mm_mul_ps(vb, va);
+    __m128 thisReal = _mm_shuffle_ps(thisImag, thisImag, 0xff);
+    __m128 qReal = _mm_shuffle_ps(vb, vb, 0xff);
+    __m128 r = _mm_add_ps(_mm_add_ps(cross, _mm_mul_ps(thisReal, vb)), _mm_mul_ps(qReal, thisImag));
+    __m128 d = _mm_mul_ps(vb, thisImag);
     __m128 sum = _mm_add_ps(_mm_add_ps(_mm_shuffle_ps(d, d, 0x55), _mm_shuffle_ps(d, d, 0)),
                             _mm_shuffle_ps(d, d, 0xaa));
-    __m128 w = _mm_sub_ps(_mm_mul_ps(bw, aw), sum);
+    __m128 w = _mm_sub_ps(_mm_mul_ps(qReal, thisReal), sum);
     *a = _mm_shuffle_ps(r, _mm_unpackhi_ps(r, w), 0xc4);
 }
 

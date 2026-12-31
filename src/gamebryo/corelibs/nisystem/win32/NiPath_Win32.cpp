@@ -13,10 +13,10 @@ namespace ns_NiPath_IsRelative {
 bool IsRelativeFilePath(const char *pcPath) {
   if (strlen(pcPath) < 2)
     return true;
-  char first = pcPath[0];
-  if (first == '\\' || first == '/')
+  char c1stChar = pcPath[0];
+  if (c1stChar == '\\' || c1stChar == '/')
     return false;
-  int upper = toupper(first);
+  int upper = toupper(c1stChar);
   if (pcPath[1] == ':' && static_cast<uint8_t>(upper - 'A') <= 'Z' - 'A')
     return false;
   return true;
@@ -44,17 +44,17 @@ void NiPath_Standardize(char* path);
 bool GetExecutableDirectory(char* pcPath, size_t auiDestSize)
 {
     void* module = GetModuleHandleA(NULL);
-    size_t length = GetModuleFileNameA(module, pcPath, (unsigned long)auiDestSize);
-    if (length == 0 || length == auiDestSize)
+    size_t uiWrittenChars = GetModuleFileNameA(module, pcPath, (unsigned long)auiDestSize);
+    if (uiWrittenChars == 0 || uiWrittenChars == auiDestSize)
         return false;
 
-    char* separator = strrchr(pcPath, '\\');
-    if (separator == NULL)
-        separator = strrchr(pcPath, '/');
-    if (separator == NULL)
+    char* pcLastDirSlash = strrchr(pcPath, '\\');
+    if (pcLastDirSlash == NULL)
+        pcLastDirSlash = strrchr(pcPath, '/');
+    if (pcLastDirSlash == NULL)
         return false;
 
-    separator[1] = '\0';
+    pcLastDirSlash[1] = '\0';
     NiPath_Standardize(pcPath);
     return true;
 }

@@ -583,14 +583,14 @@ public:
 // src: PC_PDB_2019 0x141b923e0
 void NiMatrix3::TransformNormals(const NiMatrix3& rot, unsigned int uiNormalCount, const NiPoint3* pInNormal, NiPoint3* pOutNormal)
 {
-    XMMATRIX_ M;
-    M.r[0] = rot.m_pEntry[0].m_kVector;
-    M.r[1] = rot.m_pEntry[1].m_kVector;
-    M.r[2] = rot.m_pEntry[2].m_kVector;
+    XMMATRIX_ vrot;
+    vrot.r[0] = rot.m_pEntry[0].m_kVector;
+    vrot.r[1] = rot.m_pEntry[1].m_kVector;
+    vrot.r[2] = rot.m_pEntry[2].m_kVector;
     for (unsigned int i = 0; i < uiNormalCount; i++) {
-        __m128 V = XMLoadFloat3_(&pInNormal[i].x);
-        V = XMVector3TransformNormal_(V, M);
-        XMStoreFloat3_(&pOutNormal[i].x, V);
+        __m128 vinnorm = XMLoadFloat3_(&pInNormal[i].x);
+        vinnorm = XMVector3TransformNormal_(vinnorm, vrot);
+        XMStoreFloat3_(&pOutNormal[i].x, vinnorm);
     }
 }
 }   // namespace ns_NiMatrix3_TransformNormals_NiPoint3
@@ -626,14 +626,14 @@ private:
 void NiMatrix3::TransformNormals(const NiMatrix3& rot, unsigned int uiNormalCount,
                                  const NiPoint3A* pInNormal, NiPoint3A* pOutNormal)
 {
-    DirectX::XMMATRIX matrix;
-    matrix.r[0] = rot.rows[0];
-    matrix.r[1] = rot.rows[1];
-    matrix.r[2] = rot.rows[2];
+    DirectX::XMMATRIX vrot;
+    vrot.r[0] = rot.rows[0];
+    vrot.r[1] = rot.rows[1];
+    vrot.r[2] = rot.rows[2];
     for (unsigned int i = 0; i < uiNormalCount; ++i)
     {
-        const __m128 normal = pInNormal->vector;
-        const __m128 rotated = DirectX::XMVector3TransformNormal(normal, matrix);
+        const __m128 vinnorm = pInNormal->vector;
+        const __m128 rotated = DirectX::XMVector3TransformNormal(vinnorm, vrot);
         pOutNormal->vector = rotated;
         ++pOutNormal;
     }
@@ -691,18 +691,18 @@ public:
 // src: PC_PDB_2019 0x141b924c0
 void NiMatrix3::TransformVerticesAndNormals(const NiMatrix3& rot, const NiPoint3& trn, unsigned int uiCount, const NiPoint3* pInVertex, NiPoint3* pOutVertex, const NiPoint3* pInNormal, NiPoint3* pOutNormal)
 {
-    XMMATRIX_ M;
-    M.r[0] = rot.m_pEntry[0].m_kVector;
-    M.r[1] = rot.m_pEntry[1].m_kVector;
-    M.r[2] = rot.m_pEntry[2].m_kVector;
-    __m128 T = XMLoadFloat3_(&trn.x);
+    XMMATRIX_ vrot;
+    vrot.r[0] = rot.m_pEntry[0].m_kVector;
+    vrot.r[1] = rot.m_pEntry[1].m_kVector;
+    vrot.r[2] = rot.m_pEntry[2].m_kVector;
+    __m128 vtrn = XMLoadFloat3_(&trn.x);
     for (unsigned int i = 0; i < uiCount; i++) {
         __m128 V = XMLoadFloat3_(&pInVertex[i].x);
-        V = _mm_add_ps(XMVector3TransformNormal_(V, M), T);
+        V = _mm_add_ps(XMVector3TransformNormal_(V, vrot), vtrn);
         XMStoreFloat3_(&pOutVertex[i].x, V);
-        __m128 N = XMLoadFloat3_(&pInNormal[i].x);
-        N = XMVector3TransformNormal_(N, M);
-        XMStoreFloat3_(&pOutNormal[i].x, N);
+        __m128 vinnorm = XMLoadFloat3_(&pInNormal[i].x);
+        vinnorm = XMVector3TransformNormal_(vinnorm, vrot);
+        XMStoreFloat3_(&pOutNormal[i].x, vinnorm);
     }
 }
 }   // namespace ns_NiMatrix3_TransformVerticesAndNormals
@@ -954,9 +954,9 @@ extern "C" void NiMatrix3_lambda_a1d1594f_operator_call(NiMatrix3_lambda_a1d1594
     float z = *self->unk10;
     float y = *self->unk08;
     float x = *self->unk00;
-    float out[3];
-    out[0] = x;
-    out[1] = y;
-    out[2] = z;
-    NiPoint3_IsOk(out);
+    float pnt[3];
+    pnt[0] = x;
+    pnt[1] = y;
+    pnt[2] = z;
+    NiPoint3_IsOk(pnt);
 }

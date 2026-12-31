@@ -1004,9 +1004,9 @@ bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(void* source, NiAVObject** 
 // Looks up an object and returns it as a BSTriShape when it is one.
 bool BSLoadGameAVObject_BSTriShape(void* apLoadGameBuffer, BSTriShape** shape)
 {
-    NiAVObject* object = 0;
-    bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &object);
-    *shape = dynamic_cast<BSTriShape*>(object);
+    NiAVObject* pobject = 0;
+    bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &pobject);
+    *shape = dynamic_cast<BSTriShape*>(pobject);
     return result;
 }
 }   // namespace ns_BSLoadGameAVObject_BSTriShape_BSTempEffectGeometryDecal
@@ -1071,9 +1071,9 @@ extern "C" bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(void* self, void
 
 extern "C" bool BSLoadGameAVObject_NiNode_BSTempEffectGeometryDecal(void* apLoadGameBuffer, void** out)
 {
-    void* obj = nullptr;
-    bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &obj);
-    void* casted = RTDynamicCast(obj, nullptr, &NiAVObject_RTTI_Type_Descriptor, &NiNode_RTTI_Type_Descriptor, 0);
+    void* pobject = nullptr;
+    bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &pobject);
+    void* casted = RTDynamicCast(pobject, nullptr, &NiAVObject_RTTI_Type_Descriptor, &NiNode_RTTI_Type_Descriptor, 0);
     *out = casted;
     return result;
 }

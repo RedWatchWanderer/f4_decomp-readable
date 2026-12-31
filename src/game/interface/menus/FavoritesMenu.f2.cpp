@@ -90,16 +90,16 @@ void FavoritesManager::HandleEvent(const ButtonEvent* apEvent)
             if (!UseQuickkeyItem(GetQuickkeyIndexFromString(apEvent->QUserEvent())))
                 UIUtils::PlayMenuSound("UIMenuCancel");
         } else {
-            FAVORITE_SLOT slot = kInvalidSlot;
+            FAVORITE_SLOT queuedQuickkey = kInvalidSlot;
             if (apEvent->QUserEvent() == UserEvents::QQuickkeyUp())
-                slot = kUp;
+                queuedQuickkey = kUp;
             else if (apEvent->QUserEvent() == UserEvents::QQuickkeyDown())
-                slot = kDown;
+                queuedQuickkey = kDown;
             else if (apEvent->QUserEvent() == UserEvents::QQuickkeyLeft())
-                slot = kLeft;
+                queuedQuickkey = kLeft;
             else if (apEvent->QUserEvent() == UserEvents::QQuickkeyRight())
-                slot = kRight;
-            BSUIMessageData::SendUIMessage(InterfaceStrings::QFavoritesMenu(), kShow, slot);
+                queuedQuickkey = kRight;
+            BSUIMessageData::SendUIMessage(InterfaceStrings::QFavoritesMenu(), kShow, queuedQuickkey);
         }
     }
     apEvent->SetHandled();

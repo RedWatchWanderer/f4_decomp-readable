@@ -67,11 +67,11 @@ namespace MovementUtils
     {
         NiPoint3 kForward = arDirection;
         kForward.Unitize();
-        const NiPoint3 kRight = UnitCross(kForward, NiPoint3_UNIT_Z);
-        const NiPoint3 kUp = Cross(kRight, kForward);
-        arOutRotation.SetRow(0, kRight);
+        const NiPoint3 right = UnitCross(kForward, NiPoint3_UNIT_Z);
+        const NiPoint3 up = Cross(right, kForward);
+        arOutRotation.SetRow(0, right);
         arOutRotation.SetRow(1, kForward);
-        arOutRotation.SetRow(2, kUp);
+        arOutRotation.SetRow(2, up);
     }
 }
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

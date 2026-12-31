@@ -64,9 +64,9 @@ public:
 // linearly from the start scale to the end scale.
 void Update(BSSimpleScaleController* controller)
 {
-    ScaledObject* target = controller->target;
+    ScaledObject* ptarget = controller->target;
     controller->lastUpdate = fCellAppTime;
-    if (!target) {
+    if (!ptarget) {
         return;
     }
     float now = fCellAppTime;
@@ -74,9 +74,9 @@ void Update(BSSimpleScaleController* controller)
         return;
     }
     if (controller->endTime == controller->startTime) {
-        target->scale = fabsf(controller->endScale);
+        ptarget->scale = fabsf(controller->endScale);
     } else {
         float t = (now - controller->startTime) / (controller->endTime - controller->startTime);
-        target->scale = fabsf(t * (controller->endScale - controller->startScale) + controller->startScale);
+        ptarget->scale = fabsf(t * (controller->endScale - controller->startScale) + controller->startScale);
     }
 }

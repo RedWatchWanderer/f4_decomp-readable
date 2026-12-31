@@ -280,22 +280,22 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::getClosestPoi
     TimerCommand(stream, "TtCompoundGetClosestPoints");
 
     const hknpStaticCompoundShape& compoundShape = *static_cast<const hknpStaticCompoundShape*>(targetShape);
-    ClosestPointsToConvexQuery<0> treeQuery;
-    treeQuery.initialize(queryContext, query, queryShapeInfo, compoundShape, targetShapeFilterData, targetShapeInfo,
+    ClosestPointsToConvexQuery<0> cmpQuery;
+    cmpQuery.initialize(queryContext, query, queryShapeInfo, compoundShape, targetShapeFilterData, targetShapeInfo,
                          queryToTarget, queryAndTargetSwapped, collector);
 
-    hkTransformf queryToTargetScaled;
-    queryShapeInfo.setTransformWithScale(queryToTarget, queryToTargetScaled);
+    hkTransformf queryToTargetWithScale;
+    queryShapeInfo.setTransformWithScale(queryToTarget, queryToTargetWithScale);
 
-    hkAabb queryAabb;
-    query.m_shape->calcAabb(queryToTargetScaled, queryAabb);
+    hkAabb localQueryAabb;
+    query.m_shape->calcAabb(queryToTargetWithScale, localQueryAabb);
 
     hkSimdFloat32 maxDistSq;
     __m128 d = _mm_max_ps(g_vectorfConstants_2_m128_f32_0, collector->m_earlyOutThreshold.m_real);
     maxDistSq.m_real = _mm_mul_ps(d, d);
 
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::closest(
-        compoundShape.m_boundingVolumeData->m_tree, queryAabb, treeQuery, maxDistSq);
+        compoundShape.m_boundingVolumeData->m_tree, localQueryAabb, cmpQuery, maxDistSq);
 
     TimerCommand(stream, str_Et);
 }

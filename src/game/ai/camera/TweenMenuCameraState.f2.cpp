@@ -173,13 +173,13 @@ void TweenMenuCameraState::UpdateInterpolation() {
       CurrentAddedRot += step;
   }
   if (fCurrentAddedFOV != fTargetAddedFOV) {
-    float fovStep = fTweenCamZoomSpeed_uValue_str * appTimer_fRealTimeDelta;
-    if (fabsf(fovStep) > fabsf(fTargetAddedFOV - fCurrentAddedFOV))
+    float fdelta = fTweenCamZoomSpeed_uValue_str * appTimer_fRealTimeDelta;
+    if (fabsf(fdelta) > fabsf(fTargetAddedFOV - fCurrentAddedFOV))
       fCurrentAddedFOV = fTargetAddedFOV;
     else if (fTargetAddedFOV < fCurrentAddedFOV)
-      fCurrentAddedFOV -= fovStep;
+      fCurrentAddedFOV -= fdelta;
     else
-      fCurrentAddedFOV += fovStep;
+      fCurrentAddedFOV += fdelta;
   }
 }
 }   // namespace ns_TweenMenuCameraState_UpdateInterpolation

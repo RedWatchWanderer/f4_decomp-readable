@@ -393,12 +393,12 @@ void BSTArray_ForEach_DispelAppropriateEffectsVisitor(ProcessedNode* node, Updat
 // Updates the owner's node, marking it as in progress for the duration.
 void MagicTarget::ForEachActiveEffect(UpdateArgs* arFunc)
 {
-    ProcessedNode* node = GetNode();
-    if (node)
+    ProcessedNode* plist = GetNode();
+    if (plist)
     {
-        ++node->depth;
-        BSTArray_ForEach_DispelAppropriateEffectsVisitor(node, arFunc);
-        --node->depth;
+        ++plist->depth;
+        BSTArray_ForEach_DispelAppropriateEffectsVisitor(plist, arFunc);
+        --plist->depth;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_DispelAppropriateEffectsVisitor

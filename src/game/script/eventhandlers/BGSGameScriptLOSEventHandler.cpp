@@ -814,17 +814,17 @@ bool LOSDirectEventData::Update(bool& arPerformedLOSCheck, const BSScript::IObje
                                 const SendLOSEvent& aSendEventFunctor)
 {
     const unsigned int referenceType = 0x40;
-    TESObjectREFR* viewer = static_cast<TESObjectREFR*>(aHandlePolicy.GetObjectForHandle(referenceType, viewerHandle));
-    TESObjectREFR* target = static_cast<TESObjectREFR*>(aHandlePolicy.GetObjectForHandle(referenceType, targetHandle));
-    bool sent = false;
-    if (viewer && target) {
-        bool hasLOS = DirectLOSToTarget(viewer, sViewerNode, target, sTargetNode, arPerformedLOSCheck);
-        if ((hasLOS && eventType == kGainLOS) || (!hasLOS && eventType == kLoseLOS)) {
-            aSendEventFunctor(receiver, hasLOS, viewer, target);
-            sent = true;
+    TESObjectREFR* psourceRefr = static_cast<TESObjectREFR*>(aHandlePolicy.GetObjectForHandle(referenceType, viewerHandle));
+    TESObjectREFR* ptargetRefr = static_cast<TESObjectREFR*>(aHandlePolicy.GetObjectForHandle(referenceType, targetHandle));
+    bool retVal = false;
+    if (psourceRefr && ptargetRefr) {
+        bool hasLos = DirectLOSToTarget(psourceRefr, sViewerNode, ptargetRefr, sTargetNode, arPerformedLOSCheck);
+        if ((hasLos && eventType == kGainLOS) || (!hasLos && eventType == kLoseLOS)) {
+            aSendEventFunctor(receiver, hasLos, psourceRefr, ptargetRefr);
+            retVal = true;
         }
     }
-    return sent;
+    return retVal;
 }
 }
 }
@@ -3198,21 +3198,21 @@ void BSScript_Object_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(char* self, char* apRhs)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    if (apRhs != value1) {
+    char* ptmp = *reinterpret_cast<char**>(self);
+    if (apRhs != ptmp) {
         if (apRhs != 0) {
             BSScript_Object_IncRef(apRhs);
         }
         *reinterpret_cast<char**>(self) = apRhs;
-        if (value1 != 0) {
-            uint32_t result3 = BSScript_Object_DecRef(value1);
+        if (ptmp != 0) {
+            uint32_t result3 = BSScript_Object_DecRef(ptmp);
             if (result3 == 0) {
-                BSScript_Object_dtor(value1);
+                BSScript_Object_dtor(ptmp);
                 int value5 = MemoryManager_Instance_uiinitFence;
                 if (value5 != 2) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+                MemoryManager_Instance_cbuffer.Deallocate(ptmp, false);
             }
         }
     }

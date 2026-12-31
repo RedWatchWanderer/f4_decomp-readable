@@ -628,14 +628,14 @@ extern uint32_t IMovementQueryTweener_TypeString;
 void MovementStateTweener_DoGetRotationSpeed(MovementStateTweener* tweener, NiPoint3& arOutRotationSpeed)
 {
     IMovementControllerRegisterInterface* provider = tweener->provider;
-    IMovementQueryTweener* state = provider ? provider->FindState(IMovementQueryTweener_TypeString) : 0;
+    IMovementQueryTweener* pqueryTweener = provider ? provider->FindState(IMovementQueryTweener_TypeString) : 0;
     arOutRotationSpeed = NiPoint3_ZERO;
     MovementStateOwner* owner = reinterpret_cast<MovementStateOwner*>(
         reinterpret_cast<char*>(tweener) - offsetof(MovementStateOwner, tweener));
-    if (state) {
+    if (pqueryTweener) {
         NiPoint3 dummy(NiPoint3_ZERO);
-        float blend = 0.0f;
-        state->GetVelocity(dummy, blend);
+        float ftweenRotSpeed = 0.0f;
+        pqueryTweener->GetVelocity(dummy, ftweenRotSpeed);
         NiPoint3 rotationSpeed;
         owner->source->dispatch->getVelocity(owner->source, rotationSpeed);
         arOutRotationSpeed = rotationSpeed;

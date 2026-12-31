@@ -318,11 +318,11 @@ namespace
 // src: PC_PDB_2019 0x141b62060
 BTar::Result ReadHeader(const BSStorage& aSource, unsigned short& arOutVersion, unsigned short& arOutFileCount)
 {
-    unsigned int uiMagic = 0;
-    BTar::Result eResult = aSource.ReadT(uiMagic) ? BTar::kReadError : BTar::kOK;
+    unsigned int magicNum = 0;
+    BTar::Result eResult = aSource.ReadT(magicNum) ? BTar::kReadError : BTar::kOK;
     if (eResult == BTar::kOK)
     {
-        if (uiMagic != 0x52415442)
+        if (magicNum != 0x52415442)
             eResult = BTar::kBadFormat;
         else
         {

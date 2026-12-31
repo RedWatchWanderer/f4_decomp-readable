@@ -47,12 +47,12 @@ public:
 template <class T, class DataT, const BSFixedString& TypeName, const DataT* Default>
 bool BGSPackageDataBasicTemplate<T, DataT, TypeName, Default>::Compare(const IPackageData* apCompare) const
 {
-    const bool bNameDiffers = BGSNamedPackageData<T>::Compare(apCompare);
-    bool bDiffers = bNameDiffers;
-    if (!bNameDiffers)
+    const bool bdifferent = BGSNamedPackageData<T>::Compare(apCompare);
+    bool bDiffers = bdifferent;
+    if (!bdifferent)
     {
-        const BGSPackageDataBasicTemplate* pOther = dynamic_cast<const BGSPackageDataBasicTemplate*>(apCompare);
-        bDiffers = !pOther || Data != pOther->Data;
+        const BGSPackageDataBasicTemplate* pvalidComparison = dynamic_cast<const BGSPackageDataBasicTemplate*>(apCompare);
+        bDiffers = !pvalidComparison || Data != pvalidComparison->Data;
     }
     return bDiffers;
 }

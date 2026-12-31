@@ -7473,9 +7473,9 @@ struct Closure {
 
 uint32_t Closure::Actor_Combat_lambda_eebc0212_operator_call(const EquippedWeapon& arEquippedWeapon) const
 {
-    uint32_t state = arEquippedWeapon.data->attackState;
-    *isAttacking = *isAttacking || (state >= 1 && state <= 6);
-    return state != 0 ? !IsMidAttackState(state) : 1;
+    uint32_t eattackState = arEquippedWeapon.data->attackState;
+    *isAttacking = *isAttacking || (eattackState >= 1 && eattackState <= 6);
+    return eattackState != 0 ? !IsMidAttackState(eattackState) : 1;
 }
 }   // namespace ns_Actor_Combat_lambda_eebc0212_operator_call
 
@@ -7504,18 +7504,18 @@ struct Functor {
 };
 
 extern "C" uint32_t Actor_Combat_lambda_9b50db13_operator_call(const Functor* self, const Item* arEquippedWeapon) {
-    uint32_t kind = arEquippedWeapon->sub->kind;
+    uint32_t eattackState = arEquippedWeapon->sub->kind;
     bool* flag = self->flagPtr;
-    *flag = *flag || (kind >= 1 && kind <= 6);
-    if (kind != 0) {
+    *flag = *flag || (eattackState >= 1 && eattackState <= 6);
+    if (eattackState != 0) {
         bool stop = false;
-        if (kind >= 1 && kind <= 2) {
+        if (eattackState >= 1 && eattackState <= 2) {
             stop = true;
-        } else if (kind == 6) {
+        } else if (eattackState == 6) {
             stop = true;
-        } else if (kind >= 8 && kind <= 11) {
+        } else if (eattackState >= 8 && eattackState <= 11) {
             stop = true;
-        } else if (kind == 15) {
+        } else if (eattackState == 15) {
             stop = true;
         }
         return stop ? 0 : 1;
@@ -7564,11 +7564,11 @@ struct CombatFlagLambda
 
 int32_t CombatFlagLambda::operator()(const EquippedWeaponInfo* arEquippedWeapon) const
 {
-    unsigned int kind = arEquippedWeapon->state->weaponKind;
-    *flag = *flag || (kind - 1 <= 5);
+    unsigned int eattackState = arEquippedWeapon->state->weaponKind;
+    *flag = *flag || (eattackState - 1 <= 5);
     int32_t result;
-    if (kind != 0)
-        result = (kind - 8 > 9);
+    if (eattackState != 0)
+        result = (eattackState - 8 > 9);
     else
         result = 1;
     return result;
@@ -7634,9 +7634,9 @@ struct EquippedWeaponCheck {
 
 BSContainer::ForEachResult EquippedWeaponCheck::Actor_Combat_lambda_02a0ea38_operator_call(const EquippedWeapon& arEquippedWeapon) const
 {
-    int type = arEquippedWeapon.pData->iType;
-    rbHasGun = rbHasGun || IsGunType(type);
-    return type ? (BSContainer::ForEachResult)!IsMeleeOrThrown(type) : BSContainer::kContinue;
+    int eattackState = arEquippedWeapon.pData->iType;
+    rbHasGun = rbHasGun || IsGunType(eattackState);
+    return eattackState ? (BSContainer::ForEachResult)!IsMeleeOrThrown(eattackState) : BSContainer::kContinue;
 }
 }   // namespace ns_Actor_Combat_lambda_02a0ea38_operator_call
 
@@ -7688,11 +7688,11 @@ uint32_t Actor_Combat_lambda_8b7375a5_operator_call(Outer* outer, Source* arEqui
 {
     FlagHolder* holder = outer->holder;
     Record* record = arEquippedWeapon->record;
-    uint32_t value = record->value;
-    int enabled = (holder->flag != 0 || value - 1 <= 5) ? 1 : 0;
+    uint32_t eattackState = record->value;
+    int enabled = (holder->flag != 0 || eattackState - 1 <= 5) ? 1 : 0;
     holder->flag = (uint8_t)enabled;
-    if (value != 0)
-        StopActorAttack_Actor_Combat(*outer->target, arEquippedWeapon->index, value);
+    if (eattackState != 0)
+        StopActorAttack_Actor_Combat(*outer->target, arEquippedWeapon->index, eattackState);
     return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_8b7375a5_operator_call
@@ -9832,22 +9832,22 @@ void Actor_Combat_lambda_bfc5a609_operator_call(Output* output, void* value);
 // Casts the form, passes a target and a value to the output.
 void TESEnchantableForm_ForEachEnchantingOnForm_lambda_bfc5a609(TESForm* apForm, ExtraDataList* apExtra, TBO_InstanceData* apData, Output* arFunc)
 {
-    TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(apForm);
-    if (enchantable) {
+    TESEnchantableForm* pEF = dynamic_cast<TESEnchantableForm*>(apForm);
+    if (pEF) {
         if (!apData && apExtra) {
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* target = apData->GetTarget();
-            if (target) {
-                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_bfc5a609(target, arFunc);
+            void* pencharray = apData->GetTarget();
+            if (pencharray) {
+                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_bfc5a609(pencharray, arFunc);
             }
         }
-        void* value = enchantable->field_08;
-        if (!value && apExtra) {
-            value = ExtraDataList_GetEnchantment(apExtra);
+        void* pench = pEF->field_08;
+        if (!pench && apExtra) {
+            pench = ExtraDataList_GetEnchantment(apExtra);
         }
-        Actor_Combat_lambda_bfc5a609_operator_call(arFunc, value);
+        Actor_Combat_lambda_bfc5a609_operator_call(arFunc, pench);
     }
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_bfc5a609

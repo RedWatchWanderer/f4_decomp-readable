@@ -156,14 +156,14 @@ const char* BSFixedStringCS_QString(const BSFixedStringCS& text);
 // src: full-name length callers and the localized string's 13-character ID prefix.
 uint32_t GetLocalizedFullNameLength(const BSFixedStringCS& text)
 {
-    uint32_t length = BSFixedStringCS_QLength(text);
+    uint32_t uiretval = BSFixedStringCS_QLength(text);
     const char* data = BSFixedStringCS_QString(text);
     bool hasID = false;
     if (data)
         hasID = strncmp(data, "<ID=", 4) == 0;
     if (hasID)
-        length -= 13;
-    return length;
+        uiretval -= 13;
+    return uiretval;
 }
 }   // namespace ns_BGSLocalizedString_QLength
 
@@ -444,13 +444,13 @@ const char* BSFixedStringCS_QString(const BSFixedStringCS& text);
 // src: strips the 13-character localization ID when the string starts with "<ID=".
 const char* GetTextAfterLocalizationId(const BSFixedStringCS& text)
 {
-    const char* data = BSFixedStringCS_QString(text);
+    const char* ptext = BSFixedStringCS_QString(text);
     bool hasID = false;
-    if (data)
-        hasID = strncmp(data, "<ID=", 4) == 0;
+    if (ptext)
+        hasID = strncmp(ptext, "<ID=", 4) == 0;
     if (hasID)
-        data += 13;
-    return data;
+        ptext += 13;
+    return ptext;
 }
 }   // namespace ns_BGSLocalizedStringIL_QString
 
@@ -466,14 +466,14 @@ const char* BSFixedStringCS_QString(const BSFixedStringCS& text);
 // src: stored text length and the localized string's 13-character ID prefix.
 uint32_t GetLocalizedTextLength(const BSFixedStringCS& text)
 {
-    uint32_t length = BSFixedStringCS_QLength(text);
+    uint32_t uiretval = BSFixedStringCS_QLength(text);
     const char* data = BSFixedStringCS_QString(text);
     bool hasID = false;
     if (data)
         hasID = strncmp(data, "<ID=", 4) == 0;
     if (hasID)
-        length -= 13;
-    return length;
+        uiretval -= 13;
+    return uiretval;
 }
 }   // namespace ns_BGSLocalizedStringIL_QLength
 
@@ -775,22 +775,22 @@ extern const char* pStringsFileDirPathC;
 // Writes "<root>/<name without extension>_<middle><last>" into the buffer, optionally under Data/.
 void GetStringsFilePath(char* buffer, uint32_t size, const char* fileName, const char* last, const char* middle, bool underData)
 {
-    char baseName[0x104];
+    char localNameCopy[0x104];
     if (!middle)
         middle = sLanguage_uValue_str;
-    const char* dot = strrchr(fileName, '.');
-    const char* name = fileName;
-    if (dot)
+    const char* pext = strrchr(fileName, '.');
+    const char* pfilename = fileName;
+    if (pext)
     {
-        size_t length = dot - fileName;
-        strncpy_s(baseName, length + 1, fileName, length);
-        baseName[length] = 0;
-        name = baseName;
+        size_t length = pext - fileName;
+        strncpy_s(localNameCopy, length + 1, fileName, length);
+        localNameCopy[length] = 0;
+        pfilename = localNameCopy;
     }
     if (underData)
-        BSsprintf_char_uint64(buffer, size, "Data/%s/%s_%s%s", pStringsFileDirPathC, name, middle, last);
+        BSsprintf_char_uint64(buffer, size, "Data/%s/%s_%s%s", pStringsFileDirPathC, pfilename, middle, last);
     else
-        BSsprintf_char_uint64(buffer, size, "%s/%s_%s%s", pStringsFileDirPathC, name, middle, last);
+        BSsprintf_char_uint64(buffer, size, "%s/%s_%s%s", pStringsFileDirPathC, pfilename, middle, last);
 }
 
 // @f4 0x1401b47c0  bscore/BSTScatterTable.h:342
@@ -2817,23 +2817,23 @@ struct SortedArray {
 
 // Binary search; index of key or -1.
 uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t key) {
-    uint32_t found = 0xffffffff;
+    uint32_t iindex = 0xffffffff;
     if (size) {
         uint32_t low = 0;
-        uint32_t high = size;
+        uint32_t uihigh = size;
         do {
-            uint32_t mid = (high + low) >> 1;
-            uint32_t current = data[mid].key;
+            uint32_t uimid = (uihigh + low) >> 1;
+            uint32_t current = data[uimid].key;
             if (key < current) {
-                high = mid;
+                uihigh = uimid;
             } else if (key > current) {
-                low = mid + 1;
+                low = uimid + 1;
             } else {
-                found = mid;
+                iindex = uimid;
             }
-        } while (low < high && found == 0xffffffff);
+        } while (low < uihigh && iindex == 0xffffffff);
     }
-    return found;
+    return iindex;
 }
 
 // @f4 0x1401b7140  bscore/BSTScatterTable.h:236
@@ -2859,18 +2859,18 @@ struct UintBSFixedStringCSEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBSFixedStringCSEntry* UintBSFixedStringCSEntryKernel::BSTScatterTableKernel_GetNewEntry_uint_BSFixedStringCS(UintBSFixedStringCSEntry* apTable)
 {
-    UintBSFixedStringCSEntry* entry = nullptr;
+    UintBSFixedStringCSEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSFixedStringCS
 
@@ -2897,18 +2897,18 @@ struct BSFixedStringAnonymous_namespace_PersistentStringInfoEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringAnonymous_namespace_PersistentStringInfoEntry* BSFixedStringAnonymous_namespace_PersistentStringInfoEntryKernel::BSTScatterTableKernel_GetNewEntry_PersistentStringInfo(BSFixedStringAnonymous_namespace_PersistentStringInfoEntry* apTable)
 {
-    BSFixedStringAnonymous_namespace_PersistentStringInfoEntry* entry = nullptr;
+    BSFixedStringAnonymous_namespace_PersistentStringInfoEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PersistentStringInfo
 
@@ -2935,18 +2935,18 @@ struct BSFixedStringAnonymous_namespace_StringFileInfoEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringAnonymous_namespace_StringFileInfoEntry* BSFixedStringAnonymous_namespace_StringFileInfoEntryKernel::BSTScatterTableKernel_GetNewEntry_StringFileInfo(BSFixedStringAnonymous_namespace_StringFileInfoEntry* apTable)
 {
-    BSFixedStringAnonymous_namespace_StringFileInfoEntry* entry = nullptr;
+    BSFixedStringAnonymous_namespace_StringFileInfoEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_StringFileInfo
 

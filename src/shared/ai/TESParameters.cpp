@@ -334,35 +334,35 @@ bool TESParameters::Compare(const FUNCTION_DATA& arFuncData, const FUNCTION_DATA
 {
 	if (arCompareToFuncData.iFunction == arFuncData.iFunction)
 	{
-		bool bDifferent = false;
+		bool bdifferent = false;
 		for (unsigned int i = 0; i < scriptFunctions_2[arFuncData.iFunction].sParamCount; ++i)
 		{
-			if (bDifferent || i >= 2)
-				return bDifferent;
+			if (bdifferent || i >= 2)
+				return bdifferent;
 
 			if (i < scriptFunctions_2[arFuncData.iFunction].sParamCount
 				&& (scriptFunctions_2[arFuncData.iFunction].pParameters[i].eParamType == SCRIPT_PARAM_VM_SCRIPT_VAR
 					|| scriptFunctions_2[arFuncData.iFunction].pParameters[i].eParamType == SCRIPT_PARAM_CHAR
 					|| scriptFunctions_2[arFuncData.iFunction].pParameters[i].eParamType == SCRIPT_PARAM_VM_REF_OR_ALIAS_SCRIPT))
 			{
-				const void** pOther = (const void**)arFuncData.pParam[i];
-				const void** pParam = (const void**)arCompareToFuncData.pParam[i];
-				if (pOther && pParam)
+				const void** pstring = (const void**)arFuncData.pParam[i];
+				const void** potherstring = (const void**)arCompareToFuncData.pParam[i];
+				if (pstring && potherstring)
 				{
-					if (*pOther != *pParam)
-						bDifferent = true;
+					if (*pstring != *potherstring)
+						bdifferent = true;
 				}
-				else if (pOther || pParam)
+				else if (pstring || potherstring)
 				{
-					bDifferent = true;
+					bdifferent = true;
 				}
 			}
 			else if (arCompareToFuncData.pParam[i] != arFuncData.pParam[i])
 			{
-				bDifferent = true;
+				bdifferent = true;
 			}
 		}
-		return bDifferent;
+		return bdifferent;
 	}
 	return true;
 }

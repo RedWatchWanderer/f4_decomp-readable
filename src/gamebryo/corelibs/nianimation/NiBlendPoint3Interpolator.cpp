@@ -137,15 +137,15 @@ bool NiBlendPoint3Interpolator_BlendValues(NiBlendPoint3Interpolator* interpolat
 // stores its value directly; several are weighted and blended; the time is remembered either way.
 bool Update(NiBlendPoint3Interpolator* interpolator, float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue)
 {
-    bool result = false;
+    bool bReturnValue = false;
     if (interpolator->m_ucInterpCount == 1) {
-        result = NiBlendPoint3Interpolator_StoreSingleValue(interpolator, fTime, pkInterpTarget, kValue);
+        bReturnValue = NiBlendPoint3Interpolator_StoreSingleValue(interpolator, fTime, pkInterpTarget, kValue);
     } else if (interpolator->m_ucInterpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        result = NiBlendPoint3Interpolator_BlendValues(interpolator, fTime, pkInterpTarget, kValue);
+        bReturnValue = NiBlendPoint3Interpolator_BlendValues(interpolator, fTime, pkInterpTarget, kValue);
     }
     interpolator->m_fLastTime = fTime;
-    return result;
+    return bReturnValue;
 }
 }   // namespace ns_NiBlendPoint3Interpolator_Update_NiPoint3
 

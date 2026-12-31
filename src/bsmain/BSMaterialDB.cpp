@@ -2834,10 +2834,10 @@ void* LookupAndApply(void* self, const Key* key) {
 #else
 uint32_t LookupAndApply(void* self, const Key* key) {
 #endif
-    Key** p = BSResource_REntryCache_Search_BSShaderData(self, key, BSResource_REntryCache_deadbeef_BSShaderData);
-    if (p && *p && *p != (Key*)BSResource_REntryCache_deadbeef_BSShaderData) {
-        if (*key == **p) {
-            return BSResource_Entry_ReplicateIfAvailable_BSShaderData(*p);
+    Key** ppresult = BSResource_REntryCache_Search_BSShaderData(self, key, BSResource_REntryCache_deadbeef_BSShaderData);
+    if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_BSShaderData) {
+        if (*key == **ppresult) {
+            return BSResource_Entry_ReplicateIfAvailable_BSShaderData(*ppresult);
         }
     }
     return 0;
@@ -2941,10 +2941,10 @@ void* LookupAndApply(void* self, const Key* key) {
 #else
 uint32_t LookupAndApply(void* self, const Key* key) {
 #endif
-    Key** p = BSResource_REntryCache_Search_BSShaderData(self, key, BSResource_REntryCache_deadbeef_BSShaderData);
-    if (p && *p && *p != (Key*)BSResource_REntryCache_deadbeef_BSShaderData) {
-        if (*key == **p) {
-            return BSResource_Entry_ReplicateIfAvailableOrBusy_BSShaderData(*p);
+    Key** ppresult = BSResource_REntryCache_Search_BSShaderData(self, key, BSResource_REntryCache_deadbeef_BSShaderData);
+    if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_BSShaderData) {
+        if (*key == **ppresult) {
+            return BSResource_Entry_ReplicateIfAvailableOrBusy_BSShaderData(*ppresult);
         }
     }
     return 0;
@@ -3026,11 +3026,11 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BSShaderData(void* a_map, const
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_BSShaderData(a_map, arID, &BSResource_REntryCache_deadbeef_BSShaderData);
     if (slot) {
-        Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_BSShaderData && entry->key == *arID) {
-            _InterlockedIncrement(&entry->refCount);
+        Entry* pentry = *slot;
+        if (pentry && pentry != &BSResource_REntryCache_deadbeef_BSShaderData && pentry->key == *arID) {
+            _InterlockedIncrement(&pentry->refCount);
             _mm_mfence();
-            result = entry;
+            result = pentry;
         }
     }
     return result;
@@ -3048,14 +3048,14 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
 
 void BSResource_REntryCache_AcquireReadCtrl_BSShaderData(volatile long* lock, uint32_t* arSleeper)
 {
-    long cur = *lock;
-    cur &= 0x7fffffff;
+    long oldCount = *lock;
+    oldCount &= 0x7fffffff;
     for (;;)
     {
-        long comparand = cur;
-        long exchange = cur + 1;
+        long comparand = oldCount;
+        long exchange = oldCount + 1;
         long prev = CompareExchange(lock, exchange, comparand);
-        if (prev == cur)
+        if (prev == oldCount)
         {
             break;
         }
@@ -3066,19 +3066,19 @@ void BSResource_REntryCache_AcquireReadCtrl_BSShaderData(volatile long* lock, ui
             {
                 *arSleeper = n + 1;
                 Sleep(0);
-                cur = *lock;
+                oldCount = *lock;
             }
             else
             {
                 Sleep(1);
-                cur = *lock;
+                oldCount = *lock;
             }
         }
         else
         {
-            cur = prev;
+            oldCount = prev;
         }
-        cur &= 0x7fffffff;
+        oldCount &= 0x7fffffff;
     }
 }
 }   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_BSShaderData
@@ -4665,15 +4665,15 @@ struct EntryTexture
 EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_BSShaderData()
 {
     EntryTexture* pResult = 0;
-    unsigned int uiOld = uiCtrl.value;
-    unsigned int uiState = uiOld & STATE_MASK;
-    while (!pResult && !((uiState + 0xD0000000u) & 0xEFFFFFFFu))
+    unsigned int oldCtrl = uiCtrl.value;
+    unsigned int state = oldCtrl & STATE_MASK;
+    while (!pResult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
     {
-        unsigned int uiPrev = uiCtrl.CompareExchange(uiOld, uiOld + 1);
-        if (uiPrev == uiOld)
+        unsigned int uiPrev = uiCtrl.CompareExchange(oldCtrl, oldCtrl + 1);
+        if (uiPrev == oldCtrl)
             pResult = this;
-        uiOld = uiPrev;
-        uiState = uiOld & STATE_MASK;
+        oldCtrl = uiPrev;
+        state = oldCtrl & STATE_MASK;
     }
     return pResult;
 }
@@ -4730,19 +4730,19 @@ BSResource::Entry<BGSCombinedCellGeometryDB::Data*,
                                             BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> >::CArgs>::
     ReplicateIfAvailableOrBusy()
 {
-    Entry* pResult = 0;
-    unsigned int uiCtrl = this->uiCtrl;
-    unsigned int uiState = uiCtrl & STATE_MASK;
-    while (uiState == 0x10000000 || uiState == 0x20000000 || uiState == 0x30000000 || uiState == 0x40000000) {
-        unsigned int uiPrev = CompareExchange(this->uiCtrl, uiCtrl + 1, uiCtrl);
-        if (uiPrev == uiCtrl)
-            pResult = this;
-        uiCtrl = uiPrev;
-        uiState = uiCtrl & STATE_MASK;
-        if (pResult)
+    Entry* presult = 0;
+    unsigned int oldCtrl = this->uiCtrl;
+    unsigned int state = oldCtrl & STATE_MASK;
+    while (state == 0x10000000 || state == 0x20000000 || state == 0x30000000 || state == 0x40000000) {
+        unsigned int uiPrev = CompareExchange(this->uiCtrl, oldCtrl + 1, oldCtrl);
+        if (uiPrev == oldCtrl)
+            presult = this;
+        oldCtrl = uiPrev;
+        state = oldCtrl & STATE_MASK;
+        if (presult)
             break;
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailableOrBusy_BSShaderData
 
@@ -4760,12 +4760,12 @@ uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(uint8_
 
 uint32_t BSResource_EntryDB_BSMaterialDB_DBTraits_Request(Object* object, uint64_t arNameID, uint64_t arResult, uint8_t abCreateIfNotExist, uint32_t aPriority, uint64_t aArgs)
 {
-    uint32_t result = BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(&object->unknown100, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
-    if (result == 6)
+    uint32_t eresult = BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(&object->unknown100, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
+    if (eresult == 6)
     {
         BSResource_IEntryDB_QRequestQueuedCB_instance();
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Request
 
@@ -5282,25 +5282,25 @@ struct KeyRef {
 
 TreeNode* BSTIntrusiveRBTree_Search_BSShaderData(TreeNode* apTreeRoot, const TreeKey* const& arKey)
 {
-    TreeNode* result = 0;
-    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_BSShaderData);
+    TreeNode* pbestNode = 0;
+    KeyRef kbest(&BSResource_StreamerTraits_MaxKeyValue_BSShaderData);
     while (apTreeRoot) {
         const TreeKey& key = *arKey;
-        bool sameHigh = best.key->high == key.high;
-        bool sameLow = best.key->low == key.low;
+        bool sameHigh = kbest.key->high == key.high;
+        bool sameLow = kbest.key->low == key.low;
         if (sameHigh & sameLow)
             break;
         const KeyRef& ref = apTreeRoot ? KeyRef(&apTreeRoot->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_BSShaderData);
-        if (!(*ref.key < key) && *ref.key < *best.key) {
-            result = apTreeRoot;
-            best = ref;
+        if (!(*ref.key < key) && *ref.key < *kbest.key) {
+            pbestNode = apTreeRoot;
+            kbest = ref;
         }
         if (key < *ref.key)
             apTreeRoot = apTreeRoot->left;
         else if (key > *ref.key)
             apTreeRoot = apTreeRoot->right;
     }
-    return result;
+    return pbestNode;
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_BSShaderData
 
@@ -5327,8 +5327,8 @@ static unsigned long long CombineKey(const HashKey* key)
 
 HashKey** BSResource_REntryCache_Search_BSShaderData(HashTable* table, const HashKey* arID, HashKey* apTombstone)
 {
-    unsigned int probes = table->capacity;
-    unsigned int mask = probes - 1;
+    unsigned int toexamine = table->capacity;
+    unsigned int mask = toexamine - 1;
     HashKey** result = 0;
     unsigned int index = arID->low & mask;
     do {
@@ -5338,7 +5338,7 @@ HashKey** BSResource_REntryCache_Search_BSShaderData(HashTable* table, const Has
             if (result == 0) {
                 result = slot;
             }
-            probes = 1;
+            toexamine = 1;
         } else if (entry == apTombstone) {
             if (result == 0) {
                 result = slot;
@@ -5349,12 +5349,12 @@ HashKey** BSResource_REntryCache_Search_BSShaderData(HashTable* table, const Has
             bool sameExtra = entry->extra == arID->extra;
             if (sameId & sameExtra) {
                 result = slot;
-                probes = 1;
+                toexamine = 1;
             } else {
                 index = (index * 5 + 1) & mask;
             }
         }
-    } while (--probes != 0);
+    } while (--toexamine != 0);
     return result;
 }
 }   // namespace ns_BSResource_REntryCache_Search_BSShaderData

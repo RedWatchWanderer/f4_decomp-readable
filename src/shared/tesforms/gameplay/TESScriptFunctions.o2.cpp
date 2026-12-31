@@ -4034,15 +4034,15 @@ bool Cmd_PipboyRadio_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
             RadioManager_EnablePlayerRadio(false, true);
             return true;
         }
-        float frequency = static_cast<float>(atof(input));
-        if (!(frequency > 0.0f)) {
-            const uint32_t station = atoi(input);
-            if (!station) {
+        float ffreq2 = static_cast<float>(atof(input));
+        if (!(ffreq2 > 0.0f)) {
+            const uint32_t ifreq = atoi(input);
+            if (!ifreq) {
                 return true;
             }
-            frequency = static_cast<float>(station);
+            ffreq2 = static_cast<float>(ifreq);
         }
-        RadioManager_TunePlayerRadio(frequency, false);
+        RadioManager_TunePlayerRadio(ffreq2, false);
         return true;
     }
     return false;
@@ -8418,11 +8418,11 @@ bool Script_GetCrimeGoldFunction(ScriptContext* apParameters, ScriptArgument* ap
                    ScriptArgument* afReturnValue, ScriptArgument* auiOffset)
 {
     if (target) {
-        void* decodedArgument = 0;
-        Script_ParseParameters(apParameters, apCompiledParams, auiOffset, target, apContainer, apScript, apScriptLocals, &decodedArgument);
+        void* pfaction = 0;
+        Script_ParseParameters(apParameters, apCompiledParams, auiOffset, target, apContainer, apScript, apScriptLocals, &pfaction);
         ConditionContext kdata;
         ConditionCheckParams_ctor_TESObjectREFR(&kdata, target);
-        return Script_GetCrimeGoldConditionFunction(&kdata, decodedArgument, false, afReturnValue);
+        return Script_GetCrimeGoldConditionFunction(&kdata, pfaction, false, afReturnValue);
     }
     return true;
 }
@@ -9884,8 +9884,8 @@ unsigned char Script_GetIsCrimeFactionFunction(unsigned __int64 apParameters, un
 	if ((unsigned char)parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&pfaction.k10, apRefObject);
-	unsigned char isCrimeFactionConditionFunction = Script_GetIsCrimeFactionConditionFunction(&pfaction.k10, pfaction.u0, 0, afReturnValue);
-	return (unsigned char)isCrimeFactionConditionFunction;
+	unsigned char bresult = Script_GetIsCrimeFactionConditionFunction(&pfaction.k10, pfaction.u0, 0, afReturnValue);
+	return (unsigned char)bresult;
 	}
 	return 1;
 }
@@ -11120,8 +11120,8 @@ unsigned char Script_GetStolenItemValueNoCrimeFunction(unsigned __int64 apParame
 	if (!(unsigned char)parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&pfaction.k10, apRefObject);
-	unsigned char stolenItemValueNoCrimeConditionFunction = Script_GetStolenItemValueNoCrimeConditionFunction(&pfaction.k10, 0, 0, afReturnValue);
-	return (unsigned char)stolenItemValueNoCrimeConditionFunction;
+	unsigned char bresult = Script_GetStolenItemValueNoCrimeConditionFunction(&pfaction.k10, 0, 0, afReturnValue);
+	return (unsigned char)bresult;
 	}
 	return 0;
 }
@@ -11878,8 +11878,8 @@ unsigned char Script_WouldRefuseCommandFunction(unsigned __int64 apParameters, u
 	if ((unsigned char)parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&pref.k10, apRefObject);
-	unsigned char wouldRefuseCommandConditionFunction = Script_WouldRefuseCommandConditionFunction(&pref.k10, pref.u0, 0, afReturnValue);
-	return (unsigned char)wouldRefuseCommandConditionFunction;
+	unsigned char bresult = Script_WouldRefuseCommandConditionFunction(&pref.k10, pref.u0, 0, afReturnValue);
+	return (unsigned char)bresult;
 	}
 	return 1;
 }
@@ -13716,8 +13716,8 @@ unsigned char Script_GetIsWarningAboutFunction(unsigned __int64 apParameters, un
 	if ((unsigned char)parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&pform.k10, apRefObject);
-	unsigned char isWarningAboutConditionFunction = Script_GetIsWarningAboutConditionFunction(&pform.k10, 0, 0, afReturnValue);
-	return (unsigned char)isWarningAboutConditionFunction;
+	unsigned char bresult = Script_GetIsWarningAboutConditionFunction(&pform.k10, 0, 0, afReturnValue);
+	return (unsigned char)bresult;
 	}
 	return 0;
 }
@@ -14414,9 +14414,9 @@ BSContainer::ForEachResult TESScriptFunctions_lambda_059e7a10_operator_call(Appl
     kInverseInertia.load<4>(rMotion.m_inverseInertia);
     hkSimdFloat32 kMass;
     kMass.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_ZERO>(kInverseInertia.getComponent<3>());
-    float fImpulse = TESHavokUtilities::ScaleGameplayImpulseForce(apThis->fForce, rBody.m_collisionFilterInfo, kMass.m_real.m128_f32[0], false);
+    float fscaleImpulse = TESHavokUtilities::ScaleGameplayImpulseForce(apThis->fForce, rBody.m_collisionFilterInfo, kMass.m_real.m128_f32[0], false);
     NiPoint4 hkimpulse;
-    ToHavokVector(fImpulse * apThis->kDirection, hkimpulse);
+    ToHavokVector(fscaleImpulse * apThis->kDirection, hkimpulse);
     hknpBSWorld_applyBodyLinearImpulse(apThis->pWorld, rBody.m_id, hkimpulse);
     return BSContainer::FOR_EACH_CONTINUE;
 }

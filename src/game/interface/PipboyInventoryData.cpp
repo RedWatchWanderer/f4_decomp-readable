@@ -443,11 +443,11 @@ extern char* VaultSuit_DO_pForm;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PipboyInventoryUtils_IsVaultSuit()
 {
-    char* result1 = BGSKeywordForm_GetFormAsKeywordFormConst();
-    if (result1 != 0) {
+    char* pkeyForm = BGSKeywordForm_GetFormAsKeywordFormConst();
+    if (pkeyForm != 0) {
         char* value2 = VaultSuit_DO_pForm;
-        char* value3 = *reinterpret_cast<char**>((result1 + 0x8));
-        (*reinterpret_cast<void (***)(char*, char*, uint32_t)>((result1 + 0x8)))[1]((result1 + 0x8), value2, 0);
+        char* value3 = *reinterpret_cast<char**>((pkeyForm + 0x8));
+        (*reinterpret_cast<void (***)(char*, char*, uint32_t)>((pkeyForm + 0x8)))[1]((pkeyForm + 0x8), value2, 0);
     }
 }
 }   // namespace ns_PipboyInventoryUtils_IsVaultSuit
@@ -4170,15 +4170,15 @@ struct InventoryItemClosure
 
 BSContainer::ForEachResult InventoryItemClosure::operator()(const BGSInventoryItem& arInventoryItem) const
 {
-    unsigned int uiIndex = 0;
+    unsigned int uistackID = 0;
     const BGSInventoryItem::Stack* pStack = arInventoryItem.pStackData;
     bool bDone = false;
     do {
         if (pStack) {
-            if (!pStack->IsHidden() && InventoryUserUIUtils::IsValidItem(arInventoryItem, uiIndex) && pStack->uiCount > 0)
-                pThis->AddItemToData(&arInventoryItem, pStack, uiIndex);
+            if (!pStack->IsHidden() && InventoryUserUIUtils::IsValidItem(arInventoryItem, uistackID) && pStack->uiCount > 0)
+                pThis->AddItemToData(&arInventoryItem, pStack, uistackID);
             pStack = pStack->pNextStack;
-            ++uiIndex;
+            ++uistackID;
         } else {
             bDone = true;
         }
@@ -7095,22 +7095,22 @@ void PipboyInventoryData_lambda_9f7090dd_operator_call(Output* output, void* val
 // Casts the form, passes a target and a value to the output.
 void TESEnchantableForm_ForEachEnchantingOnForm_lambda_9f7090dd(TESForm* apForm, ExtraDataList* apExtra, Node* apData, Output* arFunc)
 {
-    TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(apForm);
-    if (enchantable) {
+    TESEnchantableForm* pEF = dynamic_cast<TESEnchantableForm*>(apForm);
+    if (pEF) {
         if (!apData && apExtra) {
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* target = apData->GetTarget();
-            if (target) {
-                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_9f7090dd(target, arFunc);
+            void* pencharray = apData->GetTarget();
+            if (pencharray) {
+                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_9f7090dd(pencharray, arFunc);
             }
         }
-        void* value = enchantable->field_08;
-        if (!value && apExtra) {
-            value = ExtraDataList_GetEnchantment(apExtra);
+        void* pench = pEF->field_08;
+        if (!pench && apExtra) {
+            pench = ExtraDataList_GetEnchantment(apExtra);
         }
-        PipboyInventoryData_lambda_9f7090dd_operator_call(arFunc, value);
+        PipboyInventoryData_lambda_9f7090dd_operator_call(arFunc, pench);
     }
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_9f7090dd
@@ -7137,22 +7137,22 @@ void PipboyInventoryData_lambda_ecc0a0cc_operator_call(Output* output, void* val
 // Casts the form, passes a target and a value to the output.
 void TESEnchantableForm_ForEachEnchantingOnForm_lambda_ecc0a0cc(TESForm* apForm, ExtraDataList* apExtra, Node* apData, Output* arFunc)
 {
-    TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(apForm);
-    if (enchantable) {
+    TESEnchantableForm* pEF = dynamic_cast<TESEnchantableForm*>(apForm);
+    if (pEF) {
         if (!apData && apExtra) {
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* target = apData->GetTarget();
-            if (target) {
-                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_ecc0a0cc(target, arFunc);
+            void* pencharray = apData->GetTarget();
+            if (pencharray) {
+                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_ecc0a0cc(pencharray, arFunc);
             }
         }
-        void* value = enchantable->field_08;
-        if (!value && apExtra) {
-            value = ExtraDataList_GetEnchantment(apExtra);
+        void* pench = pEF->field_08;
+        if (!pench && apExtra) {
+            pench = ExtraDataList_GetEnchantment(apExtra);
         }
-        PipboyInventoryData_lambda_ecc0a0cc_operator_call(arFunc, value);
+        PipboyInventoryData_lambda_ecc0a0cc_operator_call(arFunc, pench);
     }
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_ecc0a0cc
@@ -7647,10 +7647,10 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_3d2fbbf5<AddStacks3d2fbbf5>(AddStacks3d2fbbf5& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* stack = stacks;
-    while (result == BSContainer::kContinue && stack) {
-        result = functor(*stack);
-        stack = stack->nextStack;
+    Stack* pstack = stacks;
+    while (result == BSContainer::kContinue && pstack) {
+        result = functor(*pstack);
+        pstack = pstack->nextStack;
     }
     return result;
 }
@@ -7853,10 +7853,10 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_f61abdd6<AddStacksF61abdd6>(AddStacksF61abdd6& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* stack = stacks;
-    while (result == BSContainer::kContinue && stack) {
-        result = functor(*stack);
-        stack = stack->nextStack;
+    Stack* pstack = stacks;
+    while (result == BSContainer::kContinue && pstack) {
+        result = functor(*pstack);
+        pstack = pstack->nextStack;
     }
     return result;
 }
@@ -9972,14 +9972,14 @@ void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_Clear(ListOwner
 {
     if (owner->head != NULL)
     {
-        ListNode* node = owner->head->next;
-        while (node != owner->head)
+        ListNode* pcurrent = owner->head->next;
+        while (pcurrent != owner->head)
         {
-            ListNode* next = node->next;
+            ListNode* pnext = pcurrent->next;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
-            node = next;
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, 0);
+            pcurrent = pnext;
         }
         owner->head->prev = owner->head;
         owner->head->next = owner->head;
@@ -10401,18 +10401,18 @@ struct IntPipboyInventoryData_ItemEntryEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 IntPipboyInventoryData_ItemEntryEntry* IntPipboyInventoryData_ItemEntryEntryKernel::GetNewEntry(IntPipboyInventoryData_ItemEntryEntry* apTable)
 {
-    IntPipboyInventoryData_ItemEntryEntry* entry = nullptr;
+    IntPipboyInventoryData_ItemEntryEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyInventoryData
 
@@ -10439,18 +10439,18 @@ struct BGSComponentPipboyObjectEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BGSComponentPipboyObjectEntry* BGSComponentPipboyObjectEntryKernel::GetNewEntry(BGSComponentPipboyObjectEntry* apTable)
 {
-    BGSComponentPipboyObjectEntry* entry = nullptr;
+    BGSComponentPipboyObjectEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSComponent
 
@@ -10473,19 +10473,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BGSInventoryItem(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSInventoryItem
 
@@ -10508,19 +10508,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_ENUM_FORM_ID_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
@@ -10727,12 +10727,12 @@ extern "C" int ItemEntrySorter_HealthSorter(void* self, void* apItem1, uint32_t 
     }
     int result = 0;
     if (rsi != nullptr && rdi != nullptr) {
-        uint32_t v1 = reinterpret_cast<TBO_InstanceData*>(rsi)->GetHealth();
-        uint32_t v2 = reinterpret_cast<TBO_InstanceData*>(rdi)->GetHealth();
-        if (v2 > v1) {
+        uint32_t ihealth1 = reinterpret_cast<TBO_InstanceData*>(rsi)->GetHealth();
+        uint32_t ihealth2 = reinterpret_cast<TBO_InstanceData*>(rdi)->GetHealth();
+        if (ihealth2 > ihealth1) {
             return 1;
         }
-        if (v1 > v2) {
+        if (ihealth1 > ihealth2) {
             result = -1;
         }
     }
@@ -12690,18 +12690,18 @@ namespace {
 
 int ItemEntrySorter::StackCountSorter(BGSInventoryItem const* apItem1, unsigned int auiStackID1, BGSInventoryItem const* apItem2, unsigned int auiStackID2) const
 {
-    int result = 0;
-    BGSInventoryItem::Stack const* stack1 = apItem1->GetStackAt(auiStackID1);
-    BGSInventoryItem::Stack const* stack2 = apItem2->GetStackAt(auiStackID2);
+    int iretVal = 0;
+    BGSInventoryItem::Stack const* pstack1 = apItem1->GetStackAt(auiStackID1);
+    BGSInventoryItem::Stack const* pstack2 = apItem2->GetStackAt(auiStackID2);
 
-    if (stack1 && stack2) {
-        if (stack2->count > stack1->count)
-            result = 1;
-        else if (stack1->count > stack2->count)
-            result = -1;
+    if (pstack1 && pstack2) {
+        if (pstack2->count > pstack1->count)
+            iretVal = 1;
+        else if (pstack1->count > pstack2->count)
+            iretVal = -1;
     }
 
-    return result;
+    return iretVal;
 }
 }   // namespace ns_ItemEntrySorter_StackCountSorter
 

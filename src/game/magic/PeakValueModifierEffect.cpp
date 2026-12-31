@@ -527,15 +527,15 @@ void PeakValueModifierEffect::EvaluateActiveStatus(float afTimeDelta, bool abFor
 {
     const bool bWasActive = IsActive();
     EvaluateConditions(afTimeDelta, abForceUpdate);
-    const bool bSuppressed = (uiFlags & (kFlag_Dispelled | kFlag_PeakSuppressed)) != 0;
-    PeakValueModifierEffect* pNext = spNext;
-    if (bSuppressed && iConditionCount == 0 && pNext)
-        pNext->uiFlags |= kFlag_PeakSuppressed;
-    if (bSuppressed && iConditionCount != 0)
+    const bool bpeak = (uiFlags & (kFlag_Dispelled | kFlag_PeakSuppressed)) != 0;
+    PeakValueModifierEffect* pnext = spNext;
+    if (bpeak && iConditionCount == 0 && pnext)
+        pnext->uiFlags |= kFlag_PeakSuppressed;
+    if (bpeak && iConditionCount != 0)
     {
         if (!IsActive())
         {
-            for (PeakValueModifierEffect* pEffect = pNext; pEffect; pEffect = pEffect->spNext)
+            for (PeakValueModifierEffect* pEffect = pnext; pEffect; pEffect = pEffect->spNext)
                 pEffect->uiFlags &= ~kFlag_PeakSuppressed;
             if (GetFlag(17) && !GetFlag(18))
                 uiFlags &= ~(kFlag_HasRecovered | kFlag_RecoverPending);
@@ -574,9 +574,9 @@ void* ActiveEffect_QEffectSetting(void*);
 bool PeakValueModifierEffect_HasMatchingKeyword(PeakValueModifierEffect* object, PeakValueModifierEffect* apOtherEffect)
 {
     if (apOtherEffect != 0) {
-        void* result = EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(apOtherEffect));
-        if (result != 0) {
-            if (result == EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(object))) {
+        void* apotherKeyword = EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(apOtherEffect));
+        if (apotherKeyword != 0) {
+            if (apotherKeyword == EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(object))) {
                 return true;
             }
         }
@@ -1256,10 +1256,10 @@ void BSTArray_ForEach_lambda_0ee65758(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_0ee65758(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_0ee65758(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_0ee65758
@@ -1291,10 +1291,10 @@ void BSTArray_ForEach_lambda_3101fc7c(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_3101fc7c(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_3101fc7c(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_3101fc7c
@@ -1326,10 +1326,10 @@ void BSTArray_ForEach_lambda_6dce7675(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_6dce7675(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_6dce7675(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_6dce7675

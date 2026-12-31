@@ -48,10 +48,10 @@ void GetRecursionInfoFromTransitionEffect(const hkbNode& arTransition, float afO
     {
         const hkbBlendingTransitionEffect& effect = static_cast<const hkbBlendingTransitionEffect&>(arTransition);
         float total = effect.m_toGeneratorStartTimeFraction + effect.m_duration;
-        float ratio = 0.0f;
+        float fblendParam = 0.0f;
         if (total != 0.0f)
-            ratio = hkMath::min2(hkMath::max2((effect.m_toGeneratorStartTimeFraction + afOffsetTime) / total, 0.0f), 1.0f);
-        float value = hkbBlendCurveUtils::evaluateBlendCurve(effect.m_blendCurve, ratio);
+            fblendParam = hkMath::min2(hkMath::max2((effect.m_toGeneratorStartTimeFraction + afOffsetTime) / total, 0.0f), 1.0f);
+        float value = hkbBlendCurveUtils::evaluateBlendCurve(effect.m_blendCurve, fblendParam);
         arfBlendFraction = value;
         arfToWeightFraction = value;
         if (effect.m_flags & 1)

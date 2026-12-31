@@ -78,9 +78,9 @@ void ActorKnowledge_InitLoadGame(float* object)
 {
     if (real_ff7fffff != object[19])
     {
-        int previous = *(int*)&object[19];
+        int fdetectionQueuedTimeStamp = *(int*)&object[19];
         void* self = object;
         *(int*)&object[19] = 0xff7fffff;
-        DetectionManager_QueueDetectionRequest(pDetectionManager, self, previous);
+        DetectionManager_QueueDetectionRequest(pDetectionManager, self, fdetectionQueuedTimeStamp);
     }
 }

@@ -15,8 +15,8 @@ struct Pair {
 // src: reasoned; true when both values are non-zero. Name unknown.
 bool BSSubBehaviorUtils_IDValidForSubGraphData(const Pair* pair)
 {
-    Pair copy = *pair;
-    return copy.first != 0 && copy.second != 0;
+    Pair returnID = *pair;
+    return returnID.first != 0 && returnID.second != 0;
 }
 
 // @f4 0x1414b0030  bsanimation/BSSubBehaviorUtils.cpp:95

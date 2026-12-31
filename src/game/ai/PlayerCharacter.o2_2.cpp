@@ -2202,15 +2202,15 @@ struct Element
 
 void BSTArray_ConstructDefaultItems_AITimeStamp(Element** elements, uint32_t index, uint32_t count)
 {
-    Element* current = *elements + index;
+    Element* ploc = *elements + index;
     if (count != 0)
     {
         uint64_t remaining = count;
         do
         {
-            if (current != nullptr)
-                current->unknown00c = -3.402823466e+38f;
-            ++current;
+            if (ploc != nullptr)
+                ploc->unknown00c = -3.402823466e+38f;
+            ++ploc;
         } while (--remaining != 0);
     }
 }
@@ -2230,19 +2230,19 @@ struct EntryArray
 
 void BSTArray_ConstructDefaultItems_BGSInstancedQuestObjective(EntryArray* object, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &object->entries[aiStartIndex];
+    Entry* ploc = &object->entries[aiStartIndex];
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
         uint64_t zero = 0;
         do
         {
-            if (entry != nullptr)
+            if (ploc != nullptr)
             {
-                entry->value0 = zero;
-                entry->value1 = zero;
+                ploc->value0 = zero;
+                ploc->value1 = zero;
             }
-            ++entry;
+            ++ploc;
         } while (--remaining != 0);
     }
 }
@@ -2868,13 +2868,13 @@ struct BSTArray_DestructItems_NiLight_Array {
 // Releases the reference held by each entry in the given range.
 void BSTArray_DestructItems_NiLight(BSTArray_DestructItems_NiLight_Array* array, uint32_t start, uint32_t count)
 {
-    BSTArray_DestructItems_NiLight_Entry* entry = array->data + start;
+    BSTArray_DestructItems_NiLight_Entry* ploc = array->data + start;
     for (uint32_t i = 0; i < count; ++i) {
-        BSTArray_DestructItems_NiLight_RefObject* object = entry->object;
+        BSTArray_DestructItems_NiLight_RefObject* object = ploc->object;
         if (object && _InterlockedDecrement(&object->refCount) == 0) {
             object->Destroy();
         }
-        ++entry;
+        ++ploc;
     }
 }
 
@@ -3432,17 +3432,17 @@ struct Cls {
 
 extern "C" bool NiTMapBase_GetAt_uchar(Cls* self, uint32_t key, uint8_t* out)
 {
-    uint32_t hash = reinterpret_cast<uint32_t(*)(Cls*)>(self->vtable[1])(self);
-    void* node = self->buckets[hash];
-    if (node != nullptr) {
+    uint32_t uiIndex = reinterpret_cast<uint32_t(*)(Cls*)>(self->vtable[1])(self);
+    void* pkItem = self->buckets[uiIndex];
+    if (pkItem != nullptr) {
         do {
-            uint32_t nodeKey = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(node) + 8);
+            uint32_t nodeKey = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pkItem) + 8);
             if (reinterpret_cast<bool(*)(Cls*, uint32_t, uint32_t)>(self->vtable[2])(self, key, nodeKey)) {
-                *out = *(reinterpret_cast<uint8_t*>(node) + 0xc);
+                *out = *(reinterpret_cast<uint8_t*>(pkItem) + 0xc);
                 return true;
             }
-            node = *reinterpret_cast<void**>(node);
-        } while (node != nullptr);
+            pkItem = *reinterpret_cast<void**>(pkItem);
+        } while (pkItem != nullptr);
     }
     return false;
 }
@@ -3847,18 +3847,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_SayOnceTimeStampStruct(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_SayOnceTimeStampStruct
 
@@ -3885,18 +3885,18 @@ struct TESQuestQuestTargetArrayEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 TESQuestQuestTargetArrayEntry* TESQuestQuestTargetArrayEntryKernel::GetNewEntry(TESQuestQuestTargetArrayEntry* apTable)
 {
-    TESQuestQuestTargetArrayEntry* entry = nullptr;
+    TESQuestQuestTargetArrayEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_QuestTargetArray
 
@@ -3913,19 +3913,19 @@ struct Table {
     uint32_t cursor;
 };
 Entry* BSTScatterTableKernel_GetNewEntry_CrimeGoldStruct(Table* t, Entry* apTable) {
-    Entry* found = 0;
+    Entry* presult = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &apTable[t->cursor];
-            if (!e->next) {
-                found = e;
+            Entry* pentry = &apTable[t->cursor];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!found);
+        } while (!presult);
         t->freeCount--;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CrimeGoldStruct
 
@@ -3947,18 +3947,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_FriendshipFactionsStruct(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_FriendshipFactionsStruct
 
@@ -3980,18 +3980,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_StolenItemValueStruct(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_StolenItemValueStruct
 
@@ -4018,18 +4018,18 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsE
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PlayerCharacter
 
@@ -4038,7 +4038,7 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTa
 
 HashEntry* BSTScatterTableKernel_GetNewEntry_PlayerCharacter_2(HashTable* table, HashEntry* entries)
 {
-    HashEntry* freeEntry = nullptr;
+    HashEntry* presult = nullptr;
     const uint32_t freeCount = table->freeCount;
     if (freeCount != 0)
     {
@@ -4049,13 +4049,13 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_PlayerCharacter_2(HashTable* table,
             const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
-            HashEntry* entry = &entries[index];
-            freeEntry = entry->next == nullptr ? entry : freeEntry;
+            HashEntry* pentry = &entries[index];
+            presult = pentry->next == nullptr ? pentry : presult;
         }
-        while (freeEntry == nullptr);
+        while (presult == nullptr);
         table->freeCount = freeCount - 1;
     }
-    return freeEntry;
+    return presult;
 }
 
 // @f4 0x140ee3740  bscore/BSTScatterTable.h:1634
@@ -11762,9 +11762,9 @@ struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChanne
 extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerControllerXRawChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t flag)
 {
     uint64_t unk20 = self->unk20;
-    float result;
-    PlayerControllerXRawChannel_Actor_float_operator_call(&self->unk20, &self->unk10, flag, (void*)unk20, &result);
-    float copy = result;
+    float val;
+    PlayerControllerXRawChannel_Actor_float_operator_call(&self->unk20, &self->unk10, flag, (void*)unk20, &val);
+    float copy = val;
     self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
 }
 
@@ -11775,10 +11775,10 @@ extern "C" void ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void
 extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerControllerXSmoothedChannel(void* self, uint8_t abAllowEventQueuesC)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    float result;
-    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(p + 0x20, p + 0x10, abAllowEventQueuesC, *reinterpret_cast<void**>(p + 0x40), &result);
-    result = result;
-    uint32_t bits = *reinterpret_cast<uint32_t*>(&result);
+    float val;
+    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(p + 0x20, p + 0x10, abAllowEventQueuesC, *reinterpret_cast<void**>(p + 0x40), &val);
+    val = val;
+    uint32_t bits = *reinterpret_cast<uint32_t*>(&val);
     *reinterpret_cast<uint32_t*>(p + 0x18) = bits;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerControllerXSmoothedChannel
@@ -11799,9 +11799,9 @@ void PlayerControllerXSumChannel_Actor_float_operator_call(uint64_t* field, uint
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerControllerXSumChannel(Object* object, uint8_t abAllowEventQueuesC)
 {
-    float result;
-    PlayerControllerXSumChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &result);
-    float copy = result;
+    float val;
+    PlayerControllerXSumChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &val);
+    float copy = val;
     object->unknown018 = *(uint32_t*)&copy;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerControllerXSumChannel
@@ -11837,10 +11837,10 @@ struct Object
 
 void Object::BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerControllerYRawChannel(bool abAllowEventQueuesC)
 {
-    float v;
-    channel(*(BSFixedString*)name, abAllowEventQueuesC, *channel.actor, v);
+    float val;
+    channel(*(BSFixedString*)name, abAllowEventQueuesC, *channel.actor, val);
     Value result;
-    result.f = v;
+    result.f = val;
     value = result;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerControllerYRawChannel
@@ -11852,10 +11852,10 @@ extern "C" void ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void
 extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerControllerYSmoothedChannel(void* self, uint8_t abAllowEventQueuesC)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    float result;
-    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(p + 0x20, p + 0x10, abAllowEventQueuesC, *reinterpret_cast<void**>(p + 0x40), &result);
-    result = result;
-    uint32_t bits = *reinterpret_cast<uint32_t*>(&result);
+    float val;
+    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(p + 0x20, p + 0x10, abAllowEventQueuesC, *reinterpret_cast<void**>(p + 0x40), &val);
+    val = val;
+    uint32_t bits = *reinterpret_cast<uint32_t*>(&val);
     *reinterpret_cast<uint32_t*>(p + 0x18) = bits;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerControllerYSmoothedChannel
@@ -11876,9 +11876,9 @@ void PlayerControllerYSumChannel_Actor_float_operator_call(uint64_t* field, uint
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerControllerYSumChannel(Object* object, uint8_t abAllowEventQueuesC)
 {
-    float result;
-    PlayerControllerYSumChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &result);
-    float copy = result;
+    float val;
+    PlayerControllerYSumChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &val);
+    float copy = val;
     object->unknown018 = *(uint32_t*)&copy;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerControllerYSumChannel
@@ -11899,9 +11899,9 @@ void PlayerDirectionSmoothedChannel_Actor_float_operator_call(uint64_t* field, u
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerDirectionSmoothedChannel(Object* object, uint8_t abAllowEventQueuesC)
 {
-    float result;
-    PlayerDirectionSmoothedChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &result);
-    float copy = result;
+    float val;
+    PlayerDirectionSmoothedChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &val);
+    float copy = val;
     object->unknown018 = *(uint32_t*)&copy;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerDirectionSmoothedChannel
@@ -11931,9 +11931,9 @@ inline uint32_t AsBits(float value)
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerFirstSpeedSmoothedChannel(AnimationGraphDataChannel* self, bool abAllowEventQueuesC)
 {
-    float value;
-    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(&self->smoothed, &self->name, abAllowEventQueuesC, self->owner, &value);
-    self->value = AsBits(value);
+    float val;
+    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(&self->smoothed, &self->name, abAllowEventQueuesC, self->owner, &val);
+    self->value = AsBits(val);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerFirstSpeedSmoothedChannel
 
@@ -11944,10 +11944,10 @@ extern "C" void ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void
 extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerPitchDeltaSmoothedChannel(void* self, uint8_t abAllowEventQueuesC)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    float result;
-    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(p + 0x20, p + 0x10, abAllowEventQueuesC, *reinterpret_cast<void**>(p + 0x40), &result);
-    result = result;
-    uint32_t bits = *reinterpret_cast<uint32_t*>(&result);
+    float val;
+    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(p + 0x20, p + 0x10, abAllowEventQueuesC, *reinterpret_cast<void**>(p + 0x40), &val);
+    val = val;
+    uint32_t bits = *reinterpret_cast<uint32_t*>(&val);
     *reinterpret_cast<uint32_t*>(p + 0x18) = bits;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerPitchDeltaSmoothedChannel

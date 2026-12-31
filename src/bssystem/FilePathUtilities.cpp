@@ -86,13 +86,13 @@ namespace FilePathUtilities
 bool SplitPath(const char* apFilePath, BSStaticStringT<260>& arsDirName, BSStaticStringT<260>& arsFileName)
 {
     bool bResult = false;
-    size_t uiSlashPos = FindLastSlash_char(apFilePath);
-    if (uiSlashPos < static_cast<size_t>(-1))
+    size_t uiIndexToLastSlash = FindLastSlash_char(apFilePath);
+    if (uiIndexToLastSlash < static_cast<size_t>(-1))
     {
-        arsDirName.Set(apFilePath, uiSlashPos);
-        if (uiSlashPos != strlen(apFilePath) - 1)
+        arsDirName.Set(apFilePath, uiIndexToLastSlash);
+        if (uiIndexToLastSlash != strlen(apFilePath) - 1)
         {
-            arsFileName.Set(apFilePath + uiSlashPos + 1, 0);
+            arsFileName.Set(apFilePath + uiIndexToLastSlash + 1, 0);
         }
         else
         {

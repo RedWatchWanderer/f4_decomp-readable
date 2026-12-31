@@ -54,8 +54,8 @@ void HUDDirectionalHitIndicatorDataModel_lambda_932a4241_operator_call(HitIndica
     float dx = loc.x - origin->x;
     float dy = loc.y - origin->y;
     float dz = loc.z - origin->z;
-    float lenSq = dx * dx + dy * dy + dz * dz;
-    float angle = lenSq == 0.0f ? 0.0f : -atan2f(dy, dx) - *self->pPlayerHeading;
+    float distSquared = dx * dx + dy * dy + dz * dz;
+    float angle = distSquared == 0.0f ? 0.0f : -atan2f(dy, dx) - *self->pPlayerHeading;
     arHit->fAngle = angle;
 }
 

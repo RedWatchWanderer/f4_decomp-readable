@@ -81,11 +81,11 @@ struct SoundFields
 
 void BGSPickupPutdownSounds_CopyComponent(SoundFields* object, BaseFormComponent* apCopyFC)
 {
-    BGSPickupPutdownSounds* sounds = dynamic_cast<BGSPickupPutdownSounds*>(apCopyFC);
-    if (sounds)
+    BGSPickupPutdownSounds* pcopy = dynamic_cast<BGSPickupPutdownSounds*>(apCopyFC);
+    if (pcopy)
     {
-        object->unknown008 = sounds->pPickupSound;
-        object->unknown010 = sounds->pPutdownSound;
+        object->unknown008 = pcopy->pPickupSound;
+        object->unknown010 = pcopy->pPutdownSound;
     }
 }
 }   // namespace ns_BGSPickupPutdownSounds_CopyComponent

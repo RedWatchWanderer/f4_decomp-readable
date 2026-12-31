@@ -9509,13 +9509,13 @@ bool BSScript_ObjectBindPolicy_WriteString(BSStorage& object, BSFixedString* asS
         result = object.unk28(2, &outParam);
     }
 
-    bool succeeded = (result == 0);
-    if (succeeded && shortLength != 0)
+    bool bretVal = (result == 0);
+    if (bretVal && shortLength != 0)
     {
-        const char* textAgain = BSFixedString_QString(asStr);
-        return object.unk28(shortLength, (void *)(textAgain)) == 0;
+        const char* sstrPtr = BSFixedString_QString(asStr);
+        return object.unk28(shortLength, (void *)(sstrPtr)) == 0;
     }
-    return succeeded;
+    return bretVal;
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_WriteString
 
@@ -9860,26 +9860,26 @@ void BSTSmallSharedArray_Add_BoundScript(SmallRefArray* array, const RefPtr& arI
         array->count = 1;
         return;
     }
-    uint32_t count = array->count;
-    uint32_t newCount = count + 1;
-    array->count = newCount;
+    uint32_t uioldSize = array->count;
+    uint32_t uinewSize = uioldSize + 1;
+    array->count = uinewSize;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    size_t size = newCount * sizeof(RefPtr);
+    size_t size = uinewSize * sizeof(RefPtr);
     RefPtr* newData = (RefPtr*)((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
-    if (count == 1)
+    if (uioldSize == 1)
     {
-        memcpy_s(newData, size, &array->single, count * sizeof(RefPtr));
+        memcpy_s(newData, size, &array->single, uioldSize * sizeof(RefPtr));
     }
     else
     {
-        memcpy_s(newData, size, array->data, count * sizeof(RefPtr));
+        memcpy_s(newData, size, array->data, uioldSize * sizeof(RefPtr));
         void* old = array->data;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(old, false);
     }
-    new (&newData[count]) RefPtr(arItemInitializer);
+    new (&newData[uioldSize]) RefPtr(arItemInitializer);
     array->data = newData;
 }
 }   // namespace ns_BSTSmallSharedArray_Add_BoundScript
@@ -10396,13 +10396,13 @@ template <class T>
 template <class Functor>
 BSContainer::ForEachResult BSTSmallSharedArray<T>::ForEach(Functor& arFunctor) const
 {
-    const T* pArray = (uiSize > 1) ? pExternalStorage : reinterpret_cast<const T*>(InternalStorage);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (unsigned int i = 0; i < uiSize && eResult == BSContainer::kContinue; ++i)
+    const T* plist = (uiSize > 1) ? pExternalStorage : reinterpret_cast<const T*>(InternalStorage);
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    for (unsigned int uiindex = 0; uiindex < uiSize && eresult == BSContainer::kContinue; ++uiindex)
     {
-        eResult = arFunctor(pArray[i]);
+        eresult = arFunctor(plist[uiindex]);
     }
-    return eResult;
+    return eresult;
 }
 
 template BSContainer::ForEachResult
@@ -10434,15 +10434,15 @@ uint32_t BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_operator_
 
 void BSTSmallSharedArray_ForEach_BSTSmartPointer(const EntryArray* entries, Stream* arFunctor)
 {
-    const Entry* data;
+    const Entry* plist;
     if (entries->count > 1)
-        data = entries->allocated;
+        plist = entries->allocated;
     else
-        data = &entries->embedded;
+        plist = &entries->embedded;
 
     uint32_t status = 1;
-    for (uint32_t index = 0; index < entries->count && status == 1; ++index)
-        status = BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_operator_call(arFunctor, data + index);
+    for (uint32_t uiindex = 0; uiindex < entries->count && status == 1; ++uiindex)
+        status = BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_operator_call(arFunctor, plist + uiindex);
 }
 }   // namespace ns_BSTSmallSharedArray_ForEach_FindBoundObjectOnParentFunctor
 
@@ -13577,16 +13577,16 @@ struct Vector {
 // Constructs count entries (kind 0x10000, both pointers null) from position index.
 void BSTArray_ConstructDefaultItems_BoundScript(Vector* vector, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = vector->data + aiStartIndex;
+    Entry* ploc = vector->data + aiStartIndex;
     if (aiCount) {
         size_t n = aiCount;
         do {
-            if (entry) {
-                entry->kind = 0x10000;
-                entry->b = 0;
-                entry->a = 0;
+            if (ploc) {
+                ploc->kind = 0x10000;
+                ploc->b = 0;
+                ploc->a = 0;
             }
-            ++entry;
+            ++ploc;
         } while (--n);
     }
 }

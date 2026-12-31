@@ -75,9 +75,9 @@ public:
 
 void BGSMenuDisplayObject::BGSMenuDisplayObject_CopyComponent(BaseFormComponent* apCopyFC)
 {
-    BGSMenuDisplayObject* object = dynamic_cast<BGSMenuDisplayObject*>(apCopyFC);
-    if (object)
-        menuDispObject = object->menuDispObject;
+    BGSMenuDisplayObject* pcopy = dynamic_cast<BGSMenuDisplayObject*>(apCopyFC);
+    if (pcopy)
+        menuDispObject = pcopy->menuDispObject;
 }
 }   // namespace ns_BGSMenuDisplayObject_CopyComponent
 

@@ -814,25 +814,25 @@ extern uint32_t BGSRelationship_iNumericValueForRelationShip[];
 
 uint32_t BGSRelationship_NumericValueToRelationship(int aiLevel)
 {
-    bool found = false;
-    uint32_t result = 4;
+    bool bfound = false;
+    uint32_t eretVal = 4;
     const uint32_t* current = BGSRelationship_iNumericValueForRelationShip;
-    uint32_t index = 0;
+    uint32_t uiindex = 0;
 
     do
     {
-        if (found)
+        if (bfound)
             break;
         if (*current == aiLevel)
         {
-            result = index;
-            found = true;
+            eretVal = uiindex;
+            bfound = true;
         }
-        ++index;
+        ++uiindex;
         ++current;
-    } while (index < 9);
+    } while (uiindex < 9);
 
-    return result;
+    return eretVal;
 }
 }   // namespace ns_BGSRelationship_NumericValueToRelationship
 
@@ -952,11 +952,11 @@ extern "C" {
 
 extern "C" int32_t BGSRelationship_GetFavorPointsValue(int32_t aeLevel)
 {
-    DataEntry* entry = FavorPointsValue[aeLevel];
+    DataEntry* pfavorSetting = FavorPointsValue[aeLevel];
 
-    if (entry != nullptr)
+    if (pfavorSetting != nullptr)
     {
-        return entry->value;
+        return pfavorSetting->value;
     }
 
     return 0;
@@ -1375,10 +1375,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a BGSAssociationType; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_BGSAssociationType(Reader* reader, BGSAssociationType** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<BGSAssociationType*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<BGSAssociationType*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSAssociationType
 
@@ -1859,20 +1859,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSRelationship(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSRelationship
 
@@ -1993,8 +1993,8 @@ void BSTScatterTableKernel_InitializeTable_BGSRelationship(ArrayObject* obj, voi
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);

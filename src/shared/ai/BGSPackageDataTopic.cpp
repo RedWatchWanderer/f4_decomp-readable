@@ -62,9 +62,9 @@ extern "C" void BGSTopicSubtypeUnion_Copy(void* dst, void* src);
 
 extern "C" void BGSPackageDataTopic_Copy(void* self, void* obj)
 {
-    void* result = RTDynamicCast(obj, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSPackageDataTopic_RTTI_Type_Descriptor, 0);
-    if (result != nullptr) {
-        BGSTopicSubtypeUnion_Copy(reinterpret_cast<uint8_t*>(self) + 0x10, reinterpret_cast<uint8_t*>(result) + 0x10);
+    void* pvalidSource = RTDynamicCast(obj, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSPackageDataTopic_RTTI_Type_Descriptor, 0);
+    if (pvalidSource != nullptr) {
+        BGSTopicSubtypeUnion_Copy(reinterpret_cast<uint8_t*>(self) + 0x10, reinterpret_cast<uint8_t*>(pvalidSource) + 0x10);
     }
 }
 
@@ -114,10 +114,10 @@ bool BGSPackageDataTopic::Compare(const IPackageData* apCompare) const
     bool bDiffers = bNameDiffers;
     if (!bNameDiffers)
     {
-        const BGSPackageDataTopic* pOther = dynamic_cast<const BGSPackageDataTopic*>(apCompare);
-        bDiffers = pOther == 0;
-        if (pOther)
-            bDiffers = Data.Compare(&pOther->Data);
+        const BGSPackageDataTopic* pvalidComparison = dynamic_cast<const BGSPackageDataTopic*>(apCompare);
+        bDiffers = pvalidComparison == 0;
+        if (pvalidComparison)
+            bDiffers = Data.Compare(&pvalidComparison->Data);
     }
     return bDiffers;
 }

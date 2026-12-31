@@ -1043,14 +1043,14 @@ public:
 void TESLeveledList::TESLeveledList_AppendPointerToScriptAddedList(LEVELED_OBJECT* apObj)
 {
 	ListItem* old = pScriptAddedListA;
-	ListItem* grown = new ListItem[count + 1];
+	ListItem* pnewList = new ListItem[count + 1];
 	if (old) {
 		uint32_t oldSize = count * static_cast<uint32_t>(sizeof(ListItem));
-		memcpy_s(grown, oldSize + sizeof(ListItem), old, oldSize);
+		memcpy_s(pnewList, oldSize + sizeof(ListItem), old, oldSize);
 	}
-	grown[count].item = apObj;
+	pnewList[count].item = apObj;
 	++count;
-	pScriptAddedListA = grown;
+	pScriptAddedListA = pnewList;
 	delete[] old;
 }
 }   // namespace ns_TESLeveledList_AppendPointerToScriptAddedList
@@ -1274,11 +1274,11 @@ void TESLeveledList::LoadGame(BGSLoadFormBuffer* stream)
             uint32_t formId = 0;
             BGSLoadGameBuffer_LoadFormID(stream, &formId);
 
-            SavedForm* form = TESForm_GetFormByNumericID(formId);
+            SavedForm* pform = TESForm_GetFormByNumericID(formId);
             BGSLoadGameBuffer_LoadDataEndian(stream, &uslevel, sizeof(uslevel), sizeof(uslevel));
             BGSLoadGameBuffer_LoadDataEndian(stream, &uscount, sizeof(uscount), sizeof(uscount));
-            if (form)
-                TESLeveledList_AddScriptAddedLeveledObject(this, BGSLoadFormData_GetForm(&stream->owner), uslevel, uscount, form);
+            if (pform)
+                TESLeveledList_AddScriptAddedLeveledObject(this, BGSLoadFormData_GetForm(&stream->owner), uslevel, uscount, pform);
         }
     }
 }
@@ -2967,18 +2967,18 @@ struct TESLeveledListTESGlobalEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 TESLeveledListTESGlobalEntry* TESLeveledListTESGlobalEntryKernel::BSTScatterTableKernel_GetNewEntry_TESLeveledList(TESLeveledListTESGlobalEntry* apTable)
 {
-    TESLeveledListTESGlobalEntry* entry = nullptr;
+    TESLeveledListTESGlobalEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESLeveledList
 

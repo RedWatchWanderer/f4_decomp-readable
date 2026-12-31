@@ -417,10 +417,10 @@ extern float NiPoint3_ZERO_z;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 float PlayerCamera_Get1stPersonCameraPosition(char* self, char* arPosition)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0xE0));
-    if (value1 != 0) {
-        char* value5 = *reinterpret_cast<char**>(value1);
-        return (*reinterpret_cast<float (***)(char*)>(value1))[13](value1);
+    char* pstate = *reinterpret_cast<char**>((self + 0xE0));
+    if (pstate != 0) {
+        char* value5 = *reinterpret_cast<char**>(pstate);
+        return (*reinterpret_cast<float (***)(char*)>(pstate))[13](pstate);
     }
     float value2 = NiPoint3_ZERO;
     *reinterpret_cast<float*>(arPosition) = value2;
@@ -447,9 +447,9 @@ void FirstPersonState_GetGeometryOffset(void* child, float* out);
 
 void PlayerCamera::PlayerCamera_Get1stPersonGeometryOffset(float* arOffset)
 {
-    void* c = child;
-    if (c) {
-        FirstPersonState_GetGeometryOffset(c, arOffset);
+    void* pstate = child;
+    if (pstate) {
+        FirstPersonState_GetGeometryOffset(pstate, arOffset);
         return;
     }
     arOffset[0] = NiPoint3_ZERO;
@@ -739,9 +739,9 @@ void PlayerCamera::PlayerCamera_Clear1stPersonCamera3D()
 // @f4 0x14124a320  game/ai/camera/PlayerCamera.cpp:2210
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAtE0Offset60(const float* const* pointers) {
-    const float* values = pointers[28];
-    if (values) {
-        return values[24];
+    const float* pfst = pointers[28];
+    if (pfst) {
+        return pfst[24];
     }
     return 0.0f;
 }
@@ -855,11 +855,11 @@ void PlayerCamera::SetSittingRotationPitch(float afRotation, float afPitch)
     CameraState* active = activeState;
     if (active)
     {
-        CameraState* preferred = preferredState;
-        if (activeState == preferred)
+        CameraState* pstate = preferredState;
+        if (activeState == pstate)
         {
-            preferred->offsets.horizontal = afRotation;
-            preferred->offsets.vertical = afPitch;
+            pstate->offsets.horizontal = afRotation;
+            pstate->offsets.vertical = afPitch;
         }
         else if (activeState && active->stateId >= 8)
         {
@@ -1431,10 +1431,10 @@ void PlayerCamera::ModFreeRotation(const NiPoint2& arMod)
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PlayerCamera_ToggleAnimatorMode(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x120));
-    uint8_t value2 = *((value1 + 0x12C));
+    char* pstate = *reinterpret_cast<char**>((self + 0x120));
+    uint8_t value2 = *((pstate + 0x12C));
     bool value3 = value2 == 0;
-    *reinterpret_cast<uint8_t*>((value1 + 0x12C)) = value3;
+    *reinterpret_cast<uint8_t*>((pstate + 0x12C)) = value3;
 }
 
 // @f4 0x14124a7c0  game/ai/camera/PlayerCamera.cpp:604
@@ -1459,8 +1459,8 @@ struct PlayerCamera
 bool PlayerCamera::IsCameraDrivingLooking()
 {
     Target* field = spCurrentState_pPtr;
-    Target* other = unknown0e0;
-    return (field != NULL && field == other && other->unknown080 != 0) ||
+    Target* pstate = unknown0e0;
+    return (field != NULL && field == pstate && pstate->unknown080 != 0) ||
            bZeroOutPitch != 0;
 }
 }   // namespace ns_PlayerCamera_IsCameraDrivingLooking
@@ -3261,11 +3261,11 @@ struct PlayerCamera
 };
 bool PlayerCamera::PlayerCamera_GetDialogueCameraEnteredFrom1stP()
 {
-    bool result = false;
-    Inner* p = inner;
-    if (p && p->flag)
-        result = true;
-    return result;
+    bool benteredFrom1st = false;
+    Inner* pstate = inner;
+    if (pstate && pstate->flag)
+        benteredFrom1st = true;
+    return benteredFrom1st;
 }
 }   // namespace ns_PlayerCamera_GetDialogueCameraEnteredFrom1stP
 
@@ -3280,10 +3280,10 @@ struct PlayerCamera
 bool PlayerCamera::PlayerCamera_GetDialogueCameraAllow1stP() const
 {
     const uint8_t* linked = *reinterpret_cast<const uint8_t* const*>(reinterpret_cast<const uint8_t*>(this) + 0x140);
-    bool result = false;
+    bool ballow1stP = false;
     if (linked && linked[0x21c])
-        result = true;
-    return result;
+        ballow1stP = true;
+    return ballow1stP;
 }
 }   // namespace ns_PlayerCamera_GetDialogueCameraAllow1stP
 
@@ -3323,19 +3323,19 @@ struct PlayerCamera_GetDialogueCameraTryEventCam_SubStruct
 
 extern "C" bool PlayerCamera_GetDialogueCameraTryEventCam(PlayerCamera_GetDialogueCameraTryEventCam_Context* self)
 {
-    void* sub_ptr = self->sub_ptr;
-    bool result = false;
+    void* pstate = self->sub_ptr;
+    bool btryEventCam = false;
 
-    if (sub_ptr != nullptr)
+    if (pstate != nullptr)
     {
-        PlayerCamera_GetDialogueCameraTryEventCam_SubStruct* sub = (PlayerCamera_GetDialogueCameraTryEventCam_SubStruct*)sub_ptr;
+        PlayerCamera_GetDialogueCameraTryEventCam_SubStruct* sub = (PlayerCamera_GetDialogueCameraTryEventCam_SubStruct*)pstate;
         if (sub->val != 0)
         {
-            result = true;
+            btryEventCam = true;
         }
     }
 
-    return result;
+    return btryEventCam;
 }
 
 // @f4 0x14124c0a0  game/ai/camera/PlayerCamera.cpp:842
@@ -3356,10 +3356,10 @@ extern "C" void PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList(PlayerCamer
         {
             if (apCameraList != nullptr)
             {
-                void* rcx_val = self->ptr_140;
-                if (rcx_val != nullptr)
+                void* pstate = self->ptr_140;
+                if (pstate != nullptr)
                 {
-                    DialogueCameraState_PlayEventCamera_BSSimpleList(rcx_val);
+                    DialogueCameraState_PlayEventCamera_BSSimpleList(pstate);
                 }
             }
         }
@@ -3382,9 +3382,9 @@ void ForwardToTarget(ForwardingHolder* self, void* arg2, void* arg3, void* arg4)
 {
     if (arg3 != NULL && arg4 != NULL && arg2 != NULL)
     {
-        void* target = self->target;
-        if (target != NULL)
-            DialogueCameraState_PlayEventCamera(target, arg2, arg3, arg4);
+        void* pstate = self->target;
+        if (pstate != NULL)
+            DialogueCameraState_PlayEventCamera(pstate, arg2, arg3, arg4);
     }
 }
 
@@ -3944,14 +3944,14 @@ extern "C" bool ShouldAdjust1stPersonFOVOnly(void* self);
 extern "C" float PlayerCamera_GetAdjustedWorldFOV(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    float result = *reinterpret_cast<float*>(p + 0x168);
+    float freturnVal = *reinterpret_cast<float*>(p + 0x168);
     if (p[0x1A9] != 0) {
-        result += *reinterpret_cast<float*>(p + 0x170);
+        freturnVal += *reinterpret_cast<float*>(p + 0x170);
         if (!ShouldAdjust1stPersonFOVOnly(self)) {
-            result += *reinterpret_cast<float*>(p + 0x17C);
+            freturnVal += *reinterpret_cast<float*>(p + 0x17C);
         }
     }
-    return result;
+    return freturnVal;
 }
 }   // namespace ns_PlayerCamera_GetAdjustedWorldFOV
 
@@ -3969,11 +3969,11 @@ struct Subject {
 
 float PlayerCamera_GetAdjusted1stPersonFOV(Subject* self)
 {
-    float result = self->f016c;
+    float freturnFOV = self->f016c;
     if (self->f01a9 != 0) {
-        result += self->f017c + self->f0170;
+        freturnFOV += self->f017c + self->f0170;
     }
-    return result;
+    return freturnFOV;
 }
 
 // @f4 0x14124d260  game/ai/camera/PlayerCamera.cpp:1793
@@ -4288,10 +4288,10 @@ extern void PlayerCharacter_SetBlendingOutFirstPersonRotationOffset(void* manage
 // src: reasoned name; notifies the manager before updating a changed byte property.
 void UpdateManagedByteProperty(void* owner, unsigned char value)
 {
-    void* property = *reinterpret_cast<void**>(static_cast<char*>(owner) + 0xe0);
-    if (property) {
+    void* pstate = *reinterpret_cast<void**>(static_cast<char*>(owner) + 0xe0);
+    if (pstate) {
         unsigned char* currentValue =
-            reinterpret_cast<unsigned char*>(static_cast<char*>(property) + 0x80);
+            reinterpret_cast<unsigned char*>(static_cast<char*>(pstate) + 0x80);
         if (*currentValue != value) {
             PlayerCharacter_SetBlendingOutFirstPersonRotationOffset(pPlayer_2, value);
             *currentValue = value;

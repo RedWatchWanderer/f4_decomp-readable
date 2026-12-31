@@ -1766,10 +1766,10 @@ Target* Interface3D_Renderer_GetByName(void* sub);
 
 void Inventory3DManager::UpdateRenderingEnable()
 {
-	Target* t = Interface3D_Renderer_GetByName(sub);
-	if (t) {
+	Target* p3DRenderer = Interface3D_Renderer_GetByName(sub);
+	if (p3DRenderer) {
 		bool v = !Inventory3DManager_AllRenderingDisabled && DisableRendererUsers_uiSize - DisableRendererUsers_uiFree == 0;
-		t->flag = v;
+		p3DRenderer->flag = v;
 	}
 }
 }   // namespace ns_Inventory3DManager_UpdateRenderingEnable
@@ -3858,11 +3858,11 @@ struct EntryVisitor
 
 int32_t EntryVisitor::Inventory3DManager_lambda_1eff7c84_operator_call(const Entry* arData)
 {
-    int32_t result = 1;
-    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
-    if (form)
-        result = context->Visit(form, arData);
-    return result;
+    int32_t eres = 1;
+    LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    if (pmod)
+        eres = context->Visit(pmod, arData);
+    return eres;
 }
 }   // namespace ns_Inventory3DManager_lambda_1eff7c84_operator_call
 
@@ -8403,19 +8403,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_Inventory3DManager(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Inventory3DManager
 
@@ -8441,18 +8441,18 @@ struct NiPointerNiAVObjectNiNodeEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 NiPointerNiAVObjectNiNodeEntry* NiPointerNiAVObjectNiNodeEntryKernel::GetNewEntry(NiPointerNiAVObjectNiNodeEntry* entries)
 {
-    NiPointerNiAVObjectNiNodeEntry* entry = nullptr;
+    NiPointerNiAVObjectNiNodeEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x141295620  bscore/BSTScatterTable.h:1634

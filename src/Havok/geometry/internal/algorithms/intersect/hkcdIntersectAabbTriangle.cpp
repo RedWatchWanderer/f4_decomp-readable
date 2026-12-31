@@ -15,12 +15,12 @@
 unsigned hkcdIntersectAabbTriangle(const hkAabb &aabb, const hkVector4f &triA,
                                    const hkVector4f &triB,
                                    const hkVector4f &triC) {
-  hkAabb triangleBounds;
-  triangleBounds.m_max = triA;
-  triangleBounds.m_min = triA;
-  triangleBounds.includePoint(triB);
-  triangleBounds.includePoint(triC);
-  if (!aabb.overlaps(triangleBounds))
+  hkAabb triAabb;
+  triAabb.m_max = triA;
+  triAabb.m_min = triA;
+  triAabb.includePoint(triB);
+  triAabb.includePoint(triC);
+  if (!aabb.overlaps(triAabb))
     return 0;
   hkVector4f center, ext;
   aabb.getCenter(center);

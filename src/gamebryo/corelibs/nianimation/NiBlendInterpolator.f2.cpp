@@ -101,19 +101,19 @@ void NiBlendInterpolator_ComputeNormalizedWeights(BlendInterpolator *blend) {
       BlendItem &item = blend->items[i];
       if (!item.interpolator)
         continue;
-      float weighted = item.weight * item.easeSpinner;
+      float fRealWeight = item.weight * item.easeSpinner;
       if (item.priority == blend->highPriority) {
-        blend->highSum += weighted;
+        blend->highSum += fRealWeight;
         if (item.easeSpinner > blend->highEase)
           blend->highEase = item.easeSpinner;
       } else if (item.priority == blend->nextPriority) {
-        blend->nextSum += weighted;
+        blend->nextSum += fRealWeight;
       }
     }
   }
-  float remaining = 1.0f - blend->highEase;
-  float sum = blend->highEase * blend->highSum + remaining * blend->nextSum;
-  float inverse = sum > 0.0f ? 1.0f / sum : 0.0f;
+  float fOneMinusHighEaseSpinner = 1.0f - blend->highEase;
+  float fTotalSumOfWeights = blend->highEase * blend->highSum + fOneMinusHighEaseSpinner * blend->nextSum;
+  float inverse = fTotalSumOfWeights > 0.0f ? 1.0f / fTotalSumOfWeights : 0.0f;
   for (unsigned char i = 0; i < blend->capacity; ++i) {
     BlendItem &item = blend->items[i];
     if (!item.interpolator)
@@ -121,22 +121,22 @@ void NiBlendInterpolator_ComputeNormalizedWeights(BlendInterpolator *blend) {
     if (item.priority == blend->highPriority)
       item.normalizedWeight = item.weight * blend->highEase * item.easeSpinner * inverse;
     else if (item.priority == blend->nextPriority)
-      item.normalizedWeight = remaining * item.weight * item.easeSpinner * inverse;
+      item.normalizedWeight = fOneMinusHighEaseSpinner * item.weight * item.easeSpinner * inverse;
     else
       item.normalizedWeight = 0.0f;
   }
   if (blend->threshold > 0.0f) {
-    float total = 0.0f;
+    float fSumOfNormalizedWeights = 0.0f;
     for (unsigned char i = 0; i < blend->capacity; ++i) {
       BlendItem &item = blend->items[i];
       if (item.interpolator && item.normalizedWeight != 0.0f) {
         if (item.normalizedWeight < blend->threshold)
           item.normalizedWeight = 0.0f;
-        total += item.normalizedWeight;
+        fSumOfNormalizedWeights += item.normalizedWeight;
       }
     }
-    if (total != 1.0f) {
-      float scale = total > 0.0f ? 1.0f / total : 0.0f;
+    if (fSumOfNormalizedWeights != 1.0f) {
+      float scale = fSumOfNormalizedWeights > 0.0f ? 1.0f / fSumOfNormalizedWeights : 0.0f;
       for (unsigned char i = 0; i < blend->capacity; ++i) {
         BlendItem &item = blend->items[i];
         if (item.normalizedWeight != 0.0f)
@@ -145,16 +145,16 @@ void NiBlendInterpolator_ComputeNormalizedWeights(BlendInterpolator *blend) {
     }
   }
   if (blend->flags & 2) {
-    unsigned char largest = 0xff;
+    unsigned char ucHighIndex = 0xff;
     float maximum = real_bf800000;
     for (unsigned char i = 0; i < blend->capacity; ++i) {
       if (blend->items[i].normalizedWeight > maximum) {
-        largest = i;
+        ucHighIndex = i;
         maximum = blend->items[i].normalizedWeight;
       }
       blend->items[i].normalizedWeight = 0.0f;
     }
-    blend->items[largest].normalizedWeight = 1.0f;
+    blend->items[ucHighIndex].normalizedWeight = 1.0f;
   }
 }
 
@@ -350,14 +350,14 @@ void NiBlendInterpolator::NiBlendInterpolator_GetActiveTimeRangeImpl(float& star
     start = 3.402823466e+38f;
     arEnd = -3.402823466e+38f;
     int n = m_ucArraySize;
-    for (uint8_t i = 0; i < n; ++i)
+    for (uint8_t curInterpolator = 0; curInterpolator < n; ++curInterpolator)
     {
-        Interp* interp = Get(i);
-        if (interp)
+        Interp* pinterpolator = Get(curInterpolator);
+        if (pinterpolator)
         {
             float curBegin = 0.0f;
             float hi = 0.0f;
-            NiInterpolator_GetActiveTimeRange(interp, &curBegin, &hi, 0);
+            NiInterpolator_GetActiveTimeRange(pinterpolator, &curBegin, &hi, 0);
             start = start < curBegin ? start : curBegin;
             arEnd = arEnd > hi ? arEnd : hi;
         }

@@ -309,9 +309,9 @@ void NiBlendAccumTransformInterpolator::RemoveInterpInfo(uint8_t ucIndex)
         }
     }
 
-    const bool occupied = slots[ucIndex].m_spInterpolator != 0;
+    const bool bint = slots[ucIndex].m_spInterpolator != 0;
     NiBlendInterpolator_RemoveInterpInfo(ucIndex);
-    if (activeCount == 1 && occupied)
+    if (activeCount == 1 && bint)
     {
         resetAccumulation = true;
         blends[singleIndex].NiBlendAccumTransformInterpolator_AccumArrayItem_ClearValues();

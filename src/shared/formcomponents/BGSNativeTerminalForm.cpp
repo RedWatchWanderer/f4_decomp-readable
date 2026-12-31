@@ -91,11 +91,11 @@ extern unsigned char BaseFormComponent_RTTI_Type_Descriptor[];
 
 void BGSNativeTerminalForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
 {
-    const uint64_t callResult1 = RTDynamicCast(apCopyFC, 0, reinterpret_cast<uintptr_t>(BaseFormComponent_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSNativeTerminalForm_RTTI_Type_Descriptor), 0);
-    if (callResult1 == 0) {
+    const uint64_t pcopy = RTDynamicCast(apCopyFC, 0, reinterpret_cast<uintptr_t>(BaseFormComponent_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSNativeTerminalForm_RTTI_Type_Descriptor), 0);
+    if (pcopy == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pcopy + 0x8);
     *reinterpret_cast<uint64_t*>(self + 0x8) = value2;
     return;
 }
@@ -246,15 +246,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal(FormReference<BGSTerminal>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSTerminal*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")

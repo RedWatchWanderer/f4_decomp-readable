@@ -180,12 +180,12 @@ struct Cls_2 {
 
 extern "C" void BGSProcedureUseWeapon_InitActorLocation(void* self, void* arContext, void* arVisitor)
 {
-    Cls_1* p = *reinterpret_cast<Cls_1**>(reinterpret_cast<uint8_t*>(arContext) + 8);
-    if (p->ptr28 == nullptr && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x30) == 0) {
+    Cls_1* rexecState = *reinterpret_cast<Cls_1**>(reinterpret_cast<uint8_t*>(arContext) + 8);
+    if (rexecState->ptr28 == nullptr && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rexecState) + 0x30) == 0) {
         Cls_2* v = *reinterpret_cast<Cls_2**>(self);
         v->fn48();
     }
-    void* rdx = p->ptr10;
+    void* rdx = rexecState->ptr10;
     if (rdx != nullptr) {
         BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, rdx);
     }
@@ -2912,14 +2912,14 @@ void EquippedWeapon_dtor(uint64_t self)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;

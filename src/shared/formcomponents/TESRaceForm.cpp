@@ -112,9 +112,9 @@ extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* dstTy
 
 extern "C" void* TESRaceForm_GetFormRace(void* obj)
 {
-    void* result = RTDynamicCast(obj, nullptr, &TESForm_RTTI_Type_Descriptor, &TESRaceForm_RTTI_Type_Descriptor, 0);
-    if (result != nullptr) {
-        return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 8);
+    void* pRF = RTDynamicCast(obj, nullptr, &TESForm_RTTI_Type_Descriptor, &TESRaceForm_RTTI_Type_Descriptor, 0);
+    if (pRF != nullptr) {
+        return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pRF) + 8);
     }
     return nullptr;
 }
@@ -129,9 +129,9 @@ extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targe
 
 extern "C" void* TESRaceForm_GetFormRaceEditorID(TESForm* apForm)
 {
-    void* p = RTDynamicCast(apForm, nullptr, &TESForm_RTTI_Type_Descriptor, &TESRaceForm_RTTI_Type_Descriptor, 0);
-    if (p != nullptr) {
-        void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 8);
+    void* praceform = RTDynamicCast(apForm, nullptr, &TESForm_RTTI_Type_Descriptor, &TESRaceForm_RTTI_Type_Descriptor, 0);
+    if (praceform != nullptr) {
+        void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(praceform) + 8);
         if (q != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(q);
             return reinterpret_cast<void*(*)(void*)>(vtbl[0x3a])(q);

@@ -376,7 +376,7 @@ public:
 // Under the write lock, makes the face target the heading (z) of the given angles.
 void MovementPlannerAgentDirectControl::SetTargetAngle(const NiPoint3& arTargetAngle)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLocker(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
     Target.SetAngle(NiPoint3_INFINITY_POINT3, arTargetAngle.z);
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_SetTargetAngle
@@ -482,7 +482,7 @@ struct MovementPlannerAgentDirectControl
 // Locks the object and returns the field at +0x40.  src: reasoned name
 uint8_t* MovementPlannerAgentDirectControl_QFaceTarget(MovementPlannerAgentDirectControl* self)
 {
-    LockGuard guard(self->lock10);
+    LockGuard readLock(self->lock10);
     return &self->field40;
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_QFaceTarget

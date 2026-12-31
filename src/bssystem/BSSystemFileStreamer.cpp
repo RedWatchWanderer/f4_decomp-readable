@@ -2825,10 +2825,10 @@ public:
 template <>
 void PtrSingleProdCons<BSSystemFileStreamer::Entry, 8192>::Add(BSSystemFileStreamer::Entry* element)
 {
-    unsigned int uiSpinCount = 0;
+    unsigned int sleeper = 0;
     while (((uiQueueEnd + 1) % 8192) == (uiQueueStart % 8192)) {
-        if (uiSpinCount < 10000) {
-            ++uiSpinCount;
+        if (sleeper < 10000) {
+            ++sleeper;
             Sleep(0);
         } else {
             Sleep(1);
@@ -2856,9 +2856,9 @@ public:
     volatile unsigned int uiQueueEnd;
 };
 void BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer(PtrSingleProdCons8* q, PhysicalRequest* element) {
-    unsigned int spins = 0;
+    unsigned int sleeper = 0;
     while (((q->uiQueueEnd + 1) & 7) == (q->uiQueueStart & 7)) {
-        if (spins < 10000) { ++spins; Sleep(0); }
+        if (sleeper < 10000) { ++sleeper; Sleep(0); }
         else Sleep(1);
     }
     q->QueueA[q->uiQueueEnd] = element;
@@ -3366,18 +3366,18 @@ struct BSFixedStringUintEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringUintEntry* BSFixedStringUintEntryKernel::GetNewEntry(BSFixedStringUintEntry* entries)
 {
-    BSFixedStringUintEntry* entry = nullptr;
+    BSFixedStringUintEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x141b4bb10  bscore/bstintrusiverbtree.h:381
@@ -3463,8 +3463,8 @@ void BSTScatterTableKernel_InitializeTable_BSFixedString_uint(ArrayObject* obj, 
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);
@@ -3839,32 +3839,32 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0x3fff);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0x3fff);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0x3fff] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 
 // @f4 0x141b4c090  bscore/bstlocklessqueue.h:144
@@ -3888,10 +3888,10 @@ QueueItem* BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Ne
     if (queue->read.index == queue->write.index)
         return 0;
 
-    QueueItem* item = queue->entries[queue->read.index];
+    QueueItem* pelement = queue->entries[queue->read.index];
     queue->read.index = (queue->read.index + 1) & 8191;
     _mm_mfence();
-    return item;
+    return pelement;
 }
 
 // @f4 0x141b4c0d0  bscore/bstlocklessqueue.h:144
@@ -3910,10 +3910,10 @@ void* BSTLocklessQueue_PtrSingleProdCons_Next_BSSystemFileStreamer(Ring* ring)
     if (ring->read == ring->write) {
         return 0;
     }
-    void* item = ring->items[ring->read];
+    void* pelement = ring->items[ring->read];
     ring->read = (ring->read + 1) & 7;
     _mm_mfence();
-    return item;
+    return pelement;
 }
 
 // @f4 0x141b4c110  bscore/BSTScatterTable.h:148
@@ -4083,14 +4083,14 @@ void BSSystemFileStreamer_Streamer_WaitOnSignalCount(void*, uint8_t*, uint32_t, 
 
 bool BSSystemFileStreamer_Streamer_ReadAt(void* object, void* apFile, void* arID, void* apBuffer, uint64_t aSize, uint64_t aOffset, AsyncParams* arParams)
 {
-    bool flag;
+    bool bresult;
 
-    flag = BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(object, apFile, arID, apBuffer, aSize, aOffset, arParams->unknown014, arParams->unknown010, &arParams->unknown018, arParams->unknown008, arParams->unknown01c, arParams->unknown000);
-    if (flag)
+    bresult = BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(object, apFile, arID, apBuffer, aSize, aOffset, arParams->unknown014, arParams->unknown010, &arParams->unknown018, arParams->unknown008, arParams->unknown01c, arParams->unknown000);
+    if (bresult)
     {
         BSSystemFileStreamer_Streamer_WaitOnSignalCount(object, arParams->unknown010, arParams->unknown018, arParams->unknown01c, arParams->unknown000);
     }
-    return flag;
+    return bresult;
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_ReadAt
 
@@ -5861,25 +5861,25 @@ public:
 template <class T, class Key, class Access>
 T* BSTIntrusiveRBTree<T, Key, Access>::Search(T* apTreeRoot, const Key& arKey)
 {
-    T* pBest = 0;
-    Key kBestKey;
-    kBestKey.Offset = (unsigned __int64)-1;
-    kBestKey.FileID = (unsigned int)-1;
-    T* pNode = apTreeRoot;
-    while (pNode && !(kBestKey == arKey))
+    T* pbestNode = 0;
+    Key kbest;
+    kbest.Offset = (unsigned __int64)-1;
+    kbest.FileID = (unsigned int)-1;
+    T* pcurrNode = apTreeRoot;
+    while (pcurrNode && !(kbest == arKey))
     {
-        Key kNodeKey = Access::GetKey(pNode);
-        if (!(kNodeKey < arKey) && kNodeKey < kBestKey)
+        Key kn = Access::GetKey(pcurrNode);
+        if (!(kn < arKey) && kn < kbest)
         {
-            pBest = pNode;
-            kBestKey = kNodeKey;
+            pbestNode = pcurrNode;
+            kbest = kn;
         }
-        if (arKey < kNodeKey)
-            pNode = Access::GetLeft(pNode);
-        else if (arKey > kNodeKey)
-            pNode = Access::GetRight(pNode);
+        if (arKey < kn)
+            pcurrNode = Access::GetLeft(pcurrNode);
+        else if (arKey > kn)
+            pcurrNode = Access::GetRight(pcurrNode);
     }
-    return pBest;
+    return pbestNode;
 }
 
 template class BSTIntrusiveRBTree<BSSystemFileStreamer::ControlRequest, BSSystemFileStreamer::ControlRequestTree::FileKey,

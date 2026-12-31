@@ -242,17 +242,17 @@ extern BSSimpleList<EffectSetting*> EffectSettingCollection_Instance;
 
 // src: PC_PDB_2019 0x140072710
 EffectSetting* LocalFn(const char* apEffectID) {
-    BSSimpleList<EffectSetting*>* node = &EffectSettingCollection_Instance;
+    BSSimpleList<EffectSetting*>* pnode = &EffectSettingCollection_Instance;
     do {
-        EffectSetting* item = node->m_item;
-        if (!item) {
+        EffectSetting* psetting = pnode->m_item;
+        if (!psetting) {
             break;
         }
-        if (strcmp(item->GetFormEditorID(), apEffectID) == 0) {
-            return item;
+        if (strcmp(psetting->GetFormEditorID(), apEffectID) == 0) {
+            return psetting;
         }
-        node = node->m_pkNext;
-    } while (node);
+        pnode = pnode->m_pkNext;
+    } while (pnode);
     return 0;
 }
 }   // namespace ns_EffectSettingCollection_GetEffectSetting
@@ -342,11 +342,11 @@ public:
 
 void EffectSettingCollection::ClearData()
 {
-    BSSimpleList<EffectSetting*>* it = this;
-    while (it && it->m_item)
+    BSSimpleList<EffectSetting*>* pnode = this;
+    while (pnode && pnode->m_item)
     {
-        delete it->m_item;
-        it = it->m_pkNext;
+        delete pnode->m_item;
+        pnode = pnode->m_pkNext;
     }
     while (m_pkNext)
     {
@@ -435,14 +435,14 @@ void TESForm_SetKnownFlag(void* item, int32_t mode);
 
 void EffectSettingCollection_ClearKnownEffects(void)
 {
-    ListNode* node = &EffectSettingCollection_Instance;
+    ListNode* pnode = &EffectSettingCollection_Instance;
     do {
-        if (node->item == 0) {
+        if (pnode->item == 0) {
             break;
         }
-        TESForm_SetKnownFlag(node->item, 0);
-        node = node->next;
-    } while (node != 0);
+        TESForm_SetKnownFlag(pnode->item, 0);
+        pnode = pnode->next;
+    } while (pnode != 0);
 }
 }   // namespace ns_EffectSettingCollection_ClearKnownEffects
 
@@ -493,13 +493,13 @@ extern RegisteredObjectNode EffectSettingCollection_Instance;
 // src: reasoned name; visits the registered objects until the end of the list or an empty entry.
 void ProcessRegisteredObjects()
 {
-    RegisteredObjectNode* node = &EffectSettingCollection_Instance;
+    RegisteredObjectNode* pnode = &EffectSettingCollection_Instance;
     do {
-        if (!node->object)
+        if (!pnode->object)
             break;
-        node->object->Process();
-        node = node->next;
-    } while (node);
+        pnode->object->Process();
+        pnode = pnode->next;
+    } while (pnode);
 }
 }   // namespace ns_EffectSettingCollection_InitItems
 
@@ -730,29 +730,29 @@ extern "C" void BSSimpleList_EffectSetting_Insert(BSSimpleList<void*>* self, voi
         return;
     }
     void* val = apNewItem;
-    bool inserted = false;
+    bool bdone = false;
     BSSimpleList<void*>* prev = 0;
-    BSSimpleList<void*>* cur = self;
-    while (cur && !inserted) {
-        if (!cur->m_item) {
-            cur->m_item = val;
-            inserted = true;
-        } else if (apCompareFn(val, cur->m_item) <= 0) {
+    BSSimpleList<void*>* pkCur = self;
+    while (pkCur && !bdone) {
+        if (!pkCur->m_item) {
+            pkCur->m_item = val;
+            bdone = true;
+        } else if (apCompareFn(val, pkCur->m_item) <= 0) {
             if (!prev) {
                 BSSimpleList_EffectSetting_AddHead(self, &apNewItem, apAllocateFn, apArg);
             } else {
                 BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
                 prev->m_pkNext = n;
-                n->m_pkNext = cur;
+                n->m_pkNext = pkCur;
             }
-            inserted = true;
-        } else if (!cur->m_pkNext) {
+            bdone = true;
+        } else if (!pkCur->m_pkNext) {
             BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
-            cur->m_pkNext = n;
-            inserted = true;
+            pkCur->m_pkNext = n;
+            bdone = true;
         }
-        prev = cur;
-        cur = cur->m_pkNext;
+        prev = pkCur;
+        pkCur = pkCur->m_pkNext;
     }
 }
 }   // namespace ns_BSSimpleList_EffectSetting_Insert
@@ -786,16 +786,16 @@ void BSSimpleList_EffectSetting_Remove(ListNode* list, void* const* item, NodeDe
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -813,16 +813,16 @@ void BSSimpleList_EffectSetting_Remove(ListNode* list, void* const* item, NodeDe
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_EffectSetting_RemoveAll(node, 0);
+            BSSimpleList_EffectSetting_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }

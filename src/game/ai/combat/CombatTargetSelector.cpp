@@ -921,12 +921,12 @@ struct CombatTargetSelectorPreferred
 // The base value, with a bonus when it is positive enough and the id is this object's.
 float CombatTargetSelectorPreferred::CombatTargetSelectorPreferred_CalculateTargetScore(void* apAttacker, const uint32_t* apCombatTarget)
 {
-    float value = CombatTargetSelectorStandard_CalculateTargetScore(this, apAttacker, apCombatTarget);
-    if (value > real_ff7fffff && *apCombatTarget == hPreferredTarget)
+    float ftargetScore = CombatTargetSelectorStandard_CalculateTargetScore(this, apAttacker, apCombatTarget);
+    if (ftargetScore > real_ff7fffff && *apCombatTarget == hPreferredTarget)
     {
-        value += fCombatTargetSelectorScorePreferredTarget_uValue_str;
+        ftargetScore += fCombatTargetSelectorScorePreferredTarget_uValue_str;
     }
-    return value;
+    return ftargetScore;
 }
 }   // namespace ns_CombatTargetSelectorPreferred_CalculateTargetScore
 

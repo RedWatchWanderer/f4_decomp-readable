@@ -28,10 +28,10 @@ bool NiExtraData_IsEqual(BSBound* bound, BSBound* other);  // the base IsEqual
 // equal and the bound's geometry matches.
 bool IsEqual(BSBound* bound, BSBound* apObject)
 {
-    bool equal = NiExtraData_IsEqual(bound, apObject);
-    if (equal) {
-        equal = SamePoint(bound->center, apObject->center);
-        equal &= SamePoint(bound->extents, apObject->extents);
+    bool bres = NiExtraData_IsEqual(bound, apObject);
+    if (bres) {
+        bres = SamePoint(bound->center, apObject->center);
+        bres &= SamePoint(bound->extents, apObject->extents);
     }
-    return equal;
+    return bres;
 }

@@ -83,8 +83,8 @@ extern "C" char BaseFormComponent_RTTI_Type_Descriptor[];
 extern "C" char BGSInstanceNamingRulesForm_RTTI_Type_Descriptor[];
 struct BGSInstanceNamingRulesForm { void* f0; void* f8; };
 void BGSInstanceNamingRulesForm_CopyComponent(BGSInstanceNamingRulesForm* self, BaseFormComponent* apCopyFC) {
-    void* r = __RTDynamicCast(apCopyFC, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSInstanceNamingRulesForm_RTTI_Type_Descriptor, 0);
-    if (r) self->f8 = *(void**)((char*)r + 8);
+    void* pcopy = __RTDynamicCast(apCopyFC, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSInstanceNamingRulesForm_RTTI_Type_Descriptor, 0);
+    if (pcopy) self->f8 = *(void**)((char*)pcopy + 8);
 }
 }   // namespace ns_BGSInstanceNamingRulesForm_CopyComponent
 

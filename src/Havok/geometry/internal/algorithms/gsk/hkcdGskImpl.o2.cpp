@@ -217,11 +217,11 @@ hkResult hkcdConvexPenetrationUtil::builtTetrahedron(hkcdGsk::GetClosestPointOut
                 output.m_distance.setZero();
                 hkVector4f lambda;
                 calcBarycentricCoordinatesNonDegenerate(m_simplex, lambda);
-                hkVector4f sA;
-                sA.setMul(lambda.getComponent<0>(), m_pointsAinA[0]);
-                sA.addMul(lambda.getComponent<1>(), m_pointsAinA[1]);
-                sA.addMul(lambda.getComponent<2>(), m_pointsAinA[2]);
-                output.m_pointAinA = sA;
+                hkVector4f sum;
+                sum.setMul(lambda.getComponent<0>(), m_pointsAinA[0]);
+                sum.addMul(lambda.getComponent<1>(), m_pointsAinA[1]);
+                sum.addMul(lambda.getComponent<2>(), m_pointsAinA[2]);
+                output.m_pointAinA = sum;
                 gjkStatus = hkcdGsk::CONTACT;
                 return HK_FAILURE;
             }

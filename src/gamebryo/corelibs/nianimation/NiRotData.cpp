@@ -324,9 +324,9 @@ private:
 // src: reasoned name, forwards the rotation keys and time interval to the key adjustment routine.
 void NiRotData::GuaranteeKeysAtStartAndEnd(float startTime, float endTime) {
     if (keyCount > 0) {
-        NiAnimationKey* adjustedKeys = keys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(KeyContent::Rotation, keyType, adjustedKeys, keyCount, startTime, endTime);
-        keys = reinterpret_cast<NiRotKey*>(adjustedKeys);
+        NiAnimationKey* pkKeys = keys;
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(KeyContent::Rotation, keyType, pkKeys, keyCount, startTime, endTime);
+        keys = reinterpret_cast<NiRotKey*>(pkKeys);
     }
 }
 

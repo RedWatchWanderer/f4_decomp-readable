@@ -15,24 +15,24 @@ void CreateTangentSpace(unsigned auiNumTriangles, unsigned short *apIndices,
                         unsigned auiNumVertices, NiPoint3 *apPositions,
                         NiPoint2 *apTexCoords, NiPoint3 *apNormals,
                         NiPoint3 *apBinormals_out, NiPoint3 *apTangents_out) {
-  ScrapHeap *heap = MemoryManager::Instance().GetThreadScrapHeap();
+  ScrapHeap *pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
   const unsigned bytes = auiNumVertices * unsigned(sizeof(NiPoint3));
-  void *buffer = heap->Allocate(bytes, 8);
-  memset(buffer, 0, bytes);
-  NiPoint3 *tangents = static_cast<NiPoint3 *>(buffer);
+  void *pscratch = pscrapheap->Allocate(bytes, 8);
+  memset(pscratch, 0, bytes);
+  NiPoint3 *tangents = static_cast<NiPoint3 *>(pscratch);
 
   for (unsigned i = 0; i < auiNumTriangles; ++i) {
     const unsigned index = i * 3;
     // Each index is sign-extended before addressing a vertex.
-    const short a = static_cast<short>(apIndices[index]),
-                b = static_cast<short>(apIndices[index + 1]),
-                c = static_cast<short>(apIndices[index + 2]);
-    if (a == b || b == c || a == c)
+    const short i1 = static_cast<short>(apIndices[index]),
+                i2 = static_cast<short>(apIndices[index + 1]),
+                i3 = static_cast<short>(apIndices[index + 2]);
+    if (i1 == i2 || i2 == i3 || i1 == i3)
       continue;
-    const NiPoint3 &p0 = apPositions[a], &p1 = apPositions[b],
-                   &p2 = apPositions[c];
-    const NiPoint2 &uv0 = apTexCoords[a], &uv1 = apTexCoords[b],
-                   &uv2 = apTexCoords[c];
+    const NiPoint3 &p0 = apPositions[i1], &p1 = apPositions[i2],
+                   &p2 = apPositions[i3];
+    const NiPoint2 &uv0 = apTexCoords[i1], &uv1 = apTexCoords[i2],
+                   &uv2 = apTexCoords[i3];
     const float x1 = p1.x - p0.x;
     const float y1 = p1.y - p0.y;
     const float z1 = p1.z - p0.z;
@@ -47,8 +47,8 @@ void CreateTangentSpace(unsigned auiNumTriangles, unsigned short *apIndices,
     const float tx = (t2 * x1 - t1 * x2) * r, ty = (t2 * y1 - t1 * y2) * r,
                 tz = (t2 * z1 - t1 * z2) * r;
     const NiPoint3 tangent(tx, ty, tz);
-    NiPoint3 &tangentA = tangents[a], &tangentB = tangents[b],
-             &tangentC = tangents[c];
+    NiPoint3 &tangentA = tangents[i1], &tangentB = tangents[i2],
+             &tangentC = tangents[i3];
     tangentA += tangent;
     tangentB += tangent;
     tangentC += tangent;
@@ -82,7 +82,7 @@ void CreateTangentSpace(unsigned auiNumTriangles, unsigned short *apIndices,
       }
     }
   }
-  heap->Deallocate(tangents);
+  pscrapheap->Deallocate(tangents);
 }
 } // namespace Utility
 } // namespace BSGraphics

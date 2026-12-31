@@ -10935,8 +10935,8 @@ extern "C" void hknpClosestHitCollector_addHit(void* self, void* arg);
 extern "C" void Workshop_ForwardCastCollector_addHit(void* self, void* arHit)
 {
     uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arHit) + 0x40);
-    void* obj = TESHavokUtilities_FindBodyIdRef(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x90), id);
-    if (obj != nullptr && TESObjectREFR_IsSpline(obj)) {
+    void* pdetectRefr = TESHavokUtilities_FindBodyIdRef(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x90), id);
+    if (pdetectRefr != nullptr && TESObjectREFR_IsSpline(pdetectRefr)) {
         return;
     }
     hknpClosestHitCollector_addHit(self, arHit);
@@ -13115,9 +13115,9 @@ hknpCapsuleShape* hknpCapsuleShape::createInPlace(const hkVector4f& posA, const 
 // src: PC_PDB_2019 0x140253090
 hknpTriangleShape* hknpTriangleShape::createTriangleShape(hkVector4f const& a, hkVector4f const& b, hkVector4f const& c, float radius)
 {
-    hknpTriangleShape* shape = createEmptyTriangleShape(radius);
-    shape->setVertices(a, b, c);
-    return shape;
+    hknpTriangleShape* ts = createEmptyTriangleShape(radius);
+    ts->setVertices(a, b, c);
+    return ts;
 }
 
 // @f4 0x1402530f0  VC/xmemory0:585

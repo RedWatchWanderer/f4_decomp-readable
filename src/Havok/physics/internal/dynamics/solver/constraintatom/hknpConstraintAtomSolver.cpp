@@ -22,10 +22,10 @@ extern void hknpConstraintAtomSolverSetup_buildJacobiansSt(uint64_t, uint64_t, u
 
 void hknpConstraintAtomSolver_setupConstraints(uint64_t self,int64_t *tl,uint64_t schemaWriter,uint64_t solverTempsWriter, uint64_t activePairWriter)
 {
-  int64_t value1;
+  int64_t world;
 
-  value1 = *tl;
-  hknpConstraintAtomSolverSetup_buildJacobiansSt((uint64_t)(value1), (uint64_t)(value1 + 0x330), (uint64_t)(*(uint64_t *)(value1 + 0x128)), (uint32_t)(*(int *)(value1 + 0x148) + 1), (uint64_t)(schemaWriter), (uint64_t)(solverTempsWriter), (uint64_t)(activePairWriter));
+  world = *tl;
+  hknpConstraintAtomSolverSetup_buildJacobiansSt((uint64_t)(world), (uint64_t)(world + 0x330), (uint64_t)(*(uint64_t *)(world + 0x128)), (uint32_t)(*(int *)(world + 0x148) + 1), (uint64_t)(schemaWriter), (uint64_t)(solverTempsWriter), (uint64_t)(activePairWriter));
   return;
 }
 
@@ -258,14 +258,14 @@ void hknpAtomSolverFunctions::computeInverseVirtualMass3D(const hkQuaternionf& r
 {
 	hkQuaternionf invRotA; invRotA.setInverse(rotA);
 	hkQuaternionf invRotB; invRotB.setInverse(rotB);
-	hkRotationf tA; hkVector4UtilImpl<hkFloat32>::convertQuaternionToRotation(invRotA, tA);
+	hkRotationf tmpUA; hkVector4UtilImpl<hkFloat32>::convertQuaternionToRotation(invRotA, tmpUA);
 	hkRotationf tB; hkVector4UtilImpl<hkFloat32>::convertQuaternionToRotation(invRotB, tB);
-	_computeCrossProduct(vWorldArmA, tA, UA);
+	_computeCrossProduct(vWorldArmA, tmpUA, UA);
 	_computeCrossProduct(vWorldArmB, tB, UB);
 
-	hkSymmetricMatrix3f tmpUA; _computeInverseBasisTransform(UA, invInertiaA, tmpUA);
+	hkSymmetricMatrix3f tA; _computeInverseBasisTransform(UA, invInertiaA, tA);
 	hkSymmetricMatrix3f tmpUB; _computeInverseBasisTransform(UB, invInertiaB, tmpUB);
-	hkSymmetricMatrix3f K; K.setAdd(tmpUA, tmpUB);
+	hkSymmetricMatrix3f K; K.setAdd(tA, tmpUB);
 	K.addDiag(invInertiaA.getComponent<3>() + invInertiaB.getComponent<3>());
 	outK = K;
 }
@@ -770,15 +770,15 @@ typedef uint64_t vfunc_t(...);
 
 uint8_t * hknpConstraintSolver_iterateSolveJacobians_hknpCsAtomJacRange(vfunc_t *impl,uint8_t *tl,uint8_t *stepInfo, uint8_t *solverStep,uint8_t *jacRange_,uint8_t *solverVelA, uint8_t *solverVelB,uint8_t *motionEntryA,uint8_t *motionEntryB)
 {
-    uint8_t v1;
+    uint8_t solverId;
 
-    v1 = jacRange_[0x20];
+    solverId = jacRange_[0x20];
     do {
         if (impl != (vfunc_t *)0x0) {
             (*(vfunc_t *)(impl))(tl,stepInfo,solverStep,jacRange_,solverVelA,solverVelB,motionEntryA, motionEntryB);
         }
         jacRange_ = *(uint8_t * *)&((fields::hknpCsJacRange *)jacRange_)->m_next;
-    } while ((jacRange_ != (uint8_t *)0x0) && (jacRange_[0x20] == v1));
+    } while ((jacRange_ != (uint8_t *)0x0) && (jacRange_[0x20] == solverId));
     return jacRange_;
 }
 
@@ -2134,11 +2134,11 @@ extern void hknpAtomSolverFunctions_solveDeformableAngConstraint(uint64_t, uint6
 
 void hknpAtomSolverFunctions_solveDeformableAngConstraintNpStub(uint64_t solverInfo,uint64_t temp,int64_t schema,uint64_t mA, uint64_t mB,uint64_t temps)
 {
-  uint8_t buffer48 [32];
-  uint8_t buffer28 [32];
+  uint8_t coreToWorldB [32];
+  uint8_t coreToWorldA [32];
 
-  hknpAtomSolverFunctions_getFuturePositions((uint64_t)(solverInfo), (uint64_t)(mA), (uint64_t)(schema + 0x80), (uint64_t)(schema + 0xa0), (uint64_t)(mB), (uint64_t)(schema + 0x90), (uint64_t)(schema + 0xb0), (uint64_t)(buffer28), (uint64_t)(buffer48));
-  hknpAtomSolverFunctions_solveDeformableAngConstraint((uint64_t)(buffer28), (uint64_t)(buffer48), (uint64_t)(schema), (uint64_t)(mA), (uint64_t)(mB), (uint64_t)(temps));
+  hknpAtomSolverFunctions_getFuturePositions((uint64_t)(solverInfo), (uint64_t)(mA), (uint64_t)(schema + 0x80), (uint64_t)(schema + 0xa0), (uint64_t)(mB), (uint64_t)(schema + 0x90), (uint64_t)(schema + 0xb0), (uint64_t)(coreToWorldA), (uint64_t)(coreToWorldB));
+  hknpAtomSolverFunctions_solveDeformableAngConstraint((uint64_t)(coreToWorldA), (uint64_t)(coreToWorldB), (uint64_t)(schema), (uint64_t)(mA), (uint64_t)(mB), (uint64_t)(temps));
   return;
 }
 
@@ -2352,11 +2352,11 @@ extern void hknpAtomSolverFunctions_solveDeformableLinConstraint(uint64_t, uint6
 
 void hknpAtomSolverFunctions_solveDeformableLinConstraintNpStub(uint64_t solverInfo,uint64_t temp,int64_t schema,uint64_t mA, uint64_t mB,uint64_t temps)
 {
-  uint8_t buffer48 [32];
-  uint8_t buffer28 [32];
+  uint8_t coreToWorldB [32];
+  uint8_t coreToWorldA [32];
 
-  hknpAtomSolverFunctions_getFuturePositions((uint64_t)(solverInfo), (uint64_t)(mA), (uint64_t)(schema + 0x80), (uint64_t)(schema + 0xa0), (uint64_t)(mB), (uint64_t)(schema + 0x90), (uint64_t)(schema + 0xb0), (uint64_t)(buffer28), (uint64_t)(buffer48));
-  hknpAtomSolverFunctions_solveDeformableLinConstraint((uint64_t)(buffer28), (uint64_t)(buffer48), (uint64_t)(schema), (uint64_t)(mA), (uint64_t)(mB), (uint64_t)(temps));
+  hknpAtomSolverFunctions_getFuturePositions((uint64_t)(solverInfo), (uint64_t)(mA), (uint64_t)(schema + 0x80), (uint64_t)(schema + 0xa0), (uint64_t)(mB), (uint64_t)(schema + 0x90), (uint64_t)(schema + 0xb0), (uint64_t)(coreToWorldA), (uint64_t)(coreToWorldB));
+  hknpAtomSolverFunctions_solveDeformableLinConstraint((uint64_t)(coreToWorldA), (uint64_t)(coreToWorldB), (uint64_t)(schema), (uint64_t)(mA), (uint64_t)(mB), (uint64_t)(temps));
   return;
 }
 
@@ -2765,28 +2765,28 @@ void solveStableBallSocket(const SolverInfo &solverInfo, const SolverStep &temp,
   hknpAtomSolverFunctions_getFuturePositions(solverInfo, regA, schema.m_comAinWorld, schema.m_coreQworldA,
                 regB, schema.m_comBinWorld, schema.m_coreQworldB, &coreToWorldA,
                 &coreToWorldB);
-  hkVector4f vArmA, vArmB;
-  vArmA._setRotatedDir(coreToWorldA.getRotation(), schema.m_armVecA);
-  vArmB._setRotatedDir(coreToWorldB.getRotation(), schema.m_armVecB);
+  hkVector4f dA, dB;
+  dA._setRotatedDir(coreToWorldA.getRotation(), schema.m_armVecA);
+  dB._setRotatedDir(coreToWorldB.getRotation(), schema.m_armVecB);
   hkSimdFloat32 armLenA = schema.m_armVecA.getComponent<3>(),
                 armLenB = schema.m_armVecB.getComponent<3>();
-  hkVector4f vComAB, dA, dB, vError;
+  hkVector4f vComAB, vArmA, vArmB, vError;
   vComAB.setSub(coreToWorldB.getTranslation(), coreToWorldA.getTranslation());
-  dA.setMul(vArmA, armLenA);
-  dB.setMul(vArmB, armLenB);
-  vError.setSub(dB, dA);
+  vArmA.setMul(dA, armLenA);
+  vArmB.setMul(dB, armLenB);
+  vError.setSub(vArmB, vArmA);
   vError.add(vComAB);
   vError.mul(schema.m_data1.getComponent<0>());
   hkMatrix3f axes;
   axes.setIdentity();
   const hkSimdFloat32 fA = schema.m_data1.getComponent<2>(),
                       fB = schema.m_data1.getComponent<3>();
-  vArmA.setXYZ_W(vArmA, armLenA);
-  vArmB.setXYZ_W(vArmB, armLenB);
+  dA.setXYZ_W(dA, armLenA);
+  dB.setXYZ_W(dB, armLenB);
   const hkSimdFloat32 impulseMultiplier =
       schema.m_comAinWorld.getComponent<3>();
   hknpAtomSolverFunctions_solveLinear3D_hknpVelocityAccumulator_restrict(
-      axes, fA, fB, vArmA, vArmB, vError, schema.m_data0.getComponent<2>(),
+      axes, fA, fB, dA, dB, vError, schema.m_data0.getComponent<2>(),
       schema.m_data1.getComponent<1>(), coreToWorldA.getRotation(),
       coreToWorldB.getRotation(), regA, regB, temps, impulseMultiplier);
 }

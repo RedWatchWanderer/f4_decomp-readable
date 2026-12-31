@@ -5862,11 +5862,11 @@ ItemArray* hkArray_int_hkContainerTempAllocator_ctor(ItemArray* array, int n)
     array->size = 0;
     array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
     int size = n;
-    uint32_t* block = n != 0
+    uint32_t* p = n != 0
         ? ItemArray::Allocate(*reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<Allocator*>(&hkContainerTempAllocator_s_alloc)), n)
         : 0;
     array->size = size;
-    array->data = block;
+    array->data = p;
     array->capacityAndFlags = n != 0 ? n : static_cast<int>(ItemArray::kNotOwned);
     return array;
 }

@@ -1258,18 +1258,18 @@ struct Obj {
 
 extern "C" int BGSCombinedCellGeometryDB_LoadTask_UnpackVisit(Obj* self, void* arg)
 {
-    int result = 0;
+    int eresult = 0;
     if (self->unk34 != 6) {
         VTable* vtbl = *reinterpret_cast<VTable**>(arg);
-        void* r = vtbl->func50(arg);
-        if (r != nullptr) {
-            BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape(self, r);
+        void* ptri = vtbl->func50(arg);
+        if (ptri != nullptr) {
+            BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape(self, ptri);
         }
     }
     if (self->unk34 == 6) {
-        result = 1;
+        eresult = 1;
     }
-    return result;
+    return eresult;
 }
 
 // @f4 0x140372320  bsresource/bsresourcestreamer.h:352

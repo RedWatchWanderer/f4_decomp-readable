@@ -33,21 +33,21 @@ void DynFixedString::Append(const char* pSrc, size_t count) {
         if (count == 0) {
             return;
         }
-        bool isHeap = (m_heapEnd - m_heapStart) != 0;
-        size_t newLen = m_length + count;
-        if (isHeap || newLen > Capacity()) {
-            std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLen + 1);
-            if (!isHeap) {
+        bool isAlreadyDynamicBuffer = (m_heapEnd - m_heapStart) != 0;
+        size_t newLength = m_length + count;
+        if (isAlreadyDynamicBuffer || newLength > Capacity()) {
+            std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLength + 1);
+            if (!isAlreadyDynamicBuffer) {
                 memcpy(m_heapStart, m_inlineBuf, m_length + 1);
                 m_inlineBuf[0] = '\0';
             }
             memcpy(m_heapStart + m_length, pSrc, count);
-            m_heapStart[newLen] = '\0';
-            m_length = newLen;
+            m_heapStart[newLength] = '\0';
+            m_length = newLength;
         } else {
-            size_t copyLen = std::min(Capacity() - m_length, count);
-            memcpy(m_inlineBuf + m_length, pSrc, copyLen);
-            m_length += copyLen;
+            size_t countToAppend = std::min(Capacity() - m_length, count);
+            memcpy(m_inlineBuf + m_length, pSrc, countToAppend);
+            m_length += countToAppend;
             m_inlineBuf[m_length] = '\0';
         }
     } else if (count != 0) {

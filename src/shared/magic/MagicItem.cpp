@@ -1049,13 +1049,13 @@ extern char TESForm_RTTI_Type_Descriptor;
 
 void* MagicItem_GetMagicItemByNumericID()
 {
-    void* obj = TESForm_GetFormByNumericID();
-    if (!obj)
+    void* pform = TESForm_GetFormByNumericID();
+    if (!pform)
         goto done;
-    I* p = (I*)obj;
+    I* p = (I*)pform;
     if (!p->f48())
         goto done;
-    return __RTDynamicCast(obj, 0, &TESForm_RTTI_Type_Descriptor, &MagicItem_RTTI_Type_Descriptor, 0);
+    return __RTDynamicCast(pform, 0, &TESForm_RTTI_Type_Descriptor, &MagicItem_RTTI_Type_Descriptor, 0);
 done:
     return nullptr;
 }

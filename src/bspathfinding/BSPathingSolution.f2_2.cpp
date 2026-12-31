@@ -88,89 +88,89 @@ bool BSPathingSpline::FindPointOnSpline<BSPathingSpline::SqrLengthFromPointFunct
     float& resultParameter, NiPoint3& resultPoint, float tolerance)
 {
     start = Clamp(start, 0.0f, 1.0f);
-    bool found = tolerance >= distance;
-    if (found) {
+    bool bfoundParam = tolerance >= distance;
+    if (bfoundParam) {
         Interpolate(start, resultPoint);
         resultParameter = start;
     } else {
-        const float distanceSquared = distance * distance;
+        const float fgoalDistSqr = distance * distance;
         const float maxDistance = distance + tolerance;
         const float minDistance = distance - tolerance;
-        const float maxDistanceSquared = maxDistance * maxDistance;
-        const float minDistanceSquared = minDistance * minDistance;
-        const float inverseLength = 1.0f / displacement.Length();
+        const float fgoalDistPlusEpsSqr = maxDistance * maxDistance;
+        const float fgoalDistMinusEpsSqr = minDistance * minDistance;
+        const float finvLowerBoundLength = 1.0f / displacement.Length();
 
         float lower;
-        float upper;
-        float parameter;
+        float fcurrentMaxParam;
+        float fcurrentParam;
         if (forward) {
             lower = start;
-            upper = 1.0f;
-            parameter = start + inverseLength * distance * 1.5f;
+            fcurrentMaxParam = 1.0f;
+            fcurrentParam = start + finvLowerBoundLength * distance * 1.5f;
         } else {
             lower = 0.0f;
-            upper = start;
-            parameter = start - inverseLength * distance * 1.5f;
+            fcurrentMaxParam = start;
+            fcurrentParam = start - finvLowerBoundLength * distance * 1.5f;
         }
-        parameter = Clamp(parameter, lower, upper);
+        fcurrentParam = Clamp(fcurrentParam, lower, fcurrentMaxParam);
 
         NiPoint3 point;
-        float pointDistanceSquared;
+        float fdistSqr;
         {
             NiPoint3 sample;
-            Interpolate(parameter, sample);
+            Interpolate(fcurrentParam, sample);
             point = sample;
-            pointDistanceSquared = distanceTo(point);
+            fdistSqr = distanceTo(point);
         }
 
-        NiPoint3 lowerPoint;
-        NiPoint3 upperPoint;
-        Interpolate(lower, lowerPoint);
-        Interpolate(upper, upperPoint);
-        const float lowerDifference = distanceTo(lowerPoint) - distanceSquared;
-        const float upperDifference = distanceTo(upperPoint) - distanceSquared;
+        NiPoint3 minParamLocation;
+        NiPoint3 maxParamLocation;
+        Interpolate(lower, minParamLocation);
+        Interpolate(fcurrentMaxParam, maxParamLocation);
+        const float lowerDifference = distanceTo(minParamLocation) - fgoalDistSqr;
+        const float upperDifference = distanceTo(maxParamLocation) - fgoalDistSqr;
         const float toleranceScale = lowerDifference * upperDifference < 0.0f ? BSPathingSpline_fCoarseParameterEpsilonMultiplierSC : 0.01f;
-        float parameterTolerance = inverseLength * tolerance * toleranceScale;
-        if (parameterTolerance > 0.1f) {
-            parameterTolerance = 0.1f;
-        } else if (parameterTolerance < 0.0001f) {
-            parameterTolerance = 0.0001f;
+        float fparameterEpsilon = finvLowerBoundLength * tolerance * toleranceScale;
+        if (fparameterEpsilon > 0.1f) {
+            fparameterEpsilon = 0.1f;
+        } else if (fparameterEpsilon < 0.0001f) {
+            fparameterEpsilon = 0.0001f;
         }
 
         for (;;) {
-            if ((pointDistanceSquared < minDistanceSquared && forward) ||
-                (pointDistanceSquared > maxDistanceSquared && !forward)) {
-                if (parameter >= 1.0f - parameterTolerance) {
-                    found = false;
+            if ((fdistSqr < fgoalDistMinusEpsSqr && forward) ||
+                (fdistSqr > fgoalDistPlusEpsSqr && !forward)) {
+                if (fcurrentParam >= 1.0f - fparameterEpsilon) {
+                    bfoundParam = false;
                     break;
                 }
-                lower = parameter;
-            } else if ((pointDistanceSquared > maxDistanceSquared && forward) ||
-                       (pointDistanceSquared < minDistanceSquared && !forward)) {
-                if (parameter <= parameterTolerance) {
-                    found = false;
+                lower = fcurrentParam;
+            } else if ((fdistSqr > fgoalDistPlusEpsSqr && forward) ||
+                       (fdistSqr < fgoalDistMinusEpsSqr && !forward)) {
+                if (fcurrentParam <= fparameterEpsilon) {
+                    bfoundParam = false;
                     break;
                 }
-                upper = parameter;
+                fcurrentMaxParam = fcurrentParam;
             } else {
-                found = true;
+                bfoundParam = true;
                 break;
             }
 
-            const float midpoint = (upper + lower) * 0.5f;
-            if (midpoint == parameter) {
-                found = true;
+            const float fnewparam = (fcurrentMaxParam + lower) * 0.5f;
+            if (fnewparam == fcurrentParam) {
+                bfoundParam = true;
                 break;
             }
-            parameter = midpoint;
+            fcurrentParam = fnewparam;
             NiPoint3 sample;
-            Interpolate(parameter, sample);
+            Interpolate(fcurrentParam, sample);
             point = sample;
-            pointDistanceSquared = distanceTo(point);
+            fdistSqr = distanceTo(point);
         }
 
-        if (found) {
-            resultParameter = parameter;
+        if (bfoundParam) {
+            resultParameter = fcurrentParam;
             resultPoint = point;
         } else if (forward) {
             resultParameter = 1.0f;
@@ -180,7 +180,7 @@ bool BSPathingSpline::FindPointOnSpline<BSPathingSpline::SqrLengthFromPointFunct
             resultPoint = origin;
         }
     }
-    return found;
+    return bfoundParam;
 }
 }   // namespace ns_BSPathingSpline_FindPointOnSpline_SqrLengthFromPointFunctor
 

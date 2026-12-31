@@ -46,37 +46,37 @@ int BSMultiBoundOBB::CheckBound(const NiBound& aTargetBound) const
     bool contained = true;
     bool overlaps = true;
     const BoundPoint& boxCenter = this->center;
-    const float radius = aTargetBound.m_fRadius;
-    const BoundPoint sphereCenter = aTargetBound.center;
+    const float r = aTargetBound.m_fRadius;
+    const BoundPoint P = aTargetBound.center;
     const float& extentX = this->halfExtent[0];
     {
         const NiMatrix3 normal = this->axis[0];
-        const float projected = sphereCenter.x * normal.x + normal.y * sphereCenter.y + sphereCenter.z * normal.z;
+        const float projected = P.x * normal.x + normal.y * P.y + P.z * normal.z;
         const float plane = boxCenter.x * normal.x + normal.y * boxCenter.y + boxCenter.z * normal.z;
         const float distance = fabsf(projected - plane);
         if (contained)
-            contained &= !(distance - (extentX - radius) > 0.0f);
-        overlaps &= !(distance - (extentX + radius) > 0.0f);
+            contained &= !(distance - (extentX - r) > 0.0f);
+        overlaps &= !(distance - (extentX + r) > 0.0f);
     }
     const float& extentY = this->halfExtent[1];
     if (contained || overlaps) {
         const NiMatrix3 normal = this->axis[1];
-        const float projected = sphereCenter.x * normal.x + sphereCenter.y * normal.y + sphereCenter.z * normal.z;
+        const float projected = P.x * normal.x + P.y * normal.y + P.z * normal.z;
         const float plane = boxCenter.x * normal.x + boxCenter.y * normal.y + boxCenter.z * normal.z;
         const float distance = fabsf(projected - plane);
         if (contained)
-            contained &= !(distance - (extentY - radius) > 0.0f);
-        overlaps &= !(distance - (extentY + radius) > 0.0f);
+            contained &= !(distance - (extentY - r) > 0.0f);
+        overlaps &= !(distance - (extentY + r) > 0.0f);
 
         const float& extentZ = this->halfExtent[2];
         if (contained || overlaps) {
             const NiMatrix3 normal = this->axis[2];
-            const float projected = sphereCenter.x * normal.x + sphereCenter.y * normal.y + sphereCenter.z * normal.z;
+            const float projected = P.x * normal.x + P.y * normal.y + P.z * normal.z;
             const float plane = boxCenter.x * normal.x + boxCenter.y * normal.y + boxCenter.z * normal.z;
             const float distance = fabsf(projected - plane);
             if (contained)
-                contained &= !(distance - (extentZ - radius) > 0.0f);
-            overlaps &= !(distance - (extentZ + radius) > 0.0f);
+                contained &= !(distance - (extentZ - r) > 0.0f);
+            overlaps &= !(distance - (extentZ + r) > 0.0f);
             if (contained)
                 return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;
         }

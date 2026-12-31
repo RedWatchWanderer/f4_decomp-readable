@@ -1089,13 +1089,13 @@ static bool HasNext(const Stack* stack)
 
 uint32_t BGSInventoryItem::SumStackCounts() const
 {
-  Sum total = { 0 };
+  Sum countItems = { 0 };
   const Stack* cur = stack;
   while (HasNext(cur)) {
-    total.value += cur->count;
+    countItems.value += cur->count;
     cur = cur->next;
   }
-  return total.value;
+  return countItems.value;
 }
 }   // namespace ns_BGSInventoryItem_SumStackCounts
 
@@ -2165,10 +2165,10 @@ struct CountEquippedFunctor
 // src: PC_PDB_2019 0x1401a6c60
 unsigned int BGSInventoryItem::GetEquippedCount() const
 {
-    unsigned int uiCount = 0;
-    CountEquippedFunctor functor(uiCount);
+    unsigned int uiequippedCount = 0;
+    CountEquippedFunctor functor(uiequippedCount);
     ForEachStack(functor);
-    return uiCount;
+    return uiequippedCount;
 }
 }   // namespace ns_BGSInventoryItem_GetEquippedCount
 
@@ -3386,15 +3386,15 @@ struct BGSInventoryItem_GetStackCount_Node {
 
 extern "C" uint32_t BGSInventoryItem_GetStackCount(BGSInventoryItem_GetStackCount_Base* self)
 {
-    uint32_t count = 0;
-    BGSInventoryItem_GetStackCount_Node* node = reinterpret_cast<BGSInventoryItem_GetStackCount_Node*>(self->unk08);
-    if (node != nullptr) {
+    uint32_t uicount = 0;
+    BGSInventoryItem_GetStackCount_Node* pstack = reinterpret_cast<BGSInventoryItem_GetStackCount_Node*>(self->unk08);
+    if (pstack != nullptr) {
         do {
-            node = reinterpret_cast<BGSInventoryItem_GetStackCount_Node*>(node->unk10);
-            ++count;
-        } while (node != nullptr);
+            pstack = reinterpret_cast<BGSInventoryItem_GetStackCount_Node*>(pstack->unk10);
+            ++uicount;
+        } while (pstack != nullptr);
     }
-    return count;
+    return uicount;
 }
 
 // @f4 0x1401a7c70  shared/misc/BGSInventoryItem.cpp:418
@@ -3415,10 +3415,10 @@ struct BGSInventoryItem_GetStackAt_List
 
 BGSInventoryItem_GetStackAt_Node* BGSInventoryItem_GetStackAt_List::BGSInventoryItem_GetStackAt(uint32_t index) const
 {
-    BGSInventoryItem_GetStackAt_Node* node = head;
-    while (node && index-- != 0)
-        node = node->next;
-    return node;
+    BGSInventoryItem_GetStackAt_Node* pstack = head;
+    while (pstack && index-- != 0)
+        pstack = pstack->next;
+    return pstack;
 }
 
 // @f4 0x1401a7ca0  shared/misc/BGSInventoryItem.cpp:429
@@ -3850,15 +3850,15 @@ struct BGSInventoryItem_ModCountFunctor_WriteDataImpl_Object
 void BGSInventoryItem_ModCountFunctor_WriteDataImpl_Object::BGSInventoryItem_ModCountFunctor_WriteDataImpl(void* unused, BGSInventoryItem_ModCountFunctor_WriteDataImpl_Other* other)
 {
     int32_t b = balance;
-    int32_t total = other->amount + b;
-    if (total < 0)
+    int32_t inewcount = other->amount + b;
+    if (inewcount < 0)
     {
-        balance = b - total;
+        balance = b - inewcount;
         other->amount = 0;
     }
     else
     {
-        other->amount = total;
+        other->amount = inewcount;
     }
 }
 
@@ -3891,19 +3891,19 @@ bool BGSInventoryItem_FindAndWriteStackData(uint8_t *self,int64_t *arCompareFunc
 {
     char v1;
     bool v2;
-    int64_t v3;
+    int64_t pstack;
 
-    v3 = *(int64_t *)&((fields::BGSInventoryItem *)self)->spStackData_pPtr;
+    pstack = *(int64_t *)&((fields::BGSInventoryItem *)self)->spStackData_pPtr;
     do {
-        if (v3 == 0) {
+        if (pstack == 0) {
 LAB:
             v1 = (*(char (**)(int64_t *))(*arCompareFunc + 8))(arCompareFunc);
             if (v1 != '\0') {
-                v3 = *(int64_t *)&((fields::BGSInventoryItem *)self)->spStackData_pPtr;
+                pstack = *(int64_t *)&((fields::BGSInventoryItem *)self)->spStackData_pPtr;
             }
-            if (v3 != 0) {
+            if (pstack != 0) {
 LocalLAB:
-                BGSInventoryItem_WriteStackData(self,RefHandle(v3),(uint8_t *)(arWriteFunc));
+                BGSInventoryItem_WriteStackData(self,RefHandle(pstack),(uint8_t *)(arWriteFunc));
                 if ((abManualMerge == '\0') && (((BGSInventoryItem *)(self))->MergeStacks(), *(int *)ahListOwner != BSUntypedPointerHandle_21_5_hNull)) {
                     TaskQueueInterface_QueueInventoryItemStackUpdated(TaskQueueInterface_pInstance,ahListOwner,*(uint8_t **)self);
                 }
@@ -3914,12 +3914,12 @@ LocalLAB:
             }
             return v2;
         }
-        v1 = (*(char (**)(int64_t *, int64_t))*arCompareFunc)(arCompareFunc,v3);
+        v1 = (*(char (**)(int64_t *, int64_t))*arCompareFunc)(arCompareFunc,pstack);
         if (v1 != '\0') {
-            if (v3 != 0) goto LocalLAB;
+            if (pstack != 0) goto LocalLAB;
             goto LAB;
         }
-        v3 = *(int64_t *)(v3 + 0x10);
+        pstack = *(int64_t *)(pstack + 0x10);
     } while(true);
 }
 }   // namespace ns_BGSInventoryItem_FindAndWriteStackData
@@ -4016,9 +4016,9 @@ public:
 void BGSInventoryItem::MassWriteStackData(StackDataCompareFunctor& arCompareFunc, StackDataWriteFunctor& arWriteFunc, bool abManualMerge, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahListOwner)
 {
     if (!arWriteFunc.bShouldSplitStacks) {
-        for (Stack* stack = spStackData; stack; stack = stack->pNext) {
-            if (arCompareFunc.CompareStackData(stack))
-                WriteStackData(BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount>(stack), arWriteFunc);
+        for (Stack* pstack = spStackData; pstack; pstack = pstack->pNext) {
+            if (arCompareFunc.CompareStackData(pstack))
+                WriteStackData(BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount>(pstack), arWriteFunc);
         }
         if (!abManualMerge) {
             MergeStacks();
@@ -5434,10 +5434,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a TESBoundObject; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_TESBoundObject(Reader* reader, TESBoundObject** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESBoundObject
 
@@ -5961,18 +5961,18 @@ unsigned short FlagHolder_1401aa4d0::BGSInventoryItem_Stack_GetFlags(unsigned sh
 // @f4 0x1401aa4e0  shared/misc/BGSInventoryEquipSlots.h:53
 extern "C" uint32_t BGSInventoryEquipSlots_GetSlotCount(uint32_t* self)
 {
-    uint32_t val = *self;
-    uint32_t rax = 0;
+    uint32_t uislotsCopy = *self;
+    uint32_t uicount = 0;
 
-    if (val != 0)
+    if (uislotsCopy != 0)
     {
         do {
-            val &= (val - 1);
-            rax++;
-        } while (val != 0);
+            uislotsCopy &= (uislotsCopy - 1);
+            uicount++;
+        } while (uislotsCopy != 0);
     }
 
-    return rax;
+    return uicount;
 }
 
 // @f4 0x1401aa500  shared/misc/BGSInventoryItem.h:246

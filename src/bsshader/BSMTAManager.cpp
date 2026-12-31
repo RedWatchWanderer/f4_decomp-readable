@@ -480,8 +480,8 @@ struct BSGeometry {
 // True when the inner object (+0x140) has more than one entry.
 bool BSMTAManager_HasSharedSkinInstance(const BSGeometry& arGeometry)
 {
-    Instance* inner = arGeometry.spSkinInstance;
-    if (inner && inner->m_uiRefCount > 1) {
+    Instance* pskinInstance = arGeometry.spSkinInstance;
+    if (pskinInstance && pskinInstance->m_uiRefCount > 1) {
         return true;
     }
     return false;

@@ -219,18 +219,18 @@ bool BSResourceFaceGenBinaryFile::readHeader(void* apData, uint32_t auiSize, uin
 {
     if (handle)
     {
-        bool ok = Read(apData, 1, auiSize * auiNum);
-        if (!ok)
+        bool bresult = Read(apData, 1, auiSize * auiNum);
+        if (!bresult)
         {
             Str s;
             s.cap = 0xf;
             s.size = 0;
-            s.buf[0] = ok;
+            s.buf[0] = bresult;
             std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(&s, fileName, 0, (uint64_t)-1);
             futSetLastError(FUTERR_FILE_CORRUPT, &s);
             Fail();
         }
-        return ok;
+        return bresult;
     }
     return false;
 }

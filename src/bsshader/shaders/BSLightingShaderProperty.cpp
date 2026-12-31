@@ -845,20 +845,20 @@ extern uint32_t NiColor_WHITE_b;
 
 uint64_t BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
 {
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t plightMat = *reinterpret_cast<const uint64_t*>(self + 0x58);
     const uint8_t value211 = *reinterpret_cast<const uint8_t*>(self + 0x30);
     if (!((value211 & 1) > 0)) {
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value151 + 0x60);
-        *reinterpret_cast<uint32_t*>(value151 + 0x8c) = 0;
+        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(plightMat + 0x60);
+        *reinterpret_cast<uint32_t*>(plightMat + 0x8c) = 0;
         const uint32_t value401 = NiColor_WHITE;
-        *reinterpret_cast<uint32_t*>(value151 + 0x38) = value401;
+        *reinterpret_cast<uint32_t*>(plightMat + 0x38) = value401;
         const uint32_t value491 = NiColor_WHITE_g;
-        *reinterpret_cast<uint32_t*>(value151 + 0x3c) = value491;
+        *reinterpret_cast<uint32_t*>(plightMat + 0x3c) = value491;
         const uint32_t value581 = NiColor_WHITE_b;
-        *reinterpret_cast<uint32_t*>(value151 + 0x88) = 0;
-        *reinterpret_cast<uint32_t*>(value151 + 0x40) = value581;
+        *reinterpret_cast<uint32_t*>(plightMat + 0x88) = 0;
+        *reinterpret_cast<uint32_t*>(plightMat + 0x40) = value581;
         if (!(value301 == 0)) {
-            *reinterpret_cast<uint64_t*>(value151 + 0x60) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(plightMat + 0x60) = static_cast<uint64_t>(0);
             const uint32_t atomicValue821 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value301)->value));
             if (!(atomicValue821 != 0)) {
                 const uint64_t value881 = *reinterpret_cast<const uint64_t*>(value301);
@@ -869,12 +869,12 @@ uint64_t BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
     const uint64_t value941 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (!((value941 & 0x8000) > 0)) {
         if (!((static_cast<uint8_t>(value941) & 4) > 0)) {
-            *reinterpret_cast<uint32_t*>(value151 + 0x84) = 0;
+            *reinterpret_cast<uint32_t*>(plightMat + 0x84) = 0;
         }
     }
     const uint8_t value1161 = *reinterpret_cast<const uint8_t*>(self + 0x30);
     if (!((value1161 & 16) > 0)) {
-        *reinterpret_cast<uint32_t*>(value151 + 0xb8) = 0;
+        *reinterpret_cast<uint32_t*>(plightMat + 0xb8) = 0;
     }
     return value941;
 }
@@ -1008,37 +1008,37 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting(NiNode*
 	if (childCount == 0)
 		return 0;
 
-	unsigned int childIndex = childCount - 1;
+	unsigned int n = childCount - 1;
 	for (;;)
 	{
-		NiAVObject* child = apNode->m_kChildren.m_pBase[childIndex].m_pObject;
+		NiAVObject* child = apNode->m_kChildren.m_pBase[n].m_pObject;
 		if (child != 0)
 		{
-			NiNode* childNode = child->IsNode_2();
-			BSGeometry* childGeometry = child->IsGeometry();
-			if (childNode != 0 && childGeometry == 0)
+			NiNode* pnode = child->IsNode_2();
+			BSGeometry* pgeom = child->IsGeometry();
+			if (pnode != 0 && pgeom == 0)
 			{
-				if (childNode->m_kChildren.m_usSize > 0)
+				if (pnode->m_kChildren.m_usSize > 0)
 				{
-					NiAVObject* firstChild = childNode->m_kChildren.m_pBase[0].m_pObject;
-					if (firstChild != 0)
-						childGeometry = firstChild->IsGeometry();
+					NiAVObject* pchild = pnode->m_kChildren.m_pBase[0].m_pObject;
+					if (pchild != 0)
+						pgeom = pchild->IsGeometry();
 				}
 			}
-			if (childGeometry != 0)
+			if (pgeom != 0)
 			{
-				NiProperty* property = childGeometry->spProperties[1].m_pObject;
+				NiProperty* property = pgeom->spProperties[1].m_pObject;
 				if (property != 0 && property->GetRTTI() == (const NiRTTI*)BSLightingShaderProperty_ms_RTTI)
 					return static_cast<BSLightingShaderProperty*>(property);
 			}
-			if (childIndex == 0)
+			if (n == 0)
 				break;
-			--childIndex;
+			--n;
 			continue;
 		}
-		if (childIndex == 0)
+		if (n == 0)
 			break;
-		--childIndex;
+		--n;
 	}
 	return FindPerPixelLighting_Recurse(apNode);
 }
@@ -1108,24 +1108,24 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting_Recurse
         return 0;
     }
 
-    unsigned int uiChildCount = apNode->GetChildCount();
-    for (unsigned int uiIndex = 0; uiIndex < uiChildCount; ++uiIndex)
+    unsigned int icount = apNode->GetChildCount();
+    for (unsigned int iindex = 0; iindex < icount; ++iindex)
     {
         if (pResult)
         {
             return pResult;
         }
 
-        NiAVObject* pChild = apNode->GetAt(uiIndex);
-        if (pChild)
+        NiAVObject* pobj = apNode->GetAt(iindex);
+        if (pobj)
         {
-            if (pChild->IsNode())
+            if (pobj->IsNode())
             {
-                pResult = FindPerPixelLighting_Recurse(static_cast<NiNode*>(pChild));
+                pResult = FindPerPixelLighting_Recurse(static_cast<NiNode*>(pobj));
             }
-            else if (pChild->IsGeometry())
+            else if (pobj->IsGeometry())
             {
-                BSShaderProperty* pProperty = static_cast<BSGeometry*>(pChild)->QShaderProperty();
+                BSShaderProperty* pProperty = static_cast<BSGeometry*>(pobj)->QShaderProperty();
                 if (pProperty && pProperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
                 {
                     return static_cast<BSLightingShaderProperty*>(pProperty);
@@ -1150,7 +1150,7 @@ struct Type;extern Type BSLightingShaderProperty_ms_RTTI;struct Node;struct Obje
 struct Property{virtual void v0();virtual void DeleteThis();virtual Type* GetType();void* p8;void* p10;void* p18;void* p20;void* p28;unsigned __int64 flags:32;void BSShaderProperty_SetFlag(unsigned,bool);void BSShaderProperty_MakeUnique();void BSLightingShaderProperty_SetRefractionPower(float);unsigned __int64 GetFlags(){return flags;}};
 struct Object{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual Node* AsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void IsGeometry();virtual void IsTriStrips();virtual Object* AsGeometry();void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;Property* property;};
 struct Node{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;Object** children;unsigned short capacity,count;};
-void BSLightingShaderProperty_SetRefractionRecurse(Object*apObject,bool abEnable,float afRefractionPower,bool abTinted){if(!apObject)return;if(apObject->AsGeometry()){Property*p=apObject->AsGeometry()->property;if(p){p->BSShaderProperty_SetFlag(2,abEnable);if(p->GetType()==&BSLightingShaderProperty_ms_RTTI&&(p->GetFlags()&0x8000ui64)<=0){p->BSShaderProperty_MakeUnique();p->BSShaderProperty_SetFlag(13,abEnable);p->BSLightingShaderProperty_SetRefractionPower(afRefractionPower);}}}else{Node*n=apObject->AsNode();if(n){unsigned count=n->count;for(unsigned i=0;i<count;++i){Object*c=n->children[i];if(c)BSLightingShaderProperty_SetRefractionRecurse(c,abEnable,afRefractionPower,abTinted);}}}}
+void BSLightingShaderProperty_SetRefractionRecurse(Object*apObject,bool abEnable,float afRefractionPower,bool abTinted){if(!apObject)return;if(apObject->AsGeometry()){Property*pproperty=apObject->AsGeometry()->property;if(pproperty){pproperty->BSShaderProperty_SetFlag(2,abEnable);if(pproperty->GetType()==&BSLightingShaderProperty_ms_RTTI&&(pproperty->GetFlags()&0x8000ui64)<=0){pproperty->BSShaderProperty_MakeUnique();pproperty->BSShaderProperty_SetFlag(13,abEnable);pproperty->BSLightingShaderProperty_SetRefractionPower(afRefractionPower);}}}else{Node*pnode=apObject->AsNode();if(pnode){unsigned ucount=pnode->count;for(unsigned i=0;i<ucount;++i){Object*pchild=pnode->children[i];if(pchild)BSLightingShaderProperty_SetRefractionRecurse(pchild,abEnable,afRefractionPower,abTinted);}}}}
 }   // namespace ns_BSLightingShaderProperty_SetRefractionRecurse
 
 // @f4 0x1427cd520  bsshader/shaders/BSLightingShaderProperty.cpp:1117
@@ -1256,23 +1256,23 @@ struct FlagOwner
 uint32_t BSLightingShaderProperty_DetermineUtilityShaderDecl(FlagOwner* self)
 {
     uint64_t flags = self->m_uFlags;
-    uint32_t mask = ((flags & 0x1000) <= 0) ? 0x1a : 2;
+    uint32_t uitechniqueID = ((flags & 0x1000) <= 0) ? 0x1a : 2;
 
     if ((flags & 2) > 0)
-        mask |= 4;
+        uitechniqueID |= 4;
     if ((flags & 0x2000000000ULL) > 0)
-        mask |= 1;
+        uitechniqueID |= 1;
     if ((flags & 0x4000) > 0)
-        mask |= 0x20;
+        uitechniqueID |= 0x20;
     if ((flags & 0x20000) > 0)
-        mask |= 0x40;
+        uitechniqueID |= 0x40;
 
     if ((flags & 0x2000000000000000ULL) > 0 && (flags & 0x1000000000000000ULL) <= 0)
-        mask |= 1u << 26;
+        uitechniqueID |= 1u << 26;
     if ((flags & 0x2000000000000000ULL) > 0 && (flags & 0x1000000000000000ULL) > 0)
-        mask |= 1u << 30;
+        uitechniqueID |= 1u << 30;
 
-    return mask;
+    return uitechniqueID;
 }
 
 // @f4 0x1427cf7c0  bsshader/shaders/BSLightingShaderProperty.cpp:2873
@@ -1346,20 +1346,20 @@ struct BSLightingShaderProperty {
 
 extern "C" void BSLightingShaderProperty_UpdateStencilRef(BSLightingShaderProperty* self, uint16_t auiValue)
 {
-    BSRenderPass* node = self->kRenderPassList;
-    if (node == nullptr) {
+    BSRenderPass* pp = self->kRenderPassList;
+    if (pp == nullptr) {
         return;
     }
     do {
         uint64_t id = BSShaderManager_GetShader(4);
-        if (node->pShader == id) {
-            uint8_t* p = node->pCommandBuffer;
+        if (pp->pShader == id) {
+            uint8_t* p = pp->pCommandBuffer;
             if (p != nullptr) {
                 p[7] = static_cast<uint8_t>(auiValue);
             }
         }
-        node = node->pNext;
-    } while (node != nullptr);
+        pp = pp->pNext;
+    } while (pp != nullptr);
 }
 }   // namespace ns_BSLightingShaderProperty_UpdateStencilRef
 
@@ -1568,7 +1568,7 @@ unsigned int BSLightingShaderProperty::ComputeCRC32(NiAlphaProperty* apAlphaProp
 
     MainObject* self = (MainObject*)this;
     BSShaderMaterial* vobj = self->unk58;
-    uint32_t seed = vobj->ComputeCRC32(vobj->uiUniqueCode, false);
+    uint32_t CRC = vobj->ComputeCRC32(vobj->uiUniqueCode, false);
     NiColorA* source = self->pEmitColor;
 
     db.unk00 = self->unkC8;
@@ -1587,16 +1587,16 @@ unsigned int BSLightingShaderProperty::ComputeCRC32(NiAlphaProperty* apAlphaProp
     db.unk38 = self->kProjectedUVColor.a;
     db.unk34 = self->kProjectedUVColor.b;
 
-    FlagsObject* effective = apAlphaProperty ? (FlagsObject*)apAlphaProperty : NiAlphaProperty_ms_spDefault;
-    db.unk3c = effective->flags.unk02;
-    db.unk3d = effective->flags.unk09;
-    db.unk40 = effective->flags.unk0a;
-    db.unk44 = effective->flags.unk01;
-    db.unk48 = effective->flags.unk05;
-    db.unk4c = effective->flags.unk00;
+    FlagsObject* palpha = apAlphaProperty ? (FlagsObject*)apAlphaProperty : NiAlphaProperty_ms_spDefault;
+    db.unk3c = palpha->flags.unk02;
+    db.unk3d = palpha->flags.unk09;
+    db.unk40 = palpha->flags.unk0a;
+    db.unk44 = palpha->flags.unk01;
+    db.unk48 = palpha->flags.unk05;
+    db.unk4c = palpha->flags.unk00;
 
     uint32_t result;
-    BSCRC32_GenerateCRC(&result, &db, 0x50, seed);
+    BSCRC32_GenerateCRC(&result, &db, 0x50, CRC);
     return result;
 }
 }   // namespace ns_BSLightingShaderProperty_ComputeCRC32

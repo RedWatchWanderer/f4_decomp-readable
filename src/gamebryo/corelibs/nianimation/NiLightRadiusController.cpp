@@ -226,9 +226,9 @@ struct Object_141c3d110 {
 // src: reasoned; copies the data +0x138 value into *result when there is data. Name unknown.
 void NiLightRadiusController_GetTargetFloatValue(const Object_141c3d110* object, unsigned int* result)
 {
-    Data_141c3d110* data = object->data;
-    if (data) {
-        *result = data->value;
+    Data_141c3d110* plight = object->data;
+    if (plight) {
+        *result = plight->value;
     }
 }
 

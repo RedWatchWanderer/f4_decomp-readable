@@ -121,23 +121,23 @@ bool fanReadFgFromBuffer(const std::vector<char>& buffer, FanFgFileDataS& fgData
     fgData.residualCtrls.clear();
     if (numResiduals) {
         fgData.residualCtrls.resize(numResiduals);
-        for (unsigned i = 0; i < numResiduals; ++i) {
-            float sum = 0;
-            for (int row = 0; row < 2; ++row) {
-                for (int col = 0; col < 2; ++col) {
-                    unsigned count = fgData.coord[row][col].nrows;
-                    FR2MatrixVTC<float>& mode = fgData.residualCtrls[i].resMode[row][col];
-                    mode.resize(1, count);
-                    tmpVect.resize(count);
-                    if (!readBuffer(tmpVect.data(), 2, count, itr, eof))
+        for (unsigned ii = 0; ii < numResiduals; ++ii) {
+            float lenSqrSum = 0;
+            for (int type = 0; type < 2; ++type) {
+                for (int symm = 0; symm < 2; ++symm) {
+                    unsigned sz = fgData.coord[type][symm].nrows;
+                    FR2MatrixVTC<float>& mode = fgData.residualCtrls[ii].resMode[type][symm];
+                    mode.resize(1, sz);
+                    tmpVect.resize(sz);
+                    if (!readBuffer(tmpVect.data(), 2, sz, itr, eof))
                         return false;
-                    for (unsigned j = 0; j < count; ++j)
-                        (&fgData.residualCtrls[i].resMode[row][col].data.begin()[0])[j] = static_cast<float>(tmpVect[j] * 0.001);
-                    sum += fgData.residualCtrls.data()[i].resMode[row][col].lengthSqr();
+                    for (unsigned j = 0; j < sz; ++j)
+                        (&fgData.residualCtrls[ii].resMode[type][symm].data.begin()[0])[j] = static_cast<float>(tmpVect[j] * 0.001);
+                    lenSqrSum += fgData.residualCtrls.data()[ii].resMode[type][symm].lengthSqr();
                 }
             }
-            fgData.residualCtrls[i].resScale = 1.0f / sum;
-            if (!readBuffer(&fgData.residualCtrls[i].resOffset, 4, 1, itr, eof))
+            fgData.residualCtrls[ii].resScale = 1.0f / lenSqrSum;
+            if (!readBuffer(&fgData.residualCtrls[ii].resOffset, 4, 1, itr, eof))
                 return false;
         }
     }

@@ -202,9 +202,9 @@ bool SessionProcessor::RunWithSessions(void* arSettings)
 
     *reinterpret_cast<unsigned int*>(state + 0x30) = 1;
     *(state + 0x34) = true;
-    bool initialized = Movie_LoadBink(processor, arSettings);
+    bool bresult = Movie_LoadBink(processor, arSettings);
     *(state + 0x34) = false;
-    if (initialized) {
+    if (bresult) {
 
     if (*(static_cast<char*>(arSettings) + 0x18) & 0x10)
         pMoviePlayer->BeginFirst();
@@ -222,9 +222,9 @@ bool SessionProcessor::RunWithSessions(void* arSettings)
         pMoviePlayer->EndFirst();
     if (*(static_cast<char*>(arSettings) + 0x18) & 0x20)
         pMoviePlayer->EndSecond();
-    initialized = complete;
+    bresult = complete;
     }
-    return initialized;
+    return bresult;
 }
 }   // namespace ns_Movie_Play
 
@@ -344,8 +344,8 @@ extern "C" __declspec(dllimport) void BinkSetSoundTrack(unsigned int aCount, uns
 void Movie_SelectSoundTrack(unsigned int aTrack, unsigned int* aFlags)
 {
     *aFlags |= 0x4000;
-    unsigned int track = aTrack;
-    BinkSetSoundTrack(1, &track);
+    unsigned int soundTracks = aTrack;
+    BinkSetSoundTrack(1, &soundTracks);
 }
 
 // @f4 0x142483af0  bsmovie/MoviePlayer.cpp:245

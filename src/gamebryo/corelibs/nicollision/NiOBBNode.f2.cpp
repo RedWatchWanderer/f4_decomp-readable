@@ -130,51 +130,51 @@ void NiOBBNode::ComputeOBB(NiOBBRoot* pRoot, const unsigned short* pTriList, con
     C.EigenSolveSymmetric(eigenvalue, axes);
 
     // the lowest and highest projections on the three axes
-    NiPoint3 low(0.0f, 0.0f, 0.0f);
-    NiPoint3 high(0.0f, 0.0f, 0.0f);
-    for (unsigned short index = (unsigned short)i0; index <= i1; index++)
+    NiPoint3 lower(0.0f, 0.0f, 0.0f);
+    NiPoint3 upper(0.0f, 0.0f, 0.0f);
+    for (unsigned short i = (unsigned short)i0; i <= i1; i++)
     {
-        int triangle = pISplit[index];
-        int corner = 3 * triangle;
-        const NiPoint3& first = pVertex[pTriList[corner++]];
-        const NiPoint3& second = pVertex[pTriList[corner++]];
-        const NiPoint3& third = pVertex[pTriList[corner++]];
+        int triangle = pISplit[i];
+        int j = 3 * triangle;
+        const NiPoint3& first = pVertex[pTriList[j++]];
+        const NiPoint3& second = pVertex[pTriList[j++]];
+        const NiPoint3& third = pVertex[pTriList[j++]];
 
         NiPoint3 offset;
-        float along0, along1, along2;
+        float x, y, z;
 
         offset = first - boxCenter;
-        along0 = axes[0] * offset;
-        along1 = axes[1] * offset;
-        along2 = axes[2] * offset;
-        if (along0 < low.x) low.x = along0; else if (along0 > high.x) high.x = along0;
-        if (along1 < low.y) low.y = along1; else if (along1 > high.y) high.y = along1;
-        if (along2 < low.z) low.z = along2; else if (along2 > high.z) high.z = along2;
+        x = axes[0] * offset;
+        y = axes[1] * offset;
+        z = axes[2] * offset;
+        if (x < lower.x) lower.x = x; else if (x > upper.x) upper.x = x;
+        if (y < lower.y) lower.y = y; else if (y > upper.y) upper.y = y;
+        if (z < lower.z) lower.z = z; else if (z > upper.z) upper.z = z;
 
         offset = second - boxCenter;
-        along0 = axes[0] * offset;
-        along1 = axes[1] * offset;
-        along2 = axes[2] * offset;
-        if (along0 < low.x) low.x = along0; else if (along0 > high.x) high.x = along0;
-        if (along1 < low.y) low.y = along1; else if (along1 > high.y) high.y = along1;
-        if (along2 < low.z) low.z = along2; else if (along2 > high.z) high.z = along2;
+        x = axes[0] * offset;
+        y = axes[1] * offset;
+        z = axes[2] * offset;
+        if (x < lower.x) lower.x = x; else if (x > upper.x) upper.x = x;
+        if (y < lower.y) lower.y = y; else if (y > upper.y) upper.y = y;
+        if (z < lower.z) lower.z = z; else if (z > upper.z) upper.z = z;
 
         offset = third - boxCenter;
-        along0 = axes[0] * offset;
-        along1 = axes[1] * offset;
-        along2 = axes[2] * offset;
-        if (along0 < low.x) low.x = along0; else if (along0 > high.x) high.x = along0;
-        if (along1 < low.y) low.y = along1; else if (along1 > high.y) high.y = along1;
-        if (along2 < low.z) low.z = along2; else if (along2 > high.z) high.z = along2;
+        x = axes[0] * offset;
+        y = axes[1] * offset;
+        z = axes[2] * offset;
+        if (x < lower.x) lower.x = x; else if (x > upper.x) upper.x = x;
+        if (y < lower.y) lower.y = y; else if (y > upper.y) upper.y = y;
+        if (z < lower.z) lower.z = z; else if (z > upper.z) upper.z = z;
     }
 
-    NiPoint3 halfSpan = 0.5f * (high - low);
-    halfSizes[0] = halfSpan.x;
-    halfSizes[1] = halfSpan.y;
-    halfSizes[2] = halfSpan.z;
+    NiPoint3 radius = 0.5f * (upper - lower);
+    halfSizes[0] = radius.x;
+    halfSizes[1] = radius.y;
+    halfSizes[2] = radius.z;
 
-    NiPoint3 shift = 0.5f * (high + low);
-    boxCenter += axes[0] * shift.x + axes[1] * shift.y + axes[2] * shift.z;
+    NiPoint3 delta = 0.5f * (upper + lower);
+    boxCenter += axes[0] * delta.x + axes[1] * delta.y + axes[2] * delta.z;
 
     // the world box from the model box
     NiTransform I;
@@ -214,35 +214,35 @@ void NiOBBNode::Split(const PartitionPoint* pCentroid, int i0, int i1, const int
                       int& j0, int& j1, int* pOSplit) const
 {
     const int lo = i0;
-    const int middle = (lo + i1) / 2;
+    const int usHalf = (lo + i1) / 2;
     j0 = lo - 1;
     j1 = i1 + 1;
     const Box& bounds = box;
-    const PartitionPoint* currentAxis = bounds.axis;
-    int direction, i;
-    for (direction = 0; direction < 3 && (j0 < lo || j1 > i1); ++direction) {
+    const PartitionPoint* basis = bounds.axis;
+    int iAxis, i;
+    for (iAxis = 0; iAxis < 3 && (j0 < lo || j1 > i1); ++iAxis) {
         j0 = lo - 1;
         j1 = i1 + 1;
         const PartitionPoint& origin = bounds.center;
         for (i = lo; i <= i1; ++i) {
-            const PartitionPoint& splitAxis = currentAxis[direction];
-            int tri = pISplit[i];
-            const PartitionPoint& point = pCentroid[tri];
+            const PartitionPoint& splitAxis = basis[iAxis];
+            int k = pISplit[i];
+            const PartitionPoint& point = pCentroid[k];
             PartitionPoint d = point - origin;
             float side = d.Dot(splitAxis);
             if (side > 0.0f)
-                pOSplit[++j0] = tri;
+                pOSplit[++j0] = k;
             else if (side < 0.0f)
-                pOSplit[--j1] = tri;
-            else if (i <= middle)
-                pOSplit[++j0] = tri;
+                pOSplit[--j1] = k;
+            else if (i <= usHalf)
+                pOSplit[++j0] = k;
             else
-                pOSplit[--j1] = tri;
+                pOSplit[--j1] = k;
         }
     }
-    if (direction == 3 && (j0 < lo || j1 > i1)) {
-        j0 = middle;
-        j1 = middle + 1;
+    if (iAxis == 3 && (j0 < lo || j1 > i1)) {
+        j0 = usHalf;
+        j1 = usHalf + 1;
         for (i = lo; i <= i1; ++i)
         {
             const int& in = pISplit[i];
@@ -351,20 +351,20 @@ int NiOBBNode::BoxBoxCollision(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVOb
     intr.pkObj0 = pkObj0;
     intr.pkObj1 = pkObj1;
 
-    const NiPoint3 kVelocity0 = m_box.m_pkRoot->m_kVelocity;
-    const NiPoint3 kVelocity1 = pTestNode->m_box.m_pkRoot->m_kVelocity;
-    int bIntersect;
-    if (kVelocity0.x == NiPoint3_ZERO.x && kVelocity0.y == NiPoint3_ZERO.y && kVelocity0.z == NiPoint3_ZERO.z
-        && kVelocity1.x == NiPoint3_ZERO.x && kVelocity1.y == NiPoint3_ZERO.y && kVelocity1.z == NiPoint3_ZERO.z)
+    const NiPoint3 velocity0 = m_box.m_pkRoot->m_kVelocity;
+    const NiPoint3 velocity1 = pTestNode->m_box.m_pkRoot->m_kVelocity;
+    int iIntersects;
+    if (velocity0.x == NiPoint3_ZERO.x && velocity0.y == NiPoint3_ZERO.y && velocity0.z == NiPoint3_ZERO.z
+        && velocity1.x == NiPoint3_ZERO.x && velocity1.y == NiPoint3_ZERO.y && velocity1.z == NiPoint3_ZERO.z)
     {
         intr.fTime = 0.0f;
         intr.kPoint = (pTestNode->m_box.m_kCenter + m_box.m_kCenter) * 0.5f;
-        bIntersect = 1;
+        iIntersects = 1;
     }
     else
-        bIntersect = m_box.FindIntersection(pTestNode->m_box, intr.fTime, intr.kPoint);
+        iIntersects = m_box.FindIntersection(pTestNode->m_box, intr.fTime, intr.kPoint);
 
-    if (bIntersect)
+    if (iIntersects)
     {
         bCollision = true;
         m_box.ComputeNormal(intr.kPoint, intr.kNormal0);

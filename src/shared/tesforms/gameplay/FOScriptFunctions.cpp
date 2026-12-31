@@ -108,13 +108,13 @@ bool FOScriptFunctions_GetVATSValueFunction(QueryOwner* owner, void* request, Qu
                    void* filter)
 {
     int column = 0;
-    int row = 0;
-    if (!Script_ParseParameters(owner, request, filter, area, first, second, third, &column, &row))
+    int ival2 = 0;
+    if (!Script_ParseParameters(owner, request, filter, area, first, second, third, &column, &ival2))
         return false;
 
     CellIterator iterator;
     ConditionCheckParams_ctor_TESObjectREFR(&iterator, area);
-    return FOScriptFunctions_GetVATSValueConditionFunction(&iterator, column, row, result);
+    return FOScriptFunctions_GetVATSValueConditionFunction(&iterator, column, ival2, result);
 }
 
 // @f4 0x1404c6880  bsmain/BSQueuedResourceCollection.h:216

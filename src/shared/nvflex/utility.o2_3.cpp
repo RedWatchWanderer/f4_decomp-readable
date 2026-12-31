@@ -37,20 +37,20 @@ private:
 // src: PC_PDB_2019 0x140280010
 void hknpConvexShape::calcAabbNoRadius(const hkTransformf& transform, hkAabb& aabbOut) const
 {
-    hkAabb bounds;
-    bounds.setEmpty();
-    const hkcdVertex* vertices = m_vertices.begin();
-    const int count = m_vertices.getSize();
-    for (int i = 0; i < count; i += 4)
+    hkAabb aabb;
+    aabb.setEmpty();
+    const hkcdVertex* verts = m_vertices.begin();
+    const int numVertices = m_vertices.getSize();
+    for (int i = 0; i < numVertices; i += 4)
     {
         const hkVector4f col0 = transform.getRotation().getColumn<0>();
         const hkVector4f col1 = transform.getRotation().getColumn<1>();
         const hkVector4f col2 = transform.getRotation().getColumn<2>();
-        const hkVector4f p0 = vertices[0];
-        const hkVector4f p1 = vertices[1];
-        const hkVector4f p2 = vertices[2];
-        const hkVector4f p3 = vertices[3];
-        vertices += 4;
+        const hkVector4f p0 = verts[0];
+        const hkVector4f p1 = verts[1];
+        const hkVector4f p2 = verts[2];
+        const hkVector4f p3 = verts[3];
+        verts += 4;
 
         hkVector4f v0;
         v0.setMul(p0.getComponent<0>(), col0);
@@ -68,13 +68,13 @@ void hknpConvexShape::calcAabbNoRadius(const hkTransformf& transform, hkAabb& aa
         v3.setMul(p3.getComponent<0>(), col0);
         v3.addMul(p3.getComponent<1>(), col1);
         v3.addMul(p3.getComponent<2>(), col2);
-        bounds.includePoint(v0);
-        bounds.includePoint(v1);
-        bounds.includePoint(v2);
-        bounds.includePoint(v3);
+        aabb.includePoint(v0);
+        aabb.includePoint(v1);
+        aabb.includePoint(v2);
+        aabb.includePoint(v3);
     }
-    const hkVector4f translation = transform.getTranslation();
-    aabbOut.m_min.setAdd(bounds.m_min, translation);
-    aabbOut.m_max.setAdd(bounds.m_max, translation);
+    const hkVector4f offset = transform.getTranslation();
+    aabbOut.m_min.setAdd(aabb.m_min, offset);
+    aabbOut.m_max.setAdd(aabb.m_max, offset);
 }
 }   // namespace ns_hknpConvexShape_calcAabbNoRadius

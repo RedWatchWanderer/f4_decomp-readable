@@ -1794,25 +1794,25 @@ int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64
     if (!stream)
         return 0x80070057;
 
-    WicObject* factory = DirectX_GetWIC();
-    if (!factory)
+    WicObject* pWIC = DirectX_GetWIC();
+    if (!pWIC)
         return 0x80004002;
 
-    int32_t result;
+    int32_t hr;
     EncoderPtr encoder;
-    result = factory->unk40(guidContainerFormat, 0, &encoder.object);
-    if (failed(result))
-        return result;
+    hr = pWIC->unk40(guidContainerFormat, 0, &encoder.object);
+    if (failed(hr))
+        return hr;
 
-    result = encoder.object->unk18(stream, 2);
-    if (failed(result))
-        return result;
+    hr = encoder.object->unk18(stream, 2);
+    if (failed(hr))
+        return hr;
 
     ClearingPtr<0> frame;
     ClearingPtr<1> props;
-    result = encoder.object->unk50(&frame.object, &props.object);
-    if (failed(result))
-        return result;
+    hr = encoder.object->unk50(&frame.object, &props.object);
+    if (failed(hr))
+        return hr;
 
     if (memcmp(guidContainerFormat, &GUID_ContainerFormatBmp_2, 16) == 0)
     {
@@ -1823,20 +1823,20 @@ int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64
         option.unk10 = (uint64_t)&str_EnableV5Header32bppBGRA;
         varValue.unk00 = 11;
         varValue.unk08 = -1;
-        result = props.object->unk20(1, &option, &varValue);
-        if (failed(result))
+        hr = props.object->unk20(1, &option, &varValue);
+        if (failed(hr))
             clear(props.object);
     }
 
     int32_t zero = 0;
-    result = DirectX_EncodeImage(image, flags, frame.object, props.object);
-    if (failed(result))
-        return result;
-    result = encoder.object->unk58();
-    if (failed(result))
-        return result;
-    result = zero;
-    return result;
+    hr = DirectX_EncodeImage(image, flags, frame.object, props.object);
+    if (failed(hr))
+        return hr;
+    hr = encoder.object->unk58();
+    if (failed(hr))
+        return hr;
+    hr = zero;
+    return hr;
 }
 }   // namespace ns_DirectX_EncodeSingleFrame
 

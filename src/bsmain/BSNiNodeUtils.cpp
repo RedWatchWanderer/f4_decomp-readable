@@ -13,8 +13,8 @@ void BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(void* object, void** item
 void BSNiNodeUtils_ReparentSkinInstances(void* object, void* item)
 {
     if (item) {
-        void* local = item;
-        BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(object, &local);
+        void* functor = item;
+        BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(object, &functor);
     }
 }
 
@@ -56,12 +56,12 @@ int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(NiAVObject* apAVObject, vo
             if (leaf->target)
                 *(void**)((uint8_t*)leaf->target + 0x48) = *visitor;
         }
-        if (Node_141cf9ad0* node = apAVObject->unk20()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+        if (Node_141cf9ad0* pnode = apAVObject->unk20()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = node->children[i];
+                NiAVObject* child = pnode->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(child, visitor);
             }
         }
@@ -103,9 +103,9 @@ struct GeometryValueVisitor {
 int GeometryValueVisitor_Visit(GeometryValueVisitor* visitor, VisitedObject* object)
 {
     if (object) {
-        VisitedGeometry* geometry = object->AsGeometry();
-        if (geometry && geometry->target)
-            geometry->target->value = visitor->value;
+        VisitedGeometry* pgeom = object->AsGeometry();
+        if (pgeom && pgeom->target)
+            pgeom->target->value = visitor->value;
     }
     return 0;
 }

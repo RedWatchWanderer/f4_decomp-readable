@@ -56,9 +56,9 @@ struct hknpCollisionResult
 };
 void hknpFlippedGetClosestPointsQueryCollector::addHit(hknpCollisionResult const & flippedHit)
 {
-	hkSimdFloat32 f = hkSimdFloat32::fromFloat(flippedHit.m_fraction);
+	hkSimdFloat32 fraction = hkSimdFloat32::fromFloat(flippedHit.m_fraction);
 	hknpCollisionResult hit = flippedHit;
-	hit.m_position.setAddMul(flippedHit.m_position, flippedHit.m_normal, f);
+	hit.m_position.setAddMul(flippedHit.m_position, flippedHit.m_normal, fraction);
 	hit.m_normal.setNeg<3>(flippedHit.m_normal);
 	hit.m_queryBodyInfo = flippedHit.m_hitBodyInfo;
 	hit.m_hitBodyInfo = flippedHit.m_queryBodyInfo;

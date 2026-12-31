@@ -676,11 +676,11 @@ namespace
         {
             float fInvTimeDelta = 1.0f / afTimeDelta;
             float fDesired = MovementUtils::LimitAngularVelocityComponent(fInvTimeDelta * aYawDistanceRemainingC, afTimeDelta, afMaxAngularAcceleration, aYawDistanceRemainingC);
-            float fAccel = (fDesired - aCurrentYawVelocityC) * fInvTimeDelta;
+            float desiredYawAcceleration = (fDesired - aCurrentYawVelocityC) * fInvTimeDelta;
             float fMinAccel = -afMaxAngularAcceleration;
-            float fClamped = fAccel > afMaxAngularAcceleration ? afMaxAngularAcceleration : (fAccel < fMinAccel ? fMinAccel : fAccel);
-            float fVelocity = fClamped * afTimeDelta + aCurrentYawVelocityC;
-            arDampedYawVelocity = fVelocity > aMaxVelocityCW ? aMaxVelocityCW : (fVelocity < aMaxVelocityCCW ? aMaxVelocityCCW : fVelocity);
+            float fClamped = desiredYawAcceleration > afMaxAngularAcceleration ? afMaxAngularAcceleration : (desiredYawAcceleration < fMinAccel ? fMinAccel : desiredYawAcceleration);
+            float finalYawVelocity = fClamped * afTimeDelta + aCurrentYawVelocityC;
+            arDampedYawVelocity = finalYawVelocity > aMaxVelocityCW ? aMaxVelocityCW : (finalYawVelocity < aMaxVelocityCCW ? aMaxVelocityCCW : finalYawVelocity);
         }
         else
         {

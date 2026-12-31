@@ -197,9 +197,9 @@ bool ObjectTypeInfo::HasUserFlag(const BSFixedString& asFlagName, bool abCheckVa
 {
     bool result = false;
     if (linkState == kLinkedValid || (!abCheckValid && linkState == kLinkedInvalid)) {
-        const UserFlagInfo* flag = LinearSearch(static_cast<const UserFlagInfo*>(data), userFlagCount, asFlagName.QString());
-        if (flag)
-            result = flag->isSet;
+        const UserFlagInfo* pflag = LinearSearch(static_cast<const UserFlagInfo*>(data), userFlagCount, asFlagName.QString());
+        if (pflag)
+            result = pflag->isSet;
     }
     return result;
 }
@@ -224,7 +224,7 @@ void* BSScript_ObjectTypeInfo_LinearSearch(ObjectTypeInfo*, void*, uint32_t, voi
 uint32_t ObjectTypeInfo::GetUserFlagValue(void* asFlagName, bool abCheckValid)
 {
     void* result;
-    void* result2;
+    void* pflag;
     if ((3 & m40) != 3)
     {
         if (!(abCheckValid == 0 && (m40 & 3) == 2))
@@ -233,10 +233,10 @@ uint32_t ObjectTypeInfo::GetUserFlagValue(void* asFlagName, bool abCheckValid)
         }
     }
     result = BSFixedString_QString(asFlagName, asFlagName, abCheckValid, 3 & m40);
-    result2 = BSScript_ObjectTypeInfo_LinearSearch(this, (&m50)[0], ((unsigned int)m40 >> 3) & 0x1fu, result);
-    if (result2)
+    pflag = BSScript_ObjectTypeInfo_LinearSearch(this, (&m50)[0], ((unsigned int)m40 >> 3) & 0x1fu, result);
+    if (pflag)
     {
-        int64_t ecx = (int32_t)result2 - (int)m50;
+        int64_t ecx = (int32_t)pflag - (int)m50;
         int eax = 0x1;
         eax <<= (ecx >> 3);
         return eax;
@@ -434,9 +434,9 @@ namespace BSScript
 			const void* key = asName.BSFixedString_QString();
 			void** first = members + firstEntry;
 			uint32_t count = entryCount;
-			NamedTypeEntry* entry = BSScript_ObjectTypeInfo_BinarySearch_VariableInfo(first, count, key);
-			if (entry)
-				result.raw = entry->type;
+			NamedTypeEntry* pvar = BSScript_ObjectTypeInfo_BinarySearch_VariableInfo(first, count, key);
+			if (pvar)
+				result.raw = pvar->type;
 		}
 		return result;
 	}
@@ -532,9 +532,9 @@ bool ObjectTypeInfo::GetVariableIsConst(const BSFixedString& asName, bool abChec
         const char* key = asName.QString();
         const UserFlagInfo* flags = static_cast<const UserFlagInfo*>(data);
         const VariableInfo* variables = reinterpret_cast<const VariableInfo*>(flags + userFlagCount);
-        const VariableInfo* variable = BinarySearch(variables, variableCount, key);
-        if (variable)
-            result = variable->isConst;
+        const VariableInfo* pvar = BinarySearch(variables, variableCount, key);
+        if (pvar)
+            result = pvar->isConst;
     }
     return result;
 }
@@ -565,10 +565,10 @@ bool ObjectTypeInfo::BSScript_ObjectTypeInfo_GetVariableIsConst(void* auiVarInde
     uint32_t m = mode & 3;
     if (m == 3 || (!abCheckValid && m == 2))
     {
-        Entry* entry = BSScript_ObjectTypeInfo_GetVariableFromIndex(this, auiVarIndex, abCheckValid, m);
-        if (entry)
+        Entry* pvarInfo = BSScript_ObjectTypeInfo_GetVariableFromIndex(this, auiVarIndex, abCheckValid, m);
+        if (pvarInfo)
         {
-            return entry->value;
+            return pvarInfo->value;
         }
     }
     return false;
@@ -909,18 +909,18 @@ bool ObjectTypeInfo::PropertyHasUserFlag(
     const BSFixedString& asName,
     const BSFixedString& asFlagName,
     bool abCheckValid) const {
-    bool bRet = false;
+    bool bresult = false;
     if (eLinkedValid == 3 || (!abCheckValid && eLinkedValid == 2)) {
         const char* pName = asName.QString();
-        const PropertyInfo* pProp = BinarySearch<PropertyInfo>(GetPropertyIter(), uiPropertyCount, pName);
-        if (pProp) {
-            uint32_t uiFlags = pProp->uiUserFlags;
+        const PropertyInfo* pprop = BinarySearch<PropertyInfo>(GetPropertyIter(), uiPropertyCount, pName);
+        if (pprop) {
+            uint32_t uiFlags = pprop->uiUserFlags;
             if (uiFlags != 0) {
-                bRet = (uiFlags & GetUserFlagValue(asFlagName, abCheckValid)) != 0;
+                bresult = (uiFlags & GetUserFlagValue(asFlagName, abCheckValid)) != 0;
             }
         }
     }
-    return bRet;
+    return bresult;
 }
 
 }
@@ -981,12 +981,12 @@ public:
 // src: PC_PDB_2019 0x1426f3b30
 bool ObjectTypeInfo::HasStaticFunction(const BSFixedString& asName, bool abCheckValid) const {
     // Q14: The shared result local preserves the original register allocation.
-    bool hasFunction = false;
+    bool bfound = false;
     if (eLinkedValid == 3 || (!abCheckValid && eLinkedValid == 2))
-        hasFunction = FindLinkedStaticFunction(asName.QString()) != 0;
+        bfound = FindLinkedStaticFunction(asName.QString()) != 0;
     else if (eLinkedValid == 0 && !abCheckValid)
-        hasFunction = FindUnlinkedFunction(true, asName, asName) != 0;
-    return hasFunction;
+        bfound = FindUnlinkedFunction(true, asName, asName) != 0;
+    return bfound;
 }
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_HasStaticFunction
@@ -1329,18 +1329,18 @@ public:
 bool ObjectTypeInfo::HasStateFunction(const BSFixedString& asStateName, const BSFixedString& asFunctionName, bool abCheckValid) const
 {
     const unsigned int linkedValid = eLinkedValid;
-    bool result = false;
+    bool bretVal = false;
 
     if (linkedValid == LINKED_VALID || (!abCheckValid && linkedValid == LINKED_INVALID)) {
         if (sEmptyStateNameC_BSScriptObjectTypeInfo.pData == asStateName.pData) {
-            result = FindLinkedEmptyStateMemberFunction(asFunctionName.QString()) != 0;
+            bretVal = FindLinkedEmptyStateMemberFunction(asFunctionName.QString()) != 0;
         } else {
             const NamedStateInfo* pLinkedState = FindLinkedState(asStateName.QString());
             if (pLinkedState) {
                 const char* pcFunctionName = asFunctionName.QString();
                 const FunctionPtr* functions;
                 const unsigned int count = pLinkedState->GetMemberFunctions(functions);
-                result = BinarySearch(functions, count, pcFunctionName) != 0;
+                bretVal = BinarySearch(functions, count, pcFunctionName) != 0;
             }
         }
     } else if (linkedValid == NOT_LINKED && !abCheckValid) {
@@ -1355,10 +1355,10 @@ bool ObjectTypeInfo::HasStateFunction(const BSFixedString& asStateName, const BS
                 pNode = pNode->pNext;
             }
         }
-        result = pFound != 0;
+        bretVal = pFound != 0;
     }
 
-    return result;
+    return bretVal;
 }
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_HasStateFunction
@@ -1567,13 +1567,13 @@ struct ObjectTypeInfo
 
 uint32_t BSScript_ObjectTypeInfo_GetVariableCount(ObjectTypeInfo* node)
 {
-    uint32_t total = 0;
+    uint32_t uicount = 0;
     while (node && (node->flags & 3) == 3)
     {
-        total += (node->flags >> 8) & 0x3ff;
+        uicount += (node->flags >> 8) & 0x3ff;
         node = node->next;
     }
-    return total;
+    return uicount;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_GetVariableCount
 
@@ -1816,11 +1816,11 @@ uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
 bool BSScript_ObjectTypeInfo_GetNameForVariable(uint64_t self, uint64_t arOutName, uint64_t auiMemberIndex)
 {
-    const uint64_t callResult161 = BSScript_ObjectTypeInfo_GetVariableFromIndex(self, static_cast<uint32_t>(auiMemberIndex));
-    if (!(callResult161 == 0)) {
-        BSFixedString_operator_assign(arOutName, callResult161);
+    const uint64_t pvarInfo = BSScript_ObjectTypeInfo_GetVariableFromIndex(self, static_cast<uint32_t>(auiMemberIndex));
+    if (!(pvarInfo == 0)) {
+        BSFixedString_operator_assign(arOutName, pvarInfo);
     }
-    return callResult161 != 0;
+    return pvarInfo != 0;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_GetNameForVariable
 
@@ -1937,19 +1937,19 @@ private:
 };
 // src: PC_PDB_2019 0x1426f78d0
 const ObjectTypeInfo::VariableInfo* ObjectTypeInfo::GetVariableFromIndex(unsigned int auiIndex)const {
-    const VariableInfo* result=0;
+    const VariableInfo* pretVal=0;
     unsigned int inheritedCount=0;
     const ObjectTypeInfo* parent=pParentTypeInfo.get();
     if(parent){
         for(const ObjectTypeInfo* p=parent;p && p->eLinkedValid==3;p=p->pParentTypeInfo.get())inheritedCount+=p->uiVariableCount;
     }
-    if(parent && auiIndex<inheritedCount)result=parent->GetVariableFromIndex(auiIndex);
+    if(parent && auiIndex<inheritedCount)pretVal=parent->GetVariableFromIndex(auiIndex);
     else if(auiIndex<inheritedCount+uiVariableCount) {
         const UserFlagInfo* flags=static_cast<const UserFlagInfo*>(pData);
         const VariableInfo* variables=reinterpret_cast<const VariableInfo*>(flags+uiUserFlagCount);
-        result=variables+(auiIndex-inheritedCount);
+        pretVal=variables+(auiIndex-inheritedCount);
     }
-    return result;
+    return pretVal;
 }
 static_assert(sizeof(ObjectTypeInfo)==88,"Object type layout");
 static_assert(sizeof(ObjectTypeInfo::VariableInfo)==24,"Variable layout");
@@ -2232,14 +2232,14 @@ unsigned int ArrayPartitionRecursive_lambda_6288de46(SortedRange* range, void* i
 void ArrayQuickSortRecursive_lambda_6288de46(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_lambda_6288de46(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_lambda_6288de46(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_lambda_6288de46(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_lambda_6288de46(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_6288de46
@@ -4958,18 +4958,18 @@ struct BSFixedStringUintEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringUintEntry* BSFixedStringUintEntryKernel::BSTScatterTableKernel_GetNewEntry_BSFixedString_uint_BSTScatterTableScrapAllocator(BSFixedStringUintEntry* apTable)
 {
-    BSFixedStringUintEntry* entry = nullptr;
+    BSFixedStringUintEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_uint_BSTScatterTableScrapAllocator
 
@@ -4979,10 +4979,10 @@ uint64_t BSFixedString_QString(uint64_t);
 
 uint64_t BSScript_ObjectTypeInfo_UserFlagInfo_QName(uint64_t self)
 {
-    uint64_t outputValue1;
+    uint64_t uimasked;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = (value1 & 0xfffffffffffffffeULL);
-    const uint64_t callResult1 = BSFixedString_QString(reinterpret_cast<uintptr_t>(&outputValue1));
+    uimasked = (value1 & 0xfffffffffffffffeULL);
+    const uint64_t callResult1 = BSFixedString_QString(reinterpret_cast<uintptr_t>(&uimasked));
     return callResult1;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_UserFlagInfo_QName

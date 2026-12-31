@@ -43,12 +43,12 @@ struct ShortestPathVisitor {
     unsigned GuideEffect_lambda_536608b6_operator_call(TeleportPath& path);
 };
 unsigned ShortestPathVisitor::GuideEffect_lambda_536608b6_operator_call(TeleportPath& apData) {
-    float length = apData.ComputeLength();
-    if (length < best.length) {
+    float fdistance = apData.ComputeLength();
+    if (fdistance < best.length) {
         best.origin = origin;
         best.destination = destination;
         best.tracking = apData.GetTrackingRef();
-        best.length = length;
+        best.length = fdistance;
     }
     return BSContainer::Continue;
 }

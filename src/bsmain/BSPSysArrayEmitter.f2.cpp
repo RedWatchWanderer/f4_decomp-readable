@@ -50,14 +50,14 @@ void BSPSysArrayEmitter_GetPointFromObject(const BSPSysArrayEmitter& emitter, Ni
                              NiPoint3& arPos, NiPoint3& arVel)
 {
     if (pObject) {
-        const NiAVObject* parent = pObject->parent;
-        if (emitter.mode != 1 && parent) {
-            arPos = pObject->world.translation - parent->world.translation;
-            arPos = arPos * BSRandom_Float0To1() + parent->world.translation;
+        const NiAVObject* pparent = pObject->parent;
+        if (emitter.mode != 1 && pparent) {
+            arPos = pObject->world.translation - pparent->world.translation;
+            arPos = arPos * BSRandom_Float0To1() + pparent->world.translation;
             if (emitter.target) {
-                float scale = emitter.target->world.scale;
-                if (scale != 1.0f && scale != 0.0f)
-                    arPos *= 1.0f / scale;
+                float fscale = emitter.target->world.scale;
+                if (fscale != 1.0f && fscale != 0.0f)
+                    arPos *= 1.0f / fscale;
             }
         } else {
             arPos = pObject->world.translation;

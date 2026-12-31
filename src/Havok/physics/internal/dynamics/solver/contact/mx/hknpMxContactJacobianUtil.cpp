@@ -274,20 +274,20 @@ void hknpMxContactJacobianUtil::scaleAngularPart(hknpMxContactJacobianBase<1>* m
 {
     hkMxVectorf<4> angA;
     hkMxVectorf<4> angB;
-    hkMxRealf<4> scaleAng;
+    hkMxRealf<4> scaleMx;
     hknpContactFrictionJacobian* fj;
     hkSimdFloat32 fs;
-    hkVector4f ang0;
     hkVector4f ang1;
     hkVector4f ang2;
+    hkVector4f ang0;
     hkHalf* angularOut;
     hkMxHalf8<4> packedAngular;
     int offset = 0;
-    hkMxVectorf<4>* ang = &angA;
+    hkMxVectorf<4>* scaleAng = &angA;
     if (mxJac->m_manifoldData[mxId].m_bodyIdB == bodyId.m_value)
     {
         offset = 4;
-        ang = &angB;
+        scaleAng = &angB;
     }
 
     // Unpack the eight halves of each of the four contact points into the two
@@ -306,8 +306,8 @@ void hknpMxContactJacobianUtil::scaleAngularPart(hknpMxContactJacobianBase<1>* m
         angularOut + 48, &angA.m_vec.v[3], &angB.m_vec.v[3]);
 
     // Scale every row of the jacobian of the body the point is stored for.
-    scaleAng.setBroadcast(scale);
-    ang->mul(scaleAng);
+    scaleMx.setBroadcast(scale);
+    scaleAng->mul(scaleMx);
 
     // Pack both bodies' rows back into the eight halves per contact point.
     angularOut = mxJac->m_contactPointData[0].m_angular[mxId];
@@ -316,16 +316,16 @@ void hknpMxContactJacobianUtil::scaleAngularPart(hknpMxContactJacobianBase<1>* m
 
     // Scale the two friction directions' angular jacobians as well.
     fj = &mxJac->m_friction[mxId];
-    ang2.load<4, HK_IO_SIMD_ALIGNED>(&fj->m_frictionAngularAng01[offset]);
-    ang0.load<4, HK_IO_SIMD_ALIGNED>(&fj->m_friction0Ang01[offset]);
-    ang1.load<4, HK_IO_SIMD_ALIGNED>(&fj->m_friction1Ang01[offset]);
+    ang0.load<4, HK_IO_SIMD_ALIGNED>(&fj->m_frictionAngularAng01[offset]);
+    ang1.load<4, HK_IO_SIMD_ALIGNED>(&fj->m_friction0Ang01[offset]);
+    ang2.load<4, HK_IO_SIMD_ALIGNED>(&fj->m_friction1Ang01[offset]);
     fs.setFromFloat(frictionScale);
+    ang0.mul(fs);
     ang2.mul(fs);
     ang1.mul(fs);
-    ang0.mul(fs);
-    ang2.store<4, HK_IO_SIMD_ALIGNED, HK_ROUND_NEAREST>(&fj->m_frictionAngularAng01[offset]);
-    ang0.store<4, HK_IO_SIMD_ALIGNED, HK_ROUND_NEAREST>(&fj->m_friction0Ang01[offset]);
-    ang1.store<4, HK_IO_SIMD_ALIGNED, HK_ROUND_NEAREST>(&fj->m_friction1Ang01[offset]);
+    ang0.store<4, HK_IO_SIMD_ALIGNED, HK_ROUND_NEAREST>(&fj->m_frictionAngularAng01[offset]);
+    ang1.store<4, HK_IO_SIMD_ALIGNED, HK_ROUND_NEAREST>(&fj->m_friction0Ang01[offset]);
+    ang2.store<4, HK_IO_SIMD_ALIGNED, HK_ROUND_NEAREST>(&fj->m_friction1Ang01[offset]);
 }
 }   // namespace ns_hknpMxContactJacobianUtil_scaleAngularPart
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")

@@ -152,10 +152,10 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetWalletBalance(int& 
     arBalanceOut = 0;
     if (pParent && pParent->bFlag0A && pAccountManager && pAccountManager->IsLoggedIn(true))
     {
-        const uint64_t uiRequestID = GetWalletBalanceAsync(WalletBalanceLambda(eresult, arBalanceOut));
-        if (uiRequestID != (uint64_t)-1)
+        const uint64_t uirequestId = GetWalletBalanceAsync(WalletBalanceLambda(eresult, arBalanceOut));
+        if (uirequestId != (uint64_t)-1)
         {
-            pParent->FlushRequest(uiRequestID);
+            pParent->FlushRequest(uirequestId);
             return eresult;
         }
         return static_cast<BNetResult>(2);

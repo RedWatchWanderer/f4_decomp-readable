@@ -1240,10 +1240,10 @@ void BSTArray_ForEach_lambda_7136aa7d(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_7136aa7d(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_7136aa7d(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_7136aa7d

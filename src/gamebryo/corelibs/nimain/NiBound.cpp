@@ -51,22 +51,22 @@ void NiBound::ComputeFromData(int iQuantity, const NiPoint3* pkData)
         radius = 0.0f;
         return;
     }
-    NiPoint3 low = pkData[0];
-    NiPoint3 high = low;
+    NiPoint3 kMin = pkData[0];
+    NiPoint3 kMax = kMin;
     for (int i = 1; i < iQuantity; ++i) {
-        if (low.x > pkData[i].x) low.x = pkData[i].x;
-        if (low.y > pkData[i].y) low.y = pkData[i].y;
-        if (low.z > pkData[i].z) low.z = pkData[i].z;
-        if (high.x < pkData[i].x) high.x = pkData[i].x;
-        if (high.y < pkData[i].y) high.y = pkData[i].y;
-        if (high.z < pkData[i].z) high.z = pkData[i].z;
+        if (kMin.x > pkData[i].x) kMin.x = pkData[i].x;
+        if (kMin.y > pkData[i].y) kMin.y = pkData[i].y;
+        if (kMin.z > pkData[i].z) kMin.z = pkData[i].z;
+        if (kMax.x < pkData[i].x) kMax.x = pkData[i].x;
+        if (kMax.y < pkData[i].y) kMax.y = pkData[i].y;
+        if (kMax.z < pkData[i].z) kMax.z = pkData[i].z;
     }
-    center = (high + low) * 0.5f;
+    center = (kMax + kMin) * 0.5f;
     float maxSquared = 0.0f;
     for (int i = 0; i < iQuantity; ++i) {
-        const float squared = pkData[i].DistanceSquared(center);
-        if (squared > maxSquared)
-            maxSquared = squared;
+        const float fLengthSqr = pkData[i].DistanceSquared(center);
+        if (fLengthSqr > maxSquared)
+            maxSquared = fLengthSqr;
     }
     radius = sqrtf(maxSquared);
 }
@@ -191,29 +191,29 @@ bool NiBound::TestIntersect(float fTime, const NiBound& kB0, const NiPoint3& kV0
                             const NiPoint3& kV1)
 {
     NiPoint3 relativeVelocity = kV1 - kV0;
-    float speedSquared = relativeVelocity.SqrLength();
+    float fA = relativeVelocity.SqrLength();
     NiPoint3 offset = kB1.GetCenter() - kB0.GetCenter();
-    float distanceSquared = offset.SqrLength();
+    float fC = offset.SqrLength();
     float radiusSum = kB0.GetRadius() + kB1.GetRadius();
     float radiusSumSquared = radiusSum * radiusSum;
 
-    if (speedSquared > 0.0f)
+    if (fA > 0.0f)
     {
-        float approach = offset.Dot(relativeVelocity);
-        if (approach <= 0.0f)
+        float fB = offset.Dot(relativeVelocity);
+        if (fB <= 0.0f)
         {
-            if (-fTime * speedSquared <= approach)
+            if (-fTime * fA <= fB)
             {
-                return speedSquared * distanceSquared - approach * approach <= speedSquared * radiusSumSquared;
+                return fA * fC - fB * fB <= fA * radiusSumSquared;
             }
             else
             {
-                return fTime * (fTime * speedSquared + 2.0f * approach) + distanceSquared <= radiusSumSquared;
+                return fTime * (fTime * fA + 2.0f * fB) + fC <= radiusSumSquared;
             }
         }
     }
 
-    return distanceSquared <= radiusSumSquared;
+    return fC <= radiusSumSquared;
 }
 }   // namespace ns_NiBound_TestIntersect
 
@@ -263,47 +263,47 @@ bool FindMovingSphereContact(float fTime, const NiBound& kB0, const NiPoint3& kV
     NiPoint3 velocity = kV1;
     velocity -= kV0;
     float speedSquared = velocity.dot(velocity);
-    NiPoint3 offset = kB1.center;
-    offset -= kB0.center;
-    float distanceSquared = offset.dot(offset);
+    NiPoint3 kDeltaC = kB1.center;
+    kDeltaC -= kB0.center;
+    float distanceSquared = kDeltaC.dot(kDeltaC);
     float radii = kB1.radius + kB0.radius;
-    float radiusSquared = radii * radii;
+    float fRadiusSumSqr = radii * radii;
     if (speedSquared > 0.0f) {
-        float approach = offset.dot(velocity);
-        if (approach <= 0.0f) {
+        float fB = kDeltaC.dot(velocity);
+        if (fB <= 0.0f) {
             float travel = fTime * speedSquared;
-            if (-travel <= approach || fTime * (travel + 2.0f * approach) + distanceSquared <= radiusSquared) {
-                float separation = distanceSquared - radiusSquared;
-                float discriminant = approach * approach - speedSquared * separation;
-                if (discriminant >= 0.0f) {
+            if (-travel <= fB || fTime * (travel + 2.0f * fB) + distanceSquared <= fRadiusSumSqr) {
+                float separation = distanceSquared - fRadiusSumSqr;
+                float fDiscr = fB * fB - speedSquared * separation;
+                if (fDiscr >= 0.0f) {
                     if (separation <= 0.0f) {
                         fIntrTime = 0.0f;
                         kIntrPt = kB1.center;
                         kIntrPt += kB0.center;
                         kIntrPt *= 0.5f;
                         if (bCalcNormals) {
-                            kNormal0 = NiPoint3(offset);
+                            kNormal0 = NiPoint3(kDeltaC);
                             NiPoint3_Unitize(&kNormal0);
                             kNormal1 = kNormal0;
                             kNormal1 *= -1.0f;
                         }
                     } else {
-                        fIntrTime = -(approach + sqrtf(discriminant)) / speedSquared;
+                        fIntrTime = -(fB + sqrtf(fDiscr)) / speedSquared;
                         if (fIntrTime < 0.0f)
                             fIntrTime = 0.0f;
                         else if (fIntrTime > fTime)
                             fIntrTime = fTime;
-                        NiPoint3 direction = velocity;
-                        direction *= fIntrTime;
-                        direction += offset;
-                        NiPoint3 displacement = kV0;
-                        displacement *= fIntrTime;
-                        kIntrPt = direction;
+                        NiPoint3 kCenDiff = velocity;
+                        kCenDiff *= fIntrTime;
+                        kCenDiff += kDeltaC;
+                        NiPoint3 scratch = kV0;
+                        scratch *= fIntrTime;
+                        kIntrPt = kCenDiff;
                         kIntrPt *= kB0.radius / radii;
-                        kIntrPt += displacement;
+                        kIntrPt += scratch;
                         kIntrPt += kB0.center;
                         if (bCalcNormals) {
-                            kNormal0 = direction;
+                            kNormal0 = kCenDiff;
                             NiPoint3_Unitize(&kNormal0);
                             kNormal1 = kNormal0;
                             kNormal1 *= -1.0f;
@@ -315,13 +315,13 @@ bool FindMovingSphereContact(float fTime, const NiBound& kB0, const NiPoint3& kV
             return false;
         }
     }
-    if (distanceSquared <= radiusSquared) {
+    if (distanceSquared <= fRadiusSumSqr) {
         fIntrTime = 0.0f;
         kIntrPt = kB1.center;
         kIntrPt += kB0.center;
         kIntrPt *= 0.5f;
         if (bCalcNormals) {
-            kNormal0 = offset;
+            kNormal0 = kDeltaC;
             NiPoint3_Unitize(&kNormal0);
             kNormal1 = kNormal0;
             kNormal1 *= -1.0f;

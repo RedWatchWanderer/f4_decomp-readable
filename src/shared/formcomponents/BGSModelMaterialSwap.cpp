@@ -162,13 +162,13 @@ extern char BGSModelMaterialSwap_RTTI_Type_Descriptor;
 
 bool BGSModelMaterialSwap_HasMaterialSwap(void* self)
 {
-    bool found = false;
-    void* p = TESBipedModelForm_GetWorldTESModel_TESForm(self);
-    if (!p)
-        p = __RTDynamicCast(self, 0, &TESForm_RTTI_Type_Descriptor, &BGSModelMaterialSwap_RTTI_Type_Descriptor, 0);
-    if (p && *(void**)((char*)p + 0x30) != nullptr)
-        found = true;
-    return found;
+    bool bretval = false;
+    void* pmodelswap = TESBipedModelForm_GetWorldTESModel_TESForm(self);
+    if (!pmodelswap)
+        pmodelswap = __RTDynamicCast(self, 0, &TESForm_RTTI_Type_Descriptor, &BGSModelMaterialSwap_RTTI_Type_Descriptor, 0);
+    if (pmodelswap && *(void**)((char*)pmodelswap + 0x30) != nullptr)
+        bretval = true;
+    return bretval;
 }
 
 // @f4 0x140053080  shared/formcomponents/BGSModelMaterialSwap.cpp:529
@@ -403,9 +403,9 @@ struct KindCounter
 
 int32_t KindCounter::BGSModelMaterialSwap_lambda_1124bcae_operator_call(CountTarget* apGeometry)
 {
-	NiObject* object = apGeometry->object;
-	if (object && (object->IsKindOf(&BSLightingShaderProperty_ms_RTTI) || object->IsKindOf(&BSEffectShaderProperty_ms_RTTI))) {
-		if (BSFixedString_QLength(object->state))
+	NiObject* pprop = apGeometry->object;
+	if (pprop && (pprop->IsKindOf(&BSLightingShaderProperty_ms_RTTI) || pprop->IsKindOf(&BSEffectShaderProperty_ms_RTTI))) {
+		if (BSFixedString_QLength(pprop->state))
 			++*count;
 	}
 	return BSVisit::Continue;
@@ -591,15 +591,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSMaterialSwap(FormReference<BGSMaterialSwap>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSMaterialSwap*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSMaterialSwap
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -973,11 +973,11 @@ public:
 
 bool NiObject_IsKindOf_BGSModelMaterialSwap(Iface* self, Iface* pkRTTI)
 {
-    Node* p = self->getParent();
-    while (p) {
-        if ((Iface*)p == pkRTTI)
+    Node* pkTmp = self->getParent();
+    while (pkTmp) {
+        if ((Iface*)pkTmp == pkRTTI)
             return true;
-        p = p->next;
+        pkTmp = pkTmp->next;
     }
     return false;
 }
@@ -1031,11 +1031,11 @@ public:
 bool BSLightingShaderProperty::ApplyMaterial()
 {
     BSShaderMaterial* material = shaderMaterial;
-    bool apply = material->uiUniqueCode == 0;
-    if (apply) {
+    bool bnotUnique = material->uiUniqueCode == 0;
+    if (bnotUnique) {
         BSShaderProperty_SetMaterial(this, material, true);
     }
-    return apply;
+    return bnotUnique;
 }
 }   // namespace ns_BSShaderProperty_MakeUnique
 

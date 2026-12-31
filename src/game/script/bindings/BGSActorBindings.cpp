@@ -1709,9 +1709,9 @@ struct GameScript_mem_Actor_GetHighestRelationshipRank_Handler
 
 int32_t GameScript_mem_Actor_GetHighestRelationshipRank_Handler::GameScript_mem_Actor_GetHighestRelationshipRank(void* auiStackID, void* apSelf)
 {
-    void* found = TESNPC_GetBestRelationship(Actor_GetActorBase(apSelf));
-    if (found)
-        return BGSRelationship_iNumericValueForRelationShip[BGSRelationship_GetRelationshipLevel(found)];
+    void* pbest = TESNPC_GetBestRelationship(Actor_GetActorBase(apSelf));
+    if (pbest)
+        return BGSRelationship_iNumericValueForRelationShip[BGSRelationship_GetRelationshipLevel(pbest)];
     return 0;
 }
 }   // namespace ns_GameScript_mem_Actor_GetHighestRelationshipRank
@@ -1810,14 +1810,14 @@ extern unsigned char BGSRelationship_iNumericValueForRelationShip[];
 
 uint64_t GameScript_mem_Actor_GetLowestRelationshipRank(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf)
 {
-    const uint64_t callResult1 = Actor_GetActorBase(apSelf);
-    const uint64_t callResult2 = TESNPC_GetWorstRelationship(callResult1);
-    if (!(callResult2 == 0)) {
-        const uint64_t callResult3 = BGSRelationship_GetRelationshipLevel(callResult2);
+    const uint64_t pnpc = Actor_GetActorBase(apSelf);
+    const uint64_t pworst = TESNPC_GetWorstRelationship(pnpc);
+    if (!(pworst == 0)) {
+        const uint64_t callResult3 = BGSRelationship_GetRelationshipLevel(pworst);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BGSRelationship_iNumericValueForRelationShip) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult3)))) * 4));
         return static_cast<uint64_t>(value4);
     }
-    return callResult2;
+    return pworst;
 }
 }   // namespace ns_GameScript_mem_Actor_GetLowestRelationshipRank
 
@@ -1869,13 +1869,13 @@ bool TESNPC_HasFamilyRelationship(void* p) throw();
 
 bool GameScript_mem_Actor_HasFamilyRelationship(void* apVM, void* auiStackID, void* apSelf, void* arg1)
 {
-    void* x = Actor_GetActorBase(apSelf);
+    void* pselfNPC = Actor_GetActorBase(apSelf);
     if (arg1) {
-        void* h = BGSRelationship_GetRelationship(x, Actor_GetActorBase(arg1));
-        if (h) { if (BGSRelationship_GetFamilyRelationship(h)) return true; }
+        void* prelationship = BGSRelationship_GetRelationship(pselfNPC, Actor_GetActorBase(arg1));
+        if (prelationship) { if (BGSRelationship_GetFamilyRelationship(prelationship)) return true; }
         return false;
     }
-    return TESNPC_HasFamilyRelationship(x);
+    return TESNPC_HasFamilyRelationship(pselfNPC);
 }
 }   // namespace ns_GameScript_mem_Actor_HasFamilyRelationship
 
@@ -2294,21 +2294,21 @@ namespace {
 
 // src: PC_PDB_2019 0x141389440
 bool mem_Actor_IsDismembered(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, const BSFixedString& arg1) {
-    bool bDismembered = false;
-    int i;
-    for (i = 0; !bDismembered && i < 26; ++i) {
-        if (operator_eq_char_BSFixedString(pLimbEnumNames[i], arg1) || BSFixedString_QLength(&arg1) == 0) {
-            if (TESObjectREFR_GetDismembered(apSelf, i)) {
-                bDismembered = true;
+    bool bretVal = false;
+    int elimb;
+    for (elimb = 0; !bretVal && elimb < 26; ++elimb) {
+        if (operator_eq_char_BSFixedString(pLimbEnumNames[elimb], arg1) || BSFixedString_QLength(&arg1) == 0) {
+            if (TESObjectREFR_GetDismembered(apSelf, elimb)) {
+                bretVal = true;
             }
         }
     }
-    if (BSFixedString_QLength(&arg1) != 0 && i == 26) {
+    if (BSFixedString_QLength(&arg1) != 0 && elimb == 26) {
         char smessageBuffer[256];
         BSsprintf_char_uint64(smessageBuffer, sizeof(smessageBuffer), str_Cannot_find_limb_s_in_IsDismembered_func, BSFixedString_QString(&arg1));
         GameScript_LogFormError_TESForm(apSelf, smessageBuffer, apVM, auiStackID, 2);
     }
-    return bDismembered;
+    return bretVal;
 }
 
 } // namespace

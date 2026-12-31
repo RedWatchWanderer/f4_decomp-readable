@@ -39,10 +39,10 @@ NiCapsuleCapsuleIntersector* NiCapsuleCapsuleIntersector_ctor(NiCapsuleCapsuleIn
 	apThis->m_kCapsule0 = kCapsule0;
 	apThis->m_kCapsule1 = kCapsule1;
 	apThis->pVtable = NiCapsuleCapsuleIntersector_vftable;
-	float f3c2 = kCapsule0->m_kCapsule_m_fRadius + kCapsule1->f3c;
+	float fRadiusSum = kCapsule0->m_kCapsule_m_fRadius + kCapsule1->f3c;
 	apThis->m_fParameter0 = 0x7f7fffff;
 	apThis->m_fParameter1 = 0x7f7fffff;
-	apThis->m_fInvRadiusSumSqr = 1.0f / (f3c2 * f3c2);
+	apThis->m_fInvRadiusSumSqr = 1.0f / (fRadiusSum * fRadiusSum);
 	return apThis;
 }
 

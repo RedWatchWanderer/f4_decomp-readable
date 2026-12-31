@@ -225,8 +225,8 @@ void SpecificItemCollector::addHit(const hknpCollisionResult& hit)
     if (!(hit.m_fraction >= m_minFraction)) {
         return;
     }
-    const CFilter hitFilter(hit.m_hitBodyInfo.m_collisionFilterInfo);
-    if (hitFilter.layer() == m_filter.layer() && hitFilter.systemGroup() != m_filter.systemGroup()) {
+    const CFilter ifltr(hit.m_hitBodyInfo.m_collisionFilterInfo);
+    if (ifltr.layer() == m_filter.layer() && ifltr.systemGroup() != m_filter.systemGroup()) {
         return;
     }
     hknpClosestHitCollector::addHit(hit);

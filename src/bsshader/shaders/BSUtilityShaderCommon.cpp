@@ -876,129 +876,129 @@ extern "C" int snprintf_s_20(char* buffer, unsigned __int64 count, const char* f
 
 ShaderMacro* BSUtilityShaderMacros_Get(unsigned auiTechniqueID, ShaderMacro* apMacros)
 {
-    unsigned count = 0;
+    unsigned uicurrentMacro = 0;
     if (auiTechniqueID & (1u << 0)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "VC";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 1)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "TEXTURE";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 2)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "SKINNED";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 3)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "NORMALS";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 4)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "BINORMAL_TANGENT";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 6)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "EYE";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 7)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "ALPHA_TEST";
         define.Definition = "";
     }
     if ((auiTechniqueID & (1u << 9)) && !(auiTechniqueID & (1u << 12))) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "RENDER_NORMAL";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 10)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "RENDER_NORMAL_FALLOFF";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 11)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "RENDER_NORMAL_CLAMP";
         define.Definition = "";
     }
     if ((auiTechniqueID & (1u << 12)) && !(auiTechniqueID & (1u << 9))) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "RENDER_NORMAL_CLEAR";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 13)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "RENDER_DEPTH";
         define.Definition = "";
     }
     if (auiTechniqueID & 0x1C000u) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "RENDER_SHADOWMAP";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 15)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "RENDER_SHADOWMAP_CLAMPED";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 16)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "RENDER_SHADOWMAP_PB";
         define.Definition = "";
     }
     if ((auiTechniqueID & (1u << 17)) || (auiTechniqueID & (1u << 19)) || (auiTechniqueID & (1u << 22))) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "DEBUG_COLOR";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 18)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "DEBUG_SHADOWSPLIT";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 20)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "GRAYSCALE_MASK";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 25)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "RENDER_BASE_TEXTURE";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 26)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "TREE_ANIM";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 27)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "LOD_OBJECT";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 24)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "VATS_MASK";
         define.Definition = "";
     }
     if ((auiTechniqueID & (1u << 9)) && (auiTechniqueID & (1u << 12))) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "STENCIL_ABOVE_WATER";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 30)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "SPLINE";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 23)) {
-        ShaderMacro& instance = apMacros[count++];
+        ShaderMacro& instance = apMacros[uicurrentMacro++];
         instance.Definition = "";
         if (auiTechniqueID & (1u << 21)) {
             instance.Name = "MERGE_INSTANCED";
@@ -1013,31 +1013,31 @@ ShaderMacro* BSUtilityShaderMacros_Get(unsigned auiTechniqueID, ShaderMacro* apM
             } else {
                 batchLimit = maxInstances_BSUtilityShaderCommon;
             }
-            ShaderMacro& batch = apMacros[count++];
+            ShaderMacro& batch = apMacros[uicurrentMacro++];
             batch.Name = "WIN32_MAX_BATCH_INSTANCES";
             batch.Definition = batchLimit;
         }
     } else if (auiTechniqueID & (1u << 21)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "COMBINED";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 28)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "ADDITIONAL_ALPHA_MASK";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 29)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "VATS_DEBUG_COLOR";
         define.Definition = "";
     }
     if (auiTechniqueID & (1u << 8)) {
-        ShaderMacro& define = apMacros[count++];
+        ShaderMacro& define = apMacros[uicurrentMacro++];
         define.Name = "CLIP_VOLUME";
         define.Definition = "";
     }
-    ShaderMacro& end = apMacros[count++];
+    ShaderMacro& end = apMacros[uicurrentMacro++];
     end.Name = 0;
     end.Definition = 0;
     return apMacros;

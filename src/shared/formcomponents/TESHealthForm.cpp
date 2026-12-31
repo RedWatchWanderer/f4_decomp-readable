@@ -52,9 +52,9 @@ public:
 
 void TESHealthForm::CopyComponent(BaseFormComponent* copy)
 {
-    TESHealthForm* other = dynamic_cast<TESHealthForm*>(copy);
-    if (other)
-        health = other->health;
+    TESHealthForm* pCopy = dynamic_cast<TESHealthForm*>(copy);
+    if (pCopy)
+        health = pCopy->health;
 }
 
 // @f4 0x14015acb0  shared/formcomponents/TESHealthForm.cpp:92

@@ -333,13 +333,13 @@ bool TryAdvanceIndex(void* self)
 {
     uint32_t index = *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x38);
     uint32_t count = *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x10);
-    bool advanced = index < count;
-    if (advanced) {
+    bool bresult = index < count;
+    if (bresult) {
         uint32_t next = index + 1;
         *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x38) = next;
-        advanced = next < count;
+        bresult = next < count;
     }
-    return advanced;
+    return bresult;
 }
 
 // @f4 0x140ca0c00  game/dialogue/DialogueItem.cpp:146

@@ -56,19 +56,19 @@ BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObject) const
 {
     if (apObject)
     {
-        NiLight* light = apObject->IsLight();
-        if (light && !rpNode->GetLight(light))
+        NiLight* plight = apObject->IsLight();
+        if (plight && !rpNode->GetLight(plight))
         {
-            for (const NiRTTI* rtti = light->GetRTTI(); rtti; rtti = rtti->pBaseRTTI)
+            for (const NiRTTI* rtti = plight->GetRTTI(); rtti; rtti = rtti->pBaseRTTI)
             {
                 if (rtti == &NiPointLight_ms_RTTI)
                 {
-                    if (light->fValue == 0.0f)
-                        light->fValue = 2.0f;
+                    if (plight->fValue == 0.0f)
+                        plight->fValue = 2.0f;
                     break;
                 }
             }
-            rpNode->AddLight(light, true);
+            rpNode->AddLight(plight, true);
         }
     }
     return BSVisit::kContinue;

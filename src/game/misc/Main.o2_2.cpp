@@ -1340,15 +1340,15 @@ struct TargetObject {
 };
 
 extern "C" uint8_t Main_CheckForExit() {
-    uint8_t result = 0;
+    uint8_t bexit = 0;
     void* rax = BSSystemUtility_QInstance();
     TargetObject* self = reinterpret_cast<TargetObject*>(rax);
 
     if (self->flag != 0) {
-        result = 1;
+        bexit = 1;
     }
 
-    return result;
+    return bexit;
 }
 
 // @f4 0x140d3bef0  game/misc/Main.cpp:9203
@@ -2740,18 +2740,18 @@ bool InitCopyProtection()
     char message[0x110];
     char message2[0x104];
     GetLogicalDriveStringsA(0x200, message);
-    bool found = false;
+    bool cdFound = false;
     cFalloutCDDrive = 0;
-    for (size_t offset = 0; message[offset]; offset += strlen(message + offset) + 1) {
+    for (size_t n = 0; message[n]; n += strlen(message + n) + 1) {
         if (cFalloutCDDrive) break;
-        const char* drive = message + offset;
+        const char* drive = message + n;
         if (GetDriveTypeA(drive) == 5) {
             FormatTextBuffer(message2, sizeof(message2), "%sFalloutLauncher.exe", drive);
             if (_access(message2, 0) == 0) cFalloutCDDrive = *drive;
-            found = true;
+            cdFound = true;
         }
     }
-    return found;
+    return cdFound;
 }
 }   // namespace ns_InitCopyProtection
 
@@ -9528,16 +9528,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSParticleSystemManager_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -9565,16 +9565,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_SceneGraph_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

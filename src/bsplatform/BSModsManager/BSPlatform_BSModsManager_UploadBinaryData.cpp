@@ -79,8 +79,8 @@ public:
 BNetResult BSModsManager::UploadBinaryData(const char* apContentId, std::unique_ptr<BSStorage> aupSource) {
     BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
-        uint64_t reqId = UploadBinaryDataAsync(apContentId, std::move(aupSource), std::bind(&BSModsManager::UploadBinaryDataSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = UploadBinaryDataAsync(apContentId, std::move(aupSource), std::bind(&BSModsManager::UploadBinaryDataSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
+        pPlatform->FlushRequest(uirequestId);
     } else {
         eresult = static_cast<BNetResult>(7);
     }

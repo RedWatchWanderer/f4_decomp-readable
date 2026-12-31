@@ -2925,12 +2925,12 @@ public:
 };
 
 void GraphSymbolsArray::BSTArray_ConstructItems_SymbolMapCollection(uint32_t aiStartIndex, uint32_t aiCount, const GraphSymbols& aP0) {
-    GraphSymbols* pItem = static_cast<GraphSymbols*>(GetBuffer()) + aiStartIndex;
+    GraphSymbols* ploc = static_cast<GraphSymbols*>(GetBuffer()) + aiStartIndex;
     if (aiCount) {
         size_t uiRemaining = aiCount;
         do {
-            new (pItem) GraphSymbols(aP0);
-            ++pItem;
+            new (ploc) GraphSymbols(aP0);
+            ++ploc;
         } while (--uiRemaining);
     }
 }

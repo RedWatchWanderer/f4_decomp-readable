@@ -70,9 +70,9 @@ void* BGSSoundTagSet_LookupTag(BGSSoundTagComponent_LookupTag_Handle* handle, BG
 // Resolves the source to its handle and forwards the argument to it; null when there is no handle.
 void* BGSSoundTagComponent_LookupTag(BGSSoundTagComponent_LookupTag_Source* source, BGSSoundTagComponent_LookupTag_Argument* arTag)
 {
-    BGSSoundTagComponent_LookupTag_Handle* handle = BGSSoundTagComponent_GetTagSet(source);
-    if (handle) {
-        return BGSSoundTagSet_LookupTag(handle, arTag);
+    BGSSoundTagComponent_LookupTag_Handle* ptags = BGSSoundTagComponent_GetTagSet(source);
+    if (ptags) {
+        return BGSSoundTagSet_LookupTag(ptags, arTag);
     }
     return 0;
 }
@@ -812,15 +812,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSSoundTagSet(FormReference<BGSSoundTagSet>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSSoundTagSet*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSSoundTagSet
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -1300,18 +1300,18 @@ struct BGSSoundTagComponentBGSSoundTagSetEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BGSSoundTagComponentBGSSoundTagSetEntry* BGSSoundTagComponentBGSSoundTagSetEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent(BGSSoundTagComponentBGSSoundTagSetEntry* apTable)
 {
-    BGSSoundTagComponentBGSSoundTagSetEntry* entry = nullptr;
+    BGSSoundTagComponentBGSSoundTagSetEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent
 
@@ -1543,8 +1543,8 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent(void* object
 
 void BSTScatterTableKernel_RemoveAt_BGSSoundTagComponent(void* object, void* apTable, void* auiHashValue, void* aKey, void* value)
 {
-    void* copy = value;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent(object, apTable, auiHashValue, aKey, copy);
+    void* functor = value;
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent(object, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSSoundTagComponent
 

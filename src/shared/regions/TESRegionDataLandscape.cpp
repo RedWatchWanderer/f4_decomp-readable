@@ -238,9 +238,9 @@ public:
 
 TESRegionData* TESRegionDataLandscape::Blend(TESRegionData* apRegionData)
 {
-    TESRegionData* copy = Copy();
-    copy->BlendInto(apRegionData, 2);
-    return copy;
+    TESRegionData* pdata = Copy();
+    pdata->BlendInto(apRegionData, 2);
+    return pdata;
 }
 }   // namespace ns_TESRegionDataLandscape_Blend
 

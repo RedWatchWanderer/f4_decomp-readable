@@ -68,7 +68,7 @@ float D3DX_BC6H::MapColors(const EncodeParams* pEP, size_t uRegion, size_t np, c
     INTColor aPalette[BC6H_MAX_INDICES];
     GeneratePaletteUnquantized(pEP, uRegion, aPalette);
 
-    float fTotErr = 0;
+    float fTotalErr = 0;
     for(size_t i = 0; i < np; ++i)
     {
         float fBestErr = Norm(pEP->aIPixels[auIndex[i]], aPalette[0]);
@@ -78,8 +78,8 @@ float D3DX_BC6H::MapColors(const EncodeParams* pEP, size_t uRegion, size_t np, c
             if(fErr > fBestErr) break;     // error increased, so we're done searching
             if(fErr < fBestErr) fBestErr = fErr;
         }
-        fTotErr += fBestErr;
+        fTotalErr += fBestErr;
     }
-    return fTotErr;
+    return fTotalErr;
 }
 }

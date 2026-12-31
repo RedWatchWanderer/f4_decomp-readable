@@ -3246,11 +3246,11 @@ struct Owner
 
 void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t index, uint32_t count)
 {
-    Element* element = &owner->elements[index];
+    Element* ploc = &owner->elements[index];
     for (uint32_t i = 0; i < count; ++i)
     {
-        element->unk00(0);
-        ++element;
+        ploc->unk00(0);
+        ++ploc;
     }
 }
 
@@ -3362,20 +3362,20 @@ public:
 
 ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_hkbCharacter(Entry* apTable)
 {
-    Entry* entry = 0;
+    Entry* presult = 0;
     if (freeCount != 0)
     {
         uint32_t mask = capacity - 1;
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* candidate = &apTable[freeIndex];
-            if (candidate->next == 0)
-                entry = candidate;
-        } while (entry == 0);
+            Entry* pentry = &apTable[freeIndex];
+            if (pentry->next == 0)
+                presult = pentry;
+        } while (presult == 0);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_hkbCharacter
 
@@ -3855,8 +3855,8 @@ void BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(void* object, void* 
 
 void BSTScatterTableKernel_RemoveAt_hkbCharacter(void* object, void* apTable, void* auiHashValue, void* aKey, void* value)
 {
-    void* copy = value;
-    BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(object, apTable, auiHashValue, aKey, copy);
+    void* functor = value;
+    BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(object, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_hkbCharacter
 

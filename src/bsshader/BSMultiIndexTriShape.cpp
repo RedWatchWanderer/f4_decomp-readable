@@ -471,14 +471,14 @@ struct ResourcePointer
 
 ResourcePointer& ResourcePointer::NiPointer_BSShaderProperty_operator_assign(RefCounted* replacement)
 {
-    RefCounted* previous = resource;
-    if (previous != replacement)
+    RefCounted* ptmp = resource;
+    if (ptmp != replacement)
     {
         if (replacement)
             _InterlockedIncrement(&replacement->references);
         resource = replacement;
-        if (previous && _InterlockedDecrement(&previous->references) == 0)
-            previous->DeleteThis();
+        if (ptmp && _InterlockedDecrement(&ptmp->references) == 0)
+            ptmp->DeleteThis();
     }
     return *this;
 }

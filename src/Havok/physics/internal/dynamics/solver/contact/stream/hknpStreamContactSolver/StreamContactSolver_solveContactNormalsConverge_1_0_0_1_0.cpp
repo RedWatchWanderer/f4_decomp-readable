@@ -73,7 +73,7 @@ void solveContactNormalsConverge<1, 0, 0, 1, 0>(hknpCsUint8Reader &reader,
                                                 SolveStateHdr *state, ConvergeState &converge,
                                                 Stats &stats) {
     converge.maxDv.setZero();
-    int iteration = 0;
+    int z = 0;
     do {
         const JacAngular *angular = reinterpret_cast<const JacAngular *>(jh + 1);
         for (int point = 0; point < jh->m_numPoints; ++point, ++angular) {
@@ -102,6 +102,6 @@ void solveContactNormalsConverge<1, 0, 0, 1, 0>(hknpCsUint8Reader &reader,
                 applyImpulseBroadscast<0>(jh->m_normal, *angular, impulse, accum);
             }
         }
-    } while (++iteration < 16 && converge.maxDv.isGreaterEqual(hkSimdFloat32::getConstant<HK_QUADREAL_1>()));
+    } while (++z < 16 && converge.maxDv.isGreaterEqual(hkSimdFloat32::getConstant<HK_QUADREAL_1>()));
 }
 } // namespace StreamContactSolver

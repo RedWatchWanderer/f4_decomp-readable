@@ -196,15 +196,15 @@ bool NiBlendFloatInterpolator_BlendValues(NiBlendFloatInterpolatorUpdateView* in
 // stores its value directly; several are weighted and blended; the time is remembered either way.
 bool Update(NiBlendFloatInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, float& value)
 {
-    bool result = false;
+    bool bReturnValue = false;
     if (interpolator->interpCount == 1) {
-        result = NiBlendFloatInterpolator_StoreSingleValue(interpolator, time, target, value);
+        bReturnValue = NiBlendFloatInterpolator_StoreSingleValue(interpolator, time, target, value);
     } else if (interpolator->interpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        result = NiBlendFloatInterpolator_BlendValues(interpolator, time, target, value);
+        bReturnValue = NiBlendFloatInterpolator_BlendValues(interpolator, time, target, value);
     }
     interpolator->lastTime = time;
-    return result;
+    return bReturnValue;
 }
 
 // @f4 0x141c25460  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:37

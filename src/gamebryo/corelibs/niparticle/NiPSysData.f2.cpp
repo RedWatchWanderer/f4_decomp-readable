@@ -31,10 +31,10 @@ bool NiPSysData_IsEqual(NiPSysData* self, NiPSysData* pkObject)
 		return false;
 	if (self->rotationSpeeds && !pkObject->rotationSpeeds || !self->rotationSpeeds && pkObject->rotationSpeeds)
 		return false;
-	for (uint16_t i = 0; i < self->vertexCount; ++i) {
-		if (!NiParticleInfo_IsEqual(&self->particleInfo[i], &pkObject->particleInfo[i]))
+	for (uint16_t us = 0; us < self->vertexCount; ++us) {
+		if (!NiParticleInfo_IsEqual(&self->particleInfo[us], &pkObject->particleInfo[us]))
 			return false;
-		if (self->rotationSpeeds && self->rotationSpeeds[i] != pkObject->rotationSpeeds[i])
+		if (self->rotationSpeeds && self->rotationSpeeds[us] != pkObject->rotationSpeeds[us])
 			return false;
 	}
 	if (self->maxAdded != pkObject->maxAdded || self->numAdded != pkObject->numAdded)

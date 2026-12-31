@@ -200,12 +200,12 @@ void NiBezRotKey::FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys
     NiBezRotKey* pkBezKeys = static_cast<NiBezRotKey*>(pkKeys);
     pkBezKeys[0].SetIntQuat(NiQuaternion::Intermediate(pkBezKeys[0].m_quat, pkBezKeys[0].m_quat, pkBezKeys[1].m_quat));
 
-    unsigned int uiLast = uiNumKeys - 1;
-    for (unsigned int i = 1; i < uiLast; ++i) {
+    unsigned int uiNumKeysM1 = uiNumKeys - 1;
+    for (unsigned int i = 1; i < uiNumKeysM1; ++i) {
         pkBezKeys[i].SetIntQuat(NiQuaternion::Intermediate(pkBezKeys[i - 1].m_quat, pkBezKeys[i].m_quat, pkBezKeys[i + 1].m_quat));
     }
 
-    pkBezKeys[uiLast].SetIntQuat(NiQuaternion::Intermediate(pkBezKeys[uiNumKeys - 2].m_quat, pkBezKeys[uiLast].m_quat, pkBezKeys[uiLast].m_quat));
+    pkBezKeys[uiNumKeysM1].SetIntQuat(NiQuaternion::Intermediate(pkBezKeys[uiNumKeys - 2].m_quat, pkBezKeys[uiNumKeysM1].m_quat, pkBezKeys[uiNumKeysM1].m_quat));
 }
 
 // @f4 0x141c4ce40  gamebryo/corelibs/nianimation/NiBezRotKey.inl:17

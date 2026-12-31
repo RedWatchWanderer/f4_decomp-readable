@@ -573,8 +573,8 @@ extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(BSBizIntEve
 // @f4 0x1425b11f0  bsplatform/BSBizIntHelpers.cpp:99
 const char* ToBiEventTypeString(uint32_t index)
 {
-    const char* names[4] = { "legacy_login", "legacy_login", "legacy_login", "legacy_login" };
-    return names[index];
+    const char* array[4] = { "legacy_login", "legacy_login", "legacy_login", "legacy_login" };
+    return array[index];
 }
 
 // @f4 0x1425b1220  bsplatform/BSBizIntHelpers.cpp:114
@@ -584,45 +584,45 @@ extern const char str_mods_menu[];
 
 const char* ToBiEcosystemString(uint32_t index)
 {
-    const char* names[3];
-    names[0] = str_null_2;
-    names[1] = str_creators_club;
-    names[2] = str_mods_menu;
-    return names[index];
+    const char* array[3];
+    array[0] = str_null_2;
+    array[1] = str_creators_club;
+    array[2] = str_mods_menu;
+    return array[index];
 }
 
 // @f4 0x1425b1260  bsplatform/BSBizIntHelpers.cpp:127
 uint32_t ToBiActionType(uint32_t index)
 {
-    uint32_t values[4] = { 2, 3, 1, 1 };
-    return values[index];
+    uint32_t array[4] = { 2, 3, 1, 1 };
+    return array[index];
 }
 
 // @f4 0x1425b12a0  bsplatform/BSBizIntHelpers.cpp:141
 uint32_t ToBiReasonType(uint32_t index)
 {
-    uint32_t values[4];
-    values[0] = 3;
-    values[1] = 3;
-    values[2] = 1;
-    values[3] = 2;
-    return values[index];
+    uint32_t array[4];
+    array[0] = 3;
+    array[1] = 3;
+    array[2] = 1;
+    array[3] = 2;
+    return array[index];
 }
 
 // @f4 0x1425b12e0  bsplatform/BSBizIntHelpers.cpp:155
 // Reasoned: maps an index 0-2 to the values 1-3.
 int32_t ToTrackedMenuType(uint32_t index)
 {
-    int32_t values[3] = { 1, 2, 3 };
-    return values[index];
+    int32_t array[3] = { 1, 2, 3 };
+    return array[index];
 }
 
 // @f4 0x1425b1310  bsplatform/BSBizIntHelpers.cpp:168
 // Maps a kind (0-3) to its group.
 int32_t ToInternalEcossystemType(uint32_t kind)
 {
-    int32_t groups[4] = { 0, 0, 1, 2 };
-    return groups[kind];
+    int32_t array[4] = { 0, 0, 1, 2 };
+    return array[kind];
 }
 
 // @f4 0x1425b1340  bsplatform/BSBizIntHelpers.cpp:187

@@ -367,12 +367,12 @@ void MovementHandlerAgentStandard::Init(BSPathingStreamRead& arInitStream)
     bool bmotionDriven = true;
     arInitStream.GetActive(&bmotionDriven);
     if (state == 2 || state == 3) {
-        IMovementSelectIdle* graph;
-        if (provider && (graph = provider->QueryInterface(&IMovementSelectIdle_TypeString)) != 0) {
-            if (state == 3 && !graph->IsReady())
+        IMovementSelectIdle* pselectIdle;
+        if (provider && (pselectIdle = provider->QueryInterface(&IMovementSelectIdle_TypeString)) != 0) {
+            if (state == 3 && !pselectIdle->IsReady())
                 state = 2;
             if (state == 2 && bmotionDriven)
-                graph->Activate();
+                pselectIdle->Activate();
         } else {
             state = 0;
         }
@@ -960,9 +960,9 @@ struct Source {
 // Read the source's value into `*value` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentStandard_STATE(Source* source, uint32_t* areRetValue)
 {
-    uint32_t result;
-    void* status = source->GetValue(&result);
-    *areRetValue = result;
+    uint32_t ivalue;
+    void* status = source->GetValue(&ivalue);
+    *areRetValue = ivalue;
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentStandard_STATE

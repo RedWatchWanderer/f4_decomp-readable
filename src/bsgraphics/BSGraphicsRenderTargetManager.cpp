@@ -10308,14 +10308,14 @@ void BSTList_Clear_BSGraphics(ListOwner* owner)
 {
     if (owner->head != NULL)
     {
-        ListNode* node = owner->head->next;
-        while (node != owner->head)
+        ListNode* pcurrent = owner->head->next;
+        while (pcurrent != owner->head)
         {
-            ListNode* next = node->next;
+            ListNode* pnext = pcurrent->next;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
-            node = next;
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, 0);
+            pcurrent = pnext;
         }
         owner->head->prev = owner->head;
         owner->head->next = owner->head;

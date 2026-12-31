@@ -49,10 +49,10 @@ namespace NVFlex
     // src: PC_PDB_2019 0x14027bba0
     NiMatrix3 RandomRotation()
     {
-        NiPoint3 kAxis(BSRandom::FloatNeg1To1(), BSRandom::FloatNeg1To1(), BSRandom::FloatNeg1To1());
-        kAxis *= 1.0f / kAxis.Length();
+        NiPoint3 rotVec(BSRandom::FloatNeg1To1(), BSRandom::FloatNeg1To1(), BSRandom::FloatNeg1To1());
+        rotVec *= 1.0f / rotVec.Length();
         NiMatrix3 kRotation;
-        kRotation.MakeRotation(BSRandom::FloatTwoPi(), kAxis.x, kAxis.y, kAxis.z);
+        kRotation.MakeRotation(BSRandom::FloatTwoPi(), rotVec.x, rotVec.y, rotVec.z);
         return kRotation;
     }
 }
@@ -80,16 +80,16 @@ struct Quaternion {
 };
 
 Quaternion RandomQRotation() {
-    float a = BSRandom::Float0To1();
-    float s0 = sqrtf(a);
-    float s1 = sqrtf(1.0f - a);
-    float t0 = BSRandom::FloatTwoPi();
-    float t1 = BSRandom::FloatTwoPi();
+    float s = BSRandom::Float0To1();
+    float s0 = sqrtf(s);
+    float s1 = sqrtf(1.0f - s);
+    float theta1 = BSRandom::FloatTwoPi();
+    float theta2 = BSRandom::FloatTwoPi();
     Quaternion q;
-    q.w = cosf(t1) * s0;
-    q.x = sinf(t0) * s1;
-    q.y = cosf(t0) * s1;
-    q.z = sinf(t1) * s0;
+    q.w = cosf(theta2) * s0;
+    q.x = sinf(theta1) * s1;
+    q.y = cosf(theta1) * s1;
+    q.z = sinf(theta2) * s0;
     return q;
 }
 

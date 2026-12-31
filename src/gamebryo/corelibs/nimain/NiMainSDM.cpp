@@ -298,12 +298,12 @@ extern NiTAbstractPoolAllocator<uint64_t>::AllocNode* NiTAbstractPoolAllocator_u
 template <>
 void NiTAbstractPoolAllocator<uint64_t>::_SDMShutdown()
 {
-    AllocNode* block = NiTAbstractPoolAllocator_unsigned_int64_ms_pkBlockHeader;
-    while (block)
+    AllocNode* pkCurr = NiTAbstractPoolAllocator_unsigned_int64_ms_pkBlockHeader;
+    while (pkCurr)
     {
-        AllocNode* next = block->m_pkNext;
-        GetMemoryManager().Deallocate(block, false);
-        block = next;
+        AllocNode* pkNext = pkCurr->m_pkNext;
+        GetMemoryManager().Deallocate(pkCurr, false);
+        pkCurr = pkNext;
     }
     NiTAbstractPoolAllocator_unsigned_int64_ms_pkBlockHeader = 0;
     NiTAbstractPoolAllocator_unsigned_int64_ms_pkFreeMem = 0;
@@ -341,12 +341,12 @@ extern Node_141bc6720* NiTAbstractPoolAllocatorSingleThread_unsigned_int64_ms_pk
 // Frees every node of the list and leaves it empty.
 void NiTAbstractPoolAllocatorSingleThread_unsigned_int64_SDMShutdown()
 {
-    Node_141bc6720* node = NiTAbstractPoolAllocatorSingleThread_unsigned_int64_ms_pkBlockHeader;
-    while (node)
+    Node_141bc6720* pkCurr = NiTAbstractPoolAllocatorSingleThread_unsigned_int64_ms_pkBlockHeader;
+    while (pkCurr)
     {
-        Node_141bc6720* next = node->next;
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), node, false);
-        node = next;
+        Node_141bc6720* pkNext = pkCurr->next;
+        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), pkCurr, false);
+        pkCurr = pkNext;
     }
     NiTAbstractPoolAllocatorSingleThread_unsigned_int64_ms_pkBlockHeader = NULL;
     NiTAbstractPoolAllocatorSingleThread_unsigned_int64_ms_pkFreeMem = NULL;

@@ -46,11 +46,11 @@ void MagicTarget_UpdateTarget(void*, float);
 
 uint32_t NonActorMagicTarget_AddTarget(void* object)
 {
-    uint8_t result = MagicTarget_AddTarget(object);
-    if (result != 0) {
+    uint8_t bresult = MagicTarget_AddTarget(object);
+    if (bresult != 0) {
         MagicTarget_UpdateTarget(object, 1.0f);
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x140c78430  game/magic/NonActorMagicTarget.cpp:66

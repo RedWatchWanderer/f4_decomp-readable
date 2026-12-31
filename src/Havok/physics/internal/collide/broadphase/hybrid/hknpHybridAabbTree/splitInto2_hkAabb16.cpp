@@ -50,28 +50,28 @@ void splitInto2(const Aabb &centerSpace, Aabb *leafVolumes, int *&idxArray, int 
                 int &numChildrenRight) {
     setEmpty(leftCSpace);
     setEmpty(rightCSpace);
-    unsigned extent[3], center[3];
-    getCenter(centerSpace, center);
-    extent[0] = centerSpace.m_max[0] - centerSpace.m_min[0];
-    extent[1] = centerSpace.m_max[1] - centerSpace.m_min[1];
-    extent[2] = centerSpace.m_max[2] - centerSpace.m_min[2];
-    int majorAxis = extent[0] < extent[1];
-    if (extent[majorAxis] < extent[2])
+    unsigned extentV[3], centerV[3];
+    getCenter(centerSpace, centerV);
+    extentV[0] = centerSpace.m_max[0] - centerSpace.m_min[0];
+    extentV[1] = centerSpace.m_max[1] - centerSpace.m_min[1];
+    extentV[2] = centerSpace.m_max[2] - centerSpace.m_min[2];
+    int majorAxis = extentV[0] < extentV[1];
+    if (extentV[majorAxis] < extentV[2])
         majorAxis = 2;
-    unsigned split = center[majorAxis];
+    unsigned center = centerV[majorAxis];
     int c;
-    if (extent[majorAxis] > 1) {
+    if (extentV[majorAxis] > 1) {
         int right = leafStartIdx + numLeaves - 1;
         int l = leafStartIdx;
         do {
-            unsigned leftCenter[3], rightCenter[3];
-            scanSide<1>(l, leafVolumes, idxArray, leftCSpace, leftCenter, majorAxis, split);
-            scanSide<-1>(right, leafVolumes, idxArray, rightCSpace, rightCenter, majorAxis, split);
+            unsigned centerL[3], centerR[3];
+            scanSide<1>(l, leafVolumes, idxArray, leftCSpace, centerL, majorAxis, center);
+            scanSide<-1>(right, leafVolumes, idxArray, rightCSpace, centerR, majorAxis, center);
             if (l >= right)
                 break;
             hkMath::swap(idxArray[l], idxArray[right]);
-            includePoint(leftCSpace, rightCenter);
-            includePoint(rightCSpace, leftCenter);
+            includePoint(leftCSpace, centerR);
+            includePoint(rightCSpace, centerL);
             ++l;
             --right;
         } while (l <= right);

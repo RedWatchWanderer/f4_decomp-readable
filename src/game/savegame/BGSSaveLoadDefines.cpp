@@ -20,11 +20,11 @@ void BGSSaveLoadGame_SaveGameWarningFunction(Log* log, const char* format, va_li
 // Logs a message on channel 6 and to the open log, if any.
 void SaveGameWarning(const char* format, ...)
 {
-    va_list args;
-    va_start(args, format);
-    BSCoreMessage_DoWarning(WARN_SAVELOAD, format, &args);
+    va_list varArgs;
+    va_start(varArgs, format);
+    BSCoreMessage_DoWarning(WARN_SAVELOAD, format, &varArgs);
     if (pSaveLoadGame)
-        BGSSaveLoadGame_SaveGameWarningFunction(pSaveLoadGame, format, args);
+        BGSSaveLoadGame_SaveGameWarningFunction(pSaveLoadGame, format, varArgs);
 }
 
 // @f4 0x140cd9e00  game/savegame/BGSSaveLoadDefines.cpp:41
@@ -160,15 +160,15 @@ uint32_t LoadGameSizeFromBuffer_char_uint(const void* source, uint32_t* destinat
 // 4 below 2^30, and 0 when the value does not fit.  src: reasoned name
 int GetPackedUIntSize(unsigned int value)
 {
-    int size = 0;
+    int isize = 0;
     if (value < 0x40) {
-        size = 1;
+        isize = 1;
     } else if (value < 0x4000) {
-        size = 2;
+        isize = 2;
     } else if (value < 0x40000000) {
-        size = 4;
+        isize = 4;
     }
-    return size;
+    return isize;
 }
 
 // @f4 0x140cd9ff0  game/savegame/BGSSaveLoadDefines.cpp:253

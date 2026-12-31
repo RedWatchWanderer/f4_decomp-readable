@@ -96,17 +96,17 @@ void* BGSPrimitive_CreateEllipsoid(const NiPoint3& extents, const NiColorA& colo
 
 extern "C" void* BGSPrimitive_CreateAbstract(int eType, const NiPoint3& aRadii, const NiColorA& aColor)
 {
-    void* result = 0;
+    void* pret = 0;
     switch (eType) {
     case BGSPrimitive::PRIMITIVE_BOX: {
         NiPoint3 extents;
         extents.x = aRadii.x * 2.0f;
         extents.y = aRadii.y * 2.0f;
         extents.z = aRadii.z * 2.0f;
-        result = BGSPrimitive_CreateBox(extents, aColor); break;
+        pret = BGSPrimitive_CreateBox(extents, aColor); break;
     }
     case BGSPrimitive::PRIMITIVE_SPHERE:
-        result = BGSPrimitive_CreateSphere(aRadii.x, aColor); break;
+        pret = BGSPrimitive_CreateSphere(aRadii.x, aColor); break;
     case BGSPrimitive::PRIMITIVE_PLANE: {
         NiPoint2 initial;
         initial.x = aRadii.x;
@@ -114,21 +114,21 @@ extern "C" void* BGSPrimitive_CreateAbstract(int eType, const NiPoint3& aRadii, 
         NiPoint2 extents = initial;
         extents.x = extents.x * 2.0f;
         extents.y = extents.y * 2.0f;
-        result = BGSPrimitive_CreatePlane(extents, aColor); break;
+        pret = BGSPrimitive_CreatePlane(extents, aColor); break;
     }
     case BGSPrimitive::PRIMITIVE_LINE:
-        result = BGSPrimitive_CreateLine(aRadii.x, aColor); break;
+        pret = BGSPrimitive_CreateLine(aRadii.x, aColor); break;
     case BGSPrimitive::PRIMITIVE_ELLIPSOID: {
         NiPoint3 extents;
         extents.x = aRadii.x * 2.0f;
         extents.y = aRadii.y * 2.0f;
         extents.z = aRadii.z * 2.0f;
-        result = BGSPrimitive_CreateEllipsoid(extents, aColor); break;
+        pret = BGSPrimitive_CreateEllipsoid(extents, aColor); break;
     }
     default:
         break;
     }
-    return result;
+    return pret;
 }
 }   // namespace ns_BGSPrimitive_CreateAbstract
 
@@ -709,16 +709,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSPortalSharedNode_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

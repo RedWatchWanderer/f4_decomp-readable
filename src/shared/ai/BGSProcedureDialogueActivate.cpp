@@ -401,11 +401,11 @@ struct BGSProcessContext {
 
 extern "C" void BGSProcedureDialogueActivate_InitActorLocation(BGSProcedureDialogueActivate* self, BGSProcessContext& arContext, void* arVisitor)
 {
-    Inner* inner = arContext.rExecState;
-    if (inner->ptr == nullptr) {
+    Inner* rexecState = arContext.rExecState;
+    if (rexecState->ptr == nullptr) {
         self->vtable->func48(self);
     }
-    void* ptr = inner->ptr;
+    void* ptr = rexecState->ptr;
     if (ptr != nullptr) {
         BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, ptr);
     }

@@ -47,7 +47,7 @@ bool TESSpellList::AddSpell(SpellItem* apSpellIn) {
         }
         if (found)
             return false;
-        bool append = true;
+        bool bexpandarray = true;
         if (!data)
             data = new SpellData();
         else if (data->spells) {
@@ -55,20 +55,20 @@ bool TESSpellList::AddSpell(SpellItem* apSpellIn) {
                 if (!data->spells[i]) {
                     data->spells[i] = apSpellIn;
                     i = data->count;
-                    append = false;
+                    bexpandarray = false;
                 }
             }
         }
-        if (append) {
-            SpellItem** slots = new (spellArray) SpellItem*[data->count + 1];
+        if (bexpandarray) {
+            SpellItem** ppnewspells = new (spellArray) SpellItem*[data->count + 1];
             if (data->spells) {
                 for (unsigned i = 0; i < data->count; ++i)
-                    slots[i] = data->spells[i];
+                    ppnewspells[i] = data->spells[i];
             }
-            slots[data->count] = apSpellIn;
+            ppnewspells[data->count] = apSpellIn;
             SpellItem** old = data->spells;
             spellMemory().MemoryManager_Deallocate(old, false);
-            data->spells = slots;
+            data->spells = ppnewspells;
             ++data->count;
         }
         return true;

@@ -68,38 +68,38 @@ bool fanWriteFgFile(const std::string &fname, const FanFgFileDataS &fgData) {
     if (!bfile.openForOverwrite(fname))
         return false;
     unsigned residuals = static_cast<unsigned>(fgData.residualCtrls.size());
-    bool detailTexture = fgData.detailTexJpeg.size() != 0;
-    if (!writeCoordData(&bfile, fgData.egmKey, fgData.egtKey, residuals, detailTexture ? 1 : 0,
+    bool hasDetailImg = fgData.detailTexJpeg.size() != 0;
+    if (!writeCoordData(&bfile, fgData.egmKey, fgData.egtKey, residuals, hasDetailImg ? 1 : 0,
                         &fgData.coord[0][0], &fgData.coord[0][1], &fgData.coord[1][0],
                         &fgData.coord[1][1]))
         return false;
     std::vector<short> tmpVect;
     if (residuals) {
-        for (unsigned i = 0; i < residuals; ++i) {
+        for (unsigned ii = 0; ii < residuals; ++ii) {
             for (int row = 0; row < 2; ++row) {
                 for (int col = 0; col < 2; ++col) {
-                    unsigned count = fgData.residualCtrls[i].resMode[row][col].ncols;
-                    if (count != fgData.coord[row][col].nrows)
+                    unsigned sz = fgData.residualCtrls[ii].resMode[row][col].ncols;
+                    if (sz != fgData.coord[row][col].nrows)
                         fr2Assert("FanFgFile.cpp", 679);
-                    if (count != fgData.coord[row][col].nrows) {
+                    if (sz != fgData.coord[row][col].nrows) {
                         futSetLastError(FutInvalidData, fname);
                         return false;
                     }
-                    tmpVect.resize(count);
-                    for (unsigned j = 0; j < count; ++j) {
-                        short &dest = tmpVect[j];
-                        const float sample = fgData.residualCtrls[i].sampleValue(row, col, j);
+                    tmpVect.resize(sz);
+                    for (unsigned pp = 0; pp < sz; ++pp) {
+                        short &dest = tmpVect[pp];
+                        const float sample = fgData.residualCtrls[ii].sampleValue(row, col, pp);
                         dest = quantize(sample);
                     }
-                    if (!FutBinaryFileC_write(&bfile, tmpVect.data(), sizeof(short), count))
+                    if (!FutBinaryFileC_write(&bfile, tmpVect.data(), sizeof(short), sz))
                         return false;
                 }
             }
-            if (!FutBinaryFileC_write(&bfile, &fgData.residualCtrls[i].resOffset, sizeof(float), 1))
+            if (!FutBinaryFileC_write(&bfile, &fgData.residualCtrls[ii].resOffset, sizeof(float), 1))
                 return false;
         }
     }
-    if (detailTexture) {
+    if (hasDetailImg) {
         unsigned bufferSize = static_cast<unsigned>(fgData.detailTexJpeg.size());
         if (!FutBinaryFileC_write(&bfile, &bufferSize, sizeof(bufferSize), 1))
             return false;

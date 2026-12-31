@@ -46,16 +46,16 @@ void BSMeshCombiner_AddLODTriShape(BSMeshCombiner* a, BSMeshLODTriShape* apShape
 {
     int addindex = -1;
     uint16_t total = 0;
-    uint32_t i = 0;
-    while (i < 3) {
-        uint32_t count = apShape->counts[i];
-        if (count != 0) {
-            BSMeshCombiner_AddTriShape(a, apShape, abPreserveMarkers, total, (int)count, i, apRootLeafAnim, &addindex);
+    uint32_t l = 0;
+    while (l < 3) {
+        uint32_t uicount = apShape->counts[l];
+        if (uicount != 0) {
+            BSMeshCombiner_AddTriShape(a, apShape, abPreserveMarkers, total, (int)uicount, l, apRootLeafAnim, &addindex);
         }
-        uint16_t c = (uint16_t)count;
+        uint16_t c = (uint16_t)uicount;
         c = (uint16_t)(c + c * 2);
         total = (uint16_t)(total + c);
-        ++i;
+        ++l;
     }
 }
 }   // namespace ns_BSMeshCombiner_AddLODTriShape
@@ -432,10 +432,10 @@ void BSTBTreePolicy_ClearEachImpl_BSTriShape(void* self, void* arFunctor, bool a
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_BSTriShape(self, base + 0x10, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x30);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x30);
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
@@ -451,10 +451,10 @@ void BSTBTreePolicy_ClearEachImpl_MeshOffsetsEntry(void* self, void* arg, bool f
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_MeshOffsetsEntry(self, base + 0x10, arg, freeNodes);
     if (freeNodes) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x40);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x40);
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
@@ -482,25 +482,25 @@ extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node
 // Recursively releases a node and its children, either freeing or recycling it.
 void BSTBTreePolicy_ClearNode_BSTriShape(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* node = *appNode;
-    if (node != 0) {
-        unsigned int count = node->count;
-        if (count != 0) {
-            TreeNode** child = node->children;
+    TreeNode* pnode = *appNode;
+    if (pnode != 0) {
+        unsigned int uientry = pnode->count;
+        if (uientry != 0) {
+            TreeNode** ppcurr = pnode->children;
             do {
-                BSTBTreePolicy_ClearNode_BSTriShape(owner, child, arFunctor, abFreeMemory);
-                ++child;
-                --count;
-            } while (count != 0);
-            BSTBTreePolicy_ClearNode_BSTriShape(owner, child, arFunctor, abFreeMemory);
+                BSTBTreePolicy_ClearNode_BSTriShape(owner, ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
+                --uientry;
+            } while (uientry != 0);
+            BSTBTreePolicy_ClearNode_BSTriShape(owner, ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(owner, node);
+            BSTObjectArenaScrapAlloc_Deallocate(owner, pnode);
             owner->total -= 6;
         } else {
-            node->children[0] = owner->free_list;
-            node->count = 0;
-            owner->free_list = node;
+            pnode->children[0] = owner->free_list;
+            pnode->count = 0;
+            owner->free_list = pnode;
         }
     }
     *appNode = 0;
@@ -532,26 +532,26 @@ struct Tree {
 };
 
 void Tree::BSTBTreePolicy_ClearNode_MeshOffsetsEntry(Node*& appNode, void* arFunctor, bool abFreeMemory) {
-    Node* node = appNode;
-    if (node != nullptr) {
-        uint32_t n = node->count;
-        if (n != 0) {
-            Node** p = node->children;
+    Node* pnode = appNode;
+    if (pnode != nullptr) {
+        uint32_t uientry = pnode->count;
+        if (uientry != 0) {
+            Node** p = pnode->children;
             do {
                 BSTBTreePolicy_ClearNode_MeshOffsetsEntry(*p, arFunctor, abFreeMemory);
                 ++p;
-            } while (--n != 0);
+            } while (--uientry != 0);
             BSTBTreePolicy_ClearNode_MeshOffsetsEntry(*p, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, node);
+            BSTObjectArenaScrapAlloc_Deallocate(this, pnode);
             cap -= 4;
             appNode = nullptr;
             return;
         }
-        node->next = freeList;
-        node->count = 0;
-        freeList = node;
+        pnode->next = freeList;
+        pnode->count = 0;
+        freeList = pnode;
         appNode = nullptr;
         return;
     }
@@ -1131,18 +1131,18 @@ int BSMeshCombiner_lambda_54fc6ccb_operator_call(TraversalVisitor* visitor, Trav
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         result = BSMeshCombiner_lambda_54fc6ccb_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(child, visitor);
                 }
             }
@@ -1184,21 +1184,21 @@ int BSMeshCombiner_lambda_3b1d1956_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BSMeshCombiner_lambda_3b1d1956_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            econtrol = BSMeshCombiner_lambda_3b1d1956_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->AsNode()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956
 
@@ -2405,17 +2405,17 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_BSTriShape(void* pool)
 {
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
+    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    if (presult != nullptr) {
         *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x30);
+            *reinterpret_cast<void**>(presult + 0x30);
     } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
+        presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
         *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
     }
-    *reinterpret_cast<void**>(node + 0x30) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
-    return node;
+    *reinterpret_cast<void**>(presult + 0x30) = nullptr;
+    *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_BSTriShape
 
@@ -2424,17 +2424,17 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_MeshOffsetsEntry(void* pool)
 {
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
+    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    if (presult != nullptr) {
         *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x40);
+            *reinterpret_cast<void**>(presult + 0x40);
     } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
+        presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
         *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 4;
     }
-    *reinterpret_cast<void**>(node + 0x40) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
-    return node;
+    *reinterpret_cast<void**>(presult + 0x40) = nullptr;
+    *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
+    return presult;
 }
 
 // @f4 0x142841100  bscore/BSTScatterTable.h:148

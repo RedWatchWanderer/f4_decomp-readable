@@ -1099,12 +1099,12 @@ struct tagRECT {
 
 void BSShaderManager_SetLoadedRange(tagRECT* apLoadedRect)
 {
-    int halfWidth = (apLoadedRect->right - apLoadedRect->left) / 2;
+    int lhalfWidth = (apLoadedRect->right - apLoadedRect->left) / 2;
     int halfHeight = (apLoadedRect->top - apLoadedRect->bottom) / 2;
 
-    BSShaderManager_St_LoadedRange_r = (float)apLoadedRect->left + (float)halfWidth;
+    BSShaderManager_St_LoadedRange_r = (float)apLoadedRect->left + (float)lhalfWidth;
     BSShaderManager_St_LoadedRange_g = (float)apLoadedRect->bottom + (float)halfHeight;
-    BSShaderManager_St_LoadedRange_b = (float)halfWidth;
+    BSShaderManager_St_LoadedRange_b = (float)lhalfWidth;
     BSShaderManager_St_LoadedRange_a = (float)halfHeight;
 }
 
@@ -1206,22 +1206,22 @@ extern uint8_t BSGrassShaderProperty_ms_RTTI;
 
 void BSShaderManager_RecursiveSetForcedDarkness(Parent* apObj, float afForcedDarkness)
 {
-    Holder* holder = apObj->IsGeometry();
-    if (holder)
+    Holder* pgeom = apObj->IsGeometry();
+    if (pgeom)
     {
-        FloatTarget* target = holder->target;
-        if (target)
+        FloatTarget* pshprop = pgeom->target;
+        if (pshprop)
         {
-            if (target->GetRTTI() == &BSLightingShaderProperty_ms_RTTI || target->GetRTTI() == &BSGrassShaderProperty_ms_RTTI)
-                target->value = afForcedDarkness;
+            if (pshprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI || pshprop->GetRTTI() == &BSGrassShaderProperty_ms_RTTI)
+                pshprop->value = afForcedDarkness;
         }
     }
 
     if (apObj->unk20())
     {
-        for (uint32_t index = 0; index < apObj->childCount; ++index)
+        for (uint32_t i = 0; i < apObj->childCount; ++i)
         {
-            Parent* child = apObj->children[index];
+            Parent* child = apObj->children[i];
             if (child)
                 BSShaderManager_RecursiveSetForcedDarkness(child, afForcedDarkness);
         }
@@ -1250,8 +1250,8 @@ inline float TangentOf(float angle) {
 
 // Sets the field-of-view scale: tan of half the new angle relative to the reference half angle.
 void BSShaderManager::SetFOV(float fieldOfView) {
-    float halfAngle = fieldOfView * 0.5f * real_3c8efa2e;
-    BSParticleShader_fFOVAdjust = TangentOf(halfAngle) / TangentOf(real_3f278d36);
+    float a = fieldOfView * 0.5f * real_3c8efa2e;
+    BSParticleShader_fFOVAdjust = TangentOf(a) / TangentOf(real_3f278d36);
 }
 
 
@@ -1884,18 +1884,18 @@ int DoAddToInstanceMap_operator_call(TraversalVisitor* visitor, TraversalNode* n
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         result = DoAddToInstanceMap_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(child, visitor);
                 }
             }
@@ -1987,21 +1987,21 @@ int SetExternalEmittanceFunctor_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = SetExternalEmittanceFunctor_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            econtrol = SetExternalEmittanceFunctor_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->AsNode()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor
 
@@ -2393,16 +2393,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSInstanceGroup_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2430,16 +2430,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSShader_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2788,19 +2788,19 @@ public:
 // src: PC_PDB_2019 0x1427d8b90
 BSVisit::BSVisitControl SetExternalEmittanceFunctor::operator()(BSGeometry* apGeometry)
 {
-    BSShaderProperty* pShader = apGeometry->shaderProperty;
-    if (pShader && (pShader->flags & 0x20000000) > 0)
+    BSShaderProperty* pshaderProperty = apGeometry->shaderProperty;
+    if (pshaderProperty && (pshaderProperty->flags & 0x20000000) > 0)
     {
-        if (pShader->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
+        if (pshaderProperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
         {
-            ((BSLightingShaderProperty*)pShader)->ReplaceEmitColor(pEmitColor);
+            ((BSLightingShaderProperty*)pshaderProperty)->ReplaceEmitColor(pEmitColor);
         }
-        else if (pShader->GetRTTI() == &BSEffectShaderProperty_ms_RTTI)
+        else if (pshaderProperty->GetRTTI() == &BSEffectShaderProperty_ms_RTTI)
         {
             NiColor* color = pEmitColor;
-            pShader->pEmitColor = color;
-            pShader->SetFlag(0x3e, color == 0);
-            pShader->emitMultiple = 0x7fffffff;
+            pshaderProperty->pEmitColor = color;
+            pshaderProperty->SetFlag(0x3e, color == 0);
+            pshaderProperty->emitMultiple = 0x7fffffff;
         }
     }
     return BSVisit::BSVC_CONTINUE;
@@ -3331,18 +3331,18 @@ struct UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntryKernel::GetNewEntry(UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* entries)
 {
-    UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* entry = nullptr;
+    UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x1427d94c0  bscore/BSTScatterTable.h:148

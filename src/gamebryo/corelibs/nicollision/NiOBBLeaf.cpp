@@ -186,10 +186,10 @@ int Node::NiOBBLeaf_FindCollisions(Node* pTestNode,NiAVObject* pkRoot0,NiAVObjec
     if(!bounds.NiOBBox_TestIntersection(pTestNode->bounds))return 0;
     if(!pTestNode->isLeaf()) {
         if(iTestMaxDepth && (pTestNode->childA || pTestNode->childB)) {
-            int result=NiOBBLeaf_FindCollisions(pTestNode->childA,pkRoot0,pkRoot1,pkObj0,pkObj1,iMaxDepth,iTestMaxDepth-1,uiChangeStamp0,uiChangeStamp1,bCollision);
-            if(result>=1)return result;
-            result=NiOBBLeaf_FindCollisions(pTestNode->childB,pkRoot0,pkRoot1,pkObj0,pkObj1,iMaxDepth,iTestMaxDepth-1,uiChangeStamp0,uiChangeStamp1,bCollision);
-            if(result>=1)return result;
+            int ret=NiOBBLeaf_FindCollisions(pTestNode->childA,pkRoot0,pkRoot1,pkObj0,pkObj1,iMaxDepth,iTestMaxDepth-1,uiChangeStamp0,uiChangeStamp1,bCollision);
+            if(ret>=1)return ret;
+            ret=NiOBBLeaf_FindCollisions(pTestNode->childB,pkRoot0,pkRoot1,pkObj0,pkObj1,iMaxDepth,iTestMaxDepth-1,uiChangeStamp0,uiChangeStamp1,bCollision);
+            if(ret>=1)return ret;
             return 0;
         }
         return NiOBBNode_BoxBoxCollision(pTestNode,pkRoot0,pkRoot1,pkObj0,pkObj1,bCollision);
@@ -248,17 +248,17 @@ void NiOBBLeaf::ComputeBarycenter(const NiPoint3& v0, const NiPoint3& v1, const 
 {
     NiPoint3 firstEdge = v0 - v2;
     NiPoint3 secondEdge = v1 - v2;
-    NiPoint3 toPoint = p - v2;
+    NiPoint3 e2 = p - v2;
 
-    float firstSquared = firstEdge * firstEdge;
-    float edgeProduct = firstEdge * secondEdge;
-    float secondSquared = secondEdge * secondEdge;
-    float alongFirst = toPoint * firstEdge;
-    float alongSecond = toPoint * secondEdge;
-    float inverseDeterminant = 1.0f / (firstSquared * secondSquared - edgeProduct * edgeProduct);
+    float fM00 = firstEdge * firstEdge;
+    float fM01 = firstEdge * secondEdge;
+    float fM11 = secondEdge * secondEdge;
+    float fR0 = e2 * firstEdge;
+    float fR1 = e2 * secondEdge;
+    float fInvdet = 1.0f / (fM00 * fM11 - fM01 * fM01);
 
-    pCenter[0] = inverseDeterminant * (secondSquared * alongFirst - edgeProduct * alongSecond);
-    pCenter[1] = inverseDeterminant * (firstSquared * alongSecond - edgeProduct * alongFirst);
+    pCenter[0] = fInvdet * (fM11 * fR0 - fM01 * fR1);
+    pCenter[1] = fInvdet * (fM00 * fR1 - fM01 * fR0);
     pCenter[2] = 1.0f - pCenter[0] - pCenter[1];
 }
 }   // namespace ns_NiOBBLeaf_ComputeBarycenter
@@ -321,15 +321,15 @@ protected:
 int NiOBBLeaf::FindIntersection(const NiPoint3* pVer0[3], const NiPoint3* pVer1[3], const NiPoint3& V, float fDT,
                                 float& fTMin, NiPoint3& pmin)
 {
-    NiPoint3 firstSide = *pVer1[1] - *pVer1[0];
-    NiPoint3 secondSide = *pVer1[2] - *pVer1[0];
-    NiPoint3 N = firstSide.Cross(secondSide);
-    float constant = N * *pVer1[0];
+    NiPoint3 edge0 = *pVer1[1] - *pVer1[0];
+    NiPoint3 edge1 = *pVer1[2] - *pVer1[0];
+    NiPoint3 N = edge0.Cross(edge1);
+    float fC = N * *pVer1[0];
 
     int result = 0;
-    result |= TestEdgeTri(*pVer0[0], *pVer0[1], pVer1, N, constant, V, fDT, fTMin, pmin);
-    result |= TestEdgeTri(*pVer0[0], *pVer0[2], pVer1, N, constant, V, fDT, fTMin, pmin);
-    result |= TestEdgeTri(*pVer0[1], *pVer0[2], pVer1, N, constant, V, fDT, fTMin, pmin);
+    result |= TestEdgeTri(*pVer0[0], *pVer0[1], pVer1, N, fC, V, fDT, fTMin, pmin);
+    result |= TestEdgeTri(*pVer0[0], *pVer0[2], pVer1, N, fC, V, fDT, fTMin, pmin);
+    result |= TestEdgeTri(*pVer0[1], *pVer0[2], pVer1, N, fC, V, fDT, fTMin, pmin);
 
     return result;
 }
@@ -378,10 +378,10 @@ int NiOBBLeaf::FindIntersection(NiOBBLeaf* pLeaf0, NiOBBLeaf* pLeaf1, float& fT,
     const NiOBBRoot& root = *pLeaf0->m_box.m_pRoot;
     NiPoint3 v0;
     v0.x = root.m_velocity.x;
-    const NiPoint3& velocity = pLeaf1->m_box.m_pRoot->m_velocity;
+    const NiPoint3& V1 = pLeaf1->m_box.m_pRoot->m_velocity;
     v0.y = root.m_velocity.y;
     v0.z = root.m_velocity.z;
-    const NiPoint3 v1 = velocity;
+    const NiPoint3 v1 = V1;
     const float dt0 = root.m_fDeltaTime;
     NiPoint3 V = v0 - v1;
     int hit0 = TestMotion(pLeaf0->m_pWorldVertex, pLeaf1->m_pWorldVertex, V, dt0, fT0, p0);
@@ -394,7 +394,7 @@ int NiOBBLeaf::FindIntersection(NiOBBLeaf* pLeaf0, NiOBBLeaf* pLeaf1, float& fT,
         if (hit1) {
             if (!(fT0 > fT1)) {
                 fT = fT0;
-                CopyPoint(p, velocity);
+                CopyPoint(p, V1);
                 p *= fT0;
                 p += p0;
             } else {
@@ -405,7 +405,7 @@ int NiOBBLeaf::FindIntersection(NiOBBLeaf* pLeaf0, NiOBBLeaf* pLeaf1, float& fT,
             }
         } else {
             fT = fT0;
-            CopyPoint(p, velocity);
+            CopyPoint(p, V1);
             p *= fT0;
             p += p0;
         }

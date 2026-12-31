@@ -18,10 +18,10 @@ public:
 
 // src: PC_PDB_2019 0x1402933e0
 float TESRegionNoiseFunction::SmoothedNoise(int aiX, int aiY, float (*NoiseFunc)(int, int)) {
-    float fCorners = (NoiseFunc(aiX - 1, aiY - 1) + NoiseFunc(aiX + 1, aiY - 1) + NoiseFunc(aiX - 1, aiY + 1) + NoiseFunc(aiX + 1, aiY + 1)) / 16.0f;
-    float fSides = (NoiseFunc(aiX - 1, aiY) + NoiseFunc(aiX + 1, aiY) + NoiseFunc(aiX, aiY - 1) + NoiseFunc(aiX, aiY + 1)) / 8.0f;
-    float fCenter = NoiseFunc(aiX, aiY) / 4.0f;
-    return fCorners + fSides + fCenter;
+    float fcorners = (NoiseFunc(aiX - 1, aiY - 1) + NoiseFunc(aiX + 1, aiY - 1) + NoiseFunc(aiX - 1, aiY + 1) + NoiseFunc(aiX + 1, aiY + 1)) / 16.0f;
+    float fsides = (NoiseFunc(aiX - 1, aiY) + NoiseFunc(aiX + 1, aiY) + NoiseFunc(aiX, aiY - 1) + NoiseFunc(aiX, aiY + 1)) / 8.0f;
+    float fcenter = NoiseFunc(aiX, aiY) / 4.0f;
+    return fcorners + fsides + fcenter;
 }
 }   // namespace ns_TESRegionNoiseFunction_SmoothedNoise
 
@@ -44,12 +44,12 @@ private:
 float TESRegionNoiseFunction::InterpolatedNoise(float afX, float afY, float (*NoiseFunc)(int, int))
 {
     int iX = (int)afX / 64;
-    int iY = (int)afY / 64;
-    float fFracX = (afX - (float)(iX * 64)) / 64.0f;
-    float fV1 = SmoothedNoise(iX, iY, NoiseFunc);
-    float fV2 = SmoothedNoise(iX + 64, iY, NoiseFunc);
-    float fV3 = SmoothedNoise(iX, iY + 64, NoiseFunc);
-    return CosineInterpolate(CosineInterpolate(fV1, fV2, fFracX), CosineInterpolate(fV3, SmoothedNoise(iX + 64, iY + 64, NoiseFunc), fFracX), (afY - (float)(iY * 64)) / 64.0f);
+    int iyTest = (int)afY / 64;
+    float fxFrac = (afX - (float)(iX * 64)) / 64.0f;
+    float fsmooth1 = SmoothedNoise(iX, iyTest, NoiseFunc);
+    float fsmooth2 = SmoothedNoise(iX + 64, iyTest, NoiseFunc);
+    float fsmooth3 = SmoothedNoise(iX, iyTest + 64, NoiseFunc);
+    return CosineInterpolate(CosineInterpolate(fsmooth1, fsmooth2, fxFrac), CosineInterpolate(fsmooth3, SmoothedNoise(iX + 64, iyTest + 64, NoiseFunc), fxFrac), (afY - (float)(iyTest * 64)) / 64.0f);
 }
 }   // namespace ns_TESRegionNoiseFunction_InterpolatedNoise
 
@@ -58,9 +58,9 @@ float TESRegionNoiseFunction::InterpolatedNoise(float afX, float afY, float (*No
 // Returns a repeatable pseudo-random value from 0 to 1 for a lattice point.
 float IntegerNoise1(int x, int y)
 {
-    int n = x + y * 41;
-    n = (n << 13) ^ n;
-    return static_cast<float>((n * (n * n * 15731 + 789221) + -771171059) & 0x7fffffff) * 9.313225746154785e-10f;
+    int itemp = x + y * 41;
+    itemp = (itemp << 13) ^ itemp;
+    return static_cast<float>((itemp * (itemp * itemp * 15731 + 789221) + -771171059) & 0x7fffffff) * 9.313225746154785e-10f;
 }
 
 // @f4 0x1402936e0  shared/regions/TESRegionNoiseFunction.cpp:178
@@ -68,9 +68,9 @@ float IntegerNoise1(int x, int y)
 // Returns a repeatable pseudo-random value from 0 to 1 for a lattice point.
 float IntegerNoise2(int x, int y)
 {
-    int n = x + y * 43;
-    n = (n << 13) ^ n;
-    return static_cast<float>((n * (n * n * 16931 + 787547) + -777451125) & 0x7fffffff) * 9.313281257306016e-10f;
+    int itemp = x + y * 43;
+    itemp = (itemp << 13) ^ itemp;
+    return static_cast<float>((itemp * (itemp * itemp * 16931 + 787547) + -777451125) & 0x7fffffff) * 9.313281257306016e-10f;
 }
 
 // @f4 0x140293720  shared/regions/TESRegionNoiseFunction.cpp:192
@@ -78,18 +78,18 @@ float IntegerNoise2(int x, int y)
 // Returns a repeatable pseudo-random value from 0 to 1 for a lattice point.
 float IntegerNoise3(int x, int y)
 {
-    int n = x + y * 61;
-    n = (n << 13) ^ n;
-    return static_cast<float>((n * (n * n * 15217 + 786553) + -777471469) & 0x7fffffff) * 9.313393389831504e-10f;
+    int itemp = x + y * 61;
+    itemp = (itemp << 13) ^ itemp;
+    return static_cast<float>((itemp * (itemp * itemp * 15217 + 786553) + -777471469) & 0x7fffffff) * 9.313393389831504e-10f;
 }
 
 // @f4 0x140293760  shared/regions/TESRegionNoiseFunction.cpp:206
 // src: reasoned name, the integer lattice noise beside TESRegionNoiseFunction
 float RegionLatticeNoise(int aiX, int aiY)
 {
-    int n = aiX + aiY * 57;
-    n = (n << 13) ^ n;
-    return ((n * (n * n * 14423 + 781211) - 777449287) & 0x7fffffff) * (1.0f / 1073714432.0f);
+    int itemp = aiX + aiY * 57;
+    itemp = (itemp << 13) ^ itemp;
+    return ((itemp * (itemp * itemp * 14423 + 781211) - 777449287) & 0x7fffffff) * (1.0f / 1073714432.0f);
 }
 
 // @f4 0x140293800  shared/regions/TESRegionNoiseFunction.cpp:68
@@ -175,15 +175,15 @@ float TESRegionNoiseFunction::GetValue(float x, float y, bool interpolate, bool 
     const float thirdScale = 9.31339339e-10f;
     const float fourthScale = 9.31346333e-10f;
 
-    float total = 0.0f;
-    for (unsigned short octave = 0; octave < octaveCount; ++octave) {
-        const float frequency = powf(2.0f, static_cast<float>(octave));
-        const float amplitude = powf(static_cast<float>(amplitudeBase), static_cast<float>(octave));
+    float ftotal = 0.0f;
+    for (unsigned short i = 0; i < octaveCount; ++i) {
+        const float frequency = powf(2.0f, static_cast<float>(i));
+        const float amplitude = powf(static_cast<float>(amplitudeBase), static_cast<float>(i));
         // Only the configured lattice variants contribute to the sum.
-        switch (octave) {
+        switch (i) {
         case 4:
             if (interpolate) {
-                total += InterpolatedNoise(x * frequency, y * frequency, TESRegionNoiseFunction_GetBasicNoise4) * amplitude;
+                ftotal += InterpolatedNoise(x * frequency, y * frequency, TESRegionNoiseFunction_GetBasicNoise4) * amplitude;
             } else {
                 const float scaledY = y * frequency;
                 const unsigned int gridX = static_cast<unsigned int>(static_cast<int>(x * frequency));
@@ -216,16 +216,16 @@ float TESRegionNoiseFunction::GetValue(float x, float y, bool interpolate, bool 
                     const float corners =
                         (FourthOctave::ScaleHash(northwest, fourthScale) + FourthOctave::ScaleHash(northeast, fourthScale)
                          + FourthOctave::ScaleHash(southwest, fourthScale) + FourthOctave::ScaleHash(southeast, fourthScale)) / 16.0f;
-                    total += (sides + corners + FourthOctave::ScaleHash(center, fourthScale) / 4.0f) * amplitude;
+                    ftotal += (sides + corners + FourthOctave::ScaleHash(center, fourthScale) / 4.0f) * amplitude;
                 } else {
-                    total += FourthOctave::Sample(gridX, static_cast<unsigned int>(static_cast<int>(scaledY)), fourthScale)
+                    ftotal += FourthOctave::Sample(gridX, static_cast<unsigned int>(static_cast<int>(scaledY)), fourthScale)
                         * amplitude;
                 }
             }
             break;
         case 3:
             if (interpolate) {
-                total += InterpolatedNoise(x * frequency, y * frequency, TESRegionNoiseFunction_GetBasicNoise3) * amplitude;
+                ftotal += InterpolatedNoise(x * frequency, y * frequency, TESRegionNoiseFunction_GetBasicNoise3) * amplitude;
             } else {
                 const float scaledY = y * frequency;
                 const unsigned int gridX = static_cast<unsigned int>(static_cast<int>(x * frequency));
@@ -258,16 +258,16 @@ float TESRegionNoiseFunction::GetValue(float x, float y, bool interpolate, bool 
                     const float corners =
                         (ThirdOctave::ScaleHash(northeast, thirdScale) + ThirdOctave::ScaleHash(northwest, thirdScale)
                          + ThirdOctave::ScaleHash(southwest, thirdScale) + ThirdOctave::ScaleHash(southeast, thirdScale)) / 16.0f;
-                    total += (sides + corners + ThirdOctave::ScaleHash(center, thirdScale) / 4.0f) * amplitude;
+                    ftotal += (sides + corners + ThirdOctave::ScaleHash(center, thirdScale) / 4.0f) * amplitude;
                 } else {
-                    total += ThirdOctave::Sample(gridX, static_cast<unsigned int>(static_cast<int>(scaledY)), thirdScale)
+                    ftotal += ThirdOctave::Sample(gridX, static_cast<unsigned int>(static_cast<int>(scaledY)), thirdScale)
                         * amplitude;
                 }
             }
             break;
         case 2:
             if (interpolate) {
-                total += InterpolatedNoise(x * frequency, y * frequency, TESRegionNoiseFunction_GetBasicNoise2) * amplitude;
+                ftotal += InterpolatedNoise(x * frequency, y * frequency, TESRegionNoiseFunction_GetBasicNoise2) * amplitude;
             } else {
                 const float scaledY = y * frequency;
                 const unsigned int gridX = static_cast<unsigned int>(static_cast<int>(x * frequency));
@@ -302,16 +302,16 @@ float TESRegionNoiseFunction::GetValue(float x, float y, bool interpolate, bool 
                         (SecondOctave::ScaleHash(east, secondScale) + SecondOctave::ScaleHash(west, secondScale) +
                          SecondOctave::ScaleHash(north, secondScale) + SecondOctave::ScaleHash(south, secondScale)) /
                         8.0f;
-                    total += (corners + sides + SecondOctave::ScaleHash(center, secondScale) / 4.0f) * amplitude;
+                    ftotal += (corners + sides + SecondOctave::ScaleHash(center, secondScale) / 4.0f) * amplitude;
                 } else {
-                    total += SecondOctave::Sample(gridX, static_cast<unsigned int>(static_cast<int>(scaledY)), secondScale)
+                    ftotal += SecondOctave::Sample(gridX, static_cast<unsigned int>(static_cast<int>(scaledY)), secondScale)
                         * amplitude;
                 }
             }
             break;
         case 1:
             if (interpolate) {
-                total += InterpolatedNoise(x * frequency, y * frequency, TESRegionNoiseFunction_GetBasicNoise1) * amplitude;
+                ftotal += InterpolatedNoise(x * frequency, y * frequency, TESRegionNoiseFunction_GetBasicNoise1) * amplitude;
             } else {
                 const float scaledY = y * frequency;
                 const unsigned int gridX = static_cast<unsigned int>(static_cast<int>(x * frequency));
@@ -346,16 +346,16 @@ float TESRegionNoiseFunction::GetValue(float x, float y, bool interpolate, bool 
                         (FirstOctave::ScaleHash(east, firstScale) + FirstOctave::ScaleHash(west, firstScale) +
                          FirstOctave::ScaleHash(north, firstScale) + FirstOctave::ScaleHash(south, firstScale)) /
                         8.0f;
-                    total += (corners + sides + FirstOctave::ScaleHash(center, firstScale) / 4.0f) * amplitude;
+                    ftotal += (corners + sides + FirstOctave::ScaleHash(center, firstScale) / 4.0f) * amplitude;
                 } else {
-                    total += FirstOctave::Sample(gridX, static_cast<unsigned int>(static_cast<int>(scaledY)), firstScale)
+                    ftotal += FirstOctave::Sample(gridX, static_cast<unsigned int>(static_cast<int>(scaledY)), firstScale)
                         * amplitude;
                 }
             }
             break;
         }
     }
-    return total / static_cast<float>(octaveCount);
+    return ftotal / static_cast<float>(octaveCount);
 }
 
 // @f4 0x140294430

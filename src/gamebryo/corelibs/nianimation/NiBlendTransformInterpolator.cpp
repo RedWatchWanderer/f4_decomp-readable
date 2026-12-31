@@ -189,15 +189,15 @@ bool NiBlendTransformInterpolator_BlendValues(NiBlendTransformInterpolator* inte
 // stores its value directly; several are weighted and blended; the time is remembered either way.
 bool Update(NiBlendTransformInterpolator* interpolator, float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue)
 {
-    bool result = false;
+    bool bReturnValue = false;
     if (interpolator->m_ucInterpCount == 1) {
-        result = NiBlendTransformInterpolator_StoreSingleValue(interpolator, fTime, pkInterpTarget, kValue);
+        bReturnValue = NiBlendTransformInterpolator_StoreSingleValue(interpolator, fTime, pkInterpTarget, kValue);
     } else if (interpolator->m_ucInterpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        result = NiBlendTransformInterpolator_BlendValues(interpolator, fTime, pkInterpTarget, kValue);
+        bReturnValue = NiBlendTransformInterpolator_BlendValues(interpolator, fTime, pkInterpTarget, kValue);
     }
     interpolator->m_fLastTime = fTime;
-    return result;
+    return bReturnValue;
 }
 }   // namespace ns_NiBlendTransformInterpolator_Update_NiQuatTransform
 

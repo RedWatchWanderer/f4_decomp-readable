@@ -339,13 +339,13 @@ void ImageSpaceEffectHUDGlass_Setup(ImageSpaceEffectHUDGlass* apArg1, void* apMa
     ImageSpaceEffect_SetEffectCount(apArg1, 8);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&apArg1->m40, 4);
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0, 0x9d, 0, 1, -1);
-    void* result4 = ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 1, 0 + 0x66, 2, 0, -1);
+    void* pdownparam = ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 1, 0 + 0x66, 2, 0, -1);
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 2, 0x9e, 3, 2, -1);
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 3, 0x9f, 2, 3, -1);
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 4, 0x9c, 1, 0, 2);
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 5, 0 + 0x48, 0, 1, -1);
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 7, 0xce, 0, -1, -1);
-    ImageSpaceShaderParam_SetPixelConstant_3(result4, 0 + 2, fDownSample1024, 0 + 0x40);
+    ImageSpaceShaderParam_SetPixelConstant_3(pdownparam, 0 + 2, fDownSample1024, 0 + 0x40);
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_Setup
 
@@ -599,9 +599,9 @@ bool ImageSpaceEffectHUDGlass::UpdateParams(ImageSpaceEffectParam* apParam)
     pTextures[1]->GetDimensions(iwidth, iheight);
     fSrcWidth = fOne / static_cast<float>(iwidth);
     fSrcHeight = fOne / static_cast<float>(iheight);
-    ImageSpaceShaderParam* param = pShaderParams[1];
-    param->SetPixelConstant(1, fSrcWidth, fSrcHeight, fZero, fZero);
-    param->SetPixelConstant(0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 2.0f / (static_cast<float>(iwidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio),
+    ImageSpaceShaderParam* pparam = pShaderParams[1];
+    pparam->SetPixelConstant(1, fSrcWidth, fSrcHeight, fZero, fZero);
+    pparam->SetPixelConstant(0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 2.0f / (static_cast<float>(iwidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio),
                             2.0f / (static_cast<float>(iheight) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
 
     pTextures[2]->GetDimensions(iwidth, iheight);

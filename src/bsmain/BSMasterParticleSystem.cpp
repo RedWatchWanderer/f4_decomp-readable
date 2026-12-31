@@ -930,9 +930,9 @@ public:
 // Whether one of the particle system's controllers is exactly a multi-target emitter controller.
 bool BSMasterParticleSystem::IsMasterParticleSystem(NiParticles* apSystem)
 {
-    for (NiTimeController* controller = apSystem->GetControllers(); controller; controller = controller->GetNext())
+    for (NiTimeController* pcurTimeCtlr = apSystem->GetControllers(); pcurTimeCtlr; pcurTimeCtlr = pcurTimeCtlr->GetNext())
     {
-        if (NiObject::IsExactKindOf(&BSPSysMultiTargetEmitterCtlr_ms_RTTI, controller))
+        if (NiObject::IsExactKindOf(&BSPSysMultiTargetEmitterCtlr_ms_RTTI, pcurTimeCtlr))
             return true;
     }
     return false;
@@ -1124,14 +1124,14 @@ unsigned int ArrayPartitionRecursive_NiPointer_SortFunctor(SortedRange* range, v
 void ArrayQuickSortRecursive_NiPointer_SortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_NiPointer_SortFunctor(range, items, low, high);
-        if (split != 0) {
-            ArrayQuickSortRecursive_NiPointer_SortFunctor(range, items, low, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_NiPointer_SortFunctor(range, items, low, high);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_NiPointer_SortFunctor(range, items, low, pivotPosition - 1);
         }
-        if (split >= range->count - 1) {
+        if (pivotPosition >= range->count - 1) {
             break;
         }
-        low = split + 1;
+        low = pivotPosition + 1;
     }
 }
 
@@ -1287,18 +1287,18 @@ int FindNiParticlesFunctor_operator_call(TraversalVisitor* visitor, TraversalNod
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(TraversalNode* node, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (node) {
         result = FindNiParticlesFunctor_operator_call(visitor, node);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+            TraversalChildren* pnode = node->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(child, visitor);
                 }
             }

@@ -329,7 +329,7 @@ struct BSInputEventReceiver
 
 void BSInputEventQueue::RestartTimeCount(BSInputEventReceiver& output)
 {
-    ScopedReadLock lock((void*)&InputLock);
+    ScopedReadLock readLock((void*)&InputLock);
 
     output.uiCurrInputTimeCount = uiEventTimeCounter;
 }
@@ -345,10 +345,10 @@ struct BSInputEventQueue {
     void BSInputEventQueue_AddButtonEvent(unsigned int a, int b, int c, float d, float e);
 };
 void BSInputEventQueue::BSInputEventQueue_AddButtonEvent(unsigned int aeDevice, int aDeviceID, int aiButtonID, float afValue, float afHeldDownSecs) {
-    Cmd* cmd = BSInputEventQueue_GetCachedEvent_ButtonEvent(IET_BUTTON, pool, 0x1e);
-    if (cmd) {
-        cmd->ButtonEvent_Init(aeDevice, aDeviceID, aiButtonID, afValue, afHeldDownSecs);
-        BSInputEventQueue_PushOntoInputQueue(cmd);
+    Cmd* pevent = BSInputEventQueue_GetCachedEvent_ButtonEvent(IET_BUTTON, pool, 0x1e);
+    if (pevent) {
+        pevent->ButtonEvent_Init(aeDevice, aDeviceID, aiButtonID, afValue, afHeldDownSecs);
+        BSInputEventQueue_PushOntoInputQueue(pevent);
     }
 }
 }   // namespace ns_BSInputEventQueue_AddButtonEvent
@@ -373,12 +373,12 @@ struct Node {
 
 extern "C" void BSInputEventQueue_AddCharEvent(BSInputEventQueue* self, uint32_t auiChar)
 {
-    Node* node = static_cast<Node*>(BSInputEventQueue_GetCachedEvent_CharacterEvent(self, 3, &self->unk788, 0xF));
-    if (node != nullptr) {
-        node->f28 = auiChar;
-        node->f08 = 0;
-        node->f24 = 0;
-        BSInputEventQueue_PushOntoInputQueue(self, node);
+    Node* pevent = static_cast<Node*>(BSInputEventQueue_GetCachedEvent_CharacterEvent(self, 3, &self->unk788, 0xF));
+    if (pevent != nullptr) {
+        pevent->f28 = auiChar;
+        pevent->f08 = 0;
+        pevent->f24 = 0;
+        BSInputEventQueue_PushOntoInputQueue(self, pevent);
     }
 }
 }   // namespace ns_BSInputEventQueue_AddCharEvent
@@ -392,10 +392,10 @@ extern "C" void BSInputEventQueue_PushOntoInputQueue(void* self, void* a2);
 
 extern "C" void BSInputEventQueue_AddMouseMoveEvent(BSInputEventQueue* self, int aDeviceID, int aiInputX, int aiInputY)
 {
-    void* result = BSInputEventQueue_GetCachedEvent_MouseMoveEvent(self, IET_MOUSE_MOVE, (uint8_t*)self + 0xa58, 3);
-    if (result != nullptr) {
-        MouseMoveEvent_Init(result, aDeviceID, aiInputX, aiInputY);
-        BSInputEventQueue_PushOntoInputQueue(self, result);
+    void* pevent = BSInputEventQueue_GetCachedEvent_MouseMoveEvent(self, IET_MOUSE_MOVE, (uint8_t*)self + 0xa58, 3);
+    if (pevent != nullptr) {
+        MouseMoveEvent_Init(pevent, aDeviceID, aiInputX, aiInputY);
+        BSInputEventQueue_PushOntoInputQueue(self, pevent);
     }
 }
 }   // namespace ns_BSInputEventQueue_AddMouseMoveEvent
@@ -419,11 +419,11 @@ struct BSInputEventQueue_AddCursorMoveEvent_Queue
 
 void BSInputEventQueue_AddCursorMoveEvent_Queue::BSInputEventQueue_AddCursorMoveEvent(int32_t a, int32_t b, int32_t c)
 {
-    BSInputEventQueue_AddCursorMoveEvent_Entry* entry = BSInputEventQueue_GetCachedEvent_CursorMoveEvent(IET_CURSOR_MOVE, pool, 3);
-    if (entry)
+    BSInputEventQueue_AddCursorMoveEvent_Entry* pevent = BSInputEventQueue_GetCachedEvent_CursorMoveEvent(IET_CURSOR_MOVE, pool, 3);
+    if (pevent)
     {
-        entry->CursorMoveEvent_Init(a, b, c);
-        BSInputEventQueue_PushOntoInputQueue(entry);
+        pevent->CursorMoveEvent_Init(a, b, c);
+        BSInputEventQueue_PushOntoInputQueue(pevent);
     }
 }
 
@@ -443,11 +443,11 @@ void BSInputEventQueue_PushOntoInputQueue(BSInputEventQueue* owner, Item* item);
 
 void BSInputEventQueue::AddThumbstickEvent(int aDeviceID, int aeID, float afXValue, float afYValue, int aePrevDir, int aeCurrDir)
 {
-    Item* item = BSInputEventQueue_GetCachedEvent_ThumbstickEvent(this, IET_THUMBSTICK, unkBD8, 6);
-    if (item)
+    Item* pevent = BSInputEventQueue_GetCachedEvent_ThumbstickEvent(this, IET_THUMBSTICK, unkBD8, 6);
+    if (pevent)
     {
-        ThumbstickEvent_Init(item, aDeviceID, aeID, afXValue, afYValue, aePrevDir, aeCurrDir);
-        BSInputEventQueue_PushOntoInputQueue(this, item);
+        ThumbstickEvent_Init(pevent, aDeviceID, aeID, afXValue, afYValue, aePrevDir, aeCurrDir);
+        BSInputEventQueue_PushOntoInputQueue(this, pevent);
     }
 }
 }   // namespace ns_BSInputEventQueue_AddThumbstickEvent
@@ -485,13 +485,13 @@ struct BSInputEventQueue {
 // Takes a free device-connect event (type 5) from the three-entry pool, fills it and queues it.
 void BSInputEventQueue::AddConnectEvent(uint32_t aeDevice, int32_t aDeviceID, bool abConnected)  // src: reasoned name
 {
-    DeviceConnectEvent* event = GetCachedEvent(IET_DEVICE_CONNECT, GetConnectEvents(), 3);
-    if (event) {
-        event->device = aeDevice;
-        event->deviceID = aDeviceID;
-        event->connected = abConnected;
-        event->handled = 0;
-        BSInputEventQueue_PushOntoInputQueue(event);
+    DeviceConnectEvent* pevent = GetCachedEvent(IET_DEVICE_CONNECT, GetConnectEvents(), 3);
+    if (pevent) {
+        pevent->device = aeDevice;
+        pevent->deviceID = aDeviceID;
+        pevent->connected = abConnected;
+        pevent->handled = 0;
+        BSInputEventQueue_PushOntoInputQueue(pevent);
     }
 }
 }   // namespace ns_BSInputEventQueue_AddConnectEvent
@@ -539,14 +539,14 @@ void BSInputEventQueue_PushOntoInputQueue(BSInputEventQueue*, Result0*);
 
 void BSInputEventQueue::AddKinectEvent(unsigned __int64 astrEventName, unsigned __int64 astrHeard)
 {
-	Result0* kinectEvent = BSInputEventQueue_GetCachedEvent_KinectEvent(this, IET_KINECT, &ke18, 3);
-	if (kinectEvent)
+	Result0* pevent = BSInputEventQueue_GetCachedEvent_KinectEvent(this, IET_KINECT, &ke18, 3);
+	if (pevent)
 	{
-	kinectEvent->u24 = 0;
-	BSFixedString_operator_assign(&kinectEvent->k28, astrEventName);
-	BSFixedString_operator_assign(&kinectEvent->k38, astrHeard);
-	kinectEvent->u34 = 0;
-	BSInputEventQueue_PushOntoInputQueue(this, kinectEvent);
+	pevent->u24 = 0;
+	BSFixedString_operator_assign(&pevent->k28, astrEventName);
+	BSFixedString_operator_assign(&pevent->k38, astrHeard);
+	pevent->u34 = 0;
+	BSInputEventQueue_PushOntoInputQueue(this, pevent);
 	}
 }
 }   // namespace ns_BSInputEventQueue_AddKinectEvent
@@ -584,15 +584,15 @@ static inline bool ShouldAdvance(InputEvent* cur, uint32_t* time) {
 }
 
 InputEvent* BSInputEventQueue::BSInputEventQueue_GetQueueHead(uint32_t& arTimeCount) {
-    ReadGuard guard(&lock);
+    ReadGuard readLock(&lock);
 
-    InputEvent* cur = pQueueHead;
-    while (ShouldAdvance(cur, &arTimeCount))
-        cur = cur->pNext;
+    InputEvent* pcurrEvent = pQueueHead;
+    while (ShouldAdvance(pcurrEvent, &arTimeCount))
+        pcurrEvent = pcurrEvent->pNext;
 
     arTimeCount = uiCount;
 
-    return cur;
+    return pcurrEvent;
 }
 }   // namespace ns_BSInputEventQueue_GetQueueHead
 

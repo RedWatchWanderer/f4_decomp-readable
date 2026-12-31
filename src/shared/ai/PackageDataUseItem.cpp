@@ -80,16 +80,16 @@ class TESUseItemPackageData : public TESPackageData
 
 bool TESUseItemPackageData::Compare(TESPackageData* apCompare)
 {
-    TESUseItemPackageData* pkOther = dynamic_cast<TESUseItemPackageData*>(apCompare);
-    if (!pkOther)
+    TESUseItemPackageData* pcomp = dynamic_cast<TESUseItemPackageData*>(apCompare);
+    if (!pcomp)
         return true;
 
     if (m_pkLocation)
     {
-        if (m_pkLocation->PackageLocation_Compare(pkOther->m_pkLocation))
+        if (m_pkLocation->PackageLocation_Compare(pcomp->m_pkLocation))
             return true;
     }
-    else if (pkOther->m_pkLocation)
+    else if (pcomp->m_pkLocation)
     {
         return true;
     }

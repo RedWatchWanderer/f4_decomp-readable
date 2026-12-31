@@ -21,10 +21,10 @@ float BSTableCurve::GetSample(float afWeight) const
         afWeight = 0.0f;
     if (afWeight == 1.0f)
         return pfTableA[uiTableSize - 1];
-    const float fPosition = static_cast<float>(uiTableSize - 1) * afWeight;
-    const float fFloor = Floor(fPosition);
-    const unsigned int uiIndex = static_cast<unsigned int>(fPosition);
-    const float fFraction = fPosition - fFloor;
+    const float findex = static_cast<float>(uiTableSize - 1) * afWeight;
+    const float fFloor = Floor(findex);
+    const unsigned int uiIndex = static_cast<unsigned int>(findex);
+    const float finterp = findex - fFloor;
     const float fLow = pfTableA[uiIndex];
-    return (pfTableA[uiIndex + 1] - fLow) * fFraction + fLow;
+    return (pfTableA[uiIndex + 1] - fLow) * finterp + fLow;
 }

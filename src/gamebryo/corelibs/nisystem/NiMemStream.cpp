@@ -162,11 +162,11 @@ public:
 
 void NiMemStream::Seek(int64_t iNumBytes)
 {
-    int64_t target = static_cast<int64_t>(position) + iNumBytes;
-    if (target >= 0 && static_cast<size_t>(target) < size)
+    int64_t iValue = static_cast<int64_t>(position) + iNumBytes;
+    if (iValue >= 0 && static_cast<size_t>(iValue) < size)
     {
-        position = target;
-        absoluteCurrentPos = target;
+        position = iValue;
+        absoluteCurrentPos = iValue;
     }
 }
 }   // namespace ns_NiMemStream_Seek
@@ -225,9 +225,9 @@ struct NiMemStream {
 
 extern "C" uint64_t NiMemStream_DoRead(NiMemStream* self, void* pBuffer, uint64_t uiBytes)
 {
-    uint64_t avail = self->m_uiEnd - self->m_uiPos;
-    if (uiBytes > avail) {
-        uiBytes = avail;
+    uint64_t uiUnreadBytes = self->m_uiEnd - self->m_uiPos;
+    if (uiBytes > uiUnreadBytes) {
+        uiBytes = uiUnreadBytes;
     }
     void* src = reinterpret_cast<void*>(self->m_pBuffer + self->m_uiPos);
     memcpy_s(pBuffer, uiBytes, src, uiBytes);
@@ -266,14 +266,14 @@ size_t NiMemStream::DoWrite(const void* pBuffer, size_t uiBytes)
     if (m_bUserMemory)
         return 0;
 
-    size_t uiRemaining = m_uiAllocSize - m_uiPos;
-    if (uiBytes > uiRemaining)
+    size_t uiUnwrittenBytes = m_uiAllocSize - m_uiPos;
+    if (uiBytes > uiUnwrittenBytes)
     {
         size_t uiNewSize;
-        if (uiBytes <= m_uiAllocSize + uiRemaining)
+        if (uiBytes <= m_uiAllocSize + uiUnwrittenBytes)
             uiNewSize = m_uiAllocSize * 2;
         else
-            uiNewSize = m_uiAllocSize - uiRemaining + uiBytes;
+            uiNewSize = m_uiAllocSize - uiUnwrittenBytes + uiBytes;
 
         char* pNewBuffer = (char*)NiMalloc(uiNewSize);
         memcpy_s(pNewBuffer, m_uiEnd, m_pBuffer, m_uiEnd);

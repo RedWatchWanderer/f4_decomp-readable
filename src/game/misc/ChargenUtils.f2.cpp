@@ -75,7 +75,7 @@ bool ComputeEquilateralTriangleWeights(BarycentricWeights &weights, const Triang
         S2_ChargenUtils |= 1u << 5;
         new (&v1_ChargenUtils) TrianglePoint(apex - right);
     }
-    const TrianglePoint relative = point - right;
+    const TrianglePoint v2 = point - right;
     if (!(S2_ChargenUtils & (1u << 6))) {
         S2_ChargenUtils |= 1u << 6;
         fdot00 = v0_ChargenUtils.dot(v0_ChargenUtils);
@@ -84,18 +84,18 @@ bool ComputeEquilateralTriangleWeights(BarycentricWeights &weights, const Triang
         S2_ChargenUtils |= 1u << 7;
         fdot01 = v0_ChargenUtils.dot(v1_ChargenUtils);
     }
-    const float alongAcross = v0_ChargenUtils.dot(relative);
+    const float fdot02 = v0_ChargenUtils.dot(v2);
     if (!(S2_ChargenUtils & (1u << 8))) {
         S2_ChargenUtils |= 1u << 8;
         fdot11 = v1_ChargenUtils.dot(v1_ChargenUtils);
     }
-    const float alongUp = v1_ChargenUtils.dot(relative);
+    const float fdot12 = v1_ChargenUtils.dot(v2);
     if (!(S2_ChargenUtils & (1u << 9))) {
         S2_ChargenUtils |= 1u << 9;
         finvDenom = 1.0f / (fdot00 * fdot11 - fdot01 * fdot01);
     }
-    const float first = (fdot11 * alongAcross - fdot01 * alongUp) * finvDenom;
-    const float second = (fdot00 * alongUp - fdot01 * alongAcross) * finvDenom;
+    const float first = (fdot11 * fdot02 - fdot01 * fdot12) * finvDenom;
+    const float second = (fdot00 * fdot12 - fdot01 * fdot02) * finvDenom;
     weights.a = first;
     weights.b = second;
     weights.c = 1.0f - first - second;

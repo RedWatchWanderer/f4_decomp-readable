@@ -28,20 +28,20 @@ namespace StreamContactSolver
 	void calcLinearJac(const hkVector4f& comA, const hkRotationf& orientA, const hkVector4f& invInertiaA, const hkVector4f& comB, const hkRotationf& orientB, const hkVector4f& invInertiaB, const hkVector4f& position, const hkVector4f& direction, const hkSimdFloat32& effmFactor, hkVector4f* __restrict jacAngA, hkVector4f* __restrict jacAngB, hkSimdFloat32& jacEffm)
 	{
 		hkVector4f armB;
-		hkVector4f angAxisBL;
+		hkVector4f angAxisB;
 		hkVector4f armA;
 		armA.setSub(position, comA);
 		armB.setSub(position, comB);
-		hkVector4f angAxisAL;
-		angAxisAL.setCross(armA, direction);
-		angAxisBL.setCross(direction, armB);
 		hkVector4f angAxisA;
-		angAxisA._setRotatedInverseDir(orientA, angAxisAL);
-		hkVector4f angAxisB;
-		angAxisB._setRotatedInverseDir(orientB, angAxisBL);
-		*jacAngA = angAxisA;
-		if (N == 0) { *jacAngB = angAxisB; } else { jacAngB->setZero(); }
-		calcEffMass<N>(angAxisA, invInertiaA, angAxisB, invInertiaB, effmFactor, jacEffm);
+		angAxisA.setCross(armA, direction);
+		angAxisB.setCross(direction, armB);
+		hkVector4f angAxisAL;
+		angAxisAL._setRotatedInverseDir(orientA, angAxisA);
+		hkVector4f angAxisBL;
+		angAxisBL._setRotatedInverseDir(orientB, angAxisB);
+		*jacAngA = angAxisAL;
+		if (N == 0) { *jacAngB = angAxisBL; } else { jacAngB->setZero(); }
+		calcEffMass<N>(angAxisAL, invInertiaA, angAxisBL, invInertiaB, effmFactor, jacEffm);
 	}
 }
 

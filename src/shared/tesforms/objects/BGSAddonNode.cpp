@@ -230,8 +230,8 @@ void BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject(uns
 
 void BGSAddonNode_AddAttachedMasterParticleSystemsToManager(unsigned __int64 arRootNode)
 {
-	Result0* find = BSXFlags_Find();
-	Result0* v0 = find;
+	Result0* pbsx = BSXFlags_Find();
+	Result0* v0 = pbsx;
 	if (v0)
 	{
 	if (((unsigned char)(v0->u18 >> 4) & 1))
@@ -595,12 +595,12 @@ struct ScoredEntry
 // Orders the entries by rising score.
 int CompareScoredEntries(const ScoredEntry& arLeft, const ScoredEntry& arRight)
 {
-    int result = 0;
+    int iret = 0;
     if (arLeft.score > arRight.score)
-        result = 1;
+        iret = 1;
     else if (arLeft.score < arRight.score)
-        result = -1;
-    return result;
+        iret = -1;
+    return iret;
 }
 }   // namespace ns_BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds_ScoredEntry_SortFunctor
 
@@ -2692,18 +2692,18 @@ struct BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopi
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra(BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra
 

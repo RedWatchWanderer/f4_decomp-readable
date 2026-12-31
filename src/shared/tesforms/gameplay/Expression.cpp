@@ -419,10 +419,10 @@ extern "C" int (__cdecl* imp_strncmp)(const char*, const char*, size_t);
 
 int CExpression_GetOperator(void* unused, const char* name)
 {
-    size_t length = strlen(name);
-    for (int index = 0; index < 16; ++index) {
-        if (imp_strncmp(scriptOperators_0_pOperator_0[index], name, length) == 0)
-            return index;
+    size_t iLen = strlen(name);
+    for (int i = 0; i < 16; ++i) {
+        if (imp_strncmp(scriptOperators_0_pOperator_0[i], name, iLen) == 0)
+            return i;
     }
     return 16;
 }
@@ -434,7 +434,7 @@ namespace TESScript
 {
     bool IsAnInteger(char* apStr)
     {
-        bool valid = false;
+        bool bresult = false;
         if (apStr)
         {
             const char first = *apStr++;
@@ -444,17 +444,17 @@ namespace TESScript
                 if (ch || first != '-')
                 {
                     ++apStr;
-                    valid = true;
-                    while (valid && ch)
+                    bresult = true;
+                    while (bresult && ch)
                     {
                         if (ch < '0' || ch > '9')
-                            valid = false;
+                            bresult = false;
                         ch = *apStr++;
                     }
                 }
             }
         }
-        return valid;
+        return bresult;
     }
 }
 }   // namespace ns_TESScript_IsAnInteger
@@ -466,23 +466,23 @@ namespace TESScript
 // src: PC_PDB_2019 0x1404c5d20
 bool IsAFloat(char* apStr)
 {
-    bool valid = false;
+    bool bresult = false;
     if (apStr && ((*apStr >= '0' && *apStr <= '9') || *apStr == '-' || *apStr == '.') &&
         (apStr[1] || (*apStr != '-' && *apStr != '.'))) {
-        valid = true;
-        bool previousWasPoint = *apStr == '.';
+        bresult = true;
+        bool dot = *apStr == '.';
         char current = apStr[1];
         apStr += 2;
-        while (current && valid) {
-            if ((current >= '0' && current <= '9') || (current == '.' && !previousWasPoint)) {
-                previousWasPoint = current == '.';
+        while (current && bresult) {
+            if ((current >= '0' && current <= '9') || (current == '.' && !dot)) {
+                dot = current == '.';
                 current = *apStr++;
             } else {
-                valid = false;
+                bresult = false;
             }
         }
     }
-    return valid;
+    return bresult;
 }
 }
 }   // namespace ns_TESScript_IsAFloat

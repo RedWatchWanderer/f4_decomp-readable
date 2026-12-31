@@ -40,10 +40,10 @@ void hkbCharacter_setBehavior(void*, void*);
 
 void AnimationSpeedInformationUtils_SetupGraphForSpeedInformation(void* apArg1, void* apArg2)
 {
-    unsigned char tmp[224];
+    unsigned char tempCharacter[224];
     StackObj20 tmp2;
     StackObj30 tmp3;
-    unsigned char tmp4[96];
+    unsigned char context[96];
     tmp2.m4 = 0x1010100;
     tmp2.m8 = 0x0; tmp2.m8_hi = 0x1;
     tmp2.m0 = 0.0f;
@@ -51,12 +51,12 @@ void AnimationSpeedInformationUtils_SetupGraphForSpeedInformation(void* apArg1, 
     tmp2.mb = 0x0; tmp2.mb_hi = 0x0;
     tmp2.ma = 1;
     tmp3.m8 = apArg2;
-    hkbCharacter_ctor(tmp, apArg2);
-    hkbCharacter_setBehavior(tmp, apArg1);
-    hkbContext_ctor_hkbCharacter(tmp4, tmp, 0, 0);
-    BShkbUtils_GraphInspectionFromNode(&tmp2, &tmp3, tmp4, apArg1);
-    hkbContext_dtor(tmp4);
-    hkbCharacter_dtor(tmp);
+    hkbCharacter_ctor(tempCharacter, apArg2);
+    hkbCharacter_setBehavior(tempCharacter, apArg1);
+    hkbContext_ctor_hkbCharacter(context, tempCharacter, 0, 0);
+    BShkbUtils_GraphInspectionFromNode(&tmp2, &tmp3, context, apArg1);
+    hkbContext_dtor(context);
+    hkbCharacter_dtor(tempCharacter);
 }
 
 // @f4 0x141884030  bsanimation/AnimationSpeedInformationUtils.cpp:71

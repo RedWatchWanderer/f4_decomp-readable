@@ -302,11 +302,11 @@ struct TESObjectREFR { uint32_t pad; };
 
 TESObjectREFR* TESHavokUtilities_FindBodyIdRef(void* arWorld, hknpBodyId aBodyId)
 {
-    TESObjectREFR* result = nullptr;
-    BhkBody* body = (BhkBody*)bhkNPCollisionObject_Getbhk_hknpBSWorld(arWorld, &aBodyId);
-    if (body)
-        result = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(body->node);
-    return result;
+    TESObjectREFR* prefr = nullptr;
+    BhkBody* pcol = (BhkBody*)bhkNPCollisionObject_Getbhk_hknpBSWorld(arWorld, &aBodyId);
+    if (pcol)
+        prefr = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(pcol->node);
+    return prefr;
 }
 }   // namespace ns_TESHavokUtilities_FindBodyIdRef
 
@@ -954,13 +954,13 @@ unsigned char bhkNPCollisionObject_HasProperty_float(void*, int);
 
 float TESHavokUtilities_GetTelekinesisValue(void* apArg1)
 {
-    float tmp;
+    float fresult;
     __m128 zero = _mm_setzero_ps();
-    tmp = _mm_cvtss_f32(zero);
+    fresult = _mm_cvtss_f32(zero);
     if (apArg1 != 0 && (bhkNPCollisionObject_HasProperty_float(apArg1, 0xcb2f)) != 0)
     {
-        bhkNPCollisionObject_GetProperty_float(apArg1, 0xcb2f, &tmp);
-        return tmp;
+        bhkNPCollisionObject_GetProperty_float(apArg1, 0xcb2f, &fresult);
+        return fresult;
     }
     return _mm_cvtss_f32(zero);
 }
@@ -978,9 +978,9 @@ void TESHavokUtilities_PopTemporaryMass(Actor* actor)
 {
     if (actor && bhkNPCollisionObject_HasProperty_float(actor, 0xcb30))
     {
-        float value = 0.0f;
-        bhkNPCollisionObject_GetProperty_float(actor, 0xcb30, &value);
-        bhkNPCollisionObject_SetMass(actor, value);
+        float fmass = 0.0f;
+        bhkNPCollisionObject_GetProperty_float(actor, 0xcb30, &fmass);
+        bhkNPCollisionObject_SetMass(actor, fmass);
         bhkNPCollisionObject_RemoveProperty(actor, 0xcb30);
     }
 }
@@ -1024,10 +1024,10 @@ void bhkNPCollisionObject_GetProperty_unsigned_int(TESHavokUtilities_GetNonSelfD
 // Reads actor value 0xcb31 from the object when it has one, otherwise 0.
 uint32_t TESHavokUtilities_GetNonSelfDamagingThrownObjectSource(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* object)
 {
-    uint32_t value = 0;
+    uint32_t iresult = 0;
     if (object && bhkNPCollisionObject_HasProperty_unsigned_int(object, 0xcb31)) {
-        bhkNPCollisionObject_GetProperty_unsigned_int(object, 0xcb31, &value);
-        return value;
+        bhkNPCollisionObject_GetProperty_unsigned_int(object, 0xcb31, &iresult);
+        return iresult;
     }
     return 0;
 }
@@ -2380,9 +2380,9 @@ int Holder::TEShavokUtilities_lambda_622235e1_operator_call(Obj* apColObj)
 {
 	int value;
 	if (*bhkNPCollisionObject_GetBodyId(apColObj, &value) != 0x7fffffff) {
-		hknpBody* info = bhkNPCollisionObject_GetBody(apColObj);
-		if (info) {
-			uint32_t flags = info->m_flags;
+		hknpBody* pbody = bhkNPCollisionObject_GetBody(apColObj);
+		if (pbody) {
+			uint32_t flags = pbody->m_flags;
 			if (flags & 1)
 				++counts->c;
 			else if (flags & 4)
@@ -3373,12 +3373,12 @@ struct hknpBodyId
 // src: reasoned name
 unsigned int* hknpBodyManager_getProperty_unsigned_int(void* aOwner, hknpBodyId bodyId, unsigned short key)
 {
-    BitTable* table = (BitTable*)hkMapBase_getWithDefault_ushort((char*)aOwner + 0x48, key, 0);
+    BitTable* buf = (BitTable*)hkMapBase_getWithDefault_ushort((char*)aOwner + 0x48, key, 0);
     unsigned int* result = NULL;
     unsigned int index = bodyId.m_value;
-    if (table && table->m_uiCount > index
-        && ((table->m_pBits[(int)index >> 5] >> (index & 0x1F)) & 1) != 0)
-        result = &table->m_pEntries[index];
+    if (buf && buf->m_uiCount > index
+        && ((buf->m_pBits[(int)index >> 5] >> (index & 0x1F)) & 1) != 0)
+        result = &buf->m_pEntries[index];
     return result;
 }
 }   // namespace ns_hknpBodyManager_getProperty_unsigned_int
@@ -3522,10 +3522,10 @@ public:
     template<typename T>
     T* getProperty(hknpBodyId bodyId, hkUint16 key) const
     {
-        const PropertyBuffer* buffer = m_propertyMap.getWithDefault(key, 0);
-        if (buffer && static_cast<unsigned int>(buffer->m_occupancy.m_numBits) > bodyId.value() && buffer->m_occupancy.get(bodyId.value()))
+        const PropertyBuffer* buf = m_propertyMap.getWithDefault(key, 0);
+        if (buf && static_cast<unsigned int>(buf->m_occupancy.m_numBits) > bodyId.value() && buf->m_occupancy.get(bodyId.value()))
         {
-            return &static_cast<T*>(buffer->m_properties)[bodyId.value()];
+            return &static_cast<T*>(buf->m_properties)[bodyId.value()];
         }
         return 0;
     }
@@ -3599,9 +3599,9 @@ public:
     hkMapBase<unsigned short, PropertyBuffer*, hkMapOperations<unsigned short> > propertyMap;
 
     template<class T> T* getProperty(hknpBodyId bodyId, unsigned short key) const {
-        PropertyBuffer* buffer = propertyMap.getWithDefault(key, 0);
-        if (buffer && buffer->bitCount > bodyId.m_value && buffer->contains(bodyId.m_value))
-            return static_cast<T*>(buffer->values) + bodyId.m_value;
+        PropertyBuffer* buf = propertyMap.getWithDefault(key, 0);
+        if (buf && buf->bitCount > bodyId.m_value && buf->contains(bodyId.m_value))
+            return static_cast<T*>(buf->values) + bodyId.m_value;
         return 0;
     }
 };
@@ -3765,21 +3765,21 @@ extern char hkContainerHeapAllocator_s_alloc;
 
 void hknpBodyManager::hknpBodyManager_setProperty_unsigned_int(hknpBodyId bodyId, uint16_t key, const uint32_t* value)
 {
-    Chunk* chunk = hkMapBase_getWithDefault_ushort(&entries, key, 0);
-    if (!chunk) {
-        chunk = hknpBodyManager_PropertyBuffer_construct(4, m_bodies_m_capacityAndFlags & 0x3fffffff, 0);
-        hkMapBase_insert_ushort(&entries, &hkContainerHeapAllocator_s_alloc, key, chunk);
-    } else if ((uint32_t)bodyId.value >= chunk->size) {
-        Chunk* bigger = hknpBodyManager_PropertyBuffer_construct(4, m_bodies_m_capacityAndFlags & 0x3fffffff, chunk);
-        hknpBodyManager_PropertyBuffer_destruct(chunk);
-        chunk = bigger;
-        hkMapBase_insert_ushort(&entries, &hkContainerHeapAllocator_s_alloc, key, chunk);
+    Chunk* buf = hkMapBase_getWithDefault_ushort(&entries, key, 0);
+    if (!buf) {
+        buf = hknpBodyManager_PropertyBuffer_construct(4, m_bodies_m_capacityAndFlags & 0x3fffffff, 0);
+        hkMapBase_insert_ushort(&entries, &hkContainerHeapAllocator_s_alloc, key, buf);
+    } else if ((uint32_t)bodyId.value >= buf->size) {
+        Chunk* buf2 = hknpBodyManager_PropertyBuffer_construct(4, m_bodies_m_capacityAndFlags & 0x3fffffff, buf);
+        hknpBodyManager_PropertyBuffer_destruct(buf);
+        buf = buf2;
+        hkMapBase_insert_ushort(&entries, &hkContainerHeapAllocator_s_alloc, key, buf);
     }
     int64_t word = (int64_t)bodyId.value >> 5;
-    uint32_t* bits = chunk->bits;
+    uint32_t* bits = buf->bits;
     uint32_t mask = 1 << (bodyId.value & 0x1f);
     bits[word] |= mask;
-    chunk->values[(uint32_t)bodyId.value] = *value;
+    buf->values[(uint32_t)bodyId.value] = *value;
 }
 }   // namespace ns_hknpBodyManager_setProperty_unsigned_int
 
@@ -3838,9 +3838,9 @@ void hknpBodyManager::setProperty<float>(hknpBodyId bodyId, unsigned short key, 
         buf = PropertyBuffer::construct(sizeof(float), m_bodiesCapacityAndFlags & 0x3fffffff, nullptr);
         m_propertyMap.insert(hkContainerHeapAllocator_s_alloc, key, buf);
     } else if (bodyId.m_serialAndIndex >= buf->m_capacity) {
-        PropertyBuffer* newBuf = PropertyBuffer::construct(sizeof(float), m_bodiesCapacityAndFlags & 0x3fffffff, buf);
+        PropertyBuffer* buf2 = PropertyBuffer::construct(sizeof(float), m_bodiesCapacityAndFlags & 0x3fffffff, buf);
         PropertyBuffer::destruct(buf);
-        buf = newBuf;
+        buf = buf2;
         m_propertyMap.insert(hkContainerHeapAllocator_s_alloc, key, buf);
     }
 
@@ -3989,21 +3989,21 @@ public:
     template<typename T>
     void setProperty(hknpBodyId bodyId, hkUint16 key, const T& value)
     {
-        PropertyBuffer* buffer = m_propertyMap.getWithDefault(key, 0);
-        if (!buffer)
+        PropertyBuffer* buf = m_propertyMap.getWithDefault(key, 0);
+        if (!buf)
         {
-            buffer = PropertyBuffer::construct(sizeof(T), m_bodies.getCapacity(), 0);
-            m_propertyMap.insert(key, buffer);
+            buf = PropertyBuffer::construct(sizeof(T), m_bodies.getCapacity(), 0);
+            m_propertyMap.insert(key, buf);
         }
-        else if (bodyId.value() >= static_cast<unsigned int>(buffer->m_occupancy.m_numBits))
+        else if (bodyId.value() >= static_cast<unsigned int>(buf->m_occupancy.m_numBits))
         {
-            PropertyBuffer* newBuffer = PropertyBuffer::construct(sizeof(T), m_bodies.getCapacity(), buffer);
-            PropertyBuffer::destruct(buffer);
-            buffer = newBuffer;
-            m_propertyMap.insert(key, buffer);
+            PropertyBuffer* buf2 = PropertyBuffer::construct(sizeof(T), m_bodies.getCapacity(), buf);
+            PropertyBuffer::destruct(buf);
+            buf = buf2;
+            m_propertyMap.insert(key, buf);
         }
-        buffer->m_occupancy.set(bodyId.value());
-        static_cast<T*>(buffer->m_properties)[bodyId.value()] = value;
+        buf->m_occupancy.set(bodyId.value());
+        static_cast<T*>(buf->m_properties)[bodyId.value()] = value;
     }
 
     hknpWorld* m_world;

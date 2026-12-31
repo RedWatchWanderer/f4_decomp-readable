@@ -42,12 +42,12 @@ int* BSSocketError_FromPlatformCode(int* result, int socketResult);
 
 int* BSUDPSocket_Receive(Socket* socket, int* result, char* buffer, int bufferSize, int64_t* aruiBytesReceived, void* clientAddr)
 {
-    int fromLength = 0x10;
-    int count = recvfrom(socket->handle, buffer, bufferSize, 0, clientAddr, &fromLength);
-    BSSocketError_FromPlatformCode(result, count);
+    int len = 0x10;
+    int ires = recvfrom(socket->handle, buffer, bufferSize, 0, clientAddr, &len);
+    BSSocketError_FromPlatformCode(result, ires);
     int value = 0;
     if (BSSocketError_NONE == *result)
-        value = count;
+        value = ires;
     *aruiBytesReceived = value;
     return result;
 }

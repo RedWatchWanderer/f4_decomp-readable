@@ -1121,14 +1121,14 @@ template<> unsigned int hknpExternMeshShapeInternals::GetClosestPointsToConvexQu
 {
     hkSimdFloat32 threshold;
     threshold.setMax(hkSimdFloat32::getConstant<HK_QUADREAL_0>(), m_collector->m_earlyOutThreshold);
-    hkAabb targetAabbWS;
-    hkAabbUtil::calcAabb(m_targetToWorldWithScale, node.m_aabb, targetAabbWS);
+    hkAabb targetAabbWs;
+    hkAabbUtil::calcAabb(m_targetToWorldWithScale, node.m_aabb, targetAabbWs);
     hkVector4f center, halfExtent;
     m_queryAabb.getCenter(center);
     m_queryAabb.getHalfExtents(halfExtent);
     hkVector4f lower, upper;
-    lower.setSub(targetAabbWS.m_min, halfExtent);
-    upper.setAdd(targetAabbWS.m_max, halfExtent);
+    lower.setSub(targetAabbWs.m_min, halfExtent);
+    upper.setAdd(targetAabbWs.m_max, halfExtent);
     hkVector4f closest;
     closest.setMax(lower, center);
     closest.setMin(upper, closest);

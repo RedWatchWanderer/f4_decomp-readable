@@ -218,18 +218,18 @@ struct Cls {
 
 extern "C" void PathingCell_FixupNumericID(Cls* self, void* obj)
 {
-    uint32_t value = self->field10;
-    if (value != 0) {
+    uint32_t id = self->field10;
+    if (id != 0) {
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Fn)(void*, uint32_t*);
-        reinterpret_cast<Fn>(vtable[1])(obj, &value);
-        self->field10 = value;
+        reinterpret_cast<Fn>(vtable[1])(obj, &id);
+        self->field10 = id;
     } else {
-        value = self->field14;
+        id = self->field14;
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Fn)(void*, uint32_t*);
-        reinterpret_cast<Fn>(vtable[1])(obj, &value);
-        self->field14 = value;
+        reinterpret_cast<Fn>(vtable[1])(obj, &id);
+        self->field14 = id;
     }
 }
 
@@ -434,10 +434,10 @@ void TESObjectCELL_GetbhkWorld(void*);
 
 void PathingCell_GetBhkWorld(void)
 {
-    void* result = PathingCell_GetCell();
-    if (result != 0)
+    void* pcell = PathingCell_GetCell();
+    if (pcell != 0)
     {
-        TESObjectCELL_GetbhkWorld(result);
+        TESObjectCELL_GetbhkWorld(pcell);
     }
 }
 }   // namespace ns_PathingCell_GetBhkWorld
@@ -575,16 +575,16 @@ __forceinline const T* PathingCellCast(const BSTSmartPointer<BSPathingCell>& ars
 
 bool PathingCell::IsInSameSpace(const BSTSmartPointer<BSPathingCell>& aspOtherCell) const
 {
-    const PathingCell* pOther = PathingCellCast<PathingCell>(aspOtherCell);
-    bool bResult = pOther != 0;
-    if (bResult) {
+    const PathingCell* potherCell = PathingCellCast<PathingCell>(aspOtherCell);
+    bool bret = potherCell != 0;
+    if (bret) {
         if (!Info.uiWorldSpaceID) {
-            bResult = Info.uiCellID == pOther->Info.uiCellID;
+            bret = Info.uiCellID == potherCell->Info.uiCellID;
         } else {
-            bResult = Info.uiWorldSpaceID == pOther->Info.uiWorldSpaceID;
+            bret = Info.uiWorldSpaceID == potherCell->Info.uiWorldSpaceID;
         }
     }
-    return bResult;
+    return bret;
 }
 }   // namespace ns_PathingCell_IsInSameSpace
 
@@ -1249,20 +1249,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingCell(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingCell
 

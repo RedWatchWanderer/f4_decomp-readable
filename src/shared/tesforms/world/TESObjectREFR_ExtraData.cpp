@@ -181,9 +181,9 @@ void TESObjectREFR_GetOrientation(void *object, Buffer *buffer);
 float InteractionUtils_QUprightAngleCosine();
 
 bool TESObjectREFR_QIsUpright(void *object) {
-  Buffer buffer;
-  TESObjectREFR_GetOrientation(object, &buffer);
-  float value = buffer.value;
+  Buffer orient;
+  TESObjectREFR_GetOrientation(object, &orient);
+  float value = orient.value;
   float limit = InteractionUtils_QUprightAngleCosine();
   return value >= limit;
 }
@@ -1080,11 +1080,11 @@ extern bool TESObjectREFR_GetCurrentReceiverData(void *owner, UnitRangeQuery *qu
 // src: reasoned — returns the query's acceptance flag after a successful
 // unit-range query.
 bool QueryUnitRangeAcceptance(void *owner) {
-  bool result = false;
+  bool bactive = false;
   UnitRangeQuery receiverData = {0, 0.0f, real_3f800000, true, false};
   if (TESObjectREFR_GetCurrentReceiverData(owner, &receiverData))
-    result = receiverData.accepted;
-  return result;
+    bactive = receiverData.accepted;
+  return bactive;
 }
 }   // namespace ns_TESObjectREFR_GetReceiverActive
 
@@ -1101,10 +1101,10 @@ float RadioManager_QInvalidStation();
 float TESObjectREFR_GetReceiverFrequency(uint8_t* self)
 {
     uint64_t receiverData[3];
-    float invalidStation;
+    float fretval;
     float t1;
     bool currentReceiverData;
-    invalidStation = RadioManager_QInvalidStation();
+    fretval = RadioManager_QInvalidStation();
     t1 = real_3f800000;
     *(uint64_t*)(receiverData) = (uint64_t)0;
     *(uint8_t*)((uint8_t*)receiverData + 0x10) = (uint8_t)0x1; *(uint8_t*)(((uint8_t*)receiverData + 0x10) + 1) = (uint8_t)0x0;
@@ -1114,7 +1114,7 @@ float TESObjectREFR_GetReceiverFrequency(uint8_t* self)
     if (((uint8_t)currentReceiverData != (uint8_t)0x0)) {
         return *(float*)((uint8_t*)receiverData + 0x8);
     } else {
-        return invalidStation;
+        return fretval;
     }
 }
 }   // namespace ns_TESObjectREFR_GetReceiverFrequency
@@ -3402,9 +3402,9 @@ void* TESObjectREFR_GetLock(void*);
 
 void TESObjectREFR_GetLockLevel(TESObjectREFR* object)
 {
-    void* result = TESObjectREFR_GetLock(object);
-    if (result != 0) {
-        REFR_LOCK_GetLevel(result, object);
+    void* plock = TESObjectREFR_GetLock(object);
+    if (plock != 0) {
+        REFR_LOCK_GetLevel(plock, object);
     }
 }
 }   // namespace ns_TESObjectREFR_GetLockLevel
@@ -6547,9 +6547,9 @@ void TESObjectREFR_ExtraDataNS::AttachToParentPhysics(NiAVObject* apParent3D, Ni
 {
     if (bhkUtilFunctions::FindFirstCollisionObject(apChild3D)) {
         BSVisit_TraverseScenegraphNPCollision_lambda_bd2b512d(apChild3D, MotionTypeFunctor());
-        bhkNPCollisionObject* parentCollision = bhkUtilFunctions::FindFirstCollisionObject(apParent3D);
-        if (parentCollision) {
-            bhkUtilFunctions::SetLayerAndGroup(apChild3D, L_UNIDENTIFIED, parentCollision->GetCollisionFilterInfo().GetSystemGroup());
+        bhkNPCollisionObject* pparentColObj = bhkUtilFunctions::FindFirstCollisionObject(apParent3D);
+        if (pparentColObj) {
+            bhkUtilFunctions::SetLayerAndGroup(apChild3D, L_UNIDENTIFIED, pparentColObj->GetCollisionFilterInfo().GetSystemGroup());
         }
     }
 }
@@ -8427,16 +8427,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSXFlags_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -8830,19 +8830,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_uint_bool_BSTScatterTableScrapAllocator(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_bool_BSTScatterTableScrapAllocator
 
@@ -8869,18 +8869,18 @@ struct TESObjectREFRBoolEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 TESObjectREFRBoolEntry* TESObjectREFRBoolEntryKernel::BSTScatterTableKernel_GetNewEntry_TESObjectREFR_bool_BSTScatterTableScrapAllocator(TESObjectREFRBoolEntry* apTable)
 {
-    TESObjectREFRBoolEntry* entry = nullptr;
+    TESObjectREFRBoolEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectREFR_bool_BSTScatterTableScrapAllocator
 
@@ -9255,19 +9255,19 @@ void BSSimpleList_TESObjectREFR_RemoveAll(ListNode* head, NodeDisposer dispose, 
 
 void BSSimpleList_TESObjectREFR_RemoveHead(ListNode* head, NodeDisposer apDeallocateFn, void* apArg)
 {
-    ListNode* next = head->next;
-    if (next)
+    ListNode* pkNext = head->next;
+    if (pkNext)
     {
-        head->next = next->next;
-        head->value = next->value;
-        next->next = 0;
+        head->next = pkNext->next;
+        head->value = pkNext->value;
+        pkNext->next = 0;
         if (apDeallocateFn)
-            return apDeallocateFn(next, apArg);
+            return apDeallocateFn(pkNext, apArg);
 
-        BSSimpleList_TESObjectREFR_RemoveAll(next, 0, 0);
+        BSSimpleList_TESObjectREFR_RemoveAll(pkNext, 0, 0);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, next, false);
+        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
     }
     head->value = 0;
 }

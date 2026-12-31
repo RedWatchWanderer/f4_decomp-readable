@@ -1976,11 +1976,11 @@ bool GameScript::HitFilter::Load(const BSScript::IHandleReaderWriter& aHandleRea
         fourthFilter = uiValue;
     }
 
-    uint8_t ucFlag = 0;
+    uint8_t bmatch = 0;
     const bool bLoaded = ucOK && aStorage.Read(1, &ucRaw) == 0;
     if (bLoaded)
-        ucFlag = ucRaw;
-    flag = ucFlag != 0;
+        bmatch = ucRaw;
+    flag = bmatch != 0;
     return bLoaded;
 }
 }   // namespace ns_GameScript_HitFilter_Load
@@ -2000,7 +2000,7 @@ int BGSGameScriptCombatEventHandler_lambda_88ddc075_operator_call(__int64 obj)
     unsigned int value;
     __int64 value2;
     unsigned int value3;
-    unsigned char flag;
+    unsigned char bfilterBoolValue;
     unsigned char flag2;
     if (*(unsigned char*)*(__int64*)obj != 0) {
         ptr = *(__int64*)(obj + 8);
@@ -2008,16 +2008,16 @@ int BGSGameScriptCombatEventHandler_lambda_88ddc075_operator_call(__int64 obj)
         *(__int64*)ptr;
         value2 = (__int64)&flag2;
         value3 = value;
-        flag = 0;
+        bfilterBoolValue = 0;
         if ((unsigned int)((VObject*)ptr)->Unk_04((int)value3, value2) == 0) {
-            flag = (unsigned int)flag2;
-            if (flag < 3) goto done;
+            bfilterBoolValue = (unsigned int)flag2;
+            if (bfilterBoolValue < 3) goto done;
         }
         value = 0;
         done:
         *(unsigned char*)*(__int64*)obj = (unsigned char)value;
         if (*(unsigned char*)*(__int64*)obj != 0) {
-            return (unsigned char)(unsigned int)flag;
+            return (unsigned char)(unsigned int)bfilterBoolValue;
         }
         return 0;
     }
@@ -2709,19 +2709,19 @@ bool SavedBinding::GameScript_MagicEffectApplyFilter_Load(BindingFormat* format,
 {
     const bool headerRead = format->dispatch->readHeader(format, reader, this) &&
                             GameScript_ReadFormIDFromSave(reader, &formId);
-    uint8_t activeByte = 0;
+    uint8_t bmatch = 0;
     uint8_t storedByte;
     bool success;
     if (headerRead && reader->dispatch->read(reader, sizeof(storedByte), &storedByte) == 0)
     {
-        activeByte = storedByte;
+        bmatch = storedByte;
         success = true;
     }
     else
     {
         success = false;
     }
-    active = activeByte != 0;
+    active = bmatch != 0;
     return success;
 }
 
@@ -14760,10 +14760,10 @@ void BSTScatterTableBase_ForEachImpl_lambda_60f920ac(EntryPool* a_pool, Entry* c
 // Saves the number of free entries of the pool and, when that went through, hands the entry on to BSTScatterTableBase_ForEachImpl_lambda_60f920ac.
 bool PoolOwner::GameScript_SaveSet_lambda_60f920ac(void* aCompareFunctor, void* aSaveKeyFunctor, BSStorage* arStorage)
 {
-	bool ok = arStorage->Write(pool.FreeCount()) == 0;
-	if (ok)
+	bool bretVal = arStorage->Write(pool.FreeCount()) == 0;
+	if (bretVal)
 		BSTScatterTableBase_ForEachImpl_lambda_60f920ac(&pool, static_cast<Entry*>(aSaveKeyFunctor));
-	return ok;
+	return bretVal;
 }
 }   // namespace ns_GameScript_SaveSet_lambda_60f920ac
 
@@ -19746,19 +19746,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_Object_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Object_BSTSetKeyValuePolicy
 
@@ -19785,18 +19785,18 @@ struct BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPoi
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Anonymous_namespace_HitFilterSetBSTSmartPointerIntrusiveRefCountEntry* BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Anonymous_namespace_HitFilterSetBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Anonymous_namespace_HitFilterSetBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Anonymous_namespace_HitFilterSetBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Anonymous_namespace_HitFilterSetBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_HitFilterSet
 
@@ -19821,21 +19821,21 @@ struct ScatterTableState
 ScatterSlot* ScatterTableState::BSTScatterTableKernel_GetNewEntry_MagicEffectApplyFilterSet(ScatterSlot* entries)
 {
     const uint32_t available = freeCount;
-    ScatterSlot* result = 0;
+    ScatterSlot* presult = 0;
     if (available)
     {
         const uint32_t mask = capacity - 1;
         do
         {
             freeHint = (freeHint - 1) & mask;
-            ScatterSlot* entry = &entries[freeHint];
-            if (!entry->next)
-                result = entry;
+            ScatterSlot* pentry = &entries[freeHint];
+            if (!pentry->next)
+                presult = pentry;
         }
-        while (!result);
+        while (!presult);
         freeCount = available - 1;
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x141302e80  bscore/BSTScatterTable.h:236
@@ -19861,18 +19861,18 @@ struct UInt64BSTSmartPointerGameScript_Internal_HitRegistrationListBSTSmartPoint
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UInt64BSTSmartPointerGameScript_Internal_HitRegistrationListBSTSmartPointerIntrusiveRefCountEntry* UInt64BSTSmartPointerGameScript_Internal_HitRegistrationListBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(UInt64BSTSmartPointerGameScript_Internal_HitRegistrationListBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    UInt64BSTSmartPointerGameScript_Internal_HitRegistrationListBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    UInt64BSTSmartPointerGameScript_Internal_HitRegistrationListBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_HitRegistrationList
 
@@ -19899,18 +19899,18 @@ struct UInt64BSTSmartPointerGameScript_Internal_MagicEffectApplyRegistrationList
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UInt64BSTSmartPointerGameScript_Internal_MagicEffectApplyRegistrationListBSTSmartPointerIntrusiveRefCountEntry* UInt64BSTSmartPointerGameScript_Internal_MagicEffectApplyRegistrationListBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(UInt64BSTSmartPointerGameScript_Internal_MagicEffectApplyRegistrationListBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    UInt64BSTSmartPointerGameScript_Internal_MagicEffectApplyRegistrationListBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    UInt64BSTSmartPointerGameScript_Internal_MagicEffectApplyRegistrationListBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_MagicEffectApplyRegistrationList
 
@@ -19937,18 +19937,18 @@ struct UInt64BSTSmartPointerGameScript_Internal_RadiationDamageRegistrationListB
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UInt64BSTSmartPointerGameScript_Internal_RadiationDamageRegistrationListBSTSmartPointerIntrusiveRefCountEntry* UInt64BSTSmartPointerGameScript_Internal_RadiationDamageRegistrationListBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(UInt64BSTSmartPointerGameScript_Internal_RadiationDamageRegistrationListBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    UInt64BSTSmartPointerGameScript_Internal_RadiationDamageRegistrationListBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    UInt64BSTSmartPointerGameScript_Internal_RadiationDamageRegistrationListBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_RadiationDamageRegistrationList
 

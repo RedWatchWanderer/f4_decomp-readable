@@ -27,7 +27,7 @@ void NiTransform::Invert(NiTransform& arDest) const
     mInverseRotation.r[2] = _mm_shuffle_ps(vTemp3, vTemp4, _MM_SHUFFLE(2, 0, 2, 0));
     mInverseRotation.r[3] = _mm_shuffle_ps(vTemp3, vTemp4, _MM_SHUFFLE(3, 1, 3, 1));
 
-    XMVECTOR vInvScale = XMVectorReciprocal(XMVectorSplatW(vTranslateScale));
+    XMVECTOR v3 = XMVectorReciprocal(XMVectorSplatW(vTranslateScale));
     XMVECTOR vNegTranslate = XMVectorNegate(vTranslateScale);
 
     _mm_store_ps(arDest.m_Rotate.m_pEntry[0].m_pt, mInverseRotation.r[0]);
@@ -38,9 +38,9 @@ void NiTransform::Invert(NiTransform& arDest) const
         XMVectorSplatX(vNegTranslate) * mInverseRotation.r[0] +
         XMVectorSplatY(vNegTranslate) * mInverseRotation.r[1] +
         XMVectorSplatZ(vNegTranslate) * mInverseRotation.r[2];
-    XMVECTOR vInvTranslate = XMVectorMultiply(vRotatedTranslate, vInvScale);
+    XMVECTOR vInvTranslate = XMVectorMultiply(vRotatedTranslate, v3);
 
     XMVECTOR vSwapped = _mm_shuffle_ps(vInvTranslate, vInvTranslate, _MM_SHUFFLE(0, 2, 1, 3));
-    vSwapped = _mm_move_ss(vSwapped, vInvScale);
+    vSwapped = _mm_move_ss(vSwapped, v3);
     _mm_store_ps(&arDest.m_Translate.x, _mm_shuffle_ps(vSwapped, vSwapped, _MM_SHUFFLE(0, 2, 1, 3)));
 }

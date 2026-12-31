@@ -111,18 +111,18 @@ bool BSGraphics::Renderer::ReadStreamingTextureData(BSGraphics::Texture* apTextu
 
     if (uifirstmip < apTexture->uiDegradeLevel)
     {
-        const unsigned int* puiSizes = 0;
+        const unsigned int* pucA = 0;
         unsigned int uichunkcount = 0;
-        BSTextureStreamer::GetChunkUncompressedSizesFromStream(arStream, puiSizes, uichunkcount);
+        BSTextureStreamer::GetChunkUncompressedSizesFromStream(arStream, pucA, uichunkcount);
 
-        unsigned int uitotalsize = 0;
+        unsigned int uisize = 0;
         if (uichunkcount != 0)
         {
-            const unsigned int* puiChunk = puiSizes;
+            const unsigned int* puiChunk = pucA;
             size_t uichunksleft = uichunkcount;
             do
             {
-                uitotalsize += *puiChunk;
+                uisize += *puiChunk;
                 ++puiChunk;
             } while (--uichunksleft != 0);
         }
@@ -130,15 +130,15 @@ bool BSGraphics::Renderer::ReadStreamingTextureData(BSGraphics::Texture* apTextu
         if (MemoryManager_Instance_uiinitFence_global != 2)
             MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer_global, &MemoryManager_Instance_uiinitFence_global);
 
-        unsigned char* pucA = (unsigned char*)MemoryManager_Instance_cbuffer_global.Allocate(uitotalsize, 0, false);
+        unsigned char* pbuffer = (unsigned char*)MemoryManager_Instance_cbuffer_global.Allocate(uisize, 0, false);
 
-        BSTextureStreamer::ReadMipsToTexture(arStream, pucA);
-        BSGraphics::LoadTextureData(apTexture, (const char*)pucA, uitotalsize, uifirstmip);
+        BSTextureStreamer::ReadMipsToTexture(arStream, pbuffer);
+        BSGraphics::LoadTextureData(apTexture, (const char*)pbuffer, uisize, uifirstmip);
 
         if (MemoryManager_Instance_uiinitFence_global != 2)
             MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer_global, &MemoryManager_Instance_uiinitFence_global);
 
-        MemoryManager_Instance_cbuffer_global.Deallocate(pucA, false);
+        MemoryManager_Instance_cbuffer_global.Deallocate(pbuffer, false);
         return true;
     }
     return false;
@@ -599,17 +599,17 @@ bool Renderer::BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(Texture*
     uint32_t* pucA = 0;
     uint32_t uichunkcount = 0;
     BSTextureStreamer_GetChunkUncompressedSizesFromStream(arStream, &pucA, &uichunkcount);
-    uint32_t total = 0;
+    uint32_t uisize = 0;
     for (uint32_t i = 0; i < uichunkcount; ++i)
-        total += pucA[i];
+        uisize += pucA[i];
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* buffer = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(total, 0, false);
-    BSTextureStreamer_ReadMipsToTexture(arStream, buffer);
-    BSGraphics_LoadTextureDataToArraySlice(apTexture, buffer, total, auiSlice);
+    void* pbuffer = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(uisize, 0, false);
+    BSTextureStreamer_ReadMipsToTexture(arStream, pbuffer);
+    BSGraphics_LoadTextureDataToArraySlice(apTexture, pbuffer, uisize, auiSlice);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(buffer, false);
+    ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(pbuffer, false);
     return true;
 }
 }   // namespace ns_BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice
@@ -870,33 +870,33 @@ extern unsigned __int64 BSGraphics_uiTextureMemoryUpgradeLimit;
 bool BSGraphics::Renderer::StreamingTextureUpgrade(Texture *apTexture, unsigned auiDegradeLevel, bool abForce,
                                                    Texture *&apNewTexture, BSTextureStreamer::ChunkDesc *apChunkOutA,
                                                    BSTextureStreamer::ChunkReadDesc &arOutDesc) {
-  bool bUpgraded = false;
+  bool bresult = false;
   BSTextureStreamer::StreamingDesc *pDesc = apTexture->pStreamDesc;
   if (pDesc && (apTexture->flags & 1) && !(apTexture->flags & 2) && apTexture->mipCount > auiDegradeLevel &&
       BSGraphics_uiTotalTextureMemory < BSGraphics_uiTextureMemoryUpgradeLimit) {
-    const BSTextureStreamer::ChunkDesc *pChunks = pDesc->chunks;
-    unsigned *pSizes = reinterpret_cast<unsigned *>(&apTexture->pStreamDesc->chunks[apTexture->pStreamDesc->chunkCount]);
-    unsigned chunkCount = pDesc->chunkCount;
-    unsigned first = 0;
-    while (pChunks[first].last < auiDegradeLevel && first < chunkCount)
-      ++first;
-    if (first < chunkCount) {
-      unsigned last = chunkCount - 1;
-      bUpgraded = true;
-      while (pChunks[last].first >= static_cast<unsigned>(apTexture->mipCount) && last > first)
-        --last;
-      memcpy_s(apChunkOutA, chunkCount * sizeof(BSTextureStreamer::ChunkDesc), pChunks,
-               chunkCount * sizeof(BSTextureStreamer::ChunkDesc));
-      memcpy_s(arOutDesc.pSizes, chunkCount * sizeof(unsigned), pSizes, chunkCount * sizeof(unsigned));
+    const BSTextureStreamer::ChunkDesc *psrcA = pDesc->chunks;
+    unsigned *pucA = reinterpret_cast<unsigned *>(&apTexture->pStreamDesc->chunks[apTexture->pStreamDesc->chunkCount]);
+    unsigned uichunkCount = pDesc->chunkCount;
+    unsigned uifirstChunk = 0;
+    while (psrcA[uifirstChunk].last < auiDegradeLevel && uifirstChunk < uichunkCount)
+      ++uifirstChunk;
+    if (uifirstChunk < uichunkCount) {
+      unsigned uilastChunk = uichunkCount - 1;
+      bresult = true;
+      while (psrcA[uilastChunk].first >= static_cast<unsigned>(apTexture->mipCount) && uilastChunk > uifirstChunk)
+        --uilastChunk;
+      memcpy_s(apChunkOutA, uichunkCount * sizeof(BSTextureStreamer::ChunkDesc), psrcA,
+               uichunkCount * sizeof(BSTextureStreamer::ChunkDesc));
+      memcpy_s(arOutDesc.pSizes, uichunkCount * sizeof(unsigned), pucA, uichunkCount * sizeof(unsigned));
       arOutDesc.pBuffer = 0;
-      arOutDesc.chunkCount = chunkCount;
+      arOutDesc.chunkCount = uichunkCount;
       arOutDesc.dataFileIndex = apTexture->pStreamDesc->dataFileIndex;
-      arOutDesc.firstChunk = first;
-      arOutDesc.lastChunk = last;
+      arOutDesc.firstChunk = uifirstChunk;
+      arOutDesc.lastChunk = uilastChunk;
     }
   }
   apNewTexture = apTexture;
-  return bUpgraded;
+  return bresult;
 }
 }   // namespace ns_BSGraphics_Renderer_StreamingTextureUpgrade
 

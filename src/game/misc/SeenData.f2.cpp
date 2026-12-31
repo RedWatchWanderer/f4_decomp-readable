@@ -51,10 +51,10 @@ public:
 
 // src: PC_PDB_2019 0x140d56cd0
 bool SeenData::UpdateSeenData(const NiPoint3& aCoord, const NiPoint3& aSeenStart) {
-    int iSeenCount = 0;
+    int inumSeenBits = 0;
     for (unsigned int i = 0; i < SeenData_iTotalBitCount; ++i) {
         if (IsSeenBitTrue(i)) {
-            ++iSeenCount;
+            ++inumSeenBits;
         } else {
             NiPoint3 kPoint = GetCellPoint(i);
             float fX = kPoint.x + aSeenStart.x - aCoord.x;
@@ -62,11 +62,11 @@ bool SeenData::UpdateSeenData(const NiPoint3& aCoord, const NiPoint3& aSeenStart
             float fZ = kPoint.z + aSeenStart.z - aCoord.z;
             if (sqrtf(fY * fY + fX * fX + fZ * fZ) < TESObjectCELL_fSeenDataUpdateRadius_uValue_str) {
                 SetSeenBit(i, true);
-                ++iSeenCount;
+                ++inumSeenBits;
             }
         }
     }
-    return iSeenCount >= iNumBitsForFullySeen_uValue_str;
+    return inumSeenBits >= iNumBitsForFullySeen_uValue_str;
 }
 }   // namespace ns_SeenData_UpdateSeenData
 
@@ -95,9 +95,9 @@ void SeenData::ShiftCoordToSeenPos(NiPoint3& aCoord)
     iCellX &= ~0xfff;
     int iLocalY = static_cast<int>(aCoord.y - static_cast<float>(iCellY));
     int iLocalX = static_cast<int>(aCoord.x - static_cast<float>(iCellX));
-    int iSampleY = static_cast<int>(static_cast<float>(iLocalY) / SeenData_fPosSize);
+    int iseeny = static_cast<int>(static_cast<float>(iLocalY) / SeenData_fPosSize);
     int iSampleX = static_cast<int>(static_cast<float>(iLocalX) / SeenData_fPosSize);
     aCoord.x = static_cast<float>(iSampleX) * SeenData_fPosSize + static_cast<float>(iCellX);
-    aCoord.y = static_cast<float>(iSampleY) * SeenData_fPosSize + static_cast<float>(iCellY);
+    aCoord.y = static_cast<float>(iseeny) * SeenData_fPosSize + static_cast<float>(iCellY);
     aCoord.z = 0.0f;
 }

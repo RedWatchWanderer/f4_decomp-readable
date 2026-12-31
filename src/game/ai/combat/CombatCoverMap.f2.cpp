@@ -52,9 +52,9 @@ public:
 
 bool Range::Contains(float afStart, float afWidth)
 {
-    float fEnd = afWidth * 0.5f - 0.0001f;
+    float fradius = afWidth * 0.5f - 0.0001f;
 
-    if (afStart - fEnd < this->fMin || afStart + fEnd > this->fMax)
+    if (afStart - fradius < this->fMin || afStart + fradius > this->fMax)
         return false;
 
     return true;

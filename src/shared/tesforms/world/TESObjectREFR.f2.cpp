@@ -548,22 +548,22 @@ void TESObjectREFR::SaveControllerManager(NiControllerManager* form, BGSSaveGame
 {
     if (scale == -1.0f)
         scale = fCellAppTime;
-    uint32_t written = 0;
-    uint32_t start = BGSSaveGameBuffer_StartVariableSizedValue(writer);
+    uint32_t icount = 0;
+    uint32_t icountPosition = BGSSaveGameBuffer_StartVariableSizedValue(writer);
     if (form && form->HasEntries())
     {
-        for (uint32_t i = 0; i < form->m_kSequenceArray_m_usSize; ++i)
+        for (uint32_t n = 0; n < form->m_kSequenceArray_m_usSize; ++n)
         {
-            NiControllerSequence* entry = form->m_kSequenceArray_m_pBase[i];
-            if (entry && entry->m_eState)
+            NiControllerSequence* pseq = form->m_kSequenceArray_m_pBase[n];
+            if (pseq && pseq->m_eState)
             {
-                BGSSaveGameBuffer_SaveString(writer, BSFixedString_QString(entry->name), NULL);
-                SequenceSaveGame(entry, writer, scale);
-                ++written;
+                BGSSaveGameBuffer_SaveString(writer, BSFixedString_QString(pseq->name), NULL);
+                SequenceSaveGame(pseq, writer, scale);
+                ++icount;
             }
         }
     }
-    BGSSaveGameBuffer_SaveVariableSizedValue_2(writer, written, start);
+    BGSSaveGameBuffer_SaveVariableSizedValue_2(writer, icount, icountPosition);
 }
 
 
@@ -2621,14 +2621,14 @@ bool GetDistant3DDataFromFile(TESFile* apFile, DISTANT_3D_REF_DATA* apData)
     ReferenceTransform refposrot;
     memset(static_cast<void*>(&refposrot), 0, sizeof(refposrot));
 
-    while (int chunk = TESFile_GetTESChunk(apFile))
+    while (int chunkid = TESFile_GetTESChunk(apFile))
     {
-        if (chunk == 'ATAD')
+        if (chunkid == 'ATAD')
         {
             TESFile_GetChunkData_uint(apFile, &refposrot, sizeof(refposrot));
             break;
         }
-        switch (chunk)
+        switch (chunkid)
         {
         case 'EMAN': {
             unsigned irefID = 0;
@@ -3822,19 +3822,19 @@ BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObject) const
 {
     if (apObject)
     {
-        NiLight* light = apObject->IsLight();
-        if (light && !rpNode->GetLight(light))
+        NiLight* plight = apObject->IsLight();
+        if (plight && !rpNode->GetLight(plight))
         {
-            for (const NiRTTI* rtti = light->GetRTTI(); rtti; rtti = rtti->pBaseRTTI)
+            for (const NiRTTI* rtti = plight->GetRTTI(); rtti; rtti = rtti->pBaseRTTI)
             {
                 if (rtti == &NiPointLight_ms_RTTI)
                 {
-                    if (light->fValue == 0.0f)
-                        light->fValue = 2.0f;
+                    if (plight->fValue == 0.0f)
+                        plight->fValue = 2.0f;
                     break;
                 }
             }
-            rpNode->AddLight(light, true);
+            rpNode->AddLight(plight, true);
         }
     }
     return BSVisit::kContinue;

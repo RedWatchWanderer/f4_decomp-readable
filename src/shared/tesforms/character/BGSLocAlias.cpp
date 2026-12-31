@@ -575,9 +575,9 @@ extern void *TESQuest_GetAlias_uint(void *owner, uint32_t identifier);
 void *ResolveLocationAlias(void *alias) {
   typedef void *(*GetOwner)(void *);
   GetOwner *methods = *static_cast<GetOwner **>(alias);
-  void *owner = methods[4](alias);
-  if (owner)
-    return TESQuest_GetAlias_uint(owner,
+  void *ptargetquest = methods[4](alias);
+  if (ptargetquest)
+    return TESQuest_GetAlias_uint(ptargetquest,
                          *reinterpret_cast<const uint32_t *>(
                              static_cast<const uint8_t *>(alias) + 0x54));
   return 0;
@@ -1489,18 +1489,18 @@ struct ScatterTable
 
 ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(ScatterEntry* apTable)
 {
-	ScatterEntry* entry = 0;
+	ScatterEntry* presult = 0;
 	if (freeCount) {
 		uint32_t mask = capacity - 1;
 		do {
 			freeOffset = (freeOffset - 1) & mask;
-			ScatterEntry* candidate = apTable + freeOffset;
-			if (!candidate->next)
-				entry = candidate;
-		} while (!entry);
+			ScatterEntry* pentry = apTable + freeOffset;
+			if (!pentry->next)
+				presult = pentry;
+		} while (!presult);
 		--freeCount;
 	}
-	return entry;
+	return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint
 

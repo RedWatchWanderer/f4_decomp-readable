@@ -28,19 +28,19 @@ struct Arg {
 
 extern "C" void NiBound_ComputeMinimalBound(Cls* self, Arg* arg)
 {
-    void* data2 = *arg->data;
-    self->unk00 = *static_cast<uint32_t*>(data2);
-    self->unk04 = *(static_cast<uint32_t*>(data2) + 1);
-    self->unk08 = *(static_cast<uint32_t*>(data2) + 2);
-    self->unk0c = *(static_cast<uint32_t*>(data2) + 3);
-    uint32_t bx = 1;
-    if (bx < arg->unk12) {
+    void* pkBound = *arg->data;
+    self->unk00 = *static_cast<uint32_t*>(pkBound);
+    self->unk04 = *(static_cast<uint32_t*>(pkBound) + 1);
+    self->unk08 = *(static_cast<uint32_t*>(pkBound) + 2);
+    self->unk0c = *(static_cast<uint32_t*>(pkBound) + 3);
+    uint32_t i = 1;
+    if (i < arg->unk12) {
         do {
-            void* rdx = arg->data[bx];
+            void* rdx = arg->data[i];
             NiBound_Merge(self, rdx);
             uint32_t n = arg->unk12;
-            ++bx;
-            if (bx >= n) break;
+            ++i;
+            if (i >= n) break;
         } while (true);
     }
 }

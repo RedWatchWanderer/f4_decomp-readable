@@ -917,14 +917,14 @@ struct TESObjectACTI {
 };
 
 uint32_t TESObjectACTI::TESObjectACTI_GetFullNameLength() const {
-    uint32_t len = BGSLocalizedString_QLength(reinterpret_cast<const char*>(this) + 8);
-    if (len == 0) {
-        const char* name = GetFullName();
-        if (name && *name != static_cast<char>(len)) {
-            len = static_cast<uint32_t>(strlen(name));
+    uint32_t uiret = BGSLocalizedString_QLength(reinterpret_cast<const char*>(this) + 8);
+    if (uiret == 0) {
+        const char* pname = GetFullName();
+        if (pname && *pname != static_cast<char>(uiret)) {
+            uiret = static_cast<uint32_t>(strlen(pname));
         }
     }
-    return len;
+    return uiret;
 }
 }   // namespace ns_TESObjectACTI_GetFullNameLength
 
@@ -3157,15 +3157,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_TESWaterForm(FormReference<TESWaterForm>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<TESWaterForm*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_TESWaterForm
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -5369,18 +5369,18 @@ struct UintTESObjectACTIDefs_RadioReceiverDataEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintTESObjectACTIDefs_RadioReceiverDataEntry* UintTESObjectACTIDefs_RadioReceiverDataEntryKernel::BSTScatterTableKernel_GetNewEntry_TESObjectACTIDefs(UintTESObjectACTIDefs_RadioReceiverDataEntry* apTable)
 {
-    UintTESObjectACTIDefs_RadioReceiverDataEntry* entry = nullptr;
+    UintTESObjectACTIDefs_RadioReceiverDataEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectACTIDefs
 
@@ -5407,18 +5407,18 @@ struct UintTESConditionEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintTESConditionEntry* UintTESConditionEntryKernel::BSTScatterTableKernel_GetNewEntry_TESCondition(UintTESConditionEntry* apTable)
 {
-    UintTESConditionEntry* entry = nullptr;
+    UintTESConditionEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESCondition
 
@@ -5445,18 +5445,18 @@ struct UintBGSLocalizedStringEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBGSLocalizedStringEntry* UintBGSLocalizedStringEntryKernel::BSTScatterTableKernel_GetNewEntry_uint_BGSLocalizedString(UintBGSLocalizedStringEntry* apTable)
 {
-    UintBGSLocalizedStringEntry* entry = nullptr;
+    UintBGSLocalizedStringEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSLocalizedString
 
@@ -5630,8 +5630,8 @@ void BSTScatterTableKernel_InitializeTable_TESObjectACTIDefs(ArrayObject* obj, v
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);
@@ -5658,7 +5658,7 @@ struct Table {
 void Table::BSTScatterTableKernel_InitializeTable_TESCondition(Entry* apTable)
 {
     if (apTable) {
-        for (uint32_t n = count; n; --n, ++apTable) {
+        for (uint32_t uisize = count; uisize; --uisize, ++apTable) {
             apTable->value = 0;
         }
     }
@@ -5685,7 +5685,7 @@ struct Table {
 void Table::BSTScatterTableKernel_InitializeTable_BGSLocalizedString(Entry* apTable)
 {
     if (apTable) {
-        for (uint32_t n = count; n; --n, ++apTable) {
+        for (uint32_t uisize = count; uisize; --uisize, ++apTable) {
             apTable->value = 0;
         }
     }
@@ -6248,8 +6248,8 @@ void BSTScatterTableKernel_ConditionalRemoveAt_TESObjectACTIDefs(void* object, v
 
 void BSTScatterTableKernel_RemoveAt_TESObjectACTIDefs(void* object, void* source, void* count, void* context, void* value)
 {
-    void* copy = value;
-    BSTScatterTableKernel_ConditionalRemoveAt_TESObjectACTIDefs(object, source, count, context, copy);
+    void* functor = value;
+    BSTScatterTableKernel_ConditionalRemoveAt_TESObjectACTIDefs(object, source, count, context, functor);
 }
 
 // @f4 0x14032cd00  bscore/BSTScatterTable.h:681
@@ -6258,8 +6258,8 @@ void BSTScatterTableKernel_ConditionalRemoveAt_TESCondition(void* object, void* 
 
 void BSTScatterTableKernel_RemoveAt_TESCondition(void* object, void* apTable, void* auiHashValue, void* aKey, void* value)
 {
-    void* copy = value;
-    BSTScatterTableKernel_ConditionalRemoveAt_TESCondition(object, apTable, auiHashValue, aKey, copy);
+    void* functor = value;
+    BSTScatterTableKernel_ConditionalRemoveAt_TESCondition(object, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_TESCondition
 

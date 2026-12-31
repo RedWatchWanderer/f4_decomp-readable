@@ -140,16 +140,16 @@ void MovementHandlerAgentAnimationDriven_Activate(MovementHandlerAgentAnimationD
     holder->State_eTransitionState = 0;
     if (holder->pRegisterInterface)
     {
-        TESForm* found = holder->pRegisterInterface->QueryInterface(&IMovementMotionDrivenControl_TypeString);
-        if (found)
+        TESForm* pmotionControl = holder->pRegisterInterface->QueryInterface(&IMovementMotionDrivenControl_TypeString);
+        if (pmotionControl)
         {
-            found->Notify(0);
+            pmotionControl->Notify(0);
             holder->State_eTransitionState = 1;
         }
     }
-    TESForm* form = TESForm_GetFormByNumericID(holder->pMovementState->GetFormID());
-    Ref* ref = form ? form->AsReference() : 0;
-    holder->hRefr = ref ? ref->TESObjectREFR_GetHandle() : BSUntypedPointerHandle_21_5_hNull;
+    TESForm* prefrForm = TESForm_GetFormByNumericID(holder->pMovementState->GetFormID());
+    Ref* prefr = prefrForm ? prefrForm->AsReference() : 0;
+    holder->hRefr = prefr ? prefr->TESObjectREFR_GetHandle() : BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_MovementHandlerAgentAnimationDriven_Activate
 
@@ -190,9 +190,9 @@ void MovementHandlerAgentAnimationDriven_Deactivate(MovementHandlerAgentAnimatio
 {
     if (handler->State_eTransitionState == 1) {
         if (handler->pRegisterInterface) {
-            IMovementMotionDrivenControl* control = handler->pRegisterInterface->FindControl(&IMovementMotionDrivenControl_TypeString);
-            if (control)
-                control->SetActive(true);
+            IMovementMotionDrivenControl* pmotionControl = handler->pRegisterInterface->FindControl(&IMovementMotionDrivenControl_TypeString);
+            if (pmotionControl)
+                pmotionControl->SetActive(true);
         }
     }
     handler->State_eTransitionState = 0;
@@ -445,9 +445,9 @@ void MovementHandlerAgentAnimationDriven::LoadGame(BSPathingStreamRead& arStream
     BSPathingStream::Trait<NiPoint3>::Read(arStream, State.vThisDelta);
     BSPathingStream::Trait<NiPoint3>::Read(arStream, State.vThisRotationDelta);
     if (State.eTransitionState != 1 && pRegisterInterface) {
-        IMovementMotionDrivenControl* pInterface = pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString);
-        if (pInterface) {
-            pInterface->SetEnabled(true);
+        IMovementMotionDrivenControl* pmotionControl = pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString);
+        if (pmotionControl) {
+            pmotionControl->SetEnabled(true);
         }
     }
 }
@@ -1488,18 +1488,18 @@ struct BSFixedStringIBSTCreatorMovementAgentEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorMovementAgentEntry* BSFixedStringIBSTCreatorMovementAgentEntryKernel::BSTScatterTableKernel_GetNewEntry_MovementAgent(BSFixedStringIBSTCreatorMovementAgentEntry* apTable)
 {
-    BSFixedStringIBSTCreatorMovementAgentEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorMovementAgentEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_MovementAgent
 
@@ -1822,9 +1822,9 @@ void MovementVector::SetDirection(const NiPoint3& arDirection)
     const __m128 xSquared = _mm_mul_ss(x, x);
     const __m128 ySquared = _mm_mul_ss(y, y);
     const float horizontalLength = _mm_cvtss_f32(_mm_sqrt_ps(_mm_add_ss(xSquared, ySquared)));
-    const float pitch = -atan2f(arDirection.z, horizontalLength);
+    const float fpitch = -atan2f(arDirection.z, horizontalLength);
     EulerAngles.y = 0.0f;
-    EulerAngles.x = pitch;
+    EulerAngles.x = fpitch;
     EulerAngles.z = atan2f(_mm_cvtss_f32(x), _mm_cvtss_f32(y));
 }
 }   // namespace ns_MovementVector_SetDirection

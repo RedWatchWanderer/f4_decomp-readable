@@ -26,15 +26,15 @@ struct SubtitleManager {
 // src: PC_PDB_2019 0x1412b34c0
 int SubtitleManager_operator_call(SubtitleManager const* obj, SubtitleInfo const& arInfo1, SubtitleInfo const& arInfo2)
 {
-    int result = 0;
+    int iresult = 0;
     int32_t priority1 = arInfo1.ePriority;
     int32_t priority2 = arInfo2.ePriority;
 
     if (priority1 > priority2) {
-        result = -1;
+        iresult = -1;
     }
     else if (priority1 < priority2) {
-        result = 1;
+        iresult = 1;
     }
     else {
         float dist1 = arInfo1.fDistFromPlayer;
@@ -44,24 +44,24 @@ int SubtitleManager_operator_call(SubtitleManager const* obj, SubtitleInfo const
 
         if (diff > real_38d1b717) {
             if (dist1 < dist2) {
-                result = -1;
+                iresult = -1;
             }
             else if (dist1 > dist2) {
-                result = 1;
+                iresult = 1;
             }
         }
         else {
             uint32_t speaker = obj->hCurrentSpeaker;
             if (arInfo1.hSpeaker == speaker) {
-                result = -1;
+                iresult = -1;
             }
             else if (arInfo2.hSpeaker == speaker) {
-                result = 1;
+                iresult = 1;
             }
         }
     }
 
-    return result;
+    return iresult;
 }
 }   // namespace ns_SubtitleManager_operator_call
 

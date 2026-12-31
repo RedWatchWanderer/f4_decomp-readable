@@ -1052,10 +1052,10 @@ struct BGSProcedureAcquireExecState {
 
 extern "C" void BGSProcedureAcquireExecState_InitLoadGame(BGSProcedureAcquireExecState* self)
 {
-    void* rbx = self->TargetWrapper_Pointer;
-    PackageTarget_SetTargType(rbx, PTT_REFERENCE);
+    void* ppackTarget = self->TargetWrapper_Pointer;
+    PackageTarget_SetTargType(ppackTarget, PTT_REFERENCE);
     uint32_t value = self->hAcquireRef;
-    PackageTarget_SetTargReference_BSPointerHandle(rbx, &value);
+    PackageTarget_SetTargReference_BSPointerHandle(ppackTarget, &value);
     void* p = self->pActivateExecState;
     if (p != nullptr) {
         BGSProcedureActivateExecState_SetExternalTarget(p, &self->unk28);

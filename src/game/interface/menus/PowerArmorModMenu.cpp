@@ -3392,7 +3392,7 @@ extern "C" ForEachResult PowerArmorModMenu_lambda_9189089c_operator_call(const v
 ForEachResult Container::ForEachAttachment(const void* arFunctor) const
 {
     char* pBuffer = this->pBuffer;
-    unsigned int index = 0;
+    unsigned int i = 0;
 
     char* pEntry;
     AttachmentInstance* pInstances;
@@ -3431,15 +3431,15 @@ ForEachResult Container::ForEachAttachment(const void* arFunctor) const
         pInstances = nullptr;
     }
 
-    ForEachResult result = kContinue;
+    ForEachResult eres = kContinue;
     do
     {
-        if (index >= instanceCount)
+        if (i >= instanceCount)
             break;
-        result = PowerArmorModMenu_lambda_9189089c_operator_call(arFunctor, &pInstances[index]);
-        ++index;
-    } while (result == kContinue);
-    return result;
+        eres = PowerArmorModMenu_lambda_9189089c_operator_call(arFunctor, &pInstances[i]);
+        ++i;
+    } while (eres == kContinue);
+    return eres;
 }
 }   // namespace ns_BGSMod_Container_ForEachAttachment_lambda_9189089c
 
@@ -5294,18 +5294,18 @@ struct BGSKeywordUintEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BGSKeywordUintEntry* BGSKeywordUintEntryKernel::GetNewEntry(BGSKeywordUintEntry* entries)
 {
-    BGSKeywordUintEntry* entry = nullptr;
+    BGSKeywordUintEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x140ba8190  bscore/BSTScatterTable.h:236
@@ -5328,17 +5328,17 @@ struct TableHeader {
 TableBucket* BSTScatterTableKernel_GetNewEntry_PowerArmorModMenu(TableHeader* table, TableBucket* apTable)
 {
     uint32_t count = table->count;
-    TableBucket* found = 0;
+    TableBucket* presult = 0;
     if (count != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->cursor = (table->cursor - 1) & mask;
             if (apTable[table->cursor].item == 0)
-                found = &apTable[table->cursor];
-        } while (found == 0);
+                presult = &apTable[table->cursor];
+        } while (presult == 0);
         table->count = count - 1;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PowerArmorModMenu
 

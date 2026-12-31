@@ -104,17 +104,17 @@ namespace hknpHeightFieldShapeUtils
             subAabb[i].m_min.setComponent<1>(minY.getComponent(i));
             subAabb[i].m_max.setComponent<1>(maxY.getComponent(i));
 
-            hkAabb expAabb;
-            expAabb.m_min.setMul(subAabb[i].m_min, intToFloatScale);
-            expAabb.m_max.setMul(subAabb[i].m_max, intToFloatScale);
-
             hkAabb aabbWs;
-            hkAabbUtil::calcAabb(heightfieldToWorld, expAabb, aabbWs);
-            aabbWs.m_max.add(rayHalfExtent);
-            aabbWs.m_min.sub(rayHalfExtent);
+            aabbWs.m_min.setMul(subAabb[i].m_min, intToFloatScale);
+            aabbWs.m_max.setMul(subAabb[i].m_max, intToFloatScale);
+
+            hkAabb expAabb;
+            hkAabbUtil::calcAabb(heightfieldToWorld, aabbWs, expAabb);
+            expAabb.m_max.add(rayHalfExtent);
+            expAabb.m_min.sub(rayHalfExtent);
 
             hkSimdReal fraction = earlyOutHitFraction;
-            hkBool32 hit = hkcdIntersectRayAabb(ray, aabbWs, &fraction);
+            hkBool32 hit = hkcdIntersectRayAabb(ray, expAabb, &fraction);
             fractions[i].setAll(fraction);
             fractions[i].setInt24W(hit ? i : 8);
         }

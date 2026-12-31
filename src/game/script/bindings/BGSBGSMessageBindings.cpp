@@ -1801,16 +1801,16 @@ template <>
 bool DispatchFunction::MarshallAndDispatch(Variable &arSelf, IVirtualMachine &arVM,
                                            unsigned auiStackID, Variable &arRetVal,
                                            const StackFrame &arStackFrame) const {
-  unsigned page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-  float first = unpack(arStackFrame, 0, page);
-  float second = unpack(arStackFrame, 1, page);
-  float third = unpack(arStackFrame, 2, page);
-  float fourth = unpack(arStackFrame, 3, page);
-  float fifth = unpack(arStackFrame, 4, page);
-  float sixth = unpack(arStackFrame, 5, page);
-  float seventh = unpack(arStackFrame, 6, page);
-  float eighth = unpack(arStackFrame, 7, page);
-  float ninth = unpack(arStackFrame, 8, page);
+  unsigned uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+  float first = unpack(arStackFrame, 0, uipageHint);
+  float second = unpack(arStackFrame, 1, uipageHint);
+  float third = unpack(arStackFrame, 2, uipageHint);
+  float fourth = unpack(arStackFrame, 3, uipageHint);
+  float fifth = unpack(arStackFrame, 4, uipageHint);
+  float sixth = unpack(arStackFrame, 5, uipageHint);
+  float seventh = unpack(arStackFrame, 6, uipageHint);
+  float eighth = unpack(arStackFrame, 7, uipageHint);
+  float ninth = unpack(arStackFrame, 8, uipageHint);
   return BSScript_NativeFunction9_StubHandler_CallStub_BGSMessage(arSelf, callback, first, second, third, fourth, fifth,
                        sixth, seventh, eighth, ninth, arVM, auiStackID, arRetVal);
 }
@@ -1834,8 +1834,8 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
-    const bool& cond = ok;
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x6c, BSScript_Object_GetHandle(sub))) {

@@ -1318,16 +1318,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiLight_operator_assign_TESObjectREFR(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5555,16 +5555,16 @@ unsigned short TESObjectREFR::ConvertScale(float afScale) const
 namespace ns_BSStringT_char_256_FixedLengthMemoryManagementPol_CopyFrom {
 void BSStringT_char_256_FixedLengthMemoryManagementPol_CopyFrom(void* self, uint64_t auiDestOffset, const char* apSrcStart, uint64_t auiElemCount)
 {
-    uint64_t count = auiElemCount;
+    uint64_t uidestElem = auiElemCount;
     uint64_t available = *(uint16_t*)((uint8_t*)self + 0x10a) - auiDestOffset;
-    if (available < count)
-        count = available;
+    if (available < uidestElem)
+        uidestElem = available;
     char* pString = *(char**)((uint8_t*)self + 0x100);
-    char* dest = pString + auiDestOffset;
-    if (apSrcStart + auiElemCount > dest && pString + count > apSrcStart)
-        memmove_s(dest, count, apSrcStart, auiElemCount);
+    char* pdestStart = pString + auiDestOffset;
+    if (apSrcStart + auiElemCount > pdestStart && pString + uidestElem > apSrcStart)
+        memmove_s(pdestStart, uidestElem, apSrcStart, auiElemCount);
     else
-        memcpy_s(dest, count, apSrcStart, auiElemCount);
+        memcpy_s(pdestStart, uidestElem, apSrcStart, auiElemCount);
 }
 }   // namespace ns_BSStringT_char_256_FixedLengthMemoryManagementPol_CopyFrom
 
@@ -7347,19 +7347,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_ushort_bool(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ushort_bool
 
@@ -7386,18 +7386,18 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerRefrA
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerRefrAudioUtils_RefrLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerRefrAudioUtils_RefrLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_RefrAudioUtils(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerRefrAudioUtils_RefrLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerRefrAudioUtils_RefrLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerRefrAudioUtils_RefrLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_RefrAudioUtils
 
@@ -10180,16 +10180,16 @@ struct PointerMap
 };
 void __thiscall PointerMap::NiTMapBase_RemoveAll_TESObjectREFR()
 {
-    unsigned int index;
+    unsigned int i;
 
-    for (index = 0; index < this->m_uiHashSize; ++index)
+    for (i = 0; i < this->m_uiHashSize; ++i)
     {
-        while (this->m_ppkHashTable[index] != 0)
+        while (this->m_ppkHashTable[i] != 0)
         {
-            MapEntry* item = this->m_ppkHashTable[index];
-            this->m_ppkHashTable[index] = this->m_ppkHashTable[index]->next;
-            this->ClearValue(item);
-            this->DeleteItem(item);
+            MapEntry* pkSave = this->m_ppkHashTable[i];
+            this->m_ppkHashTable[i] = this->m_ppkHashTable[i]->next;
+            this->ClearValue(pkSave);
+            this->DeleteItem(pkSave);
         }
     }
 
@@ -10436,18 +10436,18 @@ void BSPointerAllocator_Deallocate(uint32_t* value, ListNode* node);
 
 uint64_t NiTPointerListBase_RemoveHead_BSPortal(Object* object)
 {
-    ListNode* node = object->first;
-    ListNode* nextNode = node->next;
+    ListNode* pkNode = object->first;
+    ListNode* nextNode = pkNode->next;
     object->first = nextNode;
     if (nextNode != NULL)
         nextNode->unknown008 = 0;
     else
         object->unknown008 = 0;
-    uint64_t result = node->unknown010;
-    node->unknown010 = 0;
-    BSPointerAllocator_Deallocate(&object->unknown010, node);
+    uint64_t element = pkNode->unknown010;
+    pkNode->unknown010 = 0;
+    BSPointerAllocator_Deallocate(&object->unknown010, pkNode);
     --object->unknown010;
-    return result;
+    return element;
 }
 }   // namespace ns_NiTPointerListBase_RemoveHead_BSPortal
 
@@ -10592,26 +10592,26 @@ public:
 template <>
 BSPortal* NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSPortal*>::RemovePos(NiTListIterator& kPos)
 {
-    NiTListItem<BSPortal*>* pkPos = (NiTListItem<BSPortal*>*)kPos;
-    if (pkPos == m_pkHead)
+    NiTListItem<BSPortal*>* pkNode = (NiTListItem<BSPortal*>*)kPos;
+    if (pkNode == m_pkHead)
     {
-        kPos = pkPos->m_pkNext;
+        kPos = pkNode->m_pkNext;
         return RemoveHead();
     }
-    if (pkPos == m_pkTail)
+    if (pkNode == m_pkTail)
     {
         kPos = 0;
         return RemoveTail();
     }
-    NiTListItem<BSPortal*>* pkPrev = pkPos->m_pkPrev;
-    NiTListItem<BSPortal*>* pkNext = pkPos->m_pkNext;
+    NiTListItem<BSPortal*>* pkPrev = pkNode->m_pkPrev;
+    NiTListItem<BSPortal*>* pkNext = pkNode->m_pkNext;
     kPos = pkNext;
     if (pkPrev)
         pkPrev->m_pkNext = pkNext;
     if (pkNext)
         pkNext->m_pkPrev = pkPrev;
-    BSPortal* element = pkPos->m_element;
-    FreeNode(pkPos);
+    BSPortal* element = pkNode->m_element;
+    FreeNode(pkNode);
     return element;
 }
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_RemovePos
@@ -10638,19 +10638,19 @@ struct List {
 void* NiTPointerListBase_RemoveTail_BSPortal(List* self)
 {
     void* zero = nullptr;
-    Node* node = self->current;
-    Node* next = node->next;
+    Node* pkNode = self->current;
+    Node* next = pkNode->next;
     self->current = next;
     if (next) {
         next->prev = zero;
     } else {
         self->first = zero;
     }
-    void* payload = node->payload;
-    node->payload = zero;
-    BSPointerAllocator_Deallocate(&self->count, node);
+    void* element = pkNode->payload;
+    pkNode->payload = zero;
+    BSPointerAllocator_Deallocate(&self->count, pkNode);
     --self->count;
-    return payload;
+    return element;
 }
 }   // namespace ns_NiTPointerListBase_RemoveTail_BSPortal
 
@@ -10735,9 +10735,9 @@ int FormatFixedString256(FixedStringBuffer256* output, const char* apFormat, ...
 {
     va_list args;
     va_start(args, apFormat);
-    int length = BSStringT_char_256_FixedLengthMemoryManagementPol_VSPrintF(output, apFormat, args);
+    int ires = BSStringT_char_256_FixedLengthMemoryManagementPol_VSPrintF(output, apFormat, args);
     va_end(args);
-    return length;
+    return ires;
 }
 }   // namespace ns_BSStringT_char_256_FixedLengthMemoryManagementPol_SPrintF
 
@@ -12412,10 +12412,10 @@ namespace ns_hkVector4f_equals3 {
 int hkVector4f_equals3(const Vector3& object, const Vector3& v, float epsilon)
 {
     __m128 delta = _mm_load_ps(&object.x);
-    __m128 limit = _mm_set1_ps(epsilon);
+    __m128 epsilon_v = _mm_set1_ps(epsilon);
     delta = _mm_sub_ps(delta, _mm_load_ps(&v.x));
     delta = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(delta), 1), 1));
-    return (_mm_movemask_ps(_mm_cmple_ps(delta, limit)) & 7) == 7;
+    return (_mm_movemask_ps(_mm_cmple_ps(delta, epsilon_v)) & 7) == 7;
 }
 }   // namespace ns_hkVector4f_equals3
 
@@ -12430,8 +12430,8 @@ struct hkAabb {
 
 // True when the x, y and z lanes of both vectors are equal.
 uint32_t hkAabb::hkAabb_equals(const hkAabb& aabb) const {
-    __m128 equal = _mm_and_ps(_mm_cmpeq_ps(aabb.extent, extent), _mm_cmpeq_ps(aabb.center, center));
-    return (_mm_movemask_ps(equal) & 7) == 7;
+    __m128 co = _mm_and_ps(_mm_cmpeq_ps(aabb.extent, extent), _mm_cmpeq_ps(aabb.center, center));
+    return (_mm_movemask_ps(co) & 7) == 7;
 }
 }   // namespace ns_hkAabb_equals
 

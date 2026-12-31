@@ -1450,9 +1450,9 @@ void JobOwner_Sync(JobOwner* self, Movie* arMovieToAdd, Movie* arMovieToRemove)
 {
     arMovieToAdd->SetFlag(true);
 
-    void* found = Interface3D_Renderer_GetByName(self->lookup);
-    if (found != NULL)
-        Interface3D_Renderer_SetViewport(found, arMovieToAdd, TerminalMenuUtils_RenderArea);
+    void* prenderer = Interface3D_Renderer_GetByName(self->lookup);
+    if (prenderer != NULL)
+        Interface3D_Renderer_SetViewport(prenderer, arMovieToAdd, TerminalMenuUtils_RenderArea);
 
     arMovieToRemove->SetFlag(false);
 }
@@ -1702,10 +1702,10 @@ char const* TerminalMenuUtils::GetLoginScreenText()
     TESObjectREFR* ref = (TESObjectREFR*)TerminalMenuUtils_spTerminalRef;
     BGSTerminal* terminal = (BGSTerminal*)TerminalMenuUtils_pTerminalObj;
     bool advanced = (ref->GetFlags() & 1) != 0;
-    unsigned int count = GamePlayFormulas::GetHackingWordLength(terminal->GetHackDifficultyLockLevel(ref), advanced);
+    unsigned int uipwdLength = GamePlayFormulas::GetHackingWordLength(terminal->GetHackDifficultyLockLevel(ref), advanced);
     unsigned __int64 pos = GetPwdPos();
-    memset(text + pos, '*', count);
-    text[GetPwdPos() + count] = 0;
+    memset(text + pos, '*', uipwdLength);
+    text[GetPwdPos() + uipwdLength] = 0;
     return text;
 }
 }   // namespace ns_TerminalMenuUtils_GetLoginScreenText
@@ -1851,11 +1851,11 @@ struct WordBucket {
 // Shuffles the items: each one changes places with one picked by the number routine.
 void WordBucket::HackingGame_WordBucket_Shuffle()
 {
-    for (uint32_t i = 0; i < items.size; ++i) {
-        uint32_t other = BSRandom_UnsignedInt_uint(items.size);
-        if (i != other) {
-            void*& first = items[i];
-            void*& second = items[other];
+    for (uint32_t iword1 = 0; iword1 < items.size; ++iword1) {
+        uint32_t iword2 = BSRandom_UnsignedInt_uint(items.size);
+        if (iword1 != iword2) {
+            void*& first = items[iword1];
+            void*& second = items[iword2];
             void* saved = first;
             first = second;
             second = saved;
@@ -2136,14 +2136,14 @@ void HackingGame_SetSelection(unsigned int auiIndex, unsigned int auiLine)
     if (low - x + 11 < 0)
         return;
 
-    int32_t value = (auiIndex - 7) + (k * 172 - auiLine * 28);
-    if (value == auiIndex)
+    int32_t uiConvertedIndex = (auiIndex - 7) + (k * 172 - auiLine * 28);
+    if (uiConvertedIndex == auiIndex)
         return;
-    if (HackingGame_uiCurIndex == value)
+    if (HackingGame_uiCurIndex == uiConvertedIndex)
         return;
 
     HackingGame_ucFlags |= 2;
-    HackingGame_uiCurIndex = value;
+    HackingGame_uiCurIndex = uiConvertedIndex;
 }
 }   // namespace ns_HackingGame_SetSelection
 
@@ -2194,14 +2194,14 @@ extern float real_3ccccccd;
 
 int HackingGame_ConvertCharIndexInverse(unsigned int auiIndex,unsigned int auiLine)
 {
-  int value1;
+  int istartCol;
   int value2;
-  int value3;
+  int irowPosition;
 
-  value3 = auiIndex + auiLine * -0x28;
-  value2 = (int)(int64_t)((float)value3 * real_3ccccccd * real_40000000);
-  value1 = value2 * 0x14 + 7;
-  if ((value3 - value1 < 0) || ((value1 - value3) + 0xb < 0)) {
+  irowPosition = auiIndex + auiLine * -0x28;
+  value2 = (int)(int64_t)((float)irowPosition * real_3ccccccd * real_40000000);
+  istartCol = value2 * 0x14 + 7;
+  if ((irowPosition - istartCol < 0) || ((istartCol - irowPosition) + 0xb < 0)) {
     return auiIndex;
   }
   return auiIndex + -7 + value2 * 0xac + auiLine * -0x1c;
@@ -2248,21 +2248,21 @@ int HackingGame_GetColNum(uint32_t auiIndex)
 // @f4 0x140bcdf50  game/interface/menus/TerminalMenu.cpp:1284
 extern "C" int HackingGame_CommonPositions(const char* str1, const char* str2)
 {
-    int count = 0;
+    int uicnt = 0;
     if (str1 != nullptr && str2 != nullptr) {
-        uint32_t i = 0;
+        uint32_t uilen = 0;
         if (*str1 != '\0') {
             do {
-                char c = str2[i];
+                char c = str2[uilen];
                 if (c == '\0') {
                     break;
                 }
-                count += (str1[i] == c) ? 1 : 0;
-                ++i;
-            } while (str1[i] != '\0');
+                uicnt += (str1[uilen] == c) ? 1 : 0;
+                ++uilen;
+            } while (str1[uilen] != '\0');
         }
     }
-    return count;
+    return uicnt;
 }
 
 // @f4 0x140bcdfa0  game/interface/menus/TerminalMenu.cpp:712
@@ -4616,8 +4616,8 @@ void HeapSort_HackingGame_WordMapping_lambda_2ad3bb42_BSTArrayHeapAllocator(Sort
 {
     if (arArray->count > 1)
     {
-        for (int index = static_cast<int>(arArray->count / 2) - 1; index >= 0; --index)
-            ArrayBuildHeap_HackingGame(arArray, index, arArray->count, arFunctor);
+        for (int i = static_cast<int>(arArray->count / 2) - 1; i >= 0; --i)
+            ArrayBuildHeap_HackingGame(arArray, i, arArray->count, arFunctor);
 
         for (int last = arArray->count - 1; last > 0; --last)
         {
@@ -4828,10 +4828,10 @@ uint32_t SortedFind_HackingGame(uint32_t arArray, char* arValue, char* arFunctor
 {
     uint8_t bfoundExact;
     bfoundExact = 0x0;
-    uint32_t result1 = FindFirstGreaterEqualSorted_HackingGame(arArray, arValue, arFunctor, &bfoundExact);
+    uint32_t iretIndex = FindFirstGreaterEqualSorted_HackingGame(arArray, arValue, arFunctor, &bfoundExact);
     uint32_t value2 = arArray | 0xffffffff;
     uint8_t value3 = bfoundExact;
-    uint32_t value4 = value3 != 0 ? result1 : value2;
+    uint32_t value4 = value3 != 0 ? iretIndex : value2;
     return value4;
 }
 }   // namespace ns_SortedFind_HackingGame
@@ -6814,18 +6814,18 @@ struct VoidUintEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 VoidUintEntry* VoidUintEntryKernel::GetNewEntry(VoidUintEntry* apTable)
 {
-    VoidUintEntry* entry = nullptr;
+    VoidUintEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TerminalMenu
 

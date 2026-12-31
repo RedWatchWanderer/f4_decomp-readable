@@ -348,22 +348,22 @@ void ImageSpaceEffect_SetEffect(ImageEffect* effect, uint32_t slot, Stage* stage
 
 bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, const ImageSpaceEffectParam*) {
     const float nearPlane = BSShaderManager_spCamera->nearPlane;
-    const float farPlane = BSShaderManager_spCamera->farPlane;
-    const float depthRange = farPlane - nearPlane;
-    const float depthProduct = farPlane * nearPlane;
+    const float ffar = BSShaderManager_spCamera->farPlane;
+    const float ffar_near = ffar - nearPlane;
+    const float ffarnear = ffar * nearPlane;
     ImageManager* manager = ImageSpaceManager_pInstance;
-    float strength = manager->strength;
-    float distance = manager->distance;
-    float range = manager->range;
+    float fstrength = manager->strength;
+    float fdepth = manager->distance;
+    float frange = manager->range;
     uint32_t settings = static_cast<uint32_t>(manager->mode);
-    uint32_t mode = settings & 3;
-    float nearEnabled = mode > 1 ? 0.0f : 1.0f;
-    float farEnabled = (mode == 0 || mode == 2) ? 1.0f : 0.0f;
-    const float useMask = (settings & 4) > 0 ? 1.0f : 0.0f;
+    uint32_t emode = settings & 3;
+    float fblurfront = emode > 1 ? 0.0f : 1.0f;
+    float fblurback = (emode == 0 || emode == 2) ? 1.0f : 0.0f;
+    const float fnosky = (settings & 4) > 0 ? 1.0f : 0.0f;
     ImageSpaceShaderParam* pass = effect->passes.entries[3];
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, distance - (distance - range), (range + distance) - distance, distance, fRenderDepthMaxDepth_uValue_str);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, strength, nearEnabled, farEnabled, useMask);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, nearPlane, depthRange, depthProduct);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, fdepth - (fdepth - frange), (frange + fdepth) - fdepth, fdepth, fRenderDepthMaxDepth_uValue_str);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, fstrength, fblurfront, fblurback, fnosky);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, nearPlane, ffar_near, ffarnear);
     {
         ImageSpaceShaderParam* blur = effect->passes.entries[1];
         uint32_t kernel = settings >> 3;
@@ -371,27 +371,27 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, c
         blur->kernelRadius = static_cast<float>(kernel);
         const uint32_t variant = (ImageSpaceEffectBlur_bForceBlurInComputeShaders ? 47 : 23) - 1 + kernel;
         ImageSpaceEffect_SetEffect(effect, 1, ImageSpaceManager_pInstance->effects[variant], blur, 3);
-        Stage* composite = mode == 2 ? ImageSpaceManager_pInstance->effects[94] : ImageSpaceManager_pInstance->effects[86];
+        Stage* composite = emode == 2 ? ImageSpaceManager_pInstance->effects[94] : ImageSpaceManager_pInstance->effects[86];
         effect->stages.SetAt(3, composite);
     }
     if (FocusOverride* params = ImageSpaceManager_pInstance->overrideParams) {
-        strength = params->strength;
-        distance = params->distance;
-        range = params->range;
+        fstrength = params->strength;
+        fdepth = params->distance;
+        frange = params->range;
         settings = static_cast<uint32_t>(params->mode);
     }
-    mode = settings & 3;
-    nearEnabled = mode > 1 ? 0.0f : 1.0f;
-    farEnabled = (mode == 0 || mode == 2) ? 1.0f : 0.0f;
+    emode = settings & 3;
+    fblurfront = emode > 1 ? 0.0f : 1.0f;
+    fblurback = (emode == 0 || emode == 2) ? 1.0f : 0.0f;
     pass = effect->passes.entries[4];
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, distance - (distance - range), (range + distance) - distance, distance, fRenderDepthMaxDepth_uValue_str);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, strength, nearEnabled, farEnabled, useMask);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, nearPlane, depthRange, depthProduct);
-    const Color tint = {
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, fdepth - (fdepth - frange), (frange + fdepth) - fdepth, fdepth, fRenderDepthMaxDepth_uValue_str);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, fstrength, fblurfront, fblurback, fnosky);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, nearPlane, ffar_near, ffarnear);
+    const Color uwfogcolor = {
         BSWaterShaderProperty_WaterColorMult.r * BSWaterShader_kUnderwaterFogColor.r, BSWaterShaderProperty_WaterColorMult.g * BSWaterShader_kUnderwaterFogColor.g,
         BSWaterShaderProperty_WaterColorMult.b * BSWaterShader_kUnderwaterFogColor.b, BSWaterShaderProperty_WaterColorMult.a * BSWaterShader_kUnderwaterFogColor.a
     };
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 4, tint.r, tint.g, tint.b, tint.a);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 4, uwfogcolor.r, uwfogcolor.g, uwfogcolor.b, uwfogcolor.a);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 5, BSWaterShader_kUnderwaterFogParams[0], BSWaterShader_kUnderwaterFogParams[1], BSWaterShader_kUnderwaterFogParams[2], 0);
     int32_t iheight, iwidth;
     ImageSpaceTexture_GetDimensions(effect->textures.entries[1], &iwidth, &iheight);
@@ -408,7 +408,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, c
         blur->kernelRadius = static_cast<float>(kernel);
         const uint32_t variant = (ImageSpaceEffectBlur_bForceBlurInComputeShaders ? 47 : 23) - 1 + kernel;
         ImageSpaceEffect_SetEffect(effect, 2, ImageSpaceManager_pInstance->effects[variant], blur, 4);
-        Stage* composite = mode == 2 ? ImageSpaceManager_pInstance->effects[95] : ImageSpaceManager_pInstance->effects[87];
+        Stage* composite = emode == 2 ? ImageSpaceManager_pInstance->effects[95] : ImageSpaceManager_pInstance->effects[87];
         effect->stages.SetAt(4, composite);
     }
     return true;

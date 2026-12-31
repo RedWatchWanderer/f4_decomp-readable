@@ -517,14 +517,14 @@ struct ValueTable
 
 int BSLODTriShape_GetStartIndex(const ValueTable* table, uint32_t flags)
 {
-    int sum = 0;
+    int uistartPrimitive = 0;
     if ((flags & 0x80) > 0)
     {
-        uint32_t count = flags & ~0x80u;
-        for (uint32_t i = 0; i < count; ++i)
-            sum += table->m_auValues[i];
+        uint32_t uiactiveindex = flags & ~0x80u;
+        for (uint32_t i = 0; i < uiactiveindex; ++i)
+            uistartPrimitive += table->m_auValues[i];
     }
-    return sum * 3;
+    return uistartPrimitive * 3;
 }
 
 // @f4 0x141bd8bd0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:168
@@ -566,12 +566,12 @@ private:
 bool BSLODTriShape::GetRenderable(unsigned int auiLODMode, unsigned int auiFadeLOD, bool abMeshLODFade)
 {
     const unsigned int partitionFlag = 1u << 7;
-    bool renderable = true;
-    bool active;
+    bool brender = true;
+    bool bmeshlodtorender;
     if (skinInstance)
-        active = skinInstance->skinPartition->GetLevelActive((auiLODMode >> 7) & 1u, auiLODMode & ~partitionFlag);
+        bmeshlodtorender = skinInstance->skinPartition->GetLevelActive((auiLODMode >> 7) & 1u, auiLODMode & ~partitionFlag);
     else
-        active = GetNumPrimitivesAtLodMode(auiLODMode) != 0;
+        bmeshlodtorender = GetNumPrimitivesAtLodMode(auiLODMode) != 0;
 
     bool fadeActive = abMeshLODFade;
     if (abMeshLODFade)
@@ -581,9 +581,9 @@ bool BSLODTriShape::GetRenderable(unsigned int auiLODMode, unsigned int auiFadeL
         else
             fadeActive = GetNumPrimitivesAtLodMode(auiFadeLOD) != 0;
     }
-    if (!active && !fadeActive)
-        renderable = false;
-    return renderable;
+    if (!bmeshlodtorender && !fadeActive)
+        brender = false;
+    return brender;
 }
 
 // @f4 0x141bd8cc0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:139

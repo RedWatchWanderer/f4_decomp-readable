@@ -225,7 +225,7 @@ void hknpHeightFieldShape::getSignedDistances(const SdfQuery &query,
   hkMonitorStream &_timerStreamPtr494 = hkMonitorStream::getInstance();
   _timerStreamPtr494.timer("TtGetHfDistances");
   HeightFieldQuadCache evaluator(this);
-  bool includeKey = m_includeShapeKeyInSdfContacts;
+  bool includeShapeKeys = m_includeShapeKeyInSdfContacts;
   for (int i = 0; i < query.m_numSpheres; ++i) {
     SdfContactPoint &cp = contactsOut[i];
     hkVector4f p = query.m_sphereCenters[i];
@@ -249,27 +249,27 @@ void hknpHeightFieldShape::getSignedDistances(const SdfQuery &query,
     int x = intPos.getComponent<0>(), z = intPos.getComponent<2>();
     hkVector4f base;
     intPos.convertU32ToF32(base);
-    hkVector4f normal;
-    normal.setXYZ_W(hkVector4f::getConstant<HK_QUADREAL_0100>(), fracPos.getComponent<1>());
+    hkVector4f shortestDirectionAndDistance;
+    shortestDirectionAndDistance.setXYZ_W(hkVector4f::getConstant<HK_QUADREAL_0100>(), fracPos.getComponent<1>());
     fracPos.sub(base);
     evaluator.get(x, z);
     const hkUint16 tag = evaluator.m_quad.tag;
-    normal.add(samplePlane(fracPos, evaluator.m_quad.heights, evaluator.m_quad.flip));
-    const hkSimdFloat32 gridDistance = normal.getComponent<3>();
+    shortestDirectionAndDistance.add(samplePlane(fracPos, evaluator.m_quad.heights, evaluator.m_quad.flip));
+    const hkSimdFloat32 gridDistance = shortestDirectionAndDistance.getComponent<3>();
     hkSimdFloat32 distance = gridDistance;
     distance.mul(m_intToFloatScale.getComponent<1>());
-    normal.mul(m_floatToIntScale);
-    normal.normalize<3>();
+    shortestDirectionAndDistance.mul(m_floatToIntScale);
+    shortestDirectionAndDistance.normalize<3>();
     hkSimdFloat32 sphereRadius = hkSimdFloat32::fromFloat(query.m_spheresRadius);
-    distance.subMul(normal.getComponent<1>(), sphereRadius);
-    if (includeKey)
+    distance.subMul(shortestDirectionAndDistance.getComponent<1>(), sphereRadius);
+    if (includeShapeKeys)
       cp.m_shapeKey = (unsigned(z) << (m_numBitsX + 1)) + unsigned(x) * 2;
     else
       cp.m_shapeKey = ~0u;
     cp.m_shapeTag = tag;
-    cp.m_normal = normal;
+    cp.m_normal = shortestDirectionAndDistance;
     hkVector4f pos;
-    pos.setSubMul(p, normal, distance + sphereRadius);
+    pos.setSubMul(p, shortestDirectionAndDistance, distance + sphereRadius);
     cp.m_position = pos;
     distance.store<1>(&cp.m_distance);
   }

@@ -113,8 +113,8 @@ extern "C" bool SkySound_HandleCheckTime(Cls* self, uint32_t delta)
 {
     unsigned long long tick = GetTickCount64();
     uint32_t r9d = self->field1c;
-    uint32_t r8d = r9d & 0x7FFFFFFFU;
-    if ((uint32_t)tick > r8d) {
+    uint32_t uiWhen = r9d & 0x7FFFFFFFU;
+    if ((uint32_t)tick > uiWhen) {
         uint32_t eax = (uint32_t)tick + delta;
         eax ^= r9d;
         eax &= 0x7FFFFFFFU;

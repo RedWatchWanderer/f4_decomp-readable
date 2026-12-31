@@ -1494,13 +1494,13 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPoli
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apParentNode,
     float afCostMult)
 {
-    const CombatNavmeshSearchNode& parentData = apParentNode->NodeData;
-    float dx = parentData.Location.x - arNode.Location.x;
-    float dy = parentData.Location.y - arNode.Location.y;
-    float dz = parentData.Location.z - arNode.Location.z;
+    const CombatNavmeshSearchNode& parentNode = apParentNode->NodeData;
+    float dx = parentNode.Location.x - arNode.Location.x;
+    float dy = parentNode.Location.y - arNode.Location.y;
+    float dz = parentNode.Location.z - arNode.Location.z;
 
     float fCost = CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::CalculateCost(
-        parentData, arNode, arLink, sqrtf((dy * dy + dx * dx) + dz * dz));
+        parentNode, arNode, arLink, sqrtf((dy * dy + dx * dx) + dz * dz));
 
     if (fCost > fCombatPathingAddNodeMaxCost_uValue_str) {
         fCost = fCombatPathingAddNodeMaxCost_uValue_str;
@@ -1510,21 +1510,21 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPoli
 
     float fParentCost = apParentNode->fCost;
     unsigned int navmeshID = arNode.pNavMesh->QNavmeshID();
-    unsigned int key = arNode.usTriangle | (navmeshID << 16);
-    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pNewNode =
+    unsigned int uikey = arNode.usTriangle | (navmeshID << 16);
+    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
-            key,
+            uikey,
             arNode,
             fCost * afCostMult + fParentCost,
             0.0f);
 
-    if (pNewNode) {
-        pNewNode->pParentAStarNode = apParentNode;
-        pNewNode->ParentLink.pNavMesh = arLink.pNavMesh;
-        pNewNode->ParentLink.usTriangle = arLink.usTriangle;
-        pNewNode->ParentLink.iEdgeIndex = arLink.iEdgeIndex;
+    if (pnode) {
+        pnode->pParentAStarNode = apParentNode;
+        pnode->ParentLink.pNavMesh = arLink.pNavMesh;
+        pnode->ParentLink.usTriangle = arLink.usTriangle;
+        pnode->ParentLink.iEdgeIndex = arLink.iEdgeIndex;
     }
-    return pNewNode;
+    return pnode;
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel
 
@@ -1602,10 +1602,10 @@ extern "C" Node* CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyAvoidThreat
     ParentNodeRef parent;
     parent.p = apParentNode;
 #define apParentNode parent.p
-    CombatNavmeshSearchNode const& rParent = apParentNode->NodeData;
-    float dx = rParent.x - arNode.x;
-    float dy = rParent.y - arNode.y;
-    float dz = rParent.z - arNode.z;
+    CombatNavmeshSearchNode const& parentNode = apParentNode->NodeData;
+    float dx = parentNode.x - arNode.x;
+    float dy = parentNode.y - arNode.y;
+    float dz = parentNode.z - arNode.z;
     float fDistSq = dy * dy + dx * dx + dz * dz;
     float fDistance = sqrtf(fDistSq);
 
@@ -1619,18 +1619,18 @@ extern "C" Node* CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyAvoidThreat
     }
     float parentCost = apParentNode->fCost;
     unsigned int status = reinterpret_cast<BSNavmesh*>(arNode.pTri)->QNavmeshID();
-    unsigned int key = arNode.triId | (status << 16);
+    unsigned int uikey = arNode.triId | (status << 16);
     float totalCost = cost * afCostMult + parentCost;
-    Node* result = ((Search*)self)->AddNode(key, arNode, totalCost, 0.0f);
-    if (result) {
-        result->pParentAStarNode = apParentNode;
-        result->ParentLink.pTri = arLink.pTri;
-        result->ParentLink.triId = arLink.triId;
-        result->ParentLink.iEdgeIndex = arLink.iEdgeIndex;
+    Node* pnode = ((Search*)self)->AddNode(uikey, arNode, totalCost, 0.0f);
+    if (pnode) {
+        pnode->pParentAStarNode = apParentNode;
+        pnode->ParentLink.pTri = arLink.pTri;
+        pnode->ParentLink.triId = arLink.triId;
+        pnode->ParentLink.iEdgeIndex = arLink.iEdgeIndex;
     }
 
 #undef apParentNode
-    return result;
+    return pnode;
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard
 #pragma pop_macro("apParentNode")

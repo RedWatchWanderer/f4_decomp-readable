@@ -117,20 +117,20 @@ void PipboyRadioController::UpdateStationChase()
 {
     if (fChaseStation != FLT_MAX)
     {
-        float cur = RadioManager::QCurrentPlayerFreq();
-        float diff = cur - fChaseStation;
+        float fcurrStation = RadioManager::QCurrentPlayerFreq();
+        float diff = fcurrStation - fChaseStation;
         diff = diff < 0.0f ? -diff : diff;
         float threshold = fRadioStationChaseSpeed_uValue_str;
         if (diff <= threshold)
         {
-            cur = fChaseStation;
+            fcurrStation = fChaseStation;
             fChaseStation = FLT_MAX;
         }
         else
         {
-            float scale = fChaseStation > cur ? real_3f800000 : real_bf800000;
-            cur += scale * threshold;
+            float scale = fChaseStation > fcurrStation ? real_3f800000 : real_bf800000;
+            fcurrStation += scale * threshold;
         }
-        SetRadioStation(cur, fChaseStation != FLT_MAX);
+        SetRadioStation(fcurrStation, fChaseStation != FLT_MAX);
     }
 }

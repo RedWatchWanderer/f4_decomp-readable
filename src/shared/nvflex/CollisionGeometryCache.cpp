@@ -2398,15 +2398,15 @@ struct hkMemoryRouter {
 typedef uint16_t Elem;
 
 Elem* hkAllocateStack_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant(int n) {
-    hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter* mem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bytes = ((n * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
-    uint8_t* cur = r->m_stack.m_cur;
+    uint8_t* cur = mem->m_stack.m_cur;
     uint8_t* next = cur + bytes;
-    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
-        r->m_stack.m_cur = next;
+    if (bytes <= mem->m_stack.m_maxAllocSize && next <= mem->m_stack.m_end) {
+        mem->m_stack.m_cur = next;
         return (Elem*)cur;
     }
-    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&mem->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant
 
@@ -3851,19 +3851,19 @@ struct Table {
     uint32_t cursor;
 };
 Entry* BSTScatterTableKernel_GetNewEntry_CachedShape(Table* t, Entry* apTable) {
-    Entry* found = 0;
+    Entry* presult = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &apTable[t->cursor];
-            if (!e->next) {
-                found = e;
+            Entry* pentry = &apTable[t->cursor];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!found);
+        } while (!presult);
         t->freeCount--;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CachedShape
 
@@ -3873,7 +3873,7 @@ namespace ns_BSTScatterTableKernel_GetNewEntry_ShapeRef {
 
 HashEntry* BSTScatterTableKernel_GetNewEntry_ShapeRef(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* freeEntry = nullptr;
+    HashEntry* presult = nullptr;
     if (table->freeCount != 0)
     {
         const uint32_t mask = table->capacity - 1;
@@ -3883,13 +3883,13 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_ShapeRef(HashTable* table, HashEntr
             const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
-            HashEntry* entry = &apTable[index];
-            freeEntry = entry->next == nullptr ? entry : freeEntry;
+            HashEntry* pentry = &apTable[index];
+            presult = pentry->next == nullptr ? pentry : presult;
         }
-        while (freeEntry == nullptr);
+        while (presult == nullptr);
         --table->freeCount;
     }
-    return freeEntry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ShapeRef
 
@@ -3912,19 +3912,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_hknpBodyId_uint(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_hknpBodyId_uint
 
@@ -5756,10 +5756,10 @@ extern "C" hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_rese
     uint32_t capacity = self->unk0c & 0x3fffffff;
     if ((int32_t)capacity < (int32_t)n)
     {
-        uint32_t doubled = capacity + capacity;
-        if ((int32_t)n < (int32_t)doubled)
+        uint32_t cap2 = capacity + capacity;
+        if ((int32_t)n < (int32_t)cap2)
         {
-            n = doubled;
+            n = cap2;
         }
         hkArrayUtil_reserve(out, alloc, self, n, 2);
         return out;

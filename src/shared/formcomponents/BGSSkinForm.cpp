@@ -77,9 +77,9 @@ extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* dstTy
 
 extern "C" void* BGSSkinForm_QFormSkin(void* self)
 {
-    void* result = RTDynamicCast(self, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSSkinForm_RTTI_Type_Descriptor, 0);
-    if (result != nullptr) {
-        return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 8);
+    void* pRF = RTDynamicCast(self, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSSkinForm_RTTI_Type_Descriptor, 0);
+    if (pRF != nullptr) {
+        return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pRF) + 8);
     }
     return nullptr;
 }
@@ -94,9 +94,9 @@ extern "C" uint8_t str_empty;
 
 extern "C" void* BGSSkinForm_GetFormSkinEditorID(TESForm* apForm)
 {
-    void* result = RTDynamicCast(apForm, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSSkinForm_RTTI_Type_Descriptor, 0);
-    if (result != nullptr) {
-        void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 8);
+    void* pskinform = RTDynamicCast(apForm, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSSkinForm_RTTI_Type_Descriptor, 0);
+    if (pskinform != nullptr) {
+        void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pskinform) + 8);
         if (inner != nullptr) {
             void** vtable = *reinterpret_cast<void***>(inner);
             typedef void* (*Func)(void*);

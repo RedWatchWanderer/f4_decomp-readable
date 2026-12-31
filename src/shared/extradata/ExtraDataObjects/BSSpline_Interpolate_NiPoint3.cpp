@@ -40,14 +40,14 @@ void BSSpline::Interpolate<NiPoint3>(const NiPoint3& aP0, const NiPoint3& aP1,
     const NiPoint3& aP2, const NiPoint3& aP3, float t,
     NiPoint3& arSplinePos, NiPoint3& arTangentVec) const
 {
-    NiPoint3 b0 = aP0 * fBasisMatrix._11 + aP1 * fBasisMatrix._12
+    NiPoint3 c3 = aP0 * fBasisMatrix._11 + aP1 * fBasisMatrix._12
         + aP2 * fBasisMatrix._13 + aP3 * fBasisMatrix._14;
-    NiPoint3 b1 = aP0 * fBasisMatrix._21 + aP1 * fBasisMatrix._22
+    NiPoint3 c2 = aP0 * fBasisMatrix._21 + aP1 * fBasisMatrix._22
         + aP2 * fBasisMatrix._23 + aP3 * fBasisMatrix._24;
-    NiPoint3 b2 = aP0 * fBasisMatrix._31 + aP1 * fBasisMatrix._32
+    NiPoint3 c1 = aP0 * fBasisMatrix._31 + aP1 * fBasisMatrix._32
         + aP2 * fBasisMatrix._33 + aP3 * fBasisMatrix._34;
-    NiPoint3 b3 = aP0 * fBasisMatrix._41 + aP1 * fBasisMatrix._42
+    NiPoint3 c0 = aP0 * fBasisMatrix._41 + aP1 * fBasisMatrix._42
         + aP2 * fBasisMatrix._43 + aP3 * fBasisMatrix._44;
-    arSplinePos = ((b0 * t + b1) * t + b2) * t + b3;
-    arTangentVec = (b0 * 3.0f * t + b1 * 2.0f) * t + b2;
+    arSplinePos = ((c3 * t + c2) * t + c1) * t + c0;
+    arTangentVec = (c3 * 3.0f * t + c2 * 2.0f) * t + c1;
 }

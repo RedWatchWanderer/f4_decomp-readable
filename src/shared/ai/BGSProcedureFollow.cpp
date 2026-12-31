@@ -449,11 +449,11 @@ public:
 };
 
 ObjectRefHandle BGSProcedureFollow::BGSProcedureFollow_GetFollowTarget(BGSProcessContext& arContext) {
-    FollowData* pData = arContext.rExecState;
-    if (!pData->hTarget.IsValid()) {
+    FollowData* rfollowExecState = arContext.rExecState;
+    if (!rfollowExecState->hTarget.IsValid()) {
         UpdateTarget(arContext);
     }
-    return pData->hTarget;
+    return rfollowExecState->hTarget;
 }
 }   // namespace ns_BGSProcedureFollow_GetFollowTarget
 
@@ -816,11 +816,11 @@ public:
 };
 
 ObjectRefHandle BGSProcedureFollow::BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext) {
-    FollowData* pData = arContext.rExecState;
-    if (!pData->hTarget.IsValid()) {
+    FollowData* rfollowExecState = arContext.rExecState;
+    if (!rfollowExecState->hTarget.IsValid()) {
         UpdateTarget(arContext);
     }
-    return pData->hTarget;
+    return rfollowExecState->hTarget;
 }
 }   // namespace ns_BGSProcedureFollowTo_GetFollowTarget
 
@@ -2433,10 +2433,10 @@ int CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeade
         {
             break;
         }
-        Item* item = self->items[i];
-        if (item && CombatGroup_IsTarget(item, arg))
+        Item* pgroup = self->items[i];
+        if (pgroup && CombatGroup_IsTarget(pgroup, arg))
         {
-            result = EnterIntoCombatToProtectLeaderFunctor_operator_call(visitor, item);
+            result = EnterIntoCombatToProtectLeaderFunctor_operator_call(visitor, pgroup);
         }
         else
         {

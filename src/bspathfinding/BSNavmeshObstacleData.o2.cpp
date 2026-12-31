@@ -71,7 +71,7 @@ extern const float OBSTACLE_MIN_ANGLE_DELTA; // src: PC_PDB_2019 OBSTACLE_MIN_AN
 // src: PC_PDB_2019 0x1424faf60
 bool BSNavmeshObstacleData::CheckMoved() const
 {
-    bool moved = true;
+    bool bmoved = true;
     if (pColObj.m_pObject->GetBodyId().isValid())
     {
         const hkTransformf& transform = pColObj.m_pObject->GetBody()->m_transform;
@@ -95,11 +95,11 @@ bool BSNavmeshObstacleData::CheckMoved() const
             hkQuaternionf bodyQuat(transform.getRotation());
             hkQuaternionf hkdiffQuat;
             hkdiffQuat.setMulInverse(bodyQuat, hkRot);
-            moved = hkdiffQuat.getAngle() > OBSTACLE_MIN_ANGLE_DELTA;
+            bmoved = hkdiffQuat.getAngle() > OBSTACLE_MIN_ANGLE_DELTA;
         }
     }
 
-    return moved;
+    return bmoved;
 }
 }   // namespace ns_BSNavmeshObstacleData_CheckMoved
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")

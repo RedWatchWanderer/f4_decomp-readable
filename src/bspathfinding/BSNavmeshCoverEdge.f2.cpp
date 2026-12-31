@@ -18,20 +18,20 @@ unsigned char BSNavmeshCoverEdge::GetCoverHeight(float afHeight, bool abRoundUp,
     unsigned char ucResult = 0xff;
     if (afHeight >= 0.0f && afHeight < FLT_MAX)
     {
-        float fHeight = BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE * afHeight;
-        float fFloor = floorf(fHeight);
+        float fvalue = BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE * afHeight;
+        float fFloor = floorf(fvalue);
         long long llHeight;
         if (abRoundUp)
         {
-            if (fHeight - fFloor >= 0.25f)
-                llHeight = (long long)ceilf(fHeight); // Q14: 64-bit truncation, the game converts with a 64-bit cvttss2si
+            if (fvalue - fFloor >= 0.25f)
+                llHeight = (long long)ceilf(fvalue); // Q14: 64-bit truncation, the game converts with a 64-bit cvttss2si
             else
                 llHeight = (long long)fFloor;
         }
         else if (abRoundDown)
         {
-            if (fHeight - fFloor >= 0.75f)
-                llHeight = (long long)ceilf(fHeight);
+            if (fvalue - fFloor >= 0.75f)
+                llHeight = (long long)ceilf(fvalue);
             else
                 llHeight = (long long)fFloor;
         }

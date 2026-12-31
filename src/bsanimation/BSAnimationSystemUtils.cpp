@@ -905,15 +905,15 @@ BSEventNotifyControl AnimationFileListener::ProcessEvent(const BSResource::Archi
                                                          BSTEventSource<BSResource::Archive2::RegisteredEvent>*)
 {
     // Only the animation archive and the DLC archives that end in "Main.ba2" carry animation files.
-    bool bIsAnimationArchive = _stricmp(AnimationArchiveNameS_uValue_str, arEvt.pNameText) == 0;
-    if (!bIsAnimationArchive)
+    bool bcheckArchive = _stricmp(AnimationArchiveNameS_uValue_str, arEvt.pNameText) == 0;
+    if (!bcheckArchive)
     {
-        const size_t nameLen = strlen(arEvt.pNameText);
-        const size_t suffixLen = strlen(DLCArchiveNameSuffixS_uValue_str);
-        if (nameLen > suffixLen)
-            bIsAnimationArchive = _stricmp(&arEvt.pNameText[nameLen - suffixLen], DLCArchiveNameSuffixS_uValue_str) == 0;
+        const size_t archiveNameLength = strlen(arEvt.pNameText);
+        const size_t suffixLength = strlen(DLCArchiveNameSuffixS_uValue_str);
+        if (archiveNameLength > suffixLength)
+            bcheckArchive = _stricmp(&arEvt.pNameText[archiveNameLength - suffixLength], DLCArchiveNameSuffixS_uValue_str) == 0;
     }
-    if (!bIsAnimationArchive)
+    if (!bcheckArchive)
         return BSEventNotifyControl_kContinue;
 
     for (const char* pEntry = arEvt.Reader.QCurrentString();

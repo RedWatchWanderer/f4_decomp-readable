@@ -528,11 +528,11 @@ struct Bounds
 // answers no without looking at the upper one.
 bool BGSSceneAction_GetInPhaseRange(const Bounds* bounds, unsigned int value)
 {
-    bool inside = false;
+    bool binrange = false;
 
     if (value >= bounds->lowest && value <= bounds->highest)
-        inside = true;
-    return inside;
+        binrange = true;
+    return binrange;
 }
 
 // @f4 0x140597940  shared/tesforms/character/BGSSceneAction.cpp:164

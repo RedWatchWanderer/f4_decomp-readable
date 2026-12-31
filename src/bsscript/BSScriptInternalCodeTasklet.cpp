@@ -207,10 +207,10 @@ namespace BSScript
         // src: PC_PDB_2019 0x14276e320
         bool CodeTasklet::LoadTasklet(const BSStorage& akStorage, IVirtualMachine&)
         {
-            unsigned char savedState = 0;
-            bool valid = akStorage.Read(savedState) == BSStorageDefs::kSuccess && savedState < kStateCount;
-            state = static_cast<State>(savedState);
-            return valid;
+            unsigned char ucresume = 0;
+            bool bretVal = akStorage.Read(ucresume) == BSStorageDefs::kSuccess && ucresume < kStateCount;
+            state = static_cast<State>(ucresume);
+            return bretVal;
         }
     }
 }
@@ -2604,9 +2604,9 @@ struct IndexedLookup {
 // Returns the item the source has for the key at the variable's integer index, or null.
 ResolvedItem* IndexedLookup::BSScriptInternalCodeTasklet_lambda_4651b87c_operator_call(void* arTarget)
 {
-    int32_t itemIndex = index->GetInt();
+    int32_t iindex = index->GetInt();
     ResolvedItem* ptargetElement = 0;
-    source->BSScript_Internal_CodeTasklet_GetArrayElement(arTarget, itemIndex, &ptargetElement);
+    source->BSScript_Internal_CodeTasklet_GetArrayElement(arTarget, iindex, &ptargetElement);
     return ptargetElement;
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_4651b87c_operator_call
@@ -12814,9 +12814,9 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // src: PC_PDB_2019 0x142784840
 bool BSScript::Object::GetBoundToSameCObject(const Object& akOther) const
 {
-    const uint64_t handle = GetHandle();
+    const uint64_t hobj = GetHandle();
     const uint64_t bound = BSScript_Object_pHandlePolicy->EmptyHandle();
-    if (handle != bound && handle == akOther.GetHandle())
+    if (hobj != bound && hobj == akOther.GetHandle())
         return true;
     return false;
 }

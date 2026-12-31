@@ -1288,13 +1288,13 @@ REFR_LOCK* TESObjectREFR_GetLock(TESObjectREFR* arContainerRef);
 // `anonymous namespace'::IsContainerLocked // src: PDB 1.10.155
 bool IsContainerLocked(TESObjectREFR* arContainerRef)
 {
-	REFR_LOCK* pLock;
+	REFR_LOCK* plock;
 	if (TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(arContainerRef) != nullptr)
-		pLock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(arContainerRef)->pLock;
+		plock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(arContainerRef)->pLock;
 	else
-		pLock = TESObjectREFR_GetLock(arContainerRef);
+		plock = TESObjectREFR_GetLock(arContainerRef);
 
-	if (pLock != nullptr && (pLock->cFlags & 1) != 0)
+	if (plock != nullptr && (plock->cFlags & 1) != 0)
 		return true;
 	return false;
 }
@@ -5149,12 +5149,12 @@ struct PointerSlotArray {
 // as BSTArray does after making room).
 void BSTArray_ConstructItems_IsPipboyActiveEvent(PointerSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount, const PointerSlotItem* aP0)
 {
-    PointerSlotItem* slot = array->data + aiStartIndex;
+    PointerSlotItem* ploc = array->data + aiStartIndex;
     if (aiCount) {
         uint64_t i = aiCount;
         do {
-            new (slot) PointerSlotItem(*aP0);
-            ++slot;
+            new (ploc) PointerSlotItem(*aP0);
+            ++ploc;
         } while (--i);
     }
 }
@@ -5176,12 +5176,12 @@ struct PointerSlotArray {
 // as BSTArray does after making room).
 void BSTArray_ConstructItems_MenuModeChangeEvent(PointerSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount, const PointerSlotItem* aP0)
 {
-    PointerSlotItem* slot = array->data + aiStartIndex;
+    PointerSlotItem* ploc = array->data + aiStartIndex;
     if (aiCount) {
         uint64_t i = aiCount;
         do {
-            new (slot) PointerSlotItem(*aP0);
-            ++slot;
+            new (ploc) PointerSlotItem(*aP0);
+            ++ploc;
         } while (--i);
     }
 }
@@ -5203,12 +5203,12 @@ struct PointerSlotArray {
 // as BSTArray does after making room).
 void BSTArray_ConstructItems_QuickContainerStateRequiresUpdate(PointerSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount, const PointerSlotItem* aP0)
 {
-    PointerSlotItem* slot = array->data + aiStartIndex;
+    PointerSlotItem* ploc = array->data + aiStartIndex;
     if (aiCount) {
         uint64_t i = aiCount;
         do {
-            new (slot) PointerSlotItem(*aP0);
-            ++slot;
+            new (ploc) PointerSlotItem(*aP0);
+            ++ploc;
         } while (--i);
     }
 }
@@ -5230,12 +5230,12 @@ struct PointerSlotArray {
 // as BSTArray does after making room).
 void BSTArray_ConstructItems_RolloverSuppressedEvent(PointerSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount, const PointerSlotItem* aP0)
 {
-    PointerSlotItem* slot = array->data + aiStartIndex;
+    PointerSlotItem* ploc = array->data + aiStartIndex;
     if (aiCount) {
         uint64_t i = aiCount;
         do {
-            new (slot) PointerSlotItem(*aP0);
-            ++slot;
+            new (ploc) PointerSlotItem(*aP0);
+            ++ploc;
         } while (--i);
     }
 }

@@ -32,9 +32,9 @@ extern "C" uint32_t BSSystemDir_NextEntry(BSSystemDir* self, uint8_t* abIsComple
     if (handle != reinterpret_cast<void*>(static_cast<intptr_t>(-1))) {
         int r = FindNextFileA(handle, &self->unk110);
         *abIsComplete = (r == 0);
-        uint32_t err = GetLastError();
-        if (*abIsComplete != 0 && err != 0x12) {
-            self->eLastError = BSTranslateFileError_ulong(err);
+        uint32_t dwlastError = GetLastError();
+        if (*abIsComplete != 0 && dwlastError != 0x12) {
+            self->eLastError = BSTranslateFileError_ulong(dwlastError);
         }
     }
     return self->eLastError;

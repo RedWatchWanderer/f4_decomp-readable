@@ -188,7 +188,7 @@ extern "C" void TESRegionPointList_Clear(TESRegionPointList* self)
     if (self->unk30 > 0) {
         do {
             void* rdi = self->unk08;
-            void* rsi = self->unk00;
+            void* pdelete = self->unk00;
             if (rdi != nullptr) {
                 void* rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdi) + 8);
                 self->unk08 = rax;
@@ -204,11 +204,11 @@ extern "C" void TESRegionPointList_Clear(TESRegionPointList* self)
                 self->unk00 = nullptr;
             }
             --self->unk30;
-            if (rsi != nullptr && self->unk18 != 0) {
+            if (pdelete != nullptr && self->unk18 != 0) {
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rsi, false);
+                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pdelete, false);
             }
         } while (self->unk30 > 0);
     }
@@ -263,15 +263,15 @@ float TESRegionPointList::GetMinX()
     float b = Minimums_y;
     if (!(b >= m))
         return b;
-    TESRegionPointList* it = this;
-    while (it) {
-        TESRegionPoint* n = it->m_item;
+    TESRegionPointList* pcurrent = this;
+    while (pcurrent) {
+        TESRegionPoint* n = pcurrent->m_item;
         if (!n)
             break;
         float v = n->Point_x;
         if (!(v >= m))
             m = v;
-        it = it->m_pkNext;
+        pcurrent = pcurrent->m_pkNext;
     }
     return m;
 }
@@ -282,18 +282,18 @@ namespace ns_TESRegionPointList_GetMaxX {
 extern const float real_ff7fffff;
 // src: reasoned cached maximum over an optional chain of scalar entries.
 float GetMaximumLinkedScalar(const void *owner) {
-  const uint8_t *data = static_cast<const uint8_t *>(owner);
+  const uint8_t *pcurrent = static_cast<const uint8_t *>(owner);
   float maximum = real_ff7fffff;
-  float cached = *reinterpret_cast<const float *>(data + 0x24);
+  float cached = *reinterpret_cast<const float *>(pcurrent + 0x24);
   if (cached > maximum)
     return cached;
-  while (data) {
-    const float *value = *reinterpret_cast<const float *const *>(data);
+  while (pcurrent) {
+    const float *value = *reinterpret_cast<const float *const *>(pcurrent);
     if (!value)
       break;
     if (*value > maximum)
       maximum = *value;
-    data = *reinterpret_cast<const uint8_t *const *>(data + 8);
+    pcurrent = *reinterpret_cast<const uint8_t *const *>(pcurrent + 8);
   }
   return maximum;
 }
@@ -322,15 +322,15 @@ float TESRegionPointList::GetMinY()
     float b = bound;
     if (!(b >= m))
         return b;
-    TESRegionPointList* it = this;
-    while (it) {
-        TESRegionPoint* n = it->data;
+    TESRegionPointList* pcurrent = this;
+    while (pcurrent) {
+        TESRegionPoint* n = pcurrent->data;
         if (!n)
             break;
         float v = n->y;
         if (!(v >= m))
             m = v;
-        it = it->next;
+        pcurrent = pcurrent->next;
     }
     return m;
 }
@@ -361,17 +361,17 @@ float TESRegionPointList::GetMaxY()
     float value = unknown028;
     if (value > best)
         return value;
-    TESRegionPointList* current = this;
+    TESRegionPointList* pcurrent = this;
     do
     {
-        TESRegionPoint* node = current->unknown000;
+        TESRegionPoint* node = pcurrent->unknown000;
         if (!node)
             break;
         float item = node->unknown004;
         if (item > best)
             best = item;
-        current = current->unknown008;
-    } while (current);
+        pcurrent = pcurrent->unknown008;
+    } while (pcurrent);
     return best;
 }
 }   // namespace ns_TESRegionPointList_GetMaxY
@@ -433,21 +433,21 @@ TESRegionPointList* TESRegionPointList::Copy(TESRegionPointList* apCopyInto)
             destination = nullptr;
         }
     }
-    for (TESRegionPointList* current = this; current != nullptr; current = current->m_pkNext)
+    for (TESRegionPointList* pcurrent = this; pcurrent != nullptr; pcurrent = pcurrent->m_pkNext)
     {
         if (destination->bOwnsPointMemory)
         {
-            TESRegionPoint* copied = TESRegionPoint_Copy(current->m_item, nullptr);
-            if (!TESRegionPointList_Add(destination, copied, 0.0f))
+            TESRegionPoint* ppointCopy = TESRegionPoint_Copy(pcurrent->m_item, nullptr);
+            if (!TESRegionPointList_Add(destination, ppointCopy, 0.0f))
             {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, copied, false);
+                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ppointCopy, false);
             }
         }
         else
         {
-            TESRegionPointList_Add(destination, current->m_item, 0.0f);
+            TESRegionPointList_Add(destination, pcurrent->m_item, 0.0f);
         }
     }
     return destination;
@@ -553,23 +553,23 @@ public:
 // src: PC_PDB_2019 0x140298160
 bool TESRegionPointList::CanAddBetweenPoints(const TESRegionPoint* apPoint, float afDelta) const
 {
-    const BSSimpleList<TESRegionPoint*>* pIter = this;
+    const BSSimpleList<TESRegionPoint*>* pcurrent = this;
     if (!apPoint || !(afDelta >= 0.0f) || Find(const_cast<TESRegionPoint*>(apPoint), afDelta))
         return false;
-    while (pIter && pIter->m_item)
+    while (pcurrent && pcurrent->m_item)
     {
-        const BSSimpleList<TESRegionPoint*>* pNext = pIter->m_pkNext;
+        const BSSimpleList<TESRegionPoint*>* pNext = pcurrent->m_pkNext;
         if (pNext && pNext->m_item)
         {
-            if (TESRegionPoint::PointLiesOnLine(pIter->m_item, pIter->m_pkNext->m_item, apPoint, afDelta))
+            if (TESRegionPoint::PointLiesOnLine(pcurrent->m_item, pcurrent->m_pkNext->m_item, apPoint, afDelta))
                 return true;
         }
         else
         {
-            if (TESRegionPoint::PointLiesOnLine(pIter->m_item, m_item, apPoint, afDelta))
+            if (TESRegionPoint::PointLiesOnLine(pcurrent->m_item, m_item, apPoint, afDelta))
                 return true;
         }
-        pIter = pIter->m_pkNext;
+        pcurrent = pcurrent->m_pkNext;
     }
     return false;
 }
@@ -606,44 +606,44 @@ bool TESRegionPointList::SelfIntersects(bool abClosePolygon) const
     if (iCount < 4)
         return false;
 
-    PointNode* next = m_pkNext;
-    PointNode* first = (PointNode*)this;
+    PointNode* pnext = m_pkNext;
+    PointNode* pcurrent = (PointNode*)this;
 
-    while (next != nullptr)
+    while (pnext != nullptr)
     {
-        PointNode* second = next->m_pkNext;
-        if (second == nullptr)
+        PointNode* pcurrentOther = pnext->m_pkNext;
+        if (pcurrentOther == nullptr)
             break;
 
-        PointNode* third = second->m_pkNext;
-        bool wrapped = false;
+        PointNode* pnextOther = pcurrentOther->m_pkNext;
+        bool bquitOther = false;
 
         do
         {
-            if (third == nullptr)
+            if (pnextOther == nullptr)
             {
-                if (abClosePolygon && first != this)
+                if (abClosePolygon && pcurrent != this)
                 {
-                    third = (PointNode*)this;
-                    wrapped = true;
+                    pnextOther = (PointNode*)this;
+                    bquitOther = true;
                 }
                 else
                 {
-                    wrapped = true;
+                    bquitOther = true;
                 }
             }
 
-            if (first != nullptr && second != nullptr && third != nullptr &&
-                TESRegionPoint_LineSegmentsIntersect(first->m_item, next->m_item, second->m_item, third->m_item))
+            if (pcurrent != nullptr && pcurrentOther != nullptr && pnextOther != nullptr &&
+                TESRegionPoint_LineSegmentsIntersect(pcurrent->m_item, pnext->m_item, pcurrentOther->m_item, pnextOther->m_item))
                 return true;
 
-            second = third;
-            if (third != nullptr)
-                third = third->m_pkNext;
-        } while (!wrapped);
+            pcurrentOther = pnextOther;
+            if (pnextOther != nullptr)
+                pnextOther = pnextOther->m_pkNext;
+        } while (!bquitOther);
 
-        first = next;
-        next = next->m_pkNext;
+        pcurrent = pnext;
+        pnext = pnext->m_pkNext;
     }
 
     return false;
@@ -679,15 +679,15 @@ bool TESRegionPointList::SegmentIntersects(const TESRegionPoint* start, const TE
     if (!start || !end || pointCount < 3)
         return false;
 
-    const BSSimpleList<TESRegionPoint*>* node = this;
+    const BSSimpleList<TESRegionPoint*>* pcurrent = this;
     do {
-        const BSSimpleList<TESRegionPoint*>* next = node->m_pkNext;
-        if (!next)
-            next = this;
-        if (TESRegionPoint::LineSegmentsIntersect(start, end, node->m_item, next->m_item))
+        const BSSimpleList<TESRegionPoint*>* pnext = pcurrent->m_pkNext;
+        if (!pnext)
+            pnext = this;
+        if (TESRegionPoint::LineSegmentsIntersect(start, end, pcurrent->m_item, pnext->m_item))
             return true;
-        node = next;
-    } while (node != this);
+        pcurrent = pnext;
+    } while (pcurrent != this);
     return false;
 }
 
@@ -928,16 +928,16 @@ void BSSimpleList_TESRegionPoint_Remove(ListNode* list, void* const* item, NodeD
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -955,16 +955,16 @@ void BSSimpleList_TESRegionPoint_Remove(ListNode* list, void* const* item, NodeD
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_TESRegionPoint_RemoveAll(node, 0);
+            BSSimpleList_TESRegionPoint_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }
@@ -1040,23 +1040,23 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_TESRegionPoint_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    ListNode* node = list->head;
-    if (node != NULL)
+    ListNode* pkNext = list->head;
+    if (pkNext != NULL)
     {
-        list->head = node->next;
-        list->current = node->item;
-        node->next = NULL;
+        list->head = pkNext->next;
+        list->current = pkNext->item;
+        pkNext->next = NULL;
 
         if (apDeallocateFn != NULL)
         {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            BSSimpleList_TESRegionPoint_RemoveAll(node, 0, 0);
+            BSSimpleList_TESRegionPoint_RemoveAll(pkNext, 0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
         }
     }
     else

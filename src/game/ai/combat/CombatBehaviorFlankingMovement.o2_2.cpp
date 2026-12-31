@@ -174,8 +174,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown078, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown078, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -293,8 +293,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown040, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown040, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -320,8 +320,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown040, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown040, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);

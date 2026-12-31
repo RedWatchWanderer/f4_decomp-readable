@@ -143,9 +143,9 @@ namespace
     {
         if (afCurrentTimeAfterBlendOutStarts < afBlendOutTime)
         {
-            float scale = 1.0f - afCurrentTimeAfterBlendOutStarts / afBlendOutTime;
+            float fscale = 1.0f - afCurrentTimeAfterBlendOutStarts / afBlendOutTime;
             for (unsigned int i = 0; i < auiNumValues; i++)
-                apModify[i] *= scale;
+                apModify[i] *= fscale;
         }
         else
         {

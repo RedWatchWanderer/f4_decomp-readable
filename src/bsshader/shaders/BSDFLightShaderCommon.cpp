@@ -184,90 +184,90 @@ inline void AddKeyword(LightKeyword* out, unsigned int& count, const char* keywo
 // and the caller-supplied list it returns.
 LightKeyword* BuildLightKeywordList(unsigned int auiTechniqueID, LightKeyword* apMacros)
 {
-    unsigned int count = 0;
+    unsigned int uicurrentMacro = 0;
 
     if (auiTechniqueID & 0x00000001) {
-        AddKeyword(apMacros, count, "DIRECTIONAL", "");
+        AddKeyword(apMacros, uicurrentMacro, "DIRECTIONAL", "");
     }
     if (auiTechniqueID & 0x00000002) {
-        AddKeyword(apMacros, count, "DIRECTIONAL", "");
-        AddKeyword(apMacros, count, "SHADOW", "");
+        AddKeyword(apMacros, uicurrentMacro, "DIRECTIONAL", "");
+        AddKeyword(apMacros, uicurrentMacro, "SHADOW", "");
     }
     if (auiTechniqueID & 0x00000004) {
-        AddKeyword(apMacros, count, "POINTOMNI", "");
+        AddKeyword(apMacros, uicurrentMacro, "POINTOMNI", "");
     }
     if (auiTechniqueID & 0x00000008) {
-        AddKeyword(apMacros, count, "POINTOMNI", "");
-        AddKeyword(apMacros, count, "SHADOW", "");
+        AddKeyword(apMacros, uicurrentMacro, "POINTOMNI", "");
+        AddKeyword(apMacros, uicurrentMacro, "SHADOW", "");
     }
     if (auiTechniqueID & 0x00002000) {
-        AddKeyword(apMacros, count, "POINTOMNI", "");
-        AddKeyword(apMacros, count, "HALFOMNI", "");
+        AddKeyword(apMacros, uicurrentMacro, "POINTOMNI", "");
+        AddKeyword(apMacros, uicurrentMacro, "HALFOMNI", "");
     }
     if (auiTechniqueID & 0x00000010) {
-        AddKeyword(apMacros, count, "POINTOMNI", "");
-        AddKeyword(apMacros, count, "SHADOW", "");
-        AddKeyword(apMacros, count, "HALFOMNI", "");
+        AddKeyword(apMacros, uicurrentMacro, "POINTOMNI", "");
+        AddKeyword(apMacros, uicurrentMacro, "SHADOW", "");
+        AddKeyword(apMacros, uicurrentMacro, "HALFOMNI", "");
     }
     if (auiTechniqueID & 0x00000020) {
-        AddKeyword(apMacros, count, "POINTSPOT", "");
-        AddKeyword(apMacros, count, "SHADOW", "");
+        AddKeyword(apMacros, uicurrentMacro, "POINTSPOT", "");
+        AddKeyword(apMacros, uicurrentMacro, "SHADOW", "");
     }
     if (auiTechniqueID & 0x00000140) {
-        AddKeyword(apMacros, count, "OVERDRAW", "");
+        AddKeyword(apMacros, uicurrentMacro, "OVERDRAW", "");
     }
     if (auiTechniqueID & 0x00000800) {
-        AddKeyword(apMacros, count, "ATTENUATION_ONLY", "");
+        AddKeyword(apMacros, uicurrentMacro, "ATTENUATION_ONLY", "");
     } else if (auiTechniqueID & 0x00000200) {
-        AddKeyword(apMacros, count, "SPECULAR", "");
+        AddKeyword(apMacros, uicurrentMacro, "SPECULAR", "");
     }
     if (auiTechniqueID & 0x00000400) {
-        AddKeyword(apMacros, count, "SPOT", "");
+        AddKeyword(apMacros, uicurrentMacro, "SPOT", "");
     }
     if (auiTechniqueID & 0x00001000) {
-        AddKeyword(apMacros, count, "GOBOPROJECTION", "");
+        AddKeyword(apMacros, uicurrentMacro, "GOBOPROJECTION", "");
     }
     if (auiTechniqueID & 0x00004000) {
-        AddKeyword(apMacros, count, "IGNOREROUGHNESS", "");
+        AddKeyword(apMacros, uicurrentMacro, "IGNOREROUGHNESS", "");
     }
     if (auiTechniqueID & 0x00008000) {
-        AddKeyword(apMacros, count, "IGNORERIM", "");
+        AddKeyword(apMacros, uicurrentMacro, "IGNORERIM", "");
     }
     if (auiTechniqueID & 0x00020000) {
-        AddKeyword(apMacros, count, "AMBIENT", "");
+        AddKeyword(apMacros, uicurrentMacro, "AMBIENT", "");
     }
     if (auiTechniqueID & 0x00040000) {
-        AddKeyword(apMacros, count, "SHADOW_ONLY", "");
+        AddKeyword(apMacros, uicurrentMacro, "SHADOW_ONLY", "");
     }
     if (auiTechniqueID & 0x01000000) {
-        AddKeyword(apMacros, count, "BLENDSPLIT", "");
+        AddKeyword(apMacros, uicurrentMacro, "BLENDSPLIT", "");
     }
     if (auiTechniqueID & 0x00080000) {
-        AddKeyword(apMacros, count, "FILTER_PCF1", "");
+        AddKeyword(apMacros, uicurrentMacro, "FILTER_PCF1", "");
     } else if (auiTechniqueID & 0x00100000) {
-        AddKeyword(apMacros, count, "FILTER_PCF9", "");
+        AddKeyword(apMacros, uicurrentMacro, "FILTER_PCF9", "");
     } else if (auiTechniqueID & 0x00200000) {
-        AddKeyword(apMacros, count, "FILTER_POISSON", "");
+        AddKeyword(apMacros, uicurrentMacro, "FILTER_POISSON", "");
     } else if (auiTechniqueID & 0x00400000) {
-        AddKeyword(apMacros, count, "FILTER_PCSS", "");
+        AddKeyword(apMacros, uicurrentMacro, "FILTER_PCSS", "");
     } else if (auiTechniqueID & 0x00800000) {
-        AddKeyword(apMacros, count, "FILTER_PCSSPOISSON", "");
+        AddKeyword(apMacros, uicurrentMacro, "FILTER_PCSSPOISSON", "");
     }
     if (auiTechniqueID & 0x04000000) {
-        AddKeyword(apMacros, count, "CHARACTER_LIGHT", "");
+        AddKeyword(apMacros, uicurrentMacro, "CHARACTER_LIGHT", "");
     }
     if (BSShaderManager_St_bDeferredRGBSpec) {
-        AddKeyword(apMacros, count, "RGBSPEC", "");
+        AddKeyword(apMacros, uicurrentMacro, "RGBSPEC", "");
     }
 
     if (auiTechniqueID & 0x00010000) {
-        AddKeyword(apMacros, count, "DIRSPLITS", "1");
+        AddKeyword(apMacros, uicurrentMacro, "DIRSPLITS", "1");
     } else {
-        AddKeyword(apMacros, count, "DIRSPLITS", (auiTechniqueID & 0x08000000) ? "3" : "2");
+        AddKeyword(apMacros, uicurrentMacro, "DIRSPLITS", (auiTechniqueID & 0x08000000) ? "3" : "2");
     }
 
-    apMacros[count].keyword = 0;
-    apMacros[count].value = 0;
+    apMacros[uicurrentMacro].keyword = 0;
+    apMacros[uicurrentMacro].value = 0;
     return apMacros;
 }
 

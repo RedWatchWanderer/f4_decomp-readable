@@ -69,11 +69,11 @@ public:
 
 void TESPatrolPackageData::Copy(TESPackageData* apCopy, TESForm* owner)
 {
-    TESPatrolPackageData* patrol = dynamic_cast<TESPatrolPackageData*>(apCopy);
-    if (patrol)
+    TESPatrolPackageData* pcopy = dynamic_cast<TESPatrolPackageData*>(apCopy);
+    if (pcopy)
     {
-        bRepeatable = patrol->bRepeatable;
-        bStartAtNearestPoint = patrol->bStartAtNearestPoint;
+        bRepeatable = pcopy->bRepeatable;
+        bStartAtNearestPoint = pcopy->bStartAtNearestPoint;
     }
 }
 }   // namespace ns_TESPatrolPackageData_Copy
@@ -92,12 +92,12 @@ public:
 };
 
 bool TESPatrolPackageData::Compare(TESPackageData* apCompare) {
-    TESPatrolPackageData* pOther = dynamic_cast<TESPatrolPackageData*>(apCompare);
-    if (!pOther)
+    TESPatrolPackageData* pcomp = dynamic_cast<TESPatrolPackageData*>(apCompare);
+    if (!pcomp)
         return true;
-    if (bRepeatable != pOther->bRepeatable)
+    if (bRepeatable != pcomp->bRepeatable)
         return true;
-    return bool(bStartAtNearestPoint != pOther->bStartAtNearestPoint);
+    return bool(bStartAtNearestPoint != pcomp->bStartAtNearestPoint);
 }
 }   // namespace ns_TESPatrolPackageData_Compare
 

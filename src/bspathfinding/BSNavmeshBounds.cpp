@@ -177,19 +177,19 @@ void BSNavmeshBounds_Write(BSNavmeshBounds* source, BSPathingStreamWrite& aStrea
     aStream.WriteFloat(source->BoundingBoxMax_z);
 
     aStream.WriteCount(source->uiNumTriangles);
-    for (uint16_t index = 0; index < source->uiNumTriangles; ++index) {
+    for (uint16_t i = 0; i < source->uiNumTriangles; ++i) {
         Ref<const NavMeshBoundsTriangle> triples = { source->pTriangles };
-        aStream.WriteUInt16(triples.p[index].unk00);
-        aStream.WriteUInt16(triples.p[index].unk02);
-        aStream.WriteUInt16(triples.p[index].unk04);
+        aStream.WriteUInt16(triples.p[i].unk00);
+        aStream.WriteUInt16(triples.p[i].unk02);
+        aStream.WriteUInt16(triples.p[i].unk04);
     }
 
     aStream.WriteCount(source->uiNumVertices);
-    for (uint16_t index = 0; index < source->uiNumVertices; ++index) {
+    for (uint16_t i = 0; i < source->uiNumVertices; ++i) {
         Ref<const NiPoint3> triples = { source->pVertices };
-        aStream.WriteFloat(triples.p[index].x);
-        aStream.WriteFloat(triples.p[index].y);
-        aStream.WriteFloat(triples.p[index].z);
+        aStream.WriteFloat(triples.p[i].x);
+        aStream.WriteFloat(triples.p[i].y);
+        aStream.WriteFloat(triples.p[i].z);
     }
 }
 }   // namespace ns_BSNavmeshBounds_Write

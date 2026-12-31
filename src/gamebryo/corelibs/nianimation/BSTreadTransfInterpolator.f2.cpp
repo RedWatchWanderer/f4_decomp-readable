@@ -20,19 +20,19 @@ float __fastcall NiFloatKey_GenInterp(float afTime, void* pkKeys, int eType, uns
 bool __fastcall BSTreadTransfInterpolator_Update_NiQuatTransform(BSTreadTransfInterpolator* thisPtr, float afTime, NiObjectNET* pTarget, void* pValue)
 {
     NiFloatData* data = thisPtr->spLerpData;
-    unsigned int numKeys = data->m_uiNumKeys;
-    int eType = data->m_eType;
-    unsigned char ucSize = data->m_ucKeySize;
+    unsigned int uinumLerpKeys = data->m_uiNumKeys;
+    int elerpType = data->m_eType;
+    unsigned char uclerpSize = data->m_ucKeySize;
     float currentTime = afTime;
-    void* keys = data->m_pkKeys;
+    void* plerpKeys = data->m_pkKeys;
 
-    if (numKeys != 0)
+    if (uinumLerpKeys != 0)
     {
         unsigned int uitempLast = thisPtr->uiLastLerpIdx;
-        float interp = NiFloatKey_GenInterp(afTime, keys, eType, numKeys, &uitempLast, ucSize);
+        float fnewLerp = NiFloatKey_GenInterp(afTime, plerpKeys, elerpType, uinumLerpKeys, &uitempLast, uclerpSize);
         bool wentBack = currentTime < thisPtr->m_fLastTime;
         thisPtr->uiLastLerpIdx = uitempLast;
-        float result = interp;
+        float result = fnewLerp;
         if (wentBack)
         {
             float curr = thisPtr->fCurrLerp;

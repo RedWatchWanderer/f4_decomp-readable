@@ -703,33 +703,33 @@ extern "C" __declspec(dllimport) int isdigit(int c);
 // src: PC_PDB_2019 0x1404b5cf0
 bool BGSMessage_IsValidMessageText(const char* apText)
 {
-    uint32_t count = 0;
+    uint32_t uinumArgs = 0;
     const char* text = apText;
     bool valid = true;
-    uint32_t state = 0;
-    int8_t ch;
+    uint32_t eState = 0;
+    int8_t ccurChar;
 
 loopTop:
     if (text == 0)
         goto endCheck;
-    ch = (int8_t)*text;
-    if (ch == 0)
+    ccurChar = (int8_t)*text;
+    if (ccurChar == 0)
         goto endCheck;
 
-    if (state == 0)
+    if (eState == 0)
     {
-        if (ch == '%')
-            state = 1;
+        if (ccurChar == '%')
+            eState = 1;
         goto increment;
     }
-    if (state == 1)
+    if (eState == 1)
     {
-        if (ch == '%')
+        if (ccurChar == '%')
         {
-            state = 0;
+            eState = 0;
             goto increment;
         }
-        switch (ch)
+        switch (ccurChar)
         {
         case ' ':
         case '#':
@@ -738,39 +738,39 @@ loopTop:
         case '0':
             goto increment;
         }
-        state = 2;
+        eState = 2;
     }
-    if (state == 2)
+    if (eState == 2)
     {
-        if (isdigit(ch) != 0)
+        if (isdigit(ccurChar) != 0)
             goto increment;
-        if (ch == '.')
+        if (ccurChar == '.')
         {
-            state = 3;
+            eState = 3;
             goto increment;
         }
-        if (ch == '*')
+        if (ccurChar == '*')
         {
             valid = false;
             goto increment;
         }
-        state = 5;
+        eState = 5;
     }
     if (!valid)
         goto increment;
-    if ((uint32_t)(state - 3) <= 1)
+    if ((uint32_t)(eState - 3) <= 1)
     {
-        if (isdigit(ch) != 0)
+        if (isdigit(ccurChar) != 0)
         {
-            state = 4;
+            eState = 4;
             goto increment;
         }
-        if (ch == '*')
+        if (ccurChar == '*')
         {
             valid = false;
             goto increment;
         }
-        if (state == 3)
+        if (eState == 3)
         {
             valid = false;
             goto increment;
@@ -778,12 +778,12 @@ loopTop:
     }
     else
     {
-        if (state != 5)
+        if (eState != 5)
             goto increment;
     }
-    valid = (ch == 'f');
-    state = 0;
-    ++count;
+    valid = (ccurChar == 'f');
+    eState = 0;
+    ++uinumArgs;
 
 increment:
     ++text;
@@ -794,9 +794,9 @@ increment:
 endCheck:
     if (!valid)
         goto falseReturn;
-    if (state != 0)
+    if (eState != 0)
         goto falseReturn;
-    if (count > 10)
+    if (uinumArgs > 10)
         goto falseReturn;
     goto trueReturn;
 falseReturn:
@@ -1204,16 +1204,16 @@ void ListNode::BSSimpleList_MESSAGEBOX_BUTTON_AddTail(void* const& value, ListNo
     {
         return;
     }
-    ListNode* node = this;
-    while (node->next != NULL)
+    ListNode* pkCur = this;
+    while (pkCur->next != NULL)
     {
-        node = node->next;
+        pkCur = pkCur->next;
     }
-    if (node->item != NULL)
+    if (pkCur->item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            node->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1221,10 +1221,10 @@ void ListNode::BSSimpleList_MESSAGEBOX_BUTTON_AddTail(void* const& value, ListNo
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        node->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
         return;
     }
-    node->item = value;
+    pkCur->item = value;
 }
 }   // namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_AddTail
 
@@ -1440,16 +1440,16 @@ void BSSimpleList_MESSAGEBOX_BUTTON_Remove(ListNode* list, void* const* item, No
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -1467,16 +1467,16 @@ void BSSimpleList_MESSAGEBOX_BUTTON_Remove(ListNode* list, void* const* item, No
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(node, 0);
+            BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }
@@ -1549,23 +1549,23 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_MESSAGEBOX_BUTTON_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    ListNode* node = list->head;
-    if (node != NULL)
+    ListNode* pkNext = list->head;
+    if (pkNext != NULL)
     {
-        list->head = node->next;
-        list->current = node->item;
-        node->next = NULL;
+        list->head = pkNext->next;
+        list->current = pkNext->item;
+        pkNext->next = NULL;
 
         if (apDeallocateFn != NULL)
         {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(node, 0, 0);
+            BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(pkNext, 0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
         }
     }
     else

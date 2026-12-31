@@ -6877,14 +6877,14 @@ namespace ns_NiPointer_BSCloneReserver_operator_assign_DeferredDeleter {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSCloneReserver_operator_assign_DeferredDeleter(OwnedRef** destination, OwnedRef* const* arPtr) {
     auto next = *arPtr;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -9078,21 +9078,21 @@ void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Add(void*
 
 bool Owner::BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSCloneReserver(NiRefObject** apObj)
 {
-    Slot* slot = BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Next(queue800);
-    if (!slot)
+    Slot* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Next(queue800);
+    if (!pallocedObj)
         return false;
-    NiRefObject* old = slot->object;
+    NiRefObject* old = pallocedObj->object;
     NiRefObject* incoming = *apObj;
     if (old != incoming) {
         if (incoming)
             _InterlockedIncrement(&incoming->refCount);
-        slot->object = incoming;
+        pallocedObj->object = incoming;
         if (old) {
             if (AtomicDecrement(&old->refCount) == 0)
                 old->Destroy();
         }
     }
-    BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Add(queue200, slot);
+    BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Add(queue200, pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSCloneReserver
@@ -9201,19 +9201,19 @@ struct Owner {
 
 bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_16(Owner* self, NiRefObject** apObj)
 {
-    Slot* slot = (Slot*)RingQueuePop(&self->queue);
-    if (!slot)
+    Slot* pallocedObj = (Slot*)RingQueuePop(&self->queue);
+    if (!pallocedObj)
         return false;
-    NiRefObject* old = slot->ref;
+    NiRefObject* old = pallocedObj->ref;
     NiRefObject* nw = *apObj;
     if (old != nw) {
         if (nw)
             _InterlockedIncrement(&nw->refCount);
-        slot->ref = nw;
+        pallocedObj->ref = nw;
         if (old && AtomicDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
-    BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Add(&self->list, slot);
+    BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Add(&self->list, pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_16
@@ -9230,17 +9230,17 @@ struct Cls {
 
 extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject(Cls* self, void** apObj)
 {
-    void* item = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Next(reinterpret_cast<uint8_t*>(self) + 0x800);
-    if (item == nullptr) {
+    void* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Next(reinterpret_cast<uint8_t*>(self) + 0x800);
+    if (pallocedObj == nullptr) {
         return false;
     }
-    void* old = *reinterpret_cast<void**>(item);
+    void* old = *reinterpret_cast<void**>(pallocedObj);
     void* nw = *apObj;
     if (old != nw) {
         if (nw != nullptr) {
             _InterlockedIncrement(&reinterpret_cast<RefCounted*>(nw)->refCount);
         }
-        *reinterpret_cast<void**>(item) = nw;
+        *reinterpret_cast<void**>(pallocedObj) = nw;
         if (old != nullptr) {
             long v = _InterlockedExchangeAdd(&reinterpret_cast<RefCounted*>(old)->refCount, -1) - 1;
             if (v == 0) {
@@ -9249,7 +9249,7 @@ extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject(Cls* se
             }
         }
     }
-    BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Add(reinterpret_cast<uint8_t*>(self) + 0x200, item);
+    BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Add(reinterpret_cast<uint8_t*>(self) + 0x200, pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject
@@ -12377,11 +12377,11 @@ bool HasRingEntries128WithPendingAtE38(const int* fields) {
     const int to = fields[448];
     const int from = fields[384];
     const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
+    bool bretVal = count > 0;
+    if (!bretVal) {
+        bretVal = fields[910] != 0;
     }
-    return present;
+    return bretVal;
 }
 
 // @f4 0x140d2f6c0  bssystem/IDeferredDeleter.h:326
@@ -12391,11 +12391,11 @@ bool HasRingEntries64WithPendingAt938(const int* fields) {
     const int to = fields[256];
     const int from = fields[192];
     const int count = (to & 63) >= (from & 63) ? ((to & 63) - (from & 63)) : ((to & 63) - (from & 63) + 64);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[590] != 0;
+    bool bretVal = count > 0;
+    if (!bretVal) {
+        bretVal = fields[590] != 0;
     }
-    return present;
+    return bretVal;
 }
 }   // namespace ns_QueueWithOverflow_MuzzleFlash_32_HasItems
 
@@ -12406,11 +12406,11 @@ bool HasRingEntries8WithPendingAt5B8(const int* fields) {
     const int to = fields[128];
     const int from = fields[64];
     const int count = (to & 7) >= (from & 7) ? ((to & 7) - (from & 7)) : ((to & 7) - (from & 7) + 8);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[366] != 0;
+    bool bretVal = count > 0;
+    if (!bretVal) {
+        bretVal = fields[366] != 0;
     }
-    return present;
+    return bretVal;
 }
 }   // namespace ns_QueueWithOverflow_MovieResource_4_HasItems
 
@@ -12420,11 +12420,11 @@ bool HasRingEntries128WithPendingAtD38(const int* fields) {
     const int to = fields[384];
     const int from = fields[320];
     const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[846] != 0;
+    bool bretVal = count > 0;
+    if (!bretVal) {
+        bretVal = fields[846] != 0;
     }
-    return present;
+    return bretVal;
 }
 
 // @f4 0x140d2f780  bssystem/IDeferredDeleter.h:326
@@ -12434,11 +12434,11 @@ bool HasRingEntries4096WithPendingAt12438(const int* fields) {
     const int to = fields[10304];
     const int from = fields[10240];
     const int count = (to & 4095) >= (from & 4095) ? ((to & 4095) - (from & 4095)) : ((to & 4095) - (from & 4095) + 4096);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[18702] != 0;
+    bool bretVal = count > 0;
+    if (!bretVal) {
+        bretVal = fields[18702] != 0;
     }
-    return present;
+    return bretVal;
 }
 }   // namespace ns_QueueWithOverflow_HasItems_BSPointerHandle_2048
 
@@ -12449,11 +12449,11 @@ bool HasRingEntries128WithPendingAtE38(const int* fields) {
     const int to = fields[448];
     const int from = fields[384];
     const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
+    bool bretVal = count > 0;
+    if (!bretVal) {
+        bretVal = fields[910] != 0;
     }
-    return present;
+    return bretVal;
 }
 }   // namespace ns_QueueWithOverflow_HasItems_BSAnimationGraphManager
 
@@ -12464,11 +12464,11 @@ bool HasRingEntries128WithPendingAtE38(const int* fields) {
     const int to = fields[448];
     const int from = fields[384];
     const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
+    bool bretVal = count > 0;
+    if (!bretVal) {
+        bretVal = fields[910] != 0;
     }
-    return present;
+    return bretVal;
 }
 }   // namespace ns_QueueWithOverflow_HasItems_BipedAnim
 
@@ -12479,11 +12479,11 @@ bool HasRingEntries128WithPendingAtE38(const int* fields) {
     const int to = fields[448];
     const int from = fields[384];
     const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
+    bool bretVal = count > 0;
+    if (!bretVal) {
+        bretVal = fields[910] != 0;
     }
-    return present;
+    return bretVal;
 }
 }   // namespace ns_QueueWithOverflow_NiPointer_BSCloneReserver_64_HasItems
 
@@ -12493,11 +12493,11 @@ bool HasRingEntries32WithPendingAt6B8(const int* fields) {
     const int to = fields[160];
     const int from = fields[96];
     const int count = (to & 31) >= (from & 31) ? ((to & 31) - (from & 31)) : ((to & 31) - (from & 31) + 32);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[430] != 0;
+    bool bretVal = count > 0;
+    if (!bretVal) {
+        bretVal = fields[430] != 0;
     }
-    return present;
+    return bretVal;
 }
 
 // @f4 0x140d2f8c0  bssystem/IDeferredDeleter.h:326
@@ -12507,11 +12507,11 @@ bool HasRingEntries4096WithPendingAt14438(const int* fields) {
     const int to = fields[12352];
     const int from = fields[12288];
     const int count = (to & 4095) >= (from & 4095) ? ((to & 4095) - (from & 4095)) : ((to & 4095) - (from & 4095) + 4096);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[20750] != 0;
+    bool bretVal = count > 0;
+    if (!bretVal) {
+        bretVal = fields[20750] != 0;
     }
-    return present;
+    return bretVal;
 }
 }   // namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_2048_HasItems
 
@@ -12522,11 +12522,11 @@ bool HasRingEntries128WithPendingAtE38(const int* fields) {
     const int to = fields[448];
     const int from = fields[384];
     const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
+    bool bretVal = count > 0;
+    if (!bretVal) {
+        bretVal = fields[910] != 0;
     }
-    return present;
+    return bretVal;
 }
 }   // namespace ns_QueueWithOverflow_NiPointer_NiAVObject_64_HasItems
 
@@ -12537,11 +12537,11 @@ bool HasRingEntries128WithPendingAtE38(const int* fields) {
     const int to = fields[448];
     const int from = fields[384];
     const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
+    bool bretVal = count > 0;
+    if (!bretVal) {
+        bretVal = fields[910] != 0;
     }
-    return present;
+    return bretVal;
 }
 }   // namespace ns_QueueWithOverflow_NiPointer_QueuedFile_64_HasItems
 

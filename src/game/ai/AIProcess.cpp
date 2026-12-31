@@ -1874,11 +1874,11 @@ struct AIProcess {
 };
 
 void* AIProcess::GetPackageThatIsRunning() {
-    void* result = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(this);
-    if (result == nullptr) {
-        result = *(void* *)&((fields::AIProcess *)this)->CurrentPackage_pPackage;
+    void* ppack = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(this);
+    if (ppack == nullptr) {
+        ppack = *(void* *)&((fields::AIProcess *)this)->CurrentPackage_pPackage;
     }
-    return result;
+    return ppack;
 }
 }   // namespace ns_AIProcess_GetPackageThatIsRunning
 
@@ -1897,11 +1897,11 @@ struct AIProcess {
 };
 
 void* AIProcess::GetPackageThatIsRunning() {
-    void* result = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
-    if (result == nullptr) {
-        result = *(void* *)&((fields::AIProcess *)this)->CurrentPackage_pPackage;
+    void* ppack = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
+    if (ppack == nullptr) {
+        ppack = *(void* *)&((fields::AIProcess *)this)->CurrentPackage_pPackage;
     }
-    return result;
+    return ppack;
 }
 }   // namespace ns_AIProcess_GetPackageThatIsRunning_2
 
@@ -1921,8 +1921,8 @@ unsigned int AIProcess_GetRunOnceProcedureIndex(AIProcess*);
 
 unsigned int AIProcess::GetProcedureIndexRunning()
 {
-	unsigned __int64 middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh();
-	if (middleHigh)
+	unsigned __int64 ppack = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh();
+	if (ppack)
 	{
 	return AIProcess_GetRunOnceProcedureIndex(this);
 
@@ -4342,28 +4342,28 @@ void AIProcess::SortObjectListByType()
             ++count;
     }
 
-    bool swapped = true;
+    bool bSwappedItems = true;
     if (count == 0)
         return;
 
     ListNode* current = list;
     do
     {
-        if (!swapped)
+        if (!bSwappedItems)
             break;
-        swapped = false;
+        bSwappedItems = false;
         ListNode* scan = current;
         if (current != NULL)
         {
             do
             {
-                ObjectstoAcquire* currentItem = current->value;
-                ObjectstoAcquire* scanItem = scan->value;
-                if (currentItem->eType > scanItem->eType)
+                ObjectstoAcquire* pFirstData = current->value;
+                ObjectstoAcquire* pSecondData = scan->value;
+                if (pFirstData->eType > pSecondData->eType)
                 {
-                    current->value = scanItem;
-                    swapped = true;
-                    scan->value = currentItem;
+                    current->value = pSecondData;
+                    bSwappedItems = true;
+                    scan->value = pFirstData;
                 }
                 scan = scan->next;
             } while (scan != NULL);
@@ -4397,23 +4397,23 @@ struct AIProcess {
 
 // src: PC_PDB_2019 0x140e2d2a0 (AIProcess::SortObjectListByDistance)
 void AIProcess::AIProcess_SortObjectListByDistance() {
-    List* outer = &ObjectList;
-    if (outer) {
-        bool swapped = true;
-        while (outer && swapped) {
-            swapped = false;
-            List* inner = outer;
-            while (inner) {
-                ObjectstoAcquire* b = outer->item;
-                ObjectstoAcquire* a = inner->item;
-                if (b->iWantValue > a->iWantValue) {
-                    outer->item = a;
-                    swapped = true;
-                    inner->item = b;
+    List* pFirst = &ObjectList;
+    if (pFirst) {
+        bool bSwappedItems = true;
+        while (pFirst && bSwappedItems) {
+            bSwappedItems = false;
+            List* pSecond = pFirst;
+            while (pSecond) {
+                ObjectstoAcquire* pFirstData = pFirst->item;
+                ObjectstoAcquire* pSecondData = pSecond->item;
+                if (pFirstData->iWantValue > pSecondData->iWantValue) {
+                    pFirst->item = pSecondData;
+                    bSwappedItems = true;
+                    pSecond->item = pFirstData;
                 }
-                inner = inner->next;
+                pSecond = pSecond->next;
             }
-            outer = outer->next;
+            pFirst = pFirst->next;
         }
     }
 }
@@ -7274,16 +7274,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_EquippedItemData_operator_assign_AIProcess(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -8081,16 +8081,16 @@ void BSSimpleList_ObjectstoAcquire_Remove(ListNode* list, void* const* item, Nod
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -8108,16 +8108,16 @@ void BSSimpleList_ObjectstoAcquire_Remove(ListNode* list, void* const* item, Nod
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_ObjectstoAcquire_RemoveAll(node, 0);
+            BSSimpleList_ObjectstoAcquire_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }

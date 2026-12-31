@@ -104,15 +104,15 @@ void NiPSysData_SaveBinary(int64_t self,int64_t kStream)
 
   int64_t value2;
 
-  uint8_t auStackX_8 [8];
+  uint8_t bHasRotationSpeeds [8];
 
   NiParticlesData_SaveBinary();
 
-  auStackX_8[0] = *(int64_t *)&((fields::NiPSysData *)self)->m_pfRotationSpeeds != 0;
+  bHasRotationSpeeds[0] = *(int64_t *)&((fields::NiPSysData *)self)->m_pfRotationSpeeds != 0;
 
   value1 = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(auStackX_8), (uint64_t)(1));
+  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(bHasRotationSpeeds), (uint64_t)(1));
 
   value1[1] = value1[1] + value2;
 
@@ -317,12 +317,12 @@ void NiParticlesData_RemoveParticle(NiPSysData* data, uint16_t index);  // NiPar
 // particle at index by moving the last particle's data into its place.
 void RemoveParticle(NiPSysData* data, uint16_t usParticle)
 {
-    uint16_t last = data->activeCount - 1;
+    uint16_t usLastParticle = data->activeCount - 1;
     NiParticlesData_RemoveParticle(data, usParticle);
-    if (usParticle != last) {
-        data->particleInfo[usParticle] = data->particleInfo[last];
+    if (usParticle != usLastParticle) {
+        data->particleInfo[usParticle] = data->particleInfo[usLastParticle];
         if (data->rotationSpeeds) {
-            data->rotationSpeeds[usParticle] = data->rotationSpeeds[last];
+            data->rotationSpeeds[usParticle] = data->rotationSpeeds[usLastParticle];
         }
     }
 }

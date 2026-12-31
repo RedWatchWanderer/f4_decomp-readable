@@ -353,14 +353,14 @@ void NiTCBFloatKey::FillDerivedVals(NiAnimationKey* animationKeys, unsigned int 
     NiTCBFloatKey* keys = static_cast<NiTCBFloatKey*>(animationKeys);
     CalculateDVals(keys[0], 2.0f * keys[0].value - keys[1].value, keys[1].value, 1.0f, 1.0f);
 
-    const unsigned int last = keyCount - 1;
-    for (unsigned int index = 1; index < last; ++index) {
+    const unsigned int uiNumKeysM1 = keyCount - 1;
+    for (unsigned int index = 1; index < uiNumKeysM1; ++index) {
         CalculateDVals(keys[index], keys[index - 1].value, keys[index + 1].value,
                        keys[index].time - keys[index - 1].time, keys[index + 1].time - keys[index].time);
     }
 
-    const unsigned int previous = keyCount - 2;
-    CalculateDVals(keys[last], keys[previous].value, keys[last].value * 2.0f - keys[previous].value, 1.0f, 1.0f);
+    const unsigned int uiNumKeysM2 = keyCount - 2;
+    CalculateDVals(keys[uiNumKeysM1], keys[uiNumKeysM2].value, keys[uiNumKeysM1].value * 2.0f - keys[uiNumKeysM2].value, 1.0f, 1.0f);
 }
 
 // @f4 0x141c52b40  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:93
@@ -402,19 +402,19 @@ protected:
 void NiTCBFloatKey::CalculateDVals(NiTCBFloatKey& result, float fValSub1, float fValPlus1, float fPreLen,
                                    float fNextLen)
 {
-    float fromPrevious = result.GetValue() - fValSub1;
+    float diff1 = result.GetValue() - fValSub1;
     float toNext = fValPlus1 - result.GetValue();
 
     float continuityMore = 1.0f + result.GetContinuity();
     float continuityLess = 1.0f - result.GetContinuity();
-    float biasMore = 1.0f + result.GetBias();
-    float biasLess = 1.0f - result.GetBias();
-    float halfTension = 0.5f * (1.0f - result.GetTension());
-    float tensionMore = halfTension * continuityMore;
-    float tensionLess = halfTension * continuityLess;
+    float opb = 1.0f + result.GetBias();
+    float omb = 1.0f - result.GetBias();
+    float homt = 0.5f * (1.0f - result.GetTension());
+    float homtopc = homt * continuityMore;
+    float homtomc = homt * continuityLess;
 
-    result.m_fDS = (tensionLess * biasMore) * fromPrevious + (tensionMore * biasLess) * toNext;
-    result.m_fDD = (tensionMore * biasMore) * fromPrevious + (tensionLess * biasLess) * toNext;
+    result.m_fDS = (homtomc * opb) * diff1 + (homtopc * omb) * toNext;
+    result.m_fDD = (homtopc * opb) * diff1 + (homtomc * omb) * toNext;
 
     // scaled for the time spans on either side
     float scale = 2.0f / (fPreLen + fNextLen);

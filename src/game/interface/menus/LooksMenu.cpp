@@ -354,36 +354,36 @@ bool LooksInputRepeatHandler::ShouldHandleEvent(const InputEvent *apEvent)
     if (apEvent->eHandled == InputEvent::HR_HANDLED_STOP || apEvent->eEventType != IET_BUTTON)
         return false;
 
-    const BSFixedString *pEvent = apEvent->QUserEvent();
+    const BSFixedString *revent = apEvent->QUserEvent();
 
     if (BumpersRepeat
-        && (pEvent->pData == UserEvents::QLShoulder().pData
-            || pEvent->pData == UserEvents::QRShoulder().pData))
+        && (revent->pData == UserEvents::QLShoulder().pData
+            || revent->pData == UserEvents::QRShoulder().pData))
     {
         return true;
     }
 
     if (SculptMode)
     {
-        if (pEvent->pData == UserEvents::QLTrigger().pData
-            || pEvent->pData == UserEvents::QRTrigger().pData)
+        if (revent->pData == UserEvents::QLTrigger().pData
+            || revent->pData == UserEvents::QRTrigger().pData)
         {
             return true;
         }
 
         bool bLeftRightFree = false;
-        if (pEvent->pData == UserEvents::QLeft().pData
-            || pEvent->pData == UserEvents::QRight().pData
-            || pEvent->pData == UserEvents::QKeyLeft().pData
-            || pEvent->pData == UserEvents::QKeyRight().pData)
+        if (revent->pData == UserEvents::QLeft().pData
+            || revent->pData == UserEvents::QRight().pData
+            || revent->pData == UserEvents::QKeyLeft().pData
+            || revent->pData == UserEvents::QKeyRight().pData)
         {
             bLeftRightFree = pLastEventA[2]->QLength() == 0;
         }
 
-        if (pEvent->pData == UserEvents::QUp().pData
-            || pEvent->pData == UserEvents::QDown().pData
-            || pEvent->pData == UserEvents::QKeyUp().pData
-            || pEvent->pData == UserEvents::QKeyDown().pData)
+        if (revent->pData == UserEvents::QUp().pData
+            || revent->pData == UserEvents::QDown().pData
+            || revent->pData == UserEvents::QKeyUp().pData
+            || revent->pData == UserEvents::QKeyDown().pData)
         {
             return pLastEventA[1]->QLength() == 0;
         }
@@ -393,13 +393,13 @@ bool LooksInputRepeatHandler::ShouldHandleEvent(const InputEvent *apEvent)
 
     if (FeatureMode)
     {
-        if (pEvent->pData == UserEvents::QLTrigger().pData)
+        if (revent->pData == UserEvents::QLTrigger().pData)
             return true;
-        if (pEvent->pData == UserEvents::QRTrigger().pData)
+        if (revent->pData == UserEvents::QRTrigger().pData)
             return true;
-        if (pEvent->pData == UserEvents::QKeyLeft().pData)
+        if (revent->pData == UserEvents::QKeyLeft().pData)
             return true;
-        if (pEvent->pData == UserEvents::QKeyRight().pData)
+        if (revent->pData == UserEvents::QKeyRight().pData)
             return true;
     }
 
@@ -2986,19 +2986,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_HeadPartType(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_HeadPartType
 

@@ -272,13 +272,13 @@ struct ContentInfo
 // True when both identifiers are set and the content has a file behind it.
 bool BSPlatform_BSUserContent_IsDownloadable(ContentInfo* info)
 {
-    bool valid = false;
+    bool bdownloadable = false;
     if (info->projectId != -1 && info->branchId != -1)
     {
         if (info->fileSize > 0)
-            valid = true;
+            bdownloadable = true;
     }
-    return valid;
+    return bdownloadable;
 }
 
 // @f4 0x14256d1e0  bsplatform/BSUserContent.cpp:110
@@ -1486,25 +1486,25 @@ void BSUserContent::SetContent(const bnet::UgcContent& arContent) {
         PreviewImage.uiImageSize = arContent.m_previewSize;
     }
     if (!arContent.m_isBrief) {
-        const auto& images = arContent.m_mediaImages;
-        Reserve(DetailedImages, unsigned(images.m_length));
-        for (auto image = images.cbegin(); image != bnet_impl_FixedVector_cend_MediaImage(&images); ++image) {
+        const auto& rimageArray = arContent.m_mediaImages;
+        Reserve(DetailedImages, unsigned(rimageArray.m_length));
+        for (auto image = rimageArray.cbegin(); image != bnet_impl_FixedVector_cend_MediaImage(&rimageArray); ++image) {
             if (strcmp(image->m_name.c_str(), "preview") == 0)
                 continue;
-            const auto* file = bnet_MediaImage_FindFile(image, 0, 1);
-            if (file) {
-                const uint64_t size = file->m_fileSize;
-                BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_BSUserContent(&DetailedImages, BNetImage(file->m_url.c_str(), size));
+            const auto* pimageFileSmall = bnet_MediaImage_FindFile(image, 0, 1);
+            if (pimageFileSmall) {
+                const uint64_t size = pimageFileSmall->m_fileSize;
+                BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_BSUserContent(&DetailedImages, BNetImage(pimageFileSmall->m_url.c_str(), size));
             }
         }
     }
 
-    const auto& categories = arContent.m_categories;
-    for (auto category = categories.cbegin(); category != bnet_impl_FixedVector_cend_64_40(&categories); ++category)
+    const auto& rcategories = arContent.m_categories;
+    for (auto category = rcategories.cbegin(); category != bnet_impl_FixedVector_cend_64_40(&rcategories); ++category)
         AppendString(Categories, category->c_str());
 
-    const auto& platforms = arContent.m_platforms;
-    for (auto platform = platforms.cbegin(); platform != bnet_impl_FixedVector_cend_Platform(&platforms); ++platform) {
+    const auto& rplatforms = arContent.m_platforms;
+    for (auto platform = rplatforms.cbegin(); platform != bnet_impl_FixedVector_cend_Platform(&rplatforms); ++platform) {
         BNetPlatform converted = GetBNetPlatform(*platform);
         const auto& platformArray = Platforms;
         unsigned index = AppendSlot(Platforms);
@@ -1512,15 +1512,15 @@ void BSUserContent::SetContent(const bnet::UgcContent& arContent) {
         new (items + index) BNetPlatform(converted);
     }
 
-    const auto& mods = arContent.m_requiredMods;
-    for (auto mod = mods.cbegin(); mod != bnet_impl_FixedVector_cend_FixedString_16(&mods); ++mod)
+    const auto& rrequiredMods = arContent.m_requiredMods;
+    for (auto mod = rrequiredMods.cbegin(); mod != bnet_impl_FixedVector_cend_FixedString_16(&rrequiredMods); ++mod)
         AppendString(RequiredMods, mod->c_str());
 
-    const auto& requirements = arContent.m_requiredDlc;
-    for (auto item = requirements.cbegin(); item != bnet_impl_FixedVector_cend_128_16(&requirements); ++item) {
-        DLC dlc = ConvertDLC(item->c_str());
-        if (dlc)
-            AppendValue(RequiredDLC, dlc);
+    const auto& rrequiredDLC = arContent.m_requiredDlc;
+    for (auto item = rrequiredDLC.cbegin(); item != bnet_impl_FixedVector_cend_128_16(&rrequiredDLC); ++item) {
+        DLC eDLC = ConvertDLC(item->c_str());
+        if (eDLC)
+            AppendValue(RequiredDLC, eDLC);
     }
 
     if (!arContent.m_isBrief) {
@@ -1816,7 +1816,7 @@ struct BSUserContent;  // src: PDB 1.10.155
 
 unsigned int __fastcall BSPlatform_BSUserContent_ConvertDLC(BSUserContent *restrict /*this*/, const char *apDLC)  // src: PDB 1.10.155 (BSPlatform::BSUserContent::ConvertDLC)
 {
-    unsigned int result = 0;
+    unsigned int eresult = 0;
     if (apDLC != nullptr && *apDLC != 0)
     {
         if (_stricmp(apDLC, str_automatron) == 0)
@@ -1830,9 +1830,9 @@ unsigned int __fastcall BSPlatform_BSUserContent_ConvertDLC(BSUserContent *restr
         if (_stricmp(apDLC, str_vault_tec) == 0)
             return 5;
         if (_stricmp(apDLC, str_nuka_world) == 0)
-            result = 6;
+            eresult = 6;
     }
-    return result;
+    return eresult;
 }
 
 // @f4 0x14256ec00  bsplatform/BSUserContent.cpp:817
@@ -2108,10 +2108,10 @@ struct Unknown
 
 bool BSPlatform_BSCreation_IsDownloadable(Unknown* object)
 {
-    bool result = false;
+    bool bdownloadable = false;
     if (object->unknown0d8 != -1 && object->unknown0dc != -1 && object->unknown0e8 > 0)
-        result = true;
-    return result;
+        bdownloadable = true;
+    return bdownloadable;
 }
 
 // @f4 0x14256eef0  bsplatform/BSUserContent.cpp:946
@@ -2301,24 +2301,24 @@ void BSCreation::SetCreation(const bnet::UgcContent &arContent) {
   iVersion = arContent.m_version;
   uiFileSize = arContent.m_fileSize;
   if (arContent.m_priceList.length > 0) {
-    const bnet::VCCS::Price *price = arContent.GetPrice(BSPlatform_GetVirtualCurrencyId());
-    if (price) {
-      bOnSale = price->m_isOnSale;
-      uiPriceId = price->m_id;
-      uiOriginalPrice = price->m_originalAmount;
-      uiCurrentPrice = price->m_amount;
+    const bnet::VCCS::Price *pprice = arContent.GetPrice(BSPlatform_GetVirtualCurrencyId());
+    if (pprice) {
+      bOnSale = pprice->m_isOnSale;
+      uiPriceId = pprice->m_id;
+      uiOriginalPrice = pprice->m_originalAmount;
+      uiCurrentPrice = pprice->m_amount;
     }
   }
   if (!arContent.m_isBrief) {
-    const auto &images = arContent.m_mediaImages;
-    Reserve(DetailedImages, unsigned(images.m_length));
-    for (auto it = images.cbegin(); it != bnet_impl_FixedVector_cend_MediaImage(&images); ++it) {
+    const auto &rimageArray = arContent.m_mediaImages;
+    Reserve(DetailedImages, unsigned(rimageArray.m_length));
+    for (auto it = rimageArray.cbegin(); it != bnet_impl_FixedVector_cend_MediaImage(&rimageArray); ++it) {
       if (strcmp(it->m_name.c_str(), "preview") == 0)
         continue;
-      const bnet::MediaImageFile *file = bnet_MediaImage_FindFile(it, 0, 1);
-      if (file) {
-        const uint64_t size = file->m_fileSize;
-        BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_BSUserContent(&DetailedImages, BNetImage(file->m_url.c_str(), size));
+      const bnet::MediaImageFile *pimageFileSmall = bnet_MediaImage_FindFile(it, 0, 1);
+      if (pimageFileSmall) {
+        const uint64_t size = pimageFileSmall->m_fileSize;
+        BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_BSUserContent(&DetailedImages, BNetImage(pimageFileSmall->m_url.c_str(), size));
       }
     }
   }
@@ -2785,11 +2785,11 @@ template <>
 unsigned int BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::Add<const char*>(
     const char* aP0)
 {
-    unsigned int index = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), QAllocSize(),
+    unsigned int iindex = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), QAllocSize(),
                                           sizeof(BSStringT<char, -1, DynamicMemoryManagementPol>));
-    if (index != 0xFFFFFFFF)
-        ConstructItems<const char*>(index, 1, aP0);
-    return index;
+    if (iindex != 0xFFFFFFFF)
+        ConstructItems<const char*>(iindex, 1, aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSUserContent
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -3628,11 +3628,11 @@ public:
 template <>
 unsigned int BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::Add(BSPlatform::BNetImage&& amValue)
 {
-    unsigned int index = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), QAllocSize(),
+    unsigned int iindex = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), QAllocSize(),
                                           sizeof(BSPlatform::BNetImage));
-    BSPlatform::BNetImage* ploc = static_cast<BSPlatform::BNetImage*>(QBuffer()) + index;
+    BSPlatform::BNetImage* ploc = static_cast<BSPlatform::BNetImage*>(QBuffer()) + iindex;
     new (ploc) BSPlatform::BNetImage(std::move(amValue));
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_BSUserContent
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -3662,13 +3662,13 @@ public:
 
 template <>
 uint32_t BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::Add(BSPlatform::BNetPlatform&& amValue) {
-    uint32_t idx;
+    uint32_t iindex;
     {
         LocalFunctor func(this);
-        idx = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(BSPlatform::BNetPlatform));
+        iindex = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(BSPlatform::BNetPlatform));
     }
-    ::new (static_cast<BSPlatform::BNetPlatform*>(data) + idx) BSPlatform::BNetPlatform(amValue);
-    return idx;
+    ::new (static_cast<BSPlatform::BNetPlatform*>(data) + iindex) BSPlatform::BNetPlatform(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Add_BSUserContent
 
@@ -3760,9 +3760,9 @@ struct F4SlotHolder {
 // Default-constructs count slots in place, starting at slot index.
 void BSTArray_ConstructDefaultItems_ReleaseNote(F4SlotHolder* holder, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    F4Slot58* slot = holder->slots + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++slot)
-        new (slot) F4Slot58;
+    F4Slot58* ploc = holder->slots + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) F4Slot58;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_ReleaseNote
 

@@ -442,21 +442,21 @@ bool ConnectPointNamesMatch(const BSFixedString* apParentName, const BSFixedStri
 {
     if (!apParentName || !apChildName)
         return false;
-    const char* parent = apParentName->QString();
-    const char* child = apChildName->QString();
-    const char* parentDif = BSstristr(parent, str_Dif2);
-    const char* childDif = BSstristr(child, str_Dif2);
-    if (!parentDif)
-        parentDif = BSstristr(parent, str_Dif);
-    if (!childDif)
-        childDif = BSstristr(child, str_Dif);
-    if (!parentDif && !childDif)
-        return strcmp(parent, child) == 0 ? true : false;
-    unsigned int parentLen = parentDif ? (unsigned int)(parentDif - parent) : (unsigned int)strlen(parent);
-    unsigned int childLen = childDif ? (unsigned int)(childDif - child) : (unsigned int)strlen(child);
-    if (strcmp(parent, child) != 0) {
-        int diff = parentDif ? strncmp(parent, child, parentLen) : strncmp(child, parent, childLen);
-        if (diff == 0 && parentLen == childLen)
+    const char* pparentName = apParentName->QString();
+    const char* pchildName = apChildName->QString();
+    const char* pparentsuffix = BSstristr(pparentName, str_Dif2);
+    const char* pchildsuffix = BSstristr(pchildName, str_Dif2);
+    if (!pparentsuffix)
+        pparentsuffix = BSstristr(pparentName, str_Dif);
+    if (!pchildsuffix)
+        pchildsuffix = BSstristr(pchildName, str_Dif);
+    if (!pparentsuffix && !pchildsuffix)
+        return strcmp(pparentName, pchildName) == 0 ? true : false;
+    unsigned int parentLen = pparentsuffix ? (unsigned int)(pparentsuffix - pparentName) : (unsigned int)strlen(pparentName);
+    unsigned int uichildPreSuffixLength = pchildsuffix ? (unsigned int)(pchildsuffix - pchildName) : (unsigned int)strlen(pchildName);
+    if (strcmp(pparentName, pchildName) != 0) {
+        int diff = pparentsuffix ? strncmp(pparentName, pchildName, parentLen) : strncmp(pchildName, pparentName, uichildPreSuffixLength);
+        if (diff == 0 && parentLen == uichildPreSuffixLength)
             return true;
     }
     return false;

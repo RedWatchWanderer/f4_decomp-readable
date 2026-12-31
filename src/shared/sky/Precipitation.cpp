@@ -1517,15 +1517,15 @@ public:
 
 SmartPointer& SmartPointer::NiPointer_BSGeometry_operator_assign_Precipitation(NiRefObject* const& arPtr)
 {
-    NiRefObject* old = pointer;
+    NiRefObject* ptmp = pointer;
     NiRefObject* incoming = arPtr;
-    if (old != incoming)
+    if (ptmp != incoming)
     {
         if (incoming)
             incoming->IncRef();
         pointer = incoming;
-        if (old)
-            old->DecRef();
+        if (ptmp)
+            ptmp->DecRef();
     }
     return *this;
 }

@@ -558,9 +558,9 @@ public:
 
 float Owner::DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* target, int a, const Vec3* position, void* extra)
 {
-    Vec3 pos(*position);
-    uint16_t id = BSNavmesh_AddVertex(target, pos);
-    return DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(target, a, id, extra);
+    Vec3 newVert(*position);
+    uint16_t newVertIndex = BSNavmesh_AddVertex(target, newVert);
+    return DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(target, a, newVertIndex, extra);
 }
 
 // @f4 0x1424deee0  bspathfinding/BSDynamicNavmesh.cpp:206
@@ -1035,16 +1035,16 @@ void BSNavmeshMath_CalculateTriangleNormalAndArea(const Shape* from, const Shape
 // Returns false when the first shape is separated from both others along the query direction.
 bool BreakWouldInvertNormal(const Shape* arBreakPos, const Shape* arEdgePos0, const Shape* arEdgePos1, const Transform* arOppVertPos)
 {
-    bool overlaps = true;
+    bool normalWouldInvert = true;
     SeparationResult normal;
     BSNavmeshMath_CalculateTriangleNormalAndArea(arEdgePos0, arBreakPos, arOppVertPos, &normal);
     if (normal.distance > 0.0f)
     {
         BSNavmeshMath_CalculateTriangleNormalAndArea(arBreakPos, arEdgePos1, arOppVertPos, &normal);
         if (normal.distance > 0.0f)
-            overlaps = false;
+            normalWouldInvert = false;
     }
-    return overlaps;
+    return normalWouldInvert;
 }
 }   // namespace ns_BreakWouldInvertNormal
 
@@ -3528,19 +3528,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_ushort(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_ushort
 

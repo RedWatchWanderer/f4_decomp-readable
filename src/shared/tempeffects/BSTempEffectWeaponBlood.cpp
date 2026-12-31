@@ -1041,14 +1041,14 @@ void BSTScatterTableBase_dtor_BSTempEffectWeaponBlood(Table* apThis)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTempEffectWeaponBlood_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -1072,16 +1072,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSTempEffectWeaponBlood_operator_assign_2(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -1305,9 +1305,9 @@ ProbeSlot* BSTScatterTableKernel_GetNewEntry_BSTempEffectWeaponBlood(ProbeCursor
         uint32_t mask = cursor->length - 1;
         while (found == nullptr) {
             cursor->index = (cursor->index - 1) & mask;
-            ProbeSlot* slot = &apTable[cursor->index];
-            if (slot->key == nullptr)
-                found = slot;
+            ProbeSlot* pentry = &apTable[cursor->index];
+            if (pentry->key == nullptr)
+                found = pentry;
         }
         --cursor->remaining;
     }

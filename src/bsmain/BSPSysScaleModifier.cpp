@@ -349,8 +349,8 @@ bool Update(BSPSysScaleModifier* modifier, float time, NiPSysData* pkData)
 {
     float* sizes = pkData->m_pfSizes;
     if (sizes) {
-        uint32_t count = pkData->m_usActive;
-        for (uint32_t i = 0; i < count; ++i) {
+        uint32_t uinumParticles = pkData->m_usActive;
+        for (uint32_t i = 0; i < uinumParticles; ++i) {
             const NiParticleInfo& particle = pkData->m_pkParticleInfo[i];
             sizes[i] = BSTableCurve_GetSample(modifier->scales, particle.m_fAge / particle.m_fLifeSpan);
         }
@@ -393,14 +393,14 @@ void CreateNS_BSPSysScaleModifier_Create(void)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -424,16 +424,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier_2(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

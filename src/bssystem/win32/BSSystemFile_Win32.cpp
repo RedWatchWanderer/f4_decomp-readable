@@ -154,7 +154,7 @@ int BSTranslateFileError_ulong(int);
 
 int BSSystemFile_RenameFile(__int64 apcOldPath, __int64 apcNewPath, unsigned char abFailIfExists)
 {
-    int ret_p2;
+    int eresult;
     unsigned int v1004;
     __int64 v1005;
     __int64 v1006;
@@ -181,7 +181,7 @@ int BSSystemFile_RenameFile(__int64 apcOldPath, __int64 apcNewPath, unsigned cha
     if (v1011 != (unsigned int)0) {
         v1020 = (unsigned int)((unsigned int)0);
         v1021 = (unsigned int)(v1020);
-        { ret_p2 = (int)((int)(v1021)); goto exit_p2; }
+        { eresult = (int)((int)(v1021)); goto exit_p2; }
     }
     if ((unsigned char)(v1004) == (unsigned char)0) {
         v1025 = (__int64)(v1005);
@@ -197,16 +197,16 @@ int BSSystemFile_RenameFile(__int64 apcOldPath, __int64 apcNewPath, unsigned cha
                 v1061 = (int)((int (*)(void))((__int64)(*(__int64*)imp_GetLastError)))();
                 v1070 = (unsigned int)(v1061);
                 t10 = (int)BSTranslateFileError_ulong((int)((int)(v1070)));
-                { ret_p2 = (int)(t10); goto exit_p2; }
+                { eresult = (int)(t10); goto exit_p2; }
             }
         }
         v1074 = (unsigned int)(v1041);
-        { ret_p2 = (int)((int)(v1074)); goto exit_p2; }
+        { eresult = (int)((int)(v1074)); goto exit_p2; }
     }
     v1080 = (unsigned int)((int)6);
-    ret_p2 = (int)((int)(v1080));
+    eresult = (int)((int)(v1080));
     exit_p2:
-    return ret_p2;
+    return eresult;
 }
 
 // @f4 0x141b475d0  bssystem/win32/BSSystemFile_Win32.cpp:553
@@ -262,45 +262,45 @@ BSSystemFile::ErrorCode BSTranslateFileError(unsigned long error);
 BSSystemFile::ErrorCode BSSystemFile::DoOpen(const char* apcPath, AccessMode aeAccessMode,
                                              OpenMode aeOpenMode, unsigned __int64 auiInitialSizeHint)
 {
-    DWORD access = 0;
-    DWORD disposition = 0;
+    DWORD dwDesiredAccess = 0;
+    DWORD dwCreationDisposition = 0;
     switch (aeAccessMode)
     {
-    case kRead:      access = GENERIC_READ; break;
-    case kReadWrite: access = GENERIC_READ | GENERIC_WRITE; break;
-    case kWrite:     access = GENERIC_WRITE; break;
+    case kRead:      dwDesiredAccess = GENERIC_READ; break;
+    case kReadWrite: dwDesiredAccess = GENERIC_READ | GENERIC_WRITE; break;
+    case kWrite:     dwDesiredAccess = GENERIC_WRITE; break;
     }
 
     switch (aeOpenMode)
     {
-    case kOpenExisting: disposition = OPEN_EXISTING; break;
-    case kAppend:       disposition = OPEN_EXISTING; break;
-    case kCreateAlways: disposition = CREATE_ALWAYS; break;
-    case kTruncate:     disposition = TRUNCATE_EXISTING; break;
-    case kCreateNew:    disposition = CREATE_NEW; break;
+    case kOpenExisting: dwCreationDisposition = OPEN_EXISTING; break;
+    case kAppend:       dwCreationDisposition = OPEN_EXISTING; break;
+    case kCreateAlways: dwCreationDisposition = CREATE_ALWAYS; break;
+    case kTruncate:     dwCreationDisposition = TRUNCATE_EXISTING; break;
+    case kCreateNew:    dwCreationDisposition = CREATE_NEW; break;
     }
 
-    DWORD attributes = FILE_FLAG_SEQUENTIAL_SCAN;
+    DWORD dwFlagsAndAttributes = FILE_FLAG_SEQUENTIAL_SCAN;
     if (uiFlags & 0x80000000)
-        attributes |= FILE_FLAG_OVERLAPPED | FILE_FLAG_NO_BUFFERING;
+        dwFlagsAndAttributes |= FILE_FLAG_OVERLAPPED | FILE_FLAG_NO_BUFFERING;
     else if (uiFlags & 0x40000000)
-        attributes |= FILE_FLAG_NO_BUFFERING;
+        dwFlagsAndAttributes |= FILE_FLAG_NO_BUFFERING;
 
-    hFile = CreateFileA(apcPath, access, FILE_SHARE_READ, NULL, disposition, attributes, NULL);
+    hFile = CreateFileA(apcPath, dwDesiredAccess, FILE_SHARE_READ, NULL, dwCreationDisposition, dwFlagsAndAttributes, NULL);
     if (hFile == INVALID_HANDLE_VALUE && aeOpenMode == kAppend)
-        hFile = CreateFileA(apcPath, access, FILE_SHARE_READ, NULL, CREATE_ALWAYS, attributes, NULL);
+        hFile = CreateFileA(apcPath, dwDesiredAccess, FILE_SHARE_READ, NULL, CREATE_ALWAYS, dwFlagsAndAttributes, NULL);
 
-    ErrorCode result = hFile == INVALID_HANDLE_VALUE ? BSTranslateFileError(GetLastError()) : kSuccess;
-    if (result == kSuccess && aeOpenMode == kAppend && !(uiFlags & 0x80000000))
+    ErrorCode eResult = hFile == INVALID_HANDLE_VALUE ? BSTranslateFileError(GetLastError()) : kSuccess;
+    if (eResult == kSuccess && aeOpenMode == kAppend && !(uiFlags & 0x80000000))
     {
         LARGE_INTEGER position;
         position.QuadPart = 0;
         ErrorCode seekError = kSuccess;
         if (!SetFilePointerEx(hFile, position, &position, FILE_END))
             seekError = BSTranslateFileError(GetLastError());
-        result = seekError;
+        eResult = seekError;
     }
-    return result;
+    return eResult;
 }
 }   // namespace ns_BSSystemFile_DoOpen
 
@@ -366,19 +366,19 @@ BSSystemFile::ErrorCode BSSystemFile::DoReadAt(void* apvBuffer, unsigned __int64
 	ErrorCode eResult = BSSF_NONE;
 	if (!ReadFile(hFile, apvBuffer, (DWORD)auiBytes, &dwBytesRead, &ol))
 	{
-		DWORD error = GetLastError();
-		if (error == ERROR_IO_PENDING && GetOverlappedResult(hFile, &ol, &dwBytesRead, TRUE))
+		DWORD dwerror = GetLastError();
+		if (dwerror == ERROR_IO_PENDING && GetOverlappedResult(hFile, &ol, &dwBytesRead, TRUE))
 		{
 			auiRead = dwBytesRead;
 		}
 		else
 		{
-			if (error == ERROR_IO_PENDING)
-				error = GetLastError();
-			if (error == ERROR_HANDLE_EOF)
+			if (dwerror == ERROR_IO_PENDING)
+				dwerror = GetLastError();
+			if (dwerror == ERROR_HANDLE_EOF)
 				auiRead = dwBytesRead;
 			else
-				eResult = BSTranslateFileError(error);
+				eResult = BSTranslateFileError(dwerror);
 		}
 	}
 	else
@@ -408,18 +408,18 @@ BSSystemFile::ErrorCode BSTranslateFileError(unsigned long adwError);
 // src: PC_PDB_2019 0x141b47920
 BSSystemFile::ErrorCode BSSystemFile::DoWrite(const void* apvBuffer, unsigned __int64 auiBytes, unsigned __int64& auiWrite) const
 {
-	ErrorCode result = kUnknown;
+	ErrorCode eResult = kUnknown;
 	auiWrite = 0;
 	if (!(flags & 0x80000000)) {
 		uint32_t dwBytesWrite = 0;
 		if (!WriteFile(handle, apvBuffer, (uint32_t)auiBytes, &dwBytesWrite, 0)) {
-			result = BSTranslateFileError(GetLastError());
+			eResult = BSTranslateFileError(GetLastError());
 		} else {
 			auiWrite = dwBytesWrite;
-			result = kNone;
+			eResult = kNone;
 		}
 	}
-	return result;
+	return eResult;
 }
 }   // namespace ns_BSSystemFile_DoWrite
 
@@ -454,16 +454,16 @@ BSSystemFile::ErrorCode BSSystemFile::DoWriteAt(const void* apvBuffer, unsigned 
 	ErrorCode eResult = BSSF_NONE;
 	if (!WriteFile(hFile, apvBuffer, (DWORD)auiBytes, &dwBytesWrite, &ol))
 	{
-		DWORD error = GetLastError();
-		if (error == ERROR_IO_PENDING && GetOverlappedResult(hFile, &ol, &dwBytesWrite, TRUE))
+		DWORD dwerror = GetLastError();
+		if (dwerror == ERROR_IO_PENDING && GetOverlappedResult(hFile, &ol, &dwBytesWrite, TRUE))
 		{
 			auiWrite = dwBytesWrite;
 		}
 		else
 		{
-			if (error == ERROR_IO_PENDING)
-				error = GetLastError();
-			eResult = BSTranslateFileError(error);
+			if (dwerror == ERROR_IO_PENDING)
+				dwerror = GetLastError();
+			eResult = BSTranslateFileError(dwerror);
 		}
 	}
 	else
@@ -540,9 +540,9 @@ struct BSSystemFile {
 
 extern "C" int BSSystemFile_DoGetSize(const BSSystemFile* self, uint64_t* auiSize)
 {
-    int64_t size;
-    if (GetFileSizeEx(self->hFile, &size)) {
-        *auiSize = static_cast<uint64_t>(size);
+    int64_t iSize;
+    if (GetFileSizeEx(self->hFile, &iSize)) {
+        *auiSize = static_cast<uint64_t>(iSize);
         return ::BSSystemFile::EC_NONE;
     }
     *auiSize = 0;
@@ -820,13 +820,13 @@ bool BSSystemFileAsyncFunctor::Wait(bool abBlock)
                 uiState = 0;
                 return true;
             }
-            SpinCount spins = { 0 };
+            SpinCount sleeper = { 0 };
             bool done;
             do
             {
-                if (spins.count < 10000)
+                if (sleeper.count < 10000)
                 {
-                    ++spins.count;
+                    ++sleeper.count;
                     Sleep(0);
                 }
                 else
@@ -864,14 +864,14 @@ struct BSSystemFileAsyncFunctor {
 
 // src: PC_PDB_2019 0x141b47ea0 (BSSystemFileAsyncFunctor::Test)
 bool BSSystemFileAsyncFunctor::BSSystemFileAsyncFunctor_Test() {
-    bool bResult = (uiState == 0);
-    if (!bResult) {
+    bool bresult = (uiState == 0);
+    if (!bresult) {
         if (GetCurrentThreadId() == RequestingThread && uiState == 1) {
             uiState = 0;
-            bResult = true;
+            bresult = true;
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_BSSystemFileAsyncFunctor_Test
 

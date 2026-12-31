@@ -3849,10 +3849,10 @@ struct TESFile {
 // The last node of the list, or nothing when it is empty.
 Node* TESFile::GetThreadSafeParent()
 {
-    Node* node = pThreadSafeParent;
-    while (node && node->next)
-        node = node->next;
-    return node;
+    Node* pretfile = pThreadSafeParent;
+    while (pretfile && pretfile->next)
+        pretfile = pretfile->next;
+    return pretfile;
 }
 }   // namespace ns_TESFile_GetThreadSafeParent
 
@@ -4839,7 +4839,7 @@ extern Table* TESFile_pOwnedTempIDMap;
 
 bool TESFile_GetTempIDCanLoadFromFile(uint32_t aiID, TESFile* apFile)
 {
-    bool result = true;
+    bool bretval = true;
     if (TESFile_pOwnedTempIDMap && aiID)
     {
         Table* table = TESFile_pOwnedTempIDMap;
@@ -4848,8 +4848,8 @@ bool TESFile_GetTempIDCanLoadFromFile(uint32_t aiID, TESFile* apFile)
         {
             if (table->Equals(aiID, node->key))
             {
-                TESFile* owner = node->owner;
-                if (owner)
+                TESFile* pownerfile = node->owner;
+                if (pownerfile)
                 {
                     TESFile* root = apFile->pThreadSafeParent;
                     if (root)
@@ -4863,14 +4863,14 @@ bool TESFile_GetTempIDCanLoadFromFile(uint32_t aiID, TESFile* apFile)
                                 root = root->pThreadSafeParent;
                         }
                     }
-                    if (owner != (!root ? apFile : root))
-                        result = false;
+                    if (pownerfile != (!root ? apFile : root))
+                        bretval = false;
                 }
                 break;
             }
         }
     }
-    return result;
+    return bretval;
 }
 }   // namespace ns_TESFile_GetTempIDCanLoadFromFile
 
@@ -6374,16 +6374,16 @@ void ListNode::BSSimpleList_char_AddTail(void* const& value, ListNode* (*apAlloc
     {
         return;
     }
-    ListNode* node = this;
-    while (node->next != NULL)
+    ListNode* pkCur = this;
+    while (pkCur->next != NULL)
     {
-        node = node->next;
+        pkCur = pkCur->next;
     }
-    if (node->item != NULL)
+    if (pkCur->item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            node->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -6391,10 +6391,10 @@ void ListNode::BSSimpleList_char_AddTail(void* const& value, ListNode* (*apAlloc
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        node->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
         return;
     }
-    node->item = value;
+    pkCur->item = value;
 }
 }   // namespace ns_BSSimpleList_char_AddTail
 
@@ -6428,16 +6428,16 @@ void ListNode::BSSimpleList_ULARGE_INTEGER_AddTail(void* const& value, ListNode*
     {
         return;
     }
-    ListNode* node = this;
-    while (node->next != NULL)
+    ListNode* pkCur = this;
+    while (pkCur->next != NULL)
     {
-        node = node->next;
+        pkCur = pkCur->next;
     }
-    if (node->item != NULL)
+    if (pkCur->item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            node->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -6445,10 +6445,10 @@ void ListNode::BSSimpleList_ULARGE_INTEGER_AddTail(void* const& value, ListNode*
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        node->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
         return;
     }
-    node->item = value;
+    pkCur->item = value;
 }
 }   // namespace ns_BSSimpleList_ULARGE_INTEGER_AddTail
 
@@ -6807,17 +6807,17 @@ struct NiTMapBase
 
 bool __thiscall NiTMapBase::Lookup(unsigned int key, TESFile*& val)
 {
-    NiTMapItem* item;
-    unsigned int index = GetHash(key);
-    item = m_ppkHashTable[index];
-    while (item)
+    NiTMapItem* pkItem;
+    unsigned int uiIndex = GetHash(key);
+    pkItem = m_ppkHashTable[uiIndex];
+    while (pkItem)
     {
-        if (Matches(key, item->uiHash))
+        if (Matches(key, pkItem->uiHash))
         {
-            val = item->pkData;
+            val = pkItem->pkData;
             return true;
         }
-        item = item->pkNext;
+        pkItem = pkItem->pkNext;
     }
     return false;
 }
@@ -6939,18 +6939,18 @@ struct UintTESFileEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintTESFileEntry* UintTESFileEntryKernel::BSTScatterTableKernel_GetNewEntry_uint_TESFile(UintTESFileEntry* apTable)
 {
-    UintTESFileEntry* entry = nullptr;
+    UintTESFileEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_TESFile
 
@@ -6973,19 +6973,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_uint_ENUM_FORM_ID(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_ENUM_FORM_ID
 
@@ -7034,25 +7034,25 @@ struct PointerMap
 };
 void PointerMap::GetNext(MapEntry** pos, unsigned int* outKey, void** val)
 {
-    unsigned int bucket;
+    unsigned int i;
     {
-        MapEntry* current = *pos;
-        *outKey = current->key;
-        *val = current->value;
-        if (current->next != 0)
+        MapEntry* pkItem = *pos;
+        *outKey = pkItem->key;
+        *val = pkItem->value;
+        if (pkItem->next != 0)
         {
-            *pos = current->next;
+            *pos = pkItem->next;
         }
         else
         {
-            bucket = GetBucket(current->key);
-            ++bucket;
-            for (; bucket < bucketCount; ++bucket)
+            i = GetBucket(pkItem->key);
+            ++i;
+            for (; i < bucketCount; ++i)
             {
-                current = buckets[bucket];
-                if (current != 0)
+                pkItem = buckets[i];
+                if (pkItem != 0)
                 {
-                    *pos = current;
+                    *pos = pkItem;
                     return;
                 }
             }
@@ -7308,9 +7308,9 @@ extern "C" {
 
 void NiBinaryStream_Read(void* self) {
     VTable* vtable = *(VTable**)self;
-    uint64_t result = vtable->func_0x28(self);
+    uint64_t read = vtable->func_0x28(self);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
-    *field_ptr += result;
+    *field_ptr += read;
 }
 
 // @f4 0x140135ee0  bscore/MemoryManager.h:171
@@ -7498,16 +7498,16 @@ void BSSimpleList_char_Remove(ListNode* list, void* const* item, NodeDeleter apD
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -7525,16 +7525,16 @@ void BSSimpleList_char_Remove(ListNode* list, void* const* item, NodeDeleter apD
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_char_RemoveAll_TESFile(node, 0);
+            BSSimpleList_char_RemoveAll_TESFile(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }
@@ -7569,16 +7569,16 @@ void BSSimpleList_ULARGE_INTEGER_Remove(ListNode* list, void* const* item, NodeD
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -7596,16 +7596,16 @@ void BSSimpleList_ULARGE_INTEGER_Remove(ListNode* list, void* const* item, NodeD
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_ULARGE_INTEGER_RemoveAll(node, 0);
+            BSSimpleList_ULARGE_INTEGER_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }
@@ -7776,16 +7776,16 @@ struct HashChainNode { HashChainNode* next; };
 void ClearVirtualHashChains(void* table)
 {
     char* state = static_cast<char*>(table);
-    for (unsigned int index = 0; index < *reinterpret_cast<unsigned int*>(state + 8); ++index) {
-        while ((*reinterpret_cast<HashChainNode***>(state + 0x10))[index]) {
+    for (unsigned int i = 0; i < *reinterpret_cast<unsigned int*>(state + 8); ++i) {
+        while ((*reinterpret_cast<HashChainNode***>(state + 0x10))[i]) {
             HashChainNode** buckets = *reinterpret_cast<HashChainNode***>(state + 0x10);
-            HashChainNode* node = buckets[index];
-            buckets[index] = node->next;
+            HashChainNode* pkSave = buckets[i];
+            buckets[i] = pkSave->next;
             typedef void (*DisposeNode)(void*, HashChainNode*);
             void** vtable = *static_cast<void***>(table);
-            ((DisposeNode)vtable[4])(table, node);
+            ((DisposeNode)vtable[4])(table, pkSave);
             vtable = *static_cast<void***>(table);
-            ((DisposeNode)vtable[6])(table, node);
+            ((DisposeNode)vtable[6])(table, pkSave);
         }
     }
     *reinterpret_cast<unsigned int*>(state + 0x18) = 0;
@@ -7876,19 +7876,19 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool ali
 
 void BSSimpleList_char_RemoveHead_TESFile(ListNode* head, ReleaseNode apDeallocateFn, void* apArg)
 {
-    ListNode* removed = head->next;
-    if (removed)
+    ListNode* pkNext = head->next;
+    if (pkNext)
     {
-        head->next = removed->next;
-        head->value = removed->value;
-        removed->next = 0;
+        head->next = pkNext->next;
+        head->value = pkNext->value;
+        pkNext->next = 0;
         if (apDeallocateFn)
-            return apDeallocateFn(removed, apArg);
+            return apDeallocateFn(pkNext, apArg);
 
-        BSSimpleList_char_RemoveAll_TESFile(removed, 0, 0);
+        BSSimpleList_char_RemoveAll_TESFile(pkNext, 0, 0);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, removed, false);
+        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
     }
     head->value = 0;
 }
@@ -7922,23 +7922,23 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_ULARGE_INTEGER_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    ListNode* node = list->head;
-    if (node != NULL)
+    ListNode* pkNext = list->head;
+    if (pkNext != NULL)
     {
-        list->head = node->next;
-        list->current = node->item;
-        node->next = NULL;
+        list->head = pkNext->next;
+        list->current = pkNext->item;
+        pkNext->next = NULL;
 
         if (apDeallocateFn != NULL)
         {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            BSSimpleList_ULARGE_INTEGER_RemoveAll(node, 0, 0);
+            BSSimpleList_ULARGE_INTEGER_RemoveAll(pkNext, 0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
         }
     }
     else
@@ -7976,28 +7976,28 @@ void BSSimpleList_FORM_GROUP_RemoveHead(
     DeallocateFn apDeallocateFn,
     void* apArg) // src: PDB 1.10.155
 {
-    BSSimpleList_FORM_GROUP* m_pkNext = list->m_pkNext;
+    BSSimpleList_FORM_GROUP* pkNext = list->m_pkNext;
 
-    if (m_pkNext != nullptr)
+    if (pkNext != nullptr)
     {
-        list->m_pkNext = m_pkNext->m_pkNext;
-        list->m_item = m_pkNext->m_item;
-        m_pkNext->m_pkNext = nullptr;
+        list->m_pkNext = pkNext->m_pkNext;
+        list->m_item = pkNext->m_item;
+        pkNext->m_pkNext = nullptr;
 
         if (apDeallocateFn != nullptr)
         {
-            apDeallocateFn(m_pkNext, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            BSSimpleList_FORM_GROUP_RemoveAll(m_pkNext, nullptr, nullptr);
+            BSSimpleList_FORM_GROUP_RemoveAll(pkNext, nullptr, nullptr);
 
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
 
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, m_pkNext, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
         }
     }
     else
@@ -8221,23 +8221,23 @@ struct PointerMap
 
 void PointerMap::InsertOrUpdate(unsigned int key, AnimSequenceBase* val)
 {
-    unsigned int index = Hash(key);
-    MapEntry* item = m_ppkHashTable[index];
+    unsigned int uiIndex = Hash(key);
+    MapEntry* pkItem = m_ppkHashTable[uiIndex];
     unsigned int n = 0;
-    while (item != 0)
+    while (pkItem != 0)
     {
         n++;
-        if (Equal(key, item->m_uiKey))
+        if (Equal(key, pkItem->m_uiKey))
         {
-            item->m_pkValue = val;
+            pkItem->m_pkValue = val;
             return;
         }
-        item = item->m_pkNext;
+        pkItem = pkItem->m_pkNext;
     }
-    item = NewItem();
-    SetValue(item, key, val);
-    item->m_pkNext = m_ppkHashTable[index];
-    m_ppkHashTable[index] = item;
+    pkItem = NewItem();
+    SetValue(pkItem, key, val);
+    pkItem->m_pkNext = m_ppkHashTable[uiIndex];
+    m_ppkHashTable[uiIndex] = pkItem;
     m_uiCount++;
 }
 }   // namespace ns_NiTMapBase_SetAt_uint_TESFile
@@ -8459,9 +8459,9 @@ extern "C" {
 
 void NiBinaryStream_Write(void* self) {
     VTable* vtable = *(VTable**)self;
-    uint64_t result = vtable->func_0x30(self);
+    uint64_t written = vtable->func_0x30(self);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
-    *field_ptr += result;
+    *field_ptr += written;
 }
 }   // namespace ns_NiBinaryStream_Write
 

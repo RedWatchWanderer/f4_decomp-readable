@@ -344,15 +344,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_TESWeather_TESForm_DefaultFormIDResolver_TESWeather(FormReference<TESWeather>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<TESWeather*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_TESWeather_TESForm_DefaultFormIDResolver_TESWeather
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -401,16 +401,16 @@ void ListNode::BSSimpleList_WeatherEntry_AddTail(void* const& value, ListNode* (
     {
         return;
     }
-    ListNode* node = this;
-    while (node->next != NULL)
+    ListNode* pkCur = this;
+    while (pkCur->next != NULL)
     {
-        node = node->next;
+        pkCur = pkCur->next;
     }
-    if (node->item != NULL)
+    if (pkCur->item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            node->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -418,10 +418,10 @@ void ListNode::BSSimpleList_WeatherEntry_AddTail(void* const& value, ListNode* (
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        node->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
         return;
     }
-    node->item = value;
+    pkCur->item = value;
 }
 }   // namespace ns_BSSimpleList_WeatherEntry_AddTail
 
@@ -435,7 +435,7 @@ struct WeatherEntry;
 void BSSimpleList_WeatherEntry_BubbleSort(BSSimpleList<WeatherEntry*>* apThis, int (*apCompareFn)(WeatherEntry*, WeatherEntry*))
 {
     BSSimpleList<WeatherEntry*>* pPrev = 0;
-    BSSimpleList<WeatherEntry*>* pCurr = apThis;
+    BSSimpleList<WeatherEntry*>* pFirst = apThis;
 
     if (!apThis)
         return;
@@ -446,25 +446,25 @@ void BSSimpleList_WeatherEntry_BubbleSort(BSSimpleList<WeatherEntry*>* apThis, i
             ++uiCount;
     }
 
-    bool bSwapped = true;
+    bool bSwappedItems = true;
     while (uiCount != 0) {
-        if (!bSwapped)
+        if (!bSwappedItems)
             break;
-        bSwapped = false;
-        while (pCurr) {
+        bSwappedItems = false;
+        while (pFirst) {
             if (pPrev) {
-                WeatherEntry* pCurrItem = pCurr->m_item;
-                WeatherEntry* pPrevItem = pPrev->m_item;
-                if (apCompareFn(pPrevItem, pCurrItem) > 0) {
-                    if (pPrevItem)
-                        pCurr->m_item = pPrevItem;
-                    if (pCurrItem)
-                        pPrev->m_item = pCurrItem;
-                    bSwapped = true;
+                WeatherEntry* pFirstItem = pFirst->m_item;
+                WeatherEntry* pSecondItem = pPrev->m_item;
+                if (apCompareFn(pSecondItem, pFirstItem) > 0) {
+                    if (pSecondItem)
+                        pFirst->m_item = pSecondItem;
+                    if (pFirstItem)
+                        pPrev->m_item = pFirstItem;
+                    bSwappedItems = true;
                 }
             }
-            pPrev = pCurr;
-            pCurr = pCurr->m_pkNext;
+            pPrev = pFirst;
+            pFirst = pFirst->m_pkNext;
         }
         --uiCount;
     }
@@ -476,19 +476,19 @@ struct WeatherEntry;
 
 void BSSimpleList_WeatherEntry_ShellSort(void* self, WeatherEntry** apArray, int (*aCompare)(WeatherEntry*, WeatherEntry*), int aiCount)
 {
-    int n = aiCount - 1;
+    int iright = aiCount - 1;
     int h = 1;
-    while (h <= n / 9)
+    while (h <= iright / 9)
         h = 3 * h + 1;
     for (; h > 0; h /= 3) {
-        for (int i = h; i <= n; i++) {
-            WeatherEntry* v = apArray[i];
+        for (int i = h; i <= iright; i++) {
+            WeatherEntry* pswap = apArray[i];
             int j = i;
-            while (j >= h && aCompare(v, apArray[j - h]) < 0) {
+            while (j >= h && aCompare(pswap, apArray[j - h]) < 0) {
                 apArray[j] = apArray[j - h];
                 j -= h;
             }
-            apArray[j] = v;
+            apArray[j] = pswap;
         }
     }
 }

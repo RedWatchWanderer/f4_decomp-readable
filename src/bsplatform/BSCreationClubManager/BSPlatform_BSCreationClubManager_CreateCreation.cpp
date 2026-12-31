@@ -175,10 +175,10 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::CreateCreation(const B
     arContentIdOut.Set(str_empty);
     if (pParent && pParent->bFlag0A && pAccountManager && pAccountManager->IsLoggedIn(true))
     {
-        const uint64_t uiRequestID = CreateCreationAsync(arCreation, CreateCreationLambda(eresult, arContentIdOut));
-        if (uiRequestID != (uint64_t)-1)
+        const uint64_t uirequestId = CreateCreationAsync(arCreation, CreateCreationLambda(eresult, arContentIdOut));
+        if (uirequestId != (uint64_t)-1)
         {
-            pParent->FlushRequest(uiRequestID);
+            pParent->FlushRequest(uirequestId);
             return eresult;
         }
         return static_cast<BNetResult>(2);

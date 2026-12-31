@@ -1391,9 +1391,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_TESObjectREFR_0(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_TESObjectREFR_0(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSSoundDescriptorForm, unsigned int, TESObjectREFR*>::MarshallAndDispatch(
@@ -1456,18 +1456,18 @@ struct NativeFunction
 bool BSScript_NativeFunction1_MarshallAndDispatch_BGSSoundDescriptorForm(NativeFunction *self, __int64 arSelf, __int64 arVM,
                    unsigned int auiStackID, __int64 arRetVal, const StackFrame *arStackFrame)
 {
-    int page = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
-    __int64 refr;
+    int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    __int64 p1;
     if (arStackFrame->uiSize > 0)
     {
-        __int64 variable = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, page);
-        refr = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(variable, arVM);
+        __int64 variable = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint);
+        p1 = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(variable, arVM);
     }
     else
     {
-        refr = 0;
+        p1 = 0;
     }
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_bool_TESObjectREFR(arSelf, self->pStub, refr, arVM, auiStackID, arRetVal);
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_bool_TESObjectREFR(arSelf, self->pStub, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSSoundDescriptorForm_bool
 

@@ -186,11 +186,11 @@ private:
 // written 0.
 void BGSInstancedQuestObjective::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
-    TESQuest* quest = pObjective->pOwnerQuest;
+    TESQuest* pquest = pObjective->pOwnerQuest;
     unsigned int iindex = pObjective->usIndex;
     unsigned int uiinstanceID = uiInstanceID;
     QUEST_OBJECTIVE_STATE estate = eInstanceState;
-    apSaveGameBuffer->SaveFormID(quest, 0);
+    apSaveGameBuffer->SaveFormID(pquest, 0);
     apSaveGameBuffer->SaveData(&iindex, sizeof(iindex), 0);
     apSaveGameBuffer->SaveData(&uiinstanceID, sizeof(uiinstanceID), 0);
     apSaveGameBuffer->SaveDataEndian(&estate, sizeof(estate), sizeof(estate), 0);
@@ -215,11 +215,11 @@ uint64_t BGSInstancedQuestObjective_LoadGame(uint64_t self, uint64_t apLoadGameB
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value441 = outputValue1;
     const uint64_t callResult481 = TESForm_GetFormByNumericID(value441);
-    const uint64_t callResult761 = RTDynamicCast(callResult481, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESQuest_RTTI_Type_Descriptor), 0);
+    const uint64_t pquest = RTDynamicCast(callResult481, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESQuest_RTTI_Type_Descriptor), 0);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&iindex), 4, 4);
-    if (!(callResult761 == 0)) {
+    if (!(pquest == 0)) {
         const uint32_t value1111 = iindex;
-        const uint64_t callResult1181 = TESQuest_GetObjective(callResult761, value1111);
+        const uint64_t callResult1181 = TESQuest_GetObjective(pquest, value1111);
         *reinterpret_cast<uint64_t*>(self) = callResult1181;
     }
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x8, 4, 4);

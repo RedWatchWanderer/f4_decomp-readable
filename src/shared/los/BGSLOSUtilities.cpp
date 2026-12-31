@@ -18,12 +18,12 @@
 
 // src: PC_PDB_2019 0x1407fde70
 void BGSLOSUtilities::SetBit(unsigned char* bits, unsigned int index, bool value) {
-    const unsigned int byte = index >> 3;
+    const unsigned int uibyte = index >> 3;
     index &= 7;
     if (value) {
-        bits[byte] |= static_cast<unsigned char>(1u << index);
+        bits[uibyte] |= static_cast<unsigned char>(1u << index);
     } else {
-        bits[byte] &= static_cast<unsigned char>(~(1u << index));
+        bits[uibyte] &= static_cast<unsigned char>(~(1u << index));
     }
 }
 
@@ -151,22 +151,22 @@ private:
 // src: PC_PDB_2019 0x1407fdf00
 unsigned char* BGSLOSUtilities::GetFullLOSData(unsigned short ausQuadIndex, BGSLOSQuadGrid* apGrid, BGSLOSData* apLOSData)
 {
-    const unsigned int uiSize = (apLOSData->usIndexCount + 7) >> 3;
-    unsigned char* pFullLOSData =
-        static_cast<unsigned char*>(MemoryManager::Instance().Allocate(uiSize, 0, false));
-    memset(pFullLOSData, 0, uiSize);
+    const unsigned int uifullLOSDataSize = (apLOSData->usIndexCount + 7) >> 3;
+    unsigned char* pfullLOSData =
+        static_cast<unsigned char*>(MemoryManager::Instance().Allocate(uifullLOSDataSize, 0, false));
+    memset(pfullLOSData, 0, uifullLOSDataSize);
 
-    for (unsigned short usIndex = 0; usIndex < ausQuadIndex; ++usIndex)
+    for (unsigned short i = 0; i < ausQuadIndex; ++i)
     {
-        const unsigned int uiOffset = apGrid->GetQuadOffset(usIndex);  // Q14: the quad offset, kept for the bytes (the PDB lists no such local; written in the call the target DIFFERS)
-        if (apLOSData->CheckLOS(uiOffset, ausQuadIndex - usIndex - 1))
-            SetBit(pFullLOSData, usIndex, true);
+        const unsigned int uioffset = apGrid->GetQuadOffset(i);  // Q14: the quad offset, kept for the bytes (the PDB lists no such local; written in the call the target DIFFERS)
+        if (apLOSData->CheckLOS(uioffset, ausQuadIndex - i - 1))
+            SetBit(pfullLOSData, i, true);
     }
 
-    SetBit(pFullLOSData, ausQuadIndex, true);
-    const unsigned int uiQuadOffset = apGrid->GetQuadOffset(ausQuadIndex);  // Q14: this quad's offset, kept for the bytes (the PDB lists no such local; written in the call the target DIFFERS)
-    apLOSData->GetFullLOSData(uiQuadOffset, pFullLOSData, ausQuadIndex + 1,
+    SetBit(pfullLOSData, ausQuadIndex, true);
+    const unsigned int uiquadOffset = apGrid->GetQuadOffset(ausQuadIndex);  // Q14: this quad's offset, kept for the bytes (the PDB lists no such local; written in the call the target DIFFERS)
+    apLOSData->GetFullLOSData(uiquadOffset, pfullLOSData, ausQuadIndex + 1,
                               apLOSData->usIndexCount - ausQuadIndex - 1);
-    return pFullLOSData;
+    return pfullLOSData;
 }
 }   // namespace ns_BGSLOSUtilities_GetFullLOSData

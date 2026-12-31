@@ -1148,10 +1148,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a TESFaction; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_TESFaction_PlayerCharacter(Reader* reader, TESFaction** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<TESFaction*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<TESFaction*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 
 // @f4 0x140ed3c20  bscore/BSTGlobalEvent.h:86
@@ -1961,11 +1961,11 @@ extern "C" void BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert(void* self, 
 extern "C" int32_t SortedInsert_TESObjectREFR_lambda_2a26719a_BSScrapArrayAllocator(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t index = FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(arArray, arValue, arFunctor, &local);
-    if (index != -1) {
-        BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert(arArray, (uint32_t)index, arValue);
+    int32_t uiindex = FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(arArray, arValue, arFunctor, &local);
+    if (uiindex != -1) {
+        BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert(arArray, (uint32_t)uiindex, arValue);
     }
-    return index;
+    return uiindex;
 }
 }   // namespace ns_SortedInsert_TESObjectREFR_lambda_2a26719a_BSScrapArrayAllocator
 
@@ -10092,16 +10092,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_ShaderReferenceEffect_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

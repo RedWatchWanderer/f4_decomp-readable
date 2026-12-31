@@ -1088,12 +1088,12 @@ bool BGSPackageDataPointerTemplate<Base, Target, TypeName>::Compare(const IPacka
 {
 	const PointerDataStorage* pSelf = (const PointerDataStorage*)this;
 	const BGSNamedPackageData<Base>* pNamed = dynamic_cast<const BGSNamedPackageData<Base>*>(apCompare);
-	bool bDiffers = pNamed == 0 || ((pNamed->m_name ^ pSelf->m_name) & ~(uintptr_t)3) != 0;
-	if (bDiffers << 1)
-		return bDiffers;
+	bool bdifferent = pNamed == 0 || ((pNamed->m_name ^ pSelf->m_name) & ~(uintptr_t)3) != 0;
+	if (bdifferent << 1)
+		return bdifferent;
 
-	const BGSPackageDataPointerTemplate* pOther = dynamic_cast<const BGSPackageDataPointerTemplate*>(apCompare);
-	if (pOther == 0 || pSelf->m_pPointer->Compare(pOther->m_pPointer))
+	const BGSPackageDataPointerTemplate* pvalidComparison = dynamic_cast<const BGSPackageDataPointerTemplate*>(apCompare);
+	if (pvalidComparison == 0 || pSelf->m_pPointer->Compare(pvalidComparison->m_pPointer))
 		return true;
 	return false;
 }

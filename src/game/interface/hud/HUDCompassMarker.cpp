@@ -793,13 +793,13 @@ struct Buffer
 int Buffer::BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom(size_t offset, const char* source, size_t count)
 {
     size_t available = capacity - offset;
-    size_t size = available < count ? available : count;
-    char* destination = data + offset;
-    if (source + count > destination && data + size > source)
+    size_t uidestElem = available < count ? available : count;
+    char* pdestStart = data + offset;
+    if (source + count > pdestStart && data + uidestElem > source)
     {
-        return memmove_s(destination, size, source, count);
+        return memmove_s(pdestStart, uidestElem, source, count);
     }
-    return memcpy_s(destination, size, source, count);
+    return memcpy_s(pdestStart, uidestElem, source, count);
 }
 
 // @f4 0x140a22560  bscore/bsstring.h:939

@@ -220,16 +220,16 @@ public:
 
 bool BGSAttackData::BGSAttackData_Compare(BGSAttackData* apCompare)
 {
-    bool result = false;
+    bool bdifferent = false;
     if (*(uint64_t*)&Event != *(uint64_t*)&apCompare->Event)
-        result = true;
+        bdifferent = true;
     else if (memcmp_2(&Data, &apCompare->Data, 0x38) != 0)
-        result = true;
+        bdifferent = true;
     else if (pWeaponEquipSlot != apCompare->pWeaponEquipSlot)
-        result = true;
+        bdifferent = true;
     else if (pRequiredEquipSlot != apCompare->pRequiredEquipSlot)
-        result = true;
-    return result;
+        bdifferent = true;
+    return bdifferent;
 }
 }   // namespace ns_BGSAttackData_Compare
 
@@ -1096,7 +1096,7 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 bool TESForm_InitItemTT_BGSEquipSlot(uint64_t apData, uint64_t auiID, uint64_t apOwner)
 {
-    bool result;
+    bool bresult;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(apData);
     *reinterpret_cast<uint32_t*>(auiID) = value101;
     if (!(value101 == 0)) {
@@ -1107,14 +1107,14 @@ bool TESForm_InitItemTT_BGSEquipSlot(uint64_t apData, uint64_t auiID, uint64_t a
             const uint64_t callResult531 = TESForm_GetFormByNumericID(value511);
             const uint64_t callResult851 = RTDynamicCast(callResult531, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSEquipSlot_RTTI_Type_Descriptor), 0);
             *reinterpret_cast<uint64_t*>(apData) = callResult851;
-            result = callResult851 != 0;
+            bresult = callResult851 != 0;
         } else {
-            result = static_cast<bool>(1);
+            bresult = static_cast<bool>(1);
         }
     } else {
-        result = static_cast<bool>(1);
+        bresult = static_cast<bool>(1);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSEquipSlot
 
@@ -1474,14 +1474,14 @@ PointerRecorda5aa0& PointerRecorda5aa0::BSTScatterTableEntry_operator_assign_BGS
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BGSAttackData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -1505,16 +1505,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BGSAttackData_operator_assign_2(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -1888,20 +1888,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSAttackData(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAttackData
 

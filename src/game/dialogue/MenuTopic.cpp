@@ -1518,9 +1518,9 @@ void SpeakerMessageFunctor::operator()(BSFixedString& arsStringOut) const
 {
     TESForm* pSpeaker = *ppSpeaker;
     uint32_t uiFormID = pSpeaker->uiFormID;
-    char acBuffer[0x100];
-    FormatTextBuffer(acBuffer, sizeof(acBuffer), "%s (%08X) now dialogue speaker", pSpeaker->GetFullName(), uiFormID);
-    arsStringOut = acBuffer;
+    char sbuffer[0x100];
+    FormatTextBuffer(sbuffer, sizeof(sbuffer), "%s (%08X) now dialogue speaker", pSpeaker->GetFullName(), uiFormID);
+    arsStringOut = sbuffer;
 }
 }   // namespace ns_MenuTopic_lambda_0183a108_operator_call
 

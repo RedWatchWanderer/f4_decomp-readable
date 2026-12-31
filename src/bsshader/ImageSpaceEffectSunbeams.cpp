@@ -142,15 +142,15 @@ extern NiColor ImageSpaceEffectSunbeams_GlareColor;
 bool ImageSpaceEffectSunbeams::UpdateParams(ImageSpaceEffectParam*)
 {
     ImageSpaceTexture_SetFilterMode(pTextures.m_pBase[1], BSGraphics::TEXTURE_FILTER_MODE_BILERP);
-    float fNear = BSShaderManager_spCamera->fNear;
-    float fFar = BSShaderManager_spCamera->fFar;
+    float fnear = BSShaderManager_spCamera->fNear;
+    float ffar = BSShaderManager_spCamera->fFar;
     ImageSpaceShaderParam* pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.m_pBase[1]);
-    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, -100000000.0f, fNear, fFar - fNear, fFar * fNear);
-    int target = ImageSpaceTexture_GetRenderTarget(pTextures.m_pBase[0]);
-    float fWidth = static_cast<float>(static_cast<unsigned>(BSGraphics_gRenderTargetManager[target].width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio));
-    float fHeight = static_cast<float>(static_cast<unsigned>(BSGraphics_gRenderTargetManager[target].height * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
-    NiPoint2 kInvSize = { 1.0f / fWidth, 1.0f / fHeight };
-    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, kInvSize.x, kInvSize.y, fWidth, fHeight);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, -100000000.0f, fnear, ffar - fnear, ffar * fnear);
+    int uidest = ImageSpaceTexture_GetRenderTarget(pTextures.m_pBase[0]);
+    float fWidth = static_cast<float>(static_cast<unsigned>(BSGraphics_gRenderTargetManager[uidest].width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio));
+    float fHeight = static_cast<float>(static_cast<unsigned>(BSGraphics_gRenderTargetManager[uidest].height * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
+    NiPoint2 texelsize = { 1.0f / fWidth, 1.0f / fHeight };
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, texelsize.x, texelsize.y, fWidth, fHeight);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, ImageSpaceEffectSunbeams_SunPos.x, ImageSpaceEffectSunbeams_SunPos.y, ImageSpaceEffectSunbeams_fIntensity, 0.0f);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, ImageSpaceEffectSunbeams_GlareColor.r, ImageSpaceEffectSunbeams_GlareColor.g, ImageSpaceEffectSunbeams_GlareColor.b, 0.0f);
     ImageSpaceTexture_SetFilterMode(pTextures.m_pBase[3], BSGraphics::TEXTURE_FILTER_MODE_BILERP);

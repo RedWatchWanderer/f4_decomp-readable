@@ -832,23 +832,23 @@ bool BipedAnim::FadeNodeOrParentCulled(NiAVObject* apObj)
     bool bCulled = false;
     if (apObj)
     {
-        NiNode* pNode = apObj->m_pkParent;
-        bool bFoundFadeNode = false;
-        while (pNode && !bCulled && !bFoundFadeNode)
+        NiNode* pparent = apObj->m_pkParent;
+        bool bfadeNode = false;
+        while (pparent && !bCulled && !bfadeNode)
         {
-            bCulled = (pNode->m_uFlags & 1) != 0;
-            if (!bCulled && pNode->IsFadeNode())
+            bCulled = (pparent->m_uFlags & 1) != 0;
+            if (!bCulled && pparent->IsFadeNode())
             {
-                pNode = pNode->m_pkParent;
-                bFoundFadeNode = true;
-                if (pNode)
+                pparent = pparent->m_pkParent;
+                bfadeNode = true;
+                if (pparent)
                 {
-                    bCulled = (pNode->m_uFlags & 1) != 0;
+                    bCulled = (pparent->m_uFlags & 1) != 0;
                 }
             }
             else
             {
-                pNode = pNode->m_pkParent;
+                pparent = pparent->m_pkParent;
             }
         }
     }
@@ -880,24 +880,24 @@ struct BipedAnim
 
 uint8_t BipedAnim::GetGearedUpWeaponCount()
 {
-    uint8_t count = 0;
+    uint8_t cretVal = 0;
     if (slot0 != 0)
-        count = 1;
+        cretVal = 1;
     if (slot1 != 0)
-        ++count;
+        ++cretVal;
     if (slot2 != 0)
-        ++count;
+        ++cretVal;
     if (slot3 != 0)
-        ++count;
+        ++cretVal;
     if (slot4 != 0)
-        ++count;
+        ++cretVal;
     if (slot5 != 0)
-        ++count;
+        ++cretVal;
     if (slot6 != 0)
-        ++count;
+        ++cretVal;
     if (slot7 != 0)
-        ++count;
-    return count;
+        ++cretVal;
+    return cretVal;
 }
 }   // namespace ns_BipedAnim_GetGearedUpWeaponCount
 
@@ -1240,10 +1240,10 @@ struct BipedAnim {
 // Forward to slot `index`'s target, or false when it has none.
 bool BipedAnim::BipedAnim_SetBipObjectGraphVar_int(int32_t aeBipedObject, void* arVariable, int aiValue)
 {
-    BIPOBJECT* slot = &slots[aeBipedObject];
-    if (slot != NULL && slot->spObjectGraphManager != NULL)
+    BIPOBJECT* pbipObj = &slots[aeBipedObject];
+    if (pbipObj != NULL && pbipObj->spObjectGraphManager != NULL)
     {
-        return IAnimationGraphManagerHolder_SetGraphVariable_int(slot->spObjectGraphManager, arVariable, aiValue);
+        return IAnimationGraphManagerHolder_SetGraphVariable_int(pbipObj->spObjectGraphManager, arVariable, aiValue);
     }
     return false;
 }
@@ -1278,9 +1278,9 @@ bool IAnimationGraphManagerHolder_SetGraphVariable_float(void* target, void* arg
 // BipedAnim_SetBipObjectGraphVar_float: forwards to the target of an indexed entry, or fails when there is none.  src: reasoned name (placeholder kept)
 bool BipedAnim::SetBipObjectGraphVar(int aeBipedObject, void* arVariable, float afValue)
 {
-    BIPOBJECT* entry = &entries[aeBipedObject];
-    if (entry && entry->spObjectGraphManager)
-        return IAnimationGraphManagerHolder_SetGraphVariable_float(entry->spObjectGraphManager, arVariable, afValue);
+    BIPOBJECT* pbipObj = &entries[aeBipedObject];
+    if (pbipObj && pbipObj->spObjectGraphManager)
+        return IAnimationGraphManagerHolder_SetGraphVariable_float(pbipObj->spObjectGraphManager, arVariable, afValue);
     return false;
 }
 }   // namespace ns_BipedAnim_SetBipObjectGraphVar_float
@@ -1963,11 +1963,11 @@ int64_t * BipedAnim_GetLightingProperty(int64_t *apObj)
 
 {
 
-  int64_t *value1;
+  int64_t *pprop;
 
   int64_t value2;
 
-  int64_t *value3;
+  int64_t *plightprop;
 
   if (apObj != (int64_t *)0x0) {
 
@@ -1975,23 +1975,23 @@ int64_t * BipedAnim_GetLightingProperty(int64_t *apObj)
 
     if (value2 != 0) {
 
-      value1 = (int64_t *)apObj[0x27];
+      pprop = (int64_t *)apObj[0x27];
 
-      value3 = (int64_t *)0x0;
+      plightprop = (int64_t *)0x0;
 
-      if (value1 != (int64_t *)0x0) {
+      if (pprop != (int64_t *)0x0) {
 
-        value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x10)))((uint64_t)(value1));
+        value2 = (*reinterpret_cast<const StoredCallback2*>((*pprop + 0x10)))((uint64_t)(pprop));
 
         if (value2 == reinterpret_cast<uintptr_t>(BSLightingShaderProperty_ms_RTTI)) {
 
-          value3 = value1;
+          plightprop = pprop;
 
         }
 
       }
 
-      return value3;
+      return plightprop;
 
     }
 
@@ -2531,12 +2531,12 @@ uint32_t BipedAnim_lambda_08be9c43_operator_call(uint64_t self, uint64_t apGeom)
     if (apGeom == 0) {
         return 0;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apGeom + 0x140);
-    if (value1 == 0) {
+    const uint64_t pskinInstance = *reinterpret_cast<const uint64_t*>(apGeom + 0x140);
+    if (pskinInstance == 0) {
         return 0;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    TESNPC_ScaleSkinBones_BSSkin(value1, value2, 0, 0);
+    TESNPC_ScaleSkinBones_BSSkin(pskinInstance, value2, 0, 0);
     return 0;
 }
 
@@ -2626,8 +2626,8 @@ struct Visitor
 
 int Visitor::BipedAnim_lambda_ef41a04c_operator_call(Object* apChild)
 {
-    Match* match = NiObjectNET_GetExtraData(apChild, &BSConnectPoint_ChildOrigin_TagS);
-    if (match && match->key == target->key && match->kind == *kind)
+    Match* pextra = NiObjectNET_GetExtraData(apChild, &BSConnectPoint_ChildOrigin_TagS);
+    if (pextra && pextra->key == target->key && pextra->kind == *kind)
     {
         uint32_t value = (*context)->value;
         TaskQueueInterface_QueueBiped3DDetach(TaskQueueInterface_pInstance, &value, apChild, *flag);
@@ -2884,10 +2884,10 @@ struct Result {
 
 extern "C" bool BipedAnim_lambda_bf3ef7aa_operator_call(uint8_t** out, Obj* apObject)
 {
-    Result* result = static_cast<Result*>(apObject->vtable->func40(apObject));
-    if (result != nullptr) {
+    Result* pgeom = static_cast<Result*>(apObject->vtable->func40(apObject));
+    if (pgeom != nullptr) {
         uint8_t* p = *out;
-        *p = (result->unk140 != 0) ? 1 : 0;
+        *p = (pgeom->unk140 != 0) ? 1 : 0;
     }
     uint8_t* p = *out;
     return *p != 0;
@@ -3335,9 +3335,9 @@ int BipedAnim_lambda_e8e6ca59_operator_call(void* object, void* found, uint32_t*
 
 int BipedAnim_lambda_a72887d3_operator_call(void** object, uint32_t* arData)
 {
-    void* found = BGSObjectInstanceExtra_GetModFromID(*arData);
-    if (found != NULL)
-        return BipedAnim_lambda_e8e6ca59_operator_call(*object, found, arData);
+    void* pmod = BGSObjectInstanceExtra_GetModFromID(*arData);
+    if (pmod != NULL)
+        return BipedAnim_lambda_e8e6ca59_operator_call(*object, pmod, arData);
     return BSContainer::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_a72887d3_operator_call
@@ -3784,10 +3784,10 @@ template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_61e0ec46<AddBones61e0ec46>(AddBones61e0ec46& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.freeIndex; ++i) {
-        NiAVObject* child = children.data[i].get();
-        if (child) {
-            result = functor(child);
+    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < children.freeIndex; ++uicurChild) {
+        NiAVObject* pchild = children.data[uicurChild].get();
+        if (pchild) {
+            result = functor(pchild);
         }
     }
     return result;
@@ -3987,10 +3987,10 @@ template <>
 BSContainer::ForEachResult NiNode::ForEachChild<QueueBipedDetach>(const QueueBipedDetach& aFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t index = 0; result == BSContainer::kContinue && index < m_kChildren.m_usSize; ++index)
+    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < m_kChildren.m_usSize; ++uicurChild)
     {
-        NiAVObject* child = m_kChildren.m_pBase[index].m_pObject;
-        result = aFunctor(child);
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].m_pObject;
+        result = aFunctor(pchild);
     }
     return result;
 }
@@ -4154,8 +4154,8 @@ void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_a
     if (pData)
     {
         ModIndexData* pIndexData;
-        unsigned int uiCount = pData->GetData(0, pIndexData);
-        for (unsigned int i = 0; i < uiCount; ++i)
+        unsigned int uimodcount = pData->GetData(0, pIndexData);
+        for (unsigned int i = 0; i < uimodcount; ++i)
         {
             arFunctor(pIndexData[i]);
         }
@@ -5208,14 +5208,14 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BipedAnim_2(WeaponAnimationGraph
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -5240,16 +5240,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5263,14 +5263,14 @@ namespace ns_NiPointer_NiNode_operator_assign_BipedAnim {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiNode_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* arPtr) {
     auto next = *arPtr;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -5296,16 +5296,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiObject_operator_assign_BipedAnim(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5319,14 +5319,14 @@ namespace ns_NiPointer_NiTexture_operator_assign_BipedAnim {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiTexture_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* arPtr) {
     auto next = *arPtr;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -5767,15 +5767,15 @@ struct HandleList
 
 HandleList* BSModelDB_HandleListHead_HandleList_AddTo(HandleList* apHead, ItemPtr& aHandle)
 {
-    HandleList* node = new HandleList(aHandle);
+    HandleList* pentry = new HandleList(aHandle);
     if (apHead)
     {
-        HandleList* old = apHead->next;
-        apHead->next = node;
-        node->next = old;
+        HandleList* pold = apHead->next;
+        apHead->next = pentry;
+        pentry->next = pold;
         return apHead;
     }
-    return node;
+    return pentry;
 }
 }   // namespace ns_BSModelDB_HandleListHead_HandleList_AddTo
 

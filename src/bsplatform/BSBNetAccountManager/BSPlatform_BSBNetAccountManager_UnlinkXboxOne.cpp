@@ -64,8 +64,8 @@ public:
 BNetResult BSBNetAccountManager::UnlinkXboxOne(const char* apPassword) {
     BNetResult eresult = static_cast<BNetResult>(4);
     if (IsLoggedIn(false)) {
-        uint64_t reqId = UnlinkXboxOneAsync(apPassword, std::bind(&BSBNetAccountManager::UnlinkSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = UnlinkXboxOneAsync(apPassword, std::bind(&BSBNetAccountManager::UnlinkSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(7);

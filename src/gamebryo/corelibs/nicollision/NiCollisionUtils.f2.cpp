@@ -40,48 +40,48 @@ bool NiCollisionUtils_IntersectTriangle(const NiPoint3& kOrigin, const NiPoint3&
                    const NiPoint3& kV1, const NiPoint3& kV2, const NiPoint3& kV3,
                    bool bCull, NiPoint3& kIntersect, float& r, float& s, float& t)
 {
-    NiPoint3 edge1, edge2, p, offset, q;
-    edge1 = kV2;
-    edge1 -= kV1;
-    edge2 = kV3;
-    edge2 -= kV1;
-    p.SetCross(kDir, edge2);
-    const float det = edge1.Dot(p);
+    NiPoint3 kEdge1, kEdge2, kPt, offset, q;
+    kEdge1 = kV2;
+    kEdge1 -= kV1;
+    kEdge2 = kV3;
+    kEdge2 -= kV1;
+    kPt.SetCross(kDir, kEdge2);
+    const float fDet = kEdge1.Dot(kPt);
 
-    if (det >= 1.0e-5f) {
+    if (fDet >= 1.0e-5f) {
         offset = kOrigin;
         offset -= kV1;
-        s = offset.Dot(p);
-        if (s < 0.0f || s > det)
+        s = offset.Dot(kPt);
+        if (s < 0.0f || s > fDet)
             return false;
-        q.SetCross(offset, edge1);
+        q.SetCross(offset, kEdge1);
         t = kDir.Dot(q);
-        if (t < 0.0f || s + t > det)
+        if (t < 0.0f || s + t > fDet)
             return false;
-        r = edge2.Dot(q);
+        r = kEdge2.Dot(q);
         if (r < 0.0f)
             return false;
-    } else if (det <= -1.0e-5f && !bCull) {
+    } else if (fDet <= -1.0e-5f && !bCull) {
         offset = kOrigin;
         offset -= kV1;
-        s = offset.Dot(p);
-        if (s > 0.0f || s < det)
+        s = offset.Dot(kPt);
+        if (s > 0.0f || s < fDet)
             return false;
-        q.SetCross(offset, edge1);
+        q.SetCross(offset, kEdge1);
         t = kDir.Dot(q);
-        if (t > 0.0f || s + t < det)
+        if (t > 0.0f || s + t < fDet)
             return false;
-        r = edge2.Dot(q);
+        r = kEdge2.Dot(q);
         if (r > 0.0f)
             return false;
     } else {
         return false;
     }
 
-    const float invDet = 1.0f / det;
-    s *= invDet;
-    t *= invDet;
-    r *= invDet;
+    const float inv_det = 1.0f / fDet;
+    s *= inv_det;
+    t *= inv_det;
+    r *= inv_det;
     kIntersect = kDir;
     const float scale = r;
     kIntersect.x *= scale;

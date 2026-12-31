@@ -115,21 +115,21 @@ struct ChannelSet {
 
 // True when either channel matches the mask.
 bool ChannelSet::BSLODMultiIndexTriShape_GetRenderable(uint32_t first, uint32_t second, uint32_t mask, bool checkSecond) {
-    bool firstMatch = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(first, mask) != 0;
+    bool bmeshlodtorender = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(first, mask) != 0;
     bool secondMatch = checkSecond;
     if (checkSecond) {
         secondMatch = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(second, mask) != 0;
     }
-    return firstMatch || secondMatch;
+    return bmeshlodtorender || secondMatch;
 }
 
 // @f4 0x1428dd5a0  bsshader/BSLODMultiIndexTriShape.cpp:150
 int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int value, int value2)
 {
-    unsigned int value4;
+    unsigned int uiactiveindex;
     unsigned int value5;
     unsigned int value6;
-    unsigned int value7;
+    unsigned int i;
     __int64 value8;
     unsigned int value9;
     __int64 value10;
@@ -139,19 +139,19 @@ int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int value, int value2)
     __int64 count;
     unsigned int value3 = 0;
     if ((value & (unsigned int)128) > 0) {
-        value4 = (unsigned int)value & -129;
+        uiactiveindex = (unsigned int)value & -129;
         value5 = value3;
         value6 = value3;
-        value7 = value3;
+        i = value3;
         value8 = value3;
-        if ((int)value4 >= 2) {
-            value9 = value4 + -2;
+        if ((int)uiactiveindex >= 2) {
+            value9 = uiactiveindex + -2;
             value10 = (__int64)(unsigned int)value2 + 126;
             value11 = value9 >> 1;
             cursor = obj + (value10 << 2);
             value12 = value11 + 1;
             count = (unsigned int)value12;
-            value7 = (unsigned int)value12 + (unsigned int)value12;
+            i = (unsigned int)value12 + (unsigned int)value12;
             value8 = value12 + value12;
             do {
                 value5 += *(int*)(cursor - 8);
@@ -160,7 +160,7 @@ int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int value, int value2)
                 --count;
             } while (count != 0);
         }
-        if (value7 < value4) {
+        if (i < uiactiveindex) {
             value3 = *(int*)(obj + ((unsigned int)value2 + (value8 << 1)) * 4 + 496);
         }
         value3 += value6 + value5;

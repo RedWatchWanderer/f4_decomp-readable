@@ -1456,8 +1456,8 @@ void bnet_impl_detail_FixedString_Append_char_10(void* self, const char* pSrc) {
         }
         return;
     }
-    size_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
-    bnet_impl_detail_FixedString_Append_10_uint64(self, pSrc, len);
+    size_t srcLength = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_10_uint64(self, pSrc, srcLength);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_10
 
@@ -1502,26 +1502,26 @@ public:
 void FixedString::bnet_impl_detail_FixedString_Append_10_uint64(const char* src, size_t count) {
     if (src) {
         if (count) {
-            size_t newLen = length + count;
-            bool isHeap = (heapEnd - heapStart) != 0;
-            if (isHeap || newLen > GetCapacity()) {
-                std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLen + 1);
-                if (!isHeap) {
+            size_t newLength = length + count;
+            bool isAlreadyDynamicBuffer = (heapEnd - heapStart) != 0;
+            if (isAlreadyDynamicBuffer || newLength > GetCapacity()) {
+                std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLength + 1);
+                if (!isAlreadyDynamicBuffer) {
                     LogMsg(str_FixedString_size_exceeded_original_capac);
                     memcpy(heapStart, inlineBuf, length + 1);
                     inlineBuf[0] = '\0';
                 }
                 memcpy(heapStart + length, src, count);
-                heapStart[newLen] = '\0';
-                length = newLen;
+                heapStart[newLength] = '\0';
+                length = newLength;
             } else {
-                if (GetCapacity() < newLen) {
+                if (GetCapacity() < newLength) {
                     LogMsg("Source is bigger than available space on buffer");
                 }
                 size_t avail = GetCapacity() - length;
-                size_t toCopy = MinSize(avail, count);
-                memcpy(inlineBuf + length, src, toCopy);
-                length += toCopy;
+                size_t countToAppend = MinSize(avail, count);
+                memcpy(inlineBuf + length, src, countToAppend);
+                length += countToAppend;
                 inlineBuf[length] = '\0';
             }
         }
@@ -1550,8 +1550,8 @@ void bnet_impl_detail_FixedString_Append_char_256(void* self, const char* pSrc) 
         }
         return;
     }
-    size_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
-    bnet_impl_detail_FixedString_Append_256_uint64(self, pSrc, len);
+    size_t srcLength = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_256_uint64(self, pSrc, srcLength);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_256
 
@@ -1596,26 +1596,26 @@ public:
 void FixedString::bnet_impl_detail_FixedString_Append_256_uint64(const char* src, size_t count) {
     if (src) {
         if (count) {
-            size_t newLen = length + count;
-            bool isHeap = (heapEnd - heapStart) != 0;
-            if (isHeap || newLen > GetCapacity()) {
-                std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLen + 1);
-                if (!isHeap) {
+            size_t newLength = length + count;
+            bool isAlreadyDynamicBuffer = (heapEnd - heapStart) != 0;
+            if (isAlreadyDynamicBuffer || newLength > GetCapacity()) {
+                std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLength + 1);
+                if (!isAlreadyDynamicBuffer) {
                     LogMsg(str_FixedString_size_exceeded_original_capac);
                     memcpy(heapStart, inlineBuf, length + 1);
                     inlineBuf[0] = '\0';
                 }
                 memcpy(heapStart + length, src, count);
-                heapStart[newLen] = '\0';
-                length = newLen;
+                heapStart[newLength] = '\0';
+                length = newLength;
             } else {
-                if (GetCapacity() < newLen) {
+                if (GetCapacity() < newLength) {
                     LogMsg("Source is bigger than available space on buffer");
                 }
                 size_t avail = GetCapacity() - length;
-                size_t toCopy = MinSize(avail, count);
-                memcpy(inlineBuf + length, src, toCopy);
-                length += toCopy;
+                size_t countToAppend = MinSize(avail, count);
+                memcpy(inlineBuf + length, src, countToAppend);
+                length += countToAppend;
                 inlineBuf[length] = '\0';
             }
         }
@@ -1643,8 +1643,8 @@ void bnet_impl_detail_FixedString_Append_char_512_1_0(void* self, const char* sr
         }
         return;
     }
-    size_t len = bnet_impl_StringUtil_CodePointLength_char(src);
-    bnet_impl_detail_FixedString_Append_char_512_1(self, src, len);
+    size_t srcLength = bnet_impl_StringUtil_CodePointLength_char(src);
+    bnet_impl_detail_FixedString_Append_char_512_1(self, src, srcLength);
 }
 
 // @f4 0x142594930  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:562
@@ -1665,8 +1665,8 @@ void bnet_impl_detail_FixedString_Append_char_50(void* self, const char* src) {
         }
         return;
     }
-    size_t len = bnet_impl_StringUtil_CodePointLength_char(src);
-    bnet_impl_detail_FixedString_Append_50_uint64(self, src, len);
+    size_t srcLength = bnet_impl_StringUtil_CodePointLength_char(src);
+    bnet_impl_detail_FixedString_Append_50_uint64(self, src, srcLength);
 }
 
 // @f4 0x1425949a0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:573
@@ -1710,26 +1710,26 @@ public:
 void FixedString::bnet_impl_detail_FixedString_Append_50_uint64(const char* src, size_t count) {
     if (src) {
         if (count) {
-            size_t newLen = length + count;
-            bool isHeap = (heapEnd - heapStart) != 0;
-            if (isHeap || newLen > GetCapacity()) {
-                std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLen + 1);
-                if (!isHeap) {
+            size_t newLength = length + count;
+            bool isAlreadyDynamicBuffer = (heapEnd - heapStart) != 0;
+            if (isAlreadyDynamicBuffer || newLength > GetCapacity()) {
+                std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLength + 1);
+                if (!isAlreadyDynamicBuffer) {
                     LogMsg(str_FixedString_size_exceeded_original_capac);
                     memcpy(heapStart, inlineBuf, length + 1);
                     inlineBuf[0] = '\0';
                 }
                 memcpy(heapStart + length, src, count);
-                heapStart[newLen] = '\0';
-                length = newLen;
+                heapStart[newLength] = '\0';
+                length = newLength;
             } else {
-                if (GetCapacity() < newLen) {
+                if (GetCapacity() < newLength) {
                     LogMsg("Source is bigger than available space on buffer");
                 }
                 size_t avail = GetCapacity() - length;
-                size_t toCopy = MinSize(avail, count);
-                memcpy(inlineBuf + length, src, toCopy);
-                length += toCopy;
+                size_t countToAppend = MinSize(avail, count);
+                memcpy(inlineBuf + length, src, countToAppend);
+                length += countToAppend;
                 inlineBuf[length] = '\0';
             }
         }
@@ -1758,8 +1758,8 @@ void bnet_impl_detail_FixedString_Append_char_64(void* self, const char* pSrc) {
         }
         return;
     }
-    size_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
-    bnet_impl_detail_FixedString_Append_64_uint64(self, pSrc, len);
+    size_t srcLength = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_64_uint64(self, pSrc, srcLength);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_64
 
@@ -1804,26 +1804,26 @@ public:
 void FixedString::bnet_impl_detail_FixedString_Append_64_uint64(const char* src, size_t count) {
     if (src) {
         if (count) {
-            size_t newLen = length + count;
-            bool isHeap = (heapEnd - heapStart) != 0;
-            if (isHeap || newLen > GetCapacity()) {
-                std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLen + 1);
-                if (!isHeap) {
+            size_t newLength = length + count;
+            bool isAlreadyDynamicBuffer = (heapEnd - heapStart) != 0;
+            if (isAlreadyDynamicBuffer || newLength > GetCapacity()) {
+                std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLength + 1);
+                if (!isAlreadyDynamicBuffer) {
                     LogMsg(str_FixedString_size_exceeded_original_capac);
                     memcpy(heapStart, inlineBuf, length + 1);
                     inlineBuf[0] = '\0';
                 }
                 memcpy(heapStart + length, src, count);
-                heapStart[newLen] = '\0';
-                length = newLen;
+                heapStart[newLength] = '\0';
+                length = newLength;
             } else {
-                if (GetCapacity() < newLen) {
+                if (GetCapacity() < newLength) {
                     LogMsg("Source is bigger than available space on buffer");
                 }
                 size_t avail = GetCapacity() - length;
-                size_t toCopy = MinSize(avail, count);
-                memcpy(inlineBuf + length, src, toCopy);
-                length += toCopy;
+                size_t countToAppend = MinSize(avail, count);
+                memcpy(inlineBuf + length, src, countToAppend);
+                length += countToAppend;
                 inlineBuf[length] = '\0';
             }
         }
@@ -1855,8 +1855,8 @@ void bnet_impl_detail_FixedString_Append_char_128(FixedString* destination, cons
     }
     else
     {
-        const size_t length = bnet_impl_StringUtil_CodePointLength_char(pSrc);
-        bnet_impl_detail_FixedString_Append_128_uint64(destination, pSrc, length);
+        const size_t srcLength = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+        bnet_impl_detail_FixedString_Append_128_uint64(destination, pSrc, srcLength);
     }
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_128
@@ -1902,26 +1902,26 @@ public:
 void FixedString::bnet_impl_detail_FixedString_Append_128_uint64(const char* src, size_t count) {
     if (src) {
         if (count) {
-            size_t newLen = length + count;
-            bool isHeap = (heapEnd - heapStart) != 0;
-            if (isHeap || newLen > GetCapacity()) {
-                std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLen + 1);
-                if (!isHeap) {
+            size_t newLength = length + count;
+            bool isAlreadyDynamicBuffer = (heapEnd - heapStart) != 0;
+            if (isAlreadyDynamicBuffer || newLength > GetCapacity()) {
+                std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLength + 1);
+                if (!isAlreadyDynamicBuffer) {
                     LogMsg(str_FixedString_size_exceeded_original_capac);
                     memcpy(heapStart, inlineBuf, length + 1);
                     inlineBuf[0] = '\0';
                 }
                 memcpy(heapStart + length, src, count);
-                heapStart[newLen] = '\0';
-                length = newLen;
+                heapStart[newLength] = '\0';
+                length = newLength;
             } else {
-                if (GetCapacity() < newLen) {
+                if (GetCapacity() < newLength) {
                     LogMsg("Source is bigger than available space on buffer");
                 }
                 size_t avail = GetCapacity() - length;
-                size_t toCopy = MinSize(avail, count);
-                memcpy(inlineBuf + length, src, toCopy);
-                length += toCopy;
+                size_t countToAppend = MinSize(avail, count);
+                memcpy(inlineBuf + length, src, countToAppend);
+                length += countToAppend;
                 inlineBuf[length] = '\0';
             }
         }
@@ -2469,8 +2469,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x142595620
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -2531,8 +2531,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425956e0
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -2593,8 +2593,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425957a0
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -2655,8 +2655,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x142595860
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -2717,8 +2717,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x142595920
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -2779,8 +2779,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425959e0
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -2841,8 +2841,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x142595aa0
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -2903,8 +2903,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x142595b60
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -5251,12 +5251,12 @@ struct Obj
 
 void Obj::bnet_impl_Observable_OnObserverDestruction()
 {
-    SharedMutex* g = guard;
-    if (g)
-        bnet_impl_Mutex_lock(&g->lock10);
+    SharedMutex* mutex = guard;
+    if (mutex)
+        bnet_impl_Mutex_lock(&mutex->lock10);
     field10 = 0;
-    if (g)
-        bnet_impl_Mutex_unlock(&g->lock10);
+    if (mutex)
+        bnet_impl_Mutex_unlock(&mutex->lock10);
 }
 }   // namespace ns_bnet_impl_Observable_OnObserverDestruction
 
@@ -9598,14 +9598,14 @@ extern "C" void bnet_impl_FixedVector_push_back_Platform_10(Container* self, voi
 {
     uint64_t* end = self->end;
     if (self->begin == end) {
-        uint64_t newCount = self->count + 1;
-        if (newCount > 10) {
-            bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(self, newCount);
+        uint64_t newSize = self->count + 1;
+        if (newSize > 10) {
+            bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(self, newSize);
             std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager(self, val);
             self->count = ((uint8_t*)self->end - (uint8_t*)self->begin) >> 2;
             return;
         }
-        uint32_t* slot = (uint32_t*)((uint8_t*)self + 0x1c + newCount * 4);
+        uint32_t* slot = (uint32_t*)((uint8_t*)self + 0x1c + newSize * 4);
         if (slot != nullptr) {
             *slot = *(uint32_t*)val;
         }

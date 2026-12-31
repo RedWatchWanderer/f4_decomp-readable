@@ -1853,9 +1853,9 @@ typedef BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator> BoundArra
 template<> template<>
 // src: PC_PDB_2019 0x142847e40
 void BoundArray::ConstructItems<const NiBound&>(unsigned aiStartIndex, unsigned aiCount, const NiBound& aP0) {
-    NiBound* next = static_cast<NiBound*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) NiBound(aP0);
+    NiBound* ploc = static_cast<NiBound*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) NiBound(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_NiBound
 
@@ -3472,7 +3472,7 @@ namespace ns_BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB {
 
 HashEntry* BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* freeEntry = nullptr;
+    HashEntry* presult = nullptr;
     if (table->freeCount != 0)
     {
         const uint32_t mask = table->capacity - 1;
@@ -3482,13 +3482,13 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(HashTable* table
             const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
-            HashEntry* entry = &apTable[index];
-            freeEntry = entry->next == nullptr ? entry : freeEntry;
+            HashEntry* pentry = &apTable[index];
+            presult = pentry->next == nullptr ? pentry : presult;
         }
-        while (freeEntry == nullptr);
+        while (presult == nullptr);
         --table->freeCount;
     }
-    return freeEntry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB
 
@@ -3514,18 +3514,18 @@ struct BSGraphics_TriShapeUintEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSGraphics_TriShapeUintEntry* BSGraphics_TriShapeUintEntryKernel::GetNewEntry(BSGraphics_TriShapeUintEntry* entries)
 {
-    BSGraphics_TriShapeUintEntry* entry = nullptr;
+    BSGraphics_TriShapeUintEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x1428498a0  bsshader/BSPackedCombinedGeomDataExtra.h:197

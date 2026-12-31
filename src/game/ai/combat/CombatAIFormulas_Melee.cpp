@@ -319,10 +319,10 @@ float CombatUtilities_CalculateMeleeAttackRange(CombatActor* actor, CombatPath* 
 
 float CombatAIFormulas_CalcBlockStartDistance(CombatPath* apActor, CombatActor* apTarget)
 {
-    float score = CombatAIFormulas_CalcDefensiveMult(apActor);
+    float fbaseMult = CombatAIFormulas_CalcDefensiveMult(apActor);
     if (CombatUtilities_IsActorUsingMagic(apTarget))
-        score = 0.0f;
-    const float adjustedScore = CombatAIFormulas_Interpolate(score, fCombatBlockStartDistanceMin_uValue_str, fCombatBlockStartDistanceMax_uValue_str);
+        fbaseMult = 0.0f;
+    const float adjustedScore = CombatAIFormulas_Interpolate(fbaseMult, fCombatBlockStartDistanceMin_uValue_str, fCombatBlockStartDistanceMax_uValue_str);
     return CombatUtilities_CalculateMeleeAttackRange(apTarget, apActor) + adjustedScore;
 }
 }   // namespace ns_CombatAIFormulas_CalcBlockStartDistance
@@ -339,11 +339,11 @@ extern "C" float fCombatBlockStopDistanceMin_uValue_str;
 
 extern "C" float CombatAIFormulas_CalcBlockStopDistance(Actor* apActor, Actor* apTarget)
 {
-    float f = CombatAIFormulas_CalcDefensiveMult(apActor);
+    float fbaseMult = CombatAIFormulas_CalcDefensiveMult(apActor);
     if (CombatUtilities_IsActorUsingMagic(apTarget)) {
-        f = 0.0f;
+        fbaseMult = 0.0f;
     }
-    float lerped = CombatAIFormulas_Interpolate(f, fCombatBlockStopDistanceMin_uValue_str, fCombatBlockStopDistanceMax_uValue_str);
+    float lerped = CombatAIFormulas_Interpolate(fbaseMult, fCombatBlockStopDistanceMin_uValue_str, fCombatBlockStopDistanceMax_uValue_str);
     float result = CombatUtilities_CalculateMeleeAttackRange(apTarget, apActor);
     return result + lerped;
 }
@@ -383,10 +383,10 @@ namespace CombatAIFormulas
 
 float CombatAIFormulas::CalcBashChance(Actor* apActor, Actor* apTarget)
 {
-    float defensiveMult = CombatAIFormulas_CalcDefensiveMult(apActor);
-    float interpolated = CombatAIFormulas_Interpolate(defensiveMult, fCombatBashChanceMin_uValue_str, fCombatBashChanceMax_uValue_str);
-    float bashChanceMult = CombatAIFormulas_CalcBashChanceMult(apActor, apTarget);
-    return bashChanceMult * interpolated;
+    float fbaseMult = CombatAIFormulas_CalcDefensiveMult(apActor);
+    float interpolated = CombatAIFormulas_Interpolate(fbaseMult, fCombatBashChanceMin_uValue_str, fCombatBashChanceMax_uValue_str);
+    float fmult = CombatAIFormulas_CalcBashChanceMult(apActor, apTarget);
+    return fmult * interpolated;
 }
 }   // namespace ns_CombatAIFormulas_CalcBashChance
 

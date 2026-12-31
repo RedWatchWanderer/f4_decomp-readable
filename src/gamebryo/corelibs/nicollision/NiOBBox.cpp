@@ -72,98 +72,98 @@ int NiOBBox::TestIntersection(const NiOBBox& box)
     const float* boxExtent = box.m_wExtent;
 
     NiPoint3 centerOffset = box.m_wCenter - m_wCenter;
-    NiPoint3 relativeVelocity = box.m_pRoot->GetVelocity() - m_pRoot->GetVelocity();
+    NiPoint3 V = box.m_pRoot->GetVelocity() - m_pRoot->GetVelocity();
     float deltaTime = m_pRoot->GetDeltaTime();
 
     // Kept for the edge-pair axes: the dot product of every pair of axes, and the offset of the centres along
     // this box's axes at the start and at the end of the step.
     float axisDot[3][3];
-    float startOffset[3];
+    float d0[3];
     float endOffset[3];
 
     // This box's first axis.
     axisDot[0][0] = thisAxis[0] * boxAxis[0];
     axisDot[0][1] = thisAxis[0] * boxAxis[1];
     axisDot[0][2] = thisAxis[0] * boxAxis[2];
-    startOffset[0] = thisAxis[0] * centerOffset;
-    endOffset[0] = startOffset[0] + deltaTime * (thisAxis[0] * relativeVelocity);
-    float thisRadius = NiAbs(thisExtent[0]);
-    float boxRadius = NiAbs(boxExtent[0] * axisDot[0][0]) + NiAbs(boxExtent[1] * axisDot[0][1]) +
+    d0[0] = thisAxis[0] * centerOffset;
+    endOffset[0] = d0[0] + deltaTime * (thisAxis[0] * V);
+    float r0 = NiAbs(thisExtent[0]);
+    float r1 = NiAbs(boxExtent[0] * axisDot[0][0]) + NiAbs(boxExtent[1] * axisDot[0][1]) +
         NiAbs(boxExtent[2] * axisDot[0][2]);
-    float reach = thisRadius + boxRadius;
-    if ((startOffset[0] > reach && endOffset[0] > reach) || (startOffset[0] < -reach && endOffset[0] < -reach))
+    float reach = r0 + r1;
+    if ((d0[0] > reach && endOffset[0] > reach) || (d0[0] < -reach && endOffset[0] < -reach))
         return 0;
 
     // This box's second axis.
     axisDot[1][0] = thisAxis[1] * boxAxis[0];
     axisDot[1][1] = thisAxis[1] * boxAxis[1];
     axisDot[1][2] = thisAxis[1] * boxAxis[2];
-    startOffset[1] = thisAxis[1] * centerOffset;
-    endOffset[1] = startOffset[1] + deltaTime * (thisAxis[1] * relativeVelocity);
-    thisRadius = NiAbs(thisExtent[1]);
-    boxRadius = NiAbs(boxExtent[0] * axisDot[1][0]) + NiAbs(boxExtent[1] * axisDot[1][1]) +
+    d0[1] = thisAxis[1] * centerOffset;
+    endOffset[1] = d0[1] + deltaTime * (thisAxis[1] * V);
+    r0 = NiAbs(thisExtent[1]);
+    r1 = NiAbs(boxExtent[0] * axisDot[1][0]) + NiAbs(boxExtent[1] * axisDot[1][1]) +
         NiAbs(boxExtent[2] * axisDot[1][2]);
-    reach = thisRadius + boxRadius;
-    if ((startOffset[1] > reach && endOffset[1] > reach) || (startOffset[1] < -reach && endOffset[1] < -reach))
+    reach = r0 + r1;
+    if ((d0[1] > reach && endOffset[1] > reach) || (d0[1] < -reach && endOffset[1] < -reach))
         return 0;
 
     // This box's third axis.
     axisDot[2][0] = thisAxis[2] * boxAxis[0];
     axisDot[2][1] = thisAxis[2] * boxAxis[1];
     axisDot[2][2] = thisAxis[2] * boxAxis[2];
-    startOffset[2] = thisAxis[2] * centerOffset;
-    endOffset[2] = startOffset[2] + deltaTime * (thisAxis[2] * relativeVelocity);
-    thisRadius = NiAbs(thisExtent[2]);
-    boxRadius = NiAbs(boxExtent[0] * axisDot[2][0]) + NiAbs(boxExtent[1] * axisDot[2][1]) +
+    d0[2] = thisAxis[2] * centerOffset;
+    endOffset[2] = d0[2] + deltaTime * (thisAxis[2] * V);
+    r0 = NiAbs(thisExtent[2]);
+    r1 = NiAbs(boxExtent[0] * axisDot[2][0]) + NiAbs(boxExtent[1] * axisDot[2][1]) +
         NiAbs(boxExtent[2] * axisDot[2][2]);
-    reach = thisRadius + boxRadius;
-    if ((startOffset[2] > reach && endOffset[2] > reach) || (startOffset[2] < -reach && endOffset[2] < -reach))
+    reach = r0 + r1;
+    if ((d0[2] > reach && endOffset[2] > reach) || (d0[2] < -reach && endOffset[2] < -reach))
         return 0;
 
     // The other box's first axis.
-    thisRadius = NiAbs(thisExtent[0] * axisDot[0][0]) + NiAbs(thisExtent[1] * axisDot[1][0]) +
+    r0 = NiAbs(thisExtent[0] * axisDot[0][0]) + NiAbs(thisExtent[1] * axisDot[1][0]) +
         NiAbs(thisExtent[2] * axisDot[2][0]);
-    boxRadius = NiAbs(boxExtent[0]);
-    reach = thisRadius + boxRadius;
-    float startDistance = boxAxis[0] * centerOffset;
-    float endDistance = startDistance + deltaTime * (boxAxis[0] * relativeVelocity);
-    if ((startDistance > reach && endDistance > reach) || (startDistance < -reach && endDistance < -reach))
+    r1 = NiAbs(boxExtent[0]);
+    reach = r0 + r1;
+    float u0 = boxAxis[0] * centerOffset;
+    float endDistance = u0 + deltaTime * (boxAxis[0] * V);
+    if ((u0 > reach && endDistance > reach) || (u0 < -reach && endDistance < -reach))
         return 0;
 
     // The other box's second axis.
-    thisRadius = NiAbs(thisExtent[0] * axisDot[0][1]) + NiAbs(thisExtent[1] * axisDot[1][1]) +
+    r0 = NiAbs(thisExtent[0] * axisDot[0][1]) + NiAbs(thisExtent[1] * axisDot[1][1]) +
         NiAbs(thisExtent[2] * axisDot[2][1]);
-    boxRadius = NiAbs(boxExtent[1]);
-    reach = thisRadius + boxRadius;
-    startDistance = boxAxis[1] * centerOffset;
-    endDistance = startDistance + deltaTime * (boxAxis[1] * relativeVelocity);
-    if ((startDistance > reach && endDistance > reach) || (startDistance < -reach && endDistance < -reach))
+    r1 = NiAbs(boxExtent[1]);
+    reach = r0 + r1;
+    u0 = boxAxis[1] * centerOffset;
+    endDistance = u0 + deltaTime * (boxAxis[1] * V);
+    if ((u0 > reach && endDistance > reach) || (u0 < -reach && endDistance < -reach))
         return 0;
 
     // The other box's third axis.
-    thisRadius = NiAbs(thisExtent[0] * axisDot[0][2]) + NiAbs(thisExtent[1] * axisDot[1][2]) +
+    r0 = NiAbs(thisExtent[0] * axisDot[0][2]) + NiAbs(thisExtent[1] * axisDot[1][2]) +
         NiAbs(thisExtent[2] * axisDot[2][2]);
-    boxRadius = NiAbs(boxExtent[2]);
-    reach = thisRadius + boxRadius;
-    startDistance = boxAxis[2] * centerOffset;
-    endDistance = startDistance + deltaTime * (boxAxis[2] * relativeVelocity);
-    if ((startDistance > reach && endDistance > reach) || (startDistance < -reach && endDistance < -reach))
+    r1 = NiAbs(boxExtent[2]);
+    reach = r0 + r1;
+    u0 = boxAxis[2] * centerOffset;
+    endDistance = u0 + deltaTime * (boxAxis[2] * V);
+    if ((u0 > reach && endDistance > reach) || (u0 < -reach && endDistance < -reach))
         return 0;
 
     // The nine cross products of one axis from each box. The end distance is only worked out when the start
     // distance is already outside.
     // First axis of this box with the first axis of the other.
-    thisRadius = NiAbs(thisExtent[1] * axisDot[2][0]) + NiAbs(thisExtent[2] * axisDot[1][0]);
-    boxRadius = NiAbs(boxExtent[1] * axisDot[0][2]) + NiAbs(boxExtent[2] * axisDot[0][1]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[2] * axisDot[1][0] - startOffset[1] * axisDot[2][0];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[1] * axisDot[2][0]) + NiAbs(thisExtent[2] * axisDot[1][0]);
+    r1 = NiAbs(boxExtent[1] * axisDot[0][2]) + NiAbs(boxExtent[2] * axisDot[0][1]);
+    reach = r0 + r1;
+    u0 = d0[2] * axisDot[1][0] - d0[1] * axisDot[2][0];
+    if (u0 > reach)
     {
         endDistance = endOffset[2] * axisDot[1][0] - endOffset[1] * axisDot[2][0];
         if (endDistance > reach)
             return 0;
     }
-    else if (startDistance < -reach)
+    else if (u0 < -reach)
     {
         endDistance = endOffset[2] * axisDot[1][0] - endOffset[1] * axisDot[2][0];
         if (endDistance < -reach)
@@ -171,17 +171,17 @@ int NiOBBox::TestIntersection(const NiOBBox& box)
     }
 
     // First with second.
-    thisRadius = NiAbs(thisExtent[1] * axisDot[2][1]) + NiAbs(thisExtent[2] * axisDot[1][1]);
-    boxRadius = NiAbs(boxExtent[0] * axisDot[0][2]) + NiAbs(boxExtent[2] * axisDot[0][0]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[2] * axisDot[1][1] - startOffset[1] * axisDot[2][1];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[1] * axisDot[2][1]) + NiAbs(thisExtent[2] * axisDot[1][1]);
+    r1 = NiAbs(boxExtent[0] * axisDot[0][2]) + NiAbs(boxExtent[2] * axisDot[0][0]);
+    reach = r0 + r1;
+    u0 = d0[2] * axisDot[1][1] - d0[1] * axisDot[2][1];
+    if (u0 > reach)
     {
         endDistance = endOffset[2] * axisDot[1][1] - endOffset[1] * axisDot[2][1];
         if (endDistance > reach)
             return 0;
     }
-    else if (startDistance < -reach)
+    else if (u0 < -reach)
     {
         endDistance = endOffset[2] * axisDot[1][1] - endOffset[1] * axisDot[2][1];
         if (endDistance < -reach)
@@ -189,17 +189,17 @@ int NiOBBox::TestIntersection(const NiOBBox& box)
     }
 
     // First with third.
-    thisRadius = NiAbs(thisExtent[1] * axisDot[2][2]) + NiAbs(thisExtent[2] * axisDot[1][2]);
-    boxRadius = NiAbs(boxExtent[0] * axisDot[0][1]) + NiAbs(boxExtent[1] * axisDot[0][0]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[2] * axisDot[1][2] - startOffset[1] * axisDot[2][2];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[1] * axisDot[2][2]) + NiAbs(thisExtent[2] * axisDot[1][2]);
+    r1 = NiAbs(boxExtent[0] * axisDot[0][1]) + NiAbs(boxExtent[1] * axisDot[0][0]);
+    reach = r0 + r1;
+    u0 = d0[2] * axisDot[1][2] - d0[1] * axisDot[2][2];
+    if (u0 > reach)
     {
         endDistance = endOffset[2] * axisDot[1][2] - endOffset[1] * axisDot[2][2];
         if (endDistance > reach)
             return 0;
     }
-    else if (startDistance < -reach)
+    else if (u0 < -reach)
     {
         endDistance = endOffset[2] * axisDot[1][2] - endOffset[1] * axisDot[2][2];
         if (endDistance < -reach)
@@ -207,17 +207,17 @@ int NiOBBox::TestIntersection(const NiOBBox& box)
     }
 
     // Second with first.
-    thisRadius = NiAbs(thisExtent[0] * axisDot[2][0]) + NiAbs(thisExtent[2] * axisDot[0][0]);
-    boxRadius = NiAbs(boxExtent[1] * axisDot[1][2]) + NiAbs(boxExtent[2] * axisDot[1][1]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[0] * axisDot[2][0] - startOffset[2] * axisDot[0][0];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[0] * axisDot[2][0]) + NiAbs(thisExtent[2] * axisDot[0][0]);
+    r1 = NiAbs(boxExtent[1] * axisDot[1][2]) + NiAbs(boxExtent[2] * axisDot[1][1]);
+    reach = r0 + r1;
+    u0 = d0[0] * axisDot[2][0] - d0[2] * axisDot[0][0];
+    if (u0 > reach)
     {
         endDistance = endOffset[0] * axisDot[2][0] - endOffset[2] * axisDot[0][0];
         if (endDistance > reach)
             return 0;
     }
-    else if (startDistance < -reach)
+    else if (u0 < -reach)
     {
         endDistance = endOffset[0] * axisDot[2][0] - endOffset[2] * axisDot[0][0];
         if (endDistance < -reach)
@@ -225,17 +225,17 @@ int NiOBBox::TestIntersection(const NiOBBox& box)
     }
 
     // Second with second.
-    thisRadius = NiAbs(thisExtent[0] * axisDot[2][1]) + NiAbs(thisExtent[2] * axisDot[0][1]);
-    boxRadius = NiAbs(boxExtent[0] * axisDot[1][2]) + NiAbs(boxExtent[2] * axisDot[1][0]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[0] * axisDot[2][1] - startOffset[2] * axisDot[0][1];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[0] * axisDot[2][1]) + NiAbs(thisExtent[2] * axisDot[0][1]);
+    r1 = NiAbs(boxExtent[0] * axisDot[1][2]) + NiAbs(boxExtent[2] * axisDot[1][0]);
+    reach = r0 + r1;
+    u0 = d0[0] * axisDot[2][1] - d0[2] * axisDot[0][1];
+    if (u0 > reach)
     {
         endDistance = endOffset[0] * axisDot[2][1] - endOffset[2] * axisDot[0][1];
         if (endDistance > reach)
             return 0;
     }
-    else if (startDistance < -reach)
+    else if (u0 < -reach)
     {
         endDistance = endOffset[0] * axisDot[2][1] - endOffset[2] * axisDot[0][1];
         if (endDistance < -reach)
@@ -243,17 +243,17 @@ int NiOBBox::TestIntersection(const NiOBBox& box)
     }
 
     // Second with third.
-    thisRadius = NiAbs(thisExtent[0] * axisDot[2][2]) + NiAbs(thisExtent[2] * axisDot[0][2]);
-    boxRadius = NiAbs(boxExtent[0] * axisDot[1][1]) + NiAbs(boxExtent[1] * axisDot[1][0]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[0] * axisDot[2][2] - startOffset[2] * axisDot[0][2];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[0] * axisDot[2][2]) + NiAbs(thisExtent[2] * axisDot[0][2]);
+    r1 = NiAbs(boxExtent[0] * axisDot[1][1]) + NiAbs(boxExtent[1] * axisDot[1][0]);
+    reach = r0 + r1;
+    u0 = d0[0] * axisDot[2][2] - d0[2] * axisDot[0][2];
+    if (u0 > reach)
     {
         endDistance = endOffset[0] * axisDot[2][2] - endOffset[2] * axisDot[0][2];
         if (endDistance > reach)
             return 0;
     }
-    else if (startDistance < -reach)
+    else if (u0 < -reach)
     {
         endDistance = endOffset[0] * axisDot[2][2] - endOffset[2] * axisDot[0][2];
         if (endDistance < -reach)
@@ -261,17 +261,17 @@ int NiOBBox::TestIntersection(const NiOBBox& box)
     }
 
     // Third with first.
-    thisRadius = NiAbs(thisExtent[0] * axisDot[1][0]) + NiAbs(thisExtent[1] * axisDot[0][0]);
-    boxRadius = NiAbs(boxExtent[1] * axisDot[2][2]) + NiAbs(boxExtent[2] * axisDot[2][1]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[1] * axisDot[0][0] - startOffset[0] * axisDot[1][0];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[0] * axisDot[1][0]) + NiAbs(thisExtent[1] * axisDot[0][0]);
+    r1 = NiAbs(boxExtent[1] * axisDot[2][2]) + NiAbs(boxExtent[2] * axisDot[2][1]);
+    reach = r0 + r1;
+    u0 = d0[1] * axisDot[0][0] - d0[0] * axisDot[1][0];
+    if (u0 > reach)
     {
         endDistance = endOffset[1] * axisDot[0][0] - endOffset[0] * axisDot[1][0];
         if (endDistance > reach)
             return 0;
     }
-    else if (startDistance < -reach)
+    else if (u0 < -reach)
     {
         endDistance = endOffset[1] * axisDot[0][0] - endOffset[0] * axisDot[1][0];
         if (endDistance < -reach)
@@ -279,17 +279,17 @@ int NiOBBox::TestIntersection(const NiOBBox& box)
     }
 
     // Third with second.
-    thisRadius = NiAbs(thisExtent[0] * axisDot[1][1]) + NiAbs(thisExtent[1] * axisDot[0][1]);
-    boxRadius = NiAbs(boxExtent[0] * axisDot[2][2]) + NiAbs(boxExtent[2] * axisDot[2][0]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[1] * axisDot[0][1] - startOffset[0] * axisDot[1][1];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[0] * axisDot[1][1]) + NiAbs(thisExtent[1] * axisDot[0][1]);
+    r1 = NiAbs(boxExtent[0] * axisDot[2][2]) + NiAbs(boxExtent[2] * axisDot[2][0]);
+    reach = r0 + r1;
+    u0 = d0[1] * axisDot[0][1] - d0[0] * axisDot[1][1];
+    if (u0 > reach)
     {
         endDistance = endOffset[1] * axisDot[0][1] - endOffset[0] * axisDot[1][1];
         if (endDistance > reach)
             return 0;
     }
-    else if (startDistance < -reach)
+    else if (u0 < -reach)
     {
         endDistance = endOffset[1] * axisDot[0][1] - endOffset[0] * axisDot[1][1];
         if (endDistance < -reach)
@@ -297,17 +297,17 @@ int NiOBBox::TestIntersection(const NiOBBox& box)
     }
 
     // Third with third.
-    thisRadius = NiAbs(thisExtent[0] * axisDot[1][2]) + NiAbs(thisExtent[1] * axisDot[0][2]);
-    boxRadius = NiAbs(boxExtent[0] * axisDot[2][1]) + NiAbs(boxExtent[1] * axisDot[2][0]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[1] * axisDot[0][2] - startOffset[0] * axisDot[1][2];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[0] * axisDot[1][2]) + NiAbs(thisExtent[1] * axisDot[0][2]);
+    r1 = NiAbs(boxExtent[0] * axisDot[2][1]) + NiAbs(boxExtent[1] * axisDot[2][0]);
+    reach = r0 + r1;
+    u0 = d0[1] * axisDot[0][2] - d0[0] * axisDot[1][2];
+    if (u0 > reach)
     {
         endDistance = endOffset[1] * axisDot[0][2] - endOffset[0] * axisDot[1][2];
         if (endDistance > reach)
             return 0;
     }
-    else if (startDistance < -reach)
+    else if (u0 < -reach)
     {
         endDistance = endOffset[1] * axisDot[0][2] - endOffset[0] * axisDot[1][2];
         if (endDistance < -reach)
@@ -316,73 +316,73 @@ int NiOBBox::TestIntersection(const NiOBBox& box)
 
     // No fixed axis separates the boxes. Seen along the relative motion they can still pass beside each other,
     // so test the six axes made of the velocity crossed with each box axis.
-    NiPoint3 velocityCrossOffset = relativeVelocity.Cross(centerOffset);
+    NiPoint3 kVxD = V.Cross(centerOffset);
     float velocityOnThis[3];
     float velocityOnBox[3];
 
     // The velocity crossed with this box's first axis.
-    velocityOnThis[1] = relativeVelocity.Dot(thisAxis[1]);
-    velocityOnThis[2] = relativeVelocity.Dot(thisAxis[2]);
-    float distance = NiAbs(thisAxis[0].Dot(velocityCrossOffset));
-    float thisSpan = thisExtent[1] * NiAbs(velocityOnThis[2]) + thisExtent[2] * NiAbs(velocityOnThis[1]);
+    velocityOnThis[1] = V.Dot(thisAxis[1]);
+    velocityOnThis[2] = V.Dot(thisAxis[2]);
+    float distance = NiAbs(thisAxis[0].Dot(kVxD));
+    float R0 = thisExtent[1] * NiAbs(velocityOnThis[2]) + thisExtent[2] * NiAbs(velocityOnThis[1]);
     float boxSpan = boxExtent[0] * NiAbs(axisDot[1][0] * velocityOnThis[2] - axisDot[2][0] * velocityOnThis[1]) +
         boxExtent[1] * NiAbs(axisDot[1][1] * velocityOnThis[2] - axisDot[2][1] * velocityOnThis[1]) +
         boxExtent[2] * NiAbs(axisDot[1][2] * velocityOnThis[2] - axisDot[2][2] * velocityOnThis[1]);
-    float span = thisSpan + boxSpan;
+    float span = R0 + boxSpan;
     if (distance > span)
         return 0;
 
     // With this box's second axis.
-    velocityOnThis[0] = relativeVelocity.Dot(thisAxis[0]);
-    distance = NiAbs(thisAxis[1].Dot(velocityCrossOffset));
-    thisSpan = thisExtent[2] * NiAbs(velocityOnThis[0]) + thisExtent[0] * NiAbs(velocityOnThis[2]);
+    velocityOnThis[0] = V.Dot(thisAxis[0]);
+    distance = NiAbs(thisAxis[1].Dot(kVxD));
+    R0 = thisExtent[2] * NiAbs(velocityOnThis[0]) + thisExtent[0] * NiAbs(velocityOnThis[2]);
     boxSpan = boxExtent[0] * NiAbs(axisDot[2][0] * velocityOnThis[0] - axisDot[0][0] * velocityOnThis[2]) +
         boxExtent[1] * NiAbs(axisDot[2][1] * velocityOnThis[0] - axisDot[0][1] * velocityOnThis[2]) +
         boxExtent[2] * NiAbs(axisDot[2][2] * velocityOnThis[0] - axisDot[0][2] * velocityOnThis[2]);
-    span = thisSpan + boxSpan;
+    span = R0 + boxSpan;
     if (distance > span)
         return 0;
 
     // With this box's third axis.
-    distance = NiAbs(thisAxis[2].Dot(velocityCrossOffset));
-    thisSpan = thisExtent[0] * NiAbs(velocityOnThis[1]) + thisExtent[1] * NiAbs(velocityOnThis[0]);
+    distance = NiAbs(thisAxis[2].Dot(kVxD));
+    R0 = thisExtent[0] * NiAbs(velocityOnThis[1]) + thisExtent[1] * NiAbs(velocityOnThis[0]);
     boxSpan = boxExtent[0] * NiAbs(axisDot[0][0] * velocityOnThis[1] - axisDot[1][0] * velocityOnThis[0]) +
         boxExtent[1] * NiAbs(axisDot[0][1] * velocityOnThis[1] - axisDot[1][1] * velocityOnThis[0]) +
         boxExtent[2] * NiAbs(axisDot[0][2] * velocityOnThis[1] - axisDot[1][2] * velocityOnThis[0]);
-    span = thisSpan + boxSpan;
+    span = R0 + boxSpan;
     if (distance > span)
         return 0;
 
     // With the other box's first axis.
-    velocityOnBox[1] = relativeVelocity.Dot(boxAxis[1]);
-    velocityOnBox[2] = relativeVelocity.Dot(boxAxis[2]);
-    distance = NiAbs(boxAxis[0].Dot(velocityCrossOffset));
-    thisSpan = thisExtent[0] * NiAbs(axisDot[0][1] * velocityOnBox[2] - axisDot[0][2] * velocityOnBox[1]) +
+    velocityOnBox[1] = V.Dot(boxAxis[1]);
+    velocityOnBox[2] = V.Dot(boxAxis[2]);
+    distance = NiAbs(boxAxis[0].Dot(kVxD));
+    R0 = thisExtent[0] * NiAbs(axisDot[0][1] * velocityOnBox[2] - axisDot[0][2] * velocityOnBox[1]) +
         thisExtent[1] * NiAbs(axisDot[1][1] * velocityOnBox[2] - axisDot[1][2] * velocityOnBox[1]) +
         thisExtent[2] * NiAbs(axisDot[2][1] * velocityOnBox[2] - axisDot[2][2] * velocityOnBox[1]);
     boxSpan = boxExtent[1] * NiAbs(velocityOnBox[2]) + boxExtent[2] * NiAbs(velocityOnBox[1]);
-    span = thisSpan + boxSpan;
+    span = R0 + boxSpan;
     if (distance > span)
         return 0;
 
     // With the other box's second axis.
-    velocityOnBox[0] = relativeVelocity.Dot(boxAxis[0]);
-    distance = NiAbs(boxAxis[1].Dot(velocityCrossOffset));
-    thisSpan = thisExtent[0] * NiAbs(axisDot[0][2] * velocityOnBox[0] - axisDot[0][0] * velocityOnBox[2]) +
+    velocityOnBox[0] = V.Dot(boxAxis[0]);
+    distance = NiAbs(boxAxis[1].Dot(kVxD));
+    R0 = thisExtent[0] * NiAbs(axisDot[0][2] * velocityOnBox[0] - axisDot[0][0] * velocityOnBox[2]) +
         thisExtent[1] * NiAbs(axisDot[1][2] * velocityOnBox[0] - axisDot[1][0] * velocityOnBox[2]) +
         thisExtent[2] * NiAbs(axisDot[2][2] * velocityOnBox[0] - axisDot[2][0] * velocityOnBox[2]);
     boxSpan = boxExtent[2] * NiAbs(velocityOnBox[0]) + boxExtent[0] * NiAbs(velocityOnBox[2]);
-    span = thisSpan + boxSpan;
+    span = R0 + boxSpan;
     if (distance > span)
         return 0;
 
     // With the other box's third axis.
-    distance = NiAbs(boxAxis[2].Dot(velocityCrossOffset));
-    thisSpan = thisExtent[0] * NiAbs(axisDot[0][0] * velocityOnBox[1] - axisDot[0][1] * velocityOnBox[0]) +
+    distance = NiAbs(boxAxis[2].Dot(kVxD));
+    R0 = thisExtent[0] * NiAbs(axisDot[0][0] * velocityOnBox[1] - axisDot[0][1] * velocityOnBox[0]) +
         thisExtent[1] * NiAbs(axisDot[1][0] * velocityOnBox[1] - axisDot[1][1] * velocityOnBox[0]) +
         thisExtent[2] * NiAbs(axisDot[2][0] * velocityOnBox[1] - axisDot[2][1] * velocityOnBox[0]);
     boxSpan = boxExtent[0] * NiAbs(velocityOnBox[1]) + boxExtent[1] * NiAbs(velocityOnBox[0]);
-    span = thisSpan + boxSpan;
+    span = R0 + boxSpan;
     if (distance > span)
         return 0;
 
@@ -1777,30 +1777,30 @@ public:
 // the normal of the ellipsoid through the box's corners, scaled to unit length.
 void NiOBBox::ComputeNormal(const NiPoint3& p, NiPoint3& normal) const
 {
-    NiPoint3 extents(m_wExtent[0], m_wExtent[1], m_wExtent[2]);
-    extents.Unitize();
+    NiPoint3 unitExtent(m_wExtent[0], m_wExtent[1], m_wExtent[2]);
+    unitExtent.Unitize();
 
     const float flatness = 1e-04f;
-    if (extents.x <= flatness)
+    if (unitExtent.x <= flatness)
     {
         normal = m_wBasis[0];
         return;
     }
-    if (extents.y <= flatness)
+    if (unitExtent.y <= flatness)
     {
         normal = m_wBasis[1];
         return;
     }
-    if (extents.z <= flatness)
+    if (unitExtent.z <= flatness)
     {
         normal = m_wBasis[2];
         return;
     }
 
-    NiPoint3 offset = p - m_wCenter;
-    normal.x = (offset * m_wBasis[0]) / (m_wExtent[0] * m_wExtent[0]);
-    normal.y = (offset * m_wBasis[1]) / (m_wExtent[1] * m_wExtent[1]);
-    normal.z = (offset * m_wBasis[2]) / (m_wExtent[2] * m_wExtent[2]);
+    NiPoint3 diff = p - m_wCenter;
+    normal.x = (diff * m_wBasis[0]) / (m_wExtent[0] * m_wExtent[0]);
+    normal.y = (diff * m_wBasis[1]) / (m_wExtent[1] * m_wExtent[1]);
+    normal.z = (diff * m_wBasis[2]) / (m_wExtent[2] * m_wExtent[2]);
     normal.Unitize();
 }
 }   // namespace ns_NiOBBox_ComputeNormal
@@ -1856,8 +1856,8 @@ public:
 // 1 for a hit, 0 for a miss.
 int NiOBBox::TestIntersection(const NiPoint3& origin, const NiPoint3& dir)
 {
-    float nearest = -FLT_MAX;
-    float farthest = FLT_MAX;
+    float fTMin = -FLT_MAX;
+    float fTMax = FLT_MAX;
 
     const NiPoint3* axes = GetWorldBasis();
 
@@ -1872,38 +1872,38 @@ int NiOBBox::TestIntersection(const NiPoint3& origin, const NiPoint3& dir)
 
     for (int i = 0; i < 3; i++)
     {
-        float along = axes[i] * offset;
-        float speed = axes[i] * dir;
+        float fAxisDotDiff = axes[i] * offset;
+        float fAxisDotDir = axes[i] * dir;
 
         // 1e-07: the smallest slope that is not taken as parallel
-        if (NiAbs(speed) > 1e-07f)
+        if (NiAbs(fAxisDotDir) > 1e-07f)
         {
-            float inverse = 1.0f / speed;
-            float entry = (along + afExtent[i]) * inverse;
-            float exit = (along - afExtent[i]) * inverse;
-            if (entry > exit)
+            float inverse = 1.0f / fAxisDotDir;
+            float fT1 = (fAxisDotDiff + afExtent[i]) * inverse;
+            float fT2 = (fAxisDotDiff - afExtent[i]) * inverse;
+            if (fT1 > fT2)
             {
-                float swap = entry;
-                entry = exit;
-                exit = swap;
+                float fTemp = fT1;
+                fT1 = fT2;
+                fT2 = fTemp;
             }
 
-            if (entry > nearest)
+            if (fT1 > fTMin)
             {
-                nearest = entry;
+                fTMin = fT1;
             }
 
-            if (exit < farthest)
+            if (fT2 < fTMax)
             {
-                farthest = exit;
+                fTMax = fT2;
             }
 
-            if (nearest > farthest || farthest < 0.0f)
+            if (fTMin > fTMax || fTMax < 0.0f)
             {
                 return 0;
             }
         }
-        else if (NiAbs(along) > afExtent[i])
+        else if (NiAbs(fAxisDotDiff) > afExtent[i])
         {
             return 0;
         }
@@ -1941,50 +1941,50 @@ struct RayBox
 int NiOBBox_FindIntersection_2(const RayBox& box, const BoxVector& origin, const BoxVector& direction,
                   float& distance, BoxVector& normal)
 {
-    float entry = -FLT_MAX;
-    float exit = FLT_MAX;
-    int entryAxis = -1;
-    int exitAxis = -1;
-    const BoxVector offset = { box.world.center.x - origin.x, box.world.center.y - origin.y, box.world.center.z - origin.z };
+    float fTMin = -FLT_MAX;
+    float fTMax = FLT_MAX;
+    int iMinAxis = -1;
+    int iMaxAxis = -1;
+    const BoxVector diff = { box.world.center.x - origin.x, box.world.center.y - origin.y, box.world.center.z - origin.z };
     float halfSize[3] = { fabsf(box.world.extent.x), fabsf(box.world.extent.y), fabsf(box.world.extent.z) };
     const BoxVector* worldAxis = box.world.axis;
     for (int i = 0; i < 3; ++i) {
         const BoxVector& axis = worldAxis[i];
-        float projected = axis.x * offset.x + axis.y * offset.y + axis.z * offset.z;
-        float slope = axis.x * direction.x + axis.y * direction.y + axis.z * direction.z;
-        if (fabsf(slope) > 1e-7f) {
-            float inverse = 1.0f / slope;
-            float nearTime = (projected + halfSize[i]) * inverse;
-            float farTime = (projected - halfSize[i]) * inverse;
-            if (nearTime > farTime) {
-                float swap = nearTime;
-                nearTime = farTime;
-                farTime = swap;
+        float fAxisDotDiff = axis.x * diff.x + axis.y * diff.y + axis.z * diff.z;
+        float fAxisDotDir = axis.x * direction.x + axis.y * direction.y + axis.z * direction.z;
+        if (fabsf(fAxisDotDir) > 1e-7f) {
+            float inverse = 1.0f / fAxisDotDir;
+            float fT1 = (fAxisDotDiff + halfSize[i]) * inverse;
+            float fT2 = (fAxisDotDiff - halfSize[i]) * inverse;
+            if (fT1 > fT2) {
+                float fTemp = fT1;
+                fT1 = fT2;
+                fT2 = fTemp;
             }
-            if (nearTime > entry) {
-                entry = nearTime;
-                entryAxis = i;
+            if (fT1 > fTMin) {
+                fTMin = fT1;
+                iMinAxis = i;
             }
-            if (farTime < exit) {
-                exit = farTime;
-                exitAxis = i;
+            if (fT2 < fTMax) {
+                fTMax = fT2;
+                iMaxAxis = i;
             }
-            if (entry > exit || exit < 0.0f)
+            if (fTMin > fTMax || fTMax < 0.0f)
                 return 0;
-        } else if (fabsf(projected) > halfSize[i]) {
+        } else if (fabsf(fAxisDotDiff) > halfSize[i]) {
             return 0;
         }
     }
 
     const BoxVector* axes = box.world.axis;
-    if (entry > 0.0f) {
-        distance = entry;
-        normal = axes[entryAxis];
+    if (fTMin > 0.0f) {
+        distance = fTMin;
+        normal = axes[iMinAxis];
     } else {
-        distance = exit;
-        if (exitAxis == -1)
+        distance = fTMax;
+        if (iMaxAxis == -1)
             return 0;
-        normal = axes[exitAxis];
+        normal = axes[iMaxAxis];
     }
     if (normal.x * direction.x + normal.y * direction.y + normal.z * direction.z > 0.0f) {
         normal.x = -normal.x;

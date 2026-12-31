@@ -1103,8 +1103,8 @@ struct Container
 int64_t hkMapBase_getNext(Container* object, int32_t it)
 {
     int64_t count = object->count;
-    int32_t nextIndex = it + 1;
-    int64_t index = nextIndex;
+    int32_t i = it + 1;
+    int64_t index = i;
     if (index <= count)
     {
         Entry* entry = object->entries + index;
@@ -1113,11 +1113,11 @@ int64_t hkMapBase_getNext(Container* object, int32_t it)
             if (entry->value != -1)
                 break;
             ++index;
-            ++nextIndex;
+            ++i;
             ++entry;
         } while (index <= count);
     }
-    return nextIndex;
+    return i;
 }
 }   // namespace ns_hkMapBase_getNext
 

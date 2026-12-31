@@ -548,9 +548,9 @@ template <>
 void BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::DestructItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
-    MovementAvoidBoxOperation* first = static_cast<MovementAvoidBoxOperation*>(data) + aiStartIndex;
+    MovementAvoidBoxOperation* ploc = static_cast<MovementAvoidBoxOperation*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
-        first[i].~MovementAvoidBoxOperation();
+        ploc[i].~MovementAvoidBoxOperation();
 }
 }   // namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_DestructItems
 

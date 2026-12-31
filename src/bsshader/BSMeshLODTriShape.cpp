@@ -279,13 +279,13 @@ public:
 // src: PC_PDB_2019 0x1428bd160
 unsigned int BSMeshLODTriShape::GetStartIndex(unsigned int aLodLevel) const
 {
-    unsigned int start = 0;
+    unsigned int uistartPrimitive = 0;
     if ((aLodLevel & 0x80) > 0) {
         aLodLevel &= ~0x80;
         for (unsigned int i = 0; i < aLodLevel; ++i)
-            start += uiNumPrimitivesA[i];
+            uistartPrimitive += uiNumPrimitivesA[i];
     }
-    return start * 3;
+    return uistartPrimitive * 3;
 }
 }   // namespace ns_BSMeshLODTriShape_GetStartIndex
 
@@ -310,10 +310,10 @@ public:
 // Whether the shape has triangles at its level of detail (or at the one it fades to).  src: PC_PDB_2019 0x1428bd200
 bool BSMeshLODTriShape::GetRenderable(uint32_t auiLODMode, uint32_t auiFadeLOD, bool abMeshLODFade)
 {
-    bool bRenderable = GetNumPrimitivesAtLodMode(auiLODMode) != 0;
+    bool bmeshlodtorender = GetNumPrimitivesAtLodMode(auiLODMode) != 0;
     if (abMeshLODFade)
         abMeshLODFade = GetNumPrimitivesAtLodMode(auiFadeLOD) != 0;
-    return bRenderable || abMeshLODFade;
+    return bmeshlodtorender || abMeshLODFade;
 }
 }   // namespace ns_BSMeshLODTriShape_GetRenderable
 

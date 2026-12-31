@@ -2419,9 +2419,9 @@ template <> void BGSKeywordForm::ForEachKeyword<lambda_58078e5e59719004ea5cd80b3
 {
     for (uint32_t i = 0; i < uiNumKeywords; ++i)
         arFunc(pKeywordsA[i]);
-    BGSKeyword* fallback = GetFallbackKeyword();
-    if (fallback)
-        arFunc(fallback);
+    BGSKeyword* pdef = GetFallbackKeyword();
+    if (pdef)
+        arFunc(pdef);
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_58078e5e
 
@@ -2466,9 +2466,9 @@ void BGSKeywordForm_ForEachKeyword_lambda_ce548e73(Context* context, CallbackSta
             i = context->count;
     }
 
-    void* remaining = context->unk38();
-    if (remaining != 0)
-        *state->flag = (*state->matcher)->iface.unk08(remaining, *state->arg);
+    void* pdef = context->unk38();
+    if (pdef != 0)
+        *state->flag = (*state->matcher)->iface.unk08(pdef, *state->arg);
 }
 
 // @f4 0x1402d5090  shared/tesforms/gameplay/BGSInstanceNamingRules.h:133
@@ -2575,10 +2575,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a BGSInstanceNamingRules; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_BGSInstanceNamingRules(Reader* reader, BGSInstanceNamingRules** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<BGSInstanceNamingRules*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<BGSInstanceNamingRules*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSInstanceNamingRules
 
@@ -3295,13 +3295,13 @@ typedef void (*VFn)(void* self);
 
 extern "C" void TESBoundObject_GetPropertyBridge_uchar()
 {
-    UnkStruct* obj = (UnkStruct*)IFormFactory_GetFormFactory();
+    UnkStruct* pfactory = (UnkStruct*)IFormFactory_GetFormFactory();
 
-    if (obj != nullptr)
+    if (pfactory != nullptr)
     {
-        void** vtable = (void**)obj->vtable;
+        void** vtable = (void**)pfactory->vtable;
         VFn func = (VFn)vtable[0x38 / 8];
-        func(obj);
+        func(pfactory);
     }
 }
 

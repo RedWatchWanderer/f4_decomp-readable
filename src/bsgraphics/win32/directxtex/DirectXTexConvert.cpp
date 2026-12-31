@@ -816,32 +816,32 @@ extern "C" int DirectX_ConvertToR32G32B32A32(Image* srcImage, void* image)
     if (srcImage->unk28 == nullptr) {
         return static_cast<int>(0x80004003);
     }
-    int r = DirectX_ScratchImage_Initialize2D(image, 2, srcImage->unk00, reinterpret_cast<void*>(srcImage->unk08), 1, 1);
-    if (r < 0) {
-        return r;
+    int hr = DirectX_ScratchImage_Initialize2D(image, 2, srcImage->unk00, reinterpret_cast<void*>(srcImage->unk08), 1, 1);
+    if (hr < 0) {
+        return hr;
     }
-    Src* src = static_cast<Src*>(DirectX_ScratchImage_GetImage(image, 0, 0, 0));
-    if (src == nullptr) {
+    Src* img = static_cast<Src*>(DirectX_ScratchImage_GetImage(image, 0, 0, 0));
+    if (img == nullptr) {
         DirectX_ScratchImage_Release(image);
         return static_cast<int>(0x80004003);
     }
-    void* rsi = src->unk28;
-    if (rsi == nullptr) {
+    void* pDest = img->unk28;
+    if (pDest == nullptr) {
         DirectX_ScratchImage_Release(image);
         return static_cast<int>(0x80004003);
     }
-    uint8_t* rbp = static_cast<uint8_t*>(srcImage->unk28);
-    uint64_t i = 0;
-    if (srcImage->unk08 > i) {
+    uint8_t* pSrc = static_cast<uint8_t*>(srcImage->unk28);
+    uint64_t h = 0;
+    if (srcImage->unk08 > h) {
         do {
-            if (!DirectX_LoadScanline(rsi, srcImage->unk00, rbp, reinterpret_cast<void*>(srcImage->unk18), srcImage->unk10)) {
+            if (!DirectX_LoadScanline(pDest, srcImage->unk00, pSrc, reinterpret_cast<void*>(srcImage->unk18), srcImage->unk10)) {
                 DirectX_ScratchImage_Release(image);
                 return static_cast<int>(0x80004005);
             }
-            rbp += srcImage->unk18;
-            rsi = static_cast<uint8_t*>(rsi) + src->unk18;
-            ++i;
-        } while (i < srcImage->unk08);
+            pSrc += srcImage->unk18;
+            pDest = static_cast<uint8_t*>(pDest) + img->unk18;
+            ++h;
+        } while (h < srcImage->unk08);
     }
     return 0;
 }
@@ -1697,11 +1697,11 @@ extern "C" __m128 DirectX_Internal_PermuteHelper_198_0_0_0_1_Permute(__m128 a1, 
     __m128 mask = DirectX_Internal_PermuteHelper_198_0_0_0_1_Permute_selectMask;
     __m128 v0 = _mm_load_ps(reinterpret_cast<float*>(&a2));
     __m128 v1 = _mm_load_ps(reinterpret_cast<float*>(&a1));
-    __m128 v2 = _mm_shuffle_ps(v0, v0, 0xC6);
-    __m128 v3 = _mm_shuffle_ps(v1, v1, 0xC6);
-    __m128 v4 = _mm_and_ps(v2, mask);
-    __m128 v5 = _mm_andnot_ps(mask, v3);
-    __m128 res = _mm_or_ps(v5, v4);
+    __m128 shuffled2 = _mm_shuffle_ps(v0, v0, 0xC6);
+    __m128 shuffled1 = _mm_shuffle_ps(v1, v1, 0xC6);
+    __m128 masked2 = _mm_and_ps(shuffled2, mask);
+    __m128 masked1 = _mm_andnot_ps(mask, shuffled1);
+    __m128 res = _mm_or_ps(masked1, masked2);
     return res;
 }
 
@@ -2179,12 +2179,12 @@ extern "C" float real_3b808081;
 // components.  src: reasoned name
 __m128 DirectX_PackedVector_XMLoadUByteN2(const uint8_t* bytes)
 {
-    ColorVector result;
-    result.f.z = 0.0f;
-    result.f.w = 0.0f;
-    result.f.x = bytes[0] * real_3b808081;
-    result.f.y = bytes[1] * real_3b808081;
-    return result.v;
+    ColorVector vResult;
+    vResult.f.z = 0.0f;
+    vResult.f.w = 0.0f;
+    vResult.f.x = bytes[0] * real_3b808081;
+    vResult.f.y = bytes[1] * real_3b808081;
+    return vResult.v;
 }
 
 // @f4 0x141d463e0  WindowsKits/8.0/include/um/directxpackedvector.inl:1689

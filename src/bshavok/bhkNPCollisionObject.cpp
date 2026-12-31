@@ -438,7 +438,7 @@ struct AutoLock
 };
 bool bhkNPCollisionObject::bhkNPCollisionObject_IsTrigger()
 {
-    bool result;
+    bool bisTrigger;
     if (bhkPhysicsSystem_getWorld(source))
     {
         Context* context = bhkPhysicsSystem_getWorld(source);
@@ -447,14 +447,14 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_IsTrigger()
             AutoLock guard(context->lock);
             table = context->table;
         }
-        result = table->rows[bhkNPCollisionObject_GetBody(this)->index].flag != 0;
+        bisTrigger = table->rows[bhkNPCollisionObject_GetBody(this)->index].flag != 0;
     }
     else
     {
-        Info* info = bhkPhysicsSystem_GetBodyCinfo(source, key);
-        result = bhkPhysicsSystem_GetMaterialCinfo(source, info->id)->flag != 0;
+        Info* bodyCInfo = bhkPhysicsSystem_GetBodyCinfo(source, key);
+        bisTrigger = bhkPhysicsSystem_GetMaterialCinfo(source, bodyCInfo->id)->flag != 0;
     }
-    return result;
+    return bisTrigger;
 }
 }   // namespace ns_bhkNPCollisionObject_IsTrigger
 
@@ -480,17 +480,17 @@ struct IdEntryOwner {
 // src: reasoned name (true when the list holds an entry with this owner's id and no references)
 bool IdEntryOwner_HasFreeEntry(IdEntryOwner* owner)
 {
-    bool found = false;
+    bool bconstrainedToWorld = false;
     if (owner->entries) {
-        uint32_t count = bhkPhysicsSystem_GetNumConstraintCinfo(owner->entries);
-        for (uint32_t i = 0; i < count && !found; ++i) {
-            IdEntry* entry = bhkPhysicsSystem_GetConstraintCinfo(owner->entries, i);
-            if (entry->refCount == 0 && entry->id == owner->id) {
-                found = true;
+        uint32_t uinumConstraint = bhkPhysicsSystem_GetNumConstraintCinfo(owner->entries);
+        for (uint32_t ui = 0; ui < uinumConstraint && !bconstrainedToWorld; ++ui) {
+            IdEntry* constraintCinfo = bhkPhysicsSystem_GetConstraintCinfo(owner->entries, ui);
+            if (constraintCinfo->refCount == 0 && constraintCinfo->id == owner->id) {
+                bconstrainedToWorld = true;
             }
         }
     }
-    return found;
+    return bconstrainedToWorld;
 }
 }   // namespace ns_bhkNPCollisionObject_IsBodyConstrainedToWorld
 
@@ -521,23 +521,23 @@ bool bhkNPCollisionObject::IsBodyConstrained()
 {
     if (spSystem)
     {
-        uint32_t n = bhkPhysicsSystem_GetNumConstraintCinfo(spSystem);
-        uint32_t i = 0;
-        if (n != 0)
+        uint32_t uinumConstraint = bhkPhysicsSystem_GetNumConstraintCinfo(spSystem);
+        uint32_t ui = 0;
+        if (uinumConstraint != 0)
         {
             do
             {
-                Entry* e = (Entry*)bhkPhysicsSystem_GetConstraintCinfo(spSystem, i);
+                Entry* constraintCinfo = (Entry*)bhkPhysicsSystem_GetConstraintCinfo(spSystem, ui);
                 uint32_t k = uiSystemBodyIdx;
-                if (e->a == k || e->b == k)
+                if (constraintCinfo->a == k || constraintCinfo->b == k)
                 {
                     typedef int (*Fn)(void*);
-                    void** vt = (void**)*e->obj;
-                    if (((Fn)vt[4])(e->obj) != 11)
+                    void** vt = (void**)*constraintCinfo->obj;
+                    if (((Fn)vt[4])(constraintCinfo->obj) != 11)
                         return true;
                 }
-                i++;
-            } while (i < n);
+                ui++;
+            } while (ui < uinumConstraint);
         }
     }
     return false;
@@ -570,19 +570,19 @@ extern "C" ContainerEntry* bhkPhysicsSystem_GetConstraintCinfo(EntryContainer* c
 // src: reasoned name
 bool HasWantedEntry(EntryHolder* self)
 {
-    bool found = false;
+    bool bconstrainedToChild = false;
 
     if (self->container != NULL) {
-        uint32_t count = bhkPhysicsSystem_GetNumConstraintCinfo(self->container);
+        uint32_t uinumConstraint = bhkPhysicsSystem_GetNumConstraintCinfo(self->container);
 
-        for (uint32_t index = 0; index < count && !found; ++index) {
-            ContainerEntry* entry = bhkPhysicsSystem_GetConstraintCinfo(self->container, index);
-            if (entry->value == self->wanted)
-                found = true;
+        for (uint32_t ui = 0; ui < uinumConstraint && !bconstrainedToChild; ++ui) {
+            ContainerEntry* constraintCinfo = bhkPhysicsSystem_GetConstraintCinfo(self->container, ui);
+            if (constraintCinfo->value == self->wanted)
+                bconstrainedToChild = true;
         }
     }
 
-    return found;
+    return bconstrainedToChild;
 }
 }   // namespace ns_bhkNPCollisionObject_IsBodyConstrainedChild
 
@@ -627,30 +627,30 @@ public:
 // src: PC_PDB_2019 0x141d80ae0
 bool bhkNPCollisionObject::IsCompoundBody() const
 {
-    bool bResult = false;
+    bool compoundBody = false;
     if (spSystem)
     {
         if (spSystem->getWorld() && GetBody())
         {
-            const hknpBody* pBody = GetBody();
-            bResult = pBody->m_nextAttachedBodyId.m_serialAndIndex != pBody->m_id.m_serialAndIndex
-                && pBody->m_nextAttachedBodyId.m_serialAndIndex != 0x7fffffff;
+            const hknpBody* pbody = GetBody();
+            compoundBody = pbody->m_nextAttachedBodyId.m_serialAndIndex != pbody->m_id.m_serialAndIndex
+                && pbody->m_nextAttachedBodyId.m_serialAndIndex != 0x7fffffff;
         }
         else
         {
             hknpMotionId motionId = bhkPhysicsSystem_GetBodyCinfo(spSystem, uiSystemBodyIdx)->m_motionId;
             if (motionId.isValid())
             {
-                unsigned int uiCount = bhkPhysicsSystem_GetNumBodies(spSystem);
-                for (unsigned int i = 0; i < uiCount && !bResult; ++i)
+                unsigned int numBodies = bhkPhysicsSystem_GetNumBodies(spSystem);
+                for (unsigned int ui = 0; ui < numBodies && !compoundBody; ++ui)
                 {
-                    if (i != uiSystemBodyIdx)
-                        bResult = bhkPhysicsSystem_GetBodyCinfo(spSystem, i)->m_motionId == motionId;
+                    if (ui != uiSystemBodyIdx)
+                        compoundBody = bhkPhysicsSystem_GetBodyCinfo(spSystem, ui)->m_motionId == motionId;
                 }
             }
         }
     }
-    return bResult;
+    return compoundBody;
 }
 }   // namespace ns_bhkNPCollisionObject_IsCompoundBody
 
@@ -744,7 +744,7 @@ public:
 // src: PC_PDB_2019 0x141d80bf0
 bool bhkNPCollisionObject::IsBodyFirstAttachedToMotion() const
 {
-    bool bResult = false;
+    bool firstAttachedToMotion = false;
     if (spSystem && spSystem->getWorld() && GetBody())
     {
         hknpBodyId bodyId = GetBodyId();
@@ -756,9 +756,9 @@ bool bhkNPCollisionObject::IsBodyFirstAttachedToMotion() const
             hknpReadAccess guard(pWorld->m_safetyCheck);
             pMotion = &pWorld->m_motions[motionId.m_value];
         }
-        bResult = (pMotion->m_firstAttachedBodyId == bodyId);
+        firstAttachedToMotion = (pMotion->m_firstAttachedBodyId == bodyId);
     }
-    return bResult;
+    return firstAttachedToMotion;
 }
 }   // namespace ns_bhkNPCollisionObject_IsBodyFirstAttachedToMotion
 
@@ -891,14 +891,14 @@ public:
 // src: PC_PDB_2019 0x141d80cd0
 bool bhkNPCollisionObject::IsBodyStaticOrKeyframed() const
 {
-    bool bResult = true;
+    bool bsuccess = true;
     if (spSystem->getWorld())
     {
         hknpBodyId bodyId = GetBodyId();
         const hknpBody& body = spSystem->getWorld()->getBody(bodyId);
-        bResult = (body.m_flags & 5) != 0;
+        bsuccess = (body.m_flags & 5) != 0;
     }
-    return bResult;
+    return bsuccess;
 }
 }   // namespace ns_bhkNPCollisionObject_IsBodyStaticOrKeyframed
 
@@ -1298,14 +1298,14 @@ public:
 // src: PC_PDB_2019 0x141d80f50
 bool bhkNPCollisionObject::IsAddedToWorld() const
 {
-    bool bResult = false;
+    bool bsuccess = false;
     if (spSystem->getWorld())
     {
         hknpBodyId bodyId = GetBodyId();
         const hknpBody& body = spSystem->getWorld()->getBody(bodyId);
-        bResult = (body.m_broadPhaseId + 1 != 0);
+        bsuccess = (body.m_broadPhaseId + 1 != 0);
     }
-    return bResult;
+    return bsuccess;
 }
 }   // namespace ns_bhkNPCollisionObject_IsAddedToWorld
 
@@ -1491,19 +1491,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked(HashTable* table, HashEntry* entries)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &entries[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &entries[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x141d83130  bscore/BSTScatterTable.h:171
@@ -1619,11 +1619,11 @@ struct EntryHolder {
 // Clears the key of each of the owner's count entries in the holder's array.
 void BSTScatterTableKernel_InitializeTable_NiPointer(EntryCountOwner* owner, EntryHolder* apTable) {
     if (apTable != 0) {
-        uint32_t count = owner->count;
-        if (count != 0) {
-            for (KeyedEntry* entry = &apTable->first; count != 0; ++entry) {
+        uint32_t uisize = owner->count;
+        if (uisize != 0) {
+            for (KeyedEntry* entry = &apTable->first; uisize != 0; ++entry) {
                 entry->key = 0;
-                --count;
+                --uisize;
             }
         }
     }
@@ -1853,8 +1853,8 @@ uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked
 
 uintptr_t BSTScatterTableKernel_Remove_bhkNPCollisionObjectUnlinked(void* self, void* a, void* b, void* c)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(self, a, b, c, functor);
 }
 
 // @f4 0x141d83410  bscore/bstset.h:84

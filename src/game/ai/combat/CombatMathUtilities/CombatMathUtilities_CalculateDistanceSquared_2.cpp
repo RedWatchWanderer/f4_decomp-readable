@@ -37,28 +37,28 @@ float CalculateDistanceSquared(const LineSegment& arSegment, const NiPoint3& arP
 float CalculateDistanceSquared(const Cone& arCone, const NiPoint3& arPoint) {
     NiPoint3 kDelta;
     kDelta = arPoint - arCone.kAxis.kStart;
-    float fDot = arCone.kAxis.kDiff * kDelta;
-    float fT = fDot / arCone.kAxis.fLengthSq;
+    float fdot = arCone.kAxis.kDiff * kDelta;
+    float fT = fdot / arCone.kAxis.fLengthSq;
     if (fT >= 0.0f && fT <= 1.0f) {
-        float fDistFromAxisSq = (kDelta * kDelta) - (fDot * fDot) / arCone.kAxis.fLengthSq;
-        float fRadius = arCone.fStartRadius + (arCone.fEndRadius - arCone.fStartRadius) * fT;
-        if (fDistFromAxisSq <= fRadius * fRadius) return 0.0f;
+        float fDistFromAxisSq = (kDelta * kDelta) - (fdot * fdot) / arCone.kAxis.fLengthSq;
+        float fradius = arCone.fStartRadius + (arCone.fEndRadius - arCone.fStartRadius) * fT;
+        if (fDistFromAxisSq <= fradius * fradius) return 0.0f;
     }
-    NiPoint3 kRadial = arPoint - (arCone.kAxis.kStart + arCone.kAxis.kDiff * fT);
-    kRadial.Unitize();
-    NiPoint3 kStartEdge = arCone.kAxis.kStart + kRadial * arCone.fStartRadius;
-    NiPoint3 kEndEdge;
-    kEndEdge = kRadial * arCone.fEndRadius;
+    NiPoint3 perpVector = arPoint - (arCone.kAxis.kStart + arCone.kAxis.kDiff * fT);
+    perpVector.Unitize();
+    NiPoint3 start = arCone.kAxis.kStart + perpVector * arCone.fStartRadius;
+    NiPoint3 end;
+    end = perpVector * arCone.fEndRadius;
     NiPoint3 kEndCenter = (arCone.kAxis.kDiff + arCone.kAxis.kStart);
-    kEndEdge += kEndCenter;
-    float fMinDistSq = CalculateDistanceSquared(LineSegment(kStartEdge, kEndEdge), arPoint);
+    end += kEndCenter;
+    float fdistanceSquared = CalculateDistanceSquared(LineSegment(start, end), arPoint);
     if (fT < 0.0f && arCone.fStartRadius > 0.0f) {
-        float fCap = CalculateDistanceSquared(LineSegment(arCone.kAxis.kStart, kStartEdge), arPoint);
-        return (fMinDistSq >= fCap) ? fCap : fMinDistSq;
+        float fCap = CalculateDistanceSquared(LineSegment(arCone.kAxis.kStart, start), arPoint);
+        return (fdistanceSquared >= fCap) ? fCap : fdistanceSquared;
     }
-    if (fT <= 1.0f) return fMinDistSq;
-    if (arCone.fEndRadius <= 0.0f) return fMinDistSq;
-    float fCap = CalculateDistanceSquared(LineSegment(kEndCenter, kEndEdge), arPoint);
-    return (fMinDistSq >= fCap) ? fCap : fMinDistSq;
+    if (fT <= 1.0f) return fdistanceSquared;
+    if (arCone.fEndRadius <= 0.0f) return fdistanceSquared;
+    float fCap = CalculateDistanceSquared(LineSegment(kEndCenter, end), arPoint);
+    return (fdistanceSquared >= fCap) ? fCap : fdistanceSquared;
 }
 }

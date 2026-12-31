@@ -142,9 +142,9 @@ void NiBlendAccumTransformInterpolator::LoadBinary(NiStream& kStream)
     AccumArrayItem* array = new AccumArrayItem[count];
     m_pkAccumArray = array;
 
-    for (unsigned char j = 0; j < m_ucArrayCount; ++j)
+    for (unsigned char uc = 0; uc < m_ucArrayCount; ++uc)
     {
-        AccumArrayItem& item = m_pkAccumArray[j];
+        AccumArrayItem& item = m_pkAccumArray[uc];
         item.m_kFirst.LoadBinary(kStream);
         item.m_kSecond.LoadBinary(kStream);
         item.m_kRotate.LoadBinary(kStream);
@@ -202,8 +202,8 @@ void NiMatrix3_SaveBinary(void* value, NiBlendStream& stream);                  
 void NiBlendAccumTransformInterpolator_SaveBinary(NiBlendAccumTransformInterpolator* interpolator, NiBlendStream& kStream)
 {
     NiBlendInterpolator_SaveBinary(interpolator, kStream);
-    for (uint8_t i = 0; i < interpolator->m_ucArraySize; ++i) {
-        AccumArrayItem* item = &interpolator->m_pkAccumArray[i];
+    for (uint8_t uc = 0; uc < interpolator->m_ucArraySize; ++uc) {
+        AccumArrayItem* item = &interpolator->m_pkAccumArray[uc];
         NiQuatTransform_SaveBinary(item->unk04, kStream);
         NiQuatTransform_SaveBinary(item->unk24, kStream);
         NiMatrix3_SaveBinary(item->unk50, kStream);

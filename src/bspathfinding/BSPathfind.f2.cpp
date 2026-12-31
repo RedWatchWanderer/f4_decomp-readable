@@ -943,11 +943,11 @@ int EdgeSortFunction(const void* left, const void* right)
 {
     const ClosestEdge* a = static_cast<const ClosestEdge*>(left);
     const ClosestEdge* b = static_cast<const ClosestEdge*>(right);
-    bool aInRange = a->IsWithinStepHeight();
-    bool bInRange = b->IsWithinStepHeight();
-    if (aInRange && !bInRange)
+    bool bEdge1Within = a->IsWithinStepHeight();
+    bool bEdge2Within = b->IsWithinStepHeight();
+    if (bEdge1Within && !bEdge2Within)
         return -1;
-    if (!aInRange && bInRange)
+    if (!bEdge1Within && bEdge2Within)
         return 1;
     if (a->distance < b->distance)
         return -1;
@@ -990,9 +990,9 @@ int Functor::FindClosestOpenEdgeFunctor_operator_call(void* apMesh, uint16_t aus
         float dx = projectedPoint.x - point.x;
         float dy = projectedPoint.y - point.y;
         float dz = projectedPoint.z - point.z;
-        float d = dy * dy + dx * dx + dz * dz;
-        if (d < distance) {
-            distance = d;
+        float fdistSqr = dy * dy + dx * dx + dz * dz;
+        if (fdistSqr < distance) {
+            distance = fdistSqr;
             node = BSNavmesh_QNavmeshInfo(apMesh);
             index = ausTriangle;
             extra = aiEdge;
@@ -1164,14 +1164,14 @@ struct AngleSinCosArc
 // src: PC_PDB_2019 0x14249c1c0
 bool AngleSinCosArc::WithinRange(const AngleSinCos& arAngle) const
 {
-    const AngleSinCos& kFrom = Dir == ANGLE_DIRECTION_INCREASING ? Start : End;
-    const AngleSinCos& kTo = Dir == ANGLE_DIRECTION_INCREASING ? End : Start;
-    const AngleSinCos kArc = kTo - kFrom;
-    const AngleSinCos kAngle = arAngle - kFrom;
-    const int iAngleQuadrant = kAngle.GetQuadrant();
-    const int iArcQuadrant = kArc.GetQuadrant();
+    const AngleSinCos& ccwStart = Dir == ANGLE_DIRECTION_INCREASING ? Start : End;
+    const AngleSinCos& ccwEnd = Dir == ANGLE_DIRECTION_INCREASING ? End : Start;
+    const AngleSinCos Delta = ccwEnd - ccwStart;
+    const AngleSinCos relativeAngle = arAngle - ccwStart;
+    const int iAngleQuadrant = relativeAngle.GetQuadrant();
+    const int iArcQuadrant = Delta.GetQuadrant();
     return iAngleQuadrant < iArcQuadrant
         || (iAngleQuadrant == iArcQuadrant
-            && (((iAngleQuadrant == 0 || iAngleQuadrant == 3) && kAngle.fSin <= kArc.fSin)
-                || ((iAngleQuadrant == 1 || iAngleQuadrant == 2) && kAngle.fSin >= kArc.fSin)));
+            && (((iAngleQuadrant == 0 || iAngleQuadrant == 3) && relativeAngle.fSin <= Delta.fSin)
+                || ((iAngleQuadrant == 1 || iAngleQuadrant == 2) && relativeAngle.fSin >= Delta.fSin)));
 }

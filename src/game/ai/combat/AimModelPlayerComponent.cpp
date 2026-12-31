@@ -174,14 +174,14 @@ int32_t AimModelPlayerComponent_ActorTargetDistComparator(const Record* first, c
 {
     float a = first->value;
     float b = second->value;
-    int32_t result = 0;
+    int32_t idistComparator = 0;
     if (b > a) {
-        result = -1;
+        idistComparator = -1;
     }
     if (a > b) {
-        result = 1;
+        idistComparator = 1;
     }
-    return result;
+    return idistComparator;
 }
 
 // @f4 0x140844820  game/ai/combat/AimModelPlayerComponent.cpp:76

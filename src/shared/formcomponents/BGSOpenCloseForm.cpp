@@ -442,13 +442,13 @@ void BGSOpenCloseForm_HandleAnimEnd_NiControllerSequence(TESObjectREFR* apAnimRe
     }
 
     const char* text = BSFixedString_QString(static_cast<char*>(apEndSeq) + 0x10);
-    bool isOpen = strcmp(text, "Open") == 0;
-    if (!isOpen && strcmp(BSFixedString_QString(static_cast<char*>(apEndSeq) + 0x10), "Close") != 0) {
+    bool bopen = strcmp(text, "Open") == 0;
+    if (!bopen && strcmp(BSFixedString_QString(static_cast<char*>(apEndSeq) + 0x10), "Close") != 0) {
         return;
     }
 
     BGSOpenCloseForm_HandleAnimEndHavok(apAnimRef, apEndSeq);
-    BGSOpenCloseForm_HandleAnimEnd_bool(apAnimRef, isOpen);
+    BGSOpenCloseForm_HandleAnimEnd_bool(apAnimRef, bopen);
 }
 }   // namespace ns_BGSOpenCloseForm_HandleAnimEnd_NiControllerSequence
 
@@ -2088,16 +2088,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiTimeController_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -2396,18 +2396,18 @@ struct TESObjectREFRBoolEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 TESObjectREFRBoolEntry* TESObjectREFRBoolEntryKernel::BSTScatterTableKernel_GetNewEntry_TESObjectREFR_bool_BSTScatterTableHeapAllocator(TESObjectREFRBoolEntry* apTable)
 {
-    TESObjectREFRBoolEntry* entry = nullptr;
+    TESObjectREFRBoolEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectREFR_bool_BSTScatterTableHeapAllocator
 
@@ -3013,8 +3013,8 @@ uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool(void* sel
 
 uintptr_t BSTScatterTableKernel_Remove_TESObjectREFR_bool(void* self, void* a, void* b, void* c)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool(self, a, b, c, functor);
 }
 
 // @f4 0x1401455c0  bscore/BSTScatterTable.h:1159

@@ -336,10 +336,10 @@ struct IdPair {
 
 IdPair* TESRegionPoint_Copy(const IdPair* source, IdPair* dest)
 {
-    IdPair* target = dest ? dest : new IdPair();
-    target->first = source->first;
-    target->second = source->second;
-    return target;
+    IdPair* pcopy = dest ? dest : new IdPair();
+    pcopy->first = source->first;
+    pcopy->second = source->second;
+    return pcopy;
 }
 
 // @f4 0x140296b70  shared/regions/TESRegionPoint.cpp:212
@@ -356,8 +356,8 @@ float TESRegionPoint::GetDistanceSquared(const TESRegionPoint* b) const
     if (!b)
         return real_bf800000;
     float dx = Point_x - b->Point_x;
-    float dy = Point_y - b->Point_y;
-    return dy * dy + dx * dx;
+    float fyDiff = Point_y - b->Point_y;
+    return fyDiff * fyDiff + dx * dx;
 }
 
 // @f4 0x140296c10  shared/regions/TESRegionPoint.cpp:260
@@ -371,13 +371,13 @@ float TESRegionPoint_XIntercept(const TESRegionPoint* apVertex1, const TESRegion
 {
     if (!apVertex1 || !apVertex2)
         return 0.0f;
-    float bx = apVertex2->Point_x;
-    float by = apVertex2->Point_y;
+    float fxV2 = apVertex2->Point_x;
+    float fyV2 = apVertex2->Point_y;
     float ax = apVertex1->Point_x;
     float ay = apVertex1->Point_y;
-    float dx = ax - bx;
-    float dy = ay - by;
-    float dt = by - afTestY;
-    return bx - dx / dy * dt;
+    float dx = ax - fxV2;
+    float dy = ay - fyV2;
+    float dt = fyV2 - afTestY;
+    return fxV2 - dx / dy * dt;
 }
 }   // namespace ns_TESRegionPoint_XIntercept

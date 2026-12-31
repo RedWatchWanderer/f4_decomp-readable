@@ -2655,9 +2655,9 @@ template <> template <>
 // src: PC_PDB_2019 0x1411916f0
 void BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<96>>::ConstructItems<const NiPoint3&>(unsigned aiStartIndex, unsigned aiCount, const NiPoint3& aP0)
 {
-    NiPoint3* next = static_cast<NiPoint3*>(QBuffer()) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) NiPoint3(aP0);
+    NiPoint3* ploc = static_cast<NiPoint3*>(QBuffer()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) NiPoint3(aP0);
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_ConstructItems_NiPoint3
 
@@ -2697,9 +2697,9 @@ template<class A, class B>
 // src: PC_PDB_2019 0x141191820
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, A aP0, B aP1)
 {
-    T* next = static_cast<T*>(this->GetBuffer()) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0, aP1);
+    T* ploc = static_cast<T*>(this->GetBuffer()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0, aP1);
 }
 
 template void BSTArray<BSTTuple<NiPoint3, float>, BSTSmallArrayHeapAllocator<80>>::ConstructItems(

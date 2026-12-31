@@ -1802,11 +1802,11 @@ void BSTObjectArenaScrapAlloc_Deallocate(Owner* owner, ListNode* node);
 void ClearOwnerContents(Owner* owner, void* arFunctor, bool abFreeMemory) {
     BSTBTreePolicy_ClearNode_NiAVObject(owner, &owner->slot, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        ListNode* node = owner->head;
-        while (node) {
-            ListNode* current = node;
-            node = node->next;
-            BSTObjectArenaScrapAlloc_Deallocate(owner, current);
+        ListNode* pavail = owner->head;
+        while (pavail) {
+            ListNode* pcurr = pavail;
+            pavail = pavail->next;
+            BSTObjectArenaScrapAlloc_Deallocate(owner, pcurr);
         }
     }
     owner->count = 0;
@@ -2579,13 +2579,13 @@ void* NiParticleSystem::GetModifierAt(uint32_t uiIndex)
     if (uiIndex >= m_kModifierList_m_kAllocator) {
         return 0;
     }
-    uint32_t i = 0;
-    for (Node* node = m_kModifierList_m_pkHead; node;) {
-        void* const& item = (&node->item)[0];
-        node = node->next;
-        void* value = item;
-        if (i++ == uiIndex) {
-            return value;
+    uint32_t uiCount = 0;
+    for (Node* kIter = m_kModifierList_m_pkHead; kIter;) {
+        void* const& item = (&kIter->item)[0];
+        kIter = kIter->next;
+        void* pkModifier = item;
+        if (uiCount++ == uiIndex) {
+            return pkModifier;
         }
     }
     return 0;
@@ -2725,17 +2725,17 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_NiAVObject(void* pool)
 {
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
+    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    if (presult != nullptr) {
         *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x30);
+            *reinterpret_cast<void**>(presult + 0x30);
     } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
+        presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
         *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
     }
-    *reinterpret_cast<void**>(node + 0x30) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
-    return node;
+    *reinterpret_cast<void**>(presult + 0x30) = nullptr;
+    *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_NiAVObject
 

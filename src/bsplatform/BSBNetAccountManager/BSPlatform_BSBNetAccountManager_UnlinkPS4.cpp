@@ -68,9 +68,9 @@ BSPlatform::BNetResult BSPlatform::BSBNetAccountManager::UnlinkPS4(const char* a
     BNetResult eresult = BNET_RESULT_PENDING;
     if (IsLoggedIn(false))
     {
-        unsigned __int64 uiRequestID = UnlinkPS4Async(apPassword,
+        unsigned __int64 uirequestId = UnlinkPS4Async(apPassword,
             std::bind(&BSBNetAccountManager::UnlinkSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pParent->FlushRequest(uiRequestID);
+        pParent->FlushRequest(uirequestId);
         return eresult;
     }
     return BNET_RESULT_NOT_LOGGED_IN;

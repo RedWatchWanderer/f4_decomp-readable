@@ -846,15 +846,15 @@ extern BSTextureStreamer::TextureModifyBatch* TextureUpdateStage_pCurTextureBatc
 
 void TextureUpdateStage_WaitBatch()
 {
-    uint32_t spins = 0;
+    uint32_t sleeper = 0;
     bool done = false;
     while (!done) {
         if (!TextureUpdateStage_bBatchSubmitted || TextureUpdateStage_uiTextureBatchTag >= TextureUpdateStage_uiTextureBatchTagValue) {
             done = true;
             continue;
         }
-        if (spins < 10000) {
-            ++spins;
+        if (sleeper < 10000) {
+            ++sleeper;
             Sleep(0);
         } else {
             Sleep(1);
@@ -1297,22 +1297,22 @@ struct NiNode {
 
 extern "C" uint32_t NiNode_ForEachChild_lambda_2968b4ad(NiNode* self, void** aFunctor)
 {
-    uint32_t result = 1;
-    uint32_t i = 0;
-    while (i < self->m_kChildren_m_usSize) {
-        void* ptr = self->m_kChildren_m_pBase[i];
-        if (ptr != nullptr) {
-            int32_t val = ProcessObjects_UpdateRec(aFunctor[1], ptr);
+    uint32_t econtinue = 1;
+    uint32_t uicurChild = 0;
+    while (uicurChild < self->m_kChildren_m_usSize) {
+        void* pchild = self->m_kChildren_m_pBase[uicurChild];
+        if (pchild != nullptr) {
+            int32_t val = ProcessObjects_UpdateRec(aFunctor[1], pchild);
             *(int32_t*)aFunctor[0] = val;
-            result = (*(int32_t*)aFunctor[0] == 0) ? 1 : 0;
+            econtinue = (*(int32_t*)aFunctor[0] == 0) ? 1 : 0;
         }
-        ++i;
-        if (result == 1) {
+        ++uicurChild;
+        if (econtinue == 1) {
             continue;
         }
         break;
     }
-    return result;
+    return econtinue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_2968b4ad
 
@@ -1334,17 +1334,17 @@ void ResetToggle(Item* item);
 
 int NiNode::NiNode_ForEachChild_lambda_16a078ab()
 {
-    uint32_t i = 0;
+    uint32_t uicurChild = 0;
     bool done = false;
     while (!done)
     {
-        if (i >= m_kChildren_m_usSize)
+        if (uicurChild >= m_kChildren_m_usSize)
             done = true;
         else
         {
-            if (m_kChildren_m_pBase[i])
-                ResetToggle(m_kChildren_m_pBase[i]);
-            ++i;
+            if (m_kChildren_m_pBase[uicurChild])
+                ResetToggle(m_kChildren_m_pBase[uicurChild]);
+            ++uicurChild;
         }
     }
     return BSContainer::Continue;
@@ -1364,22 +1364,22 @@ struct NiNode {
 
 extern "C" uint32_t NiNode_ForEachChild_lambda_5c1e66f3(NiNode* self, void** aFunctor)
 {
-    uint32_t result = 1;
-    uint32_t i = 0;
-    while (i < self->m_kChildren_m_usSize) {
-        void* ptr = self->m_kChildren_m_pBase[i];
-        if (ptr != nullptr) {
-            int32_t val = ProcessObjects_UpdateRec(aFunctor[1], ptr);
+    uint32_t econtinue = 1;
+    uint32_t uicurChild = 0;
+    while (uicurChild < self->m_kChildren_m_usSize) {
+        void* pchild = self->m_kChildren_m_pBase[uicurChild];
+        if (pchild != nullptr) {
+            int32_t val = ProcessObjects_UpdateRec(aFunctor[1], pchild);
             *(int32_t*)aFunctor[0] = val;
-            result = (*(int32_t*)aFunctor[0] == 0) ? 1 : 0;
+            econtinue = (*(int32_t*)aFunctor[0] == 0) ? 1 : 0;
         }
-        ++i;
-        if (result == 1) {
+        ++uicurChild;
+        if (econtinue == 1) {
             continue;
         }
         break;
     }
-    return result;
+    return econtinue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_5c1e66f3
 
@@ -1484,10 +1484,10 @@ template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_a5847fce<UpdateChildA5847fce>(UpdateChildA5847fce& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.freeIndex; ++i) {
-        NiAVObject* child = children.data[i].get();
-        if (child) {
-            result = functor(child);
+    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < children.freeIndex; ++uicurChild) {
+        NiAVObject* pchild = children.data[uicurChild].get();
+        if (pchild) {
+            result = functor(pchild);
         }
     }
     return result;
@@ -3142,36 +3142,36 @@ private:
 
 // src: PC_PDB_2019 0x140d6cc50
 BSVisitControl ProcessObjectsDetached::Run() {
-    BSVisitControl eResult = BSVisit::Continue;
-    bool bLowMemory = TextureUpdateStage_bNoUpgradeS || BSTSingletonImplicit<MemoryLevelManager>::QInstance().bLowMemory;
-    if (TextureManagerDoDetachedDegrades && bDegradeDetachedTextures_uValue_str && (bLowMemory || bForcedUpdate)) {
-        for (NiTexture *ptexture = NiTexture_ms_pkHead; ptexture; ptexture = ptexture->next) {
-            BSGraphics::Texture *prenderer = ptexture->rendererTexture;
-            if (prenderer && ptexture->TestFlag(NiTexture::kVisited) != TextureUpdateStage_bRoundToggleS &&
-                ptexture->TestFlag(NiTexture::kWantDegrade) && !ptexture->TestFlag(NiTexture::kQueued) &&
-                !ptexture->TestFlag(NiTexture::kLocked) && prenderer->ucDegradeLevel < 3) {
-                if (!BSTextureStreamer::TryAddToBatch(*TextureUpdateStage_pCurTextureBatch, ptexture, &TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, 3)) {
+    BSVisitControl eres = BSVisit::Continue;
+    bool ballowdegrade = TextureUpdateStage_bNoUpgradeS || BSTSingletonImplicit<MemoryLevelManager>::QInstance().bLowMemory;
+    if (TextureManagerDoDetachedDegrades && bDegradeDetachedTextures_uValue_str && (ballowdegrade || bForcedUpdate)) {
+        for (NiTexture *pTex = NiTexture_ms_pkHead; pTex; pTex = pTex->next) {
+            BSGraphics::Texture *prenderer = pTex->rendererTexture;
+            if (prenderer && pTex->TestFlag(NiTexture::kVisited) != TextureUpdateStage_bRoundToggleS &&
+                pTex->TestFlag(NiTexture::kWantDegrade) && !pTex->TestFlag(NiTexture::kQueued) &&
+                !pTex->TestFlag(NiTexture::kLocked) && prenderer->ucDegradeLevel < 3) {
+                if (!BSTextureStreamer::TryAddToBatch(*TextureUpdateStage_pCurTextureBatch, pTex, &TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, 3)) {
                     TextureUpdateStage_bBatchSubmitted |= BSTextureStreamer::SubmitBatch(*TextureUpdateStage_pCurTextureBatch);
-                    eResult = BSVisit::Stop;
+                    eres = BSVisit::Stop;
                     break;
                 }
-                if (bLowMemory)
-                    ptexture->desiredDegradeLevel = 3;
-                ptexture->SetFlag(NiTexture::kQueued);
-            } else if (prenderer && ptexture->TestFlag(NiTexture::kVisited) != TextureUpdateStage_bRoundToggleS &&
-                       !ptexture->TestFlag(NiTexture::kWantDegrade) && !ptexture->TestFlag(NiTexture::kQueued) &&
-                       !ptexture->TestFlag(NiTexture::kLocked) && prenderer->ucDegradeLevel > 0) {
-                if (!BSTextureStreamer::TryAddToBatch(*TextureUpdateStage_pCurTextureBatch, ptexture, &TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, 0)) {
+                if (ballowdegrade)
+                    pTex->desiredDegradeLevel = 3;
+                pTex->SetFlag(NiTexture::kQueued);
+            } else if (prenderer && pTex->TestFlag(NiTexture::kVisited) != TextureUpdateStage_bRoundToggleS &&
+                       !pTex->TestFlag(NiTexture::kWantDegrade) && !pTex->TestFlag(NiTexture::kQueued) &&
+                       !pTex->TestFlag(NiTexture::kLocked) && prenderer->ucDegradeLevel > 0) {
+                if (!BSTextureStreamer::TryAddToBatch(*TextureUpdateStage_pCurTextureBatch, pTex, &TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, 0)) {
                     TextureUpdateStage_bBatchSubmitted |= BSTextureStreamer::SubmitBatch(*TextureUpdateStage_pCurTextureBatch);
-                    eResult = BSVisit::Stop;
+                    eres = BSVisit::Stop;
                     break;
                 }
-                ptexture->desiredDegradeLevel = 0;
-                ptexture->SetFlag(NiTexture::kQueued);
+                pTex->desiredDegradeLevel = 0;
+                pTex->SetFlag(NiTexture::kQueued);
             }
         }
     }
-    return eResult;
+    return eres;
 }
 }   // namespace ns_ProcessObjectsDetached_Run
 

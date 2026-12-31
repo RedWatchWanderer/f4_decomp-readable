@@ -93,9 +93,9 @@ public:
 
 void BGSEquipType::BGSEquipType_CopyComponent(BaseFormComponent* apCopyFC)
 {
-    BGSEquipType* type = dynamic_cast<BGSEquipType*>(apCopyFC);
-    if (type)
-        SetEquipSlot(type->GetEquipSlot(0));
+    BGSEquipType* pcopy = dynamic_cast<BGSEquipType*>(apCopyFC);
+    if (pcopy)
+        SetEquipSlot(pcopy->GetEquipSlot(0));
 }
 }   // namespace ns_BGSEquipType_CopyComponent
 
@@ -163,9 +163,9 @@ public:
 void* BGSEquipType_GetEquipSlotForForm(TESForm* apForm, TESForm* apData)
 {
     void* result = 0;
-    BGSEquipType* equipType = BGSEquipType::GetFormAsEquipType(apForm);
-    if (equipType)
-        result = equipType->GetEquipSlot(apData);
+    BGSEquipType* ptype = BGSEquipType::GetFormAsEquipType(apForm);
+    if (ptype)
+        result = ptype->GetEquipSlot(apData);
     return result;
 }
 }   // namespace ns_BGSEquipType_GetEquipSlotForForm

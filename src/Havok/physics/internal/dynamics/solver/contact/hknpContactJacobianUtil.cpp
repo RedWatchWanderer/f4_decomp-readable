@@ -93,14 +93,14 @@ extern uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 uint32_t hknpContactJacobianUtil_getShapeKeyB(int solverType,int64_t jac)
 {
   uint64_t jacModHdr;
-  int64_t jacModMfoldData;
+  int64_t jm;
 
   if (solverType == 1) {
     return *(uint32_t *)(jac + 0x14);
   }
   jacModHdr = hknpStreamContactJacobianUtil_getJacModHdr((uint64_t)(jac));
-  jacModMfoldData = hknpStreamContactJacobianUtil_getJacModMfoldData((uint64_t)(jacModHdr));
-  return *(uint32_t *)(jacModMfoldData + 4);
+  jm = hknpStreamContactJacobianUtil_getJacModMfoldData((uint64_t)(jacModHdr));
+  return *(uint32_t *)(jm + 4);
 }
 
 // @f4 0x1418945f0  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:321
@@ -352,10 +352,10 @@ void hknpContactJacobianUtil_scaleEffectiveMass(int32_t mode, void* object, floa
 {
     if (mode == 1)
     {
-        __declspec(align(16)) float values[4];
+        __declspec(align(16)) float effMassVect[4];
         __m128 v = _mm_set1_ps(value);
-        _mm_store_ps(values, v);
-        hknpMxContactJacobianUtil_scaleEffectiveMass(object, 0, values);
+        _mm_store_ps(effMassVect, v);
+        hknpMxContactJacobianUtil_scaleEffectiveMass(object, 0, effMassVect);
     }
     else
     {
@@ -371,10 +371,10 @@ void hknpContactJacobianUtil_scalePenetrations(int32_t mode, void* object, float
 {
     if (mode == 1)
     {
-        __declspec(align(16)) float values[4];
+        __declspec(align(16)) float rhsScaleVect[4];
         __m128 v = _mm_set1_ps(value);
-        _mm_store_ps(values, v);
-        hknpMxContactJacobianUtil_scalePenetrations(object, 0, values);
+        _mm_store_ps(rhsScaleVect, v);
+        hknpMxContactJacobianUtil_scalePenetrations(object, 0, rhsScaleVect);
     }
     else
     {

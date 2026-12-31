@@ -182,11 +182,11 @@ extern char* nsUIUtils_pModdedInstanceData;
 void ExamineMenu_ModdedItemHasKeyword(char* apKeyword)
 {
     char* value1 = nsUIUtils_pModdedObject;
-    char* result2 = BGSKeywordForm_GetFormAsKeywordForm(value1);
-    if (result2 != 0) {
+    char* pkeyworddata = BGSKeywordForm_GetFormAsKeywordForm(value1);
+    if (pkeyworddata != 0) {
         char* value3 = nsUIUtils_pModdedInstanceData;
-        char* value4 = *reinterpret_cast<char**>((result2 + 0x8));
-        (*reinterpret_cast<void (***)(char*, char*, char*)>((result2 + 0x8)))[1]((result2 + 0x8), apKeyword, value3);
+        char* value4 = *reinterpret_cast<char**>((pkeyworddata + 0x8));
+        (*reinterpret_cast<void (***)(char*, char*, char*)>((pkeyworddata + 0x8)))[1]((pkeyworddata + 0x8), apKeyword, value3);
     }
 }
 }   // namespace ns_ExamineMenu_ModdedItemHasKeyword
@@ -5796,18 +5796,18 @@ uint64_t BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_aaf486ae(uint64_t, ui
 uint32_t ExamineMenu_lambda_7d93f1b6_operator_call(uint64_t self, uint64_t arData)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arData);
-    const uint64_t callResult1 = BGSObjectInstanceExtra_GetModFromID(value1);
-    if (!(callResult1 == 0)) {
+    const uint64_t pmod = BGSObjectInstanceExtra_GetModFromID(value1);
+    if (!(pmod == 0)) {
         const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arData + 0x6);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
         if (!(value3 != 0)) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
             const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value5);
             if (!(value6 == 0)) {
-                const uint32_t value7 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x10);
+                const uint32_t value7 = *reinterpret_cast<const uint32_t*>(pmod + 0x10);
                 if (!((static_cast<uint8_t>((value7 >> 7)) & 1) != 0)) {
                     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value4 + 0x8);
-                    const uint64_t callResult2 = TESForm_GetFormComponent_2(callResult1, 0x41505041, value4);
+                    const uint64_t callResult2 = TESForm_GetFormComponent_2(pmod, 0x41505041, value4);
                     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value8);
                     *reinterpret_cast<uint64_t*>(value10) = callResult2;
                     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value8);
@@ -5822,7 +5822,7 @@ uint32_t ExamineMenu_lambda_7d93f1b6_operator_call(uint64_t self, uint64_t arDat
                 return BSContainer::Continue;
             }
             const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4 + 0x8);
-            const uint64_t callResult2 = TESForm_GetFormComponent_2(callResult1, 0x41505041, value4);
+            const uint64_t callResult2 = TESForm_GetFormComponent_2(pmod, 0x41505041, value4);
             const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value7);
             *reinterpret_cast<uint64_t*>(value9) = callResult2;
             const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value7);
@@ -5893,11 +5893,11 @@ struct EntryVisitor
 
 int EntryVisitor::ExamineMenu_lambda_a687f2d4_operator_call(const Entry* arData)
 {
-    int result = 1;
-    TESForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
-    if (form)
-        result = context->Visit(form, arData);
-    return result;
+    int eres = 1;
+    TESForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    if (pmod)
+        eres = context->Visit(pmod, arData);
+    return eres;
 }
 }   // namespace ns_ExamineMenu_lambda_a687f2d4_operator_call
 
@@ -5951,11 +5951,11 @@ struct EntryVisitor
 
 int32_t EntryVisitor::ExamineMenu_lambda_ad144527_operator_call(const Entry* arData)
 {
-    int32_t result = 1;
-    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
-    if (form)
-        result = context->Visit(form, arData);
-    return result;
+    int32_t eres = 1;
+    LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    if (pmod)
+        eres = context->Visit(pmod, arData);
+    return eres;
 }
 }   // namespace ns_ExamineMenu_lambda_ad144527_operator_call
 
@@ -5973,20 +5973,20 @@ struct ObservedLayout2 {
 uint32_t ExamineMenu_lambda_ba38413a_operator_call(uint64_t self, const ObservedLayout2* arData)
 {
     const uint32_t value131 = arData->field0;
-    const uint64_t callResult181 = BGSObjectInstanceExtra_GetModFromID(value131);
-    if (!(callResult181 == 0)) {
+    const uint64_t pmod = BGSObjectInstanceExtra_GetModFromID(value131);
+    if (!(pmod == 0)) {
         const uint8_t value311 = arData->field6;
         const uint64_t value351 = *reinterpret_cast<const uint64_t*>(self);
         if (!(value311 != 0)) {
             const uint64_t value401 = *reinterpret_cast<const uint64_t*>(value351);
             const uint8_t value431 = *reinterpret_cast<const uint8_t*>(value401);
             if (!(value431 == 0)) {
-                const uint32_t value481 = *reinterpret_cast<const uint32_t*>(callResult181 + 0x10);
+                const uint32_t value481 = *reinterpret_cast<const uint32_t*>(pmod + 0x10);
                 if (!((static_cast<uint8_t>((value481 >> 7)) & 1) != 0)) {
                     const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value351 + 0x8);
                     const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value591);
                     const uint64_t value661 = *reinterpret_cast<const uint64_t*>(value631);
-                    if (!(callResult181 != value661)) {
+                    if (!(pmod != value661)) {
                         const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value591 + 0x8);
                         const uint8_t value751 = *reinterpret_cast<const uint8_t*>(value711);
                         const uint8_t value781 = arData->field5;
@@ -6018,7 +6018,7 @@ uint32_t ExamineMenu_lambda_ba38413a_operator_call(uint64_t self, const Observed
                 const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value351 + 0x8);
                 const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value591);
                 const uint64_t value661 = *reinterpret_cast<const uint64_t*>(value631);
-                if (!(callResult181 != value661)) {
+                if (!(pmod != value661)) {
                     const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value591 + 0x8);
                     const uint8_t value751 = *reinterpret_cast<const uint8_t*>(value711);
                     const uint8_t value781 = arData->field5;
@@ -6101,18 +6101,18 @@ struct LookupObject {
 // src: reasoned name
 int32_t ExamineMenu_lambda_1107c60e_operator_call(ChainOwner* self, LookupParam* arData)
 {
-    LookupObject* object = (LookupObject*)BGSObjectInstanceExtra_GetModFromID(arData->id);
-    if (object != NULL) {
+    LookupObject* pmod = (LookupObject*)BGSObjectInstanceExtra_GetModFromID(arData->id);
+    if (pmod != NULL) {
         ChainHead* head = self->head;
         if (arData->field6 == 0) {
-            bool bit = ((object->state >> 7) & 1) != 0;
+            bool bit = ((pmod->state >> 7) & 1) != 0;
             if (head->flag->value != 0) {
                 if (bit)
                     return BSContainer::Continue;
             }
 
             ChainTail* tail = (ChainTail*)head->tail;
-            if (object != (LookupObject*)*tail->object)
+            if (pmod != (LookupObject*)*tail->object)
                 return BSContainer::Continue;
             if (arData->field5 != *tail->tag)
                 return BSContainer::Continue;
@@ -6178,11 +6178,11 @@ struct EntryVisitor
 
 int EntryVisitor::ExamineMenu_lambda_e785bbf9_operator_call(const Entry* arData)
 {
-    int result = 1;
-    TESForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
-    if (form)
-        result = context->Visit(form, arData);
-    return result;
+    int eres = 1;
+    TESForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    if (pmod)
+        eres = context->Visit(pmod, arData);
+    return eres;
 }
 }   // namespace ns_ExamineMenu_lambda_e785bbf9_operator_call
 
@@ -6193,12 +6193,12 @@ __int64 BGSObjectInstanceExtra_GetModFromID(int);
 // src: PC_PDB_2019 0x140b28f50 (a lambda's operator(); its type has no name to write here)
 int ExamineMenu_lambda_b79c7cef_operator_call(__int64 self, __int64 arData)
 {
-    int ret_p2;
+    int eres;
     __int64 v1004;
     unsigned int v1005;
     __int64 v1006;
     unsigned int v1007;
-    __int64 modFromID;
+    __int64 pmod;
     __int64 v1022;
     __int64 v1021;
 
@@ -6218,21 +6218,21 @@ int ExamineMenu_lambda_b79c7cef_operator_call(__int64 self, __int64 arData)
     v1005 = (unsigned int)(*(int*)((char*)((__int64)(arData))));
     v1006 = (__int64)((__int64)(arData));
     v1007 = (unsigned int)((int)1);
-    modFromID = (__int64)BGSObjectInstanceExtra_GetModFromID((int)((int)(v1005)));
+    pmod = (__int64)BGSObjectInstanceExtra_GetModFromID((int)((int)(v1005)));
 
-        if (modFromID != (__int64)0) {
+        if (pmod != (__int64)0) {
           __int64 v1028;
             v1021 = (__int64)(*(__int64*)((char*)(v1004)));
             if ((unsigned char)*(unsigned char*)((char*)(v1006) + 6) == (unsigned char)0) {
                 v1022 = (__int64)(*(__int64*)((char*)(v1021)));
                 if ((unsigned char)*(unsigned char*)((char*)(v1022)) != (unsigned char)0) {
-                    v1023 = (unsigned int)(*(int*)((char*)(modFromID) + 16));
+                    v1023 = (unsigned int)(*(int*)((char*)(pmod) + 16));
                     v1024 = (unsigned int)(v1023 >> (unsigned char)7);
                     t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(v1024));
                     if (t5 != (unsigned char)0) {
                         ;
         v1032 = (unsigned int)(v1007);
-        { ret_p2 = (int)((int)(v1032)); goto exit_p2;
+        { eres = (int)((int)(v1032)); goto exit_p2;
                     }
                 }
                 }
@@ -6240,7 +6240,7 @@ int ExamineMenu_lambda_b79c7cef_operator_call(__int64 self, __int64 arData)
                 auto t1 = *(__int64*)((char*)(v1021) + 8);
                 v1025 = (__int64)(t1);
               }
-                if (modFromID == (__int64)*(__int64*)((char*)(v1025))) {
+                if (pmod == (__int64)*(__int64*)((char*)(v1025))) {
                     v1026 = (__int64)(*(__int64*)((char*)(v1025) + 8));
                     v1027 = (unsigned int)(*(unsigned char*)((char*)(v1006) + 5));
                     if ((unsigned char)*(unsigned char*)((char*)(v1026)) == (unsigned char)(v1027)) {
@@ -6255,9 +6255,9 @@ int ExamineMenu_lambda_b79c7cef_operator_call(__int64 self, __int64 arData)
         }
     } while (0);
     v1032 = (unsigned int)(v1007);
-    ret_p2 = (int)((int)(v1032));
+    eres = (int)((int)(v1032));
     exit_p2:
-    return ret_p2;
+    return eres;
 }
 }   // namespace ns_ExamineMenu_lambda_b79c7cef_operator_call
 
@@ -6465,11 +6465,11 @@ struct EntryVisitor
 
 int32_t EntryVisitor::ExamineMenu_lambda_2100c132_operator_call(const Entry* arData)
 {
-    int32_t result = 1;
-    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
-    if (form)
-        result = context->Visit(form, arData);
-    return result;
+    int32_t eres = 1;
+    LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    if (pmod)
+        eres = context->Visit(pmod, arData);
+    return eres;
 }
 }   // namespace ns_ExamineMenu_lambda_2100c132_operator_call
 
@@ -6498,9 +6498,9 @@ struct Event
 
 int Handler::ExamineMenu_lambda_dd739411_operator_call(Event* arData)
 {
-    Form* form = BGSObjectInstanceExtra_GetModFromID(arData->formId);
-    if (form)
-        return target->ExamineMenu_lambda_7d3cd080_operator_call(form, arData);
+    Form* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formId);
+    if (pmod)
+        return target->ExamineMenu_lambda_7d3cd080_operator_call(pmod, arData);
     return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_dd739411_operator_call
@@ -10421,19 +10421,19 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_a687f2d4(BGSObjectInstanc
     Record* records;
     uint32_t count;
     Locate(stream, records, count);
-    for (uint32_t index = 0; index < count; ++index) {
-        Item* item = BGSObjectInstanceExtra_GetModFromID(records[index].id);
+    for (uint32_t i = 0; i < count; ++i) {
+        Item* item = BGSObjectInstanceExtra_GetModFromID(records[i].id);
         if (!item) {
             continue;
         }
         Handler* handler = arFunctor->handler;
-        if (records[index].skip != 0) {
+        if (records[i].skip != 0) {
             continue;
         }
         if (handler->settings->mode != 0 && item->IsHidden()) {
             continue;
         }
-        if (!ExamineMenu_lambda_26b7e685_operator_call(handler->target, item, records[index].arg1, records[index].arg2)) {
+        if (!ExamineMenu_lambda_26b7e685_operator_call(handler->target, item, records[i].arg1, records[i].arg2)) {
             break;
         }
     }
@@ -10759,9 +10759,9 @@ void BGSObjectInstanceExtra::ForEachModIndexData(const ExamineMenuModMatchLambda
     }
 
     const ModIndexData* entries = 0;
-    uint32_t count = 0;
-    pValues->GetBlock<ModIndexData>(0, entries, count);
-    for (uint32_t i = 0; i < count; ++i) {
+    uint32_t uimodcount = 0;
+    pValues->GetBlock<ModIndexData>(0, entries, uimodcount);
+    for (uint32_t i = 0; i < uimodcount; ++i) {
         BGSMod::Attachment::Mod* mod = GetModFromID(entries[i].modID);
         if (mod) {
             if (arFunctor(mod, entries[i]) == BSContainer::Stop) {
@@ -11013,7 +11013,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_dd739411(void* object, vo
 
     uint32_t count = 0;
     TableEntry* entries = 0;
-    uint32_t index;
+    uint32_t i;
 
     if (table->payload != 0)
     {
@@ -11042,9 +11042,9 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_dd739411(void* object, vo
     count = 0;
 
 scan:
-    for (index = 0; index < count; ++index)
+    for (i = 0; i < count; ++i)
     {
-        TableEntry* entry = &entries[index];
+        TableEntry* entry = &entries[i];
         void* record = BGSObjectInstanceExtra_GetModFromID(entry->formId);
         if (record != 0)
         {
@@ -11146,19 +11146,19 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_e785bbf9(BGSObjectInstanc
     Record* records;
     uint32_t count;
     Locate(stream, records, count);
-    for (uint32_t index = 0; index < count; ++index) {
-        Item* item = BGSObjectInstanceExtra_GetModFromID(records[index].id);
+    for (uint32_t i = 0; i < count; ++i) {
+        Item* item = BGSObjectInstanceExtra_GetModFromID(records[i].id);
         if (!item) {
             continue;
         }
         Handler* handler = arFunctor->handler;
-        if (records[index].skip != 0) {
+        if (records[i].skip != 0) {
             continue;
         }
         if (handler->settings->mode != 0 && item->IsHidden()) {
             continue;
         }
-        if (!ExamineMenu_lambda_f844683a_operator_call(handler->target, item, records[index].arg1, records[index].arg2)) {
+        if (!ExamineMenu_lambda_f844683a_operator_call(handler->target, item, records[i].arg1, records[i].arg2)) {
             break;
         }
     }
@@ -12254,10 +12254,10 @@ BSContainer::ForEachResult BGSMod::Container::BGSMod_Container_ForEachPropertyMo
     uint32_t uiModCount;
     GetChunk(1, pData, uiModCount);
     const Property::Mod* pMods = static_cast<const Property::Mod*>(pData);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t i = 0; eResult == BSContainer::kContinue && i < uiModCount; ++i)
-        eResult = arFunctor(pMods[i]);
-    return eResult;
+    BSContainer::ForEachResult eres = BSContainer::kContinue;
+    for (uint32_t i = 0; eres == BSContainer::kContinue && i < uiModCount; ++i)
+        eres = arFunctor(pMods[i]);
+    return eres;
 }
 }   // namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_220f705a
 
@@ -12494,11 +12494,11 @@ extern "C" void BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_In
 extern "C" int32_t SortedInsert_NiAVObject(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t index = FindFirstGreaterEqualSorted_NiAVObject_BGSKeyword_lambda_415acfef_bool(arArray, arValue, arFunctor, &local);
-    if (index != -1) {
-        BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Insert(arArray, (uint32_t)index, arValue);
+    int32_t uiindex = FindFirstGreaterEqualSorted_NiAVObject_BGSKeyword_lambda_415acfef_bool(arArray, arValue, arFunctor, &local);
+    if (uiindex != -1) {
+        BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Insert(arArray, (uint32_t)uiindex, arValue);
     }
-    return index;
+    return uiindex;
 }
 }   // namespace ns_SortedInsert_NiAVObject
 

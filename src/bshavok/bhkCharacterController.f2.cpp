@@ -121,11 +121,11 @@ float bhkCharacterController_ApplyRotationModifier(Object* object, float value, 
             step = remaining;
         float position = object->unknown30c;
         remaining -= delta;
-        float result = position * step + value;
+        float frot = position * step + value;
         position -= real_3d4ccccd;
         object->unknown310 = remaining;
         object->unknown30c = position;
-        return result;
+        return frot;
     }
     else
     {

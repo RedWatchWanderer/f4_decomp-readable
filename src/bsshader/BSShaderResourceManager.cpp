@@ -506,9 +506,9 @@ extern "C" bool BSGraphics_Renderer_ReadStreamingTextureData(void* data, void* i
 
 bool BSShaderResourceManager_ReadStreamingTextureData(void* context, NiTexture* apTexture)
 {
-    void* item = apTexture->pRendererTexture;
-    if (item != nullptr)
-        return BSGraphics_Renderer_ReadStreamingTextureData(BSGraphics_gRenderer, item);
+    void* ptex = apTexture->pRendererTexture;
+    if (ptex != nullptr)
+        return BSGraphics_Renderer_ReadStreamingTextureData(BSGraphics_gRenderer, ptex);
     return false;
 }
 }   // namespace ns_BSShaderResourceManager_ReadStreamingTextureData
@@ -533,12 +533,12 @@ bool BSGraphics_Renderer_CreateStreamingTextureArraySlice(BSRenderState* state, 
 // the work under the geometry's mode on the shared render state, then resets the mode; false without render data.
 bool BSShaderResourceManager_CreateStreamingTextureArraySlice(BSShaderResourceManager* manager, NiTexture* apTexture, void* apUserDataIn, void* apUserDataOut, uint32_t auiSlice)
 {
-    void* renderData = apTexture->pRendererTexture;
-    if (renderData) {
+    void* ptex = apTexture->pRendererTexture;
+    if (ptex) {
         BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, apTexture->DesiredDegradeLevel);
-        bool result = BSGraphics_Renderer_CreateStreamingTextureArraySlice(&BSGraphics_gRenderer, renderData, apUserDataIn, apUserDataOut, auiSlice);
+        bool bresult = BSGraphics_Renderer_CreateStreamingTextureArraySlice(&BSGraphics_gRenderer, ptex, apUserDataIn, apUserDataOut, auiSlice);
         BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, 0);
-        return result;
+        return bresult;
     }
     return false;
 }
@@ -564,9 +564,9 @@ struct BSShaderResourceManager
 
 bool BSShaderResourceManager::BSShaderResourceManager_ReadStreamingTextureDataToArraySlice(const NiTexture* apTexture) const
 {
-    void* key = apTexture->pRendererTexture;
-    if (key)
-        return BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(BSGraphics_gRenderer, key);
+    void* ptex = apTexture->pRendererTexture;
+    if (ptex)
+        return BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(BSGraphics_gRenderer, ptex);
     return false;
 }
 }   // namespace ns_BSShaderResourceManager_ReadStreamingTextureDataToArraySlice
@@ -732,34 +732,34 @@ Texture* BSGraphics_Renderer_TextureDegrade(BSSpinLock* lock, Texture* holder, u
 
 bool BSShaderResourceManager_UpdateTextureToDesiredMipLevel(BSShaderResourceManager* self, NiTexture* entry, unsigned int& aruiOldLevel) {
     uint32_t* out = &aruiOldLevel;
-    Texture* holder = entry->pRendererTexture;
+    Texture* pbsgtex = entry->pRendererTexture;
     uint8_t wanted = entry->DesiredDegradeLevel;
-    uint32_t level = holder->level;
-    bool result;
-    if (level > wanted) {
+    uint32_t uidegradeLevel = pbsgtex->level;
+    bool bresult;
+    if (uidegradeLevel > wanted) {
         Texture* replacement = nullptr;
-        result = BSGraphics_Renderer_TextureUpgrade(&BSGraphics_gRenderer, holder, wanted, (entry->uiFlags >> 7) & 1, &replacement);
+        bresult = BSGraphics_Renderer_TextureUpgrade(&BSGraphics_gRenderer, pbsgtex, wanted, (entry->uiFlags >> 7) & 1, &replacement);
         entry->uiFlags &= ~0x80u;
-        if (replacement != holder) {
+        if (replacement != pbsgtex) {
             entry->pRendererTexture = replacement;
-            BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, holder);
+            BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, pbsgtex);
         }
-        if (!result) {
+        if (!bresult) {
             entry->uiFlags &= ~0x10u;
         }
-    } else if (level < wanted) {
-        Texture* replacement = BSGraphics_Renderer_TextureDegrade(&BSGraphics_gRenderer, holder, wanted, false);
-        if (replacement != holder) {
+    } else if (uidegradeLevel < wanted) {
+        Texture* replacement = BSGraphics_Renderer_TextureDegrade(&BSGraphics_gRenderer, pbsgtex, wanted, false);
+        if (replacement != pbsgtex) {
             entry->pRendererTexture = replacement;
-            BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, holder);
+            BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, pbsgtex);
         }
         entry->uiFlags &= ~0x10u;
-        result = true;
+        bresult = true;
     } else {
-        result = false;
+        bresult = false;
     }
-    *out = level;
-    return result;
+    *out = uidegradeLevel;
+    return bresult;
 }
 }   // namespace ns_BSShaderResourceManager_UpdateTextureToDesiredMipLevel
 
@@ -876,39 +876,39 @@ class BSShaderResourceManager : public IRendererResourceManager {
 bool BSShaderResourceManager::UpdateStreamingTextureToDesiredMipLevel(NiTexture* apTexture,
     unsigned int& aruiOldLevel, void* apUserData0, void* apUserData1)
 {
-    BSGraphics::Texture* pOldTexture = apTexture->pRendererTexture;
+    BSGraphics::Texture* pbsgtex = apTexture->pRendererTexture;
     unsigned int uiDesiredLevel = apTexture->DesiredDegradeLevel;
-    unsigned int uiOldLevel = pOldTexture->ucDegradeLevel;
-    bool bDone = false;
+    unsigned int uidegradeLevel = pbsgtex->ucDegradeLevel;
+    bool bresult = false;
 
-    if (uiOldLevel > uiDesiredLevel) {
+    if (uidegradeLevel > uiDesiredLevel) {
         BSGraphics::Texture* pnewbsgtex = NULL;
-        bDone = BSGraphics_gRenderer.StreamingTextureUpgrade(pOldTexture, uiDesiredLevel,
+        bresult = BSGraphics_gRenderer.StreamingTextureUpgrade(pbsgtex, uiDesiredLevel,
             ((apTexture->uiFlags >> 7) & 1) != 0, pnewbsgtex,
             (BSTextureStreamer::ChunkDesc*)apUserData0,
             *(BSTextureStreamer::ChunkReadDesc*)apUserData1);
         apTexture->uiFlags &= ~0x80;  // meaning unknown
-        if (pnewbsgtex != pOldTexture) {
+        if (pnewbsgtex != pbsgtex) {
             apTexture->pRendererTexture = pnewbsgtex;
-            BSGraphics_gRenderer.DecRef(pOldTexture);
+            BSGraphics_gRenderer.DecRef(pbsgtex);
         }
-        if (!bDone)
+        if (!bresult)
             apTexture->uiFlags &= ~NiTexture::STREAMING_PENDING;
-    } else if (uiOldLevel < uiDesiredLevel) {
-        BSGraphics::Texture* pnewbsgtex = BSGraphics_gRenderer.TextureDegrade(pOldTexture, uiDesiredLevel, false);
-        if (pnewbsgtex != pOldTexture) {
+    } else if (uidegradeLevel < uiDesiredLevel) {
+        BSGraphics::Texture* pnewbsgtex = BSGraphics_gRenderer.TextureDegrade(pbsgtex, uiDesiredLevel, false);
+        if (pnewbsgtex != pbsgtex) {
             apTexture->pRendererTexture = pnewbsgtex;
-            BSGraphics_gRenderer.DecRef(pOldTexture);
+            BSGraphics_gRenderer.DecRef(pbsgtex);
         }
-        bDone = pOldTexture->ucDegradeLevel == uiDesiredLevel;
-        if (!bDone)
+        bresult = pbsgtex->ucDegradeLevel == uiDesiredLevel;
+        if (!bresult)
             apTexture->uiFlags |= NiTexture::STREAMING_PENDING;
         else
             apTexture->uiFlags &= ~NiTexture::STREAMING_PENDING;
     }
 
-    aruiOldLevel = uiOldLevel;
-    return bDone;
+    aruiOldLevel = uidegradeLevel;
+    return bresult;
 }
 }   // namespace ns_BSShaderResourceManager_UpdateStreamingTextureToDesiredMipLevel
 
@@ -920,12 +920,12 @@ extern unsigned char BSGraphics_gRenderer[];
 
 void BSShaderResourceManager_FinishStreamingTextureUpgade(uint64_t self, uint64_t apTexture)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apTexture + 0x38);
-    if (value1 == 0) {
+    const uint64_t ptex = *reinterpret_cast<const uint64_t*>(apTexture + 0x38);
+    if (ptex == 0) {
         *reinterpret_cast<uint32_t*>(apTexture + 0x18) = (*reinterpret_cast<const uint32_t*>(apTexture + 0x18) & 0xffffffefu);
         return;
     }
-    BSGraphics_Renderer_FinishStreamingTextureUpgrade(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value1);
+    BSGraphics_Renderer_FinishStreamingTextureUpgrade(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), ptex);
     *reinterpret_cast<uint32_t*>(apTexture + 0x18) = (*reinterpret_cast<const uint32_t*>(apTexture + 0x18) & 0xffffffefu);
     return;
 }

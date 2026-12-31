@@ -451,14 +451,14 @@ namespace BSJobs
 // src: PC_PDB_2019 0x141b50790
 unsigned int BSJobs::CountSetBits(unsigned __int64 bitMask)
 {
-    unsigned int count = 0;
-    unsigned __int64 mask = 0x8000000000000000ULL;
+    unsigned int bitSetCount = 0;
+    unsigned __int64 bitTest = 0x8000000000000000ULL;
     for (int i = 0; i < 64; ++i)
     {
-        count += ((bitMask & mask) != 0);
-        mask >>= 1;
+        bitSetCount += ((bitMask & bitTest) != 0);
+        bitTest >>= 1;
     }
-    return count;
+    return bitSetCount;
 }
 }   // namespace ns_BSJobs_CountSetBits
 
@@ -2127,18 +2127,18 @@ namespace BSJobs
     // src: PC_PDB_2019 0x141b52bf0
     void JobThread::SubmitRingBuffer::AdvanceCursor()
     {
-        uint64_t cursor = Cursor.Value;
+        uint64_t witness = Cursor.Value;
         uint64_t committed = Committed;
-        uint64_t old = cursor;
-        uint64_t next = cursor + 1;
-        while ((cursor & 0xff) != (committed & 0xff) && BufferA[cursor & 0xff].uiState == 0) {
-            cursor = Cursor.CompareAndSwap(next, cursor);
+        uint64_t curr = witness;
+        uint64_t next = witness + 1;
+        while ((witness & 0xff) != (committed & 0xff) && BufferA[witness & 0xff].uiState == 0) {
+            witness = Cursor.CompareAndSwap(next, witness);
             committed = Committed;
-            if (cursor == old) {
-                cursor = next;
+            if (witness == curr) {
+                witness = next;
             }
-            old = cursor;
-            next = cursor + 1;
+            curr = witness;
+            next = witness + 1;
         }
     }
 }
@@ -3309,21 +3309,21 @@ namespace BSJobs
 bool BSJobs::JobThread::SubmitRingBuffer::TrySubmit(const SubmitJobDesc& arDesc, int aToConsume)
 {
     AdvanceCursor();
-    unsigned __int64 claimed = Claimed.Value;
+    unsigned __int64 witness = Claimed.Value;
     unsigned __int64 cursor = Cursor.Value;
-    unsigned __int64 next = claimed + 1;
+    unsigned __int64 next = witness + 1;
     bool bSubmitted = false;
-    unsigned __int64 expected = claimed;
+    unsigned __int64 curr = witness;
     while (!bSubmitted && static_cast<unsigned char>(cursor ^ next) != 0)
     {
-        claimed = Claimed.CompareAndSwap(next, claimed);
-        bSubmitted = (claimed == expected);
+        witness = Claimed.CompareAndSwap(next, witness);
+        bSubmitted = (witness == curr);
         if (bSubmitted)
         {
             Desc desc(arDesc, aToConsume);
-            BufferA[expected & 0xFF] = desc;
+            BufferA[curr & 0xFF] = desc;
             _mm_mfence();
-            while (Committed != expected)
+            while (Committed != curr)
             {
                 SwitchToThread();
             }
@@ -3335,8 +3335,8 @@ bool BSJobs::JobThread::SubmitRingBuffer::TrySubmit(const SubmitJobDesc& arDesc,
             AdvanceCursor();
         }
         cursor = Cursor.Value;
-        expected = claimed;
-        next = claimed + 1;
+        curr = witness;
+        next = witness + 1;
     }
     return bSubmitted;
 }

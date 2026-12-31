@@ -496,9 +496,9 @@ extern uint8_t ImageSpaceEffectVLS_bEnable;
 
 uint32_t ImageSpaceEffectVLS_SetEnabled(uint8_t value)
 {
-    uint8_t previous = ImageSpaceEffectVLS_bEnable;
+    uint8_t ret = ImageSpaceEffectVLS_bEnable;
     ImageSpaceEffectVLS_bEnable = value;
-    return previous;
+    return ret;
 }
 
 // @f4 0x1428d8cc0

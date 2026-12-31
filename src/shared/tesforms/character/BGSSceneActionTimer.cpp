@@ -1942,7 +1942,7 @@ struct HashTable
 HashSlot* HashTable::BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer(HashSlot* apTable)
 {
     const uint32_t available = freeCount;
-    HashSlot* result = 0;
+    HashSlot* presult = 0;
     if (available)
     {
         const uint32_t mask = capacity - 1;
@@ -1952,13 +1952,13 @@ HashSlot* HashTable::BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer(HashS
             const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
             cursor = index;
             nextFree = static_cast<uint32_t>(cursor);
-            HashSlot* slot = apTable + index;
-            result = slot->next == 0 ? slot : result;
+            HashSlot* pentry = apTable + index;
+            presult = pentry->next == 0 ? pentry : presult;
         }
-        while (!result);
+        while (!presult);
         freeCount = available - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer
 
@@ -2429,12 +2429,12 @@ namespace
 
     bool SceneActionResultsCallBack::Save(BSStorage& arkStorage) const
     {
-        bool bSaved = REFREventCallbacks::IEventCallback::Save(arkStorage);
+        bool bretVal = REFREventCallbacks::IEventCallback::Save(arkStorage);
 
         BGSNumericIDIndex formIDIndex;
         formIDIndex.SetNumericID(uiFormID);
 
-        if (bSaved)
+        if (bretVal)
         {
             if (arkStorage.Write(3, reinterpret_cast<const unsigned char*>(&formIDIndex)) == 0)
             {

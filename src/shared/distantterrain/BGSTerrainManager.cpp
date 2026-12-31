@@ -217,9 +217,9 @@ struct BGSTerrainManager {
 void* BGSTerrainManager::GetDiffuseTextureForPoint(void* aPoint) {
     SearchNode* node = pRootNode;
     if (node) {
-        SearchNode* found = BGSTerrainNode_GetChunkForPoint(node, aPoint, false);
-        if (found) {
-            return BGSTerrainChunk_GetTexture(found, false);
+        SearchNode* pchunk = BGSTerrainNode_GetChunkForPoint(node, aPoint, false);
+        if (pchunk) {
+            return BGSTerrainChunk_GetTexture(pchunk, false);
         }
     }
     return nullptr;
@@ -245,8 +245,8 @@ unsigned int BGSTerrainManager::GetNormalTextureForPoint(unsigned __int64 aPoint
 	unsigned __int64 u102 = pRootNode;
 	if (u102)
 	{
-	unsigned __int64 chunkForPoint = BGSTerrainNode_GetChunkForPoint(u102, aPoint, 0);
-	unsigned __int64 v1 = chunkForPoint;
+	unsigned __int64 pchunk = BGSTerrainNode_GetChunkForPoint(u102, aPoint, 0);
+	unsigned __int64 v1 = pchunk;
 	if (v1)
 	{
 	return BGSTerrainChunk_GetTexture(v1, BGSTerrainChunk::CHUNK_TEXTURE_NORMAL);
@@ -404,11 +404,11 @@ void BGSTerrainManager::UpdateTreeLOD(TESObjectCELL* source)
     if (!manager)
         return;
 
-    Result* result = (Result*)BGSTerrainNode_GetNodeForPoint(manager, &ix.point, iTreeLevel);
-    if (!result)
+    Result* pnode = (Result*)BGSTerrainNode_GetNodeForPoint(manager, &ix.point, iTreeLevel);
+    if (!pnode)
         return;
 
-    result->flags |= 0x2000;
+    pnode->flags |= 0x2000;
 
     TESObjectCELL_GetDataXandY(source, &ix, &iy);
     BGSTerrainManager_SetNeedsImmediateUpdate(this, &ix, &iy);
@@ -895,15 +895,15 @@ void BGSTerrainManager::BGSTerrainManager_RecomputeQuickCullData(const NiCamera*
     const Vector3 worldDirection = camera->forward.xyz();
     float nearWidth = slope * nearPlane;
     float farWidth = slope * farPlane;
-    NiPoint2 position(worldPosition);
+    NiPoint2 pos2d(worldPosition);
     NiPoint2 right2d(camera->right.x, camera->right.y);
-    NiPoint2 forward(worldDirection);
-    NiPoint2 nearCenter = position + forward * nearPlane;
-    NiPoint2 farCenter = position + forward * farPlane;
-    nearRight = nearCenter + right2d * nearWidth;
-    nearLeft = nearCenter + right2d * -nearWidth;
-    farRight = farCenter + right2d * farWidth;
-    farLeft = farCenter + right2d * -farWidth;
+    NiPoint2 dir2d(worldDirection);
+    NiPoint2 posnear = pos2d + dir2d * nearPlane;
+    NiPoint2 posfar = pos2d + dir2d * farPlane;
+    nearRight = posnear + right2d * nearWidth;
+    nearLeft = posnear + right2d * -nearWidth;
+    farRight = posfar + right2d * farWidth;
+    farLeft = posfar + right2d * -farWidth;
 }
 }   // namespace ns_BGSTerrainManager_RecomputeQuickCullData
 
@@ -998,13 +998,13 @@ struct BlockAllocatorState {
 // src: reasoned name; reserves one fixed-size block within the allocator bounds.
 void* BlockAllocatorState::AllocateFixedBlock()
 {
-    void* result = 0;
-    uintptr_t next = cursor + 320;
-    if (next <= limit) {
-        result = reinterpret_cast<void*>(cursor);
-        cursor = next;
+    void* pcurr = 0;
+    uintptr_t pnext = cursor + 320;
+    if (pnext <= limit) {
+        pcurr = reinterpret_cast<void*>(cursor);
+        cursor = pnext;
     }
-    return result;
+    return pcurr;
 }
 }   // namespace ns_BGSTerrainManager_AllotChildNodes
 
@@ -1280,25 +1280,25 @@ struct BGSTerrainManager {
 
 uint8_t* BGSTerrainManager::InitChildNodeBuffer()
 {
-    uint32_t size = iRootLevel;
-    uint32_t cap = iMinLevel;
-    uint32_t d = 4;
-    uint32_t n = d - 3;
-    if (size > cap) {
+    uint32_t uilevel = iRootLevel;
+    uint32_t uiend = iMinLevel;
+    uint32_t uifourToI = 4;
+    uint32_t uitotal = uifourToI - 3;
+    if (uilevel > uiend) {
         do {
-            n += d;
-            size >>= 1;
-            d <<= 2;
-        } while (size > cap);
+            uitotal += uifourToI;
+            uilevel >>= 1;
+            uifourToI <<= 2;
+        } while (uilevel > uiend);
     }
-    uiTotalChildNodes = n;
-    uint32_t bytes = n * 5 * 16;
+    uiTotalChildNodes = uitotal;
+    uint32_t bytes = uitotal * 5 * 16;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    uint8_t* p = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
-    pChildNodeBufferStart = p;
-    pChildNodeBufferCurr = p + 0x50;
-    pChildNodeBufferEnd = p + bytes;
-    return p;
+    uint8_t* pbuffer = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    pChildNodeBufferStart = pbuffer;
+    pChildNodeBufferCurr = pbuffer + 0x50;
+    pChildNodeBufferEnd = pbuffer + bytes;
+    return pbuffer;
 }
 }   // namespace ns_BGSTerrainManager_InitChildNodeBuffer
 
@@ -1332,12 +1332,12 @@ struct PoolOwner {
 void PoolOwner::FreeEntries()
 {
     if (entries) {
-        PoolEntry* end = entriesEnd;
-        PoolEntry* entry = entries;
+        PoolEntry* pend = entriesEnd;
+        PoolEntry* p = entries;
         do {
-            entry->~PoolEntry();
-            ++entry;
-        } while (entry < end);
+            p->~PoolEntry();
+            ++p;
+        } while (p < pend);
         void* block = entries;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

@@ -18,50 +18,50 @@
 
 bool TESUseWeaponPackageData::Compare(TESPackageData* apCompare)
 {
-	TESUseWeaponPackageData* pCompare = dynamic_cast<TESUseWeaponPackageData*>(apCompare);
-	if (!pCompare)
+	TESUseWeaponPackageData* pcomp = dynamic_cast<TESUseWeaponPackageData*>(apCompare);
+	if (!pcomp)
 		return true;
-	if (pWeapon != pCompare->pWeapon)
+	if (pWeapon != pcomp->pWeapon)
 		return true;
 	if (pAttackTarget)
 	{
-		if (pAttackTarget->Compare(pCompare->pAttackTarget))
+		if (pAttackTarget->Compare(pcomp->pAttackTarget))
 			return true;
 	}
-	else if (pCompare->pAttackTarget)
+	else if (pcomp->pAttackTarget)
 	{
 		return true;
 	}
 	if (pTargetLocation)
 	{
-		if (pTargetLocation->Compare(pCompare->pTargetLocation))
+		if (pTargetLocation->Compare(pcomp->pTargetLocation))
 			return true;
 	}
-	else if (pCompare->pTargetLocation)
+	else if (pcomp->pTargetLocation)
 	{
 		return true;
 	}
-	if (bAlwaysHit != pCompare->bAlwaysHit)
+	if (bAlwaysHit != pcomp->bAlwaysHit)
 		return true;
-	if (bDoNoDamage != pCompare->bDoNoDamage)
+	if (bDoNoDamage != pcomp->bDoNoDamage)
 		return true;
-	if (bCrouch != pCompare->bCrouch)
+	if (bCrouch != pcomp->bCrouch)
 		return true;
-	if (bHoldFire != pCompare->bHoldFire)
+	if (bHoldFire != pcomp->bHoldFire)
 		return true;
-	if (bVolleyFire != pCompare->bVolleyFire)
+	if (bVolleyFire != pcomp->bVolleyFire)
 		return true;
-	if (bRepeatFire != pCompare->bRepeatFire)
+	if (bRepeatFire != pcomp->bRepeatFire)
 		return true;
-	if (sBurstCount != pCompare->sBurstCount)
+	if (sBurstCount != pcomp->sBurstCount)
 		return true;
-	if (sVolleyShotsMin != pCompare->sVolleyShotsMin)
+	if (sVolleyShotsMin != pcomp->sVolleyShotsMin)
 		return true;
-	if (sVolleyShotsMax != pCompare->sVolleyShotsMax)
+	if (sVolleyShotsMax != pcomp->sVolleyShotsMax)
 		return true;
-	if (fabsf(fVolleyWaitMin - pCompare->fVolleyWaitMin) > 0.01)
+	if (fabsf(fVolleyWaitMin - pcomp->fVolleyWaitMin) > 0.01)
 		return true;
-	if (fabsf(fVolleyWaitMax - pCompare->fVolleyWaitMax) > 0.01)
+	if (fabsf(fVolleyWaitMax - pcomp->fVolleyWaitMax) > 0.01)
 		return true;
 	else
 		return false;

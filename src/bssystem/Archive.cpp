@@ -36,22 +36,22 @@ extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* s1, const cha
 
 extern "C" int FindTexturePathOffset(const char* apPath, bool abStripTexture)
 {
-    const char* rbx = apPath;
+    const char* pp = apPath;
     if (apPath[1] == ':') {
-        rbx = apPath + 3;
+        pp = apPath + 3;
     }
-    if (*rbx == '\\') {
-        ++rbx;
+    if (*pp == '\\') {
+        ++pp;
     }
-    if (_strnicmp(rbx, "data\\", 5) == 0) {
-        rbx += 5;
+    if (_strnicmp(pp, "data\\", 5) == 0) {
+        pp += 5;
     }
     if (abStripTexture != 0) {
-        if (_strnicmp(rbx, "textures\\", 9) == 0) {
-            rbx += 9;
+        if (_strnicmp(pp, "textures\\", 9) == 0) {
+            pp += 9;
         }
     }
-    return static_cast<int>(rbx - apPath);
+    return static_cast<int>(pp - apPath);
 }
 }   // namespace ns_FindTexturePathOffset
 
@@ -90,8 +90,8 @@ extern const char str_spt[];  // 3-char extension
 // src: PC_PDB_2019 0x141b5a040
 void StandardizeModelPath(const char* apFileName, char* apStandardizedFileName, unsigned __int64 auiOutSize)
 {
-	size_t len = strlen(apFileName);
-	if (len > 3 && !_stricmp(apFileName + len - 3, str_spt)) {
+	size_t ilength = strlen(apFileName);
+	if (ilength > 3 && !_stricmp(apFileName + ilength - 3, str_spt)) {
 		strcpy_s(apStandardizedFileName, auiOutSize, "Trees");
 		strcat_s(apStandardizedFileName, auiOutSize, apFileName);
 	} else if (_strnicmp(apFileName, "meshes\\", 7)) {
@@ -127,12 +127,12 @@ void ArchiveManager_Init(bool abUseArchives, const char* apMasterFilePath, const
 
     if (apArchiveList != 0)
     {
-        size_t length = strlen(apArchiveList);
+        size_t ilistSize = strlen(apArchiveList);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* buffer = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, length + 1, 0, false);
+        void* buffer = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, ilistSize + 1, 0, false);
         ArchiveManager_sMasterArchiveList = buffer;
-        imp_strcpy_s((char*)buffer, length + 1, apArchiveList);
+        imp_strcpy_s((char*)buffer, ilistSize + 1, apArchiveList);
     }
     else
     {
@@ -179,9 +179,9 @@ void ArchiveManager_SetInvalidation(bool abInvalidate, const char* apInvalidatio
 {
 	ArchiveManager_bInvalidateOlderFiles = abInvalidate;
 	if (apInvalidationFile) {
-		size_t length = strlen(apInvalidationFile);
-		ArchiveManager_sArchiveInvalidationFile = static_cast<char*>(MemoryManager::GetSingleton().Allocate(length + 1, 0, false));
-		strcpy_s(ArchiveManager_sArchiveInvalidationFile, length + 1, apInvalidationFile);
+		size_t ilistSize = strlen(apInvalidationFile);
+		ArchiveManager_sArchiveInvalidationFile = static_cast<char*>(MemoryManager::GetSingleton().Allocate(ilistSize + 1, 0, false));
+		strcpy_s(ArchiveManager_sArchiveInvalidationFile, ilistSize + 1, apInvalidationFile);
 	}
 }
 }   // namespace ns_ArchiveManager_SetInvalidation
@@ -323,8 +323,8 @@ unsigned char ArchiveManager_CloseArchive(unsigned __int64 apArchiveName)
 	if ((unsigned int)exist)
 	{
 	unsigned __int64 archive = ArchiveManager_GetArchive(&pnewPath);
-	unsigned char removeArchive = ArchiveManager_RemoveArchive(archive);
-	return (unsigned char)removeArchive;
+	unsigned char bresult = ArchiveManager_RemoveArchive(archive);
+	return (unsigned char)bresult;
 	}
 	}
 	}
@@ -688,24 +688,24 @@ ARCHIVE_TYPE ArchiveManager::GetArchiveTypeFromFileExtension(const char* apExten
         apExtension += 2;
     }
 
-    unsigned int uiHalf;
-    unsigned int uiMid;
-    int iResult;
+    unsigned int ioffset;
+    unsigned int icurrent;
+    int icompare;
     do {
-        uiHalf = (uiHigh - uiLow) >> 1;
-        uiMid = uiHalf + uiLow;
-        iResult = _stricmp(apExtension, ArchiveManager_ArchiveTypeExtensionsMap[uiMid].acExtension);
-        if (iResult > 0) {
-            uiLow = uiMid;
-        } else if (iResult < 0) {
-            uiHigh = uiMid;
+        ioffset = (uiHigh - uiLow) >> 1;
+        icurrent = ioffset + uiLow;
+        icompare = _stricmp(apExtension, ArchiveManager_ArchiveTypeExtensionsMap[icurrent].acExtension);
+        if (icompare > 0) {
+            uiLow = icurrent;
+        } else if (icompare < 0) {
+            uiHigh = icurrent;
         } else {
             break;
         }
-    } while (uiHalf != 0);
+    } while (ioffset != 0);
 
-    if (iResult == 0) {
-        return ArchiveManager_ArchiveTypeExtensionsMap[uiMid].eType;
+    if (icompare == 0) {
+        return ArchiveManager_ArchiveTypeExtensionsMap[icurrent].eType;
     }
     return static_cast<ARCHIVE_TYPE>(0x100);
 }
@@ -2963,20 +2963,20 @@ static inline int CompareHashes(const BSHash* a, const BSHash* b)
 
 void QuickSortHashArray(BSHash** apHashArray, int aiLeft, int aiRight)
 {
-    int iLeftStart = aiLeft;
-    int iRightStart = aiRight;
+    int itempLeft = aiLeft;
+    int itempRight = aiRight;
     int iPivot = aiLeft;
-    BSHash* pPivot = apHashArray[iPivot];
+    BSHash* ppivot = apHashArray[iPivot];
     while (aiLeft < aiRight)
     {
-        while (CompareHashes(apHashArray[aiRight], pPivot) >= 0 && aiLeft < aiRight)
+        while (CompareHashes(apHashArray[aiRight], ppivot) >= 0 && aiLeft < aiRight)
             --aiRight;
         if (aiLeft != aiRight)
         {
             apHashArray[aiLeft] = apHashArray[aiRight];
             ++aiLeft;
         }
-        while (CompareHashes(apHashArray[aiLeft], pPivot) <= 0 && aiLeft < aiRight)
+        while (CompareHashes(apHashArray[aiLeft], ppivot) <= 0 && aiLeft < aiRight)
             ++aiLeft;
         if (aiLeft != aiRight)
         {
@@ -2984,10 +2984,10 @@ void QuickSortHashArray(BSHash** apHashArray, int aiLeft, int aiRight)
             --aiRight;
         }
     }
-    apHashArray[aiLeft] = pPivot;
+    apHashArray[aiLeft] = ppivot;
     iPivot = aiLeft;
-    aiLeft = iLeftStart;
-    aiRight = iRightStart;
+    aiLeft = itempLeft;
+    aiRight = itempRight;
     if (aiLeft < iPivot)
         QuickSortHashArray(apHashArray, aiLeft, iPivot - 1);
     if (aiRight > iPivot)

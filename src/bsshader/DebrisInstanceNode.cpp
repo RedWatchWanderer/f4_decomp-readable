@@ -477,29 +477,29 @@ inline NiColorA ToLinear(const NiColorA& color)
 void NVFlex::DebrisInstanceNode::CacheProperties()
 {
     BSGeometry* pGeometry = m_geom;
-    BSLightingShaderProperty* pProperty = (BSLightingShaderProperty*)(NiProperty*)pGeometry->spProperties[1];
-    BSLightingShaderMaterialBase* pMaterial = pProperty->pMaterial;
+    BSLightingShaderProperty* lightingProperty = (BSLightingShaderProperty*)(NiProperty*)pGeometry->spProperties[1];
+    BSLightingShaderMaterialBase* material = lightingProperty->pMaterial;
 
-    m_data.uvOffset = pMaterial->m_texCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer];
-    m_data.uvScale = pMaterial->m_texCoordScale[BSShaderManager_St_uiTextureTransformCurrentBuffer];
-    m_data.specular.b = pMaterial->m_specularB;
-    m_data.specular.a = pMaterial->m_specularA;
-    m_data.specular.r = pMaterial->m_specularR;
-    m_data.specular.g = (pProperty->ulFlags & 1) > 0 ? pMaterial->m_specularG : 0.0f;
+    m_data.uvOffset = material->m_texCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer];
+    m_data.uvScale = material->m_texCoordScale[BSShaderManager_St_uiTextureTransformCurrentBuffer];
+    m_data.specular.b = material->m_specularB;
+    m_data.specular.a = material->m_specularA;
+    m_data.specular.r = material->m_specularR;
+    m_data.specular.g = (lightingProperty->ulFlags & 1) > 0 ? material->m_specularG : 0.0f;
 
-    m_data.emissive.r = pProperty->GetEmitColor().r * pProperty->fEmitColorScale;
-    m_data.emissive.g = pProperty->GetEmitColor().g * pProperty->fEmitColorScale;
-    m_data.emissive.b = pProperty->GetEmitColor().b * pProperty->fEmitColorScale;
+    m_data.emissive.r = lightingProperty->GetEmitColor().r * lightingProperty->fEmitColorScale;
+    m_data.emissive.g = lightingProperty->GetEmitColor().g * lightingProperty->fEmitColorScale;
+    m_data.emissive.b = lightingProperty->GetEmitColor().b * lightingProperty->fEmitColorScale;
     m_data.emissive.a = 1.0f;
 
     m_data.emissive = ToLinear(m_data.emissive);
 
-    NiAlphaProperty* pAlpha = (NiAlphaProperty*)(NiProperty*)pGeometry->spProperties[0];
-    if (pAlpha != nullptr && pAlpha->GetAlphaTesting())
+    NiAlphaProperty* alphaProp = (NiAlphaProperty*)(NiProperty*)pGeometry->spProperties[0];
+    if (alphaProp != nullptr && alphaProp->GetAlphaTesting())
     {
         const float kAlphaScale = real_3b808081;
-        m_data.emissive.a = pAlpha->m_ucAlphaTestRef * kAlphaScale + real_3b80802c;
-        if (pAlpha->m_ucAlphaTestRef == 4)
+        m_data.emissive.a = alphaProp->m_ucAlphaTestRef * kAlphaScale + real_3b80802c;
+        if (alphaProp->m_ucAlphaTestRef == 4)
         {
             m_data.emissive.a += kAlphaScale;
         }

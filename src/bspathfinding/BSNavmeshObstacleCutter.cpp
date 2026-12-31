@@ -245,27 +245,27 @@ struct Segment {
 
 bool BSNavmeshObstacleCutter_Plane_GetIntersection(const Plane* plane, const Segment* arSegment, NiPoint3& arOutIntersection)
 {
-    NiPoint3 delta = arSegment->end - arSegment->start;
-    float distA = plane->normal.Dot(arSegment->start);
-    float distB = plane->normal.Dot(arSegment->end);
+    NiPoint3 dP = arSegment->end - arSegment->start;
+    float fdotP0N = plane->normal.Dot(arSegment->start);
+    float fdotP1N = plane->normal.Dot(arSegment->end);
 
-    if ((!(distA >= plane->distance) && distB > plane->distance) ||
-        (!(distB >= plane->distance) && distA > plane->distance))
+    if ((!(fdotP0N >= plane->distance) && fdotP1N > plane->distance) ||
+        (!(fdotP1N >= plane->distance) && fdotP0N > plane->distance))
     {
-        float denominator = plane->normal.x * delta.x
-                          + plane->normal.y * delta.y
-                          + plane->normal.z * delta.z;
-        float absDenominator = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(denominator), xmm_7fffffff7fffffff7fffffff7fffffff));
+        float fdotDPN = plane->normal.x * dP.x
+                          + plane->normal.y * dP.y
+                          + plane->normal.z * dP.z;
+        float absDenominator = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(fdotDPN), xmm_7fffffff7fffffff7fffffff7fffffff));
 
         if (absDenominator > real_3c23d70a)
         {
-            float t = (plane->distance - distA) / denominator;
+            float t = (plane->distance - fdotP0N) / fdotDPN;
 
             if (t >= 0.0f && !(t > real_3f800000))
             {
-                arOutIntersection.x = t * delta.x + arSegment->start.x;
-                arOutIntersection.y = t * delta.y + arSegment->start.y;
-                arOutIntersection.z = t * delta.z + arSegment->start.z;
+                arOutIntersection.x = t * dP.x + arSegment->start.x;
+                arOutIntersection.y = t * dP.y + arSegment->start.y;
+                arOutIntersection.z = t * dP.z + arSegment->start.z;
                 return true;
             }
         }
@@ -1416,11 +1416,11 @@ extern "C" void BSNavmesh_AddVertex(void* self, const float* vec);
 
 extern "C" void AddVertex(void* self, const float* vec)
 {
-    float tmp[3];
-    tmp[0] = vec[0];
-    tmp[1] = vec[1];
-    tmp[2] = vec[2];
-    BSNavmesh_AddVertex(self, tmp);
+    float newVert[3];
+    newVert[0] = vec[0];
+    newVert[1] = vec[1];
+    newVert[2] = vec[2];
+    BSNavmesh_AddVertex(self, newVert);
 }
 
 // @f4 0x14255fe30  bspathfinding/BSNavmeshObstacleCutter.cpp:87
@@ -3360,18 +3360,18 @@ struct ScatterTable
 
 ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BSNavmeshEdgeHandle(ScatterEntry* apTable)
 {
-	ScatterEntry* entry = 0;
+	ScatterEntry* presult = 0;
 	if (freeCount) {
 		uint32_t mask = capacity - 1;
 		do {
 			freeOffset = (freeOffset - 1) & mask;
-			ScatterEntry* candidate = apTable + freeOffset;
-			if (!candidate->next)
-				entry = candidate;
-		} while (!entry);
+			ScatterEntry* pentry = apTable + freeOffset;
+			if (!pentry->next)
+				presult = pentry;
+		} while (!presult);
 		--freeCount;
 	}
-	return entry;
+	return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshEdgeHandle
 

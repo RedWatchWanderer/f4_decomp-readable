@@ -3483,11 +3483,11 @@ struct EntryVisitor
 
 int EntryVisitor::ExtraDataList_lambda_1460dde6_operator_call(const FormEntry* arData)
 {
-    int result = 1;
-    Mod* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
-    if (form)
-        result = context->Visit(form, arData);
-    return result;
+    int eres = 1;
+    Mod* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    if (pmod)
+        eres = context->Visit(pmod, arData);
+    return eres;
 }
 }   // namespace ns_ExtraDataList_lambda_1460dde6_operator_call
 
@@ -3879,12 +3879,12 @@ void BSTBTreePolicy_ClearEachImpl_BSPointerHandle(NodeContainer* container, void
 	BSTBTreePolicy_ClearNode_BSPointerHandle(container, &container->root, arFunctor, abFreeMemory);
 	if (abFreeMemory)
 	{
-		ListNode* node = container->pending;
-		while (node)
+		ListNode* pavail = container->pending;
+		while (pavail)
 		{
-			ListNode* current = node;
-			node = node->next;
-			BSTObjectArenaScrapAlloc_Deallocate(container, current);
+			ListNode* pcurr = pavail;
+			pavail = pavail->next;
+			BSTObjectArenaScrapAlloc_Deallocate(container, pcurr);
 		}
 	}
 	container->count = 0;
@@ -4090,12 +4090,12 @@ void BSTSmallArray<HandleListEntry>::BSTArray_ConditionalRemove_ExtraLinkedRefCh
 
 void BSTArray_ConstructItems_BGSLocationRefType(BSTArrayHeapAllocator* allocator, uint32_t start, uint32_t count, const PointerEntry* value)
 {
-    PointerEntry* destination = static_cast<PointerEntry*>(allocator->data) + start;
+    PointerEntry* ploc = static_cast<PointerEntry*>(allocator->data) + start;
     if (count) {
         uint64_t remaining = count;
         do {
-            new (destination) PointerEntry(*value);
-            ++destination;
+            new (ploc) PointerEntry(*value);
+            ++ploc;
         } while (--remaining);
     }
 }
@@ -4105,12 +4105,12 @@ namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ConstructItems_NiAVObject
 
 void BSTArray_NiAVObject_BSTArrayHeapAllocator_ConstructItems_NiAVObject(BSTArrayHeapAllocator* allocator, uint32_t aiStartIndex, uint32_t aiCount, const PointerEntry* aP0)
 {
-    PointerEntry* destination = static_cast<PointerEntry*>(allocator->data) + aiStartIndex;
+    PointerEntry* ploc = static_cast<PointerEntry*>(allocator->data) + aiStartIndex;
     if (aiCount) {
         uint64_t remaining = aiCount;
         do {
-            new (destination) PointerEntry(*aP0);
-            ++destination;
+            new (ploc) PointerEntry(*aP0);
+            ++ploc;
         } while (--remaining);
     }
 }
@@ -4121,12 +4121,12 @@ namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ConstructItems_TESForm {
 
 void BSTArray_TESForm_BSTArrayHeapAllocator_ConstructItems_TESForm(BSTArrayHeapAllocator* allocator, uint32_t aiStartIndex, uint32_t aiCount, const PointerEntry* aP0)
 {
-    PointerEntry* destination = static_cast<PointerEntry*>(allocator->data) + aiStartIndex;
+    PointerEntry* ploc = static_cast<PointerEntry*>(allocator->data) + aiStartIndex;
     if (aiCount) {
         uint64_t remaining = aiCount;
         do {
-            new (destination) PointerEntry(*aP0);
-            ++destination;
+            new (ploc) PointerEntry(*aP0);
+            ++ploc;
         } while (--remaining);
     }
 }
@@ -4136,12 +4136,12 @@ void BSTArray_TESForm_BSTArrayHeapAllocator_ConstructItems_TESForm(BSTArrayHeapA
 
 void BSTArray_BGSKeyword_BSTArrayHeapAllocator_ConstructItems_BGSKeyword(BSTArrayHeapAllocator* allocator, uint32_t start, uint32_t count, const PointerEntry* value)
 {
-    PointerEntry* destination = static_cast<PointerEntry*>(allocator->data) + start;
+    PointerEntry* ploc = static_cast<PointerEntry*>(allocator->data) + start;
     if (count) {
         uint64_t remaining = count;
         do {
-            new (destination) PointerEntry(*value);
-            ++destination;
+            new (ploc) PointerEntry(*value);
+            ++ploc;
         } while (--remaining);
     }
 }
@@ -4181,9 +4181,9 @@ template<> template<>
 void BSTArray<FollowerInfo, BSTArrayHeapAllocator>::ConstructItems<const FollowerInfo&>(
     unsigned aiStartIndex, unsigned aiCount, const FollowerInfo& aP0)
 {
-    FollowerInfo* next = static_cast<FollowerInfo*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) FollowerInfo(aP0);
+    FollowerInfo* ploc = static_cast<FollowerInfo*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) FollowerInfo(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_ExtraFollower
 
@@ -5743,8 +5743,8 @@ void BGSObjectInstanceExtra::ForEachModIndexData(const FindModIndexFunctor& arFu
     if (pValues)
     {
         const ModIndexData* entries;
-        unsigned int count = pValues->GetBlock(0, entries);
-        for (unsigned int index = 0; index < count; ++index, ++entries)
+        unsigned int uimodcount = pValues->GetBlock(0, entries);
+        for (unsigned int i = 0; i < uimodcount; ++i, ++entries)
         {
             BGSMod::Attachment::Mod* mod = GetModFromID(entries->formID);
             if (mod && !arFunctor(mod, *entries))
@@ -5937,15 +5937,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSGodRays_TESForm_DefaultFormIDResolver_BGSGodRays(FormReference<BGSGodRays>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSGodRays*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSGodRays_TESForm_DefaultFormIDResolver_BGSGodRays
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -5975,15 +5975,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_TESObjectREFR(FormReference<TESObjectREFR>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<TESObjectREFR*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_TESObjectREFR
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -6014,15 +6014,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_TESWorldSpace(FormReference<TESWorldSpace>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<TESWorldSpace*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_TESWorldSpace
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -6680,12 +6680,12 @@ extern "C" char TESForm_RTTI_Type_Descriptor;
 extern "C" char BGSSoundCategory_RTTI_Type_Descriptor;
 uint8_t BGSLoadGameBuffer_LoadFormID_BGSSoundCategory(void* self, void** out)
 {
-    int x = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
-    void* p = TESForm_GetFormByNumericID(x);
+    int iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
+    void* p = TESForm_GetFormByNumericID(iformID);
     void* r = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &BGSSoundCategory_RTTI_Type_Descriptor, 0);
     *out = r;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSSoundCategory
 
@@ -6698,12 +6698,12 @@ extern "C" char TESForm_RTTI_Type_Descriptor;
 extern "C" char BGSSoundOutput_RTTI_Type_Descriptor;
 uint8_t BGSLoadGameBuffer_LoadFormID_BGSSoundOutput_ExtraDataList(void* self, void** out)
 {
-    int x = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
-    void* p = TESForm_GetFormByNumericID(x);
+    int iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
+    void* p = TESForm_GetFormByNumericID(iformID);
     void* r = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &BGSSoundOutput_RTTI_Type_Descriptor, 0);
     *out = r;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSSoundOutput_ExtraDataList
 
@@ -6716,12 +6716,12 @@ extern "C" char TESForm_RTTI_Type_Descriptor;
 extern "C" char AlchemyItem_RTTI_Type_Descriptor;
 uint8_t BGSLoadGameBuffer_LoadFormID_AlchemyItem(void* self, void** out)
 {
-    int x = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
-    void* p = TESForm_GetFormByNumericID(x);
+    int iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
+    void* p = TESForm_GetFormByNumericID(iformID);
     void* r = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &AlchemyItem_RTTI_Type_Descriptor, 0);
     *out = r;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_AlchemyItem
 
@@ -6736,10 +6736,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form ID from the save and resolves it to a dialogue branch (null when it is not one); returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_BGSDialogueBranch(LoadBuffer* buffer, BGSDialogueBranch** branch)
 {
-    uint32_t formID = 0;
-    bool read = BGSLoadGameBuffer_LoadFormID(buffer, &formID);
-    *branch = dynamic_cast<BGSDialogueBranch*>(TESForm_GetFormByNumericID(formID));
-    return read;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(buffer, &iformID);
+    *branch = dynamic_cast<BGSDialogueBranch*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSDialogueBranch
 
@@ -6752,10 +6752,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // src: RTTI (BGSEncounterZone): reads a form ID and resolves it to an encounter zone.
 bool ReadEncounterZone(void* stream, BGSEncounterZone** zone)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(stream, &formID);
-    *zone = dynamic_cast<BGSEncounterZone*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(stream, &iformID);
+    *zone = dynamic_cast<BGSEncounterZone*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSEncounterZone
 
@@ -6768,12 +6768,12 @@ extern "C" char TESForm_RTTI_Type_Descriptor;
 extern "C" char BGSLocation_RTTI_Type_Descriptor;
 uint8_t BGSLoadGameBuffer_LoadFormID_BGSLocation(void* self, void** out)
 {
-    int x = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
-    void* p = TESForm_GetFormByNumericID(x);
+    int iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
+    void* p = TESForm_GetFormByNumericID(iformID);
     void* r = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &BGSLocation_RTTI_Type_Descriptor, 0);
     *out = r;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSLocation
 
@@ -6786,12 +6786,12 @@ extern "C" char TESForm_RTTI_Type_Descriptor;
 extern "C" char BGSLocationRefType_RTTI_Type_Descriptor;
 uint8_t BGSLoadGameBuffer_LoadFormID_BGSLocationRefType(void* self, void** out)
 {
-    int x = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
-    void* p = TESForm_GetFormByNumericID(x);
+    int iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
+    void* p = TESForm_GetFormByNumericID(iformID);
     void* r = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &BGSLocationRefType_RTTI_Type_Descriptor, 0);
     *out = r;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSLocationRefType
 
@@ -6804,12 +6804,12 @@ extern "C" char TESForm_RTTI_Type_Descriptor;
 extern "C" char BGSMessage_RTTI_Type_Descriptor;
 uint8_t BGSLoadGameBuffer_LoadFormID_BGSMessage_ExtraDataList(void* self, void** out)
 {
-    int x = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
-    void* p = TESForm_GetFormByNumericID(x);
+    int iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
+    void* p = TESForm_GetFormByNumericID(iformID);
     void* r = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &BGSMessage_RTTI_Type_Descriptor, 0);
     *out = r;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSMessage_ExtraDataList
 
@@ -6822,12 +6822,12 @@ extern "C" char TESForm_RTTI_Type_Descriptor;
 extern "C" char BGSScene_RTTI_Type_Descriptor;
 uint8_t BGSLoadGameBuffer_LoadFormID_BGSScene(void* self, void** out)
 {
-    int x = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
-    void* p = TESForm_GetFormByNumericID(x);
+    int iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
+    void* p = TESForm_GetFormByNumericID(iformID);
     void* r = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &BGSScene_RTTI_Type_Descriptor, 0);
     *out = r;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSScene
 
@@ -6840,11 +6840,11 @@ extern char EnchantmentItem_RTTI_Type_Descriptor;
 
 bool BGSLoadGameBuffer_LoadFormID_EnchantmentItem(void* self, void** out)
 {
-    uint32_t x = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
-    void* p = TESForm_GetFormByNumericID(x);
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
+    void* p = TESForm_GetFormByNumericID(iformID);
     *out = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &EnchantmentItem_RTTI_Type_Descriptor, 0);
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_EnchantmentItem
 
@@ -6860,10 +6860,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 
 bool BGSLoadGameBuffer_LoadFormID_TESActorBase(FormReader* reader, TESActorBase** actor)
 {
-    uint32_t formId = 0;
-    bool read = BGSLoadGameBuffer_LoadFormID(reader, &formId);
-    *actor = dynamic_cast<TESActorBase*>(TESForm_GetFormByNumericID(formId));
-    return read;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *actor = dynamic_cast<TESActorBase*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESActorBase
 
@@ -6876,11 +6876,11 @@ extern char TESCombatStyle_RTTI_Type_Descriptor;
 
 bool BGSLoadGameBuffer_LoadFormID_TESCombatStyle(void* self, void** out)
 {
-    uint32_t x = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
-    void* p = TESForm_GetFormByNumericID(x);
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
+    void* p = TESForm_GetFormByNumericID(iformID);
     *out = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &TESCombatStyle_RTTI_Type_Descriptor, 0);
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESCombatStyle
 
@@ -6893,11 +6893,11 @@ extern char TESFaction_RTTI_Type_Descriptor;
 
 bool BGSLoadGameBuffer_LoadFormID_TESFaction_ExtraDataList(void* self, void** out)
 {
-    uint32_t x = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
-    void* p = TESForm_GetFormByNumericID(x);
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
+    void* p = TESForm_GetFormByNumericID(iformID);
     *out = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &TESFaction_RTTI_Type_Descriptor, 0);
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESFaction_ExtraDataList
 
@@ -6909,10 +6909,10 @@ extern char TESForm_RTTI_Type_Descriptor;
 
 bool BGSLoadGameBuffer_LoadFormID_TESForm(void* self, void** out)
 {
-    uint32_t x = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
-    *out = TESForm_GetFormByNumericID(x);
-    return ok;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
+    *out = TESForm_GetFormByNumericID(iformID);
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESForm
 
@@ -6932,11 +6932,11 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t formID); // src: PDB 1.10.15
 
 // BGSLoadGameBuffer_LoadFormID_TESGlobal_ExtraDataList // src: PDB 1.10.155 BGSLoadGameBuffer::LoadFormID<TESGlobal>
 bool BGSLoadGameBuffer_LoadFormID_TESGlobal_ExtraDataList(BGSLoadGameBuffer* buffer, TESGlobal** form) {
-    uint32_t formID = 0;
-    bool success = BGSLoadGameBuffer_LoadFormID(buffer, &formID);
-    TESForm* formObj = TESForm_GetFormByNumericID(formID);
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(buffer, &iformID);
+    TESForm* formObj = TESForm_GetFormByNumericID(iformID);
     *form = dynamic_cast<TESGlobal*>(formObj);
-    return success;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESGlobal_ExtraDataList
 
@@ -6963,10 +6963,10 @@ int8_t __fastcall BGSLoadGameBuffer_LoadFormID_TESKey(void *thisPtr, TESKey **ar
 {
     uint32_t iformID;
     iformID = 0;
-    int8_t result = BGSLoadGameBuffer_LoadFormID(thisPtr, &iformID);
+    int8_t bresult = BGSLoadGameBuffer_LoadFormID(thisPtr, &iformID);
     TESForm *formByNumericID = TESForm_GetFormByNumericID(iformID);
     *arpForm = RTDynamicCast(formByNumericID, 0, (void *)&TESForm_RTTI_Type_Descriptor, (void *)&TESKey_RTTI_Type_Descriptor, 0);
-    return result;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESKey
 
@@ -6981,10 +6981,10 @@ TESForm* TESForm_GetFormByNumericID(unsigned int formId);
 // Reads a form id and resolves it as a package, reporting whether the read succeeded.
 bool BGSLoadGameBuffer_LoadFormID_TESPackage(FormReader* reader, TESPackage** result)
 {
-    unsigned int formId = 0;
-    bool success = BGSLoadGameBuffer_LoadFormID(reader, &formId);
-    *result = dynamic_cast<TESPackage*>(TESForm_GetFormByNumericID(formId));
-    return success;
+    unsigned int iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *result = dynamic_cast<TESPackage*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESPackage
 
@@ -6997,11 +6997,11 @@ extern char TESQuest_RTTI_Type_Descriptor;
 
 bool BGSLoadGameBuffer_LoadFormID_TESQuest(void* self, void** out)
 {
-    uint32_t x = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
-    void* p = TESForm_GetFormByNumericID(x);
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
+    void* p = TESForm_GetFormByNumericID(iformID);
     *out = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &TESQuest_RTTI_Type_Descriptor, 0);
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESQuest
 
@@ -7014,10 +7014,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id from the stream and resolves it to a topic.
 bool BGSLoadGameBuffer_LoadFormID_TESTopic(void* stream, TESTopic*& topic)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(stream, &formID);
-    topic = dynamic_cast<TESTopic*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(stream, &iformID);
+    topic = dynamic_cast<TESTopic*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESTopic
 
@@ -7031,10 +7031,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 
 bool BGSLoadGameBuffer_LoadFormID_TESTopicInfo_ExtraDataList(FormReader* reader, TESTopicInfo*& topicInfo)
 {
-    uint32_t formId = 0;
-    const bool read = BGSLoadGameBuffer_LoadFormID(reader, &formId);
-    topicInfo = dynamic_cast<TESTopicInfo*>(TESForm_GetFormByNumericID(formId));
-    return read;
+    uint32_t iformID = 0;
+    const bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    topicInfo = dynamic_cast<TESTopicInfo*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESTopicInfo_ExtraDataList
 
@@ -10952,14 +10952,14 @@ static inline void HeapFree(void* ptr) {
 
 void** BSTSmartPointer_operator_assign_BSInputEnableLayer(void** self, long** aRhs) {
     long* rhs = *aRhs;
-    long* old = static_cast<long*>(*self);
-    if (rhs != old) {
+    long* ptmp = static_cast<long*>(*self);
+    if (rhs != ptmp) {
         if (rhs != nullptr) {
             _InterlockedIncrement(rhs + 1);
         }
         *self = rhs;
-        if (old != nullptr && BSInputEnableLayer_DecRef(old) == 0) {
-            HeapFree(old);
+        if (ptmp != nullptr && BSInputEnableLayer_DecRef(ptmp) == 0) {
+            HeapFree(ptmp);
         }
     }
     return self;
@@ -11047,13 +11047,13 @@ extern void ActorCause_DecRefCount(IntrusiveResource* resource);
 // src: reasoned name; acquires the replacement before releasing the previous resource.
 ResourceHandle* AssignResourceHandle(ResourceHandle* handle, IntrusiveResource* apObject)
 {
-    IntrusiveResource* previous = handle->resource;
-    if (previous != apObject) {
+    IntrusiveResource* ptmp = handle->resource;
+    if (ptmp != apObject) {
         if (apObject)
             _InterlockedIncrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(apObject) + 0x14));
         handle->resource = apObject;
-        if (previous)
-            ActorCause_DecRefCount(previous);
+        if (ptmp)
+            ActorCause_DecRefCount(ptmp);
     }
     return handle;
 }
@@ -11109,16 +11109,16 @@ struct RefPtr
 RefPtr& NiPointer_BSLight_operator_assign_ExtraDataList(RefPtr* self, RefPtr* arPtr)
 {
     NiRefObject* next = arPtr->object;
-    NiRefObject* previous = self->object;
-    if (previous != next)
+    NiRefObject* ptmp = self->object;
+    if (ptmp != next)
     {
         if (next != NULL)
             _InterlockedIncrement(&next->m_uiRefCount);
         self->object = next;
-        if (previous != NULL)
+        if (ptmp != NULL)
         {
-            if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
-                previous->DeleteThis();
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
+                ptmp->DeleteThis();
         }
     }
     return *self;
@@ -11144,16 +11144,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSMultiBound_operator_assign_ExtraDataList(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -11181,16 +11181,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSMultiBoundRoom_operator_assign_ExtraDataList(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -11218,16 +11218,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSOcclusionShape_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -11255,16 +11255,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSPortal_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -11285,15 +11285,15 @@ struct S { NiRefObject* ptr; };
 S* NiPointer_NiLight_operator_assign_ExtraDataList(S* self, NiRefObject** arPtr)
 {
     NiRefObject* p = *arPtr;
-    NiRefObject* old = self->ptr;
-    if (old == p)
+    NiRefObject* ptmp = self->ptr;
+    if (ptmp == p)
         return self;
     if (p)
         _InterlockedIncrement(&p->m_uiRefCount);
     self->ptr = p;
-    if (old) {
-        if (_InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
+    if (ptmp) {
+        if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
+            ptmp->DeleteThis();
     }
     return self;
 }
@@ -11318,16 +11318,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiNode_operator_assign_ExtraDataList(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

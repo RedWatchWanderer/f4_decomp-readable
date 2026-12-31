@@ -32,12 +32,12 @@ bool NiPSysModifier_IsEqual(BSPSysRecycleBoundModifier* modifier, BSPSysRecycleB
 // the modifier base is equal and the bound offset and extent match.
 bool IsEqual(BSPSysRecycleBoundModifier* modifier, BSPSysRecycleBoundModifier* apObject)
 {
-    bool equal = NiPSysModifier_IsEqual(modifier, apObject);
-    if (equal) {
-        equal &= SamePoint(apObject->boundOffset, modifier->boundOffset);
-        equal &= SamePoint(apObject->boundExtent, modifier->boundExtent);
+    bool bequal = NiPSysModifier_IsEqual(modifier, apObject);
+    if (bequal) {
+        bequal &= SamePoint(apObject->boundOffset, modifier->boundOffset);
+        bequal &= SamePoint(apObject->boundExtent, modifier->boundExtent);
     }
-    return equal;
+    return bequal;
 }
 
 // @f4 0x142af3fb0  gamebryo/corelibs/nimain/NiQuaternion.inl:220

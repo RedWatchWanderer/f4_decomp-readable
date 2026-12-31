@@ -47,19 +47,19 @@ bool __thiscall NiBoolInterpolator::NiBoolInterpolator_Update_bool(float fTime, 
 
     {
 
-        unsigned int uiOther = pData->m_eType;
+        unsigned int eType = pData->m_eType;
 
-        unsigned int ItemUpdateArray = pData->m_uiNumKeys;
+        unsigned int uiNumKeys = pData->m_uiNumKeys;
 
-        unsigned char ucFlag = pData->m_ucKeySize;
+        unsigned char ucSize = pData->m_ucKeySize;
 
-        void* uiKey = pData->m_pkKeys;
+        void* pkKeys = pData->m_pkKeys;
 
-        if (ItemUpdateArray > 0)
+        if (uiNumKeys > 0)
 
         {
 
-            m_bBoolValue = ((unsigned char)NiBoolKey_GenInterp(fTime, uiKey, uiOther, ItemUpdateArray, &unk14, ucFlag) != 0);
+            m_bBoolValue = ((unsigned char)NiBoolKey_GenInterp(fTime, pkKeys, eType, uiNumKeys, &unk14, ucSize) != 0);
 
         }
 

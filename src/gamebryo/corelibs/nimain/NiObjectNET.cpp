@@ -871,10 +871,10 @@ struct NiObjectNET
 
 NiTimeController* NiObjectNET::NiObjectNET_GetController(const NiRTTI* pkRTTI)
 {
-	for (NiTimeController* object = m_spControllers; object; object = object->m_spNext) {
-		for (const NiRTTI* rtti = object->GetRTTI(); rtti; rtti = rtti->base) {
+	for (NiTimeController* pkCtrl = m_spControllers; pkCtrl; pkCtrl = pkCtrl->m_spNext) {
+		for (const NiRTTI* rtti = pkCtrl->GetRTTI(); rtti; rtti = rtti->base) {
 			if (rtti == pkRTTI)
-				return object;
+				return pkCtrl;
 		}
 	}
 	return 0;

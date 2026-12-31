@@ -6507,23 +6507,23 @@ struct Cls_58 {
 
 extern "C" uint32_t CombatPathingGoalPolicyFlank_IsGoal(CombatPathingGoalPolicyFlank* self)
 {
-    uint32_t result = 0;
+    uint32_t eresult = 0;
     void* p = self->spTargetLocationSearch;
     if (p != nullptr) {
         if (static_cast<Cls_aux*>(p)->field68 == 3) {
-            result = 1;
+            eresult = 1;
         }
     } else {
-        result = CombatPathingGoalPolicyFindTargetLocation_IsGoal(self) ? 1U : 0U;
+        eresult = CombatPathingGoalPolicyFindTargetLocation_IsGoal(self) ? 1U : 0U;
     }
-    if (result == 1) {
+    if (eresult == 1) {
         Cls_vt* vt = static_cast<Cls_vt*>(self->pSearch);
         Cls_58* r = static_cast<Cls_58*>(self->spSearchData);
         Cls_118* q = static_cast<Cls_118*>(vt->ptr118);
         uint32_t v = q->field48 & 0xF;
         r->field58 = v;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_CombatPathingGoalPolicyFlank_IsGoal
 
@@ -6565,21 +6565,21 @@ bool CombatPathingGoalPolicyFlankDistant::IsGoal(const CombatNavmeshSearchNode& 
     float distanceSq = delta.x * delta.x;
     distanceSq += delta.y * delta.y;
     distanceSq += delta.z * delta.z;
-    bool result = false;
+    bool bresult = false;
     __assume(distanceSq == distanceSq);
     if (distanceSq > fFlankDistance * fFlankDistance)
     {
-        NiPoint3 direction;
-        direction.x = StartLocation.x - GoalLocation.x;
-        direction.z = StartLocation.z - GoalLocation.z;
-        direction.y = StartLocation.y - GoalLocation.y;
-        delta.y *= direction.y;
-        delta.x *= direction.x;
-        delta.z *= direction.z;
+        NiPoint3 startVec;
+        startVec.x = StartLocation.x - GoalLocation.x;
+        startVec.z = StartLocation.z - GoalLocation.z;
+        startVec.y = StartLocation.y - GoalLocation.y;
+        delta.y *= startVec.y;
+        delta.x *= startVec.x;
+        delta.z *= startVec.z;
         if (!(delta.y + delta.x + delta.z >= 0.0f))
-            result = true;
+            bresult = true;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatPathingGoalPolicyFlankDistant_IsGoal
 
@@ -12659,8 +12659,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatBehaviorFlankingMovement(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown0d0, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);
@@ -12686,8 +12686,8 @@ struct Object
 
 void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(Object* object)
 {
-    int status = CombatPathDestinationRef_Update(&object->unknown0d0, object);
-    switch (status)
+    int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
+    switch (eresult)
     {
     case 1:
         CombatPath_SetState(object, 6);

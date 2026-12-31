@@ -1946,17 +1946,17 @@ struct Owner
 
 void BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[aiStartIndex];
+    Entry* ploc = &owner->entries[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (entry != 0)
+        if (ploc != 0)
         {
-            entry->unk00 = 0;
-            entry->unk08 = 0;
-            entry->unk10 = 0;
-            entry->unk18 = 0;
+            ploc->unk00 = 0;
+            ploc->unk08 = 0;
+            ploc->unk10 = 0;
+            ploc->unk18 = 0;
         }
-        ++entry;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum
@@ -2289,13 +2289,13 @@ struct List
 Iterator* List::BSTList_RemoveAt(Iterator* result, Iterator* aWhere)
 {
     Node* node = aWhere->node;
-    Node* next = node->next;
-    node->prev->next = next;
+    Node* pnext = node->next;
+    node->prev->next = pnext;
     node->next->prev = node->prev;
     node->prev = 0;
     node->next = 0;
     delete node;
-    result->node = next;
+    result->node = pnext;
     return result;
 }
 }   // namespace ns_BSTList_RemoveAt

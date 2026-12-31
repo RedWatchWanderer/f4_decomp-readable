@@ -178,7 +178,7 @@ inline bool HasShapeId(int i, const char* name)
 
 Result* GetLocalShapeViewer()
 {
-    Result* result = 0;
+    Result* plocalViewer = 0;
     int i = 0;
     do
     {
@@ -187,11 +187,11 @@ Result* GetLocalShapeViewer()
         if (HasShapeId(i, str_NP_Shapes_All) || HasShapeId(i, str_NP_Shapes))
         {
             hkProcess* n = LocalProcessA[i];
-            result = n ? (Result*)((char*)n - 0x10) : 0;
+            plocalViewer = n ? (Result*)((char*)n - 0x10) : 0;
         }
         ++i;
-    } while (!result);
-    return result;
+    } while (!plocalViewer);
+    return plocalViewer;
 }
 }   // namespace ns_GetLocalShapeViewer
 

@@ -193,10 +193,10 @@ struct CharacterProxy
 // Returns the world the character proxy runs in, or null when it has no physics proxy.
 const void* bhkCharacterProxy_GethknpBSWorld(const CharacterProxy* proxy)
 {
-    const PhysicsWorld* world = proxy->physicsProxy;
-    if (world != NULL)
-        return world->previousAabbs;
-    return world;
+    const PhysicsWorld* pp = proxy->physicsProxy;
+    if (pp != NULL)
+        return pp->previousAabbs;
+    return pp;
 }
 
 // @f4 0x141e1d060  bshavok/bhkCharacterProxy.cpp:135

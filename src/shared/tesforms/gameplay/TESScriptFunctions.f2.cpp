@@ -1065,11 +1065,11 @@ bool Cmd_Sin_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, 
     TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
 {
     float value = 0;
-    int32_t arcSine = 0;
+    int32_t barc = 0;
     if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &value,
-            &arcSine))
+            &barc))
         return false;
-    if (arcSine) {
+    if (barc) {
         float clamped = value;
         if (clamped < -1.0f)
             clamped = -1.0f;
@@ -1093,11 +1093,11 @@ extern float DEG_TO_RAD_TESScriptFunctions;
 // Runs the lookup and converts its result: an angle cosine back to degrees, or degrees to a cosine.
 bool Script_CosFunction(void* a, void* b, void* c, void* d, void* e, void* f, float* result, void* h) {
     float value = 0.0f;
-    int32_t isAngle = 0;
-    if (!Script_ParseParameters(a, b, h, c, d, e, f, &value, &isAngle)) {
+    int32_t barc = 0;
+    if (!Script_ParseParameters(a, b, h, c, d, e, f, &value, &barc)) {
         return false;
     }
-    if (isAngle) {
+    if (barc) {
         float clamped = value;
         if (clamped < real_bf800000) {
             clamped = real_bf800000;
@@ -1129,11 +1129,11 @@ bool Cmd_Sqrt_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledPa
                       TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals, float& result,
                       uint32_t& offset)
 {
-    float value = 0.0f;
-    if (!Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &value)) {
+    float farg = 0.0f;
+    if (!Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &farg)) {
         return false;
     }
-    result = sqrtf(value);
+    result = sqrtf(farg);
     return true;
 }
 
@@ -1151,14 +1151,14 @@ bool Cmd_Log_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, 
     TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
 {
     float value = 0;
-    float base = 2.7182817f;
-    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &value, &base))
+    float fbase = 2.7182817f;
+    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &value, &fbase))
         return false;
 
-    if (base == 1.0f)
+    if (fbase == 1.0f)
         result = 0;
     else
-        result = logf(value) / logf(base);
+        result = logf(value) / logf(fbase);
     return true;
 }
 
@@ -1335,12 +1335,12 @@ public:
 // else 0.0; stops the walk once something was found.
 uint32_t FindQueriedFormVisitor::CheckFlagFunctor_operator_call(TESForm* apForm)
 {
-    TESForm* candidate = apForm->PassesCollectTest() ? apForm : 0;
+    TESForm* pobject = apForm->PassesCollectTest() ? apForm : 0;
     FormQuery* target = query;
     void* active = enabled;
     float* out = result;
     *out = 0.0f;
-    if (active && target && ScriptLocals_CheckActionFlag(target, candidate, 0x100)) {
+    if (active && target && ScriptLocals_CheckActionFlag(target, pobject, 0x100)) {
         *out = 1.0f;
     }
     if (*result != 0.0f) {

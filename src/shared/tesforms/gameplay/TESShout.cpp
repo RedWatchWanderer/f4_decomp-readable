@@ -882,41 +882,41 @@ extern "C" const float fShoutRumbleSmallMotorDurationV3_uValue_str;
 
 void TESShout::Rumble(VariationID aeVariation)
 {
-    float fStrength = 0.0f;
-    float fDuration = 0.0f;
-    float fStrength2 = 0.0f;
-    float fDuration2 = 0.0f;
+    float fbigMotorFrequency = 0.0f;
+    float fbigMotorDuration = 0.0f;
+    float fsmallMotorFrequency = 0.0f;
+    float fsmallMotorDuration = 0.0f;
 
     switch (aeVariation)
     {
     case VARIATION_IDLE:
-        fStrength = fShoutRumbleBigMotorFrequencyV1_uValue_str;
-        fDuration = fShoutRumbleBigMotorDurationV1_uValue_str;
-        fStrength2 = fShoutRumbleSmallMotorFrequencyV1_uValue_str;
-        fDuration2 = fShoutRumbleSmallMotorDurationV1_uValue_str;
+        fbigMotorFrequency = fShoutRumbleBigMotorFrequencyV1_uValue_str;
+        fbigMotorDuration = fShoutRumbleBigMotorDurationV1_uValue_str;
+        fsmallMotorFrequency = fShoutRumbleSmallMotorFrequencyV1_uValue_str;
+        fsmallMotorDuration = fShoutRumbleSmallMotorDurationV1_uValue_str;
         break;
     case VARIATION_ETERNAL:
-        fStrength = fShoutRumbleBigMotorFrequencyV2_uValue_str;
-        fDuration = fShoutRumbleBigMotorDurationV2_uValue_str;
-        fStrength2 = fShoutRumbleSmallMotorFrequencyV2_uValue_str;
-        fDuration2 = fShoutRumbleSmallMotorDurationV2_uValue_str;
+        fbigMotorFrequency = fShoutRumbleBigMotorFrequencyV2_uValue_str;
+        fbigMotorDuration = fShoutRumbleBigMotorDurationV2_uValue_str;
+        fsmallMotorFrequency = fShoutRumbleSmallMotorFrequencyV2_uValue_str;
+        fsmallMotorDuration = fShoutRumbleSmallMotorDurationV2_uValue_str;
         break;
     case VARIATION_BLOOD:
-        fStrength = fShoutRumbleBigMotorFrequencyV3_uValue_str;
-        fDuration = fShoutRumbleBigMotorDurationV3_uValue_str;
-        fStrength2 = fShoutRumbleSmallMotorFrequencyV3_uValue_str;
-        fDuration2 = fShoutRumbleSmallMotorDurationV3_uValue_str;
+        fbigMotorFrequency = fShoutRumbleBigMotorFrequencyV3_uValue_str;
+        fbigMotorDuration = fShoutRumbleBigMotorDurationV3_uValue_str;
+        fsmallMotorFrequency = fShoutRumbleSmallMotorFrequencyV3_uValue_str;
+        fsmallMotorDuration = fShoutRumbleSmallMotorDurationV3_uValue_str;
         break;
     }
 
-    fStrength = (fStrength > 1.0f) ? 1.0f : ((0.0f <= fStrength) ? fStrength : 0.0f);
-    fStrength2 = (fStrength2 > 1.0f) ? 1.0f : ((0.0f <= fStrength2) ? fStrength2 : 0.0f);
+    fbigMotorFrequency = (fbigMotorFrequency > 1.0f) ? 1.0f : ((0.0f <= fbigMotorFrequency) ? fbigMotorFrequency : 0.0f);
+    fsmallMotorFrequency = (fsmallMotorFrequency > 1.0f) ? 1.0f : ((0.0f <= fsmallMotorFrequency) ? fsmallMotorFrequency : 0.0f);
 
-    if (fStrength > 0.0f && fDuration > 0.0f)
-        Rumble::AddDiscreteRumble(Rumble::RUMBLE_TYPE_LIGHT, fStrength, fDuration);
+    if (fbigMotorFrequency > 0.0f && fbigMotorDuration > 0.0f)
+        Rumble::AddDiscreteRumble(Rumble::RUMBLE_TYPE_LIGHT, fbigMotorFrequency, fbigMotorDuration);
 
-    if (fStrength2 > 0.0f && fDuration2 > 0.0f)
-        Rumble::AddDiscreteRumble(Rumble::RUMBLE_TYPE_HEAVY, fStrength2, fDuration2);
+    if (fsmallMotorFrequency > 0.0f && fsmallMotorDuration > 0.0f)
+        Rumble::AddDiscreteRumble(Rumble::RUMBLE_TYPE_HEAVY, fsmallMotorFrequency, fsmallMotorDuration);
 }
 }   // namespace ns_TESShout_Rumble
 

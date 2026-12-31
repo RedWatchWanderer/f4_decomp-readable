@@ -562,10 +562,10 @@ struct Arr {
 };
 
 void BSTArray_BSCullingGroup_BSScrapArrayAllocator_ConstructDefaultItems(Arr* arr, uint32_t aiStartIndex, uint32_t aiCount) {
-    Elem* p = arr->data + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++p) {
-        if (p) {
-            new (p) Elem();
+    Elem* ploc = arr->data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
+        if (ploc) {
+            new (ploc) Elem();
         }
     }
 }

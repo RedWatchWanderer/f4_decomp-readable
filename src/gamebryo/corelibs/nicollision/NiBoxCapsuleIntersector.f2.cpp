@@ -167,7 +167,7 @@ void NiBoxCapsuleIntersector::ComputeContactInformation(const NiPoint3& kV0, con
         }
     }
 
-    NiPoint3 relativeVelocity = kV1 - kV0;
-    m_kContactNormal = m_kBox.GetNormal(aiSign[0], aiSign[1], aiSign[2], relativeVelocity);
+    NiPoint3 kRelVel = kV1 - kV0;
+    m_kContactNormal = m_kBox.GetNormal(aiSign[0], aiSign[1], aiSign[2], kRelVel);
 }
 }   // namespace ns_NiBoxCapsuleIntersector_ComputeContactInformation

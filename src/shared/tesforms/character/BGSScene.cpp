@@ -2454,11 +2454,11 @@ void BGSScene_EvaluateOutsideActorAction(void* self, void* apRef, uint32_t aeAct
     if (apRef == 0)
         return;
 
-    int32_t iIndex = BGSScene_GetReferencesSceneID(self, apRef);
-    if (iIndex == -1)
+    int32_t iid = BGSScene_GetReferencesSceneID(self, apRef);
+    if (iid == -1)
         return;
 
-    int32_t iSlot = BGSScene_GetSceneProgressionType(self, iIndex, aeAction);
+    int32_t iSlot = BGSScene_GetSceneProgressionType(self, iid, aeAction);
     BGSScene_EvaluateProgressionFlag(self, iSlot, abActionDone, aeAction);
 }
 }   // namespace ns_BGSScene_EvaluateOutsideActorAction
@@ -2531,9 +2531,9 @@ struct BGSScene
 
 bool BGSScene::BGSScene_GetSceneActionComplete()
 {
-    BGSScene_GetSceneActionComplete_Data* data = BGSScene_GetActionFromID(this);
-    if (data)
-        return data->flag;
+    BGSScene_GetSceneActionComplete_Data* paction = BGSScene_GetActionFromID(this);
+    if (paction)
+        return paction->flag;
     return false;
 }
 }   // namespace ns_BGSScene_GetSceneActionComplete
@@ -2568,9 +2568,9 @@ struct BGSSceneAction
 
 float BGSScene_GetSceneActionPercent(void* object)
 {
-    BGSSceneAction* result = BGSScene_GetActionFromID(object);
-    if (result)
-        return result->GetActionPercentDone(object);
+    BGSSceneAction* paction = BGSScene_GetActionFromID(object);
+    if (paction)
+        return paction->GetActionPercentDone(object);
     return 0.0f;
 }
 }   // namespace ns_BGSScene_GetSceneActionPercent
@@ -5217,14 +5217,14 @@ extern "C" int BGSScene_lambda_d9ad01da_operator_call(Cls* self, Sub* apAction)
     }
     void** vtbl = *reinterpret_cast<void***>(apAction);
     uint32_t v = reinterpret_cast<uint32_t(*)(void*)>(vtbl[8])(apAction);
-    void* res = BGSSceneAction_CreateAction(v);
-    void** vtbl2 = *reinterpret_cast<void***>(res);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl2[5])(res, apAction);
-    BGSScene_AddAction(self->unk08, res);
+    void* pnewAction = BGSSceneAction_CreateAction(v);
+    void** vtbl2 = *reinterpret_cast<void***>(pnewAction);
+    reinterpret_cast<void(*)(void*, void*)>(vtbl2[5])(pnewAction, apAction);
+    BGSScene_AddAction(self->unk08, pnewAction);
     uint16_t* p = self->unk10;
-    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(res) + 0xc) = *p;
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(pnewAction) + 0xc) = *p;
     uint16_t* p2 = self->unk10;
-    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(res) + 0xe) = *p2;
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(pnewAction) + 0xe) = *p2;
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_lambda_d9ad01da_operator_call
@@ -9306,20 +9306,20 @@ struct ScatterTable
 // Finds an unused slot by walking down from the last free index; null when the table is full.
 ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSScene_float_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* apTable)
 {
-    ScatterEntry* entry = 0;
+    ScatterEntry* presult = 0;
     if (table->freeCount)
     {
         uint32_t mask = table->capacity - 1;
         do
         {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry* candidate = &apTable[table->freeIndex];
-            if (!candidate->next)
-                entry = candidate;
-        } while (!entry);
+            ScatterEntry* pentry = &apTable[table->freeIndex];
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         --table->freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSScene_float_BSTScatterTableHeapAllocator
 
@@ -9344,20 +9344,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSScene_BGSKeywordForm(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSScene_BGSKeywordForm
 
@@ -9382,20 +9382,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSScene_SCENE_QUESTSTAGEDATA(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSScene_SCENE_QUESTSTAGEDATA
 
@@ -10742,12 +10742,12 @@ void* BGSNumericIDIndex_SetNumericID(void*, int);
 bool SceneResultsCallBack::Save(BSStorage& arkStorage)
 {
     StackObj30 formIDIndex;
-    unsigned char result = REFREventCallbacks_IEventCallback_Save(this, &arkStorage);
+    unsigned char bretVal = REFREventCallbacks_IEventCallback_Save(this, &arkStorage);
     int value2 = uiSceneFormID;
     formIDIndex.m0 = 0x0; formIDIndex.m0_hi = 0x0;
     formIDIndex.m2 = 0;
     BGSNumericIDIndex_SetNumericID(&formIDIndex, value2);
-    if (result != 0)
+    if (bretVal != 0)
     {
         int result3 = arkStorage.Write(3, &formIDIndex);
         if (result3 == 0)

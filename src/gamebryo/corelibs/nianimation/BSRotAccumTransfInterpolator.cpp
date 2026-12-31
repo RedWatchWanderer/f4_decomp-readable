@@ -322,12 +322,12 @@ BSRotAccumTransfInterpolator_ctor_NiTransformInterpolator::BSRotAccumTransfInter
     : NiTransformInterpolator(apTransInterp->m_spData)
 {
     vtbl = BSRotAccumTransfInterpolator_vftable;
-    unsigned int uiNumKeys;
+    unsigned int uinumKeys;
     uint32_t eType;
     unsigned char ucSize;
-    NiRotKey* pkKeys = GetRotData(uiNumKeys, eType, ucSize);
-    if (uiNumKeys)
-        m_kRotValue = pkKeys->m_quat;
+    NiRotKey* protKeys = GetRotData(uinumKeys, eType, ucSize);
+    if (uinumKeys)
+        m_kRotValue = protKeys->m_quat;
 }
 }   // namespace ns_BSRotAccumTransfInterpolator_ctor_NiTransformInterpolator
 

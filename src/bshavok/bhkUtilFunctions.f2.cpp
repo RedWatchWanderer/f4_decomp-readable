@@ -99,14 +99,14 @@ struct lambda_b4a1bce699ae2103dfbf5a0517b8dc94
 // src: PC_PDB_2019 0x141d90130
 int lambda_b4a1bce699ae2103dfbf5a0517b8dc94::operator()(bhkNPCollisionObject* apColObj) const
 {
-    hknpBSWorld* world = bhkNPCollisionObject_GetWorld(apColObj);
-    if (world && !apColObj->IsTrigger()) {
-        const hknpBody& body = world->getBody(apColObj->GetBodyId());
-        const hknpMotion& motion = world->getMotion(body.m_motionId);
-        if (motion.m_firstAttachedBodyId.m_value == body.m_id.m_value) {
-            const hkSimdFloat32 mass = motion.getMass();
+    hknpBSWorld* pworld = bhkNPCollisionObject_GetWorld(apColObj);
+    if (pworld && !apColObj->IsTrigger()) {
+        const hknpBody& body = pworld->getBody(apColObj->GetBodyId());
+        const hknpMotion& rmotion = pworld->getMotion(body.m_motionId);
+        if (rmotion.m_firstAttachedBodyId.m_value == body.m_id.m_value) {
+            const hkSimdFloat32 mass = rmotion.getMass();
             const hkReal fMass = mass.getReal();
-            const hkVector4f motionCenter = motion.m_centerOfMass;
+            const hkVector4f center = rmotion.m_centerOfMass;
             const hkReal fTotal = fMass + totalMass;
             totalMass = fTotal;
             hkReal fFraction = 0.0f;
@@ -115,7 +115,7 @@ int lambda_b4a1bce699ae2103dfbf5a0517b8dc94::operator()(bhkNPCollisionObject* ap
             const hkSimdFloat32 weightS(fFraction);
             const __m128 weight = weightS.m_real;
             const __m128 currentCenter = centerOfMass.m_quad;
-            const __m128 delta = _mm_sub_ps(motionCenter.m_quad, currentCenter);
+            const __m128 delta = _mm_sub_ps(center.m_quad, currentCenter);
             centerOfMass.m_quad = _mm_add_ps(_mm_mul_ps(delta, weight), currentCenter);
         }
     }

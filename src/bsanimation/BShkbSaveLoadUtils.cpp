@@ -304,9 +304,9 @@ int32_t SlotTable::FindStateIDByName(const NameKey* arStateName)
     int32_t id = -1;
     for (int32_t i = 0; i < count && id == -1; ++i)
     {
-        NamedSlot* slot = slots[i];
-        if (operator_eq_BSFixedString_char(arStateName, slot->taggedName & ~(uintptr_t)1))
-            id = slot->id;
+        NamedSlot* rStateInfo = slots[i];
+        if (operator_eq_BSFixedString_char(arStateName, rStateInfo->taggedName & ~(uintptr_t)1))
+            id = rStateInfo->id;
     }
     return id;
 }
@@ -478,22 +478,22 @@ public:
 
 void ValidateFromStateMachineID(const hkbBehaviorGraph& arRootBehaviorC, const BSFixedString& arNameC, short& arStateMachineID)
 {
-    const hkbBehaviorGraph::GlobalTransitionData* data = arRootBehaviorC.getGlobalTransitionData();
-    if (data) {
-        data->addReference();
-        const LocalSM* sm = (const LocalSM*)data->map.getWithDefault((unsigned short)arStateMachineID, 0);
+    const hkbBehaviorGraph::GlobalTransitionData* spglobalTransitionData = arRootBehaviorC.getGlobalTransitionData();
+    if (spglobalTransitionData) {
+        spglobalTransitionData->addReference();
+        const LocalSM* sm = (const LocalSM*)spglobalTransitionData->map.getWithDefault((unsigned short)arStateMachineID, 0);
         if (!sm || arNameC != (const char*)(sm->name & ~1ULL)) {
-            bool found = false;
-            for (short i = 0; i < data->count; ++i) {
-                if (found) break;
-                const LocalSM* e = data->infos[i].sm;
+            bool bfound = false;
+            for (short i = 0; i < spglobalTransitionData->count; ++i) {
+                if (bfound) break;
+                const LocalSM* e = spglobalTransitionData->infos[i].sm;
                 if (e && ((e->id ^ (unsigned short)arStateMachineID) & 0xfe00) == 0 && arNameC == (const char*)(e->name & ~1ULL)) {
                     arStateMachineID = e->id;
-                    found = true;
+                    bfound = true;
                 }
             }
         }
-        data->removeReference();
+        spglobalTransitionData->removeReference();
     }
 }
 }   // namespace ns_ValidateFromStateMachineID
@@ -551,23 +551,23 @@ int CreateIntervalSaveInformationHelper(void* handler, hkbStateMachine* object, 
 
 int CreateIntervalSaveInformation(Context* arLocalBehavior, hkbStateMachine* arStateMachine, void* arIntervalDataA)
 {
-    int result = 0;
+    int uireturnVal = 0;
     if (arLocalBehavior->owner && arLocalBehavior->owner->handler)
     {
-        void* handler = arLocalBehavior->owner->handler;
+        void* pstringData = arLocalBehavior->owner->handler;
         int index = hkbStateMachine_getStateIndex(arStateMachine, arStateMachine->m_currentStateId);
-        TransitionInfoArray* holder = arStateMachine->m_states_m_data[index]->holder;
-        if (holder && holder->count)
-            result = CreateIntervalSaveInformationHelper(handler, arStateMachine, holder, arStateMachine->first, false, arIntervalDataA);
+        TransitionInfoArray* pinfoArray = arStateMachine->m_states_m_data[index]->holder;
+        if (pinfoArray && pinfoArray->count)
+            uireturnVal = CreateIntervalSaveInformationHelper(pstringData, arStateMachine, pinfoArray, arStateMachine->first, false, arIntervalDataA);
         TransitionInfoArray* extra = arStateMachine->m_wildcardTransitions;
         if (extra)
         {
-            Sub* list = extra;
-            if (list && list->count)
-                result += CreateIntervalSaveInformationHelper(handler, arStateMachine, list, arStateMachine->second, true, arIntervalDataA);
+            Sub* pwildcardTransitionA = extra;
+            if (pwildcardTransitionA && pwildcardTransitionA->count)
+                uireturnVal += CreateIntervalSaveInformationHelper(pstringData, arStateMachine, pwildcardTransitionA, arStateMachine->second, true, arIntervalDataA);
         }
     }
-    return result;
+    return uireturnVal;
 }
 }   // namespace ns_CreateIntervalSaveInformation
 
@@ -1357,8 +1357,8 @@ extern "C" void GetIdentifierForStateIndex(void* self, void* ptr, uint32_t value
 
 extern "C" void GetIdentifierForStateID(void* arRootGenerator, void* arStateMachine, uint32_t aStateID, void* arIdentifier)
 {
-    uint32_t result = hkbStateMachine_getStateIndex(arStateMachine, aStateID);
-    GetIdentifierForStateIndex(arRootGenerator, arStateMachine, result, arIdentifier);
+    uint32_t stateIndex = hkbStateMachine_getStateIndex(arStateMachine, aStateID);
+    GetIdentifierForStateIndex(arRootGenerator, arStateMachine, stateIndex, arIdentifier);
 }
 }   // namespace ns_GetIdentifierForStateID
 

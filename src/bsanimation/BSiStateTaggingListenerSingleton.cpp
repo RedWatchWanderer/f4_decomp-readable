@@ -86,18 +86,18 @@ void BShkbAnimationGraph_PushiState(BShkbAnimationGraph* node, uint32_t value, u
 
 void BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl(BSiStateTaggingListenerSingleton* object, const hkbContext& arContext, void* arStateMachine, int aiState, int aiPriority)
 {
-    BShkbAnimationGraph* node = arContext.m_rootBehavior;
+    BShkbAnimationGraph* prootBehavior = arContext.m_rootBehavior;
     uint32_t saved = aiState;
-    if (node == 0)
+    if (prootBehavior == 0)
     {
-        node = arContext.m_character->m_behaviorGraph;
-        if (node == 0)
+        prootBehavior = arContext.m_character->m_behaviorGraph;
+        if (prootBehavior == 0)
             return;
     }
-    BShkbAnimationGraph* current = node->pPendingRegistersA_pBuffer;
-    if (current == 0)
+    BShkbAnimationGraph* panimGraph = prootBehavior->pPendingRegistersA_pBuffer;
+    if (panimGraph == 0)
         return;
-    BShkbAnimationGraph_PushiState(current, saved, aiPriority, arStateMachine);
+    BShkbAnimationGraph_PushiState(panimGraph, saved, aiPriority, arStateMachine);
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl
 
@@ -125,18 +125,18 @@ void BShkbAnimationGraph_PopiState(BShkbAnimationGraph* node, uint32_t value, ui
 
 void BSiStateTaggingListenerSingleton_OnStateListenerExitImpl(BSiStateTaggingListenerSingleton* object, const hkbContext& arContext, void* arStateMachine, int aiState, int aiPriority)
 {
-    BShkbAnimationGraph* node = arContext.m_rootBehavior;
+    BShkbAnimationGraph* prootBehavior = arContext.m_rootBehavior;
     uint32_t saved = aiState;
-    if (node == 0)
+    if (prootBehavior == 0)
     {
-        node = arContext.m_character->m_behaviorGraph;
-        if (node == 0)
+        prootBehavior = arContext.m_character->m_behaviorGraph;
+        if (prootBehavior == 0)
             return;
     }
-    BShkbAnimationGraph* current = node->pPendingRegistersA_pBuffer;
-    if (current == 0)
+    BShkbAnimationGraph* panimGraph = prootBehavior->pPendingRegistersA_pBuffer;
+    if (panimGraph == 0)
         return;
-    BShkbAnimationGraph_PopiState(current, saved, aiPriority, arStateMachine);
+    BShkbAnimationGraph_PopiState(panimGraph, saved, aiPriority, arStateMachine);
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerExitImpl
 

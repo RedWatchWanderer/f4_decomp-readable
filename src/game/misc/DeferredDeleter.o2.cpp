@@ -46,32 +46,32 @@ struct DshRing {
 
 void* RingQueuePop(DshRing* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0x7f);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0x7f);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0x7f] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Next
 
@@ -91,32 +91,32 @@ struct DshRing {
 
 void* RingQueuePop(DshRing* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0x3f);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0x3f);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0x3f] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next
 
@@ -171,24 +171,24 @@ struct PointerRing8 {
 
 // Takes the next pointer, or null when the ring is empty; then moves the release cursor past emptied slots.
 void* BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(PointerRing8* ring) {
-    long read = ring->readCursor;
-    while (read != ring->writeCursor) {
-        if (_InterlockedCompareExchange(&ring->readCursor, read + 1, read) == read) {
-            void* item = ring->slots[read & 7];
-            ring->slots[read & 7] = 0;
-            long release = ring->releaseCursor;
+    long i = ring->readCursor;
+    while (i != ring->writeCursor) {
+        if (_InterlockedCompareExchange(&ring->readCursor, i + 1, i) == i) {
+            void* pelement = ring->slots[i & 7];
+            ring->slots[i & 7] = 0;
+            long j = ring->releaseCursor;
             while (ring->slots[ring->releaseCursor & 7] == 0) {
                 if (ring->releaseCursor == ring->readCursor) {
                     break;
                 }
-                if (_InterlockedCompareExchange(&ring->releaseCursor, release + 1, release) != release) {
+                if (_InterlockedCompareExchange(&ring->releaseCursor, j + 1, j) != j) {
                     break;
                 }
-                release = ring->releaseCursor;
+                j = ring->releaseCursor;
             }
-            return item;
+            return pelement;
         }
-        read = ring->readCursor;
+        i = ring->readCursor;
     }
     return 0;
 }
@@ -240,26 +240,26 @@ struct LockFreeQueue {
 // src: reasoned name
 void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096() {
     for (;;) {
-        long head = readHead;
-        if (head == writeHead) {
+        long i = readHead;
+        if (i == writeHead) {
             return nullptr;
         }
-        if (_InterlockedCompareExchange(&readHead, head + 1, head) == head) {
-            void* item = items[head & 0xfff];
-            items[head & 0xfff] = nullptr;
-            long tail = readTail;
+        if (_InterlockedCompareExchange(&readHead, i + 1, i) == i) {
+            void* pelement = items[i & 0xfff];
+            items[i & 0xfff] = nullptr;
+            long j = readTail;
             if (!items[readTail & 0xfff]) {
                 do {
                     if (readTail == readHead) {
                         break;
                     }
-                    if (_InterlockedCompareExchange(&readTail, tail + 1, tail) != tail) {
+                    if (_InterlockedCompareExchange(&readTail, j + 1, j) != j) {
                         break;
                     }
-                    tail = readTail;
+                    j = readTail;
                 } while (!items[readTail & 0xfff]);
             }
-            return item;
+            return pelement;
         }
     }
 }
@@ -281,32 +281,32 @@ struct DshRing {
 
 void* RingQueuePop(DshRing* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0x7f);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0x7f);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0x7f] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128
 
@@ -326,32 +326,32 @@ struct DshRing {
 
 void* RingQueuePop(DshRing* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0x7f);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0x7f);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0x7f] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationGraphManager
 
@@ -371,32 +371,32 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0x7f);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0x7f);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0x7f] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BipedAnim
 
@@ -416,32 +416,32 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0x7f);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0x7f);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0x7f] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Next
 
@@ -492,26 +492,26 @@ struct LockFreeQueue {
 // src: reasoned name
 void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Next() {
     for (;;) {
-        long head = readHead;
-        if (head == writeHead) {
+        long i = readHead;
+        if (i == writeHead) {
             return nullptr;
         }
-        if (_InterlockedCompareExchange(&readHead, head + 1, head) == head) {
-            void* item = items[head & 0xfff];
-            items[head & 0xfff] = nullptr;
-            long tail = readTail;
+        if (_InterlockedCompareExchange(&readHead, i + 1, i) == i) {
+            void* pelement = items[i & 0xfff];
+            items[i & 0xfff] = nullptr;
+            long j = readTail;
             if (!items[readTail & 0xfff]) {
                 do {
                     if (readTail == readHead) {
                         break;
                     }
-                    if (_InterlockedCompareExchange(&readTail, tail + 1, tail) != tail) {
+                    if (_InterlockedCompareExchange(&readTail, j + 1, j) != j) {
                         break;
                     }
-                    tail = readTail;
+                    j = readTail;
                 } while (!items[readTail & 0xfff]);
             }
-            return item;
+            return pelement;
         }
     }
 }
@@ -533,32 +533,32 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0x1f);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0x1f);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0x1f] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Next
 
@@ -578,32 +578,32 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long head = q->head;
+    long i = q->head;
     long tail = q->tail;
     for (;;) {
-        if (head == tail)
+        if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
             break;
-        head = q->head;
+        i = q->head;
         tail = q->tail;
     }
 
-    void** slot = q->slots + ((unsigned long)head & 0x7f);
-    void* item = *slot;
+    void** slot = q->slots + ((unsigned long)i & 0x7f);
+    void* pelement = *slot;
     *slot = nullptr;
 
-    long n = q->reclaim;
+    long j = q->reclaim;
     for (;;) {
         if (q->slots[q->reclaim & 0x7f] != nullptr)
             break;
         if (q->reclaim == q->head)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
             break;
-        n = q->reclaim;
+        j = q->reclaim;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Next
 
@@ -620,22 +620,22 @@ struct LFQueue {
 };
 
 void* LFQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next() {
-    uint32_t index = head;
-    while (index != limit) {
-        if ((uint32_t)_InterlockedCompareExchange((long*)&head, index + 1, index) == index) {
-            void* item = slots[index & 0x7f];
-            slots[index & 0x7f] = 0;
-            uint32_t c = cleanup;
+    uint32_t i = head;
+    while (i != limit) {
+        if ((uint32_t)_InterlockedCompareExchange((long*)&head, i + 1, i) == i) {
+            void* pelement = slots[i & 0x7f];
+            slots[i & 0x7f] = 0;
+            uint32_t j = cleanup;
             while (slots[cleanup & 0x7f] == 0) {
                 if (cleanup == head)
                     break;
-                if ((uint32_t)_InterlockedCompareExchange((long*)&cleanup, c + 1, c) != c)
+                if ((uint32_t)_InterlockedCompareExchange((long*)&cleanup, j + 1, j) != j)
                     break;
-                c = cleanup;
+                j = cleanup;
             }
-            return item;
+            return pelement;
         }
-        index = head;
+        i = head;
     }
     return 0;
 }
@@ -797,11 +797,11 @@ bool QueueWithOverflow_Pop_BSPointerHandle_2048(void* table, uint32_t& key);
 // 2 when the table yields no key, otherwise 0 when the handler accepts it and 1 when it does not.
 int ProcessQueuePolicyBase_ReferenceQueuePolicy_PopProcessedItem(KeyHandler* handler, void* aItem)
 {
-    uint32_t key = 0;
-    int result = 2;
-    if (QueueWithOverflow_Pop_BSPointerHandle_2048(&handler->table, key))
-        result = handler->Handle(key, aItem) ? 0 : 1;
-    return result;
+    uint32_t topItem = 0;
+    int eretVal = 2;
+    if (QueueWithOverflow_Pop_BSPointerHandle_2048(&handler->table, topItem))
+        eretVal = handler->Handle(topItem, aItem) ? 0 : 1;
+    return eretVal;
 }
 }   // namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_PopProcessedItem
 

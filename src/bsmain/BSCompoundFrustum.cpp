@@ -1828,8 +1828,8 @@ const BSCoreUtils::BSCPUFeatures *const BSGetCPUFeatures() {
     BSCoreUtils::BSCPUFeatures &f = pCPUFeatures_BSCompoundFrustum;
     int info[4];
     __cpuid(info, 0);
-    int maxLeaf = info[0];
-    if (maxLeaf >= 1) {
+    int nIds = info[0];
+    if (nIds >= 1) {
       __cpuid(info, 1);
       f.bSSE3 = BIT(info[2], 0);
       f.bSSSE3 = BIT(info[2], 9);
@@ -1842,7 +1842,7 @@ const BSCoreUtils::BSCPUFeatures *const BSGetCPUFeatures() {
       f.bSSE = BIT(info[3], 25);
       f.bSSE2 = BIT(info[3], 26);
     }
-    if (maxLeaf >= 7) {
+    if (nIds >= 7) {
       __cpuid(info, 7);
       f.bAVX2 = BIT(info[1], 5);
       f.bAVX512F = BIT(info[1], 16);

@@ -613,11 +613,11 @@ void UI_EnumerateMenuStack_lambda_b9571ee6(void* object, void** data);
 bool UI_CustomRendererHasQuads(void* object, void* source)
 {
     bool result;
-    void* data[2];
-    data[0] = &result;
-    data[1] = source;
+    void* searchFunc[2];
+    searchFunc[0] = &result;
+    searchFunc[1] = source;
     result = false;
-    UI_EnumerateMenuStack_lambda_b9571ee6(object, data);
+    UI_EnumerateMenuStack_lambda_b9571ee6(object, searchFunc);
     return result;
 }
 
@@ -627,11 +627,11 @@ void UI_EnumerateMenuStack_lambda_b5de1dde(void* object, void** data);
 bool UI_CustomRenderHasMenus(void* object, void* source)
 {
     bool result;
-    void* data[2];
-    data[0] = &result;
-    data[1] = source;
+    void* searchFunc[2];
+    searchFunc[0] = &result;
+    searchFunc[1] = source;
     result = false;
-    UI_EnumerateMenuStack_lambda_b5de1dde(object, data);
+    UI_EnumerateMenuStack_lambda_b5de1dde(object, searchFunc);
     return result;
 }
 
@@ -641,11 +641,11 @@ void UI_EnumerateMenuStack_lambda_cac9fe86(void* object, void** data);
 bool UI_CopyQuadsToCustomRenderer(void* object, void* source)
 {
     bool result;
-    void* data[2];
-    data[0] = &result;
-    data[1] = source;
+    void* customRenderFunc[2];
+    customRenderFunc[0] = &result;
+    customRenderFunc[1] = source;
     result = false;
-    UI_EnumerateMenuStack_lambda_cac9fe86(object, data);
+    UI_EnumerateMenuStack_lambda_cac9fe86(object, customRenderFunc);
     return result;
 }
 
@@ -2029,14 +2029,14 @@ struct ValueData
 
 int MenuStackCompare_Scaleform_Ptr(ValueData** aLhs, ValueData** aRhs)
 {
-    int result = 0;
+    int iret = 0;
     uint8_t firstValue = (*aLhs)->unknown064;
     uint8_t secondValue = (*aRhs)->unknown064;
     if (firstValue > secondValue)
         return 1;
     if (secondValue > firstValue)
-        result = -1;
-    return result;
+        iret = -1;
+    return iret;
 }
 }   // namespace ns_MenuStackCompare
 
@@ -5668,12 +5668,12 @@ struct PointerList
 
 void BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_DestructItems(PointerList* list, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    void** item = &list->items[aiStartIndex];
+    void** ploc = &list->items[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (*item != 0)
-            Scaleform_RefCountImpl_Release(*item);
-        ++item;
+        if (*ploc != 0)
+            Scaleform_RefCountImpl_Release(*ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_DestructItems
@@ -5689,12 +5689,12 @@ struct PointerArrayOwner
 
 void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_DestructItems(PointerArrayOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    void** item = &owner->items[aiStartIndex];
+    void** ploc = &owner->items[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (*item)
-            Scaleform_RefCountImpl_Release(*item);
-        ++item;
+        if (*ploc)
+            Scaleform_RefCountImpl_Release(*ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_DestructItems
@@ -5843,8 +5843,8 @@ void* UI_GetMenuOpen_BSTArrayIterator(void* a, void* b, void* scratch);
 // Calls UI_GetMenuOpen_BSTArrayIterator with a scratch value in the third argument's slot.
 void* UI_GetMenuOpen_IMenu(void* a, void* b)
 {
-    char scratch;
-    return UI_GetMenuOpen_BSTArrayIterator(a, b, &scratch);
+    char iter;
+    return UI_GetMenuOpen_BSTArrayIterator(a, b, &iter);
 }
 
 // @f4 0x142048a80  bscore/BSTScatterTable.h:236
@@ -5868,20 +5868,20 @@ public:
 
 ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_UIMenuEntry(Entry* apTable)
 {
-    Entry* entry = 0;
+    Entry* presult = 0;
     if (freeCount != 0)
     {
         uint32_t mask = capacity - 1;
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* candidate = &apTable[freeIndex];
-            if (candidate->next == 0)
-                entry = candidate;
-        } while (entry == 0);
+            Entry* pentry = &apTable[freeIndex];
+            if (pentry->next == 0)
+                presult = pentry;
+        } while (presult == 0);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_UIMenuEntry
 

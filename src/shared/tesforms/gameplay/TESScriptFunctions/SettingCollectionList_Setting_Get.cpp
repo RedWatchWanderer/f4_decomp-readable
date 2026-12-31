@@ -8,15 +8,15 @@ bool SettingCollectionList<T>::Get(const char* apID, T*& arpGS)
     if (!apID)
         return false;
 
-    for (BSSimpleList<T*>* iter = &SettingsA; iter != NULL; iter = iter->m_pkNext)
+    for (BSSimpleList<T*>* pIter = &SettingsA; pIter != NULL; pIter = pIter->m_pkNext)
     {
-        if (!iter->m_pkNext && !iter->m_item)
+        if (!pIter->m_pkNext && !pIter->m_item)
             break;
 
-        T* setting = iter->m_item;
-        if (!_stricmp(setting->pKey, apID))
+        T* pSetting = pIter->m_item;
+        if (!_stricmp(pSetting->pKey, apID))
         {
-            arpGS = setting;
+            arpGS = pSetting;
             return true;
         }
     }

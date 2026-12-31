@@ -106,25 +106,25 @@ extern const char str_s_s_s_u_log[];
 // Builds "<directory><separator><name>.<number>.log" into the result string, using backslash separators.
 void BSLog_MakeLogFilename(const char* directory, const char* name, uint32_t number, BSFixedString* result)
 {
-    char buffer[0x104];
-    bool endsWithSlash = true;
+    char pfilenameBuffer[0x104];
+    bool hasSlash = true;
 
     if (directory && *directory) {
         const char* end = directory + strlen(directory);
         char last = end[-1];
-        endsWithSlash = (last == '/' || last == '\\');
+        hasSlash = (last == '/' || last == '\\');
     }
-    char separator[2] = { endsWithSlash ? 0 : '\\', 0 };
-    BSsprintf_char_uint64(buffer, sizeof(buffer), str_s_s_s_u_log, directory, separator, name, number);
-    char* cursor = buffer;
+    char pterminatingSlash[2] = { hasSlash ? 0 : '\\', 0 };
+    BSsprintf_char_uint64(pfilenameBuffer, sizeof(pfilenameBuffer), str_s_s_s_u_log, directory, pterminatingSlash, name, number);
+    char* cursor = pfilenameBuffer;
     do {
         char c = *cursor;
         if (!c)
             break;
         if (c == '/')
             *cursor = '\\';
-    } while (++cursor != buffer + sizeof(buffer));
-    BSFixedString_operator_shl(result, buffer);
+    } while (++cursor != pfilenameBuffer + sizeof(pfilenameBuffer));
+    BSFixedString_operator_shl(result, pfilenameBuffer);
 }
 
 // @f4 0x141cf4130  bsmain/BSLog.cpp:499
@@ -350,33 +350,33 @@ unsigned int BSLog_GetBufferFreeSpace(const BSLog *log) {
 
 // src: PC_PDB_2019 0x141cf4320
 bool BSLog::FlushBufferToFile(unsigned int auiBytes, bool abFlushFile) {
-  bool bResult = true;
+  bool bsuccess = true;
   if (bFileOpen && uiBufferSizeC && pBuffer && pReadPos) {
-    unsigned int uiUsed = uiBufferSizeC - BSLog_GetBufferFreeSpace(this);
-    unsigned int uiBytes = auiBytes < uiUsed ? auiBytes : uiUsed;
-    char *pStart = pReadPos;
-    char *pEnd = pBuffer + uiBufferSizeC;
-    char *pSecond = 0;
-    unsigned int uiSecond = 0;
-    unsigned int uiFirst = uiBytes;
+    unsigned int uibytesStored = uiBufferSizeC - BSLog_GetBufferFreeSpace(this);
+    unsigned int uibytesToWrite = auiBytes < uibytesStored ? auiBytes : uibytesStored;
+    char *psegment1Start = pReadPos;
+    char *pendOfBuffer = pBuffer + uiBufferSizeC;
+    char *psegment2Start = 0;
+    unsigned int uisegment2Length = 0;
+    unsigned int uisegment1Length = uibytesToWrite;
 
-    if (pStart + uiFirst >= pEnd) {
-      uiFirst = (unsigned int)(pEnd - pReadPos);
-      uiSecond = uiBytes - uiFirst;
-      pSecond = pBuffer;
-      pReadPos = pBuffer + uiSecond;
+    if (psegment1Start + uisegment1Length >= pendOfBuffer) {
+      uisegment1Length = (unsigned int)(pendOfBuffer - pReadPos);
+      uisegment2Length = uibytesToWrite - uisegment1Length;
+      psegment2Start = pBuffer;
+      pReadPos = pBuffer + uisegment2Length;
     } else {
-      pReadPos += uiBytes;
+      pReadPos += uibytesToWrite;
     }
-    bResult = WriteToFile_BSSystemFile_char(kLog, pStart, uiFirst);
-    if (bResult && pSecond && uiSecond)
-      bResult = WriteToFile_BSSystemFile_char(kLog, pSecond, uiSecond);
+    bsuccess = WriteToFile_BSSystemFile_char(kLog, psegment1Start, uisegment1Length);
+    if (bsuccess && psegment2Start && uisegment2Length)
+      bsuccess = WriteToFile_BSSystemFile_char(kLog, psegment2Start, uisegment2Length);
     if (pReadPos == pWritePos)
       pReadPos = 0;
   }
-  if (bResult && abFlushFile)
-    bResult = kLog.Flush() == BSSystemFile::EC_NONE;
-  return bResult;
+  if (bsuccess && abFlushFile)
+    bsuccess = kLog.Flush() == BSSystemFile::EC_NONE;
+  return bsuccess;
 }
 }   // namespace ns_BSLog_FlushBufferToFile
 
@@ -613,11 +613,11 @@ extern "C" char str_m_d_Y_I_M_S_p;
 
 extern "C" size_t GenerateTimestamp(char* dest, uint32_t count)
 {
-    int64_t t;
-    _time64(&t);
-    uint8_t tm[0x30];
-    _localtime64_s(tm, &t);
-    return strftime(dest, count, &str_m_d_Y_I_M_S_p, tm);
+    int64_t kcurTime;
+    _time64(&kcurTime);
+    uint8_t newTime[0x30];
+    _localtime64_s(newTime, &kcurTime);
+    return strftime(dest, count, &str_m_d_Y_I_M_S_p, newTime);
 }
 
 // @f4 0x141cf49c0  bsmain/BSLog.cpp:148
@@ -637,28 +637,28 @@ namespace {
     void PathConcat(char* asBuffer, unsigned int auiBufferSize, const char* asDirectory)
     {
         size_t uiBufferLength = strlen(asBuffer);
-        bool bBufferEndsWithSeparator = false;
+        bool bbaseHasTrailingSlash = false;
         if (uiBufferLength)
-            bBufferEndsWithSeparator = IsPathSeparator(asBuffer[uiBufferLength - 1]);
+            bbaseHasTrailingSlash = IsPathSeparator(asBuffer[uiBufferLength - 1]);
         unsigned int uiDirectoryLength = static_cast<unsigned int>(strlen(asDirectory));
         const char* pDirectoryEnd = asDirectory + uiDirectoryLength;
         if (uiDirectoryLength) {
-            bool bDirectoryStartsWithSeparator = IsPathSeparator(*asDirectory);
-            bool bDirectoryEndsWithSeparator = IsPathSeparator(pDirectoryEnd[-1]);
-            const char* pFormat = "%s%s";
-            if (bDirectoryStartsWithSeparator) {
-                if (bBufferEndsWithSeparator)
+            bool bhasLeadingSlash = IsPathSeparator(*asDirectory);
+            bool bhasTrailingSlash = IsPathSeparator(pDirectoryEnd[-1]);
+            const char* ssprintfFormat = "%s%s";
+            if (bhasLeadingSlash) {
+                if (bbaseHasTrailingSlash)
                     ++asDirectory;
-            } else if (!bBufferEndsWithSeparator) {
-                if (bDirectoryEndsWithSeparator)
-                    pFormat = "%s/%s/";
+            } else if (!bbaseHasTrailingSlash) {
+                if (bhasTrailingSlash)
+                    ssprintfFormat = "%s/%s/";
                 else
-                    pFormat = "%s/%s";
-            } else if (!bDirectoryEndsWithSeparator) {
-                pFormat = "%s%s/";
+                    ssprintfFormat = "%s/%s";
+            } else if (!bhasTrailingSlash) {
+                ssprintfFormat = "%s%s/";
             }
-            BSsprintf(asBuffer, auiBufferSize, pFormat, asBuffer, asDirectory);
-        } else if (!bBufferEndsWithSeparator) {
+            BSsprintf(asBuffer, auiBufferSize, ssprintfFormat, asBuffer, asDirectory);
+        } else if (!bbaseHasTrailingSlash) {
             strcat_s(asBuffer, auiBufferSize, "/");
         }
     }
@@ -679,31 +679,31 @@ extern "C" {
 
 bool CreateFolderAndParents(const char *path)
 {
-    char buf[260];
-    __imp_strcpy_s(buf, sizeof(buf), path);
-    size_t len = strlen(path);
-    if (buf[len - 1] == '/' || buf[len - 1] == '\\')
-        buf[len - 1] = 0;
-    int err = BSSystemDir_MakeDir(buf);
-    if (err == 0 || err == 3)
+    char soriginalPath[260];
+    __imp_strcpy_s(soriginalPath, sizeof(soriginalPath), path);
+    size_t uilastChar = strlen(path);
+    if (soriginalPath[uilastChar - 1] == '/' || soriginalPath[uilastChar - 1] == '\\')
+        soriginalPath[uilastChar - 1] = 0;
+    int ecMakeDir = BSSystemDir_MakeDir(soriginalPath);
+    if (ecMakeDir == 0 || ecMakeDir == 3)
         return true;
     size_t z = 0;
-    char dir[260];
-    char drive[260];
-    *(unsigned short *)dir = (unsigned short)z;
-    memset(dir + 2, 0, 258);
-    *(unsigned short *)drive = (unsigned short)z;
-    memset(drive + 2, 0, 258);
-    __imp__splitpath_s(buf, drive, sizeof(drive), dir, sizeof(dir), (char *)z, z, (char *)z, z);
-    size_t dirLen = strlen(dir);
+    char sdir[260];
+    char sdrive[260];
+    *(unsigned short *)sdir = (unsigned short)z;
+    memset(sdir + 2, 0, 258);
+    *(unsigned short *)sdrive = (unsigned short)z;
+    memset(sdrive + 2, 0, 258);
+    __imp__splitpath_s(soriginalPath, sdrive, sizeof(sdrive), sdir, sizeof(sdir), (char *)z, z, (char *)z, z);
+    size_t dirLen = strlen(sdir);
     if (dirLen == 0)
         return true;
-    char parent[260];
-    __imp__makepath_s(parent, sizeof(parent), drive, dir, (const char *)z, (const char *)z);
-    bool r = CreateFolderAndParents(parent);
+    char sparent[260];
+    __imp__makepath_s(sparent, sizeof(sparent), sdrive, sdir, (const char *)z, (const char *)z);
+    bool r = CreateFolderAndParents(sparent);
     if (r) {
-        int e2 = BSSystemDir_MakeDir(buf);
-        r = (e2 == 0 || e2 == 3);
+        int ecOPMakeDir = BSSystemDir_MakeDir(soriginalPath);
+        r = (ecOPMakeDir == 0 || ecOPMakeDir == 3);
     }
     return r;
 }
@@ -714,31 +714,31 @@ int BSSystemFile_DoWrite(__int64, __int64, __int64, __int64);
 
 int WriteToFile_BSSystemFile_char(__int64 akFile, __int64 value, int auiBufferLength)
 {
-    __int64 value3;
-    __int64 value4;
-    __int64 value5;
-    unsigned char flag;
+    __int64 scurBufferPos;
+    __int64 uiremainingSize;
+    __int64 uibytesWritten;
+    unsigned char bsuccess;
     unsigned int doWrite;
-    value3 = value;
-    value4 = (unsigned int)auiBufferLength;
-    value5 = 0;
-    flag = 1;
+    scurBufferPos = value;
+    uiremainingSize = (unsigned int)auiBufferLength;
+    uibytesWritten = 0;
+    bsuccess = 1;
     if (auiBufferLength != (unsigned int)0) {
         again:
-        if (flag != 0) {
-            doWrite = BSSystemFile_DoWrite(akFile, value3, value4, (__int64)&value5);
+        if (bsuccess != 0) {
+            doWrite = BSSystemFile_DoWrite(akFile, scurBufferPos, uiremainingSize, (__int64)&uibytesWritten);
             *(int*)akFile &= -2147483647 - 1;
             *(int*)akFile |= (int)doWrite;
             if (doWrite != 0) {
-                flag = 0;
+                bsuccess = 0;
             } else {
-                value4 -= value5;
-                value3 += value5;
+                uiremainingSize -= uibytesWritten;
+                scurBufferPos += uibytesWritten;
             }
-            if (value4 != 0) goto again;
+            if (uiremainingSize != 0) goto again;
         }
     }
-    return (unsigned int)flag;
+    return (unsigned int)bsuccess;
 }
 }   // namespace ns_WriteToFile
 

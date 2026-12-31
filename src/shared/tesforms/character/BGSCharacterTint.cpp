@@ -1098,15 +1098,15 @@ bool BGSCharacterTint_Entry_GetIsIdentical(Entry* left, Entry* arCompare)
 {
     uint32_t rightType = arCompare->unknown028();
     uint32_t leftType = left->unknown028();
-    bool matched = (leftType == rightType);
-    if (matched)
+    bool bequal = (leftType == rightType);
+    if (bequal)
     {
         Fields* leftFields = (Fields*)left;
         Fields* rightFields = (Fields*)arCompare;
-        matched = (leftFields->unknown012 == rightFields->unknown012 &&
+        bequal = (leftFields->unknown012 == rightFields->unknown012 &&
                    leftFields->unknown010 == rightFields->unknown010);
     }
-    return matched;
+    return bequal;
 }
 }   // namespace ns_BGSCharacterTint_Entry_GetIsIdentical
 
@@ -1346,13 +1346,13 @@ namespace BGSCharacterTint
 
 bool BGSCharacterTint::PaletteEntry::BGSCharacterTint_PaletteEntry_GetIsIdentical(const Entry& arCompare) const
 {
-    bool identical = HasSameMask(arCompare);
-    if (identical)
+    bool bequal = HasSameMask(arCompare);
+    if (bequal)
     {
         const PaletteEntry& palette = static_cast<const PaletteEntry&>(arCompare);
-        identical = uiTintingColor == palette.uiTintingColor && usSwatchID == palette.usSwatchID;
+        bequal = uiTintingColor == palette.uiTintingColor && usSwatchID == palette.usSwatchID;
     }
-    return identical;
+    return bequal;
 }
 }   // namespace ns_BGSCharacterTint_PaletteEntry_GetIsIdentical
 
@@ -1726,12 +1726,12 @@ struct Entry {
 
 extern "C" void* BGSCharacterTint_Template_Entry_Clone(Entry* arEntryToClone, TESForm* apOwner)
 {
-    void* result = BGSCharacterTint_Template_Entry_Create(arEntryToClone->unk18, arEntryToClone->unk1c, apOwner);
-    void** vtable = *reinterpret_cast<void***>(result);
+    void* pnew = BGSCharacterTint_Template_Entry_Create(arEntryToClone->unk18, arEntryToClone->unk1c, apOwner);
+    void** vtable = *reinterpret_cast<void***>(pnew);
     typedef void (*Fn)(void*, void*);
     Fn fn = reinterpret_cast<Fn>(vtable[3]);
-    fn(result, arEntryToClone);
-    return result;
+    fn(pnew, arEntryToClone);
+    return pnew;
 }
 }   // namespace ns_BGSCharacterTint_Template_Entry_Clone
 
@@ -4866,15 +4866,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSColorForm(FormReference<BGSColorForm>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSColorForm*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSColorForm
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -6596,18 +6596,18 @@ struct BGSCharacterTint_EntryUintEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BGSCharacterTint_EntryUintEntry* BGSCharacterTint_EntryUintEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(BGSCharacterTint_EntryUintEntry* apTable)
 {
-    BGSCharacterTint_EntryUintEntry* entry = nullptr;
+    BGSCharacterTint_EntryUintEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry
 

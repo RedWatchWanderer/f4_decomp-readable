@@ -181,9 +181,9 @@ public:
 
 void BGSPackageDataBool::CopyFrom(IPackageData* apSource)
 {
-    BGSPackageDataBool* source = dynamic_cast<BGSPackageDataBool*>(apSource);
-    if (source)
-        SetValue(source->GetValue());
+    BGSPackageDataBool* pvalidSource = dynamic_cast<BGSPackageDataBool*>(apSource);
+    if (pvalidSource)
+        SetValue(pvalidSource->GetValue());
 }
 }   // namespace ns_BGSPackageDataBool_Copy
 
@@ -220,8 +220,8 @@ public:
 bool BGSPackageDataBool::Compare(const IPackageData* apCompare) const {
     bool different = BGSNamedPackageData<IPackageData>::Compare(apCompare);
     if (!different) {
-        const BGSPackageDataBool* other = dynamic_cast<const BGSPackageDataBool*>(apCompare);
-        different = !other || other->GetValue() != GetValue();
+        const BGSPackageDataBool* pvalidComparison = dynamic_cast<const BGSPackageDataBool*>(apCompare);
+        different = !pvalidComparison || pvalidComparison->GetValue() != GetValue();
     }
     return different;
 }
@@ -1029,9 +1029,9 @@ bool BGSPackageDataLocation::BGSPackageDataLocation_IsRefAtLocation(void* arUser
     bool result = false;
     if (provider)
     {
-        Inner* inner = provider->GetInner();
-        if (inner)
-            result = inner->IsRefAtLocation(arUser, apThatRef);
+        Inner* ploc = provider->GetInner();
+        if (ploc)
+            result = ploc->IsRefAtLocation(arUser, apThatRef);
     }
     return result;
 }
@@ -4827,9 +4827,9 @@ struct Cls {
 
 extern "C" bool BGSNamedPackageData_IAITarget_Compare(Cls* self, void* apCompare)
 {
-    void* result = RTDynamicCast(apCompare, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSNamedPackageData_IAITarget_RTTI_Type_Descriptor, 0);
-    if (result != nullptr) {
-        uint64_t v = *reinterpret_cast<uint64_t*>(static_cast<uint8_t*>(result) + 0x10);
+    void* pvalidComparison = RTDynamicCast(apCompare, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSNamedPackageData_IAITarget_RTTI_Type_Descriptor, 0);
+    if (pvalidComparison != nullptr) {
+        uint64_t v = *reinterpret_cast<uint64_t*>(static_cast<uint8_t*>(pvalidComparison) + 0x10);
         v ^= self->unk08;
         if ((v & ~0x3ULL) == 0) {
             return false;
@@ -4855,8 +4855,8 @@ public:
 template <>
 bool BGSNamedPackageData<IPackageData>::Compare(IPackageData* apCompare) const
 {
-    BGSNamedPackageData* named = dynamic_cast<BGSNamedPackageData*>(apCompare);
-    if (named && ((named->name ^ name) & ~static_cast<uintptr_t>(3)) == 0)
+    BGSNamedPackageData* pvalidComparison = dynamic_cast<BGSNamedPackageData*>(apCompare);
+    if (pvalidComparison && ((pvalidComparison->name ^ name) & ~static_cast<uintptr_t>(3)) == 0)
     {
         return false;
     }
@@ -4878,9 +4878,9 @@ struct Cls {
 extern "C" bool BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Compare(Cls* self, void* apCompare)
 {
     int flags = 0;
-    void* result = RTDynamicCast(apCompare, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSNamedPackageData_IPackageDataAIWorldLocationHandle, flags);
-    if (result != nullptr) {
-        uint64_t v = *reinterpret_cast<uint64_t*>(static_cast<uint8_t*>(result) + 0x10);
+    void* pvalidComparison = RTDynamicCast(apCompare, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSNamedPackageData_IPackageDataAIWorldLocationHandle, flags);
+    if (pvalidComparison != nullptr) {
+        uint64_t v = *reinterpret_cast<uint64_t*>(static_cast<uint8_t*>(pvalidComparison) + 0x10);
         v ^= self->unk08;
         if ((v & ~0x3ULL) == 0) {
             return false;
@@ -4927,13 +4927,13 @@ bool BGSPackageDataBasicTemplate::Compare(const void* apCompare)
     CompareResult holder;
     holder.value = (named == nullptr) ||
         (((named->nameAndFlags ^ (uint64_t)thisView->packageVftable) & ~3ULL) != 0);
-    bool result = holder.value;
-    if (!result)
+    bool bdifferent = holder.value;
+    if (!bdifferent)
     {
-        PackageView* typed = RTDynamicCast(apCompare, 0, IPackageData_RTTI_Type_Descriptor, BGSPackageDataBasicTemplate_IAITarget, 0);
-        result = (typed == nullptr) || ((uint32_t)thisView->nameAndFlags != typed->data);
+        PackageView* pvalidComparison = RTDynamicCast(apCompare, 0, IPackageData_RTTI_Type_Descriptor, BGSPackageDataBasicTemplate_IAITarget, 0);
+        bdifferent = (pvalidComparison == nullptr) || ((uint32_t)thisView->nameAndFlags != pvalidComparison->data);
     }
-    return result;
+    return bdifferent;
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Compare_IAITarget
 
@@ -4983,12 +4983,12 @@ public:
 template <class T, class DataT, const BSFixedString& TypeName, const DataT* Default>
 bool BGSPackageDataBasicTemplate<T, DataT, TypeName, Default>::Compare(const IPackageData* apCompare) const
 {
-    const bool bNameDiffers = BGSNamedPackageData<T>::Compare(apCompare);
-    bool bDiffers = bNameDiffers;
-    if (!bNameDiffers)
+    const bool bdifferent = BGSNamedPackageData<T>::Compare(apCompare);
+    bool bDiffers = bdifferent;
+    if (!bdifferent)
     {
-        const BGSPackageDataBasicTemplate* pOther = dynamic_cast<const BGSPackageDataBasicTemplate*>(apCompare);
-        bDiffers = !pOther || Data != pOther->Data;
+        const BGSPackageDataBasicTemplate* pvalidComparison = dynamic_cast<const BGSPackageDataBasicTemplate*>(apCompare);
+        bDiffers = !pvalidComparison || Data != pvalidComparison->Data;
     }
     return bDiffers;
 }
@@ -5035,13 +5035,13 @@ bool BGSPackageDataPointerTemplate<Base, Target, TypeName>::Compare(const IPacka
 {
     const BGSNamedPackageData<Base>* pNamed =
         dynamic_cast<const BGSNamedPackageData<Base>*>(apCompare);
-    bool bDiffers = pNamed == 0 || ((pNamed->m_name ^ this->m_name) & ~(uintptr_t)3) != 0;
-    if (bDiffers << 1)
-        return bDiffers;
+    bool bdifferent = pNamed == 0 || ((pNamed->m_name ^ this->m_name) & ~(uintptr_t)3) != 0;
+    if (bdifferent << 1)
+        return bdifferent;
 
-    const BGSPackageDataPointerTemplate* pOther =
+    const BGSPackageDataPointerTemplate* pvalidComparison =
         dynamic_cast<const BGSPackageDataPointerTemplate*>(apCompare);
-    if (pOther == 0 || this->m_pPointer->Compare(pOther->m_pPointer))
+    if (pvalidComparison == 0 || this->m_pPointer->Compare(pvalidComparison->m_pPointer))
         return true;
     return false;
 }
@@ -5095,23 +5095,23 @@ bool BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle, PackageLoc
     const PackageDataLocation* self = (const PackageDataLocation*)this;
     NamedPackageData* named = (NamedPackageData*)RTDynamicCast(
         (__int64)apCompare, 0, (__int64)IPackageData_RTTI_Type_Descriptor, (__int64)BGSNamedPackageData_IPackageDataAIWorldLocationHandle, 0);
-    bool result = named == nullptr
+    bool bdifferent = named == nullptr
         || (((__int64)named->vftable ^ (__int64)self->vftable) & ~(__int64)3) != 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    if (!result)
+    if (!bdifferent)
     {
-        NamedPackageData* casted = (NamedPackageData*)RTDynamicCast(
+        NamedPackageData* pvalidComparison = (NamedPackageData*)RTDynamicCast(
             (__int64)apCompare, 0, (__int64)IPackageData_RTTI_Type_Descriptor, (__int64)BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle, 0);
-        if (casted != nullptr)
+        if (pvalidComparison != nullptr)
         {
-            if (PackageLocation_Compare((__int64)self->nameAndFlags, (__int64)casted->location))
+            if (PackageLocation_Compare((__int64)self->nameAndFlags, (__int64)pvalidComparison->location))
                 return true;
             std::atomic_signal_fence(std::memory_order_seq_cst);
             return false;
         }
         return true;
     }
-    return result;
+    return bdifferent;
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_Compare_IPackageDataAIWorldLocationHandle
 
@@ -5157,11 +5157,11 @@ extern unsigned char IPackageData_RTTI_Type_Descriptor[];
 
 void BGSPackageDataBasicTemplate_Copy_IAITarget(uint64_t self, uint64_t apSource)
 {
-    const uint64_t callResult1 = RTDynamicCast(apSource, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_IAITarget), 0);
-    if (callResult1 == 0) {
+    const uint64_t pvalidSource = RTDynamicCast(apSource, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_IAITarget), 0);
+    if (pvalidSource == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x18);
     *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
     return;
 }
@@ -5176,11 +5176,11 @@ extern unsigned char IPackageData_RTTI_Type_Descriptor[];
 
 void BGSPackageDataBasicTemplate_Copy_int(uint64_t self, uint64_t apSource)
 {
-    const uint64_t callResult1 = RTDynamicCast(apSource, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_int), 0);
-    if (callResult1 == 0) {
+    const uint64_t pvalidSource = RTDynamicCast(apSource, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_int), 0);
+    if (pvalidSource == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x10);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x10);
     *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
     return;
 }
@@ -5195,11 +5195,11 @@ extern unsigned char IPackageData_RTTI_Type_Descriptor[];
 
 void BGSPackageDataBasicTemplate_Copy_float(uint64_t self, uint64_t apSource)
 {
-    const uint64_t callResult1 = RTDynamicCast(apSource, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_float), 0);
-    if (callResult1 == 0) {
+    const uint64_t pvalidSource = RTDynamicCast(apSource, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_float), 0);
+    if (pvalidSource == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x10);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x10);
     *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
     return;
 }
@@ -5812,20 +5812,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_IPackageData(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_IPackageData
 
@@ -5923,8 +5923,8 @@ void BSTScatterTableKernel_InitializeTable_IPackageData(ArrayObject* obj, void**
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);

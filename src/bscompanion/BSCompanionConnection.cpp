@@ -462,13 +462,13 @@ void BSCompanionConnection::ReceiveRoutine()
     float scale = fKeepAliveReceiveTimeoutMs_uValue_str;
     startTime = BSPrecisionTimer::GetTimer();
     timeout = static_cast<long long>(BSPrecisionTimer_fFrequencyMS * scale);
-    SpinCount spins = { 0 };
+    SpinCount sleeper = { 0 };
     while (IsRunning())
     {
         Receive();
-        if (spins.count < 10000)
+        if (sleeper.count < 10000)
         {
-            ++spins.count;
+            ++sleeper.count;
             Sleep(0);
         }
         else
@@ -1529,14 +1529,14 @@ void BSTList_Clear_BSCompanionConnection(ListOwner* owner)
 {
     if (owner->head != NULL)
     {
-        ListNode* node = owner->head->next;
-        while (node != owner->head)
+        ListNode* pcurrent = owner->head->next;
+        while (pcurrent != owner->head)
         {
-            ListNode* next = node->next;
+            ListNode* pnext = pcurrent->next;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
-            node = next;
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, 0);
+            pcurrent = pnext;
         }
         owner->head->prev = owner->head;
         owner->head->next = owner->head;
@@ -1567,17 +1567,17 @@ extern "C" void BSTList_Json_Value_BSTListHeapAllocator_Clear(List* self)
 {
     Node* head = self->head;
     if (head != nullptr) {
-        Node* node = head->next;
-        if (node != head) {
+        Node* pcurrent = head->next;
+        if (pcurrent != head) {
             do {
-                Node* next = node->next;
-                Json_Value_dtor(&node->unk10);
+                Node* pnext = pcurrent->next;
+                Json_Value_dtor(&pcurrent->unk10);
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
-                node = next;
-            } while (node != self->head);
+                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, false);
+                pcurrent = pnext;
+            } while (pcurrent != self->head);
         }
         Node* h = self->head;
         h->prev = h;
@@ -1838,17 +1838,17 @@ void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void BSTList_RemoveFirst(Object* object)
 {
     NodeList* list = object->list;
-    ListNode* node = list->head;
+    ListNode* pnode = list->head;
 
-    node->next->previous = node->previous;
-    node->previous->next = node->next;
-    node->next = NULL;
-    node->previous = NULL;
+    pnode->next->previous = pnode->previous;
+    pnode->previous->next = pnode->next;
+    pnode->next = NULL;
+    pnode->previous = NULL;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Instance_cbuffer.Deallocate(node, false);
+    MemoryManager_Instance_cbuffer.Deallocate(pnode, false);
 }
 }   // namespace ns_BSTList_RemoveFirst
 
@@ -1872,16 +1872,16 @@ struct List {
 
 extern "C" void BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst(List* self)
 {
-    Node* node = self->head->next;
-    node->prev->next = node->next;
-    node->next->prev = node->prev;
-    node->prev = nullptr;
-    node->next = nullptr;
-    Json_Value_dtor(&node->unk10);
+    Node* pnode = self->head->next;
+    pnode->prev->next = pnode->next;
+    pnode->next->prev = pnode->prev;
+    pnode->prev = nullptr;
+    pnode->next = nullptr;
+    Json_Value_dtor(&pnode->unk10);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pnode, false);
 }
 }   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst
 

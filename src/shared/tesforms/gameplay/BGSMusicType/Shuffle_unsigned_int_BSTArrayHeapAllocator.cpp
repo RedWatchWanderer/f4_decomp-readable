@@ -25,9 +25,9 @@ void Shuffle(BSTArray<T, Allocator>& arArray)
     uint32_t uiSize = arArray.GetSize();
     if (uiSize > 1) {
         for (uint32_t i = uiSize - 1; i > 0; --i) {
-            uint32_t j = BSRandom::UnsignedInt(i + 1);
+            uint32_t uirandomIndex = BSRandom::UnsignedInt(i + 1);
             T& rA = arArray[i];
-            T& rB = arArray[j];
+            T& rB = arArray[uirandomIndex];
             T tmp = rA;
             rA = rB;
             rB = tmp;

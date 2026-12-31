@@ -595,7 +595,7 @@ inline T NiMin(T a, T b)
 // src: PC_PDB_2019 0x141c6dd90
 bool NiPSysColorModifier::Update(float fTime, NiPSysData* pkData, NiPoint3* apPositions, NiPoint3* apUnused, NiColorA* apColors)
 {
-	NiParticleInfo* pkInfo = pkData->m_pkParticleInfo;
+	NiParticleInfo* pkCurrentParticle = pkData->m_pkParticleInfo;
 	if (apColors) {
 		unsigned short usActive = pkData->m_usActive;
 		unsigned int uiLastIdx = 0;
@@ -604,16 +604,16 @@ bool NiPSysColorModifier::Update(float fTime, NiPSysData* pkData, NiPoint3* apPo
 		NiAnimationKey::KeyType eType = pkColorData->m_eType;
 		unsigned char ucSize = pkColorData->m_ucKeySize;
 		NiColorKey* pkKeys = pkColorData->m_pkKeys;
-		for (unsigned short i = 0; i < usActive; ++i) {
-			float fLoc = pkInfo->m_fAge / pkInfo->m_fLifeSpan;
+		for (unsigned short us = 0; us < usActive; ++us) {
+			float fLoc = pkCurrentParticle->m_fAge / pkCurrentParticle->m_fLifeSpan;
 			fLoc = NiMax(fLoc, m_fLoKeyTime);
 			if (fLoc >= m_fHiKeyTime) {
 				fLoc = m_fHiKeyTime;
 			}
 			uiLastIdx = 0;
 			NiColorA kColor = NiColorKey::GenInterp(fLoc, pkKeys, eType, uiNumKeys, uiLastIdx, ucSize);
-			apColors[i] = kColor;
-			++pkInfo;
+			apColors[us] = kColor;
+			++pkCurrentParticle;
 		}
 	}
 	return true;

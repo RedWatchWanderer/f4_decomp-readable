@@ -1381,30 +1381,30 @@ bool TripleCheckRayFromEdge(const TripleCheckRayData& arInData,
     NiPoint3 centerPoint = arInData.UnitPerpVector;
     ScalePoint(centerPoint, arInData.fActorRadius);
     AddPoint(centerPoint, arInData.StartLocation.Location);
-    bool passed = BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(BSNavmeshRaycast(arInData.StartLocation, centerPoint),
+    bool bret = BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(BSNavmeshRaycast(arInData.StartLocation, centerPoint),
                                   policy, policy, hcenterLocation);
-    if (passed) {
+    if (bret) {
         NiPoint3 centerCheckPoint = arInData.UnitPerpVector;
         ScalePoint(centerCheckPoint, arInData.fActorRadius);
         AddPoint(centerCheckPoint, centerPoint);
-        passed = BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(BSNavmeshRaycast(hcenterLocation, centerCheckPoint),
+        bret = BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(BSNavmeshRaycast(hcenterLocation, centerCheckPoint),
                               policy, policy, hignore);
-        if (passed) {
-            NiPoint3 across = arInData.UnitEdgeVector;
-            ScalePoint(across, arInData.fActorRadius);
+        if (bret) {
+            NiPoint3 sideOffset = arInData.UnitEdgeVector;
+            ScalePoint(sideOffset, arInData.fActorRadius);
             NiPoint3 leftEdgePoint;
             CopyPoint(leftEdgePoint, arInData.StartLocation.Location);
-            SubtractPoint(leftEdgePoint, across);
+            SubtractPoint(leftEdgePoint, sideOffset);
             NiPoint3 rightEdgePoint;
             CopyPoint(rightEdgePoint, arInData.StartLocation.Location);
-            AddPoint(rightEdgePoint, across);
+            AddPoint(rightEdgePoint, sideOffset);
             {
                 BSNavmeshRaycast castToRight(arInData.StartLocation, rightEdgePoint);
                 BSNavmeshRaycast castToLeft(arInData.StartLocation, leftEdgePoint);
-                passed = BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(castToLeft, policy, policy, hleftEdgeLocation) &&
+                bret = BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(castToLeft, policy, policy, hleftEdgeLocation) &&
                          BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(castToRight, policy, policy, hrightEdgeLocation);
             }
-            if (passed)
+            if (bret)
 
             {
                 hleftEdgeLocation.iEdgeIndex = -1;
@@ -1419,9 +1419,9 @@ bool TripleCheckRayFromEdge(const TripleCheckRayData& arInData,
                 AddPoint(rightPoint, rightEdgePoint);
                 BSNavmeshRaycast rightCast(hrightEdgeLocation, rightPoint);
                 BSNavmeshRaycast leftCast(hleftEdgeLocation, leftPoint);
-                passed = BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(leftCast, policy, policy, hignore) &&
+                bret = BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(leftCast, policy, policy, hignore) &&
                          BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(rightCast, policy, policy, hignore);
-                if (passed)
+                if (bret)
                 {
                     arOutLocation.pNavMesh = hcenterLocation.pNavMesh;
                     arOutLocation.usTriangle = hcenterLocation.usTriangle;
@@ -1431,7 +1431,7 @@ bool TripleCheckRayFromEdge(const TripleCheckRayData& arInData,
             }
         }
     }
-    return passed;
+    return bret;
 }
 
 }  // namespace
@@ -2312,10 +2312,10 @@ template <class T, class Allocator>
 template <class A0>
 void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
 {
-    T* p = static_cast<T*>(this->data) + aiStartIndex;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) T(aP0);
-        ++p;
+        ::new (ploc) T(aP0);
+        ++ploc;
     }
 }
 
@@ -2362,9 +2362,9 @@ template<> template<>
 void BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::ConstructItems<BSNavmesh*, unsigned short, int, NiPoint3>(
     unsigned aiStartIndex, unsigned aiCount, BSNavmesh* aP0, unsigned short aP1, int aP2, NiPoint3 aP3)
 {
-    BSFastNavmeshEdgeLocation* next = static_cast<BSFastNavmeshEdgeLocation*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSFastNavmeshEdgeLocation(aP0, aP1, aP2, aP3);
+    BSFastNavmeshEdgeLocation* ploc = static_cast<BSFastNavmeshEdgeLocation*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSFastNavmeshEdgeLocation(aP0, aP1, aP2, aP3);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSNavmesh
 
@@ -2413,9 +2413,9 @@ template<> template<>
 void BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::ConstructItems<BSFastNavmeshEdgeHandle, NiPoint3>(
     unsigned aiStartIndex, unsigned aiCount, BSFastNavmeshEdgeHandle aP0, NiPoint3 aP1)
 {
-    BSFastNavmeshEdgeLocation* next = static_cast<BSFastNavmeshEdgeLocation*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSFastNavmeshEdgeLocation(aP0, aP1);
+    BSFastNavmeshEdgeLocation* ploc = static_cast<BSFastNavmeshEdgeLocation*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSFastNavmeshEdgeLocation(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSFastNavmeshEdgeLocation_BSFastNavmeshEdgeHandle
 
@@ -4255,14 +4255,14 @@ public:
 bool Holder::Test(void* arSourceEdge, void* arDestEdge, int aEdgeType)
 {
     CheckLineOfSightFilter* o = obj;
-    bool result = true;
+    bool bret = true;
     if (o) {
-        result = o->Check();
+        bret = o->Check();
     }
-    if (result) {
-        result = (aEdgeType != EIT_LEDGE_UP);
+    if (bret) {
+        bret = (aEdgeType != EIT_LEDGE_UP);
     }
-    return result;
+    return bret;
 }
 }   // namespace ns_CheckLineOfSightFilterAdapter_operator_call
 
@@ -4288,9 +4288,9 @@ struct ClearanceVisitor {
 
 // Records whether the segment is clear of the shape.
 uint32_t ClearanceVisitor::CheckSphereVisitor_operator_call(void* source, uint16_t index, uint32_t flags) {
-    Vector16 second;
+    Vector16 edgeVert1;
     Vector16 first;
-    blocked = BSNavmesh_GetEdgeVertices_NiPoint3(source, index, flags, &first, &second) && !BSNavmeshMath_DoCircleAndSegmentIntersect(shape, radius, &first, &second);
+    blocked = BSNavmesh_GetEdgeVertices_NiPoint3(source, index, flags, &first, &edgeVert1) && !BSNavmeshMath_DoCircleAndSegmentIntersect(shape, radius, &first, &edgeVert1);
     return blocked != false;
 }
 
@@ -5248,11 +5248,11 @@ bool PathSmootherRayCastBuildNodesForLargeZDelta::CheckSegmentAgainstNavMesh(voi
     LedgesAndLargeZDeltaFunctor.a = &EdgeFunctor;
     LedgesAndLargeZDeltaFunctor.b = &b10;
     LedgesAndLargeZDeltaFunctor.c = &b60;
-    bool ok = BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper(&rayCast, &FindMatchingEdgeFunctor, &LedgesAndLargeZDeltaFunctor);
-    if (ok) {
+    bool bret = BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper(&rayCast, &FindMatchingEdgeFunctor, &LedgesAndLargeZDeltaFunctor);
+    if (bret) {
         PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents(&b10);
     }
-    return ok;
+    return bret;
 }
 }   // namespace ns_PathSmootherRayCastBuildNodesForLargeZDelta_CheckSegmentAgainstNavMesh
 
@@ -5604,11 +5604,11 @@ struct ElementOwner
 
 void BSTArray_TrianglePathSegment_BSScrapArrayAllocator_DestructItems(ElementOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element144* element = &owner->elements[aiStartIndex];
+    Element144* ploc = &owner->elements[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        TrianglePathSegment_dtor(element);
-        ++element;
+        TrianglePathSegment_dtor(ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_TrianglePathSegment_BSScrapArrayAllocator_DestructItems

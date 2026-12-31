@@ -299,11 +299,11 @@ struct Owner
 
 void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry16* entry = &owner->entries[aiStartIndex];
+    Entry16* ploc = &owner->entries[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->object);
-        ++entry;
+        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(ploc->object);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_DestructItems
@@ -401,18 +401,18 @@ struct BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRef
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* entries)
 {
-    BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x1424ab340  bspathfinding/BSPathManager.cpp:283
@@ -540,26 +540,26 @@ struct LockFreeQueue {
 // src: reasoned name
 void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next() {
     for (;;) {
-        long head = readHead;
-        if (head == writeHead) {
+        long i = readHead;
+        if (i == writeHead) {
             return nullptr;
         }
-        if (_InterlockedCompareExchange(&readHead, head + 1, head) == head) {
-            void* item = items[head & 0x1ff];
-            items[head & 0x1ff] = nullptr;
-            long tail = readTail;
+        if (_InterlockedCompareExchange(&readHead, i + 1, i) == i) {
+            void* pelement = items[i & 0x1ff];
+            items[i & 0x1ff] = nullptr;
+            long j = readTail;
             if (!items[readTail & 0x1ff]) {
                 do {
                     if (readTail == readHead) {
                         break;
                     }
-                    if (_InterlockedCompareExchange(&readTail, tail + 1, tail) != tail) {
+                    if (_InterlockedCompareExchange(&readTail, j + 1, j) != j) {
                         break;
                     }
-                    tail = readTail;
+                    j = readTail;
                 } while (!items[readTail & 0x1ff]);
             }
-            return item;
+            return pelement;
         }
     }
 }
@@ -1024,8 +1024,8 @@ uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_PathingTaskData(void* self, 
 
 uintptr_t BSTScatterTableKernel_Remove_PathingTaskData(void* self, void* a, void* b, void* c)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_PathingTaskData(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_PathingTaskData(self, a, b, c, functor);
 }
 
 // @f4 0x1424abc90  bscore/BSTObjectArena.h:105
@@ -1304,20 +1304,20 @@ Object4* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(void*
 
 bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop(Object* apArg1, Object3* aMessage)
 {
-    Object4* next;
+    Object4* pmessage;
     if (apArg1->m2c80 != 0)
     {
-        next = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next((uint8_t*)apArg1->m2c80 + 0x800, aMessage);
+        pmessage = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next((uint8_t*)apArg1->m2c80 + 0x800, aMessage);
     }
     else
     {
-        next = 0;
+        pmessage = 0;
     }
-    bool value3 = next != 0;
-    if (value3)
+    bool bresult = pmessage != 0;
+    if (bresult)
     {
         NiAVObject* oldValue = aMessage->m0;
-        NiRefObject* newValue = next->m0;
+        NiRefObject* newValue = pmessage->m0;
         int refCount = -1;
         if (oldValue != (NiAVObject*)newValue)
         {
@@ -1335,18 +1335,18 @@ bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop(Object* apArg1,
                 }
             }
         }
-        if (next->m0 != 0)
+        if (pmessage->m0 != 0)
         {
-            NiRefObject* value9 = next->m0;
-            long count0 = _InterlockedDecrement((long*)&next->m0->m_uiRefCount);
+            NiRefObject* value9 = pmessage->m0;
+            long count0 = _InterlockedDecrement((long*)&pmessage->m0->m_uiRefCount);
             if (count0 == 0)
             {
                 value9->DeleteThis();
             }
         }
-        BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add((uint8_t*)apArg1->m2c80 + 0x1a00, next);
+        BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add((uint8_t*)apArg1->m2c80 + 0x1a00, pmessage);
     }
-    return value3;
+    return bresult;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop
 
@@ -1364,8 +1364,8 @@ extern "C" bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush(Cls
 {
     void* rax = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(reinterpret_cast<uint8_t*>(self->unk_2c80) + 0x1a00);
     void* rdx = rax;
-    bool bl = (rax != nullptr);
-    if (bl) {
+    bool bresult = (rax != nullptr);
+    if (bresult) {
         if (rax != nullptr) {
             void* val = *aMessage;
             *reinterpret_cast<void**>(rdx) = val;
@@ -1379,6 +1379,6 @@ extern "C" bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush(Cls
         }
         BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add(reinterpret_cast<uint8_t*>(self->unk_2c80) + 0x800, rdx);
     }
-    return bl;
+    return bresult;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush

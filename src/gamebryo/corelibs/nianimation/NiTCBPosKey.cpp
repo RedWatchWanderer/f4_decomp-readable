@@ -402,21 +402,21 @@ void NiTCBPosKey_CalculateDVals(NiTCBPosKey *key, const NiPoint3 &previous, cons
 
 // src: reasoned from the registered TCB position-key tangent and coefficient calculations.
 void FillTCBPositionCoefficients(NiTCBPosKey *pkKeys, unsigned uiNumKeys) {
-    const unsigned last = uiNumKeys - 1;
+    const unsigned uiNumKeysM1 = uiNumKeys - 1;
     if (uiNumKeys >= 2) {
         NiTCBPosKey_CalculateDVals(pkKeys, pkKeys[0].m_Pos * 2.0f - pkKeys[1].m_Pos, pkKeys[1].m_Pos, 1.0f, 1.0f);
-        for (unsigned i = 1, previousIndex = 0; i < last; ++i, ++previousIndex) {
+        for (unsigned i = 1, previousIndex = 0; i < uiNumKeysM1; ++i, ++previousIndex) {
             NiTCBPosKey &center = pkKeys[i];
             const NiTCBPosKey &previous = pkKeys[previousIndex];
             const NiTCBPosKey &following = pkKeys[i + 1];
             NiTCBPosKey_CalculateDVals(&center, previous.m_Pos, following.m_Pos, center.m_fTime - previous.m_fTime,
                           following.m_fTime - center.m_fTime);
         }
-        const unsigned penultimate = uiNumKeys - 2;
-        NiTCBPosKey_CalculateDVals(&pkKeys[last], pkKeys[penultimate].m_Pos,
-                      pkKeys[last].m_Pos * 2.0f - pkKeys[penultimate].m_Pos, 1.0f, 1.0f);
+        const unsigned uiNumKeysM2 = uiNumKeys - 2;
+        NiTCBPosKey_CalculateDVals(&pkKeys[uiNumKeysM1], pkKeys[uiNumKeysM2].m_Pos,
+                      pkKeys[uiNumKeysM1].m_Pos * 2.0f - pkKeys[uiNumKeysM2].m_Pos, 1.0f, 1.0f);
     }
-    for (unsigned i = 0; i < last; ++i) {
+    for (unsigned i = 0; i < uiNumKeysM1; ++i) {
         NiTCBPosKey &left = pkKeys[i];
         const NiTCBPosKey &right = pkKeys[i + 1];
         const NiPoint3 &start = left.m_Pos;
@@ -481,17 +481,17 @@ struct NiTCBPosKey {
 void NiTCBPosKey::CalculateDVals(const NiPoint3& ptSub1, const NiPoint3& ptPlus1,
                    float fPreLen, float fNextLen)
 {
-    NiPoint3 before = m_Pos - ptSub1;
-    NiPoint3 after = ptPlus1 - m_Pos;
+    NiPoint3 diff1 = m_Pos - ptSub1;
+    NiPoint3 diff2 = ptPlus1 - m_Pos;
 
-    float plusBias = 1.0f + bias;
-    float minusBias = 1.0f - bias;
+    float opb = 1.0f + bias;
+    float omb = 1.0f - bias;
     float tension = (1.0f - this->tension) * 0.5f;
-    float plusContinuity = (1.0f + continuity) * tension;
-    float minusContinuity = (1.0f - continuity) * tension;
+    float homtopc = (1.0f + continuity) * tension;
+    float homtomc = (1.0f - continuity) * tension;
 
-    incoming = before * (minusContinuity * plusBias) + after * (plusContinuity * minusBias);
-    outgoing = before * (plusContinuity * plusBias) + after * (minusContinuity * minusBias);
+    incoming = diff1 * (homtomc * opb) + diff2 * (homtopc * omb);
+    outgoing = diff1 * (homtopc * opb) + diff2 * (homtomc * omb);
 
     float invTime = 2.0f / (fPreLen + fNextLen);
     incoming *= fPreLen * invTime;

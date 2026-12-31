@@ -59,10 +59,10 @@ extern "C" const float fCombatOrbitTimeMax_uValue_str;
 // Blends the time factor and applies it.  src: reasoned name
 float CombatAIFormulas_CalcOrbitTime()
 {
-    float fTime = CombatAIFormulas_CalcModifiedOffensiveMult();
-    float fBlended = LerpByFactor(fTime, fCombatOrbitTimeMax_uValue_str, fCombatOrbitTimeMin_uValue_str);
+    float foffensiveMult = CombatAIFormulas_CalcModifiedOffensiveMult();
+    float fmaxtime = LerpByFactor(foffensiveMult, fCombatOrbitTimeMax_uValue_str, fCombatOrbitTimeMin_uValue_str);
 
-    return BSRandom_Float(fCombatOrbitTimeMin_uValue_str, fBlended);
+    return BSRandom_Float(fCombatOrbitTimeMin_uValue_str, fmaxtime);
 }
 }   // namespace ns_CombatAIFormulas_CalcOrbitTime
 

@@ -124,10 +124,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a TESAmmo; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_TESAmmo(Reader* reader, TESAmmo** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<TESAmmo*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<TESAmmo*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 
 // @f4 0x140e8b0b0  bsmain/bsnodevisitation.h:431
@@ -1394,16 +1394,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSCloneReserver_operator_assign_AIProcess_MiddleHigh(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1431,16 +1431,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_EquippedWeaponData_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1453,14 +1453,14 @@ RefCell42a* NiPointer_EquippedWeaponData_operator_assign(RefCell42a* self, NiRef
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -1485,16 +1485,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh_2(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1626,9 +1626,9 @@ struct Owner
 bool Owner::DamageRootNodeSetter_operator_call(Obj* arPart)
 {
     void* value;
-    NiObject* r;
-    if (BGSBodyPart_IsDamageable(arPart) && BSFixedString_QString(arPart) && (r = BSUtilities_GetObjectByName(ctx, arPart, true, true)) != 0)
-        value = r->Get();
+    NiObject* pavObj;
+    if (BGSBodyPart_IsDamageable(arPart) && BSFixedString_QString(arPart) && (pavObj = BSUtilities_GetObjectByName(ctx, arPart, true, true)) != 0)
+        value = pavObj->Get();
     else
         value = 0;
     table->entries[arPart->slot] = value;
@@ -2703,11 +2703,11 @@ struct Elem
 
 void BSTArray_DestructItems_AnimationStanceFireLocationData(Self* self, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    Elem* e = (Elem*)self->m_p0 + aiStartIndex;
+    Elem* ploc = (Elem*)self->m_p0 + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
     {
-        AnimationStanceFireLocationData_NiPoint3_dtor(&e->m_sub8);
-        ++e;
+        AnimationStanceFireLocationData_NiPoint3_dtor(&ploc->m_sub8);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_AnimationStanceFireLocationData_NiPoint3

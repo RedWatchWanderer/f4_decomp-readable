@@ -85,9 +85,9 @@ void SaveBinary(NiUnionBV* volume, NiStream& stream)
     unsigned int count = volume->volumeCount;
     PairSaveBinary(stream, count);
     for (unsigned int i = 0; i < volume->volumeCount; ++i) {
-        NiBoundingVolume* member = reinterpret_cast<NiBoundingVolume*>(volume->volumes[i]);
-        if (member) {
-            member->SaveBinary(stream);
+        NiBoundingVolume* pkABV = reinterpret_cast<NiBoundingVolume*>(volume->volumes[i]);
+        if (pkABV) {
+            pkABV->SaveBinary(stream);
         }
     }
 }
@@ -139,16 +139,16 @@ struct NiUnionBV {
 extern "C" void NiUnionBV_RemoveAllBoundingVolumes(NiUnionBV* self)
 {
     uint16_t si = 0;
-    uint32_t di = si;
+    uint32_t i = si;
     if (si < self->m_kBoundingVolume_m_usSize) {
         do {
-            void* rcx = self->m_kBoundingVolume_m_pBase[di];
+            void* rcx = self->m_kBoundingVolume_m_pBase[i];
             if (rcx != nullptr) {
                 void** rax = *static_cast<void***>(rcx);
                 reinterpret_cast<void(*)(void*, int)>(rax[2])(rcx, 1);
             }
-            ++di;
-        } while (di < self->m_kBoundingVolume_m_usSize);
+            ++i;
+        } while (i < self->m_kBoundingVolume_m_usSize);
     }
     uint16_t dx = si;
     if (si < self->m_kBoundingVolume_m_usSize) {
@@ -261,9 +261,9 @@ void NiUnionBV::Copy(NiBoundingVolume* kABV)
         // Copy each bounding volume
         for (unsigned int i = 0; i < pkUnion->m_kBoundingVolume.m_usSize; ++i)
         {
-            NiBoundingVolume* pkABV = pkUnion->m_kBoundingVolume.m_pBase[i];
-            NiBoundingVolume* pkNew = pkABV->Create();
-            pkNew->Copy(pkABV);
+            NiBoundingVolume* pBvSrc = pkUnion->m_kBoundingVolume.m_pBase[i];
+            NiBoundingVolume* pBvDst = pBvSrc->Create();
+            pBvDst->Copy(pBvSrc);
 
             // Inline SetAt logic from NiTArray::SetAt
             if (i >= this->m_kBoundingVolume.m_usSize)
@@ -275,7 +275,7 @@ void NiUnionBV::Copy(NiBoundingVolume* kABV)
             {
                 this->m_kBoundingVolume.m_usESize++;
             }
-            this->m_kBoundingVolume.m_pBase[i] = pkNew;
+            this->m_kBoundingVolume.m_pBase[i] = pBvDst;
         }
     }
 }
@@ -368,9 +368,9 @@ bool UnionBoundingVolume::Equals(UnionBoundingVolume* kABV)
         return false;
     if (m_kUnsortedGeometryList.GetSize() != kABV->m_kUnsortedGeometryList.GetSize())
         return false;
-    for (unsigned int ui = 0; ui < m_kUnsortedGeometryList.GetSize(); ui++)
+    for (unsigned int i = 0; i < m_kUnsortedGeometryList.GetSize(); i++)
     {
-        if (m_kUnsortedGeometryList.GetAt(ui)->IsDifferent(kABV->m_kUnsortedGeometryList.GetAt(ui)))
+        if (m_kUnsortedGeometryList.GetAt(i)->IsDifferent(kABV->m_kUnsortedGeometryList.GetAt(i)))
             return false;
     }
     return true;
@@ -462,10 +462,10 @@ bool NiUnionBV_UnionUnionTestIntersect(float fTime, List* kABV0, void* kV0, List
 {
     for (uint32_t i = 0; i < kABV0->count; ++i)
     {
-        Item* a = kABV0->Get(i);
+        Item* pkABV0 = kABV0->Get(i);
         for (uint32_t j = 0; j < kABV1->count; ++j)
         {
-            if (NiBoundingVolume_TestIntersect(fTime, a, kV0, kABV1->Get(j), kV1))
+            if (NiBoundingVolume_TestIntersect(fTime, pkABV0, kV0, kABV1->Get(j), kV1))
             {
                 kABV0->index = i;
                 kABV1->index = j;
@@ -796,14 +796,14 @@ void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(Point
         array->size = uiMaxSize;
     }
 
-    void** oldData = array->data;
+    void** pSaveBase = array->data;
     array->capacity = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
         array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = oldData[i];
+            array->data[i] = pSaveBase[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
             array->data[j] = 0;
     }
@@ -812,7 +812,7 @@ void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(Point
         array->data = 0;
     }
 
-    NiFree_NiMemoryDefines(oldData);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize
 

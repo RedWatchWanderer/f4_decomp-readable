@@ -994,10 +994,10 @@ template <class T, class Allocator>
 template <class A0>
 void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
 {
-    T* p = static_cast<T*>(this->data) + aiStartIndex;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) T(aP0);
-        ++p;
+        ::new (ploc) T(aP0);
+        ++ploc;
     }
 }
 
@@ -1058,10 +1058,10 @@ public:
 
 void InstanceArray::BSTArray_ConstructItems_Simulation(unsigned int aiStartIndex, unsigned int aiCount, const NVFlex::Simulation::Instance& aP0)
 {
-    NVFlex::Simulation::Instance* p = static_cast<NVFlex::Simulation::Instance*>(this->data) + aiStartIndex;
+    NVFlex::Simulation::Instance* ploc = static_cast<NVFlex::Simulation::Instance*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) NVFlex::Simulation::Instance(aP0);
-        ++p;
+        ::new (ploc) NVFlex::Simulation::Instance(aP0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_Instance
@@ -1883,16 +1883,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NVFlex_DebrisRenderer_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -2497,20 +2497,20 @@ struct EntryArray
 
 void BSTArray_ConstructDefaultItems_NVFlex(EntryArray* object, uint32_t start, uint32_t count)
 {
-    Entry* entry = &object->entries[start];
+    Entry* ploc = &object->entries[start];
     if (count != 0)
     {
         uint64_t remaining = count;
         uint64_t zero = 0;
         do
         {
-            if (entry != nullptr)
+            if (ploc != nullptr)
             {
-                entry->value0 = zero;
-                entry->value1 = zero;
-                entry->value30 = zero;
+                ploc->value0 = zero;
+                ploc->value1 = zero;
+                ploc->value30 = zero;
             }
-            ++entry;
+            ++ploc;
         } while (--remaining != 0);
     }
 }
@@ -2531,15 +2531,15 @@ struct EntryTable {
 // src: reasoned name
 void BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_ConstructDefaultItems(EntryTable* self, uint32_t index, uint32_t count)
 {
-    TableEntry* entry = &self->entries[index];
+    TableEntry* ploc = &self->entries[index];
     if (count != 0) {
         uint64_t remaining = count;
         do {
-            if (entry != NULL) {
-                entry->first = NULL;
-                entry->second = NULL;
+            if (ploc != NULL) {
+                ploc->first = NULL;
+                ploc->second = NULL;
             }
-            ++entry;
+            ++ploc;
         } while (--remaining);
     }
 }
@@ -2633,13 +2633,13 @@ struct SlotOwner
 
 void BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_DestructItems(SlotOwner* owner, uint32_t index, uint32_t count)
 {
-    Slot* slot = &owner->slots[index];
+    Slot* ploc = &owner->slots[index];
     for (uint32_t i = 0; i < count; ++i)
     {
-        RefCountedObject* object = slot->object;
+        RefCountedObject* object = ploc->object;
         if (object && _InterlockedDecrement(&object->refCount) == 0)
             object->unk08();
-        ++slot;
+        ++ploc;
     }
 }
 
@@ -2750,15 +2750,15 @@ struct FlexExtSmoothTimeStepper
 // src: PC_PDB_2019 0x140270340
 float FlexExtSmoothTimeStepper::Pull() const
 {
-    int count = mCount < 128 ? mCount : 128;
-    if (count == 0)
+    int numSamples = mCount < 128 ? mCount : 128;
+    if (numSamples == 0)
         return 0.0f;
 
     float sum = 0.0f;
-    for (int i = 0; i < count; ++i)
+    for (int i = 0; i < numSamples; ++i)
         sum += mData[i];
 
-    return sum / count;
+    return sum / numSamples;
 }
 
 // @f4 0x1402703d0  sdk/nvidia/include/flexext.h:410

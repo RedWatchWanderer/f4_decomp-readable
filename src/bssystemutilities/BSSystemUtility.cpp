@@ -95,10 +95,10 @@ void BSSystemUtility::Initialize(const char* apcTitle, const char* apcDefaultTit
 {
     Destroy();
     if (apcTitle) {
-        size_t length = strlen(apcTitle);
+        size_t uilen = strlen(apcTitle);
         const size_t maxLength = sizeof(titleName) - 1;
-        length = length > maxLength ? maxLength : length;
-        strncpy_s(titleName, length + 1, apcTitle, length);
+        uilen = uilen > maxLength ? maxLength : uilen;
+        strncpy_s(titleName, uilen + 1, apcTitle, uilen);
     }
 
     networkId = apTitleNetworkId;

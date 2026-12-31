@@ -260,15 +260,15 @@ public:
 
 void TESBipedModelForm::TESBipedModelForm_CopyComponent(BaseFormComponent* apCopyFC)
 {
-    TESBipedModelForm* other = dynamic_cast<TESBipedModelForm*>(apCopyFC);
-    if (other) {
-        worldModel[0].CopyComponent(&other->worldModel[0]);
-        worldModel[1].CopyComponent(&other->worldModel[1]);
-        inventoryIcon[0].CopyComponent(&other->inventoryIcon[0]);
-        messageIcon[0].CopyComponent(&other->messageIcon[0]);
-        inventoryIcon[1].CopyComponent(&other->inventoryIcon[1]);
-        messageIcon[1].CopyComponent(&other->messageIcon[1]);
-        constraintTemplate.CopyComponent(&other->constraintTemplate);
+    TESBipedModelForm* pCopy = dynamic_cast<TESBipedModelForm*>(apCopyFC);
+    if (pCopy) {
+        worldModel[0].CopyComponent(&pCopy->worldModel[0]);
+        worldModel[1].CopyComponent(&pCopy->worldModel[1]);
+        inventoryIcon[0].CopyComponent(&pCopy->inventoryIcon[0]);
+        messageIcon[0].CopyComponent(&pCopy->messageIcon[0]);
+        inventoryIcon[1].CopyComponent(&pCopy->inventoryIcon[1]);
+        messageIcon[1].CopyComponent(&pCopy->messageIcon[1]);
+        constraintTemplate.CopyComponent(&pCopy->constraintTemplate);
     }
 }
 }   // namespace ns_TESBipedModelForm_CopyComponent
@@ -307,23 +307,23 @@ struct TESObjectREFR;
 // TESBipedModelForm::GetIcon  // src: PC_PDB_2019 0x14014d860
 const char* TESBipedModelForm_GetIcon(TESForm* apObj, TESObjectREFR* apRef)
 {
-    const char* icon = (const char*)RTDynamicCast(
+    const char* pbipedModel = (const char*)RTDynamicCast(
         (__int64)apObj, 0, (__int64)TESForm_RTTI_Type_Descriptor, (__int64)TESBipedModelForm_RTTI_Type_Descriptor, 0);
-    if (icon != nullptr)
+    if (pbipedModel != nullptr)
     {
         if (apRef == nullptr)
-            return BSFixedString_QString(icon + 144);
-        __int64 owner = TESObjectREFR_GetOwnerAsNPC((__int64)apRef);
-        int sex;
-        if (owner != 0)
-            sex = TESActorBase_GetSex(owner);
+            return BSFixedString_QString(pbipedModel + 144);
+        __int64 pownerNPC = TESObjectREFR_GetOwnerAsNPC((__int64)apRef);
+        int esex;
+        if (pownerNPC != 0)
+            esex = TESActorBase_GetSex(pownerNPC);
         else
-            sex = 0;
-        if (BSFixedString_QLength(icon + 16 * ((__int64)sex + 9)) == 0 && sex == 1)
-            sex = 0;
-        return BSFixedString_QString(icon + 16 * ((__int64)sex + 9));
+            esex = 0;
+        if (BSFixedString_QLength(pbipedModel + 16 * ((__int64)esex + 9)) == 0 && esex == 1)
+            esex = 0;
+        return BSFixedString_QString(pbipedModel + 16 * ((__int64)esex + 9));
     }
-    return icon;
+    return pbipedModel;
 }
 }   // namespace ns_TESBipedModelForm_GetIcon_TESForm
 
@@ -356,16 +356,16 @@ public:
 // src: PC_PDB_2019 0x14014d930
 const char* TESBipedModelForm::GetMessageIcon(TESForm* apObj, TESObjectREFR* apRef)
 {
-    TESBipedModelForm* biped = dynamic_cast<TESBipedModelForm*>(apObj);
-    if (biped)
+    TESBipedModelForm* pbipedModel = dynamic_cast<TESBipedModelForm*>(apObj);
+    if (pbipedModel)
     {
         if (!apRef)
-            return biped->icons[0].path.QString();
-        TESNPC* owner = TESObjectREFR_GetOwnerAsNPC(apRef);
-        int sex = owner ? owner->GetSex() : SEX_MALE;
-        if (!biped->icons[sex].path.QLength() && sex == SEX_FEMALE)
-            sex = SEX_MALE;
-        return biped->icons[sex].path.QString();
+            return pbipedModel->icons[0].path.QString();
+        TESNPC* pownerNPC = TESObjectREFR_GetOwnerAsNPC(apRef);
+        int esex = pownerNPC ? pownerNPC->GetSex() : SEX_MALE;
+        if (!pbipedModel->icons[esex].path.QLength() && esex == SEX_FEMALE)
+            esex = SEX_MALE;
+        return pbipedModel->icons[esex].path.QString();
     }
     return 0;
 }
@@ -381,29 +381,29 @@ extern "C" void* TESForm_RTTI_Type_Descriptor;
 
 extern "C" void* TESBipedModelForm_GetWorldModel(void* self, void* apRef)
 {
-    void* rdi = RTDynamicCast(self, nullptr, &TESForm_RTTI_Type_Descriptor, &TESBipedModelForm_RTTI_Type_Descriptor, 0);
-    if (rdi == nullptr) {
+    void* pbipedModel = RTDynamicCast(self, nullptr, &TESForm_RTTI_Type_Descriptor, &TESBipedModelForm_RTTI_Type_Descriptor, 0);
+    if (pbipedModel == nullptr) {
         return nullptr;
     }
     int ebx;
     if (apRef == nullptr) {
-        void* rcx = reinterpret_cast<uint8_t*>(rdi) + 8;
+        void* rcx = reinterpret_cast<uint8_t*>(pbipedModel) + 8;
         void** vtbl = *reinterpret_cast<void***>(rcx);
         return reinterpret_cast<void*(*)(void*)>(vtbl[7])(rcx);
     }
-    void* rax = TESObjectREFR_GetOwnerAsNPC(apRef);
-    if (rax != nullptr) {
-        ebx = TESActorBase_GetSex(rax);
+    void* pownerNPC = TESObjectREFR_GetOwnerAsNPC(apRef);
+    if (pownerNPC != nullptr) {
+        ebx = TESActorBase_GetSex(pownerNPC);
     } else {
         ebx = 0;
     }
-    void* rcx = reinterpret_cast<uint8_t*>(rdi) + 0x10 + (static_cast<int64_t>(ebx) << 6);
+    void* rcx = reinterpret_cast<uint8_t*>(pbipedModel) + 0x10 + (static_cast<int64_t>(ebx) << 6);
     if (BSFixedString_QLength(rcx) == 0) {
         if (ebx == 1) {
             ebx = 0;
         }
     }
-    rcx = reinterpret_cast<uint8_t*>(rdi) + 8 + (static_cast<int64_t>(ebx) << 6);
+    rcx = reinterpret_cast<uint8_t*>(pbipedModel) + 8 + (static_cast<int64_t>(ebx) << 6);
     void** vtbl = *reinterpret_cast<void***>(rcx);
     return reinterpret_cast<void*(*)(void*)>(vtbl[7])(rcx);
 }
@@ -454,16 +454,16 @@ public:
 // Picks the form's biped model for the reference's sex, falling back to the first model when the second has no path.
 BGSModelMaterialSwap* TESBipedModelForm_GetWorldTESModel_TESForm(TESForm* apObj, TESObjectREFR* apRef)
 {
-    TESBipedModelForm* biped = dynamic_cast<TESBipedModelForm*>(apObj);
-    if (!biped)
+    TESBipedModelForm* pbipedModel = dynamic_cast<TESBipedModelForm*>(apObj);
+    if (!pbipedModel)
         return 0;
     if (!apRef)
-        return &biped->models[0];
-    TESNPC* npc = apRef->TESObjectREFR_GetOwnerAsNPC();
-    int sex = npc ? npc->TESActorBase_GetSex() : 0;
-    if (biped->models[sex].cModel.BSFixedString_QLength() == 0 && sex == 1)
-        sex = 0;
-    return &biped->models[sex];
+        return &pbipedModel->models[0];
+    TESNPC* pownerNPC = apRef->TESObjectREFR_GetOwnerAsNPC();
+    int esex = pownerNPC ? pownerNPC->TESActorBase_GetSex() : 0;
+    if (pbipedModel->models[esex].cModel.BSFixedString_QLength() == 0 && esex == 1)
+        esex = 0;
+    return &pbipedModel->models[esex];
 }
 }   // namespace ns_TESBipedModelForm_GetWorldTESModel_TESForm
 

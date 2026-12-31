@@ -1371,8 +1371,8 @@ void BSQueuedResourceCollection_ProcessBusyHandles_lambda_0084b712(void* apThis,
 
 void BSTextureDB_QueuedHandles_DoOnRequeue(void* apThis, void* apUnused, int aiValue)
 {
-	int iValue = aiValue;
-	BSQueuedResourceCollection_ProcessBusyHandles_lambda_0084b712(apThis, &iValue);
+	int proc = aiValue;
+	BSQueuedResourceCollection_ProcessBusyHandles_lambda_0084b712(apThis, &proc);
 }
 }   // namespace ns_BSTextureDB_QueuedHandles_DoOnRequeue
 
@@ -3588,10 +3588,10 @@ void* LookupAndApply(void* self, const Key* key) {
 #else
 uint32_t LookupAndApply(void* self, const Key* key) {
 #endif
-    Key** p = BSResource_REntryCache_Search_NiTexture(self, key, BSResource_REntryCache_deadbeef_NiTexture);
-    if (p && *p && *p != (Key*)BSResource_REntryCache_deadbeef_NiTexture) {
-        if (*key == **p) {
-            return BSResource_Entry_ReplicateIfAvailable_NiTexture(*p);
+    Key** ppresult = BSResource_REntryCache_Search_NiTexture(self, key, BSResource_REntryCache_deadbeef_NiTexture);
+    if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_NiTexture) {
+        if (*key == **ppresult) {
+            return BSResource_Entry_ReplicateIfAvailable_NiTexture(*ppresult);
         }
     }
     return 0;
@@ -3695,10 +3695,10 @@ void* LookupAndApply(void* self, const Key* key) {
 #else
 uint32_t LookupAndApply(void* self, const Key* key) {
 #endif
-    Key** p = BSResource_REntryCache_Search_NiTexture(self, key, BSResource_REntryCache_deadbeef_NiTexture);
-    if (p && *p && *p != (Key*)BSResource_REntryCache_deadbeef_NiTexture) {
-        if (*key == **p) {
-            return BSResource_Entry_ReplicateIfAvailableOrBusy_NiTexture(*p);
+    Key** ppresult = BSResource_REntryCache_Search_NiTexture(self, key, BSResource_REntryCache_deadbeef_NiTexture);
+    if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_NiTexture) {
+        if (*key == **ppresult) {
+            return BSResource_Entry_ReplicateIfAvailableOrBusy_NiTexture(*ppresult);
         }
     }
     return 0;
@@ -3890,13 +3890,13 @@ struct Owner
 // Looks the key up in the owner's table (creating the entry when asked); returns whether one was found.
 bool Owner::BSResource_EntryDBBase_CachedGetAt_BSTextureDB(void* arNameID, void** arpEntry, bool abAllowFoundIfBusy)
 {
-    void* entry;
+    void* pentry;
     if (abAllowFoundIfBusy)
-        entry = BSResource_REntryCache_AcquireIfAvailOrBusy_NiTexture(table, arNameID);
+        pentry = BSResource_REntryCache_AcquireIfAvailOrBusy_NiTexture(table, arNameID);
     else
-        entry = BSResource_REntryCache_AcquireIfAvail_NiTexture(table, arNameID);
-    *arpEntry = entry;
-    return entry != NULL;
+        pentry = BSResource_REntryCache_AcquireIfAvail_NiTexture(table, arNameID);
+    *arpEntry = pentry;
+    return pentry != NULL;
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedGetAt_BSTextureDB
 
@@ -4765,16 +4765,16 @@ BSResource::ResourceState BSResource_REntryCache_PollStateImpl(const void* cache
     TextureCacheEntry** slot = BSResource_REntryCache_Search_NiTexture(cache, arID, tombstone);
     if (slot)
     {
-        TextureCacheEntry* entry = *slot;
-        if (entry && entry != tombstone)
+        TextureCacheEntry* pentry = *slot;
+        if (pentry && pentry != tombstone)
         {
             uint32_t arDir = arID.uiDir;
-            bool fileMatch = (static_cast<uint64_t>(entry->id.uiExt) << 32 | entry->id.uiFile) ==
+            bool fileMatch = (static_cast<uint64_t>(pentry->id.uiExt) << 32 | pentry->id.uiFile) ==
                              (static_cast<uint64_t>(arID.uiExt) << 32 | arID.uiFile);
-            bool dirMatch = entry->id.uiDir == arDir;
+            bool dirMatch = pentry->id.uiDir == arDir;
             if (fileMatch & dirMatch)
             {
-                return static_cast<BSResource::ResourceState>(entry->state & 0x70000000);
+                return static_cast<BSResource::ResourceState>(pentry->state & 0x70000000);
             }
         }
     }
@@ -5156,15 +5156,15 @@ struct EntryTexture
 EntryTexture* EntryTexture::ReplicateIfAvailable()
 {
     EntryTexture* pResult = 0;
-    unsigned int uiOld = uiCtrl.value;
-    unsigned int uiState = uiOld & STATE_MASK;
-    while (!pResult && !((uiState + 0xD0000000u) & 0xEFFFFFFFu))
+    unsigned int oldCtrl = uiCtrl.value;
+    unsigned int state = oldCtrl & STATE_MASK;
+    while (!pResult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
     {
-        unsigned int uiPrev = uiCtrl.CompareExchange(uiOld, uiOld + 1);
-        if (uiPrev == uiOld)
+        unsigned int uiPrev = uiCtrl.CompareExchange(oldCtrl, oldCtrl + 1);
+        if (uiPrev == oldCtrl)
             pResult = this;
-        uiOld = uiPrev;
-        uiState = uiOld & STATE_MASK;
+        oldCtrl = uiPrev;
+        state = oldCtrl & STATE_MASK;
     }
     return pResult;
 }
@@ -5218,19 +5218,19 @@ BSResource::Entry<NiPointer<NiTexture>,
                                             BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>::
     ReplicateIfAvailableOrBusy()
 {
-    Entry* pResult = 0;
-    unsigned int uiCtrl = this->uiCtrl;
-    unsigned int uiState = uiCtrl & STATE_MASK;
-    while (uiState == 0x10000000 || uiState == 0x20000000 || uiState == 0x30000000 || uiState == 0x40000000) {
-        unsigned int uiPrev = CompareExchange(this->uiCtrl, uiCtrl + 1, uiCtrl);
-        if (uiPrev == uiCtrl)
-            pResult = this;
-        uiCtrl = uiPrev;
-        uiState = uiCtrl & STATE_MASK;
-        if (pResult)
+    Entry* presult = 0;
+    unsigned int oldCtrl = this->uiCtrl;
+    unsigned int state = oldCtrl & STATE_MASK;
+    while (state == 0x10000000 || state == 0x20000000 || state == 0x30000000 || state == 0x40000000) {
+        unsigned int uiPrev = CompareExchange(this->uiCtrl, oldCtrl + 1, oldCtrl);
+        if (uiPrev == oldCtrl)
+            presult = this;
+        oldCtrl = uiPrev;
+        state = oldCtrl & STATE_MASK;
+        if (presult)
             break;
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailableOrBusy_NiTexture
 
@@ -5256,10 +5256,10 @@ LoadResult BSResource_EntryDB_BSTextureDB_DBTraits_Request_ID(ResourceManager* m
                         bool abCreateIfNotExist, uint32_t aPriority, LoadContext* aArgs)
 {
     ResourceLoader* loader = reinterpret_cast<ResourceLoader*>(reinterpret_cast<char*>(manager) + 0x100);
-    LoadResult status = BSResource_EntryDBBase_Request_BSTextureDB_char(loader, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
-    if (status == LoadRequiresNotification)
+    LoadResult eresult = BSResource_EntryDBBase_Request_BSTextureDB_char(loader, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
+    if (eresult == LoadRequiresNotification)
         BSResource_IEntryDB_QRequestQueuedCB_instance();
-    return status;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Request_ID
 
@@ -5692,25 +5692,25 @@ struct KeyRef {
 
 TreeNode* BSTIntrusiveRBTree_Search_NiTexture(TreeNode* apTreeRoot, const TreeKey* const& arKey)
 {
-    TreeNode* result = 0;
-    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_NiTexture);
+    TreeNode* pbestNode = 0;
+    KeyRef kbest(&BSResource_StreamerTraits_MaxKeyValue_NiTexture);
     while (apTreeRoot) {
         const TreeKey& key = *arKey;
-        bool sameHigh = best.key->high == key.high;
-        bool sameLow = best.key->low == key.low;
+        bool sameHigh = kbest.key->high == key.high;
+        bool sameLow = kbest.key->low == key.low;
         if (sameHigh & sameLow)
             break;
         const KeyRef& ref = apTreeRoot ? KeyRef(&apTreeRoot->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_NiTexture);
-        if (!(*ref.key < key) && *ref.key < *best.key) {
-            result = apTreeRoot;
-            best = ref;
+        if (!(*ref.key < key) && *ref.key < *kbest.key) {
+            pbestNode = apTreeRoot;
+            kbest = ref;
         }
         if (key < *ref.key)
             apTreeRoot = apTreeRoot->left;
         else if (key > *ref.key)
             apTreeRoot = apTreeRoot->right;
     }
-    return result;
+    return pbestNode;
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_NiTexture
 
@@ -5785,18 +5785,18 @@ extern void BSResource_EntryDBBase_OnWaitForEntry_BSTextureDB(uint64_t, uint64_t
 
 uint32_t BSResource_EntryDB_BSTextureDB_DBTraits_WaitFor(int64_t argument1, int64_t *arHandle, uint64_t abFlush, uint64_t auiMaxPriority)
 {
-  int64_t value1;
-  uint32_t value2;
+  int64_t pentry;
+  uint32_t eresult;
 
-  value1 = *arHandle;
-  value2 = 1;
-  if (value1 != 0) {
-    BSResource_EntryDBBase_OnWaitForEntry_BSTextureDB((uint64_t)(argument1 + 0x100), (uint64_t)value1, (uint64_t)abFlush, (uint64_t)auiMaxPriority, (uint64_t)argument1);
-    uint32_t kind = *(uint32_t *)(value1 + 0xc) & 0x70000000;
-    if (kind == 0x30000000 || kind == 0x40000000) {
-      value2 = 0;
+  pentry = *arHandle;
+  eresult = 1;
+  if (pentry != 0) {
+    BSResource_EntryDBBase_OnWaitForEntry_BSTextureDB((uint64_t)(argument1 + 0x100), (uint64_t)pentry, (uint64_t)abFlush, (uint64_t)auiMaxPriority, (uint64_t)argument1);
+    uint32_t state = *(uint32_t *)(pentry + 0xc) & 0x70000000;
+    if (state == 0x30000000 || state == 0x40000000) {
+      eresult = 0;
     }
   }
-  return value2;
+  return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_WaitFor

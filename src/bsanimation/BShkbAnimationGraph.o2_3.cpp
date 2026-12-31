@@ -89,7 +89,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
 template <>
 void BSTArray<BShkbUtils::SavedLookAtModifierBoneData, BSScrapArrayAllocator>::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BShkbUtils::SavedLookAtModifierBoneData* item = static_cast<BShkbUtils::SavedLookAtModifierBoneData*>(QBuffer()) + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++item)
-        new (item) BShkbUtils::SavedLookAtModifierBoneData;
+    BShkbUtils::SavedLookAtModifierBoneData* ploc = static_cast<BShkbUtils::SavedLookAtModifierBoneData*>(QBuffer()) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BShkbUtils::SavedLookAtModifierBoneData;
 }

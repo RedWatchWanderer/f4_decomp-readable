@@ -1878,8 +1878,8 @@ FoundFloatObject* CombatState_GetUnreachableTarget(FoundFloatKey* key);   // fin
 // src: the function's name is not known. Returns the found object's +0x20 float, or 0 when there is none.
 float CombatState_GetUnreachableTargetDistance(FoundFloatKey* key)
 {
-    FoundFloatObject* object = CombatState_GetUnreachableTarget(key);
-    return object ? object->value : 0.0f;
+    FoundFloatObject* punreachableTarget = CombatState_GetUnreachableTarget(key);
+    return punreachableTarget ? punreachableTarget->value : 0.0f;
 }
 }   // namespace ns_CombatState_GetUnreachableTargetDistance
 
@@ -1891,9 +1891,9 @@ extern unsigned char BGSWorldLocation_INVALID[];
 
 uint64_t CombatState_GetUnreachableTargetLocation()
 {
-    const uint64_t callResult1 = CombatState_GetUnreachableTarget();
-    if (!(callResult1 == 0)) {
-        return (callResult1 + 8);
+    const uint64_t punreachableTarget = CombatState_GetUnreachableTarget();
+    if (!(punreachableTarget == 0)) {
+        return (punreachableTarget + 8);
     }
     return reinterpret_cast<uintptr_t>(BGSWorldLocation_INVALID);
 }
@@ -1921,11 +1921,11 @@ extern "C" float real_ff7fffff;
 // Subtracts the looked-up value from the base.  src: reasoned name
 float CombatState::GetUnreachableTargetTime(Actor* unused2) const
 {
-    Result* r = CombatState_GetUnreachableTarget();
-    if (r != NULL)
+    Result* punreachableTarget = CombatState_GetUnreachableTarget();
+    if (punreachableTarget != NULL)
     {
         union { uint32_t u; float f; } v;
-        v.u = r->field24;
+        v.u = punreachableTarget->field24;
         return AITimer_fTimer - v.f;
     }
     return real_ff7fffff;
@@ -2588,10 +2588,10 @@ template <class T, class Allocator>
 template <class A0, class A1, class A2>
 void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0, A1 aP1, A2 aP2)
 {
-    T* p = static_cast<T*>(this->data) + aiStartIndex;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) T(aP0, aP1, aP2);
-        ++p;
+        ::new (ploc) T(aP0, aP1, aP2);
+        ++ploc;
     }
 }
 
@@ -2630,9 +2630,9 @@ template<> template<>
 void BSTArray<UnreachableLocation, BSTArrayHeapAllocator>::ConstructItems<BGSWorldLocation, float>(
     unsigned aiStartIndex, unsigned aiCount, BGSWorldLocation aP0, float aP1)
 {
-    UnreachableLocation* next = static_cast<UnreachableLocation*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) UnreachableLocation(aP0, aP1);
+    UnreachableLocation* ploc = static_cast<UnreachableLocation*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) UnreachableLocation(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_UnreachableLocation
 
@@ -3251,14 +3251,14 @@ void UnreachableLocationArray::BSTArray_UnreachableLocation_BSTArrayHeapAllocato
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatThreat_operator_assign_CombatState(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -3282,16 +3282,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_CombatThreat_operator_assign_CombatState_2(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -3573,9 +3573,9 @@ struct PositionEntry {
 };
 
 void BSTArray_ConstructDefaultItems_CombatUnreachableTarget(PositionEntry **storage, unsigned aiStartIndex, unsigned aiCount) {
-    PositionEntry *next = *storage + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) PositionEntry;
+    PositionEntry *ploc = *storage + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) PositionEntry;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_CombatUnreachableTarget
 
@@ -3613,9 +3613,9 @@ template<>
 void BSTArray<UnreachableLocation, BSTArrayHeapAllocator>::ConstructDefaultItems(
     unsigned aiStartIndex, unsigned aiCount)
 {
-    UnreachableLocation* next = static_cast<UnreachableLocation*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) UnreachableLocation;
+    UnreachableLocation* ploc = static_cast<UnreachableLocation*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) UnreachableLocation;
 }
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_ConstructDefaultItems
 

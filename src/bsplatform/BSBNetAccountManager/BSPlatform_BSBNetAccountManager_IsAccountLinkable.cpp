@@ -64,8 +64,8 @@ public:
 BNetResult BSBNetAccountManager::IsAccountLinkable() {
     BNetResult eresult = static_cast<BNetResult>(4);
     if (pPlatform && pPlatform->bInitialized) {
-        uint64_t reqId = IsAccountLinkableAsync(std::bind(&BSBNetAccountManager::IsAccountLinkableSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = IsAccountLinkableAsync(std::bind(&BSBNetAccountManager::IsAccountLinkableSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(6);

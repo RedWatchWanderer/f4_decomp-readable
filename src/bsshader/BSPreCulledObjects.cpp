@@ -1763,17 +1763,17 @@ void BSPreCulledObjects_TrackVisibility_uint(uint32_t id);
 
 void BSPreCulledObjects_lambda_2ba89ec2_operator_call(Capture* capture, uint32_t auiID)
 {
-    NiObject* object = (NiObject*)BSPreCulledObjects_Get3DForID(auiID);
-    if (object != 0 && (*(uint8_t*)((uint8_t*)object + 0x108) & 1) == 0)
+    NiObject* p3D = (NiObject*)BSPreCulledObjects_Get3DForID(auiID);
+    if (p3D != 0 && (*(uint8_t*)((uint8_t*)p3D + 0x108) & 1) == 0)
     {
-        uint64_t state = object->flags;
+        uint64_t state = p3D->flags;
         if ((~(uint64_t)(state >> 0x28) & 1) != 0)
         {
-            BSCullingGroup_Add(capture->primary, object, &object->bound, 0);
+            BSCullingGroup_Add(capture->primary, p3D, &p3D->bound, 0);
         }
         else
         {
-            BSCullingGroup_Add(capture->secondary, object, &object->bound, 0);
+            BSCullingGroup_Add(capture->secondary, p3D, &p3D->bound, 0);
         }
         BSPreCulledObjects_TrackVisibility_uint(auiID);
     }
@@ -1801,11 +1801,11 @@ void BSCullingGroup_Add(Manager* manager, Entry* entry, void* data, void* extra)
 // Passes the entry for an id on to the manager unless one of its two disabling flags is set.
 void BSPreCulledObjects_lambda_d6230e15_operator_call(Manager** manager, uint32_t auiID)
 {
-    Entry* entry = BSPreCulledObjects_Get3DForID(auiID);
-    if (entry && !entry->bits.disabled) {
-        bool visible = !((entry->flags >> 40) & 1);
+    Entry* p3D = BSPreCulledObjects_Get3DForID(auiID);
+    if (p3D && !p3D->bits.disabled) {
+        bool visible = !((p3D->flags >> 40) & 1);
         if (visible)
-            BSCullingGroup_Add(*manager, entry, entry->data, nullptr);
+            BSCullingGroup_Add(*manager, p3D, p3D->data, nullptr);
     }}
 }   // namespace ns_BSPreCulledObjects_lambda_d6230e15_operator_call
 
@@ -1825,9 +1825,9 @@ void BSCullingGroup_Add(void* scene, Item* item, void* transform, void* extra);
 // Adds the item for id to the object's scene (BSCullingGroup_Add) unless its flag bit 0 is set.
 void BSPreCulledObjects_lambda_c01adde3_operator_call(Object* object, uint32_t auiID)
 {
-    Item* item = BSPreCulledObjects_Get3DForID(auiID);
-    if (item && !(item->flags & 1)) {
-        BSCullingGroup_Add(object->scene, item, item->transform, 0);
+    Item* p3D = BSPreCulledObjects_Get3DForID(auiID);
+    if (p3D && !(p3D->flags & 1)) {
+        BSCullingGroup_Add(object->scene, p3D, p3D->transform, 0);
     }
 }
 }   // namespace ns_BSPreCulledObjects_lambda_c01adde3_operator_call
@@ -3346,19 +3346,19 @@ struct HashEntry
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BSTTuple_bool(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* found = 0;
+    HashEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* entry = &apTable[table->freeCursor];
-            if (!entry->next)
-                found = entry;
-        } while (!found);
+            HashEntry* pentry = &apTable[table->freeCursor];
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         table->freeCount = count - 1;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTTuple_bool
 
@@ -3374,19 +3374,19 @@ struct HashEntry
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTTuple(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* found = 0;
+    HashEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* entry = &apTable[table->freeCursor];
-            if (!entry->next)
-                found = entry;
-        } while (!found);
+            HashEntry* pentry = &apTable[table->freeCursor];
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         table->freeCount = count - 1;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTTuple
 
@@ -3550,7 +3550,7 @@ void BSTScatterTableKernel_InitializeTable_BSTTuple_bool(char* apThis, Entry20* 
 {
 	if (!apTable)
 		return;
-	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apTable)
+	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
 		apTable->pD = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BSTTuple_bool
@@ -3569,7 +3569,7 @@ void BSTScatterTableKernel_InitializeTable_NiAVObject_bool(char* apThis, Entry20
 {
 	if (!apTable)
 		return;
-	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apTable)
+	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
 		apTable->pD = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_NiAVObject_bool
@@ -4128,8 +4128,8 @@ uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTTuple_bool(voi
 
 uintptr_t BSTScatterTableKernel_Remove_NiAVObject_BSTTuple_bool(void* self, void* a, void* b, void* c)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTTuple_bool(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTTuple_bool(self, a, b, c, functor);
 }
 
 // @f4 0x14280d640  bscore/BSTObjectArena.h:105

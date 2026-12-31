@@ -2223,10 +2223,10 @@ inline void ReserveWords(WordArray* array, ArrayAllocator* allocator, int32_t si
 void hkArrayBase_unsigned_short_append(WordArray* array, ArrayAllocator* alloc,
                    const uint16_t* a, int32_t numtoinsert)
 {
-    const int32_t size = array->size + numtoinsert;
-    if (size > (array->capacityAndFlags & 0x3fffffff))
+    const int32_t newsize = array->size + numtoinsert;
+    if (newsize > (array->capacityAndFlags & 0x3fffffff))
     {
-        ReserveWords(array, alloc, size);
+        ReserveWords(array, alloc, newsize);
     }
 
     uint16_t* destination = array->entries + array->size;
@@ -2234,7 +2234,7 @@ void hkArrayBase_unsigned_short_append(WordArray* array, ArrayAllocator* alloc,
     {
         destination[index] = a[index];
     }
-    array->size = size;
+    array->size = newsize;
 }
 }   // namespace ns_hkArrayBase_unsigned_short_append
 

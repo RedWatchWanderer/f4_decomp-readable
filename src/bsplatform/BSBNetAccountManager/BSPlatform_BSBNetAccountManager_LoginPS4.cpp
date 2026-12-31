@@ -98,9 +98,9 @@ BSPlatform::BNetResult BSPlatform::BSBNetAccountManager::LoginPS4()
     upUser.reset();
     if (pParent && pParent->bInitialized)
     {
-        unsigned __int64 uiRequestID = LoginPS4Async(
+        unsigned __int64 uirequestId = LoginPS4Async(
             std::bind(&BSBNetAccountManager::LoginSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pParent->FlushRequest(uiRequestID);
+        pParent->FlushRequest(uirequestId);
         return eresult;
     }
     return BNET_RESULT_NOT_INITIALIZED;

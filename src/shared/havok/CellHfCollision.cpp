@@ -727,11 +727,11 @@ int BoundAccumulator::CellHfCollision_lambda_03967178_operator_call(void* pcolOb
 {
     if (pcolObj)
     {
-        Node* node = bhkNPCollisionObject_GetBody(pcolObj);
-        if (node && node->shape)
+        Node* pbody = bhkNPCollisionObject_GetBody(pcolObj);
+        if (pbody && pbody->shape)
         {
             Bound aabb;
-            node->shape->GetBound(node, &aabb);
+            pbody->shape->GetBound(pbody, &aabb);
             Bound* t = total;
             __m128 lo = t->min;
             __m128 hi = t->max;
@@ -841,17 +841,17 @@ struct LocalBSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 
 void LocalBSTArray::BSTArray_ConstructItems_hknpShape(unsigned int aiStartIndex, unsigned int aiCount, hkRefPtr<hknpShape> aP0)
 {
-    hkRefPtr<const hknpShape>* pDest = (hkRefPtr<const hknpShape>*)data + aiStartIndex;
+    hkRefPtr<const hknpShape>* ploc = (hkRefPtr<const hknpShape>*)data + aiStartIndex;
     if (aiCount)
     {
         size_t i = aiCount;
         do
         {
-            if (pDest)
+            if (ploc)
             {
-                new (pDest) hkRefPtr<const hknpShape>(aP0);
+                new (ploc) hkRefPtr<const hknpShape>(aP0);
             }
-            ++pDest;
+            ++ploc;
         } while (--i);
     }
 }
@@ -2750,16 +2750,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiCollisionObject_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -3204,7 +3204,7 @@ private:
 template <class T, class Allocator>
 void BSTArray<T, Allocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
-    T* item = static_cast<T*>(this->data) + aiStartIndex;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
 
     if (aiCount == 0)
         return;
@@ -3212,8 +3212,8 @@ void BSTArray<T, Allocator>::DestructItems(unsigned int aiStartIndex, unsigned i
     size_t remaining = aiCount;
     do
     {
-        item->~T();
-        ++item;
+        ploc->~T();
+        ++ploc;
     } while (--remaining);
 }
 

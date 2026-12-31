@@ -727,10 +727,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // src: reasoned name (reads a form ID and resolves it to a worldspace)
 bool ReadWorldSpace(void* stream, TESWorldSpace** worldSpace)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(stream, &formID);
-    *worldSpace = dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(stream, &iformID);
+    *worldSpace = dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESWorldSpace
 

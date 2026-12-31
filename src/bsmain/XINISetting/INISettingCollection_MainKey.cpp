@@ -5,15 +5,15 @@
 // src: PC_PDB_2019 0x141c93810
 void INISettingCollection::MainKey(Setting& arSetting, char* apMainKey)
 {
-    const char* pMain = "MAIN";
+    const char* cpm = "MAIN";
     if (apMainKey)
     {
         if (arSetting.pKey)
         {
-            const char* pColon = strchr(arSetting.pKey, ':');
-            if (pColon)
-                pMain = pColon + 1;
+            const char* pcolon = strchr(arSetting.pKey, ':');
+            if (pcolon)
+                cpm = pcolon + 1;
         }
-        strcpy_s(apMainKey, 64, pMain);
+        strcpy_s(apMainKey, 64, cpm);
     }
 }

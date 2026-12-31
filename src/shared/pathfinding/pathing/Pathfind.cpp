@@ -362,8 +362,8 @@ struct Pathing
 
 uint32_t Pathing::Pathing_GetAllLoadedNavmeshes_BSTObjectArena(void* value)
 {
-    void* copy = value;
-    return ForEachLoadedNavmesh_BSTObjectArena(&copy);
+    void* functor = value;
+    return ForEachLoadedNavmesh_BSTObjectArena(&functor);
 }
 }   // namespace ns_Pathing_GetAllLoadedNavmeshes_BSTObjectArena
 
@@ -1491,7 +1491,7 @@ public:
 
 void Pathing::Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer(BSPathingLocation& location, float afRadius, uint64_t arRetNavMeshes)
 {
-    uint64_t search = arRetNavMeshes;
+    uint64_t functor = arRetNavMeshes;
     NiPoint3 max;
     NiPoint3 min;
     min.x = location.x - afRadius;
@@ -1501,7 +1501,7 @@ void Pathing::Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer
     max.y = location.y + afRadius;
     max.z = real_7f7fffff;
     if (BSPathingLocation_ResolveNavMeshInfo(&location))
-        ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray(location.pNavMesh, &min, &max, &search);
+        ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray(location.pNavMesh, &min, &max, &functor);
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer
 
@@ -1526,11 +1526,11 @@ void ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena(CellSet* cells,
 
 void Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena(const Pathing* owner, Area* area, float afRadius, void* arRetNavMeshes)
 {
-    Visitor visitor = { arRetNavMeshes };
+    Visitor functor = { arRetNavMeshes };
     Point3 lower = { area->x - afRadius, area->y - afRadius, real_ff7fffff };
     Point3 upper = { area->x + afRadius, area->y + afRadius, real_7f7fffff };
     if (BSPathingLocation_ResolveNavMeshInfo(area))
-        ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena(area->cells, lower, upper, visitor);
+        ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena(area->cells, lower, upper, functor);
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena
 
@@ -1555,11 +1555,11 @@ void ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunct
 
 void Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo(const Pathing* owner, Area* area, float afRadius, void* arRetNavMeshes)
 {
-    Visitor visitor = { arRetNavMeshes };
+    Visitor functor = { arRetNavMeshes };
     Point3 lower = { area->x - afRadius, area->y - afRadius, real_ff7fffff };
     Point3 upper = { area->x + afRadius, area->y + afRadius, real_7f7fffff };
     if (BSPathingLocation_ResolveNavMeshInfo(area))
-        ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor(area->cells, lower, upper, visitor);
+        ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor(area->cells, lower, upper, functor);
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo
 
@@ -1584,11 +1584,11 @@ void ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator(CellSet*
 
 void Pathing_FindConnectedNavmeshesForLocation_BSScrapArray(const Pathing* owner, Area* area, float afRadius, void* arRetNavMeshes)
 {
-    Visitor visitor = { arRetNavMeshes };
+    Visitor functor = { arRetNavMeshes };
     Point3 lower = { area->x - afRadius, area->y - afRadius, real_ff7fffff };
     Point3 upper = { area->x + afRadius, area->y + afRadius, real_7f7fffff };
     if (BSPathingLocation_ResolveNavMeshInfo(area))
-        ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator(area->cells, lower, upper, visitor);
+        ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator(area->cells, lower, upper, functor);
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSScrapArray
 
@@ -3384,9 +3384,9 @@ template <>
 void BSTArray<float, BSScrapArrayAllocator>::ConstructItems<const float&>(
     unsigned aiStartIndex, unsigned aiCount, const float& aP0)
 {
-    float* next = static_cast<float*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) float(aP0);
+    float* ploc = static_cast<float*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) float(aP0);
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_ConstructItems_float
 
@@ -3450,9 +3450,9 @@ template <class T, class Allocator>
 template <class P0>
 void BSTArray<T, Allocator>::ConstructItems(uint32_t aiStartIndex, uint32_t aiCount, P0 aP0)
 {
-	T* item = static_cast<T*>(this->data) + aiStartIndex;
-	for (uint32_t i = 0; i < aiCount; ++i, ++item) {
-		new (item) T(aP0);
+	T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+	for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
+		new (ploc) T(aP0);
 	}
 }
 
@@ -7906,20 +7906,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSNavmesh(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmesh
 
@@ -7944,20 +7944,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_PathingCellInfo(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PathingCellInfo
 

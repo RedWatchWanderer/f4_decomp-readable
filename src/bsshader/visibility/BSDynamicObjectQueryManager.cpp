@@ -469,10 +469,10 @@ extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObjectEx(void* 
 
 extern "C" void BSDynamicObjectQueryManager_WaitForJobs()
 {
-    bool locked = BSGraphics_Renderer_TryUnlockForDebugGeometry(&BSGraphics_gRenderer);
+    bool wasLocked = BSGraphics_Renderer_TryUnlockForDebugGeometry(&BSGraphics_gRenderer);
     WaitForSingleObjectEx(BSDynamicObjectQueryManager_FinishedEvent, 0xFFFFFFFFU, 0);
     BSJobs_JobList_Wait(BSDynamicObjectQueryManager_pJobList);
-    if (locked) {
+    if (wasLocked) {
         BSGraphics_Renderer_LockForDebugGeometry(&BSGraphics_gRenderer);
     }
 }

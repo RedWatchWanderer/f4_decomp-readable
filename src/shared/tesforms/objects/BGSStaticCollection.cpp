@@ -3206,15 +3206,15 @@ char* hkLifoAllocator_allocateFromNewSlab(ScratchArena* arena, int32_t bytes);
 
 char* hkAllocateStack_hknpBodyCinfo(int32_t n)
 {
-    ScratchArena* arena = static_cast<ScratchArena*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    ScratchArena* mem = static_cast<ScratchArena*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     const int32_t bytes = (n * 96 + 127) & -128;
-    char* current = arena->cursor;
+    char* current = mem->cursor;
     char* next = current + bytes;
-    if (bytes > arena->maxBumpSize || next > arena->limit)
+    if (bytes > mem->maxBumpSize || next > mem->limit)
     {
-        return hkLifoAllocator_allocateFromNewSlab(arena, bytes);
+        return hkLifoAllocator_allocateFromNewSlab(mem, bytes);
     }
-    arena->cursor = next;
+    mem->cursor = next;
     return current;
 }
 }   // namespace ns_hkAllocateStack_hknpBodyCinfo
@@ -6475,11 +6475,11 @@ struct ArrayView  // src: reasoned
 template <typename T>
 void ArrayView<T>::BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_DestructItems( uint32_t aiStartIndex, uint32_t aiCount )
 {
-	T* item = &data[aiStartIndex];
+	T* ploc = &data[aiStartIndex];
 	for ( uint32_t i = 0; i < aiCount; ++i )
 	{
-		item->~T();
-		++item;
+		ploc->~T();
+		++ploc;
 	}
 }
 
@@ -6690,18 +6690,18 @@ struct TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntry* TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSStaticCollection(TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntry* apTable)
 {
-    TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntry* entry = nullptr;
+    TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSStaticCollection
 
@@ -7294,13 +7294,13 @@ void BSSimpleList_BGSStaticCollection_REF_COL_DATA_RemoveAll(BSSimpleList<BGSSta
 {
     while (apList->m_pkNext)
     {
-        BSSimpleList<BGSStaticCollection::REF_COL_DATA>* pNext = apList->m_pkNext->m_pkNext;
+        BSSimpleList<BGSStaticCollection::REF_COL_DATA>* pkSave = apList->m_pkNext->m_pkNext;
         apList->m_pkNext->m_pkNext = 0;
         if (apDeallocateFn)
             apDeallocateFn(apList->m_pkNext, apArg);
         else if (apList->m_pkNext)
             BSSimpleList_BGSStaticCollection_REF_COL_DATA_scalar_deleting_dtor(apList->m_pkNext, 1);
-        apList->m_pkNext = pNext;
+        apList->m_pkNext = pkSave;
     }
     apList->m_item = BGSStaticCollection::REF_COL_DATA();
 }

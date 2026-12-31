@@ -220,36 +220,36 @@ bool BSTextureStreamer::Manager::Request(const TextureHandle& arHandle, const ch
     const NativeDesc<BSGraphics::TextureHeader>& arDesc, bool abForceSRGB, unsigned int auiMinLOD,
     unsigned int auiPriority, bool aAllowDegrade)
 {
-    unsigned int uiSpinCount = 0;
-    TextureRequest* pRequest = RequestQueue.kFree.Next();
-    while (!pRequest) {
+    unsigned int sleeper = 0;
+    TextureRequest* prequest = RequestQueue.kFree.Next();
+    while (!prequest) {
         HasWork.Set();
         unsigned int uiSleep;
-        if (uiSpinCount < 10000) {
-            ++uiSpinCount;
+        if (sleeper < 10000) {
+            ++sleeper;
             uiSleep = 0;
         } else {
             uiSleep = 1;
         }
         Sleep(uiSleep);
-        pRequest = RequestQueue.kFree.Next();
+        prequest = RequestQueue.kFree.Next();
     }
 
-    pRequest->Desc = arDesc;
-    pRequest->uiUnknownB0 = 0;
-    BSResource::Replicate(pRequest->hTexture, arHandle);
-    pRequest->Name = arDesc.StreamName;
-    pRequest->uiPriority = auiPriority;
-    pRequest->uiID = _InterlockedIncrement(&BSTextureStreamer_GlobalReqID) - 1;
-    pRequest->uiMinLOD = auiMinLOD;
-    pRequest->bForceSRGB = abForceSRGB;
-    pRequest->bAllowDegrade = aAllowDegrade;
-    pRequest->uiUnknownD8 = 0;
-    pRequest->uiUnknown104 = 2;
-    pRequest->bUnknown10A = false;
-    pRequest->bUnknown10C = true;
-    pRequest->bUnknown10D = false;
-    RequestQueue.kUsed.Add(pRequest);
+    prequest->Desc = arDesc;
+    prequest->uiUnknownB0 = 0;
+    BSResource::Replicate(prequest->hTexture, arHandle);
+    prequest->Name = arDesc.StreamName;
+    prequest->uiPriority = auiPriority;
+    prequest->uiID = _InterlockedIncrement(&BSTextureStreamer_GlobalReqID) - 1;
+    prequest->uiMinLOD = auiMinLOD;
+    prequest->bForceSRGB = abForceSRGB;
+    prequest->bAllowDegrade = aAllowDegrade;
+    prequest->uiUnknownD8 = 0;
+    prequest->uiUnknown104 = 2;
+    prequest->bUnknown10A = false;
+    prequest->bUnknown10C = true;
+    prequest->bUnknown10D = false;
+    RequestQueue.kUsed.Add(prequest);
     HasWork.Set();
     return true;
 }

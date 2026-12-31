@@ -5984,16 +5984,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSFaceGenMorphData_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -6680,10 +6680,10 @@ void* LookupAndApply(void* self, const Key* key) {
 #else
 uint32_t LookupAndApply(void* self, const Key* key) {
 #endif
-    Key** p = BSResource_REntryCache_Search_CoordData(self, key, BSResource_REntryCache_deadbeef_CoordData);
-    if (p && *p && *p != (Key*)BSResource_REntryCache_deadbeef_CoordData) {
-        if (*key == **p) {
-            return BSResource_Entry_ReplicateIfAvailable_CoordData(*p);
+    Key** ppresult = BSResource_REntryCache_Search_CoordData(self, key, BSResource_REntryCache_deadbeef_CoordData);
+    if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_CoordData) {
+        if (*key == **ppresult) {
+            return BSResource_Entry_ReplicateIfAvailable_CoordData(*ppresult);
         }
     }
     return 0;
@@ -6787,10 +6787,10 @@ void* LookupAndApply(void* self, const Key* key) {
 #else
 uint32_t LookupAndApply(void* self, const Key* key) {
 #endif
-    Key** p = BSResource_REntryCache_Search_CoordData(self, key, BSResource_REntryCache_deadbeef_CoordData);
-    if (p && *p && *p != (Key*)BSResource_REntryCache_deadbeef_CoordData) {
-        if (*key == **p) {
-            return BSResource_Entry_ReplicateIfAvailableOrBusy_BSTSmartPointer(*p);
+    Key** ppresult = BSResource_REntryCache_Search_CoordData(self, key, BSResource_REntryCache_deadbeef_CoordData);
+    if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_CoordData) {
+        if (*key == **ppresult) {
+            return BSResource_Entry_ReplicateIfAvailableOrBusy_BSTSmartPointer(*ppresult);
         }
     }
     return 0;
@@ -6920,11 +6920,11 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_CoordData(void* a_map, const Ke
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_CoordData(a_map, arID, &BSResource_REntryCache_deadbeef_CoordData);
     if (slot) {
-        Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_CoordData && entry->key == *arID) {
-            _InterlockedIncrement(&entry->refCount);
+        Entry* pentry = *slot;
+        if (pentry && pentry != &BSResource_REntryCache_deadbeef_CoordData && pentry->key == *arID) {
+            _InterlockedIncrement(&pentry->refCount);
             _mm_mfence();
-            result = entry;
+            result = pentry;
         }
     }
     return result;
@@ -6958,11 +6958,11 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_TRI(void* a_map, const Key* arI
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_TRI(a_map, arID, &BSResource_REntryCache_deadbeef_TRI);
     if (slot) {
-        Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_TRI && entry->key == *arID) {
-            _InterlockedIncrement(&entry->refCount);
+        Entry* pentry = *slot;
+        if (pentry && pentry != &BSResource_REntryCache_deadbeef_TRI && pentry->key == *arID) {
+            _InterlockedIncrement(&pentry->refCount);
             _mm_mfence();
-            result = entry;
+            result = pentry;
         }
     }
     return result;
@@ -6991,18 +6991,18 @@ struct BSSafeSleep
 
 void BSResource_REntryCache_AcquireReadCtrl_CoordData(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
-	long iExpected = apCtrl->iValue & 0x7fffffff;
+	long oldCount = apCtrl->iValue & 0x7fffffff;
 	long iOld;
-	while ((iOld = apCtrl->CompareExchange(iExpected, iExpected + 1)) != iExpected)
+	while ((iOld = apCtrl->CompareExchange(oldCount, oldCount + 1)) != oldCount)
 	{
 		if (iOld < 0)
 		{
 			arSleeper.Wait();
-			iExpected = apCtrl->iValue;
+			oldCount = apCtrl->iValue;
 		}
 		else
-			iExpected = iOld;
-		iExpected &= 0x7fffffff;
+			oldCount = iOld;
+		oldCount &= 0x7fffffff;
 	}
 }
 }   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_CoordData
@@ -7029,18 +7029,18 @@ struct BSSafeSleep
 
 void BSResource_REntryCache_AcquireReadCtrl_TRI(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
-	long iExpected = apCtrl->iValue & 0x7fffffff;
+	long oldCount = apCtrl->iValue & 0x7fffffff;
 	long iOld;
-	while ((iOld = apCtrl->CompareExchange(iExpected, iExpected + 1)) != iExpected)
+	while ((iOld = apCtrl->CompareExchange(oldCount, oldCount + 1)) != oldCount)
 	{
 		if (iOld < 0)
 		{
 			arSleeper.Wait();
-			iExpected = apCtrl->iValue;
+			oldCount = apCtrl->iValue;
 		}
 		else
-			iExpected = iOld;
-		iExpected &= 0x7fffffff;
+			oldCount = iOld;
+		oldCount &= 0x7fffffff;
 	}
 }
 }   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_TRI
@@ -7438,9 +7438,9 @@ LookupEntry* BSResource_REntryCache_AcquireIfAvail_BSTSmartPointer(void* table, 
 // Looks key up in one of the two tables and reports whether an entry was found.
 bool BSResource_EntryDBBase_CachedGetAt_BSFaceGenDB(LookupOwner* owner, uint32_t arNameID, LookupEntry** arpEntry, bool abAllowFoundIfBusy)
 {
-    LookupEntry* found = abAllowFoundIfBusy ? BSResource_REntryCache_AcquireIfAvailOrBusy_BSTSmartPointer(owner->table, arNameID) : BSResource_REntryCache_AcquireIfAvail_BSTSmartPointer(owner->table, arNameID);
-    *arpEntry = found;
-    return found != 0;
+    LookupEntry* pentry = abAllowFoundIfBusy ? BSResource_REntryCache_AcquireIfAvailOrBusy_BSTSmartPointer(owner->table, arNameID) : BSResource_REntryCache_AcquireIfAvail_BSTSmartPointer(owner->table, arNameID);
+    *arpEntry = pentry;
+    return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedGetAt_BSFaceGenDB
 
@@ -9375,26 +9375,26 @@ struct Ring
 // Takes the next item out of the ring, then advances the reclaim cursor over emptied slots.
 void* Ring::BSTLocklessQueue_PtrMultiProdCons_Next_CoordData()
 {
-    long idx;
+    long i;
     for (;;)
     {
-        idx = readIndex;
-        if (idx == writeIndex)
+        i = readIndex;
+        if (i == writeIndex)
             return 0;
-        if (_InterlockedCompareExchange(&readIndex, idx + 1, idx) == idx)
+        if (_InterlockedCompareExchange(&readIndex, i + 1, i) == i)
             break;
     }
-    void* item = slots[(uint32_t)idx & 0x3ff];
-    slots[(uint32_t)idx & 0x3ff] = 0;
+    void* pelement = slots[(uint32_t)i & 0x3ff];
+    slots[(uint32_t)i & 0x3ff] = 0;
 
-    long cur = reclaimIndex;
+    long j = reclaimIndex;
     while (slots[(uint32_t)reclaimIndex & 0x3ff] == 0 && reclaimIndex != readIndex)
     {
-        if (_InterlockedCompareExchange(&reclaimIndex, cur + 1, cur) != cur)
+        if (_InterlockedCompareExchange(&reclaimIndex, j + 1, j) != j)
             break;
-        cur = reclaimIndex;
+        j = reclaimIndex;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_CoordData
 
@@ -10789,15 +10789,15 @@ struct EntryTexture
 EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_CoordData()
 {
     EntryTexture* pResult = 0;
-    unsigned int uiOld = uiCtrl.value;
-    unsigned int uiState = uiOld & STATE_MASK;
-    while (!pResult && !((uiState + 0xD0000000u) & 0xEFFFFFFFu))
+    unsigned int oldCtrl = uiCtrl.value;
+    unsigned int state = oldCtrl & STATE_MASK;
+    while (!pResult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
     {
-        unsigned int uiPrev = uiCtrl.CompareExchange(uiOld, uiOld + 1);
-        if (uiPrev == uiOld)
+        unsigned int uiPrev = uiCtrl.CompareExchange(oldCtrl, oldCtrl + 1);
+        if (uiPrev == oldCtrl)
             pResult = this;
-        uiOld = uiPrev;
-        uiState = uiOld & STATE_MASK;
+        oldCtrl = uiPrev;
+        state = oldCtrl & STATE_MASK;
     }
     return pResult;
 }
@@ -10837,15 +10837,15 @@ struct EntryTexture
 EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_TRI()
 {
     EntryTexture* pResult = 0;
-    unsigned int uiOld = uiCtrl.value;
-    unsigned int uiState = uiOld & STATE_MASK;
-    while (!pResult && !((uiState + 0xD0000000u) & 0xEFFFFFFFu))
+    unsigned int oldCtrl = uiCtrl.value;
+    unsigned int state = oldCtrl & STATE_MASK;
+    while (!pResult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
     {
-        unsigned int uiPrev = uiCtrl.CompareExchange(uiOld, uiOld + 1);
-        if (uiPrev == uiOld)
+        unsigned int uiPrev = uiCtrl.CompareExchange(oldCtrl, oldCtrl + 1);
+        if (uiPrev == oldCtrl)
             pResult = this;
-        uiOld = uiPrev;
-        uiState = uiOld & STATE_MASK;
+        oldCtrl = uiPrev;
+        state = oldCtrl & STATE_MASK;
     }
     return pResult;
 }
@@ -10899,19 +10899,19 @@ BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSmartPointerIntr
                                             BSResource::EntryDB<BSFaceGenDB::FG::DBTraits> >::CArgs>::
     ReplicateIfAvailableOrBusy()
 {
-    Entry* pResult = 0;
-    unsigned int uiCtrl = this->uiCtrl;
-    unsigned int uiState = uiCtrl & STATE_MASK;
-    while (uiState == 0x10000000 || uiState == 0x20000000 || uiState == 0x30000000 || uiState == 0x40000000) {
-        unsigned int uiPrev = CompareExchange(this->uiCtrl, uiCtrl + 1, uiCtrl);
-        if (uiPrev == uiCtrl)
-            pResult = this;
-        uiCtrl = uiPrev;
-        uiState = uiCtrl & STATE_MASK;
-        if (pResult)
+    Entry* presult = 0;
+    unsigned int oldCtrl = this->uiCtrl;
+    unsigned int state = oldCtrl & STATE_MASK;
+    while (state == 0x10000000 || state == 0x20000000 || state == 0x30000000 || state == 0x40000000) {
+        unsigned int uiPrev = CompareExchange(this->uiCtrl, oldCtrl + 1, oldCtrl);
+        if (uiPrev == oldCtrl)
+            presult = this;
+        oldCtrl = uiPrev;
+        state = oldCtrl & STATE_MASK;
+        if (presult)
             break;
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailableOrBusy_BSTSmartPointer
 
@@ -11956,25 +11956,25 @@ struct KeyRef {
 
 TreeNode* BSTIntrusiveRBTree_Search_CoordData(TreeNode* apTreeRoot, const TreeKey* const& arKey)
 {
-    TreeNode* result = 0;
-    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_CoordData);
+    TreeNode* pbestNode = 0;
+    KeyRef kbest(&BSResource_StreamerTraits_MaxKeyValue_CoordData);
     while (apTreeRoot) {
         const TreeKey& key = *arKey;
-        bool sameHigh = best.key->high == key.high;
-        bool sameLow = best.key->low == key.low;
+        bool sameHigh = kbest.key->high == key.high;
+        bool sameLow = kbest.key->low == key.low;
         if (sameHigh & sameLow)
             break;
         const KeyRef& ref = apTreeRoot ? KeyRef(&apTreeRoot->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_CoordData);
-        if (!(*ref.key < key) && *ref.key < *best.key) {
-            result = apTreeRoot;
-            best = ref;
+        if (!(*ref.key < key) && *ref.key < *kbest.key) {
+            pbestNode = apTreeRoot;
+            kbest = ref;
         }
         if (key < *ref.key)
             apTreeRoot = apTreeRoot->left;
         else if (key > *ref.key)
             apTreeRoot = apTreeRoot->right;
     }
-    return result;
+    return pbestNode;
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_CoordData
 
@@ -12016,25 +12016,25 @@ struct KeyRef {
 
 TreeNode* BSTIntrusiveRBTree_Search_TRI(TreeNode* apTreeRoot, const TreeKey* const& arKey)
 {
-    TreeNode* result = 0;
-    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_TRI);
+    TreeNode* pbestNode = 0;
+    KeyRef kbest(&BSResource_StreamerTraits_MaxKeyValue_TRI);
     while (apTreeRoot) {
         const TreeKey& key = *arKey;
-        bool sameHigh = best.key->high == key.high;
-        bool sameLow = best.key->low == key.low;
+        bool sameHigh = kbest.key->high == key.high;
+        bool sameLow = kbest.key->low == key.low;
         if (sameHigh & sameLow)
             break;
         const KeyRef& ref = apTreeRoot ? KeyRef(&apTreeRoot->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_TRI);
-        if (!(*ref.key < key) && *ref.key < *best.key) {
-            result = apTreeRoot;
-            best = ref;
+        if (!(*ref.key < key) && *ref.key < *kbest.key) {
+            pbestNode = apTreeRoot;
+            kbest = ref;
         }
         if (key < *ref.key)
             apTreeRoot = apTreeRoot->left;
         else if (key > *ref.key)
             apTreeRoot = apTreeRoot->right;
     }
-    return result;
+    return pbestNode;
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_TRI
 
@@ -12061,8 +12061,8 @@ static unsigned long long CombineKey(const HashKey* key)
 
 HashKey** BSResource_REntryCache_Search_CoordData(HashTable* table, const HashKey* arID, HashKey* apTombstone)
 {
-    unsigned int probes = table->capacity;
-    unsigned int mask = probes - 1;
+    unsigned int toexamine = table->capacity;
+    unsigned int mask = toexamine - 1;
     HashKey** result = 0;
     unsigned int index = arID->low & mask;
     do {
@@ -12072,7 +12072,7 @@ HashKey** BSResource_REntryCache_Search_CoordData(HashTable* table, const HashKe
             if (result == 0) {
                 result = slot;
             }
-            probes = 1;
+            toexamine = 1;
         } else if (entry == apTombstone) {
             if (result == 0) {
                 result = slot;
@@ -12083,12 +12083,12 @@ HashKey** BSResource_REntryCache_Search_CoordData(HashTable* table, const HashKe
             bool sameExtra = entry->extra == arID->extra;
             if (sameId & sameExtra) {
                 result = slot;
-                probes = 1;
+                toexamine = 1;
             } else {
                 index = (index * 5 + 1) & mask;
             }
         }
-    } while (--probes != 0);
+    } while (--toexamine != 0);
     return result;
 }
 }   // namespace ns_BSResource_REntryCache_Search_CoordData
@@ -12116,8 +12116,8 @@ static unsigned long long CombineKey(const HashKey* key)
 
 HashKey** BSResource_REntryCache_Search_TRI(HashTable* table, const HashKey* arID, HashKey* apTombstone)
 {
-    unsigned int probes = table->capacity;
-    unsigned int mask = probes - 1;
+    unsigned int toexamine = table->capacity;
+    unsigned int mask = toexamine - 1;
     HashKey** result = 0;
     unsigned int index = arID->low & mask;
     do {
@@ -12127,7 +12127,7 @@ HashKey** BSResource_REntryCache_Search_TRI(HashTable* table, const HashKey* arI
             if (result == 0) {
                 result = slot;
             }
-            probes = 1;
+            toexamine = 1;
         } else if (entry == apTombstone) {
             if (result == 0) {
                 result = slot;
@@ -12138,12 +12138,12 @@ HashKey** BSResource_REntryCache_Search_TRI(HashTable* table, const HashKey* arI
             bool sameExtra = entry->extra == arID->extra;
             if (sameId & sameExtra) {
                 result = slot;
-                probes = 1;
+                toexamine = 1;
             } else {
                 index = (index * 5 + 1) & mask;
             }
         }
-    } while (--probes != 0);
+    } while (--toexamine != 0);
     return result;
 }
 }   // namespace ns_BSResource_REntryCache_Search_TRI
@@ -12169,24 +12169,24 @@ struct HashTable2048 {
 
 HashEntry* HashTable2048::BSResource_Streamer_TableFind_CoordData(uint64_t apEntry) {
     const uint8_t* raw = reinterpret_cast<const uint8_t*>(this);
-    uint32_t remaining = *reinterpret_cast<const uint32_t*>(raw + 0x104a0);
+    uint32_t active = *reinterpret_cast<const uint32_t*>(raw + 0x104a0);
     uint32_t idx = static_cast<uint32_t>((apEntry >> 4) & 0x3ff);
-    HashEntry* result = 0;
-    for (uint32_t probes = 0x400; remaining != 0 && probes != 0; --probes) {
+    HashEntry* preq = 0;
+    for (uint32_t count = 0x400; active != 0 && count != 0; --count) {
         HashEntry* entry = buckets[idx];
         if (!entry) {
-            remaining = 0;
+            active = 0;
         } else if (entry != *reinterpret_cast<HashEntry* const*>(raw + 0x10498)) {
             if (entry->key == apEntry) {
-                result = entry;
-                remaining = 0;
+                preq = entry;
+                active = 0;
             } else {
-                --remaining;
+                --active;
             }
         }
         idx = (idx * 5 + 1) & 0x3ff;
     }
-    return result;
+    return preq;
 }
 }   // namespace ns_BSResource_Streamer_TableFind_CoordData
 
@@ -12310,15 +12310,15 @@ void BSResource_EntryDBBase_ForceLoadEntry_CoordData(void* database, Rec* rec, O
 int BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_WaitFor(Owner* self, Rec** arHandle, bool abFlush, int auiMaxPriority)
 {
     Rec* rec = *arHandle;
-    int ok = 1;
+    int eresult = 1;
     if (rec != 0) {
         if (!BSResource_EntryDBBaseUtil_WaitForEntry(rec, abFlush, auiMaxPriority, self))
             BSResource_EntryDBBase_ForceLoadEntry_CoordData((char*)self + 0x100, rec, self);
         unsigned int state = rec->state0c & 0x70000000u;
         if (state == 0x30000000u || state == 0x40000000u)
-            ok = 0;
+            eresult = 0;
     }
-    return ok;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_WaitFor
 
@@ -12342,19 +12342,19 @@ struct Owner
 
 int BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_WaitFor(Owner* owner, RefHolder* arHandle, bool abFlush, uint32_t auiMaxPriority)
 {
-    int result = 1;
-    void* ref = arHandle->ref;
-    if (ref)
+    int eresult = 1;
+    void* pentry = arHandle->ref;
+    if (pentry)
     {
-        if (!BSResource_EntryDBBaseUtil_WaitForEntry(ref, abFlush, auiMaxPriority, owner))
+        if (!BSResource_EntryDBBaseUtil_WaitForEntry(pentry, abFlush, auiMaxPriority, owner))
         {
-            BSResource_EntryDBBase_ForceLoadEntry_BSFaceGenDB_TRI_BSTSmartPointer_TriData_BSTSmartPointerIntrusiveRefCount_IEntryDB(&owner->list, ref, owner);
+            BSResource_EntryDBBase_ForceLoadEntry_BSFaceGenDB_TRI_BSTSmartPointer_TriData_BSTSmartPointerIntrusiveRefCount_IEntryDB(&owner->list, pentry, owner);
         }
-        uint32_t v = *(uint32_t*)((uint8_t*)ref + 0xc) & 0x70000000;
-        if (v == 0x30000000 || v == 0x40000000)
-            result = 0;
+        uint32_t state = *(uint32_t*)((uint8_t*)pentry + 0xc) & 0x70000000;
+        if (state == 0x30000000 || state == 0x40000000)
+            eresult = 0;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_WaitFor
 

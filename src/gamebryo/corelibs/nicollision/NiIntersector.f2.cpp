@@ -31,18 +31,18 @@ struct NiIntersector
 void NiIntersector::NiIntersector_Find(const Point3& kV0, const Point3& kV1)
 {
     const float origin = 0.0f;
-    float x = origin;
-    float fValue = Evaluate(kV0, kV1, x);
-    if (fValue <= -m_fPseudodistanceThreshold)
+    float fT0 = origin;
+    float fF0 = Evaluate(kV0, kV1, fT0);
+    if (fF0 <= -m_fPseudodistanceThreshold)
     {
-        m_fContactTime = x;
+        m_fContactTime = fT0;
         m_eIntersectionType = 3;
         Finish(kV0, kV1);
         return;
     }
-    if (fValue <= FLT_EPSILON)
+    if (fF0 <= FLT_EPSILON)
     {
-        m_fContactTime = x;
+        m_fContactTime = fT0;
         m_eIntersectionType = 2;
         Finish(kV0, kV1);
         return;
@@ -53,19 +53,19 @@ void NiIntersector::NiIntersector_Find(const Point3& kV0, const Point3& kV1)
         m_fContactTime = noResult;
         return;
     }
-    float fPrevValue = Evaluate(kV0, kV1, x - m_fDerivativeTimeStep);
-    float slope = (fValue - fPrevValue) * m_fInvDerivativeTimeStep;
-    if (slope >= origin)
+    float fF1 = Evaluate(kV0, kV1, fT0 - m_fDerivativeTimeStep);
+    float fFDer0 = (fF0 - fF1) * m_fInvDerivativeTimeStep;
+    if (fFDer0 >= origin)
     {
         m_eIntersectionType = 1;
         m_fContactTime = noResult;
         return;
     }
-    float fMaxValue = Evaluate(kV0, kV1, m_fMaxTime);
-    if (fMaxValue > origin)
+    float fF2 = Evaluate(kV0, kV1, m_fMaxTime);
+    if (fF2 > origin)
     {
-        fPrevValue = Evaluate(kV0, kV1, m_fMaxTime - m_fDerivativeTimeStep);
-        float maxSlope = (fMaxValue - fPrevValue) * m_fInvDerivativeTimeStep;
+        fF1 = Evaluate(kV0, kV1, m_fMaxTime - m_fDerivativeTimeStep);
+        float maxSlope = (fF2 - fF1) * m_fInvDerivativeTimeStep;
         if (maxSlope < origin)
         {
             m_eIntersectionType = 1;
@@ -73,33 +73,33 @@ void NiIntersector::NiIntersector_Find(const Point3& kV0, const Point3& kV1)
             return;
         }
     }
-    for (int iIter = 1; iIter <= m_iMaxIterations; iIter++)
+    for (int i = 1; i <= m_iMaxIterations; i++)
     {
-        x = x - fValue / slope;
-        if (x > m_fMaxTime)
+        fT0 = fT0 - fF0 / fFDer0;
+        if (fT0 > m_fMaxTime)
         {
             m_eIntersectionType = 1;
         m_fContactTime = noResult;
             return;
         }
-        fValue = Evaluate(kV0, kV1, x);
-        if (fValue <= m_fPseudodistanceThreshold)
+        fF0 = Evaluate(kV0, kV1, fT0);
+        if (fF0 <= m_fPseudodistanceThreshold)
         {
-            m_fContactTime = x;
+            m_fContactTime = fT0;
             m_eIntersectionType = 2;
             Finish(kV0, kV1);
             return;
         }
-        fPrevValue = Evaluate(kV0, kV1, x - m_fDerivativeTimeStep);
-        slope = (fValue - fPrevValue) * m_fInvDerivativeTimeStep;
-        if (slope >= origin)
+        fF1 = Evaluate(kV0, kV1, fT0 - m_fDerivativeTimeStep);
+        fFDer0 = (fF0 - fF1) * m_fInvDerivativeTimeStep;
+        if (fFDer0 >= origin)
         {
             m_eIntersectionType = 1;
         m_fContactTime = noResult;
             return;
         }
     }
-    m_fContactTime = x;
+    m_fContactTime = fT0;
     m_eIntersectionType = 2;
     Finish(kV0, kV1);
 }

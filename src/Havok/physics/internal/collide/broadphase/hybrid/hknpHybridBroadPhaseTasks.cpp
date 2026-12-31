@@ -381,19 +381,19 @@ void hknpHBPUpdateTreeTask::process()
     }
     void* tree = *(void* *)&(this)->m_context;
     int32_t index = (this)->m_treeIndex;
-    uint8_t* table = *(uint8_t**)((uint8_t*)tree + 8);
-    void* body = *(void**)(table + index * 8 + 0x10);
+    uint8_t* bp = *(uint8_t**)((uint8_t*)tree + 8);
+    void* body = *(void**)(bp + index * 8 + 0x10);
     if (*(int*)((uint8_t*)body + 0x28) > 0)
     {
-        if (*(uint8_t*)(table + index + 0x50) != 0)
+        if (*(uint8_t*)(bp + index + 0x50) != 0)
         {
-            hknpHybridBroadPhase_updateVolatileTree(table, *(void**)((uint8_t*)tree + 0x10), index);
+            hknpHybridBroadPhase_updateVolatileTree(bp, *(void**)((uint8_t*)tree + 0x10), index);
         }
         else
         {
-            if (*(uint8_t*)(table + index + 0x58) != 0)
+            if (*(uint8_t*)(bp + index + 0x58) != 0)
             {
-                hknpHybridBroadPhase_updateNonVolatileTree(table, *(void**)((uint8_t*)tree + 0x10), index, 0);
+                hknpHybridBroadPhase_updateNonVolatileTree(bp, *(void**)((uint8_t*)tree + 0x10), index, 0);
             }
         }
     }

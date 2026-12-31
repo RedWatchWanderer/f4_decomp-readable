@@ -41,16 +41,16 @@ bool NiPSysMeshEmitter_IsEqual(NiPSysMeshEmitter* self, NiPSysMeshEmitter* pkObj
 {
 	if (!NiPSysEmitter_IsEqual(self, pkObject))
 		return false;
-	unsigned int count = self->meshCount;
-	if (count != pkObject->meshCount)
+	unsigned int uiCount0 = self->meshCount;
+	if (uiCount0 != pkObject->meshCount)
 		return false;
-	for (unsigned int i = 0; i < count; ++i) {
-		NiObject* mine = self->meshes[i];
-		NiObject* theirs = pkObject->meshes[i];
-		if (mine) {
-			if (!theirs || !mine->IsEqual(theirs))
+	for (unsigned int i = 0; i < uiCount0; ++i) {
+		NiObject* pkGeomEmitter0 = self->meshes[i];
+		NiObject* pkGeomEmitter1 = pkObject->meshes[i];
+		if (pkGeomEmitter0) {
+			if (!pkGeomEmitter1 || !pkGeomEmitter0->IsEqual(pkGeomEmitter1))
 				return false;
-		} else if (theirs)
+		} else if (pkGeomEmitter1)
 			return false;
 	}
 	if (self->velocityType != pkObject->velocityType)

@@ -1008,12 +1008,12 @@ struct Callback
 
 uint32_t Callback::Workshop_lambda_b40b585f_operator_call(const ModEntry& arData) const
 {
-    BGSMod::Attachment::Mod* mod = BGSObjectInstanceExtra::GetModFromID(arData.modID);
-    if (mod) {
+    BGSMod::Attachment::Mod* pmod = BGSObjectInstanceExtra::GetModFromID(arData.modID);
+    if (pmod) {
         const Captures* c = captures;
-        if (!arData.disabled && (!*c->skipFlagged || !mod->TestFormFlag(7))) {
+        if (!arData.disabled && (!*c->skipFlagged || !pmod->TestFormFlag(7))) {
             RecipeList** recipes = c->recipes;
-            BGSConstructibleObject* recipe = BGSConstructibleObject::FindRecipe(mod);
+            BGSConstructibleObject* recipe = BGSConstructibleObject::FindRecipe(pmod);
             if (recipe && !recipe->TestFormFlag(5)) {
                 Workshop_lambda_b620b0be_operator_call(*recipes, recipe);
             }
@@ -1535,14 +1535,14 @@ QueueEntry** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Wo
 uint32_t AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Workshop(PagedEntryList* arObjectArena, QueueEntry* const& arValue)
 {
     EntryLocation location;
-    uint32_t index = Find_Workshop(arObjectArena, arValue, &location);
-    if (index == UINT32_MAX) {
-        index = arObjectArena->count;
+    uint32_t uielementIndex = Find_Workshop(arObjectArena, arValue, &location);
+    if (uielementIndex == UINT32_MAX) {
+        uielementIndex = arObjectArena->count;
         QueueEntry** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(arObjectArena);
         if (slot)
             *slot = arValue;
     }
-    return index;
+    return uielementIndex;
 }
 }   // namespace ns_AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Workshop
 
@@ -1674,15 +1674,15 @@ int Find_hknpBodyId_BSTObjectArenaScrapAlloc(ChunkedQueue* queue, const uint32_t
 uint32_t AddUnique_hknpBodyId_BSTObjectArenaScrapAlloc_32(ChunkedQueue* queue, const uint32_t* value)
 {
     uint32_t outValue;
-    uint32_t index = Find_hknpBodyId_BSTObjectArenaScrapAlloc(queue, value, &outValue);
-    if (index == -1)
+    uint32_t uielementIndex = Find_hknpBodyId_BSTObjectArenaScrapAlloc(queue, value, &outValue);
+    if (uielementIndex == -1)
     {
-        index = queue->unknown038;
+        uielementIndex = queue->unknown038;
         unsigned int* entry = queue->AddEntry();
         if (entry != NULL)
             *entry = *value;
     }
-    return index;
+    return uielementIndex;
 }
 
 // @f4 0x14021f080  bscore/bstarrayalg.h:351
@@ -13991,23 +13991,23 @@ bool BSTBTreePolicy_RemoveEntry_TESObjectREFR_BSTScrapSet_BSTObjectArenaScrapAll
 
 bool BSTBTreePolicy_RemoveEntry_TESObjectREFR(Pool* self, Node** arpNode, void* arKey, void* arFunctor)
 {
-    Node* n = *arpNode;
+    Node* pnode = *arpNode;
     int removed = 0;
-    bool r = BSTBTreePolicy_RemoveEntry_TESObjectREFR_BSTScrapSet_BSTObjectArenaScrapAlloc_uint(self, n, &removed, arKey, arFunctor);
+    bool bresult = BSTBTreePolicy_RemoveEntry_TESObjectREFR_BSTScrapSet_BSTObjectArenaScrapAlloc_uint(self, pnode, &removed, arKey, arFunctor);
     if (removed != 0) {
-        if (n->state == 0) {
-            Node* nx = n->next;
+        if (pnode->state == 0) {
+            Node* nx = pnode->next;
             if (nx) {
                 *arpNode = nx;
                 Node* head = self->freeList;
-                n->next = head;
-                (&n->state)[0] = 0;
-                self->freeList = n;
+                pnode->next = head;
+                (&pnode->state)[0] = 0;
+                self->freeList = pnode;
             }
         }
     }
-    self->count -= r;
-    return r;
+    self->count -= bresult;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_RemoveEntry_TESObjectREFR_BSTScrapSet
 
@@ -17639,16 +17639,16 @@ extern void* hkLifoAllocator_allocateFromNewSlab(ThreadBlockAllocator* allocator
 // src: reasoned name; allocates 128-byte blocks from thread-local scratch storage.
 void* AllocateThreadScratchBlocks(int n)
 {
-    ThreadBlockAllocator* allocator = static_cast<ThreadBlockAllocator*>(
+    ThreadBlockAllocator* mem = static_cast<ThreadBlockAllocator*>(
         TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (n * 128 + 127) & ~127;
-    char* memory = allocator->top;
+    char* memory = mem->top;
     char* next = memory + bytes;
-    if (bytes <= allocator->smallAllocationLimit && next <= allocator->end) {
-        allocator->top = next;
+    if (bytes <= mem->smallAllocationLimit && next <= mem->end) {
+        mem->top = next;
         return memory;
     }
-    return hkLifoAllocator_allocateFromNewSlab(allocator, bytes);
+    return hkLifoAllocator_allocateFromNewSlab(mem, bytes);
 }
 }   // namespace ns_hkAllocateStack_hknpShapeInstance
 
@@ -17675,15 +17675,15 @@ struct hkAabb {
 };
 
 hkAabb* hkAllocateStack_hkAabb(int n) {
-    hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter* mem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bytes = ((n * (int)sizeof(hkAabb)) + 0x7f) & ~0x7f;
-    uint8_t* cur = r->m_stack.m_cur;
+    uint8_t* cur = mem->m_stack.m_cur;
     uint8_t* next = cur + bytes;
-    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
-        r->m_stack.m_cur = next;
+    if (bytes <= mem->m_stack.m_maxAllocSize && next <= mem->m_stack.m_end) {
+        mem->m_stack.m_cur = next;
         return (hkAabb*)cur;
     }
-    return (hkAabb*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (hkAabb*)hkLifoAllocator_allocateFromNewSlab(&mem->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_hkAabb
 

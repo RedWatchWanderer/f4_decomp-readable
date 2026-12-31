@@ -591,7 +591,7 @@ public:
 
 uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStream)
 {
-    uint8_t outputValue1;
+    uint8_t bunused;
     uint32_t outputValue2;
     reinterpret_cast<DispatchInterface_1b*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue2));
     const uint32_t value301 = outputValue2;
@@ -601,18 +601,18 @@ uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arS
     if (!(static_cast<uint32_t>(callResult561) >= 9)) {
         *reinterpret_cast<uint32_t*>(self + 0x74) = 0x3f800000;
     }
-    outputValue1 = 0;
+    bunused = 0;
     const uint64_t callResult851 = reinterpret_cast<DispatchInterface_55*>(arStream)->Invoke();
     if (!(static_cast<uint32_t>(callResult851) >= 0x21)) {
         const uint64_t value961 = *reinterpret_cast<const uint64_t*>(arStream);
-        reinterpret_cast<DispatchInterface_6b*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+        reinterpret_cast<DispatchInterface_6b*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&bunused));
     }
     const uint64_t callResult1161 = reinterpret_cast<DispatchInterface_74*>(arStream)->Invoke();
     if (static_cast<uint32_t>(callResult1161) >= 2) {
         return callResult1161;
     } else {
         const uint64_t value1271 = *reinterpret_cast<const uint64_t*>(arStream);
-        const uint64_t callResult1381 = reinterpret_cast<DispatchInterface_8a*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+        const uint64_t callResult1381 = reinterpret_cast<DispatchInterface_8a*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&bunused));
         return callResult1381;
     }
 }
@@ -655,7 +655,7 @@ struct Owner
 // Stores a value under the object's lock.
 void MovementHandlerAgentPlayerControls_SetInputType(Owner* self, int value)
 {
-    ScopedLock lock((void*)&self->unk60);
+    ScopedLock writeLock((void*)&self->unk60);
 
     self->unk68 = value;
 }
@@ -785,14 +785,14 @@ bool MovementHandlerAgentPlayerControls::CheckIdleState()
     bool result = false;
     if (pRegisterInterface)
     {
-        IMovementSelectIdle* idle = QueryMovementInterface<IMovementSelectIdle>(pRegisterInterface);
-        if (idle)
+        IMovementSelectIdle* pselectIdleInterface = QueryMovementInterface<IMovementSelectIdle>(pRegisterInterface);
+        if (pselectIdleInterface)
         {
-            if (WaitingForAnimation && !idle->IsIdlePlaying())
+            if (WaitingForAnimation && !pselectIdleInterface->IsIdlePlaying())
             {
                 WaitingForAnimation = false;
-                idle->ResetIdleState();
-                result = idle->TrySelectIdle();
+                pselectIdleInterface->ResetIdleState();
+                result = pselectIdleInterface->TrySelectIdle();
                 if (!result)
                 {
                     NewIdleSelectionDelay = 0.01f;
@@ -801,7 +801,7 @@ bool MovementHandlerAgentPlayerControls::CheckIdleState()
             }
             else
             {
-                result = idle->TrySelectIdle();
+                result = pselectIdleInterface->TrySelectIdle();
             }
         }
     }
@@ -868,9 +868,9 @@ struct Source {
 // Read the source's value into `*value` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls(Source* source, uint32_t* value)
 {
-    uint32_t result;
-    void* status = source->GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = source->GetValue(&ivalue);
+    *value = ivalue;
     return status;
 }
 

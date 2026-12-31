@@ -404,36 +404,36 @@ void NiSkinPartition::Partition::SaveBinary(NiStream& stream, uint32_t) const
     if (bHasMap)
         stream.output->WriteArray(vertexMap, vertexCount);
 
-    const uint32_t weightCount = static_cast<uint32_t>(vertexCount) * bonesPerVertex;
-    bool hasWeights = weights != 0;
-    stream.output->Write(hasWeights);
-    if (hasWeights)
-        stream.output->WriteArray(weights, weightCount);
+    const uint32_t uiInteractions = static_cast<uint32_t>(vertexCount) * bonesPerVertex;
+    bool bHasWeights = weights != 0;
+    stream.output->Write(bHasWeights);
+    if (bHasWeights)
+        stream.output->WriteArray(weights, uiInteractions);
 
-    uint32_t indexCount;
+    uint32_t uiListLen;
     if (stripCount == 0) {
-        indexCount = triangleCount * 3;
+        uiListLen = triangleCount * 3;
     } else {
         stream.output->WriteArray(stripLengths, stripCount);
-        indexCount = NiSkinPartition_Partition_GetStripLengthSum(this);
+        uiListLen = NiSkinPartition_Partition_GetStripLengthSum(this);
     }
     bool bHasList = indices != 0;
     stream.output->Write(bHasList);
     if (bHasList)
-        stream.output->WriteArray(indices, indexCount);
+        stream.output->WriteArray(indices, uiListLen);
 
     bool bHasPalette = boneIndices != 0;
     stream.output->Write(bHasPalette);
     if (bHasPalette)
-        stream.output->WriteArray(boneIndices, weightCount);
+        stream.output->WriteArray(boneIndices, uiInteractions);
 
     stream.output->Write(lodLevel);
     stream.output->Write(globalVertexBuffer);
     stream.output->Write(vertexDesc);
 
-    MappedIndices* mapped = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, triangleBuffer, true);
-    stream.output->WriteArray(mapped->Data(), triangleCount * 3);
-    BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, mapped);
+    MappedIndices* ptda = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, triangleBuffer, true);
+    stream.output->WriteArray(ptda->Data(), triangleCount * 3);
+    BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, ptda);
 
     bool hasAdditionalData = additionalData != 0;
     stream.output->Write(hasAdditionalData);
@@ -493,8 +493,8 @@ bool NiSkinPartition::Partition::IsEqual(Partition const& kPartition)
         return false;
     if (memcmp(m_pusVertexMap, kPartition.m_pusVertexMap, m_usVertices * sizeof(unsigned short)) != 0)
         return false;
-    unsigned int uiBoneCount = m_usBonesPerVertex * m_usVertices;
-    if (memcmp(m_pfWeights, kPartition.m_pfWeights, uiBoneCount * sizeof(float)) != 0)
+    unsigned int uiInteractions = m_usBonesPerVertex * m_usVertices;
+    if (memcmp(m_pfWeights, kPartition.m_pfWeights, uiInteractions * sizeof(float)) != 0)
         return false;
 
     if (m_usStrips == 0)
@@ -514,7 +514,7 @@ bool NiSkinPartition::Partition::IsEqual(Partition const& kPartition)
         return false;
     if (m_pucBonePalette != NULL)
     {
-        if (memcmp(m_pucBonePalette, kPartition.m_pucBonePalette, uiBoneCount) != 0)
+        if (memcmp(m_pucBonePalette, kPartition.m_pucBonePalette, uiInteractions) != 0)
             return false;
     }
     return true;
@@ -584,10 +584,10 @@ public:
 
 unsigned int NiSkinPartition::Partition::GetStripLengthSum() const
 {
-    unsigned int uiSum = 0;
+    unsigned int uiStripLengthSum = 0;
     for (unsigned int i = 0; i < m_usStrips; ++i)
-        uiSum += m_pusStripLengths[i];
-    return uiSum;
+        uiStripLengthSum += m_pusStripLengths[i];
+    return uiStripLengthSum;
 }
 }   // namespace ns_NiSkinPartition_Partition_GetStripLengthSum
 
@@ -702,8 +702,8 @@ extern "C" const bool NiSkinPartition_Partition_bPartitionActiveTableS[2][4][3];
 bool NiSkinPartition::GetLevelActive(unsigned int auiSingleLevelLOD, unsigned int auiLODIndex)
 {
     bool active = false;
-    for (unsigned int i = 0; i < numPartitions; ++i) {
-        const Partition& partition = partitions[i];
+    for (unsigned int uipartition = 0; uipartition < numPartitions; ++uipartition) {
+        const Partition& partition = partitions[uipartition];
         if (NiSkinPartition_Partition_bPartitionActiveTableS[auiSingleLevelLOD][auiLODIndex][partition.lodLevel]) {
             active = true;
             break;
@@ -724,15 +724,15 @@ struct SortedIndexArray {
 
 bool SortedIndexArray::NiSkinPartition_BoneSet_Contains(const SortedIndexArray& required) const
 {
-    uint32_t index = 0;
-    for (uint32_t needed = 0; needed < required.size; ++needed) {
-        while (index < size && entries[index] < required.entries[needed]) {
-            ++index;
+    uint32_t uiThis = 0;
+    for (uint32_t uiThat = 0; uiThat < required.size; ++uiThat) {
+        while (uiThis < size && entries[uiThis] < required.entries[uiThat]) {
+            ++uiThis;
         }
-        if (index == size || entries[index] != required.entries[needed]) {
+        if (uiThis == size || entries[uiThis] != required.entries[uiThat]) {
             return false;
         }
-        ++index;
+        ++uiThis;
     }
     return true;
 }
@@ -770,7 +770,7 @@ unsigned int NiSkinPartition::BoneSet::MergedSize(const BoneSet& kThat) const
     const unsigned int endBone = UINT16_MAX;
     unsigned int thatIndex = 0;
     unsigned int thisIndex = 0;
-    unsigned int mergedSize = 0;
+    unsigned int uiMergeSize = 0;
     unsigned short thisBone = m_pElements[thisIndex];
     unsigned int thatBone = kThat.m_pElements[thatIndex];
 
@@ -796,10 +796,10 @@ unsigned int NiSkinPartition::BoneSet::MergedSize(const BoneSet& kThat) const
             thisBone = nextIndex < m_uiSize ? m_pElements[nextIndex] : static_cast<unsigned short>(endBone);
             thisIndex = nextIndex;
         }
-        ++mergedSize;
+        ++uiMergeSize;
     }
 
-    return mergedSize;
+    return uiMergeSize;
 }
 }   // namespace ns_NiSkinPartition_BoneSet_MergedSize
 
@@ -835,9 +835,9 @@ void NiSkinPartition::BoneSet::Merge(const BoneSet& kThat)
     unsigned int rightBone = kThat.bones[0];
     unsigned int right = 0;
     unsigned int left = 0;
-    unsigned int mergedCount = 0;
-    const unsigned int mergedCapacity = count + kThat.count;
-    unsigned short* merged = static_cast<unsigned short*>(NiMalloc(mergedCapacity * sizeof(unsigned short)));
+    unsigned int uiMergeSize = 0;
+    const unsigned int uiNewAlloced = count + kThat.count;
+    unsigned short* pusNewBase = static_cast<unsigned short*>(NiMalloc(uiNewAlloced * sizeof(unsigned short)));
 
     while (leftBone != end || static_cast<unsigned short>(rightBone) != end) {
         unsigned short bone;
@@ -850,13 +850,13 @@ void NiSkinPartition::BoneSet::Merge(const BoneSet& kThat)
                 rightBone = kThat.GetBone(++right);
             leftBone = static_cast<unsigned short>(GetBone(++left));
         }
-        merged[mergedCount++] = bone;
+        pusNewBase[uiMergeSize++] = bone;
     }
 
     NiFree(bones);
-    capacity = mergedCapacity;
-    bones = merged;
-    count = mergedCount;
+    capacity = uiNewAlloced;
+    bones = pusNewBase;
+    count = uiMergeSize;
 }
 }   // namespace ns_NiSkinPartition_BoneSet_Merge
 
@@ -894,8 +894,8 @@ extern "C" __declspec(dllimport) void* __cdecl bsearch(const void* key, const vo
 // src: reasoned name
 bool BoneSet::ContainsTriangle(const uint16_t* pusTriangle, const VertexInteractions* pkVertex)
 {
-    for (uint32_t i = 0; i < 3; ++i) {
-        const VertexInteractions* group = &pkVertex[pusTriangle[i]];
+    for (uint32_t v = 0; v < 3; ++v) {
+        const VertexInteractions* group = &pkVertex[pusTriangle[v]];
         uint32_t m_uiUsed = group->m_uiUsed;
 
         uint32_t j = 0;
@@ -942,19 +942,19 @@ struct VertexInteractions
 
 bool NiSkinPartition_BoneSet_ContainsVertex(BoneSet* sorted, VertexInteractions* entries)
 {
-    uint32_t count = entries->m_uiUsed;
-    uint32_t i = 0;
-    if (count)
+    uint32_t uiVertexBones = entries->m_uiUsed;
+    uint32_t b = 0;
+    if (uiVertexBones)
     {
-        uint64_t offset = i;
+        uint64_t offset = b;
         do
         {
             uint16_t key = *(uint16_t*)((char*)entries->m_pBase + offset);
             if (!bsearch(&key, sorted->m_pBase, sorted->m_uiUsed, sizeof(uint16_t), NiSkinPartition_BoneSet_CompareBones))
                 return false;
-            ++i;
+            ++b;
             offset += sizeof(Interaction);
-        } while (i < count);
+        } while (b < uiVertexBones);
     }
     return true;
 }
@@ -1002,15 +1002,15 @@ struct WeightList {
 
 void NiSkinPartition_VertexInteractions_Unitize(WeightList* list)
 {
-    float total = 0.0f;
+    float fWeightSum = 0.0f;
     uint32_t i = 0;
     for (; i < list->count; ++i)
-        total += list->entries[i].weight;
+        fWeightSum += list->entries[i].weight;
 
-    float scale = 1.0f / total;
+    float fScale = 1.0f / fWeightSum;
 
     for (uint32_t j = 0; j < list->count; ++j)
-        list->entries[j].weight *= scale;
+        list->entries[j].weight *= fScale;
 }
 
 // @f4 0x141bcc3b0  gamebryo/corelibs/nimain/NiSkinPartition.cpp:423
@@ -1026,16 +1026,16 @@ struct TriangleSet
 
 void TriangleSet::AddTriangles(uint32_t value, const uint32_t* values, uint32_t count)
 {
-    for (uint32_t i = 0; i < count; ++i)
+    for (uint32_t t = 0; t < count; ++t)
     {
-        if (values[i] == value)
+        if (values[t] == value)
         {
             if (m_uiUsed == m_uiAlloced)
             {
                 uint32_t newCapacity = m_uiAlloced ? m_uiAlloced * 2 : 1;
                 NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(newCapacity);
             }
-            m_pBase[m_uiUsed] = (uint16_t)i;
+            m_pBase[m_uiUsed] = (uint16_t)t;
             ++m_uiUsed;
         }
     }
@@ -1356,19 +1356,19 @@ extern "C" void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(
         return;
     }
     uint16_t* rdi;
-    uint32_t r9d;
+    uint32_t i;
     if (uiNewSize != 0) {
         rdi = static_cast<uint16_t*>(NiMalloc_uint64(static_cast<uint64_t>(uiNewSize) * 2));
-        r9d = 0;
+        i = 0;
         if (self->unk0c > 0) {
             do {
-                uint32_t idx = r9d;
-                ++r9d;
+                uint32_t idx = i;
+                ++i;
                 rdi[idx] = self->data[idx];
-            } while (r9d < self->unk0c);
+            } while (i < self->unk0c);
         }
     } else {
-        r9d = 0;
+        i = 0;
         rdi = nullptr;
     }
     NiFree_NiMemoryDefines(self->data);

@@ -626,9 +626,9 @@ void LogFormError(const TESForm* aForm, uint16_t aUniqueID, const char* asError,
 // src: PC_PDB_2019 0x1413592b0
 void LogFormError(const FormOrInventoryObj& aObj, const char* asError, BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BSScript::ErrorLogger::Severity aeSeverity)
 {
-    TESForm* form = aObj.GetForm();
-    if (form)
-        LogFormError(form, asError, apVM, auiStackID, aeSeverity);
+    TESForm* pform = aObj.GetForm();
+    if (pform)
+        LogFormError(pform, asError, apVM, auiStackID, aeSeverity);
     else
         LogFormError((const TESForm*)aObj.GetContainer(), aObj.GetUniqueID(), asError, apVM, auiStackID, aeSeverity);
 }
@@ -814,9 +814,9 @@ void BGSNumericIDIndex_SetNumericID(Result* result);
 
 bool GameScript_WriteFormIDToSave(BSStorage* object)
 {
-    Result result = {0, 0, 0};
-    BGSNumericIDIndex_SetNumericID(&result);
-    return object->Write(3, &result) == 0;
+    Result formIDIndex = {0, 0, 0};
+    BGSNumericIDIndex_SetNumericID(&formIDIndex);
+    return object->Write(3, &formIDIndex) == 0;
 }
 }   // namespace ns_GameScript_WriteFormIDToSave
 
@@ -902,14 +902,14 @@ struct LoadStream
 
 bool LoadStream::GameScript_ReadFormIDFromSaveNoRemap(uint32_t* a_out)
 {
-	Packed24 packed;
-	packed.byte0 = 0;
-	packed.byte1 = 0;
-	packed.byte2 = 0;
-	bool ok = Read(3, &packed) == 0;
-	if (ok)
-		*a_out = packed.BGSNumericIDIndex_GetNumericID();
-	return ok;
+	Packed24 formIDIndex;
+	formIDIndex.byte0 = 0;
+	formIDIndex.byte1 = 0;
+	formIDIndex.byte2 = 0;
+	bool retVal = Read(3, &formIDIndex) == 0;
+	if (retVal)
+		*a_out = formIDIndex.BGSNumericIDIndex_GetNumericID();
+	return retVal;
 }
 
 // @f4 0x14135b680  game/script/BGSGameScriptUtils.cpp:852
@@ -1083,19 +1083,19 @@ struct Object4
 
 int GameScript_SortBySaveIDFunctor_operator_call(Object2* apArg1, Object* apObj1, Object4* apObj2)
 {
-    void* result = apArg1->m0->GetSaveHandleForObject(apObj1->m0);
+    void* uisaveID1 = apArg1->m0->GetSaveHandleForObject(apObj1->m0);
     void* hoist0 = apObj2->m0;
-    void* result2 = apArg1->m0->GetSaveHandleForObject(hoist0);
-    int result3 = 0;
-    if ((unsigned __int64)(void*)result < (unsigned __int64)(void*)result2)
+    void* uisaveID2 = apArg1->m0->GetSaveHandleForObject(hoist0);
+    int iretVal = 0;
+    if ((unsigned __int64)(void*)uisaveID1 < (unsigned __int64)(void*)uisaveID2)
     {
-        result3 = -1;
+        iretVal = -1;
     }
-    else if ((unsigned __int64)(void*)result > (unsigned __int64)(void*)result2)
+    else if ((unsigned __int64)(void*)uisaveID1 > (unsigned __int64)(void*)uisaveID2)
     {
-        result3 = 1;
+        iretVal = 1;
     }
-    return result3;
+    return iretVal;
 }
 }   // namespace ns_GameScript_SortBySaveIDFunctor_operator_call
 

@@ -2000,9 +2000,9 @@ bool CombatUtilities_CalculateProjectileTrajectory(const NiPoint3 &start, const 
   halfSpace.normal.y = cosf(afHeading);
   halfSpace.constant = arLocation.dot(halfSpace.normal);
   halfSpace.origin = arLocation;
-  float enter = 0.0f, leave = 0.0f;
-  if (CombatMathUtilities_CalculateIntersection_Line_HalfSpace(projectileTrajectory, halfSpace, enter, leave)) {
-    float t = leave >= FLT_MAX ? enter : leave;
+  float fintersection1 = 0.0f, fintersection2 = 0.0f;
+  if (CombatMathUtilities_CalculateIntersection_Line_HalfSpace(projectileTrajectory, halfSpace, fintersection1, fintersection2)) {
+    float t = fintersection2 >= FLT_MAX ? fintersection1 : fintersection2;
     NiPoint3 hit = projectileTrajectory.origin + projectileTrajectory.direction * t;
     arTrajectoryLocation = hit;
     float drop = 0.0f;
@@ -3077,12 +3077,12 @@ public:
 // src: PC_PDB_2019 0x1410b4950
 bool CombatUtilities::CheckStraightPath(TESObjectREFR* apRef, const NiPoint3& arStartLocation, NiPoint3& arEndLocation, float afSpeed, float afMinDistance)
 {
-    bool bResult = false;
+    bool bresult = false;
     if (CheckStraightPathNavmesh(apRef, arStartLocation, arEndLocation, afMinDistance)) {
         if (CheckStraightPathObstacles(apRef, arStartLocation, arEndLocation, afSpeed, afMinDistance))
-            bResult = true;
+            bresult = true;
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_CombatUtilities_CheckStraightPath
 
@@ -3092,13 +3092,13 @@ extern "C" bool CombatUtilities_CheckStraightPathObstacles(void* self, void* a, 
 
 extern "C" bool CombatUtilities_CheckStraightPathFast(void* self, void* a, void* b, float f, float g)
 {
-    bool result = false;
+    bool bresult = false;
     if (CombatUtilities_CheckStraightPathNavmeshFast(self, a, b, g)) {
         if (CombatUtilities_CheckStraightPathObstacles(self, a, b, f, g)) {
-            result = true;
+            bresult = true;
         }
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x1410b6680  game/ai/combat/CombatUtilities.cpp:2542
@@ -5033,7 +5033,7 @@ public:
 // src: PC_PDB_2019 0x1410b8420
 bool CombatUtilities::IsInAttackRange(Actor* apAttacker, TESObjectREFR* apTarget, float afAdditionalRange)
 {
-    bool bResult = false;
+    bool bresult = false;
     if (apAttacker && apTarget)
     {
         Actor* pAttacker;
@@ -5047,10 +5047,10 @@ bool CombatUtilities::IsInAttackRange(Actor* apAttacker, TESObjectREFR* apTarget
             BGSWorldLocation kAttackerLocation = apAttacker->GetWorldLocation();
             BGSWorldLocation kTargetLocation = apTarget->GetWorldLocation();
             CheckDistanceProxy proxy = { kAttackerLocation.GetDistanceSquared(kTargetLocation), fRange };
-            bResult = (proxy + afAdditionalRange).IsWithin();
+            bresult = (proxy + afAdditionalRange).IsWithin();
         }
     }
-    return bResult;
+    return bresult;
 }
 
 // @f4 0x1410b84e0  game/ai/combat/CombatUtilities.cpp:3323
@@ -5261,13 +5261,13 @@ extern NiPoint3 NiPoint3_UNIT_Z;
 // src: PC_PDB_2019 0x1410b8840
 bool CombatUtilities::CheckLocationSide(NiPoint3 const& arStartLocation, NiPoint3 const& arVector, NiPoint3 const& arLocation)
 {
-    NiPoint3 diff = arLocation - arStartLocation;
+    NiPoint3 vec = arLocation - arStartLocation;
     NiPoint3 side = NiPoint3(
         arVector.y * NiPoint3_UNIT_Z.z - arVector.z * NiPoint3_UNIT_Z.y,
         arVector.z * NiPoint3_UNIT_Z.x - arVector.x * NiPoint3_UNIT_Z.z,
         arVector.x * NiPoint3_UNIT_Z.y - arVector.y * NiPoint3_UNIT_Z.x
     );
-    return (diff.x * side.x + diff.y * side.y + diff.z * side.z) > 0.0f;
+    return (vec.x * side.x + vec.y * side.y + vec.z * side.z) > 0.0f;
 }
 }   // namespace ns_CombatUtilities_CheckLocationSide
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -6303,9 +6303,9 @@ int MaxRangeFunctor::operator()(const BGSObjectInstance& arEquippedItem) const
 {
     if (CombatUtilities::IsOffensiveItem(arEquippedItem))
     {
-        float range = CombatUtilities::CalculateItemAccurateRange(*pContext->pActor, *pContext->ppTarget, arEquippedItem, 0);
+        float fitemRange = CombatUtilities::CalculateItemAccurateRange(*pContext->pActor, *pContext->ppTarget, arEquippedItem, 0);
         float cur = *pMaxRange;
-        *pMaxRange = cur > range ? cur : range;
+        *pMaxRange = cur > fitemRange ? cur : fitemRange;
     }
     return 1;
 }
@@ -7893,9 +7893,9 @@ template<class A, class B>
 // src: PC_PDB_2019 0x1410bcac0
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, A aP0, B aP1)
 {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0, aP1);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0, aP1);
 }
 
 template void BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::ConstructItems(
@@ -7934,9 +7934,9 @@ template<> template<>
 void BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::ConstructItems<CombatMathUtilities::LineSegment, float>(
     unsigned aiStartIndex, unsigned aiCount, CombatMathUtilities::LineSegment aP0, float aP1)
 {
-    BSTTuple<CombatMathUtilities::LineSegment, float>* next = static_cast<BSTTuple<CombatMathUtilities::LineSegment, float>*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSTTuple<CombatMathUtilities::LineSegment, float>(aP0, aP1);
+    BSTTuple<CombatMathUtilities::LineSegment, float>* ploc = static_cast<BSTTuple<CombatMathUtilities::LineSegment, float>*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSTTuple<CombatMathUtilities::LineSegment, float>(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_LineSegment
 
@@ -10319,21 +10319,21 @@ void ProjectileLOSCollector::addHit(const hknpCollisionResult& arHit)
             IgnoredLayer = 64
         };
 
-        const uint32_t layer = arHit.m_hitBodyInfo.m_collisionFilterInfo & LayerMask;
-        if ((layer == Clutter || layer == Debris) && !(0.0f >= fProjectileForce))
+        const uint32_t elayer = arHit.m_hitBodyInfo.m_collisionFilterInfo & LayerMask;
+        if ((elayer == Clutter || elayer == Debris) && !(0.0f >= fProjectileForce))
         {
             const hknpBody& body = pWorld->getBody(arHit.m_hitBodyInfo.m_bodyId);
             if (!(body.m_flags & (hknpBody::STATIC | hknpBody::KEYFRAMED)))
             {
                 const float mass = pWorld->getMotion(body.m_motionId).getMass();
-                const float scaledForce = TESHavokUtilities::ScaleGameplayImpulseForce(
+                const float fmodifiedForce = TESHavokUtilities::ScaleGameplayImpulseForce(
                     fProjectileForce, arHit.m_hitBodyInfo.m_collisionFilterInfo, mass, true);
-                if (!(mass >= fProjectileLOSForceMult_uValue_str * scaledForce))
+                if (!(mass >= fProjectileLOSForceMult_uValue_str * fmodifiedForce))
                     return;
             }
         }
 
-        if (layer != IgnoredLayer)
+        if (elayer != IgnoredLayer)
             hknpClosestHitCollector::addHit(arHit);
     }
 }

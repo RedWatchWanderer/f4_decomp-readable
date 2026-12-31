@@ -349,8 +349,8 @@ struct ImageSpaceManager_IsEffectActive_List
 
 bool ImageSpaceManager_IsEffectActive_List::ImageSpaceManager_IsEffectActive(uint32_t index)
 {
-    if (ImageSpaceManager_IsEffectActive_Item* item = items[index])
-        return item->Check();
+    if (ImageSpaceManager_IsEffectActive_Item* peffect = items[index])
+        return peffect->Check();
     return false;
 }
 
@@ -374,11 +374,11 @@ struct ImageSpaceManager_SetupEffects_Object {
 extern "C" void ImageSpaceManager_SetupEffects(ImageSpaceManager_SetupEffects_Object* self)
 {
     for (int64_t offset = 0; offset < 0x240; offset += 8) {
-        ImageSpaceManager_SetupEffects_Object* obj = *reinterpret_cast<ImageSpaceManager_SetupEffects_Object**>(
+        ImageSpaceManager_SetupEffects_Object* peffect = *reinterpret_cast<ImageSpaceManager_SetupEffects_Object**>(
             reinterpret_cast<uint8_t*>(self->unk18) + offset);
-        if (obj != nullptr) {
-            ImageSpaceManager_SetupEffects_VTable* vtable = *reinterpret_cast<ImageSpaceManager_SetupEffects_VTable**>(obj);
-            vtable->unk18(obj, self, 0);
+        if (peffect != nullptr) {
+            ImageSpaceManager_SetupEffects_VTable* vtable = *reinterpret_cast<ImageSpaceManager_SetupEffects_VTable**>(peffect);
+            vtable->unk18(peffect, self, 0);
         }
     }
 }
@@ -2096,16 +2096,16 @@ void ImageSpaceManager::PrepareEffectRange(int32_t aiFirst, int32_t aiLast)
     ImageSpaceManager_iActiveEffectsCount = 0;
     if (aiFirst <= aiLast)
     {
-        int32_t index = aiFirst;
+        int32_t i = aiFirst;
         do
         {
-            ImageSpaceEffect* entry = pEffectList_m_pBase[(uint32_t)index];
-            if (entry != NULL && entry->IsActive())
+            ImageSpaceEffect* peffect = pEffectList_m_pBase[(uint32_t)i];
+            if (peffect != NULL && peffect->IsActive())
             {
                 ++ImageSpaceManager_iActiveEffectsCount;
-                ImageSpaceManager_iLastEffect = index;
+                ImageSpaceManager_iLastEffect = i;
             }
-        } while (++index <= aiLast);
+        } while (++i <= aiLast);
     }
 }
 }   // namespace ns_ImageSpaceManager_PrepareEffectRange

@@ -253,15 +253,15 @@ extern uint32_t TabFiltersC[7];
 
 int PipboyInventoryMenu_GetTabByFilter(void* self, uint32_t key)
 {
-    int found = -1;
-    uint32_t i = 0;
+    int returnVal = -1;
+    uint32_t tabIdx = 0;
     do
     {
-        if (i >= 7) break;
-        if (TabFiltersC[i] == key) found = i;
-        ++i;
-    } while (found == -1);
-    return found;
+        if (tabIdx >= 7) break;
+        if (TabFiltersC[tabIdx] == key) returnVal = tabIdx;
+        ++tabIdx;
+    } while (returnVal == -1);
+    return returnVal;
 }
 
 // @f4 0x140b8eb00  game/interface/menus/PipboyInventoryMenu.cpp:584

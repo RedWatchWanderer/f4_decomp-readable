@@ -1884,8 +1884,8 @@ bool BSPlatform::BSModsManager::IsValidForCurrentPlatform(const bnet::UgcContent
     bool bValid = false;
     for (const bnet::Platform* it = arContent.kPlatforms.begin(), *itEnd = arContent.kPlatforms.end(); it != itEnd; ++it)
     {
-        const unsigned int uiPlatform = *it;
-        if (uiPlatform == bnet_GetCurrentPlatform())
+        const unsigned int platform = *it;
+        if (platform == bnet_GetCurrentPlatform())
         {
             bValid = true;
             break;
@@ -1988,23 +1988,23 @@ void BSModsManager::OnCreateUGC(uint64_t aOperationId, bnet::UniquePtr<bnet::Ugc
           const bnet::HttpResponseInfo& arHttpResponseInfo) {
   BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-  BSAsyncRequestBase* pRequest = pParent->GetRequest(aOperationId);
-  if (pRequest) {
+  BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+  if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t, const char*)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(pRequest);
-    if (pTypedRequest) {
-      BNetResult result;
+    BSAsyncRequest<Callback>* prequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
+    if (prequest) {
+      BNetResult eresult;
       if (arHttpResponseInfo.m_status == 409 && arHttpResponseInfo.m_code == 13002)
-        result = static_cast<BNetResult>(0x111);
+        eresult = static_cast<BNetResult>(0x111);
       else if (arHttpResponseInfo.m_status == 400 && arHttpResponseInfo.m_code == 5001)
-        result = static_cast<BNetResult>(0x112);
+        eresult = static_cast<BNetResult>(0x112);
       else
-        result = GetBNetResult(aeErrorCode);
-      if (pTypedRequest->callback) {
-        if (aspResult.get() && result == BNETRESULT_OK) {
-          pTypedRequest->callback(result, aOperationId, aspResult.get()->id.c_str());
+        eresult = GetBNetResult(aeErrorCode);
+      if (prequest->callback) {
+        if (aspResult.get() && eresult == BNETRESULT_OK) {
+          prequest->callback(eresult, aOperationId, aspResult.get()->id.c_str());
         } else {
-          pTypedRequest->callback(result, aOperationId, str_empty);
+          prequest->callback(eresult, aOperationId, str_empty);
         }
       }
     }
@@ -2092,14 +2092,14 @@ void BSModsManager::OnUpdateUGC(uint64_t aOperationId, bnet_std::void_t&& aResul
                                 const bnet::HttpResponseInfo& arHttpResponseInfo) {
   BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-  BSAsyncRequestBase* pRequest = pParent->GetRequest(aOperationId);
-  if (pRequest) {
+  BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+  if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(pRequest);
-    if (pTypedRequest) {
-      BNetResult eResult = GetUGCResult(aeErrorCode, arHttpResponseInfo);
-      if (pTypedRequest->callback)
-        pTypedRequest->callback(eResult, aOperationId);
+    BSAsyncRequest<Callback>* prequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
+    if (prequest) {
+      BNetResult eresult = GetUGCResult(aeErrorCode, arHttpResponseInfo);
+      if (prequest->callback)
+        prequest->callback(eresult, aOperationId);
     }
     pParent->DeleteRequest(aOperationId);
   }
@@ -2302,20 +2302,20 @@ namespace BSPlatform
                                  bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo)
     {
         BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
-        BSAsyncRequestBase* pRequestBase = pParent->GetRequest(aOperationId);
-        if (pRequestBase) {
-            BSAsyncRequest<UGCCallback>* pRequest = dynamic_cast<BSAsyncRequest<UGCCallback>*>(pRequestBase);
-            if (pRequest) {
-                BNetResult eResult = GetBNetResult(aeErrorCode);
+        BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+        if (prequestBase) {
+            BSAsyncRequest<UGCCallback>* prequest = dynamic_cast<BSAsyncRequest<UGCCallback>*>(prequestBase);
+            if (prequest) {
+                BNetResult eresult = GetBNetResult(aeErrorCode);
                 BSUserContent userContent;
-                if (aspResult && eResult == BNET_RESULT_OK) {
+                if (aspResult && eresult == BNET_RESULT_OK) {
                     if (_stricmp(aspResult->m_currencyId.c_str(), BSPlatform_GetProductName()) == 0)
                         userContent.SetContent(*aspResult);
                     else
-                        eResult = BNET_RESULT_WRONG_CURRENCY;
+                        eresult = BNET_RESULT_WRONG_CURRENCY;
                 }
-                if (pRequest->kCallback)
-                    pRequest->kCallback(eResult, aOperationId, userContent);
+                if (prequest->kCallback)
+                    prequest->kCallback(eresult, aOperationId, userContent);
             }
             pParent->DeleteRequest(aOperationId);
         }
@@ -2364,14 +2364,14 @@ void BSModsManager::OnDeleteUGC(unsigned long long aOperationId, void* aVoid,
                    void* aeErrorCode, void* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
-    if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+    BSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
+    if (prequestBase) {
+        ResultRequest* prequest = (ResultRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
-        if (request) {
-            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(aeErrorCode);
-            if (request->callback) {
-                request->callback(result, aOperationId);
+        if (prequest) {
+            BSPlatform::BNetResult eresult = BSPlatform_GetBNetResult(aeErrorCode);
+            if (prequest->callback) {
+                prequest->callback(eresult, aOperationId);
             }
         }
         BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);
@@ -2524,49 +2524,49 @@ void BSPlatform::BSModsManager::OnUploadBinaryData(unsigned __int64 aOperationId
 {
     BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-    if (BSAsyncRequestBase* pRequestBase = pParent->GetRequest(aOperationId))
+    if (BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId))
     {
-        BSUploadRequest* pRequest = dynamic_cast<BSUploadRequest*>(pRequestBase);
-        if (aspResult.get() && pRequest)
+        BSUploadRequest* prequest = dynamic_cast<BSUploadRequest*>(prequestBase);
+        if (aspResult.get() && prequest)
         {
             if (aeErrorCode == bnet::Success)
             {
-                bnet::UgcChunkUploadResult::Status status = aspResult->GetStatus();
-                if (status == bnet::UgcChunkUploadResult::WaitingForNextChunk)
+                bnet::UgcChunkUploadResult::Status euploadResult = aspResult->GetStatus();
+                if (euploadResult == bnet::UgcChunkUploadResult::WaitingForNextChunk)
                 {
-                    if (pRequest->PrepareNextChunk())
+                    if (prequest->PrepareNextChunk())
                     {
-                        aspResult->UploadNextChunk(pRequest->upChunkBuffer.get(), pRequest->uiCurrentChunkSize);
+                        aspResult->UploadNextChunk(prequest->upChunkBuffer.get(), prequest->uiCurrentChunkSize);
                         return;
                     }
-                    if (pRequest->callback)
-                        pRequest->callback(BNET_CONTENT_BUFFER_ERROR, aOperationId);
+                    if (prequest->callback)
+                        prequest->callback(BNET_CONTENT_BUFFER_ERROR, aOperationId);
                 }
                 else
                 {
-                    BNetResult result = BNET_SUCCESS;
-                    if (status != bnet::UgcChunkUploadResult::Completed)
+                    BNetResult eresult = BNET_SUCCESS;
+                    if (euploadResult != bnet::UgcChunkUploadResult::Completed)
                     {
                         // Q14: test != Cancelled so the cmovne loads BNET_CANCELLED then BNET_UNKNOWN_ERROR
-                        result = (status != bnet::UgcChunkUploadResult::Cancelled) ? BNET_UNKNOWN_ERROR : BNET_CANCELLED;
+                        eresult = (euploadResult != bnet::UgcChunkUploadResult::Cancelled) ? BNET_UNKNOWN_ERROR : BNET_CANCELLED;
                     }
-                    if (pRequest->callback)
-                        pRequest->callback(result, aOperationId);
+                    if (prequest->callback)
+                        prequest->callback(eresult, aOperationId);
                 }
                 // Q14: delete in each finishing branch so this stays in r14 and the status callback keeps r8-before-edx order
                 pParent->DeleteRequest(aOperationId);
             }
             else
             {
-                if (pRequest->callback)
-                    pRequest->callback(GetBNetResult(aeErrorCode), aOperationId);
+                if (prequest->callback)
+                    prequest->callback(GetBNetResult(aeErrorCode), aOperationId);
                 pParent->DeleteRequest(aOperationId);
             }
         }
-        else if (pRequest)
+        else if (prequest)
         {
-            if (pRequest->callback)
-                pRequest->callback(GetBNetResult(aeErrorCode), aOperationId);
+            if (prequest->callback)
+                prequest->callback(GetBNetResult(aeErrorCode), aOperationId);
             pParent->DeleteRequest(aOperationId);
         }
     }
@@ -2671,35 +2671,35 @@ void BSModsManager::OnDownloadBinaryData(
     const bnet::HttpResponseInfo &arHttpResponseInfo) {
   BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode,
                                          arHttpResponseInfo);
-  BSAsyncRequestBase *base = pParent->GetRequest(aOperationId);
-  if (!base)
+  BSAsyncRequestBase *prequestBase = pParent->GetRequest(aOperationId);
+  if (!prequestBase)
     return;
-  BSDownloadRequest *request = dynamic_cast<BSDownloadRequest *>(base);
-  if (!request)
+  BSDownloadRequest *prequest = dynamic_cast<BSDownloadRequest *>(prequestBase);
+  if (!prequest)
     return;
   if (aeErrorCode == bnet::kSuccess && aspResult.m_ptr &&
-      request->upStorageOut) {
-    if (request->upStorageOut->Write(aspResult->m_bytesRead,
+      prequest->upStorageOut) {
+    if (prequest->upStorageOut->Write(aspResult->m_bytesRead,
                                      aspResult->m_buffer) == 0) {
       if (aspResult->IsLast()) {
-        request->upStorageOut.reset();
-        if (request->callback)
-          request->callback(kSuccess, aOperationId, request->GetFileName());
+        prequest->upStorageOut.reset();
+        if (prequest->callback)
+          prequest->callback(kSuccess, aOperationId, prequest->GetFileName());
         pParent->DeleteRequest(aOperationId);
       } else {
-        bnet_FileChunk_GetNextChunk(aspResult.m_ptr, request->upBuffer.get(),
-                      request->uiBufferSize);
+        bnet_FileChunk_GetNextChunk(aspResult.m_ptr, prequest->upBuffer.get(),
+                      prequest->uiBufferSize);
       }
     } else {
-      request->upStorageOut.reset();
-      if (request->callback)
-        request->callback(kWriteFailed, aOperationId, request->GetFileName());
+      prequest->upStorageOut.reset();
+      if (prequest->callback)
+        prequest->callback(kWriteFailed, aOperationId, prequest->GetFileName());
       pParent->DeleteRequest(aOperationId);
     }
   } else {
-    if (request->callback)
-      request->callback(GetBNetResult(aeErrorCode), aOperationId,
-                        request->GetFileName());
+    if (prequest->callback)
+      prequest->callback(GetBNetResult(aeErrorCode), aOperationId,
+                        prequest->GetFileName());
     pParent->DeleteRequest(aOperationId);
   }
 }
@@ -2787,27 +2787,27 @@ private:
 void BSModsManager::OnDownloadImage(unsigned __int64 aOperationId, bnet::UniquePtr<bnet::FileChunk>&& aspResult, bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo)
 {
     BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSAsyncRequestBase* pBase = pParent->GetRequest(aOperationId);
-    if (pBase) {
-        BSAsyncRequest<DownloadCallback>* pRequest = dynamic_cast<BSAsyncRequest<DownloadCallback>*>(pBase);
-        if (pRequest) {
+    BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+    if (prequestBase) {
+        BSAsyncRequest<DownloadCallback>* prequest = dynamic_cast<BSAsyncRequest<DownloadCallback>*>(prequestBase);
+        if (prequest) {
             bnet::FileChunk* pChunk = aspResult.get();
             if (pChunk) {
                 if (aeErrorCode == bnet::BNET_OK) {
                     if (pChunk->IsEmpty()) {
-                        if (pRequest->Callback)
-                            pRequest->Callback(BNET_RESULT_OK, aOperationId);
+                        if (prequest->Callback)
+                            prequest->Callback(BNET_RESULT_OK, aOperationId);
                     } else {
-                        if (pRequest->Callback)
-                            pRequest->Callback(BNET_RESULT_NOT_FOUND, aOperationId);
+                        if (prequest->Callback)
+                            prequest->Callback(BNET_RESULT_NOT_FOUND, aOperationId);
                     }
                 } else {
-                    if (pRequest->Callback)
-                        pRequest->Callback(GetBNetResult(aeErrorCode), aOperationId);
+                    if (prequest->Callback)
+                        prequest->Callback(GetBNetResult(aeErrorCode), aOperationId);
                 }
             } else {
-                if (pRequest->Callback)
-                    pRequest->Callback(GetBNetResult(aeErrorCode), aOperationId);
+                if (prequest->Callback)
+                    prequest->Callback(GetBNetResult(aeErrorCode), aOperationId);
             }
         }
         pParent->DeleteRequest(aOperationId);
@@ -2869,18 +2869,18 @@ void BSPlatform_BSModsManager_OnSubscribe(BSModsManager* a_self, unsigned long l
                  void* aeErrorCode, HttpResponseInfo* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, aOperationId);
-    if (base) {
-        int result = 0;
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+    LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, aOperationId);
+    if (prequestBase) {
+        int eresult = 0;
+        ResultRequest* prequest = (ResultRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
-        if (request) {
+        if (prequest) {
             // This one message pair already carries its own result.
             if (arHttpResponseInfo->m_status != 0x199 || arHttpResponseInfo->m_code != 0x32d7) {
-                result = BSPlatform_GetBNetResult(aeErrorCode);
+                eresult = BSPlatform_GetBNetResult(aeErrorCode);
             }
-            if (request->callback) {
-                request->callback((BSPlatform::BNetResult)result, aOperationId);
+            if (prequest->callback) {
+                prequest->callback((BSPlatform::BNetResult)eresult, aOperationId);
             }
         }
         BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, aOperationId);
@@ -2940,18 +2940,18 @@ void BSPlatform_BSModsManager_OnUnsubscribe(BSModsManager* a_self, unsigned long
                  void* aeErrorCode, HttpResponseInfo* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, aOperationId);
-    if (base) {
-        int result = 0;
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+    LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, aOperationId);
+    if (prequestBase) {
+        int eresult = 0;
+        ResultRequest* prequest = (ResultRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
-        if (request) {
+        if (prequest) {
             // This one message pair already carries its own result.
             if (arHttpResponseInfo->m_status != 0x190 || arHttpResponseInfo->m_code != 0x32d8) {
-                result = BSPlatform_GetBNetResult(aeErrorCode);
+                eresult = BSPlatform_GetBNetResult(aeErrorCode);
             }
-            if (request->callback) {
-                request->callback((BSPlatform::BNetResult)result, aOperationId);
+            if (prequest->callback) {
+                prequest->callback((BSPlatform::BNetResult)eresult, aOperationId);
             }
         }
         BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, aOperationId);
@@ -3011,18 +3011,18 @@ void BSPlatform_BSModsManager_OnFollow(BSModsManager* a_self, unsigned long long
                  void* aeErrorCode, HttpResponseInfo* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, aOperationId);
-    if (base) {
-        int result = 0;
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+    LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, aOperationId);
+    if (prequestBase) {
+        int eresult = 0;
+        ResultRequest* prequest = (ResultRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
-        if (request) {
+        if (prequest) {
             // This one message pair already carries its own result.
             if (arHttpResponseInfo->type != 0x199 || arHttpResponseInfo->sub != 0x3300) {
-                result = BSPlatform_GetBNetResult(aeErrorCode);
+                eresult = BSPlatform_GetBNetResult(aeErrorCode);
             }
-            if (request->callback) {
-                request->callback((BSPlatform::BNetResult)result, aOperationId);
+            if (prequest->callback) {
+                prequest->callback((BSPlatform::BNetResult)eresult, aOperationId);
             }
         }
         BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, aOperationId);
@@ -3078,20 +3078,20 @@ void BSPlatform_BSModsManager_OnUnfollow(RequestManager* manager, RequestId aOpe
     const ResultPayload* aeErrorCode, const RequestStatus* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSPlatform::BSAsyncRequestBase* pendingRequest = BSPlatform_BSBethesdaPlatform_GetRequest(manager->registry, aOperationId);
-    if (pendingRequest)
+    BSPlatform::BSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(manager->registry, aOperationId);
+    if (prequestBase)
     {
-        CompletionRequest* completion = dynamic_cast<CompletionRequest*>(pendingRequest);
-        if (completion)
+        CompletionRequest* prequest = dynamic_cast<CompletionRequest*>(prequestBase);
+        if (prequest)
         {
-            BSPlatform::BNetResult result = BSPlatform::Success;
+            BSPlatform::BNetResult eresult = BSPlatform::Success;
             if (arHttpResponseInfo->httpStatus != 400 || arHttpResponseInfo->serviceCode != 0x3301)
             {
-                result = BSPlatform_GetBNetResult(aeErrorCode);
+                eresult = BSPlatform_GetBNetResult(aeErrorCode);
             }
-            if (completion->callback)
+            if (prequest->callback)
             {
-                completion->callback(result, aOperationId);
+                prequest->callback(eresult, aOperationId);
             }
         }
         BSPlatform_BSBethesdaPlatform_DeleteRequest(manager->registry, aOperationId);
@@ -3146,14 +3146,14 @@ void BSModsManager::OnRateContent(unsigned long long aOperationId, void* aVoid,
                  void* aeErrorCode, void* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
-    if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+    LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
+    if (prequestBase) {
+        ResultRequest* prequest = (ResultRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
-        if (request) {
-            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(aeErrorCode);
-            if (request->callback) {
-                request->callback(result, aOperationId);
+        if (prequest) {
+            BSPlatform::BNetResult eresult = BSPlatform_GetBNetResult(aeErrorCode);
+            if (prequest->callback) {
+                prequest->callback(eresult, aOperationId);
             }
         }
         BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);
@@ -3208,14 +3208,14 @@ void BSModsManager::OnFlagContent(unsigned long long aOperationId, void* aVoid,
                  void* aeErrorCode, void* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(manager, aOperationId);
-    if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+    LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(manager, aOperationId);
+    if (prequestBase) {
+        ResultRequest* prequest = (ResultRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
-        if (request) {
-            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(aeErrorCode);
-            if (request->callback) {
-                request->callback(result, aOperationId);
+        if (prequest) {
+            BSPlatform::BNetResult eresult = BSPlatform_GetBNetResult(aeErrorCode);
+            if (prequest->callback) {
+                prequest->callback(eresult, aOperationId);
             }
         }
         BSPlatform_BSBethesdaPlatform_DeleteRequest(manager, aOperationId);
@@ -4660,14 +4660,14 @@ public:
 // src: PC_PDB_2019 0x142593f00
 template<>
 unsigned int BSTArray<BSPlatform::BSUserContent,BSTArrayHeapAllocator>::Add(BSPlatform::BSUserContent&& amValue) {
-    unsigned int index;
+    unsigned int iindex;
     {
         HeapAllocatorFunctorABI allocator(this);
-        index = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(allocator),capacity,sizeof(BSPlatform::BSUserContent));
+        iindex = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(allocator),capacity,sizeof(BSPlatform::BSUserContent));
     }
-    BSPlatform::BSUserContent* ploc=static_cast<BSPlatform::BSUserContent*>(data)+index;
+    BSPlatform::BSUserContent* ploc=static_cast<BSPlatform::BSUserContent*>(data)+iindex;
     new(ploc) BSPlatform::BSUserContent(static_cast<BSPlatform::BSUserContent&&>(amValue));
-    return index;
+    return iindex;
 }
 
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_Add_BSModsManager

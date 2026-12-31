@@ -2426,9 +2426,9 @@ void Vec3::FixPathingLocationZ(float aRefZ, bool isSwimming)
     if (BSPathingLocation_IsWaterLocation(this, true) || isSwimming)
         v.z = aRefZ;
     else {
-        float out;
-        if (BSPathingLocation_GetNavMeshZRange(this, &out))
-            v.z = out;
+        float navMeshZRange;
+        if (BSPathingLocation_GetNavMeshZRange(this, &navMeshZRange))
+            v.z = navMeshZRange;
     }
     *this = v;
 }
@@ -2669,8 +2669,8 @@ extern void BSTArray_Add_BGSProcedureRangeExecState(void*, void*);
 void AddUnique_BGSProcedureRangeExecState(void* arArray, void* arValue)
 {
     uint64_t tmp;
-    int r = Find_BGSProcedureRangeExecState(arArray, arValue, 0, &tmp);
-    if (r == -1) {
+    int uielementIndex = Find_BGSProcedureRangeExecState(arArray, arValue, 0, &tmp);
+    if (uielementIndex == -1) {
         BSTArray_Add_BGSProcedureRangeExecState(arArray, arValue);
     }
 }
@@ -3024,12 +3024,12 @@ void BSTBTreePolicy_ClearEachImpl_Setting(S* self, void* arFunctor, bool abFreeM
 {
     BSTBTreePolicy_ClearNode_Setting(self, (char*)self + 8, arFunctor, abFreeMemory);
     if (abFreeMemory && self->list) {
-        Node* p = self->list;
+        Node* pavail = self->list;
         do {
-            Node* old = p;
-            p = p->next;
-            BSTObjectArenaHeapAlloc_Deallocate(self, old);
-        } while (p);
+            Node* pcurr = pavail;
+            pavail = pavail->next;
+            BSTObjectArenaHeapAlloc_Deallocate(self, pcurr);
+        } while (pavail);
     }
     self->f0 = 0;
 }
@@ -3238,9 +3238,9 @@ template<> template<>
 void BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>::ConstructItems<const BGSProcedureRangeExecState::WaypointRecord&>(
     unsigned aiStartIndex, unsigned aiCount, const BGSProcedureRangeExecState::WaypointRecord& aP0)
 {
-    BGSProcedureRangeExecState::WaypointRecord* next = static_cast<BGSProcedureRangeExecState::WaypointRecord*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BGSProcedureRangeExecState::WaypointRecord(aP0);
+    BGSProcedureRangeExecState::WaypointRecord* ploc = static_cast<BGSProcedureRangeExecState::WaypointRecord*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BGSProcedureRangeExecState::WaypointRecord(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSProcedureRangeExecState
 
@@ -3854,12 +3854,12 @@ extern char TESForm_RTTI_Type_Descriptor;
 
 bool BGSLoadGameBuffer_LoadFormID_Actor(void* self, void** out)
 {
-    uint32_t x = 0;
-    bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
-    void* p = TESForm_GetFormByNumericID(x);
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
+    void* p = TESForm_GetFormByNumericID(iformID);
     void* casted = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &Actor_RTTI_Type_Descriptor, 0);
     *out = casted;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_Actor
 
@@ -3948,12 +3948,12 @@ extern "C" bool BSTBTreePolicy_RemoveEntry_Setting(void* self, void* node, uint3
 // src: target disassembly
 bool RemoveEntry(void* self, void** arpNode, void* arKey, void* arFunctor)
 {
-    void* node = *arpNode;
+    void* pnode = *arpNode;
     uint32_t changed = 0;
-    bool removed = BSTBTreePolicy_RemoveEntry_Setting(self, node, &changed, arKey, arFunctor);
+    bool bresult = BSTBTreePolicy_RemoveEntry_Setting(self, pnode, &changed, arKey, arFunctor);
 
     if (changed != 0) {
-        uint8_t* nodeBytes = static_cast<uint8_t*>(node);
+        uint8_t* nodeBytes = static_cast<uint8_t*>(pnode);
         uint32_t& count = *reinterpret_cast<uint32_t*>(nodeBytes + 0x68);
         if (count == 0) {
             void*& next = *reinterpret_cast<void**>(nodeBytes + 0x40);
@@ -3963,13 +3963,13 @@ bool RemoveEntry(void* self, void** arpNode, void* arKey, void* arFunctor)
                     *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x10);
                 next = freeHead;
                 count = 0;
-                freeHead = node;
+                freeHead = pnode;
             }
         }
     }
 
-    *static_cast<uint32_t*>(self) -= removed;
-    return removed;
+    *static_cast<uint32_t*>(self) -= bresult;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_RemoveEntry_BSFixedString_Setting_SettingCollectionMap_BSTObjectArenaHeapAlloc
 
@@ -8268,10 +8268,10 @@ struct PagedBuffer
 
 Position PagedBuffer::BSTObjectArena_End_BSNavmesh() const
 {
-    unsigned char* where = start;
-    if (page && where >= page->data + 0x100 && page->next)
-        where = page->next->data;
-    return Position(where, 0);
+    unsigned char* pcurrPos = start;
+    if (page && pcurrPos >= page->data + 0x100 && page->next)
+        pcurrPos = page->next->data;
+    return Position(pcurrPos, 0);
 }
 }   // namespace ns_BSTObjectArena_End_BSNavmesh
 
@@ -8596,10 +8596,10 @@ struct Holder {
 
 bool BSTBTreePolicy_GetAtImpl_BSFixedString(Holder* self, void* arKey, void* arValue)
 {
-    void* local = arValue;
+    void* extractor = arValue;
     void* p = self->ptr;
     if (p)
-        return BSTBTreePolicy_Search_Setting(p, arKey, &local);
+        return BSTBTreePolicy_Search_Setting(p, arKey, &extractor);
     return false;
 }
 }   // namespace ns_BSTBTreePolicy_GetAtImpl_BSFixedString
@@ -9052,18 +9052,18 @@ struct BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntryKernel
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntry* BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntryKernel::BSTScatterTableKernel_GetNewEntry_RangeFollowerInfo(BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntry* apTable)
 {
-    BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntry* entry = nullptr;
+    BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_RangeFollowerInfo
 
@@ -9090,18 +9090,18 @@ struct BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry* BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntryKernel::BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo(BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry* apTable)
 {
-    BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry* entry = nullptr;
+    BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo
 
@@ -9834,24 +9834,24 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 // BSSpinLock::Lock
 void BSSpinLock::Lock(const char* formal)
 {
-    unsigned long currentThreadId;
+    unsigned long currentThread;
 
-    currentThreadId = GetCurrentThreadId();
-    if (owningThread == currentThreadId) {
+    currentThread = GetCurrentThreadId();
+    if (owningThread == currentThread) {
         _InterlockedIncrement((long*)&lockCount);
     } else {
-        unsigned int spinCount = 0;
+        unsigned int sleeper = 0;
         while (_InterlockedCompareExchange((long*)&lockCount, 1, 0) != 0) {
             unsigned long sleepMs;
-            if (spinCount < 0x2710) {
-                ++spinCount;
+            if (sleeper < 0x2710) {
+                ++sleeper;
                 sleepMs = 0;
             } else {
                 sleepMs = 1;
             }
             Sleep(sleepMs);
         }
-        owningThread = (unsigned int)currentThreadId;
+        owningThread = (unsigned int)currentThread;
         _mm_mfence();
     }
 }
@@ -9933,20 +9933,20 @@ PoolEntry* BSTObjectArenaHeapAlloc_Allocate(EntryPool* pool, size_t size);
 
 PoolEntry* BSTBTreePolicy_NewNode_Setting(EntryPool* pool)
 {
-    PoolEntry* entry = pool->freeList;
-    if (entry)
+    PoolEntry* presult = pool->freeList;
+    if (presult)
     {
-        pool->freeList = entry->NextFree();
+        pool->freeList = presult->NextFree();
     }
     else
     {
-        entry = BSTObjectArenaHeapAlloc_Allocate(pool, 0x80);
+        presult = BSTObjectArenaHeapAlloc_Allocate(pool, 0x80);
         pool->allocatedUnits += 4;
     }
 
-    entry->NextFree() = 0;
-    entry->UsedCount() = 0;
-    return entry;
+    presult->NextFree() = 0;
+    presult->UsedCount() = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_Setting
 
@@ -10775,16 +10775,16 @@ void BSSimpleList_Setting_Remove(ListNode* list, void* const* item, NodeDeleter 
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -10802,16 +10802,16 @@ void BSSimpleList_Setting_Remove(ListNode* list, void* const* item, NodeDeleter 
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_Setting_RemoveAll(node, 0);
+            BSSimpleList_Setting_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }
@@ -11826,17 +11826,17 @@ void bhkPickData::SetStartEnd(const NiPoint3& arStart, const NiPoint3& arEnd)
     end.m_quad.m128_f32[2] = fBS2HkScaleSC_BGSProcedureRange * arEnd.z;
     end.m_quad.m128_f32[3] = 0.0f;
 
-    hkVector4f from;
-    from.m_quad.m128_f32[0] = fBS2HkScaleSC_BGSProcedureRange * arStart.x;
-    from.m_quad.m128_f32[1] = fBS2HkScaleSC_BGSProcedureRange * arStart.y;
-    from.m_quad.m128_f32[2] = fBS2HkScaleSC_BGSProcedureRange * arStart.z;
-    from.m_quad.m128_f32[3] = 0.0f;
+    hkVector4f start;
+    start.m_quad.m128_f32[0] = fBS2HkScaleSC_BGSProcedureRange * arStart.x;
+    start.m_quad.m128_f32[1] = fBS2HkScaleSC_BGSProcedureRange * arStart.y;
+    start.m_quad.m128_f32[2] = fBS2HkScaleSC_BGSProcedureRange * arStart.z;
+    start.m_quad.m128_f32[3] = 0.0f;
 
     hkVector4f zero;
     zero.setZero();
 
     hkVector4f dir;
-    dir.setSub(end, from);
+    dir.setSub(end, start);
     dir.m_quad = _mm_shuffle_ps(dir.m_quad, _mm_unpackhi_ps(dir.m_quad, *(const __m128*)g_vectorfConstants_3_m128_f32_0), 0xc4);
     dir.m_quad = _mm_andnot_ps(_mm_cmpeq_ps(zero.m_quad, dir.m_quad), dir.m_quad);
 
@@ -11847,7 +11847,7 @@ void bhkPickData::SetStartEnd(const NiPoint3& arStart, const NiPoint3& arEnd)
     hkVector4_AdvancedInterface::unrollf_setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>::apply(inv.m_quad, dir);
     inv.setInt24W(zeroM.lessEqual(dir).getMask() & 7);
 
-    npCastQuery.m_from = from;
+    npCastQuery.m_from = start;
     npCastQuery.m_direction = dir;
     npCastQuery.m_invDirection = inv;
 }

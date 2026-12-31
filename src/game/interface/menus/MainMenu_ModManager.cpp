@@ -531,8 +531,8 @@ void StartMenuBase::StartMenuBase_UpdateModManager()
     }
     if (!ModManager_IsDownloadingEULA)
         return;
-    float elapsed = (float)appTimer_uiLastTime * real_3a83126f - ModManager_EULATimeStamp;
-    if (elapsed >= fEULATimeOutSeconds_uValue_str) {
+    float elapsedTimeOut = (float)appTimer_uiLastTime * real_3a83126f - ModManager_EULATimeStamp;
+    if (elapsedTimeOut >= fEULATimeOutSeconds_uValue_str) {
         ModManager_IsDownloadingEULA = false;
         ModManager_EULATimeStamp = 0.0f;
         ModManager_ReturnToLoginAfterFailure(BSPlatform::BNET_CANNOT_CONNECT, ModManager::ART_GET_LEGAL_DOCS);
@@ -4219,21 +4219,21 @@ void ModManager_DownloadedTextureData_FreeTexture(DownloadedTextureData* slot);
 DownloadedTextureData* ModManager_GetFreeDownloadedTexture()
 {
     DownloadedTextureData* slots = ModManager_DownloadedTexturesA;
-    DownloadedTextureData* found = 0;
+    DownloadedTextureData* preturnVal = 0;
     uint32_t best = 0;
-    for (uint32_t i = 0; i < 0x7d; ++i)
+    for (uint32_t thumbIdx = 0; thumbIdx < 0x7d; ++thumbIdx)
     {
-        found = ModManager_DownloadedTextureData_GetBestDataToUse(found, &slots[i]);
-        if (found && found->state == 3)
+        preturnVal = ModManager_DownloadedTextureData_GetBestDataToUse(preturnVal, &slots[thumbIdx]);
+        if (preturnVal && preturnVal->state == 3)
             break;
-        if (slots[best].state == 2 && slots[best].priority > slots[i].priority)
-            best = i;
+        if (slots[best].state == 2 && slots[best].priority > slots[thumbIdx].priority)
+            best = thumbIdx;
     }
-    if (!found)
-        found = &slots[best];
-    if (found)
-        ModManager_DownloadedTextureData_FreeTexture(found);
-    return found;
+    if (!preturnVal)
+        preturnVal = &slots[best];
+    if (preturnVal)
+        ModManager_DownloadedTextureData_FreeTexture(preturnVal);
+    return preturnVal;
 }
 }   // namespace ns_ModManager_GetFreeDownloadedTexture
 
@@ -4255,12 +4255,12 @@ static inline bool IsEmpty(const char* s)
 DownloadedTextureData* ModManager_GetDownloadedTexture(const char* astrTextureName)
 {
     DownloadedTextureData* result = nullptr;
-    for (uint32_t i = 0; !result && i < 0x7d; ++i) {
-        DownloadedTextureData* entry = &ModManager_DownloadedTexturesA[i];
+    for (uint32_t thumbIdx = 0; !result && thumbIdx < 0x7d; ++thumbIdx) {
+        DownloadedTextureData* entry = &ModManager_DownloadedTexturesA[thumbIdx];
         if ((!IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && _stricmp(BSScaleformExternalTexture_GetTextureName(entry), astrTextureName) == 0) ||
             (IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && (!astrTextureName || !*astrTextureName)))
         {
-            result = &ModManager_DownloadedTexturesA[i];
+            result = &ModManager_DownloadedTexturesA[thumbIdx];
         }
     }
     return result;
@@ -5874,8 +5874,8 @@ namespace ns_MainMenu_ModManager_lambda_9e1d48c8_operator_call {
 void BSSystemFile_DeleteFileA(const char* path);
 
 int MainMenu_ModManager_lambda_9e1d48c8_operator_call(void* owner, const char* apFilePath) {
-    const char* extension = strrchr(apFilePath, '.');
-    if (extension != nullptr && _stricmp(extension, ".ckm") == 0) {
+    const char* pext = strrchr(apFilePath, '.');
+    if (pext != nullptr && _stricmp(pext, ".ckm") == 0) {
         BSSystemFile_DeleteFileA(apFilePath);
     }
     return BSContainer::Continue;
@@ -10048,11 +10048,11 @@ struct ElementOwner
 
 void BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_DestructItems(ElementOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* element = &owner->elements[aiStartIndex];
+    Element* ploc = &owner->elements[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BSPlatform_BSUserContent_dtor(element);
-        ++element;
+        BSPlatform_BSUserContent_dtor(ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_DestructItems
@@ -10075,10 +10075,10 @@ struct BSPlatform_BSUserContent_ReleaseNoteArray : BSTArrayHeapAllocator, BSTArr
 // Runs the destructor of count items from start (the block stays).
 void BSPlatform_BSUserContent_ReleaseNoteArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPlatform_BSUserContent_ReleaseNote* item = &static_cast<BSPlatform_BSUserContent_ReleaseNote*>(data)[aiStartIndex];
+    BSPlatform_BSUserContent_ReleaseNote* ploc = &static_cast<BSPlatform_BSUserContent_ReleaseNote*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->BSPlatform_BSUserContent_ReleaseNote_dtor();
-        ++item;
+        ploc->BSPlatform_BSUserContent_ReleaseNote_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_BSPlatform

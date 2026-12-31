@@ -3878,11 +3878,11 @@ struct EntryVisitor
 
 int EntryVisitor::TESObjectARMO_lambda_aed367fd_operator_call(const Entry* arData)
 {
-    int result = 1;
-    TESForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
-    if (form)
-        result = context->Visit(form, arData);
-    return result;
+    int eres = 1;
+    TESForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    if (pmod)
+        eres = context->Visit(pmod, arData);
+    return eres;
 }
 }   // namespace ns_TESObjectARMO_lambda_aed367fd_operator_call
 
@@ -3893,9 +3893,9 @@ int TESObjectARMO_lambda_42a667ec_operator_call(void* object, void* found, uint3
 
 int TESObjectARMO_lambda_714ba34b_operator_call(void** object, uint32_t* arData)
 {
-    void* found = BGSObjectInstanceExtra_GetModFromID(*arData);
-    if (found != NULL)
-        return TESObjectARMO_lambda_42a667ec_operator_call(*object, found, arData);
+    void* pmod = BGSObjectInstanceExtra_GetModFromID(*arData);
+    if (pmod != NULL)
+        return TESObjectARMO_lambda_42a667ec_operator_call(*object, pmod, arData);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectARMO_lambda_714ba34b_operator_call
@@ -4270,7 +4270,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_714ba34b(void* object, vo
 
     uint32_t count = 0;
     TableEntry* entries = 0;
-    uint32_t index;
+    uint32_t i;
 
     if (table->payload != 0)
     {
@@ -4299,9 +4299,9 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_714ba34b(void* object, vo
     count = 0;
 
 scan:
-    for (index = 0; index < count; ++index)
+    for (i = 0; i < count; ++i)
     {
-        TableEntry* entry = &entries[index];
+        TableEntry* entry = &entries[i];
         void* record = BGSObjectInstanceExtra_GetModFromID(entry->formId);
         if (record != 0)
         {
@@ -4396,11 +4396,11 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(const BGSObjectI
     if (data->pValues)
     {
         const SerializedForm* forms;
-        uint32_t count;
-        data->pValues->GetForms(forms, count);
-        for (uint32_t index = 0; index < count; ++index)
+        uint32_t uimodcount;
+        data->pValues->GetForms(forms, uimodcount);
+        for (uint32_t i = 0; i < uimodcount; ++i)
         {
-            const SerializedForm& entry = forms[index];
+            const SerializedForm& entry = forms[i];
             TESForm* form = BGSObjectInstanceExtra_GetModFromID(entry.id);
             if (form)
             {
@@ -4429,7 +4429,7 @@ int BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(RecordTable* table, void
 {
     uint32_t count = 0;
     TableEntry* entries = 0;
-    uint32_t index = 0;
+    uint32_t i = 0;
     int result;
 
     uint8_t* payload = table->payload;
@@ -4464,10 +4464,10 @@ scanLoop:
     result = 1;
     do
     {
-        if (index >= count)
+        if (i >= count)
             break;
-        result = TESObjectARMO_lambda_f58185c5_operator_call(arFunctor, &entries[index]);
-        ++index;
+        result = TESObjectARMO_lambda_f58185c5_operator_call(arFunctor, &entries[i]);
+        ++i;
     } while (result == 1);
 
     return result;
@@ -4499,15 +4499,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_TESObjectARMO(FormReference<TESObjectARMO>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<TESObjectARMO*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_TESObjectARMO
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")

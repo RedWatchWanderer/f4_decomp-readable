@@ -157,15 +157,15 @@ const TESObjectREFR** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_R
 
 uint32_t AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshInfoPath(Arena& arObjectArena, const TESObjectREFR* const& arValue) {
     uint32_t index;
-    uint32_t result = Find_TESObjectREFR_PrecomputedNavmeshInfoPath(&arObjectArena, &arValue, &index);
-    if (result == (uint32_t)-1) {
-        result = arObjectArena.uiSize;
+    uint32_t uielementIndex = Find_TESObjectREFR_PrecomputedNavmeshInfoPath(&arObjectArena, &arValue, &index);
+    if (uielementIndex == (uint32_t)-1) {
+        uielementIndex = arObjectArena.uiSize;
         const TESObjectREFR** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_PrecomputedNavmeshInfoPath(&arObjectArena);
         if (slot) {
             *slot = arValue;
         }
     }
-    return result;
+    return uielementIndex;
 }
 }   // namespace ns_AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshInfoPath
 
@@ -793,24 +793,24 @@ public:
 
 template <class F> BSContainer::ForEachResult TESDataHandler::ForEachInteriorCell(const F& arFunc, TESObjectCELL* apStartInt)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    unsigned int uiCount = interiorCells.m_usSize;
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    unsigned int uicount = interiorCells.m_usSize;
     unsigned int i = 0;
     if (apStartInt)
     {
-        for (; i < uiCount; i++)
+        for (; i < uicount; i++)
         {
             if (apStartInt == interiorCells.m_pBase[i])
                 break;
         }
     }
-    for (; i < uiCount && result == BSContainer::kContinue; i++)
+    for (; i < uicount && eresult == BSContainer::kContinue; i++)
     {
-        TESObjectCELL* pCell = interiorCells.m_pBase[i];
-        if (pCell)
-            result = arFunc(pCell);
+        TESObjectCELL* pcell = interiorCells.m_pBase[i];
+        if (pcell)
+            eresult = arFunc(pcell);
     }
-    return result;
+    return eresult;
 }
 
 template BSContainer::ForEachResult TESDataHandler::ForEachInteriorCell<ForEachReferenceFunc<CheckRefAgainstConditionsFunc> >(const ForEachReferenceFunc<CheckRefAgainstConditionsFunc>&, TESObjectCELL*);

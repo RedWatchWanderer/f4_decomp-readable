@@ -269,7 +269,7 @@ struct Identified {void* field0;void* field8;unsigned field10;int id;};
 struct TESRegionGrassObject {virtual void slot0();virtual void GetID();virtual Identified* First();virtual Identified* Second();};
 struct Node {TESRegionGrassObject* object;Node* next;TESRegionGrassObject*& Get(){return object;}Node* Next(){return next;}};
 struct TESRegionGrassObjectList {void* field0;Node head;TESRegionGrassObject* TESRegionGrassObjectList_Find(int,int);};
-TESRegionGrassObject* TESRegionGrassObjectList::TESRegionGrassObjectList_Find(int aiFind,int aiParentFind){Node* it=this!=0?&head:0;TESRegionGrassObject* result=0;while(it!=0 && it->Get()!=0){TESRegionGrassObject* object=it->Get();if(object->First()->id==aiFind && ((aiParentFind>=0 && object->Second()!=0 && object->Second()->id==aiParentFind)||(aiParentFind<0 && object->Second()==0))){result=object;break;}it=it->Next();}return result;}
+TESRegionGrassObject* TESRegionGrassObjectList::TESRegionGrassObjectList_Find(int aiFind,int aiParentFind){Node* pcurrent=this!=0?&head:0;TESRegionGrassObject* pobj=0;while(pcurrent!=0 && pcurrent->Get()!=0){TESRegionGrassObject* object=pcurrent->Get();if(object->First()->id==aiFind && ((aiParentFind>=0 && object->Second()!=0 && object->Second()->id==aiParentFind)||(aiParentFind<0 && object->Second()==0))){pobj=object;break;}pcurrent=pcurrent->Next();}return pobj;}
 }   // namespace ns_TESRegionGrassObjectList_Find
 
 // @f4 0x140291a40  shared/regions/TESRegionGrassObjectList.cpp:161
@@ -324,28 +324,28 @@ private:
 // src: PC_PDB_2019 0x140291a40
 TESRegionGrassObjectList* TESRegionGrassObjectList::Copy(TESRegionGrassObjectList* apCopyInto)
 {
-    GrassObjectNode* node = this;
-    TESRegionGrassObjectList* destination =
+    GrassObjectNode* pcurrent = this;
+    TESRegionGrassObjectList* pcopy =
         apCopyInto ? apCopyInto : new TESRegionGrassObjectList(bOwnsTESRegionGrassObjectMemory);
 
-    for (; node; node = node->m_pkNext) {
-        TESRegionGrassObject* const& grassObject = node->m_item;
+    for (; pcurrent; pcurrent = pcurrent->m_pkNext) {
+        TESRegionGrassObject* const& grassObject = pcurrent->m_item;
         if (!grassObject) {
             break;
         }
 
-        if (destination->bOwnsTESRegionGrassObjectMemory) {
+        if (pcopy->bOwnsTESRegionGrassObjectMemory) {
             TESRegionGrassObject* copy = grassObject->Copy(nullptr);
-            if (copy && !destination->FindNode(copy)) {
-                destination->AddTailSimple(copy);
+            if (copy && !pcopy->FindNode(copy)) {
+                pcopy->AddTailSimple(copy);
             } else {
                 delete copy;
             }
-        } else if (!destination->FindNode(grassObject)) {
-            destination->AddTailSimple(grassObject);
+        } else if (!pcopy->FindNode(grassObject)) {
+            pcopy->AddTailSimple(grassObject);
         }
     }
-    return destination;
+    return pcopy;
 }
 }   // namespace ns_TESRegionGrassObjectList_Copy
 
@@ -409,19 +409,19 @@ void TESRegionGrassObjectList::TESRegionGrassObjectList_MergeLists(float afPrior
     if (!apOtherList || !(afPriority >= 0.0f) || afPriority > 1.0f || !(afOtherPriority >= 0.0f) || afOtherPriority > 1.0f)
         return;
 
-    ListNode<TESRegionGrassObject>* node = &apOtherList->providers;
-    while (node)
+    ListNode<TESRegionGrassObject>* pcurrent = &apOtherList->providers;
+    while (pcurrent)
     {
-        TESRegionGrassObject* provider = node->value;
+        TESRegionGrassObject* provider = pcurrent->value;
         if (!provider)
             break;
         if (provider->GetData())
         {
-            Sample* sample = node->value->GetSample(0);
-            if (sample && !Contains(&samples, sample))
-                TESRegionGrassObjectList_AddTailSimple(this, sample);
+            Sample* pobjCopy = pcurrent->value->GetSample(0);
+            if (pobjCopy && !Contains(&samples, pobjCopy))
+                TESRegionGrassObjectList_AddTailSimple(this, pobjCopy);
         }
-        node = node->next;
+        pcurrent = pcurrent->next;
     }
 }
 }   // namespace ns_TESRegionGrassObjectList_MergeLists
@@ -544,16 +544,16 @@ void ListNode::BSSimpleList_TESRegionGrassObject_AddTail(void* const& value, Lis
     {
         return;
     }
-    ListNode* node = this;
-    while (node->next != NULL)
+    ListNode* pkCur = this;
+    while (pkCur->next != NULL)
     {
-        node = node->next;
+        pkCur = pkCur->next;
     }
-    if (node->item != NULL)
+    if (pkCur->item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            node->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -561,10 +561,10 @@ void ListNode::BSSimpleList_TESRegionGrassObject_AddTail(void* const& value, Lis
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        node->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
         return;
     }
-    node->item = value;
+    pkCur->item = value;
 }
 }   // namespace ns_BSSimpleList_TESRegionGrassObject_AddTail
 
@@ -597,16 +597,16 @@ void BSSimpleList_TESRegionGrassObject_Remove(ListNode* list, void* const* item,
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -624,16 +624,16 @@ void BSSimpleList_TESRegionGrassObject_Remove(ListNode* list, void* const* item,
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_TESRegionGrassObject_RemoveAll(node, 0);
+            BSSimpleList_TESRegionGrassObject_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }
@@ -691,19 +691,19 @@ void BSSimpleList_TESRegionGrassObject_RemoveAll(Node* node, int a2, int a3);
 // Unlinks the head node, invoking the callback or else destroying and caching it.
 void BSSimpleList_TESRegionGrassObject_RemoveHead(List* list, void (*apDeallocateFn)(Node*, void*), void* apArg)
 {
-    Node* node = list->f8;
-    if (node) {
-        list->f8 = node->f8;
-        list->f0 = node->f0;
-        node->f8 = 0;
+    Node* pkNext = list->f8;
+    if (pkNext) {
+        list->f8 = pkNext->f8;
+        list->f0 = pkNext->f0;
+        pkNext->f8 = 0;
         if (apDeallocateFn) {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
             return;
         }
-        BSSimpleList_TESRegionGrassObject_RemoveAll(node, 0, 0);
+        BSSimpleList_TESRegionGrassObject_RemoveAll(pkNext, 0, 0);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
     } else {
         list->f0 = 0;
     }

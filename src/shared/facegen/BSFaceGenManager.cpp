@@ -471,11 +471,11 @@ void BSFaceGenManager::BSFaceGenManager_ApplyHairMorph(Obj* apGeom, float afModi
 {
     if (apGeom && afModifierValue >= 0.0f)
     {
-        Handler* h = BSFaceGenUtils_GetFaceGenMorphDataHair(apGeom);
-        if (h)
+        Handler* pmorphHair = BSFaceGenUtils_GetFaceGenMorphDataHair(apGeom);
+        if (pmorphHair)
         {
             BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(this, apGeom);
-            BSFaceGenMorphDataHair_ApplyMorph(h, apGeom, afModifierValue);
+            BSFaceGenMorphDataHair_ApplyMorph(pmorphHair, apGeom, afModifierValue);
         }
     }
 }
@@ -1539,10 +1539,10 @@ int32_t RenderVisitor::BSFaceGenManager_lambda_32f222b5_operator_call(RenderObje
 {
     if (apGeom)
     {
-        RenderProperty* property = apGeom->property;
-        if (property && property->GetRuntimeType() == &BSLightingShaderProperty_ms_RTTI)
+        RenderProperty* pprop = apGeom->property;
+        if (pprop && pprop->GetRuntimeType() == &BSLightingShaderProperty_ms_RTTI)
         {
-            BSLightingShaderMaterialBase* material = property->material;
+            BSLightingShaderMaterialBase* material = pprop->material;
             if (material && (material->GetKind() == 5 || material->GetKind() == 4))
                 BSShaderUtil_ClearRenderPasses(apGeom);
         }
@@ -3092,16 +3092,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3129,16 +3129,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSFaceGenNiNode_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4223,13 +4223,13 @@ struct Context
 extern "C" void NiGeometryDataIteratorNiPoint3_Get_int64(Context* self, uint64_t index, TargetData* out)
 {
     uint64_t* array = (uint64_t*)self->array_ptr;
-    uint64_t target_addr = self->base + (index * self->array_ptr);
+    uint64_t pcPosition = self->base + (index * self->array_ptr);
 
-    uint32_t* src = (uint32_t*)target_addr;
+    uint32_t* pfStoredVal = (uint32_t*)pcPosition;
 
-    out->val00 = src[0];
-    out->val04 = src[1];
-    out->val08 = src[2];
+    out->val00 = pfStoredVal[0];
+    out->val04 = pfStoredVal[1];
+    out->val08 = pfStoredVal[2];
 }
 
 // @f4 0x14067e0f0  shared/facegen/BSFaceGenModel.h:144
@@ -4366,25 +4366,25 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long reserved = ring->readReserveIndex;
+    long i = ring->readReserveIndex;
     for (;;) {
-        if (reserved == ring->publishIndex)
+        if (i == ring->publishIndex)
             return 0;
-        if (_InterlockedCompareExchange(&ring->readReserveIndex, reserved + 1, reserved) == reserved)
+        if (_InterlockedCompareExchange(&ring->readReserveIndex, i + 1, i) == i)
             break;
-        reserved = ring->readReserveIndex;
+        i = ring->readReserveIndex;
     }
-    void* item = ring->slots[reserved & 0xff];
-    ring->slots[reserved & 0xff] = 0;
-    long read = ring->readIndex;
+    void* pelement = ring->slots[i & 0xff];
+    ring->slots[i & 0xff] = 0;
+    long j = ring->readIndex;
     while (!ring->slots[ring->readIndex & 0xff]) {
         if (ring->readIndex == ring->readReserveIndex)
             break;
-        if (_InterlockedCompareExchange(&ring->readIndex, read + 1, read) != read)
+        if (_InterlockedCompareExchange(&ring->readIndex, j + 1, j) != j)
             break;
-        read = ring->readIndex;
+        j = ring->readIndex;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSFaceGenManager
 
@@ -4731,13 +4731,13 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPop_BSFaceGenManager(Cls* self, v
     } else {
         rbx = nullptr;
     }
-    bool dil = rbx != nullptr;
-    if (dil) {
+    bool bresult = rbx != nullptr;
+    if (bresult) {
         BSFaceGenManager_PendingCustomizationData_operator_assign(aMessage, rbx);
         BSFaceGenManager_PendingCustomizationData_dtor(rbx);
         BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager(self->unk3080 + 0x2600, rbx);
     }
-    return dil;
+    return bresult;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_TryPop_BSFaceGenManager
 

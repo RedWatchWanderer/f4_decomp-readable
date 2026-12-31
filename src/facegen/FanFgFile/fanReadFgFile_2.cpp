@@ -93,28 +93,28 @@ bool fanReadFgFile(FutBinaryFileC& file, FanFgFileDataS& fgData)
     fgData.residualCtrls.clear();
     if (numResiduals != 0) {
         fgData.residualCtrls.resize(numResiduals);
-        for (unsigned int i = 0; i < numResiduals; ++i) {
-            float total = 0.0f;
-            for (int row = 0; row < 2; ++row) {
-                for (int col = 0; col < 2; ++col) {
-                    unsigned int count = fgData.coord[row][col].nrows;
-                    fgData.residualCtrls[i].resMode[row][col].resize(1, count);
-                    tmpVect.resize(count);
-                    if (!file.read(&tmpVect[0], sizeof(short), count))
+        for (unsigned int ii = 0; ii < numResiduals; ++ii) {
+            float lenSqrSum = 0.0f;
+            for (int type = 0; type < 2; ++type) {
+                for (int symm = 0; symm < 2; ++symm) {
+                    unsigned int sz = fgData.coord[type][symm].nrows;
+                    fgData.residualCtrls[ii].resMode[type][symm].resize(1, sz);
+                    tmpVect.resize(sz);
+                    if (!file.read(&tmpVect[0], sizeof(short), sz))
                         return false;
-                    for (unsigned int k = 0; k < count; ++k)
+                    for (unsigned int pp = 0; pp < sz; ++pp)
                     {
-                        short s = tmpVect[k];
-                        FanFgResidualS& r = fgData.residualCtrls[i];
-                        float& dst = r.resMode[row][col].data[k];
+                        short s = tmpVect[pp];
+                        FanFgResidualS& r = fgData.residualCtrls[ii];
+                        float& dst = r.resMode[type][symm].data[pp];
                         dst = (float)(s * 0.001);
                     }
-                    const FR2MatrixVTC<float>& m = fgData.residualCtrls[i].resMode[row][col];
-                    total += m.lengthSqr();
+                    const FR2MatrixVTC<float>& m = fgData.residualCtrls[ii].resMode[type][symm];
+                    lenSqrSum += m.lengthSqr();
                 }
             }
-            fgData.residualCtrls[i].resScale = 1.0f / total;
-            if (!file.read(&fgData.residualCtrls[i].resOffset, sizeof(float), 1))
+            fgData.residualCtrls[ii].resScale = 1.0f / lenSqrSum;
+            if (!file.read(&fgData.residualCtrls[ii].resOffset, sizeof(float), 1))
                 return false;
         }
     }

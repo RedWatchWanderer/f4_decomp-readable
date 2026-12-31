@@ -1877,10 +1877,10 @@ void BSTBTreePolicy_ClearEachImpl_bhkPhysicsSystem(void* self, void* arFunctor, 
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_bhkPhysicsSystem(self, base + 0x10, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x30);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x30);
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
@@ -2877,9 +2877,9 @@ Element* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_unsigned_int(int& reqNumI
 {
     const int stride = sizeof(Element);
     int n = reqNumInOut * stride;
-    void* buffer = AllocateBufferWithSize(n);
+    void* p = AllocateBufferWithSize(n);
     reqNumInOut = n / stride;
-    return static_cast<Element*>(buffer);
+    return static_cast<Element*>(p);
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_unsigned_int
 
@@ -3064,11 +3064,11 @@ ItemArray* hkArray_unsigned_int_hkContainerHeapAllocator_ctor(ItemArray* array, 
     array->size = 0;
     array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
     int size = n;
-    uint32_t* block = n != 0
+    uint32_t* p = n != 0
         ? ItemArray::Allocate(*reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc), n)
         : 0;
     array->size = size;
-    array->data = block;
+    array->data = p;
     array->capacityAndFlags = n != 0 ? n : static_cast<int>(ItemArray::kNotOwned);
     return array;
 }
@@ -3426,14 +3426,14 @@ void hkBitField_dtor(hkBitField* array) {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerModifierInterfac(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -4036,19 +4036,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_NiPointer_bhkPhysicsSystem(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiPointer_bhkPhysicsSystem
 
@@ -4179,17 +4179,17 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_bhkPhysicsSystem(void* pool)
 {
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
+    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    if (presult != nullptr) {
         *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x30);
+            *reinterpret_cast<void**>(presult + 0x30);
     } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
+        presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
         *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
     }
-    *reinterpret_cast<void**>(node + 0x30) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
-    return node;
+    *reinterpret_cast<void**>(presult + 0x30) = nullptr;
+    *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_bhkPhysicsSystem
 
@@ -4741,8 +4741,8 @@ hkResult hkArrayBase<uint32_t>::_reserve(hkMemoryAllocator& alloc, int n)
 {
     int capacity = getCapacity();
     if (capacity < n) {
-        int doubled = capacity * 2;
-        int newCapacity = n < doubled ? doubled : n;
+        int cap2 = capacity * 2;
+        int newCapacity = n < cap2 ? cap2 : n;
         return hkArrayUtil::hkArrayUtil_reserve(alloc, this, newCapacity, sizeof(uint32_t));
     }
     return HK_SUCCESS;
@@ -4844,23 +4844,23 @@ void hkBitFieldBase<STORAGE>::assignRange(int startBit, int numBits, int bitVal)
     const int endBit = startBit + numBits;
     const int startWord = startBit >> 5;
     const int endWord = endBit >> 5;
-    const hkUint32 startMask = 0xffffffff << (startBit & 31);
+    const hkUint32 sMask = 0xffffffff << (startBit & 31);
     const hkUint32 endMask = ~(0xffffffff << (endBit & 31));
-    const hkUint32 fillValue = hkUint32(-bitVal);
+    const hkUint32 c = hkUint32(-bitVal);
     hkUint32* words = m_storage.m_words.m_data;
 
     if (startWord != endWord)
     {
-        words[startWord] = (words[startWord] & ~startMask) | (fillValue & startMask);
+        words[startWord] = (words[startWord] & ~sMask) | (c & sMask);
         if (endMask)
-            words[endWord] = (words[endWord] & ~endMask) | (fillValue & endMask);
-        hkString::memSet4(&words[startWord + 1], fillValue, endWord - startWord - 1);
+            words[endWord] = (words[endWord] & ~endMask) | (c & endMask);
+        hkString::memSet4(&words[startWord + 1], c, endWord - startWord - 1);
     }
     else
     {
-        const hkUint32 mask = startMask & endMask;
+        const hkUint32 mask = sMask & endMask;
         if (mask)
-            words[startWord] = (words[startWord] & ~mask) | (fillValue & mask);
+            words[startWord] = (words[startWord] & ~mask) | (c & mask);
     }
 }
 

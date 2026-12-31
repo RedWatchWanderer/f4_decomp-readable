@@ -944,14 +944,14 @@ void NiPathController::Update(NiUpdateData& UpdateData)
 {
     if (!m_spPctData)
         return;
-    unsigned int uiNumKeys = m_spPctData->m_uiNumKeys;
-    NiAnimationKey::KeyType eType = m_spPctData->m_eType;
-    NiFloatKey* pkKeys = m_spPctData->m_pkKeys;
-    if (!pkKeys)
+    unsigned int uiNumPctKeys = m_spPctData->m_uiNumKeys;
+    NiAnimationKey::KeyType ePctType = m_spPctData->m_eType;
+    NiFloatKey* pkPctKeys = m_spPctData->m_pkKeys;
+    if (!pkPctKeys)
         return;
     if (!m_spPathData)
         return;
-    unsigned char ucKeySize = m_spPathData->m_ucKeySize;
+    unsigned char ucPathSize = m_spPathData->m_ucKeySize;
     if (!m_spPathData->m_pkKeys)
         return;
     if (DontDoUpdate(UpdateData.fTime))
@@ -960,7 +960,7 @@ void NiPathController::Update(NiUpdateData& UpdateData)
     unsigned int ui1;
     unsigned int ui2;
     float fNormTime;
-    GetLoc(NiFloatKey::GenInterp(m_fScaledTime, pkKeys, eType, uiNumKeys, m_uiLastPctIdx, ucKeySize), ui1, ui2, fNormTime);
+    GetLoc(NiFloatKey::GenInterp(m_fScaledTime, pkPctKeys, ePctType, uiNumPctKeys, m_uiLastPctIdx, ucPathSize), ui1, ui2, fNormTime);
     if (GetFollow())
     {
         NiMatrix3 kRefFrame;
@@ -1206,16 +1206,16 @@ float NiPathController::NiPathController_GetTotalPathLength() const
 {
     if (0.0f > m_fTotalLength)
     {
-        unsigned int uiNumKeys = m_spPathData ? m_spPathData->m_uiNumKeys : 0;
+        unsigned int uiNumPathKeys = m_spPathData ? m_spPathData->m_uiNumKeys : 0;
         NiFree_NiMemoryDefines(m_pfPartialLength);
-        const_cast<NiPathController*>(this)->m_pfPartialLength = (float*)NiMalloc_uint64((unsigned __int64)uiNumKeys * sizeof(float));
+        const_cast<NiPathController*>(this)->m_pfPartialLength = (float*)NiMalloc_uint64((unsigned __int64)uiNumPathKeys * sizeof(float));
         m_pfPartialLength[0] = 0.0f;
 
-        unsigned int uiNumKeysMinus1 = uiNumKeys - 1;
+        unsigned int uiNumKeysMinus1 = uiNumPathKeys - 1;
         for (unsigned int ui = 0, uiNext = 1; ui < uiNumKeysMinus1; ui++, uiNext++)
         {
-            float fLen = NiPathController_PathLength(this, ui, uiNext, 1.0f);
-            m_pfPartialLength[uiNext] = fLen + m_pfPartialLength[ui];
+            float fLength = NiPathController_PathLength(this, ui, uiNext, 1.0f);
+            m_pfPartialLength[uiNext] = fLength + m_pfPartialLength[ui];
         }
 
         const_cast<NiPathController*>(this)->m_fTotalLength = m_pfPartialLength[uiNumKeysMinus1];
@@ -1381,22 +1381,22 @@ private:
 NiPoint3 NiPathController::GenPathInterp(int iI1, int iI2, float fNormTime)
 {
     int type;
-    unsigned char stride;
-    const NiPosKey* keys;
+    unsigned char ucSize;
+    const NiPosKey* pkPathKeys;
     if (m_spPathData.ptr)
     {
         type = m_spPathData.ptr->interpolationType;
-        stride = m_spPathData.ptr->keySize;
-        keys = m_spPathData.ptr->keys;
+        ucSize = m_spPathData.ptr->keySize;
+        pkPathKeys = m_spPathData.ptr->keys;
     }
     else
     {
         type = 0;
-        stride = 0;
-        keys = 0;
+        ucSize = 0;
+        pkPathKeys = 0;
     }
     NiPoint3 result;
-    NiAnimationKey_ms_interps_6[type](fNormTime, &keys->At(iI1, stride), &keys->At(iI2, stride), &result);
+    NiAnimationKey_ms_interps_6[type](fNormTime, &pkPathKeys->At(iI1, ucSize), &pkPathKeys->At(iI2, ucSize), &result);
     return result;
 }
 }   // namespace ns_NiPathController_GenPathInterp

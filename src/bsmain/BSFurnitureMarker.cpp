@@ -38,14 +38,14 @@ extern uint64_t BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[5];
 
 uint32_t BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(const uint64_t* arString)
 {
-    uint32_t i;
-    for (i = 0; i < 5; ++i)
-        if (BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[i] == *arString)
+    uint32_t index;
+    for (index = 0; index < 5; ++index)
+        if (BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[index] == *arString)
             break;
-    uint32_t result = 0;
-    if (i < 5)
-        result = 1u << i;
-    return result;
+    uint32_t ereturnVal = 0;
+    if (index < 5)
+        ereturnVal = 1u << index;
+    return ereturnVal;
 }
 }   // namespace ns_BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString
 
@@ -73,14 +73,14 @@ public:
 
 uint64_t BSFurnitureMarker_LoadBinary(uint64_t self, NiStream* aStream)
 {
-    uint32_t outputValue1;
+    uint32_t uiunused;
     NiPoint3_LoadBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(aStream->m_pkIstr);
     const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(self + 0x18, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint64_t value6 = reinterpret_cast<uint64_t>(aStream->m_pkIstr);
-    outputValue1 = 0;
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc6750_58*>(value6)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1), 4);
+    uiunused = 0;
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc6750_58*>(value6)->DoRead(reinterpret_cast<uintptr_t>(&uiunused), 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
     return callResult3;
 }
@@ -397,12 +397,12 @@ inline BSFurnitureMarkerNode* DynamicCast(BSFurnitureMarkerNode* owner)
 
 BSFurnitureMarkerNode* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(NiObjectNET* apObject)
 {
-    BSFurnitureMarkerNode* result = 0;
+    BSFurnitureMarkerNode* pmarkerNode = 0;
 
     if (apObject)
-        result = DynamicCast(NiObjectNET_GetExtraData(apObject, &BSFurnitureMarkerNode_TagS));
+        pmarkerNode = DynamicCast(NiObjectNET_GetExtraData(apObject, &BSFurnitureMarkerNode_TagS));
 
-    return result;
+    return pmarkerNode;
 }
 }   // namespace ns_BSFurnitureMarkerNode_FindBSFurnitureMarkerNode
 
@@ -448,9 +448,9 @@ template<> template<>
 void BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>::ConstructItems<const BSFurnitureMarker&>(
     unsigned aiStartIndex, unsigned aiCount, const BSFurnitureMarker& aP0)
 {
-    BSFurnitureMarker* next = static_cast<BSFurnitureMarker*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSFurnitureMarker(aP0);
+    BSFurnitureMarker* ploc = static_cast<BSFurnitureMarker*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSFurnitureMarker(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSFurnitureMarker
 

@@ -2304,28 +2304,28 @@ void BSPlatform::BSModsManager::OnGetCategories(
 
     BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-    BSAsyncRequestBase* baseReq = platform->GetRequest(aOperationId);
-    if (!baseReq) {
+    BSAsyncRequestBase* prequestBase = platform->GetRequest(aOperationId);
+    if (!prequestBase) {
         return;
     }
 
-    RequestType* req = dynamic_cast<RequestType*>(baseReq);
-    if (req) {
-        BNetResult bnetResult = GetBNetResult(aeErrorCode);
-        const bnet::UgcListCategoriesResult* resp = aspResult.ptr;
-        if (resp && bnetResult == BNET_RESULT_OK) {
+    RequestType* prequest = dynamic_cast<RequestType*>(prequestBase);
+    if (prequest) {
+        BNetResult eresult = GetBNetResult(aeErrorCode);
+        const bnet::UgcListCategoriesResult* rcategories = aspResult.ptr;
+        if (rcategories && eresult == BNET_RESULT_OK) {
             categories.Clear(true);
-            categories.SetAllocSize(resp->count);
+            categories.SetAllocSize(rcategories->count);
 
-            for (const bnet::UgcCategory* it = resp->Begin(); it != bnet_impl_FixedVector_cend_64_40(resp); ++it) {
+            for (const bnet::UgcCategory* it = rcategories->Begin(); it != bnet_impl_FixedVector_cend_64_40(rcategories); ++it) {
                 categories.Add<const char*>(it->c_str());
             }
 
             SortCategories(categories, CategoryCompare());
         }
 
-        if (req->callback) {
-            req->callback(bnetResult, aOperationId, categories);
+        if (prequest->callback) {
+            prequest->callback(eresult, aOperationId, categories);
         }
     }
 
@@ -3274,14 +3274,14 @@ unsigned int ArrayPartitionRecursive_lambda_dee51a7f(SortedRange* range, void* i
 void ArrayQuickSortRecursive_lambda_dee51a7f(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_lambda_dee51a7f(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_lambda_dee51a7f(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_lambda_dee51a7f(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_lambda_dee51a7f(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_dee51a7f
@@ -6530,8 +6530,8 @@ public:
 protected:
     template<class U, class V>
     static UniquePtr<U> StaticCast(UniquePtr<V>&& ptr, void (*newDeleter)(U*)) {
-        UniquePtr<V> owner(static_cast<UniquePtr<V>&&>(ptr));
-        return UniquePtr<U>(owner.Release(), newDeleter);
+        UniquePtr<V> newPtr(static_cast<UniquePtr<V>&&>(ptr));
+        return UniquePtr<U>(newPtr.Release(), newDeleter);
     }
 };
 template UniquePtr<ResponseCallback> UniquePtr<BoundCallback>::StaticCast<ResponseCallback, BoundCallback>(
@@ -6706,8 +6706,8 @@ public:
 protected:
     template<class U, class V>
     static UniquePtr<U> StaticCast(UniquePtr<V>&& ptr, void (*newDeleter)(U*)) {
-        UniquePtr<V> owner(static_cast<UniquePtr<V>&&>(ptr));
-        return UniquePtr<U>(owner.Release(), newDeleter);
+        UniquePtr<V> newPtr(static_cast<UniquePtr<V>&&>(ptr));
+        return UniquePtr<U>(newPtr.Release(), newDeleter);
     }
 };
 template UniquePtr<ResponseCallback> UniquePtr<BoundCallback>::StaticCast<ResponseCallback, BoundCallback>(
@@ -10763,8 +10763,8 @@ private:
 template <>
 Callback<bnet_std::void_t, HttpResponseInfo>::Callback(const Callback& other)
     : m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_error(kNoError) {
-    const bool hasNoData = !m_dataSet;
-    if (!hasNoData && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48)) {
+    const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48)) {
         __debugbreak();
     }
 }
@@ -10819,8 +10819,8 @@ CallbackStub::CallbackStub(const CallbackStub &other)
 	http_48 = 0;
 	http_250 = 0;
 	http_258 = 0;
-	const bool data_ok = !m_dataSet;
-	if (!data_ok) {
+	const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+	if (!result_bnet_assert_internal__COUNTER__) {
 		if (bnet_impl_OnAssertFail(
 			    "!m_dataSet",
 			    "In Callback copy constructor: Copy construction only valid before the data is set.",
@@ -10885,8 +10885,8 @@ struct CallbackStub : CallbackBase {
 CallbackStub::CallbackStub(const CallbackStub &other)
 	: field_08(other.field_08), m_dataSet(other.m_dataSet), field_28(0)
 {
-	const bool data_ok = !m_dataSet;
-	if (!data_ok) {
+	const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+	if (!result_bnet_assert_internal__COUNTER__) {
 		if (bnet_impl_OnAssertFail(
 			    "!m_dataSet",
 			    "In Callback copy constructor: Copy construction only valid before the data is set.",
@@ -10951,8 +10951,8 @@ struct CallbackStub : CallbackBase {
 CallbackStub::CallbackStub(const CallbackStub &other)
 	: field_08(other.field_08), m_dataSet(other.m_dataSet), field_28(0)
 {
-	const bool data_ok = !m_dataSet;
-	if (!data_ok) {
+	const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+	if (!result_bnet_assert_internal__COUNTER__) {
 		if (bnet_impl_OnAssertFail(
 			    "!m_dataSet",
 			    "In Callback copy constructor: Copy construction only valid before the data is set.",
@@ -11031,8 +11031,8 @@ template <>
 Callback<UniquePtr<UgcChunkUploadResult>, HttpResponseInfo>::Callback(const Callback& other)
     : m_operationId(other.m_operationId), m_dataSet(other.m_dataSet)
 {
-    bool valid = !m_dataSet;
-    if (!valid && bnet_impl_OnAssertFail("!m_dataSet", "In Callback copy constructor: Copy construction only valid before the data is set.",
+    bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", "In Callback copy constructor: Copy construction only valid before the data is set.",
             "g:\\_f4\\code\\gamesln\\sdk\\bethesdanet\\bnet-sdk-cpp\\include\\Callback/Callback.h", 72)) {
         __debugbreak();
     }
@@ -11095,8 +11095,8 @@ struct CallbackStub : CallbackBase {
 CallbackStub::CallbackStub(const CallbackStub &other)
 	: field_08(other.field_08), m_dataSet(other.m_dataSet), field_28(0)
 {
-	const bool data_ok = !m_dataSet;
-	if (!data_ok) {
+	const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+	if (!result_bnet_assert_internal__COUNTER__) {
 		if (bnet_impl_OnAssertFail(
 			    "!m_dataSet",
 			    "In Callback copy constructor: Copy construction only valid before the data is set.",
@@ -11161,8 +11161,8 @@ struct CallbackStub : CallbackBase {
 CallbackStub::CallbackStub(const CallbackStub &other)
 	: field_08(other.field_08), m_dataSet(other.m_dataSet), field_28(0)
 {
-	const bool data_ok = !m_dataSet;
-	if (!data_ok) {
+	const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+	if (!result_bnet_assert_internal__COUNTER__) {
 		if (bnet_impl_OnAssertFail(
 			    "!m_dataSet",
 			    "In Callback copy constructor: Copy construction only valid before the data is set.",
@@ -11235,8 +11235,8 @@ template <>
 Callback<UniquePtr<UgcListCategoriesResult>, HttpResponseInfo>::Callback(const Callback& other)
     : m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_error(0)
 {
-    bool ok = !m_dataSet;
-    if (!ok && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
+    bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
         __debugbreak();
 }
 
@@ -11305,8 +11305,8 @@ template <>
 Callback<UniquePtr<UgcPagedContentListResult>, HttpResponseInfo>::Callback(const Callback& other)
     : m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_error(0)
 {
-    bool ok = !m_dataSet;
-    if (!ok && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
+    bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
         __debugbreak();
 }
 

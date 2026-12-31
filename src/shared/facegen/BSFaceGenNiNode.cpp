@@ -787,18 +787,18 @@ void BSFaceGenMorphDataHead_ApplyMorphs(void* target, int64_t count, const uint3
 // Collects the morphs whose weight is above zero and at most one, then applies them to the target.
 void BSFaceGenNiNode_ApplyFacialMorphs(FaceMorphSource* source, FaceMorphTarget* target)
 {
-    uint32_t indices[0x36];
-    float weights[0x36];
-    uint32_t* index = indices;
-    float* weight = weights;
+    uint32_t morphsA[0x36];
+    float morphValuesA[0x36];
+    uint32_t* pcurrMorph = morphsA;
+    float* pcurrValue = morphValuesA;
     for (uint32_t i = 0; i < 0x36; ++i) {
-        const float value = source->morphs->Get(i);
-        if (value > 0.0f && !(value > 1.0f)) {
-            *index++ = i;
-            *weight++ = value;
+        const float fval = source->morphs->Get(i);
+        if (fval > 0.0f && !(fval > 1.0f)) {
+            *pcurrMorph++ = i;
+            *pcurrValue++ = fval;
         }
     }
-    BSFaceGenMorphDataHead_ApplyMorphs(target->target, index - indices, indices, weights, target->unk00);
+    BSFaceGenMorphDataHead_ApplyMorphs(target->target, pcurrMorph - morphsA, morphsA, morphValuesA, target->unk00);
 }
 
 // @f4 0x140685e30  shared/facegen/BSFaceGenNiNode.cpp:140
@@ -849,15 +849,15 @@ public:
 // src: PC_PDB_2019 0x140685e30
 void BSFaceGenNiNode::ApplyMorphToChildren(unsigned int aeWhich, float afModifierValue)
 {
-    unsigned int count = m_size;
-    for (unsigned int i = 0; i < count; i++) {
-        NiAVObject* child = m_children[i];
-        if (child) {
-            BSTriShape* tri = child->AsTriShape();
-            if (tri) {
-                BSFaceGenMorphDataHead* head = BSFaceGenUtils::GetFaceGenMorphDataHead(tri);
-                if (head)
-                    head->ApplyMorphs(1, &aeWhich, &afModifierValue, tri);
+    unsigned int uiobjCount = m_size;
+    for (unsigned int i = 0; i < uiobjCount; i++) {
+        NiAVObject* pobj = m_children[i];
+        if (pobj) {
+            BSTriShape* ptri = pobj->AsTriShape();
+            if (ptri) {
+                BSFaceGenMorphDataHead* pmorphHead = BSFaceGenUtils::GetFaceGenMorphDataHead(ptri);
+                if (pmorphHead)
+                    pmorphHead->ApplyMorphs(1, &aeWhich, &afModifierValue, ptri);
             }
         }
     }
@@ -878,28 +878,28 @@ struct BSFaceGenNiNode {
 
 extern "C" bool BSFaceGenNiNode_QMorphLoaded(const BSFaceGenNiNode* self, uint8_t auiWhich)
 {
-    uint32_t count = self->m_kChildren_m_usSize;
-    bool found = false;
+    uint32_t uiobjCount = self->m_kChildren_m_usSize;
+    bool bresult = false;
     uint32_t i = 0;
-    if (count != 0) {
+    if (uiobjCount != 0) {
         do {
-            void* ptr = self->m_kChildren_m_pBase[i];
-            if (ptr != nullptr) {
-                void* r = reinterpret_cast<NiObject*>(ptr)->IsTriShape();
-                if (r != nullptr) {
-                    void* faceGenMorphDataHead = BSFaceGenUtils_GetFaceGenMorphDataHead(r);
-                    if (faceGenMorphDataHead != nullptr) {
-                        if (BSFaceGenMorphDataHead_MorphExists(faceGenMorphDataHead, auiWhich)) {
-                            i = count;
-                            found = true;
+            void* pobj = self->m_kChildren_m_pBase[i];
+            if (pobj != nullptr) {
+                void* ptri = reinterpret_cast<NiObject*>(pobj)->IsTriShape();
+                if (ptri != nullptr) {
+                    void* pmorph = BSFaceGenUtils_GetFaceGenMorphDataHead(ptri);
+                    if (pmorph != nullptr) {
+                        if (BSFaceGenMorphDataHead_MorphExists(pmorph, auiWhich)) {
+                            i = uiobjCount;
+                            bresult = true;
                         }
                     }
                 }
             }
             ++i;
-        } while (i < count);
+        } while (i < uiobjCount);
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSFaceGenNiNode_QMorphLoaded
 
@@ -938,11 +938,11 @@ void BSFaceGenNiNode::ResetFaceBaseMorphData()
     uint16_t count = m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        NiObject* entry = m_kChildren_m_pBase[i];
-        if (entry == 0)
+        NiObject* pobj = m_kChildren_m_pBase[i];
+        if (pobj == 0)
             continue;
 
-        void* something = entry->IsTriShape();
+        void* something = pobj->IsTriShape();
         if (something == 0)
             continue;
 
@@ -969,8 +969,8 @@ struct BSFaceGenNiNode_ClearMorphingDataFromChildren_Object
 
 uint32_t BSFaceGenNiNode_ClearMorphingDataFromChildren_Object::BSFaceGenNiNode_ClearMorphingDataFromChildren()
 {
-    uint32_t scratch;
-    return BSVisit_TraverseScenegraphGeometries_DoClearMorphingData(&scratch);
+    uint32_t processClearMorphingData;
+    return BSVisit_TraverseScenegraphGeometries_DoClearMorphingData(&processClearMorphingData);
 }
 
 // @f4 0x140686270  shared/facegen/BSFaceGenNiNode.cpp:591
@@ -1882,16 +1882,16 @@ public:
 Handle* NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode(Handle* self, Handle* other)
 {
     Counted* next = other->target;
-    Counted* previous = self->target;
+    Counted* ptmp = self->target;
 
-    if (previous != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->refCount);
         }
         self->target = next;
-        if (previous != NULL) {
-            if (_InterlockedDecrement(&previous->refCount) == 0) {
-                previous->release();
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->refCount) == 0) {
+                ptmp->release();
             }
         }
     }
@@ -1917,16 +1917,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode_2(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -2162,20 +2162,20 @@ struct ScatterTable24 {
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
 ScatterEntry24* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScrapAllocator(ScatterTable24* table, ScatterEntry24* apTable)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     const uint32_t freeCount = table->freeCount;
     if (freeCount) {
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &apTable[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
+            ScatterEntry24* pentry = &apTable[table->freeIndex];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!result);
+        } while (!presult);
         table->freeCount = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScrapAllocator
 
@@ -2257,8 +2257,8 @@ void BSTScatterTableKernel_InitializeTable_NiAVObject_BSTScatterTableScrapAlloca
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);

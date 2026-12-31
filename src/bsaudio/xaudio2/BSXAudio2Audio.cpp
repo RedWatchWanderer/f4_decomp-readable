@@ -1416,11 +1416,11 @@ struct Owner {
 // src: reasoned; takes the new object and deletes the old one (BSXAudio2Graph_scalar_deleting_dtor with 1); returns the holder. Name unknown.
 Owner* BSTSmartPointer_BSXAudio2Graph_BSTSmartPointerAutoPtr_operator_assign(Owner* owner, void* apRhs)
 {
-    void* old = owner->object;
-    if (apRhs != old) {
+    void* ptmp = owner->object;
+    if (apRhs != ptmp) {
         owner->object = apRhs;
-        if (old) {
-            BSXAudio2Graph_scalar_deleting_dtor(old, 1);
+        if (ptmp) {
+            BSXAudio2Graph_scalar_deleting_dtor(ptmp, 1);
         }
     }
     return owner;
@@ -1898,11 +1898,11 @@ void BSXAudio2Graph::BSXAudio2Graph_ApplyReverbType(uint8_t aucReverbIndex, BSIR
     if (aucReverbIndex >= 2)
         return;
     ReverbSendData* c = &channels[aucReverbIndex];
-    uint64_t now = GetTickCount64();
+    uint64_t uicurTick = GetTickCount64();
     c->TargetParams_WetDryMix = 100.0f;
-    c->startTick = now;
+    c->startTick = uicurTick;
     c->TargetParams_RoomRolloffFactor = 0;
-    c->endTick = now + auiTransitionMS;
+    c->endTick = uicurTick + auiTransitionMS;
     c->TargetParams_Room = apReverb->Get00();
     c->TargetParams_RoomHF = apReverb->Get08();
     c->TargetParams_DecayTime = apReverb->Get10();
@@ -2192,18 +2192,18 @@ void BSXAudio2Graph::GetDeviceInfo(void* arInfoString)
     uint32_t uidevices = 0;
     devices->GetDeviceCount(&uidevices);
 
-    for (uint32_t index = 0; index < uidevices; ++index)
+    for (uint32_t ui = 0; ui < uidevices; ++ui)
     {
         testDetails.unk00 = 0;
         memset(testDetails.unk02, 0, sizeof(testDetails.unk02));
         memset(&testDetails.data, 0, sizeof(testDetails.data));
 
-        devices->GetDeviceDetails(index, &testDetails);
+        devices->GetDeviceDetails(ui, &testDetails);
 
         if (selected == -1 && (testDetails.data.flagBits & 8))
-            selected = (int)index;
+            selected = (int)ui;
 
-        FormatTextBuffer(clocalBufA, 0x400, str_Index_u_Name_ls_Channels_hu_ChannelMask, index, testDetails.data.name,
+        FormatTextBuffer(clocalBufA, 0x400, str_Index_u_Name_ls_Channels_hu_ChannelMask, ui, testDetails.data.name,
                          testDetails.data.unk206, testDetails.data.unk218, testDetails.data.unk208,
                          testDetails.data.unk212, testDetails.data.flags);
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(arInfoString, clocalBufA);
@@ -2239,18 +2239,18 @@ struct BSFixedStringIBSTCreatorBSAudioEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorBSAudioEntry* BSFixedStringIBSTCreatorBSAudioEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorBSAudioEntry* entries)
 {
-    BSFixedStringIBSTCreatorBSAudioEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorBSAudioEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+                presult = &entries[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 
 // @f4 0x141af3b20  sdk/directx/include/xapobase.h:212
@@ -2278,8 +2278,8 @@ void BSTScatterTableKernel_InitializeTable_BSAudio(ArrayObject* obj, void** data
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);
@@ -2299,8 +2299,8 @@ long MonitorAPO_LockForProcess(CXAPOBase* pThis, unsigned int auiInputParamCount
         const WAVEFORMATEX* pFormat = apInputParams[0].pFormat;
         *(unsigned int*)((char*)pThis + 0x30) = pFormat->nChannels;
         ratio /= (float)apInputParams[0].pFormat->nSamplesPerSec * *(float*)((char*)pThis + 0x3c);
-        float r = powf(0.5f, ratio);
-        *(float*)((char*)pThis + 0x38) = powf(r, (float)apInputParams[0].MaxFrameCount);
+        float fdecayPerSample = powf(0.5f, ratio);
+        *(float*)((char*)pThis + 0x38) = powf(fdecayPerSample, (float)apInputParams[0].MaxFrameCount);
     }
     else
     {
@@ -2396,11 +2396,11 @@ void BSXAudio2Graph::UpdateReverb() {
   for (ReverbTransition &reverb : reverbs) {
     if (!reverb.voice || reverb.endTime <= 0)
       continue;
-    unsigned __int64 now = GetTickCount64();
+    unsigned __int64 uicurrTime = GetTickCount64();
     I3DL2Reverb transReverbC;
     NativeReverb nativeParams;
-    if (now < reverb.endTime) {
-      float t = float(now - reverb.startTime) /
+    if (uicurrTime < reverb.endTime) {
+      float t = float(uicurrTime - reverb.startTime) /
                 float(reverb.endTime - reverb.startTime);
 
       transReverbC.wetDryMix = 100.0f;
@@ -2906,11 +2906,11 @@ public:
 // src: reasoned; drops a reference, deleting the object (slot 14) at zero; returns the new count. Name unknown.
 long CXAPOBase_Release(Counted_141af4480* object)
 {
-    long count = _InterlockedDecrement(&object->refCount);
-    if (count == 0 && object) {
+    long uTmpReferenceCount = _InterlockedDecrement(&object->refCount);
+    if (uTmpReferenceCount == 0 && object) {
         object->DeletingDestructor(1);
     }
-    return count;
+    return uTmpReferenceCount;
 }
 
 // @f4 0x141af44b0  bscore/BSTArray.inl:1146

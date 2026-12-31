@@ -415,13 +415,13 @@ unsigned char ReanimateEffect_CheckTarget(CheckTargetArgs* arArgs)
 	unsigned __int64 v0 = arArgs->pTarget;
 	if (v0)
 	{
-	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
-	if (targetAsActor)
+	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(v0);
+	if (ptargetActor)
 	{
-	unsigned char canBeReanimated = MagicUtilities_CanBeReanimated(targetAsActor);
+	unsigned char canBeReanimated = MagicUtilities_CanBeReanimated(ptargetActor);
 	if ((unsigned char)canBeReanimated)
 	{
-	unsigned short level = Actor_GetLevel(targetAsActor);
+	unsigned short level = Actor_GetLevel(ptargetActor);
 	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude((unsigned short)level, arArgs);
 	if ((unsigned char)checkTargetLevelMagnitude)
 	{

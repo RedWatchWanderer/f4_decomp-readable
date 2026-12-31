@@ -158,30 +158,30 @@ bool Calendar_CheckTimeSpan(int aeSpan, float afHour)
 {
     if (aeSpan >= TIMESPAN_SUNRISE)
     {
-        float start = 0.0f;
-        float end = 0.0f;
+        float fstart = 0.0f;
+        float fend = 0.0f;
         if (aeSpan < TIMESPAN_COUNT)
         {
-            start = pGSTimeSpan[aeSpan].start->value;
-            end = pGSTimeSpan[aeSpan].end->value;
+            fstart = pGSTimeSpan[aeSpan].start->value;
+            fend = pGSTimeSpan[aeSpan].end->value;
         }
         else if (aeSpan == TIMESPAN_DAY_ANY)
         {
-            start = pGSTimeSpan_0_pStart->value;
-            end = pGSTimeSpan_2_pEnd->value;
+            fstart = pGSTimeSpan_0_pStart->value;
+            fend = pGSTimeSpan_2_pEnd->value;
         }
         else if (aeSpan == TIMESPAN_NIGHT_ANY)
         {
-            start = pGSTimeSpan_2_pEnd->value;
-            end = pGSTimeSpan_0_pStart->value;
+            fstart = pGSTimeSpan_2_pEnd->value;
+            fend = pGSTimeSpan_0_pStart->value;
         }
-        if (end > start)
+        if (fend > fstart)
         {
-            if (afHour >= start && !(afHour >= end))
+            if (afHour >= fstart && !(afHour >= fend))
                 return true;
             return false;
         }
-        if (afHour >= start || afHour < end)
+        if (afHour >= fstart || afHour < fend)
             return true;
         return false;
     }
@@ -333,31 +333,31 @@ int FindTimeSpanForHour(float x, __int64 unused, int value)
     __int64 ptr;
     __int64 ptr2;
     unsigned int result;
-    unsigned int index;
+    unsigned int i;
     __int64 cursor;
     float f;
     float f2;
     ptr = pGSTimeSpan_2_pEnd;
     ptr2 = pGSTimeSpan_0_pStart;
     result = value | (unsigned int)-1;
-    index = 0;
+    i = 0;
     cursor = (__int64)pGSTimeSpan_0_pEnd;
     again:
     if (result == -1) {
-        if ((int)index >= 0) {
+        if ((int)i >= 0) {
             f = (float)0;
             f2 = (float)0;
-            if ((int)index < 7) {
+            if ((int)i < 7) {
                 f = *(float*)((char*)*(__int64*)(cursor - 8) + 8);
                 f2 = *(float*)((char*)*(__int64*)cursor + 8);
                 goto done;
             }
-            if (index == 8) {
+            if (i == 8) {
                 f = *(float*)(ptr2 + 8);
                 f2 = *(float*)(ptr + 8);
                 goto done;
             }
-            if (index != 9) goto done2;
+            if (i != 9) goto done2;
             f = *(float*)(ptr + 8);
             f2 = *(float*)(ptr2 + 8);
             done:
@@ -371,12 +371,12 @@ int FindTimeSpanForHour(float x, __int64 unused, int value)
                 if (x >= f2) goto done4;
             }
             done3:
-            result = index;
+            result = i;
         }
         done4:
-        ++index;
+        ++i;
         cursor += 24;
-        if ((int)index < 7) goto again;
+        if ((int)i < 7) goto again;
     }
     return result;
 }

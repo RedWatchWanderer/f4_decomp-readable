@@ -162,14 +162,14 @@ void GameScript_LogAliasError(const BGSRefAlias* alias, const char* message,
 
 void GameScript_mem_ReferenceAlias_Clear(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BGSRefAlias* apSelf)
 {
-    TESQuest* pQuest = apSelf->quest;
-    if (!pQuest)
+    TESQuest* pquest = apSelf->quest;
+    if (!pquest)
         return;
 
     unsigned int bits = apSelf->flags >> 1;
     if (bits & 1)
     {
-        pQuest->ClearRefAlias(apSelf);
+        pquest->ClearRefAlias(apSelf);
     }
     else
     {
@@ -1338,9 +1338,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSRefAlias(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSRefAlias(arSelf, callback, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSRefAlias, void, TESObjectREFR*>::MarshallAndDispatch(
@@ -1358,9 +1358,9 @@ extern "C" void* BSScript_Object_pHandlePolicy;
 
 bool BSScript_TypeTraits_BGSRefAlias_TypeMatches(void* akVar)
 {
-    bool ready = BSScript_TypeInfo_GetRawType(akVar) == 1;
-    void* target = ready ? *BSScript_Variable_AsObjectReference(akVar) : NULL;
-    if (ready && target)
+    bool bisObj = BSScript_TypeInfo_GetRawType(akVar) == 1;
+    void* target = bisObj ? *BSScript_Variable_AsObjectReference(akVar) : NULL;
+    if (bisObj && target)
     {
         void** vtable = *(void***)BSScript_Object_pHandlePolicy;
         void* argument = BSScript_Object_GetHandle(target);

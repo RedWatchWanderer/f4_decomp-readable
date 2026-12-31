@@ -14,8 +14,8 @@
 
 bool BSWindModifier::IsEqual(NiObject* apObject)
 {
-    bool bResult = NiPSysModifier::IsEqual(apObject);
-    if (bResult)
-        bResult = fStrength == static_cast<BSWindModifier*>(apObject)->fStrength;
-    return bResult;
+    bool bres = NiPSysModifier::IsEqual(apObject);
+    if (bres)
+        bres = fStrength == static_cast<BSWindModifier*>(apObject)->fStrength;
+    return bres;
 }

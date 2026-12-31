@@ -124,8 +124,8 @@ void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirect
     stream->WriteFloat(state->y);
     stream->WriteFloat(state->z);
     stream->WriteFloat(state->unk20);
-    uint32_t id = ids->GetID(state->target);
-    stream->WriteUInt32(id);
+    uint32_t uifunctorIndex = ids->GetID(state->target);
+    stream->WriteUInt32(uifunctorIndex);
 }
 
 // @f4 0x142569290  bspathfinding/PathFollowerStateKeepLastDirection.cpp:98

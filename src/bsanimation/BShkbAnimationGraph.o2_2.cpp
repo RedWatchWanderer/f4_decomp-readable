@@ -4014,8 +4014,8 @@ void hkArrayBase_hkStringPtr_clearAndDeallocate(Container* self, hkMemoryAllocat
     self->m_iSize = 0;
     if ((int32_t)capacity >= 0)
     {
-        uint32_t bytes = (capacity & 0x3fffffff) * 8;
-        alloc->m_pVtable->m_vfunc20(alloc, self->m_pData, bytes);
+        uint32_t numBytes = (capacity & 0x3fffffff) * 8;
+        alloc->m_pVtable->m_vfunc20(alloc, self->m_pData, numBytes);
     }
 
     self->m_pData = NULL;
@@ -4089,9 +4089,9 @@ Block Array::hkArrayBase_hkaSkeleton_LocalFrameOnBone_reserve(void* alloc, int32
     int32_t capacity = capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n)
     {
-        int32_t doubled = capacity * 2;
-        if (n < doubled)
-            n = doubled;
+        int32_t cap2 = capacity * 2;
+        if (n < cap2)
+            n = cap2;
         return hkArrayUtil_reserve(alloc, this, n, 0x10);
     }
     return Block();
@@ -4125,8 +4125,8 @@ hkResult hkArray16::reserve(hkMemoryAllocator& alloc, int n)
 {
     int capacity = m_capacityAndFlags & 0x3fffffff;
     if (capacity < n) {
-        int doubled = 2 * capacity;
-        return hkArrayUtil_reserve(alloc, this, n < doubled ? doubled : n, 16);
+        int cap2 = 2 * capacity;
+        return hkArrayUtil_reserve(alloc, this, n < cap2 ? cap2 : n, 16);
     }
     return hkResult::HK_SUCCESS;
 }
@@ -4175,8 +4175,8 @@ hkResult hkArray16::reserve(hkMemoryAllocator& alloc, int n)
 {
     int capacity = m_capacityAndFlags & 0x3fffffff;
     if (capacity < n) {
-        int doubled = 2 * capacity;
-        return hkArrayUtil_reserve(alloc, this, n < doubled ? doubled : n, 16);
+        int cap2 = 2 * capacity;
+        return hkArrayUtil_reserve(alloc, this, n < cap2 ? cap2 : n, 16);
     }
     return hkResult::HK_SUCCESS;
 }
@@ -5395,7 +5395,7 @@ hkArrayBase<hkaSkeleton::LocalFrameOnBone>::copyFromArray(
 {
     int32_t oldSize = m_size;
     int32_t newSize = a.m_size;
-    int32_t common = (newSize > oldSize) ? oldSize : newSize;
+    int32_t copiedSize = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
@@ -5403,8 +5403,8 @@ hkArrayBase<hkaSkeleton::LocalFrameOnBone>::copyFromArray(
         hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkaSkeleton::LocalFrameOnBone));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, a.m_data, common);
-    construct(m_data + common, a.m_data + common, newSize - common);
+    copy(m_data, a.m_data, copiedSize);
+    construct(m_data + copiedSize, a.m_data + copiedSize, newSize - copiedSize);
     m_size = newSize;
     return *this;
 }
@@ -5606,13 +5606,13 @@ struct Context
 
 void hkBSFinishGraphPhysicsUpdateTask_process(Context* context)
 {
-    uint8_t scratch[0x8000];
-    uint8_t* aligned = (uint8_t*)(((uintptr_t)scratch + 15) & ~(uintptr_t)15);
+    uint8_t workingMemoryA[0x8000];
+    uint8_t* pmem = (uint8_t*)(((uintptr_t)workingMemoryA + 15) & ~(uintptr_t)15);
 
     ProfileData* data = (ProfileData*)TlsGetValue(hkMonitorStream_m_instance);
     PushEvent(data, "TthkBSFinishGraphPhysicsStepTask");
 
-    BShkbAnimationGraph_AfterWholePhysicsUpdate(context->unk10, aligned, context->unk18);
+    BShkbAnimationGraph_AfterWholePhysicsUpdate(context->unk10, pmem, context->unk18);
 
     data = (ProfileData*)TlsGetValue(hkMonitorStream_m_instance);
     PushEvent(data, str_Et);

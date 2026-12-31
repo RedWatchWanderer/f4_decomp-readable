@@ -218,15 +218,15 @@ bool BSPlatform::BSBNetAccountManager::IsLoggedIn(bool abValidateCDP) const
     bool bResult = false;
     if (pParent && pParent->bLoggedIn && upUser.get())
     {
-        const char* pAccount = bnet_User_GetUsername(upUser.get());
-        const char* pName = bnet_User_GetAccessToken(upUser.get())->c_str();
-        const char* pCDP = bnet_User_GetCdpAccessToken(upUser.get())->c_str();
-        if (!IsStringEmpty(pAccount))
+        const char* pusername = bnet_User_GetUsername(upUser.get());
+        const char* paccessTokenBEAM = bnet_User_GetAccessToken(upUser.get())->c_str();
+        const char* paccessTokenCDP = bnet_User_GetCdpAccessToken(upUser.get())->c_str();
+        if (!IsStringEmpty(pusername))
         {
-            if (!IsStringEmpty(pName))
+            if (!IsStringEmpty(paccessTokenBEAM))
             {
                 if (abValidateCDP)
-                    bResult = !IsStringEmpty(pCDP);
+                    bResult = !IsStringEmpty(paccessTokenCDP);
                 else
                     bResult = true;
             }
@@ -3202,15 +3202,15 @@ void BSBNetAccountManager::OnAuthenticate(
     BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arAuthenticationStatus);
     upUser.reset();
 
-    BSAsyncRequestBase* req = pParent->GetRequest(aOperationId);
-    if (!req) {
+    BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+    if (!prequestBase) {
         return;
     }
 
     typedef BSAsyncRequest<std::function<void(BNetResult, unsigned __int64)> > AuthRequest;
-    AuthRequest* authReq = dynamic_cast<AuthRequest*>(req);
-    if (authReq) {
-        BNetResult result = GetBNetResult(aeErrorCode);
+    AuthRequest* prequest = dynamic_cast<AuthRequest*>(prequestBase);
+    if (prequest) {
+        BNetResult eresult = GetBNetResult(aeErrorCode);
         if (aspResult.m_ptr && aspResult.m_ptr->user.m_ptr) {
             upUser = static_cast<bnet::UniquePtr<bnet::User>&&>(aspResult.m_ptr->user);
         }
@@ -3219,8 +3219,8 @@ void BSBNetAccountManager::OnAuthenticate(
             const char* userName = bnet_User_GetId(upUser.m_ptr);
             pParent->eventManager.HandleBNetLogin(userName);
         }
-        if (authReq->callback) {
-            authReq->callback(result, aOperationId);
+        if (prequest->callback) {
+            prequest->callback(eresult, aOperationId);
         }
     }
 
@@ -3384,22 +3384,22 @@ namespace BSPlatform
                                                                   const bnet::HttpResponseInfo& arHttpResponseInfo)
     {
         BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
-        BSAsyncRequestBase* pRequestBase = pParent->GetRequest(aOperationId);
-        if (pRequestBase) {
-            BSAsyncRequest<EmailAndCountryCallback>* pRequest =
-                dynamic_cast<BSAsyncRequest<EmailAndCountryCallback>*>(pRequestBase);
-            if (pRequest) {
-                BNetResult eResult = GetBNetResult(aeErrorCode);
-                const char* pEmail = "";
+        BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+        if (prequestBase) {
+            BSAsyncRequest<EmailAndCountryCallback>* prequest =
+                dynamic_cast<BSAsyncRequest<EmailAndCountryCallback>*>(prequestBase);
+            if (prequest) {
+                BNetResult eresult = GetBNetResult(aeErrorCode);
+                const char* pEmailAddress = "";
                 const char* pCountryCode = "";
-                if (eResult == BNET_RESULT_OK && aupResult) {
-                    pEmail = aupResult->m_email.c_str();
+                if (eresult == BNET_RESULT_OK && aupResult) {
+                    pEmailAddress = aupResult->m_email.c_str();
                     bnet::Optional<bnet::Country, true> country = aupResult->GetCountry();
                     if (country.m_hasData)
                         pCountryCode = bnet_CountryEnumToString(country.m_data);
                 }
-                if (pRequest->kCallback)
-                    pRequest->kCallback(eResult, aOperationId, pEmail, pCountryCode);
+                if (prequest->kCallback)
+                    prequest->kCallback(eresult, aOperationId, pEmailAddress, pCountryCode);
             }
             pParent->DeleteRequest(aOperationId);
         }
@@ -3494,21 +3494,21 @@ void BSPlatform::BSBNetAccountManager::OnQuickCreate(unsigned __int64 aOperation
 
     upUser.reset();
 
-    void* pRequest = (void*)BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
-    if (pRequest != nullptr)
+    void* prequestBase = (void*)BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
+    if (prequestBase != nullptr)
     {
-        QuickCreateRequest* pQuickCreate = (QuickCreateRequest*)RTDynamicCast(
-            (__int64)pRequest, 0, (__int64)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor, (__int64)BSPlatform_BSAsyncRequest, 0);
-        if (pQuickCreate != nullptr)
+        QuickCreateRequest* prequest = (QuickCreateRequest*)RTDynamicCast(
+            (__int64)prequestBase, 0, (__int64)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor, (__int64)BSPlatform_BSAsyncRequest, 0);
+        if (prequest != nullptr)
         {
-            BSPlatform::BNetResult eResult = (BSPlatform::BNetResult)BSPlatform_GetBNetResult(aeErrorCode);
+            BSPlatform::BNetResult eresult = (BSPlatform::BNetResult)BSPlatform_GetBNetResult(aeErrorCode);
 
             bnet::AccountResult* pAccountResult = aspResult.m_ptr;
             if (pAccountResult != nullptr && pAccountResult->m_user.m_ptr != nullptr)
                 bnet_UniquePtr_bnet_User_operator_assign(&upUser, &pAccountResult->m_user);
 
-            if (pQuickCreate->m_callback)
-                pQuickCreate->m_callback(eResult, aOperationId);
+            if (prequest->m_callback)
+                prequest->m_callback(eresult, aOperationId);
         }
 
         BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);
@@ -3580,18 +3580,18 @@ public:
 void BSBNetAccountManager::OnIsAccountLinkable(unsigned __int64 aOperationId, bool abResult, bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo)
 {
 	BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
-	BSAsyncRequestBase* request = pParent->GetRequest(aOperationId);
-	if (request) {
+	BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+	if (prequestBase) {
 		typedef BSAsyncRequest<std::function<void(BNetResult, unsigned __int64)> > Request;
-		Request* typed = dynamic_cast<Request*>(request);
-		if (typed) {
-			BNetResult result;
+		Request* prequest = dynamic_cast<Request*>(prequestBase);
+		if (prequest) {
+			BNetResult eresult;
 			if (!aeErrorCode)
-				result = static_cast<BNetResult>(abResult ? 0x71 : 0x72);
+				eresult = static_cast<BNetResult>(abResult ? 0x71 : 0x72);
 			else
-				result = GetBNetResult(aeErrorCode);
-			if (typed->callback)
-				typed->callback(result, aOperationId);
+				eresult = GetBNetResult(aeErrorCode);
+			if (prequest->callback)
+				prequest->callback(eresult, aOperationId);
 		}
 		pParent->DeleteRequest(aOperationId);
 	}
@@ -3644,20 +3644,20 @@ void BSBNetAccountManager::OnLinkAccount(uint64_t aOperationId, void* aspResult,
     CallbackArg callbackArg;
 
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, (void*)(uintptr_t)aeErrorCode, arHttpResponseInfo);
-    BSAsyncRequestBase* request = (BSAsyncRequestBase*)BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
-    if (request != 0)
+    BSAsyncRequestBase* prequestBase = (BSAsyncRequestBase*)BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
+    if (prequestBase != 0)
     {
-        LinkingRequest* linking = (LinkingRequest*)__RTDynamicCast(request, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor, BSPlatform_BSAsyncRequest, 0);
-        if (linking != 0)
+        LinkingRequest* prequest = (LinkingRequest*)__RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor, BSPlatform_BSAsyncRequest, 0);
+        if (prequest != 0)
         {
-            int result = BSPlatform_GetBNetResult((void*)(uintptr_t)aeErrorCode);
+            int eresult = BSPlatform_GetBNetResult((void*)(uintptr_t)aeErrorCode);
             if (upUser_m_ptr != 0)
             {
                 callbackArg.impl = 0;
                 BSPlatform_BSBethesdaPlatform_RefreshFirstPartyEntitlementsAsync(pParent, &callbackArg);
             }
-            if (linking->callback)
-                linking->callback(result, aOperationId);
+            if (prequest->callback)
+                prequest->callback(eresult, aOperationId);
         }
         BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);
     }
@@ -3711,14 +3711,14 @@ void BSBNetAccountManager::OnUnlinkAccount(unsigned long long aOperationId, void
                  void* aeErrorCode, void* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
-    if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+    LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
+    if (prequestBase) {
+        ResultRequest* prequest = (ResultRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
-        if (request) {
-            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(aeErrorCode);
-            if (request->callback) {
-                request->callback(result, aOperationId);
+        if (prequest) {
+            BSPlatform::BNetResult eresult = BSPlatform_GetBNetResult(aeErrorCode);
+            if (prequest->callback) {
+                prequest->callback(eresult, aOperationId);
             }
         }
         BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);
@@ -3776,19 +3776,19 @@ struct BSBNetAccountManager
 void BSBNetAccountManager::BSPlatform_BSBNetAccountManager_OnVerifyLink(unsigned __int64 aOperationId, bool abResult, BNetError* aeErrorCode, void* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSPlatform::BSAsyncRequestBase* base = manager->BSPlatform_BSBethesdaPlatform_GetRequest(aOperationId);
-    if (!base)
+    BSPlatform::BSAsyncRequestBase* prequestBase = manager->BSPlatform_BSBethesdaPlatform_GetRequest(aOperationId);
+    if (!prequestBase)
         return;
-    ResultRequest* request = dynamic_cast<ResultRequest*>(base);
-    if (request)
+    ResultRequest* prequest = dynamic_cast<ResultRequest*>(prequestBase);
+    if (prequest)
     {
-        BSPlatform::BNetResult result;
+        BSPlatform::BNetResult eresult;
         if (!aeErrorCode)
-            result = abResult ? BSPlatform::kSuccess : static_cast<BSPlatform::BNetResult>(0x6B);
+            eresult = abResult ? BSPlatform::kSuccess : static_cast<BSPlatform::BNetResult>(0x6B);
         else
-            result = BSPlatform_GetBNetResult(aeErrorCode);
-        if (request->callback)
-            request->callback(result, aOperationId);
+            eresult = BSPlatform_GetBNetResult(aeErrorCode);
+        if (prequest->callback)
+            prequest->callback(eresult, aOperationId);
     }
     manager->BSPlatform_BSBethesdaPlatform_DeleteRequest(aOperationId);
 }
@@ -3841,14 +3841,14 @@ void BSBNetAccountManager::OnAddFingerprint(unsigned long long aOperationId, voi
                  void* aeErrorCode, void* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
-    if (base) {
-        ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
+    LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
+    if (prequestBase) {
+        ResultRequest* prequest = (ResultRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
-        if (request) {
-            BSPlatform::BNetResult result = BSPlatform_GetBNetResult(aeErrorCode);
-            if (request->callback) {
-                request->callback(result, aOperationId);
+        if (prequest) {
+            BSPlatform::BNetResult eresult = BSPlatform_GetBNetResult(aeErrorCode);
+            if (prequest->callback) {
+                prequest->callback(eresult, aOperationId);
             }
         }
         BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);

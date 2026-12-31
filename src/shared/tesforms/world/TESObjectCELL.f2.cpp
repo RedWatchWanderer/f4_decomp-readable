@@ -465,9 +465,9 @@ TESObjectCELL::QUAD_HIDE_STATE TESObjectCELL::GetHideLand(NiPoint3A const& arPos
         y += 4096.0f;
     }
     y = fabsf(y);
-    unsigned int quad = !(y >= 2048.0f) ? 0 : 2;
-    quad += (x >= 2048.0f);
-    return GetHideLand(quad);
+    unsigned int uiquad = !(y >= 2048.0f) ? 0 : 2;
+    uiquad += (x >= 2048.0f);
+    return GetHideLand(uiquad);
 }
 }   // namespace ns_TESObjectCELL_GetHideLand_NiPoint3A
 

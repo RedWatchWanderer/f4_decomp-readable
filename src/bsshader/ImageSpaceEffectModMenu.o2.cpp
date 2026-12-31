@@ -326,11 +326,11 @@ bool ImageSpaceEffectModMenu_UpdateParams(ImageSpaceEffectModMenu *effect) {
   BSImagespaceShader_kAlphaBlendWriteMode = 2;
   ImageSpaceTexture_SetFilterMode(effect->textures[1], 1);
   Shader *first = effect->shaders[0];
-  int target = ImageSpaceTexture_GetRenderTarget(effect->textures[0]);
+  int uidest = ImageSpaceTexture_GetRenderTarget(effect->textures[0]);
   bool alternate = ImageSpaceEffectModMenu_UsePowerArmorColor;
-  float dx =
-      1.0f / static_cast<unsigned>(BSGraphics_gRenderTargetManager[target].width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
-  float dy = 1.0f / static_cast<unsigned>(BSGraphics_gRenderTargetManager[target].height *
+  float ftexelSizeX =
+      1.0f / static_cast<unsigned>(BSGraphics_gRenderTargetManager[uidest].width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
+  float ftexelSizeY = 1.0f / static_cast<unsigned>(BSGraphics_gRenderTargetManager[uidest].height *
                                           BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
   const Color &foreground =
       alternate ? Color(powf(fModMenuEffectPAColorR_uValue_str, 2.2f), powf(fModMenuEffectPAColorG_uValue_str, 2.2f),
@@ -346,13 +346,13 @@ bool ImageSpaceEffectModMenu_UpdateParams(ImageSpaceEffectModMenu *effect) {
   ImageSpaceShaderParam_SetPixelConstant_2(first, 1, background.r, background.g, background.b, 1.0f);
   ImageSpaceShaderParam_SetPixelConstant_2(first, 2, ImageSpaceEffectModMenu_fTime, ImageSpaceEffectModMenu_bHighlightAll ? 1.0f : 0.0f,
                 ImageSpaceEffectModMenu_bPulse ? 0.0f : 1.0f, 0.0f);
-  ImageSpaceShaderParam_SetPixelConstant_2(first, 3, dx, dy, 0.0f, 0.0f);
+  ImageSpaceShaderParam_SetPixelConstant_2(first, 3, ftexelSizeX, ftexelSizeY, 0.0f, 0.0f);
   Shader *second = effect->shaders[1];
   ImageSpaceShaderParam_SetPixelConstant_2(second, 0, foreground.r, foreground.g, foreground.b, 1.0f);
   ImageSpaceShaderParam_SetPixelConstant_2(second, 1, background.r, background.g, background.b, 1.0f);
   ImageSpaceShaderParam_SetPixelConstant_2(second, 2, ImageSpaceEffectModMenu_fTime, ImageSpaceEffectModMenu_bHighlightAll ? 1.0f : 0.0f,
                 ImageSpaceEffectModMenu_bScanlines ? 0.0f : 1.0f, ImageSpaceEffectModMenu_LoadingMenu ? 1.0f : 0.0f);
-  ImageSpaceShaderParam_SetPixelConstant_2(second, 3, dx, dy, 0.0f, 0.0f);
+  ImageSpaceShaderParam_SetPixelConstant_2(second, 3, ftexelSizeX, ftexelSizeY, 0.0f, 0.0f);
   return true;
 }
 }   // namespace ns_ImageSpaceEffectModMenu_UpdateParams

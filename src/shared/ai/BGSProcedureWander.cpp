@@ -301,11 +301,11 @@ void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* target, Node* 
 
 void BGSProcedureWander_InitActorLocation(Handler* self, Request* request, void* target)
 {
-    Link* link = request->link;
-    if (!(link->node && link->node->IsValid()))
+    Link* rexecState = request->link;
+    if (!(rexecState->node && rexecState->node->IsValid()))
         self->Reject(request);
-    if (link->node && link->node->IsValid())
-        BGSVisitProceduresInitActorLocation_SetInitialLocation(target, link->node);
+    if (rexecState->node && rexecState->node->IsValid())
+        BGSVisitProceduresInitActorLocation_SetInitialLocation(target, rexecState->node);
 }
 
 // @f4 0x140714e90  shared/ai/BGSProcedureWander.cpp:96

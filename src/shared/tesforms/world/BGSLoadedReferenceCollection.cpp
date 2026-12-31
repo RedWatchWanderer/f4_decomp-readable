@@ -2721,19 +2721,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR(HashTable* table, HashEntry* entries)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &entries[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &entries[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x14037cd00  shared/formcomponents/TESForm.h:525
@@ -3132,8 +3132,8 @@ void BSTArrayInternal_SwapElements(Object* object, void* argument, void* buffer,
 // Calls the worker with a 32-byte scratch buffer.
 void BSTArrayInternal_SwapItems_FindObjectIterator_ObjectData_32_Swap(Object* object, void* argument)
 {
-    uint8_t buffer[0x20];
-    BSTArrayInternal_SwapElements(object, argument, buffer, sizeof(buffer));
+    uint8_t tempBuffer[0x20];
+    BSTArrayInternal_SwapElements(object, argument, tempBuffer, sizeof(tempBuffer));
 }
 
 // @f4 0x1429cad50  bsanimation/BSSubGraphDataTypes.h:71

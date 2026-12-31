@@ -162,8 +162,8 @@ float CombatAIFormulas_Interpolate_2(float a, float b, float c, float d, float e
 
 float CombatAIFormulas_CalcPathRefLocationUpdateTime(void* apActor)
 {
-    float a = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(apActor);
-    return CombatAIFormulas_Interpolate_2(a, fCombatPathingRefLocationUpdateTimeDistanceMin_uValue_str * fCombatPathingRefLocationUpdateTimeDistanceMin_uValue_str, fCombatPathingRefLocationUpdateTimeDistanceMax_uValue_str * fCombatPathingRefLocationUpdateTimeDistanceMax_uValue_str, fCombatPathingRefLocationUpdateTimeMin_uValue_str, fCombatPathingRefLocationUpdateTimeMax_uValue_str);
+    float fdistanceSquared = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(apActor);
+    return CombatAIFormulas_Interpolate_2(fdistanceSquared, fCombatPathingRefLocationUpdateTimeDistanceMin_uValue_str * fCombatPathingRefLocationUpdateTimeDistanceMin_uValue_str, fCombatPathingRefLocationUpdateTimeDistanceMax_uValue_str * fCombatPathingRefLocationUpdateTimeDistanceMax_uValue_str, fCombatPathingRefLocationUpdateTimeMin_uValue_str, fCombatPathingRefLocationUpdateTimeMax_uValue_str);
 }
 }   // namespace ns_CombatAIFormulas_CalcPathRefLocationUpdateTime
 
@@ -234,8 +234,8 @@ struct Actor
 
 float Actor::CombatAIFormulas_CalcSearchStartWaitTime()
 {
-    float value = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(this);
-    return MapRangeClamped(value, fCombatSearchStartWaitDistanceMin_uValue_str * fCombatSearchStartWaitDistanceMin_uValue_str, fCombatSearchStartWaitDistanceMax_uValue_str * fCombatSearchStartWaitDistanceMax_uValue_str, fCombatSearchStartWaitTimeMin_uValue_str, fCombatSearchStartWaitTimeMax_uValue_str);
+    float fdistanceSquared = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(this);
+    return MapRangeClamped(fdistanceSquared, fCombatSearchStartWaitDistanceMin_uValue_str * fCombatSearchStartWaitDistanceMin_uValue_str, fCombatSearchStartWaitDistanceMax_uValue_str * fCombatSearchStartWaitDistanceMax_uValue_str, fCombatSearchStartWaitTimeMin_uValue_str, fCombatSearchStartWaitTimeMax_uValue_str);
 }
 }   // namespace ns_CombatAIFormulas_CalcSearchStartWaitTime
 

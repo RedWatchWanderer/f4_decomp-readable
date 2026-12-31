@@ -1292,15 +1292,15 @@ struct hkMemoryRouter {
 struct hkQsTransformf { uint64_t d[6]; };
 
 hkQsTransformf* hkAllocateStack_hkQsTransformf(int n) {
-    hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter* mem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bytes = ((n * (int)sizeof(hkQsTransformf)) + 0x7f) & ~0x7f;
-    uint8_t* cur = r->m_stack.m_cur;
+    uint8_t* cur = mem->m_stack.m_cur;
     uint8_t* next = cur + bytes;
-    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
-        r->m_stack.m_cur = next;
+    if (bytes <= mem->m_stack.m_maxAllocSize && next <= mem->m_stack.m_end) {
+        mem->m_stack.m_cur = next;
         return (hkQsTransformf*)cur;
     }
-    return (hkQsTransformf*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (hkQsTransformf*)hkLifoAllocator_allocateFromNewSlab(&mem->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_hkQsTransformf
 

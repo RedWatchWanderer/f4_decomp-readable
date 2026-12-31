@@ -4957,15 +4957,15 @@ struct Container
 
 void BSTArray_ConstructDefaultItems_BGSProcedureTreeSimultaneousExecState(Container* container, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &container->entries[aiStartIndex];
+    Entry* ploc = &container->entries[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (entry != nullptr)
+        if (ploc != nullptr)
         {
-            entry->first = 0;
-            entry->second = 0;
+            ploc->first = 0;
+            ploc->second = 0;
         }
-        ++entry;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BGSProcedureTreeSimultaneousExecState

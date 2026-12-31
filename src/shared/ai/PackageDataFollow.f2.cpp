@@ -15,19 +15,19 @@ extern "C" bool PackageLocation_Compare(void* apA, void* apB);
 
 bool TESFollowPackageData::Compare(TESPackageData* apCompare)
 {
-	TESFollowPackageData* pCompare = (TESFollowPackageData*)__RTDynamicCast(apCompare, 0, TESPackageData_RTTI_Type_Descriptor, TESFollowPackageData_RTTI_Type_Descriptor, 0);
-	if (!pCompare)
+	TESFollowPackageData* pcomp = (TESFollowPackageData*)__RTDynamicCast(apCompare, 0, TESPackageData_RTTI_Type_Descriptor, TESFollowPackageData_RTTI_Type_Descriptor, 0);
+	if (!pcomp)
 		return true;
-	if (fTriggerRadius != pCompare->fTriggerRadius)
+	if (fTriggerRadius != pcomp->fTriggerRadius)
 		return true;
 	if (pStartLocation)
 	{
-		if (PackageLocation_Compare(pStartLocation, pCompare->pStartLocation))
+		if (PackageLocation_Compare(pStartLocation, pcomp->pStartLocation))
 			return true;
 	}
 	else
 	{
-		if (pCompare->pStartLocation != 0)
+		if (pcomp->pStartLocation != 0)
 			return true;
 	}
 	return false;

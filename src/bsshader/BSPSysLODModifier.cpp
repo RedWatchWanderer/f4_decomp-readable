@@ -182,25 +182,25 @@ struct Obj { char pad[0x20]; P* p; char pad2[0x30 - 0x28]; float lo; float hi; f
 bool BSPSysLODModifier_Update(Obj* self)
 {
     P* p = self->p;
-    Q* q = p->q;
-    if (q) {
-        R* r = q->r;
-        float a = 1.0f;
-        float b = 1.0f;
-        if (!(bool)((r->flags >> 15) & 1) && r->value > self->lo) {
-            float v = r->value;
+    Q* pprop = p->q;
+    if (pprop) {
+        R* pfn = pprop->r;
+        float fsizescale = 1.0f;
+        float femitscale = 1.0f;
+        if (!(bool)((pfn->flags >> 15) & 1) && pfn->value > self->lo) {
+            float v = pfn->value;
             if (v > self->hi) {
-                b = self->b;
-                a = self->a;
+                femitscale = self->b;
+                fsizescale = self->a;
             } else {
                 float t = (v - self->lo) / (self->hi - self->lo);
-                b = (self->b - 1.0f) * t + 1.0f;
-                a = (self->a - 1.0f) * t + 1.0f;
+                femitscale = (self->b - 1.0f) * t + 1.0f;
+                fsizescale = (self->a - 1.0f) * t + 1.0f;
             }
         }
         p->prev = p->cur;
-        p->cur = b;
-        self->p->other = a;
+        p->cur = femitscale;
+        self->p->other = fsizescale;
     }
     return true;
 }

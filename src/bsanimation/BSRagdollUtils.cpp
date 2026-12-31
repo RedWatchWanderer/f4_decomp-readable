@@ -1010,20 +1010,20 @@ public:
 
 ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator(Entry* apTable)
 {
-    Entry* entry = 0;
+    Entry* presult = 0;
     if (freeCount != 0)
     {
         uint32_t mask = capacity - 1;
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* candidate = &apTable[freeIndex];
-            if (candidate->next == 0)
-                entry = candidate;
-        } while (entry == 0);
+            Entry* pentry = &apTable[freeIndex];
+            if (pentry->next == 0)
+                presult = pentry;
+        } while (presult == 0);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator
 
@@ -1085,14 +1085,14 @@ void BSTScatterTableKernel_InitializeTable_short(Object* apArg1, Object2* apTabl
     if (apTable != 0 && apArg1->m4 != 0)
     {
         int value = apArg1->m4;
-        int cur = value;
+        int uisize = value;
         Object3* cur2 = (Object3*)&apTable->m8;
         do
         {
             cur2->m0 = 0;
-            cur = cur - 1;
+            uisize = uisize - 1;
             cur2 = (Object3*)((uint8_t*)cur2 + 0x10);
-        } while ((cur) != 0);
+        } while ((uisize) != 0);
     }
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_short

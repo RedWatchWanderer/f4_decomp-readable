@@ -401,12 +401,12 @@ extern "C" void BSTSmartPointer_operator_assign_MemoryFileBuffer(void* a5, void*
 // src: reasoned name
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles(void* self, void* apTable, void* auiHashValue, void* aKey, void* aValue)
 {
-    void* obj = BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles_2(self, apTable, auiHashValue);
-    bool ok = obj != NULL;
-    if (ok)
-        BSTSmartPointer_operator_assign_MemoryFileBuffer(aValue, (char*)obj + 0x10);
+    void* pentry = BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles_2(self, apTable, auiHashValue);
+    bool result = pentry != NULL;
+    if (result)
+        BSTSmartPointer_operator_assign_MemoryFileBuffer(aValue, (char*)pentry + 0x10);
 
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles
 
@@ -1606,18 +1606,18 @@ struct ScatterTable {
 // Walks backwards from the last free slot to the next unused entry and takes it.
 ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_MemoryFileBuffer(ScatterEntry* apTable)
 {
-    ScatterEntry* result = 0;
+    ScatterEntry* presult = 0;
     if (free) {
         uint32_t mask = capacity - 1;
         do {
             lastFree = (lastFree - 1) & mask;
-            ScatterEntry* entry = &apTable[lastFree];
-            if (!entry->next)
-                result = entry;
-        } while (!result);
+            ScatterEntry* pentry = &apTable[lastFree];
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         --free;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_MemoryFileBuffer
 
@@ -1681,7 +1681,7 @@ void BSTScatterTableKernel_InitializeTable_BSResource(char* apThis, Entry20* apE
 {
 	if (!apEntries)
 		return;
-	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apEntries)
+	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apEntries)
 		apEntries->pD = 0;
 }
 
@@ -1980,9 +1980,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_MemoryFileBuffer(Arg* a, Arg* b, 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_MemoryFileBuffer(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_MemoryFileBuffer(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_MemoryFileBuffer(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_MemoryFileBuffer
 

@@ -623,19 +623,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(HashTable* table, HashEntry* entries)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &entries[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &entries[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x140359930  shared/formcomponents/TESForm.h:235
@@ -1410,19 +1410,19 @@ PoolNode* BSTObjectArenaScrapAlloc_Allocate(NodePool* pool, size_t size);
 // Takes a node from the free list (or allocates one) and resets its link and count.
 PoolNode* NodePool::BSTBTreePolicy_NewNode_SubgraphIdentifier()
 {
-    PoolNode* node = freeList;
-    if (node)
+    PoolNode* presult = freeList;
+    if (presult)
     {
-        freeList = node->next;
+        freeList = presult->next;
     }
     else
     {
-        node = BSTObjectArenaScrapAlloc_Allocate(this, sizeof(PoolNode));
+        presult = BSTObjectArenaScrapAlloc_Allocate(this, sizeof(PoolNode));
         allocatedUnits += 6;
     }
-    node->next = 0;
-    node->count = 0;
-    return node;
+    presult->next = 0;
+    presult->count = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_SubgraphIdentifier
 
@@ -1764,9 +1764,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_MELEE_ATTACK_SPEED(Arg* a, Arg* b
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_MELEE_ATTACK_SPEED(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_MELEE_ATTACK_SPEED(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_MELEE_ATTACK_SPEED(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_MELEE_ATTACK_SPEED
 

@@ -4153,10 +4153,10 @@ void BSTArray_ForEach_lambda_6aec5a6b(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_6aec5a6b(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_6aec5a6b(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_6aec5a6b
@@ -4169,16 +4169,16 @@ struct EffectSetting_ForEachCastingSound_PrepareSoundFunctor_Struct {
 
 extern "C" void EffectSetting_ForEachCastingSound_PrepareSoundFunctor(EffectSetting_ForEachCastingSound_PrepareSoundFunctor_Struct* self)
 {
-    int32_t index = 0;
+    int32_t eid = 0;
     do {
         void* obj = self->unk00;
         void* arg = self->unk08;
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Func)(void*, int32_t, void*);
         Func func = reinterpret_cast<Func>(vtable[0x1C]);
-        func(obj, index, arg);
-        ++index;
-    } while (index <= 4);
+        func(obj, eid, arg);
+        ++eid;
+    } while (eid <= 4);
 }
 
 // @f4 0x140c69650  shared/magic/EffectSetting.h:192

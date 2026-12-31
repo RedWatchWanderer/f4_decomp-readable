@@ -738,8 +738,8 @@ struct IObjectHandlePolicyVtbl
 bool BSScript_TypeTraits_TESTopicInfo_TypeMatches(Variable* akVar, void* arVM)
 {
     bool result = false;
-    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->VarType) == 1;
-    if (isObject & isObject)
+    bool bisObj = BSScript_TypeInfo_GetRawType(&akVar->VarType) == 1;
+    if (bisObj & bisObj)
     {
         BSScriptObject* object = BSScript_Variable_AsObjectReference(akVar)->pPtr;
         if (object != nullptr)

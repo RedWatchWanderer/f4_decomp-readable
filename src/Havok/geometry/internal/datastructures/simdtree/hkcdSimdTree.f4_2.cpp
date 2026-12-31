@@ -86,26 +86,26 @@ void hkcdSimdTree::checkIntegrity() const
 
 	hkInplaceArray<int, 64> stack;
 	stack.pushBack(1);
-	hkArray<bool> visited;
-	visited.setSize(m_nodes.getSize(), false);
+	hkArray<bool> used;
+	used.setSize(m_nodes.getSize(), false);
 
 	do
 	{
 		const int nodeIndex = stack.back();
 		stack.popBack();
 		const Node& node = m_nodes[nodeIndex];
-		visited[nodeIndex] = true;
+		used[nodeIndex] = true;
 
 		hkIntVector data;
 		data.load<4>(node.m_data);
 		hkVector4fComparison emptyData = data.equalZeroS32();
-		hkVector4fComparison used;
-		used.setNot(emptyData);
+		hkVector4fComparison usedData;
+		usedData.setNot(emptyData);
 
 		hkVector4fComparison badX, badY, badZ;
-		badX.setAnd(node.m_lx.greater(node.m_hx), used);
-		badY.setAnd(node.m_ly.greater(node.m_hy), used);
-		badZ.setAnd(node.m_lz.greater(node.m_hz), used);
+		badX.setAnd(node.m_lx.greater(node.m_hx), usedData);
+		badY.setAnd(node.m_ly.greater(node.m_hy), usedData);
+		badZ.setAnd(node.m_lz.greater(node.m_hz), usedData);
 		if (badX.anyIsSet<hkVector4ComparisonMask::MASK_XYZW>() ||
 			badY.anyIsSet<hkVector4ComparisonMask::MASK_XYZW>() ||
 			badZ.anyIsSet<hkVector4ComparisonMask::MASK_XYZW>())
@@ -135,12 +135,12 @@ void hkcdSimdTree::checkIntegrity() const
 					HKCD_CHECK_ERROR(0xb36bb5df, 0x400, "Node index out-of-range.");
 				}
 				const Node& child = m_nodes[childIdx];
-				hkAabb storedAabb;
-				node.getAabb(i, &storedAabb);
+				hkAabb aabb;
+				node.getAabb(i, &aabb);
 				hkAabb childAabb;
 				child.getCompoundAabb(&childAabb);
-				if (storedAabb.m_min.notEqual(childAabb.m_min).anyIsSet<hkVector4ComparisonMask::MASK_XYZ>() ||
-					storedAabb.m_max.notEqual(childAabb.m_max).anyIsSet<hkVector4ComparisonMask::MASK_XYZ>())
+				if (aabb.m_min.notEqual(childAabb.m_min).anyIsSet<hkVector4ComparisonMask::MASK_XYZ>() ||
+					aabb.m_max.notEqual(childAabb.m_max).anyIsSet<hkVector4ComparisonMask::MASK_XYZ>())
 				{
 					HKCD_CHECK_ERROR(0x236bbadd, 0x40c, "Invalid AABB.");
 				}
@@ -151,7 +151,7 @@ void hkcdSimdTree::checkIntegrity() const
 
 	for (int i = 0; i < m_nodes.getSize(); ++i)
 	{
-		if (visited[i])
+		if (used[i])
 		{
 			const Node& node = m_nodes[i];
 			hkIntVector data;

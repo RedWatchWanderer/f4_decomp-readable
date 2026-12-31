@@ -3442,9 +3442,9 @@ template <>
 void BSTArray<MovementPathManagerAgentReturnData, BSScrapArrayAllocator>::DestructItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
-    MovementPathManagerAgentReturnData* first = static_cast<MovementPathManagerAgentReturnData*>(data) + aiStartIndex;
+    MovementPathManagerAgentReturnData* ploc = static_cast<MovementPathManagerAgentReturnData*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
-        first[i].~MovementPathManagerAgentReturnData();
+        ploc[i].~MovementPathManagerAgentReturnData();
 }
 }   // namespace ns_BSTArray_DestructItems_MovementPathManagerAgentReturnData
 

@@ -1159,10 +1159,10 @@ struct Arr {
 
 // src: PC_PDB_2019 0x141e1c8b0
 void Arr::DestructItems(uint32_t idx, uint32_t count) {
-    Elem* p = &data[idx];
+    Elem* ploc = &data[idx];
     for (uint32_t i = 0; i < count; ++i) {
-        p->~Elem();
-        ++p;
+        ploc->~Elem();
+        ++ploc;
     }
 }
 

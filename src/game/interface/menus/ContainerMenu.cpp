@@ -2302,19 +2302,19 @@ public:
 int BGSInventoryItem::BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector(BatteryCollector* arFunctor)
 {
     bool done = false;
-    Stack* n = spStackData;
+    Stack* pstack = spStackData;
     while (!done)
     {
-        if (!n)
+        if (!pstack)
         {
             done = true;
         }
         else
         {
             if (PowerArmor_IsPowerArmorBattery(arFunctor->GetSource()))
-                BSTArray_Add_nsContainerMenu(arFunctor, n->uiCount, arFunctor->GetSource(), arFunctor->uiStackID);
+                BSTArray_Add_nsContainerMenu(arFunctor, pstack->uiCount, arFunctor->GetSource(), arFunctor->uiStackID);
             ++arFunctor->uiStackID;
-            n = n->spNextStack;
+            pstack = pstack->spNextStack;
         }
     }
     return BSContainer::Continue;

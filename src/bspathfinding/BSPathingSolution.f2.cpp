@@ -762,14 +762,14 @@ public:
 
 float BSPathingSolution::FindMaximumSpeedAtParameter(float aCurrentYawAngleC, float aParameterC, float aParameterDistanceC, float afA, float afB, float afC) const
 {
-    float fSpeed = 3.402823466e+38f;
+    float outSpeed = 3.402823466e+38f;
     NiPoint3 tangentOnPath = NiPoint3_ZERO;
     if (FindTangentOnPath(aParameterC, tangentOnPath) && (tangentOnPath.x != 0.0f || tangentOnPath.y != 0.0f))
     {
-        float fAngle = NormalizeAngle(tangentOnPath.GetZAngleFromVector() - aCurrentYawAngleC);
-        fSpeed = MovementUtils::ComputeSpeedToReachMaxSpeedOnCurveAtDistance(afA, afB, afC, aParameterDistanceC, fAngle);
+        float difference = NormalizeAngle(tangentOnPath.GetZAngleFromVector() - aCurrentYawAngleC);
+        outSpeed = MovementUtils::ComputeSpeedToReachMaxSpeedOnCurveAtDistance(afA, afB, afC, aParameterDistanceC, difference);
     }
-    return fSpeed;
+    return outSpeed;
 }
 
 // @f4 0x14249f590  bspathfinding/BSPathingSolution.cpp:1454
@@ -889,10 +889,10 @@ namespace
     // src: PC_PDB_2019 0x1424a0860
     bool FindClosestXYPointFunctor(const NiPoint3& arPoint, const NiPoint3& arLastPointOnSpline, const NiPoint3& arNextPointOnSpline, NiPoint3& arOutClosestPoint, float& arfOutDistanceToSegment, float& arfOutPercentOnSegment)
     {
-        NiPoint3 kVerticalHalfExtent = NiPoint3::UNIT_Z * 180.0f;  // Q14: the vertical half-extent of the segment, kept for the bytes (the PDB lists no such local); written inline in both arguments it is 315 B as well but 90 bytes differ in the register allocation
+        NiPoint3 offset = NiPoint3::UNIT_Z * 180.0f;  // Q14: the vertical half-extent of the segment, kept for the bytes (the PDB lists no such local); written inline in both arguments it is 315 B as well but 90 bytes differ in the register allocation
         NiPoint3 pointOnCylinder = arPoint;
         float fignorePoint2Param;
-        BSNavmeshMath::ClosestPointBetweenSegments(arLastPointOnSpline, arNextPointOnSpline, arPoint - kVerticalHalfExtent, arPoint + kVerticalHalfExtent, arfOutPercentOnSegment, arOutClosestPoint, fignorePoint2Param, pointOnCylinder);
+        BSNavmeshMath::ClosestPointBetweenSegments(arLastPointOnSpline, arNextPointOnSpline, arPoint - offset, arPoint + offset, arfOutPercentOnSegment, arOutClosestPoint, fignorePoint2Param, pointOnCylinder);
         arfOutDistanceToSegment = (arOutClosestPoint - pointOnCylinder).Length();
         return true;
     }

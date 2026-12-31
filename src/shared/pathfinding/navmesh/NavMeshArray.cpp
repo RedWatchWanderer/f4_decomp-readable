@@ -484,8 +484,8 @@ void NavMeshArray_FindClosestNavmeshAndTriangleForPoint(void* apA, void* apB, vo
 
 void NavMeshArray_FindClosestNavmeshForPoint(void* apA, void* apB, void* apC)
 {
-	char acBuffer[8];
-	NavMeshArray_FindClosestNavmeshAndTriangleForPoint(apA, apB, apC, acBuffer);
+	char dummy[8];
+	NavMeshArray_FindClosestNavmeshAndTriangleForPoint(apA, apB, apC, dummy);
 }
 
 // @f4 0x14074bcd0  shared/pathfinding/navmesh/NavMeshArray.cpp:78

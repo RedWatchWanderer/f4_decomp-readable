@@ -1468,18 +1468,18 @@ struct UintIBSTCreatorBSPathingRequestEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintIBSTCreatorBSPathingRequestEntry* UintIBSTCreatorBSPathingRequestEntryKernel::BSTScatterTableKernel_GetNewEntry_BSPathingRequest_64(UintIBSTCreatorBSPathingRequestEntry* apTable)
 {
-    UintIBSTCreatorBSPathingRequestEntry* entry = nullptr;
+    UintIBSTCreatorBSPathingRequestEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingRequest_64
 
@@ -1506,18 +1506,18 @@ struct UintIPathBuilderFactoryBaseEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintIPathBuilderFactoryBaseEntry* UintIPathBuilderFactoryBaseEntryKernel::BSTScatterTableKernel_GetNewEntry_IPathBuilderFactoryBase(UintIPathBuilderFactoryBaseEntry* apTable)
 {
-    UintIPathBuilderFactoryBaseEntry* entry = nullptr;
+    UintIPathBuilderFactoryBaseEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_IPathBuilderFactoryBase
 

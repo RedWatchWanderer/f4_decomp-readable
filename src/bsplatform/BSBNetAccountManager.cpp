@@ -832,18 +832,18 @@ private:
 void BSBNetAccountManager::OnAcceptLegalDocument(unsigned __int64 aOperationId, bool abResult, bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo)
 {
     BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSAsyncRequestBase* pRequest = pParent->GetRequest(aOperationId);
-    if (pRequest)
+    BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+    if (prequestBase)
     {
-        BSAsyncRequest<std::function<void (BNetResult, unsigned __int64)> >* pTyped =
-            dynamic_cast<BSAsyncRequest<std::function<void (BNetResult, unsigned __int64)> >*>(pRequest);
-        if (pTyped)
+        BSAsyncRequest<std::function<void (BNetResult, unsigned __int64)> >* prequest =
+            dynamic_cast<BSAsyncRequest<std::function<void (BNetResult, unsigned __int64)> >*>(prequestBase);
+        if (prequest)
         {
-            BNetResult result = kResultOk;
+            BNetResult eresult = kResultOk;
             if (!abResult || aeErrorCode)
-                result = GetBNetResult(aeErrorCode);
-            if (pTyped->callback)
-                pTyped->callback(result, aOperationId);
+                eresult = GetBNetResult(aeErrorCode);
+            if (prequest->callback)
+                prequest->callback(eresult, aOperationId);
         }
         pParent->DeleteRequest(aOperationId);
     }
@@ -1370,14 +1370,14 @@ unsigned int ArrayPartitionRecursive_BSPlatform(SortedRange* range, void* items,
 void ArrayQuickSortRecursive_BSPlatform(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_BSPlatform(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_BSPlatform(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_BSPlatform(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_BSPlatform(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_BSPlatform
@@ -5676,8 +5676,8 @@ struct CallbackStub : CallbackBase {
 CallbackStub::CallbackStub(const CallbackStub &other)
 	: field_08(other.field_08), m_dataSet(other.m_dataSet), field_28(0)
 {
-	const bool data_ok = !m_dataSet;
-	if (!data_ok) {
+	const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+	if (!result_bnet_assert_internal__COUNTER__) {
 		if (bnet_impl_OnAssertFail(
 			    "!m_dataSet",
 			    "In Callback copy constructor: Copy construction only valid before the data is set.",
@@ -5742,8 +5742,8 @@ struct CallbackStub : CallbackBase {
 CallbackStub::CallbackStub(const CallbackStub &other)
 	: field_08(other.field_08), m_dataSet(other.m_dataSet), field_28(0)
 {
-	const bool data_ok = !m_dataSet;
-	if (!data_ok) {
+	const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+	if (!result_bnet_assert_internal__COUNTER__) {
 		if (bnet_impl_OnAssertFail(
 			    "!m_dataSet",
 			    "In Callback copy constructor: Copy construction only valid before the data is set.",
@@ -5906,8 +5906,8 @@ Callback<UniquePtr<AccountResult>, AccountAuthenticationStatus>::Callback(const 
     , m_dataSet(other.m_dataSet)
     , m_error(kNoError)
 {
-    const bool hasNoData = !m_dataSet;
-    if (!hasNoData && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
+    const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
     {
         __debugbreak();
     }
@@ -6036,8 +6036,8 @@ private:
 template <>
 Callback<bool, HttpResponseInfo>::Callback(const Callback& other)
     : m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_error(kNoError) {
-    const bool hasNoData = !m_dataSet;
-    if (!hasNoData && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48)) {
+    const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48)) {
         __debugbreak();
     }
 }
@@ -9911,13 +9911,13 @@ public:
 
 unsigned int Arr::Add(const BSPlatform::BSEntitlement& amValue)
 {
-    unsigned int index;
+    unsigned int iindex;
     {
         Functor functor(&allocator);
-        index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, 0x30u);
+        iindex = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, 0x30u);
     }
-    new (&Data()[index]) BSPlatform::BSEntitlement(amValue);
-    return index;
+    new (&Data()[iindex]) BSPlatform::BSEntitlement(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_Add_BSBNetAccountManager
 
@@ -9953,15 +9953,15 @@ public:
 
 template <>
 uint32_t BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator>::Add(const BSPlatform::BSEntitlement& aValue) {
-    uint32_t idx;
+    uint32_t iindex;
     {
         LocalFunctor func(this);
-        idx = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(BSPlatform::BSEntitlement));
+        iindex = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(BSPlatform::BSEntitlement));
     }
-    if (idx != 0xffffffffu) {
-        ConstructItems<const BSPlatform::BSEntitlement&>(idx, 1, aValue);
+    if (iindex != 0xffffffffu) {
+        ConstructItems<const BSPlatform::BSEntitlement&>(iindex, 1, aValue);
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_Add_BSBNetAccountManager_2
 
@@ -10002,15 +10002,15 @@ public:
 // src: PC_PDB_2019 0x1425bf600
 template<>
 unsigned int BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator>::Add(BSPlatform::BSLegalDocument&& amValue) {
-    unsigned int index;
+    unsigned int iindex;
     {
         HeapAllocatorFunctorABI allocator(this);
-        index = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(allocator),capacity,sizeof(BSPlatform::BSLegalDocument));
+        iindex = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(allocator),capacity,sizeof(BSPlatform::BSLegalDocument));
     }
-    BSPlatform::BSLegalDocument* ploc=static_cast<BSPlatform::BSLegalDocument*>(data)+index;
+    BSPlatform::BSLegalDocument* ploc=static_cast<BSPlatform::BSLegalDocument*>(data)+iindex;
     new(ploc)
         BSPlatform::BSLegalDocument(static_cast<BSPlatform::BSLegalDocument&&>(amValue));
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Add_BSBNetAccountManager
 
@@ -10109,8 +10109,8 @@ void bnet_impl_detail_FixedString_Append_char_32(void* self, const char* pSrc) {
         }
         return;
     }
-    size_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
-    bnet_impl_detail_FixedString_Append_32_uint64(self, pSrc, len);
+    size_t srcLength = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_32_uint64(self, pSrc, srcLength);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_32
 
@@ -10155,26 +10155,26 @@ public:
 void FixedString::bnet_impl_detail_FixedString_Append_32_uint64(const char* src, size_t count) {
     if (src) {
         if (count) {
-            size_t newLen = length + count;
-            bool isHeap = (heapEnd - heapStart) != 0;
-            if (isHeap || newLen > GetCapacity()) {
-                std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLen + 1);
-                if (!isHeap) {
+            size_t newLength = length + count;
+            bool isAlreadyDynamicBuffer = (heapEnd - heapStart) != 0;
+            if (isAlreadyDynamicBuffer || newLength > GetCapacity()) {
+                std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLength + 1);
+                if (!isAlreadyDynamicBuffer) {
                     LogMsg(str_FixedString_size_exceeded_original_capac);
                     memcpy(heapStart, inlineBuf, length + 1);
                     inlineBuf[0] = '\0';
                 }
                 memcpy(heapStart + length, src, count);
-                heapStart[newLen] = '\0';
-                length = newLen;
+                heapStart[newLength] = '\0';
+                length = newLength;
             } else {
-                if (GetCapacity() < newLen) {
+                if (GetCapacity() < newLength) {
                     LogMsg("Source is bigger than available space on buffer");
                 }
                 size_t avail = GetCapacity() - length;
-                size_t toCopy = MinSize(avail, count);
-                memcpy(inlineBuf + length, src, toCopy);
-                length += toCopy;
+                size_t countToAppend = MinSize(avail, count);
+                memcpy(inlineBuf + length, src, countToAppend);
+                length += countToAppend;
                 inlineBuf[length] = '\0';
             }
         }
@@ -10203,8 +10203,8 @@ void bnet_impl_detail_FixedString_Append_char_1024(void* self, const char* pSrc)
         }
         return;
     }
-    size_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
-    bnet_impl_detail_FixedString_Append_1024_uint64(self, pSrc, len);
+    size_t srcLength = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_1024_uint64(self, pSrc, srcLength);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_1024
 
@@ -10243,19 +10243,19 @@ void bnet_impl_detail_FixedString_Append_1024_uint64(FixedString* string, const 
     if (source) {
         if (count != 0) {
             size_t newLength = string->length + count;
-            bool heap = string->IsHeap();
-            if (!heap && newLength <= string->Capacity()) {
+            bool isAlreadyDynamicBuffer = string->IsHeap();
+            if (!isAlreadyDynamicBuffer && newLength <= string->Capacity()) {
                 if (string->Capacity() < newLength) {
                     LogWarning("Source is bigger than available space on buffer");
                 }
                 size_t available = string->Capacity() - string->length;
-                size_t copied = std::min(available, count);
-                memcpy(string->buffer + string->length, source, copied);
-                string->length += copied;
+                size_t countToAppend = std::min(available, count);
+                memcpy(string->buffer + string->length, source, countToAppend);
+                string->length += countToAppend;
                 string->buffer[string->length] = 0;
             } else {
                 std_vector_char_bnet_impl_StdAllocator_char_resize(string, newLength + 1);
-                if (!heap) {
+                if (!isAlreadyDynamicBuffer) {
                     LogWarning(str_FixedString_size_exceeded_original_capac);
                     memcpy(string->heapBegin, string->buffer, string->length + 1);
                     string->buffer[0] = 0;
@@ -10290,8 +10290,8 @@ void bnet_impl_detail_FixedString_Append_char_96(void* self, const char* pSrc) {
         }
         return;
     }
-    size_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
-    bnet_impl_detail_FixedString_Append_96_uint64(self, pSrc, len);
+    size_t srcLength = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_96_uint64(self, pSrc, srcLength);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_96
 
@@ -10336,26 +10336,26 @@ public:
 void FixedString::bnet_impl_detail_FixedString_Append_96_uint64(const char* src, size_t count) {
     if (src) {
         if (count) {
-            size_t newLen = length + count;
-            bool isHeap = (heapEnd - heapStart) != 0;
-            if (isHeap || newLen > GetCapacity()) {
-                std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLen + 1);
-                if (!isHeap) {
+            size_t newLength = length + count;
+            bool isAlreadyDynamicBuffer = (heapEnd - heapStart) != 0;
+            if (isAlreadyDynamicBuffer || newLength > GetCapacity()) {
+                std_vector_char_bnet_impl_StdAllocator_char_resize(this, newLength + 1);
+                if (!isAlreadyDynamicBuffer) {
                     LogMsg(str_FixedString_size_exceeded_original_capac);
                     memcpy(heapStart, inlineBuf, length + 1);
                     inlineBuf[0] = '\0';
                 }
                 memcpy(heapStart + length, src, count);
-                heapStart[newLen] = '\0';
-                length = newLen;
+                heapStart[newLength] = '\0';
+                length = newLength;
             } else {
-                if (GetCapacity() < newLen) {
+                if (GetCapacity() < newLength) {
                     LogMsg("Source is bigger than available space on buffer");
                 }
                 size_t avail = GetCapacity() - length;
-                size_t toCopy = MinSize(avail, count);
-                memcpy(inlineBuf + length, src, toCopy);
-                length += toCopy;
+                size_t countToAppend = MinSize(avail, count);
+                memcpy(inlineBuf + length, src, countToAppend);
+                length += countToAppend;
                 inlineBuf[length] = '\0';
             }
         }
@@ -10678,8 +10678,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425c01b0
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -10740,8 +10740,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425c0270
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -10802,8 +10802,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425c0330
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -10864,8 +10864,8 @@ struct CallbackBind {
 
 // src: PC_PDB_2019 0x1425c03f0
 void CallbackBind::Call() {
-    bool valid = (m_id != -1);
-    if (!valid && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -11444,10 +11444,10 @@ struct BSPlatform_BSEntitlementArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void BSPlatform_BSEntitlementArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPlatform_BSEntitlement* item = &static_cast<BSPlatform_BSEntitlement*>(data)[aiStartIndex];
+    BSPlatform_BSEntitlement* ploc = &static_cast<BSPlatform_BSEntitlement*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->BSPlatform_BSEntitlement_dtor();
-        ++item;
+        ploc->BSPlatform_BSEntitlement_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_DestructItems

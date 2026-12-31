@@ -652,15 +652,15 @@ struct Cls {
 
 extern "C" void BSPSysArrayEmitter_SetObjectPointers(void* self, void* apObject)
 {
-    Cls* obj = static_cast<Cls*>(BSPSysArrayEmitter_Add(self));
-    if (obj != nullptr) {
-        uint32_t count = obj->count132;
-        if (count != 0) {
+    Cls* pnode = static_cast<Cls*>(BSPSysArrayEmitter_Add(self));
+    if (pnode != nullptr) {
+        uint32_t I = pnode->count132;
+        if (I != 0) {
             do {
-                void** array = obj->array128;
-                --count;
-                BSPSysArrayEmitter_SetObjectPointers(self, array[count]);
-            } while (count != 0);
+                void** array = pnode->array128;
+                --I;
+                BSPSysArrayEmitter_SetObjectPointers(self, array[I]);
+            } while (I != 0);
         }
     }
 }
@@ -693,20 +693,20 @@ struct BSPSysArrayEmitter {
 
 void BSPSysArrayEmitter::GetAPoint(float* arPos, void* arVel)
 {
-    uint32_t count = aObjects_m_usSize;
-    void* item;
-    if (count != 0) {
+    uint32_t uitotal = aObjects_m_usSize;
+    void* pobj;
+    if (uitotal != 0) {
         float fraction = BSRandom_Float0To1();
-        uint32_t index = (uint32_t)(fraction * (float)count);
-        if (index == count)
-            --index;
-        item = aObjects_m_pBase[index];
+        uint32_t uirandIndex = (uint32_t)(fraction * (float)uitotal);
+        if (uirandIndex == uitotal)
+            --uirandIndex;
+        pobj = aObjects_m_pBase[uirandIndex];
     } else {
-        item = nullptr;
+        pobj = nullptr;
     }
 
     if (eType != 0) {
-        BSPSysArrayEmitter_GetPointFromObject(this, item, arPos, arVel);
+        BSPSysArrayEmitter_GetPointFromObject(this, pobj, arPos, arVel);
     } else {
         arPos[0] = NiPoint3_ZERO;
         arPos[1] = NiPoint3_ZERO_y;
@@ -1047,20 +1047,20 @@ void NiTArray<T, TAlloc>::Compact()
     }
 
     // Shrink the storage to the used size.
-    T* pOldBase = m_pBase;
+    T* pSaveBase = m_pBase;
     m_usSize = m_usESize;
     m_usMaxSize = m_usSize;
     if (m_usMaxSize > 0)
     {
         m_pBase = TAlloc::Allocate(m_usMaxSize);
         for (unsigned short i = 0; i < m_usSize; i++)
-            m_pBase[i] = pOldBase[i];
+            m_pBase[i] = pSaveBase[i];
     }
     else
     {
         m_pBase = 0;
     }
-    TAlloc::Deallocate(pOldBase);
+    TAlloc::Deallocate(pSaveBase);
 }
 
 template void NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject> > >::Compact();

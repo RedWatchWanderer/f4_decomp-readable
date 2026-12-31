@@ -160,8 +160,8 @@ public:
 
 bool AnimationClipDataSingleton::AnimationClipData::GetEventTime(const BSFixedString& arEventC, float& aTime) const
 {
-	float time = FLT_MAX;
-	float otherTime = FLT_MAX;
+	float timeOfClipGeneratorEvent = FLT_MAX;
+	float timeOfBoundAnimationEvent = FLT_MAX;
 	if (pClipData == 0 || pAnimData == 0)
 	{
 		return false;
@@ -178,7 +178,7 @@ bool AnimationClipDataSingleton::AnimationClipData::GetEventTime(const BSFixedSt
 		}
 		if (pEvent->name.pData == arEventC.pData)
 		{
-			time = pEvent->bRelative
+			timeOfClipGeneratorEvent = pEvent->bRelative
 				? duration - pEvent->time
 				: pEvent->time;
 			found = true;
@@ -196,18 +196,18 @@ bool AnimationClipDataSingleton::AnimationClipData::GetEventTime(const BSFixedSt
 		}
 		if (pOther->name.pData == arEventC.pData)
 		{
-			otherTime = pOther->time;
+			timeOfBoundAnimationEvent = pOther->time;
 			foundOther = true;
 		}
 		++pOther;
 	}
 	if (found || foundOther)
 	{
-		if (time >= otherTime)
+		if (timeOfClipGeneratorEvent >= timeOfBoundAnimationEvent)
 		{
-			time = otherTime;
+			timeOfClipGeneratorEvent = timeOfBoundAnimationEvent;
 		}
-		aTime = time;
+		aTime = timeOfClipGeneratorEvent;
 	}
 	if (found || foundOther)
 	{
@@ -684,26 +684,26 @@ public:
 bool ClipGeneratorData::GetClipGeneratorEvent(const BSFixedString& arEventNameC,
                                               float aDurationC, float& arOutTime) const
 {
-    bool found = false;
+    bool bfound = false;
 
-    const ClipEvent* pEvent = m_events;
-    const ClipEvent* pEnd = pEvent + EventCount;
+    const ClipEvent* pevent = m_events;
+    const ClipEvent* pend = pevent + EventCount;
 
-    while (pEvent != pEnd)
+    while (pevent != pend)
     {
-        if (found)
+        if (bfound)
             break;
 
-        if (pEvent->m_name == arEventNameC)
+        if (pevent->m_name == arEventNameC)
         {
-            arOutTime = pEvent->m_bFlag ? aDurationC - pEvent->m_fTime : pEvent->m_fTime;
-            found = true;
+            arOutTime = pevent->m_bFlag ? aDurationC - pevent->m_fTime : pevent->m_fTime;
+            bfound = true;
         }
 
-        ++pEvent;
+        ++pevent;
     }
 
-    return found;
+    return bfound;
 }
 }   // namespace ns_ClipGeneratorData_GetClipGeneratorEvent
 
@@ -864,21 +864,21 @@ struct Object
 
 bool BoundAnimationData_GetBoundAnimationEvent(Object* self, const unsigned long long* arEventNameC, unsigned int* arOutTime)
 {
-    bool found = false;
-    Entry* p = self->entries;
-    Entry* end = p + self->count;
+    bool bfound = false;
+    Entry* pevent = self->entries;
+    Entry* pend = pevent + self->count;
 
-    while (p != end && !found)
+    while (pevent != pend && !bfound)
     {
-        if (p->key == *arEventNameC)
+        if (pevent->key == *arEventNameC)
         {
-            *arOutTime = p->value;
-            found = true;
+            *arOutTime = pevent->value;
+            bfound = true;
         }
-        ++p;
+        ++pevent;
     }
 
-    return found;
+    return bfound;
 }
 }   // namespace ns_BoundAnimationData_GetBoundAnimationEvent
 
@@ -1978,19 +1978,19 @@ uint32_t BSTArray_Add_BSTTuple_float_BSFixedString(NamedValueArray* self, float 
     functor.m_pVtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
     float stored = aP0;
-    uint32_t index = self->m_kBase.AddUninitialized(
+    uint32_t iindex = self->m_kBase.AddUninitialized(
         *(BSTArrayBase::IAllocatorFunctor*)&functor, capacity, sizeof(NamedValue));
 
     functor.m_pVtable = BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (index != 0xffffffffu)
+    if (iindex != 0xffffffffu)
     {
-        NamedValue* element = (NamedValue*)((char*)self->m_kAllocator.m_pData + index * sizeof(NamedValue));
+        NamedValue* element = (NamedValue*)((char*)self->m_kAllocator.m_pData + iindex * sizeof(NamedValue));
         if (element)
             new (element) NamedValue(stored, *aP1);
     }
 
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_float_BSFixedString
 
@@ -2022,12 +2022,12 @@ int BSTArray_Add_AnimBoundDataTemp(Object* apArg1, void* aP0, float aP1, void* a
     int value = apArg1->m10;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    int result = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, value, 0x70);
-    if (result != -1)
+    int iindex = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, value, 0x70);
+    if (iindex != -1)
     {
-        BSTArray_ConstructItems_AnimBoundDataTemp(apArg1, result, 1, aP0, aP1, aP2, aP3, aP4);
+        BSTArray_ConstructItems_AnimBoundDataTemp(apArg1, iindex, 1, aP0, aP1, aP2, aP3, aP4);
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_AnimBoundDataTemp
 
@@ -2070,12 +2070,12 @@ void ArrayQuickSortRecursive_BSFixedString_FirstObjectSortingFunctor(SortArray* 
 {
     while (aiLowIndex < aiHighIndex)
     {
-        uint32_t pivot = ArrayPartitionRecursive_BSFixedString_FirstObjectSortingFunctor(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (pivot)
-            ArrayQuickSortRecursive_BSFixedString_FirstObjectSortingFunctor(arArray, arFunctor, aiLowIndex, pivot - 1);
-        if (pivot >= arArray->size - 1)
+        uint32_t pivotPosition = ArrayPartitionRecursive_BSFixedString_FirstObjectSortingFunctor(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition)
+            ArrayQuickSortRecursive_BSFixedString_FirstObjectSortingFunctor(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
+        if (pivotPosition >= arArray->size - 1)
             break;
-        aiLowIndex = pivot + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_BSFixedString_FirstObjectSortingFunctor
@@ -2390,18 +2390,18 @@ struct NamedWeightArray
 void BSTArray_ConstructItems_BSTTuple_float(NamedWeightArray* array, uint32_t aiStartIndex, uint32_t aiCount,
                    float aP0, const FixedString& aP1)
 {
-    NamedWeight* current = array->entries + aiStartIndex;
+    NamedWeight* ploc = array->entries + aiStartIndex;
     if (aiCount)
     {
         size_t remaining = aiCount;
         do
         {
-            if (current)
+            if (ploc)
             {
-                current->weight = aP0;
-                BSFixedString_ctor_2(&current->name, aP1);
+                ploc->weight = aP0;
+                BSFixedString_ctor_2(&ploc->name, aP1);
             }
-            ++current;
+            ++ploc;
         } while (--remaining);
     }
 }
@@ -6206,12 +6206,12 @@ void DefaultPlusAndMultiplyCalculationPolicy<NiPoint3>::operator()(const NiPoint
 // @f4 0x141617330  bscore/bsttuple.h:128
 int TupleUtils_FirstObjectSortingFunctor_float_BSFixedString_operator_call(void* object, const float& left, const float& right)
 {
-    int result = 0;
+    int iret = 0;
     if (left > right)
         return 1;
     if (right > left)
-        result = -1;
-    return result;
+        iret = -1;
+    return iret;
 }
 
 // @f4 0x141617350  bscore/bsthashmaputils.h:36
@@ -6889,9 +6889,9 @@ template <>
 uint32_t BSTArray<BSTTuple<float, NiPoint3>, BSScrapArrayAllocator>::Add(BSTTuple<float, NiPoint3>&& amValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kFunctor(this);
-    uint32_t uiIndex = AddUninitialized(kFunctor, capacity, sizeof(BSTTuple<float, NiPoint3>));
-    new (static_cast<BSTTuple<float, NiPoint3>*>(data) + uiIndex) BSTTuple<float, NiPoint3>(std::move(amValue));
-    return uiIndex;
+    uint32_t iindex = AddUninitialized(kFunctor, capacity, sizeof(BSTTuple<float, NiPoint3>));
+    new (static_cast<BSTTuple<float, NiPoint3>*>(data) + iindex) BSTTuple<float, NiPoint3>(std::move(amValue));
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_Add
 
@@ -6924,12 +6924,12 @@ struct ScrapArray
 uint32_t BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator_Add(ScrapArray* self, const ArrayElement* src)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)self);
-    uint32_t index = self->m_base.AddUninitialized(functor, self->m_uiCapacity, sizeof(ArrayElement));
+    uint32_t iindex = self->m_base.AddUninitialized(functor, self->m_uiCapacity, sizeof(ArrayElement));
 
-    ArrayElement* element = (ArrayElement*)((char*)self->m_pData + index * sizeof(ArrayElement));
+    ArrayElement* element = (ArrayElement*)((char*)self->m_pData + iindex * sizeof(ArrayElement));
     if (element)
         *element = *src;
-    return index;
+    return iindex;
 }
 
 // @f4 0x141617c70  bscore/BSTArray.inl:584
@@ -7675,11 +7675,11 @@ struct ElementOwner
 
 void BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_DestructItems(ElementOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element112* element = &owner->elements[aiStartIndex];
+    Element112* ploc = &owner->elements[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        AnimBoundDataTemp_dtor(element);
-        ++element;
+        AnimBoundDataTemp_dtor(ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_DestructItems
@@ -8232,18 +8232,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_SubgraphClipData(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphClipData
 
@@ -8270,18 +8270,18 @@ struct BSFixedStringBoundAnimationDataEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBoundAnimationDataEntry* BSFixedStringBoundAnimationDataEntryKernel::GetNewEntry(BSFixedStringBoundAnimationDataEntry* apTable)
 {
-    BSFixedStringBoundAnimationDataEntry* entry = nullptr;
+    BSFixedStringBoundAnimationDataEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BoundAnimationData
 
@@ -8308,18 +8308,18 @@ struct BSFixedStringLoadedGraphDataEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringLoadedGraphDataEntry* BSFixedStringLoadedGraphDataEntryKernel::GetNewEntry(BSFixedStringLoadedGraphDataEntry* apTable)
 {
-    BSFixedStringLoadedGraphDataEntry* entry = nullptr;
+    BSFixedStringLoadedGraphDataEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_LoadedGraphData
 
@@ -8346,18 +8346,18 @@ struct BSFixedStringClipGeneratorDataEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringClipGeneratorDataEntry* BSFixedStringClipGeneratorDataEntryKernel::GetNewEntry(BSFixedStringClipGeneratorDataEntry* apTable)
 {
-    BSFixedStringClipGeneratorDataEntry* entry = nullptr;
+    BSFixedStringClipGeneratorDataEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ClipGeneratorData
 
@@ -8379,18 +8379,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_BSTTuple_float(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTTuple_float
 
@@ -8417,18 +8417,18 @@ struct BSFixedStringBSFixedStringEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringBSFixedStringEntry* BSFixedStringBSFixedStringEntryKernel::GetNewEntry(BSFixedStringBSFixedStringEntry* apTable)
 {
-    BSFixedStringBSFixedStringEntry* entry = nullptr;
+    BSFixedStringBSFixedStringEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTScatterTableHeapAllocator
 
@@ -9322,8 +9322,8 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BoundAnimationData(void* object, 
 
 void BSTScatterTableKernel_RemoveAt_BoundAnimationData(void* object, void* apTable, void* auiHashValue, void* aKey, void* value)
 {
-    void* copy = value;
-    BSTScatterTableKernel_ConditionalRemoveAt_BoundAnimationData(object, apTable, auiHashValue, aKey, copy);
+    void* functor = value;
+    BSTScatterTableKernel_ConditionalRemoveAt_BoundAnimationData(object, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BoundAnimationData
 

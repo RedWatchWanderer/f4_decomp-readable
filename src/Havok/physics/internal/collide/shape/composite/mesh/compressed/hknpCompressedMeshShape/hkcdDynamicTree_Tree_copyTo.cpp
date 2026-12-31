@@ -98,42 +98,42 @@ void Tree<DynamicStoragePtr>::copyTo<StaticMeshDynamicTree>(StaticMeshDynamicTre
     {
         hkArray<DestinationIndex> parents;
         parents.setSize(this->m_nodes.getSize(), 0);
-        hkInplaceArray<SourceIndex, 64> pending;
+        hkInplaceArray<SourceIndex, 64> stack;
         // A null pending node ends the depth-first traversal.
-        pending.pushBackUnchecked(0);
+        stack.pushBackUnchecked(0);
         hkUlong childSlot = 0;
         SourceIndex current = this->m_root;
         do
         {
-            const Storage::Node& source = this->m_nodes.begin()[current];
-            const DestinationIndex parent = parents[static_cast<int>(current)];
-            const hkAabb bounds = source.m_aabb;
+            const Storage::Node& srcPtr = this->m_nodes.begin()[current];
+            const DestinationIndex dstParent = parents[static_cast<int>(current)];
+            const hkAabb srcAabb = srcPtr.m_aabb;
 
             const DestinationIndex index = destination.allocateNode();
-            Destination::Node& node = destination.m_nodes.begin()[index];
-            node.m_parent = parent;
-            node.m_aabb = bounds;
-            if (parent)
-                destination.m_nodes.begin()[parent].m_children[childSlot] = index;
+            Destination::Node& dstNode = destination.m_nodes.begin()[index];
+            dstNode.m_parent = dstParent;
+            dstNode.m_aabb = srcAabb;
+            if (dstParent)
+                destination.m_nodes.begin()[dstParent].m_children[childSlot] = index;
             else
                 destination.m_root = index;
 
-            const SourceIndex left = source.m_children[0];
-            const SourceIndex right = source.m_children[1];
-            if (source.isInternal())
+            const SourceIndex left = srcPtr.m_children[0];
+            const SourceIndex right = srcPtr.m_children[1];
+            if (srcPtr.isInternal())
             {
                 parents[static_cast<int>(left)] = index;
                 parents[static_cast<int>(right)] = index;
-                pending.pushBack(right);
+                stack.pushBack(right);
                 current = left;
                 childSlot = 0;
             }
             else
             {
-                node.m_children[1] = right;
-                node.m_children[0] = left;
-                current = pending.back();
-                pending.popBack();
+                dstNode.m_children[1] = right;
+                dstNode.m_children[0] = left;
+                current = stack.back();
+                stack.popBack();
                 childSlot = 1;
             }
         } while (current);

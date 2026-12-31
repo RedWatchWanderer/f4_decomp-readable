@@ -40,10 +40,10 @@ bool NiExtraData_IsEqual(NonUniformScaleExtraDataView* data, NonUniformScaleExtr
 // the base part is, the other object is exactly this class, and the scales match.
 bool IsEqual(NonUniformScaleExtraDataView* data, NonUniformScaleExtraDataView* apObject)
 {
-    bool equal = NiExtraData_IsEqual(data, apObject);
-    NonUniformScaleExtraDataView* scaleData = 0;
+    bool bres = NiExtraData_IsEqual(data, apObject);
+    NonUniformScaleExtraDataView* ped = 0;
     if (apObject && apObject->GetRTTI() == &BSNonUniformScaleExtraData_ms_RTTI) {
-        scaleData = apObject;
+        ped = apObject;
     }
-    return equal && scaleData && scaleData->scale == data->scale;
+    return bres && ped && ped->scale == data->scale;
 }

@@ -1675,49 +1675,49 @@ CompactingStore::FreeBlock* CompactingStore::Store::GetBestScoredBlockFromList(
     unsigned __int64& aruiLeaderSize,
     unsigned __int64& aruiBlockToUseSize)
 {
-    FreeBlock* best = 0;
+    FreeBlock* pbest = 0;
 
     if (apList != 0)
     {
-        unsigned __int64 bestStart = 0, bestLeader = 0, bestAligned = 0, bestEnd = 0, bestScore = 0;
+        unsigned __int64 uibestSize = 0, uibestLeaderSize = 0, uibestResultAddr = 0, uibestEndAddr = 0, uibestTrailerAddr = 0;
         unsigned int score = auiSize;
         unsigned __int64 maxScore = 0xffffffff;
 
-        FreeBlock* node = apList;
+        FreeBlock* pcurr = apList;
         do
         {
-            unsigned __int64 start = node->uiSize;
-            unsigned int aligned = ((unsigned int)node + (auiAlignPadMask + 0x10)) & auiAlignMask;
-            unsigned __int64 blockEnd = start + (unsigned __int64)node;
+            unsigned __int64 uicurrSize = pcurr->uiSize;
+            unsigned int aligned = ((unsigned int)pcurr + (auiAlignPadMask + 0x10)) & auiAlignMask;
+            unsigned __int64 uiendAddr = uicurrSize + (unsigned __int64)pcurr;
             aligned -= 0x10;
-            unsigned __int64 leader = (unsigned __int64)aligned - (unsigned __int64)node;
-            if (leader - 1 <= 0x17)
+            unsigned __int64 uileaderSize = (unsigned __int64)aligned - (unsigned __int64)pcurr;
+            if (uileaderSize - 1 <= 0x17)
             {
                 aligned += auiAlignment;
-                leader += auiAlignment;
+                uileaderSize += auiAlignment;
             }
             score += aligned;
-            if (score <= blockEnd && (leader - score + blockEnd) < maxScore)
+            if (score <= uiendAddr && (uileaderSize - score + uiendAddr) < maxScore)
             {
-                best = node;
-                bestStart = start;
-                bestLeader = leader;
-                bestAligned = aligned;
-                bestEnd = blockEnd;
-                bestScore = score;
+                pbest = pcurr;
+                uibestSize = uicurrSize;
+                uibestLeaderSize = uileaderSize;
+                uibestResultAddr = aligned;
+                uibestEndAddr = uiendAddr;
+                uibestTrailerAddr = score;
             }
-            node = node->pRight;
+            pcurr = pcurr->pRight;
             score = auiSize;
-        } while (node != apList);
+        } while (pcurr != apList);
 
-        aruiBlockToUseSize = bestStart;
-        aruiLeaderSize = bestLeader;
-        aruiResultAddr = bestAligned;
-        aruiEndAddr = bestEnd;
-        aruiTrailerAddr = bestScore;
+        aruiBlockToUseSize = uibestSize;
+        aruiLeaderSize = uibestLeaderSize;
+        aruiResultAddr = uibestResultAddr;
+        aruiEndAddr = uibestEndAddr;
+        aruiTrailerAddr = uibestTrailerAddr;
     }
 
-    return best;
+    return pbest;
 }
 }   // namespace ns_CompactingStore_Store_GetBestScoredBlockFromList
 

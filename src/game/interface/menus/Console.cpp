@@ -441,20 +441,20 @@ bool GetNextWord(const char** arpInput, char* apOutput, const char* apDelimiters
 {
     while (abSkipWhitespace && BSStringUtilities_IsWhitespace(**arpInput))
         ++*arpInput;
-    const char* found = strpbrk(*arpInput, apDelimiters);
-    if (apEnd && (apEnd < found || !found))
-        found = apEnd;
+    const char* pend = strpbrk(*arpInput, apDelimiters);
+    if (apEnd && (apEnd < pend || !pend))
+        pend = apEnd;
     int length;
-    if (found)
-        length = (int)(found - *arpInput);
+    if (pend)
+        length = (int)(pend - *arpInput);
     else
         length = (int)strlen(*arpInput);
-    int count = length > 0x3ff ? 0x3ff : (length < 0 ? 0 : length);
-    int64_t n = count;
+    int ilength = length > 0x3ff ? 0x3ff : (length < 0 ? 0 : length);
+    int64_t n = ilength;
     strncpy_s(apOutput, n + 1, *arpInput, n);
     apOutput[n] = 0;
-    *arpInput = found ? found + 1 : *arpInput + n;
-    return found || count > 0;
+    *arpInput = pend ? pend + 1 : *arpInput + n;
+    return pend || ilength > 0;
 }
 }   // namespace ns_GetNextWord
 
@@ -3692,10 +3692,10 @@ struct BSPathingLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void BSPathingLocationArray::BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathingLocation* item = &static_cast<BSPathingLocation*>(data)[aiStartIndex];
+    BSPathingLocation* ploc = &static_cast<BSPathingLocation*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->ConsoleHotkey_dtor();
-        ++item;
+        ploc->ConsoleHotkey_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_DestructItems
@@ -3720,10 +3720,10 @@ struct BSPathingLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void BSPathingLocationArray::BSTArray_ConsoleMacro_BSTArrayHeapAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathingLocation* item = &static_cast<BSPathingLocation*>(data)[aiStartIndex];
+    BSPathingLocation* ploc = &static_cast<BSPathingLocation*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->ConsoleMacro_dtor();
-        ++item;
+        ploc->ConsoleMacro_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_DestructItems

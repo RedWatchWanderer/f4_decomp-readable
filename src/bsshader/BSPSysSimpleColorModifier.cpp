@@ -721,26 +721,26 @@ enum BSVisitControl { kContinue = 0, kStop = 1 };
 
 template <class F> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, F& visitor)
 {
-    BSVisitControl eResult = kContinue;
+    BSVisitControl econtrol = kContinue;
     if (apAVObject)
     {
-        BSGeometry* pGeometry = apAVObject->IsGeometry();
-        if (pGeometry)
+        BSGeometry* pgeom = apAVObject->IsGeometry();
+        if (pgeom)
         {
-            eResult = visitor(pGeometry);
+            econtrol = visitor(pgeom);
         }
         else
         {
-            NiNode* pNode = apAVObject->IsNode();
-            if (pNode)
+            NiNode* pnode = apAVObject->IsNode();
+            if (pnode)
             {
-                unsigned int uiCount = pNode->m_kChildren.GetSize();
-                for (unsigned int i = 0; i < uiCount && eResult != kStop; ++i)
-                    eResult = TraverseScenegraphGeometries(pNode->m_kChildren.GetAt(i), visitor);
+                unsigned int icount = pnode->m_kChildren.GetSize();
+                for (unsigned int i = 0; i < icount && econtrol != kStop; ++i)
+                    econtrol = TraverseScenegraphGeometries(pnode->m_kChildren.GetAt(i), visitor);
             }
         }
     }
-    return eResult;
+    return econtrol;
 }
 }
 
@@ -775,9 +775,9 @@ void BSShaderProperty_SetMaterial(Inner* inner, void* value, bool flag);
 // Runs BSShaderProperty_SetMaterial on the source's inner object (+0x138) when there is one; answers 0.
 uint32_t CreateUniqueMaterialFunctor_operator_call(void* unused, Source* apGeometry)
 {
-    Inner* inner = apGeometry->inner;
-    if (inner) {
-        BSShaderProperty_SetMaterial(inner, inner->value, true);
+    Inner* pprop = apGeometry->inner;
+    if (pprop) {
+        BSShaderProperty_SetMaterial(pprop, pprop->value, true);
     }
     return BSVisit::Continue;
 }

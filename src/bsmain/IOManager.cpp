@@ -164,19 +164,19 @@ inline uint64_t Outstanding(uint32_t pauses, uint32_t resumes)
 // src: PC_PDB_2019 0x141ca2280
 bool BSTaskThread::Pause()
 {
-    SpinWait spin; // Q14: declared before the first read
-    long long oldValue = PauseResumeRequest.value;
-    uint32_t pauses = (uint32_t)oldValue + 1;
-    uint32_t resumes = (uint32_t)((uint64_t)oldValue >> 32);
-    long long current = PauseResumeRequest.CompareSwap((oldValue & 0xffffffff00000000ULL) | pauses, oldValue);
-    while (current != oldValue) {
-        oldValue = current;
-        pauses = (uint32_t)oldValue + 1;
-        resumes = (uint32_t)((uint64_t)oldValue >> 32);
-        spin.Wait();
-        current = PauseResumeRequest.CompareSwap((oldValue & 0xffffffff00000000ULL) | pauses, oldValue);
+    SpinWait sleeper; // Q14: declared before the first read
+    long long val = PauseResumeRequest.value;
+    uint32_t paused = (uint32_t)val + 1;
+    uint32_t resumes = (uint32_t)((uint64_t)val >> 32);
+    long long witness = PauseResumeRequest.CompareSwap((val & 0xffffffff00000000ULL) | paused, val);
+    while (witness != val) {
+        val = witness;
+        paused = (uint32_t)val + 1;
+        resumes = (uint32_t)((uint64_t)val >> 32);
+        sleeper.Wait();
+        witness = PauseResumeRequest.CompareSwap((val & 0xffffffff00000000ULL) | paused, val);
     }
-    return Outstanding(pauses, resumes) > 1;
+    return Outstanding(paused, resumes) > 1;
 }
 }   // namespace ns_BSTaskThread_Pause
 
@@ -885,15 +885,15 @@ public:
 // src: PC_PDB_2019 0x141ca3340
 bool IOManager::RequeueTask(IOTask* apTask, IO_TASK_PRIORITY aeNewPriority)
 {
-    long eState = apTask->eState;
+    long estate = apTask->eState;
     bool result = false;
 
-    if (eState == 0)
+    if (estate == 0)
     {
         apTask->iKey = (apTask->iKey & 0x00ffffffffffffffULL) + ((unsigned __int64)(unsigned __int8)aeNewPriority << 56);
         result = true;
     }
-    else if (eState <= 1 && _InterlockedCompareExchange(&apTask->eState, 2, eState) == eState)
+    else if (estate <= 1 && _InterlockedCompareExchange(&apTask->eState, 2, estate) == estate)
     {
         RemoveTask(apTask);
         apTask->iKey = (apTask->iKey & 0x00ffffffffffffffULL) + ((unsigned __int64)(unsigned __int8)aeNewPriority << 56);
@@ -956,12 +956,12 @@ public:
 // src: PC_PDB_2019 0x141ca3710
 void IOManager::WaitForTask(IOTask* apTask)
 {
-    unsigned int uiSpins = 0;
+    unsigned int sleeper = 0;
     while (apTask->eState == BS_TASK_STATE_RUNNING || apTask->eState == BS_TASK_STATE_FINISHING) {
         BSTaskManagerWaitAction eAction = BSTASKMANAGER_WAIT_ACTION_WAITING;
         Notify(eAction);
-        if (uiSpins < 10000) {
-            ++uiSpins;
+        if (sleeper < 10000) {
+            ++sleeper;
             Sleep(0);
         } else {
             Sleep(1);
@@ -4848,26 +4848,26 @@ struct Queue
 
 void* Queue::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Next()
 {
-    long read = readIndex;
-    while (read != writeIndex)
+    long i = readIndex;
+    while (i != writeIndex)
     {
-        if (_InterlockedCompareExchange(&readIndex, read + 1, read) == read)
+        if (_InterlockedCompareExchange(&readIndex, i + 1, i) == i)
         {
-            void* item = slots[read & 0x1ff];
-            slots[read & 0x1ff] = 0;
+            void* pelement = slots[i & 0x1ff];
+            slots[i & 0x1ff] = 0;
             _mm_mfence();
-            long clean = cleanIndex;
+            long j = cleanIndex;
             while (slots[cleanIndex & 0x1ff] == 0)
             {
                 if (cleanIndex == readIndex)
                     break;
-                if (_InterlockedCompareExchange(&cleanIndex, clean + 1, clean) != clean)
+                if (_InterlockedCompareExchange(&cleanIndex, j + 1, j) != j)
                     break;
-                clean = cleanIndex;
+                j = cleanIndex;
             }
-            return item;
+            return pelement;
         }
-        read = readIndex;
+        i = readIndex;
     }
     return 0;
 }
@@ -5409,10 +5409,10 @@ struct WorkerCompletionFlag {
 // src: reasoned wait for a worker completion flag with bounded active yielding.
 void WaitForWorkerCompletion(const void *worker) {
   const uint8_t *data = static_cast<const uint8_t *>(worker);
-  uint32_t attempts = 0;
+  uint32_t sleeper = 0;
   while (!reinterpret_cast<const WorkerCompletionFlag *>(data + 0xC8)->ready) {
-    if (attempts < 10000) {
-      ++attempts;
+    if (sleeper < 10000) {
+      ++sleeper;
       Sleep(0);
     } else {
       Sleep(1);

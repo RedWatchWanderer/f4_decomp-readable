@@ -15,9 +15,9 @@ void NiCompUtility::DecompressFloatArray(short const* psSrcArray,
     unsigned int uiSrcCount, float fOffset, float fHalfRange,
     float* pfDestArray, unsigned int uiDestCount)
 {
-    float fScale = fHalfRange * (1.0f / 32767.0f);
+    float multiplicand = fHalfRange * (1.0f / 32767.0f);
     for (unsigned int i = 0; i < uiDestCount; ++i)
-        pfDestArray[i] = (float)psSrcArray[i] * fScale + fOffset;
+        pfDestArray[i] = (float)psSrcArray[i] * multiplicand + fOffset;
 }
 
 // @f4 0x142972200  gamebryo/corelibs/nimain/NiCompUtility.cpp:68

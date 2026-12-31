@@ -406,10 +406,10 @@ struct TESRegionDataGrass_Blend_Object {
 
 extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataSound_Blend(TESRegionDataGrass_Blend_Object* self, void* param)
 {
-    TESRegionDataGrass_Blend_Object* result = self->vtable->func20(self);
-    TESRegionDataGrass_Blend_Vtable* vt = result->vtable;
-    vt->func30(result, param, 2);
-    return result;
+    TESRegionDataGrass_Blend_Object* pdata = self->vtable->func20(self);
+    TESRegionDataGrass_Blend_Vtable* vt = pdata->vtable;
+    vt->func30(pdata, param, 2);
+    return pdata;
 }
 
 // @f4 0x14028fdb0  shared/regions/TESRegionDataSound.cpp:350
@@ -563,15 +563,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSMusicType(FormReference<BGSMusicType>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSMusicType*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSMusicType
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")

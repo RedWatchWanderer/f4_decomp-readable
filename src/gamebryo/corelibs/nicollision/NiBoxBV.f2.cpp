@@ -72,13 +72,13 @@ bool NiBoxBV_BoxSphereTestIntersect(float fTime, BoxShape* boxShape, const Vecto
     // Otherwise compare the squared distance from the box to the center (when not moving) or to the swept segment.
     float fR0;
     float boxV;
-    float boxW;
-    float distanceSquared;
+    float fR2;
+    float fSqrDist;
     float motionX = kV1->x - kV0->x;
     float motionY = kV1->y - kV0->y;
     float motionZ = kV1->z - kV0->z;
     if (motionX == NiPoint3_ZERO.x && motionY == NiPoint3_ZERO.y && motionZ == NiPoint3_ZERO.z) {
-        distanceSquared = NiSqrDistance_Compute_NiPoint3_NiBox(&sphereShape->sphere.center, box, &fR0, &boxV, &boxW);
+        fSqrDist = NiSqrDistance_Compute_NiPoint3_NiBox(&sphereShape->sphere.center, box, &fR0, &boxV, &fR2);
     } else {
         Segment kSeg;
         kSeg.origin.x = centerX;
@@ -88,10 +88,10 @@ bool NiBoxBV_BoxSphereTestIntersect(float fTime, BoxShape* boxShape, const Vecto
         kSeg.direction.y = motionY * fTime;
         kSeg.direction.z = motionZ * fTime;
         float fS;
-        distanceSquared = NiSqrDistance_Compute_NiSegment_NiBox(&kSeg, box, &fS, &fR0, &boxV, &boxW);
+        fSqrDist = NiSqrDistance_Compute_NiSegment_NiBox(&kSeg, box, &fS, &fR0, &boxV, &fR2);
     }
     float radius = sphereShape->sphere.radius;
-    return radius * radius >= distanceSquared;
+    return radius * radius >= fSqrDist;
 }
 }   // namespace ns_NiBoxBV_BoxSphereTestIntersect
 
@@ -194,45 +194,45 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     const float* extent0 = box0.GetExtents();
     const float* extent1 = box1.GetExtents();
 
-    NiPoint3 relativeVelocity;      // of the second box, seen from the first
-    NiPoint3 startOffset;           // from the first centre to the second, now
-    NiPoint3 endOffset;             // the same at fTime
+    NiPoint3 W;      // of the second box, seen from the first
+    NiPoint3 D0;           // from the first centre to the second, now
+    NiPoint3 D1;             // the same at fTime
     float axisDot[3][3];            // each axis of the first box with each axis of the second
     float absAxisDot[3][3];
-    float startAlong[3];            // the start offset along each axis of the first box
+    float AD0[3];            // the start offset along each axis of the first box
     float endAlong[3];              // the end offset along each axis of the first box
-    float radius0;
-    float radius1;
-    float distance;
-    float reach;
+    float R0;
+    float R1;
+    float R;
+    float R01;
 
-    relativeVelocity = kV1;
-    relativeVelocity -= kV0;
-    startOffset = box1.GetCenter();
-    startOffset -= box0.GetCenter();
-    endOffset = relativeVelocity;
-    endOffset *= fTime;
-    endOffset += startOffset;
+    W = kV1;
+    W -= kV0;
+    D0 = box1.GetCenter();
+    D0 -= box0.GetCenter();
+    D1 = W;
+    D1 *= fTime;
+    D1 += D0;
 
     // The first box's first axis.
     axisDot[0][0] = axes0[0].Dot(axes1[0]);
     axisDot[0][1] = axes0[0].Dot(axes1[1]);
     axisDot[0][2] = axes0[0].Dot(axes1[2]);
-    startAlong[0] = axes0[0].Dot(startOffset);
-    endAlong[0] = axes0[0].Dot(endOffset);
+    AD0[0] = axes0[0].Dot(D0);
+    endAlong[0] = axes0[0].Dot(D1);
     absAxisDot[0][0] = NiAbs(axisDot[0][0]);
     absAxisDot[0][1] = NiAbs(axisDot[0][1]);
     absAxisDot[0][2] = NiAbs(axisDot[0][2]);
-    radius1 = (extent1[0] * absAxisDot[0][0]) + (extent1[1] * absAxisDot[0][1]) + (extent1[2] * absAxisDot[0][2]);
-    reach = extent0[0] + radius1;
-    if (startAlong[0] > reach)
+    R1 = (extent1[0] * absAxisDot[0][0]) + (extent1[1] * absAxisDot[0][1]) + (extent1[2] * absAxisDot[0][2]);
+    R01 = extent0[0] + R1;
+    if (AD0[0] > R01)
     {
-        if (endAlong[0] > reach)
+        if (endAlong[0] > R01)
             return false;
     }
-    else if (startAlong[0] < -reach)
+    else if (AD0[0] < -R01)
     {
-        if (endAlong[0] < -reach)
+        if (endAlong[0] < -R01)
             return false;
     }
 
@@ -240,21 +240,21 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     axisDot[1][0] = axes0[1].Dot(axes1[0]);
     axisDot[1][1] = axes0[1].Dot(axes1[1]);
     axisDot[1][2] = axes0[1].Dot(axes1[2]);
-    startAlong[1] = axes0[1].Dot(startOffset);
-    endAlong[1] = axes0[1].Dot(endOffset);
+    AD0[1] = axes0[1].Dot(D0);
+    endAlong[1] = axes0[1].Dot(D1);
     absAxisDot[1][0] = NiAbs(axisDot[1][0]);
     absAxisDot[1][1] = NiAbs(axisDot[1][1]);
     absAxisDot[1][2] = NiAbs(axisDot[1][2]);
-    radius1 = (extent1[0] * absAxisDot[1][0]) + (extent1[1] * absAxisDot[1][1]) + (extent1[2] * absAxisDot[1][2]);
-    reach = extent0[1] + radius1;
-    if (startAlong[1] > reach)
+    R1 = (extent1[0] * absAxisDot[1][0]) + (extent1[1] * absAxisDot[1][1]) + (extent1[2] * absAxisDot[1][2]);
+    R01 = extent0[1] + R1;
+    if (AD0[1] > R01)
     {
-        if (endAlong[1] > reach)
+        if (endAlong[1] > R01)
             return false;
     }
-    else if (startAlong[1] < -reach)
+    else if (AD0[1] < -R01)
     {
-        if (endAlong[1] < -reach)
+        if (endAlong[1] < -R01)
             return false;
     }
 
@@ -262,283 +262,283 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     axisDot[2][0] = axes0[2].Dot(axes1[0]);
     axisDot[2][1] = axes0[2].Dot(axes1[1]);
     axisDot[2][2] = axes0[2].Dot(axes1[2]);
-    startAlong[2] = axes0[2].Dot(startOffset);
-    endAlong[2] = axes0[2].Dot(endOffset);
+    AD0[2] = axes0[2].Dot(D0);
+    endAlong[2] = axes0[2].Dot(D1);
     absAxisDot[2][0] = NiAbs(axisDot[2][0]);
     absAxisDot[2][1] = NiAbs(axisDot[2][1]);
     absAxisDot[2][2] = NiAbs(axisDot[2][2]);
-    radius1 = (extent1[0] * absAxisDot[2][0]) + (extent1[1] * absAxisDot[2][1]) + (extent1[2] * absAxisDot[2][2]);
-    reach = extent0[2] + radius1;
-    if (startAlong[2] > reach)
+    R1 = (extent1[0] * absAxisDot[2][0]) + (extent1[1] * absAxisDot[2][1]) + (extent1[2] * absAxisDot[2][2]);
+    R01 = extent0[2] + R1;
+    if (AD0[2] > R01)
     {
-        if (endAlong[2] > reach)
+        if (endAlong[2] > R01)
             return false;
     }
-    else if (startAlong[2] < -reach)
+    else if (AD0[2] < -R01)
     {
-        if (endAlong[2] < -reach)
+        if (endAlong[2] < -R01)
             return false;
     }
 
     // The second box's first axis. The end distance is only worked out when the start distance is outside.
-    radius0 = (extent0[0] * absAxisDot[0][0]) + (extent0[1] * absAxisDot[1][0]) + (extent0[2] * absAxisDot[2][0]);
-    distance = axes1[0].Dot(startOffset);
-    reach = radius0 + extent1[0];
-    if (distance > reach)
+    R0 = (extent0[0] * absAxisDot[0][0]) + (extent0[1] * absAxisDot[1][0]) + (extent0[2] * absAxisDot[2][0]);
+    R = axes1[0].Dot(D0);
+    R01 = R0 + extent1[0];
+    if (R > R01)
     {
-        if (axes1[0].Dot(endOffset) > reach)
+        if (axes1[0].Dot(D1) > R01)
             return false;
     }
-    else if (distance < -reach)
+    else if (R < -R01)
     {
-        if (axes1[0].Dot(endOffset) < -reach)
+        if (axes1[0].Dot(D1) < -R01)
             return false;
     }
 
     // The second box's second axis.
-    radius0 = (extent0[0] * absAxisDot[0][1]) + (extent0[1] * absAxisDot[1][1]) + (extent0[2] * absAxisDot[2][1]);
-    distance = axes1[1].Dot(startOffset);
-    reach = radius0 + extent1[1];
-    if (distance > reach)
+    R0 = (extent0[0] * absAxisDot[0][1]) + (extent0[1] * absAxisDot[1][1]) + (extent0[2] * absAxisDot[2][1]);
+    R = axes1[1].Dot(D0);
+    R01 = R0 + extent1[1];
+    if (R > R01)
     {
-        if (axes1[1].Dot(endOffset) > reach)
+        if (axes1[1].Dot(D1) > R01)
             return false;
     }
-    else if (distance < -reach)
+    else if (R < -R01)
     {
-        if (axes1[1].Dot(endOffset) < -reach)
+        if (axes1[1].Dot(D1) < -R01)
             return false;
     }
 
     // The second box's third axis.
-    radius0 = (extent0[0] * absAxisDot[0][2]) + (extent0[1] * absAxisDot[1][2]) + (extent0[2] * absAxisDot[2][2]);
-    distance = axes1[2].Dot(startOffset);
-    reach = radius0 + extent1[2];
-    if (distance > reach)
+    R0 = (extent0[0] * absAxisDot[0][2]) + (extent0[1] * absAxisDot[1][2]) + (extent0[2] * absAxisDot[2][2]);
+    R = axes1[2].Dot(D0);
+    R01 = R0 + extent1[2];
+    if (R > R01)
     {
-        if (axes1[2].Dot(endOffset) > reach)
+        if (axes1[2].Dot(D1) > R01)
             return false;
     }
-    else if (distance < -reach)
+    else if (R < -R01)
     {
-        if (axes1[2].Dot(endOffset) < -reach)
+        if (axes1[2].Dot(D1) < -R01)
             return false;
     }
 
     // The nine cross products of one axis from each box.
     // First axis of the first box with the first axis of the second.
-    radius0 = (extent0[1] * absAxisDot[2][0]) + (extent0[2] * absAxisDot[1][0]);
-    radius1 = (extent1[1] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][1]);
-    distance = (startAlong[2] * axisDot[1][0]) - (startAlong[1] * axisDot[2][0]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R0 = (extent0[1] * absAxisDot[2][0]) + (extent0[2] * absAxisDot[1][0]);
+    R1 = (extent1[1] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][1]);
+    R = (AD0[2] * axisDot[1][0]) - (AD0[1] * axisDot[2][0]);
+    R01 = R0 + R1;
+    if (R > R01)
     {
-        if ((endAlong[2] * axisDot[1][0]) - (endAlong[1] * axisDot[2][0]) > reach)
+        if ((endAlong[2] * axisDot[1][0]) - (endAlong[1] * axisDot[2][0]) > R01)
             return false;
     }
-    else if (distance < -reach)
+    else if (R < -R01)
     {
-        if ((endAlong[2] * axisDot[1][0]) - (endAlong[1] * axisDot[2][0]) < -reach)
+        if ((endAlong[2] * axisDot[1][0]) - (endAlong[1] * axisDot[2][0]) < -R01)
             return false;
     }
 
     // First with second.
-    radius0 = (extent0[1] * absAxisDot[2][1]) + (extent0[2] * absAxisDot[1][1]);
-    radius1 = (extent1[0] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][0]);
-    distance = (startAlong[2] * axisDot[1][1]) - (startAlong[1] * axisDot[2][1]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R0 = (extent0[1] * absAxisDot[2][1]) + (extent0[2] * absAxisDot[1][1]);
+    R1 = (extent1[0] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][0]);
+    R = (AD0[2] * axisDot[1][1]) - (AD0[1] * axisDot[2][1]);
+    R01 = R0 + R1;
+    if (R > R01)
     {
-        if ((endAlong[2] * axisDot[1][1]) - (endAlong[1] * axisDot[2][1]) > reach)
+        if ((endAlong[2] * axisDot[1][1]) - (endAlong[1] * axisDot[2][1]) > R01)
             return false;
     }
-    else if (distance < -reach)
+    else if (R < -R01)
     {
-        if ((endAlong[2] * axisDot[1][1]) - (endAlong[1] * axisDot[2][1]) < -reach)
+        if ((endAlong[2] * axisDot[1][1]) - (endAlong[1] * axisDot[2][1]) < -R01)
             return false;
     }
 
     // First with third.
-    radius0 = (extent0[1] * absAxisDot[2][2]) + (extent0[2] * absAxisDot[1][2]);
-    radius1 = (extent1[0] * absAxisDot[0][1]) + (extent1[1] * absAxisDot[0][0]);
-    distance = (startAlong[2] * axisDot[1][2]) - (startAlong[1] * axisDot[2][2]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R0 = (extent0[1] * absAxisDot[2][2]) + (extent0[2] * absAxisDot[1][2]);
+    R1 = (extent1[0] * absAxisDot[0][1]) + (extent1[1] * absAxisDot[0][0]);
+    R = (AD0[2] * axisDot[1][2]) - (AD0[1] * axisDot[2][2]);
+    R01 = R0 + R1;
+    if (R > R01)
     {
-        if ((endAlong[2] * axisDot[1][2]) - (endAlong[1] * axisDot[2][2]) > reach)
+        if ((endAlong[2] * axisDot[1][2]) - (endAlong[1] * axisDot[2][2]) > R01)
             return false;
     }
-    else if (distance < -reach)
+    else if (R < -R01)
     {
-        if ((endAlong[2] * axisDot[1][2]) - (endAlong[1] * axisDot[2][2]) < -reach)
+        if ((endAlong[2] * axisDot[1][2]) - (endAlong[1] * axisDot[2][2]) < -R01)
             return false;
     }
 
     // Second with first.
-    radius0 = (extent0[0] * absAxisDot[2][0]) + (extent0[2] * absAxisDot[0][0]);
-    radius1 = (extent1[1] * absAxisDot[1][2]) + (extent1[2] * absAxisDot[1][1]);
-    distance = (startAlong[0] * axisDot[2][0]) - (startAlong[2] * axisDot[0][0]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R0 = (extent0[0] * absAxisDot[2][0]) + (extent0[2] * absAxisDot[0][0]);
+    R1 = (extent1[1] * absAxisDot[1][2]) + (extent1[2] * absAxisDot[1][1]);
+    R = (AD0[0] * axisDot[2][0]) - (AD0[2] * axisDot[0][0]);
+    R01 = R0 + R1;
+    if (R > R01)
     {
-        if ((endAlong[0] * axisDot[2][0]) - (endAlong[2] * axisDot[0][0]) > reach)
+        if ((endAlong[0] * axisDot[2][0]) - (endAlong[2] * axisDot[0][0]) > R01)
             return false;
     }
-    else if (distance < -reach)
+    else if (R < -R01)
     {
-        if ((endAlong[0] * axisDot[2][0]) - (endAlong[2] * axisDot[0][0]) < -reach)
+        if ((endAlong[0] * axisDot[2][0]) - (endAlong[2] * axisDot[0][0]) < -R01)
             return false;
     }
 
     // Second with second.
-    radius0 = (extent0[0] * absAxisDot[2][1]) + (extent0[2] * absAxisDot[0][1]);
-    radius1 = (extent1[0] * absAxisDot[1][2]) + (extent1[2] * absAxisDot[1][0]);
-    distance = (startAlong[0] * axisDot[2][1]) - (startAlong[2] * axisDot[0][1]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R0 = (extent0[0] * absAxisDot[2][1]) + (extent0[2] * absAxisDot[0][1]);
+    R1 = (extent1[0] * absAxisDot[1][2]) + (extent1[2] * absAxisDot[1][0]);
+    R = (AD0[0] * axisDot[2][1]) - (AD0[2] * axisDot[0][1]);
+    R01 = R0 + R1;
+    if (R > R01)
     {
-        if ((endAlong[0] * axisDot[2][1]) - (endAlong[2] * axisDot[0][1]) > reach)
+        if ((endAlong[0] * axisDot[2][1]) - (endAlong[2] * axisDot[0][1]) > R01)
             return false;
     }
-    else if (distance < -reach)
+    else if (R < -R01)
     {
-        if ((endAlong[0] * axisDot[2][1]) - (endAlong[2] * axisDot[0][1]) < -reach)
+        if ((endAlong[0] * axisDot[2][1]) - (endAlong[2] * axisDot[0][1]) < -R01)
             return false;
     }
 
     // Second with third.
-    radius0 = (extent0[0] * absAxisDot[2][2]) + (extent0[2] * absAxisDot[0][2]);
-    radius1 = (extent1[0] * absAxisDot[1][1]) + (extent1[1] * absAxisDot[1][0]);
-    distance = (startAlong[0] * axisDot[2][2]) - (startAlong[2] * axisDot[0][2]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R0 = (extent0[0] * absAxisDot[2][2]) + (extent0[2] * absAxisDot[0][2]);
+    R1 = (extent1[0] * absAxisDot[1][1]) + (extent1[1] * absAxisDot[1][0]);
+    R = (AD0[0] * axisDot[2][2]) - (AD0[2] * axisDot[0][2]);
+    R01 = R0 + R1;
+    if (R > R01)
     {
-        if ((endAlong[0] * axisDot[2][2]) - (endAlong[2] * axisDot[0][2]) > reach)
+        if ((endAlong[0] * axisDot[2][2]) - (endAlong[2] * axisDot[0][2]) > R01)
             return false;
     }
-    else if (distance < -reach)
+    else if (R < -R01)
     {
-        if ((endAlong[0] * axisDot[2][2]) - (endAlong[2] * axisDot[0][2]) < -reach)
+        if ((endAlong[0] * axisDot[2][2]) - (endAlong[2] * axisDot[0][2]) < -R01)
             return false;
     }
 
     // Third with first.
-    radius0 = (extent0[0] * absAxisDot[1][0]) + (extent0[1] * absAxisDot[0][0]);
-    radius1 = (extent1[1] * absAxisDot[2][2]) + (extent1[2] * absAxisDot[2][1]);
-    distance = (startAlong[1] * axisDot[0][0]) - (startAlong[0] * axisDot[1][0]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R0 = (extent0[0] * absAxisDot[1][0]) + (extent0[1] * absAxisDot[0][0]);
+    R1 = (extent1[1] * absAxisDot[2][2]) + (extent1[2] * absAxisDot[2][1]);
+    R = (AD0[1] * axisDot[0][0]) - (AD0[0] * axisDot[1][0]);
+    R01 = R0 + R1;
+    if (R > R01)
     {
-        if ((endAlong[1] * axisDot[0][0]) - (endAlong[0] * axisDot[1][0]) > reach)
+        if ((endAlong[1] * axisDot[0][0]) - (endAlong[0] * axisDot[1][0]) > R01)
             return false;
     }
-    else if (distance < -reach)
+    else if (R < -R01)
     {
-        if ((endAlong[1] * axisDot[0][0]) - (endAlong[0] * axisDot[1][0]) < -reach)
+        if ((endAlong[1] * axisDot[0][0]) - (endAlong[0] * axisDot[1][0]) < -R01)
             return false;
     }
 
     // Third with second.
-    radius0 = (extent0[0] * absAxisDot[1][1]) + (extent0[1] * absAxisDot[0][1]);
-    radius1 = (extent1[0] * absAxisDot[2][2]) + (extent1[2] * absAxisDot[2][0]);
-    distance = (startAlong[1] * axisDot[0][1]) - (startAlong[0] * axisDot[1][1]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R0 = (extent0[0] * absAxisDot[1][1]) + (extent0[1] * absAxisDot[0][1]);
+    R1 = (extent1[0] * absAxisDot[2][2]) + (extent1[2] * absAxisDot[2][0]);
+    R = (AD0[1] * axisDot[0][1]) - (AD0[0] * axisDot[1][1]);
+    R01 = R0 + R1;
+    if (R > R01)
     {
-        if ((endAlong[1] * axisDot[0][1]) - (endAlong[0] * axisDot[1][1]) > reach)
+        if ((endAlong[1] * axisDot[0][1]) - (endAlong[0] * axisDot[1][1]) > R01)
             return false;
     }
-    else if (distance < -reach)
+    else if (R < -R01)
     {
-        if ((endAlong[1] * axisDot[0][1]) - (endAlong[0] * axisDot[1][1]) < -reach)
+        if ((endAlong[1] * axisDot[0][1]) - (endAlong[0] * axisDot[1][1]) < -R01)
             return false;
     }
 
     // Third with third.
-    radius0 = (extent0[0] * absAxisDot[1][2]) + (extent0[1] * absAxisDot[0][2]);
-    radius1 = (extent1[0] * absAxisDot[2][1]) + (extent1[1] * absAxisDot[2][0]);
-    distance = (startAlong[1] * axisDot[0][2]) - (startAlong[0] * axisDot[1][2]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R0 = (extent0[0] * absAxisDot[1][2]) + (extent0[1] * absAxisDot[0][2]);
+    R1 = (extent1[0] * absAxisDot[2][1]) + (extent1[1] * absAxisDot[2][0]);
+    R = (AD0[1] * axisDot[0][2]) - (AD0[0] * axisDot[1][2]);
+    R01 = R0 + R1;
+    if (R > R01)
     {
-        if ((endAlong[1] * axisDot[0][2]) - (endAlong[0] * axisDot[1][2]) > reach)
+        if ((endAlong[1] * axisDot[0][2]) - (endAlong[0] * axisDot[1][2]) > R01)
             return false;
     }
-    else if (distance < -reach)
+    else if (R < -R01)
     {
-        if ((endAlong[1] * axisDot[0][2]) - (endAlong[0] * axisDot[1][2]) < -reach)
+        if ((endAlong[1] * axisDot[0][2]) - (endAlong[0] * axisDot[1][2]) < -R01)
             return false;
     }
 
     // No fixed axis separates the boxes. Seen along the relative motion they can still pass beside each other,
     // so test the six axes made of the velocity crossed with each box axis.
-    NiPoint3 velocityCrossOffset = relativeVelocity.Cross(startOffset);
+    NiPoint3 kWxD0 = W.Cross(D0);
     float velocityAlong0[3], velocityAlong1[3];
 
     // The velocity crossed with the first box's first axis.
-    velocityAlong0[1] = relativeVelocity.Dot(axes0[1]);
-    velocityAlong0[2] = relativeVelocity.Dot(axes0[2]);
-    distance = NiAbs(axes0[0].Dot(velocityCrossOffset));
-    radius0 = extent0[1] * NiAbs(velocityAlong0[2]) + extent0[2] * NiAbs(velocityAlong0[1]);
-    radius1 = extent1[0] * NiAbs(axisDot[1][0] * velocityAlong0[2] - axisDot[2][0] * velocityAlong0[1]) +
+    velocityAlong0[1] = W.Dot(axes0[1]);
+    velocityAlong0[2] = W.Dot(axes0[2]);
+    R = NiAbs(axes0[0].Dot(kWxD0));
+    R0 = extent0[1] * NiAbs(velocityAlong0[2]) + extent0[2] * NiAbs(velocityAlong0[1]);
+    R1 = extent1[0] * NiAbs(axisDot[1][0] * velocityAlong0[2] - axisDot[2][0] * velocityAlong0[1]) +
         extent1[1] * NiAbs(axisDot[1][1] * velocityAlong0[2] - axisDot[2][1] * velocityAlong0[1]) +
         extent1[2] * NiAbs(axisDot[1][2] * velocityAlong0[2] - axisDot[2][2] * velocityAlong0[1]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R01 = R0 + R1;
+    if (R > R01)
         return false;
 
     // With the first box's second axis.
-    velocityAlong0[0] = relativeVelocity.Dot(axes0[0]);
-    distance = NiAbs(axes0[1].Dot(velocityCrossOffset));
-    radius0 = extent0[2] * NiAbs(velocityAlong0[0]) + extent0[0] * NiAbs(velocityAlong0[2]);
-    radius1 = extent1[0] * NiAbs(axisDot[2][0] * velocityAlong0[0] - axisDot[0][0] * velocityAlong0[2]) +
+    velocityAlong0[0] = W.Dot(axes0[0]);
+    R = NiAbs(axes0[1].Dot(kWxD0));
+    R0 = extent0[2] * NiAbs(velocityAlong0[0]) + extent0[0] * NiAbs(velocityAlong0[2]);
+    R1 = extent1[0] * NiAbs(axisDot[2][0] * velocityAlong0[0] - axisDot[0][0] * velocityAlong0[2]) +
         extent1[1] * NiAbs(axisDot[2][1] * velocityAlong0[0] - axisDot[0][1] * velocityAlong0[2]) +
         extent1[2] * NiAbs(axisDot[2][2] * velocityAlong0[0] - axisDot[0][2] * velocityAlong0[2]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R01 = R0 + R1;
+    if (R > R01)
         return false;
 
     // With the first box's third axis.
-    distance = NiAbs(axes0[2].Dot(velocityCrossOffset));
-    radius0 = extent0[0] * NiAbs(velocityAlong0[1]) + extent0[1] * NiAbs(velocityAlong0[0]);
-    radius1 = extent1[0] * NiAbs(axisDot[0][0] * velocityAlong0[1] - axisDot[1][0] * velocityAlong0[0]) +
+    R = NiAbs(axes0[2].Dot(kWxD0));
+    R0 = extent0[0] * NiAbs(velocityAlong0[1]) + extent0[1] * NiAbs(velocityAlong0[0]);
+    R1 = extent1[0] * NiAbs(axisDot[0][0] * velocityAlong0[1] - axisDot[1][0] * velocityAlong0[0]) +
         extent1[1] * NiAbs(axisDot[0][1] * velocityAlong0[1] - axisDot[1][1] * velocityAlong0[0]) +
         extent1[2] * NiAbs(axisDot[0][2] * velocityAlong0[1] - axisDot[1][2] * velocityAlong0[0]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R01 = R0 + R1;
+    if (R > R01)
         return false;
 
     // With the second box's first axis.
-    velocityAlong1[1] = relativeVelocity.Dot(axes1[1]);
-    velocityAlong1[2] = relativeVelocity.Dot(axes1[2]);
-    distance = NiAbs(axes1[0].Dot(velocityCrossOffset));
-    radius0 = extent0[0] * NiAbs(axisDot[0][1] * velocityAlong1[2] - axisDot[0][2] * velocityAlong1[1]) +
+    velocityAlong1[1] = W.Dot(axes1[1]);
+    velocityAlong1[2] = W.Dot(axes1[2]);
+    R = NiAbs(axes1[0].Dot(kWxD0));
+    R0 = extent0[0] * NiAbs(axisDot[0][1] * velocityAlong1[2] - axisDot[0][2] * velocityAlong1[1]) +
         extent0[1] * NiAbs(axisDot[1][1] * velocityAlong1[2] - axisDot[1][2] * velocityAlong1[1]) +
         extent0[2] * NiAbs(axisDot[2][1] * velocityAlong1[2] - axisDot[2][2] * velocityAlong1[1]);
-    radius1 = extent1[1] * NiAbs(velocityAlong1[2]) + extent1[2] * NiAbs(velocityAlong1[1]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R1 = extent1[1] * NiAbs(velocityAlong1[2]) + extent1[2] * NiAbs(velocityAlong1[1]);
+    R01 = R0 + R1;
+    if (R > R01)
         return false;
 
     // With the second box's second axis.
-    velocityAlong1[0] = relativeVelocity.Dot(axes1[0]);
-    distance = NiAbs(axes1[1].Dot(velocityCrossOffset));
-    radius0 = extent0[0] * NiAbs(axisDot[0][2] * velocityAlong1[0] - axisDot[0][0] * velocityAlong1[2]) +
+    velocityAlong1[0] = W.Dot(axes1[0]);
+    R = NiAbs(axes1[1].Dot(kWxD0));
+    R0 = extent0[0] * NiAbs(axisDot[0][2] * velocityAlong1[0] - axisDot[0][0] * velocityAlong1[2]) +
         extent0[1] * NiAbs(axisDot[1][2] * velocityAlong1[0] - axisDot[1][0] * velocityAlong1[2]) +
         extent0[2] * NiAbs(axisDot[2][2] * velocityAlong1[0] - axisDot[2][0] * velocityAlong1[2]);
-    radius1 = extent1[2] * NiAbs(velocityAlong1[0]) + extent1[0] * NiAbs(velocityAlong1[2]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R1 = extent1[2] * NiAbs(velocityAlong1[0]) + extent1[0] * NiAbs(velocityAlong1[2]);
+    R01 = R0 + R1;
+    if (R > R01)
         return false;
 
     // With the second box's third axis.
-    distance = NiAbs(axes1[2].Dot(velocityCrossOffset));
-    radius0 = extent0[0] * NiAbs(axisDot[0][0] * velocityAlong1[1] - axisDot[0][1] * velocityAlong1[0]) +
+    R = NiAbs(axes1[2].Dot(kWxD0));
+    R0 = extent0[0] * NiAbs(axisDot[0][0] * velocityAlong1[1] - axisDot[0][1] * velocityAlong1[0]) +
         extent0[1] * NiAbs(axisDot[1][0] * velocityAlong1[1] - axisDot[1][1] * velocityAlong1[0]) +
         extent0[2] * NiAbs(axisDot[2][0] * velocityAlong1[1] - axisDot[2][1] * velocityAlong1[0]);
-    radius1 = extent1[0] * NiAbs(velocityAlong1[1]) + extent1[1] * NiAbs(velocityAlong1[0]);
-    reach = radius0 + radius1;
-    if (distance > reach)
+    R1 = extent1[0] * NiAbs(velocityAlong1[1]) + extent1[1] * NiAbs(velocityAlong1[0]);
+    R01 = R0 + R1;
+    if (R > R01)
         return false;
 
     return true;
@@ -719,239 +719,239 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     const float* extents = box.GetExtents();
 
     // the triangle's velocity as seen from the box
-    NiPoint3 relativeVelocity = kV1;
-    relativeVelocity -= kV0;
+    NiPoint3 W = kV1;
+    W -= kV0;
 
     // two edges from the first corner, their normal, and the first corner seen from the box's centre
-    NiPoint3 offset;
-    NiPoint3 edges[2];
+    NiPoint3 D;
+    NiPoint3 E[2];
     NiPoint3 normal;
-    edges[0] = kVert1;
-    edges[0] -= kVert0;
-    edges[1] = kVert2;
-    edges[1] -= kVert0;
-    normal = edges[0].Cross(edges[1]);
-    offset = kVert0;
-    offset -= box.GetCenter();
+    E[0] = kVert1;
+    E[0] -= kVert0;
+    E[1] = kVert2;
+    E[1] -= kVert0;
+    normal = E[0].Cross(E[1]);
+    D = kVert0;
+    D -= box.GetCenter();
 
     // the triangle's normal
     float axis0Normal = axes[0].Dot(normal);
     float axis1Normal = axes[1].Dot(normal);
     float axis2Normal = axes[2].Dot(normal);
     float radius = NiAbs(extents[0] * axis0Normal) + NiAbs(extents[1] * axis1Normal) + NiAbs(extents[2] * axis2Normal);
-    float normalOffset = normal.Dot(offset);
+    float normalOffset = normal.Dot(D);
     {
         if ((normalOffset) > (radius))
         {
-            if ((normalOffset) + ((fTime) * (normal).Dot(relativeVelocity)) > (radius))
+            if ((normalOffset) + ((fTime) * (normal).Dot(W)) > (radius))
                 return false;
         }
         else if ((normalOffset) < -(radius))
         {
-            if ((normalOffset) + ((fTime) * (normal).Dot(relativeVelocity)) < -(radius))
+            if ((normalOffset) + ((fTime) * (normal).Dot(W)) < -(radius))
                 return false;
         }
     }
 
     // the box's axis 0
-    float axis0Offset = axes[0].Dot(offset);
-    float axis0Edge0 = axes[0].Dot(edges[0]);
-    float axis0Edge1 = axes[0].Dot(edges[1]);
-    float axis0Velocity = axes[0].Dot(relativeVelocity);
+    float A0dD = axes[0].Dot(D);
+    float A0dE0 = axes[0].Dot(E[0]);
+    float A0dE1 = axes[0].Dot(E[1]);
+    float A0dW = axes[0].Dot(W);
     {
-        if ((axis0Offset) > (extents[0]))
+        if ((A0dD) > (extents[0]))
         {
             float lowest;
-            if ((axis0Edge0) > 0.0f)
+            if ((A0dE0) > 0.0f)
             {
-                if ((axis0Edge1) >= 0.0f)
+                if ((A0dE1) >= 0.0f)
                 {
-                    if ((axis0Offset) + ((fTime) * (axis0Velocity)) > (extents[0]))
+                    if ((A0dD) + ((fTime) * (A0dW)) > (extents[0]))
                         return false;
                 }
                 else
                 {
-                    lowest = (axis0Offset) + (axis0Edge1);
-                    if ((lowest > (extents[0])) && (lowest + ((fTime) * (axis0Velocity)) > (extents[0])))
+                    lowest = (A0dD) + (A0dE1);
+                    if ((lowest > (extents[0])) && (lowest + ((fTime) * (A0dW)) > (extents[0])))
                         return false;
                 }
             }
-            else if ((axis0Edge1) <= (axis0Edge0))
+            else if ((A0dE1) <= (A0dE0))
             {
-                lowest = (axis0Offset) + (axis0Edge1);
-                if ((lowest > (extents[0])) && (lowest + ((fTime) * (axis0Velocity)) > (extents[0])))
+                lowest = (A0dD) + (A0dE1);
+                if ((lowest > (extents[0])) && (lowest + ((fTime) * (A0dW)) > (extents[0])))
                     return false;
             }
             else
             {
-                lowest = (axis0Offset) + (axis0Edge0);
-                if ((lowest > (extents[0])) && (lowest + ((fTime) * (axis0Velocity)) > (extents[0])))
+                lowest = (A0dD) + (A0dE0);
+                if ((lowest > (extents[0])) && (lowest + ((fTime) * (A0dW)) > (extents[0])))
                     return false;
             }
         }
-        else if ((axis0Offset) < -(extents[0]))
+        else if ((A0dD) < -(extents[0]))
         {
             float highest;
-            if ((axis0Edge0) <= 0.0f)
+            if ((A0dE0) <= 0.0f)
             {
-                if ((axis0Edge1) <= 0.0f)
+                if ((A0dE1) <= 0.0f)
                 {
-                    if ((axis0Offset) + ((fTime) * (axis0Velocity)) < -(extents[0]))
+                    if ((A0dD) + ((fTime) * (A0dW)) < -(extents[0]))
                         return false;
                 }
                 else
                 {
-                    highest = (axis0Offset) + (axis0Edge1);
-                    if ((highest < -(extents[0])) && (highest + ((fTime) * (axis0Velocity)) < -(extents[0])))
+                    highest = (A0dD) + (A0dE1);
+                    if ((highest < -(extents[0])) && (highest + ((fTime) * (A0dW)) < -(extents[0])))
                         return false;
                 }
             }
-            else if ((axis0Edge1) >= (axis0Edge0))
+            else if ((A0dE1) >= (A0dE0))
             {
-                highest = (axis0Offset) + (axis0Edge1);
-                if ((highest < -(extents[0])) && (highest + ((fTime) * (axis0Velocity)) < -(extents[0])))
+                highest = (A0dD) + (A0dE1);
+                if ((highest < -(extents[0])) && (highest + ((fTime) * (A0dW)) < -(extents[0])))
                     return false;
             }
             else
             {
-                highest = (axis0Offset) + (axis0Edge0);
-                if ((highest < -(extents[0])) && (highest + ((fTime) * (axis0Velocity)) < -(extents[0])))
+                highest = (A0dD) + (A0dE0);
+                if ((highest < -(extents[0])) && (highest + ((fTime) * (A0dW)) < -(extents[0])))
                     return false;
             }
         }
     }
 
     // the box's axis 1
-    float axis1Offset = axes[1].Dot(offset);
-    float axis1Edge0 = axes[1].Dot(edges[0]);
-    float axis1Edge1 = axes[1].Dot(edges[1]);
-    float axis1Velocity = axes[1].Dot(relativeVelocity);
+    float A1dD = axes[1].Dot(D);
+    float A1dE0 = axes[1].Dot(E[0]);
+    float A1dE1 = axes[1].Dot(E[1]);
+    float A1dW = axes[1].Dot(W);
     {
-        if ((axis1Offset) > (extents[1]))
+        if ((A1dD) > (extents[1]))
         {
             float lowest;
-            if ((axis1Edge0) > 0.0f)
+            if ((A1dE0) > 0.0f)
             {
-                if ((axis1Edge1) >= 0.0f)
+                if ((A1dE1) >= 0.0f)
                 {
-                    if ((axis1Offset) + ((fTime) * (axis1Velocity)) > (extents[1]))
+                    if ((A1dD) + ((fTime) * (A1dW)) > (extents[1]))
                         return false;
                 }
                 else
                 {
-                    lowest = (axis1Offset) + (axis1Edge1);
-                    if ((lowest > (extents[1])) && (lowest + ((fTime) * (axis1Velocity)) > (extents[1])))
+                    lowest = (A1dD) + (A1dE1);
+                    if ((lowest > (extents[1])) && (lowest + ((fTime) * (A1dW)) > (extents[1])))
                         return false;
                 }
             }
-            else if ((axis1Edge1) <= (axis1Edge0))
+            else if ((A1dE1) <= (A1dE0))
             {
-                lowest = (axis1Offset) + (axis1Edge1);
-                if ((lowest > (extents[1])) && (lowest + ((fTime) * (axis1Velocity)) > (extents[1])))
+                lowest = (A1dD) + (A1dE1);
+                if ((lowest > (extents[1])) && (lowest + ((fTime) * (A1dW)) > (extents[1])))
                     return false;
             }
             else
             {
-                lowest = (axis1Offset) + (axis1Edge0);
-                if ((lowest > (extents[1])) && (lowest + ((fTime) * (axis1Velocity)) > (extents[1])))
+                lowest = (A1dD) + (A1dE0);
+                if ((lowest > (extents[1])) && (lowest + ((fTime) * (A1dW)) > (extents[1])))
                     return false;
             }
         }
-        else if ((axis1Offset) < -(extents[1]))
+        else if ((A1dD) < -(extents[1]))
         {
             float highest;
-            if ((axis1Edge0) <= 0.0f)
+            if ((A1dE0) <= 0.0f)
             {
-                if ((axis1Edge1) <= 0.0f)
+                if ((A1dE1) <= 0.0f)
                 {
-                    if ((axis1Offset) + ((fTime) * (axis1Velocity)) < -(extents[1]))
+                    if ((A1dD) + ((fTime) * (A1dW)) < -(extents[1]))
                         return false;
                 }
                 else
                 {
-                    highest = (axis1Offset) + (axis1Edge1);
-                    if ((highest < -(extents[1])) && (highest + ((fTime) * (axis1Velocity)) < -(extents[1])))
+                    highest = (A1dD) + (A1dE1);
+                    if ((highest < -(extents[1])) && (highest + ((fTime) * (A1dW)) < -(extents[1])))
                         return false;
                 }
             }
-            else if ((axis1Edge1) >= (axis1Edge0))
+            else if ((A1dE1) >= (A1dE0))
             {
-                highest = (axis1Offset) + (axis1Edge1);
-                if ((highest < -(extents[1])) && (highest + ((fTime) * (axis1Velocity)) < -(extents[1])))
+                highest = (A1dD) + (A1dE1);
+                if ((highest < -(extents[1])) && (highest + ((fTime) * (A1dW)) < -(extents[1])))
                     return false;
             }
             else
             {
-                highest = (axis1Offset) + (axis1Edge0);
-                if ((highest < -(extents[1])) && (highest + ((fTime) * (axis1Velocity)) < -(extents[1])))
+                highest = (A1dD) + (A1dE0);
+                if ((highest < -(extents[1])) && (highest + ((fTime) * (A1dW)) < -(extents[1])))
                     return false;
             }
         }
     }
 
     // the box's axis 2
-    float axis2Offset = axes[2].Dot(offset);
-    float axis2Edge0 = axes[2].Dot(edges[0]);
-    float axis2Edge1 = axes[2].Dot(edges[1]);
-    float axis2Velocity = axes[2].Dot(relativeVelocity);
+    float A2dD = axes[2].Dot(D);
+    float A2dE0 = axes[2].Dot(E[0]);
+    float A2dE1 = axes[2].Dot(E[1]);
+    float A2dW = axes[2].Dot(W);
     {
-        if ((axis2Offset) > (extents[2]))
+        if ((A2dD) > (extents[2]))
         {
             float lowest;
-            if ((axis2Edge0) > 0.0f)
+            if ((A2dE0) > 0.0f)
             {
-                if ((axis2Edge1) >= 0.0f)
+                if ((A2dE1) >= 0.0f)
                 {
-                    if ((axis2Offset) + ((fTime) * (axis2Velocity)) > (extents[2]))
+                    if ((A2dD) + ((fTime) * (A2dW)) > (extents[2]))
                         return false;
                 }
                 else
                 {
-                    lowest = (axis2Offset) + (axis2Edge1);
-                    if ((lowest > (extents[2])) && (lowest + ((fTime) * (axis2Velocity)) > (extents[2])))
+                    lowest = (A2dD) + (A2dE1);
+                    if ((lowest > (extents[2])) && (lowest + ((fTime) * (A2dW)) > (extents[2])))
                         return false;
                 }
             }
-            else if ((axis2Edge1) <= (axis2Edge0))
+            else if ((A2dE1) <= (A2dE0))
             {
-                lowest = (axis2Offset) + (axis2Edge1);
-                if ((lowest > (extents[2])) && (lowest + ((fTime) * (axis2Velocity)) > (extents[2])))
+                lowest = (A2dD) + (A2dE1);
+                if ((lowest > (extents[2])) && (lowest + ((fTime) * (A2dW)) > (extents[2])))
                     return false;
             }
             else
             {
-                lowest = (axis2Offset) + (axis2Edge0);
-                if ((lowest > (extents[2])) && (lowest + ((fTime) * (axis2Velocity)) > (extents[2])))
+                lowest = (A2dD) + (A2dE0);
+                if ((lowest > (extents[2])) && (lowest + ((fTime) * (A2dW)) > (extents[2])))
                     return false;
             }
         }
-        else if ((axis2Offset) < -(extents[2]))
+        else if ((A2dD) < -(extents[2]))
         {
             float highest;
-            if ((axis2Edge0) <= 0.0f)
+            if ((A2dE0) <= 0.0f)
             {
-                if ((axis2Edge1) <= 0.0f)
+                if ((A2dE1) <= 0.0f)
                 {
-                    if ((axis2Offset) + ((fTime) * (axis2Velocity)) < -(extents[2]))
+                    if ((A2dD) + ((fTime) * (A2dW)) < -(extents[2]))
                         return false;
                 }
                 else
                 {
-                    highest = (axis2Offset) + (axis2Edge1);
-                    if ((highest < -(extents[2])) && (highest + ((fTime) * (axis2Velocity)) < -(extents[2])))
+                    highest = (A2dD) + (A2dE1);
+                    if ((highest < -(extents[2])) && (highest + ((fTime) * (A2dW)) < -(extents[2])))
                         return false;
                 }
             }
-            else if ((axis2Edge1) >= (axis2Edge0))
+            else if ((A2dE1) >= (A2dE0))
             {
-                highest = (axis2Offset) + (axis2Edge1);
-                if ((highest < -(extents[2])) && (highest + ((fTime) * (axis2Velocity)) < -(extents[2])))
+                highest = (A2dD) + (A2dE1);
+                if ((highest < -(extents[2])) && (highest + ((fTime) * (A2dW)) < -(extents[2])))
                     return false;
             }
             else
             {
-                highest = (axis2Offset) + (axis2Edge0);
-                if ((highest < -(extents[2])) && (highest + ((fTime) * (axis2Velocity)) < -(extents[2])))
+                highest = (A2dD) + (A2dE0);
+                if ((highest < -(extents[2])) && (highest + ((fTime) * (A2dW)) < -(extents[2])))
                     return false;
             }
         }
@@ -959,22 +959,22 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's axis 0 crossed with edge 0
     NiPoint3 cross00;
-    cross00 = axes[0].Cross(edges[0]);
-    float cross00Offset = cross00.Dot(offset);
-    float cross00Velocity = cross00.Dot(relativeVelocity);
-    radius = NiAbs(extents[1] * axis2Edge0) + NiAbs(extents[2] * axis1Edge0);
+    cross00 = axes[0].Cross(E[0]);
+    float cross00Offset = cross00.Dot(D);
+    float A0xE0dW = cross00.Dot(W);
+    radius = NiAbs(extents[1] * A2dE0) + NiAbs(extents[2] * A1dE0);
     {
         if ((cross00Offset) > (radius))
         {
             if ((axis0Normal) >= 0.0f)
             {
-                if ((cross00Offset) + ((fTime) * (cross00Velocity)) > (radius))
+                if ((cross00Offset) + ((fTime) * (A0xE0dW)) > (radius))
                     return false;
             }
             else
             {
                 float lowest = (cross00Offset) + (axis0Normal);
-                if ((lowest > (radius)) && (lowest + ((fTime) * (cross00Velocity)) > (radius)))
+                if ((lowest > (radius)) && (lowest + ((fTime) * (A0xE0dW)) > (radius)))
                     return false;
             }
         }
@@ -982,13 +982,13 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
         {
             if ((axis0Normal) <= 0.0f)
             {
-                if ((cross00Offset) + ((fTime) * (cross00Velocity)) < -(radius))
+                if ((cross00Offset) + ((fTime) * (A0xE0dW)) < -(radius))
                     return false;
             }
             else
             {
                 float highest = (cross00Offset) + (axis0Normal);
-                if ((highest < -(radius)) && (highest + ((fTime) * (cross00Velocity)) < -(radius)))
+                if ((highest < -(radius)) && (highest + ((fTime) * (A0xE0dW)) < -(radius)))
                     return false;
             }
         }
@@ -996,73 +996,73 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's axis 0 crossed with edge 1
     NiPoint3 cross01;
-    cross01 = axes[0].Cross(edges[1]);
-    float cross01Offset = cross01.Dot(offset);
-    float cross01Velocity = cross01.Dot(relativeVelocity);
-    radius = NiAbs(extents[1] * axis2Edge1) + NiAbs(extents[2] * axis1Edge1);
+    cross01 = axes[0].Cross(E[1]);
+    float A0xE1dD = cross01.Dot(D);
+    float A0xE1dW = cross01.Dot(W);
+    radius = NiAbs(extents[1] * A2dE1) + NiAbs(extents[2] * A1dE1);
     {
-        if ((cross01Offset) > (radius))
+        if ((A0xE1dD) > (radius))
         {
             if ((-axis0Normal) >= 0.0f)
             {
-                if ((cross01Offset) + ((fTime) * (cross01Velocity)) > (radius))
+                if ((A0xE1dD) + ((fTime) * (A0xE1dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (cross01Offset) + (-axis0Normal);
-                if ((lowest > (radius)) && (lowest + ((fTime) * (cross01Velocity)) > (radius)))
+                float lowest = (A0xE1dD) + (-axis0Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (A0xE1dW)) > (radius)))
                     return false;
             }
         }
-        else if ((cross01Offset) < -(radius))
+        else if ((A0xE1dD) < -(radius))
         {
             if ((-axis0Normal) <= 0.0f)
             {
-                if ((cross01Offset) + ((fTime) * (cross01Velocity)) < -(radius))
+                if ((A0xE1dD) + ((fTime) * (A0xE1dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (cross01Offset) + (-axis0Normal);
-                if ((highest < -(radius)) && (highest + ((fTime) * (cross01Velocity)) < -(radius)))
+                float highest = (A0xE1dD) + (-axis0Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (A0xE1dW)) < -(radius)))
                     return false;
             }
         }
     }
 
     // the box's axis 0 crossed with the third edge (edge 1 minus edge 0)
-    float axis1Edge2 = axis1Edge1 - axis1Edge0;
-    float axis2Edge2 = axis2Edge1 - axis2Edge0;
-    float cross02Offset = cross01Offset - cross00Offset;
-    float cross02Velocity = cross01Velocity - cross00Velocity;
-    radius = NiAbs(extents[1] * axis2Edge2) + NiAbs(extents[2] * axis1Edge2);
+    float A1dE2 = A1dE1 - A1dE0;
+    float A2dE2 = A2dE1 - A2dE0;
+    float A0xE2dD = A0xE1dD - cross00Offset;
+    float A0xE2dW = A0xE1dW - A0xE0dW;
+    radius = NiAbs(extents[1] * A2dE2) + NiAbs(extents[2] * A1dE2);
     {
-        if ((cross02Offset) > (radius))
+        if ((A0xE2dD) > (radius))
         {
             if ((-axis0Normal) >= 0.0f)
             {
-                if ((cross02Offset) + ((fTime) * (cross02Velocity)) > (radius))
+                if ((A0xE2dD) + ((fTime) * (A0xE2dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (cross02Offset) + (-axis0Normal);
-                if ((lowest > (radius)) && (lowest + ((fTime) * (cross02Velocity)) > (radius)))
+                float lowest = (A0xE2dD) + (-axis0Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (A0xE2dW)) > (radius)))
                     return false;
             }
         }
-        else if ((cross02Offset) < -(radius))
+        else if ((A0xE2dD) < -(radius))
         {
             if ((-axis0Normal) <= 0.0f)
             {
-                if ((cross02Offset) + ((fTime) * (cross02Velocity)) < -(radius))
+                if ((A0xE2dD) + ((fTime) * (A0xE2dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (cross02Offset) + (-axis0Normal);
-                if ((highest < -(radius)) && (highest + ((fTime) * (cross02Velocity)) < -(radius)))
+                float highest = (A0xE2dD) + (-axis0Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (A0xE2dW)) < -(radius)))
                     return false;
             }
         }
@@ -1070,36 +1070,36 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's axis 1 crossed with edge 0
     NiPoint3 cross10;
-    cross10 = axes[1].Cross(edges[0]);
-    float cross10Offset = cross10.Dot(offset);
-    float cross10Velocity = cross10.Dot(relativeVelocity);
-    radius = NiAbs(extents[0] * axis2Edge0) + NiAbs(extents[2] * axis0Edge0);
+    cross10 = axes[1].Cross(E[0]);
+    float A1xE0dD = cross10.Dot(D);
+    float A1xE0dW = cross10.Dot(W);
+    radius = NiAbs(extents[0] * A2dE0) + NiAbs(extents[2] * A0dE0);
     {
-        if ((cross10Offset) > (radius))
+        if ((A1xE0dD) > (radius))
         {
             if ((axis1Normal) >= 0.0f)
             {
-                if ((cross10Offset) + ((fTime) * (cross10Velocity)) > (radius))
+                if ((A1xE0dD) + ((fTime) * (A1xE0dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (cross10Offset) + (axis1Normal);
-                if ((lowest > (radius)) && (lowest + ((fTime) * (cross10Velocity)) > (radius)))
+                float lowest = (A1xE0dD) + (axis1Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (A1xE0dW)) > (radius)))
                     return false;
             }
         }
-        else if ((cross10Offset) < -(radius))
+        else if ((A1xE0dD) < -(radius))
         {
             if ((axis1Normal) <= 0.0f)
             {
-                if ((cross10Offset) + ((fTime) * (cross10Velocity)) < -(radius))
+                if ((A1xE0dD) + ((fTime) * (A1xE0dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (cross10Offset) + (axis1Normal);
-                if ((highest < -(radius)) && (highest + ((fTime) * (cross10Velocity)) < -(radius)))
+                float highest = (A1xE0dD) + (axis1Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (A1xE0dW)) < -(radius)))
                     return false;
             }
         }
@@ -1107,72 +1107,72 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's axis 1 crossed with edge 1
     NiPoint3 cross11;
-    cross11 = axes[1].Cross(edges[1]);
-    float cross11Offset = cross11.Dot(offset);
-    float cross11Velocity = cross11.Dot(relativeVelocity);
-    radius = NiAbs(extents[0] * axis2Edge1) + NiAbs(extents[2] * axis0Edge1);
+    cross11 = axes[1].Cross(E[1]);
+    float A1xE1dD = cross11.Dot(D);
+    float A1xE1dW = cross11.Dot(W);
+    radius = NiAbs(extents[0] * A2dE1) + NiAbs(extents[2] * A0dE1);
     {
-        if ((cross11Offset) > (radius))
+        if ((A1xE1dD) > (radius))
         {
             if ((-axis1Normal) >= 0.0f)
             {
-                if ((cross11Offset) + ((fTime) * (cross11Velocity)) > (radius))
+                if ((A1xE1dD) + ((fTime) * (A1xE1dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (cross11Offset) + (-axis1Normal);
-                if ((lowest > (radius)) && (lowest + ((fTime) * (cross11Velocity)) > (radius)))
+                float lowest = (A1xE1dD) + (-axis1Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (A1xE1dW)) > (radius)))
                     return false;
             }
         }
-        else if ((cross11Offset) < -(radius))
+        else if ((A1xE1dD) < -(radius))
         {
             if ((-axis1Normal) <= 0.0f)
             {
-                if ((cross11Offset) + ((fTime) * (cross11Velocity)) < -(radius))
+                if ((A1xE1dD) + ((fTime) * (A1xE1dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (cross11Offset) + (-axis1Normal);
-                if ((highest < -(radius)) && (highest + ((fTime) * (cross11Velocity)) < -(radius)))
+                float highest = (A1xE1dD) + (-axis1Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (A1xE1dW)) < -(radius)))
                     return false;
             }
         }
     }
 
     // the box's axis 1 crossed with the third edge (edge 1 minus edge 0)
-    float axis0Edge2 = axis0Edge1 - axis0Edge0;
-    float cross12Offset = cross11Offset - cross10Offset;
-    float cross12Velocity = cross11Velocity - cross10Velocity;
-    radius = NiAbs(extents[0] * axis2Edge2) + NiAbs(extents[2] * axis0Edge2);
+    float A0dE2 = A0dE1 - A0dE0;
+    float A1xE2dD = A1xE1dD - A1xE0dD;
+    float A1xE2dW = A1xE1dW - A1xE0dW;
+    radius = NiAbs(extents[0] * A2dE2) + NiAbs(extents[2] * A0dE2);
     {
-        if ((cross12Offset) > (radius))
+        if ((A1xE2dD) > (radius))
         {
             if ((-axis1Normal) >= 0.0f)
             {
-                if ((cross12Offset) + ((fTime) * (cross12Velocity)) > (radius))
+                if ((A1xE2dD) + ((fTime) * (A1xE2dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (cross12Offset) + (-axis1Normal);
-                if ((lowest > (radius)) && (lowest + ((fTime) * (cross12Velocity)) > (radius)))
+                float lowest = (A1xE2dD) + (-axis1Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (A1xE2dW)) > (radius)))
                     return false;
             }
         }
-        else if ((cross12Offset) < -(radius))
+        else if ((A1xE2dD) < -(radius))
         {
             if ((-axis1Normal) <= 0.0f)
             {
-                if ((cross12Offset) + ((fTime) * (cross12Velocity)) < -(radius))
+                if ((A1xE2dD) + ((fTime) * (A1xE2dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (cross12Offset) + (-axis1Normal);
-                if ((highest < -(radius)) && (highest + ((fTime) * (cross12Velocity)) < -(radius)))
+                float highest = (A1xE2dD) + (-axis1Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (A1xE2dW)) < -(radius)))
                     return false;
             }
         }
@@ -1180,10 +1180,10 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's axis 2 crossed with edge 0
     NiPoint3 cross20;
-    cross20 = axes[2].Cross(edges[0]);
-    float cross20Offset = cross20.Dot(offset);
-    float cross20Velocity = cross20.Dot(relativeVelocity);
-    radius = NiAbs(extents[0] * axis1Edge0) + NiAbs(extents[1] * axis0Edge0);
+    cross20 = axes[2].Cross(E[0]);
+    float cross20Offset = cross20.Dot(D);
+    float cross20Velocity = cross20.Dot(W);
+    radius = NiAbs(extents[0] * A1dE0) + NiAbs(extents[1] * A0dE0);
     {
         if ((cross20Offset) > (radius))
         {
@@ -1217,45 +1217,45 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's axis 2 crossed with edge 1
     NiPoint3 cross21;
-    cross21 = axes[2].Cross(edges[1]);
-    float cross21Offset = cross21.Dot(offset);
-    float cross21Velocity = cross21.Dot(relativeVelocity);
-    radius = NiAbs(extents[0] * axis1Edge1) + NiAbs(extents[1] * axis0Edge1);
+    cross21 = axes[2].Cross(E[1]);
+    float A2xE1dD = cross21.Dot(D);
+    float A2xE1dW = cross21.Dot(W);
+    radius = NiAbs(extents[0] * A1dE1) + NiAbs(extents[1] * A0dE1);
     {
-        if ((cross21Offset) > (radius))
+        if ((A2xE1dD) > (radius))
         {
             if ((-axis2Normal) >= 0.0f)
             {
-                if ((cross21Offset) + ((fTime) * (cross21Velocity)) > (radius))
+                if ((A2xE1dD) + ((fTime) * (A2xE1dW)) > (radius))
                     return false;
             }
             else
             {
-                float lowest = (cross21Offset) + (-axis2Normal);
-                if ((lowest > (radius)) && (lowest + ((fTime) * (cross21Velocity)) > (radius)))
+                float lowest = (A2xE1dD) + (-axis2Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (A2xE1dW)) > (radius)))
                     return false;
             }
         }
-        else if ((cross21Offset) < -(radius))
+        else if ((A2xE1dD) < -(radius))
         {
             if ((-axis2Normal) <= 0.0f)
             {
-                if ((cross21Offset) + ((fTime) * (cross21Velocity)) < -(radius))
+                if ((A2xE1dD) + ((fTime) * (A2xE1dW)) < -(radius))
                     return false;
             }
             else
             {
-                float highest = (cross21Offset) + (-axis2Normal);
-                if ((highest < -(radius)) && (highest + ((fTime) * (cross21Velocity)) < -(radius)))
+                float highest = (A2xE1dD) + (-axis2Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (A2xE1dW)) < -(radius)))
                     return false;
             }
         }
     }
 
     // the box's axis 2 crossed with the third edge (edge 1 minus edge 0)
-    float cross22Offset = cross21Offset - cross20Offset;
-    float cross22Velocity = cross21Velocity - cross20Velocity;
-    radius = NiAbs(extents[0] * axis1Edge2) + NiAbs(extents[1] * axis0Edge2);
+    float cross22Offset = A2xE1dD - cross20Offset;
+    float cross22Velocity = A2xE1dW - cross20Velocity;
+    radius = NiAbs(extents[0] * A1dE2) + NiAbs(extents[1] * A0dE2);
     {
         if ((cross22Offset) > (radius))
         {
@@ -4324,36 +4324,36 @@ struct NiBoxBV {
 NiPoint3 NiBoxBV::NiBoxBV_GetNormal(int iSign0, int iSign1, int iSign2,
                                     const NiPoint3 &kVelocity) const {
   NiPoint3 result(NiPoint3_ZERO);
-  unsigned count = 0;
-  bool all = (kVelocity == NiPoint3_ZERO) != 0;
-  if (all || fabsf(axis[0].Dot(kVelocity)) > FLT_EPSILON) {
+  unsigned uiAxisCount = 0;
+  bool bZeroVelocity = (kVelocity == NiPoint3_ZERO) != 0;
+  if (bZeroVelocity || fabsf(axis[0].Dot(kVelocity)) > FLT_EPSILON) {
     if (iSign0 == 1) {
       result += axis[0];
-      ++count;
+      ++uiAxisCount;
     } else if (iSign0 == -1) {
       result -= axis[0];
-      ++count;
+      ++uiAxisCount;
     }
   }
-  if (all || fabsf(axis[1].Dot(kVelocity)) > FLT_EPSILON) {
+  if (bZeroVelocity || fabsf(axis[1].Dot(kVelocity)) > FLT_EPSILON) {
     if (iSign1 == 1) {
       result += axis[1];
-      ++count;
+      ++uiAxisCount;
     } else if (iSign1 == -1) {
       result -= axis[1];
-      ++count;
+      ++uiAxisCount;
     }
   }
-  if (all || fabsf(axis[2].Dot(kVelocity)) > FLT_EPSILON) {
+  if (bZeroVelocity || fabsf(axis[2].Dot(kVelocity)) > FLT_EPSILON) {
     if (iSign2 == 1) {
       result += axis[2];
-      ++count;
+      ++uiAxisCount;
     } else if (iSign2 == -1) {
       result -= axis[2];
-      ++count;
+      ++uiAxisCount;
     }
   }
-  if (count != 1)
+  if (uiAxisCount != 1)
     NiPoint3_Unitize(&result);
   return result;
 }

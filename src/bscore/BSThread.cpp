@@ -69,9 +69,9 @@ struct BSThread
 uint32_t BSThread::BSThread_CallThreadProc()
 {
     NotifyOperation(this, kStarting);
-    uint32_t result = Execute();
+    uint32_t uires = Execute();
     NotifyOperation(this, kFinished);
-    return result;
+    return uires;
 }
 }   // namespace ns_BSThread_CallThreadProc
 

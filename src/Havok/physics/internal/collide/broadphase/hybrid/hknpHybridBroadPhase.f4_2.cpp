@@ -371,10 +371,10 @@ class hknpHybridBroadPhase {
 void hknpHybridBroadPhase::queryPoint(const hknpPointQuery &query, const hknpBody *bodies,
                                      const hknpWorld &world, const hkIntSpaceUtil &intSpaceUtil,
                                      hknpCollisionQueryCollector *collector) const {
-    for (hkUint8 layer = 0; layer < m_numLayers; ++layer) {
-        if (query.m_filter && !query.m_filter->vtable->isLayerEnabled(query.m_filter, 4, layer))
+    for (hkUint8 i = 0; i < m_numLayers; ++i) {
+        if (query.m_filter && !query.m_filter->vtable->isLayerEnabled(query.m_filter, 4, i))
             continue;
-        const BroadPhaseTree *tree = m_trees[layer];
+        const BroadPhaseTree *tree = m_trees[i];
         hknpHybridBroadPhaseUtils::queryPoint(tree, tree->m_rootNodeIdx, query, bodies, world, intSpaceUtil, collector);
     }
 }
@@ -715,10 +715,10 @@ void hknpHybridBroadPhaseUtils::queryPoint(const BroadPhaseTree *tree, unsigned 
                                            const hknpPointQuery &query, const hknpBody *bodies,
                                            const hknpWorld &world, const hkIntSpaceUtil &intSpaceUtil,
                                            hknpCollisionQueryCollector *collector) {
-    hkSimdFloat32 maxDistance;
-    maxDistance.setMin(hkSimdFloat32::fromFloat(query.m_maxDistance), collector->m_earlyOutThreshold);
+    hkSimdFloat32 maxDist;
+    maxDist.setMin(hkSimdFloat32::fromFloat(query.m_maxDistance), collector->m_earlyOutThreshold);
     PointQueryVisitor visitor(query, bodies, world, intSpaceUtil, collector);
-    visitor.setMaxDistance(maxDistance);
+    visitor.setMaxDistance(maxDist);
     visitor.traverse(tree, rootIdx, intSpaceUtil, query.m_point);
 }
 }   // namespace ns_hknpHybridBroadPhaseUtils_queryPoint

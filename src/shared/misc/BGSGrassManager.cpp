@@ -657,18 +657,18 @@ public:
 // src: PC_PDB_2019 0x140192830
 bool BGSGrassManager::CheckCreateFromDensity(float fgrassSizeInv, const float* apfDensityA, float afX, float afY)
 {
-    float fx = afX * 2.0f * fgrassSizeInv;
+    float fdensx = afX * 2.0f * fgrassSizeInv;
     float fy = afY * 2.0f * fgrassSizeInv;
-    int ix = (int)fx;
-    int iy = (int)fy;
-    fx -= (float)ix;
-    fy -= (float)iy;
-    float d00 = apfDensityA[iy * 3 + ix];
-    float d01 = apfDensityA[iy * 3 + ix + 1];
-    float d10 = apfDensityA[(iy + 1) * 3 + ix];
-    float d11 = apfDensityA[(iy + 1) * 3 + ix + 1];
-    float density = ((1.0f - fx) * d00 + fx * d01) * (1.0f - fy) + ((1.0f - fx) * d10 + fx * d11) * fy;
-    int threshold = (int)(__int64)(density * 32768.0f);
+    int idensx = (int)fdensx;
+    int idensy = (int)fy;
+    fdensx -= (float)idensx;
+    fy -= (float)idensy;
+    float d00 = apfDensityA[idensy * 3 + idensx];
+    float d01 = apfDensityA[idensy * 3 + idensx + 1];
+    float d10 = apfDensityA[(idensy + 1) * 3 + idensx];
+    float d11 = apfDensityA[(idensy + 1) * 3 + idensx + 1];
+    float fdens = ((1.0f - fdensx) * d00 + fdensx * d01) * (1.0f - fy) + ((1.0f - fdensx) * d10 + fdensx * d11) * fy;
+    int threshold = (int)(__int64)(fdens * 32768.0f);
     return threshold != 0 && BSRandom::Int(0, 0x7fff) < threshold;
 }
 }   // namespace ns_BGSGrassManager_CheckCreateFromDensity
@@ -689,15 +689,15 @@ unsigned int ReadFromBuffer(unsigned __int64 apInBufferEnd, Arg1* arpInBufferCur
 	unsigned __int64 v0 = arpInBufferCursor->u0;
 	if (v0 < apInBufferEnd)
 	{
-	unsigned int v1;
-	v1 = (unsigned int)auiToRead;
+	unsigned int uiread;
+	uiread = (unsigned int)auiToRead;
 	if (((unsigned __int64)((unsigned int)auiToRead) + v0) > apInBufferEnd)
 	{
-	v1 = (unsigned int)apInBufferEnd - (unsigned int)v0;
+	uiread = (unsigned int)apInBufferEnd - (unsigned int)v0;
 	}
-	memcpy_s((void*)apOutBuffer, (unsigned int)auiToRead, (const void*)v0, v1);
-	arpInBufferCursor->u0 = arpInBufferCursor->u0 + (unsigned __int64)v1;
-	return v1;
+	memcpy_s((void*)apOutBuffer, (unsigned int)auiToRead, (const void*)v0, uiread);
+	arpInBufferCursor->u0 = arpInBufferCursor->u0 + (unsigned __int64)uiread;
+	return uiread;
 	}
 	return 0;
 }
@@ -2613,14 +2613,14 @@ struct RefCountedHandle {
 
 RefCountedHandle* BSTSmartPointer_operator_assign_BSMultiStreamInstanceTriShape(RefCountedHandle* handle, NiRefObject* apRhs)
 {
-    NiRefObject* oldObject = handle->object;
-    if (apRhs != oldObject) {
+    NiRefObject* ptmp = handle->object;
+    if (apRhs != ptmp) {
         if (apRhs != 0) {
             _InterlockedIncrement(&apRhs->m_uiRefCount);
         }
         handle->object = apRhs;
-        if (oldObject != 0 && _InterlockedDecrement(&oldObject->m_uiRefCount) == 0) {
-            oldObject->DeleteThis();
+        if (ptmp != 0 && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+            ptmp->DeleteThis();
         }
     }
     return handle;
@@ -2646,16 +2646,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSInstanceTriShape_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2683,16 +2683,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiProperty_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    NiRefObject* prev = self->held;
+    NiRefObject* ptmp = self->held;
 
-    if (prev != apObject) {
+    if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3537,11 +3537,11 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_NiNode(void* a_map, const ID* a
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_NiNode(a_map, arID, &BSResource_REntryCache_deadbeef_NiNode);
     if (slot) {
-        Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_NiNode && entry->key == *arID) {
-            _InterlockedIncrement(&entry->refCount);
+        Entry* pentry = *slot;
+        if (pentry && pentry != &BSResource_REntryCache_deadbeef_NiNode && pentry->key == *arID) {
+            _InterlockedIncrement(&pentry->refCount);
             _mm_mfence();
-            result = entry;
+            result = pentry;
         }
     }
     return result;
@@ -3563,11 +3563,11 @@ struct SpinRWLock {
 // Acquires a shared reader lock with spin-and-sleep backoff while an exclusive writer holds bit 31.
 // src: reasoned name
 void SpinRWLock::LockRead(uint32_t& spins) {
-    int32_t cur = lock.v & 0x7FFFFFFF;
-    VolInt expected(cur);
-    VolInt desired(cur + 1);
+    int32_t oldCount = lock.v & 0x7FFFFFFF;
+    VolInt expected(oldCount);
+    VolInt desired(oldCount + 1);
     long prev = _InterlockedCompareExchange(&lock.v, desired.v, expected.v);
-    while (prev != cur) {
+    while (prev != oldCount) {
         if (prev < 0) {
             if (spins < 10000) {
                 ++spins;
@@ -3575,12 +3575,12 @@ void SpinRWLock::LockRead(uint32_t& spins) {
             } else {
                 imp_Sleep(1);
             }
-            cur = lock.v & 0x7FFFFFFF;
+            oldCount = lock.v & 0x7FFFFFFF;
         } else {
-            cur = prev & 0x7FFFFFFF;
+            oldCount = prev & 0x7FFFFFFF;
         }
-        VolInt exp2(cur);
-        VolInt des2(cur + 1);
+        VolInt exp2(oldCount);
+        VolInt des2(oldCount + 1);
         prev = _InterlockedCompareExchange(&lock.v, des2.v, exp2.v);
     }
 }
@@ -4476,12 +4476,12 @@ extern "C" void BSResource_Location_DoUnmount(BSResource::Location*)
 // src: REASONED builds the current iterator state, following the next chunk when needed.
 uintptr_t* GetCurrentChunkIteratorAtBoundary400(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
-    uintptr_t current = fields[5];
-    if (chunk && current >= chunk + 0x400) {
+    uintptr_t pcurrPos = fields[5];
+    if (chunk && pcurrPos >= chunk + 0x400) {
         const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x400);
-        current = next ? next : current;
+        pcurrPos = next ? next : pcurrPos;
     }
-    result[0] = current;
+    result[0] = pcurrPos;
     result[1] = 0;
     return result;
 }
@@ -4634,18 +4634,18 @@ struct Unsigned___int64GrassTypeEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 Unsigned___int64GrassTypeEntry* Unsigned___int64GrassTypeEntryKernel::BSTScatterTableKernel_GetNewEntry_GrassType(Unsigned___int64GrassTypeEntry* apTable)
 {
-    Unsigned___int64GrassTypeEntry* entry = nullptr;
+    Unsigned___int64GrassTypeEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_GrassType
 
@@ -5161,9 +5161,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_GrassType(Arg* a, Arg* b, Arg* c,
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_GrassType(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_GrassType(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_GrassType(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_GrassType
 
@@ -5479,13 +5479,13 @@ ResourceResult BSResource_EntryDB_BSModelDB_DBTraits_Request_ID(ResourceManager*
                              ResourceHandle* arResult, bool abCreateIfNotExist, uint32_t aPriority,
                              const RequestOptions* aArgs)
 {
-    const ResourceResult result = BSResource_EntryDBBase_Request_BSModelDB_char(&manager->GetTable(), 0, arNameID, arResult, abCreateIfNotExist,
+    const ResourceResult eresult = BSResource_EntryDBBase_Request_BSModelDB_char(&manager->GetTable(), 0, arNameID, arResult, abCreateIfNotExist,
                                                aPriority, aArgs);
-    if (result == kReportFailure)
+    if (eresult == kReportFailure)
     {
         BSResource_IEntryDB_QRequestQueuedCB_instance();
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Request_ID
 
@@ -5635,9 +5635,9 @@ struct EntryTable
 // index * 5 + 1 masked to the capacity, and at most capacity buckets are visited.
 EntryKey** EntryTable::BSResource_REntryCache_Search_NiNode(const EntryKey& arID, const EntryKey* apTombstone)
 {
-    uint32_t remaining = capacity;
+    uint32_t toexamine = capacity;
     const uint32_t hash = arID.id;
-    const uint32_t mask = remaining - 1;
+    const uint32_t mask = toexamine - 1;
     EntryKey** result = 0;
     uint32_t index = hash & mask;
     do
@@ -5648,7 +5648,7 @@ EntryKey** EntryTable::BSResource_REntryCache_Search_NiNode(const EntryKey& arID
             // Empty bucket: a usable insertion point, and the search stops here.
             if (!result)
                 result = &buckets[index];
-            remaining = 1;
+            toexamine = 1;
         }
         else if (entry == apTombstone)
         {
@@ -5661,13 +5661,13 @@ EntryKey** EntryTable::BSResource_REntryCache_Search_NiNode(const EntryKey& arID
         {
             // The key is already stored here.
             result = &buckets[index];
-            remaining = 1;
+            toexamine = 1;
         }
         else
         {
             index = (index * 5 + 1) & mask;
         }
-    } while (--remaining);
+    } while (--toexamine);
     return result;
 }
 }   // namespace ns_BSResource_REntryCache_Search_NiNode
@@ -5978,19 +5978,19 @@ struct Owner
 
 int BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(Owner* owner, RefHolder* arHandle, bool abFlush, uint32_t auiMaxPriority)
 {
-    int result = 1;
-    void* ref = arHandle->ref;
-    if (ref)
+    int eresult = 1;
+    void* pentry = arHandle->ref;
+    if (pentry)
     {
-        if (!BSResource_EntryDBBaseUtil_WaitForEntry(ref, abFlush, auiMaxPriority, owner))
+        if (!BSResource_EntryDBBaseUtil_WaitForEntry(pentry, abFlush, auiMaxPriority, owner))
         {
-            BSResource_EntryDBBase_ForceLoadEntry_BSModelDB_NiPointer_NiNode_IEntryDB(&owner->list, ref, owner);
+            BSResource_EntryDBBase_ForceLoadEntry_BSModelDB_NiPointer_NiNode_IEntryDB(&owner->list, pentry, owner);
         }
-        uint32_t v = *(uint32_t*)((uint8_t*)ref + 0xc) & 0x70000000;
-        if (v == 0x30000000 || v == 0x40000000)
-            result = 0;
+        uint32_t state = *(uint32_t*)((uint8_t*)pentry + 0xc) & 0x70000000;
+        if (state == 0x30000000 || state == 0x40000000)
+            eresult = 0;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_WaitFor
 

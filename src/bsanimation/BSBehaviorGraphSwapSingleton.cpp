@@ -370,9 +370,9 @@ int BSBehaviorGraphSwapSingleton_GetInternalEventID(BSBehaviorGraphSwapSingleton
 {
     if (arLocalTemplate.m_userData)
     {
-        hkbSymbolIdMap* p = (hkbSymbolIdMap*)BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(self, arRootBehavior, &arLocalTemplate);
-        if (p)
-            return p->getInternal(aExternalID);
+        hkbSymbolIdMap* psymbolMap = (hkbSymbolIdMap*)BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(self, arRootBehavior, &arLocalTemplate);
+        if (psymbolMap)
+            return psymbolMap->getInternal(aExternalID);
     }
     return aExternalID;
 }
@@ -389,9 +389,9 @@ typedef uint32_t (*VFunc)(void* self, uint32_t arg);
 // src: reasoned name
 uint32_t BSBehaviorGraphSwapSingleton_GetExternalEventIDImpl(BSBehaviorGraphSwapSingleton* self, uint32_t arRootBehavior, uint32_t arLocalTemplate, int aiInternalID)
 {
-    void* p = BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper((char*)self - 8, arRootBehavior, arLocalTemplate, aiInternalID);
-    if (p)
-        return ((VFunc*)*(void***)p)[4](p, aiInternalID);
+    void* psymbolMap = BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper((char*)self - 8, arRootBehavior, arLocalTemplate, aiInternalID);
+    if (psymbolMap)
+        return ((VFunc*)*(void***)psymbolMap)[4](psymbolMap, aiInternalID);
 
     return aiInternalID;
 }
@@ -4061,19 +4061,19 @@ Object2* BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(Object2* a
     if (aRhs->m0 != apArg1->m0)
     {
         void* value3 = aRhs->m0;
-        void* value4 = apArg1->m0;
+        void* ptmp = apArg1->m0;
         if (aRhs->m0 != 0)
         {
             void* value = aRhs->m0;
             void* value2 = apArg1->m0;
             HkAddReference(aRhs->m0);
             value3 = value;
-            value4 = value2;
+            ptmp = value2;
         }
         apArg1->m0 = value3;
-        if (value4 != 0)
+        if (ptmp != 0)
         {
-            HkRemoveReference(value4);
+            HkRemoveReference(ptmp);
         }
     }
     return apArg1;
@@ -4603,22 +4603,22 @@ struct SymbolMapArray : BSTSmallArrayHeapAllocator<32>, BSTArrayBase {
 uint32_t BSTArray_Add_SymbolMapCollection(SymbolMapArray* thisPtr, const SymbolMapTuple& aValue)  // src: PDB 1.10.155
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<32>> functor(thisPtr);
-    uint32_t index = thisPtr->BSTArrayBase::AddUninitialized(
+    uint32_t iindex = thisPtr->BSTArrayBase::AddUninitialized(
         functor, thisPtr->ExtendedBuffer.Core.uiAllocSize, sizeof(SymbolMapTuple));
     *reinterpret_cast<const void**>(&functor) = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFFu)
+    if (iindex != 0xFFFFFFFFu)
     {
         SmallArrayCore& core = thisPtr->ExtendedBuffer.Core;
         void* storage = core.uiUsingInternalBuffer ? &core.Buffer : core.Buffer.pExternal;
         SymbolMapTuple* element = reinterpret_cast<SymbolMapTuple*>(
-            static_cast<unsigned char*>(storage) + index * sizeof(SymbolMapTuple));
+            static_cast<unsigned char*>(storage) + iindex * sizeof(SymbolMapTuple));
         if (element != nullptr)
         {
             element->First = aValue.First;
             SymbolMapCollection_ctor_BSBehaviorGraphSwapSingleton(&element->Second, aValue.Second);
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_SymbolMapCollection
 
@@ -4861,8 +4861,8 @@ static inline void HkRemoveReference(void* p)
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,128,0>,hkRefPtr<hkbBehaviorGraph::GlobalTrans in the 2019 PC symbols; placeholder name kept (template: BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionD)
 bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_hkRefPtr(Object* apArg1, Object2* apObj)
 {
-    Object3* result = (Object3*)(BSTLocklessQueue_PtrMultiProdCons_Next_hkRefPtr(&apArg1->m800, apObj));
-    if (result == 0)
+    Object3* pallocedObj = (Object3*)(BSTLocklessQueue_PtrMultiProdCons_Next_hkRefPtr(&apArg1->m800, apObj));
+    if (pallocedObj == 0)
     {
         return 0;
     }
@@ -4870,12 +4870,12 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_hkRefPtr(Object* apArg1, Obje
     {
         HkAddReference(apObj->m0);
     }
-    if (result->m0 != 0)
+    if (pallocedObj->m0 != 0)
     {
-        HkRemoveReference(result->m0);
+        HkRemoveReference(pallocedObj->m0);
     }
-    result->m0 = apObj->m0;
-    BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr(&apArg1->m200, result);
+    pallocedObj->m0 = apObj->m0;
+    BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr(&apArg1->m200, pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_hkRefPtr
@@ -5025,9 +5025,9 @@ bool CleanupQueue_CleanNextItem_GlobalTransitionDataQueuePolicy(CleanupQueue* se
 {
     BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> topItem;
     topItem.pPtr = 0;
-    const bool popped = QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_Pop(&self->ItemQueue, &topItem);
+    const bool bretVal = QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_Pop(&self->ItemQueue, &topItem);
     topItem.release();
-    return popped;
+    return bretVal;
 }
 }   // namespace ns_CleanupQueue_CleanNextItem_GlobalTransitionDataQueuePolicy
 
@@ -5751,11 +5751,11 @@ void SymbolMapCollection_dtor(uint64_t* value);
 
 void BSTArray_DestructItems_hkbBehaviorGraph(SlotArrayHeader* header, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    SlotEntry* entry = &GetSlotEntries(header)[aiStartIndex];
+    SlotEntry* ploc = &GetSlotEntries(header)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        SymbolMapCollection_dtor(&entry->unk08);
-        ++entry;
+        SymbolMapCollection_dtor(&ploc->unk08);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_hkbBehaviorGraph
@@ -6102,10 +6102,10 @@ struct Queue
 
 bool Queue::QueueWithOverflow_HasItems() const
 {
-    bool has = Count() > 0;
-    if (!has)
-        has = extra != 0;
-    return has;
+    bool bretVal = Count() > 0;
+    if (!bretVal)
+        bretVal = extra != 0;
+    return bretVal;
 }
 }   // namespace ns_QueueWithOverflow_HasItems_hkRefPtr
 
@@ -6322,25 +6322,25 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long reserved = ring->readReserveIndex;
+    long i = ring->readReserveIndex;
     for (;;) {
-        if (reserved == ring->publishIndex)
+        if (i == ring->publishIndex)
             return 0;
-        if (_InterlockedCompareExchange(&ring->readReserveIndex, reserved + 1, reserved) == reserved)
+        if (_InterlockedCompareExchange(&ring->readReserveIndex, i + 1, i) == i)
             break;
-        reserved = ring->readReserveIndex;
+        i = ring->readReserveIndex;
     }
-    void* item = ring->slots[reserved & 0x7f];
-    ring->slots[reserved & 0x7f] = 0;
-    long read = ring->readIndex;
+    void* pelement = ring->slots[i & 0x7f];
+    ring->slots[i & 0x7f] = 0;
+    long j = ring->readIndex;
     while (!ring->slots[ring->readIndex & 0x7f]) {
         if (ring->readIndex == ring->readReserveIndex)
             break;
-        if (_InterlockedCompareExchange(&ring->readIndex, read + 1, read) != read)
+        if (_InterlockedCompareExchange(&ring->readIndex, j + 1, j) != j)
             break;
-        read = ring->readIndex;
+        j = ring->readIndex;
     }
-    return item;
+    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_hkRefPtr
 

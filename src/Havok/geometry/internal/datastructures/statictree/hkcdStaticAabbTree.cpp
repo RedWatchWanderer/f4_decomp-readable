@@ -1861,9 +1861,9 @@ void hkcdTreeQueries_allPairs_hkcdStaticTree(void* owner, void* value, void* val
 
 void hkcdAabbTree_getAllPairs_hkcdStaticTree_DefaultTreeStorage6(void* owner, void* value, void* third)
 {
-    void* saved = owner;
-    saved = third;
-    hkcdTreeQueries_allPairs_hkcdStaticTree(owner, value, &saved);
+    void* query = owner;
+    query = third;
+    hkcdTreeQueries_allPairs_hkcdStaticTree(owner, value, &query);
 }
 
 // @f4 0x141f3f4d0  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:223

@@ -207,24 +207,24 @@ extern Buffer ActorRelativeToPlayer_ActorsA[];
 uint32_t ActorRelativeToPlayer_GetNActors(uint32_t* apDest, uint32_t auiCount, float afMaxDistance, bool (*apFunc)(const LocalID&))
 {
     uint32_t buffer = ActorRelativeToPlayer_uiFront;
-    Entry* entry = ActorRelativeToPlayer_ActorsA[buffer].entries;
-    uint32_t n = auiCount;
+    Entry* psrc = ActorRelativeToPlayer_ActorsA[buffer].entries;
+    uint32_t uicount = auiCount;
     uint32_t count = ActorRelativeToPlayer_uiCount[buffer];
-    if (count < n)
-        n = count;
-    uint32_t found = 0;
-    while (n != 0)
+    if (count < uicount)
+        uicount = count;
+    uint32_t uifound = 0;
+    while (uicount != 0)
     {
-        --n;
-        if (!(entry->value < afMaxDistance)) break;
-        if (!apFunc || apFunc(LocalID(entry->id)))
+        --uicount;
+        if (!(psrc->value < afMaxDistance)) break;
+        if (!apFunc || apFunc(LocalID(psrc->id)))
         {
-            uint32_t i = found++;
-            apDest[i] = entry->id;
+            uint32_t i = uifound++;
+            apDest[i] = psrc->id;
         }
-        ++entry;
+        ++psrc;
     }
-    return found;
+    return uifound;
 }
 }   // namespace ns_ActorRelativeToPlayer_GetNActors
 
@@ -3095,10 +3095,10 @@ void ProcessLists::ProcessLists_RemoveCrimeGlobalCrimeList(Crime* apCrime)
         int32_t type = apCrime->ecrime;
         if (type >= 0 && type < 8)
         {
-            Handler* handler = handlers[type];
-            if (handler)
+            Handler* pGlobalCrimeList = handlers[type];
+            if (pGlobalCrimeList)
             {
-                BSSimpleList_Crime_Remove(handler, apCrime, NULL, NULL);
+                BSSimpleList_Crime_Remove(pGlobalCrimeList, apCrime, NULL, NULL);
             }
         }
     }
@@ -3144,40 +3144,40 @@ public:
 
 // src: PC_PDB_2019 0x140f0af10
 bool ProcessLists::IsEnemyFactionofOtherCrime(TESFaction* apFaction, Crime* apCrime) {
-    bool bEnemy = false;
+    bool bflag = false;
     BSSimpleList<Crime*>* pList = GlobalCrimeListArray[3];
     if (pList) {
         for (BSSimpleList<Crime*>* pNode = pList; pNode; pNode = pNode->m_pkNext) {
             if (!pNode->m_pkNext && !pNode->m_item) {
                 break;
             }
-            if (bEnemy) {
+            if (bflag) {
                 break;
             }
-            Crime* pCrime = pNode->m_item;
-            if (pCrime != apCrime && pCrime->pCrimeFaction == apFaction) {
-                bEnemy = true;
+            Crime* pcrime = pNode->m_item;
+            if (pcrime != apCrime && pcrime->pCrimeFaction == apFaction) {
+                bflag = true;
             }
         }
     }
-    if (!bEnemy) {
+    if (!bflag) {
         pList = GlobalCrimeListArray[4];
         if (pList) {
             for (BSSimpleList<Crime*>* pNode = pList; pNode; pNode = pNode->m_pkNext) {
                 if (!pNode->m_pkNext && !pNode->m_item) {
                     break;
                 }
-                if (bEnemy) {
+                if (bflag) {
                     break;
                 }
-                Crime* pCrime = pNode->m_item;
-                if (pCrime != apCrime && pCrime->pCrimeFaction == apFaction) {
-                    bEnemy = true;
+                Crime* pcrime = pNode->m_item;
+                if (pcrime != apCrime && pcrime->pCrimeFaction == apFaction) {
+                    bflag = true;
                 }
             }
         }
     }
-    return bEnemy;
+    return bflag;
 }
 }   // namespace ns_ProcessLists_IsEnemyFactionofOtherCrime
 
@@ -3212,10 +3212,10 @@ Crime* ProcessLists::ProcessLists_GetCrimeinGlobalCrimeList(int32_t aeType, unsi
         Crime* result = 0;
         while (node && node->item && !result)
         {
-            Crime* item = node->item;
+            Crime* pcrime = node->item;
             node = node->next;
-            if (item && item->iCrimeNumber == aiCrime)
-                result = item;
+            if (pcrime && pcrime->iCrimeNumber == aiCrime)
+                result = pcrime;
         }
         return result;
     }
@@ -3300,8 +3300,8 @@ extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_Upd
 inline void Free(void*p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}
 class ProcessLists{public:unsigned char unknown00[0xc0];List*GlobalCrimeListArray[7];void RemoveCrimeFactionCrime(TESFaction*);};
 // src: PC_PDB_2019 0x140f0b670
-void ProcessLists::RemoveCrimeFactionCrime(TESFaction*apFaction){List**begin=GlobalCrimeListArray;List**end=begin+7;for(List**entry=begin;entry!=end;++entry){List*head=*entry;List*current=head;while(current){List*next=current->m_pkNext;if(!next&&!current->m_item)break;Crime*crime=current->m_item;if(crime&&crime->faction==apFaction){
- List*following=head->m_pkNext;if(following||head->m_item){List*node=head;List*previous=head;while(node&&node->m_item!=crime){previous=node;node=node->m_pkNext;}if(node){if(node==head){if(following){head->m_pkNext=following->m_pkNext;head->m_item=following->m_item;following->m_pkNext=0;BSSimpleList_Crime_dtor(following);Free(following);}else head->m_item=0;}else{previous->m_pkNext=node->m_pkNext;node->m_pkNext=0;BSSimpleList_Crime_dtor(node);Free(node);}}}crime->Crime_dtor();Free(crime);current=head;}else current=next;}}}
+void ProcessLists::RemoveCrimeFactionCrime(TESFaction*apFaction){List**begin=GlobalCrimeListArray;List**end=begin+7;for(List**entry=begin;entry!=end;++entry){List*pGlobalCrimeList=*entry;List*pitem=pGlobalCrimeList;while(pitem){List*next=pitem->m_pkNext;if(!next&&!pitem->m_item)break;Crime*pcrime=pitem->m_item;if(pcrime&&pcrime->faction==apFaction){
+ List*following=pGlobalCrimeList->m_pkNext;if(following||pGlobalCrimeList->m_item){List*node=pGlobalCrimeList;List*previous=pGlobalCrimeList;while(node&&node->m_item!=pcrime){previous=node;node=node->m_pkNext;}if(node){if(node==pGlobalCrimeList){if(following){pGlobalCrimeList->m_pkNext=following->m_pkNext;pGlobalCrimeList->m_item=following->m_item;following->m_pkNext=0;BSSimpleList_Crime_dtor(following);Free(following);}else pGlobalCrimeList->m_item=0;}else{previous->m_pkNext=node->m_pkNext;node->m_pkNext=0;BSSimpleList_Crime_dtor(node);Free(node);}}}pcrime->Crime_dtor();Free(pcrime);pitem=pGlobalCrimeList;}else pitem=next;}}}
 }   // namespace ns_ProcessLists_RemoveCrimeFactionCrime
 
 // @f4 0x140f0c4b0  game/ai/ProcessLists.cpp:1577
@@ -3758,22 +3758,22 @@ public:
 // src: PC_PDB_2019 0x140f0d5b0
 void ProcessLists::UpdateReferenceMuzzleFlashes(BSJobs::JobList &arJobList, float afDeltaTime) {
   if (!ReferenceMuzzleFlashList.IsEmpty()) {
-    FlashList *pIter = &ReferenceMuzzleFlashList;
-    bool bFirst = true;
-    while (pIter) {
-      MuzzleFlash *pFlash = pIter->m_item;
-      if (!bFirst)
-        pIter = pIter->m_pkNext;
-      bool bRemove = pFlash != 0;
-      if (pFlash) {
-        bRemove = !pFlash->bEnabled;
-        ProcessListJobs::AddMuzzleFlashJob(arJobList, pFlash, afDeltaTime, bRemove);
-        if (bRemove)
-          RemoveFlash(&ReferenceMuzzleFlashList, pFlash);
+    FlashList *plist = &ReferenceMuzzleFlashList;
+    bool bfirst = true;
+    while (plist) {
+      MuzzleFlash *pflash = plist->m_item;
+      if (!bfirst)
+        plist = plist->m_pkNext;
+      bool bremove = pflash != 0;
+      if (pflash) {
+        bremove = !pflash->bEnabled;
+        ProcessListJobs::AddMuzzleFlashJob(arJobList, pflash, afDeltaTime, bremove);
+        if (bremove)
+          RemoveFlash(&ReferenceMuzzleFlashList, pflash);
       }
-      if (!bRemove && bFirst) {
-        pIter = pIter->m_pkNext;
-        bFirst = false;
+      if (!bremove && bfirst) {
+        plist = plist->m_pkNext;
+        bfirst = false;
       }
     }
   }
@@ -3863,19 +3863,19 @@ public:
 // src: PC_PDB_2019 0x140f0d770
 void ProcessLists::RemoveReferenceMuzzleFlash(TESObjectREFR *apParentRef) {
   if (!ReferenceMuzzleFlashList.IsEmpty()) {
-    FlashList *pIter = &ReferenceMuzzleFlashList;
-    bool bFirst = true;
+    FlashList *plist = &ReferenceMuzzleFlashList;
+    bool bfirst = true;
     ObjectRefHandle pparenthandle = apParentRef->GetHandle();
-    while (pIter) {
-      MuzzleFlash *pFlash = pIter->m_item;
-      if (!bFirst)
-        pIter = pIter->m_pkNext;
-      if (pFlash && pFlash->hParentRef == pparenthandle) {
-        RemoveFlash(&ReferenceMuzzleFlashList, pFlash);
-        DeferredDeleter::Add(pFlash);
-      } else if (bFirst) {
-        pIter = pIter->m_pkNext;
-        bFirst = false;
+    while (plist) {
+      MuzzleFlash *pflash = plist->m_item;
+      if (!bfirst)
+        plist = plist->m_pkNext;
+      if (pflash && pflash->hParentRef == pparenthandle) {
+        RemoveFlash(&ReferenceMuzzleFlashList, pflash);
+        DeferredDeleter::Add(pflash);
+      } else if (bfirst) {
+        plist = plist->m_pkNext;
+        bfirst = false;
       }
     }
   }
@@ -4925,15 +4925,15 @@ void ProcessLists::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     BSSimpleList<Crime*>** const ppEnd = ppList + 7;
     for (; ppList != ppEnd; ++ppList) {
         const BSSimpleList<Crime*>* pList = *ppList;
-        uint32_t uiCount = 0;
-        const uint32_t uiPosition = apSaveGameBuffer->StartVariableSizedValue();
+        uint32_t isaveGameCount = 0;
+        const uint32_t isaveGameBufferPos = apSaveGameBuffer->StartVariableSizedValue();
         for (const BSSimpleList<Crime*>* pNode = pList; pNode; pNode = pNode->m_pkNext) {
             if (pNode->m_item) {
                 pNode->m_item->SaveGame(apSaveGameBuffer);
-                ++uiCount;
+                ++isaveGameCount;
             }
         }
-        apSaveGameBuffer->SaveVariableSizedValue(uiCount, uiPosition);
+        apSaveGameBuffer->SaveVariableSizedValue(isaveGameCount, isaveGameBufferPos);
     }
 }
 }   // namespace ns_ProcessLists_SaveGame
@@ -6271,22 +6271,22 @@ bool ActorRelativeToPlayer_Find(const uint32_t* ahHandle, uint32_t auiCount, flo
 {
     uint32_t buf = ActorRelativeToPlayer_uiFront;
     float r2 = radius * radius;
-    Entry* e = ActorRelativeToPlayer_ActorsA[buf];
-    uint32_t count = ActorRelativeToPlayer_uiCount[buf];
-    uint32_t i = 0;
-    while (count != 0) {
-        --count;
-        if (i >= auiCount || !(r2 >= e->distSq)) break;
+    Entry* psrc = ActorRelativeToPlayer_ActorsA[buf];
+    uint32_t uicount = ActorRelativeToPlayer_uiCount[buf];
+    uint32_t uinumChecked = 0;
+    while (uicount != 0) {
+        --uicount;
+        if (uinumChecked >= auiCount || !(r2 >= psrc->distSq)) break;
         bool ok = true;
         if (apFunc) {
-            uint32_t tmp = e->id;
+            uint32_t tmp = psrc->id;
             ok = apFunc(&tmp);
         }
         if (ok) {
-            if (e->id == *ahHandle) return true;
-            ++i;
+            if (psrc->id == *ahHandle) return true;
+            ++uinumChecked;
         }
-        ++e;
+        ++psrc;
     }
     return false;
 }
@@ -6349,11 +6349,11 @@ bool TestVisibility(NiAVObject* apObject)
         bool isSwitchedOn = ((apObject->m_uFlags >> 14) & 1) == 1;
         if (isSwitchedOn)
         {
-            NiAVObject* pOwner = apObject->GetOwner();
-            if (pOwner)
+            NiAVObject* pfn = apObject->GetOwner();
+            if (pfn)
             {
-                bool ownerIsFadingIn = ((pOwner->m_uFlags >> 15) & 1) == 1;
-                if (!ownerIsFadingIn && BSFadeNode_bFadeEnabled && pOwner->m_fFadeAmount <= 0.0f)
+                bool ownerIsFadingIn = ((pfn->m_uFlags >> 15) & 1) == 1;
+                if (!ownerIsFadingIn && BSFadeNode_bFadeEnabled && pfn->m_fFadeAmount <= 0.0f)
                     return false;
             }
         }
@@ -13273,29 +13273,29 @@ void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_AddHead(Node
         return;
     }
 
-    Node* node;
+    Node* pkTmp;
     if (apAllocateFn != 0)
     {
         uint32_t local = currentValue;
-        node = apAllocateFn(&local, apArg);
+        pkTmp = apAllocateFn(&local, apArg);
     }
     else
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-        node = (Node*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-        if (node != 0)
+        pkTmp = (Node*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        if (pkTmp != 0)
         {
-            node->value = object->value;
-            (&node->next)[0] = 0;
+            pkTmp->value = object->value;
+            (&pkTmp->next)[0] = 0;
         }
         else
-            node = 0;
+            pkTmp = 0;
     }
 
-    node->next = object->next;
-    object->next = node;
+    pkTmp->next = object->next;
+    object->next = pkTmp;
     object->value = source->value;
 }
 }   // namespace ns_BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_AddHead
@@ -13330,16 +13330,16 @@ void ListNode::BSSimpleList_Actor_AddTail(void* const& value, ListNode* (*apAllo
     {
         return;
     }
-    ListNode* node = this;
-    while (node->next != NULL)
+    ListNode* pkCur = this;
+    while (pkCur->next != NULL)
     {
-        node = node->next;
+        pkCur = pkCur->next;
     }
-    if (node->item != NULL)
+    if (pkCur->item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            node->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -13347,10 +13347,10 @@ void ListNode::BSSimpleList_Actor_AddTail(void* const& value, ListNode* (*apAllo
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        node->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
         return;
     }
-    node->item = value;
+    pkCur->item = value;
 }
 }   // namespace ns_BSSimpleList_Actor_AddTail
 
@@ -13409,19 +13409,19 @@ void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_AddTail(Acto
         return;
     }
 
-    ActorHandleList* pTail = apList;
-    while (pTail->m_pkNext) {
-        pTail = pTail->m_pkNext;
+    ActorHandleList* pkCur = apList;
+    while (pkCur->m_pkNext) {
+        pkCur = pkCur->m_pkNext;
     }
 
-    if (pTail->m_item) {
+    if (pkCur->m_item) {
         if (apAllocateFn) {
-            pTail->m_pkNext = apAllocateFn(item, apArg);
+            pkCur->m_pkNext = apAllocateFn(item, apArg);
         } else {
-            pTail->m_pkNext = reinterpret_cast<ActorHandleList*>(new ActorHandleNode(item));
+            pkCur->m_pkNext = reinterpret_cast<ActorHandleList*>(new ActorHandleNode(item));
         }
     } else {
-        pTail->m_item = item;
+        pkCur->m_item = item;
     }
 }
 }   // namespace ns_BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_AddTail
@@ -14295,16 +14295,16 @@ struct ListEntry {
 
 int BSSimpleList_Crime_ItemsInList(ListEntry* entry)
 {
-    int count = 0;
+    int uiItems = 0;
     while (entry != nullptr)
     {
         if (entry->data != nullptr)
         {
-            count++;
+            uiItems++;
         }
         entry = entry->next;
     }
-    return count;
+    return uiItems;
 }
 
 // @f4 0x140f1af00  bscore/BSTArray.inl:1478
@@ -14356,29 +14356,29 @@ struct PointerRingQueue {
 void* PopPointerRingQueue(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
-    long claimed = queue->readClaimed.sequence;
-    while (claimed != queue->writeCompleted.sequence) {
-        const long next = static_cast<long>(static_cast<uint32_t>(claimed) + 1);
-        if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, claimed) == claimed) {
-            const uint32_t index = static_cast<uint32_t>(claimed) & slotMask;
+    long i = queue->readClaimed.sequence;
+    while (i != queue->writeCompleted.sequence) {
+        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
+            const uint32_t index = static_cast<uint32_t>(i) & slotMask;
             void*& slot = queue->slots[index];
-            void* item = slot;
+            void* pelement = slot;
             slot = nullptr;
 
-            long completed = queue->readCompleted.sequence;
+            long j = queue->readCompleted.sequence;
             while (!queue->slots[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
-                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(completed) + 1);
-                if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, completed) != completed) {
+                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(j) + 1);
+                if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, j) != j) {
                     break;
                 }
-                completed = queue->readCompleted.sequence;
+                j = queue->readCompleted.sequence;
             }
-            return item;
+            return pelement;
         }
-        claimed = queue->readClaimed.sequence;
+        i = queue->readClaimed.sequence;
     }
 
     return nullptr;
@@ -14735,16 +14735,16 @@ void BSSimpleList_MuzzleFlash_Remove(ListNode* list, void* const* item, NodeDele
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -14762,16 +14762,16 @@ void BSSimpleList_MuzzleFlash_Remove(ListNode* list, void* const* item, NodeDele
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_MuzzleFlash_RemoveAll(node, 0);
+            BSSimpleList_MuzzleFlash_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }
@@ -15384,20 +15384,20 @@ public:
 template <>
 void BSSimpleList<BSPointerHandle<Actor> >::RemoveHead(DeallocateFunction apDeallocateFn, void* apArg)
 {
-    BSSimpleList* second = m_pkNext;
-    if (second)
+    BSSimpleList* pkNext = m_pkNext;
+    if (pkNext)
     {
-        m_pkNext = second->m_pkNext;
-        m_item = second->m_item;
-        second->m_pkNext = 0;
+        m_pkNext = pkNext->m_pkNext;
+        m_item = pkNext->m_item;
+        pkNext->m_pkNext = 0;
         if (apDeallocateFn)
         {
-            apDeallocateFn(second, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            second->~BSSimpleList();
-            GetMemoryManager().Deallocate(second, false);
+            pkNext->~BSSimpleList();
+            GetMemoryManager().Deallocate(pkNext, false);
         }
     }
     else

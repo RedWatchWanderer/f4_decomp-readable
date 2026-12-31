@@ -54,32 +54,32 @@ bool IMovementState::GetCurrentWalkRunPercent(float& arfRetWalkPercent, float& a
         }
 
         float speed = GetMovementSpeed();
-        int index;
+        int dir;
         if (movementEuler.z < real_3f490fdb) {
-            index = 2;
+            dir = 2;
             speed *= cosf(movementEuler.z);
         } else if (movementEuler.z < real_4016cbe4) {
-            index = 1;
+            dir = 1;
             speed *= sinf(movementEuler.z);
         } else if (movementEuler.z < real_407b53d2) {
-            index = 3;
+            dir = 3;
             speed = cosf(movementEuler.z) * speed * real_bf800000;
         } else {
-            index = 0;
+            dir = 0;
             speed = sinf(movementEuler.z) * speed * real_bf800000;
         }
 
-        float low = speeds.speed[index][1];
-        float high = speeds.speed[index][2];
-        if (low < high) {
-            if (speed < low) {
-                arfRetWalkPercent = speed / low;
+        float fwalkSpeed = speeds.speed[dir][1];
+        float frunSpeed = speeds.speed[dir][2];
+        if (fwalkSpeed < frunSpeed) {
+            if (speed < fwalkSpeed) {
+                arfRetWalkPercent = speed / fwalkSpeed;
                 arfRetRunPercent = 0.0f;
-            } else if (speed > high) {
+            } else if (speed > frunSpeed) {
                 arfRetWalkPercent = 0.0f;
-                arfRetRunPercent = speed / high;
+                arfRetRunPercent = speed / frunSpeed;
             } else {
-                float t = (speed - low) / (high - low);
+                float t = (speed - fwalkSpeed) / (frunSpeed - fwalkSpeed);
                 float w = real_3f800000 - t;
                 arfRetRunPercent = t;
                 arfRetWalkPercent = w;

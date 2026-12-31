@@ -6960,11 +6960,11 @@ struct FormOrderCompare
 
 int FormOrderCompare::ChargenUtils_lambda_842d50aa_operator_call(const TESForm* apForm1, const TESForm* apForm2) const
 {
-    int firstIndex = apForm1 ? (*order)->BGSListForm_GetItemIndex(apForm1) : -2;
+    int uifind1 = apForm1 ? (*order)->BGSListForm_GetItemIndex(apForm1) : -2;
     int secondIndex = apForm2 ? (*order)->BGSListForm_GetItemIndex(apForm2) : -2;
-    if (firstIndex < secondIndex)
+    if (uifind1 < secondIndex)
         return -1;
-    return firstIndex > secondIndex;
+    return uifind1 > secondIndex;
 }
 }   // namespace ns_ChargenUtils_lambda_842d50aa_operator_call
 
@@ -7097,30 +7097,30 @@ static __forceinline bool HasText(const char* apString)
 // return: written as one condition with an early return the compiler folds the return value instead of reading it.
 bool lambda_e31c5500fd32bcae62008a944175aa26::operator()(int* arAxes, int aeAxisEntry, const char* apStringToParse) const
 {
-    bool bChanged = false;
+    bool bremapped = false;
     if (!HasText(apStringToParse))
     {
         arAxes[aeAxisEntry] = aeAxisEntry;
     }
     else
     {
-        unsigned int iNegative = (*apStringToParse == '-') ? 1 : 0;
-        char cAxis = apStringToParse[iNegative];
+        unsigned int auiAlphaCharacterPos = (*apStringToParse == '-') ? 1 : 0;
+        char calphaCharacter = apStringToParse[auiAlphaCharacterPos];
         int iAxis;
-        if (cAxis > 'a')
-            iAxis = (char)(cAxis - 'x');
+        if (calphaCharacter > 'a')
+            iAxis = (char)(calphaCharacter - 'x');
         else
-            iAxis = (char)(cAxis - 'X');
+            iAxis = (char)(calphaCharacter - 'X');
         if (aeAxisEntry >= 3)
             iAxis += 3;
         ++iAxis;
-        if (iNegative == 1)
+        if (auiAlphaCharacterPos == 1)
             iAxis = -iAxis;
         arAxes[aeAxisEntry] = iAxis;
         if (iAxis != aeAxisEntry + 1)
-            bChanged = true;
+            bremapped = true;
     }
-    return bChanged;
+    return bremapped;
 }
 }   // namespace ns_ChargenUtils_lambda_e31c5500_operator_call
 
@@ -12015,11 +12015,11 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_NiTexture(void* a_map, const ID
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_NiTexture(a_map, arID, &BSResource_REntryCache_deadbeef_NiTexture);
     if (slot) {
-        Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_NiTexture && entry->key == *arID) {
-            _InterlockedIncrement(&entry->refCount);
+        Entry* pentry = *slot;
+        if (pentry && pentry != &BSResource_REntryCache_deadbeef_NiTexture && pentry->key == *arID) {
+            _InterlockedIncrement(&pentry->refCount);
             _mm_mfence();
-            result = entry;
+            result = pentry;
         }
     }
     return result;
@@ -12048,18 +12048,18 @@ struct BSSafeSleep
 
 void BSResource_REntryCache_AcquireReadCtrl_NiPointer(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
-	long iExpected = apCtrl->iValue & 0x7fffffff;
+	long oldCount = apCtrl->iValue & 0x7fffffff;
 	long iOld;
-	while ((iOld = apCtrl->CompareExchange(iExpected, iExpected + 1)) != iExpected)
+	while ((iOld = apCtrl->CompareExchange(oldCount, oldCount + 1)) != oldCount)
 	{
 		if (iOld < 0)
 		{
 			arSleeper.Wait();
-			iExpected = apCtrl->iValue;
+			oldCount = apCtrl->iValue;
 		}
 		else
-			iExpected = iOld;
-		iExpected &= 0x7fffffff;
+			oldCount = iOld;
+		oldCount &= 0x7fffffff;
 	}
 }
 }   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_NiTexture
@@ -13662,18 +13662,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_BSFixedString_float(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_float
 
@@ -13700,18 +13700,18 @@ struct UintBGSCharacterMorph_GroupEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBGSCharacterMorph_GroupEntry* UintBGSCharacterMorph_GroupEntryKernel::GetNewEntry(UintBGSCharacterMorph_GroupEntry* apTable)
 {
-    UintBGSCharacterMorph_GroupEntry* entry = nullptr;
+    UintBGSCharacterMorph_GroupEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCharacterMorph_Group
 
@@ -13738,18 +13738,18 @@ struct UintBGSCharacterTint_Template_GroupEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBGSCharacterTint_Template_GroupEntry* UintBGSCharacterTint_Template_GroupEntryKernel::GetNewEntry(UintBGSCharacterTint_Template_GroupEntry* apTable)
 {
-    UintBGSCharacterTint_Template_GroupEntry* entry = nullptr;
+    UintBGSCharacterTint_Template_GroupEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Template_Group
 
@@ -13774,20 +13774,20 @@ public:
 
 ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSChargenUtils(Entry* apTable)
 {
-    Entry* entry = 0;
+    Entry* presult = 0;
     if (freeCount != 0)
     {
         uint32_t mask = capacity - 1;
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* candidate = &apTable[freeIndex];
-            if (candidate->next == 0)
-                entry = candidate;
-        } while (entry == 0);
+            Entry* pentry = &apTable[freeIndex];
+            if (pentry->next == 0)
+                presult = pentry;
+        } while (presult == 0);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSChargenUtils
 
@@ -13810,19 +13810,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_LooksMenuEvent(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_LooksMenuEvent
 
@@ -13849,18 +13849,18 @@ struct BGSCharacterMorph_GroupBSTArrayBGSCharacterMorph_PresetBSTArrayHeapAlloca
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BGSCharacterMorph_GroupBSTArrayBGSCharacterMorph_PresetBSTArrayHeapAllocatorEntry* BGSCharacterMorph_GroupBSTArrayBGSCharacterMorph_PresetBSTArrayHeapAllocatorEntryKernel::GetNewEntry(BGSCharacterMorph_GroupBSTArrayBGSCharacterMorph_PresetBSTArrayHeapAllocatorEntry* apTable)
 {
-    BGSCharacterMorph_GroupBSTArrayBGSCharacterMorph_PresetBSTArrayHeapAllocatorEntry* entry = nullptr;
+    BGSCharacterMorph_GroupBSTArrayBGSCharacterMorph_PresetBSTArrayHeapAllocatorEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Preset
 
@@ -13887,18 +13887,18 @@ struct BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorBGSCharacterT
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorBGSCharacterTint_Template_GroupEntry* BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorBGSCharacterTint_Template_GroupEntryKernel::GetNewEntry(BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorBGSCharacterTint_Template_GroupEntry* apTable)
 {
-    BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorBGSCharacterTint_Template_GroupEntry* entry = nullptr;
+    BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorBGSCharacterTint_Template_GroupEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Template_Entry
 
@@ -15777,8 +15777,8 @@ static unsigned long long CombineKey(const HashKey* key)
 
 HashKey** BSResource_REntryCache_Search_NiTexture(HashTable* table, const HashKey* arID, HashKey* apTombstone)
 {
-    unsigned int probes = table->capacity;
-    unsigned int mask = probes - 1;
+    unsigned int toexamine = table->capacity;
+    unsigned int mask = toexamine - 1;
     HashKey** result = 0;
     unsigned int index = arID->low & mask;
     do {
@@ -15788,7 +15788,7 @@ HashKey** BSResource_REntryCache_Search_NiTexture(HashTable* table, const HashKe
             if (result == 0) {
                 result = slot;
             }
-            probes = 1;
+            toexamine = 1;
         } else if (entry == apTombstone) {
             if (result == 0) {
                 result = slot;
@@ -15799,12 +15799,12 @@ HashKey** BSResource_REntryCache_Search_NiTexture(HashTable* table, const HashKe
             bool sameExtra = entry->extra == arID->extra;
             if (sameId & sameExtra) {
                 result = slot;
-                probes = 1;
+                toexamine = 1;
             } else {
                 index = (index * 5 + 1) & mask;
             }
         }
-    } while (--probes != 0);
+    } while (--toexamine != 0);
     return result;
 }
 }   // namespace ns_BSResource_REntryCache_Search_NiTexture

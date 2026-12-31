@@ -1151,13 +1151,13 @@ void BSSimpleList_TESGrass_AddHead(ListEntry* head, void* const& item, CreateEnt
     {
         if (head->item)
         {
-            ListEntry* previous;
+            ListEntry* pkTmp;
             if (apAllocateFn)
-                previous = apAllocateFn(head->item, apArg);
+                pkTmp = apAllocateFn(head->item, apArg);
             else
-                previous = new (AllocateListEntry()) ListEntry(head->item);
-            previous->next = head->next;
-            head->next = previous;
+                pkTmp = new (AllocateListEntry()) ListEntry(head->item);
+            pkTmp->next = head->next;
+            head->next = pkTmp;
             value = item;
         }
         head->item = value;
@@ -1189,16 +1189,16 @@ void BSSimpleList_TESGrass_AddTail(ListNode* head, ListItem* const& item, Create
 {
     if (item)
     {
-        ListNode* tail = head;
-        while (tail->next)
+        ListNode* pkCur = head;
+        while (pkCur->next)
         {
-            tail = tail->next;
+            pkCur = pkCur->next;
         }
-        if (tail->item)
+        if (pkCur->item)
         {
             if (apAllocateFn)
             {
-                tail->next = apAllocateFn(item, apArg);
+                pkCur->next = apAllocateFn(item, apArg);
                 return;
             }
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1206,11 +1206,11 @@ void BSSimpleList_TESGrass_AddTail(ListNode* head, ListItem* const& item, Create
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-            tail->next = storage ? new (storage) ListNode(item) : 0;
+            pkCur->next = storage ? new (storage) ListNode(item) : 0;
         }
         else
         {
-            tail->item = item;
+            pkCur->item = item;
         }
     }
 }
@@ -1405,16 +1405,16 @@ void BSSimpleList_TESGrass_Remove(ListNode* list, void* const* item, NodeDeleter
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -1432,16 +1432,16 @@ void BSSimpleList_TESGrass_Remove(ListNode* list, void* const* item, NodeDeleter
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_TESGrass_RemoveAll(node, 0);
+            BSSimpleList_TESGrass_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }
@@ -1514,23 +1514,23 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_TESGrass_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    ListNode* node = list->head;
-    if (node != NULL)
+    ListNode* pkNext = list->head;
+    if (pkNext != NULL)
     {
-        list->head = node->next;
-        list->current = node->item;
-        node->next = NULL;
+        list->head = pkNext->next;
+        list->current = pkNext->item;
+        pkNext->next = NULL;
 
         if (apDeallocateFn != NULL)
         {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            BSSimpleList_TESGrass_RemoveAll(node, 0, 0);
+            BSSimpleList_TESGrass_RemoveAll(pkNext, 0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
         }
     }
     else

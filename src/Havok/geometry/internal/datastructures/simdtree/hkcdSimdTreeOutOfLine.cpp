@@ -49,13 +49,13 @@ extern "C" void hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollecto
 
 void hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine(void* first, void* second, Handler* handler, void* fourth, uint32_t value)
 {
-    Context context;
-    context.handler = handler;
-    context.count = 0;
-    hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollectorQuery(first, second, context.buffer, fourth, value);
-    int32_t count = context.count;
+    Context query;
+    query.handler = handler;
+    query.count = 0;
+    hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollectorQuery(first, second, query.buffer, fourth, value);
+    int32_t count = query.count;
     if (count > 0)
-        context.handler->unk08(context.buffer, count);
+        query.handler->unk08(query.buffer, count);
 }
 
 // @f4 0x14184bef0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:413

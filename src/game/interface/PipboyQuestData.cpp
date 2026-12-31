@@ -721,14 +721,14 @@ bool QueryOwner_GetValue(QueryOwner* self, uint32_t* ariFormId)
     bool result = false;
 
     if ((uint32_t)(self->state - 2) > 3) {
-        void* target = NULL;
+        void* pactiveTargets = NULL;
         LookupKey key;
         key.value = *(void**)((char*)self->object + 8);
 
-        PlayerCharacter_GetQuestTargetArray(pPlayer_2, &key, &target);
-        if (target != NULL) {
+        PlayerCharacter_GetQuestTargetArray(pPlayer_2, &key, &pactiveTargets);
+        if (pactiveTargets != NULL) {
             QueryResult ftor;
-            ftor.object = target;
+            ftor.object = pactiveTargets;
             ftor.found = 0;
             ftor.value = 0;
             BGSQuestObjective_VisitTargets_nsQuestMenuUtils(self->object, &ftor);
@@ -1324,9 +1324,9 @@ struct BSCRC32 {
 template <>
 uint32_t BSCRC32::CRC<BSTTupleTESQuestUInt64, 16>(BSTTupleTESQuestUInt64& data, uint32_t seed, BSIntToType<16>)
 {
-    uint32_t result;
-    BSCRC32_GenerateCRC(result, &data, 16, seed);
-    return result;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC(uiCRC, &data, 16, seed);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BSTTuple_TESQuest_unsigned_int64_BSIntToType_16
 
@@ -2584,19 +2584,19 @@ struct Table {
     uint32_t cursor;
 };
 Entry* BSTScatterTableKernel_GetNewEntry_BGSInstancedQuestObjective(Table* t, Entry* apTable) {
-    Entry* found = 0;
+    Entry* presult = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &apTable[t->cursor];
-            if (!e->next) {
-                found = e;
+            Entry* pentry = &apTable[t->cursor];
+            if (!pentry->next) {
+                presult = pentry;
             }
-        } while (!found);
+        } while (!presult);
         t->freeCount--;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSInstancedQuestObjective
 
@@ -2956,9 +2956,9 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(Arg* a
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_BGSInstancedQuestObjective(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(a, apTable, auiHashValue, aKey, &value);
+    Value functor;
+    functor.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSInstancedQuestObjective
 

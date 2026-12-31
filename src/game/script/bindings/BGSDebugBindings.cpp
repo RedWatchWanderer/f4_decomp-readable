@@ -3729,14 +3729,14 @@ struct Node
 
 Node* BGSLocAlias_IsLocAlias_BGSDebugBindings(Node* node)
 {
-    Node* result = 0;
+    Node* pretalias = 0;
     if (node != 0)
     {
         Ref* ref = node->query();
         if (ref->field0 == BGSLocAlias_Type)
-            result = node;
+            pretalias = node;
     }
-    return result;
+    return pretalias;
 }
 
 // @f4 0x1413bdec0  game/script/BGSGameVM.h:194
@@ -4587,8 +4587,8 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
-    const bool& cond = ok;
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x50, BSScript_Object_GetHandle(sub))) {

@@ -42,16 +42,16 @@ NiBoundingVolume* NiCapsuleBV_CreateFromStream(void* stream)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, false);
-    NiBoundingVolume* object;
+    NiBoundingVolume* pBV;
     if (memory) {
         NiPoint3 direction = NiPoint3_UNIT_X;
         NiPoint3 offset = NiPoint3_ZERO;
-        object = NiCapsuleBV_ctor_float(memory, 1.0f, 1.0f, offset, direction);
+        pBV = NiCapsuleBV_ctor_float(memory, 1.0f, 1.0f, offset, direction);
     } else {
-        object = nullptr;
+        pBV = nullptr;
     }
-    object->Init(stream);
-    return object;
+    pBV->Init(stream);
+    return pBV;
 }
 }   // namespace ns_NiCapsuleBV_CreateFromStream
 

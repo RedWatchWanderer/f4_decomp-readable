@@ -707,25 +707,25 @@ bool ScriptRunManager::Run(Script *apScript, TESObjectREFR *apOwnerObject,
                            ScriptLocals *apOwnerVars, TESObjectREFR *apOwnerContainer,
                            bool abIsPartialScript, bool abScriptEffectStart, bool abScriptEffectFinish,
                            float afSecondsElapsed) {
-  bool result;
+  bool bStopObjectScriptExecution;
   if (_InterlockedIncrement(&irunningscripts) == 1) {
     if (!cached)
       cached = new ScriptRunner;
     current = cached;
-    result = current->Run(apScript, apOwnerObject, apOwnerVars, apOwnerContainer, abIsPartialScript,
+    bStopObjectScriptExecution = current->Run(apScript, apOwnerObject, apOwnerVars, apOwnerContainer, abIsPartialScript,
                                     abScriptEffectStart, abScriptEffectFinish, afSecondsElapsed);
     current = 0;
   } else {
     ScriptRunner *next = new ScriptRunner;
-    ScriptRunner *previous = current;
+    ScriptRunner *poldcurrent = current;
     current = next;
-    result = next->Run(apScript, apOwnerObject, apOwnerVars, apOwnerContainer, abIsPartialScript,
+    bStopObjectScriptExecution = next->Run(apScript, apOwnerObject, apOwnerVars, apOwnerContainer, abIsPartialScript,
                                  abScriptEffectStart, abScriptEffectFinish, afSecondsElapsed);
-    current = previous;
+    current = poldcurrent;
     delete next;
   }
   _InterlockedDecrement(&irunningscripts);
-  return result;
+  return bStopObjectScriptExecution;
 }
 }   // namespace ns_ScriptRunManager_Run
 

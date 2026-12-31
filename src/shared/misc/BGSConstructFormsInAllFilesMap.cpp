@@ -4705,8 +4705,8 @@ void BGSConstructFormsInFileMap_ConstructForms(unsigned __int64, unsigned __int6
 
 unsigned int ConstructFormsFunctor_operator_call(Object* apThis, unsigned __int64 apFile, unsigned __int64 apMap)
 {
-	unsigned __int64 threadSafeFile = TESFile_GetThreadSafeFile(apFile, 0x4000);
-	BGSConstructFormsInFileMap_ConstructForms(apMap, threadSafeFile, apThis->u0);
+	unsigned __int64 pthreadSafeFile = TESFile_GetThreadSafeFile(apFile, 0x4000);
+	BGSConstructFormsInFileMap_ConstructForms(apMap, pthreadSafeFile, apThis->u0);
 	return BSContainer::Continue;
 }
 }   // namespace ns_ConstructFormsFunctor_operator_call
@@ -6145,18 +6145,18 @@ struct UintBGSConstructCellBlocksMapEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBGSConstructCellBlocksMapEntry* UintBGSConstructCellBlocksMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructCellBlocksMap(UintBGSConstructCellBlocksMapEntry* apTable)
 {
-    UintBGSConstructCellBlocksMapEntry* entry = nullptr;
+    UintBGSConstructCellBlocksMapEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSConstructCellBlocksMap
 
@@ -6183,18 +6183,18 @@ struct UintBGSConstructCellSubBlocksMapEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBGSConstructCellSubBlocksMapEntry* UintBGSConstructCellSubBlocksMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructCellSubBlocksMap(UintBGSConstructCellSubBlocksMapEntry* apTable)
 {
-    UintBGSConstructCellSubBlocksMapEntry* entry = nullptr;
+    UintBGSConstructCellSubBlocksMapEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSConstructCellSubBlocksMap
 
@@ -6221,18 +6221,18 @@ struct UintBGSConstructCellsMapEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBGSConstructCellsMapEntry* UintBGSConstructCellsMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructCellsMap(UintBGSConstructCellsMapEntry* apTable)
 {
-    UintBGSConstructCellsMapEntry* entry = nullptr;
+    UintBGSConstructCellsMapEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSConstructCellsMap
 
@@ -6259,18 +6259,18 @@ struct UintBGSConstructFormsMapEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBGSConstructFormsMapEntry* UintBGSConstructFormsMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructFormsMap(UintBGSConstructFormsMapEntry* apTable)
 {
-    UintBGSConstructFormsMapEntry* entry = nullptr;
+    UintBGSConstructFormsMapEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSConstructFormsMap
 
@@ -6286,19 +6286,19 @@ struct HashEntry
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_ConstructFormData(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* found = 0;
+    HashEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* entry = &apTable[table->freeCursor];
-            if (!entry->next)
-                found = entry;
-        } while (!found);
+            HashEntry* pentry = &apTable[table->freeCursor];
+            if (!pentry->next)
+                presult = pentry;
+        } while (!presult);
         table->freeCount = count - 1;
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ConstructFormData
 
@@ -6325,18 +6325,18 @@ struct TESFileBGSConstructFormsInFileMapEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 TESFileBGSConstructFormsInFileMapEntry* TESFileBGSConstructFormsInFileMapEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSConstructFormsInFileMap(TESFileBGSConstructFormsInFileMapEntry* apTable)
 {
-    TESFileBGSConstructFormsInFileMapEntry* entry = nullptr;
+    TESFileBGSConstructFormsInFileMapEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSConstructFormsInFileMap
 

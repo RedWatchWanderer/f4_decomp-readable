@@ -113,31 +113,31 @@ public:
 // src: PC_PDB_2019 0x1407254d0
 bool PackageList::MovePackage(TESPackage* apPack, bool abDown)
 {
-    PackageNode* pPrev = 0;
+    PackageNode* pLastList = 0;
     PackageNode* pNext = 0;
-    PackageNode* pNode = &listPackages;
-    while (pNode) {
-        pNext = pNode->m_pkNext;
-        if (!pNext && !pNode->m_item) break;
-        if (pNode->m_item == apPack) break;
-        pPrev = pNode;
-        pNode = pNext;
+    PackageNode* pList = &listPackages;
+    while (pList) {
+        pNext = pList->m_pkNext;
+        if (!pNext && !pList->m_item) break;
+        if (pList->m_item == apPack) break;
+        pLastList = pList;
+        pList = pNext;
     }
-    if (!pNode) return false;
+    if (!pList) return false;
 
     if (abDown) {
         if (!pNext) return false;
         PackageNode* pAfter = pNext->m_pkNext;
         if (pAfter) AddHead(pAfter, apPack);
         else BSSimpleList_TESPackage_AddTail(pNext, apPack, 0, 0);
-        if (pPrev) BSSimpleList_TESPackage_Remove(pPrev, apPack, 0, 0);
-        else BSSimpleList_TESPackage_RemoveHead(pNode, 0, 0);
+        if (pLastList) BSSimpleList_TESPackage_Remove(pLastList, apPack, 0, 0);
+        else BSSimpleList_TESPackage_RemoveHead(pList, 0, 0);
         return true;
     }
 
-    if (!pPrev) return false;
-    AddHead(pPrev, apPack);
-    BSSimpleList_TESPackage_Remove(pPrev->m_pkNext, apPack, 0, 0);
+    if (!pLastList) return false;
+    AddHead(pLastList, apPack);
+    BSSimpleList_TESPackage_Remove(pLastList->m_pkNext, apPack, 0, 0);
     return true;
 }
 }   // namespace ns_PackageList_MovePackage
@@ -614,13 +614,13 @@ private:
 // src: PC_PDB_2019 0x140725df0
 void PackageList::VisitPackages(IPackageVisitor& arVisitor) const
 {
-    const BSSimpleList<TESPackage*>* node = &listPackages;
-    TESPackage* package;
+    const BSSimpleList<TESPackage*>* plist = &listPackages;
+    TESPackage* ppack;
     do {
-        if (!node || !(package = node->m_item))
+        if (!plist || !(ppack = plist->m_item))
             return;
-        node = node->m_pkNext;
-    } while (arVisitor.Visit(package) == BSContainer::kContinue);
+        plist = plist->m_pkNext;
+    } while (arVisitor.Visit(ppack) == BSContainer::kContinue);
 }
 }   // namespace ns_PackageList_VisitPackages
 
@@ -741,16 +741,16 @@ void ListNode::BSSimpleList_TESPackage_AddTail(void* const& value, ListNode* (*a
     {
         return;
     }
-    ListNode* node = this;
-    while (node->next != NULL)
+    ListNode* pkCur = this;
+    while (pkCur->next != NULL)
     {
-        node = node->next;
+        pkCur = pkCur->next;
     }
-    if (node->item != NULL)
+    if (pkCur->item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            node->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -758,10 +758,10 @@ void ListNode::BSSimpleList_TESPackage_AddTail(void* const& value, ListNode* (*a
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        node->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
         return;
     }
-    node->item = value;
+    pkCur->item = value;
 }
 }   // namespace ns_BSSimpleList_TESPackage_AddTail
 
@@ -794,16 +794,16 @@ void BSSimpleList_TESPackage_Remove(ListNode* list, void* const* item, NodeDelet
     if (!second && !list->item)
         return;
     ListNode* prev = list;
-    ListNode* node = list;
+    ListNode* pkFirst = list;
     do {
-        if (node->item == value)
+        if (pkFirst->item == value)
             break;
-        prev = node;
-        node = node->next;
-    } while (node);
-    if (!node)
+        prev = pkFirst;
+        pkFirst = pkFirst->next;
+    } while (pkFirst);
+    if (!pkFirst)
         return;
-    if (node == list) {
+    if (pkFirst == list) {
         if (second) {
             list->next = second->next;
             list->item = second->item;
@@ -821,16 +821,16 @@ void BSSimpleList_TESPackage_Remove(ListNode* list, void* const* item, NodeDelet
             list->item = 0;
         }
     } else {
-        prev->next = node->next;
-        node->next = 0;
+        prev->next = pkFirst->next;
+        pkFirst->next = 0;
         if (apDeallocateFn)
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkFirst, apArg);
         else
         {
-            BSSimpleList_TESPackage_RemoveAll(node, 0);
+            BSSimpleList_TESPackage_RemoveAll(pkFirst, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkFirst, false);
         }
     }
 }
@@ -904,23 +904,23 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_TESPackage_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    ListNode* node = list->head;
-    if (node != NULL)
+    ListNode* pkNext = list->head;
+    if (pkNext != NULL)
     {
-        list->head = node->next;
-        list->current = node->item;
-        node->next = NULL;
+        list->head = pkNext->next;
+        list->current = pkNext->item;
+        pkNext->next = NULL;
 
         if (apDeallocateFn != NULL)
         {
-            apDeallocateFn(node, apArg);
+            apDeallocateFn(pkNext, apArg);
         }
         else
         {
-            BSSimpleList_TESPackage_RemoveAll(node, 0, 0);
+            BSSimpleList_TESPackage_RemoveAll(pkNext, 0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
         }
     }
     else

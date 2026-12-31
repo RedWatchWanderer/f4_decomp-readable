@@ -41,19 +41,19 @@ void ConfigureFadeNodeRange(BSFadeNode& arFadeNode, float afCellWidthMultiplier,
         arFadeNode.SetRange(fSkyCellRefFadeDistance_uValue_str * fLODFadeOutPercent_uValue_str, fSkyCellRefFadeDistance_uValue_str);
         return;
     }
-    float fRadius = arFadeNode.fWorldBoundRadius;
-    if (fRadius < 0.001f) {
-        fRadius = TESObjectREFR::GetBoundMax(&arFadeNode).z * 0.5f;
+    float fboundSize = arFadeNode.fWorldBoundRadius;
+    if (fboundSize < 0.001f) {
+        fboundSize = TESObjectREFR::GetBoundMax(&arFadeNode).z * 0.5f;
     }
     float fCellWidth = CELL_WIDTH_FLOAT;
-    float fFarDist = (fCellWidth * afCellWidthMultiplier) * 0.5f - (fCellWidth * 0.5f + fRadius);
+    float fmaxDist = (fCellWidth * afCellWidthMultiplier) * 0.5f - (fCellWidth * 0.5f + fboundSize);
     if (!abMaxRange) {
-        float fMax = fRadius * fLODBoundRadiusMult_uValue_str;
-        if (fRadius != 0.0f && fMax < fFarDist) {
-            fFarDist = fMax;
+        float fboundRad = fboundSize * fLODBoundRadiusMult_uValue_str;
+        if (fboundSize != 0.0f && fboundRad < fmaxDist) {
+            fmaxDist = fboundRad;
         }
     }
-    arFadeNode.SetRange(fFarDist * fLODFadeOutPercent_uValue_str, fFarDist);
+    arFadeNode.SetRange(fmaxDist * fLODFadeOutPercent_uValue_str, fmaxDist);
 }
 }   // namespace ns_ConfigureFadeNodeRange
 
@@ -141,9 +141,9 @@ public:
 // src: NiBound and NiPlane layouts, signed center distance and sphere radius.
 PlaneSide NiBound::WhichSide(const NiPlane& plane) const
 {
-    float distance = plane.normal.x * center.x + plane.normal.y * center.y
+    float fDistance = plane.normal.x * center.x + plane.normal.y * center.y
                    + plane.normal.z * center.z - plane.constant;
-    if (distance <= -radius)
+    if (fDistance <= -radius)
         return Negative;
-    return distance >= radius ? Positive : Intersecting;
+    return fDistance >= radius ? Positive : Intersecting;
 }

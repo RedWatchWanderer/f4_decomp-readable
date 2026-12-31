@@ -75,12 +75,12 @@ void NiCapsuleSphereIntersector::ComputeContactInformation(
     const NiPoint3 &kV0, const NiPoint3 &kV1) {
   NiPoint3 kSeg;
   NiSegment_GetPoint(this->first->segment, kSeg, firstParameter);
-  NiPoint3 second = this->second->m_kSphere;
+  NiPoint3 kCen = this->second->m_kSphere;
   if (type == 2) {
     kSeg += kV0 * time;
-    second += kV1 * time;
+    kCen += kV1 * time;
     const NiPoint3 contactCenter = kSeg;
-    normal = second;
+    normal = kCen;
     normal -= kSeg;
     NiPoint3_Unitize(normal);
     point = normal;
@@ -88,12 +88,12 @@ void NiCapsuleSphereIntersector::ComputeContactInformation(
     point += contactCenter;
   } else {
     point = kSeg;
-    point += second;
+    point += kCen;
     point *= 0.5f;
-    if (kSeg == second)
+    if (kSeg == kCen)
       normal = NiPoint3_UNIT_Z;
     else {
-      normal = second;
+      normal = kCen;
       normal -= kSeg;
       NiPoint3_Unitize(normal);
     }

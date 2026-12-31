@@ -551,10 +551,10 @@ struct Node {
 
 extern "C" void TESCondition_InitItem(Node** head, TESForm* apOwner)
 {
-    Node* node = *head;
-    while (node != nullptr) {
-        TESConditionItem_InitItem(node, apOwner);
-        node = node->next;
+    Node* pitem = *head;
+    while (pitem != nullptr) {
+        TESConditionItem_InitItem(pitem, apOwner);
+        pitem = pitem->next;
     }
 }
 }   // namespace ns_TESCondition_InitItem
@@ -661,17 +661,17 @@ extern bool TESConditionItem_Compare(TESConditionItem* object, TESConditionItem*
 
 bool TESCondition_Compare(TESConditionItem* const& first, TESConditionItem* const& second)
 {
-    TESConditionItem* firstNode = first;
-    TESConditionItem* secondNode = second;
+    TESConditionItem* pitem = first;
+    TESConditionItem* pcompitem = second;
     bool different = false;
-    while (secondNode && !different)
+    while (pcompitem && !different)
     {
-        different = !firstNode || TESConditionItem_Compare(secondNode, firstNode);
-        if (firstNode)
-            firstNode = firstNode->pNext;
-        secondNode = secondNode->pNext;
+        different = !pitem || TESConditionItem_Compare(pcompitem, pitem);
+        if (pitem)
+            pitem = pitem->pNext;
+        pcompitem = pcompitem->pNext;
     }
-    return different || firstNode != nullptr;
+    return different || pitem != nullptr;
 }
 
 // @f4 0x14072ad90  shared/ai/TESCondition.cpp:455
@@ -728,34 +728,34 @@ public:
 bool TESCondition::MoveConditionItem(TESConditionItem* apCondItem, bool abDown)
 {
     bool bResult = false;
-    TESConditionItem* pCurrent = pHead;
+    TESConditionItem* pitem = pHead;
     TESConditionItem* pPrev = 0;
-    TESConditionItem* pPrevPrev = 0;
-    while (pCurrent && pCurrent != apCondItem) {
-        pPrevPrev = pPrev;
-        pPrev = pCurrent;
-        pCurrent = pCurrent->pNext;
+    TESConditionItem* plastLastItem = 0;
+    while (pitem && pitem != apCondItem) {
+        plastLastItem = pPrev;
+        pPrev = pitem;
+        pitem = pitem->pNext;
     }
-    if (pCurrent) {
+    if (pitem) {
         if (abDown) {
-            TESConditionItem* pNext = pCurrent->pNext;
+            TESConditionItem* pNext = pitem->pNext;
             if (pNext) {
-                TESConditionItem* pAfter = pNext->pNext;
+                TESConditionItem* pnext = pNext->pNext;
                 if (!pPrev)
                     pHead = pNext;
                 else
                     pPrev->pNext = pNext;
-                pCurrent->pNext->pNext = pCurrent;
-                pCurrent->pNext = pAfter;
+                pitem->pNext->pNext = pitem;
+                pitem->pNext = pnext;
                 bResult = true;
             }
         } else if (pPrev) {
-            if (pPrevPrev)
-                pPrevPrev->pNext = pCurrent;
+            if (plastLastItem)
+                plastLastItem->pNext = pitem;
             else
-                pHead = pCurrent;
-            TESConditionItem* pNext = pCurrent->pNext;
-            pCurrent->pNext = pPrev;
+                pHead = pitem;
+            TESConditionItem* pNext = pitem->pNext;
+            pitem->pNext = pPrev;
             pPrev->pNext = pNext;
             bResult = true;
         }
@@ -786,19 +786,19 @@ struct TESCondition
 
 void TESCondition::TESCondition_ClearAllConditionItems()
 {
-    TESConditionItem* node = pHead;
-    if (node)
+    TESConditionItem* pitem = pHead;
+    if (pitem)
     {
         do
         {
-            TESConditionItem* current = node;
-            node = node->pNext;
-            TESConditionItem_dtor(current);
+            TESConditionItem* pdel = pitem;
+            pitem = pitem->pNext;
+            TESConditionItem_dtor(pdel);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(current, false);
-        } while (node);
-        pHead = node;
+            MemoryManager_Instance_cbuffer.Deallocate(pdel, false);
+        } while (pitem);
+        pHead = pitem;
     }
     else
     {
@@ -1039,16 +1039,16 @@ struct TESCondition
 
 void TESCondition::GetConditionItem(int aiIndex)
 {
-    TESConditionItem* node = pHead;
-    if (!node)
+    TESConditionItem* pitem = pHead;
+    if (!pitem)
         return;
     do
     {
         if (!aiIndex)
             return;
-        node = node->pNext;
+        pitem = pitem->pNext;
         --aiIndex;
-    } while (node);
+    } while (pitem);
 }
 }   // namespace ns_TESCondition_GetConditionItem
 
@@ -1080,19 +1080,19 @@ struct TESCondition {
 
 // Removes and frees the entry at index.
 void TESCondition::TESCondition_RemoveConditionItem_int(int32_t aiIndex) {
-    TESConditionItem* previous = reinterpret_cast<TESConditionItem*>(this);
-    int32_t i = 0;
-    for (TESConditionItem* entry = pHead; entry; entry = entry->pNext, ++i) {
-        if (i == aiIndex) {
-            previous->pNext = entry->pNext;
-            TESConditionItem_dtor(entry);
-            GetMemoryManager()->Deallocate(entry, false);
+    TESConditionItem* pphead = reinterpret_cast<TESConditionItem*>(this);
+    int32_t iindex = 0;
+    for (TESConditionItem* pitem = pHead; pitem; pitem = pitem->pNext, ++iindex) {
+        if (iindex == aiIndex) {
+            pphead->pNext = pitem->pNext;
+            TESConditionItem_dtor(pitem);
+            GetMemoryManager()->Deallocate(pitem, false);
             return;
         }
-        if (i >= aiIndex) {
+        if (iindex >= aiIndex) {
             return;
         }
-        previous = entry;
+        pphead = pitem;
     }
 }
 }   // namespace ns_TESCondition_RemoveConditionItem_int

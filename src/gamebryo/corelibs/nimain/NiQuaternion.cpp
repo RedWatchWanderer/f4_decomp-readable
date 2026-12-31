@@ -103,9 +103,9 @@ struct NiPoint3 {
 
 void NiQuaternion_FromAngleAxis(NiQuaternion* out, float angle, const NiPoint3* axis)
 {
-    float half = angle * 0.5f;
-    float sinHalf = sinf(half);
-    float cosHalf = cosf(half);
+    float fHalfAngle = angle * 0.5f;
+    float sinHalf = sinf(fHalfAngle);
+    float cosHalf = cosf(fHalfAngle);
     out->m_fW = cosHalf;
     out->m_fX = sinHalf * axis->x;
     out->m_fY = sinHalf * axis->y;
@@ -127,11 +127,11 @@ void NiQuaternion_Slerp(void*, float, void*, void*);
 
 void NiQuaternion_Squad(void* apArg1, float apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6)
 {
-    unsigned char tmp[16];
-    unsigned char tmp2[16];
-    NiQuaternion_Slerp(tmp, apArg2, apArg3, apArg6);
-    NiQuaternion_Slerp(tmp2, apArg2, apArg4, apArg5);
-    NiQuaternion_Slerp(apArg1, (1.0f - apArg2) * (apArg2 * 2.0f), tmp, tmp2);
+    unsigned char q1[16];
+    unsigned char q2[16];
+    NiQuaternion_Slerp(q1, apArg2, apArg3, apArg6);
+    NiQuaternion_Slerp(q2, apArg2, apArg4, apArg5);
+    NiQuaternion_Slerp(apArg1, (1.0f - apArg2) * (apArg2 * 2.0f), q1, q2);
 }
 
 // @f4 0x141ba9370  gamebryo/corelibs/nimain/NiQuaternion.cpp:239

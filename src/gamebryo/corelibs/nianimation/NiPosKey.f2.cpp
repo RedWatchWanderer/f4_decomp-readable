@@ -66,38 +66,38 @@ NiPoint3 NiPosKey::GenInterp(float fTime, NiPosKey* pkKeys,
     if (uiNumKeys == 1 || fTime == real_ff7fffff)
         return pkKeys->m_Pos;
 
-    unsigned int uiIdx = uiLastIdx;
-    float fTime0 = ((NiPosKey*)((char*)pkKeys + ucSize * uiIdx))->m_fTime;
-    if (fTime < fTime0)
+    unsigned int uiLastIdxCopy = uiLastIdx;
+    float fLastTime = ((NiPosKey*)((char*)pkKeys + ucSize * uiLastIdxCopy))->m_fTime;
+    if (fTime < fLastTime)
     {
-        uiIdx = 0;
-        fTime0 = pkKeys->m_fTime;
+        uiLastIdxCopy = 0;
+        fLastTime = pkKeys->m_fTime;
     }
 
-    unsigned int uiNext = uiIdx + 1;
-    float fTime1 = 0.0f;
-    while (uiNext < uiNumKeys)
+    unsigned int uiNextIdx = uiLastIdxCopy + 1;
+    float fNextTime = 0.0f;
+    while (uiNextIdx < uiNumKeys)
     {
-        fTime1 = ((NiPosKey*)((char*)pkKeys + ucSize * uiNext))->m_fTime;
-        if (fTime <= fTime1)
+        fNextTime = ((NiPosKey*)((char*)pkKeys + ucSize * uiNextIdx))->m_fTime;
+        if (fTime <= fNextTime)
             break;
-        fTime0 = fTime1;
-        ++uiNext;
-        ++uiIdx;
+        fLastTime = fNextTime;
+        ++uiNextIdx;
+        ++uiLastIdxCopy;
     }
-    if (uiNext >= uiNumKeys)
-        uiNext = uiNumKeys - 1;
+    if (uiNextIdx >= uiNumKeys)
+        uiNextIdx = uiNumKeys - 1;
 
-    NiPosKeyInterpFn interpolate = NiAnimationKey_ms_interps_6[eType];
-    float fRatio = 1.0f;
-    if (fTime1 != fTime0)
-        fRatio = (fTime - fTime0) / (fTime1 - fTime0);
+    NiPosKeyInterpFn interp = NiAnimationKey_ms_interps_6[eType];
+    float fNormTime = 1.0f;
+    if (fNextTime != fLastTime)
+        fNormTime = (fTime - fLastTime) / (fNextTime - fLastTime);
 
     NiPoint3 kResult;
-    interpolate(fRatio,
-        (NiPosKey*)((char*)pkKeys + ucSize * uiIdx),
-        (NiPosKey*)((char*)pkKeys + ucSize * uiNext), &kResult);
-    uiLastIdx = uiIdx;
+    interp(fNormTime,
+        (NiPosKey*)((char*)pkKeys + ucSize * uiLastIdxCopy),
+        (NiPosKey*)((char*)pkKeys + ucSize * uiNextIdx), &kResult);
+    uiLastIdx = uiLastIdxCopy;
     return NiPoint3(kResult.x, kResult.y, kResult.z);
 }
 }   // namespace ns_NiPosKey_GenInterp

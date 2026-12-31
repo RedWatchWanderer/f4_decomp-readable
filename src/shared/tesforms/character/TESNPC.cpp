@@ -1561,12 +1561,12 @@ namespace ns_TESNPC_GetChargenModelName {
 void TESNPC_GetChargenModelName(char* apBuffer, unsigned int auiBufferLength, const char* apModelName, bool abFemale)
 {
     if (apModelName) {
-        size_t len = strlen(apModelName);
-        if (len > 4) {
-            size_t baseLen = len - 4;
+        size_t ilen = strlen(apModelName);
+        if (ilen > 4) {
+            size_t baseLen = ilen - 4;
             if (auiBufferLength > baseLen) {
                 strncpy_s(apBuffer, baseLen + 1, apModelName, baseLen);
-                apBuffer[len - 4] = 0;
+                apBuffer[ilen - 4] = 0;
                 if (abFemale) {
                     strcat_s(apBuffer, auiBufferLength, "_female");
                 }
@@ -10220,13 +10220,13 @@ extern "C" void MemoryManager_Deallocate(void* manager, void* block, bool flag);
 void NPCAutoCalc_ClearThreadLocalStorage()
 {
     while (NPCAutoCalc_pThreadLocalStorage != 0) {
-        PendingNode* node = NPCAutoCalc_pThreadLocalStorage;
-        NPCAutoCalc_pThreadLocalStorage = node->m_pNext;
+        PendingNode* pcurr = NPCAutoCalc_pThreadLocalStorage;
+        NPCAutoCalc_pThreadLocalStorage = pcurr->m_pNext;
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, node, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pcurr, false);
     }
 }
 }   // namespace ns_NPCAutoCalc_ClearThreadLocalStorage
@@ -11044,8 +11044,8 @@ bool GetIsFaceBone(const SceneObject* apObj)
 {
     if (apObj)
     {
-        const char* name = BSFixedString_QString(&apObj->name);
-        if (name && BSstristr_BGSModelMaterialSwap(name, "skin_bone") == name)
+        const char* pname = BSFixedString_QString(&apObj->name);
+        if (pname && BSstristr_BGSModelMaterialSwap(pname, "skin_bone") == pname)
             return true;
     }
     return false;
@@ -12295,11 +12295,11 @@ struct EntryVisitor
 
 int32_t EntryVisitor::TESNPC_lambda_b05b8bcf_operator_call(const Entry* arData)
 {
-    int32_t result = 1;
-    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
-    if (form)
-        result = context->Visit(form, arData);
-    return result;
+    int32_t eres = 1;
+    LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    if (pmod)
+        eres = context->Visit(pmod, arData);
+    return eres;
 }
 }   // namespace ns_TESNPC_lambda_b05b8bcf_operator_call
 
@@ -12310,9 +12310,9 @@ int TESNPC_lambda_31775d25_operator_call(void* object, void* found, uint32_t* so
 
 int TESNPC_lambda_2a6cbed1_operator_call(void** object, uint32_t* arData)
 {
-    void* found = BGSObjectInstanceExtra_GetModFromID(*arData);
-    if (found != NULL)
-        return TESNPC_lambda_31775d25_operator_call(*object, found, arData);
+    void* pmod = BGSObjectInstanceExtra_GetModFromID(*arData);
+    if (pmod != NULL)
+        return TESNPC_lambda_31775d25_operator_call(*object, pmod, arData);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESNPC_lambda_2a6cbed1_operator_call
@@ -12631,11 +12631,11 @@ void BSTObjectArenaScrapAlloc_Deallocate(Owner* self, ListNode* node);
 void BSTBTreePolicy_ClearEachImpl_BGSCharacterMorph(Owner* self, void* arFunctor, bool abFreeMemory) {
     BSTBTreePolicy_ClearNode_BGSCharacterMorph(self, &self->field10, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        ListNode* node = self->head;
-        while (node) {
-            ListNode* old = node;
-            node = node->next;
-            BSTObjectArenaScrapAlloc_Deallocate(self, old);
+        ListNode* pavail = self->head;
+        while (pavail) {
+            ListNode* pcurr = pavail;
+            pavail = pavail->next;
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     self->field8 = 0;
@@ -16602,7 +16602,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_2a6cbed1(void* object, vo
 
     uint32_t count = 0;
     TableEntry* entries = 0;
-    uint32_t index;
+    uint32_t i;
 
     if (table->payload != 0)
     {
@@ -16631,9 +16631,9 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_2a6cbed1(void* object, vo
     count = 0;
 
 scan:
-    for (index = 0; index < count; ++index)
+    for (i = 0; i < count; ++i)
     {
-        TableEntry* entry = &entries[index];
+        TableEntry* entry = &entries[i];
         void* record = BGSObjectInstanceExtra_GetModFromID(entry->formId);
         if (record != 0)
         {
@@ -16741,7 +16741,7 @@ int BGSMod_Container_ForEachPropertyMod_lambda_fee5c5e4(RecordTable* table, void
 {
     uint32_t count = 0;
     TableEntry* entries = 0;
-    uint32_t index = 0;
+    uint32_t i = 0;
     int result;
 
     uint8_t* payload = table->payload;
@@ -16776,10 +16776,10 @@ scanLoop:
     result = 1;
     do
     {
-        if (index >= count)
+        if (i >= count)
             break;
-        result = TESNPC_lambda_fee5c5e4_operator_call(arFunctor, &entries[index]);
-        ++index;
+        result = TESNPC_lambda_fee5c5e4_operator_call(arFunctor, &entries[i]);
+        ++i;
     } while (result == 1);
 
     return result;
@@ -17769,10 +17769,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a BGSColorForm; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_BGSColorForm(Reader* reader, BGSColorForm** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<BGSColorForm*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<BGSColorForm*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSColorForm
 
@@ -17786,10 +17786,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a BGSHeadPart; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_BGSHeadPart(Reader* reader, BGSHeadPart** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<BGSHeadPart*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<BGSHeadPart*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSHeadPart
 
@@ -17803,10 +17803,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a BGSOutfit; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_BGSOutfit(Reader* reader, BGSOutfit** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<BGSOutfit*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<BGSOutfit*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSOutfit
 
@@ -17826,10 +17826,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form ID from the save and resolves it to a texture set (null when it is not one); returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_BGSTextureSet(LoadBuffer* buffer, BGSTextureSet** textureSet)
 {
-    uint32_t formID = 0;
-    bool read = BGSLoadGameBuffer_LoadFormID(buffer, &formID);
-    *textureSet = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(formID));
-    return read;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(buffer, &iformID);
+    *textureSet = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSTextureSet
 
@@ -17843,10 +17843,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a TESClass; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_TESClass(Reader* reader, TESClass** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<TESClass*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<TESClass*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESClass
 
@@ -17860,10 +17860,10 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 // Reads a form id and resolves it to a TESRace; returns whether the read worked.
 bool BGSLoadGameBuffer_LoadFormID_TESRace(Reader* reader, TESRace** out)
 {
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<TESRace*>(TESForm_GetFormByNumericID(formID));
-    return result;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
+    *out = dynamic_cast<TESRace*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESRace
 
@@ -20375,13 +20375,13 @@ struct Cls {
 extern "C" int FindMinMaxRelationships_operator_call(Cls* self, void* apRel)
 {
     if (apRel != nullptr) {
-        int value = BGSRelationship_GetRelationshipValue(BGSRelationship_GetRelationshipLevel(apRel));
-        if (value > self->maxValue) {
-            self->maxValue = value;
+        int ival = BGSRelationship_GetRelationshipValue(BGSRelationship_GetRelationshipLevel(apRel));
+        if (ival > self->maxValue) {
+            self->maxValue = ival;
             self->ptr00 = apRel;
         }
-        if (value < self->minValue) {
-            self->minValue = value;
+        if (ival < self->minValue) {
+            self->minValue = ival;
             self->ptr10 = apRel;
         }
     }

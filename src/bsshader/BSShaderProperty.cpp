@@ -505,11 +505,11 @@ void BSRenderPass_SetNext(void* node, void* head);
 // Takes the first free node, links it in front of the list in the slot (BSRenderPass_SetNext) and makes it the slot's head.
 BSRenderPass* BSShaderProperty_RenderPassArray_MoveHeadToOtherArray(BSRenderPass** head, void** apOtherArray)
 {
-    BSRenderPass* node = *head;
-    *head = node->pNext;
-    BSRenderPass_SetNext(node, *apOtherArray);
-    *apOtherArray = node;
-    return node;
+    BSRenderPass* ppass = *head;
+    *head = ppass->pNext;
+    BSRenderPass_SetNext(ppass, *apOtherArray);
+    *apOtherArray = ppass;
+    return ppass;
 }
 }   // namespace ns_BSShaderProperty_RenderPassArray_MoveHeadToOtherArray
 
@@ -691,17 +691,17 @@ public:
 // Sets or clears one flag; a change makes the render passes be rebuilt.  src: modding community (F4SE 0.6.23)
 void BSShaderProperty::SetFlag(uint32_t aiFlag, bool abSetFlag)
 {
-    uint64_t bit = 1ULL << aiFlag;
+    uint64_t uimask = 1ULL << aiFlag;
     if (abSetFlag) {
-        if (!(flags & bit)) {
+        if (!(flags & uimask)) {
             lastRenderPassState = 0x7FFFFFFF;
         }
-        flags |= bit;
+        flags |= uimask;
     } else {
-        if (flags & bit) {
+        if (flags & uimask) {
             lastRenderPassState = 0x7FFFFFFF;
         }
-        flags &= ~bit;
+        flags &= ~uimask;
     }
 }
 }   // namespace ns_BSShaderProperty_SetFlag

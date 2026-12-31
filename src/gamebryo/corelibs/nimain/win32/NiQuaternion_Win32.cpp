@@ -32,12 +32,12 @@ NiQuaternion NiQuaternion::NiQuaternion_Exp(const NiQuaternion& q)
     float fAngle = sqrtf(q.m_fX * q.m_fX + q.m_fY * q.m_fY + q.m_fZ * q.m_fZ);
     float fSin, fCos;
     SinCos(fAngle, fSin, fCos);
-    float fCoeff;
+    float coeff;
     if (fabsf(fSin) < 0.001f)
-        fCoeff = 1.0f;
+        coeff = 1.0f;
     else
-        fCoeff = fSin / fAngle;
-    return NiQuaternion(fCos, fCoeff * q.m_fX, fCoeff * q.m_fY, fCoeff * q.m_fZ);
+        coeff = fSin / fAngle;
+    return NiQuaternion(fCos, coeff * q.m_fX, coeff * q.m_fY, coeff * q.m_fZ);
 }
 
 // @f4 0x142aef9c0  gamebryo/corelibs/nimain/NiQuaternion.inl:220

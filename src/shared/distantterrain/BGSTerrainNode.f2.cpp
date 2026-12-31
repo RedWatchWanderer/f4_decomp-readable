@@ -35,13 +35,13 @@ bool BGSTerrainNode::GetPointIsInNode(const NiPoint3& aPoint)
 {
     const unsigned cells = (uiNodeState >> 21) & 0x3fcu;
     const float cellSize = BGSTerrainNode_fCellWidth;
-    const float halfSize = (cellSize * 0.5f) * cells;
+    const float fhalfWidth = (cellSize * 0.5f) * cells;
     const float centerOffset = cells * cellSize * 0.5f;
     const NiPoint3 center = {sBaseCellX * cellSize + centerOffset, sBaseCellY * cellSize + centerOffset, 0.0f};
 
-    if (fabsf(aPoint.y - center.y) > halfSize)
+    if (fabsf(aPoint.y - center.y) > fhalfWidth)
         return false;
-    if (fabsf(aPoint.x - center.x) > halfSize)
+    if (fabsf(aPoint.x - center.x) > fhalfWidth)
         return false;
     return true;
 }

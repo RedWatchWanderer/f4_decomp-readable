@@ -92,15 +92,15 @@ struct EventHandler
 // events of type 5 it is 0, and other events return what IMenu_ProcessMessage returns.
 uint32_t EventHandler::CreditsMenu_ProcessMessage(InputEvent* a_event)
 {
-	uint32_t result = 0;
+	uint32_t eresult = 0;
 	if (a_event->m_type != 5) {
 		return IMenu_ProcessMessage(this, a_event);
 	}
 	if (a_event->GetData()->m_state->m_code == 3) {
-		result = 2;
+		eresult = 2;
 	}
 	IMenu_ProcessMessage(this, a_event);
-	return result;
+	return eresult;
 }
 
 // @f4 0x14126a460  game/interface/menus/CreditsMenu.cpp:96

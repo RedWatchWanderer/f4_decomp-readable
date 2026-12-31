@@ -441,9 +441,9 @@ void BSTempEffectDebris_RemoveFromDebrisCounter(BSTempEffectDebris* abDebrisObje
         return;
     }
     GlobalListNode* tail = BSTempEffectDebris_DebrisLimitList.tail;
-    bool removed = false;
+    bool bfound = false;
     GlobalListNode* node = tail;
-    while (node && !removed) {
+    while (node && !bfound) {
         if (node->item == abDebrisObject) {
             GlobalListNode* head = BSTempEffectDebris_DebrisLimitList.head;
             GlobalListNode* current = node;
@@ -480,7 +480,7 @@ void BSTempEffectDebris_RemoveFromDebrisCounter(BSTempEffectDebris* abDebrisObje
             }
             --BSTempEffectDebris_DebrisLimitList.count;
             tail = BSTempEffectDebris_DebrisLimitList.tail;
-            removed = true;
+            bfound = true;
         } else {
             node = node->prev;
         }
@@ -514,10 +514,10 @@ void BSTempEffectDebris_LimitDebrisObjects() {
     uint32_t count = BSTempEffectDebris_DebrisLimitList_m_pkTail.count;
     if (count && count > iDebrisMaxCount_uValue_str) {
         int32_t excess = count - iDebrisMaxCount_uValue_str;
-        for (QueueNode* node = BSTempEffectDebris_DebrisLimitList_m_pkTail.head; node && excess > 0; node = node->next) {
-            QueueItem* item = node->item;
-            if (item) {
-                item->expired = true;
+        for (QueueNode* iter = BSTempEffectDebris_DebrisLimitList_m_pkTail.head; iter && excess > 0; iter = iter->next) {
+            QueueItem* pdebris = iter->item;
+            if (pdebris) {
+                pdebris->expired = true;
                 --excess;
             }
         }
@@ -857,23 +857,23 @@ public:
 
 uint64_t BSPointerListBase_BSTempEffectDebris_AddHead(uint64_t self, uint64_t element)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(self)->Invoke();
+    const uint64_t pkNode = reinterpret_cast<DispatchInterface_13*>(self)->Invoke();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(element);
-    *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = value3;
-    *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = 0;
+    *reinterpret_cast<uint64_t*>(pkNode + 0x10) = value3;
+    *reinterpret_cast<uint64_t*>(pkNode + 0x8) = 0;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint64_t*>(callResult1) = value6;
+    *reinterpret_cast<uint64_t*>(pkNode) = value6;
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value8 == 0)) {
-        *reinterpret_cast<uint64_t*>(value8 + 0x8) = callResult1;
+        *reinterpret_cast<uint64_t*>(value8 + 0x8) = pkNode;
         *reinterpret_cast<uint32_t*>(self + 0x18) = (*reinterpret_cast<const uint32_t*>(self + 0x18) + 1);
-        *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
-        return callResult1;
+        *reinterpret_cast<uint64_t*>(self + 0x8) = pkNode;
+        return pkNode;
     }
     *reinterpret_cast<uint32_t*>(self + 0x18) = (*reinterpret_cast<const uint32_t*>(self + 0x18) + 1);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = callResult1;
-    *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
-    return callResult1;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = pkNode;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = pkNode;
+    return pkNode;
 }
 
 // @f4 0x140730240  bscore/bslist.inl:283
@@ -1018,12 +1018,12 @@ struct BSListBase
 // BSListBase_BSTempEffectDebris_RemoveAll: BSListBase<BSTempEffectDebris *>::RemoveAll  // src: PDB 1.10.155
 void BSListBase_BSTempEffectDebris_RemoveAll(BSListBase *apList)
 {
-    BSListItem *pkCurrent = apList->m_pkHead;
-    while (pkCurrent != nullptr)
+    BSListItem *pkCurr = apList->m_pkHead;
+    while (pkCurr != nullptr)
     {
-        BSListItem *pkItem = pkCurrent;
-        pkCurrent = pkCurrent->m_pkNext;
-        apList->DeleteItem(pkItem);
+        BSListItem *pkDel = pkCurr;
+        pkCurr = pkCurr->m_pkNext;
+        apList->DeleteItem(pkDel);
     }
     apList->m_uiCount = 0;
     apList->m_pkHead = nullptr;
@@ -1041,9 +1041,9 @@ struct List {
  void* BSPointerListBase_BSTempEffectDebris_RemoveHead();
 };
 void* List::BSPointerListBase_BSTempEffectDebris_RemoveHead() {
- Node* item=head; head=head->next;
+ Node* pkNode=head; head=head->next;
  if(head) head->previous=0; else tail=0;
- void* result=item->data; release(item); --count; return result;
+ void* element=pkNode->data; release(pkNode); --count; return element;
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_RemoveHead
 
@@ -1129,18 +1129,18 @@ struct List {
 
 extern "C" void* BSPointerListBase_BSTempEffectDebris_RemoveTail(List* self)
 {
-    Node* node = self->tail;
-    self->tail = node->next;
+    Node* pkNode = self->tail;
+    self->tail = pkNode->next;
     if (self->tail != nullptr) {
         self->tail->prev = nullptr;
     } else {
         self->head = nullptr;
     }
-    void* result = node->data;
+    void* element = pkNode->data;
     void** vt = self->vtable;
-    reinterpret_cast<void(*)(List*, Node*)>(vt[2])(self, node);
+    reinterpret_cast<void(*)(List*, Node*)>(vt[2])(self, pkNode);
     self->count--;
-    return result;
+    return element;
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_RemoveTail
 

@@ -21,8 +21,8 @@ void LipSynchUtility::UpdateOldModifier(unsigned int auiModifier, float const* a
     if (auiModifier >= 17 || !apData)
         return;
     float* dst = pOldModifierTranslationTable[aeSex][auiModifier].values;
-    float* end = dst + 54;
-    for (; dst != end; ++dst, ++apData) {
+    float* pend = dst + 54;
+    for (; dst != pend; ++dst, ++apData) {
         float v = *apData;
         if (v < real_3f800000)
             v = v < 0.0f ? 0.0f : v;

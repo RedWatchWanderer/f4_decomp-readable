@@ -1228,9 +1228,9 @@ public:
 // src: PC_PDB_2019 0x1401e4940
 bool NiPoint4::operator==(NiPoint4 const& pt) const
 {
-    __m128 endValue = _mm_load_ps(pt.m_pt);
+    __m128 rhs = _mm_load_ps(pt.m_pt);
     __m128 startValue = _mm_load_ps(m_pt);
-    __m128 equal = _mm_cmpeq_ps(endValue, startValue);
+    __m128 equal = _mm_cmpeq_ps(rhs, startValue);
     unsigned int mask = (unsigned int)_mm_movemask_ps(equal);
     unsigned int result = 0;
     if (mask == 0xF)

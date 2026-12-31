@@ -18,13 +18,13 @@ extern "C" float AiFormulas_RandomHour(float a, float b)
     if (a > b) {
         b += real_41c00000;
     }
-    float r = BSRandom_Float(a, b);
-    float orig = r;
-    float t = r - real_41c00000;
-    if (t < 0.0f) {
-        t = orig;
+    float fhour = BSRandom_Float(a, b);
+    float orig = fhour;
+    float fadjustedHour = fhour - real_41c00000;
+    if (fadjustedHour < 0.0f) {
+        fadjustedHour = orig;
     }
-    return t;
+    return fadjustedHour;
 }
 
 // @f4 0x14065c300  shared/formulas/AiFormulas.cpp:1094
@@ -71,28 +71,28 @@ void AiFormulas::CalculateDetectionEventFormula(DetectionFormulaData &arDetectio
   float combat = detection.bAlert && !detection.bCombatTarget
                      ? fSneakCombatMod.uValue.f
                      : 0;
-  float perception = (1.0f + alert + sleep + combat) * detection.fBasePerception;
+  float fmodPerception = (1.0f + alert + sleep + combat) * detection.fBasePerception;
   float exterior = detection.bExterior ? fSneakExteriorDistanceMult.uValue.f : 1.0f;
   float range = detection.fSoundDetectionDistance * fDetectEventMaxDistanceMult.uValue.f;
   range = range < fSneakMaxDistance.uValue.f ? range : fSneakMaxDistance.uValue.f;
   float distance = attenuation(range * exterior, detection.fTargetDistance);
-  float action = detection.iTargetActionSound * fSneakActionMult.uValue.f;
+  float ftargetActionValue = detection.iTargetActionSound * fSneakActionMult.uValue.f;
   detection.fSoundDetectionLevel = fSneakSoundBaseValue.uValue.f;
   if (detection.fDeafness < 100.0f) {
     float hearing = (100.0f - detection.fDeafness) / 100.0f;
     float los = detection.b360LOS ? 1.0f : fSneakSoundLosMult.uValue.f;
-    float sound = los * distance * fSneakSoundsMult.uValue.f * action * hearing;
+    float sound = los * distance * fSneakSoundsMult.uValue.f * ftargetActionValue * hearing;
     detection.fSoundDetectionLevel += sound > 0 ? sound : 0;
   }
   detection.fVisualDetectionLevel = fSneakVisualBaseValue.uValue.f;
   if (detection.bLOS && !detection.bSleeping) {
-    float lightMult = detection.bExterior ? fSneakLightExteriorMult.uValue.f
+    float flightMult = detection.bExterior ? fSneakLightExteriorMult.uValue.f
                                           : fSneakLightMult.uValue.f;
-    float visibility = detection.fModifiedLightLevel * lightMult + fDetectionSneakLightMod.uValue.f;
+    float flight = detection.fModifiedLightLevel * flightMult + fDetectionSneakLightMod.uValue.f;
     float vision = (100.0f - detection.fBlindness) / 100.0f;
     detection.fVisualDetectionLevel +=
-        distance * perception * fSneakSkillMult.uValue.f +
-        distance * visibility * vision;
+        distance * fmodPerception * fSneakSkillMult.uValue.f +
+        distance * flight * vision;
   }
 }
 }   // namespace ns_AiFormulas_CalculateDetectionEventFormula
@@ -333,15 +333,15 @@ float AiFormulas_CalculateDetectionRange(const DetectionFormulaData& arDetection
     float rangeEnd = arDetectionData.fVisualDetectionLevel;
     if (rangeEnd > threshold) {
         float rangeStart = arDetectionData.fTargetStealth;
-        float adjusted = (afDesiredDetectionLevel - threshold) + rangeStart;
-        if (adjusted > 0.0f) {
+        float fdesiredOffset = (afDesiredDetectionLevel - threshold) + rangeStart;
+        if (fdesiredOffset > 0.0f) {
             float maxValue = arDetectionData.fVisualDetectionDistance;
-            float ratio = adjusted / ((rangeEnd - threshold) + rangeStart);
+            float ratio = fdesiredOffset / ((rangeEnd - threshold) + rangeStart);
             float exponent = real_3f800000 / fSneakDistanceAttenuationExponent_uValue_str;
             float scaled = (float)powf(ratio, exponent);
-            float result = maxValue - (scaled * (maxValue - arDetectionData.fTargetDistance));
-            if (result < maxValue) {
-                return result;
+            float fresult = maxValue - (scaled * (maxValue - arDetectionData.fTargetDistance));
+            if (fresult < maxValue) {
+                return fresult;
             }
             return maxValue;
         }
@@ -382,20 +382,20 @@ float AiFormulas::CalculateSoundDetectionRange(DetectionFormulaData const& arDet
 
     if (soundLevel > threshold)
     {
-        float desired = afDesiredDetectionLevel - threshold;
+        float fdesiredOffset = afDesiredDetectionLevel - threshold;
 
-        if (desired > 0.0f)
+        if (fdesiredOffset > 0.0f)
         {
-            float range = soundLevel - threshold;
+            float fbaseOffset = soundLevel - threshold;
             float exponent = real_3f800000 / fSneakDistanceAttenuationExponent_uValue_str;
             float base = arDetectionData.fSoundDetectionDistance;
-            float ratio = desired / range;
+            float ratio = fdesiredOffset / fbaseOffset;
             float factor = powf(ratio, exponent);
             float difference = base - arDetectionData.fSoundDetectionLevel;
-            float result = base - factor * difference;
+            float fresult = base - factor * difference;
 
-            if (result < base)
-                return result;
+            if (fresult < base)
+                return fresult;
 
             return base;
         }
@@ -593,10 +593,10 @@ struct AiFormulas_lambda_785c366e_operator_call_Struct {
 
 extern "C" int AiFormulas_lambda_785c366e_operator_call(AiFormulas_lambda_785c366e_operator_call_Struct* self, void* arInfo)
 {
-    float result = Actor_GetActorValuePercentage(self->unk00);
+    float fpct = Actor_GetActorValuePercentage(self->unk00);
     float* threshold = self->unk08;
-    if (result < *threshold) {
-        *threshold = result;
+    if (fpct < *threshold) {
+        *threshold = fpct;
         void** slot = self->unk10;
         *slot = arInfo;
     }

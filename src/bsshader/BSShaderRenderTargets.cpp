@@ -111,18 +111,18 @@ void BSShaderRenderTargets_Create() {
     {
         ColorTarget t(width >> 1ull, height >> 1ull, 29, 0, 0, 0, 0, -1, 0, false);
         ColorTarget prop3(width >> 1ull, height >> 1ull, 34, 0, 0, 0, 0, -1, 0, false);
-        ColorTarget s(width >> 1ull, height >> 1ull, 41, 0, 0, 0, 0, -1, 0, false);
+        ColorTarget prop4(width >> 1ull, height >> 1ull, 41, 0, 0, 0, 0, -1, 0, false);
         DepthTarget dsprop(width >> 1ull, height >> 1ull, 0, 1, 0, 1, 0);
         t.Create(5);
         t.Create(6, 0);
         t.Create(7);
         prop3.Create(4);
         dsprop.Create(2, 0);
-        s.Create(8);
+        prop4.Create(8);
     }
     {
-        bool wide = !((float)height / (float)width >= real_3f400000);
-        ColorTarget t(wide ? SAVEGAME_SCREENSHOT_DIMS_WS : SAVEGAME_SCREENSHOT_DIMS, wide ? SAVEGAME_SCREENSHOT_DIMS_WS_y : SAVEGAME_SCREENSHOT_DIMS_y, 28, 0, 0, 0, 1, -1,
+        bool bwideScreen = !((float)height / (float)width >= real_3f400000);
+        ColorTarget t(bwideScreen ? SAVEGAME_SCREENSHOT_DIMS_WS : SAVEGAME_SCREENSHOT_DIMS, bwideScreen ? SAVEGAME_SCREENSHOT_DIMS_WS_y : SAVEGAME_SCREENSHOT_DIMS_y, 28, 0, 0, 0, 1, -1,
                       0, false);
         t.Create(3);
     }
@@ -222,19 +222,19 @@ void BSShaderRenderTargets_Create() {
         t.Create(40);
     }
     {
-        unsigned smaller = BSGraphics_gState_uiBackBufferWidth <= BSGraphics_gState_uiBackBufferHeight ? BSGraphics_gState_uiBackBufferWidth : BSGraphics_gState_uiBackBufferHeight;
-        unsigned levels = 0;
-        while (smaller >= (1u << levels))
-            ++levels;
-        BSShaderRenderTargets_saoZMipCount = levels > 5 ? 5 : levels;
+        unsigned minDim = BSGraphics_gState_uiBackBufferWidth <= BSGraphics_gState_uiBackBufferHeight ? BSGraphics_gState_uiBackBufferWidth : BSGraphics_gState_uiBackBufferHeight;
+        unsigned k = 0;
+        while (minDim >= (1u << k))
+            ++k;
+        BSShaderRenderTargets_saoZMipCount = k > 5 ? 5 : k;
         for (unsigned i = 0; i < BSShaderRenderTargets_saoZMipCount; ++i) {
             unsigned h = height >> i;
-            unsigned w = width >> i;
-            if (!h || !w) {
+            unsigned currWidth = width >> i;
+            if (!h || !currWidth) {
                 BSShaderRenderTargets_saoZMipCount = i;
                 break;
             }
-            ColorTarget t(w, h, 41, 0, 1, 0, 0, -1, 0, false);
+            ColorTarget t(currWidth, h, 41, 0, 1, 0, 0, -1, 0, false);
             t.mipLevel = (int)i;
             t.parentTarget = 40;
             t.Create(41 + i);
@@ -319,7 +319,7 @@ void BSShaderRenderTargets_Create() {
         DepthTarget dsprop(512, 512, 0, 1, 0, 1, 0);
         dsprop.Create(7, 0);
     }
-    for (unsigned slot = 70; width > 1 || height > 1; ++slot) {
+    for (unsigned itarget = 70; width > 1 || height > 1; ++itarget) {
         if (width % 4 == 0)
             width = width / 4;
         else
@@ -333,14 +333,14 @@ void BSShaderRenderTargets_Create() {
         if (height < 1)
             height = 1;
         ColorTarget t(width, height, 26, 0, 1, 0, 0, -1, 0, false);
-        if (slot == 70 || (height == 1 && width == 1)) {
-            t.Create(slot);
+        if (itarget == 70 || (height == 1 && width == 1)) {
+            t.Create(itarget);
             if (height == 1 && width == 1)
-                t.Create(++slot);
+                t.Create(++itarget);
         } else {
-            t.Create(slot, 0);
+            t.Create(itarget, 0);
             if (height == 1 && width == 1)
-                t.Create(++slot);
+                t.Create(++itarget);
         }
     }
     if (bNVGodraysEnable_uValue_str) {

@@ -2897,10 +2897,10 @@ extern "C" float* BSAudio_GetListenerPosition(void* self);
 
 extern "C" float BSAudioManager_GetListenerDistanceSq(const BSAudioManager* self, float* arEmitterPosition)
 {
-    float* origin = BSAudio_GetListenerPosition(tPlatformInstanceS);
-    float dx = arEmitterPosition[0] - origin[0];
-    float dy = arEmitterPosition[1] - origin[1];
-    float dz = arEmitterPosition[2] - origin[2];
+    float* klistenerPos = BSAudio_GetListenerPosition(tPlatformInstanceS);
+    float dx = arEmitterPosition[0] - klistenerPos[0];
+    float dy = arEmitterPosition[1] - klistenerPos[1];
+    float dz = arEmitterPosition[2] - klistenerPos[2];
     return dx * dx + dy * dy + dz * dz;
 }
 }   // namespace ns_BSAudioManager_GetListenerDistanceSq
@@ -5357,10 +5357,10 @@ struct Node {
 extern "C" int BSAudioManager_lambda_34468085_operator_call(Cls* self, uint32_t auiFwdID)
 {
     void** p = self->field08;
-    Node* node = static_cast<Node*>(BSAudioManager_GetFreeMessage(self->field00, *p));
-    node->field38 = auiFwdID;
-    if (BSAudioManager_ProcessMessage(self->field00, node) != 1) {
-        BSAudioManager_FreeMessage(self->field00, node);
+    Node* plocalMsg = static_cast<Node*>(BSAudioManager_GetFreeMessage(self->field00, *p));
+    plocalMsg->field38 = auiFwdID;
+    if (BSAudioManager_ProcessMessage(self->field00, plocalMsg) != 1) {
+        BSAudioManager_FreeMessage(self->field00, plocalMsg);
     }
     return BSContainer::Continue;
 }
@@ -5815,10 +5815,10 @@ void BSTBTreePolicy_ClearEachImpl_BSGameSound(void* self, void* arg, bool freeNo
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_BSGameSound(self, base + 0x10, arg, freeNodes);
     if (freeNodes) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x30);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x30);
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
@@ -5846,25 +5846,25 @@ extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node
 // Recursively releases a node and its children, either freeing or recycling it.
 void BSTBTreePolicy_ClearNode_BSGameSound(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* node = *appNode;
-    if (node != 0) {
-        unsigned int count = node->count;
-        if (count != 0) {
-            TreeNode** child = node->children;
+    TreeNode* pnode = *appNode;
+    if (pnode != 0) {
+        unsigned int uientry = pnode->count;
+        if (uientry != 0) {
+            TreeNode** ppcurr = pnode->children;
             do {
-                BSTBTreePolicy_ClearNode_BSGameSound(owner, child, arFunctor, abFreeMemory);
-                ++child;
-                --count;
-            } while (count != 0);
-            BSTBTreePolicy_ClearNode_BSGameSound(owner, child, arFunctor, abFreeMemory);
+                BSTBTreePolicy_ClearNode_BSGameSound(owner, ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
+                --uientry;
+            } while (uientry != 0);
+            BSTBTreePolicy_ClearNode_BSGameSound(owner, ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(owner, node);
+            BSTObjectArenaScrapAlloc_Deallocate(owner, pnode);
             owner->total -= 6;
         } else {
-            node->children[0] = owner->free_list;
-            node->count = 0;
-            owner->free_list = node;
+            pnode->children[0] = owner->free_list;
+            pnode->count = 0;
+            owner->free_list = pnode;
         }
     }
     *appNode = 0;
@@ -15066,7 +15066,7 @@ Object2* FreeSoundInfoStack_dtor(FreeSoundInfoStack* apThis)
 {
     void* value = apThis->pTop;
     Object2* cur = (Object2*)value;
-    void* cur2 = value;
+    void* ptmp = value;
     while (cur != 0)
     {
         apThis->pTop = cur->m0;
@@ -15074,9 +15074,9 @@ Object2* FreeSoundInfoStack_dtor(FreeSoundInfoStack* apThis)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, cur2, 0);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptmp, 0);
         cur = (Object2*)apThis->pTop;
-        cur2 = apThis->pTop;
+        ptmp = apThis->pTop;
     }
     return cur;
 }
@@ -18200,13 +18200,13 @@ void BSTList_BSGameSound_BSTListHeapAllocator_Clear(IntrusiveList* list)
 {
     if (list->sentinel)
     {
-        for (ListNode* node = list->sentinel->next; node != list->sentinel;)
+        for (ListNode* pcurrent = list->sentinel->next; pcurrent != list->sentinel;)
         {
-            ListNode* next = node->next;
+            ListNode* pnext = pcurrent->next;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
-            node = next;
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, false);
+            pcurrent = pnext;
         }
         list->sentinel->previous = list->sentinel;
         list->sentinel->next = list->sentinel;

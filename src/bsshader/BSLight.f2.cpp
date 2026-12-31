@@ -504,10 +504,10 @@ public:
 
 float BSLight::CalculateLuminanceToBound(NiBound const* apBound) const
 {
-    NiPoint3 kDelta = spLight->m_kTranslate;
-    kDelta -= apBound->m_kCenter;
+    NiPoint3 ktemp = spLight->m_kTranslate;
+    ktemp -= apBound->m_kCenter;
 
-    float fDist = kDelta.Length();
+    float fDist = ktemp.Length();
 
     return (fDist - apBound->m_fRadius) / spLight->m_fLuminance;
 }
@@ -603,21 +603,21 @@ void BSLight::SetFrustumFOV(float afXFOV, float afYFOV, NiCamera* apCamera, floa
     float fMinXFOV = fMaxAngle < fHalfXFOV ? fMaxAngle : fHalfXFOV;
     fHalfXFOV = fMinAngle > fMinXFOV ? fMinAngle : fMinXFOV;
     float fTanX = tanf(fHalfXFOV);
-    float fTanY = fTanX;
+    float ftanYFOV = fTanX;
     if (afYFOV > 0.0f || fabsf(afXFOV - afYFOV) > 0.001f)
     {
         float fHalfYFOV = afYFOV * 0.5f;
         fMaxAngle = fMaxAngle < fHalfYFOV ? fMaxAngle : fHalfYFOV;
         float fClampedYFOV = fMinAngle > fMaxAngle ? fMinAngle : fMaxAngle;
-        fTanY = tanf(fClampedYFOV);
+        ftanYFOV = tanf(fClampedYFOV);
     }
 
     NiFrustum kfrustum(false);
     kfrustum = apCamera->m_kViewFrustum;
     kfrustum.m_fLeft = -fTanX;
-    kfrustum.m_fBottom = -fTanY;
+    kfrustum.m_fBottom = -ftanYFOV;
     kfrustum.m_fRight = fTanX;
-    kfrustum.m_fTop = fTanY;
+    kfrustum.m_fTop = ftanYFOV;
     kfrustum.m_fNear = afNearClip;
     kfrustum.m_fFar = spLight ? spLight->m_kSpec.r : afFarClip;
     apCamera->SetViewFrustum(kfrustum);

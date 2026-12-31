@@ -131,11 +131,11 @@ struct HalfWordCounter {
 bool CompanionWarpUtil_UpdateTrackerAndCheckIfReadyToRun(HalfWordCounter* counter)
 {
     uint16_t count = counter->count;
-    bool empty = count == 0;
+    bool retValue = count == 0;
     if (count) {
         counter->count = count - 1;
     }
-    return empty;
+    return retValue;
 }
 
 // @f4 0x1408375b0  game/ai/BGSProcedureCompanionUtils.cpp:141
@@ -164,9 +164,9 @@ bool CompanionWarpUtil::CompanionWarpUtil_ProcessPathFailureWarpRequest(Movement
     ++FailCount;
     if (FailCount >= FailThreshold && bUseCompanionWarping_uValue_str)
     {
-        const float adjustedTime = TESObjectREFR_GetInterior(aWarpToTarget) ? fDistanceModForInteriorCompanionWarping_uValue_str * aDistanceBehindTarget : aDistanceBehindTarget;
+        const float optimalDistanceBehindTarget = TESObjectREFR_GetInterior(aWarpToTarget) ? fDistanceModForInteriorCompanionWarping_uValue_str * aDistanceBehindTarget : aDistanceBehindTarget;
         __m128 offsetVector;
-        MakeRearOffsetVector(&offsetVector, aWarpToTarget, adjustedTime);
+        MakeRearOffsetVector(&offsetVector, aWarpToTarget, optimalDistanceBehindTarget);
         return CompanionWarpUtil_ProcessWarpRequestInternal(this, aWarpSubject, aWarpToTarget, &offsetVector, aCheckLOS);
     }
     return false;

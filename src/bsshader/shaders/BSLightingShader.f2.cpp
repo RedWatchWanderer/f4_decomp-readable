@@ -477,7 +477,7 @@ void BSLightingShader::GeometrySetupConstantLandBlendParams(BSGraphics::Constant
     const NiPoint3& aTranslate, float afOffsetX, float afOffsetY)
 {
     const unsigned char offset = BSShader_pCurrentVertexShader->ConstantTable[4];
-    float* params = offset != 0xff ? apPerGeometryVS->pData + offset : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
+    float* blendparams = offset != 0xff ? apPerGeometryVS->pData + offset : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
 
     const float ratio = (BSShaderManager_St_fTimerValues_0 - BSShaderManager_St_kfGriddArrayLerpStart) / (BSShaderManager_St_fLandLOFadeSeconds * 5.0f);
     float blend = 0.0f;
@@ -492,10 +492,10 @@ void BSLightingShader::GeometrySetupConstantLandBlendParams(BSGraphics::Constant
     if (blend == 1.0f)
         BSShaderManager_St_bLODFadeInProgress = false;
 
-    params[0] = afOffsetX;
-    params[1] = afOffsetY;
-    params[2] = lerpedcenter.x - aTranslate.x;
-    params[3] = lerpedcenter.y - aTranslate.y;
+    blendparams[0] = afOffsetX;
+    blendparams[1] = afOffsetY;
+    blendparams[2] = lerpedcenter.x - aTranslate.x;
+    blendparams[3] = lerpedcenter.y - aTranslate.y;
 }
 }   // namespace ns_BSLightingShader_GeometrySetupConstantLandBlendParams
 

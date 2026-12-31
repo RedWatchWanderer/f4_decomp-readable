@@ -928,19 +928,19 @@ void BSFaceGenUtils_OffsetFaceGenCoord(const FaceCoordinates &arCopyCoordOld, co
         for (ptrdiff_t part = 0; part < 2; ++part) {
             const FaceMatrix &a = arCopyCoordOld.matrices[group][part];
             FaceMatrix &out = arCopyToCoord.matrices[group][part];
-            int rows = a.rows, cols = a.cols;
-            if (!rows)
-                cols = 0;
-            else if (!cols)
-                rows = 0;
-            out.resize(rows, cols);
-            if (!rows || !cols)
+            int irows = a.rows, icols = a.cols;
+            if (!irows)
+                icols = 0;
+            else if (!icols)
+                irows = 0;
+            out.resize(irows, icols);
+            if (!irows || !icols)
                 continue;
             if (group == 1 && abNoTextureOffset) {
                 arCopyToCoord.matrices[1][part] = arCopyCoordOld.matrices[1][part];
             } else {
                 out.data.clear();
-                for (unsigned i = 0; i < unsigned(rows * cols); ++i)
+                for (unsigned i = 0; i < unsigned(irows * icols); ++i)
                     out.data.push_back(arCopyCoordNew.matrices[group][part].data.begin[i] - a.data.begin[i]);
             }
         }
@@ -1093,47 +1093,47 @@ void GenerateMipmapLevels(unsigned char *apucPixelBuffer, unsigned int auiDimens
   unsigned char *destination = apucPixelBuffer + 4 * auiDimensions * auiDimensions;
   unsigned char *source = apucPixelBuffer;
   for (unsigned int level = 0; level < auiMipmapLevels; ++level) {
-    unsigned char *levelSource = source;
+    unsigned char *pucCurrentMipMapBuffer = source;
     unsigned char *levelDestination = destination;
-    const unsigned int previousWidth = auiDimensions;
+    const unsigned int uiCurrentMipMapLevelDimensions = auiDimensions;
     auiDimensions >>= 1;
-    const unsigned int stride = previousWidth * 4;
-    if (previousWidth == 1) {
-      const unsigned char *pair = levelSource;
+    const unsigned int uiFineRowStride = uiCurrentMipMapLevelDimensions * 4;
+    if (uiCurrentMipMapLevelDimensions == 1) {
+      const unsigned char *pair = pucCurrentMipMapBuffer;
       *levelDestination++ =
-          static_cast<unsigned char>((levelSource[0] + pair[4]) / 2u);
+          static_cast<unsigned char>((pucCurrentMipMapBuffer[0] + pair[4]) / 2u);
       *levelDestination++ =
-          static_cast<unsigned char>((levelSource[1] + pair[5]) / 2u);
+          static_cast<unsigned char>((pucCurrentMipMapBuffer[1] + pair[5]) / 2u);
       *levelDestination++ =
-          static_cast<unsigned char>((levelSource[2] + pair[6]) / 2u);
+          static_cast<unsigned char>((pucCurrentMipMapBuffer[2] + pair[6]) / 2u);
       *levelDestination++ =
-          static_cast<unsigned char>((levelSource[3] + pair[7]) / 2u);
-      levelSource += 8;
+          static_cast<unsigned char>((pucCurrentMipMapBuffer[3] + pair[7]) / 2u);
+      pucCurrentMipMapBuffer += 8;
     } else {
       for (unsigned int y = 0; y < auiDimensions; ++y) {
         for (unsigned int x = 0; x < auiDimensions; ++x) {
           *levelDestination++ = static_cast<unsigned char>(
-              (levelSource[0] + levelSource[4] + levelSource[stride] +
-               levelSource[stride + 4]) /
+              (pucCurrentMipMapBuffer[0] + pucCurrentMipMapBuffer[4] + pucCurrentMipMapBuffer[uiFineRowStride] +
+               pucCurrentMipMapBuffer[uiFineRowStride + 4]) /
               4u);
           *levelDestination++ = static_cast<unsigned char>(
-              (levelSource[1] + levelSource[5] + levelSource[stride + 1] +
-               levelSource[stride + 5]) /
+              (pucCurrentMipMapBuffer[1] + pucCurrentMipMapBuffer[5] + pucCurrentMipMapBuffer[uiFineRowStride + 1] +
+               pucCurrentMipMapBuffer[uiFineRowStride + 5]) /
               4u);
           *levelDestination++ = static_cast<unsigned char>(
-              (levelSource[2] + levelSource[6] + levelSource[stride + 2] +
-               levelSource[stride + 6]) /
+              (pucCurrentMipMapBuffer[2] + pucCurrentMipMapBuffer[6] + pucCurrentMipMapBuffer[uiFineRowStride + 2] +
+               pucCurrentMipMapBuffer[uiFineRowStride + 6]) /
               4u);
           *levelDestination++ = static_cast<unsigned char>(
-              (levelSource[3] + levelSource[7] + levelSource[stride + 3] +
-               levelSource[stride + 7]) /
+              (pucCurrentMipMapBuffer[3] + pucCurrentMipMapBuffer[7] + pucCurrentMipMapBuffer[uiFineRowStride + 3] +
+               pucCurrentMipMapBuffer[uiFineRowStride + 7]) /
               4u);
-          levelSource += 8;
+          pucCurrentMipMapBuffer += 8;
         }
-        levelSource += stride;
+        pucCurrentMipMapBuffer += uiFineRowStride;
       }
     }
-    source = levelSource;
+    source = pucCurrentMipMapBuffer;
     destination = levelDestination;
   }
 }
@@ -1150,8 +1150,8 @@ struct BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object
 
 void* BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object::BSFaceGenUtils_CopyBaseVertsToBackBuffer()
 {
-    bool flag = true;
-    return BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(&flag);
+    bool doCopyToBackBuffer = true;
+    return BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(&doCopyToBackBuffer);
 }
 
 // @f4 0x140689ba0  shared/facegen/BSFaceGenUtils.cpp:1947
@@ -1215,9 +1215,9 @@ public:
 bool PollFaceCustomizationLoads(const FaceGenData& arFaceGenData)
 {
     bool ready = !arFaceGenData.texture.IsLoading();
-    for (unsigned i = 0; i < 4 && ready; ++i) {
-        if (arFaceGenData.textures[i].ptr)
-            ready &= arFaceGenData.textures[i].ptr->PollLoadSlices();
+    for (unsigned ui = 0; ui < 4 && ready; ++ui) {
+        if (arFaceGenData.textures[ui].ptr)
+            ready &= arFaceGenData.textures[ui].ptr->PollLoadSlices();
     }
     return ready;
 }
@@ -1235,7 +1235,7 @@ int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 // Generic: copy a path, cut it at its last dot, and format the result with a fixed suffix into the caller's buffer.
 char* BSFaceGenUtils_GetAsNIFFile(char* apDest, const char* apModel)
 {
-    char* result = 0;
+    char* pout = 0;
     if (apModel != 0)
     {
         char scratch[0x104];
@@ -1245,10 +1245,10 @@ char* BSFaceGenUtils_GetAsNIFFile(char* apDest, const char* apModel)
         {
             *dot = 0;
             BSsprintf_char_uint64(apDest, 0x104, &str_s_s_s, scratch, &str_empty, &str_nif);
-            result = apDest;
+            pout = apDest;
         }
     }
-    return result;
+    return pout;
 }
 }   // namespace ns_BSFaceGenUtils_GetAsNIFFile
 
@@ -1260,7 +1260,7 @@ struct BSFaceGenUtils { static const char* GetAsDDSFile(char* apDest, const char
 // src: PC_PDB_2019 0x14068ae40
 const char* BSFaceGenUtils::GetAsDDSFile(char* apDest, const char* apModel)
 {
-    const char* pResult = 0;
+    const char* pout = 0;
     if (apModel)
     {
         char acBuffer[0x104];
@@ -1270,10 +1270,10 @@ const char* BSFaceGenUtils::GetAsDDSFile(char* apDest, const char* apModel)
         {
             *pDot = 0;
             FormatTextBuffer(apDest, 0x104, "%s%s%s", acBuffer, str_empty, ".dds");
-            pResult = apDest;
+            pout = apDest;
         }
     }
-    return pResult;
+    return pout;
 }
 }   // namespace ns_BSFaceGenUtils_GetAsDDSFile
 
@@ -1370,8 +1370,8 @@ void BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(void* 
 
 void BSFaceGenUtils_UpdateBodyTintColorsOnScene(NiAVObject* apScene, void* value)
 {
-    void* saved = value;
-    BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(apScene, &saved);
+    void* processUpdateBodyTint = value;
+    BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(apScene, &processUpdateBodyTint);
 }
 }   // namespace ns_BSFaceGenUtils_UpdateBodyTintColorsOnScene
 
@@ -2496,11 +2496,11 @@ uint32_t BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(Sc
 
 void BSFaceGenUtils_ApplyBlendedSkinTintToObject(SceneNode* ap3D)
 {
-    SceneTarget* target = Actor_GetSex(pPlayer_2) == 0 ? PlayerSpouseFemale_pForm : PlayerSpouseMale_pForm;
-    if (target)
+    SceneTarget* pnpcSpouse = Actor_GetSex(pPlayer_2) == 0 ? PlayerSpouseFemale_pForm : PlayerSpouseMale_pForm;
+    if (pnpcSpouse)
     {
         Point3 projected;
-        const Point3* point = BSFaceGenUtils_GetBlendedSkinTone(&projected, Actor_GetNPC(pPlayer_2), target);
+        const Point3* point = BSFaceGenUtils_GetBlendedSkinTone(&projected, Actor_GetNPC(pPlayer_2), pnpcSpouse);
         Point4 blendedColor;
         blendedColor.x = point->x;
         blendedColor.y = point->y;
@@ -2521,12 +2521,12 @@ extern unsigned char bted[];
 void BSFaceGenUtils_RemoveHairHighlight_BSTriShape(uint64_t apHair)
 {
     if (!(apHair == 0)) {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(apHair + 0x138);
-        if (!(value141 == 0)) {
-            const uint8_t value261 = *reinterpret_cast<const uint8_t*>(value141 + 0x30);
+        const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apHair + 0x138);
+        if (!(pprop == 0)) {
+            const uint8_t value261 = *reinterpret_cast<const uint8_t*>(pprop + 0x30);
             if (!((value261 & 2) <= 0)) {
                 NiObjectNET_RemoveExtraData(apHair, reinterpret_cast<uintptr_t>(bted));
-                *reinterpret_cast<uint32_t*>(value141 + 0x2c) = 0x7fffffff;
+                *reinterpret_cast<uint32_t*>(pprop + 0x2c) = 0x7fffffff;
             }
         }
     }
@@ -3749,15 +3749,15 @@ extern "C" char str_skin_s[];
 
 extern "C" bool BSFaceGenUtils_DoBoneNamesMatch(void** arName1, void** arName2)
 {
-    bool result = (*arName1 == *arName2);
-    if (!result) {
+    bool bresult = (*arName1 == *arName2);
+    if (!bresult) {
         const char* name = static_cast<const char*>(BSFixedString_QString(arName2));
         char pfixedname[0x100];
         BSsprintf_char_uint64(pfixedname, 0x100, str_skin_s, name);
         const char* selfName = static_cast<const char*>(BSFixedString_QString(arName1));
-        result = (imp_stricmp(selfName, pfixedname) == 0);
+        bresult = (imp_stricmp(selfName, pfixedname) == 0);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_BSFaceGenUtils_DoBoneNamesMatch
 
@@ -3880,10 +3880,10 @@ struct Owner {
 
 extern "C" int32_t BSFaceGenUtils_lambda_3c0bff4e_operator_call(void* arg, Owner* apGeometry)
 {
-    Target* target = apGeometry->unk138;
-    if (target != nullptr && (target->unk30 & 2) > 0) {
+    Target* pprop = apGeometry->unk138;
+    if (pprop != nullptr && (pprop->unk30 & 2) > 0) {
         NiObjectNET_RemoveExtraData(apGeometry, &bted);
-        target->unk2c = 0x7FFFFFFF;
+        pprop->unk2c = 0x7FFFFFFF;
     }
     return BSVisit::Continue;
 }
@@ -4165,14 +4165,14 @@ public:
 // src: PC_PDB_2019 0x14068f9c0
 unsigned lambda_8689f2c3bb318757c6a23e05d3fdd2e8::operator()(
     FaceGeometry *apGeometry) const {
-  FaceShader *shader = apGeometry->shader;
-  BSLightingShaderMaterialBase *material = shader->material;
-  BSLightingShaderMaterialBase *lighting = material->Type() == 2 ? material : 0;
-  AlphaProperty *alpha = apGeometry->alpha;
-  if (!face && (shader->flags & 2) > 0 && lighting &&
-      lighting->Feature() == 4) {
+  FaceShader *pprop = apGeometry->shader;
+  BSLightingShaderMaterialBase *pmat = pprop->material;
+  BSLightingShaderMaterialBase *plitmat = pmat->Type() == 2 ? pmat : 0;
+  AlphaProperty *palpha = apGeometry->alpha;
+  if (!face && (pprop->flags & 2) > 0 && plitmat &&
+      plitmat->Feature() == 4) {
     face = apGeometry->methods->asTriShape(apGeometry);
-  } else if ((shader->flags & 2) > 0 && lighting && (shader->flags & 16) > 0) {
+  } else if ((pprop->flags & 2) > 0 && plitmat && (pprop->flags & 16) > 0) {
     char name[260] = "\0";
     strcpy_s(name, sizeof(name), BSFixedString_QString(&apGeometry->name));
     char *pch;
@@ -4182,11 +4182,11 @@ unsigned lambda_8689f2c3bb318757c6a23e05d3fdd2e8::operator()(
     if (_strnicmp(BSFixedString_QString(&apGeometry->name), "beard", 5) &&
         _strnicmp(BSFixedString_QString(&apGeometry->name), "bigbeard", 8) &&
         (!hair || (hair->alpha && !(hair->alpha->flags & 1) &&
-                   (!alpha || !(alpha->flags & 1)))))
+                   (!palpha || !(palpha->flags & 1)))))
       hair = apGeometry->methods->asTriShape(apGeometry);
-  } else if (!alpha && lighting && (shader->flags & 1) > 0 &&
+  } else if (!palpha && plitmat && (pprop->flags & 1) > 0 &&
              (BSGeometry_GetVertexDesc(apGeometry) & 0x4010000000000000ULL) &&
-             lighting->Feature() != 4 &&
+             plitmat->Feature() != 4 &&
              BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apGeometry->name), str_eye)) {
     eyes = apGeometry->methods->asTriShape(apGeometry);
   }
@@ -6219,16 +6219,16 @@ void TESNPC_ScaleFaceBones_BSSkin(void* a, void* b);
 
 int NiNode::NiNode_ForEachChild_lambda_6ec21535(void*** aFunctor)
 {
-    uint32_t i = 0;
+    uint32_t uicurChild = 0;
     bool done = false;
     while (!done) {
-        if (i >= m_kChildren_m_usSize) {
+        if (uicurChild >= m_kChildren_m_usSize) {
             done = true;
         } else {
-            Child* child = m_kChildren_m_pBase[i];
-            if (child && child->GetNode() && child->target)
-                TESNPC_ScaleFaceBones_BSSkin(**aFunctor, child->target);
-            ++i;
+            Child* pchild = m_kChildren_m_pBase[uicurChild];
+            if (pchild && pchild->GetNode() && pchild->target)
+                TESNPC_ScaleFaceBones_BSSkin(**aFunctor, pchild->target);
+            ++uicurChild;
         }
     }
     return BSContainer::Continue;
@@ -7871,16 +7871,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -8136,15 +8136,15 @@ extern unsigned char BSLightingShaderProperty_ms_RTTI[];
 
 uint32_t BSFaceGenUtils_DoUpdateBodyTint_operator_call(uint64_t arg1, uint64_t apGeometry)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apGeometry + 0x138);
-    if (value1 == 0) {
+    const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apGeometry + 0x138);
+    if (pprop == 0) {
         return BSVisit::Continue;
     }
-    const uint64_t callResult1 = reinterpret_cast<NiObject*>(value1)->GetRTTI();
+    const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->GetRTTI();
     if (callResult1 != reinterpret_cast<uintptr_t>(BSLightingShaderProperty_ms_RTTI)) {
         return BSVisit::Continue;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x58);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);
     if (value4 == 0) {
         return BSVisit::Continue;
     }
@@ -8364,10 +8364,10 @@ extern char BSLightingShaderProperty_ms_RTTI;
 
 int BSFaceGenUtils_UpdateHairColorFunctor_operator_call(Vec3** self, Holder* apGeometry)
 {
-    Mid* n = apGeometry->node;
-    if (n) {
-        if (n->GetType() == &BSLightingShaderProperty_ms_RTTI) {
-            BSLightingShaderMaterialBase* c = n->child;
+    Mid* pprop = apGeometry->node;
+    if (pprop) {
+        if (pprop->GetType() == &BSLightingShaderProperty_ms_RTTI) {
+            BSLightingShaderMaterialBase* c = pprop->child;
             if (c) {
                 if (c->GetKind() == 6) {
                     Vec3* v = *self;
@@ -8546,7 +8546,7 @@ struct NiExtraDataContainer {
 // Reads the count while holding the read lock.
 uint32_t NiExtraDataContainer::NiExtraDataContainer_GetSize()
 {
-    BSReadLocker locker(&Lock);
+    BSReadLocker lock(&Lock);
     return ExtraA_iSize;
 }
 }   // namespace ns_NiExtraDataContainer_GetSize
@@ -9003,16 +9003,16 @@ struct Matrix
 // Sum of the squares of all elements (the squared Frobenius norm).
 float Matrix::FR2MatrixVTC_float_lengthSqr() const
 {
-    float sum = 0.0f;
+    float tot = 0.0f;
     for (uint32_t row = 0; row < rows; ++row)
     {
-        for (uint32_t column = 0; column < columns; ++column)
+        for (uint32_t j = 0; j < columns; ++j)
         {
-            float value = Get(row, column);
-            sum += value * value;
+            float value = Get(row, j);
+            tot += value * value;
         }
     }
-    return sum;
+    return tot;
 }
 
 // @f4 0x140694c40  VC/vector:836

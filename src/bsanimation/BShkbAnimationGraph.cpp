@@ -1190,11 +1190,11 @@ void BShkbAnimationGraph_RescanNonTransTargets(int64_t self)
     if (l3 != 0) {
         HkAddReference((void *)l3);
     }
-    int64_t *pl4 = *(int64_t **)(characterInstance_m_setup_m_pntr + 0x20);
-    if (pl4 != (int64_t *)0x0) {
+    int64_t *pskel = *(int64_t **)(characterInstance_m_setup_m_pntr + 0x20);
+    if (pskel != (int64_t *)0x0) {
         uint64_t u5 = *(uint64_t *)&((fields::BShkbAnimationGraph *)self)->spSkeletonRoot_m_pObject;
-        HkAddReference(pl4);
-        int64_t *h8 = pl4;
+        HkAddReference(pskel);
+        int64_t *h8 = pskel;
         int64_t *tfinder[4];
         NonTransControllerTargetFinder_ctor((int64_t *)tfinder, (int64_t *)&h8, u5);
         BSTArray_ForEach_BShkNonTransformController((int64_t *)(self + 0x2b8), (int64_t *)tfinder);
@@ -1216,7 +1216,7 @@ void BShkbAnimationGraph_RescanNonTransTargets(int64_t self)
                 }
             }
         }
-        HkRemoveReference(pl4);
+        HkRemoveReference(pskel);
     }
 }
 }   // namespace ns_BShkbAnimationGraph_RescanNonTransTargets
@@ -2859,14 +2859,14 @@ struct BShkbAnimationGraph
 bool BShkbAnimationGraph::BShkbAnimationGraph_GetVariableImpl_NiPoint3(void* arVarName, NiPoint3& arVal)
 {
     hkVector4 vector;
-    bool found = BShkbAnimationGraph_GetQuadVariableImplHelper_hkVector4f(arVarName, vector);
-    if (found)
+    bool bret = BShkbAnimationGraph_GetQuadVariableImplHelper_hkVector4f(arVarName, vector);
+    if (bret)
     {
         arVal.x = SelectLane(vector.quad, hkVector4fComparison_maskToComparison_4_BShkbAnimationGraph);
         arVal.y = SelectLane(vector.quad, hkVector4fComparison_maskToComparison_8_BShkbAnimationGraph);
         arVal.z = SelectLane(vector.quad, hkVector4fComparison_maskToComparison_16_BShkbAnimationGraph);
     }
-    return found;
+    return bret;
 }
 }   // namespace ns_BShkbAnimationGraph_GetVariableImpl_NiPoint3
 
@@ -3075,19 +3075,19 @@ void BShkbAnimationGraph::RestoreOriginalMassInRagdollImpl()
     uint8_t context[0x60];
     hkbContext_ctor_hkbCharacter(context, CharacterInstance, physicsFromWorld, 0);
     {
-      hkbPhysicsInterface* physicsInterface = hkbContext_getPhysicsInterface(context);
-      hkbRagdollInterface* ragdoll = pRagdollDriver;
-      if (physicsInterface != 0 && ragdoll != 0)
+      hkbPhysicsInterface* pphysInterface = hkbContext_getPhysicsInterface(context);
+      hkbRagdollInterface* pragdollInterface = pRagdollDriver;
+      if (pphysInterface != 0 && pragdollInterface != 0)
       {
-          RagdollData* ragdollData = ragdoll->GetRagdollData();
+          RagdollData* ragdollData = pragdollInterface->GetRagdollData();
           auto* fieldPtr1 = &ragdollData->NumBones;
           const int& numBones = (fieldPtr1)[0];
           if (numBones > 0)
           {
               for (; i < numBones; ++i)
               {
-                  void* bone = ragdoll->GetBone(i);
-                  physicsInterface->RestoreOriginalMass(bone, 1, ragdoll);
+                  void* rb = pragdollInterface->GetBone(i);
+                  pphysInterface->RestoreOriginalMass(rb, 1, pragdollInterface);
               }
           }
       }
@@ -3285,17 +3285,17 @@ public:
 // Eases the ragdoll's constraints back in over the given time through a one-shot physics action.
 void BShkbAnimationGraph::EaseInConstraintsImpl(float afDuration) throw()
 {
-    hkbnpRagdollInterface* pInterface = BSRagdollUtils::GetNPRagdollInterface(CharacterInstance.m_ragdollInterface);
-    if (pInterface)
+    hkbnpRagdollInterface* pragdollInterface = BSRagdollUtils::GetNPRagdollInterface(CharacterInstance.m_ragdollInterface);
+    if (pragdollInterface)
     {
-        hknpRagdoll* pRagdoll = pInterface->m_ragdoll;
-        if (pRagdoll)
+        hknpRagdoll* pragdoll = pragdollInterface->m_ragdoll;
+        if (pragdoll)
         {
-            hknpBSWorld* pWorld = pRagdoll->m_world;
+            hknpBSWorld* pWorld = pragdoll->m_world;
             if (pWorld)
             {
                 hknpSafeEaseConstraintsAction* pAction =
-                    new hknpSafeEaseConstraintsAction(pWorld, pRagdoll->m_constraintIds, pRagdoll->m_numConstraintIds);
+                    new hknpSafeEaseConstraintsAction(pWorld, pragdoll->m_constraintIds, pragdoll->m_numConstraintIds);
                 pAction->loosenConstraints(*pWorld);
                 pAction->restoreConstraints(*pWorld, afDuration);
                 hknpBSWorld_getActionManager(pWorld)->addAction(pAction);
@@ -3379,12 +3379,12 @@ class BShkbAnimationGraph;
 extern "C" void* BSRagdollUtils_GetNPRagdollInterface(void*);
 void BShkbAnimationGraph_GetRagdollPhysicsWorldImpl(BShkbAnimationGraph* self, void** arpWorld, void** arpbhkWorld) {
     void* rag = *(void**)((const char*)self + 0x210);
-    void* iface = BSRagdollUtils_GetNPRagdollInterface(rag);
-    if (iface && *(void**)((char*)iface + 0x18)) {
-        void* vt = *(void**)iface;
+    void* pinterface = BSRagdollUtils_GetNPRagdollInterface(rag);
+    if (pinterface && *(void**)((char*)pinterface + 0x18)) {
+        void* vt = *(void**)pinterface;
         void** v2 = (void**)vt;
-        if (((bool(__fastcall*)(void*))v2[4])(iface)) {
-            void* p = *(void**)((char*)iface + 0x18);
+        if (((bool(__fastcall*)(void*))v2[4])(pinterface)) {
+            void* p = *(void**)((char*)pinterface + 0x18);
             *arpWorld = *(void**)((char*)p + 0x18);
         }
     }
@@ -3566,9 +3566,9 @@ struct BShkbAnimationGraph {
 // src: reasoned; hkbnpRagdollInterface_setAddedToWorld with the flag on what BSRagdollUtils_GetNPRagdollInterface finds for the +0x210 source. Name unknown.
 void BShkbAnimationGraph_SetRagdollInWorldCacheValueImpl(BShkbAnimationGraph* object, bool aInWorld)
 {
-    void* item = BSRagdollUtils_GetNPRagdollInterface(object->CharacterInstance_m_ragdollInterface);
-    if (item) {
-        hkbnpRagdollInterface_setAddedToWorld(item, aInWorld);
+    void* pragdollInterface = BSRagdollUtils_GetNPRagdollInterface(object->CharacterInstance_m_ragdollInterface);
+    if (pragdollInterface) {
+        hkbnpRagdollInterface_setAddedToWorld(pragdollInterface, aInWorld);
     }
 }
 }   // namespace ns_BShkbAnimationGraph_SetRagdollInWorldCacheValueImpl
@@ -3582,7 +3582,7 @@ class hkbContext { public: hkbCharacter* m_character; hkbBehaviorGraph* m_behavi
 namespace BShkbAnimationGraphHelpers {
 // src: PC_PDB_2019 0x141627da0
 BShkbAnimationGraph* GetGraphFromContext(const hkbContext& arContext) {
-hkbBehaviorGraph* p = arContext.m_behavior ? arContext.m_behavior : arContext.m_character->m_behaviorGraph; return p ? p->m_userData : 0;
+hkbBehaviorGraph* prootBehavior = arContext.m_behavior ? arContext.m_behavior : arContext.m_character->m_behaviorGraph; return prootBehavior ? prootBehavior->m_userData : 0;
 }
 }
 }   // namespace ns_BShkbAnimationGraphHelpers_GetGraphFromContext
@@ -3698,13 +3698,13 @@ namespace
         if (sAnimBone == -1)
             return false;
         const hkaSkeleton* pAnim = data.m_skeletonB;
-        short sRoot = sAnimBone;
-        for (short sParent = pAnim->m_parentIndices[sAnimBone]; sParent != -1; sParent = pAnim->m_parentIndices[sParent])
+        short srootAnimBone = sAnimBone;
+        for (short scurParentIdx = pAnim->m_parentIndices[sAnimBone]; scurParentIdx != -1; scurParentIdx = pAnim->m_parentIndices[scurParentIdx])
         {
-            sRoot = sParent;
+            srootAnimBone = scurParentIdx;
         }
         // Q14: explicit true/false returns instead of returning the hkBool conversion directly.
-        if (hkaSkeletonUtils::getBoneChain(*pAnim, sRoot, sAnimBone, arBoneChainOutA))
+        if (hkaSkeletonUtils::getBoneChain(*pAnim, srootAnimBone, sAnimBone, arBoneChainOutA))
             return true;
         return false;
     }
@@ -4123,10 +4123,10 @@ void AssignBoneWeights(Self* arOutput, float afWeight, int aiNumBones)
     char* base = arOutput->m_p0;
     long long row = *(short*)(base + 0x32);
     long long col = *(short*)(base + 0x34);
-    int* p = (int*)(base + row * 0x30 + col);
+    int* pboneWeights = (int*)(base + row * 0x30 + col);
 
     for (int i = 0; i < aiNumBones; ++i)
-        p[i] = *(int*)&afWeight;
+        pboneWeights[i] = *(int*)&afWeight;
 }
 }   // namespace ns_AssignBoneWeights
 
@@ -4350,10 +4350,10 @@ void BSTBTreePolicy_ClearEachImpl_hkbNode(void* self, void* arFunctor, bool abFr
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_hkbNode(self, base + 0x10, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x30);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x30);
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
@@ -4454,16 +4454,16 @@ void BSFixedString_ctor_2(SavedLayerData* destination, const SavedLayerData* sou
 
 void BSTArray_ConstructItems_SavedLayerData(StringOwner* owner, uint32_t aiStartIndex, uint32_t aiCount, const SavedLayerData* aP0)
 {
-    SavedLayerData* slot = &owner->slots[aiStartIndex];
+    SavedLayerData* ploc = &owner->slots[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (slot != 0)
+        if (ploc != 0)
         {
-            BSFixedString_ctor_2(slot, aP0);
-            slot->OnFraction = aP0->OnFraction;
-            slot->FadingState = aP0->FadingState;
+            BSFixedString_ctor_2(ploc, aP0);
+            ploc->OnFraction = aP0->OnFraction;
+            ploc->FadingState = aP0->FadingState;
         }
-        ++slot;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_SavedLayerData
@@ -4534,9 +4534,9 @@ template <>
 void BSTArray<BShkbUtils::SavedLookAtModifierBoneData, BSScrapArrayAllocator>::ConstructItems<const BShkbUtils::SavedLookAtModifierBoneData&>(
     unsigned int aiStartIndex, unsigned int aiCount, const BShkbUtils::SavedLookAtModifierBoneData& aP0)
 {
-    BShkbUtils::SavedLookAtModifierBoneData* pItem = static_cast<BShkbUtils::SavedLookAtModifierBoneData*>(pBuffer) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++pItem)
-        ::new (pItem) BShkbUtils::SavedLookAtModifierBoneData(aP0);
+    BShkbUtils::SavedLookAtModifierBoneData* ploc = static_cast<BShkbUtils::SavedLookAtModifierBoneData*>(pBuffer) + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        ::new (ploc) BShkbUtils::SavedLookAtModifierBoneData(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_SavedLookAtModifierBoneData
 
@@ -9845,18 +9845,18 @@ int BShkbUtils_RemoveControllersFunctor_operator_call(TraversalVisitor* visitor,
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_BShkbUtils_RemoveControllersFunctor(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         result = BShkbUtils_RemoveControllersFunctor_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_BShkbUtils_RemoveControllersFunctor(child, visitor);
                 }
             }
@@ -9988,21 +9988,21 @@ int BShkbAnimationGraph_lambda_e1b71fb1_operator_call(Context* context, Node* no
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_e1b71fb1(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = BShkbAnimationGraph_lambda_e1b71fb1_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = BShkbAnimationGraph_lambda_e1b71fb1_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
-            if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = pnode->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_e1b71fb1(item, visitor);
                 }
             }
@@ -10120,27 +10120,27 @@ namespace BSVisit
     BSVisitControl TraverseScenegraphNPCollision(NiAVObject* apAVObject, const FindSystemBodyFunctor& visitor)
     {
         uint32_t i = 0;
-        BSVisitControl result = kContinue;
+        BSVisitControl econtrol = kContinue;
         if (apAVObject) {
-            bhkNPCollisionObject* collision = apAVObject->m_spCollisionObject;
-            if (collision)
-                result = visitor(collision);
-            if (result == kSkipChildren) {
-                result = kContinue;
+            bhkNPCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
+            if (pcolObj)
+                econtrol = visitor(pcolObj);
+            if (econtrol == kSkipChildren) {
+                econtrol = kContinue;
             } else {
-                NiNode* node = apAVObject->IsNode();
-                if (node) {
-                    uint32_t count = node->m_childrenSize;
-                    for (; i < count; ++i) {
-                        if (result == kStop)
+                NiNode* pnode = apAVObject->IsNode();
+                if (pnode) {
+                    uint32_t icount = pnode->m_childrenSize;
+                    for (; i < icount; ++i) {
+                        if (econtrol == kStop)
                             break;
-                        NiAVObject* child = node->m_children[i];
-                        result = TraverseScenegraphNPCollision(child, visitor);
+                        NiAVObject* child = pnode->m_children[i];
+                        econtrol = TraverseScenegraphNPCollision(child, visitor);
                     }
                 }
             }
         }
-        return result;
+        return econtrol;
     }
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_e7b98a6f
@@ -10167,9 +10167,9 @@ struct hkMemoryAllocator {
 };
 struct hkQsTransformf { char data[0x30]; };
 hkQsTransformf* hkMemoryAllocator_bufAlloc_hkQsTransformf(hkMemoryAllocator* a, int& reqNumInOut) {
-    int bytes = reqNumInOut * (int)sizeof(hkQsTransformf);
-    hkQsTransformf* p = (hkQsTransformf*)a->Allocate(bytes);
-    reqNumInOut = bytes / (int)sizeof(hkQsTransformf);
+    int n = reqNumInOut * (int)sizeof(hkQsTransformf);
+    hkQsTransformf* p = (hkQsTransformf*)a->Allocate(n);
+    reqNumInOut = n / (int)sizeof(hkQsTransformf);
     return p;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkQsTransformf
@@ -10323,8 +10323,8 @@ void hkStringPtr_dtor(void** element);
 // src: reasoned name, processes pointer slots from the last element to the first.
 void ProcessPointerSlotsInReverse(void** t, int32_t n)
 {
-    for (int32_t index = n - 1; index >= 0; --index) {
-        hkStringPtr_dtor(&t[index]);
+    for (int32_t i = n - 1; i >= 0; --i) {
+        hkStringPtr_dtor(&t[i]);
     }
 }
 }   // namespace ns_hkArrayUtil_destruct_hkStringPtr
@@ -10444,15 +10444,15 @@ struct hkMemoryRouter {
 struct CachedBodyInitData { uint64_t d[12]; };
 
 CachedBodyInitData* hkAllocateStack_CachedBodyInitData(int n) {
-    hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter* mem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bytes = ((n * (int)sizeof(CachedBodyInitData)) + 0x7f) & ~0x7f;
-    uint8_t* cur = r->m_stack.m_cur;
+    uint8_t* cur = mem->m_stack.m_cur;
     uint8_t* next = cur + bytes;
-    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
-        r->m_stack.m_cur = next;
+    if (bytes <= mem->m_stack.m_maxAllocSize && next <= mem->m_stack.m_end) {
+        mem->m_stack.m_cur = next;
         return (CachedBodyInitData*)cur;
     }
-    return (CachedBodyInitData*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (CachedBodyInitData*)hkLifoAllocator_allocateFromNewSlab(&mem->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_CachedBodyInitData
 
@@ -10501,8 +10501,8 @@ struct hkMemoryRouter {
 };
 
 void hkDeallocate_hkVector4f(void* ptr) {
-    hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryRouter_easyFree(r->m_heap, ptr);
+    hkMemoryRouter* a = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter_easyFree(a->m_heap, ptr);
 }
 }   // namespace ns_hkDeallocate_hkVector4f
 

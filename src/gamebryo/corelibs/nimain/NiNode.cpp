@@ -588,7 +588,7 @@ void* field110;
 void* field118;
 void* field120;
 NiAVObject** children;unsigned short capacity,size;bool NiAVObject_IsEqual(Node*);bool NiNode_IsEqual(Node*);};
-bool Node::NiNode_IsEqual(Node* pkObject){if(!NiAVObject_IsEqual(pkObject))return false;unsigned int otherCount=pkObject->size;unsigned int count=size;if(count!=otherCount)return false;for(unsigned int i=0;i<count;++i){NiAVObject* a=children[i];NiAVObject* b=pkObject->children[i];if(a&& !b)return false;if(!a&&b)return false;if(a&&!a->Compare(b))return false;}return true;}
+bool Node::NiNode_IsEqual(Node* pkObject){if(!NiAVObject_IsEqual(pkObject))return false;unsigned int otherCount=pkObject->size;unsigned int uiCount0=size;if(uiCount0!=otherCount)return false;for(unsigned int i=0;i<uiCount0;++i){NiAVObject* pkChild0=children[i];NiAVObject* pkChild1=pkObject->children[i];if(pkChild0&& !pkChild1)return false;if(!pkChild0&&pkChild1)return false;if(pkChild0&&!pkChild0->Compare(pkChild1))return false;}return true;}
 }   // namespace ns_NiNode_IsEqual
 
 // @f4 0x141b98920  gamebryo/corelibs/nimain/NiNode.cpp:37
@@ -2291,12 +2291,12 @@ void NiNode::OnVisible(NiCullingProcess& kCuller)
 {
     if (worldBound.iRadius != 0 || TestFlag(11))
     {
-        uint32_t count = m_children.m_emptyRunStart;
-        for (uint32_t i = 0; i < count; ++i)
+        uint32_t isize = m_children.m_emptyRunStart;
+        for (uint32_t i = 0; i < isize; ++i)
         {
-            NiAVObject* child = m_children.m_data[i];
-            if (child)
-                child->Cull(kCuller);
+            NiAVObject* pkChild = m_children.m_data[i];
+            if (pkChild)
+                pkChild->Cull(kCuller);
         }
     }
 }
@@ -2336,23 +2336,23 @@ bool SceneNode::NiNode_SameTopology(const SceneNode* pkObj1) const
     if (dispatch->getType(this) != otherType)
         return false;
 
-    const SceneNode* node = dispatch->asNode(this);
-    if (node)
+    const SceneNode* pkNode0 = dispatch->asNode(this);
+    if (pkNode0)
     {
-        const uint32_t count = node->childCount;
-        if (count != pkObj1->childCount)
+        const uint32_t uiCount0 = pkNode0->childCount;
+        if (uiCount0 != pkObj1->childCount)
             return false;
 
-        for (uint32_t index = 0; index < count; ++index)
+        for (uint32_t uiI = 0; uiI < uiCount0; ++uiI)
         {
-            const SceneNode* child = node->children[index];
-            const SceneNode* otherChild = pkObj1->children[index];
-            if (child)
+            const SceneNode* pkChild0 = pkNode0->children[uiI];
+            const SceneNode* pkChild1 = pkObj1->children[uiI];
+            if (pkChild0)
             {
-                if (!otherChild || !child->NiNode_SameTopology(otherChild))
+                if (!pkChild1 || !pkChild0->NiNode_SameTopology(pkChild1))
                     return false;
             }
-            else if (otherChild)
+            else if (pkChild1)
             {
                 return false;
             }

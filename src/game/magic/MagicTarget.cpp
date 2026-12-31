@@ -1793,16 +1793,16 @@ uint64_t MagicTarget_IsSpellTypeTarget(uint64_t self, uint64_t aeSpellType)
         uint32_t value1;
         uint8_t value2;
     };
-    LocalHelperState1 localState1;
+    LocalHelperState1 checkSpell;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    localState1.value1 = static_cast<uint32_t>(aeSpellType);
-    localState1.value2 = 0;
+    checkSpell.value1 = static_cast<uint32_t>(aeSpellType);
+    checkSpell.value2 = 0;
     const uint64_t callResult1 = reinterpret_cast<MagicTarget*>(self)->GetActiveEffectList();
     if (!(callResult1 == 0)) {
         *reinterpret_cast<uint8_t*>(callResult1 + 0x18) = (*reinterpret_cast<const uint8_t*>(callResult1 + 0x18) + 1);
-        BSTArray_ForEach_IsSpellTypeTargetFunctor(callResult1, reinterpret_cast<uintptr_t>(&localState1));
+        BSTArray_ForEach_IsSpellTypeTargetFunctor(callResult1, reinterpret_cast<uintptr_t>(&checkSpell));
         *reinterpret_cast<uint8_t*>(callResult1 + 0x18) = (*reinterpret_cast<const uint8_t*>(callResult1 + 0x18) - 1);
-        const uint8_t value22 = localState1.value2;
+        const uint8_t value22 = checkSpell.value2;
         return static_cast<uint64_t>(static_cast<uint32_t>(value22));
     }
     return callResult1;
@@ -5451,27 +5451,27 @@ struct DispelEffectFunctor {
 // src: PC_PDB_2019 0x140c6e7e0
 unsigned int DispelEffectFunctor::operator()(
     const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspActiveEffect) const {
-    ActiveEffect* pEffect = arspActiveEffect.pPtr;
+    ActiveEffect* peffect = arspActiveEffect.pPtr;
     unsigned int uiResult = 0;
-    if (pEffect && !pEffect->IsFlagSet(18)) {
-        if (pEffect->pSpell == *ppSpell) {
+    if (peffect && !peffect->IsFlagSet(18)) {
+        if (peffect->pSpell == *ppSpell) {
             uint32_t uiCaster = phCaster->m_uiHandle;
-            if (uiCaster == BSUntypedPointerHandle_21_5_hNull || pEffect->hCaster.m_uiHandle == uiCaster) {
+            if (uiCaster == BSUntypedPointerHandle_21_5_hNull || peffect->hCaster.m_uiHandle == uiCaster) {
                 int bMatches = 1;
                 if (*ppMatchEffect) {
-                    bMatches = ((*ppMatchEffect)->pSource == pEffect->pSource);
+                    bMatches = ((*ppMatchEffect)->pSource == peffect->pSource);
                 }
                 if (bMatches) {
-                    bool bDispel = true;
+                    bool bdispel = true;
                     if (*ppMatchEffect) {
-                        bDispel = !pEffect->pEffect->Compare((*ppMatchEffect)->pEffect);
-                        *pbStop = !bDispel;
+                        bdispel = !peffect->pEffect->Compare((*ppMatchEffect)->pEffect);
+                        *pbStop = !bdispel;
                     }
-                    if (bDispel) {
+                    if (bdispel) {
                         if (pTarget->ucFlags & 1) {
                             pTarget->QueueSpellDispel(*ppSpell, *phCaster, arspActiveEffect);
                         } else {
-                            pEffect->Dispel(true);
+                            peffect->Dispel(true);
                         }
                         *pbDispelled = true;
                     }
@@ -5507,12 +5507,12 @@ void ActiveEffect_Dispel(Entry* entry, bool value);
 
 int MagicTarget_lambda_592734d0_operator_call(Filter* filter, Entry** arspActiveEffect)
 {
-    Entry* entry = *arspActiveEffect;
-    if (entry && !entry->IsHidden() && entry->ownerKey == *filter->ownerKey) {
+    Entry* peffect = *arspActiveEffect;
+    if (peffect && !peffect->IsHidden() && peffect->ownerKey == *filter->ownerKey) {
         void* tag = *filter->requiredTag;
-        if (!tag || ActiveEffect_IsCaster(entry, tag)) {
-            if (entry->categoryKey == *filter->categoryKey) {
-                ActiveEffect_Dispel(entry, true);
+        if (!tag || ActiveEffect_IsCaster(peffect, tag)) {
+            if (peffect->categoryKey == *filter->categoryKey) {
+                ActiveEffect_Dispel(peffect, true);
                 if (*filter->keepGoing) {
                     return BSContainer::Stop;
                 }
@@ -5754,12 +5754,12 @@ struct CollectMatchingItems
 
 int CollectMatchingItems::MagicTarget_lambda_aeb720c5_operator_call(Item* const& arspActiveEffect)
 {
-    Item* item = arspActiveEffect;
-    bool matches = !*filter || item->ActiveEffect_IsCaster(*filter);
-    if (item && !item->IsFlag18() && item->ActiveEffect_QEffectSetting() == *owner && matches)
+    Item* peffect = arspActiveEffect;
+    bool bcasterCheck = !*filter || peffect->ActiveEffect_IsCaster(*filter);
+    if (peffect && !peffect->IsFlag18() && peffect->ActiveEffect_QEffectSetting() == *owner && bcasterCheck)
     {
-        item->ActiveEffect_Dispel(true);
-        results->MagicTarget_QueueRemoveEffect(item);
+        peffect->ActiveEffect_Dispel(true);
+        results->MagicTarget_QueueRemoveEffect(peffect);
     }
     return BSContainer::Continue;
 }
@@ -5773,15 +5773,15 @@ uint64_t MagicTarget_QueueRemoveEffect(uint64_t, uint64_t);
 
 uint32_t MagicTarget_lambda_cadb6cdd_operator_call(uint64_t self, uint64_t arspActiveEffect)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspActiveEffect);
-    if (value1 == 0) {
+    const uint64_t peffect = *reinterpret_cast<const uint64_t*>(arspActiveEffect);
+    if (peffect == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x84);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(peffect + 0x84);
     if ((static_cast<uint8_t>((value2 >> 0x12)) & 1) != 0) {
         return BSContainer::Continue;
     }
-    const uint64_t callResult1 = ActiveEffect_QEffectSetting(value1);
+    const uint64_t callResult1 = ActiveEffect_QEffectSetting(peffect);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
     if (callResult1 != value5) {
@@ -5789,13 +5789,13 @@ uint32_t MagicTarget_lambda_cadb6cdd_operator_call(uint64_t self, uint64_t arspA
     }
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value1 + 0x48);
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(peffect + 0x48);
     if (value8 == value7) {
         return BSContainer::Continue;
     }
-    ActiveEffect_Dispel(value1, 1);
+    ActiveEffect_Dispel(peffect, 1);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    MagicTarget_QueueRemoveEffect(value10, value1);
+    MagicTarget_QueueRemoveEffect(value10, peffect);
     return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_cadb6cdd_operator_call
@@ -5856,17 +5856,17 @@ uint64_t ActiveEffect_Dispel(uint64_t, uint32_t, uint64_t);
 
 uint32_t MagicTarget_lambda_3cfa351a_operator_call(uint64_t self, uint64_t arspActiveEffect)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspActiveEffect);
-    if (!(value1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x84);
+    const uint64_t peffect = *reinterpret_cast<const uint64_t*>(arspActiveEffect);
+    if (!(peffect == 0)) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(peffect + 0x84);
         if (!((static_cast<uint8_t>((value2 >> 0x12)) & 1) != 0)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value1 + 0x60);
+            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(peffect + 0x60);
             if (!(value5 != value4)) {
                 const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
                 const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value6);
-                ActiveEffect_Dispel(value1, static_cast<uint32_t>(value7), self);
+                ActiveEffect_Dispel(peffect, static_cast<uint32_t>(value7), self);
                 return BSContainer::Continue;
             }
             return BSContainer::Continue;
@@ -5883,13 +5883,13 @@ extern "C" void ActiveEffect_Dispel(void* self, uint8_t flag);
 
 extern "C" int MagicTarget_lambda_eaaee81e_operator_call(void** self, void** arspActiveEffect)
 {
-    void* obj = *arspActiveEffect;
-    if (obj != nullptr) {
+    void* peffect = *arspActiveEffect;
+    if (peffect != nullptr) {
         uint8_t* flag = reinterpret_cast<uint8_t*>(*self);
         if (*flag != 0) {
-            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0x84) |= 0x80000000U;
+            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(peffect) + 0x84) |= 0x80000000U;
         }
-        ActiveEffect_Dispel(obj, 1);
+        ActiveEffect_Dispel(peffect, 1);
     }
     return BSContainer::Continue;
 }
@@ -6072,16 +6072,16 @@ struct Closure {
 
 int Closure::MagicTarget_lambda_871b7014_operator_call(Item** arspActiveEffect)
 {
-    Item* it = *arspActiveEffect;
-    if (it && !it->IsFlagged() && it->owner == *owner) {
+    Item* peffect = *arspActiveEffect;
+    if (peffect && !peffect->IsFlagged() && peffect->owner == *owner) {
         Ref* a = *first;
-        if (!a || ActiveEffect_IsCaster(it, a)) {
+        if (!a || ActiveEffect_IsCaster(peffect, a)) {
             Ref* b = *second;
             int differs = 1;
             if (b)
-                differs = EffectItem_Compare(it->key, b->key) == 0;
+                differs = EffectItem_Compare(peffect->key, b->key) == 0;
             if (differs) {
-                it->state = 0;
+                peffect->state = 0;
                 *found = true;
             }
         }
@@ -6120,11 +6120,11 @@ struct Visitor
 
 int Visitor::MagicTarget_lambda_d76a7a8e_operator_call(ActiveEffect** arspActiveEffect)
 {
-    ActiveEffect* t = *arspActiveEffect;
-    if (t && t->pSpell == *owner)
+    ActiveEffect* peffect = *arspActiveEffect;
+    if (peffect && peffect->pSpell == *owner)
     {
-        t->pDisplacementSpell = *value;
-        t->Update(0.0f, true);
+        peffect->pDisplacementSpell = *value;
+        peffect->Update(0.0f, true);
     }
     return BSContainer::Continue;
 }
@@ -9960,10 +9960,10 @@ void BSTArray_ForEach_MagicTarget(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_MagicTarget(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_MagicTarget(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_MagicTarget_DispelFromBoundObject
@@ -9995,10 +9995,10 @@ void BSTArray_ForEach_HasSameUsageEffect(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_HasSameUsageEffect(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_HasSameUsageEffect(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_HasSameUsageEffect
@@ -10030,10 +10030,10 @@ void BSTArray_ForEach_ResetElapsedTimeMatchingEffects(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_ResetElapsedTimeMatchingEffects(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_ResetElapsedTimeMatchingEffects(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_ResetElapsedTimeMatchingEffects
@@ -10065,10 +10065,10 @@ void BSTArray_ForEach_lambda_0269be6f(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_0269be6f(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_0269be6f(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_0269be6f
@@ -10100,10 +10100,10 @@ void BSTArray_ForEach_lambda_02bc31ec(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_02bc31ec(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_02bc31ec(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_02bc31ec
@@ -10135,10 +10135,10 @@ void BSTArray_ForEach_lambda_05ee6a9e(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_05ee6a9e(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_05ee6a9e(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_05ee6a9e
@@ -10170,10 +10170,10 @@ void BSTArray_ForEach_lambda_1b8a4bc1(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_1b8a4bc1(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_1b8a4bc1(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_1b8a4bc1
@@ -10205,10 +10205,10 @@ void BSTArray_ForEach_lambda_31314e80(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_31314e80(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_31314e80(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_31314e80
@@ -10240,10 +10240,10 @@ void BSTArray_ForEach_lambda_3cfa351a(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_3cfa351a(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_3cfa351a(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_3cfa351a
@@ -10275,10 +10275,10 @@ void BSTArray_ForEach_lambda_4204faf8(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_4204faf8(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_4204faf8(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_4204faf8
@@ -10311,12 +10311,12 @@ void BSTArray_ForEach_lambda_46f3ff28(Target* target, void* argument);
 // Runs BSTArray_ForEach_lambda_46f3ff28 on the source's target with its nesting depth raised for the duration of the call.
 void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
-    Target* target = GetTarget();
-    if (target)
+    Target* plist = GetTarget();
+    if (plist)
     {
-        ++target->depth;
-        BSTArray_ForEach_lambda_46f3ff28(target, arFunc);
-        --target->depth;
+        ++plist->depth;
+        BSTArray_ForEach_lambda_46f3ff28(plist, arFunc);
+        --plist->depth;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_46f3ff28
@@ -10350,11 +10350,11 @@ struct MagicTarget {
 
 void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
-    GuardRecord* record = findRecord(arFunc);
-    if (record) {
-        ++record->useCount;
-        BSTArray_ForEach_lambda_52cab948(record, arFunc);
-        --record->useCount;
+    GuardRecord* plist = findRecord(arFunc);
+    if (plist) {
+        ++plist->useCount;
+        BSTArray_ForEach_lambda_52cab948(plist, arFunc);
+        --plist->useCount;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_52cab948
@@ -10386,10 +10386,10 @@ void BSTArray_ForEach_lambda_592734d0(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_592734d0(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_592734d0(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_592734d0
@@ -10421,11 +10421,11 @@ extern "C" void BSTArray_ForEach_lambda_603a3462(ScriptTarget* target, void* arg
 // BSTArray_ForEach_lambda_603a3462)
 void ScriptQuery_Invoke(ScriptQuery* self, void* arFunc)
 {
-    ScriptTarget* target = self->vtbl->query(self, arFunc);
-    if (target) {
-        ++target->nesting;
-        BSTArray_ForEach_lambda_603a3462(target, arFunc);
-        --target->nesting;
+    ScriptTarget* plist = self->vtbl->query(self, arFunc);
+    if (plist) {
+        ++plist->nesting;
+        BSTArray_ForEach_lambda_603a3462(plist, arFunc);
+        --plist->nesting;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_603a3462
@@ -10457,10 +10457,10 @@ void BSTArray_ForEach_lambda_777eb10d(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_777eb10d(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_777eb10d(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_777eb10d
@@ -10558,10 +10558,10 @@ void BSTArray_ForEach_lambda_871b7014(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_871b7014(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_871b7014(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_871b7014
@@ -10621,10 +10621,10 @@ void BSTArray_ForEach_lambda_aeb720c5(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_aeb720c5(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_aeb720c5(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_aeb720c5
@@ -10656,10 +10656,10 @@ void BSTArray_ForEach_lambda_b6c43b3c(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_b6c43b3c(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_b6c43b3c(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_b6c43b3c
@@ -10691,10 +10691,10 @@ void BSTArray_ForEach_lambda_b810f9f5(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_b810f9f5(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_b810f9f5(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_b810f9f5
@@ -10726,10 +10726,10 @@ void BSTArray_ForEach_lambda_cadb6cdd(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_cadb6cdd(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_cadb6cdd(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_cadb6cdd
@@ -10761,10 +10761,10 @@ void BSTArray_ForEach_lambda_d76a7a8e(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_d76a7a8e(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_d76a7a8e(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_d76a7a8e
@@ -10796,10 +10796,10 @@ void BSTArray_ForEach_lambda_eaaee81e(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_eaaee81e(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_eaaee81e(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_eaaee81e
@@ -10831,10 +10831,10 @@ void BSTArray_ForEach_lambda_f184e560(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_f184e560(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_f184e560(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_f184e560
@@ -10866,10 +10866,10 @@ void BSTArray_ForEach_lambda_f674adc1(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_f674adc1(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_f674adc1(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_f674adc1
@@ -10901,10 +10901,10 @@ void BSTArray_ForEach_lambda_fcde67ea(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_fcde67ea(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_fcde67ea(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_fcde67ea
@@ -10936,10 +10936,10 @@ void BSTArray_ForEach_DispelEffectFunctor(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_DispelEffectFunctor(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_DispelEffectFunctor(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_DispelEffectFunctor
@@ -10971,10 +10971,10 @@ void BSTArray_ForEach_DoneEffectGatherFunctor(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_DoneEffectGatherFunctor(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_DoneEffectGatherFunctor(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_DoneEffectGatherFunctor
@@ -11006,10 +11006,10 @@ void BSTArray_ForEach_FindActiveEffectByIDFunctor(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_FindActiveEffectByIDFunctor(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_FindActiveEffectByIDFunctor(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_FindActiveEffectByIDFunctor
@@ -11041,10 +11041,10 @@ void BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_FindEffectKeywordOnTargetFunctor
@@ -11087,12 +11087,12 @@ public:
 // MagicTarget::ForEachActiveEffect<IsSpellTargetFunctor>  src: PDB 1.10.155
 void MagicTarget::ForEachActiveEffect(IsSpellTargetFunctor& arFunc)
 {
-    ActiveEffectList* pEffectList = GetActiveEffectList();
-    if (pEffectList != nullptr)
+    ActiveEffectList* plist = GetActiveEffectList();
+    if (plist != nullptr)
     {
-        ++pEffectList->ucIterating;
-        BSTArray_ForEach_IsSpellTargetFunctor(reinterpret_cast<__int64>(pEffectList), reinterpret_cast<__int64>(&arFunc));
-        --pEffectList->ucIterating;
+        ++plist->ucIterating;
+        BSTArray_ForEach_IsSpellTargetFunctor(reinterpret_cast<__int64>(plist), reinterpret_cast<__int64>(&arFunc));
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_IsSpellTargetFunctor
@@ -11124,10 +11124,10 @@ void BSTArray_ForEach_IsSpellTypeTargetFunctor(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_IsSpellTypeTargetFunctor(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_IsSpellTypeTargetFunctor(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_IsSpellTypeTargetFunctor
@@ -11159,10 +11159,10 @@ void BSTArray_ForEach_KeywordDispelFunctor(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_KeywordDispelFunctor(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_KeywordDispelFunctor(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_KeywordDispelFunctor
@@ -11194,10 +11194,10 @@ void BSTArray_ForEach_SpellEffectGatherFunctor(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_SpellEffectGatherFunctor(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_SpellEffectGatherFunctor(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_SpellEffectGatherFunctor
@@ -11224,22 +11224,22 @@ void MagicTarget_lambda_8cf0d581_operator_call(Output* output, void* value);
 // Casts the form, passes a target and a value to the output.
 void TESEnchantableForm_ForEachEnchantingOnForm_lambda_8cf0d581(TESForm* apForm, ExtraDataList* apExtra, TBO_InstanceData* apData, Output* arFunc)
 {
-    TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(apForm);
-    if (enchantable) {
+    TESEnchantableForm* pEF = dynamic_cast<TESEnchantableForm*>(apForm);
+    if (pEF) {
         if (!apData && apExtra) {
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* target = apData->GetTarget();
-            if (target) {
-                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_8cf0d581(target, arFunc);
+            void* pencharray = apData->GetTarget();
+            if (pencharray) {
+                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_8cf0d581(pencharray, arFunc);
             }
         }
-        void* value = enchantable->field_08;
-        if (!value && apExtra) {
-            value = ExtraDataList_GetEnchantment(apExtra);
+        void* pench = pEF->field_08;
+        if (!pench && apExtra) {
+            pench = ExtraDataList_GetEnchantment(apExtra);
         }
-        MagicTarget_lambda_8cf0d581_operator_call(arFunc, value);
+        MagicTarget_lambda_8cf0d581_operator_call(arFunc, pench);
     }
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_8cf0d581

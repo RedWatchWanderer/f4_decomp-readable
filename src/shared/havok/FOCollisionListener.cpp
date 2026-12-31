@@ -960,16 +960,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_bhkNPCollisionObject_operator_assign_FOCollisionListener(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }
@@ -1203,8 +1203,8 @@ uint32_t hknpContactSolverEvent_getShapeKeyA(uint64_t self)
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(value2);
-    const uint64_t callResult2 = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(callResult2);
+    const uint64_t jm = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(jm);
     return value5;
 }
 }   // namespace ns_hknpContactSolverEvent_getShapeKeyA
@@ -1225,8 +1225,8 @@ uint32_t hknpContactSolverEvent_getShapeKeyB(uint64_t self)
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(value2);
-    const uint64_t callResult2 = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(callResult2 + 0x4);
+    const uint64_t jm = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(jm + 0x4);
     return value5;
 }
 }   // namespace ns_hknpContactSolverEvent_getShapeKeyB

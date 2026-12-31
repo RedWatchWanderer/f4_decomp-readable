@@ -402,17 +402,17 @@ bool BSMultiBoundRoom::QPointWithin(const NiPoint3& aPoint)
 
     const char* room = reinterpret_cast<const char*>(this);
     BSMultiBound* primary = *reinterpret_cast<BSMultiBound* const*>(room + 0x140);
-    bool inside = primary->GetPointWithin(aPoint);
+    bool bwithin = primary->GetPointWithin(aPoint);
     const JoinedBounds& joined = *reinterpret_cast<const JoinedBounds*>(room + 0x180);
-    if (!inside && joined.count) {
-        JoinedBound* node = joined.head;
-        while (!inside && node) {
-            const NiPointer<BSMultiBound>& bound = node->bound;
-            node = node->next;
-            inside = bound->GetPointWithin(aPoint);
+    if (!bwithin && joined.count) {
+        JoinedBound* kiter = joined.head;
+        while (!bwithin && kiter) {
+            const NiPointer<BSMultiBound>& bound = kiter->bound;
+            kiter = kiter->next;
+            bwithin = bound->GetPointWithin(aPoint);
         }
     }
-    return inside;
+    return bwithin;
 }
 }   // namespace ns_BSMultiBoundRoom_QPointWithin
 
@@ -1147,17 +1147,17 @@ struct Node {
 
 extern "C" void NiTPointerListBase_AddTail_BSOcclusionShape(List* self, void** element)
 {
-    Node* node = static_cast<Node*>(BSPointerAllocator_Allocate(reinterpret_cast<uint8_t*>(self) + 0x10));
-    node->value = *element;
-    node->next = nullptr;
-    node->prev = static_cast<Node*>(self->tail);
+    Node* pkNode = static_cast<Node*>(BSPointerAllocator_Allocate(reinterpret_cast<uint8_t*>(self) + 0x10));
+    pkNode->value = *element;
+    pkNode->next = nullptr;
+    pkNode->prev = static_cast<Node*>(self->tail);
     if (self->tail != nullptr) {
-        static_cast<Node*>(self->tail)->next = node;
+        static_cast<Node*>(self->tail)->next = pkNode;
     } else {
-        self->head = node;
+        self->head = pkNode;
     }
     self->count++;
-    self->tail = node;
+    self->tail = pkNode;
 }
 }   // namespace ns_NiTPointerListBase_AddTail_BSOcclusionShape
 
@@ -1362,13 +1362,13 @@ struct NodeList
 
 void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_RemoveAll(NodeList* list)
 {
-    ListNode* node = list->head;
-    while (node)
+    ListNode* pkCurr = list->head;
+    while (pkCurr)
     {
-        ListNode* cur = node;
-        node = node->next;
-        cur->link = 0;
-        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->count), cur);
+        ListNode* pkDel = pkCurr;
+        pkCurr = pkCurr->next;
+        pkDel->link = 0;
+        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->count), pkDel);
     }
     list->count = 0;
     list->head = 0;
@@ -1404,20 +1404,20 @@ extern void BSPointerAllocator_Deallocate(NiTListPool* pool, NiTListItem* item);
 // src: reasoned name (list node storage)
 void NiTPointerListBase_RemoveAll_BSMultiBound(NiTList* list)
 {
-    NiTListItem* next = list->m_pkFirst;
-    while (next)
+    NiTListItem* pkCurr = list->m_pkFirst;
+    while (pkCurr)
     {
-        NiTListItem* item = next;
-        next = next->m_pkNext;
+        NiTListItem* pkDel = pkCurr;
+        pkCurr = pkCurr->m_pkNext;
 
-        if (item->m_spObject)
+        if (pkDel->m_spObject)
         {
-            NiRefObject* object = item->m_spObject;
-            item->m_spObject = 0;
+            NiRefObject* object = pkDel->m_spObject;
+            pkDel->m_spObject = 0;
             object->DecRefCount();
         }
 
-        BSPointerAllocator_Deallocate(&list->m_kPool, item);
+        BSPointerAllocator_Deallocate(&list->m_kPool, pkDel);
     }
 
     list->m_kPool.m_uiCount = 0;
@@ -1459,17 +1459,17 @@ void BSPointerAllocator_Deallocate(NodeAllocator* allocator, ListNode* node);
 // Unlinks the first node, returns it to the allocator and hands back its item.
 ListItem* PointerList::NiTPointerListBase_RemoveHead_BSOcclusionShape()
 {
-    ListNode* node = head;
-    head = node->next;
+    ListNode* pkNode = head;
+    head = pkNode->next;
     if (head)
         head->prev = 0;
     else
         tail = 0;
-    ListItem* item = node->item;
-    node->item = 0;
-    BSPointerAllocator_Deallocate(&allocator, node);
+    ListItem* element = pkNode->item;
+    pkNode->item = 0;
+    BSPointerAllocator_Deallocate(&allocator, pkNode);
     --allocator.count;
-    return item;
+    return element;
 }
 }   // namespace ns_NiTPointerListBase_RemoveHead_BSOcclusionShape
 
@@ -1548,26 +1548,26 @@ public:
 template <>
 BSOcclusionShape* NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSOcclusionShape*>::RemovePos(NiTListIterator& kPos)
 {
-    NiTListItem<BSOcclusionShape*>* pkPos = (NiTListItem<BSOcclusionShape*>*)kPos;
-    if (pkPos == m_pkHead)
+    NiTListItem<BSOcclusionShape*>* pkNode = (NiTListItem<BSOcclusionShape*>*)kPos;
+    if (pkNode == m_pkHead)
     {
-        kPos = pkPos->m_pkNext;
+        kPos = pkNode->m_pkNext;
         return RemoveHead();
     }
-    if (pkPos == m_pkTail)
+    if (pkNode == m_pkTail)
     {
         kPos = 0;
         return RemoveTail();
     }
-    NiTListItem<BSOcclusionShape*>* pkPrev = pkPos->m_pkPrev;
-    NiTListItem<BSOcclusionShape*>* pkNext = pkPos->m_pkNext;
+    NiTListItem<BSOcclusionShape*>* pkPrev = pkNode->m_pkPrev;
+    NiTListItem<BSOcclusionShape*>* pkNext = pkNode->m_pkNext;
     kPos = pkNext;
     if (pkPrev)
         pkPrev->m_pkNext = pkNext;
     if (pkNext)
         pkNext->m_pkPrev = pkPrev;
-    BSOcclusionShape* element = pkPos->m_element;
-    FreeNode(pkPos);
+    BSOcclusionShape* element = pkNode->m_element;
+    FreeNode(pkNode);
     return element;
 }
 }   // namespace ns_NiTPointerListBase_RemovePos_BSOcclusionShape
@@ -1592,18 +1592,18 @@ void BSPointerAllocator_Deallocate(uint32_t* count, Node* node);
 
 void* NiTPointerListBase_RemoveTail_BSOcclusionShape(List* list)
 {
-    Node* node = list->last;
-    Node* prev = node->prev;
+    Node* pkNode = list->last;
+    Node* prev = pkNode->prev;
     list->last = prev;
     if (prev)
         prev->next = nullptr;
     else
         list->first = nullptr;
-    void* value = node->value;
-    node->value = nullptr;
-    BSPointerAllocator_Deallocate(&list->count, node);
+    void* element = pkNode->value;
+    pkNode->value = nullptr;
+    BSPointerAllocator_Deallocate(&list->count, pkNode);
     --list->count;
-    return value;
+    return element;
 }
 }   // namespace ns_NiTPointerListBase_RemoveTail_BSOcclusionShape
 

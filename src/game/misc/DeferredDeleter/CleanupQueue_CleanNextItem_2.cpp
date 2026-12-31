@@ -271,8 +271,8 @@ template <>
 bool MuzzleFlashCleanupQueue::CleanNextItem()
 {
     ItemType topItem;
-    bool bresult = ItemQueue.Pop(topItem);
-    if (bresult)
+    bool bretVal = ItemQueue.Pop(topItem);
+    if (bretVal)
         ItemCleanupPolicy.CleanupItem(topItem);
-    return bresult;
+    return bretVal;
 }

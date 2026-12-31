@@ -283,22 +283,22 @@ NiColorA AnimateValueT_NiColorA(const float* apKeyTimes, const NiColorA* apKeyVa
 			fTime = fFirstTime;
 		}
 
-		unsigned int uiHigh = 0;
-		while (uiHigh < auiNumKeys && fTime > apKeyTimes[uiHigh]) {
-			uiHigh++;
+		unsigned int uikeyIndex1 = 0;
+		while (uikeyIndex1 < auiNumKeys && fTime > apKeyTimes[uikeyIndex1]) {
+			uikeyIndex1++;
 		}
-		unsigned int uiLow = 0;
-		if (uiHigh != 0) {
-			uiLow = uiHigh - 1;
+		unsigned int uikeyIndex0 = 0;
+		if (uikeyIndex1 != 0) {
+			uikeyIndex0 = uikeyIndex1 - 1;
 		}
 
-		float fLowTime = apKeyTimes[uiLow];
-		float fHighTime = apKeyTimes[uiHigh];
+		float fLowTime = apKeyTimes[uikeyIndex0];
+		float fHighTime = apKeyTimes[uikeyIndex1];
 		if (fLowTime != fHighTime) {
 			float fT = (fTime - fLowTime) / (fHighTime - fLowTime);
-			kResult = apKeyValues[uiLow] + (apKeyValues[uiHigh] - apKeyValues[uiLow]) * fT;
+			kResult = apKeyValues[uikeyIndex0] + (apKeyValues[uikeyIndex1] - apKeyValues[uikeyIndex0]) * fT;
 		} else {
-			kResult = apKeyValues[uiLow];
+			kResult = apKeyValues[uikeyIndex0];
 		}
 	}
 	return kResult;

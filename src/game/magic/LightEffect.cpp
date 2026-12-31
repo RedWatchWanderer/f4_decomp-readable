@@ -583,30 +583,30 @@ void ShadowSceneNode_RemoveLight_NiLight(__int64, __int64);
 
 void LightEffect_DetachLight(__int64 obj, __int64 unused, __int64 unused2, unsigned char unused3)
 {
-    __int64 targetAsActor;
-    __int64 value4;
+    __int64 ptargetActor;
+    __int64 pnode;
     __int64 ptr;
     __int64 ptr2;
     unsigned int value5;
     int interlockedDecrement;
     __int64 value = *(__int64 *)&((fields::LightEffect *)obj)->pTarget;
     if (value != 0) {
-        targetAsActor = MagicTarget_GetTargetAsActor(value);
+        ptargetActor = MagicTarget_GetTargetAsActor(value);
     } else {
-        targetAsActor = 0;
+        ptargetActor = 0;
     }
     __int64 spPointLight_m_pObject2 = *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject;
     if (spPointLight_m_pObject2 != 0) {
-        value4 = *(__int64*)BSShaderManager_St;
-        if (value4 != 0) {
-            ShadowSceneNode_RemoveLight_NiLight(value4, spPointLight_m_pObject2);
+        pnode = *(__int64*)BSShaderManager_St;
+        if (pnode != 0) {
+            ShadowSceneNode_RemoveLight_NiLight(pnode, spPointLight_m_pObject2);
         }
         ptr = *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject;
         if (*(__int64*)(ptr + 0x28) != 0) {
             TaskQueueInterface_QueueNodeDetach(*(__int64*)TaskQueueInterface_pInstance, ptr);
         }
-        if (targetAsActor != 0) {
-            TaskQueueInterface_QueueAddOrRemoveLight(*(__int64*)TaskQueueInterface_pInstance, targetAsActor, 0, 1);
+        if (ptargetActor != 0) {
+            TaskQueueInterface_QueueAddOrRemoveLight(*(__int64*)TaskQueueInterface_pInstance, ptargetActor, 0, 1);
         }
         ptr2 = *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject;
         if (ptr2 != 0) {
@@ -1158,10 +1158,10 @@ void BSTArray_ForEach_LightEffect(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_LightEffect(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_LightEffect(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_LightEffect_AttachBestLightVisitor

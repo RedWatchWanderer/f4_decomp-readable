@@ -967,9 +967,9 @@ struct BSPathingStreamRead {
 // Read the source's value into `*value` (through a local) and pass its status back.
 void* BSPathingStreamRead::ReadEnum(uint32_t* value)
 {
-    uint32_t result;
-    void* status = GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = GetValue(&ivalue);
+    *value = ivalue;
     return status;
 }
 

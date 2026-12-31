@@ -1166,8 +1166,8 @@ static int32_t GetCount(StackFrame* stack)
 
 void BSScript_NativeFunction1_MarshallAndDispatch_IngredientItem(IngredientNative* self, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t n = GetCount(arStackFrame);
-    BSScript_NativeFunction1_StubHandler_CallStub_IngredientItem(arSelf, self->function, n, arVM, auiStackID, arRetVal);
+    int32_t p1 = GetCount(arStackFrame);
+    BSScript_NativeFunction1_StubHandler_CallStub_IngredientItem(arSelf, self->function, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_IngredientItem
 
@@ -1189,8 +1189,8 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
-    const bool& cond = ok;
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x21, BSScript_Object_GetHandle(sub))) {

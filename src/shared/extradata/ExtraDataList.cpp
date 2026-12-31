@@ -671,13 +671,13 @@ struct BaseExtraList {
 
 uint32_t BaseExtraList::ItemsInList()
 {
-    ListNode* p = pHead;
-    uint32_t n = 0;
-    while (p) {
-        p = p->next;
-        n++;
+    ListNode* work = pHead;
+    uint32_t iCount = 0;
+    while (work) {
+        work = work->next;
+        iCount++;
     }
-    return n;
+    return iCount;
 }
 }   // namespace ns_BaseExtraList_ItemsInList
 
@@ -11542,8 +11542,8 @@ struct Out { uint32_t a, b, c; };
 
 Out* ExtraDataList_GetStartingAngle(void* a, Out* out, void* apObject)
 {
-    void* p = ExtraDataList_SetStartingPositionPtr(a, apObject, apObject);
-    char* q = (char*)p + 0x24;
+    void* pextra = ExtraDataList_SetStartingPositionPtr(a, apObject, apObject);
+    char* q = (char*)pextra + 0x24;
     out->a = *(uint32_t*)q;
     uint32_t second = *(uint32_t*)(q + 4);
     uint32_t third = *(uint32_t*)(q + 8);
@@ -11561,8 +11561,8 @@ struct Out { uint32_t a, b, c; };
 
 Out* ExtraDataList_GetStartingLocation(void* a, Out* out, void* apObject)
 {
-    void* p = ExtraDataList_SetStartingPositionPtr(a, apObject, apObject);
-    char* q = (char*)p + 0x18;
+    void* pextra = ExtraDataList_SetStartingPositionPtr(a, apObject, apObject);
+    char* q = (char*)pextra + 0x18;
     out->a = *(uint32_t*)q;
     uint32_t second = *(uint32_t*)(q + 4);
     uint32_t third = *(uint32_t*)(q + 8);

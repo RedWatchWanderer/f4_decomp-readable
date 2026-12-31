@@ -225,17 +225,17 @@ struct CombatNavmeshSearchNode
 
 float CombatPathingGoalPolicyFindCover_GetHeuristic(const CombatPathingGoalPolicyFindCover* object, const CombatNavmeshSearchNode& arNode)
 {
-    CombatCoverSearch* shape = object->spCoverSearch;
-    float dx = arNode.Location_x - shape->SearchData_ThreatLocation_x;
-    float dy = arNode.Location_y - shape->SearchData_ThreatLocation_y;
-    float dz = arNode.Location_z - shape->SearchData_ThreatLocation_z;
-    float distanceSquared = dx * dx + dy * dy + dz * dz;
-    float innerRadius = shape->SearchData_OptimalRange_fMinRange;
-    if (distanceSquared < innerRadius * innerRadius)
-        return innerRadius - sqrtf(distanceSquared);
-    float outerRadius = shape->SearchData_OptimalRange_fMaxRange;
-    if (distanceSquared > outerRadius * outerRadius)
-        return sqrtf(distanceSquared) - outerRadius;
+    CombatCoverSearch* searchData = object->spCoverSearch;
+    float dx = arNode.Location_x - searchData->SearchData_ThreatLocation_x;
+    float dy = arNode.Location_y - searchData->SearchData_ThreatLocation_y;
+    float dz = arNode.Location_z - searchData->SearchData_ThreatLocation_z;
+    float fthreatDistanceSquared = dx * dx + dy * dy + dz * dz;
+    float innerRadius = searchData->SearchData_OptimalRange_fMinRange;
+    if (fthreatDistanceSquared < innerRadius * innerRadius)
+        return innerRadius - sqrtf(fthreatDistanceSquared);
+    float outerRadius = searchData->SearchData_OptimalRange_fMaxRange;
+    if (fthreatDistanceSquared > outerRadius * outerRadius)
+        return sqrtf(fthreatDistanceSquared) - outerRadius;
     return 0.0f;
 }
 }   // namespace ns_CombatPathingGoalPolicyFindCover_GetHeuristic
@@ -1047,9 +1047,9 @@ AStarNode* CombatNavmeshSearch::CombatNavmeshSearchT_AddNode_CombatPathingGoalPo
                                               const BSFastNavmeshEdgeHandle& arLink, AStarNode* apParentNode,
                                               float afCostMult)
 {
-    const CombatNavmeshSearchNode& parentData = apParentNode->NodeData;
-    const NiPoint3 step = parentData.kPosition - arNode.kPosition;
-    float cost = searchPolicy.CalculateCost(parentData, arNode, arLink,
+    const CombatNavmeshSearchNode& parentNode = apParentNode->NodeData;
+    const NiPoint3 step = parentNode.kPosition - arNode.kPosition;
+    float cost = searchPolicy.CalculateCost(parentNode, arNode, arLink,
                                             sqrtf(step.x * step.x + step.y * step.y + step.z * step.z));
     if (cost > fCombatPathingAddNodeMaxCost_uValue_str)
         cost = fCombatPathingAddNodeMaxCost_uValue_str;
@@ -1057,7 +1057,7 @@ AStarNode* CombatNavmeshSearch::CombatNavmeshSearchT_AddNode_CombatPathingGoalPo
         cost = 0.0f;
     cost = cost * afCostMult + apParentNode->fCost;
 
-    const uint32_t key = arNode.GetKey();
+    const uint32_t uikey = arNode.GetKey();
     const CombatCoverSearchArea* area = pCoverArea;
     const NiPoint3 offset = arNode.kPosition - area->kCenter;
     const float distanceSquared = offset.x * offset.x + offset.y * offset.y + offset.z * offset.z;
@@ -1074,13 +1074,13 @@ AStarNode* CombatNavmeshSearch::CombatNavmeshSearchT_AddNode_CombatPathingGoalPo
             heuristic = 0.0f;
     }
 
-    AStarNode* node = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(key, arNode, cost, heuristic);
-    if (node)
+    AStarNode* pnode = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(uikey, arNode, cost, heuristic);
+    if (pnode)
     {
-        node->pParentAStarNode = apParentNode;
-        node->ParentLink = arLink;
+        pnode->pParentAStarNode = apParentNode;
+        pnode->ParentLink = arLink;
     }
-    return node;
+    return pnode;
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel
 
@@ -1175,24 +1175,24 @@ extern float fCombatPathingAddNodeMaxCost_uValue_str;
 
 void CombatNavmeshSearch::CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard(const CombatNavmeshSearchNode& arNode, const BSFastNavmeshEdgeHandle& arLink, SearchNode* apParentNode, float afCostMult)
 {
-    const CombatNavmeshSearchNode& from = apParentNode->location;
-    float dx = from.position.x - arNode.position.x;
-    float dy = from.position.y - arNode.position.y;
-    float dz = from.position.z - arNode.position.z;
-    float stepCost = GetPolicy().CombatPathingSearchPolicyStandard_CalculateCost(from, arNode, arLink, sqrtf(dx * dx + dy * dy + dz * dz));
+    const CombatNavmeshSearchNode& parentNode = apParentNode->location;
+    float dx = parentNode.position.x - arNode.position.x;
+    float dy = parentNode.position.y - arNode.position.y;
+    float dz = parentNode.position.z - arNode.position.z;
+    float stepCost = GetPolicy().CombatPathingSearchPolicyStandard_CalculateCost(parentNode, arNode, arLink, sqrtf(dx * dx + dy * dy + dz * dz));
     if (stepCost > fCombatPathingAddNodeMaxCost_uValue_str)
         stepCost = fCombatPathingAddNodeMaxCost_uValue_str;
     else if (stepCost < 0.0f)
         stepCost = 0.0f;
     float cost = stepCost * afCostMult + apParentNode->cost;
-    uint32_t key = (arNode.pNavMesh->GetID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavMesh->GetID() << 16) | arNode.usTriangle;
     float heuristic = GetGoal()->GetHeuristic(arNode.position);
-    OpenNode* node = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(key, arNode, cost, heuristic);
-    if (node) {
-        node->parent = apParentNode;
-        node->edgeNavmesh = arLink.pNavMesh;
-        node->edgeTriangle = arLink.usTriangle;
-        node->edge = arLink.edge;
+    OpenNode* pnode = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(uikey, arNode, cost, heuristic);
+    if (pnode) {
+        pnode->parent = apParentNode;
+        pnode->edgeNavmesh = arLink.pNavMesh;
+        pnode->edgeTriangle = arLink.usTriangle;
+        pnode->edge = arLink.edge;
     }
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard

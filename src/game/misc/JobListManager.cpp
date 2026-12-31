@@ -1709,14 +1709,14 @@ namespace ns_BSTArray_ConstructItems_JobListManager {
 
 void BSTArray_ConstructItems_JobListManager(BSTArrayHeapAllocator* block, uint32_t aiStartIndex, uint32_t aiCount, void* const* aP0)
 {
-    void** slot = static_cast<void**>(block->data) + aiStartIndex;
+    void** ploc = static_cast<void**>(block->data) + aiStartIndex;
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
         do
         {
-            new (slot) void*(*aP0);
-            ++slot;
+            new (ploc) void*(*aP0);
+            ++ploc;
         } while (--remaining != 0);
     }
 }

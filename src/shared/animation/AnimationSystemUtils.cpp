@@ -846,15 +846,15 @@ bool AnimationSystemUtils_GetAnimationEndpoint(float afScale, Movement *arClipDa
                    NiPoint3 &arStartRotationSpeed, NiPoint3 &arEndRotationSpeed) {
   NiQuaternion rotation;
   arfEndTime = AnimationSystemUtils_GetAnimationEndTime(arClipData);
-  bool sampled = AnimationSystemUtils_SumAnimationDataToTime(arClipData, arfEndTime, arEndPoint, rotation);
-  if (sampled) {
+  bool bretVal = AnimationSystemUtils_SumAnimationDataToTime(arClipData, arfEndTime, arEndPoint, rotation);
+  if (bretVal) {
     arEndPoint *= afScale;
     NiMatrix3 endRotMat;
     rotation.NiQuaternion_ToRotation(endRotMat);
     endRotMat.angles(arEndRotation);
-    sampled = AnimationSystemUtils_SumAnimationDataToTime(arClipData, arfEndTime - sampleInterval, arEndVelocity,
+    bretVal = AnimationSystemUtils_SumAnimationDataToTime(arClipData, arfEndTime - sampleInterval, arEndVelocity,
                             rotation);
-    if (sampled) {
+    if (bretVal) {
       arEndVelocity *= afScale;
       arEndVelocity -= arEndPoint;
       arEndVelocity *= -1.0f / sampleInterval;
@@ -863,9 +863,9 @@ bool AnimationSystemUtils_GetAnimationEndpoint(float afScale, Movement *arClipDa
       endRotVelMat = endRotVelMat.TransposeTimes(endRotMat);
       endRotVelMat.angles(arEndRotationSpeed);
       arEndRotationSpeed *= 1.0f / sampleInterval;
-      sampled =
+      bretVal =
           AnimationSystemUtils_SumAnimationDataToTime(arClipData, sampleInterval, arStartVelocity, rotation);
-      if (sampled) {
+      if (bretVal) {
         arStartVelocity *= afScale;
         arStartVelocity *= 1.0f / sampleInterval;
         NiMatrix3 startRotVelMat;
@@ -875,7 +875,7 @@ bool AnimationSystemUtils_GetAnimationEndpoint(float afScale, Movement *arClipDa
       }
     }
   }
-  return sampled;
+  return bretVal;
 }
 }   // namespace ns_AnimationSystemUtils_GetAnimationEndpoint
 
@@ -1030,12 +1030,12 @@ extern "C" EntryHolder* NiControllerManager_GetNiControllerManager(void* arg);
 bool AnimationSystemUtils_DoesControllerManagerHaveActiveSequences(void* ar3D)
 {
     bool found = false;
-    EntryHolder* holder = NiControllerManager_GetNiControllerManager(ar3D);
-    if (holder != 0) {
-        uint32_t count = holder->count;
-        for (uint32_t i = 0; i < count && !found; ++i) {
-            Entry* entry = holder->entries[i];
-            found = entry != 0 && entry->field68 == 1;
+    EntryHolder* pmanagerC = NiControllerManager_GetNiControllerManager(ar3D);
+    if (pmanagerC != 0) {
+        uint32_t uisequenceCountC = pmanagerC->count;
+        for (uint32_t ui = 0; ui < uisequenceCountC && !found; ++ui) {
+            Entry* psequence = pmanagerC->entries[ui];
+            found = psequence != 0 && psequence->field68 == 1;
         }
     }
     return found;
@@ -2486,11 +2486,11 @@ void BSTBTreePolicy_ClearEachImpl_SubgraphIdentifier(Pool* pool, void* arFunctor
 {
     BSTBTreePolicy_ClearNode_SubgraphIdentifier(pool, pool->table, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        Node* node = pool->head;
-        while (node) {
-            Node* current = node;
-            node = node->next;
-            BSTObjectArenaScrapAlloc_Deallocate(pool, current);
+        Node* pavail = pool->head;
+        while (pavail) {
+            Node* pcurr = pavail;
+            pavail = pavail->next;
+            BSTObjectArenaScrapAlloc_Deallocate(pool, pcurr);
         }
     }
     pool->count = 0;
@@ -3986,14 +3986,14 @@ public:
 // src: PC_PDB_2019 0x140805f60
 NiQuaternion& NiQuaternion::operator*=(NiQuaternion const& q)
 {
-    float t3 = m_fW * q.m_fW - m_fX * q.m_fX - m_fY * q.m_fY - m_fZ * q.m_fZ;
-    float t0 = m_fW * q.m_fX + q.m_fW * m_fX + m_fY * q.m_fZ - m_fZ * q.m_fY;
-    float t1 = m_fW * q.m_fY + m_fY * q.m_fW + m_fZ * q.m_fX - q.m_fZ * m_fX;
-    float t2 = m_fW * q.m_fZ + m_fZ * q.m_fW + q.m_fY * m_fX - m_fY * q.m_fX;
-    m_fW = t3;
-    m_fX = t0;
-    m_fY = t1;
-    m_fZ = t2;
+    float fwtemp = m_fW * q.m_fW - m_fX * q.m_fX - m_fY * q.m_fY - m_fZ * q.m_fZ;
+    float fxtemp = m_fW * q.m_fX + q.m_fW * m_fX + m_fY * q.m_fZ - m_fZ * q.m_fY;
+    float fytemp = m_fW * q.m_fY + m_fY * q.m_fW + m_fZ * q.m_fX - q.m_fZ * m_fX;
+    float fztemp = m_fW * q.m_fZ + m_fZ * q.m_fW + q.m_fY * m_fX - m_fY * q.m_fX;
+    m_fW = fwtemp;
+    m_fX = fxtemp;
+    m_fY = fytemp;
+    m_fZ = fztemp;
     return *this;
 }
 }   // namespace ns_NiQuaternion_operator_mul_assign

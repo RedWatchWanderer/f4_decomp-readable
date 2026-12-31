@@ -1462,11 +1462,11 @@ extern const float fBS2HkScaleSC_BSClothUtils;
 void BSClothUtils_BSTransformSet_getDebugDisplayTransform(BSTransformSet* source, hkQsTransformf& arTransformOut)
 {
     __m128 value = source->value;
-    __m128 broadcast = _mm_set1_ps(fBS2HkScaleSC_BSClothUtils);
+    __m128 scale = _mm_set1_ps(fBS2HkScaleSC_BSClothUtils);
     __m128 scaled = _mm_mul_ps(value, vBS2HkScaleSC_BSClothUtils);
     arTransformOut.field00 = _mm_and_ps(scaled, DirectX_g_XMMask3);
     __m128 other = g_vectorfConstants_32_m128_f32_0;
-    arTransformOut.field20 = broadcast;
+    arTransformOut.field20 = scale;
     arTransformOut.field10 = other;
 }
 }   // namespace ns_BSClothUtils_BSTransformSet_getDebugDisplayTransform
@@ -2171,10 +2171,10 @@ void BSClothExtraData_SetWorld(void* property, int mode);
 // BSClothExtraData_SetWorld on it. Returns 0.
 int BSClothUtils_lambda_a1d1e4a7_operator_call(uint8_t** holder, void* apObj)
 {
-    void* property = NiObjectNET_GetExtraData(apObj, &BSClothExtraData_ExtraDataStr);
-    if (property) {
+    void* pclothExtraData = NiObjectNET_GetExtraData(apObj, &BSClothExtraData_ExtraDataStr);
+    if (pclothExtraData) {
         **holder = 1;
-        BSClothExtraData_SetWorld(property, 0);
+        BSClothExtraData_SetWorld(pclothExtraData, 0);
     }
     return BSVisit::Continue;
 }
@@ -2372,9 +2372,9 @@ class BSTArray : public A, public BSTArrayBase {
 template <> template <>
 void BSTArray<NiPoint3A, BSTArrayHeapAllocator>::ConstructItems<NiPoint3>(unsigned aiStartIndex, unsigned aiCount, NiPoint3 aP0)
 {
-    NiPoint3A* next = static_cast<NiPoint3A*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) NiPoint3A(aP0);
+    NiPoint3A* ploc = static_cast<NiPoint3A*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) NiPoint3A(aP0);
 }
 }   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_ConstructItems_NiPoint3
 
@@ -2758,12 +2758,12 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(NiAVObject* apAVObject, 
             **visitor = 1;
             BSClothExtraData_SetWorld(found, 0);
         }
-        if (Node* node = apAVObject->unk20()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+        if (Node* pnode = apAVObject->unk20()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = node->children[i];
+                NiAVObject* child = pnode->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(child, visitor);
             }
         }
@@ -2804,21 +2804,21 @@ int BSClothUtils_lambda_ab125ee5_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BSClothUtils_lambda_ab125ee5_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            econtrol = BSClothUtils_lambda_ab125ee5_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->AsNode()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5
 
@@ -2905,21 +2905,21 @@ int BSClothUtils_lambda_ce4fe95d_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BSClothUtils_lambda_ce4fe95d_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            econtrol = BSClothUtils_lambda_ce4fe95d_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->AsNode()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d
 
@@ -2970,22 +2970,22 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_2fc68331(NiAVObject* ap3D, Visit
     uint32_t result = 0;
     if (ap3D)
     {
-        NiNode* node = ap3D->IsNode();
-        if (node)
+        NiNode* pnode = ap3D->IsNode();
+        if (pnode)
         {
-            result = BSClothUtils_lambda_2fc68331_operator_call(visitor, node);
+            result = BSClothUtils_lambda_2fc68331_operator_call(visitor, pnode);
             if (result == 2)
             {
                 result = 0;
             }
             else
             {
-                uint32_t count = node->children._freeIdx;
-                for (uint32_t i = 0; i < count && result != 1; ++i)
+                uint32_t icount = pnode->children._freeIdx;
+                for (uint32_t i = 0; i < icount && result != 1; ++i)
                 {
-                    NiAVObject* child = node->children._data[i];
-                    if (child)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_2fc68331(child, visitor);
+                    NiAVObject* pthing = pnode->children._data[i];
+                    if (pthing)
+                        result = BSVisit_TraverseScenegraphNodes_lambda_2fc68331(pthing, visitor);
                 }
             }
         }
@@ -4527,8 +4527,8 @@ LocalHkResult Array::hkArrayBase_hclTransformSetUsage_TransformTracker_reserve(A
     int32_t capacity = capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n)
     {
-        int32_t doubled = capacity * 2;
-        return hkArrayUtil_reserve(alloc, this, n < doubled ? doubled : n, 0x48);
+        int32_t cap2 = capacity * 2;
+        return hkArrayUtil_reserve(alloc, this, n < cap2 ? cap2 : n, 0x48);
     }
     return LocalHkResult(0);
 }
@@ -4891,11 +4891,11 @@ void StatisticsTable::hclTransformSetUsage_clear()
 {
     dirty = false;
     active = false;
-    for (int i = 0; i < slotCount; ++i)
+    for (int c = 0; c < slotCount; ++c)
     {
-        slots[i].first.Clear();
-        slots[i].third.Clear();
-        slots[i].second.Clear();
+        slots[c].first.Clear();
+        slots[c].third.Clear();
+        slots[c].second.Clear();
     }
 }
 

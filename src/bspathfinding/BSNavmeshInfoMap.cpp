@@ -374,17 +374,17 @@ extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear(List* self)
     if (node == nullptr) {
         return;
     }
-    Node* cur = node->next;
-    if (cur != node) {
+    Node* pcurrent = node->next;
+    if (pcurrent != node) {
         do {
-            Node* next = cur->next;
+            Node* pnext = pcurrent->next;
             if (MemoryManager_Instance_uiinitFence != 2U) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-            ScrapHeap_Deallocate(heap, cur);
-            cur = next;
-        } while (cur != self->head);
+            ScrapHeap_Deallocate(heap, pcurrent);
+            pcurrent = pnext;
+        } while (pcurrent != self->head);
     }
     Node* head = static_cast<Node*>(self->head);
     head->prev = head;
@@ -514,16 +514,16 @@ struct List {
 
 extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_RemoveFirst(List* self)
 {
-    Node* node = self->head->next;
-    node->prev->next = node->next;
-    node->next->prev = node->prev;
-    node->prev = nullptr;
-    node->next = nullptr;
+    Node* pnode = self->head->next;
+    pnode->prev->next = pnode->next;
+    pnode->next->prev = pnode->prev;
+    pnode->prev = nullptr;
+    pnode->next = nullptr;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, node);
+    ScrapHeap_Deallocate(heap, pnode);
 }
 }   // namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_RemoveFirst
 

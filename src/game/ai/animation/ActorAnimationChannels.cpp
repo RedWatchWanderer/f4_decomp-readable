@@ -827,9 +827,9 @@ uint64_t Actor_GetCharController(uint64_t);
 
 uint64_t ActorCCSuportChannel_Actor_bool_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arActorC, uint64_t arbSupported)
 {
-    const uint64_t callResult1 = Actor_GetCharController(arActorC);
-    if (!(callResult1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x300);
+    const uint64_t pcon = Actor_GetCharController(arActorC);
+    if (!(pcon == 0)) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pcon + 0x300);
         *reinterpret_cast<uint8_t*>(arbSupported) = (static_cast<uint8_t>((value2 >> 8)) & 1);
         return arbSupported;
     }
@@ -844,9 +844,9 @@ uint64_t Actor_GetCharController(uint64_t);
 
 uint64_t ActorCCOnStairsChannel_Actor_bool_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arActorC, uint64_t arbOnStairs)
 {
-    const uint64_t callResult1 = Actor_GetCharController(arActorC);
-    if (!(callResult1 == 0)) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x303);
+    const uint64_t pcon = Actor_GetCharController(arActorC);
+    if (!(pcon == 0)) {
+        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(pcon + 0x303);
         *reinterpret_cast<uint8_t*>(arbOnStairs) = (static_cast<uint8_t>(static_cast<uint32_t>(value2)) & 1);
         return arbOnStairs;
     }
@@ -870,10 +870,10 @@ struct Transform
 
 void ActorCCNormDotUpChannel_Actor_float_operator_call(void* unused1, void* unused2, void* unused3, void* arActorC, float* arfUpDotNorm)
 {
-    Transform* transform = (Transform*)Actor_GetCharController(arActorC);
-    if (transform)
+    Transform* pcon = (Transform*)Actor_GetCharController(arActorC);
+    if (pcon)
     {
-        __m128 scaled = _mm_mul_ps(*(__m128*)transform->components, *(__m128*)bhkCharacterController_UpVecSC);
+        __m128 scaled = _mm_mul_ps(*(__m128*)pcon->components, *(__m128*)bhkCharacterController_UpVecSC);
         __m128 sumYX = _mm_add_ps(_mm_shuffle_ps(scaled, scaled, 0x55), _mm_shuffle_ps(scaled, scaled, 0));
         __m128 total = _mm_add_ps(sumYX, _mm_shuffle_ps(scaled, scaled, 0xaa));
         _mm_store_ss(arfUpDotNorm, total);
@@ -907,8 +907,8 @@ struct Obj
 
 void Obj::ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* unused1, void* unused2, void* arActorC, float* arfVariableToSet)
 {
-    float target = Compute(arActorC);
-    float result = RotationSpeedQuadraticSmoother(value, target, &ZeroOutMovementDeltaStart, &ZeroOutTime, DampenMaxSpeedC, DampenMaxAccelC, DampenBlendOutTimeC);
+    float fmovementDelta = Compute(arActorC);
+    float result = RotationSpeedQuadraticSmoother(value, fmovementDelta, &ZeroOutMovementDeltaStart, &ZeroOutTime, DampenMaxSpeedC, DampenMaxAccelC, DampenBlendOutTimeC);
     *arfVariableToSet = result;
     float a = result < 0.0f ? -result : result;
     if (!(a >= real_3f800000))

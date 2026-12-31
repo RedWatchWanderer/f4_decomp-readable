@@ -282,8 +282,8 @@ struct TESDataHandler {
 const char* TESDataHandler::GetFormName(unsigned char aeType)
 {
     const char* name = 0;
-    if (IFormFactory* factory = IFormFactory::GetFormFactory(aeType)) {
-        name = factory->GetName();
+    if (IFormFactory* pfactory = IFormFactory::GetFormFactory(aeType)) {
+        name = pfactory->GetName();
     }
     return name;
 }
@@ -490,14 +490,14 @@ public:
 void TESDataHandler::GetObjectCounts()
 {
     unsigned int count[128];
-    for (unsigned char eType = 0; eType < 0x9f; eType++)
+    for (unsigned char i = 0; i < 0x9f; i++)
     {
-        TESFormArray* pArray = &pFormArrayA[eType];
+        TESFormArray* pArray = &pFormArrayA[i];
         if (pArray && pArray->size > 0)
         {
-            IFormFactory* pFactory = IFormFactory::GetFormFactory(eType);
-            if (pFactory)
-                count[pFactory->GetObjectCategory()] = pArray->size;
+            IFormFactory* pfactory = IFormFactory::GetFormFactory(i);
+            if (pfactory)
+                count[pfactory->GetObjectCategory()] = pArray->size;
         }
     }
 }
@@ -1197,9 +1197,9 @@ static inline int Cell(float v)
 
 void TESDataHandler_GetCellFromWorldCoord(Obj* self, float afX, float afY, uint64_t apWorldSpace, bool abCreateCell)
 {
-    int cx = Cell(afX);
-    int cy = Cell(afY);
-    TESDataHandler_GetCellFromCellCoord(self, cx, cy, apWorldSpace, abCreateCell);
+    int iCellX = Cell(afX);
+    int iCellY = Cell(afY);
+    TESDataHandler_GetCellFromCellCoord(self, iCellX, iCellY, apWorldSpace, abCreateCell);
 }
 }   // namespace ns_TESDataHandler_GetCellFromWorldCoord
 
@@ -2197,7 +2197,7 @@ struct Node:List{Node(TESFile* p){m_item=p;m_pkNext=0;}static void* operator new
 struct Array:BSTArrayHeapAllocator,BSTArrayBase{};
 class TESDataHandler{public:unsigned long long unk00,unk08,unk10,unk18,unk20,unk28,unk30,unk38,unk40,unk48,unk50,unk58;void* objects;Array forms[159];void* regions;unsigned long long cells0,cells8,cells10,addons0,addons8,addons10,bad0,bad8,bad10;unsigned nextID;void* active;List files;void SortFileListByParentage();};
 // src: PC_PDB_2019 0x140116460
-void TESDataHandler::SortFileListByParentage(){List* head=&files;List* current=head;while(current){if(!current->m_pkNext&&!current->m_item)break;TESFile* file=current->m_item;bool moved=false;if(file->TESFile_GetMaster()){file->TESFile_GenIndexTable(head,0);unsigned i=0;if(file->GetIndexCount()){do{TESFile* parent=file->GetIndexFile(++i);if(parent){List* found=current;while(found&&found->m_item!=parent)found=found->m_pkNext;if(found){List* next=current->m_pkNext;if(next||current->m_item){List* node=current;List* prev=current;while(node&&node->m_item!=parent){prev=node;node=node->m_pkNext;}if(node){if(node==current){if(next){current->m_pkNext=next->m_pkNext;current->m_item=next->m_item;next->m_pkNext=0;BSSimpleList_TESFile_RemoveAll(next,false,false);Free(next);}else current->m_item=0;}else{prev->m_pkNext=node->m_pkNext;node->m_pkNext=0;BSSimpleList_TESFile_RemoveAll(node,false,false);Free(node);}}if(current->m_item){List* added=new Node(current->m_item);added->m_pkNext=current->m_pkNext;current->m_pkNext=added;}}current->m_item=parent;moved=true;}}}while(i<file->GetIndexCount());}}if(!moved)current=current->m_pkNext;}}
+void TESDataHandler::SortFileListByParentage(){List* head=&files;List* pList=head;while(pList){if(!pList->m_pkNext&&!pList->m_item)break;TESFile* pfile=pList->m_item;bool badvanced=false;if(pfile->TESFile_GetMaster()){pfile->TESFile_GenIndexTable(head,0);unsigned i=0;if(pfile->GetIndexCount()){do{TESFile* pmaster=pfile->GetIndexFile(++i);if(pmaster){List* found=pList;while(found&&found->m_item!=pmaster)found=found->m_pkNext;if(found){List* next=pList->m_pkNext;if(next||pList->m_item){List* node=pList;List* prev=pList;while(node&&node->m_item!=pmaster){prev=node;node=node->m_pkNext;}if(node){if(node==pList){if(next){pList->m_pkNext=next->m_pkNext;pList->m_item=next->m_item;next->m_pkNext=0;BSSimpleList_TESFile_RemoveAll(next,false,false);Free(next);}else pList->m_item=0;}else{prev->m_pkNext=node->m_pkNext;node->m_pkNext=0;BSSimpleList_TESFile_RemoveAll(node,false,false);Free(node);}}if(pList->m_item){List* added=new Node(pList->m_item);added->m_pkNext=pList->m_pkNext;pList->m_pkNext=added;}}pList->m_item=pmaster;badvanced=true;}}}while(i<pfile->GetIndexCount());}}if(!badvanced)pList=pList->m_pkNext;}}
 }   // namespace ns_TESDataHandler_SortFileListByParentage
 
 // @f4 0x1401166b0  shared/fileio/TESDataHandler.cpp:3444
@@ -2217,11 +2217,11 @@ void ResolveLoadedFileMasters(TESDataHandler* dataHandler)
 {
     LoadedFileListEntry* loadedFiles = reinterpret_cast<LoadedFileListEntry*>(
         reinterpret_cast<unsigned char*>(dataHandler) + 0xfb0);
-    for (LoadedFileListEntry* entry = loadedFiles; entry; entry = entry->next) {
-        if (!entry->next && !entry->file) {
+    for (LoadedFileListEntry* pList = loadedFiles; pList; pList = pList->next) {
+        if (!pList->next && !pList->file) {
             break;
         }
-        TESFile_GenIndexTable(entry->file, loadedFiles, false);
+        TESFile_GenIndexTable(pList->file, loadedFiles, false);
     }
 }
 }   // namespace ns_TESDataHandler_RegenFileListIndexTables
@@ -2427,25 +2427,25 @@ struct TESDataHandler
 int TESDataHandler::TESDataHandler_CountCheckedFiles(int type)
 {
     int count = 0;
-    for (Node* n = &listFiles; n; n = n->next) {
-        TESFile* item = n->item;
-        if (!item)
+    for (Node* pList = &listFiles; pList; pList = pList->next) {
+        TESFile* pfile = pList->item;
+        if (!pfile)
             break;
         switch (type) {
         case COUNT_ALL:
-            if (TESFile_GetChecked(item))
+            if (TESFile_GetChecked(pfile))
                 ++count;
             break;
         case COUNT_MASTERS:
-            if (TESFile_GetMaster(item) && TESFile_GetChecked(item))
+            if (TESFile_GetMaster(pfile) && TESFile_GetChecked(pfile))
                 ++count;
             break;
         case COUNT_PLUGINS:
-            if (!TESFile_GetMaster(item) && TESFile_GetChecked(item))
+            if (!TESFile_GetMaster(pfile) && TESFile_GetChecked(pfile))
                 ++count;
             break;
         case COUNT_ACTIVE:
-            if (!TESFile_GetMaster(item) && TESFile_GetActive(item))
+            if (!TESFile_GetMaster(pfile) && TESFile_GetActive(pfile))
                 ++count;
             break;
         }
@@ -2747,19 +2747,19 @@ struct Node {
 
 extern "C" void TESDataHandler_CloseAllTES(TESDataHandler* self, bool abForceClose)
 {
-    Node* node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(self) + 0xFB0);
-    if (node != nullptr) {
+    Node* pList = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(self) + 0xFB0);
+    if (pList != nullptr) {
         do {
-            Node* cur = node->unk00;
-            if (cur == nullptr) {
+            Node* pfile = pList->unk00;
+            if (pfile == nullptr) {
                 break;
             }
-            TESFile_CloseTES(cur, abForceClose);
+            TESFile_CloseTES(pfile, abForceClose);
             if (abForceClose != 0) {
-                TESFile_ClearThreadSafeFiles(cur);
+                TESFile_ClearThreadSafeFiles(pfile);
             }
-            node = node->unk08;
-        } while (node != nullptr);
+            pList = pList->unk08;
+        } while (pList != nullptr);
     }
 }
 }   // namespace ns_TESDataHandler_CloseAllTES
@@ -4888,10 +4888,10 @@ struct TESForm {
 int CompareNamedObjects(TESForm* apFormID1, TESForm* apFormID2)  // SortScriptArray
 {
     const char* rightName = apFormID2->GetName();
-    int cmp = _stricmp(apFormID1->GetName(), rightName);
-    if (cmp > 0)
+    int icmp = _stricmp(apFormID1->GetName(), rightName);
+    if (icmp > 0)
         return 1;
-    return (cmp >= 0) - 1;
+    return (icmp >= 0) - 1;
 }
 }   // namespace ns_SortScriptArray
 
@@ -5729,10 +5729,10 @@ int SortGlobArray(TESForm* apFormID1, TESForm* apFormID2)
 {
     const char* a = apFormID2->GetEditorID();
     const char* b = apFormID1->GetEditorID();
-    int result = _stricmp(b, a);
-    if (result > 0)
+    int icmp = _stricmp(b, a);
+    if (icmp > 0)
         return 1;
-    return result < 0 ? -1 : 0;
+    return icmp < 0 ? -1 : 0;
 }
 }
 }   // namespace ns_SortGlobArray
@@ -13814,19 +13814,19 @@ extern "C" void NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_AddHead(Lis
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Node* node = static_cast<Node*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, false, false));
-    node->unk10 = *element;
-    node->prev = nullptr;
-    node->next = self->head;
+    Node* pkNode = static_cast<Node*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, false, false));
+    pkNode->unk10 = *element;
+    pkNode->prev = nullptr;
+    pkNode->next = self->head;
     if (self->head != nullptr) {
-        self->head->prev = node;
+        self->head->prev = pkNode;
         ++self->count;
-        self->head = node;
+        self->head = pkNode;
         return;
     }
     ++self->count;
-    self->tail = node;
-    self->head = node;
+    self->tail = pkNode;
+    self->head = pkNode;
 }
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_AddHead
 
@@ -13969,16 +13969,16 @@ void ListNode::BSSimpleList_TESFile_AddTail(void* const& value, ListNode* (*apAl
     {
         return;
     }
-    ListNode* node = this;
-    while (node->next != NULL)
+    ListNode* pkCur = this;
+    while (pkCur->next != NULL)
     {
-        node = node->next;
+        pkCur = pkCur->next;
     }
-    if (node->item != NULL)
+    if (pkCur->item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            node->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -13986,10 +13986,10 @@ void ListNode::BSSimpleList_TESFile_AddTail(void* const& value, ListNode* (*apAl
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        node->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
         return;
     }
-    node->item = value;
+    pkCur->item = value;
 }
 }   // namespace ns_BSSimpleList_TESFile_AddTail
 
@@ -14724,24 +14724,24 @@ extern "C" void NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_Compact(
     }
     uint16_t di = 0;
     if (ax != 0) {
-        uint16_t cx = di;
-        uint16_t r8w = di;
+        uint16_t i = di;
+        uint16_t j = di;
         if (di < dx) {
             do {
                 void** data2 = self->data;
-                void* rdx = data2[cx];
+                void* rdx = data2[i];
                 if (rdx != nullptr) {
-                    if (data2[r8w] != rdx) {
-                        data2[r8w] = rdx;
+                    if (data2[j] != rdx) {
+                        data2[j] = rdx;
                     }
-                    ++r8w;
+                    ++j;
                 }
-                ++cx;
-            } while (cx < self->unk12);
+                ++i;
+            } while (i < self->unk12);
         }
     }
     uint16_t ax2 = self->unk14;
-    void** rsi = self->data;
+    void** pSaveBase = self->data;
     self->unk12 = ax2;
     self->unk10 = ax2;
     if (ax2 != 0) {
@@ -14751,13 +14751,13 @@ extern "C" void NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_Compact(
             do {
                 uint16_t idx = di;
                 ++di;
-                self->data[idx] = rsi[idx];
+                self->data[idx] = pSaveBase[idx];
             } while (di < self->unk12);
         }
     } else {
         self->data = nullptr;
     }
-    NiFree_NiMemoryDefines(rsi);
+    NiFree_NiMemoryDefines(pSaveBase);
 }
 }   // namespace ns_NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_Compact
 

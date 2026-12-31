@@ -716,9 +716,9 @@ void* NiObjectNET_GetController(void*, void*);
 bool TESObjectREFRSync_REFRSyncController_Remove(NiAVObject* apTarget)
 {
     if (apTarget != 0) {
-        void* result = NiObjectNET_GetController(apTarget, TESObjectREFRSync_REFRSyncController_ms_RTTI);
-        if (result != 0) {
-            NiObjectNET_RemoveController(apTarget, result);
+        void* pcon = NiObjectNET_GetController(apTarget, TESObjectREFRSync_REFRSyncController_ms_RTTI);
+        if (pcon != 0) {
+            NiObjectNET_RemoveController(apTarget, pcon);
             return true;
         }
     }

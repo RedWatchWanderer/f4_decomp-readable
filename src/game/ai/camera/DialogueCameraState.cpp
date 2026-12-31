@@ -592,9 +592,9 @@ struct DialogueCameraState {
 void DialogueCameraState::HandleEvent(const MouseMoveEvent* apEvent)
 {
     if (apEvent && acceptInput) {
-        const float threshold = fDialogueCameraMouseMoveExit_uValue_str;
-        if (static_cast<float>(abs(apEvent->iMouseInputX)) > threshold ||
-            static_cast<float>(abs(apEvent->iMouseInputY)) > threshold) {
+        const float fthreshhold = fDialogueCameraMouseMoveExit_uValue_str;
+        if (static_cast<float>(abs(apEvent->iMouseInputX)) > fthreshhold ||
+            static_cast<float>(abs(apEvent->iMouseInputY)) > fthreshhold) {
             PlayerCharacter_StopDialogueCamera(pPlayer_2, true, false);
         } else {
             UpdatePlayerInput();
@@ -2040,8 +2040,8 @@ void DialogueCameraState_UpdatePlayerInput(Actor* self)
     if (dx * dx + dy * dy + dz * dz > limit)
         PlayerCharacter_StopDialogueCamera(pPlayer_2, false, false);
 
-    float angle = DEG_TO_RAD_DialogueCameraState * fDialogueCameraPlayerRotDeltaExit_uValue_str;
-    if (Abs(self->yaw) > angle || Abs(self->pitch) > angle)
+    float fthreshhold = DEG_TO_RAD_DialogueCameraState * fDialogueCameraPlayerRotDeltaExit_uValue_str;
+    if (Abs(self->yaw) > fthreshhold || Abs(self->pitch) > fthreshhold)
         PlayerCharacter_StopDialogueCamera(pPlayer_2, bPlayerInputThisFrame == 0, false);
 }
 }   // namespace ns_DialogueCameraState_UpdatePlayerInput

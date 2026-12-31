@@ -35,14 +35,14 @@ bool hknpQueryAabbNmpUtil_checkNmpStillValid(const Bounds* inner, const Bounds* 
 {
     __m128 innerUpper = _mm_load_ps(inner->upper);
     __m128 outerLower = _mm_load_ps(outer->lower);
-    uint32_t count = *counter;
+    uint32_t cacheTtl = *counter;
     __m128 upperOk = _mm_cmple_ps(innerUpper, _mm_load_ps(outer->upper));
     __m128 lowerOk = _mm_cmple_ps(outerLower, _mm_load_ps(inner->lower));
     __m128 combined = _mm_and_ps(upperOk, lowerOk);
 
-    if ((_mm_movemask_ps(combined) & 7) == 7 && count != 0)
+    if ((_mm_movemask_ps(combined) & 7) == 7 && cacheTtl != 0)
     {
-        uint8_t remaining = (uint8_t)count;
+        uint8_t remaining = (uint8_t)cacheTtl;
         --remaining;
         *counter = remaining;
         return true;

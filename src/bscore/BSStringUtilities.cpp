@@ -44,23 +44,23 @@ bool BSStringUtilities_IsWhitespaceString(const char* apcTestString)
 bool IsValidNumberString(const char* apTestString)
 {
     bool valid = true;
-    bool seenDot = false;
-    bool allowSign = true;
+    bool bfoundPeriod = false;
+    bool bfirstChar = true;
 
     while (valid) {
         if (apTestString == NULL || *apTestString == '\0')
             break;
 
-        char c = *apTestString;
-        if (c == '.') {
-            valid = !seenDot;
-            seenDot = true;
+        char ctest = *apTestString;
+        if (ctest == '.') {
+            valid = !bfoundPeriod;
+            bfoundPeriod = true;
         } else {
-            valid = (c >= '0' && c <= '9') || (allowSign && c == '-');
+            valid = (ctest >= '0' && ctest <= '9') || (bfirstChar && ctest == '-');
         }
 
         ++apTestString;
-        allowSign = false;
+        bfirstChar = false;
     }
 
     return valid;
@@ -70,15 +70,15 @@ bool IsValidNumberString(const char* apTestString)
 // Removes trailing whitespace from a null-terminated string in place.
 char* BSStringUtilities_Rstrip(char* apString)
 {
-    size_t length = strlen(apString);
-    while (length >= 1)
+    size_t ilength = strlen(apString);
+    while (ilength >= 1)
     {
-        char c = apString[length - 1];
+        char c = apString[ilength - 1];
         if (c != ' ' && c != '\t' && c != '\n' && c != '\r')
             break;
-        --length;
+        --ilength;
     }
-    apString[length] = 0;
+    apString[ilength] = 0;
     return apString;
 }
 

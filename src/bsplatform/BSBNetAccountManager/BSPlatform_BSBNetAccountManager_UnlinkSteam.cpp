@@ -60,10 +60,10 @@ BSPlatform::BNetResult BSPlatform::BSBNetAccountManager::UnlinkSteam(char const*
 
 	if (BSPlatform_BSBNetAccountManager_IsLoggedIn(this, false))
 	{
-		unsigned long long uiRequestId = BSPlatform_BSBNetAccountManager_UnlinkSteamAsync(this, apPassword,
+		unsigned long long uirequestId = BSPlatform_BSBNetAccountManager_UnlinkSteamAsync(this, apPassword,
 			std::bind(&BSBNetAccountManager::UnlinkSyncCallback, this,
 				std::placeholders::_1, std::placeholders::_2, &eresult));
-		BSPlatform_BSBethesdaPlatform_FlushRequest(pParent, uiRequestId);
+		BSPlatform_BSBethesdaPlatform_FlushRequest(pParent, uirequestId);
 		return eresult;
 	}
 	return BNET_RESULT_NOT_LOGGED_IN;

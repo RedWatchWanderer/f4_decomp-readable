@@ -2135,11 +2135,11 @@ struct EntryVisitor
 
 int32_t EntryVisitor::TESFurniture_lambda_218a9c1c_operator_call(const Entry* arData)
 {
-    int32_t result = 1;
-    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
-    if (form)
-        result = context->Visit(form, arData);
-    return result;
+    int32_t eres = 1;
+    LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    if (pmod)
+        eres = context->Visit(pmod, arData);
+    return eres;
 }
 }   // namespace ns_TESFurniture_lambda_218a9c1c_operator_call
 
@@ -2170,9 +2170,9 @@ VisitResult TESFurniture_lambda_6df4dd12_operator_call(VisitorContext* context, 
 
 VisitResult FormVisitor::TESFurniture_lambda_32edab63_operator_call(const FormRecord& arData) const
 {
-    Form* form = BGSObjectInstanceExtra_GetModFromID(arData.formId);
-    if (form)
-        return TESFurniture_lambda_6df4dd12_operator_call(context, form, arData);
+    Form* pmod = BGSObjectInstanceExtra_GetModFromID(arData.formId);
+    if (pmod)
+        return TESFurniture_lambda_6df4dd12_operator_call(context, pmod, arData);
     return Continue;
 }
 }   // namespace ns_TESFurniture_lambda_32edab63_operator_call
@@ -2514,7 +2514,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_32edab63(void* object, vo
 
     uint32_t count = 0;
     TableEntry* entries = 0;
-    uint32_t index;
+    uint32_t i;
 
     if (table->payload != 0)
     {
@@ -2543,9 +2543,9 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_32edab63(void* object, vo
     count = 0;
 
 scan:
-    for (index = 0; index < count; ++index)
+    for (i = 0; i < count; ++i)
     {
-        TableEntry* entry = &entries[index];
+        TableEntry* entry = &entries[i];
         void* record = BGSObjectInstanceExtra_GetModFromID(entry->formId);
         if (record != 0)
         {
@@ -2569,7 +2569,7 @@ int BGSMod_Container_ForEachPropertyMod_lambda_467e152c(RecordTable* table, void
 {
     uint32_t count = 0;
     TableEntry* entries = 0;
-    uint32_t index = 0;
+    uint32_t i = 0;
     int result;
 
     uint8_t* payload = table->payload;
@@ -2604,10 +2604,10 @@ scanLoop:
     result = 1;
     do
     {
-        if (index >= count)
+        if (i >= count)
             break;
-        result = TESFurniture_lambda_467e152c_operator_call(arFunctor, &entries[index]);
-        ++index;
+        result = TESFurniture_lambda_467e152c_operator_call(arFunctor, &entries[i]);
+        ++i;
     } while (result == 1);
 
     return result;
@@ -4150,9 +4150,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 template <>
 void BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    BSFurnitureMarker* next = static_cast<BSFurnitureMarker*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSFurnitureMarker;
+    BSFurnitureMarker* ploc = static_cast<BSFurnitureMarker*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSFurnitureMarker;
 }
 }   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_ConstructDefaultItems
 
@@ -4358,18 +4358,18 @@ struct TESFurnitureTESContainerEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 TESFurnitureTESContainerEntry* TESFurnitureTESContainerEntryKernel::BSTScatterTableKernel_GetNewEntry_TESFurniture(TESFurnitureTESContainerEntry* apTable)
 {
-    TESFurnitureTESContainerEntry* entry = nullptr;
+    TESFurnitureTESContainerEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESFurniture
 
@@ -4563,18 +4563,18 @@ extern "C" Entry BGSMod_Property_Bridge_TESFurniture_InstanceData_PropertyA_0_pN
 
 extern "C" int32_t BGSMod_Property_Bridge_TESFurniture_InstanceData_GetPropertyIndex(void* self, const char* apProperty)
 {
-    uint32_t index = 0;
+    uint32_t I = 0;
     Entry* entry = BGSMod_Property_Bridge_TESFurniture_InstanceData_PropertyA_0_pName;
     do {
         const char* entryName = entry->name;
         if (entryName != nullptr && apProperty != nullptr) {
             if (_stricmp(entryName, apProperty) == 0) {
-                return (int32_t)index;
+                return (int32_t)I;
             }
         }
-        ++index;
+        ++I;
         ++entry;
-    } while (index < 1);
+    } while (I < 1);
     return -1;
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_GetPropertyIndex

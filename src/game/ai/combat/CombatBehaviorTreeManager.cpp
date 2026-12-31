@@ -304,11 +304,11 @@ extern "C" UnkStruct* CombatBehaviorTreeManager_FindRoot();
 
 extern "C" uint64_t CombatBehaviorTreeManager_FindRootNode()
 {
-    UnkStruct* ptr = CombatBehaviorTreeManager_FindRoot();
+    UnkStruct* ptree = CombatBehaviorTreeManager_FindRoot();
 
-    if (ptr != nullptr)
+    if (ptree != nullptr)
     {
-        return ptr->unk10;
+        return ptree->unk10;
     }
 
     return 0;
@@ -1636,7 +1636,7 @@ struct ScatterKernel
 ScatterEntry* ScatterKernel::BSTScatterTableKernel_GetNewEntry_CombatBehaviorTreeManager(ScatterEntry* apTable)
 {
     unsigned int freeCount = uiFree;
-    ScatterEntry* result = nullptr;
+    ScatterEntry* presult = nullptr;
     if (freeCount != 0)
     {
         unsigned int mask = uiSize - 1;
@@ -1644,11 +1644,11 @@ ScatterEntry* ScatterKernel::BSTScatterTableKernel_GetNewEntry_CombatBehaviorTre
         {
             uiLastFree = (uiLastFree - 1) & mask;
             if (apTable[uiLastFree].pNext == nullptr)
-                result = &apTable[uiLastFree];
-        } while (result == nullptr);
+                presult = &apTable[uiLastFree];
+        } while (presult == nullptr);
         uiFree = freeCount - 1;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBehaviorTreeManager
 

@@ -316,26 +316,26 @@ struct ExternalAllocHelper
 // src: PC_PDB_2019 0x141bd8720
 bool ExternalAllocHelper<BSPointerAllocatorPageAllocatorSingleThread>::ExternalDealloc(void* apPtr, Pool& arPool)
 {
-    BlockPage* pFirst = arPool.pPageList;
+    BlockPage* pstartPage = arPool.pPageList;
     bool result = false;
-    if (pFirst != 0)
+    if (pstartPage != 0)
     {
-        BlockPage* pPage = pFirst;
+        BlockPage* pcurrPage = pstartPage;
         do
         {
-            char* pStart = BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(pPage);
-            if (apPtr >= pStart && apPtr < pStart + 0x2000)
+            char* pblockStart = BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(pcurrPage);
+            if (apPtr >= pblockStart && apPtr < pblockStart + 0x2000)
             {
-                if (BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(&arPool, pPage, apPtr))
+                if (BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(&arPool, pcurrPage, apPtr))
                 {
-                    BSSmallBlockAllocatorUtil_Pool_RemovePage(&arPool, pPage);
-                    NiFree_NiMemoryDefines(BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(pPage));
+                    BSSmallBlockAllocatorUtil_Pool_RemovePage(&arPool, pcurrPage);
+                    NiFree_NiMemoryDefines(BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(pcurrPage));
                 }
                 result = true;
                 break;
             }
-            pPage = pPage->pPrev;
-        } while (pPage != pFirst);
+            pcurrPage = pcurrPage->pPrev;
+        } while (pcurrPage != pstartPage);
     }
     return result;
 }

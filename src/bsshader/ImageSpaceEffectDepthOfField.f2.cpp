@@ -28,11 +28,11 @@ bool ImageSpaceEffectDepthOfField::IsActive() const {
         manager->ForceNoBokehDepthOfField == 0 && ImageSpaceEffectHDR_UsePipboyScreenMask)
         return false;
 
-    const bool inRange = BSShaderManager_St_uiCameraInWaterState - 1 <= 1;
-    const bool positive = 0.0f < manager->kCurrentEOFData.kModData.fDataA[13];
+    const bool bcameraPartiallyUnderwater = BSShaderManager_St_uiCameraInWaterState - 1 <= 1;
+    const bool baboveWaterDOFEnabled = 0.0f < manager->kCurrentEOFData.kModData.fDataA[13];
     const ImageSpaceBaseData* underwater = manager->pUnderwaterBaseData;
-    const bool underwaterPositive = underwater ? 0.0f < underwater->fDOFDataA[0] : false;
-    return (positive || underwaterPositive) && bDoDepthOfField_uValue_str && !inRange;
+    const bool bunderWaterDOFEnabled = underwater ? 0.0f < underwater->fDOFDataA[0] : false;
+    return (baboveWaterDOFEnabled || bunderWaterDOFEnabled) && bDoDepthOfField_uValue_str && !bcameraPartiallyUnderwater;
 }
 
 // @f4 0x1428d0e90  bsshader/ImageSpaceEffectDepthOfField.cpp:298

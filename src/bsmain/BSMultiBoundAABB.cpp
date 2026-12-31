@@ -295,37 +295,37 @@ public:
 // src: PC_PDB_2019 0x141cabcc0
 void BSMultiBoundAABB::GetVertices(NiPoint3* apPoints) const
 {
-    float fMaxX = Center.x + HalfExtents.x;
-    float fMinX = Center.x - HalfExtents.x;
-    float fMaxY = Center.y + HalfExtents.y;
-    float fMinY = Center.y - HalfExtents.y;
-    float fMaxZ = Center.z + HalfExtents.z;
-    float fMinZ = Center.z - HalfExtents.z;
+    float plusX = Center.x + HalfExtents.x;
+    float minusX = Center.x - HalfExtents.x;
+    float plusY = Center.y + HalfExtents.y;
+    float minusY = Center.y - HalfExtents.y;
+    float plusZ = Center.z + HalfExtents.z;
+    float minusZ = Center.z - HalfExtents.z;
 
-    apPoints[0].x = fMaxX;
-    apPoints[0].y = fMaxY;
-    apPoints[0].z = fMaxZ;
-    apPoints[1].x = fMaxX;
-    apPoints[1].y = fMaxY;
-    apPoints[1].z = fMinZ;
-    apPoints[2].x = fMaxX;
-    apPoints[2].y = fMinY;
-    apPoints[2].z = fMaxZ;
-    apPoints[3].x = fMaxX;
-    apPoints[3].y = fMinY;
-    apPoints[3].z = fMinZ;
-    apPoints[4].x = fMinX;
-    apPoints[4].y = fMaxY;
-    apPoints[4].z = fMaxZ;
-    apPoints[5].x = fMinX;
-    apPoints[5].y = fMaxY;
-    apPoints[5].z = fMinZ;
-    apPoints[6].x = fMinX;
-    apPoints[6].y = fMinY;
-    apPoints[6].z = fMaxZ;
-    apPoints[7].x = fMinX;
-    apPoints[7].y = fMinY;
-    apPoints[7].z = fMinZ;
+    apPoints[0].x = plusX;
+    apPoints[0].y = plusY;
+    apPoints[0].z = plusZ;
+    apPoints[1].x = plusX;
+    apPoints[1].y = plusY;
+    apPoints[1].z = minusZ;
+    apPoints[2].x = plusX;
+    apPoints[2].y = minusY;
+    apPoints[2].z = plusZ;
+    apPoints[3].x = plusX;
+    apPoints[3].y = minusY;
+    apPoints[3].z = minusZ;
+    apPoints[4].x = minusX;
+    apPoints[4].y = plusY;
+    apPoints[4].z = plusZ;
+    apPoints[5].x = minusX;
+    apPoints[5].y = plusY;
+    apPoints[5].z = minusZ;
+    apPoints[6].x = minusX;
+    apPoints[6].y = minusY;
+    apPoints[6].z = plusZ;
+    apPoints[7].x = minusX;
+    apPoints[7].y = minusY;
+    apPoints[7].z = minusZ;
 }
 }   // namespace ns_BSMultiBoundAABB_GetVertices
 
@@ -363,18 +363,18 @@ inline XMVECTOR RepeatXInW(FXMVECTOR v)
 
 BSMultiBoundShape::BSMBIntersectResult BSMultiBoundAABB::CheckBound(const NiBound& aTargetBound) const
 {
-    XMVECTOR extents = _mm_loadu_ps(reinterpret_cast<const float*>(&HalfExtents));
-    XMVECTOR bound = _mm_loadu_ps(reinterpret_cast<const float*>(&aTargetBound));
-    XMVECTOR radius = XMVectorSplatW(bound);
-    XMVECTOR center = _mm_loadu_ps(reinterpret_cast<const float*>(&Center));
-    XMVECTOR offset = XMVectorAbs(XMVectorSubtract(bound, center));
+    XMVECTOR hxV = _mm_loadu_ps(reinterpret_cast<const float*>(&HalfExtents));
+    XMVECTOR pV = _mm_loadu_ps(reinterpret_cast<const float*>(&aTargetBound));
+    XMVECTOR rV = XMVectorSplatW(pV);
+    XMVECTOR cV = _mm_loadu_ps(reinterpret_cast<const float*>(&Center));
+    XMVECTOR offset = XMVectorAbs(XMVectorSubtract(pV, cV));
 
-    XMVECTOR inner = XMVectorSubtract(offset, XMVectorSubtract(extents, radius));
-    XMVECTOR outer = XMVectorSubtract(offset, XMVectorAdd(extents, radius));
-    inner = RepeatXInW(inner);
-    outer = RepeatXInW(outer);
-    uint32_t innerFlags = XMVector4GreaterR(inner, XMVectorZero());
-    uint32_t outerFlags = XMVector4GreaterR(outer, XMVectorZero());
+    XMVECTOR withinV = XMVectorSubtract(offset, XMVectorSubtract(hxV, rV));
+    XMVECTOR intersectV = XMVectorSubtract(offset, XMVectorAdd(hxV, rV));
+    withinV = RepeatXInW(withinV);
+    intersectV = RepeatXInW(intersectV);
+    uint32_t innerFlags = XMVector4GreaterR(withinV, XMVectorZero());
+    uint32_t outerFlags = XMVector4GreaterR(intersectV, XMVectorZero());
     if ((innerFlags & XM_CRMASK_CR6FALSE) != 0)
         return ContainsTarget;
     return (outerFlags & XM_CRMASK_CR6FALSE) != 0 ? Partial : None;
@@ -435,19 +435,19 @@ bool BSMultiBoundAABB::WithinFrustum(const NiFrustumPlanes& aPlanes) const
 
     bool inside = true;
     int step = 1;
-    unsigned int mask = 1;
-    int first = 0;
+    unsigned int iplaneActiveFlag = 1;
+    int jstart = 0;
     unsigned int heightBits;
     memcpy(&heightBits, &HalfExtents.z, sizeof(heightBits));
     if (heightBits == 0) {
         step = 2;
-        first = 1;
+        jstart = 1;
     }
 
-    for (int i = 0; i < 6 && inside; ++i, mask <<= 1) {
-        if (aPlanes.m_uiActivePlanes & mask) {
+    for (int i = 0; i < 6 && inside; ++i, iplaneActiveFlag <<= 1) {
+        if (aPlanes.m_uiActivePlanes & iplaneActiveFlag) {
             bool allBehind = true;
-            for (int j = first; j < 8 && allBehind; j += step) {
+            for (int j = jstart; j < 8 && allBehind; j += step) {
                 const NiPoint3& point = kboxpoints[j];
                 const NiPlane& plane = aPlanes.m_akCullingPlanes[i];
                 const NiPoint3& normal = plane.m_kNormal;
@@ -518,8 +518,8 @@ bool BSMultiBoundAABB::WithinPlanes(const DirectX::XMFLOAT4A *apPlanes) const {
   centerLane[2] = _mm_shuffle_ps(center, center, 0xaa);
   centerLane[1] = _mm_shuffle_ps(center, center, 0x55);
   centerLane[0] = _mm_shuffle_ps(center, center, 0);
-  __m128 yCorners = _mm_add_ps(yDelta, centerLane[1]);
-  __m128 zCorners = _mm_add_ps(zDelta, centerLane[2]);
+  __m128 v01234567Y = _mm_add_ps(yDelta, centerLane[1]);
+  __m128 v01234567Z = _mm_add_ps(zDelta, centerLane[2]);
   xCorners[0] = _mm_add_ps(centerLane[0], extentLane[0]);
   xCorners[1] = _mm_sub_ps(centerLane[0], extentLane[0]);
 
@@ -529,17 +529,17 @@ bool BSMultiBoundAABB::WithinPlanes(const DirectX::XMFLOAT4A *apPlanes) const {
 
   PlaneIterator it = {apPlanes, 0};
   for (; it.index < 6; it.Advance()) {
-    __m128 plane = it.Get();
-    __m128 pz = _mm_shuffle_ps(plane, plane, 0xaa);
-    __m128 pw = _mm_shuffle_ps(plane, plane, 0xff);
-    __m128 px = _mm_shuffle_ps(plane, plane, 0);
-    __m128 py = _mm_shuffle_ps(plane, plane, 0x55);
+    __m128 rplane = it.Get();
+    __m128 pz = _mm_shuffle_ps(rplane, rplane, 0xaa);
+    __m128 vnC = _mm_shuffle_ps(rplane, rplane, 0xff);
+    __m128 px = _mm_shuffle_ps(rplane, rplane, 0);
+    __m128 py = _mm_shuffle_ps(rplane, rplane, 0x55);
 
-    __m128 yz = _mm_add_ps(zero, _mm_mul_ps(zCorners, pz));
-    yz = _mm_add_ps(yz, _mm_mul_ps(yCorners, py));
-    __m128 hi = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(px, xCorners[0]), yz), pw);
+    __m128 vdot01234567 = _mm_add_ps(zero, _mm_mul_ps(v01234567Z, pz));
+    vdot01234567 = _mm_add_ps(vdot01234567, _mm_mul_ps(v01234567Y, py));
+    __m128 hi = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(px, xCorners[0]), vdot01234567), vnC);
     hi = _mm_or_ps(_mm_andnot_ps(selection[0], hi), selection[1]);
-    __m128 lo = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(px, xCorners[1]), yz), pw);
+    __m128 lo = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(px, xCorners[1]), vdot01234567), vnC);
     lo = _mm_or_ps(_mm_andnot_ps(selection[0], lo), selection[1]);
     if (_mm_movemask_ps(_mm_cmplt_ps(hi, zero)) == 0xf &&
         _mm_movemask_ps(_mm_cmplt_ps(lo, zero)) == 0xf)
@@ -612,16 +612,16 @@ void CreateNS_BSMultiBoundAABB_Create()
 // @f4 0x141cac980  WindowsKits/8.0/include/um/directxmathvector.inl:1230
 __m128 DirectX_XMVectorSwizzle(uint64_t V, uint64_t E0, uint64_t E1, uint64_t E2, uint64_t E3)
 {
-    __m128 vectorValue1;
+    __m128 Result;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(V + (static_cast<uint64_t>(static_cast<uint32_t>(E0)) * 4));
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(&vectorValue1)) = value61;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(&Result)) = value61;
     const uint32_t value151 = *reinterpret_cast<const uint32_t*>(V + (static_cast<uint64_t>(static_cast<uint32_t>(E1)) * 4));
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 4) = value151;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(&Result) + 4) = value151;
     const uint32_t value251 = *reinterpret_cast<const uint32_t*>(V + (static_cast<uint64_t>(static_cast<uint32_t>(E2)) * 4));
     const uint32_t value321 = *reinterpret_cast<const uint32_t*>(V + (static_cast<uint64_t>(static_cast<uint32_t>(E3)) * 4));
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 8) = value251;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 12) = value321;
-    const __m128 value431 = _mm_load_ps(reinterpret_cast<const float*>(reinterpret_cast<uintptr_t>(&vectorValue1)));
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(&Result) + 8) = value251;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(&Result) + 12) = value321;
+    const __m128 value431 = _mm_load_ps(reinterpret_cast<const float*>(reinterpret_cast<uintptr_t>(&Result)));
     return value431;
 }
 

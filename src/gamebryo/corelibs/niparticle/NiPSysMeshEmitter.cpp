@@ -685,7 +685,7 @@ int WeightedRandom_BinarySearch(float* apCDF, int auiCount)
     if (auiCount == 1)
         return 0;
 
-    float value = BSRandom_Float0To1();
+    float fr = BSRandom_Float0To1();
     int low = 0;
     int high = auiCount - 1;
     if (high < 0)
@@ -694,15 +694,15 @@ int WeightedRandom_BinarySearch(float* apCDF, int auiCount)
     while (low <= high)
     {
         int mid = low + (high - low) / 2;
-        float x = apCDF[mid];
+        float midVal = apCDF[mid];
 
         // A gap immediately before this element fixes the insertion point.
-        if (x > value && (mid == 0 || value > apCDF[mid - 1]))
+        if (midVal > fr && (mid == 0 || fr > apCDF[mid - 1]))
             return mid;
 
-        if (!(x >= value))
+        if (!(midVal >= fr))
             low = mid + 1;
-        else if (x > value)
+        else if (midVal > fr)
             high = mid - 1;
         else
             return mid;
@@ -1171,14 +1171,14 @@ void NiPSysMeshEmitter_operator_delete(void* ptr)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiGeometry_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;

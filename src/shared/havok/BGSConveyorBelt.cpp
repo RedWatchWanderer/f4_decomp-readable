@@ -62,17 +62,17 @@ Errors Add(TESObjectREFR& r, const BSFixedString& n, const hkVector4f& v, bool a
 // src: PC_PDB_2019 0x140056df0
 Errors Add(TESObjectREFR& arReference, NiAVObject& ar3d)
 {
-    NiAVObject* belt = BSUtilities::GetObjectByName(&ar3d, ConveyorBeltsNodeNameSC, true, true);
-    NiAVObject* dir = BSUtilities::GetObjectByName(&ar3d, ConveyorBeltVelocityNodeNameSC, true, true);
-    if (belt)
+    NiAVObject* pconveyor3d = BSUtilities::GetObjectByName(&ar3d, ConveyorBeltsNodeNameSC, true, true);
+    NiAVObject* pconveyorVelocity3d = BSUtilities::GetObjectByName(&ar3d, ConveyorBeltVelocityNodeNameSC, true, true);
+    if (pconveyor3d)
     {
         hkVector4f linVel; linVel.v = _mm_load_ps((const float*)&g_vectorfConstants_2_m128_f32_0);
-        if (dir)
+        if (pconveyorVelocity3d)
         {
             float* f = (float*)&linVel;
-            f[0] = fBS2HkScaleSC_BGSConveyorBelt * dir->tx;
-            f[1] = fBS2HkScaleSC_BGSConveyorBelt * dir->ty;
-            f[2] = fBS2HkScaleSC_BGSConveyorBelt * dir->tz;
+            f[0] = fBS2HkScaleSC_BGSConveyorBelt * pconveyorVelocity3d->tx;
+            f[1] = fBS2HkScaleSC_BGSConveyorBelt * pconveyorVelocity3d->ty;
+            f[2] = fBS2HkScaleSC_BGSConveyorBelt * pconveyorVelocity3d->tz;
             f[3] = 0.0f;
         }
         if (!ExtraInitActions::GetOrCreate(arReference)->Find(2))
@@ -588,12 +588,12 @@ uint64_t BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(uint64_t, uint64_t, uin
 
 uint32_t BGSConveyorBelt_lambda_1365669b_operator_call(uint64_t self, uint64_t apColObj)
 {
-    const uint64_t callResult1 = bhkNPCollisionObject_AccessWorld(apColObj);
-    if (callResult1 == 0) {
+    const uint64_t pworld = bhkNPCollisionObject_AccessWorld(apColObj);
+    if (pworld == 0) {
         return 0;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(value2, callResult1, apColObj, 0);
+    BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(value2, pworld, apColObj, 0);
     return 0;
 }
 
@@ -1732,18 +1732,18 @@ struct UintIBSTCreatorInitActionIEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintIBSTCreatorInitActionIEntry* UintIBSTCreatorInitActionIEntryKernel::BSTScatterTableKernel_GetNewEntry_InitActionI(UintIBSTCreatorInitActionIEntry* apTable)
 {
-    UintIBSTCreatorInitActionIEntry* entry = nullptr;
+    UintIBSTCreatorInitActionIEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_InitActionI
 
@@ -1787,8 +1787,8 @@ void BSTScatterTableKernel_InitializeTable_InitActionI(ArrayObject* obj, void** 
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);
@@ -1832,8 +1832,8 @@ namespace BGSConveyorBelt
 // src: PC_PDB_2019 0x140058d10
 void BGSConveyorBelt::ConveyorBelt::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, ExtraInitActions& arActions)
 {
-    while (InitActionI* action = arActions.Find(2))
-        arActions.Remove(action);
+    while (InitActionI* pbeltAction = arActions.Find(2))
+        arActions.Remove(pbeltAction);
     apLoadGameBuffer->LoadStringA(Target);
     float z, x, y, w;
     apLoadGameBuffer->LoadDataEndian(&x, 4, 4);
@@ -2870,13 +2870,13 @@ void hkReferencedObject::addReference()
     {
         _m_prefetchw(&m_memSizeAndRefCount);
         long* address = reinterpret_cast<long*>(&m_memSizeAndRefCount);
-        uint32_t previous;
+        uint32_t oldVal;
         uint32_t updated;
         do
         {
-            previous = m_memSizeAndRefCount;
-            updated = previous ^ ((previous ^ (previous + 1)) & 0xFFFF);
-        } while (_InterlockedCompareExchange(address, updated, previous) != static_cast<long>(previous));
+            oldVal = m_memSizeAndRefCount;
+            updated = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
+        } while (_InterlockedCompareExchange(address, updated, oldVal) != static_cast<long>(oldVal));
     }
 }
 }   // namespace ns_hkReferencedObject_addReference

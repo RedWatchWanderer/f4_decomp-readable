@@ -89,22 +89,22 @@ void BGSPerkRankArray::CopyComponent(BaseFormComponent* apCopyFC)
 {
     ClearPerks(true);
 
-    BGSPerkRankArray* pCopy = dynamic_cast<BGSPerkRankArray*>(apCopyFC);
-    if (!pCopy)
+    BGSPerkRankArray* pcopy = dynamic_cast<BGSPerkRankArray*>(apCopyFC);
+    if (!pcopy)
         return;
 
-    if (!pCopy->pPerksA)
+    if (!pcopy->pPerksA)
         return;
 
-    unsigned int uiCount = pCopy->uiPerkCount;
-    if (uiCount != 0)
+    unsigned int uicount = pcopy->uiPerkCount;
+    if (uicount != 0)
     {
-        AllocatePerkRankArray(uiCount);
+        AllocatePerkRankArray(uicount);
 
-        for (unsigned int i = 0; i < uiCount; ++i)
+        for (unsigned int i = 0; i < uicount; ++i)
         {
-            pPerksA[i].pPerk = pCopy->pPerksA[i].pPerk;
-            pPerksA[i].rank = pCopy->pPerksA[i].rank;
+            pPerksA[i].pPerk = pcopy->pPerksA[i].pPerk;
+            pPerksA[i].rank = pcopy->pPerksA[i].rank;
         }
     }
 }
@@ -238,11 +238,11 @@ void EntryCollection::BGSPerkRankArray_ForEachPerk(EntryVisitor& visitor)
     if (entries)
     {
         int status = 1;
-        uint32_t index = 0;
-        while (index < count && status == 1)
+        uint32_t i = 0;
+        while (i < count && status == 1)
         {
-            status = visitor.Visit(entries[index]);
-            ++index;
+            status = visitor.Visit(entries[i]);
+            ++i;
         }
     }
 }

@@ -135,8 +135,8 @@ TESCustomPackageData* TESPackage_GetCustomPackageData(void* key);
 // src: reasoned; looks up the third argument and returns the record's +0x30 pointer, or null. Name unknown.
 void* GameScript_mem_Package_GetTemplate(void* unused0, void* unused1, void* key)
 {
-    TESCustomPackageData* record = TESPackage_GetCustomPackageData(key);
-    return record ? record->pTemplateParent : 0;
+    TESCustomPackageData* pdata = TESPackage_GetCustomPackageData(key);
+    return pdata ? pdata->pTemplateParent : 0;
 }
 
 // @f4 0x141447d50  game/script/bindings/BGSTESPackageBindings.cpp:41
@@ -622,8 +622,8 @@ inline bool IsScriptObject(const ScriptVariable* value)
 
 bool BSScript_TypeTraits_TESPackage_TypeMatches(const ScriptVariable* akVar)
 {
-    const bool isObject = IsScriptObject(akVar);
-    if (isObject)
+    const bool bisObj = IsScriptObject(akVar);
+    if (bisObj)
     {
         ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
         if (object && BSScript_Object_pHandlePolicy->IsType(0x52, BSScript_Object_GetHandle(object)))
@@ -632,7 +632,7 @@ bool BSScript_TypeTraits_TESPackage_TypeMatches(const ScriptVariable* akVar)
         }
         return false;
     }
-    return isObject;
+    return bisObj;
 }
 }   // namespace ns_BSScript_TypeTraits_TESPackage_TypeMatches
 

@@ -39,22 +39,22 @@ void D3DXEncodeBC1(unsigned char* pBC, const __m128* pColor, float alphaRef, uns
         memset(err.q, 0, sizeof(err.q));
         for (size_t i = 0; i < 16; ++i)
         {
-            __m128 v = _mm_loadu_ps((const float*)&pColor[i]);
-            Color[i].m128_f32[0] = v.m128_f32[0];
-            Color[i].m128_f32[1] = v.m128_f32[1];
-            Color[i].m128_f32[2] = v.m128_f32[2];
-            float a = v.m128_f32[3] + err.fError[i];
+            __m128 clr = _mm_loadu_ps((const float*)&pColor[i]);
+            Color[i].m128_f32[0] = clr.m128_f32[0];
+            Color[i].m128_f32[1] = clr.m128_f32[1];
+            Color[i].m128_f32[2] = clr.m128_f32[2];
+            float a = clr.m128_f32[3] + err.fError[i];
             int qv = (int)(a + rnd);
             float qf = (float)qv;
             Color[i].m128_f32[3] = qf;
-            float e = a - qf;
+            float fDiff = a - qf;
             size_t col = i & 3;
-            if (col != 3) err.fError[i+1] += e * wright;
+            if (col != 3) err.fError[i+1] += fDiff * wright;
             if (i < 12)
             {
-                if (col != 0) err.fError[i+3] += e * wdown;
-                err.fError[i+4] += e * wdown2;
-                if (col != 3) err.fError[i+5] += e * wdiag;
+                if (col != 0) err.fError[i+3] += fDiff * wdown;
+                err.fError[i+4] += fDiff * wdown2;
+                if (col != 3) err.fError[i+5] += fDiff * wdiag;
             }
         }
     }

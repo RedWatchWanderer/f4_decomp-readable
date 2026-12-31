@@ -860,12 +860,12 @@ public:
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != 0xffffffff) {
-            new (static_cast<T*>(data) + index) T(aP0, aP1, aP2);
+        if (iindex != 0xffffffff) {
+            new (static_cast<T*>(data) + iindex) T(aP0, aP1, aP2);
         }
-        return index;
+        return iindex;
     }
 };
 
@@ -1569,9 +1569,9 @@ template <class A1, class A2, class A3, class A4, class A5>
 void BSTArray<T, Allocator>::ConstructItems(uint32_t aiStartIndex, uint32_t aiCount, A1&& aP0, A2&& aP1, A3&& aP2, A4&& aP3,
                                             A5&& aP4)
 {
-    T* item = static_cast<T*>(this->data) + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++item) {
-        new (item) T(aP0, aP1, aP2, aP3, aP4);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
+        new (ploc) T(aP0, aP1, aP2, aP3, aP4);
     }
 }
 
@@ -1629,9 +1629,9 @@ struct NamedEntryArray
 
 void NamedEntryArray::BSTArray_ConstructItems_LoadedIdleAnimData(uint32_t aiStartIndex, uint32_t aiCount, const BSFixedString& aP0, OwnedPointer&& aP1, uint64_t aP2)
 {
-	NamedEntry* entry = data + aiStartIndex;
-	for (uint32_t i = 0; i < aiCount; ++i, ++entry)
-		new (entry) NamedEntry(aP0, static_cast<OwnedPointer&&>(aP1), aP2);
+	NamedEntry* ploc = data + aiStartIndex;
+	for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
+		new (ploc) NamedEntry(aP0, static_cast<OwnedPointer&&>(aP1), aP2);
 }
 }   // namespace ns_BSTArray_ConstructItems_LoadedIdleAnimData
 

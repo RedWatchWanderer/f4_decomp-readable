@@ -70,19 +70,19 @@ void _explicitStackQuickSort<hkUint16, NodeSorter>(hkUint16* values, int count, 
         return;
     }
 
-    hkUint16* firstStack[64];
-    hkUint16* lastStack[64];
-    int depth = 0;
-    firstStack[depth] = values;
-    lastStack[depth] = values + (count - 1);
+    hkUint16* lbStack[64];
+    hkUint16* ubStack[64];
+    int stackPos = 0;
+    lbStack[stackPos] = values;
+    ubStack[stackPos] = values + (count - 1);
 
     do {
-        hkUint16* first = firstStack[depth];
-        hkUint16* last = lastStack[depth];
+        hkUint16* lb = lbStack[stackPos];
+        hkUint16* ub = ubStack[stackPos];
         for (;;) {
-            hkUint16* left = first;
-            hkUint16* right = last;
-            const hkUint16 pivot = first[(last - first) >> 1];
+            hkUint16* left = lb;
+            hkUint16* right = ub;
+            const hkUint16 pivot = lb[(ub - lb) >> 1];
 
             do {
                 while (less(*left, pivot)) {
@@ -95,41 +95,41 @@ void _explicitStackQuickSort<hkUint16, NodeSorter>(hkUint16* values, int count, 
                     break;
                 }
                 if (right != left) {
-                    const hkUint16 saved = *right;
+                    const hkUint16 swap = *right;
                     *right = *left;
-                    *left = saved;
+                    *left = swap;
                 }
                 --right;
                 ++left;
             } while (left <= right);
 
             // Defer the larger partition and sort the smaller one immediately.
-            if (first < right) {
-                if (left < last) {
-                    const ptrdiff_t leftLength = right - first;
-                    const ptrdiff_t rightLength = last - left;
+            if (lb < right) {
+                if (left < ub) {
+                    const ptrdiff_t leftLength = right - lb;
+                    const ptrdiff_t rightLength = ub - left;
                     if (rightLength > leftLength) {
-                        firstStack[depth] = left;
-                        lastStack[depth] = last;
-                        ++depth;
-                        last = right;
+                        lbStack[stackPos] = left;
+                        ubStack[stackPos] = ub;
+                        ++stackPos;
+                        ub = right;
                         continue;
                     } else {
-                        firstStack[depth] = first;
-                        lastStack[depth] = right;
-                        ++depth;
-                        first = left;
+                        lbStack[stackPos] = lb;
+                        ubStack[stackPos] = right;
+                        ++stackPos;
+                        lb = left;
                         continue;
                     }
                 }
-                last = right;
-            } else if (left < last) {
-                first = left;
+                ub = right;
+            } else if (left < ub) {
+                lb = left;
             } else {
                 break;
             }
         }
-    } while (--depth >= 0);
+    } while (--stackPos >= 0);
 }
 
 } // namespace hkAlgorithm

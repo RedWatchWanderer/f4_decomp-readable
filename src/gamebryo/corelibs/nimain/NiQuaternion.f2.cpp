@@ -191,7 +191,7 @@ namespace ns_NiQuaternion_ToAngleAxis {
 extern const float real_3a83126f,real_bf800000,real_40490fdb;
 extern float acosf_2(float);
 struct NiQuaternion {float w,x,y,z;void NiQuaternion_ToAngleAxis(float* angle,float* axis);};
-void NiQuaternion::NiQuaternion_ToAngleAxis(float* angle,float* axis){float square=x*x+y*y+z*z;float length=(float)sqrt(square);if(length<real_3a83126f){*angle=0;axis[0]=0;axis[1]=0;axis[2]=0;return;}float scalar=w;float half;if(scalar>real_bf800000){if(scalar<1.0f)half=acosf_2(scalar);else half=0;}else half=real_40490fdb;*angle=half*2.0f;float inverse=1.0f/length;axis[0]=inverse*x;axis[1]=inverse*y;axis[2]=inverse*z;}
+void NiQuaternion::NiQuaternion_ToAngleAxis(float* angle,float* axis){float square=x*x+y*y+z*z;float length=(float)sqrt(square);if(length<real_3a83126f){*angle=0;axis[0]=0;axis[1]=0;axis[2]=0;return;}float scalar=w;float half;if(scalar>real_bf800000){if(scalar<1.0f)half=acosf_2(scalar);else half=0;}else half=real_40490fdb;*angle=half*2.0f;float invLength=1.0f/length;axis[0]=invLength*x;axis[1]=invLength*y;axis[2]=invLength*z;}
 }   // namespace ns_NiQuaternion_ToAngleAxis
 
 // @f4 0x141ba94c0  gamebryo/corelibs/nimain/NiQuaternion.cpp:131

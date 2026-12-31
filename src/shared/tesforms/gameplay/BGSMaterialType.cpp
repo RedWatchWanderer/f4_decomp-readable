@@ -1573,18 +1573,18 @@ struct UintBGSMaterialTypeEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 UintBGSMaterialTypeEntry* UintBGSMaterialTypeEntryKernel::BSTScatterTableKernel_GetNewEntry_uint_BGSMaterialType(UintBGSMaterialTypeEntry* apTable)
 {
-    UintBGSMaterialTypeEntry* entry = nullptr;
+    UintBGSMaterialTypeEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSMaterialType
 
@@ -1683,8 +1683,8 @@ void BSTScatterTableKernel_InitializeTable_uint_BGSMaterialType(ArrayObject* obj
         return;
 
     void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
+    int uisize = obj->count;
+    while (uisize--)
     {
         *p = nullptr;
         p = (void**)((uint8_t*)p + 0x18);
@@ -1919,8 +1919,8 @@ uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSMaterialType(void* self, 
 
 uintptr_t BSTScatterTableKernel_Remove_BGSMaterialType(void* self, void* a, void* b, void* c)
 {
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSMaterialType(self, a, b, c, scratch);
+    uintptr_t functor[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSMaterialType(self, a, b, c, functor);
 }
 
 // @f4 0x1404b4510  bscore/BSTScatterTable.h:1159

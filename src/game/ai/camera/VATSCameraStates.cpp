@@ -278,13 +278,13 @@ void VATSCamera::ModFuncEulerAngleSpring::Execute(StateOutput& arOutput, ModFunc
     const float negativePi = -pi;
     const float fullTurn = 2.0f * pi;
     for (unsigned int axis = 0; axis < 3; ++axis) {
-        float difference = arInput.position.components[axis] - eulerRotation.components[axis];
-        if (difference > pi) {
-            difference = fmodf(difference - negativePi, fullTurn) - pi;
-        } else if (!(difference >= negativePi)) {
-            difference = fmodf(difference - negativePi, fullTurn) + pi;
+        float fangleDelta = arInput.position.components[axis] - eulerRotation.components[axis];
+        if (fangleDelta > pi) {
+            fangleDelta = fmodf(fangleDelta - negativePi, fullTurn) - pi;
+        } else if (!(fangleDelta >= negativePi)) {
+            fangleDelta = fmodf(fangleDelta - negativePi, fullTurn) + pi;
         }
-        arInput.position.components[axis] = difference;
+        arInput.position.components[axis] = fangleDelta;
     }
     arInput.Simulate(arInput.deltaTime, NiPoint3_ZERO);
     for (unsigned int axis = 0; axis < 3; ++axis) {

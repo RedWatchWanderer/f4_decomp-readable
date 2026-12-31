@@ -1001,22 +1001,22 @@ public:
 // src: PC_PDB_2019 0x14278bed0
 void InstructionStream::ForEachInstruction(InstructionFunctor& apFunctor) const
 {
-    ArgumentBlock* block = firstArgumentBlock;
-    uint32_t argIndex = 0;
+    ArgumentBlock* pargBlock = firstArgumentBlock;
+    uint32_t uiargInBlock = 0;
     bool stop = false;
-    for (uint32_t i = 0; i < instructionCount && !stop; ++i) {
-        const ByteCode::PackedInstructionStream::InstructionInfo& info = instructions[i];
-        stop = apFunctor.VisitInstruction(info.opcode, info.argCount) == 0;
+    for (uint32_t uicurInst = 0; uicurInst < instructionCount && !stop; ++uicurInst) {
+        const ByteCode::PackedInstructionStream::InstructionInfo& rcurInstruction = instructions[uicurInst];
+        stop = apFunctor.VisitInstruction(rcurInstruction.opcode, rcurInstruction.argCount) == 0;
         if (!stop) {
             bool stopArgs = false;
-            for (uint32_t a = 0; a < info.argCount; ++a) {
+            for (uint32_t uiarg = 0; uiarg < rcurInstruction.argCount; ++uiarg) {
                 if (!stopArgs) {
-                    stopArgs = apFunctor.VisitArgument(block->arguments[argIndex]) == 0;
+                    stopArgs = apFunctor.VisitArgument(pargBlock->arguments[uiargInBlock]) == 0;
                 }
-                ++argIndex;
-                if (argIndex >= block->count) {
-                    block = block->next;
-                    argIndex = 0;
+                ++uiargInBlock;
+                if (uiargInBlock >= pargBlock->count) {
+                    pargBlock = pargBlock->next;
+                    uiargInBlock = 0;
                 }
             }
         }
@@ -2586,14 +2586,14 @@ void BSScriptUnlinkedTypes_lambda_a2cee023_operator_call(uint64_t *self,uint64_t
 {
   uint64_t string;
   uint64_t string2;
-  uint8_t value3 [1024];
-  uint8_t value4 [1024];
+  uint8_t errorText [1024];
+  uint8_t errorString [1024];
 
   string = BSFixedString_QString((uint64_t)(self[1]));
   string2 = BSFixedString_QString((uint64_t)(*self));
-  BSsprintf_char_uint64((uint64_t)(value3),(uint64_t)(0x400),(uint64_t)(str_s_s_is_flagged_as_a_non_normal_function),(uint64_t)(string2),(uint64_t)(string));
-  BSScript_FormatError_BSScriptErrorLogger((uint64_t)(value3),(uint64_t)(2),(uint64_t)(value4),(uint64_t)(0x400));
-  BSFixedString_operator_shl((uint64_t)(arError),(uint64_t)(value4));
+  BSsprintf_char_uint64((uint64_t)(errorText),(uint64_t)(0x400),(uint64_t)(str_s_s_is_flagged_as_a_non_normal_function),(uint64_t)(string2),(uint64_t)(string));
+  BSScript_FormatError_BSScriptErrorLogger((uint64_t)(errorText),(uint64_t)(2),(uint64_t)(errorString),(uint64_t)(0x400));
+  BSFixedString_operator_shl((uint64_t)(arError),(uint64_t)(errorString));
   return;
 }
 
@@ -6997,19 +6997,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator
 
@@ -7063,7 +7063,7 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slot
 {
     if (slots)
     {
-        for (unsigned int i = table->capacity; i != 0; --i, ++slots)
+        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++slots)
             slots->next = 0;
     }
 }

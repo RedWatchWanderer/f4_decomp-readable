@@ -34,13 +34,13 @@ uint32_t WeatherUtils_AverageColors(uint32_t first, uint32_t second)
 {
     uint32_t result = 0;
     uint32_t shift = 24;
-    uint32_t mask;
+    uint32_t uimask;
 
-    for (mask = 0xff000000; mask != 0; mask >>= 8)
+    for (uimask = 0xff000000; uimask != 0; uimask >>= 8)
     {
-        uint32_t firstChannel = (first & mask) >> shift;
-        uint32_t secondChannel = (second & mask) >> shift;
-        uint32_t averaged = (firstChannel + secondChannel) >> 1;
+        uint32_t uisrc1 = (first & uimask) >> shift;
+        uint32_t uisrc2 = (second & uimask) >> shift;
+        uint32_t averaged = (uisrc1 + uisrc2) >> 1;
 
         result = (result << 8) | averaged;
         shift -= 8;
@@ -71,14 +71,14 @@ void BSSimpleList_TESWeather_WeatherSound_RemoveAll(BSSimpleList<TESWeather::Wea
 // src: PC_PDB_2019 0x14048be80
 void TESWeather::WeatherSoundList::FlushList()
 {
-    BSSimpleList<WeatherSound*>* it = this;
-    while (it && it->m_item)
+    BSSimpleList<WeatherSound*>* pCurrentNode = this;
+    while (pCurrentNode && pCurrentNode->m_item)
     {
-        WeatherSound* sound = it->m_item;
+        WeatherSound* sound = pCurrentNode->m_item;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(sound, false);
-        it = it->m_pkNext;
+        pCurrentNode = pCurrentNode->m_pkNext;
     }
     while (m_pkNext)
     {
@@ -865,10 +865,10 @@ void BlendWeatherColorRows(uint32_t* row, uint32_t rows, uint32_t stride,
                            uint32_t destination, uint32_t first, uint32_t second) {
     for (uint32_t i = 0; i < rows; ++i, row += stride) {
         row[destination] = 0;
-        uint32_t shift = 24;
-        for (uint32_t mask = 0xff000000; mask; mask >>= 8, shift -= 8) {
+        uint32_t uishift = 24;
+        for (uint32_t uimask = 0xff000000; uimask; uimask >>= 8, uishift -= 8) {
             row[destination] <<= 8;
-            row[destination] |= (((row[first] & mask) >> shift) + ((row[second] & mask) >> shift)) >> 1;
+            row[destination] |= (((row[first] & uimask) >> uishift) + ((row[second] & uimask) >> uishift)) >> 1;
         }
     }
 }
@@ -1277,8 +1277,8 @@ uint32_t RemoveAllEqual_TESObjectSTAT(MaterialSwapArray& arArray, BGSMaterialSwa
 // Copies count packed 32-bit values into rows of width values, stepping stride values between row starts.
 void ShuffleData_unsigned_int(const uint32_t* source, uint32_t count, uint32_t* destination, uint32_t width, uint32_t stride)
 {
-    const uint32_t* end = source + count;
-    while (source != end)
+    const uint32_t* pend = source + count;
+    while (source != pend)
     {
         uint32_t* row = destination;
         for (uint32_t x = 0; x < width; ++x)
@@ -1291,8 +1291,8 @@ void ShuffleData_unsigned_int(const uint32_t* source, uint32_t count, uint32_t* 
 // src: the weather loader expands compact cloud alpha rows to their in-memory stride.
 void ExpandWeatherAlphaRows(const float* source, uint32_t count, float* row,
                             uint32_t width, uint32_t stride) {
-    const float* end = source + count;
-    while (source != end) {
+    const float* pend = source + count;
+    while (source != pend) {
         for (uint32_t i = 0; i < width; ++i)
             row[i] = *source++;
         row += stride;
@@ -1724,16 +1724,16 @@ void ListNode::BSSimpleList_TESWeather_WeatherSound_AddTail(void* const& value, 
     {
         return;
     }
-    ListNode* node = this;
-    while (node->next != NULL)
+    ListNode* pkCur = this;
+    while (pkCur->next != NULL)
     {
-        node = node->next;
+        pkCur = pkCur->next;
     }
-    if (node->item != NULL)
+    if (pkCur->item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            node->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1741,10 +1741,10 @@ void ListNode::BSSimpleList_TESWeather_WeatherSound_AddTail(void* const& value, 
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        node->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
         return;
     }
-    node->item = value;
+    pkCur->item = value;
 }
 }   // namespace ns_BSSimpleList_TESWeather_WeatherSound_AddTail
 

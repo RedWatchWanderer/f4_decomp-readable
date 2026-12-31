@@ -56,8 +56,8 @@ struct Object {
 
 void* hkMemoryAllocator_bufAlloc_hknpBodyId(Object* object, int& reqNumInOut)
 {
-    int scaled = reqNumInOut * 4;
-    void* p = object->bufAlloc(&scaled);
-    reqNumInOut = scaled / 4;
+    int n = reqNumInOut * 4;
+    void* p = object->bufAlloc(&n);
+    reqNumInOut = n / 4;
     return p;
 }

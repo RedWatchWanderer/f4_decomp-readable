@@ -565,20 +565,20 @@ struct DataWithKey {
 
 bool TESContainer::HasObject(uint32_t aiFormID)
 {
-    bool found = false;
+    bool bresult = false;
     uint32_t i = 0;
     if (uiNumContainerObjects != 0) {
         do {
             KeyedEntry* entry = (KeyedEntry*)pContainerObjectsA[i];
             DataWithKey* data = (DataWithKey*)entry->data;
             if (data->key == aiFormID) {
-                found = true;
+                bresult = true;
                 i = uiNumContainerObjects;
             }
             ++i;
         } while (i < uiNumContainerObjects);
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_TESContainer_HasObject_uint
 
@@ -608,14 +608,14 @@ struct TESContainer {
 
 // The total weight of the list: each live form's value times its absolute count.
 float TESContainer::GetContainerWeight() {
-    float total = 0.0f;
+    float weight = 0.0f;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
-        ContainerObject* entry = pContainerObjectsA[i];
-        if (!entry->pObj->IsDeleted()) {
-            total += TESWeightForm_GetFormWeight(entry->pObj, 0) * static_cast<float>(abs(entry->i_count));
+        ContainerObject* pobj = pContainerObjectsA[i];
+        if (!pobj->pObj->IsDeleted()) {
+            weight += TESWeightForm_GetFormWeight(pobj->pObj, 0) * static_cast<float>(abs(pobj->i_count));
         }
     }
-    return total;
+    return weight;
 }
 }   // namespace ns_TESContainer_GetContainerWeight
 
@@ -641,7 +641,7 @@ struct TESContainer
 int32_t TESContainer::TESContainer_GetObjectCount(const ItemForm* apObject) const
 {
     const uint32_t size = count;
-    int32_t total = 0;
+    int32_t icount = 0;
     if (size)
     {
         ContainerObject* const* entry = pContainerObjectsA;
@@ -651,12 +651,12 @@ int32_t TESContainer::TESContainer_GetObjectCount(const ItemForm* apObject) cons
             const ContainerObject* item = *entry;
             if (item && item->pObj == apObject)
             {
-                total += item->count;
+                icount += item->count;
             }
             ++entry;
         } while (--remaining);
     }
-    return total;
+    return icount;
 }
 }   // namespace ns_TESContainer_GetObjectCount
 

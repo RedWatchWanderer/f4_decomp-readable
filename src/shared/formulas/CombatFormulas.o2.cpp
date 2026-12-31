@@ -1003,9 +1003,9 @@ struct CombatFormulas_CalcBlockActionPointsDrain_Struct {
 
 extern "C" float CombatFormulas_CalcBlockActionPointsDrain(CombatFormulas_CalcBlockActionPointsDrain_Struct* self)
 {
-    float a = self->unka0 * self->unk94;
+    float fblockedDamage = self->unka0 * self->unk94;
     float b = (float)self->unkac * fActionPointsBlockStaggerMult_uValue_str + fActionPointsBlockBase_uValue_str;
-    return a * fActionPointsBlockDmgMult_uValue_str + b;
+    return fblockedDamage * fActionPointsBlockDmgMult_uValue_str + b;
 }
 
 // @f4 0x140660500  shared/formulas/CombatFormulas.cpp:1882
@@ -1099,8 +1099,8 @@ extern float fKnockbackDamageBase_uValue_str;
 float EvaluateScaledIntegerValue(void *context, int32_t aiDamage) {
   (void)context;
   float factor = real_42480000 * fKnockbackAgilMult_uValue_str + fKnockbackAgilBase_uValue_str;
-  float result = static_cast<float>(aiDamage) * fKnockbackDamageMult_uValue_str + fKnockbackDamageBase_uValue_str;
-  return result * factor;
+  float fdamage = static_cast<float>(aiDamage) * fKnockbackDamageMult_uValue_str + fKnockbackDamageBase_uValue_str;
+  return fdamage * factor;
 }
 }   // namespace ns_CombatFormulas_GetKnockbackSpeed
 
@@ -1113,8 +1113,8 @@ extern "C" float fArrowWeakGravity_uValue_str;
 
 extern "C" float CombatFormulas_GetArrowGravity(float afArrowPower, float afMarksmanSkill)
 {
-    float t = (fArrowGravityBase_uValue_str - fArrowGravityMult_uValue_str * afMarksmanSkill) * afArrowPower + (real_3f800000 - afArrowPower) * fArrowWeakGravity_uValue_str;
-    return t >= 0.0f ? t : 0.0f;
+    float fgravity = (fArrowGravityBase_uValue_str - fArrowGravityMult_uValue_str * afMarksmanSkill) * afArrowPower + (real_3f800000 - afArrowPower) * fArrowWeakGravity_uValue_str;
+    return fgravity >= 0.0f ? fgravity : 0.0f;
 }
 }   // namespace ns_CombatFormulas_GetArrowGravity
 
@@ -1211,11 +1211,11 @@ extern "C" float real_3c23d70a;
 extern "C" float real_3f800000;
 extern "C" float fCombatDamageScale_uValue_str;
 float CombatFormulas_GetInitialTargetValue(float afTargetBaseHealth, float afTargetCurrentHealth, float afActorBaseHealth, float afTargetModfiedDamage, float afDistance) {
-    float fHealthLost = (afTargetBaseHealth - afTargetCurrentHealth) * fCombatVulnerabilityMod_uValue_str;
-    float fDamageRatio = (afTargetModfiedDamage / afActorBaseHealth) * fCombatRelativeDamageMod_uValue_str;
-    float fDist = afDistance - fCombatDistanceMin_uValue_str;
-    float fScaled = (fDist > 0.0f ? fDist : 0.0f) * real_3c23d70a;
-    return powf(real_3f800000 / (fScaled + real_3f800000), fCombatDamageScale_uValue_str) * (fDamageRatio + fHealthLost);
+    float fvulnerability = (afTargetBaseHealth - afTargetCurrentHealth) * fCombatVulnerabilityMod_uValue_str;
+    float fthreat = (afTargetModfiedDamage / afActorBaseHealth) * fCombatRelativeDamageMod_uValue_str;
+    float fdistancefactor = afDistance - fCombatDistanceMin_uValue_str;
+    float fScaled = (fdistancefactor > 0.0f ? fdistancefactor : 0.0f) * real_3c23d70a;
+    return powf(real_3f800000 / (fScaled + real_3f800000), fCombatDamageScale_uValue_str) * (fthreat + fvulnerability);
 }
 }   // namespace ns_CombatFormulas_GetInitialTargetValue
 
@@ -1285,10 +1285,10 @@ float BSRandom_Float(float lo, float hi);
 int CombatFormulas_GetScreenSplatterCount(float level)
 {
     float range = fBloodSplatterCountRandomMargin_uValue_str;
-    float offset = fBloodSplatterCountBase_uValue_str;
-    float base = fBloodSplatterCountDamageMult_uValue_str * level + fBloodSplatterCountDamageBase_uValue_str;
-    float rnd = BSRandom_Float(-range, range);
-    int value = (int)((base + offset) + rnd);
+    float fbase = fBloodSplatterCountBase_uValue_str;
+    float fdamage = fBloodSplatterCountDamageMult_uValue_str * level + fBloodSplatterCountDamageBase_uValue_str;
+    float frandom = BSRandom_Float(-range, range);
+    int value = (int)((fdamage + fbase) + frandom);
     return value < 0 ? 0 : value;
 }
 
@@ -2024,9 +2024,9 @@ bool BGSEntryPoint_HandleEntryPoint(int32_t condition, ObjectReference* subject,
 
 float CombatFormulas_CalcScopeSteadyActionPointDrain(ObjectReference* subject, float magnitude)
 {
-    float multiplier = real_3f800000;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_SCOPE_HOLD_BREATH_AP_DRAIN_MULT, subject, &multiplier);
-    return -(fScopeSteadyAPDrainPerSec_uValue_str * multiplier * magnitude);
+    float fdrainMult = real_3f800000;
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_SCOPE_HOLD_BREATH_AP_DRAIN_MULT, subject, &fdrainMult);
+    return -(fScopeSteadyAPDrainPerSec_uValue_str * fdrainMult * magnitude);
 }
 
 // @f4 0x140661c40  shared/formulas/CombatFormulas.cpp:2670

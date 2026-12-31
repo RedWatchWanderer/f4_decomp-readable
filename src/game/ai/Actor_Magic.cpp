@@ -1650,11 +1650,11 @@ void Actor_LoadCastPowers(Actor* target, BGSLoadFormBuffer* apLoadGameBuffer)
             uint32_t formId = 0;
             BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formId);
             Object2* form = TESForm_GetFormByNumericID(formId);
-            Object* spell = (Object*)__RTDynamicCast(
+            Object* pspell = (Object*)__RTDynamicCast(
                 form, 0, &TESForm_RTTI_Type_Descriptor, &SpellItem_RTTI_Type_Descriptor, 0);
             float ftimeRemaining;
             BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (uint32_t*)&ftimeRemaining, 4, 4);
-            Actor_AddCastPower_float(target, spell, ftimeRemaining);
+            Actor_AddCastPower_float(target, pspell, ftimeRemaining);
         } while (icastPowerCount != 0);
     }
 }
@@ -1989,14 +1989,14 @@ public:
 bool VisitingActor::Actor_DrinkPotion(void* a_target, unsigned int a_value)
 {
     if (a_target) {
-        ItemVisitContext context;
-        context.target = a_target;
-        context.actor = this;
-        context.found = 0;
-        context.done = false;
-        context.callback = DrinkPotionSuccessCallback;
-        context.value = a_value;
-        TESObjectREFR_QuickRelease_MagicUtilities(&context);
+        ItemVisitContext params;
+        params.target = a_target;
+        params.actor = this;
+        params.found = 0;
+        params.done = false;
+        params.callback = DrinkPotionSuccessCallback;
+        params.value = a_value;
+        TESObjectREFR_QuickRelease_MagicUtilities(&params);
         return true;
     }
     return false;
@@ -2321,8 +2321,8 @@ unsigned int Actor_CanCastAllWornEnchantments(unsigned __int64 auiArg0, unsigned
 	unsigned __int64 v0;
 	if (apExtra)
 	{
-	unsigned __int64 instanceData = ExtraDataList_GetInstanceData(apExtra);
-	v0 = instanceData;
+	unsigned __int64 pinstdata = ExtraDataList_GetInstanceData(apExtra);
+	v0 = pinstdata;
 	}
 	else
 	{
@@ -10054,10 +10054,10 @@ void BSTArray_ForEach_CanCastWornEnchantmentVisitor(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_CanCastWornEnchantmentVisitor(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_CanCastWornEnchantmentVisitor(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_CanCastWornEnchantmentVisitor
@@ -10089,10 +10089,10 @@ void BSTArray_ForEach_CheckSummonedActorEffect(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_CheckSummonedActorEffect(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_CheckSummonedActorEffect(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_CheckSummonedActorEffect
@@ -10846,14 +10846,14 @@ void TESSpellList::ForEachSpellItem(void* arVisitor)
     if (list == 0)
         return;
 
-    uint32_t count = list->uiNumSpells;
+    uint32_t uidone = list->uiNumSpells;
     uint32_t index = 0;
-    if (count != 0) {
+    if (uidone != 0) {
         do {
             int result = CastPermanentMagicFunctor_operator_call(arVisitor, pSpellData->pSpellsA[index]);
-            index = (result != 1) ? count : index;
+            index = (result != 1) ? uidone : index;
             ++index;
-        } while (index < count);
+        } while (index < uidone);
     }
 }
 }   // namespace ns_TESSpellList_ForEachSpellItem_CastPermanentMagicFunctor
@@ -12808,10 +12808,10 @@ struct CastPowerItem_GetCount_Node
 
 int32_t CastPowerItem_GetCount_Node::CastPowerItem_GetCount() const
 {
-    int32_t depth = 1;
-    for (const CastPowerItem_GetCount_Node* node = parent; node; node = node->parent)
-        ++depth;
-    return depth;
+    int32_t icnt = 1;
+    for (const CastPowerItem_GetCount_Node* pcurrent = parent; pcurrent; pcurrent = pcurrent->parent)
+        ++icnt;
+    return icnt;
 }
 
 // @f4 0x140e1a3b0  shared/formcomponents/TESSpellList.h:106
@@ -14005,7 +14005,7 @@ struct CastPowerItem
 // src: PC_PDB_2019 0x140e1b370
 void CastPowerItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
-    for (const CastPowerItem* pItem = this; pItem; pItem = pItem->pNext)
+    for (const CastPowerItem* pcurrent = this; pcurrent; pcurrent = pcurrent->pNext)
     {
         apSaveGameBuffer->SaveFormID(pPower, 0);
         apSaveGameBuffer->SaveData(fTimeRemaining);

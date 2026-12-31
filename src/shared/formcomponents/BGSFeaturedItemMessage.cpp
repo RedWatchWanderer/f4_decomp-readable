@@ -102,8 +102,8 @@ extern "C" char TESForm_RTTI_Type_Descriptor;
 
 void* BGSFeaturedItemMessage_GetFeaturedItemMessage(void* p)
 {
-    void* r = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &BGSFeaturedItemMessage_RTTI_Type_Descriptor, 0);
-    if (r) return *(void**)((char*)r + 8);
+    void* pcomponent = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &BGSFeaturedItemMessage_RTTI_Type_Descriptor, 0);
+    if (pcomponent) return *(void**)((char*)pcomponent + 8);
     return nullptr;
 }
 
@@ -131,15 +131,15 @@ extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 bool TESForm_InitItemTT_BGSMessage_TESForm_DefaultFormIDResolver_BGSMessage(FormReference<BGSMessage>& apData, uint32_t& auiID, TESForm* apOwner)
 {
-    bool resolved = true;
+    bool bresult = true;
     auiID = apData.id;
     if (auiID && apOwner) {
         TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
         TESForm* form = TESForm_GetFormByNumericID(auiID);
         apData.form = dynamic_cast<BGSMessage*>(form);
-        resolved = apData.form != 0;
+        bresult = apData.form != 0;
     }
-    return resolved;
+    return bresult;
 }
 }   // namespace ns_TESForm_InitItemTT_BGSMessage_TESForm_DefaultFormIDResolver_BGSMessage
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")

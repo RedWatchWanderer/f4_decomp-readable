@@ -99,13 +99,13 @@ void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::convertFromDynamicTr
         dTree.copyTo(compactedTree);
 
         const int numNodes = 2 * compactedTree.m_numLeaves - 1;
-        hkArray<hkAabb> decodedBounds(numNodes + 1);
-        decodedBounds[0] = compactedTree.m_nodes[1].m_aabb;
+        hkArray<hkAabb> absAabb(numNodes + 1);
+        absAabb[0] = compactedTree.m_nodes[1].m_aabb;
         m_nodes.setSize(numNodes);
-        m_domain = decodedBounds[0];
+        m_domain = absAabb[0];
 
         // Each child is encoded against its parent's reconstructed bounds.
-        hkAabb* const decoded = decodedBounds.begin();
+        hkAabb* const decoded = absAabb.begin();
         Codec3Axis6* const dstNodes = m_nodes.begin();
         const hkcdDynamicTree::DynamicStoragePtr::Node* const orderedNodes = compactedTree.m_nodes.begin();
         for (int dstIndex = 0; dstIndex < numNodes; ++dstIndex) {

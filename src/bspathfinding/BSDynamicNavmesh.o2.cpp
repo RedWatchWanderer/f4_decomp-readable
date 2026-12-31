@@ -57,9 +57,9 @@ template<> template<>
 void BSTArray<ValidPortalLink, BSScrapArrayAllocator>::ConstructItems<const ValidPortalLink&>(
     unsigned aiStartIndex, unsigned aiCount, const ValidPortalLink& aP0)
 {
-    ValidPortalLink* next = static_cast<ValidPortalLink*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) ValidPortalLink(aP0);
+    ValidPortalLink* ploc = static_cast<ValidPortalLink*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) ValidPortalLink(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_ConnectExternalPortals
 
@@ -600,8 +600,8 @@ void HeapSort_ConnectExternalPortals(ValidPortalLinkArray& arArray, ValidPortalL
 	uint32_t count = arArray.size;
 	if (count > 1)
 	{
-		for (int32_t root = (int32_t)(count / 2) - 1; root >= 0; --root)
-			ArrayBuildHeap_ConnectExternalPortals(arArray, root, arArray.size, arFunctor);
+		for (int32_t i = (int32_t)(count / 2) - 1; i >= 0; --i)
+			ArrayBuildHeap_ConnectExternalPortals(arArray, i, arArray.size, arFunctor);
 
 		for (int32_t last = (int32_t)arArray.size - 1; last > 0; --last)
 		{

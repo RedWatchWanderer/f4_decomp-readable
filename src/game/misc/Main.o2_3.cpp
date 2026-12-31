@@ -3292,22 +3292,22 @@ void IOManager_Pause(unsigned __int64); // IOManager::Pause
 
 void ShutdownModelLoaderAndIOManager()
 {
-    unsigned __int64 ioManager = pIOManager_2;
-    if (ioManager != 0)
+    unsigned __int64 pIOManager = pIOManager_2;
+    if (pIOManager != 0)
     {
-        IOManager_Pause(ioManager);
-        ioManager = pIOManager_2;
+        IOManager_Pause(pIOManager);
+        pIOManager = pIOManager_2;
     }
 
     unsigned __int64 modelLoader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
     if (modelLoader != 0)
     {
         ModelLoader_Shutdown(modelLoader);
-        ioManager = pIOManager_2;
+        pIOManager = pIOManager_2;
     }
 
-    if (ioManager != 0)
-        IOManager_Shutdown(ioManager);
+    if (pIOManager != 0)
+        IOManager_Shutdown(pIOManager);
 }
 
 // @f4 0x140d3fd60  game/misc/Main.cpp:2169

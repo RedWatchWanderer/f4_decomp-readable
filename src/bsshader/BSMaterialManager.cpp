@@ -376,14 +376,14 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
 
 void AcquireRead(volatile long* lock, uint32_t* spin)
 {
-    long cur = *lock;
-    cur &= 0x7fffffff;
+    long oldCount = *lock;
+    oldCount &= 0x7fffffff;
     for (;;)
     {
-        long comparand = cur;
-        long exchange = cur + 1;
+        long comparand = oldCount;
+        long exchange = oldCount + 1;
         long prev = CompareExchange(lock, exchange, comparand);
-        if (prev == cur)
+        if (prev == oldCount)
         {
             break;
         }
@@ -394,19 +394,19 @@ void AcquireRead(volatile long* lock, uint32_t* spin)
             {
                 *spin = n + 1;
                 Sleep(0);
-                cur = *lock;
+                oldCount = *lock;
             }
             else
             {
                 Sleep(1);
-                cur = *lock;
+                oldCount = *lock;
             }
         }
         else
         {
-            cur = prev;
+            oldCount = prev;
         }
-        cur &= 0x7fffffff;
+        oldCount &= 0x7fffffff;
     }
 }
 
@@ -468,8 +468,8 @@ template <class T> struct BSTAtomicValue {
 
 bool TryPromoteToWriteOrReleaseRead(BSTAtomicValue<unsigned int volatile>& aCtrl, BSSafeSleep& aSleeper)
 {
-  bool ok = aCtrl.CompareExchange(1u, 0x80000000u);
-  if (!ok) {
+  bool bresult = aCtrl.CompareExchange(1u, 0x80000000u);
+  if (!bresult) {
     _InterlockedDecrement(&aCtrl.value);
     if (aSleeper.uiCounter < 10000) {
       aSleeper.uiCounter++;
@@ -478,6 +478,6 @@ bool TryPromoteToWriteOrReleaseRead(BSTAtomicValue<unsigned int volatile>& aCtrl
       Sleep(1);
     }
   }
-  return ok;
+  return bresult;
 }
 }   // namespace ns_TryPromoteToWriteOrReleaseRead

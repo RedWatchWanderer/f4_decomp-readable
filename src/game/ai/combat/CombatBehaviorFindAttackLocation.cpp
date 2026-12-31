@@ -685,7 +685,7 @@ extern "C" int CombatPathingGoalPolicyFindAttackLocation_CalculateKey(CombatPath
     float z = vec[2];
     float y = vec[1];
     float out0 = 0.0f;
-    float out1 = 0.0f;
+    float flookingAngle = 0.0f;
     z -= *reinterpret_cast<float*>(rax + 0x20);
     y -= *reinterpret_cast<float*>(rax + 0x1c);
     float x = vec[0];
@@ -694,11 +694,11 @@ extern "C" int CombatPathingGoalPolicyFindAttackLocation_CalculateKey(CombatPath
     in[0] = x;
     in[1] = y;
     in[2] = z;
-    CombatUtilities_GetAimAnglesFromVector(in, &out0, &out1);
+    CombatUtilities_GetAimAnglesFromVector(in, &out0, &flookingAngle);
     float scale = real_3f800000 / fCombatFindAttackLocationKeyAngle_uValue_str;
     float q = RAD_TO_DEG_CombatBehaviorFindAttackLocation;
     float a = q * out0 * scale;
-    float b = q * out1 * scale;
+    float b = q * flookingAngle * scale;
     int ic = static_cast<int>(b);
     int ia = static_cast<int>(a);
     return (ia << 0x10) + ic;
@@ -2063,9 +2063,9 @@ template<> template<>
 void BSTArray<LocationTuple, BSScrapArrayAllocator>::ConstructItems<BGSWorldLocation, float>(
     unsigned aiStartIndex, unsigned aiCount, BGSWorldLocation aP0, float aP1)
 {
-    LocationTuple* next = static_cast<LocationTuple*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) LocationTuple(aP0, aP1);
+    LocationTuple* ploc = static_cast<LocationTuple*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) LocationTuple(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSTTuple_BGSWorldLocation_float_BSScrapArrayAllocator
 
@@ -6904,14 +6904,14 @@ void CombatPathingGoalPolicyFindAttackLocation::CombatPathingGoalPolicyFindAttac
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatAimController_operator_assign_CombatBehaviorFindAttackLocation(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -11732,20 +11732,20 @@ public:
 
 ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_CombatNavmeshSearchNode(Entry* apTable)
 {
-    Entry* entry = 0;
+    Entry* presult = 0;
     if (freeCount != 0)
     {
         uint32_t mask = capacity - 1;
         do
         {
             freeIndex = (freeIndex - 1) & mask;
-            Entry* candidate = &apTable[freeIndex];
-            if (candidate->unknown030 == 0)
-                entry = candidate;
-        } while (entry == 0);
+            Entry* pentry = &apTable[freeIndex];
+            if (pentry->unknown030 == 0)
+                presult = pentry;
+        } while (presult == 0);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatNavmeshSearchNode
 
@@ -12515,12 +12515,12 @@ void BSTScatterTableKernel_InitializeTable_CombatNavmeshSearchNode(uint32_t* buc
     if (!apTable)
         return;
 
-    uint32_t count = *(uint32_t*)((uint8_t*)bucketCount + 4);
-    if (!count)
+    uint32_t uisize = *(uint32_t*)((uint8_t*)bucketCount + 4);
+    if (!uisize)
         return;
 
     EntryNode0120* entry = (EntryNode0120*)((uint8_t*)apTable + 0x30);
-    while (count--) {
+    while (uisize--) {
         entry->data = 0;
         entry = (EntryNode0120*)((uint8_t*)entry + 0x38);
     }

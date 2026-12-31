@@ -41,29 +41,29 @@ bool BSCurrent::Action::CapsuleVsPoint(const Point& arPoint, __m128& arResult) c
 {
     using namespace DirectX;
 
-    const __m128 start = ParamA[0];  // Q14: Keep the start vector in one register.
-    const XMVECTOR axis = XMVectorAndInt(XMVectorSubtract(ParamA[1], start), x1y1z0w0C);
+    const __m128 p0 = ParamA[0];  // Q14: Keep the start vector in one register.
+    const XMVECTOR axis = XMVectorAndInt(XMVectorSubtract(ParamA[1], p0), x1y1z0w0C);
     const XMVECTOR pointProjection = XMVector2Dot(arPoint.Position, axis);
-    const XMVECTOR startProjection = XMVector2Dot(axis, start);
+    const XMVECTOR startProjection = XMVector2Dot(axis, p0);
     const XMVECTOR projection = XMVectorSubtract(pointProjection, startProjection);
-    const XMVECTOR axisLengthSquared = XMVector2LengthSq(axis);
+    const XMVECTOR lengthSq = XMVector2LengthSq(axis);
 
     const XMVECTOR fraction = XMVectorSelect(
-        XMVectorMultiply(XMVectorReciprocal(axisLengthSquared), projection),
-        ZeroC, XMVectorEqual(ZeroC, axisLengthSquared));
-    XMVECTOR closest = XMVectorMultiplyAdd(fraction, axis, start);
-    closest = XMVectorSelect(closest, start, XMVectorLess(projection, ZeroC));
-    closest = XMVectorSelect(closest, ParamA[1], XMVectorLess(axisLengthSquared, projection));
+        XMVectorMultiply(XMVectorReciprocal(lengthSq), projection),
+        ZeroC, XMVectorEqual(ZeroC, lengthSq));
+    XMVECTOR closest = XMVectorMultiplyAdd(fraction, axis, p0);
+    closest = XMVectorSelect(closest, p0, XMVectorLess(projection, ZeroC));
+    closest = XMVectorSelect(closest, ParamA[1], XMVectorLess(lengthSq, projection));
 
-    const XMVECTOR delta = XMVectorSubtract(arPoint.Position, XMVectorAndInt(closest, x1y1z0w0C));
-    const XMVECTOR normal = XMVector2Normalize(delta);
-    const XMVECTOR inverseRadius = XMVectorReciprocal(start);  // Q14: This placement preserves the reciprocal load order.
-    const XMVECTOR reach = XMVectorSplatZ(XMVectorSubtract(start, XMVector2Length(delta)));
+    const XMVECTOR dir = XMVectorSubtract(arPoint.Position, XMVectorAndInt(closest, x1y1z0w0C));
+    const XMVECTOR normal = XMVector2Normalize(dir);
+    const XMVECTOR radrec = XMVectorReciprocal(p0);  // Q14: This placement preserves the reciprocal load order.
+    const XMVECTOR reach = XMVectorSplatZ(XMVectorSubtract(p0, XMVector2Length(dir)));
 
     uint32_t comparison;
-    const XMVECTOR inside = XMVectorGreaterOrEqualR(&comparison, reach, ZeroC);
-    const XMVECTOR strength = XMVectorSelect(ZeroC, XMVectorMultiply(reach, inverseRadius), inside);
-    const XMVECTOR result = XMVectorPermute(normal, inside, 0, 1, 2, 6);
+    const XMVECTOR collisionQ = XMVectorGreaterOrEqualR(&comparison, reach, ZeroC);
+    const XMVECTOR strength = XMVectorSelect(ZeroC, XMVectorMultiply(reach, radrec), collisionQ);
+    const XMVECTOR result = XMVectorPermute(normal, collisionQ, 0, 1, 2, 6);
     arResult = XMVectorSelect(result, strength, x0y0z1w0C);
     return XMComparisonAllTrue(comparison);
 }

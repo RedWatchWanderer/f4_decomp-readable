@@ -26,31 +26,31 @@ int hkcdGskBase::process_point_edge<1>(hkVector4f* __restrict point, hkVector4f*
     fromPointToEnd.setSub(end, origin);
     hkVector4f fromPointToStart;
     fromPointToStart.setSub(start, origin);
-    const hkSimdFloat32 endProjection = fromPointToEnd.dot<3>(edge);
-    const hkSimdFloat32 startProjection = fromPointToStart.dot<3>(edge);
+    const hkSimdFloat32 adot = fromPointToEnd.dot<3>(edge);
+    const hkSimdFloat32 bdot = fromPointToStart.dot<3>(edge);
     int count;
 
-    if ((startProjection * endProjection).isLessZero()) {
-        const hkSimdFloat32 lengthSquared = edge.lengthSquared<3>();
+    if ((bdot * adot).isLessZero()) {
+        const hkSimdFloat32 edgeLen2 = edge.lengthSquared<3>();
         hkVector4f fromStart;
-        fromStart.setMul(fromPointToStart, endProjection);
+        fromStart.setMul(fromPointToStart, adot);
         hkVector4f fromEnd;
-        fromEnd.setMul(fromPointToEnd, startProjection);
+        fromEnd.setMul(fromPointToEnd, bdot);
         hkVector4f difference;
         difference.setSub(fromStart, fromEnd);
-        hkVector4f tangent;
-        tangent.setCross(edge, difference);
+        hkVector4f c;
+        c.setCross(edge, difference);
         hkSimdFloat32 invLengthSquared;
-        invLengthSquared.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(lengthSquared);
+        invLengthSquared.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(edgeLen2);
         hkVector4f normal;
-        normal.setCross(edge, tangent);
+        normal.setCross(edge, c);
         direction->setMul(normal, invLengthSquared);
         count = 2;
     } else {
-        hkVector4f closest;
-        closest.setSelect(endProjection.lessEqualZero(), end, start);
-        vertices[0] = closest;
-        direction->setSub(origin, closest);
+        hkVector4f newVertexB;
+        newVertexB.setSelect(adot.lessEqualZero(), end, start);
+        vertices[0] = newVertexB;
+        direction->setSub(origin, newVertexB);
         count = 1;
     }
     return count;
@@ -81,29 +81,29 @@ int hkcdGskBase::process_point_edge<-1>(hkVector4f* __restrict point,
     toEnd.setSub(end, point[0]);
     hkVector4f toStart;
     toStart.setSub(start, point[0]);
-    const hkSimdFloat32 endProjection = toEnd.dot<3>(direction);
-    const hkSimdFloat32 startProjection = toStart.dot<3>(direction);
+    const hkSimdFloat32 adot = toEnd.dot<3>(direction);
+    const hkSimdFloat32 bdot = toStart.dot<3>(direction);
 
     int result;
-    if ((endProjection * startProjection).isLessZero()) {
-        const hkSimdFloat32 lengthSquared = direction.lengthSquared<3>();
-        toEnd.mul(startProjection);
-        toStart.mul(endProjection);
+    if ((adot * bdot).isLessZero()) {
+        const hkSimdFloat32 edgeLen2 = direction.lengthSquared<3>();
+        toEnd.mul(bdot);
+        toStart.mul(adot);
         toStart.sub(toEnd);
-        hkVector4f normal;
-        normal.setCross(direction, toStart);
+        hkVector4f c;
+        c.setCross(direction, toStart);
         hkSimdFloat32 inverseLengthSquared;
-        inverseLengthSquared.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(lengthSquared);
-        closest->setCross(normal, direction);
+        inverseLengthSquared.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(edgeLen2);
+        closest->setCross(c, direction);
         closest->mul(inverseLengthSquared);
         result = 2;
     } else {
-        hkVector4f selected;
-        selected.setSelect(endProjection.lessEqualZero(), end, start);
+        hkVector4f newVertexB;
+        newVertexB.setSelect(adot.lessEqualZero(), end, start);
         hkVector4f distance;
-        distance.setSub(selected, point[0]);
+        distance.setSub(newVertexB, point[0]);
         *closest = distance;
-        edge[0] = selected;
+        edge[0] = newVertexB;
         result = 1;
     }
     return result;

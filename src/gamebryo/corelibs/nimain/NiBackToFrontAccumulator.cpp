@@ -260,11 +260,11 @@ public:
 // RTTI. Appends every visible object to the accumulator's list, to be sorted back to front later.
 void RegisterObjectArray(NiBackToFrontAccumulator* accumulator, NiVisibleArray& kArray)
 {
-    uint32_t count = kArray.count;
-    for (uint32_t i = 0; i < count; ++i) {
-        NiAVObject* object = kArray.objects[i];
+    uint32_t uiQuantity = kArray.count;
+    for (uint32_t i = 0; i < uiQuantity; ++i) {
+        NiAVObject* pkObject = kArray.objects[i];
         NiTListItem* item = BSPointerAllocator_Allocate(&accumulator->allocator);
-        item->element = object;
+        item->element = pkObject;
         item->next = 0;
         item->previous = accumulator->tail;
         if (accumulator->tail) {
@@ -408,16 +408,16 @@ struct NodeQueue {
 
 void NodeQueue::NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_AddTail(void* const& element)
 {
-    QueueNode* node = BSPointerAllocator_Allocate(&count);
-    node->value = element;
-    node->next = 0;
-    node->previous = tail;
+    QueueNode* pkNode = BSPointerAllocator_Allocate(&count);
+    pkNode->value = element;
+    pkNode->next = 0;
+    pkNode->previous = tail;
     if (tail)
-        tail->next = node;
+        tail->next = pkNode;
     else
-        head = node;
+        head = pkNode;
     ++count;
-    tail = node;
+    tail = pkNode;
 }
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_AddTail
 
@@ -495,13 +495,13 @@ struct NodeList
 
 void NiTPointerListBase_RemoveAll_BSGeometry(NodeList* list)
 {
-    ListNode* node = list->head;
-    while (node)
+    ListNode* pkCurr = list->head;
+    while (pkCurr)
     {
-        ListNode* cur = node;
-        node = node->next;
-        cur->link = 0;
-        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->count), cur);
+        ListNode* pkDel = pkCurr;
+        pkCurr = pkCurr->next;
+        pkDel->link = 0;
+        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->count), pkDel);
     }
     list->count = 0;
     list->head = 0;
@@ -529,18 +529,18 @@ void BSPointerAllocator_Deallocate(uint32_t* value, ListNode* node);
 
 uint64_t NiTPointerListBase_RemoveHead_BSGeometry(Object* object)
 {
-    ListNode* node = object->first;
-    ListNode* nextNode = node->next;
+    ListNode* pkNode = object->first;
+    ListNode* nextNode = pkNode->next;
     object->first = nextNode;
     if (nextNode != NULL)
         nextNode->unknown008 = 0;
     else
         object->unknown008 = 0;
-    uint64_t result = node->unknown010;
-    node->unknown010 = 0;
-    BSPointerAllocator_Deallocate(&object->unknown010, node);
+    uint64_t element = pkNode->unknown010;
+    pkNode->unknown010 = 0;
+    BSPointerAllocator_Deallocate(&object->unknown010, pkNode);
     --object->unknown010;
-    return result;
+    return element;
 }
 }   // namespace ns_NiTPointerListBase_RemoveHead_BSGeometry
 

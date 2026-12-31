@@ -159,9 +159,9 @@ bool CheckForCollisionData(NiAVObject* pkRoot, bool bRecursive) {
     }
     if (pkRoot->IsNode()) {
         NiNode* pkNode = static_cast<NiNode*>(pkRoot);
-        uint32_t uiCount = pkNode->m_usSize;
-        for (uint32_t i = 0; i < uiCount; ++i) {
-            NiAVObject* pkChild = pkNode->m_pBase[i];
+        uint32_t uiSize = pkNode->m_usSize;
+        for (uint32_t uiI = 0; uiI < uiSize; ++uiI) {
+            NiAVObject* pkChild = pkNode->m_pBase[uiI];
             if (pkChild && CheckForCollisionData(pkChild, bRecursive)) {
                 return true;
             }
@@ -215,17 +215,17 @@ namespace NiCollisionTraversals
 
 void NiCollisionTraversals::ClearWorldVelocities(NiAVObject* pkRoot, NiPoint3& kValue)
 {
-    NiCollisionObject* pkCollision = pkRoot->m_spCollisionObject;
-    if (pkCollision)
+    NiCollisionObject* pkData = pkRoot->m_spCollisionObject;
+    if (pkData)
     {
-        pkCollision->kWorldVelocity = kValue;
-        pkCollision->kPrevWorldVelocity = kValue;
+        pkData->kWorldVelocity = kValue;
+        pkData->kPrevWorldVelocity = kValue;
     }
     if (pkRoot->IsNode())
     {
         NiNode* pkNode = (NiNode*)pkRoot;
-        unsigned int uiCount = pkNode->GetArrayCount();
-        for (unsigned int i = 0; i < uiCount; i++)
+        unsigned int uiSize = pkNode->GetArrayCount();
+        for (unsigned int i = 0; i < uiSize; i++)
         {
             NiAVObject* pkChild = pkNode->GetAt(i);
             if (pkChild)
@@ -334,11 +334,11 @@ void NiCollisionTraversals_UpdateWorldVertices(Node* pkObj)
         NiCollisionData_UpdateWorldVertices(pkObj->extra);
     if (pkObj->AsNode())
     {
-        for (uint32_t i = 0; i < pkObj->count; ++i)
+        for (uint32_t uiI = 0; uiI < pkObj->count; ++uiI)
         {
-            Node* c = pkObj->children[i];
-            if (c)
-                NiCollisionTraversals_UpdateWorldVertices(c);
+            Node* pkChild = pkObj->children[uiI];
+            if (pkChild)
+                NiCollisionTraversals_UpdateWorldVertices(pkChild);
         }
     }
 }
@@ -349,7 +349,7 @@ namespace ns_NiCollisionTraversals_DestroyWorldVertices {
 // src: FNV bhkRigidBody traversal; target direct property operation.
 struct Property{void NiCollisionData_DestroyWorldVertices();};
 struct Scene{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual Scene* AsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Scene** children;unsigned short capacity,count;};
-void NiCollisionTraversals_DestroyWorldVertices(Scene* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_DestroyWorldVertices();if(pkObj->AsNode()){for(unsigned i=0;i<pkObj->count;++i)if(pkObj->children[i])NiCollisionTraversals_DestroyWorldVertices(pkObj->children[i]);}}
+void NiCollisionTraversals_DestroyWorldVertices(Scene* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_DestroyWorldVertices();if(pkObj->AsNode()){for(unsigned uiI=0;uiI<pkObj->count;++uiI)if(pkObj->children[uiI])NiCollisionTraversals_DestroyWorldVertices(pkObj->children[uiI]);}}
 }   // namespace ns_NiCollisionTraversals_DestroyWorldVertices
 
 // @f4 0x141bdc760  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:337
@@ -362,7 +362,7 @@ namespace ns_NiCollisionTraversals_DestroyWorldNormals {
 // src: FNV bhkRigidBody traversal; target direct property operation.
 struct Property{void NiCollisionData_DestroyWorldNormals();};
 struct Scene{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual Scene* AsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Scene** children;unsigned short capacity,count;};
-void NiCollisionTraversals_DestroyWorldNormals(Scene* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_DestroyWorldNormals();if(pkObj->AsNode()){for(unsigned i=0;i<pkObj->count;++i)if(pkObj->children[i])NiCollisionTraversals_DestroyWorldNormals(pkObj->children[i]);}}
+void NiCollisionTraversals_DestroyWorldNormals(Scene* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_DestroyWorldNormals();if(pkObj->AsNode()){for(unsigned uiI=0;uiI<pkObj->count;++uiI)if(pkObj->children[uiI])NiCollisionTraversals_DestroyWorldNormals(pkObj->children[uiI]);}}
 }   // namespace ns_NiCollisionTraversals_DestroyWorldNormals
 
 // @f4 0x141bdc860  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1240
@@ -687,29 +687,29 @@ void NiCollisionTraversals_TestCollisionDataAndCollisions(float t, Record* a, Re
 
 bool NiCollisionTraversals_TestCollisions(float fDeltaTime, Record* a, Record* kRecord1)
 {
-    bool result = false;
+    bool bCollision = false;
     Shape* shapeA = a->body->m_spCollisionObject;
     Shape* shapeB = kRecord1->body->m_spCollisionObject;
     if (shapeA && shapeB)
     {
         int typeA = shapeA->type;
         int typeB = shapeB->type;
-        result = false;
+        bCollision = false;
         if (typeA == 3 || typeB == 3)
         {
-            result = true;
+            bCollision = true;
         }
-        else if (NiCollisionTraversals_TestHandleCollisions(shapeB, a, kRecord1, &result) == 1)
+        else if (NiCollisionTraversals_TestHandleCollisions(shapeB, a, kRecord1, &bCollision) == 1)
         {
-            return result;
+            return bCollision;
         }
-        NiCollisionTraversals_TestPropagateCollisions(fDeltaTime, a, kRecord1, &result);
+        NiCollisionTraversals_TestPropagateCollisions(fDeltaTime, a, kRecord1, &bCollision);
     }
     else
     {
-        NiCollisionTraversals_TestCollisionDataAndCollisions(fDeltaTime, a, kRecord1, &result);
+        NiCollisionTraversals_TestCollisionDataAndCollisions(fDeltaTime, a, kRecord1, &bCollision);
     }
-    return result;
+    return bCollision;
 }
 }   // namespace ns_NiCollisionTraversals_TestCollisions
 
@@ -769,23 +769,23 @@ namespace NiCollisionTraversals {
 // src: PDB 1.10.155 (function name, parameter names)
 int NiCollisionTraversals::TestCollisions(float fDeltaTime, Object* kRecord0, Node* kRecord1, uint8_t* bCollision)
 {
-    int value;
-    Record* record;
-    Element* element;
+    int eCollisionMode2;
+    Record* pkCD1;
+    Element* pkCD2;
     int count;
 
-    record = kRecord0->unknown010->m_spCollisionObject;
-    element = kRecord1->unknown010->unknown100;
-    if (record == 0 || element == 0)
+    pkCD1 = kRecord0->unknown010->m_spCollisionObject;
+    pkCD2 = kRecord1->unknown010->unknown100;
+    if (pkCD1 == 0 || pkCD2 == 0)
     {
         count = NiCollisionTraversals_TestCollisionDataAndCollisions(fDeltaTime, kRecord0, kRecord1, bCollision);
     }
     else
     {
-        count = record->unknown034;
-        value = element->unknown034;
+        count = pkCD1->unknown034;
+        eCollisionMode2 = pkCD2->unknown034;
         *bCollision = 0;
-        if (count == 3 || value == 3)
+        if (count == 3 || eCollisionMode2 == 3)
         {
             *bCollision = 1;
         }
@@ -882,10 +882,10 @@ namespace NiCollisionTraversals
 
 int NiCollisionTraversals::TestCollisionsForRecord0(NiNode* pkNode, float fDeltaTime, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1, bool& bCollisionSuccess)
 {
-    const unsigned int uiSize = pkNode->GetArrayCount();
-    for (unsigned int i = 0; i < uiSize; i++)
+    const unsigned int uiTotalCnt = pkNode->GetArrayCount();
+    for (unsigned int uiCnt = 0; uiCnt < uiTotalCnt; uiCnt++)
     {
-        NiAVObject* pkChild = pkNode->GetAt(i);
+        NiAVObject* pkChild = pkNode->GetAt(uiCnt);
         if (pkChild)
         {
             NiCollisionGroup::Record kNewRecord0(kRecord0.GetRoot(), pkChild, kRecord0.GetMaxDepth(), kRecord0.GetBinSize());
@@ -958,11 +958,11 @@ int TestCollisions(float time, NiCollisionGroup::Record& record0, NiCollisionGro
 int TestCollisionsForRecord1(NiNode* pkNode, float fDeltaTime, NiCollisionGroup::Record& kRecord0,
                              NiCollisionGroup::Record& kRecord1, bool& bCollisionSuccess)
 {
-    const unsigned int count = pkNode->GetArrayCount();
-    for (unsigned int index = 0; index < count; ++index) {
-        NiAVObject* child = pkNode->GetAt(index);
-        if (child) {
-            NiCollisionGroup::Record kNewRecord1(kRecord1.m_pkRoot, child, kRecord1.m_iDepth, kRecord1.m_iMaxDepth);
+    const unsigned int uiTotalCnt = pkNode->GetArrayCount();
+    for (unsigned int uiCnt = 0; uiCnt < uiTotalCnt; ++uiCnt) {
+        NiAVObject* pkChild = pkNode->GetAt(uiCnt);
+        if (pkChild) {
+            NiCollisionGroup::Record kNewRecord1(kRecord1.m_pkRoot, pkChild, kRecord1.m_iDepth, kRecord1.m_iMaxDepth);
             if (TestCollisions(fDeltaTime, kRecord0, kNewRecord1, bCollisionSuccess) == 1)
                 return 1;
         }
@@ -1423,13 +1423,13 @@ int FindCollisionDataAndCollisions(float,Record&,Record&);
 int PropagateCollisions(float,Record&,Record&,bool);
 int HandleCollisions(float,Record&,Record&,NiCollisionGroup::Intersect&,bool&);
 int FindCollisions(float fDeltaTime,Record& kRecord0,Record& kRecord1) {
-    NiCollisionData* first = kRecord0.object->collision;
-    NiCollisionData* second = kRecord1.object->collision;
-    if (!first || !second) return FindCollisionDataAndCollisions(fDeltaTime,kRecord0,kRecord1);
-    int mode0 = first->mode;
-    int mode1 = second->mode;
+    NiCollisionData* pkCD1 = kRecord0.object->collision;
+    NiCollisionData* pkCD2 = kRecord1.object->collision;
+    if (!pkCD1 || !pkCD2) return FindCollisionDataAndCollisions(fDeltaTime,kRecord0,kRecord1);
+    int eCollisionMode1 = pkCD1->mode;
+    int eCollisionMode2 = pkCD2->mode;
     bool bCollision = false;
-    if (mode0 == 3 || mode1 == 3) {
+    if (eCollisionMode1 == 3 || eCollisionMode2 == 3) {
         bCollision = true;
     } else {
         NiCollisionGroup::Intersect kIntr;
@@ -1491,9 +1491,9 @@ namespace NiCollisionTraversals
 // src: PC_PDB_2019 0x141bdd5a0
 int NiCollisionTraversals::FindCollisionsForRecord0(NiNode* pkNode, float fDeltaTime, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1)
 {
-    uint32_t count = pkNode->m_kChildren.uSize;
-    uint32_t index = 0;
-    if (count != 0)
+    uint32_t uiTotalCnt = pkNode->m_kChildren.uSize;
+    uint32_t uiCnt = 0;
+    if (uiTotalCnt != 0)
     {
         size_t offset = 0;
         do
@@ -1514,9 +1514,9 @@ int NiCollisionTraversals::FindCollisionsForRecord0(NiNode* pkNode, float fDelta
                     return 1;
                 }
             }
-            ++index;
+            ++uiCnt;
             offset += 8;
-        } while (index < count);
+        } while (uiCnt < uiTotalCnt);
     }
     return 0;
 }
@@ -1577,9 +1577,9 @@ int FindCollisionsForRecord1(NiNode* pkNode, float fDeltaTime,
                              NiCollisionGroup::Record* kRecord0,
                              NiCollisionGroup::Record* kRecord1)
 {
-    unsigned int usSize = pkNode->m_kChildren.m_usSize;
-    for (unsigned int i = 0; i < usSize; ++i) {
-        NiAVObject* pkChild = pkNode->m_kChildren.m_pBase[i].m_pObject;
+    unsigned int uiTotalCnt = pkNode->m_kChildren.m_usSize;
+    for (unsigned int uiCnt = 0; uiCnt < uiTotalCnt; ++uiCnt) {
+        NiAVObject* pkChild = pkNode->m_kChildren.m_pBase[uiCnt].m_pObject;
         if (pkChild != nullptr) {
             NiCollisionGroup::Record kNewRecord1;
             kNewRecord1.m_pkRoot = kRecord1->m_pkRoot;
@@ -2182,20 +2182,20 @@ namespace NiCollisionTraversals
 // src: PC_PDB_2019 0x141bddf30
 int NiCollisionTraversals::Find_OBBvsTRI(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1, bool& bCollision)
 {
-    NiCollisionData* pkData1 = NiGetCollisionData(pkObj1);
-    NiCollisionData* pkData2 = NiGetCollisionData(pkObj2);
+    NiCollisionData* pkCD1 = NiGetCollisionData(pkObj1);
+    NiCollisionData* pkCD2 = NiGetCollisionData(pkObj2);
 
-    if (!pkData1->GetWorldVertices())
-        pkData1->CreateWorldVertices();
-    if (!pkData2->GetWorldVertices())
-        pkData2->CreateWorldVertices();
-    pkData1->UpdateWorldVertices();
-    pkData2->UpdateWorldVertices();
+    if (!pkCD1->GetWorldVertices())
+        pkCD1->CreateWorldVertices();
+    if (!pkCD2->GetWorldVertices())
+        pkCD2->CreateWorldVertices();
+    pkCD1->UpdateWorldVertices();
+    pkCD2->UpdateWorldVertices();
 
-    pkData1->CreateOBB(kRecord0.GetBinSize());
-    pkData2->CreateOBB(kRecord1.GetBinSize());
+    pkCD1->CreateOBB(kRecord0.GetBinSize());
+    pkCD2->CreateOBB(kRecord1.GetBinSize());
 
-    return pkData1->FindOBBCollisions(fDeltaTime, pkData2, kRecord0.GetRoot(), kRecord1.GetRoot(), kRecord0.GetAVObject(), kRecord1.GetAVObject(), kRecord0.GetMaxDepth(), kRecord1.GetMaxDepth(), bCollision);
+    return pkCD1->FindOBBCollisions(fDeltaTime, pkCD2, kRecord0.GetRoot(), kRecord1.GetRoot(), kRecord0.GetAVObject(), kRecord1.GetAVObject(), kRecord0.GetMaxDepth(), kRecord1.GetMaxDepth(), bCollision);
 }
 }   // namespace ns_NiCollisionTraversals_Find_OBBvsOBB
 
@@ -2270,20 +2270,20 @@ namespace NiCollisionTraversals
 // src: PC_PDB_2019 0x141bde020
 int NiCollisionTraversals::Find_OBBvsTRI(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1, bool& bCollision)
 {
-    NiCollisionData* pkData1 = NiGetCollisionData(pkObj1);
-    NiCollisionData* pkData2 = NiGetCollisionData(pkObj2);
+    NiCollisionData* pkCD1 = NiGetCollisionData(pkObj1);
+    NiCollisionData* pkCD2 = NiGetCollisionData(pkObj2);
 
-    if (!pkData1->GetWorldVertices())
-        pkData1->NiCollisionData_CreateWorldVertices();
-    if (!pkData2->GetWorldVertices())
-        pkData2->NiCollisionData_CreateWorldVertices();
-    pkData1->NiCollisionData_UpdateWorldVertices();
-    pkData2->NiCollisionData_UpdateWorldVertices();
+    if (!pkCD1->GetWorldVertices())
+        pkCD1->NiCollisionData_CreateWorldVertices();
+    if (!pkCD2->GetWorldVertices())
+        pkCD2->NiCollisionData_CreateWorldVertices();
+    pkCD1->NiCollisionData_UpdateWorldVertices();
+    pkCD2->NiCollisionData_UpdateWorldVertices();
 
-    pkData1->CreateOBB(kRecord0.GetBinSize());
-    pkData2->CreateOBB(kRecord1.GetBinSize());
+    pkCD1->CreateOBB(kRecord0.GetBinSize());
+    pkCD2->CreateOBB(kRecord1.GetBinSize());
 
-    return pkData1->FindOBBCollisions(fDeltaTime, pkData2, kRecord0.GetRoot(), kRecord1.GetRoot(), kRecord0.GetAVObject(), kRecord1.GetAVObject(), kRecord0.GetMaxDepth(), kRecord1.GetMaxDepth(), bCollision);
+    return pkCD1->FindOBBCollisions(fDeltaTime, pkCD2, kRecord0.GetRoot(), kRecord1.GetRoot(), kRecord0.GetAVObject(), kRecord1.GetAVObject(), kRecord0.GetMaxDepth(), kRecord1.GetMaxDepth(), bCollision);
 }
 }   // namespace ns_NiCollisionTraversals_Find_OBBvsTRI
 
@@ -2368,18 +2368,18 @@ namespace NiCollisionTraversals
                       NiCollisionGroup::Record& kRecord1, bool bNormals, NiCollisionGroup::Intersect& kIntr,
                       bool& bCollision)
     {
-        NiCollisionData* firstData = static_cast<NiCollisionData*>(pkObj1->GetCollisionObject());
-        NiCollisionData* secondData = static_cast<NiCollisionData*>(pkObj2->GetCollisionObject());
+        NiCollisionData* pkCD1 = static_cast<NiCollisionData*>(pkObj1->GetCollisionObject());
+        NiCollisionData* pkCD2 = static_cast<NiCollisionData*>(pkObj2->GetCollisionObject());
 
-        if (firstData->GetWorldVertices() && secondData->GetWorldVertices())
+        if (pkCD1->GetWorldVertices() && pkCD2->GetWorldVertices())
         {
-            NiCollisionData_UpdateWorldVertices(firstData);
-            NiCollisionData_UpdateWorldVertices(secondData);
+            NiCollisionData_UpdateWorldVertices(pkCD1);
+            NiCollisionData_UpdateWorldVertices(pkCD2);
 
-            firstData->CreateOBB(kRecord0.GetBinSize());
-            secondData->CreateOBB(kRecord1.GetBinSize());
+            pkCD1->CreateOBB(kRecord0.GetBinSize());
+            pkCD2->CreateOBB(kRecord1.GetBinSize());
 
-            return firstData->FindOBBCollisions(fDeltaTime, secondData, kRecord0.GetRoot(), kRecord1.GetRoot(),
+            return pkCD1->FindOBBCollisions(fDeltaTime, pkCD2, kRecord0.GetRoot(), kRecord1.GetRoot(),
                                                 kRecord0.GetAVObject(), kRecord1.GetAVObject(),
                                                 kRecord0.GetMaxDepth(), kRecord1.GetMaxDepth(), bCollision);
         }
@@ -2431,22 +2431,22 @@ namespace NiCollisionTraversals {
 // src: PDB 1.10.155 (function name, parameter names, class names)
 int NiCollisionTraversals::Find_TRIvsTRI(float fDeltaTime, NiAVObject* pkObj1, Entry* pkObj2, bool bNormals, void* kIntr, void* bCollision)
 {
-    Node* node;
-    Item* item;
+    Node* pkCD1;
+    Item* pkCD2;
     int value;
 
-    node = pkObj1->m_spCollisionObject_m_pObject;
-    item = pkObj2->unknown100;
-    if (node->unknown060 == 0)
+    pkCD1 = pkObj1->m_spCollisionObject_m_pObject;
+    pkCD2 = pkObj2->unknown100;
+    if (pkCD1->unknown060 == 0)
     {
-        NiCollisionData_CreateWorldVertices(node);
+        NiCollisionData_CreateWorldVertices(pkCD1);
     }
-    if (item->unknown060 == 0)
+    if (pkCD2->unknown060 == 0)
     {
-        NiCollisionData_CreateWorldVertices(item);
+        NiCollisionData_CreateWorldVertices(pkCD2);
     }
-    NiCollisionData_UpdateWorldVertices(node);
-    NiCollisionData_UpdateWorldVertices(item);
+    NiCollisionData_UpdateWorldVertices(pkCD1);
+    NiCollisionData_UpdateWorldVertices(pkCD2);
     value = NiCollisionUtils_TriTriFindIntersect(fDeltaTime, pkObj1, pkObj2, true, kIntr, bCollision);
     return value;
 }
@@ -2556,8 +2556,8 @@ bool NiCollisionUtils_BoundingVolumeTestIntersect(float time, NiAVObject* bodyA,
 int NiCollisionTraversals_Test_NIBOUNDvsNIBOUND(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, bool* bCollision) {
     if (NiCollisionUtils_BoundingVolumeTestIntersect(fDeltaTime, pkObj1, pkObj2)) {
         *bCollision = true;
-        CollisionState* state = pkObj1->GetState();
-        if (state->NiCollisionData_TestCollisionProcessing(state->GetLayer(), pkObj2->GetState()->GetLayer()) == 1)
+        CollisionState* pkCD1 = pkObj1->GetState();
+        if (pkCD1->NiCollisionData_TestCollisionProcessing(pkCD1->GetLayer(), pkObj2->GetState()->GetLayer()) == 1)
             return 1;
     }
     return 0;
@@ -2607,21 +2607,21 @@ namespace NiCollisionTraversals
 	// src: PC_PDB_2019 0x141bde3e0
 	bool Test_OBBvsOBB(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1)
 	{
-		NiCollisionData* pkData0 = pkObj1->m_spCollisionObject;
-		NiCollisionData* pkData1 = pkObj2->m_spCollisionObject;
-		if (!pkData0->m_pkModelData)
-			pkData0->NiCollisionData_CreateWorldVertices();
-		if (!pkData1->m_pkModelData)
-			pkData1->NiCollisionData_CreateWorldVertices();
-		pkData0->NiCollisionData_UpdateWorldVertices();
-		pkData1->NiCollisionData_UpdateWorldVertices();
-		pkData0->CreateOBB(kRecord0.m_iBinaryOBBLevel);
-		pkData1->CreateOBB(kRecord1.m_iBinaryOBBLevel);
+		NiCollisionData* pkCD1 = pkObj1->m_spCollisionObject;
+		NiCollisionData* pkCD2 = pkObj2->m_spCollisionObject;
+		if (!pkCD1->m_pkModelData)
+			pkCD1->NiCollisionData_CreateWorldVertices();
+		if (!pkCD2->m_pkModelData)
+			pkCD2->NiCollisionData_CreateWorldVertices();
+		pkCD1->NiCollisionData_UpdateWorldVertices();
+		pkCD2->NiCollisionData_UpdateWorldVertices();
+		pkCD1->CreateOBB(kRecord0.m_iBinaryOBBLevel);
+		pkCD2->CreateOBB(kRecord1.m_iBinaryOBBLevel);
 		NiAVObject* pkRoot0 = kRecord0.m_pkRoot;
 		NiAVObject* pkRoot1 = kRecord1.m_pkRoot;
 		const int iDepth0 = kRecord0.m_iMaxDepth;
 		const int iDepth1 = kRecord1.m_iMaxDepth;
-		return pkData0->TestOBBCollisions(fDeltaTime, pkData1, pkRoot0, pkRoot1, iDepth0, iDepth1);
+		return pkCD1->TestOBBCollisions(fDeltaTime, pkCD2, pkRoot0, pkRoot1, iDepth0, iDepth1);
 	}
 }
 }   // namespace ns_NiCollisionTraversals_Test_OBBvsOBB
@@ -2636,30 +2636,30 @@ void NiCollisionData_CreateOBB(uint8_t*, int32_t);
 
 bool NiCollisionTraversals_Test_OBBvsTRI(float fDeltaTime, uint8_t* pkObj1, uint8_t* pkObj2, uint8_t* kRecord0, uint8_t* kRecord1)
 {
-    uint64_t t0;
-    uint64_t t1;
+    uint64_t pkCD1;
+    uint64_t pkCD2;
     uint32_t t2;
     uint32_t t3;
     uint64_t t4;
     uint64_t t5;
     bool testOBBCollisions;
-    t0 = *(uint64_t *)&((fields::NiAVObject *)pkObj1)->m_spCollisionObject_m_pObject;
-    t1 = *(uint64_t *)&((fields::NiAVObject *)pkObj2)->m_spCollisionObject_m_pObject;
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x60) == (uint64_t)0)) {
-        NiCollisionData_CreateWorldVertices(t0);
+    pkCD1 = *(uint64_t *)&((fields::NiAVObject *)pkObj1)->m_spCollisionObject_m_pObject;
+    pkCD2 = *(uint64_t *)&((fields::NiAVObject *)pkObj2)->m_spCollisionObject_m_pObject;
+    if ((*(uint64_t*)((uint8_t*)(uint8_t*)pkCD1 + 0x60) == (uint64_t)0)) {
+        NiCollisionData_CreateWorldVertices(pkCD1);
     }
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x60) == (uint64_t)0)) {
-        NiCollisionData_CreateWorldVertices(t1);
+    if ((*(uint64_t*)((uint8_t*)(uint8_t*)pkCD2 + 0x60) == (uint64_t)0)) {
+        NiCollisionData_CreateWorldVertices(pkCD2);
     }
-    NiCollisionData_UpdateWorldVertices(t0);
-    NiCollisionData_UpdateWorldVertices(t1);
-    NiCollisionData_CreateOBB((uint8_t*)t0, (int32_t)*(uint32_t*)(kRecord0 + 0x1c));
-    NiCollisionData_CreateOBB((uint8_t*)t1, (int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x1c));
+    NiCollisionData_UpdateWorldVertices(pkCD1);
+    NiCollisionData_UpdateWorldVertices(pkCD2);
+    NiCollisionData_CreateOBB((uint8_t*)pkCD1, (int32_t)*(uint32_t*)(kRecord0 + 0x1c));
+    NiCollisionData_CreateOBB((uint8_t*)pkCD2, (int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x1c));
     t2 = *(uint32_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x18);
     t3 = *(uint32_t*)(kRecord0 + 0x18);
     t4 = *(uint64_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x10);
     t5 = *(uint64_t*)(kRecord0 + 0x10);
-    testOBBCollisions = NiCollisionData_TestOBBCollisions((uint8_t*)t0, fDeltaTime, (uint8_t*)t1, (uint8_t*)t5, (uint8_t*)t4, (int32_t)t3, (int32_t)t2);
+    testOBBCollisions = NiCollisionData_TestOBBCollisions((uint8_t*)pkCD1, fDeltaTime, (uint8_t*)pkCD2, (uint8_t*)t5, (uint8_t*)t4, (int32_t)t3, (int32_t)t2);
     return testOBBCollisions;
 }
 
@@ -2693,22 +2693,22 @@ int TestIntersection(float fDeltaTime, CollisionSource* pkObj1,
                       CollisionSource* pkObj2, TransformParams* kRecord0,
                       TransformParams* kRecord1, ExtraParams* bCollision)
 {
-    CollisionObject* objectA = pkObj1->m_object;
-    CollisionObject* objectB = pkObj2->m_object;
+    CollisionObject* pkCD1 = pkObj1->m_object;
+    CollisionObject* pkCD2 = pkObj2->m_object;
 
-    if (objectA->m_field60 == 0 || objectB->m_field60 == 0)
+    if (pkCD1->m_field60 == 0 || pkCD2->m_field60 == 0)
         return NiCollisionUtils_TriToBndVolTestIntersect(fDeltaTime, pkObj1, pkObj2, bCollision);
 
-    NiCollisionData_UpdateWorldVertices(objectA);
-    NiCollisionData_UpdateWorldVertices(objectB);
-    NiCollisionData_CreateOBB(objectA, kRecord0->m_field1c);
-    NiCollisionData_CreateOBB(objectB, kRecord1->m_field1c);
+    NiCollisionData_UpdateWorldVertices(pkCD1);
+    NiCollisionData_UpdateWorldVertices(pkCD2);
+    NiCollisionData_CreateOBB(pkCD1, kRecord0->m_field1c);
+    NiCollisionData_CreateOBB(pkCD2, kRecord1->m_field1c);
 
     void* firstData = kRecord0->m_field10;
     void* secondData = kRecord1->m_field10;
     uint32_t firstExtra = kRecord0->m_field18;
     uint32_t secondExtra = kRecord1->m_field18;
-    return NiCollisionData_TestOBBCollisions(objectA, fDeltaTime, objectB, firstData, secondData,
+    return NiCollisionData_TestOBBCollisions(pkCD1, fDeltaTime, pkCD2, firstData, secondData,
                          firstExtra, secondExtra);
 }
 }   // namespace ns_NiCollisionTraversals_Test_OBBvsABV
@@ -2750,18 +2750,18 @@ void NiCollisionUtils_TriTriTestIntersect(float, NiAVObject*, Arg2*, unsigned __
 
 void NiCollisionTraversals_Test_TRIvsTRI(float fDeltaTime, NiAVObject* pkObj1, Arg2* pkObj2, unsigned __int64 bCollision)
 {
-	Type1_100* p1002 = pkObj1->p100;
-	Type3_100* p1003 = pkObj2->p100;
+	Type1_100* pkCD1 = pkObj1->p100;
+	Type3_100* pkCD2 = pkObj2->p100;
 	if (!pkObj1->p100->u60)
 	{
-	NiCollisionData_CreateWorldVertices(p1002);
+	NiCollisionData_CreateWorldVertices(pkCD1);
 	}
-	if (!p1003->u60)
+	if (!pkCD2->u60)
 	{
-	NiCollisionData_CreateWorldVertices(p1003);
+	NiCollisionData_CreateWorldVertices(pkCD2);
 	}
-	NiCollisionData_UpdateWorldVertices(p1002);
-	NiCollisionData_UpdateWorldVertices(p1003);
+	NiCollisionData_UpdateWorldVertices(pkCD1);
+	NiCollisionData_UpdateWorldVertices(pkCD2);
 	NiCollisionUtils_TriTriTestIntersect(fDeltaTime, pkObj1, pkObj2, bCollision);
 }
 }   // namespace ns_NiCollisionTraversals_Test_TRIvsTRI
@@ -2814,11 +2814,11 @@ namespace NiCollisionTraversals {
 // src: PDB 1.10.155 (function name, parameter names, class names)
 int NiCollisionTraversals::Test_ABVvsABV(float fDeltaTime, NiAVObject* pkObj1, Node* pkObj2, uint8_t* bCollision)
 {
-    bool flag;
+    bool bResult;
     int value;
 
-    flag = NiCollisionUtils_BoundingVolumeTestIntersect(fDeltaTime, pkObj1, pkObj2);
-    if (flag)
+    bResult = NiCollisionUtils_BoundingVolumeTestIntersect(fDeltaTime, pkObj1, pkObj2);
+    if (bResult)
     {
         *bCollision = 1;
         value = NiCollisionData_TestCollisionProcessing(pkObj1->m_spCollisionObject_m_pObject, pkObj1->m_spCollisionObject_m_pObject->unknown030, pkObj2->unknown100->unknown030);
@@ -3006,7 +3006,7 @@ struct NiCollisionTraversals  // src: PC_PDB_2019 0x141bde960
 bool NiCollisionTraversals::FindIntersectionsSwitchNode(const NiPoint3& kOrigin, const NiPoint3& kDir,
                                                         NiPick& kPick, NiSwitchNode* pkSwitch)
 {
-    bool found = false;
+    bool bFound = false;
 
     if (pkSwitch->m_iIndex >= 0)
     {
@@ -3014,15 +3014,15 @@ bool NiCollisionTraversals::FindIntersectionsSwitchNode(const NiPoint3& kOrigin,
             kPick.m_pickResults.m_uiValidResults != 0)
             return true;
 
-        NiAVObject* pkActiveChild = NiSwitchNode_GetActiveChild(pkSwitch);
-        if (pkActiveChild != nullptr)
+        NiAVObject* pkChild = NiSwitchNode_GetActiveChild(pkSwitch);
+        if (pkChild != nullptr)
         {
-            if (NiCollisionTraversals_FindIntersections(kOrigin, kDir, kPick, pkActiveChild) != 0)
-                found = true;
+            if (NiCollisionTraversals_FindIntersections(kOrigin, kDir, kPick, pkChild) != 0)
+                bFound = true;
         }
     }
 
-    return found;
+    return bFound;
 }
 }   // namespace ns_NiCollisionTraversals_FindIntersectionsSwitchNode
 

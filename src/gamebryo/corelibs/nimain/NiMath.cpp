@@ -11,14 +11,14 @@ float NiFastATan2(float fY, float fX)
     if (fX == 0.0f && fY == 0.0f) {
         return 0.0f;
     }
-    float base = 0.0f;
+    float fOffset = 0.0f;
     float ratio;
     if (fabsf(fY) > fabsf(fX)) {
         ratio = fX / fY;
         if (ratio > 0.0f) {
-            base = NI_HALF_PI_NiMath;
+            fOffset = NI_HALF_PI_NiMath;
         } else if (ratio < 0.0f) {
-            base = -NI_HALF_PI_NiMath;
+            fOffset = -NI_HALF_PI_NiMath;
         } else {
             return fY > 0.0f ? NI_HALF_PI_NiMath : -NI_HALF_PI_NiMath;
         }
@@ -28,10 +28,10 @@ float NiFastATan2(float fY, float fX)
             return fX > 0.0f ? 0.0f : 3.14159274f;
         }
     }
-    float square = ratio * ratio;
-    float result = ((((square * 0.0208351f - 0.085133f) * square + 0.180141f) * square - 0.3302995f) * square + 0.999866f) * ratio;
-    if (base != 0.0f) {
-        result = base - result;
+    float fZ2 = ratio * ratio;
+    float result = ((((fZ2 * 0.0208351f - 0.085133f) * fZ2 + 0.180141f) * fZ2 - 0.3302995f) * fZ2 + 0.999866f) * ratio;
+    if (fOffset != 0.0f) {
+        result = fOffset - result;
     }
     if (fY < 0.0f && fX < 0.0f) {
         result += -3.14159274f;

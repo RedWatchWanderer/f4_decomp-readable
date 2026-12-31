@@ -121,11 +121,11 @@ extern "C" void BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(voi
 
 extern "C" void BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty(NiNode* apNode, BSMaterialObject* apMaterial)
 {
-    void* res = BSFadeNode_FindParentFadeNode(apNode);
-    if (res != nullptr) {
+    void* pfn = BSFadeNode_FindParentFadeNode(apNode);
+    if (pfn != nullptr) {
         void* processShaderPropertyFunctor[2];
         processShaderPropertyFunctor[0] = apMaterial;
-        processShaderPropertyFunctor[1] = res;
+        processShaderPropertyFunctor[1] = pfn;
         BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(apNode, processShaderPropertyFunctor);
     }
 }
@@ -137,8 +137,8 @@ void* BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(void* object, S
 // Calls BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData with a scratch output it does not read back.
 void* BSMultiIndexTriShapeUtils_ClearMultiIndexData(void* object)
 {
-    Scratch scratch;
-    return BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(object, &scratch);
+    Scratch clearDataFunctor;
+    return BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(object, &clearDataFunctor);
 }
 
 // @f4 0x142841930  bsshader/BSMultiIndexTriShapeUtils.cpp:35
@@ -231,12 +231,12 @@ unsigned int VectorToHash(const NiPoint3& arVector, float afThreshold)
     float fy = arVector.y * 0.5f + 0.5f;
     float fz = arVector.z * 0.5f + 0.5f;
 
-    unsigned int x = static_cast<unsigned int>(static_cast<int>(FastFloor(fx * 63.0f)));
-    unsigned int y = static_cast<unsigned int>(static_cast<int>(FastFloor(fy * 63.0f)));
-    unsigned int z = static_cast<unsigned int>(static_cast<int>(FastFloor(fz * 63.0f)));
+    unsigned int uix = static_cast<unsigned int>(static_cast<int>(FastFloor(fx * 63.0f)));
+    unsigned int uiy = static_cast<unsigned int>(static_cast<int>(FastFloor(fy * 63.0f)));
+    unsigned int uiz = static_cast<unsigned int>(static_cast<int>(FastFloor(fz * 63.0f)));
     unsigned int w = static_cast<unsigned int>(static_cast<int>(FastFloor(afThreshold)));
 
-    return (((((w << 6) | z) << 6) | y) << 6) | x;
+    return (((((w << 6) | uiz) << 6) | uiy) << 6) | uix;
 }
 
 } // namespace BSMultiIndexTriShapeUtils
@@ -635,21 +635,21 @@ int BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_operator_call(void* 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_DoProcessMultiIndexProjection(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            econtrol = BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->AsNode()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_DoProcessMultiIndexProjection(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_DoProcessMultiIndexProjection(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_DoProcessMultiIndexProjection
 
@@ -685,21 +685,21 @@ int BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call(void* visito
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            econtrol = BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->AsNode()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty
 
@@ -721,16 +721,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSMultiIndexTriShape_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

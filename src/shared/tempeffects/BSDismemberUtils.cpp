@@ -2054,17 +2054,17 @@ extern uint64_t FixedStrings_strSkinnedDecalNode;
 
 uint32_t BSDismemberUtils_lambda_7f50d6b8_operator_call(uint64_t self, uint64_t apGeometry)
 {
-    const uint64_t callResult191 = reinterpret_cast<NiObject*>(apGeometry)->IsSubIndexTriShape();
-    if (!(callResult191 == 0)) {
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(callResult191 + 0x28);
+    const uint64_t psitri = reinterpret_cast<NiObject*>(apGeometry)->IsSubIndexTriShape();
+    if (!(psitri == 0)) {
+        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(psitri + 0x28);
         const uint64_t value341 = FixedStrings_strSkinnedDecalNode;
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value301 + 0x10);
         if (!(value411 == value341)) {
             const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self);
             const uint64_t callResult501 = BSTObjectArena_Reserve_BSSubIndexTriShape(value471, value341, value301);
             if (!(callResult501 == 0)) {
-                *reinterpret_cast<uint64_t*>(callResult501) = callResult191;
-                _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult191)->value);
+                *reinterpret_cast<uint64_t*>(callResult501) = psitri;
+                _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(psitri)->value);
             }
         }
     }
@@ -2144,13 +2144,13 @@ struct InterlockedWord4At8 {
 
 uint32_t BSDismemberUtils_lambda_40041bb6_operator_call(uint64_t self, uint64_t apGeometry)
 {
-    const uint64_t callResult191 = reinterpret_cast<NiObject*>(apGeometry)->IsSubIndexTriShape();
-    if (!(callResult191 == 0)) {
+    const uint64_t psitri = reinterpret_cast<NiObject*>(apGeometry)->IsSubIndexTriShape();
+    if (!(psitri == 0)) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult331 = BSTObjectArena_Reserve_BSSubIndexTriShape(value301);
         if (!(callResult331 == 0)) {
-            *reinterpret_cast<uint64_t*>(callResult331) = callResult191;
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult191)->value);
+            *reinterpret_cast<uint64_t*>(callResult331) = psitri;
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(psitri)->value);
         }
     }
     return BSVisit::Continue;
@@ -5803,10 +5803,10 @@ struct BSGeometrySegmentSharedData
 void BSGeometrySegmentSharedData::BSGeometrySegmentSharedData_ClearValidCutOffsets()
 {
     // Reset the cached values while retaining the first two fields of each record.
-    for (uint32_t index = 0; index < uiTotalNumSegments; ++index)
+    for (uint32_t i = 0; i < uiTotalNumSegments; ++i)
     {
         const size_t valuesPerRecord = 10;
-        const size_t start = static_cast<size_t>(index) * valuesPerRecord;
+        const size_t start = static_cast<size_t>(i) * valuesPerRecord;
         pPerSegmentSharedData[start + 2] = FLT_MAX;
         pPerSegmentSharedData[start + 3] = FLT_MAX;
         pPerSegmentSharedData[start + 4] = FLT_MAX;
@@ -5831,8 +5831,8 @@ bool NiPoint3A::CloseEnough(const NiPoint3A& aptOther, float afDelta)
     __m128 z = _mm_setzero_ps();
     __m128 d = _mm_sub_ps(av, _mm_load_ps(&aptOther.x));
     __m128 ad = _mm_max_ps(_mm_sub_ps(z, d), d);
-    __m128 e = _mm_set1_ps(afDelta);
-    __m128 c = _mm_cmple_ps(ad, e);
+    __m128 v1 = _mm_set1_ps(afDelta);
+    __m128 c = _mm_cmple_ps(ad, v1);
     return (_mm_movemask_ps(c) & 7) == 7;
 }
 }   // namespace ns_NiPoint3A_CloseEnough
@@ -5843,12 +5843,12 @@ struct LocalS { char pad0[0x1000]; char* buf; char pad1008[2]; uint16_t size; };
 void BSStringT_char_4096_FixedLengthMemoryManagementPol_CopyFrom(LocalS* self, size_t auiDestOffset, char* apSrcStart, size_t auiElemCount)
 {
     uint64_t avail = (uint64_t)self->size - auiDestOffset;
-    uint64_t n = avail < auiElemCount ? avail : auiElemCount;
-    char* src = self->buf + auiDestOffset;
-    if (apSrcStart + auiElemCount > src && self->buf + n > apSrcStart)
-        memmove_s(src, n, apSrcStart, auiElemCount);
+    uint64_t uidestElem = avail < auiElemCount ? avail : auiElemCount;
+    char* pdestStart = self->buf + auiDestOffset;
+    if (apSrcStart + auiElemCount > pdestStart && self->buf + uidestElem > apSrcStart)
+        memmove_s(pdestStart, uidestElem, apSrcStart, auiElemCount);
     else
-        memcpy_s(src, n, apSrcStart, auiElemCount);
+        memcpy_s(pdestStart, uidestElem, apSrcStart, auiElemCount);
 }
 }   // namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_CopyFrom
 
@@ -6095,10 +6095,10 @@ __m128 DirectX_Internal_PermuteHelper_224_0_1_0_0_Permute(V4a* v1, V4a* v2)
 {
     __m128 vb0 = _mm_load_ps(&v2->x);
     __m128 va0 = _mm_load_ps(&v1->x);
-    __m128 vb = _mm_shuffle_ps(vb0, vb0, 0xe0);
-    __m128 va = _mm_shuffle_ps(va0, va0, 0xe0);
+    __m128 shuffled2 = _mm_shuffle_ps(vb0, vb0, 0xe0);
+    __m128 shuffled1 = _mm_shuffle_ps(va0, va0, 0xe0);
     __m128 m = DirectX_Internal_PermuteHelper_224_0_1_0_0_Permute_selectMask;
-    __m128 r = _mm_or_ps(_mm_and_ps(vb, m), _mm_andnot_ps(m, va));
+    __m128 r = _mm_or_ps(_mm_and_ps(shuffled2, m), _mm_andnot_ps(m, shuffled1));
     return r;
 }
 }   // namespace ns_DirectX_Internal_PermuteHelper_224_0_1_0_0_Permute

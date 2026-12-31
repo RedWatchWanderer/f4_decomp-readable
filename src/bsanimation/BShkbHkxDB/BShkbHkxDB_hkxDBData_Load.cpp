@@ -68,12 +68,12 @@ public:
 void BShkbHkxDB::hkxDBData::Load(const void* apPackfileData, int aiDataSize)
 {
     const hkTypeInfoRegistry* typeRegistry = hkBuiltinTypeRegistry::getInstance().getTypeInfoRegistry();
-    hkResource* resource = hkNativePackfileUtils::load(apPackfileData, aiDataSize, typeRegistry);
-    if (resource) {
-        hkRootLevelContainer* root = resource->getContents<hkRootLevelContainer>();
-        if (root) {
-            m_resources.pushBack(resource);
-            m_root = root;
+    hkResource* presource = hkNativePackfileUtils::load(apPackfileData, aiDataSize, typeRegistry);
+    if (presource) {
+        hkRootLevelContainer* pcontents = presource->getContents<hkRootLevelContainer>();
+        if (pcontents) {
+            m_resources.pushBack(presource);
+            m_root = pcontents;
         }
     }
 }

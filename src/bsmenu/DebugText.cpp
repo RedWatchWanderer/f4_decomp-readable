@@ -338,9 +338,9 @@ uint32_t DebugText_VAPrintLine(DebugText* text, int aeLocation, uint32_t aeJusti
 {
     char string[256];
     _vsnprintf(string, sizeof(string), apFormatString, aArgs);
-    uint32_t id = DebugText_Print(text, string, (float)text->lineX[aeLocation], (float)text->lineY[aeLocation], aeJustify, -1, -1.0f, 0, apColor);
+    uint32_t iret = DebugText_Print(text, string, (float)text->lineX[aeLocation], (float)text->lineY[aeLocation], aeJustify, -1, -1.0f, 0, apColor);
     text->lineY[aeLocation] += text->iFontHeight;
-    return id;
+    return iret;
 }
 }   // namespace ns_DebugText_VAPrintLine
 
@@ -546,11 +546,11 @@ void DebugText::SetColor(DebugTextData& text, const NiColorA* apColor)
                              static_cast<float>(xDebugTextColor_uValue_str.value & 0xFF) * normalize);
     }
     const float scale = 255.0f;
-    const Scaleform::Render::Color packed(static_cast<unsigned int>(text.color.r * scale),
+    const Scaleform::Render::Color color(static_cast<unsigned int>(text.color.r * scale),
                                           static_cast<unsigned int>(text.color.g * scale),
                                           static_cast<unsigned int>(text.color.b * scale),
                                           static_cast<unsigned int>(text.color.a * scale));
-    text.drawText->SetColor(packed, 0, size_t(-1));
+    text.drawText->SetColor(color, 0, size_t(-1));
 }
 }   // namespace ns_DebugText_SetColor
 
@@ -568,14 +568,14 @@ extern "C" void DebugText_ClearFloatingText_NiAVObject(Cls* self, uint32_t value
     if (self == nullptr) {
         return;
     }
-    void* result = reinterpret_cast<void*(*)(Cls*)>(self->vtable[4])(self);
-    if (result == nullptr) {
-        result = self->ptr28;
-        if (result == nullptr) {
+    void* pnode = reinterpret_cast<void*(*)(Cls*)>(self->vtable[4])(self);
+    if (pnode == nullptr) {
+        pnode = self->ptr28;
+        if (pnode == nullptr) {
             return;
         }
     }
-    DebugText_ClearFloatingText_NiNode(result, value);
+    DebugText_ClearFloatingText_NiNode(pnode, value);
 }
 
 // @f4 0x14211bc70  bsmenu/DebugText.cpp:844
@@ -1202,15 +1202,15 @@ struct List {
 
 void NiTPointerListBase_RemoveAll_DebugTextData(List* list)
 {
-    Node* next = list->head;
-    while (next)
+    Node* pkCurr = list->head;
+    while (pkCurr)
     {
-        Node* node = next;
-        next = next->next;
-        node->unk10 = 0;
+        Node* pkDel = pkCurr;
+        pkCurr = pkCurr->next;
+        pkDel->unk10 = 0;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(node, false);
+        MemoryManager_Instance_cbuffer.Deallocate(pkDel, false);
     }
     list->count = 0;
     list->head = 0;
@@ -1239,22 +1239,22 @@ struct List {
 
 extern "C" void* NiTPointerListBase_RemoveHead_DFALL(List* self)
 {
-    Node* node = self->head;
-    Node* next = node->next;
+    Node* pkNode = self->head;
+    Node* next = pkNode->next;
     self->head = next;
     if (next != nullptr) {
         next->prev = nullptr;
     } else {
         self->tail = nullptr;
     }
-    void* result = reinterpret_cast<void*>(node->unk10);
-    node->unk10 = 0;
+    void* element = reinterpret_cast<void*>(pkNode->unk10);
+    pkNode->unk10 = 0;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNode, false);
     --self->count;
-    return result;
+    return element;
 }
 }   // namespace ns_NiTPointerListBase_RemoveHead_DFALL
 
@@ -1293,29 +1293,29 @@ static void FreeNode(void* memory)
 
 void* List::NiTPointerListBase_RemovePos_DFALL(Node** kPos)
 {
-    Node* node = *kPos;
-    if (node == head)
+    Node* pkNode = *kPos;
+    if (pkNode == head)
     {
-        *kPos = node->next;
+        *kPos = pkNode->next;
         return NiTPointerListBase_RemoveHead_DFALL(this, kPos);
     }
-    if (node == tail)
+    if (pkNode == tail)
     {
         *kPos = 0;
         return NiTPointerListBase_RemoveTail_DFALL(this, kPos);
     }
-    Node* prev = node->prev;
-    Node* next = node->next;
-    *kPos = next;
-    if (prev)
-        prev->next = next;
-    if (next)
-        next->prev = prev;
-    void* value = node->value;
-    node->value = 0;
-    FreeNode(node);
+    Node* pkPrev = pkNode->prev;
+    Node* pkNext = pkNode->next;
+    *kPos = pkNext;
+    if (pkPrev)
+        pkPrev->next = pkNext;
+    if (pkNext)
+        pkNext->prev = pkPrev;
+    void* element = pkNode->value;
+    pkNode->value = 0;
+    FreeNode(pkNode);
     --count;
-    return value;
+    return element;
 }
 }   // namespace ns_NiTPointerListBase_RemovePos_DFALL
 
@@ -1340,22 +1340,22 @@ struct List {
 
 extern "C" void* NiTPointerListBase_RemoveTail_DFALL(List* self)
 {
-    Node* node = self->tail;
-    Node* next = node->next;
+    Node* pkNode = self->tail;
+    Node* next = pkNode->next;
     self->tail = next;
     if (next != nullptr) {
         next->prev = nullptr;
     } else {
         self->head = nullptr;
     }
-    void* result = node->unk10;
-    node->unk10 = nullptr;
+    void* element = pkNode->unk10;
+    pkNode->unk10 = nullptr;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNode, false);
     --self->count;
-    return result;
+    return element;
 }
 }   // namespace ns_NiTPointerListBase_RemoveTail_DFALL
 

@@ -75,9 +75,9 @@ struct RotationKey {
 void NiRotKey_FillDerivedVals(RotationKey *keys, unsigned count, unsigned char stride) {
   for (unsigned i = 0; i < count - 1; ++i) {
     RotationKey *current = keys->at(i, stride);
-    RotationKey *next = keys->at(i + 1, stride);
-    if (current->rotation.dot(next->rotation) < 0.0f) {
-      KeyQuaternion &rotation = next->rotation;
+    RotationKey *pkKey1 = keys->at(i + 1, stride);
+    if (current->rotation.dot(pkKey1->rotation) < 0.0f) {
+      KeyQuaternion &rotation = pkKey1->rotation;
       rotation = rotation.NiQuaternion_operator_sub();
     }
   }
@@ -123,30 +123,30 @@ NiQuaternion NiRotKey_GenInterp(float fTime, const NiRotKey* pkKeys, int eType, 
         return kQuat;
     }
 
-    unsigned left = uiLastIdx;
-    float leftTime = pkKeys->at(left, ucSize).m_fTime;
-    if (fTime < leftTime) {
-        left = 0;
-        leftTime = pkKeys->m_fTime;
+    unsigned uiLastIdxCopy = uiLastIdx;
+    float fLastTime = pkKeys->at(uiLastIdxCopy, ucSize).m_fTime;
+    if (fTime < fLastTime) {
+        uiLastIdxCopy = 0;
+        fLastTime = pkKeys->m_fTime;
     }
-    float rightTime = 0.0f;
-    unsigned right;
-    for (right = left + 1; right < uiNumKeys; ++right) {
-        rightTime = pkKeys->at(right, ucSize).m_fTime;
-        if (fTime <= rightTime)
+    float fNextTime = 0.0f;
+    unsigned uiNextIdx;
+    for (uiNextIdx = uiLastIdxCopy + 1; uiNextIdx < uiNumKeys; ++uiNextIdx) {
+        fNextTime = pkKeys->at(uiNextIdx, ucSize).m_fTime;
+        if (fTime <= fNextTime)
             break;
-        leftTime = rightTime;
-        ++left;
+        fLastTime = fNextTime;
+        ++uiLastIdxCopy;
     }
-    if (right >= uiNumKeys)
-        right = uiNumKeys - 1;
-    Interpolate interpolate = NiAnimationKey_ms_interps[RotationContent][eType];
-    float fraction = 1.0f;
-    if (rightTime != leftTime)
-        fraction = (fTime - leftTime) / (rightTime - leftTime);
+    if (uiNextIdx >= uiNumKeys)
+        uiNextIdx = uiNumKeys - 1;
+    Interpolate interp = NiAnimationKey_ms_interps[RotationContent][eType];
+    float fNormTime = 1.0f;
+    if (fNextTime != fLastTime)
+        fNormTime = (fTime - fLastTime) / (fNextTime - fLastTime);
     NiQuaternion kQuat;
-    interpolate(fraction, &pkKeys->at(left, ucSize), &pkKeys->at(right, ucSize), kQuat);
-    uiLastIdx = left;
+    interp(fNormTime, &pkKeys->at(uiLastIdxCopy, ucSize), &pkKeys->at(uiNextIdx, ucSize), kQuat);
+    uiLastIdx = uiLastIdxCopy;
     return kQuat;
 }
 }   // namespace ns_NiRotKey_GenInterp

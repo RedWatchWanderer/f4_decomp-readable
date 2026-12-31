@@ -896,9 +896,9 @@ template<> template<>
 void BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator>::ConstructItems<const NVFlex::DebrisData&>(
     unsigned aiStartIndex, unsigned aiCount, const NVFlex::DebrisData& aP0)
 {
-    NVFlex::DebrisData* next = static_cast<NVFlex::DebrisData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) NVFlex::DebrisData(aP0);
+    NVFlex::DebrisData* ploc = static_cast<NVFlex::DebrisData*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) NVFlex::DebrisData(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_DebrisData
 
@@ -1778,14 +1778,14 @@ void ObjectStub::std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor()
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;
@@ -1805,14 +1805,14 @@ struct NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2
 // Smart pointer assignment: takes a reference on the new object, then releases the previous one.
 NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer* NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2(NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer* pointer, NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject* object)
 {
-    NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject* previous = pointer->object;
-    if (previous != object) {
+    NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject* ptmp = pointer->object;
+    if (ptmp != object) {
         if (object) {
             _InterlockedIncrement(&object->refCount);
         }
         pointer->object = object;
-        if (previous && _InterlockedDecrement(&previous->refCount) == 0) {
-            previous->Destroy();
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+            ptmp->Destroy();
         }
     }
     return pointer;
@@ -1836,16 +1836,16 @@ struct RefCell42a {
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
-    RefCounted42a* prev = self->held;
+    RefCounted42a* ptmp = self->held;
 
-    if (prev != next) {
+    if (ptmp != next) {
         if (next != NULL) {
             _InterlockedIncrement(&next->count);
         }
         self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+        if (ptmp != NULL) {
+            if (_InterlockedDecrement(&ptmp->count) == 0) {
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
             }
         }
     }

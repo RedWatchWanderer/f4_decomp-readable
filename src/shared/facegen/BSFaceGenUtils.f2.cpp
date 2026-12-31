@@ -92,37 +92,37 @@ namespace BSFaceGenUtils {
 // src: PC_PDB_2019 0x1406882d0
 void MergeFaceGenCoord(const FR2MatrixVTC<float> (&arCopyFromCoord1)[2][2], const FR2MatrixVTC<float> (&arCopyFromCoord2)[2][2], FR2MatrixVTC<float> (&arCopyToCoord)[2][2], bool abNoTextureMerge, float afClampVal)
 {
-    for (int i = 0; i < 2; ++i) {
-        for (int j = 0; j < 2; ++j) {
-            const FR2MatrixVTC<float>& a = arCopyFromCoord1[i][j];
-            unsigned rows = a.rows;
+    for (int etype = 0; etype < 2; ++etype) {
+        for (int esymm = 0; esymm < 2; ++esymm) {
+            const FR2MatrixVTC<float>& a = arCopyFromCoord1[etype][esymm];
+            unsigned irows = a.rows;
             unsigned cols = a.cols;
-            if (rows == 0)
+            if (irows == 0)
                 cols = 0;
             else if (cols == 0)
-                rows = 0;
-            FR2MatrixVTC<float>& to = arCopyToCoord[i][j];
-            to.resize(rows, cols);
-            if (rows == 0 || cols == 0)
+                irows = 0;
+            FR2MatrixVTC<float>& to = arCopyToCoord[etype][esymm];
+            to.resize(irows, cols);
+            if (irows == 0 || cols == 0)
                 continue;
-            if (i == 1 && abNoTextureMerge) {
+            if (etype == 1 && abNoTextureMerge) {
                 to = a;
                 if (afClampVal > 0.0f) {
-                    float length = sqrtf(arCopyToCoord[i][j].lengthSqr() / (float)rows);
-                    if (length > afClampVal) {
+                    float scale = sqrtf(arCopyToCoord[etype][esymm].lengthSqr() / (float)irows);
+                    if (scale > afClampVal) {
                         for (float *p = to.data._Myfirst, *last = to.data._Mylast; p != last; ++p)
-                            *p = (afClampVal / length) * *p;
+                            *p = (afClampVal / scale) * *p;
                     }
                 }
             } else {
                 to.data.clear();
-                for (unsigned k = 0; k < rows * cols; ++k)
-                    to.data.push_back(a.data._Myfirst[k] + arCopyFromCoord2[i][j].data._Myfirst[k]);
+                for (unsigned i = 0; i < irows * cols; ++i)
+                    to.data.push_back(a.data._Myfirst[i] + arCopyFromCoord2[etype][esymm].data._Myfirst[i]);
                 if (afClampVal > 0.0f) {
-                    float length = sqrtf(arCopyToCoord[i][j].lengthSqr() / (float)rows);
-                    if (length > afClampVal) {
-                        for (float *p = arCopyToCoord[i][j].data._Myfirst, *last = arCopyToCoord[i][j].data._Mylast; p != last; ++p)
-                            *p = (afClampVal / length) * *p;
+                    float scale = sqrtf(arCopyToCoord[etype][esymm].lengthSqr() / (float)irows);
+                    if (scale > afClampVal) {
+                        for (float *p = arCopyToCoord[etype][esymm].data._Myfirst, *last = arCopyToCoord[etype][esymm].data._Mylast; p != last; ++p)
+                            *p = (afClampVal / scale) * *p;
                     }
                 }
             }
@@ -155,18 +155,18 @@ struct FR2MatrixVTC
 
 void BSFaceGenUtils_ClampCoord(FR2MatrixVTC (&arCoord)[2][2], float clampVal)
 {
-    for (uint32_t i = 0; i < 2; ++i)
+    for (uint32_t tt = 0; tt < 2; ++tt)
     {
-        for (uint32_t j = 0; j < 2; ++j)
+        for (uint32_t ss = 0; ss < 2; ++ss)
         {
-            uint32_t count = arCoord[i][j].nrows;
-            if (count != 0)
+            uint32_t dims = arCoord[tt][ss].nrows;
+            if (dims != 0)
             {
-                float len = sqrtf(arCoord[i][j].FR2MatrixVTC_float_lengthSqr() / static_cast<float>(count));
+                float len = sqrtf(arCoord[tt][ss].FR2MatrixVTC_float_lengthSqr() / static_cast<float>(dims));
                 if (len > clampVal)
                 {
-                    float* it = arCoord[i][j].data.first;
-                    float* end = arCoord[i][j].data.last;
+                    float* it = arCoord[tt][ss].data.first;
+                    float* end = arCoord[tt][ss].data.last;
                     if (it != end)
                     {
                         float scale = clampVal / len;

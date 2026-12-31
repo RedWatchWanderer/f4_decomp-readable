@@ -8142,15 +8142,15 @@ void ArrayReverse_CombatNavmeshSearchNode_BSTArrayHeapAllocator(SortEntryArray* 
     if (auiStart >= auiEnd)
         return;
 
-    uint32_t index = auiStart;
-    uint32_t remaining = auiEnd;
+    uint32_t i = auiStart;
+    uint32_t j = auiEnd;
     do {
         SortEntry temp;
         SortEntry* base = arArray->data;
-        BSTArrayInternal_SwapElements(&base[index], &base[remaining], &temp, sizeof(SortEntry));
-        ++index;
-        --remaining;
-    } while (index < remaining);
+        BSTArrayInternal_SwapElements(&base[i], &base[j], &temp, sizeof(SortEntry));
+        ++i;
+        --j;
+    } while (i < j);
 }
 }   // namespace ns_ArrayReverse_CombatNavmeshSearchNode_BSTArrayHeapAllocator
 
@@ -8265,10 +8265,10 @@ void BSTBTreePolicy_ClearEachImpl_CombatNavmeshSearchNode(void* self, void* arFu
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_CombatNavmeshSearchNode(self, base + 0x8, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x10); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x540);
-            BSTObjectArenaHeapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x10); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x540);
+            BSTObjectArenaHeapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x0) = 0;
@@ -8673,9 +8673,9 @@ template <> template <>
 // src: PC_PDB_2019 0x140856990
 void BSTArray<MovementEntry, BSScrapArrayAllocator>::ConstructItems<const MovementEntry&>(unsigned aiStartIndex, unsigned aiCount, const MovementEntry& aP0)
 {
-    MovementEntry* next = static_cast<MovementEntry*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) MovementEntry(aP0);
+    MovementEntry* ploc = static_cast<MovementEntry*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) MovementEntry(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_float_bool
 
@@ -8727,10 +8727,10 @@ template <class T, class Allocator>
 template <class A0>
 void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
 {
-    T* p = static_cast<T*>(this->data) + aiStartIndex;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) T(aP0);
-        ++p;
+        ::new (ploc) T(aP0);
+        ++ploc;
     }
 }
 
@@ -8774,9 +8774,9 @@ template<> template<>
 void BSTArray<CombatProblematicTargets::Target, BSTArrayHeapAllocator>::ConstructItems<ObjectRefHandle>(
     unsigned aiStartIndex, unsigned aiCount, ObjectRefHandle aP0)
 {
-    CombatProblematicTargets::Target* next = static_cast<CombatProblematicTargets::Target*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) CombatProblematicTargets::Target(aP0);
+    CombatProblematicTargets::Target* ploc = static_cast<CombatProblematicTargets::Target*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) CombatProblematicTargets::Target(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatProblematicTargets
 
@@ -8831,9 +8831,9 @@ struct PathStorage {
 void BSTArray_ConstructItems_BSFastNavmeshEdgeHandle(PathStorage* storage, unsigned aiStartIndex, unsigned aiCount, const PathLocation& aP0,
                    const PathLink& aP1)
 {
-    PathEntry* next = storage->entries + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) PathEntry(aP0, aP1);
+    PathEntry* ploc = storage->entries + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) PathEntry(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle
 
@@ -13501,7 +13501,7 @@ bool AStarSearch_Search_CombatNavmeshSearchNode(Unk* self, void* aReturnArray, v
 {
     self->unk160 = BSPathManagerUtils_QIsTaskletThread();
     AStarSearch_BuildPathStart_CombatNavmeshSearchNode(self);
-    bool result;
+    bool bretValue;
     void* item;
     do {
         if (!self->unk118 || (self->unk130 && BSPrecisionTimer_GetTimer() - self->unk128 > self->unk130))
@@ -13509,20 +13509,20 @@ bool AStarSearch_Search_CombatNavmeshSearchNode(Unk* self, void* aReturnArray, v
     } while (!AStarSearch_BuildPathStep_CombatNavmeshSearchNode(self));
     item = self->unk110;
     if (item) {
-        result = true;
+        bretValue = true;
         goto process;
     }
 timeout:
     if (abReturnBestPathIfFailed) {
         item = self->unk110;
-        result = false;
+        bretValue = false;
     } else {
         return false;
     }
 process:
     if (item && !self->unk118)
         AStarSearch_GetPathToNode_CombatNavmeshSearchNode(self, item, aReturnArray, aReturnLinkArray);
-    return result;
+    return bretValue;
 }
 }   // namespace ns_AStarSearch_Search_CombatNavmeshSearchNode
 

@@ -128,23 +128,23 @@ struct CubicPath {
 extern void BSPathingSpline_Interpolate(const CubicPath *, float, CurvePoint &);
 
 float BSPathingSpline_ApproxLength(const CubicPath *path, float start, float end, unsigned segments) {
-    CurvePoint previous;
-    BSPathingSpline_Interpolate(path, start, previous);
-    float length = 0.0f;
+    CurvePoint lastPoint;
+    BSPathingSpline_Interpolate(path, start, lastPoint);
+    float ftotalDistance = 0.0f;
     for (unsigned i = 0; i < segments; ++i) {
         float step = 1.0f / segments;
         float t = start + (end - start) * (i + 1) * step;
         if (t > 1.0f) t = 1.0f;
         else if (t < 0.0f) t = 0.0f;
-        CurvePoint next;
-        path->evaluate(t, next);
-        float x = next.x - previous.x;
-        float y = next.y - previous.y;
-        float z = next.z - previous.z;
-        length += sqrtf(x*x + y*y + z*z);
-        previous = next;
+        CurvePoint newPoint;
+        path->evaluate(t, newPoint);
+        float x = newPoint.x - lastPoint.x;
+        float y = newPoint.y - lastPoint.y;
+        float z = newPoint.z - lastPoint.z;
+        ftotalDistance += sqrtf(x*x + y*y + z*z);
+        lastPoint = newPoint;
     }
-    return length;
+    return ftotalDistance;
 }
 
 // @f4 0x1424d67b0  bspathfinding/BSPathingSpline.cpp:71
@@ -192,7 +192,7 @@ float BSPathingSpline::ApproxXYLength(float afStartParam, float afEndParam,
                                       unsigned int aiSubdivisions) {
   NiPoint3 lastPoint;
   Interpolate(afStartParam, lastPoint);
-  float fLength = 0.0f;
+  float ftotalDistance = 0.0f;
   unsigned int i = 0;
   while (i < aiSubdivisions) {
     ++i;
@@ -201,13 +201,13 @@ float BSPathingSpline::ApproxXYLength(float afStartParam, float afEndParam,
       t = 1.0f;
     else if (t < 0.0f)
       t = 0.0f;
-    NiPoint3 point;
-    Evaluate(t, point);
-    float dx = point.x - lastPoint.x;
-    float dy = point.y - lastPoint.y;
-    fLength += sqrtf(dx * dx + dy * dy);
-    lastPoint = point;
+    NiPoint3 newPoint;
+    Evaluate(t, newPoint);
+    float dx = newPoint.x - lastPoint.x;
+    float dy = newPoint.y - lastPoint.y;
+    ftotalDistance += sqrtf(dx * dx + dy * dy);
+    lastPoint = newPoint;
   }
-  return fLength;
+  return ftotalDistance;
 }
 }   // namespace ns_BSPathingSpline_ApproxXYLength

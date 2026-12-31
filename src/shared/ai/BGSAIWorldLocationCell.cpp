@@ -431,10 +431,10 @@ public:
 
 bool BGSLoadGameBuffer::BGSLoadGameBuffer_LoadFormID_TESObjectCELL(TESObjectCELL*& cell)
 {
-    uint32_t formID = 0;
-    bool read = BGSLoadGameBuffer_LoadFormID(formID);
-    cell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(formID));
-    return read;
+    uint32_t iformID = 0;
+    bool bresult = BGSLoadGameBuffer_LoadFormID(iformID);
+    cell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(iformID));
+    return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectCELL
 
@@ -456,10 +456,10 @@ void AppendThreeWords(BGSSaveGameBuffer* buffer, const uint32_t* aData)
     if (newSize > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
 
-    uint32_t* destination = reinterpret_cast<uint32_t*>(buffer->Buffer + buffer->iBufferPosition);
-    destination[0] = aData[0];
-    destination[1] = aData[1];
-    destination[2] = aData[2];
+    uint32_t* rawPointer = reinterpret_cast<uint32_t*>(buffer->Buffer + buffer->iBufferPosition);
+    rawPointer[0] = aData[0];
+    rawPointer[1] = aData[1];
+    rawPointer[2] = aData[2];
     buffer->iBufferPosition = newSize;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiPoint3

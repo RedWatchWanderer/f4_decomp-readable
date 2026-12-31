@@ -272,14 +272,14 @@ struct Cls {
 
 extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls* self, char* dest, uint32_t count, int terminator)
 {
-    uint32_t written = 0;
+    uint32_t uiresult = 0;
     if (count != 0 && dest != nullptr) {
-        uint32_t remaining = count - 1;
+        uint32_t uirem = count - 1;
         char ch = 0;
-        if (remaining != 0) {
+        if (uirem != 0) {
             do {
                 void** vtbl = self->vtbl;
-                --remaining;
+                --uirem;
                 uint64_t n = reinterpret_cast<uint64_t(*)(Cls*, char*, uint32_t)>(vtbl[5])(self, &ch, 1);
                 *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 8) += n;
                 if (n == 0) {
@@ -290,12 +290,12 @@ extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls* self, char* dest, uint
                 }
                 *dest = ch;
                 ++dest;
-                ++written;
-            } while (remaining != 0);
+                ++uiresult;
+            } while (uirem != 0);
         }
         *dest = 0;
     }
-    return written;
+    return uiresult;
 }
 
 // @f4 0x141b93ce0  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:429
@@ -756,10 +756,10 @@ int Obj_141b940d0::BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTra
             return 0;
         void* buf = buffer;
         Stream_141b940d0* s = stream;
-        uint64_t written = 0;
+        uint64_t uiwrite = 0;
         uint64_t size = cur - lo;
         if (s->caps & 1)
-            return s->Write(buf, size, &written);
+            return s->Write(buf, size, &uiwrite);
     }
     return 8;
 }

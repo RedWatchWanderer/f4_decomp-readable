@@ -237,16 +237,16 @@ uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, 
 
 void NiColorData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
 {
-    uint64_t outputValue1;
+    uint64_t pkKeys;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if (value1 <= 0) {
         return;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
-    outputValue1 = value2;
-    NiAnimationKey_GuaranteeKeyAtStartAndEnd(3, value3, reinterpret_cast<uintptr_t>(&outputValue1), self + 0x10, fStartTime, fEndTime);
-    const uint64_t value6 = outputValue1;
+    pkKeys = value2;
+    NiAnimationKey_GuaranteeKeyAtStartAndEnd(3, value3, reinterpret_cast<uintptr_t>(&pkKeys), self + 0x10, fStartTime, fEndTime);
+    const uint64_t value6 = pkKeys;
     *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
     return;
 }
@@ -373,14 +373,14 @@ void CreateNS_NiColorData_Create(void)
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiColorData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
+    auto ptmp = *destination;
+    if (ptmp != next) {
         if (next) {
             _InterlockedIncrement(&next->referenceCount);
         }
         *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
+            ptmp->OnLastReference();
         }
     }
     return destination;

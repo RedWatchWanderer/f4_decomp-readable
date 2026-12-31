@@ -106,9 +106,9 @@ struct DoorState {
 void BSTPathingFactoryManager_Read_BSPathingDoor(DoorMessage* msg, int* state);
 
 void MovementMessageDoor_Read(DoorState* state, DoorMessage* msg) {
-    bool flag;
-    msg->queryFlag(&flag);
-    if (flag) {
+    bool bhasDoor;
+    msg->queryFlag(&bhasDoor);
+    if (bhasDoor) {
         BSTPathingFactoryManager_Read_BSPathingDoor(msg, &state->unk10);
     }
 }

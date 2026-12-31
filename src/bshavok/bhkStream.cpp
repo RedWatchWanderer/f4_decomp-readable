@@ -57,13 +57,13 @@ namespace bhkStream
     {
         int ielements = arArray.getSize();
         NiStreamSaveBinary(arStream, ielements);
-        int bytesWritten = ielements * sizeof(hkVector4f);
-        for (int i = 0; i < ielements; ++i)
+        int isize = ielements * sizeof(hkVector4f);
+        for (int I = 0; I < ielements; ++I)
         {
-            hkVector4f hke = arArray[i];
+            hkVector4f hke = arArray[I];
             NiStreamSaveBinary(arStream, hke);
         }
-        return bytesWritten;
+        return isize;
     }
 }
 }   // namespace ns_bhkStream_SaveBinary_hkVector4f
@@ -137,32 +137,32 @@ typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 
 int bhkStream_SaveBinary_hkArray(int64_t arStream,int64_t *arArray)
 {
-  int value1;
+  int isize;
   int64_t *value2;
   int64_t value3;
   int64_t value4;
-  int index;
+  int I;
   int ielements [2];
   uint32_t iv [2];
 
   ielements[0] = (int)arArray[1];
   value2 = *(int64_t **)(arStream + 0x3a0);
   value3 = ((Callback3R)(*(uint64_t *)(*value2 + 0x30)))((uint64_t)(value2), (uint64_t)(ielements), (uint64_t)(4));
-  index = 0;
+  I = 0;
   value2[1] = value2[1] + value3;
-  value1 = ielements[0] * 4;
+  isize = ielements[0] * 4;
   if (0 < ielements[0]) {
     value3 = 0;
     do {
       value2 = *(int64_t **)(arStream + 0x3a0);
       iv[0] = *(uint32_t *)(value3 + *arArray);
       value4 = ((Callback3R)(*(uint64_t *)(*value2 + 0x30)))((uint64_t)(value2), (uint64_t)(iv), (uint64_t)(4));
-      index = index + 1;
+      I = I + 1;
       value3 = value3 + 4;
       value2[1] = value2[1] + value4;
-    } while (index < ielements[0]);
+    } while (I < ielements[0]);
   }
-  return value1;
+  return isize;
 }
 }   // namespace ns_bhkStream_SaveBinary_uint
 

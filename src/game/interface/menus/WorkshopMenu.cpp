@@ -618,13 +618,13 @@ uint8_t IMenu_IsMenuDisplayEnabled(void*);
 void WorkshopMenu_OnMenuStackChanged(void* object)
 {
     IMenu_OnMenuStackChanged(object);
-    void* result = Interface3D_Renderer_GetByName(strWorkshopMenu3D);
-    if (result != 0) {
+    void* p3DRenderer = Interface3D_Renderer_GetByName(strWorkshopMenu3D);
+    if (p3DRenderer != 0) {
         if (IMenu_IsMenuDisplayEnabled(object) != 0) {
-            Interface3D_Renderer_Enable(result, 0);
+            Interface3D_Renderer_Enable(p3DRenderer, 0);
             return;
         }
-        Interface3D_Renderer_Disable(result);
+        Interface3D_Renderer_Disable(p3DRenderer);
     }
 }
 }   // namespace ns_WorkshopMenu_OnMenuStackChanged

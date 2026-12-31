@@ -49,13 +49,13 @@ void AIProcess::DeferHideDismemberedLimb(BGSBodyPartDefs::LIMB_ENUM aeLimbIndex,
 {
     if (pMiddleHigh)
     {
-        DeferredHideLimb* pDeferredHideLimb = new DeferredHideLimb;
-        pDeferredHideLimb->fDismemberTimer = 0.0f;
-        pDeferredHideLimb->eLimbIndex = aeLimbIndex;
-        pDeferredHideLimb->bExplosion = abExplosion;
-        pDeferredHideLimb->spDismemberedLimbRoot = apDismemberedLimbRoot;
-        pDeferredHideLimb->spReplacementLimb = apReplacementLimb;
-        pDeferredHideLimb->pNext = pMiddleHigh->pHeadDeferredHideLimb;
-        pMiddleHigh->pHeadDeferredHideLimb = pDeferredHideLimb;
+        DeferredHideLimb* plimb = new DeferredHideLimb;
+        plimb->fDismemberTimer = 0.0f;
+        plimb->eLimbIndex = aeLimbIndex;
+        plimb->bExplosion = abExplosion;
+        plimb->spDismemberedLimbRoot = apDismemberedLimbRoot;
+        plimb->spReplacementLimb = apReplacementLimb;
+        plimb->pNext = pMiddleHigh->pHeadDeferredHideLimb;
+        pMiddleHigh->pHeadDeferredHideLimb = plimb;
     }
 }

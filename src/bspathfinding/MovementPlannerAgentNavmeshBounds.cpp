@@ -1510,13 +1510,13 @@ struct BufferReference
 
 BufferReference& BufferReference::BSTSmartPointer_operator_assign_NavmeshBoundsBuildObstacleOperation(SharedBuffer* apRhs)
 {
-    SharedBuffer* previous = buffer;
-    if (apRhs != previous)
+    SharedBuffer* ptmp = buffer;
+    if (apRhs != ptmp)
     {
         if (apRhs)
             _InterlockedIncrement(&apRhs->references);
         buffer = apRhs;
-        BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(previous);
+        BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(ptmp);
     }
     return *this;
 }

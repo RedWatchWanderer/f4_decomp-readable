@@ -44,80 +44,80 @@ namespace NiSqrDistance {
 float NiSqrDistance::Compute(const NiTrigon& tri, const NiParallelogram& pgm,
                              float& fTriParam0, float& tri1, float& fPgmParam0, float& fPgmParam1)
 {
-    float fTmpPgmParam0, t1, t0, p1;
+    float fTmpPgmParam0, fTmpTriParam1, t0, fTmpPgmParam1;
     NiSegment kSeg;
     kSeg.origin = tri.origin;
     kSeg.direction = tri.edge0;
-    float best = NiSqrDistance_Compute_NiParallelogram(kSeg, pgm, fTriParam0, fPgmParam0, fPgmParam1);
+    float fMin = NiSqrDistance_Compute_NiParallelogram(kSeg, pgm, fTriParam0, fPgmParam0, fPgmParam1);
     tri1 = 0.0f;
 
     kSeg.direction = tri.edge1;
-    float distance = NiSqrDistance_Compute_NiParallelogram(kSeg, pgm, t1, fTmpPgmParam0, p1);
+    float fMin0 = NiSqrDistance_Compute_NiParallelogram(kSeg, pgm, fTmpTriParam1, fTmpPgmParam0, fTmpPgmParam1);
     t0 = 0.0f;
-    if (distance < best) {
-        best = distance;
+    if (fMin0 < fMin) {
+        fMin = fMin0;
         fTriParam0 = t0;
-        tri1 = t1;
+        tri1 = fTmpTriParam1;
         fPgmParam0 = fTmpPgmParam0;
-        fPgmParam1 = p1;
+        fPgmParam1 = fTmpPgmParam1;
     }
 
     kSeg.origin += tri.edge0;
     kSeg.direction -= tri.edge0;
-    distance = NiSqrDistance_Compute_NiParallelogram(kSeg, pgm, t1, fTmpPgmParam0, p1);
-    t0 = 1.0f - t1;
-    if (distance < best) {
-        best = distance;
+    fMin0 = NiSqrDistance_Compute_NiParallelogram(kSeg, pgm, fTmpTriParam1, fTmpPgmParam0, fTmpPgmParam1);
+    t0 = 1.0f - fTmpTriParam1;
+    if (fMin0 < fMin) {
+        fMin = fMin0;
         fTriParam0 = t0;
-        tri1 = t1;
+        tri1 = fTmpTriParam1;
         fPgmParam0 = fTmpPgmParam0;
-        fPgmParam1 = p1;
+        fPgmParam1 = fTmpPgmParam1;
     }
 
     kSeg.origin = pgm.origin;
     kSeg.direction = pgm.edge0;
-    distance = NiSqrDistance_Compute_NiSegment_NiTrigon(kSeg, tri, fTmpPgmParam0, t0, t1);
-    p1 = 0.0f;
-    if (distance < best) {
-        best = distance;
+    fMin0 = NiSqrDistance_Compute_NiSegment_NiTrigon(kSeg, tri, fTmpPgmParam0, t0, fTmpTriParam1);
+    fTmpPgmParam1 = 0.0f;
+    if (fMin0 < fMin) {
+        fMin = fMin0;
         fTriParam0 = t0;
-        tri1 = t1;
+        tri1 = fTmpTriParam1;
         fPgmParam0 = fTmpPgmParam0;
-        fPgmParam1 = p1;
+        fPgmParam1 = fTmpPgmParam1;
     }
 
     kSeg.direction = pgm.edge1;
-    distance = NiSqrDistance_Compute_NiSegment_NiTrigon(kSeg, tri, p1, t0, t1);
+    fMin0 = NiSqrDistance_Compute_NiSegment_NiTrigon(kSeg, tri, fTmpPgmParam1, t0, fTmpTriParam1);
     fTmpPgmParam0 = 0.0f;
-    if (distance < best) {
-        best = distance;
+    if (fMin0 < fMin) {
+        fMin = fMin0;
         fTriParam0 = t0;
-        tri1 = t1;
+        tri1 = fTmpTriParam1;
         fPgmParam0 = fTmpPgmParam0;
-        fPgmParam1 = p1;
+        fPgmParam1 = fTmpPgmParam1;
     }
 
     kSeg.origin = pgm.origin + pgm.edge1;
     kSeg.direction = pgm.edge0;
-    distance = NiSqrDistance_Compute_NiSegment_NiTrigon(kSeg, tri, fTmpPgmParam0, t0, t1);
-    p1 = 1.0f;
-    if (distance < best) {
-        best = distance;
+    fMin0 = NiSqrDistance_Compute_NiSegment_NiTrigon(kSeg, tri, fTmpPgmParam0, t0, fTmpTriParam1);
+    fTmpPgmParam1 = 1.0f;
+    if (fMin0 < fMin) {
+        fMin = fMin0;
         fTriParam0 = t0;
-        tri1 = t1;
+        tri1 = fTmpTriParam1;
         fPgmParam0 = fTmpPgmParam0;
-        fPgmParam1 = p1;
+        fPgmParam1 = fTmpPgmParam1;
     }
 
     kSeg.origin = pgm.origin + pgm.edge0;
     kSeg.direction = pgm.edge1;
-    distance = NiSqrDistance_Compute_NiSegment_NiTrigon(kSeg, tri, p1, t0, t1);
-    if (distance < best) {
-        best = distance;
+    fMin0 = NiSqrDistance_Compute_NiSegment_NiTrigon(kSeg, tri, fTmpPgmParam1, t0, fTmpTriParam1);
+    if (fMin0 < fMin) {
+        fMin = fMin0;
         fTriParam0 = t0;
-        tri1 = t1;
+        tri1 = fTmpTriParam1;
         fPgmParam0 = 1.0f;
-        fPgmParam1 = p1;
+        fPgmParam1 = fTmpPgmParam1;
     }
-    return best;
+    return fMin;
 }

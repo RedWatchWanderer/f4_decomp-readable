@@ -4976,8 +4976,8 @@ static __forceinline NiAVObject* GetFirstChild(NiAVObject* obj) {
 }
 
 extern "C" NiAVObject* GetPlayerVoiceNode(NiAVObject* ap3D) {
-    NiAVObject* first = GetFirstChild(ap3D);
-    return first ? first : ap3D;
+    NiAVObject* pchild0 = GetFirstChild(ap3D);
+    return pchild0 ? pchild0 : ap3D;
 }
 }   // namespace ns_GetPlayerVoiceNode
 
@@ -8213,10 +8213,10 @@ public:
 
 void Array::BSTArray_ConstructItems_BSPointerHandle_TESObjectREFR(uint32_t aiStartIndex, uint32_t aiCount, const Val& aP0, float aP1)
 {
-    Entry* p = data + aiStartIndex;
+    Entry* ploc = data + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i) {
-        new (p) Entry(aP0, aP1);
-        ++p;
+        new (ploc) Entry(aP0, aP1);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_PlayerCharacter
@@ -10000,8 +10000,8 @@ void FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26
 
 void FindFirstGreaterEqualSorted_TESObjectREFR(void* apA, void* apB, void* apC)
 {
-	char acBuffer[8];
-	FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(apA, apB, apC, acBuffer);
+	char bignore[8];
+	FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(apA, apB, apC, bignore);
 }
 
 // @f4 0x140ecd990  bscore/bstarrayalg.inl:210
@@ -11048,10 +11048,10 @@ void BSTArray_ForEach_lambda_247a5d98(Node* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* node = Get()) {
-        ++node->busy;
-        BSTArray_ForEach_lambda_247a5d98(node, arFunc);
-        --node->busy;
+    if (Node* plist = Get()) {
+        ++plist->busy;
+        BSTArray_ForEach_lambda_247a5d98(plist, arFunc);
+        --plist->busy;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_247a5d98
@@ -11207,18 +11207,18 @@ void PlayerCharacter_Generate1stTo3rdBoneMap(void* a, void* child, void* b, void
 
 int NiNode_ForEachChild_lambda_3ab28a41(NiNode* node, Args* aFunctor)
 {
-    uint32_t i = 0;
+    uint32_t uicurChild = 0;
     bool done = false;
     while (!done)
     {
-        if (i >= node->m_kChildren_m_usSize)
+        if (uicurChild >= node->m_kChildren_m_usSize)
             done = true;
         else
         {
-            void* child = node->m_kChildren_m_pBase[i];
-            if (child)
-                PlayerCharacter_Generate1stTo3rdBoneMap(aFunctor->a, child, *aFunctor->b, *aFunctor->c, *aFunctor->d);
-            ++i;
+            void* pchild = node->m_kChildren_m_pBase[uicurChild];
+            if (pchild)
+                PlayerCharacter_Generate1stTo3rdBoneMap(aFunctor->a, pchild, *aFunctor->b, *aFunctor->c, *aFunctor->d);
+            ++uicurChild;
         }
     }
     return BSContainer::Continue;
@@ -11253,10 +11253,10 @@ int Holder::Visit(Target* arFunctor, Arg* apTarget)
         {
             break;
         }
-        Item* item = items[i];
-        if (item && CombatGroup_IsTarget(item, apTarget))
+        Item* pgroup = items[i];
+        if (pgroup && CombatGroup_IsTarget(pgroup, apTarget))
         {
-            result = CombatingAGuardFunctor_operator_call(arFunctor, item);
+            result = CombatingAGuardFunctor_operator_call(arFunctor, pgroup);
         }
         else
         {

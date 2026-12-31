@@ -32,26 +32,26 @@ struct NodeQueue
 
 QueueNode* SoundMessageList_RemoveHead(NodeQueue* queue)
 {
-    QueueNode* node = 0;
+    QueueNode* presult = 0;
     if (queue->first || queue->last)
     {
-        node = queue->first;
-        if (node == queue->last)
+        presult = queue->first;
+        if (presult == queue->last)
         {
             queue->last = 0;
             queue->first = 0;
         }
         else
         {
-            QueueNode* next = node->next;
+            QueueNode* next = presult->next;
             queue->first = next;
             if (next)
                 next->previous = 0;
-            node->next = 0;
-            node->previous = 0;
+            presult->next = 0;
+            presult->previous = 0;
         }
     }
-    return node;
+    return presult;
 }
 
 // @f4 0x141aee5c0  bsaudio/BSSoundMessageContainers.cpp:60
@@ -117,21 +117,21 @@ private:
 
 // src: PC_PDB_2019 0x141aee600
 BSSoundMessage* SoundMessageList::RemoveTail() {
-    BSSoundMessage* message = nullptr;
+    BSSoundMessage* presult = nullptr;
     if (pHead || pTail) {
-        message = pTail;
-        if (pHead == message) {
+        presult = pTail;
+        if (pHead == presult) {
             pTail = nullptr;
             pHead = nullptr;
         } else {
-            pTail = message->pPrev;
+            pTail = presult->pPrev;
             if (pTail)
                 pTail->pNext = nullptr;
-            message->pNext = nullptr;
-            message->pPrev = nullptr;
+            presult->pNext = nullptr;
+            presult->pPrev = nullptr;
         }
     }
-    return message;
+    return presult;
 }
 }   // namespace ns_SoundMessageList_RemoveTail
 
@@ -177,12 +177,12 @@ void RenderCommandList::PushBack(RenderCommand* command)
 // @f4 0x141aee690  bsaudio/BSSoundMessageContainers.cpp:118
 // src: REASONED exchanges the two corresponding fields in each record.
 void ExchangeQwordPairsAt0And8With0And8(uint64_t* first, uint64_t* second) {
-    const uint64_t savedFirst = second[0];
-    const uint64_t savedSecond = second[1];
+    const uint64_t pnewHead = second[0];
+    const uint64_t pnewTail = second[1];
     second[0] = first[0];
     second[1] = first[1];
-    first[0] = savedFirst;
-    first[1] = savedSecond;
+    first[0] = pnewHead;
+    first[1] = pnewTail;
 }
 
 // @f4 0x141aee7c0  bsaudio/BSSoundMessageContainers.cpp:151

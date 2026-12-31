@@ -107,7 +107,7 @@ hkcdStaticMeshTreeBase::Edge hkcdStaticMeshTreeBase::Connectivity::link(const Ed
     if (e.isValid()) {
         const int section = static_cast<int>((e.m_key >> 8) & 0x3fffff);
         const uint32_t primitive = (e.m_key >> 1) & 0x7f;
-        const int side = static_cast<int>(e.m_key & 1);
+        const int triangle = static_cast<int>(e.m_key & 1);
         const SectionHeader& header = m_headers[section];
         const uint8_t* locals = &m_localLinks.m_data[header.m_baseLocal + primitive * 5];
         const uint32_t* globals = &m_globalLinks.m_data[header.m_baseGlobal >> 1];
@@ -116,13 +116,13 @@ hkcdStaticMeshTreeBase::Edge hkcdStaticMeshTreeBase::Connectivity::link(const Ed
             const uint32_t* links = &globals[primitive * 4];
             uint32_t edgeData;
             if (getPrimitiveType(e.m_key)) {
-                if (side == 0 && e.m_idx == 2) {
+                if (triangle == 0 && e.m_idx == 2) {
                     return Edge(e.m_key + 1, 0);
                 }
-                if (side == 1 && e.m_idx == 0) {
+                if (triangle == 1 && e.m_idx == 0) {
                     return Edge(e.m_key - 1, 2);
                 }
-                edgeData = links[e.m_idx + side];
+                edgeData = links[e.m_idx + triangle];
             } else {
                 edgeData = links[e.m_idx];
             }
@@ -130,22 +130,22 @@ hkcdStaticMeshTreeBase::Edge hkcdStaticMeshTreeBase::Connectivity::link(const Ed
                 return Edge(edgeData >> 2, edgeData & 3);
             }
         } else {
-            int keyIdx = static_cast<int>(e.m_idx);
+            int side = static_cast<int>(e.m_idx);
             if (getPrimitiveType(e.m_key)) {
-                if (side == 0 && e.m_idx == 2) {
+                if (triangle == 0 && e.m_idx == 2) {
                     return Edge(e.m_key + 1, 0);
                 }
-                if (side == 1 && e.m_idx == 0) {
+                if (triangle == 1 && e.m_idx == 0) {
                     return Edge(e.m_key - 1, 2);
                 }
-                keyIdx += side;
+                side += triangle;
             }
-            const uint8_t index = locals[keyIdx];
+            const uint8_t index = locals[side];
             const uint32_t lnkKey = (index & 0x80)
                 ? globals[index & 0x7f]
                 : (static_cast<uint32_t>(section << 8) | (static_cast<uint32_t>(index) << 1));
             if (lnkKey != 0xffffffffu) {
-                const uint8_t edgeData = static_cast<uint8_t>((locals[4] >> (keyIdx * 2)) & 3);
+                const uint8_t edgeData = static_cast<uint8_t>((locals[4] >> (side * 2)) & 3);
                 if (getPrimitiveType(lnkKey)) {
                     const uint32_t lnkTriangle = edgeData >> 1;
                     const uint32_t lnkIdx = (edgeData & 1) + lnkTriangle;

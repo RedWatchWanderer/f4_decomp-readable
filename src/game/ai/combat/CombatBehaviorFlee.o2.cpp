@@ -4380,14 +4380,14 @@ uint64_t CombatBehaviorThread_Ascend(uint64_t);
 
 uint64_t CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorFlee(uint64_t self, uint64_t apThread)
 {
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(apThread + 0x138);
+    const uint64_t pcurrentNode = *reinterpret_cast<const uint64_t*>(apThread + 0x138);
     const uint64_t callResult281 = CombatBehaviorController_GetCurrentCombatState();
     const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(self + 0x28))(callResult281);
     if (!(static_cast<uint8_t>(callResult361) != 0)) {
         *reinterpret_cast<uint32_t*>(apThread + 0x148) = 1;
     }
     const uint64_t value531 = *reinterpret_cast<const uint64_t*>(apThread + 0x138);
-    if (value151 != value531) {
+    if (pcurrentNode != value531) {
         return callResult361;
     } else {
         const uint64_t callResult651 = CombatBehaviorThread_Ascend(apThread);
@@ -4410,14 +4410,14 @@ struct Cls {
 
 extern "C" void CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorUnaryExpression(Cls* self, Cls* apThread)
 {
-    void* saved = apThread->f138;
+    void* pcurrentNode = apThread->f138;
     void* result = CombatBehaviorController_GetCurrentCombatState(self);
     bool ok = reinterpret_cast<bool(__fastcall*)(void*)>(
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x28))(result);
     if (ok) {
         apThread->f148 = 1;
     }
-    if (saved == apThread->f138) {
+    if (pcurrentNode == apThread->f138) {
         CombatBehaviorThread_Ascend(apThread);
     }
 }

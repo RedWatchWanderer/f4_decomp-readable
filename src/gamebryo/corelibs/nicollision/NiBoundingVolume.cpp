@@ -52,8 +52,8 @@ NiObject* NiStream::NiBoundingVolume_CreateFromStream()
     in->m_uiAbsoluteCurrentPos += in->Read(&kind, 4);
     if (static_cast<uint32_t>(kind) <= 5)
     {
-        LoadFunction load = NiBoundingVolume_ms_apfnLoaders[kind];
-        return load(this);
+        LoadFunction fnCF = NiBoundingVolume_ms_apfnLoaders[kind];
+        return fnCF(this);
     }
     return NULL;
 }

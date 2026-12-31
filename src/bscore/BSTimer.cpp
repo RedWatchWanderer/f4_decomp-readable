@@ -9,7 +9,7 @@ extern float BSTimer_fGlobalTimeMultiplier;     // global time multiplier
 // src: PC_PDB_2019 0x141b138d0
 void BSTimer::Update(unsigned int auiTime)
 {
-    uint64_t uiCurrentTime = auiTime - uiFirstTime;
+    uint64_t uiscaleTime = auiTime - uiFirstTime;
     if (uiDisableCounter == 0)
     {
     if (fClamp != 0.0f)
@@ -18,18 +18,18 @@ void BSTimer::Update(unsigned int auiTime)
         unsigned int uiMS = (unsigned int)(int64_t)fTime;
         fDelta = fClamp * 0.001f;
         fClampRemainder = fTime - (float)uiMS;
-        uiCurrentTime = uiLastTime + uiMS;
+        uiscaleTime = uiLastTime + uiMS;
     }
     else
     {
-        uint64_t uiDiff = uiCurrentTime - uiLastTime;
-        if (uiDiff > 0xa6)
-            uiDiff = 0xa6;
-        else if (uiDiff < 8)
-            uiDiff = 8;
-        fDelta = (float)uiDiff * 0.001f;
+        uint64_t uidelta = uiscaleTime - uiLastTime;
+        if (uidelta > 0xa6)
+            uidelta = 0xa6;
+        else if (uidelta < 8)
+            uidelta = 8;
+        fDelta = (float)uidelta * 0.001f;
     }
-    uiLastTime = uiCurrentTime;
+    uiLastTime = uiscaleTime;
     fRealTimeDelta = fDelta;
     fDelta = fDelta * BSTimer_fGlobalTimeMultiplier;
     }

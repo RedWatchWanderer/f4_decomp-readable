@@ -80,10 +80,10 @@ extern "C" void BSScript_ByteCode_Argument_Swap(void* a, void* arOther)
     *static_cast<uint32_t*>(arOther) = eax;
     *static_cast<uint32_t*>(a) = r8d;
     void* rdi = static_cast<uint8_t*>(arOther) + 4;
-    uint8_t buf[8];
-    reinterpret_cast<void(*)(void*, size_t, const void*, size_t)>(imp_memcpy_s)(buf, 8, rdi, 8);
+    uint8_t ptempBufferA[8];
+    reinterpret_cast<void(*)(void*, size_t, const void*, size_t)>(imp_memcpy_s)(ptempBufferA, 8, rdi, 8);
     reinterpret_cast<void(*)(void*, size_t, const void*, size_t)>(imp_memcpy_s)(rdi, 8, static_cast<uint8_t*>(rbx) + 4, 8);
-    reinterpret_cast<void(*)(void*, size_t, const void*, size_t)>(imp_memcpy_s)(static_cast<uint8_t*>(rbx) + 4, 8, buf, 8);
+    reinterpret_cast<void(*)(void*, size_t, const void*, size_t)>(imp_memcpy_s)(static_cast<uint8_t*>(rbx) + 4, 8, ptempBufferA, 8);
 }
 }   // namespace ns_BSScript_ByteCode_Argument_Swap
 
@@ -907,20 +907,20 @@ namespace ByteCode
 
     unsigned int PackedInstructionStream::GetOffsetForInstructionNumber(unsigned int auiInstructionNumber) const
     {
-        unsigned int uiInstruction = 0;
-        const void* pStart = pkInstructions;
-        BSBitReader stream(pStart, 0);
+        unsigned int uiinstructionNumber = 0;
+        const void* pstreamStart = pkInstructions;
+        BSBitReader stream(pstreamStart, 0);
         bool bValid = true;
-        while (bValid && stream.GetBitOffset(pStart) < uiNumInstructionBits && uiInstruction < auiInstructionNumber)
+        while (bValid && stream.GetBitOffset(pstreamStart) < uiNumInstructionBits && uiinstructionNumber < auiInstructionNumber)
         {
-            ++uiInstruction;
+            ++uiinstructionNumber;
             bValid = ScanInstruction(stream, Argument::SkipBitStream);
         }
 
-        if (!bValid || stream.GetBitOffset(pStart) >= uiNumInstructionBits)
-            stream = BSBitReader(pStart, uiNumInstructionBits);
+        if (!bValid || stream.GetBitOffset(pstreamStart) >= uiNumInstructionBits)
+            stream = BSBitReader(pstreamStart, uiNumInstructionBits);
 
-        return stream.GetBitOffset(pStart);
+        return stream.GetBitOffset(pstreamStart);
     }
 }
 }
@@ -961,19 +961,19 @@ private:
 
 int32_t PackedInstructionStream::GetInstructionNumberForOffset(uint32_t auiInstructionOffset) const
 {
-    const uint8_t* data = m_pData;
-    uint32_t number = 0;
+    const uint8_t* pstreamStart = m_pData;
+    uint32_t uiinstructionNumber = 0;
     bool ok = true;
-    BSBitReader stream = { data, 0 };
+    BSBitReader stream = { pstreamStart, 0 };
 
-    while (ok && static_cast<uint32_t>(static_cast<uint32_t>(stream.m_pData - data) * 8 + stream.m_uiBit) < auiInstructionOffset)
+    while (ok && static_cast<uint32_t>(static_cast<uint32_t>(stream.m_pData - pstreamStart) * 8 + stream.m_uiBit) < auiInstructionOffset)
     {
-        ++number;
+        ++uiinstructionNumber;
         ok = ScanInstruction(stream, &Argument::SkipBitStream);
     }
 
-    if (ok && static_cast<uint32_t>(static_cast<uint32_t>(stream.m_pData - data) * 8 + stream.m_uiBit) == auiInstructionOffset)
-        return number;
+    if (ok && static_cast<uint32_t>(static_cast<uint32_t>(stream.m_pData - pstreamStart) * 8 + stream.m_uiBit) == auiInstructionOffset)
+        return uiinstructionNumber;
 
     return -1;
 }
@@ -1010,8 +1010,8 @@ uint32_t BitArrayView::BSScript_ByteCode_PackedInstructionStream_GetChecksum() c
     uint32_t checksum = 0;
     if (data && bitCount)
     {
-        const uint32_t bytes = ((bitCount + 31) >> 3) & ~3u;
-        BSCRC32_GenerateCRC(&checksum, data, bytes, 0);
+        const uint32_t uinumInstructionBytes = ((bitCount + 31) >> 3) & ~3u;
+        BSCRC32_GenerateCRC(&checksum, data, uinumInstructionBytes, 0);
         return checksum;
     }
     return 0;

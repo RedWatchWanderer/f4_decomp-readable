@@ -42,8 +42,8 @@ public:
 NiCapsuleSphereIntersector::NiCapsuleSphereIntersector(NiCapsuleBV* kCapsule, Sphere* kSphere, float fMaxTime, float fDerivativeTimeStep, float fPseudodistanceThreshold, uint32_t iMaxIterations)
     : NiIntersector_ctor_(fMaxTime, fDerivativeTimeStep, fPseudodistanceThreshold, iMaxIterations), capsule(kCapsule), sphere(kSphere)
 {
-    float m_kCapsule_m_fRadius = capsule->m_kCapsule_m_fRadius + sphere->radius;
-    inverseRadiusSquared = 1.0f / (m_kCapsule_m_fRadius * m_kCapsule_m_fRadius);
+    float fRadiusSum = capsule->m_kCapsule_m_fRadius + sphere->radius;
+    inverseRadiusSquared = 1.0f / (fRadiusSum * fRadiusSum);
     contactTime = 3.402823466e+38F;
 }
 }   // namespace ns_NiCapsuleSphereIntersector_ctor
@@ -132,13 +132,13 @@ struct S_00eaea50
 // @fnv 0x00eaea50
 float S_00eaea50::NiCapsuleSphereIntersector_Pseudodistance(const NiPoint3& kV0, const NiPoint3& kV1, float fTime)
 {
-    OriginDirectionPair kSeg = m_pkCapsule->m_kOriginDirectionPair;
-    kSeg.m_kStartPoint += kV0 * fTime;
-    NiPoint3 kSphereCenter(kV1);
-    kSphereCenter.x*=fTime;kSphereCenter.y*=fTime;kSphereCenter.z*=fTime;
-    kSphereCenter += m_pkSphere->m_kCenter;
-    float fDist = NiSqrDistance_Compute_NiPoint3_NiSegment(kSphereCenter, kSeg, m_fParam) * m_fValue - 1.0f;
-    return fDist;
+    OriginDirectionPair kMSegment = m_pkCapsule->m_kOriginDirectionPair;
+    kMSegment.m_kStartPoint += kV0 * fTime;
+    NiPoint3 kMCenter(kV1);
+    kMCenter.x*=fTime;kMCenter.y*=fTime;kMCenter.z*=fTime;
+    kMCenter += m_pkSphere->m_kCenter;
+    float fPseudodistance = NiSqrDistance_Compute_NiPoint3_NiSegment(kMCenter, kMSegment, m_fParam) * m_fValue - 1.0f;
+    return fPseudodistance;
 }
 
 // @f4 0x141bfeca0

@@ -5589,10 +5589,10 @@ bool ValueChildSelector_Validate(void* apThis);
 
 bool CombatBehaviorChildSelector_ValueChildSelector_Validate(void* apNode)
 {
-	bool bA = CombatBehaviorNode_Validate(apNode);
+	bool bresult = CombatBehaviorNode_Validate(apNode);
 	if (!ValueChildSelector_Validate(apNode))
-		bA = false;
-	return bA;
+		bresult = false;
+	return bresult;
 }
 }   // namespace ns_CombatBehaviorChildSelector_ValueChildSelector_Validate
 

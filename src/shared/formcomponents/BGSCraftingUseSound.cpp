@@ -110,8 +110,8 @@ void BGSCraftingUseSound::InitComponent(TESForm* owner)
 extern "C" void* TESForm_GetFormComponent_2(void* a, uint32_t tag);
 void* BGSCraftingUseSound_GetCraftingUseSound(void* a)
 {
-    void* p = TESForm_GetFormComponent_2(a, 0x53554343);
-    if (p) return *(void**)((char*)p + 8);
+    void* pcomponent = TESForm_GetFormComponent_2(a, 0x53554343);
+    if (pcomponent) return *(void**)((char*)pcomponent + 8);
     return nullptr;
 }
 

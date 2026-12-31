@@ -2377,8 +2377,8 @@ struct RefObj {
 
 long NiRefObject_DecRefCount(RefObj* self)
 {
-    long old = _InterlockedExchangeAdd(&self->ref, -1);
-    long r = old - 1;
+    long uiresult = _InterlockedExchangeAdd(&self->ref, -1);
+    long r = uiresult - 1;
     if (r == 0) {
         typedef void (*Fn)(RefObj*);
         ((Fn)self->vtbl[1])(self);
@@ -2819,18 +2819,18 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_IProcedure(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
-    BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
+    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_IProcedure
 
@@ -3066,11 +3066,11 @@ void C::BSTScatterTableKernel_InitializeTable_IProcedure(void* apTable)
 {
     if (!apTable)
         return;
-    int n = count;
-    if (!n)
+    int uisize = count;
+    if (!uisize)
         return;
     Link* p = (Link*)((uint8_t*)apTable + 16);
-    while (n--)
+    while (uisize--)
     {
         p->ptr = nullptr;
         ++p;

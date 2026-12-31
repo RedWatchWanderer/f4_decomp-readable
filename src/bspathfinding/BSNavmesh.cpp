@@ -1330,10 +1330,10 @@ bool BSNavmesh_GetMatchingTri_ushort(BSNavmesh* a, void* ausTriangleIndex, void*
 {
     void* potherNavmesh = 0;
     uint8_t otherEdgeIndex;
-    bool ok = BSNavmesh_GetMatchingEdge_ushort_int(a, ausTriangleIndex, aiEdgeIndex, &potherNavmesh, arOtherTriangleIndex, &otherEdgeIndex);
-    if (ok)
+    bool bret = BSNavmesh_GetMatchingEdge_ushort_int(a, ausTriangleIndex, aiEdgeIndex, &potherNavmesh, arOtherTriangleIndex, &otherEdgeIndex);
+    if (bret)
         *arpReturnNavMesh = potherNavmesh;
-    return ok;
+    return bret;
 }
 }   // namespace ns_BSNavmesh_GetMatchingTri_ushort_int
 
@@ -2745,8 +2745,8 @@ void BSNavmesh_FindTriangleForLocation_float(void* apA, void* apB, void* apC, vo
 
 void BSNavmesh_FindTriangleForLocation_FindTriangleForLocationFilter(void* apA, void* apB, void* apC)
 {
-	char acBuffer[8];
-	BSNavmesh_FindTriangleForLocation_float(apA, apB, apC, acBuffer);
+	char fignoreZDiff[8];
+	BSNavmesh_FindTriangleForLocation_float(apA, apB, apC, fignoreZDiff);
 }
 
 // @f4 0x1424b2890  bspathfinding/BSNavmesh.cpp:1670
@@ -6028,10 +6028,10 @@ void BSTBTreePolicy_ClearEachImpl_ushort_BSTScrapSet(void* self, void* arFunctor
     uint8_t* base = static_cast<uint8_t*>(self);
     BSTBTreePolicy_ClearNode_ushort_BSTScrapSet(self, base + 0x10, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x18);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
+        for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
+            uint8_t* pcurr = pavail;
+            pavail = *reinterpret_cast<uint8_t**>(pavail + 0x18);
+            BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
@@ -6063,31 +6063,31 @@ void BSTObjectArenaScrapAlloc_Deallocate(NodePool* pool, NodeBlock* block);
 
 void BSTBTreePolicy_ClearNode_ushort_BSTScrapSet(NodePool* pool, NodeBlock*& appNode, TreeContext* arFunctor, bool abFreeMemory)
 {
-    NodeBlock* block = appNode;
-    if (block)
+    NodeBlock* pnode = appNode;
+    if (pnode)
     {
-        uint32_t remaining = block->count;
-        if (remaining)
+        uint32_t uientry = pnode->count;
+        if (uientry)
         {
-            NodeBlock** child = block->children;
+            NodeBlock** child = pnode->children;
             do
             {
                 BSTBTreePolicy_ClearNode_ushort_BSTScrapSet(pool, *child, arFunctor, abFreeMemory);
                 ++child;
-            } while (--remaining);
+            } while (--uientry);
             BSTBTreePolicy_ClearNode_ushort_BSTScrapSet(pool, *child, arFunctor, abFreeMemory);
         }
 
         if (abFreeMemory)
         {
-            BSTObjectArenaScrapAlloc_Deallocate(pool, block);
+            BSTObjectArenaScrapAlloc_Deallocate(pool, pnode);
             pool->nodeCapacity -= 10;
         }
         else
         {
-            block->children[0] = pool->freeList;
-            block->count = 0;
-            pool->freeList = block;
+            pnode->children[0] = pool->freeList;
+            pnode->count = 0;
+            pool->freeList = pnode;
         }
     }
     appNode = 0;
@@ -10977,19 +10977,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_ushort_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ushort_BSTSetKeyValuePolicy
 
@@ -11012,19 +11012,19 @@ struct HashTable
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_ushort_uint_BSTScatterTableScrapAllocator(HashTable* table, HashEntry* apTable)
 {
-    HashEntry* result = 0;
+    HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &apTable[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+            HashEntry* pentry = &apTable[table->freeOffset];
+            if (pentry->next == 0) {
+                presult = pentry;
             }
-        } while (result == 0);
+        } while (presult == 0);
         --table->freeCount;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ushort_uint_BSTScatterTableScrapAllocator
 
@@ -11309,7 +11309,7 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTa
 {
     if (apTable)
     {
-        for (unsigned int i = table->capacity; i != 0; --i, ++apTable)
+        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++apTable)
             apTable->next = 0;
     }
 }
@@ -11335,7 +11335,7 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTa
 {
     if (apTable)
     {
-        for (unsigned int i = table->capacity; i != 0; --i, ++apTable)
+        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++apTable)
             apTable->next = 0;
     }
 }
@@ -11421,17 +11421,17 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_ushort_BSTScrapSet(void* pool)
 {
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
+    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    if (presult != nullptr) {
         *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x18);
+            *reinterpret_cast<void**>(presult + 0x18);
     } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
+        presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
         *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 10;
     }
-    *reinterpret_cast<void**>(node + 0x18) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x70) = 0;
-    return node;
+    *reinterpret_cast<void**>(presult + 0x18) = nullptr;
+    *reinterpret_cast<uint32_t*>(presult + 0x70) = 0;
+    return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_ushort_BSTScrapSet
 

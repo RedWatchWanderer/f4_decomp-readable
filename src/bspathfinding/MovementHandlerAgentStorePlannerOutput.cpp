@@ -382,14 +382,14 @@ extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredAngle(Cls* self
 {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) - 0x10);
     void** vtable = *reinterpret_cast<void***>(obj);
-    Vec3 tmp;
-    reinterpret_cast<void(__fastcall*)(void*, Vec3*)>(vtable[4])(obj, &tmp);
+    Vec3 actorEuler;
+    reinterpret_cast<void(__fastcall*)(void*, Vec3*)>(vtable[4])(obj, &actorEuler);
     out->x = self->f30;
     out->y = self->f34;
     out->z = self->f38;
-    out->x -= tmp.x;
-    out->y -= tmp.y;
-    out->z -= tmp.z;
+    out->x -= actorEuler.x;
+    out->y -= actorEuler.y;
+    out->z -= actorEuler.z;
 }
 
 // @f4 0x142550d40  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:136

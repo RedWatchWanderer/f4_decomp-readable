@@ -69,27 +69,27 @@ void Tree<DynamicStorage6>::convertFromDynamicTree<DynamicTree>(
   m_domain.setEmpty();
   if (!dTree.m_numLeaves)
     return;
-  DynamicTree tree;
-  dTree.copyTo(tree);
-  const int count = tree.m_numLeaves * 2 - 1;
-  hkArray<hkAabb> bounds(count + 1);
-  bounds[0] = tree.m_nodes[1].m_aabb;
-  m_nodes.setSize(count);
+  DynamicTree compactedTree;
+  dTree.copyTo(compactedTree);
+  const int numNodes = compactedTree.m_numLeaves * 2 - 1;
+  hkArray<hkAabb> bounds(numNodes + 1);
+  bounds[0] = compactedTree.m_nodes[1].m_aabb;
+  m_nodes.setSize(numNodes);
   m_domain = bounds[0];
-  Codec3Axis6 *nodes = m_nodes.begin();
-  const hkcdDynamicTree::CodecRawUint *next = tree.m_nodes.begin();
-  for (int i = 0; i < count; ++i) {
-    const hkcdDynamicTree::CodecRawUint &node = next[i + 1];
-    hkAabb child = node.m_aabb;
-    const hkAabb &parent = bounds[node.m_parent];
+  Codec3Axis6 *dstNodes = m_nodes.begin();
+  const hkcdDynamicTree::CodecRawUint *next = compactedTree.m_nodes.begin();
+  for (int dstIndex = 0; dstIndex < numNodes; ++dstIndex) {
+    const hkcdDynamicTree::CodecRawUint &node = next[dstIndex + 1];
+    hkAabb childAabb = node.m_aabb;
+    const hkAabb &parentAabb = bounds[node.m_parent];
     int data = node.m_children[1];
-    Codec3Axis6 &out = nodes[i];
-    Codec3Axis::pack(parent, child, out);
-    Codec3Axis::unpack(parent, out, bounds[i + 1]);
+    Codec3Axis6 &out = dstNodes[dstIndex];
+    Codec3Axis::pack(parentAabb, childAabb, out);
+    Codec3Axis::unpack(parentAabb, out, bounds[dstIndex + 1]);
     if (node.m_children[0])
-      nodes[i].setDelta(data - i - 1);
+      dstNodes[dstIndex].setDelta(data - dstIndex - 1);
     else
-      nodes[i].setData(data);
+      dstNodes[dstIndex].setData(data);
   }
 }
 } // namespace hkcdStaticTree

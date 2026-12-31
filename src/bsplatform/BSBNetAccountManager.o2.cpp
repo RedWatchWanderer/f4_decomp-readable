@@ -410,14 +410,14 @@ extern "C" void bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_b
 {
     void* end = self->end;
     if (self->begin == end) {
-        uint64_t next = self->count + 1;
-        if (next > 0x10) {
-            bnet_impl_FixedVector_CopyStaticToDynamic_int_16(self, next);
+        uint64_t newSize = self->count + 1;
+        if (newSize > 0x10) {
+            bnet_impl_FixedVector_CopyStaticToDynamic_int_16(self, newSize);
             std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(self, val);
             self->count = (reinterpret_cast<uint8_t*>(self->end) - reinterpret_cast<uint8_t*>(self->begin)) >> 2;
             return;
         }
-        uint32_t* slot = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x1c + next * 4);
+        uint32_t* slot = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x1c + newSize * 4);
         if (slot != nullptr) {
             *slot = *val;
         }

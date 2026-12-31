@@ -119,22 +119,22 @@ uint64_t BSRangeNode_SetCurrent(uint64_t, uint32_t);
 
 uint64_t BSRangeNode_LoadBinary(BSRangeNode* self, NiStream* arStream)
 {
-    uint8_t outputValue1;
+    uint8_t cval;
     NiNode_LoadBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1), 1);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint8_t value6 = outputValue1;
+    const uint8_t value6 = cval;
     self->cMin = static_cast<uint8_t>(static_cast<uint32_t>(value6));
     const uint64_t value8 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5c*>(value8)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1), 1);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5c*>(value8)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult3);
-    const uint8_t value12 = outputValue1;
+    const uint8_t value12 = cval;
     self->cMax = static_cast<uint8_t>(static_cast<uint32_t>(value12));
     const uint64_t value14 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_86*>(value14)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1), 1);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_86*>(value14)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult4);
-    const uint8_t value18 = outputValue1;
+    const uint8_t value18 = cval;
     const uint64_t callResult5 = BSRangeNode_SetCurrent(reinterpret_cast<uint64_t>(self), static_cast<uint32_t>(value18));
     return callResult5;
 }
@@ -198,12 +198,12 @@ void NiNode_SaveBinary(BSRangeNodeView* node, RangeNodeStream& stream);   // NiN
 void SaveBinary(BSRangeNodeView* node, RangeNodeStream& stream)
 {
     NiNode_SaveBinary(node, stream);
-    uint8_t value = node->unk142;
-    RangeNodeSaveBinary(stream, value);
-    value = node->unk143;
-    RangeNodeSaveBinary(stream, value);
-    value = node->unk141;
-    RangeNodeSaveBinary(stream, value);
+    uint8_t cval = node->unk142;
+    RangeNodeSaveBinary(stream, cval);
+    cval = node->unk143;
+    RangeNodeSaveBinary(stream, cval);
+    cval = node->unk141;
+    RangeNodeSaveBinary(stream, cval);
 }
 
 // @f4 0x141cbff70  bsmain/BSRangeNode.cpp:161
@@ -479,34 +479,34 @@ void BSRangeNode::ParseNameForRanges()
 {
     const char* text = BSFixedString_QString(name);
     uint32_t length = (uint32_t)strlen(text);
-    uint32_t i = 1;
+    uint32_t icurrPos = 1;
     for (;;)
     {
-        uint8_t c = text[length - i];
+        uint8_t c = text[length - icurrPos];
         if (!((uint8_t)(c - '0') <= 9 || c == '-'))
             break;
-        if (i > length)
+        if (icurrPos > length)
             break;
-        ++i;
+        ++icurrPos;
     }
-    text += length - i + 1;
-    int low = 0;
-    int high = 255;
-    const char* dash = imp_strstr(text, str_empty_19);
-    if (dash)
+    text += length - icurrPos + 1;
+    int iminValue = 0;
+    int imaxValue = 255;
+    const char* pRangeDash = imp_strstr(text, str_empty_19);
+    if (pRangeDash)
     {
-        if (dash != text)
-            low = imp_atoi(text);
-        if (dash[1] != 0)
-            high = imp_atoi(dash + 1);
+        if (pRangeDash != text)
+            iminValue = imp_atoi(text);
+        if (pRangeDash[1] != 0)
+            imaxValue = imp_atoi(pRangeDash + 1);
     }
     else if (*text != 0)
     {
-        low = imp_atoi(text);
-        high = low;
+        iminValue = imp_atoi(text);
+        imaxValue = iminValue;
     }
-    minValue = (uint8_t)(low < high ? low : high);
-    maxValue = (uint8_t)(low > high ? low : high);
+    minValue = (uint8_t)(iminValue < imaxValue ? iminValue : imaxValue);
+    maxValue = (uint8_t)(iminValue > imaxValue ? iminValue : imaxValue);
 }
 }   // namespace ns_BSRangeNode_ParseNameForRanges
 

@@ -5845,10 +5845,10 @@ void TESWorldSpace_QHasMaxHeightData(void*);
 
 void Actor_CanFlyHere(void)
 {
-    void* result = TESObjectREFR_GetWorldSpace();
-    if (result != 0)
+    void* pworldSpace = TESObjectREFR_GetWorldSpace();
+    if (pworldSpace != 0)
     {
-        TESWorldSpace_QHasMaxHeightData(result);
+        TESWorldSpace_QHasMaxHeightData(pworldSpace);
     }
 }
 }   // namespace ns_Actor_CanFlyHere
@@ -15017,9 +15017,9 @@ void TESWorldSpace_FindClosestPerch(void*, void*);
 
 void Actor_FindClosestPerch(void*, void* arLocation)
 {
-    void* result = TESObjectREFR_GetWorldSpace();
-    if (result != 0) {
-        TESWorldSpace_FindClosestPerch(result, arLocation);
+    void* pworldSpace = TESObjectREFR_GetWorldSpace();
+    if (pworldSpace != 0) {
+        TESWorldSpace_FindClosestPerch(pworldSpace, arLocation);
     }
 }
 }   // namespace ns_Actor_FindClosestPerch
@@ -16687,10 +16687,10 @@ void TESFaction_IsPlayerResistingArrest(void*);
 
 void Actor_IsPlayerResistingArrest(void)
 {
-    void* result = Actor_GetCrimeTrackingFaction();
-    if (result != 0)
+    void* pmycrimefaction = Actor_GetCrimeTrackingFaction();
+    if (pmycrimefaction != 0)
     {
-        TESFaction_IsPlayerResistingArrest(result);
+        TESFaction_IsPlayerResistingArrest(pmycrimefaction);
     }
 }
 
@@ -19611,12 +19611,12 @@ extern PlayerCharacter* TESObjectREFR_pPlayerRefr;   // PlayerCharacter singleto
 
 bool Actor::CanMove() const
 {
-    bool bCanMove = true;
+    bool bresult = true;
     if (!IsMobile())
-        bCanMove = false;
+        bresult = false;
     else if (this != TESObjectREFR_pPlayerRefr && IsOnMovingObject(true))
-        bCanMove = false;
-    return bCanMove;
+        bresult = false;
+    return bresult;
 }
 }   // namespace ns_Actor_CanMove
 
@@ -20987,9 +20987,9 @@ extern "C" uint32_t Actor_CalculateBribeAmount(void* self);
 
 extern "C" bool Actor_CalculateBribeSuccess(Actor* self)
 {
-    uint32_t a = TESObjectREFR_GetGoldAmount(pPlayer_2);
-    uint32_t b = Actor_CalculateBribeAmount(self);
-    return a >= b;
+    uint32_t igold = TESObjectREFR_GetGoldAmount(pPlayer_2);
+    uint32_t ibribe = Actor_CalculateBribeAmount(self);
+    return igold >= ibribe;
 }
 }   // namespace ns_Actor_CalculateBribeSuccess
 
@@ -21536,12 +21536,12 @@ extern "C" float Actor_GetDesirability(Actor* self, void* arg2, void* apArmor)
         void** vtbl = *reinterpret_cast<void***>(apArmor);
         typedef bool (*Fn)(void*);
         if (reinterpret_cast<Fn>(vtbl[0x170 / 8])(apArmor)) {
-            void* rbx = TESObjectREFR_GetInventoryItem(self, apArmor);
-            if (rbx != nullptr) {
+            void* parmorItem = TESObjectREFR_GetInventoryItem(self, apArmor);
+            if (parmorItem != nullptr) {
                 // ArmorRatingVisitorBase stores its last flag at +0x18.
                 __declspec(align(8)) uint8_t buf[0x20];
                 ActorUtils_ArmorRatingVisitorBase_ctor(buf, self, 1);
-                ActorUtils_ArmorRatingVisitorBase_operator_call(buf, rbx, -1);
+                ActorUtils_ArmorRatingVisitorBase_operator_call(buf, parmorItem, -1);
                 return *reinterpret_cast<float*>(buf + 0x10);
             }
         }
@@ -23208,11 +23208,11 @@ void BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool Actor_PopulateGraphProjectsToLoad(char* self, char* arg1, char* arProjectFilenameA)
 {
-    char* result1 = BGSAnimationSystemUtils_GetProjectForActor();
-    if (result1 != 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>(result1);
+    char* pfilename = BGSAnimationSystemUtils_GetProjectForActor();
+    if (pfilename != 0) {
+        uint8_t value2 = *reinterpret_cast<uint8_t*>(pfilename);
         if (value2 != 0) {
-            BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char(arProjectFilenameA, result1);
+            BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char(arProjectFilenameA, pfilename);
             return true;
         }
         return false;
@@ -24613,9 +24613,9 @@ inline uint32_t *ResolveProviderWordOrZero(void *provider,
 // src: reasoned — copies a provider's word to the output, using zero when
 // absent.
 uint32_t *ResolveServiceWord(void *source, uint32_t *output) {
-  void *provider = bhkUtilFunctions_FindFirstCollisionObject(TESObjectREFR_Get3D(source));
+  void *pcolObject = bhkUtilFunctions_FindFirstCollisionObject(TESObjectREFR_Get3D(source));
   uint32_t temporary;
-  *output = *ResolveProviderWordOrZero(provider, &temporary);
+  *output = *ResolveProviderWordOrZero(pcolObject, &temporary);
   return output;
 }
 
@@ -27353,24 +27353,24 @@ static inline hkVector4 NiToHk(const NiPoint3& p)
 // src: PC_PDB_2019 0x140d9c8e0
 NiNode* Actor::GetClosestBone(NiPoint3& arImpactLocation, NiPoint3 const& arMovementDirection)
 {
-    NiAVObject* p3D = TESObjectREFR::Get3D();
+    NiAVObject* proot = TESObjectREFR::Get3D();
     float fpickLength = 512.0f;
     NiPoint3 dir = arMovementDirection;
     NiPoint3_UnitizeVector(dir);
     NiPoint3 pos = dir * fpickLength;
     pos *= 0.5f;
     NiPoint3 origin = arImpactLocation - pos;
-    NiAVObject* pObj = Projectile::PickSceneGraph(p3D, origin, dir, fpickLength, false);
-    if (pObj) {
+    NiAVObject* pclosestObject = Projectile::PickSceneGraph(proot, origin, dir, fpickLength, false);
+    if (pclosestObject) {
         arImpactLocation = dir * fpickLength + origin;
     } else {
         hkSphere hitSphere;
         hitSphere.setPosition(NiToHk(arImpactLocation));
         hitSphere.setRadius(200.0f);
-        pObj = TESHavokUtilities::GetClosestBipedAVObject(p3D, hitSphere, false);
-        if (pObj) arImpactLocation = pObj->translate;
+        pclosestObject = TESHavokUtilities::GetClosestBipedAVObject(proot, hitSphere, false);
+        if (pclosestObject) arImpactLocation = pclosestObject->translate;
     }
-    return pObj ? pObj->IsNode() : 0;
+    return pclosestObject ? pclosestObject->IsNode() : 0;
 }
 }   // namespace ns_Actor_GetClosestBone
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -29821,14 +29821,14 @@ extern void Actor_SetFactionRank(uint64_t, uint64_t, uint32_t);
 
 void Actor_ModFactionRank(uint64_t self,int64_t apFaction,char acModify,uint8_t abPC)
 {
-  int value1;
+  int iCurrRank;
 
-  if ((apFaction != 0) && (value1 = Actor_GetFactionRank((uint64_t)(self), (uint64_t)(apFaction), (uint64_t)(abPC)), -1 < value1)) {
-    value1 = value1 + acModify;
-    if (value1 < 0) {
-      value1 = 0;
+  if ((apFaction != 0) && (iCurrRank = Actor_GetFactionRank((uint64_t)(self), (uint64_t)(apFaction), (uint64_t)(abPC)), -1 < iCurrRank)) {
+    iCurrRank = iCurrRank + acModify;
+    if (iCurrRank < 0) {
+      iCurrRank = 0;
     }
-    Actor_SetFactionRank((uint64_t)(self), (uint64_t)(apFaction), (uint32_t)(value1));
+    Actor_SetFactionRank((uint64_t)(self), (uint64_t)(apFaction), (uint32_t)(iCurrRank));
   }
   return;
 }
@@ -29891,12 +29891,12 @@ extern "C" bool TESFaction_IsFactionInCrimeGroup(void* a, void* b);
 
 extern "C" bool Actor_HasFactionThatCaresAboutCrime(Actor* self, TESFaction* apFaction)
 {
-    void* result = Actor_GetCrimeTrackingFaction(self);
-    if (result != nullptr) {
-        if (result == apFaction) {
+    void* pmycrimefaction = Actor_GetCrimeTrackingFaction(self);
+    if (pmycrimefaction != nullptr) {
+        if (pmycrimefaction == apFaction) {
             return true;
         }
-        return TESFaction_IsFactionInCrimeGroup(result, apFaction);
+        return TESFaction_IsFactionInCrimeGroup(pmycrimefaction, apFaction);
     }
     return false;
 }

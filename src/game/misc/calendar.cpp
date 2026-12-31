@@ -545,8 +545,8 @@ extern "C" float real_42700000;
 float Calendar::GetMinutesFromDaysPassed(float x)
 {
     float a = fmodf(x, real_3f800000);
-    float b = a * real_41c00000;
-    float c = fmodf(b, real_3f800000);
+    float fhour = a * real_41c00000;
+    float c = fmodf(fhour, real_3f800000);
     return c * real_42700000;
 }
 
@@ -775,14 +775,14 @@ void HourPassed_NotifyOfHourPassed()
 
 void BSTArray_ConstructItems_DaysPassed(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
 {
-    void** slot = static_cast<void**>(block->data) + index;
+    void** ploc = static_cast<void**>(block->data) + index;
     if (count != 0)
     {
         uint64_t remaining = count;
         do
         {
-            new (slot) void*(*value);
-            ++slot;
+            new (ploc) void*(*value);
+            ++ploc;
         } while (--remaining != 0);
     }
 }
@@ -792,14 +792,14 @@ void BSTArray_ConstructItems_DaysPassed(BSTArrayHeapAllocator* block, uint32_t i
 
 void BSTArray_ConstructItems_HourPassed(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
 {
-    void** slot = static_cast<void**>(block->data) + index;
+    void** ploc = static_cast<void**>(block->data) + index;
     if (count != 0)
     {
         uint64_t remaining = count;
         do
         {
-            new (slot) void*(*value);
-            ++slot;
+            new (ploc) void*(*value);
+            ++ploc;
         } while (--remaining != 0);
     }
 }

@@ -37,9 +37,9 @@ void TESAttackDamageForm_ClearDataComponent()
 
 void TESAttackDamageForm::CopyComponent(BaseFormComponent* copy)
 {
-    TESAttackDamageForm* other = dynamic_cast<TESAttackDamageForm*>(copy);
-    if (other)
-        usAttackDamage = other->usAttackDamage;
+    TESAttackDamageForm* pCopy = dynamic_cast<TESAttackDamageForm*>(copy);
+    if (pCopy)
+        usAttackDamage = pCopy->usAttackDamage;
 }
 
 // @f4 0x14014d2f0

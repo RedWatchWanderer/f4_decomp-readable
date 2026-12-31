@@ -38,7 +38,7 @@ void BSPathing_CheckTangents_FindMatchingEdgeFunctorKeepSmartPointers(void*, flo
     NavSegment middleCast = {startEdgeEndLocation, endEdgeEndLocation.position};
     arfOutFirstMagnitude = afMaxScale * afFirstMagnitude;
     arfOutSecondMagnitude = afMaxScale * afSecondMagnitude;
-    for (unsigned attempt = 0; attempt < 3; ++attempt) {
+    for (unsigned uiretryCount = 0; uiretryCount < 3; ++uiretryCount) {
         if (afFirstMagnitude != 0.0f) {
             NiPoint3 goal = {arFirstUnitTangent.x, arFirstUnitTangent.y, arFirstUnitTangent.z};
             float span = arfOutFirstMagnitude * 0.3333f;

@@ -1395,9 +1395,9 @@ void LocalFn(Elem* base, int numMem) {
                     break;
                 }
                 if (i != j) {
-                    Elem tmp = *i;
+                    Elem swap = *i;
                     *i = *j;
-                    *j = tmp;
+                    *j = swap;
                 }
                 i--;
                 j++;

@@ -4985,9 +4985,9 @@ struct Source {
 // Read the source's value into `*value` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementControllerNPC_MOVEMENT_TYPE(Source* source, uint32_t* value)
 {
-    uint32_t result;
-    void* status = source->GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = source->GetValue(&ivalue);
+    *value = ivalue;
     return status;
 }
 
@@ -7230,10 +7230,10 @@ struct OptWarpToMessageArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void OptWarpToMessageArrayScrap::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    OptWarpToMessage* item = &static_cast<OptWarpToMessage*>(data)[aiStartIndex];
+    OptWarpToMessage* ploc = &static_cast<OptWarpToMessage*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->BSPathingLocation_dtor();
-        ++item;
+        ploc->BSPathingLocation_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_DestructItems
@@ -7256,10 +7256,10 @@ struct OptWarpToMessageArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void OptWarpToMessageArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    OptWarpToMessage* item = &static_cast<OptWarpToMessage*>(data)[aiStartIndex];
+    OptWarpToMessage* ploc = &static_cast<OptWarpToMessage*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->BSPathingLocation_dtor();
-        ++item;
+        ploc->BSPathingLocation_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_OptWarpToMessage_BSTArrayHeapAllocator_DestructItems

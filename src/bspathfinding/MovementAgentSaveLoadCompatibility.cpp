@@ -130,9 +130,9 @@ struct Self_14252fb10 {
 // Reads one 32-bit value through the object's fifth virtual function and stores it into *out; returns what the read reports.
 uint32_t BSPathingStreamRead_ReadEnum_MovementHandlerAgentLargeDeltaLoadScrapper(Self_14252fb10* object, uint32_t* out)
 {
-    uint32_t value;
-    uint32_t result = object->Read(&value);
-    *out = value;
+    uint32_t ivalue;
+    uint32_t result = object->Read(&ivalue);
+    *out = ivalue;
     return result;
 }
 
@@ -149,9 +149,9 @@ struct Source14252fb30 {
 // Read the source's value into `*value` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentTranslationControllerLoadScrapper(Source14252fb30* source, uint32_t* value)
 {
-    uint32_t result;
-    void* status = source->GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = source->GetValue(&ivalue);
+    *value = ivalue;
     return status;
 }
 
@@ -1215,8 +1215,8 @@ struct BSPathingStreamRead {
 // function's name is not known. Reads a flag and a 32-bit value from the source and discards both.
 void MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame(MovementHandlerAgentTranslationControllerLoadScrapper* object, BSPathingStreamRead& source)
 {
-    bool flag = false;
-    source.ReadFlag(&flag);
+    bool btoScrap = false;
+    source.ReadFlag(&btoScrap);
     uint32_t value;
     source.ReadValue(&value);
 }

@@ -250,76 +250,76 @@ namespace BShkbUtils
 // src: PC_PDB_2019 0x141705910
 float GetTimeUntilEvent(const hkbBehaviorGraph& arBehaviorGraph)
 {
-    const hkArray<hkbNodeInfo*>& nodes = *arBehaviorGraph.m_activeNodes;
+    const hkArray<hkbNodeInfo*>& ractive = *arBehaviorGraph.m_activeNodes;
     float best = FLT_MAX;
-    for (int i = 0; i < nodes.getSize(); ++i)
+    for (int inode = 0; inode < ractive.getSize(); ++inode)
     {
-        if (!nodes.begin()[i] || !nodes.begin()[i]->m_nodeTemplate ||
-            nodes.begin()[i]->m_nodeTemplate->m_type != hkbNode::CLIP_GENERATOR)
+        if (!ractive.begin()[inode] || !ractive.begin()[inode]->m_nodeTemplate ||
+            ractive.begin()[inode]->m_nodeTemplate->m_type != hkbNode::CLIP_GENERATOR)
             continue;
-        const hkbClipGenerator* clip =
-            static_cast<hkbClipGenerator*>(arBehaviorGraph.getNodeClone(nodes.begin()[i]->m_nodeTemplate));
-        if (!clip || !clip->m_triggers || !clip->m_triggers->m_triggers.getSize())
+        const hkbClipGenerator* pclip =
+            static_cast<hkbClipGenerator*>(arBehaviorGraph.getNodeClone(ractive.begin()[inode]->m_nodeTemplate));
+        if (!pclip || !pclip->m_triggers || !pclip->m_triggers->m_triggers.getSize())
             continue;
 
-        float speed = clip->m_playbackSpeed;
-        float duration = clip->getDurationLocalTime();
-        if (clip->m_enforcedDuration > 0.0f)
+        float fspeed = pclip->m_playbackSpeed;
+        float fduration = pclip->getDurationLocalTime();
+        if (pclip->m_enforcedDuration > 0.0f)
         {
-            speed *= duration / clip->m_enforcedDuration;
-            duration = clip->m_enforcedDuration;
+            fspeed *= fduration / pclip->m_enforcedDuration;
+            fduration = pclip->m_enforcedDuration;
         }
-        if (clip->m_mode == hkbClipGenerator::MODE_PING_PONG && clip->m_pingPongBackward)
-            speed = -speed;
-        if (speed == 0.0f || duration <= 0.0f)
+        if (pclip->m_mode == hkbClipGenerator::MODE_PING_PONG && pclip->m_pingPongBackward)
+            fspeed = -fspeed;
+        if (fspeed == 0.0f || fduration <= 0.0f)
             continue;
 
-        float now = clip->m_animationControl->m_localTime;
-        float maxAfter = -FLT_MAX;
-        float minBefore = FLT_MAX;
-        float minAfter = FLT_MAX;
-        float maxBefore = -FLT_MAX;
-        const hkArray<hkbClipTrigger>& triggers = clip->m_triggers->m_triggers;
+        float flocalTime = pclip->m_animationControl->m_localTime;
+        float flastEventTime = -FLT_MAX;
+        float ffirstEventTime = FLT_MAX;
+        float fnextEventTime = FLT_MAX;
+        float fprevEventTime = -FLT_MAX;
+        const hkArray<hkbClipTrigger>& triggers = pclip->m_triggers->m_triggers;
         for (int j = 0; j < triggers.getSize(); ++j)
         {
-            float time = triggers[j].getTriggerTime(duration);
-            if (time < now)
+            float ftriggerTime = triggers[j].getTriggerTime(fduration);
+            if (ftriggerTime < flocalTime)
             {
-                if (minBefore >= time)
-                    minBefore = time;
-                if (maxBefore <= time)
-                    maxBefore = time;
+                if (ffirstEventTime >= ftriggerTime)
+                    ffirstEventTime = ftriggerTime;
+                if (fprevEventTime <= ftriggerTime)
+                    fprevEventTime = ftriggerTime;
             }
             else
             {
-                if (maxAfter <= time)
-                    maxAfter = time;
-                if (minAfter >= time)
-                    minAfter = time;
+                if (flastEventTime <= ftriggerTime)
+                    flastEventTime = ftriggerTime;
+                if (fnextEventTime >= ftriggerTime)
+                    fnextEventTime = ftriggerTime;
             }
         }
-        if (speed < 0.0f)
+        if (fspeed < 0.0f)
         {
-            now = duration - now;
-            minBefore = duration - maxAfter;
-            minAfter = duration - maxBefore;
-            speed = -speed;
+            flocalTime = fduration - flocalTime;
+            ffirstEventTime = fduration - flastEventTime;
+            fnextEventTime = fduration - fprevEventTime;
+            fspeed = -fspeed;
         }
         float delay;
-        switch (clip->m_mode)
+        switch (pclip->m_mode)
         {
         case hkbClipGenerator::MODE_LOOPING: {
-            float direct = (minAfter - now) / speed;
-            float wrapped = ((duration - now) + minBefore) / speed;
+            float direct = (fnextEventTime - flocalTime) / fspeed;
+            float wrapped = ((fduration - flocalTime) + ffirstEventTime) / fspeed;
             delay = direct < wrapped ? direct : wrapped;
             if (delay < best)
                 best = delay;
             break;
         }
         default:
-            if (duration < minAfter)
-                minAfter = duration;
-            delay = (minAfter - now) / speed;
+            if (fduration < fnextEventTime)
+                fnextEventTime = fduration;
+            delay = (fnextEventTime - flocalTime) / fspeed;
             if (delay < best)
                 best = delay;
             break;

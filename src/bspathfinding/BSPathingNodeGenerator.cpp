@@ -80,13 +80,13 @@ bool GroundPathRayValidator::ValidateZDelta(const BSPathSmootherPOV& arParentPOV
 	const float dx = arThisPOV.x - arParentPOV.x;
 	const float dy = arThisPOV.y - arParentPOV.y;
 	const float dz = arThisPOV.z - arParentPOV.z;
-	const float horiz = dy * dy + dx * dx;
-	const float dzSq = dz * dz;
+	const float fxySqrDist = dy * dy + dx * dx;
+	const float fzSqrDist = dz * dz;
 	const float step = (arThisPOV.eType == ::BSPathSmootherPOV::POV_TYPE_GOAL) ? fMaxZStep : fSmoothingStepHeight_uValue_str;
-	const float slope = horiz * 2.0f * 2.0f;
+	const float slope = fxySqrDist * 2.0f * 2.0f;
 	const float stepSq = step * step;
 	const float allowed = (stepSq > slope) ? stepSq : slope;
-	return allowed >= dzSq;
+	return allowed >= fzSqrDist;
 }
 }   // namespace ns_GroundPathRayValidator_ValidateZDelta
 
@@ -156,16 +156,16 @@ public:
 // src: PC_PDB_2019 0x142557e00
 bool PathSmootherAddNodeForLargeZDeltaFunctor::GenerateLocationsAndTangents()
 {
-    bool generated = locations.size != 0;
-    if (generated) {
+    bool bret = locations.size != 0;
+    if (bret) {
         locations.Insert(0, start);
         locations.Add(end);
         if (checkTriangleHeights)
-            generated = GenerateFloatingLocationsAndTangents(locations, nodes, tangent, maxDeviation, tangentScale);
+            bret = GenerateFloatingLocationsAndTangents(locations, nodes, tangent, maxDeviation, tangentScale);
         else
-            generated = GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(locations, nodes, tangent, maxDeviation, tangentScale);
+            bret = GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(locations, nodes, tangent, maxDeviation, tangentScale);
     }
-    return generated;
+    return bret;
 }
 }   // namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents
 
@@ -198,13 +198,13 @@ bool GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(PathSmo
 // src: PC_PDB_2019 0x142558010
 bool PathSmootherAddNodeForWaterPath::GenerateLocationsAndTangents()
 {
-    bool bResult = (nCount != 0);
-    if (bResult) {
+    bool bret = (nCount != 0);
+    if (bret) {
         BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(this, 0, *rStart);
         BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(this, *rEnd);
-        bResult = GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(this, rOutNodes, rUnitDelta, fMaxDistanceFromNavmesh, fActorRadius);
+        bret = GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(this, rOutNodes, rUnitDelta, fMaxDistanceFromNavmesh, fActorRadius);
     }
-    return bResult;
+    return bret;
 }
 
 // @f4 0x142558090  bspathfinding/BSPathingNodeGenerator.cpp:675
@@ -337,8 +337,8 @@ void GenerateNodesForArc_GroundNodeAndTangentModifyFunctor(A* a, B* b, C* c, D* 
 // Runs the worker with the context's parts captured.
 void GroundPathPathingNodeGenerator_GenerateNodesForArc(GroundPathPathingNodeGenerator* context, A* arArc, B* arPOV, C* arEntryLocation, D* arExitLocation)
 {
-    Tag tag;
-    Pack nodeAndTangentFunctor = { context->inner, &tag };
+    Tag groundModifier;
+    Pack nodeAndTangentFunctor = { context->inner, &groundModifier };
     GenerateNodesForArc_GroundNodeAndTangentModifyFunctor(arArc, arPOV, arEntryLocation, arExitLocation, context->rArcParameters, &nodeAndTangentFunctor);
 }
 }   // namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForArc
@@ -414,19 +414,19 @@ void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t self, uint64_t a
         uint64_t value1;
         uint64_t value2;
     };
-    LocalHelperState1 localState1;
+    LocalHelperState1 waterModifier;
     struct LocalHelperState2 {
         uint64_t value1;
         uint64_t value2;
     };
-    LocalHelperState2 localState2;
-    localState1.value1 = self + 0x20;
-    localState1.value2 = self + 0x2c;
+    LocalHelperState2 nodeAndTangentFunctor;
+    waterModifier.value1 = self + 0x20;
+    waterModifier.value2 = self + 0x2c;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    localState2.value1 = value3;
-    localState2.value2 = reinterpret_cast<uintptr_t>(&localState1);
+    nodeAndTangentFunctor.value1 = value3;
+    nodeAndTangentFunctor.value2 = reinterpret_cast<uintptr_t>(&waterModifier);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(arArc, arPOV, arEntryLocation, arExitLocation, value6, reinterpret_cast<uintptr_t>(&localState2));
+    GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(arArc, arPOV, arEntryLocation, arExitLocation, value6, reinterpret_cast<uintptr_t>(&nodeAndTangentFunctor));
     return;
 }
 
@@ -494,8 +494,8 @@ namespace
                          const BSFastNavmeshEdgeLocation& arArcStartLocation, AngleSinCos& arOutMidPointAngle,
                          BSFastNavmeshEdgeLocation& arOutMidPointLocation)
     {
-        float fAngleLength = arArc.GetAngleLength();
-        arOutMidPointAngle = arArc.Start + (arArc.Dir == AD_CCW ? AngleSinCos(fAngleLength * 0.5f) : AngleSinCos(fAngleLength * -0.5f));
+        float fangleDelta = arArc.GetAngleLength();
+        arOutMidPointAngle = arArc.Start + (arArc.Dir == AD_CCW ? AngleSinCos(fangleDelta * 0.5f) : AngleSinCos(fangleDelta * -0.5f));
         AngleSinCosArc midPointArc(arArc.Start, arOutMidPointAngle, arArc.Dir);
         return BSPathSmootherRayCast::SimpleCheckArcAgainstNavMesh(arArcStartLocation, arPOV.SphereData, midPointArc, arOutMidPointLocation);
     }
@@ -758,9 +758,9 @@ template<> template<>
 // src: PC_PDB_2019 0x1425598f0
 void BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::ConstructItems<const BSFastNavmeshEdgeLocation&>(
     unsigned aiStartIndex, unsigned aiCount, const BSFastNavmeshEdgeLocation& aP0) {
-    BSFastNavmeshEdgeLocation* next = static_cast<BSFastNavmeshEdgeLocation*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSFastNavmeshEdgeLocation(aP0);
+    BSFastNavmeshEdgeLocation* ploc = static_cast<BSFastNavmeshEdgeLocation*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSFastNavmeshEdgeLocation(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator
 
@@ -840,23 +840,23 @@ bool GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(const AngleSinCosArc& 
                    const BSFastNavmeshEdgeLocation& arExitLocation, const GenerateNodeForArcParameters& arParameters,
                    NodeAndTangentFunctor& arNodeAndTangentFunctor)
 {
-    const float fAngleLength = arArc.GetAngleLength();
-    bool bResult;
+    const float fangleDelta = arArc.GetAngleLength();
+    bool bret;
     // Q14: the radius test spelled !(threshold >= radius) gives the game's comiss threshold, radius / jb
-    if ((fAngleLength > arParameters.fMinThresholdAngle && !(arParameters.fMinThresholdRadius >= arPOV.SphereData.fRadius))
-        || fAngleLength > arParameters.fMaxThresholdAngle)
+    if ((fangleDelta > arParameters.fMinThresholdAngle && !(arParameters.fMinThresholdRadius >= arPOV.SphereData.fRadius))
+        || fangleDelta > arParameters.fMaxThresholdAngle)
     {
-        bResult = IterateOverArc_NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor(arNodeAndTangentFunctor, arPOV, arArc, arEntryLocation, arExitLocation, arParameters.fStepAngle);
+        bret = IterateOverArc_NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor(arNodeAndTangentFunctor, arPOV, arArc, arEntryLocation, arExitLocation, arParameters.fStepAngle);
     }
     else
     {
         AngleSinCos midPointAngle;
         BSFastNavmeshEdgeLocation midPointLocation;
-        bResult = FindArcMidPoint(arPOV, arArc, arEntryLocation, midPointAngle, midPointLocation);
-        if (bResult)
+        bret = FindArcMidPoint(arPOV, arArc, arEntryLocation, midPointAngle, midPointLocation);
+        if (bret)
             arNodeAndTangentFunctor.NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_operator_call(midPointAngle, arArc.Dir, arPOV, midPointLocation);
     }
-    return bResult;
+    return bret;
 }
 }   // namespace ns_GenerateNodesForArc_WaterNodeAndTangentModifyFunctor
 
@@ -1360,18 +1360,18 @@ bool IterateOverArc(Functor& arFunctor, const BSPathSmootherPOV& arPOV,
 {
     bool success = true;
     NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_operator_call(arFunctor, arArc.Start, arArc.Dir, arPOV, arEntryLocation);
-    float angleLength = arArc.GetAngleLength();
-    if (angleLength > afStepAngle)
+    float fangleDelta = arArc.GetAngleLength();
+    if (fangleDelta > afStepAngle)
     {
-        unsigned int stepCount = static_cast<unsigned int>(angleLength / afStepAngle);
+        unsigned int stepCount = static_cast<unsigned int>(fangleDelta / afStepAngle);
         float stepAngle = arArc.Dir == COUNTERCLOCKWISE
-                              ? angleLength / static_cast<float>(stepCount + 1)
-                              : -(angleLength / static_cast<float>(stepCount + 1));
+                              ? fangleDelta / static_cast<float>(stepCount + 1)
+                              : -(fangleDelta / static_cast<float>(stepCount + 1));
         float cosine = cosf(stepAngle);
         AngleSinCos step(cosine, sinf(stepAngle));
         BSFastNavmeshEdgeLocation currentLocation = arEntryLocation;
         AngleSinCosArc currentArc(arArc.Start, arArc.Start + step, arArc.Dir);
-        for (unsigned int index = 0; index < stepCount && success; ++index)
+        for (unsigned int i = 0; i < stepCount && success; ++i)
         {
             BSFastNavmeshEdgeLocation newNodeLocation;
             success = BSPathSmootherRayCast::SimpleCheckArcAgainstNavMesh(

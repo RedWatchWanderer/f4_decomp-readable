@@ -37,22 +37,22 @@ struct MonitorAPO
 void MonitorAPO::Process(uint32_t auiInputParamCount, const XAPO_PROCESS_BUFFER_PARAMETERS* apInputParams, uint32_t auiOutputParamCount,
                                XAPO_PROCESS_BUFFER_PARAMETERS* apOutputParams, int32_t abIsEnabled)
 {
-    float current = 0.0f;
+    float flocalAmp = 0.0f;
     if (abIsEnabled && auiInputParamCount && apInputParams && apInputParams->BufferFlags == XAPO_BUFFER_VALID)
     {
-        const float* samples = apInputParams->pBuffer;
-        uint32_t sampleCount = apInputParams->ValidFrameCount * channelCount;
-        for (uint32_t i = 0; i < sampleCount; ++i)
+        const float* pdata = apInputParams->pBuffer;
+        uint32_t uisampleCount = apInputParams->ValidFrameCount * channelCount;
+        for (uint32_t i = 0; i < uisampleCount; ++i)
         {
-            float magnitude = fabsf(*samples);
-            current = current > magnitude ? current : magnitude;
-            ++samples;
+            float magnitude = fabsf(*pdata);
+            flocalAmp = flocalAmp > magnitude ? flocalAmp : magnitude;
+            ++pdata;
         }
     }
-    float decayed = decay * peak;
-    if (!(decayed >= 0.001f))
-        decayed = 0.0f;
-    peak = current > decayed ? current : decayed;
+    float fdecayedPeak = decay * peak;
+    if (!(fdecayedPeak >= 0.001f))
+        fdecayedPeak = 0.0f;
+    peak = flocalAmp > fdecayedPeak ? flocalAmp : fdecayedPeak;
 }
 
 // @f4 0x141af4560  sdk/directx/include/xaudio2fx.h:323

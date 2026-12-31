@@ -561,16 +561,16 @@ void BGSDestructibleObjectForm::SortStages()
     {
         for (uint32_t i = 0; i < pData->cNumStages - 1u; ++i)
         {
-            uint32_t uiFound = i;
+            uint32_t uimax = i;
             for (uint32_t j = i + 1; j < pData->cNumStages; ++j)
             {
-                if (pData->ppStages[j]->cHealthPercentage > pData->ppStages[uiFound]->cHealthPercentage)
-                    uiFound = j;
+                if (pData->ppStages[j]->cHealthPercentage > pData->ppStages[uimax]->cHealthPercentage)
+                    uimax = j;
             }
-            DestructibleObjectStage* pStage = pData->ppStages[uiFound];
-            for (uint32_t k = uiFound; k > i; --k)
+            DestructibleObjectStage* pstage = pData->ppStages[uimax];
+            for (uint32_t k = uimax; k > i; --k)
                 pData->ppStages[k] = pData->ppStages[k - 1];
-            pData->ppStages[i] = pStage;
+            pData->ppStages[i] = pstage;
         }
     }
 }
@@ -614,8 +614,8 @@ struct BGSDestructibleObjectForm
 // Inserts entry ahead of the first item with a lower priority, reallocating the item array.
 void BGSDestructibleObjectForm::BGSDestructibleObjectForm_AddStage(DestructibleObjectStage* apNewStage)
 {
-    uint8_t newCount = pData->count + 1;
-    DestructibleObjectStage** newItems = BGSDestructibleObjectForm_AllocateStages(newCount);
+    uint8_t cnewStagesCount = pData->count + 1;
+    DestructibleObjectStage** newItems = BGSDestructibleObjectForm_AllocateStages(cnewStagesCount);
 
     uint32_t written = 0;
     bool inserted = false;
@@ -635,7 +635,7 @@ void BGSDestructibleObjectForm::BGSDestructibleObjectForm_AddStage(DestructibleO
         MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(oldItems, false);
-    pData->count = newCount;
+    pData->count = cnewStagesCount;
     pData->items = newItems;
 }
 }   // namespace ns_BGSDestructibleObjectForm_AddStage
@@ -765,10 +765,10 @@ Entry* BGSDestructibleObjectForm_GetDestructionForm();
 
 bool BGSDestructibleObjectForm_IsDestructible()
 {
-    Entry* entry = BGSDestructibleObjectForm_GetDestructionForm();
-    if (!entry)
+    Entry* pdestructForm = BGSDestructibleObjectForm_GetDestructionForm();
+    if (!pdestructForm)
         return false;
-    Data* data = entry->data;
+    Data* data = pdestructForm->data;
     return data && data->count > 0;
 }
 }   // namespace ns_BGSDestructibleObjectForm_IsDestructible
@@ -779,9 +779,9 @@ uint64_t BGSDestructibleObjectForm_GetDestructionForm();
 
 uint32_t BGSDestructibleObjectForm_GetObjectHealth()
 {
-    const uint64_t callResult1 = BGSDestructibleObjectForm_GetDestructionForm();
-    if (!(callResult1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);
+    const uint64_t pdestruct = BGSDestructibleObjectForm_GetDestructionForm();
+    if (!(pdestruct == 0)) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pdestruct + 0x8);
         if (!(value2 == 0)) {
             const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2);
             return value3;
@@ -882,24 +882,24 @@ extern "C" SubObject14013A4C0* BGSDestructibleObjectForm_GetDestructionForm(void
 
 int BGSDestructibleObjectForm::GetModelSwapIndex(TESForm* apForm, TESModel* apModelSwap)
 {
-    SubObject14013A4C0* sub = BGSDestructibleObjectForm_GetDestructionForm(apForm);
-    if (!sub)
+    SubObject14013A4C0* pdestruct = BGSDestructibleObjectForm_GetDestructionForm(apForm);
+    if (!pdestruct)
         return -1;
 
-    PointerArray14013A4C0* array = sub->array;
-    if (!array)
+    PointerArray14013A4C0* pdata = pdestruct->array;
+    if (!pdata)
         return -1;
 
-    uint32_t count = array->count;
-    uint32_t index = 0;
+    uint32_t count = pdata->count;
+    uint32_t i = 0;
     if (!count)
         return -1;
 
-    ArrayEntry14013A4C0** data = array->data;
-    for (; index < count; ++index) {
-        ArrayEntry14013A4C0* entry = data[index];
+    ArrayEntry14013A4C0** data = pdata->data;
+    for (; i < count; ++i) {
+        ArrayEntry14013A4C0* entry = data[i];
         if (entry->key == apModelSwap)
-            return index;
+            return i;
     }
     return -1;
 }
@@ -929,18 +929,18 @@ ItemHolder* BGSDestructibleObjectForm_GetDestructionForm(void* owner);
 
 void* BGSDestructibleObjectForm_GetModelSwap(TESForm* apForm, int aiModelSwapIndex)
 {
-    ItemHolder* holder = BGSDestructibleObjectForm_GetDestructionForm(apForm);
-    if (holder == 0 || aiModelSwapIndex == -1)
+    ItemHolder* pdestruct = BGSDestructibleObjectForm_GetDestructionForm(apForm);
+    if (pdestruct == 0 || aiModelSwapIndex == -1)
         return 0;
 
-    ItemList* list = holder->list;
-    if (list == 0)
+    ItemList* pdata = pdestruct->list;
+    if (pdata == 0)
         return 0;
 
-    if (aiModelSwapIndex >= list->count)
+    if (aiModelSwapIndex >= pdata->count)
         return 0;
 
-    ItemEntry* entry = list->items[aiModelSwapIndex];
+    ItemEntry* entry = pdata->items[aiModelSwapIndex];
     return entry->value;
 }
 }   // namespace ns_BGSDestructibleObjectForm_GetModelSwap
@@ -3079,7 +3079,7 @@ namespace ns_NiTMapBase_GetNext_TESObjectREFR {
 // Reference: saved FNV bscriticalsection_console.inl iterator-advance body; misleading lock names not adopted. Target hash callback takes a temporary key reference.
 struct Node {Node* next;unsigned key,value;unsigned GetKey()const{return key;}};
 struct Map {virtual void slot0();virtual unsigned Hash(const unsigned&);unsigned bucketCount,fieldc;Node** buckets;void NiTMapBase_GetNext_TESObjectREFR(Node**,unsigned*,unsigned*);};
-void Map::NiTMapBase_GetNext_TESObjectREFR(Node** pos,unsigned* key,unsigned* val){unsigned index;Node* current=*pos;*key=current->GetKey();*val=current->value;if(current->next){*pos=current->next;}else{index=Hash(current->GetKey());++index;for(;index<bucketCount;++index){current=buckets[index];if(current){*pos=current;return;}}*pos=0;}}
+void Map::NiTMapBase_GetNext_TESObjectREFR(Node** pos,unsigned* key,unsigned* val){unsigned i;Node* pkItem=*pos;*key=pkItem->GetKey();*val=pkItem->value;if(pkItem->next){*pos=pkItem->next;}else{i=Hash(pkItem->GetKey());++i;for(;i<bucketCount;++i){pkItem=buckets[i];if(pkItem){*pos=pkItem;return;}}*pos=0;}}
 }   // namespace ns_NiTMapBase_GetNext_TESObjectREFR
 
 // @f4 0x14013ec10  gamebryo/corelibs/nianimation/NiControllerManager.inl:23
@@ -3228,16 +3228,16 @@ struct PointerMap
 };
 void __thiscall PointerMap::RemoveAll()
 {
-    unsigned int index;
+    unsigned int i;
 
-    for (index = 0; index < this->m_uiHashSize; ++index)
+    for (i = 0; i < this->m_uiHashSize; ++i)
     {
-        while (this->m_ppkHashTable[index] != 0)
+        while (this->m_ppkHashTable[i] != 0)
         {
-            MapEntry* item = this->m_ppkHashTable[index];
-            this->m_ppkHashTable[index] = this->m_ppkHashTable[index]->next;
-            this->ClearValue(item);
-            this->DeleteItem(item);
+            MapEntry* pkSave = this->m_ppkHashTable[i];
+            this->m_ppkHashTable[i] = this->m_ppkHashTable[i]->next;
+            this->ClearValue(pkSave);
+            this->DeleteItem(pkSave);
         }
     }
 
@@ -3411,8 +3411,8 @@ struct HashMapBase {
 
 void HashMapBase::Insert(const Key* key, uint32_t val)
 {
-    uint32_t hash = Hash(*key);
-    Node* node = buckets[hash];
+    uint32_t uiIndex = Hash(*key);
+    Node* node = buckets[uiIndex];
     while (node) {
         if (Equals(*key, node->key)) {
             node->value = val;
@@ -3422,8 +3422,8 @@ void HashMapBase::Insert(const Key* key, uint32_t val)
     }
     Node* fresh = AllocateNode();
     ConstructNode(fresh, *key, val);
-    fresh->next = buckets[hash];
-    buckets[hash] = fresh;
+    fresh->next = buckets[uiIndex];
+    buckets[uiIndex] = fresh;
     ++count;
 }
 }   // namespace ns_NiTMapBase_SetAt_TESObjectREFR

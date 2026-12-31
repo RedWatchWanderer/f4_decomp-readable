@@ -794,13 +794,13 @@ void RewardWorkshopExperience(BGSConstructibleObject& arObject)
     float fMult = fWorkshopExperienceMult_uValue_str;
     float fBase = fWorkshopExperienceBase_uValue_str;
     float fExperience = floorf((float)TESValueForm::GetFormValue(&arObject, 0) * fMult + fBase);
-    float fReward = 0.0f;
+    float fxp = 0.0f;
     if (fExperience >= 0.0f)
-        fReward = fExperience;
+        fxp = fExperience;
     float fCap = fWorkshopExperienceMax_uValue_str;
-    if (fReward >= fCap)
-        fReward = fCap;
-    pPlayer_2->RewardExperience(fReward, false, 0, 0);
+    if (fxp >= fCap)
+        fxp = fCap;
+    pPlayer_2->RewardExperience(fxp, false, 0, 0);
 }
 }   // namespace ns_RewardWorkshopExperience
 
@@ -1223,13 +1223,13 @@ extern float fWorkshopSplineMinSlack_uValue_str;
 
 float SplineUtils_GetSplineSlack(float value)
 {
-    float limit = fWorkshopWireMaxLength_uValue_str * fWorkshopWireMaxLength_uValue_str;
-    float t = value;
-    if (!(value < limit))
-        t = limit;
+    float fmaxLength = fWorkshopWireMaxLength_uValue_str * fWorkshopWireMaxLength_uValue_str;
+    float fcurrentLength = value;
+    if (!(value < fmaxLength))
+        fcurrentLength = fmaxLength;
     float f;
-    if (limit != 0.0f)
-        f = real_3f800000 - (limit - t) / limit;
+    if (fmaxLength != 0.0f)
+        f = real_3f800000 - (fmaxLength - fcurrentLength) / fmaxLength;
     else
         f = real_3f800000;
     return (fWorkshopSplineMaxSlack_uValue_str - fWorkshopSplineMinSlack_uValue_str) * f + fWorkshopSplineMinSlack_uValue_str;
@@ -2223,11 +2223,11 @@ bool Workshop_IsPlacementLocationInsideFrustum(const ContextData &arContext) {
     NiPoint3 rightVector = NiPoint3_UNIT_Z.NiPoint3_UnitCross(arContext.LookDir);
     right = rightVector;
   }
-  NiPoint3 up =
+  NiPoint3 upVector =
       !Workshop_bAdjustMode ? right.UnitCross(arContext.LookDir) : NiPoint3_UNIT_Z;
-  NiPoint3 forward = !Workshop_bAdjustMode ? arContext.LookDir : right.UnitCross(up);
-  return PointInFrustum(arContext.LookPos + forward * Workshop_PlacementItemTranslLS.y +
-                           right * Workshop_PlacementItemTranslLS.x + up * Workshop_PlacementItemTranslLS.z,
+  NiPoint3 lookVector = !Workshop_bAdjustMode ? arContext.LookDir : right.UnitCross(upVector);
+  return PointInFrustum(arContext.LookPos + lookVector * Workshop_PlacementItemTranslLS.y +
+                           right * Workshop_PlacementItemTranslLS.x + upVector * Workshop_PlacementItemTranslLS.z,
                        Main_WorldRootCamera(), Workshop_fPointInFrustumRadius_uValue_str);
 }
 }   // namespace ns_Workshop_IsPlacementLocationInsideFrustum
@@ -2273,13 +2273,13 @@ struct ContextData {
 };
 
 void Workshop_UpdatePlacementItemTransl(const NiPoint3& arItemTransl, const ContextData& arContext) {
-    NiPoint3 offset = arItemTransl - arContext.LookPos;
+    NiPoint3 placementVector = arItemTransl - arContext.LookPos;
     NiPoint3 rightVector = NiPoint3_UNIT_Z.NiPoint3_UnitCross(arContext.LookDir);
-    NiPoint3 up = !Workshop_bAdjustMode ? rightVector.UnitCross(arContext.LookDir) : NiPoint3_UNIT_Z;
-    NiPoint3 forward = !Workshop_bAdjustMode ? arContext.LookDir : rightVector.UnitCross(up);
-    Workshop_PlacementItemTranslLS.x = rightVector.Dot(offset);
-    Workshop_PlacementItemTranslLS.y = forward.Dot(offset);
-    Workshop_PlacementItemTranslLS.z = up.Dot(offset);
+    NiPoint3 upVector = !Workshop_bAdjustMode ? rightVector.UnitCross(arContext.LookDir) : NiPoint3_UNIT_Z;
+    NiPoint3 lookVector = !Workshop_bAdjustMode ? arContext.LookDir : rightVector.UnitCross(upVector);
+    Workshop_PlacementItemTranslLS.x = rightVector.Dot(placementVector);
+    Workshop_PlacementItemTranslLS.y = lookVector.Dot(placementVector);
+    Workshop_PlacementItemTranslLS.z = upVector.Dot(placementVector);
 }
 }   // namespace ns_Workshop_UpdatePlacementItemTransl
 
@@ -2303,10 +2303,10 @@ struct Handler
 void Handler::Step(bool increase, float delta)
 {
     float value = Workshop_fItemHoldDistantSpeed_uValue_str * delta;
-    float previous = Workshop_PlacementItemTranslLS_y;
+    float prev = Workshop_PlacementItemTranslLS_y;
     if (!increase)
         value = -value;
-    value += previous;
+    value += prev;
     if (increase) {
         if (value < Workshop_fMaxPushAwayDistance_uValue_str)
             Workshop_PlacementItemTranslLS_y = value;
@@ -2319,7 +2319,7 @@ void Handler::Step(bool increase, float delta)
             Workshop_PlacementItemTranslLS_y = Workshop_fKeepDistanceFromContextCamera;
     }
     if (!Workshop_CheckFreeMovePosition())
-        Workshop_PlacementItemTranslLS_y = previous;
+        Workshop_PlacementItemTranslLS_y = prev;
 }
 
 // @f4 0x1402103f0  shared/misc/Workshop.cpp:6363
@@ -2800,11 +2800,11 @@ BSTEventSource<Event>& QSource();
 // src: PC_PDB_2019 0x140217400
 void CheckPlayerPosition(TESObjectREFR* workshop)
 {
-    bool outside = false;
+    bool boutside = false;
     if (workshop)
-        outside = !IsReferenceWithinBuildableArea(*workshop, *pPlayer_2);
+        boutside = !IsReferenceWithinBuildableArea(*workshop, *pPlayer_2);
 
-    if (outside) {
+    if (boutside) {
         if (fPlayerOutsideBuildAreaTimer == 0.0f) {
             fPlayerOutsideBuildAreaTimer = Workshop_fPlayerOutsideBuildAreaTimerDuration.uValue.f;
             BuildableAreaEvent event = { true };
@@ -3155,10 +3155,10 @@ extern float DEG_360_Workshop;
 // src: reasoned from the floating remainder and negative result adjustment.
 float WrapValueToPeriod(float value)
 {
-    float remainder = fmodf(value, DEG_360_Workshop);
-    if (remainder < 0.0f)
-        remainder += DEG_360_Workshop;
-    return remainder;
+    float fangle = fmodf(value, DEG_360_Workshop);
+    if (fangle < 0.0f)
+        fangle += DEG_360_Workshop;
+    return fangle;
 }
 
 // @f4 0x140240360  shared/misc/Workshop.cpp:5475
@@ -3532,9 +3532,9 @@ struct hknpCollisionResult {
 
 extern "C" void Workshop_CheckBuildRadiusCollector_addHit(CheckBuildRadiusCollector* self, hknpCollisionResult* arg)
 {
-    void* result = TESHavokUtilities_FindBodyIdRef(self->pPhysicsWorld, arg->m_hitBodyInfo_m_bodyId);
-    if (result != nullptr && result != self->pIgnoreRef) {
-        if (Workshop_GetRestrictedBuildRadius(result) != 0.0f) {
+    void* pdetectRefr = TESHavokUtilities_FindBodyIdRef(self->pPhysicsWorld, arg->m_hitBodyInfo_m_bodyId);
+    if (pdetectRefr != nullptr && pdetectRefr != self->pIgnoreRef) {
+        if (Workshop_GetRestrictedBuildRadius(pdetectRefr) != 0.0f) {
             hknpAnyHitCollector_addHit(self, arg);
         }
     }

@@ -17,24 +17,24 @@ extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float xmm0)
 {
     void* rcx = ExtraHealth_HealthPrefixData;
     float xmm2 = real_3f800000;
-    float xmm1 = xmm0;
+    float fbonus = xmm0;
     float xmm3 = 0.0f;
     float xmm4;
-    float xmm0out;
+    float fhealthRange;
     if (rcx != nullptr && ExtraHealth_HealthPrefixData_5_pHealthGS != nullptr) {
         xmm4 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rcx) + 8);
-        xmm0out = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(ExtraHealth_HealthPrefixData_5_pHealthGS) + 8) - xmm4;
-        if (xmm0out == xmm3) {
-            xmm0out = xmm2;
+        fhealthRange = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(ExtraHealth_HealthPrefixData_5_pHealthGS) + 8) - xmm4;
+        if (fhealthRange == xmm3) {
+            fhealthRange = xmm2;
         }
     } else {
         xmm4 = xmm2;
-        xmm0out = xmm2;
+        fhealthRange = xmm2;
     }
-    xmm1 = (xmm1 - xmm4) / xmm0out;
-    xmm1 = xmm1 * (fSmithingWeaponMax_uValue_str - xmm2) + xmm2;
-    if (xmm1 > xmm3) {
-        return xmm1;
+    fbonus = (fbonus - xmm4) / fhealthRange;
+    fbonus = fbonus * (fSmithingWeaponMax_uValue_str - xmm2) + xmm2;
+    if (fbonus > xmm3) {
+        return fbonus;
     }
     return xmm3;
 }

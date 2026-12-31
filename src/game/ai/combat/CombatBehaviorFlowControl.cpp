@@ -207,8 +207,8 @@ struct NextChildSelector_SelectChild_Iterator
 
 uint32_t NextChildSelector_SelectChild_Iterator::NextChildSelector_SelectChild(const NextChildSelector_SelectChild_Array* array, uint32_t index) const
 {
-    uint32_t next = index + 1;
-    return next >= array->size ? 0xFFFFFFFF : next;
+    uint32_t uiselectedChild = index + 1;
+    return uiselectedChild >= array->size ? 0xFFFFFFFF : uiselectedChild;
 }
 
 // @f4 0x1410c38d0  game/ai/combat/CombatBehaviorFlowControl.cpp:102

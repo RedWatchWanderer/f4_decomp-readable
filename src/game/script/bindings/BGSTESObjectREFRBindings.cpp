@@ -3861,9 +3861,9 @@ BSContainer::ForEachResult BGSTESObjectREFRBindings_lambda_c823770f_operator_cal
         kInverseInertia.load<4>(rMotion.m_inverseInertia);
         hkSimdFloat32 kMass;
         kMass.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_ZERO>(kInverseInertia.getComponent<3>());
-        float fImpulse = TESHavokUtilities::ScaleGameplayImpulseForce(apThis->rData.fForce, rBody.m_collisionFilterInfo, kMass.m_real.m128_f32[0], false);
+        float fscaleImpulse = TESHavokUtilities::ScaleGameplayImpulseForce(apThis->rData.fForce, rBody.m_collisionFilterInfo, kMass.m_real.m128_f32[0], false);
         NiPoint4 hkimpulse;
-        ToHavokVector(fImpulse * apThis->rData.kDirection, hkimpulse);
+        ToHavokVector(fscaleImpulse * apThis->rData.kDirection, hkimpulse);
         hknpBSWorld_applyBodyLinearImpulse(apThis->rpWorld, rBody.m_id, hkimpulse);
     }
     return BSContainer::FOR_EACH_CONTINUE;
@@ -3898,8 +3898,8 @@ unsigned char GameScript_SaveObjectReferenceHandle(unsigned __int64, void*);
 
 unsigned char ResetFunctor::SaveImpl(unsigned __int64 arStorage)
 {
-	unsigned char k102 = GameScript_SaveObjectReferenceHandle(arStorage, &hkObjectToReset);
-	if ((unsigned char)k102)
+	unsigned char retVal = GameScript_SaveObjectReferenceHandle(arStorage, &hkObjectToReset);
+	if ((unsigned char)retVal)
 	{
 	unsigned char k142 = GameScript_SaveObjectReferenceHandle(arStorage, &hkTargetObject);
 	unsigned __int64 v0 = k142;
@@ -4822,8 +4822,8 @@ extern "C" void BGSConveyorBelt_SetLinVelLocalSpace(void* ctx, void* v);
 void GameScript_mem_ObjectReference_SetConveyorBeltVelocity(void* apVM, void* auiStackID, void* apSelf,
                    float f4, float f5, float f6)
 {
-    __m128 v = _mm_set_ps(0.0f, f6, f5, f4);
-    BGSConveyorBelt_SetLinVelLocalSpace(apSelf, &v);
+    __m128 linVel = _mm_set_ps(0.0f, f6, f5, f4);
+    BGSConveyorBelt_SetLinVelLocalSpace(apSelf, &linVel);
 }
 
 // @f4 0x141403730  game/script/bindings/BGSTESObjectREFRBindings.cpp:3961
@@ -5099,26 +5099,26 @@ void LogFormError(const TESForm* apForm, const char* apMessage, BSScript::IVirtu
 // src: PC_PDB_2019 0x1414038b0
 bool GameScript_ModifyInventoryItemMod_BSScript(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apContainer, TESForm* apBaseObject, BGSMod::Attachment::Mod* apMod, bool abAttach)
 {
-    TESBoundObject* ptemp = (apBaseObject && apBaseObject->IsBoundObject()) ? reinterpret_cast<TESBoundObject*>(apBaseObject) : 0;
+    TESBoundObject* pboundObj = (apBaseObject && apBaseObject->IsBoundObject()) ? reinterpret_cast<TESBoundObject*>(apBaseObject) : 0;
     bool bsuccess = false;
-    if (!ptemp)
+    if (!pboundObj)
     {
         GameScript::LogFormError(apBaseObject, "is not a valid inventory item", apVM, auiStackID, BSScript::ErrorLogger::Severity_Error);
     }
     else
     {
-        unsigned int uiCount = apContainer->GetInventoryObjectCount(ptemp);
-        if (uiCount == 0)
+        unsigned int uiitemCount = apContainer->GetInventoryObjectCount(pboundObj);
+        if (uiitemCount == 0)
         {
-            char sbuffer[1024];
-            FormatTextBuffer(sbuffer, sizeof(sbuffer), str_does_not_contain_item_s_08X_for_modifica, apBaseObject->GetFullName(), apBaseObject->GetFormID());
-            GameScript::LogFormError(reinterpret_cast<TESForm*>(apContainer), sbuffer, apVM, auiStackID, BSScript::ErrorLogger::Severity_Error);
+            char ptemp[1024];
+            FormatTextBuffer(ptemp, sizeof(ptemp), str_does_not_contain_item_s_08X_for_modifica, apBaseObject->GetFullName(), apBaseObject->GetFormID());
+            GameScript::LogFormError(reinterpret_cast<TESForm*>(apContainer), ptemp, apVM, auiStackID, BSScript::ErrorLogger::Severity_Error);
         }
-        else if (uiCount > 1)
+        else if (uiitemCount > 1)
         {
-            char sbuffer[1024];
-            FormatTextBuffer(sbuffer, sizeof(sbuffer), str_contains_too_many_s_08X_Can_only_mod_sin, apBaseObject->GetFullName(), apBaseObject->GetFormID());
-            GameScript::LogFormError(reinterpret_cast<TESForm*>(apContainer), sbuffer, apVM, auiStackID, BSScript::ErrorLogger::Severity_Error);
+            char ptemp[1024];
+            FormatTextBuffer(ptemp, sizeof(ptemp), str_contains_too_many_s_08X_Can_only_mod_sin, apBaseObject->GetFullName(), apBaseObject->GetFormID());
+            GameScript::LogFormError(reinterpret_cast<TESForm*>(apContainer), ptemp, apVM, auiStackID, BSScript::ErrorLogger::Severity_Error);
         }
         else
         {
@@ -5128,8 +5128,8 @@ bool GameScript_ModifyInventoryItemMod_BSScript(BSScript::IVirtualMachine* apVM,
                 cRank = 0;
             BGSInventoryItem::ModifyModDataFunctor recreateFunc(apMod, cRank, abAttach, &bsuccess);
             bsuccess = true;
-            apContainer->FindAndWriteStackDataForInventoryItem(ptemp, compareFunc, recreateFunc, BGSInventoryList::StandardObjectCompareCallbackFn, false);
-            GameScript_PostModifyInventoryItemMod(apContainer, ptemp, recreateFunc.bNeedsReset);
+            apContainer->FindAndWriteStackDataForInventoryItem(pboundObj, compareFunc, recreateFunc, BGSInventoryList::StandardObjectCompareCallbackFn, false);
+            GameScript_PostModifyInventoryItemMod(apContainer, pboundObj, recreateFunc.bNeedsReset);
         }
     }
     return bsuccess;
@@ -5227,9 +5227,9 @@ bool MapMarkerData_GetTravelLoc(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool GameScript_mem_ObjectReference_CanFastTravelToMarker(char* apVM, uint32_t auiStackID, char* apSelf)
 {
-    char* result1 = TESObjectREFR_GetMapMarkerData(apSelf);
-    if (result1 != 0) {
-        return MapMarkerData_GetTravelLoc(result1);
+    char* pmarkerData = TESObjectREFR_GetMapMarkerData(apSelf);
+    if (pmarkerData != 0) {
+        return MapMarkerData_GetTravelLoc(pmarkerData);
     }
     GameScript_LogFormError_TESForm(apSelf, "is not a marker", apVM, auiStackID, 0x2);
     return false;
@@ -7084,12 +7084,12 @@ char* TESObjectREFR_GetLock(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* GameScript_mem_ObjectReference_GetKey(char* apVM, char* auiStackID, char* apSelf)
 {
-    char* result1 = TESObjectREFR_GetLock(apSelf);
-    if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((result1 + 0x8));
+    char* plock = TESObjectREFR_GetLock(apSelf);
+    if (plock != 0) {
+        char* value2 = *reinterpret_cast<char**>((plock + 0x8));
         return value2;
     }
-    return result1;
+    return plock;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetKey
 
@@ -7415,9 +7415,9 @@ void* TESObjectREFR_GetLock(void*);
 
 void GameScript_mem_ObjectReference_GetLockLevel(void*, void*, void* apSelf)
 {
-    void* result = TESObjectREFR_GetLock(apSelf);
-    if (result != 0) {
-        REFR_LOCK_GetLevel(result, apSelf);
+    void* plock = TESObjectREFR_GetLock(apSelf);
+    if (plock != 0) {
+        REFR_LOCK_GetLevel(plock, apSelf);
     }
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetLockLevel
@@ -7446,18 +7446,18 @@ ObjectReference* TESObjectREFR_GetLinkedRef(ObjectReference* object, BGSKeyword*
 // returns the last reference found (or the starting reference when no link is found).
 ObjectReference* GameScript_mem_ObjectReference_GetNthLinkedRef(VirtualMachine* apVM, uint32_t auiStackID, ObjectReference* apSelf, uint32_t arg1, BGSKeyword* arg2)
 {
-    ObjectReference* result = apSelf;
-    ObjectReference* current = apSelf;
-    for (uint32_t index = 0; index < arg1; index++) {
-        if (current == 0) {
+    ObjectReference* presult = apSelf;
+    ObjectReference* pcurrent = apSelf;
+    for (uint32_t uicurRef = 0; uicurRef < arg1; uicurRef++) {
+        if (pcurrent == 0) {
             break;
         }
-        current = TESObjectREFR_GetLinkedRef(current, arg2);
-        if (current != 0) {
-            result = current;
+        pcurrent = TESObjectREFR_GetLinkedRef(pcurrent, arg2);
+        if (pcurrent != 0) {
+            presult = pcurrent;
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetNthLinkedRef
 
@@ -7535,7 +7535,7 @@ void GameScript_LogFormError_TESForm(ObjectReference* receiver, const char* erro
 
 float GameScript_mem_ObjectReference_GetRadioFrequency(ScriptVM* apVM, uint32_t auiStackID, ObjectReference* apSelf)
 {
-    const float fallback = RadioManager_QInvalidStation();
+    const float fretVal = RadioManager_QInvalidStation();
     RadioSettings receiverData;
     receiverData.station = 0;
     receiverData.frequency = 0.0f;
@@ -7546,7 +7546,7 @@ float GameScript_mem_ObjectReference_GetRadioFrequency(ScriptVM* apVM, uint32_t 
         return receiverData.frequency;
 
     GameScript_LogFormError_TESForm(apSelf, "is not a radio receiver", apVM, auiStackID, 2);
-    return fallback;
+    return fretVal;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetRadioFrequency
 
@@ -7900,15 +7900,15 @@ void GameScript_LogFormError_TESForm(void*, char*, void*, uint32_t, int);
 float GameScript_mem_ObjectReference_GetWorkshopResourceDamage(void* apVM, uint32_t auiStackID, void* apSelf, void* arg1)
 {
     bool flag;
-    float amount;
+    float fresult;
 
     flag = Workshop_IsWorkshopActi(apSelf);
     if (flag)
     {
         if (arg1 != NULL)
         {
-            amount = Workshop_GetWorkshopResourceDamage(apSelf, arg1);
-            return amount;
+            fresult = Workshop_GetWorkshopResourceDamage(apSelf, arg1);
+            return fresult;
         }
         BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint(apVM, "No Resource Actor Value passed to GetWorkshopResourceDamage", auiStackID, 2);
     }
@@ -8742,9 +8742,9 @@ void* TESObjectREFR_GetLock(void*);
 
 void GameScript_mem_ObjectReference_IsLockBroken(void*, void*, void* apSelf)
 {
-    void* result = TESObjectREFR_GetLock(apSelf);
-    if (result != 0) {
-        REFR_LOCK_IsBroken(result);
+    void* plock = TESObjectREFR_GetLock(apSelf);
+    if (plock != 0) {
+        REFR_LOCK_IsBroken(plock);
     }
 }
 }   // namespace ns_GameScript_mem_ObjectReference_IsLockBroken
@@ -8764,9 +8764,9 @@ GameScript_mem_ObjectReference_IsLocked_Data* TESObjectREFR_GetLock(GameScript_m
 // Reasoned: whether the reference's data has flag bit 0 (0x10) set.
 bool GameScript_mem_ObjectReference_IsLocked(void* apVM, void* auiStackID, GameScript_mem_ObjectReference_IsLocked_Ref* apSelf)
 {
-    GameScript_mem_ObjectReference_IsLocked_Data* data = TESObjectREFR_GetLock(apSelf);
-    if (data)
-        return data->flag;
+    GameScript_mem_ObjectReference_IsLocked_Data* plock = TESObjectREFR_GetLock(apSelf);
+    if (plock)
+        return plock->flag;
     return false;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_IsLocked
@@ -8781,9 +8781,9 @@ void GameScript_LogFormError_TESForm(void* reference, const char* message, void*
 // or reports that the reference is not a marker.
 bool GameScript_mem_ObjectReference_IsMapMarkerVisible(void* apVM, uint32_t auiStackID, void* apSelf)
 {
-    void* marker = TESObjectREFR_GetMapMarkerData(apSelf);
-    if (marker)
-        return MapMarkerData_GetVisible(marker);
+    void* pmarkerData = TESObjectREFR_GetMapMarkerData(apSelf);
+    if (pmarkerData)
+        return MapMarkerData_GetVisible(pmarkerData);
     GameScript_LogFormError_TESForm(apSelf, "is not a marker", apVM, auiStackID, 2);
     return false;
 }
@@ -9108,23 +9108,23 @@ void GameScript_mem_ObjectReference_Lock(TESObjectREFR* apVM, int auiStackID, TE
             BGSOpenCloseForm_SetOpenState(apSelf, 0, true);
     }
 
-    void* target = TESObjectREFR_GetLock(apSelf);
-    if (target == 0) {
+    void* plock = TESObjectREFR_GetLock(apSelf);
+    if (plock == 0) {
         if (!arg1)
             return;
-        target = TESObjectREFR_AddLock(apSelf);
-        if (target == 0)
+        plock = TESObjectREFR_AddLock(apSelf);
+        if (plock == 0)
             return;
     }
 
-    REFR_LOCK_SetLocked(target, arg1);
+    REFR_LOCK_SetLocked(plock, arg1);
     TESObjectREFR_AddLockChange(apSelf);
 
     // the fifth argument, which the declaration lacks
     if (*((uint8_t*)_AddressOfReturnAddress() + 0x28) != 0) {
-        void* extra = TESObjectREFR_GetTeleport(apSelf);
-        if (extra != 0)
-            DoorTeleportData_SetConnectedCellsPublic(extra, apSelf, !arg1);
+        void* ptel = TESObjectREFR_GetTeleport(apSelf);
+        if (ptel != 0)
+            DoorTeleportData_SetConnectedCellsPublic(ptel, apSelf, !arg1);
     }
 
     apSelf->SetAltered(true);
@@ -11377,18 +11377,18 @@ extern "C" void GameScript_mem_ObjectReference_SetLockLevel(void* self, void* au
 {
     void* rbx = apSelf;
     uint8_t sil = static_cast<uint8_t>(arg1);
-    uint8_t dil = 0;
-    void* rax = TESObjectREFR_GetLock(rbx);
-    if (rax == nullptr) {
-        dil = 1;
-        rax = TESObjectREFR_AddLock(rbx);
-        if (rax == nullptr) {
+    uint8_t bnewLock = 0;
+    void* plock = TESObjectREFR_GetLock(rbx);
+    if (plock == nullptr) {
+        bnewLock = 1;
+        plock = TESObjectREFR_AddLock(rbx);
+        if (plock == nullptr) {
             return;
         }
     }
-    *reinterpret_cast<uint8_t*>(rax) = sil;
-    if (dil != 0) {
-        REFR_LOCK_SetLocked(rax, 0);
+    *reinterpret_cast<uint8_t*>(plock) = sil;
+    if (bnewLock != 0) {
+        REFR_LOCK_SetLocked(plock, 0);
     }
     TESObjectREFR_AddLockChange(rbx);
     void** vtbl = *reinterpret_cast<void***>(rbx);
@@ -19918,11 +19918,11 @@ void IVirtualMachine::PostErrorToLogger(const ScriptErrorContext* aFunctorOrStri
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSStorage_Read_float(char* self, char* arkValue)
 {
-    float out1;
+    float ucbytes;
     char* value1 = *reinterpret_cast<char**>(self);
-    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, float*)>(self))[4](self, 4, &out1);
-    if (result2 == 0) {
-        float value3 = out1;
+    uint32_t eresult = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, float*)>(self))[4](self, 4, &ucbytes);
+    if (eresult == 0) {
+        float value3 = ucbytes;
         *reinterpret_cast<float*>(arkValue) = value3;
     }
 }
@@ -20469,8 +20469,8 @@ BSStorageDefs::ErrorCode BSStorage::Write(float akValue)
 {
     if (UseStreamBuffer && upStreamBuffer)
     {
-        BSStorageDefs::ErrorCode eResult = PrepareStreamBuffer(sizeof(float));
-        if (eResult == BSStorageDefs::kSuccess)
+        BSStorageDefs::ErrorCode result = PrepareStreamBuffer(sizeof(float));
+        if (result == BSStorageDefs::kSuccess)
         {
             BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
             float fValue = akValue;
@@ -20478,7 +20478,7 @@ BSStorageDefs::ErrorCode BSStorage::Write(float akValue)
             pBuffer->pCurrent = pNext;
             *(float*)(pNext - sizeof(float)) = fValue;
         }
-        return eResult;
+        return result;
     }
     return Write(sizeof(float), (const char*)&akValue);
 }

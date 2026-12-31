@@ -155,11 +155,11 @@ extern uint32_t uQuestTargetRepathInterval_uValue_str;
 
 uint8_t QuestTargetArray_CheckRepath(QuestTargetArray* self)
 {
-    const uint64_t callResult1 = GetTickCount64();
+    const uint64_t uinow = GetTickCount64();
     const uint64_t value2 = self->uiNextRepath;
-    if (!(callResult1 < value2)) {
+    if (!(uinow < value2)) {
         const uint32_t value3 = uQuestTargetRepathInterval_uValue_str;
-        self->uiNextRepath = (static_cast<uint64_t>((value3 * 0x3e8)) + callResult1);
+        self->uiNextRepath = (static_cast<uint64_t>((value3 * 0x3e8)) + uinow);
         return 1;
     }
     return 0;
@@ -351,12 +351,12 @@ void BGSQuestObjective::BGSQuestObjective_RemoveTarget(TESQuestTarget* apTarget)
     if (uiNumTargets == 0)
         return;
     bool notFound = true;
-    uint32_t i = 0;
-    for (i = 0; i < uiNumTargets && notFound; ++i)
-        notFound = apTarget != pTargetsA[i];
+    uint32_t uistartHere = 0;
+    for (uistartHere = 0; uistartHere < uiNumTargets && notFound; ++uistartHere)
+        notFound = apTarget != pTargetsA[uistartHere];
     if (!notFound) {
-        for (; i < uiNumTargets; ++i)
-            pTargetsA[i - 1] = pTargetsA[i];
+        for (; uistartHere < uiNumTargets; ++uistartHere)
+            pTargetsA[uistartHere - 1] = pTargetsA[uistartHere];
         if (apTarget) {
             apTarget->TESQuestTarget_dtor();
             FreeMemory(apTarget);
@@ -2218,10 +2218,10 @@ struct PagedBuffer
 
 Position PagedBuffer::BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_End() const
 {
-    unsigned char* where = start;
-    if (page && where >= page->data + 0x100 && page->next)
-        where = page->next->data;
-    return Position(where, 0);
+    unsigned char* pcurrPos = start;
+    if (page && pcurrPos >= page->data + 0x100 && page->next)
+        pcurrPos = page->next->data;
+    return Position(pcurrPos, 0);
 }
 
 // @f4 0x1405792e0  bscore/BSTArray.inl:1486

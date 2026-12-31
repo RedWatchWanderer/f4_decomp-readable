@@ -2653,10 +2653,10 @@ template <class T, class Allocator>
 template <class A0>
 void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
 {
-    T* p = static_cast<T*>(this->data) + aiStartIndex;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) T(aP0);
-        ++p;
+        ::new (ploc) T(aP0);
+        ++ploc;
     }
 }
 
@@ -3164,14 +3164,14 @@ struct Counted {
 // counter (+0x10) is released, destroying it at zero. Returns the holder.
 Counted** NiPointer_bhkCharProxyController_operator_assign(Counted** holder, Counted* apObject)
 {
-    Counted* old = *holder;
-    if (old != apObject) {
+    Counted* ptmp = *holder;
+    if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->counter.refCount);
         }
         *holder = apObject;
-        if (old) {
-            NiRefObject* counter = &old->counter;
+        if (ptmp) {
+            NiRefObject* counter = &ptmp->counter;
             if (_InterlockedDecrement(&counter->refCount) == 0) {
                 counter->Destroy();
             }
@@ -4016,9 +4016,9 @@ extern char g_vectorfConstants_2_m128_f32_0;  // the default value
 // Returns the part at +0xA0 of the object's target (+0x10), or the default g_vectorfConstants_2_m128_f32_0 without a target.
 char* bhkCharacterProxy_GethkLinearVelocity(const char* object)
 {
-    char* target = *reinterpret_cast<char* const*>(object + 0x10);
-    if (target) {
-        return target + 0xA0;
+    char* pp = *reinterpret_cast<char* const*>(object + 0x10);
+    if (pp) {
+        return pp + 0xA0;
     }
     return &g_vectorfConstants_2_m128_f32_0;
 }
@@ -4945,8 +4945,8 @@ void hknpCharacterProxyInternals_createConstraintsFromManifold(void* obj, float 
 
 void hknpBSCharacterProxy_createConstraintsFromManifold(hknpBSCharacterProxy* self, float timeTravelled, void* constraints)
 {
-    void* obj = hknpCharacterProxy_getInternals(self);
-    hknpCharacterProxyInternals_createConstraintsFromManifold(obj, timeTravelled, constraints);
+    void* internals = hknpCharacterProxy_getInternals(self);
+    hknpCharacterProxyInternals_createConstraintsFromManifold(internals, timeTravelled, constraints);
 }
 }   // namespace ns_hknpBSCharacterProxy_createConstraintsFromManifold
 

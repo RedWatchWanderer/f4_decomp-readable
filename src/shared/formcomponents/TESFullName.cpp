@@ -147,13 +147,13 @@ struct LocalTESFullName
 
 bool TESFullName_CompareComponent(LocalTESFullName* self, void* other)
 {
-    bool different = true;
-    if (LocalTESFullName* otherName =
+    bool bretval = true;
+    if (LocalTESFullName* pcompare =
             (LocalTESFullName*)__RTDynamicCast(other, 0, BaseFormComponent_RTTI_Type_Descriptor, TESFullName_RTTI_Type_Descriptor, 0))
     {
-        different = !self->fullName.BGSLocalizedString_GetEquals_char(otherName->GetFullName());
+        bretval = !self->fullName.BGSLocalizedString_GetEquals_char(pcompare->GetFullName());
     }
-    return different;
+    return bretval;
 }
 
 // @f4 0x140159870  shared/formcomponents/TESFullName.cpp:105
@@ -1045,18 +1045,18 @@ struct TESFormBGSLocalizedStringEntryKernel {
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
 TESFormBGSLocalizedStringEntry* TESFormBGSLocalizedStringEntryKernel::BSTScatterTableKernel_GetNewEntry_TESForm_BGSLocalizedString(TESFormBGSLocalizedStringEntry* apTable)
 {
-    TESFormBGSLocalizedStringEntry* entry = nullptr;
+    TESFormBGSLocalizedStringEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
             if (!apTable[freeIndex].next) {
-                entry = &apTable[freeIndex];
+                presult = &apTable[freeIndex];
             }
-        } while (!entry);
+        } while (!presult);
         --freeCount;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESForm_BGSLocalizedString
 

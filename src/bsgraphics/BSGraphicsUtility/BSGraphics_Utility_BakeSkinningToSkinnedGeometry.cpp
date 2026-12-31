@@ -267,8 +267,8 @@ void BSGraphics::Utility::BakeSkinningToSkinnedGeometry(BSTriShape* apDestTriSha
     kskindest.uivertcount = 0;
 
     PrepareSkinningData(apSrcTriShape, &kskinsrc);
-    bool bpreparedest = !apExtraSkinData || !apDestTriShape->IsDynamicTriShape();
-    if (bpreparedest)
+    bool bcreateSkinDest = !apExtraSkinData || !apDestTriShape->IsDynamicTriShape();
+    if (bcreateSkinDest)
         PrepareSkinningData(apDestTriShape, &kskindest);
 
     unsigned int uivertcount = kskinsrc.uivertcount;
@@ -306,11 +306,11 @@ void BSGraphics::Utility::BakeSkinningToSkinnedGeometry(BSTriShape* apDestTriSha
     }
     else
     {
-        BSDynamicTriShape* pdynamic = apDestTriShape->IsDynamicTriShape();
-        pdynamic->UpdateDynamicPositions(ppositions, false);
+        BSDynamicTriShape* pdtrishape = apDestTriShape->IsDynamicTriShape();
+        pdtrishape->UpdateDynamicPositions(ppositions, false);
     }
 
     ReleaseSkinningData(&kskinsrc);
-    if (bpreparedest)
+    if (bcreateSkinDest)
         ReleaseSkinningData(&kskindest);
 }

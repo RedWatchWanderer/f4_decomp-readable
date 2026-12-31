@@ -322,10 +322,10 @@ template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_6de13da0<ListChildren6de13da0>(ListChildren6de13da0& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.freeIndex; ++i) {
-        NiAVObject* child = children.data[i].get();
-        if (child) {
-            result = functor(child);
+    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < children.freeIndex; ++uicurChild) {
+        NiAVObject* pchild = children.data[uicurChild].get();
+        if (pchild) {
+            result = functor(pchild);
         }
     }
     return result;
@@ -571,12 +571,12 @@ bool BSTList<T, Allocator>::AddBack(const T& aValue)
 {
     bool added = false;
     if (pList || CreateList()) {
-        BSTListNode<T>* node = CreateNode(aValue);
-        if (node) {
-            node->pNext = pList;
-            node->pPrevious = pList->pPrevious;
-            pList->pPrevious->pNext = node;
-            pList->pPrevious = node;
+        BSTListNode<T>* pnewNode = CreateNode(aValue);
+        if (pnewNode) {
+            pnewNode->pNext = pList;
+            pnewNode->pPrevious = pList->pPrevious;
+            pList->pPrevious->pNext = pnewNode;
+            pList->pPrevious = pnewNode;
             added = true;
         }
     }
@@ -751,14 +751,14 @@ void BSTList_NiAVObject_BSTListHeapAllocator_Clear(ListOwner* owner)
 {
     if (owner->head != NULL)
     {
-        ListNode* node = owner->head->next;
-        while (node != owner->head)
+        ListNode* pcurrent = owner->head->next;
+        while (pcurrent != owner->head)
         {
-            ListNode* next = node->next;
+            ListNode* pnext = pcurrent->next;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
-            node = next;
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, 0);
+            pcurrent = pnext;
         }
         owner->head->prev = owner->head;
         owner->head->next = owner->head;
@@ -1232,17 +1232,17 @@ void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void BSTList_NiAVObject_BSTListHeapAllocator_RemoveFirst(Object* object)
 {
     NodeList* list = object->list;
-    ListNode* node = list->head;
+    ListNode* pnode = list->head;
 
-    node->next->previous = node->previous;
-    node->previous->next = node->next;
-    node->next = NULL;
-    node->previous = NULL;
+    pnode->next->previous = pnode->previous;
+    pnode->previous->next = pnode->next;
+    pnode->next = NULL;
+    pnode->previous = NULL;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Instance_cbuffer.Deallocate(node, false);
+    MemoryManager_Instance_cbuffer.Deallocate(pnode, false);
 }
 }   // namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_RemoveFirst
 

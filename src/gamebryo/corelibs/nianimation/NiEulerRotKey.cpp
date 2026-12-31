@@ -519,17 +519,17 @@ void NiEulerRotKey::Interpolate(float fTime, const NiAnimationKey* pkKey0, const
 {
     NiEulerRotKey* euler = (NiEulerRotKey*)pkKey0;
     float angles[3];
-    for (unsigned int dimension = 0; dimension < 3; dimension++)
+    for (unsigned int i = 0; i < 3; i++)
     {
-        if (euler->m_uiNumKeys[dimension] == 0)
+        if (euler->m_uiNumKeys[i] == 0)
         {
-            angles[dimension] = 0.0f;
+            angles[i] = 0.0f;
         }
         else
         {
-            angles[dimension] = NiFloatKey::GenInterp(fTime, euler->m_apkKeys[dimension],
-                                                      euler->m_eType[dimension], euler->m_uiNumKeys[dimension],
-                                                      euler->m_uiLastIdx[dimension], euler->m_ucSizes[dimension]);
+            angles[i] = NiFloatKey::GenInterp(fTime, euler->m_apkKeys[i],
+                                                      euler->m_eType[i], euler->m_uiNumKeys[i],
+                                                      euler->m_uiLastIdx[i], euler->m_ucSizes[i]);
         }
     }
 
@@ -785,22 +785,22 @@ void NiEulerRotKey_GetActiveTimeRange(BoundsSource* source, float* minOut, float
 
     do
     {
-        uint32_t count = *countPtr;
-        if (count != 0)
+        uint32_t channelKeyCount = *countPtr;
+        if (channelKeyCount != 0)
         {
             uint8_t stride = *stridePtr;
-            uint8_t* values = *arrayPtr;
-            uint32_t offset = stride * (count - 1);
-            uint8_t* last = values + offset;
-            if (values != 0 && last != 0)
+            uint8_t* pkeyArrayStart = *arrayPtr;
+            uint32_t offset = stride * (channelKeyCount - 1);
+            uint8_t* plastKey = pkeyArrayStart + offset;
+            if (pkeyArrayStart != 0 && plastKey != 0)
             {
-                float firstValue = *(float*)values;
+                float firstValue = *(float*)pkeyArrayStart;
                 float currentMin = *minOut;
                 if (currentMin >= firstValue)
                     currentMin = firstValue;
                 *minOut = currentMin;
 
-                float lastValue = *(float*)last;
+                float lastValue = *(float*)plastKey;
                 *maxOut = (*maxOut > lastValue) ? *maxOut : lastValue;
             }
         }

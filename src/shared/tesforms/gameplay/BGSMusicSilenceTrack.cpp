@@ -62,16 +62,16 @@ public:
 
 void BGSMusicSilenceTrack::BGSMusicSilenceTrack_Load(TESFile* apFile)
 {
-    uint32_t type = apFile->TESFile_GetTESChunk();
-    while (type)
+    uint32_t chunkid = apFile->TESFile_GetTESChunk();
+    while (chunkid)
     {
-        if (BGSMusicTrack_IsConditionChunk(type))
+        if (BGSMusicTrack_IsConditionChunk(chunkid))
             BGSMusicTrack_LoadConditions(apFile);
-        else if (type == 0x56544C46)     // 'FLTV'
+        else if (chunkid == 0x56544C46)     // 'FLTV'
             apFile->TESFile_GetChunkData_uint(&duration, sizeof(duration));
         if (!apFile->TESFile_NextChunk())
             break;
-        type = apFile->TESFile_GetTESChunk();
+        chunkid = apFile->TESFile_GetTESChunk();
     }
 }
 }   // namespace ns_BGSMusicSilenceTrack_Load
@@ -157,14 +157,14 @@ public:
 
 void BGSMusicSilenceTrack::BGSMusicSilenceTrack_DoPlay()
 {
-    ULONGLONG now = GetTickCount64();
+    ULONGLONG uicurrentTime = GetTickCount64();
     if (GetMusicStatus() == 2)
     {
-        playTickCount += now - pauseTickCount;
+        playTickCount += uicurrentTime - pauseTickCount;
         trackStatus = 1;
         return;
     }
-    playTickCount = now;
+    playTickCount = uicurrentTime;
     trackStatus = 1;
 }
 }   // namespace ns_BGSMusicSilenceTrack_DoPlay

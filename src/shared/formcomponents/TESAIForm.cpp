@@ -238,11 +238,11 @@ public:
 
 void TESAIForm::CopyComponent(BaseFormComponent* apCopyFC)
 {
-    TESAIForm* other = dynamic_cast<TESAIForm*>(apCopyFC);
-    if (other)
+    TESAIForm* pCopy = dynamic_cast<TESAIForm*>(apCopyFC);
+    if (pCopy)
     {
-        memcpy_s(&aiData, sizeof(aiData), &other->aiData, sizeof(aiData));
-        aiPackList.PackageList_Copy(other->aiPackList);
+        memcpy_s(&aiData, sizeof(aiData), &pCopy->aiData, sizeof(aiData));
+        aiPackList.PackageList_Copy(pCopy->aiPackList);
     }
 }
 }   // namespace ns_TESAIForm_CopyComponent

@@ -41,31 +41,31 @@ void BShkNonTransformController::ConstructionInfo::ParseName()
     cTargetA[0] = 0;
     cParamA[0] = 0;
     cTypeA[0] = 0;
-    const char* text = input;
+    const char* pname = input;
     const char* first = 0;
-    const char* second = 0;
-    const char* cursor = text;
+    const char* ptargetDelim = 0;
+    const char* cursor = pname;
     for (;;) {
         char ch = *cursor;
         if (!ch) return;
         if (ch == ':') { first = cursor; break; }
         ++cursor;
     }
-    const char* targetStart = first + 1;
+    const char* ptypeDelim = first + 1;
     cursor = first + 1;
     for (; *cursor; ++cursor) {
-        if (*cursor == ':') { second = cursor; break; }
+        if (*cursor == ':') { ptargetDelim = cursor; break; }
     }
-    if (first && SetString(typeText, text, (unsigned int)(first - text), 32))
+    if (first && SetString(typeText, pname, (unsigned int)(first - pname), 32))
     {
-        if (second)
+        if (ptargetDelim)
         {
-            SetString(targetText, targetStart, (unsigned int)(second - targetStart), 64);
-            SetString(parameterText, second + 1, 31, 32);
+            SetString(targetText, ptypeDelim, (unsigned int)(ptargetDelim - ptypeDelim), 64);
+            SetString(parameterText, ptargetDelim + 1, 31, 32);
         }
         else
         {
-            SetString(targetText, targetStart, 63, 64);
+            SetString(targetText, ptypeDelim, 63, 64);
         }
     }
 }
