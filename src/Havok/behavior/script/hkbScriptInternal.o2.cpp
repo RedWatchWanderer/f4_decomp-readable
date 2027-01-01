@@ -628,10 +628,10 @@ struct CodeGenerator
     ConstructorState* m_tableConstructors_m_bufferCurrentPlace;
 };
 
-void* hkbInternal_hks_CodeGenerator_onConstructorListFieldStart(CodeGenerator* self)
+void hkbInternal_hks_CodeGenerator_onConstructorListFieldStart(CodeGenerator* self)
 {
     hkbInternal_hks_CodeGenerator_checkConstructorListAssign(self, self->m_tableConstructors_m_bufferCurrentPlace->m_structProto);
-    return hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(hkbInternal_hks_CodeGenerator_getExpStack(self));
+    hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(hkbInternal_hks_CodeGenerator_getExpStack(self));
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onConstructorListFieldStart
 
@@ -2500,12 +2500,11 @@ struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 
 hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 
-hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_onStatementEnd(void* apArg1)
+void hkbInternal_hks_CodeGenerator_onStatementEnd(void* apArg1)
 {
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result2 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     result2->m_firstFreeReg = result->m_numActiveLocals;
-    return result2;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onStatementEnd
 
@@ -18816,7 +18815,7 @@ struct hkbInternal_HksObject;
 struct Serializer
 {
     lua_State* m_state; // +0x0
-    void* unpersistLightUserData();
+    void unpersistLightUserData();
 };
 
 struct lua_State
@@ -18835,7 +18834,7 @@ struct hkbInternal_HksObject
 
 void hkbInternal_hks_Serializer_read(void*, void*, int);
 
-void* Serializer::unpersistLightUserData()
+void Serializer::unpersistLightUserData()
 {
     void* userData;
     hkbInternal_hks_Serializer_read(this, &userData, 8);
@@ -18844,7 +18843,6 @@ void* Serializer::unpersistLightUserData()
     m_state->m_apistack_top->v = userData;
     value2->t = 2;
     value->m_apistack_top = (hkbInternal_HksObject*)&value2->m10;
-    return &value2->m10;
 }
 }   // namespace ns_hkbInternal_hks_Serializer_unpersistLightUserData
 

@@ -234,7 +234,7 @@ void UpdateAngles(int64_t arMod,float aYawTargetOffset,float aPitchTargetOffset)
 // @f4 0x142008190  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:255
 extern unsigned char real_3c23d70a[];
 
-int ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOffset, float aPitchTargetOffset)
+void ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOffset, float aPitchTargetOffset)
 {
     float t1004;
     unsigned int t1006;
@@ -314,7 +314,6 @@ int ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOffs
             *(int*)((char*)((__int64)(arMod)) + 188) = (int)(t1006);
         }
     }
-    return (int)((int)(t1006));
 }
 
 // @f4 0x1420089a0  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:367

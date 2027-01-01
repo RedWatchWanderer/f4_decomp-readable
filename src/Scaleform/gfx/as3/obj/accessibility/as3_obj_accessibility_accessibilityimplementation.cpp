@@ -1594,10 +1594,10 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_MakeObject(void* object, void* destination, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor(found, source);
-    return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }

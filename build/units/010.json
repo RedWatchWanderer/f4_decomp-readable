@@ -27936,7 +27936,7 @@
 },
 {
 "address":"0x141fbd6c0",
-"symbol":"?IteratorAB_next@@YA_J_J@Z",
+"symbol":"?IteratorAB_next@@YAX_J@Z",
 "size":217
 },
 {
@@ -33113,7 +33113,7 @@
 },
 {
 "address":"0x142ae31a0",
-"symbol":"?init_hkClassMember_Members@@YAPEAXXZ",
+"symbol":"?init_hkClassMember_Members@@YAXXZ",
 "size":36
 },
 {
@@ -42153,7 +42153,7 @@
 },
 {
 "address":"0x14175e810",
-"symbol":"?setToStartOfStream@Consumer@ns_hkBlockStreamBase_Consumer_setToStartOfStream@@QEAAHPEAXPEAUStream@2@@Z",
+"symbol":"?setToStartOfStream@Consumer@ns_hkBlockStreamBase_Consumer_setToStartOfStream@@QEAAXPEAXPEAUStream@2@@Z",
 "size":67
 },
 {
@@ -42576,7 +42576,7 @@
 },
 {
 "address":"0x141769a10",
-"symbol":"?print@hkPrimaryCommandDispatcher@ns_hkPrimaryCommandDispatcher_print@@QEBAPEAXPEBUMessage@2@@Z",
+"symbol":"?print@hkPrimaryCommandDispatcher@ns_hkPrimaryCommandDispatcher_print@@QEBAXPEBUMessage@2@@Z",
 "size":15
 },
 {
@@ -42636,7 +42636,7 @@
 },
 {
 "address":"0x142ae1a40",
-"symbol":"?RegisterExitDestructor_ErrorCommandDispatcher@@YAHXZ",
+"symbol":"?RegisterExitDestructor_ErrorCommandDispatcher@@YAXXZ",
 "size":12
 },
 {
@@ -45588,7 +45588,7 @@
 },
 {
 "address":"0x14175d2c0",
-"symbol":"?hkArrayUtil_constructWithCopy_char_hkStringBuf@@YAHPEADHPEBD@Z",
+"symbol":"?hkArrayUtil_constructWithCopy_char_hkStringBuf@@YAXPEADHPEBD@Z",
 "size":34
 },
 {
@@ -46758,7 +46758,7 @@
 },
 {
 "address":"0x14175b040",
-"symbol":"?hkMultiThreadCheck_staticInit@ns_hkMultiThreadCheck_staticInit@@YAPEAXPEAUhkMemoryAllocator@1@@Z",
+"symbol":"?hkMultiThreadCheck_staticInit@ns_hkMultiThreadCheck_staticInit@@YAXPEAUhkMemoryAllocator@1@@Z",
 "size":143
 },
 {
@@ -46808,7 +46808,7 @@
 },
 {
 "address":"0x142ae1a20",
-"symbol":"?init_hkMultiThreadCheck_s_stackTracer@@YAHXZ",
+"symbol":"?init_hkMultiThreadCheck_s_stackTracer@@YAXXZ",
 "size":32
 },
 {
@@ -49247,7 +49247,7 @@
 "functions":[
 {
 "address":"0x141a95ff0",
-"symbol":"?hkRotationd_setAxisAngle_double@ns_hkRotationd_setAxisAngle_double@@YAPEAXPEAX@Z",
+"symbol":"?hkRotationd_setAxisAngle_double@ns_hkRotationd_setAxisAngle_double@@YAXPEAX@Z",
 "size":54
 },
 {
@@ -54130,7 +54130,7 @@
 "functions":[
 {
 "address":"0x1414ae8c0",
-"symbol":"?hkMemoryRouter_replaceInstance@ns_hkMemoryRouter_replaceInstance@@YAHPEAVhkMemoryRouter@1@@Z",
+"symbol":"?hkMemoryRouter_replaceInstance@ns_hkMemoryRouter_replaceInstance@@YAXPEAVhkMemoryRouter@1@@Z",
 "size":16
 },
 {
@@ -60144,7 +60144,7 @@
 },
 {
 "address":"0x141699200",
-"symbol":"?hkMonitorStream_clear@ns_hkMonitorStream_clear@@YAI_K@Z",
+"symbol":"?hkMonitorStream_clear@ns_hkMonitorStream_clear@@YAX_K@Z",
 "size":103
 },
 {
@@ -62501,7 +62501,7 @@
 },
 {
 "address":"0x142adfc80",
-"symbol":"?init_hkSingletonRegisterhkReferencedObjectLock@@YAPEAXXZ",
+"symbol":"?init_hkSingletonRegisterhkReferencedObjectLock@@YAXXZ",
 "size":29
 }
 ],
@@ -64237,7 +64237,7 @@
 "functions":[
 {
 "address":"0x142ae6990",
-"symbol":"?init_hkClassMemberVersion3_Members@@YAPEAXXZ",
+"symbol":"?init_hkClassMemberVersion3_Members@@YAXXZ",
 "size":36
 },
 {
@@ -64262,7 +64262,7 @@
 },
 {
 "address":"0x142ae6b00",
-"symbol":"?init_hkClassMemberVersion1Class_Members@@YAPEAXXZ",
+"symbol":"?init_hkClassMemberVersion1Class_Members@@YAXXZ",
 "size":22
 },
 {
@@ -76223,7 +76223,7 @@
 },
 {
 "address":"0x14182f140",
-"symbol":"?clear@hkGeometry@ns_hkGeometry_clear@@QEAAHXZ",
+"symbol":"?clear@hkGeometry@ns_hkGeometry_clear@@QEAAXXZ",
 "size":9
 },
 {
@@ -80153,7 +80153,7 @@
 },
 {
 "address":"0x142b06120",
-"symbol":"?init_hkMemoryMeshTexture_Members@@YAPEAXXZ",
+"symbol":"?init_hkMemoryMeshTexture_Members@@YAXXZ",
 "size":43
 },
 {
@@ -91997,7 +91997,7 @@
 },
 {
 "address":"0x1419f46f0",
-"symbol":"?computeUnionOfSortedArray_int@ns_computeUnionOfSortedArray_int@@YAPEAXPEAUCounter@1@0PEAUhkArray_int@1@@Z",
+"symbol":"?computeUnionOfSortedArray_int@ns_computeUnionOfSortedArray_int@@YAXPEAUCounter@1@0PEAUhkArray_int@1@@Z",
 "size":125
 },
 {
@@ -94120,12 +94120,12 @@
 },
 {
 "address":"0x14182d450",
-"symbol":"?hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull@hkgpAbstractMeshDefinitions_List@ns_hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull@@QEAAIXZ",
+"symbol":"?hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull@hkgpAbstractMeshDefinitions_List@ns_hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull@@QEAAXXZ",
 "size":135
 },
 {
 "address":"0x14182d4e0",
-"symbol":"?hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl@hkgpAbstractMeshDefinitions_List@ns_hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl@@QEAAHXZ",
+"symbol":"?hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl@hkgpAbstractMeshDefinitions_List@ns_hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl@@QEAAXXZ",
 "size":135
 },
 {

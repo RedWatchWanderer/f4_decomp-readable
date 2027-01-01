@@ -22,9 +22,9 @@ void* hknpConstraint_staticClass()
 extern "C" void* hknpConstraint_scalar_deleting_dtor(void* p, unsigned int flags);
 
 // src: PC_PDB_2019 0x141a89550
-void* cleanupLoadedObjecthknpConstraint(void* p)
+void cleanupLoadedObjecthknpConstraint(void* p)
 {
-    return hknpConstraint_scalar_deleting_dtor(p, 0);
+    hknpConstraint_scalar_deleting_dtor(p, 0);
 }
 
 // @f4 0x142ae9210  Havok/physics/physics/classes/reflections/hknpConstraintReflection.cpp:101

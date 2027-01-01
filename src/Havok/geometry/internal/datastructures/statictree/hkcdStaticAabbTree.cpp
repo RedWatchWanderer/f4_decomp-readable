@@ -2726,7 +2726,7 @@ struct hkcdTreeQueries_RayCastWrapper {
     __m128 m_ray_m_direction;
 };
 
-uint32_t hkcdStaticTree_Tree_processLeaf_RayCastWrapper(void* unused, hkcdTreeQueries_RayCastWrapper* q, Context* leaf)
+void hkcdStaticTree_Tree_processLeaf_RayCastWrapper(void* unused, hkcdTreeQueries_RayCastWrapper* q, Context* leaf)
 {
     __m128 vec = q->m_ray_m_direction;
     WrappedRaycastQuery_hkcdStaticTree_DefaultTreeStorage6* inner = q->m_query;
@@ -2740,7 +2740,6 @@ uint32_t hkcdStaticTree_Tree_processLeaf_RayCastWrapper(void* unused, hkcdTreeQu
     __m128 current = q->m_ray_m_direction;
     __m128 combined = _mm_unpackhi_ps(current, _mm_load_ps(savedPtr));
     q->m_ray_m_direction = _mm_shuffle_ps(current, combined, 0xc4);
-    return result;
 }
 }   // namespace ns_hkcdStaticTree_Tree_processLeaf_RayCastWrapper
 
@@ -2797,7 +2796,7 @@ struct hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_NodeContext {
     Codec3Axis6*    m_node;
 };
 
-uint32_t hkcdStaticTree_Tree_processLeaf_SphereCastWrapper(void* tree, hkcdSphereCastWrapper* q, hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_NodeContext* leaf)
+void hkcdStaticTree_Tree_processLeaf_SphereCastWrapper(void* tree, hkcdSphereCastWrapper* q, hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_NodeContext* leaf)
 {
     (void)tree;
     WrappedRaycastQuery_hkcdStaticTree_DefaultTreeStorage6* state = q->m_state;
@@ -2807,7 +2806,6 @@ uint32_t hkcdStaticTree_Tree_processLeaf_SphereCastWrapper(void* tree, hkcdSpher
     uint32_t result = query->castB(key, leaf, radius);
     state->m_hasHit |= result;
     q->m_sphere.setW(radius);
-    return result;
 }
 }   // namespace ns_hkcdStaticTree_Tree_processLeaf_SphereCastWrapper
 

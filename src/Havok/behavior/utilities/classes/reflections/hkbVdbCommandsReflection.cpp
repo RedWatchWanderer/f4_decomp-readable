@@ -3901,10 +3901,9 @@ class hkClassEnum;
 extern hkClassEnum* hkbToolNodeTypeNodeTypeEnum;
 extern void* hkbAuxiliaryNodeInfoClass_Members_0_m_enum;
 
-void* init_hkbAuxiliaryNodeInfoClass_Members()
+void init_hkbAuxiliaryNodeInfoClass_Members()
 {
     hkbAuxiliaryNodeInfoClass_Members_0_m_enum = hkbToolNodeTypeNodeTypeEnum;
-    return hkbToolNodeTypeNodeTypeEnum;
 }
 }   // namespace ns_init_hkbAuxiliaryNodeInfoClass_Members
 
@@ -4072,10 +4071,9 @@ class hkClassEnum;
 extern hkClassEnum* hkbToolNodeTypeNodeTypeEnum;
 extern void* hkbBehaviorInfo_IdToNamePairClass_Members_2_m_enum;
 
-void* init_hkbBehaviorInfo_IdToNamePairClass_Members()
+void init_hkbBehaviorInfo_IdToNamePairClass_Members()
 {
     hkbBehaviorInfo_IdToNamePairClass_Members_2_m_enum = hkbToolNodeTypeNodeTypeEnum;
-    return hkbToolNodeTypeNodeTypeEnum;
 }
 }   // namespace ns_init_hkbBehaviorInfo_IdToNamePairClass_Members
 
@@ -4175,10 +4173,9 @@ class hkClassEnum;
 extern hkClassEnum* hkbCharacterControlCommandCharacterControlCommandEnum;
 extern void* hkbCharacterControlCommandClass_Members_1_m_enum;
 
-void* init_hkbCharacterControlCommandClass_Members()
+void init_hkbCharacterControlCommandClass_Members()
 {
     hkbCharacterControlCommandClass_Members_1_m_enum = hkbCharacterControlCommandCharacterControlCommandEnum;
-    return hkbCharacterControlCommandCharacterControlCommandEnum;
 }
 
 // @f4 0x142b02c40  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:752
@@ -4225,10 +4222,9 @@ class hkClassEnum;
 extern hkClassEnum* hkbCharacterInfoEventEnum;
 extern void* hkbCharacterInfoClass_Members_1_m_enum;
 
-void* init_hkbCharacterInfoClass_Members()
+void init_hkbCharacterInfoClass_Members()
 {
     hkbCharacterInfoClass_Members_1_m_enum = hkbCharacterInfoEventEnum;
-    return hkbCharacterInfoEventEnum;
 }
 
 // @f4 0x142b02d20  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:838
@@ -4713,10 +4709,9 @@ class hkClassEnum;
 extern hkClassEnum* hkbVariableInfoVariableTypeEnum;
 extern void* hkbSetWordVariableCommandClass_Members_4_m_enum;
 
-void* init_hkbSetWordVariableCommandClass_Members()
+void init_hkbSetWordVariableCommandClass_Members()
 {
     hkbSetWordVariableCommandClass_Members_4_m_enum = hkbVariableInfoVariableTypeEnum;
-    return hkbVariableInfoVariableTypeEnum;
 }
 
 // @f4 0x142b036f0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1686
@@ -4763,10 +4758,9 @@ class hkClassEnum;
 extern hkClassEnum* hkbSimulationControlCommandSimulationControlCommandEnum;
 extern void* hkbSimulationControlCommandClass_Members_0_m_enum;
 
-void* init_hkbSimulationControlCommandClass_Members()
+void init_hkbSimulationControlCommandClass_Members()
 {
     hkbSimulationControlCommandClass_Members_0_m_enum = hkbSimulationControlCommandSimulationControlCommandEnum;
-    return hkbSimulationControlCommandSimulationControlCommandEnum;
 }
 
 // @f4 0x142b037d0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1771
@@ -4819,10 +4813,9 @@ class hkClassEnum;
 extern hkClassEnum* hkbWorldEnumsSimulationStateEnum;
 extern void* hkbSimulationStateInfoClass_Members_0_m_enum;
 
-void* init_hkbSimulationStateInfoClass_Members()
+void init_hkbSimulationStateInfoClass_Members()
 {
     hkbSimulationStateInfoClass_Members_0_m_enum = hkbWorldEnumsSimulationStateEnum;
-    return hkbWorldEnumsSimulationStateEnum;
 }
 
 // @f4 0x142b038b0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1839

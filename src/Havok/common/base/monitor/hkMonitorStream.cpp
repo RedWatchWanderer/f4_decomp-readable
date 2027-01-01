@@ -95,7 +95,7 @@ public:
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-uint32_t hkMonitorStream_clear(uint64_t self)
+void hkMonitorStream_clear(uint64_t self)
 {
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value101 == 0)) {
@@ -114,7 +114,6 @@ uint32_t hkMonitorStream_clear(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
-    return 0;
 }
 }   // namespace ns_hkMonitorStream_clear
 

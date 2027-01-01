@@ -2692,9 +2692,9 @@ struct ArrayOfTuplesImplementation {
 };
 
 // src: reasoned; slot 3 of the target with the index scaled by the stride. Name unknown.
-void* ArrayOfTuplesImplementation_reserve(ArrayOfTuplesImplementation* view, int n)
+void ArrayOfTuplesImplementation_reserve(ArrayOfTuplesImplementation* view, int n)
 {
-    return view->m_impl->reserve(view->m_tupleCount * n);
+    view->m_impl->reserve(view->m_tupleCount * n);
 }
 }   // namespace ns_ArrayOfTuplesImplementation_reserve
 
@@ -3676,9 +3676,9 @@ void* hkString_memCpy(void* target, void* data, int bytes);
 
 
 // src: reasoned; hkString_memCpy on the target with the count scaled to bytes (4 per element). Name unknown.
-void* RealArrayView_setAll(RealArrayView* view, void* vals, int n)
+void RealArrayView_setAll(RealArrayView* view, void* vals, int n)
 {
-    return hkString_memCpy(view->m_data, vals, n * 4);
+    hkString_memCpy(view->m_data, vals, n * 4);
 }
 }   // namespace ns_RealArrayView_setAll
 
@@ -5073,19 +5073,18 @@ public:
     virtual uint64_t Invoke(uint64_t, int64_t) = 0;
 };
 
-uint64_t VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, uint64_t val)
+void VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, uint64_t val)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x18);
     if (!(value1 != 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x20);
         *reinterpret_cast<uint32_t*>(value2 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) * 4)) = static_cast<uint32_t>(val);
         *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
-        return value2;
+        return;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(self)->Invoke(index, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(val))));
+    reinterpret_cast<DispatchInterface_2a*>(self)->Invoke(index, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(val))));
     *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
-    return callResult1;
 }
 
 // @f4 0x1417d77c0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1738
@@ -5798,9 +5797,9 @@ struct ArrayOfTuplesImplementation {
 };
 
 // src: reasoned; slot 4 of the target with the index scaled by the stride. Name unknown.
-void* ArrayOfTuplesImplementation_setSize(ArrayOfTuplesImplementation* view, int n)
+void ArrayOfTuplesImplementation_setSize(ArrayOfTuplesImplementation* view, int n)
 {
-    return view->m_impl->setSize(view->m_tupleCount * n);
+    view->m_impl->setSize(view->m_tupleCount * n);
 }
 }   // namespace ns_ArrayOfTuplesImplementation_setSize
 
@@ -6508,7 +6507,7 @@ struct ObjectTracker
 {
     uint8_t unk00[0xa8];
     uint8_t table[1];
-    void* trackStructArray(hkDataArrayImpl* key);
+    void trackStructArray(hkDataArrayImpl* key);
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -6517,7 +6516,7 @@ extern char hkContainerHeapAllocator_s_alloc;
 void* hkMapBase_getWithDefault_uint64(void* map, void* key, uint32_t flags);
 void* hkMapBase_insert_uint64(void* map, void* keyType, void* key, hkMapBase* entry);
 
-void* ObjectTracker::trackStructArray(hkDataArrayImpl* a)
+void ObjectTracker::trackStructArray(hkDataArrayImpl* a)
 {
     void* hash = a->getClass();
     hkMapBase* entry = (hkMapBase*)hkMapBase_getWithDefault_uint64(table, hash, 0);
@@ -6542,7 +6541,7 @@ void* ObjectTracker::trackStructArray(hkDataArrayImpl* a)
         hkMapBase_insert_uint64(table, &hkContainerHeapAllocator_s_alloc, hash, entry);
     }
 
-    return hkMapBase_insert_uint64(entry, &hkContainerHeapAllocator_s_alloc, a, 0);
+    hkMapBase_insert_uint64(entry, &hkContainerHeapAllocator_s_alloc, a, 0);
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_trackStructArray
 

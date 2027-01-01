@@ -1215,12 +1215,11 @@ void hkArrayUtil_constructWithArray_char(uint8_t *t,int n,int64_t tcopy)
 }
 
 // @f4 0x14175d2c0  Havok/common/base/container/array/hkArrayUtil.inl:24
-int hkArrayUtil_constructWithCopy_char_hkStringBuf(char* dst, int n, const char* src)
+void hkArrayUtil_constructWithCopy_char_hkStringBuf(char* dst, int n, const char* src)
 {
     long long i = 0;
     while (i < n)
         dst[i++] = *src;
-    return (int)i;
 }
 
 // @f4 0x14175d2f0  Havok/common/base/container/array/hkArrayUtil.inl:24

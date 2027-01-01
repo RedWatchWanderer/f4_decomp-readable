@@ -100,10 +100,9 @@ struct hkbInternal_hks_Method_DebugInfo
 };
 
 
-void* hkbInternal_hks_Method_fixLineInfoPointer(hkbInternal_hks_Method_DebugInfo* d)
+void hkbInternal_hks_Method_fixLineInfoPointer(hkbInternal_hks_Method_DebugInfo* d)
 {
     d->lineInfo_data = &d->m48;
-    return &d->m48;
 }
 }   // namespace ns_hkbInternal_hks_Method_fixLineInfoPointer
 
@@ -3979,11 +3978,10 @@ struct HksObject
 };
 
 
-bool hkbInternal_hks_obj_newboolean(int b, HksObject* ret)
+void hkbInternal_hks_obj_newboolean(int b, HksObject* ret)
 {
     ret->t = 1;
     ret->m8 = (b != 0);
-    return (b != 0);
 }
 }   // namespace ns_hkbInternal_hks_obj_newboolean
 
@@ -4178,13 +4176,12 @@ struct Object3
 };
 
 
-void* hkbInternal_hks_obj_push(lua_State* s, HksObject* obj)
+void hkbInternal_hks_obj_push(lua_State* s, HksObject* obj)
 {
     Object3* value = s->m_apistack_top;
     s->m_apistack_top->m0 = obj->m0;
     value->m8 = obj->v;
     s->m_apistack_top = (Object3*)&value->m10;
-    return &value->m10;
 }
 }   // namespace ns_hkbInternal_hks_obj_push
 
@@ -4432,13 +4429,12 @@ struct Object3
 };
 
 
-void* hkbInternal_hksi_hks_obj_push(lua_State* s, HksObject* obj)
+void hkbInternal_hksi_hks_obj_push(lua_State* s, HksObject* obj)
 {
     Object3* value = s->m_apistack_top;
     s->m_apistack_top->m0 = obj->m0;
     value->m8 = obj->v;
     s->m_apistack_top = (Object3*)&value->m10;
-    return &value->m10;
 }
 }   // namespace ns_hkbInternal_hksi_hks_obj_push
 
@@ -6439,13 +6435,12 @@ struct hkbInternal_HksObject
 };
 
 
-void* hkbInternal_hksi_lua_pushboolean(lua_State* s, int b)
+void hkbInternal_hksi_lua_pushboolean(lua_State* s, int b)
 {
     hkbInternal_HksObject* value = s->m_apistack_top;
     s->m_apistack_top->t = 1;
     value->m8 = (b != 0);
     s->m_apistack_top = (hkbInternal_HksObject*)&value->m10;
-    return &value->m10;
 }
 }   // namespace ns_hkbInternal_hksi_lua_pushboolean
 
@@ -11639,13 +11634,12 @@ struct hkbInternal_HksObject
 };
 
 
-void* hkbInternal_lua_pushboolean(lua_State* s, int b)
+void hkbInternal_lua_pushboolean(lua_State* s, int b)
 {
     hkbInternal_HksObject* value = s->m_apistack_top;
     s->m_apistack_top->t = 1;
     value->m8 = (b != 0);
     s->m_apistack_top = (hkbInternal_HksObject*)&value->m10;
-    return &value->m10;
 }
 }   // namespace ns_hkbInternal_lua_pushboolean
 
@@ -19202,7 +19196,7 @@ struct Preprocessor
 void hkbInternal_hks_Preprocessor_Action_initStringString(Action* data, uint32_t code, void* source, void* arg2, void* arg3);
 uint32_t hkbInternal_hks_Preprocessor_onIncomingAction(Preprocessor* context, Action data);
 
-uint32_t hkbInternal_hks_Preprocessor_onForNumericIteratorTyped(Preprocessor* context, void* arg1, void* arg2)
+void hkbInternal_hks_Preprocessor_onForNumericIteratorTyped(Preprocessor* context, void* arg1, void* arg2)
 {
     Action t;
     t.m_token_m_id = 0x400024;
@@ -19214,7 +19208,6 @@ uint32_t hkbInternal_hks_Preprocessor_onForNumericIteratorTyped(Preprocessor* co
         CompilerParseAcceptor* target = context->m_nextAcceptor;
         status = target->vtable->unk438(target, arg1, arg2);
     }
-    return status;
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericIteratorTyped
 

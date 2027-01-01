@@ -661,7 +661,7 @@ void Scaleform_Render_ArrayPaged_PushBack_ContourType(Scaleform_Render_ArrayPage
 // @f4 0x142476c20  Scaleform/render/render_containers.h:204
 uint64_t Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(layout::Render_ArrayPaged_VertexType*, uint64_t);
 
-uint32_t Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType(layout::Render_ArrayPaged_VertexType* self, uint64_t val)
+void Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType(layout::Render_ArrayPaged_VertexType* self, uint64_t val)
 {
     const uint64_t value151 = self->Size;
     const uint64_t value291 = self->NumPages;
@@ -674,7 +674,6 @@ uint32_t Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType(layout::Ren
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value461 + ((value151 >> 4) * 8));
     *reinterpret_cast<uint32_t*>(value521 + (static_cast<uint64_t>((value431 & 15)) * 4)) = value501;
     self->Size = (self->Size + 1);
-    return value501;
 }
 
 // @f4 0x142476c80  Scaleform/render/render_containers.h:511

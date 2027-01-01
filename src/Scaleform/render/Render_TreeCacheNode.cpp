@@ -2492,7 +2492,7 @@ bool NiObject::Scaleform_Render_BundleEntry_HasNextPattern()
 }
 
 // @f4 0x142361b80  Scaleform/kernel/sf_list.h:69
-uint64_t Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter(uint64_t self, uint64_t p)
+void Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter(uint64_t self, uint64_t p)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
@@ -2502,7 +2502,6 @@ uint64_t Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter(uint6
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = p;
     *reinterpret_cast<uint64_t*>(self + 0x8) = p;
-    return value6;
 }
 
 // @f4 0x142361bb0  Scaleform/render/render_types2d.h:754

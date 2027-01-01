@@ -26,7 +26,7 @@ extern int hkMonitorStream_m_instance;
 extern int hkThreadNumber;
 void hknpSolverScheduler_executeTask(__int64, __int64, int, int, int, __int64);
 
-__int64 hknpSolverSchedulerTask_process(__int64 obj)
+void hknpSolverSchedulerTask_process(__int64 obj)
 {
     __int64 ptr3;
     __int64 ptr4;
@@ -78,7 +78,6 @@ __int64 hknpSolverSchedulerTask_process(__int64 obj)
             *(__int64*)(ptr2 + 8) = result;
         }
     }
-    return result;
 }
 }   // namespace ns_hknpSolverSchedulerTask_process
 

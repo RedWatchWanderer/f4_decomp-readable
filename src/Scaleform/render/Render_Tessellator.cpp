@@ -3692,7 +3692,7 @@ struct LookupTable;
 void* Scaleform_Alg_QuickSortSliced_ArrayJagged(Scaleform_Render_ArrayJagged_ArrayAdaptor* pair, uint32_t flags, void* name, LookupTable* table);
 
 struct Tessellator {
-    void* Scaleform_Render_Tessellator_SortTrianglesByVertex1(uint32_t index);
+    void Scaleform_Render_Tessellator_SortTrianglesByVertex1(uint32_t index);
 
     uint64_t unk00;
     uint64_t pHeap1;
@@ -3798,14 +3798,14 @@ struct Tessellator {
 };
 
 // Looks up the name and scope of the indexed entry in the resolver's table.
-void* Tessellator::Scaleform_Render_Tessellator_SortTrianglesByVertex1(uint32_t meshIdx)
+void Tessellator::Scaleform_Render_Tessellator_SortTrianglesByVertex1(uint32_t meshIdx)
 {
     uint64_t slot = meshIdx;
     void* name = MeshTriangles_Arrays[slot].Size;
     Scaleform_Render_ArrayJagged_ArrayAdaptor adaptor;
     adaptor.Pages = MeshTriangles_Arrays[slot].Pages;
     adaptor.Size = name;
-    return Scaleform_Alg_QuickSortSliced_ArrayJagged(&adaptor, 0, name, reinterpret_cast<LookupTable*>(table));
+    Scaleform_Alg_QuickSortSliced_ArrayJagged(&adaptor, 0, name, reinterpret_cast<LookupTable*>(table));
 }
 }   // namespace ns_Scaleform_Render_Tessellator_SortTrianglesByVertex1
 

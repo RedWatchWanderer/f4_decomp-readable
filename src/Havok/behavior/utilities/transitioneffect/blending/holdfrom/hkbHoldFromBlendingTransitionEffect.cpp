@@ -302,7 +302,7 @@ struct hkbHoldFromBlendingTransitionEffect
 
 void hkbGeneratorPartitionInfo_ctor(void*);
 
-int hkbHoldFromBlendingTransitionEffect_computePartitionInfo(hkbHoldFromBlendingTransitionEffect* apArg1)
+void hkbHoldFromBlendingTransitionEffect_computePartitionInfo(hkbHoldFromBlendingTransitionEffect* apArg1)
 {
     StackObj20 partitionInfo;
     hkbGeneratorPartitionInfo_ctor(&partitionInfo);
@@ -316,7 +316,6 @@ int hkbHoldFromBlendingTransitionEffect_computePartitionInfo(hkbHoldFromBlending
     apArg1->m6c = partitionInfo.m1c;
     apArg1->m_partitionInfo_m_partitionMask = partitionInfo.m_partitionMask;
     apArg1->m74 = partitionInfo.m_numBones;
-    return partitionInfo.m_numBones;
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_computePartitionInfo
 

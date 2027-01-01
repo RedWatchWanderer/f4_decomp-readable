@@ -6066,11 +6066,9 @@ struct CallSite
 };
 
 
-void* hkbInternal_hks_statePopCallsite(lua_State* s)
+void hkbInternal_hks_statePopCallsite(lua_State* s)
 {
-    void* value = s->m_callsites;
     s->m_callsites = (CallSite*)s->m_callsites->m_prev;
-    return value;
 }
 }   // namespace ns_hkbInternal_hks_statePopCallsite
 

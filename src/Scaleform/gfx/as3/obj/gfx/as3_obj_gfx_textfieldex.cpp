@@ -14800,7 +14800,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_events_Event_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_GamePadAnalogEvent_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_gfx_GamePadAnalogEvent_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -14812,7 +14812,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_GamePadAnalogEvent_MakeObject(void
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_GamePadAnalogEvent_MakeObject
 
@@ -16054,26 +16054,25 @@ public:
 uint64_t Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_clone_SPtr(uint64_t self, uint64_t result)
+void Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_clone_SPtr(uint64_t self, uint64_t result)
 {
     uint64_t outputValue1;
     const uint64_t callResult1 = reinterpret_cast<GamePadAnalogEvent*>(self)->Clone(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1);
-    const uint64_t callResult2 = Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, value3);
+    Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, value3);
     const uint64_t value5 = outputValue1;
     if (value5 == 0) {
-        return callResult2;
+        return;
     }
     if ((static_cast<uint8_t>(value5) & 1) != 0) {
-        return callResult2;
+        return;
     }
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5 + 0x20);
     if ((value6 & 0x3fffff) == 0) {
-        return static_cast<uint64_t>(value6);
+        return;
     }
     *reinterpret_cast<uint32_t*>(value5 + 0x20) = (value6 - 1);
-    const uint64_t callResult3 = Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value5);
-    return callResult3;
+    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value5);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_clone_SPtr
 
@@ -17216,7 +17215,7 @@ void FocusManager::getControllerFocusGroup(Arg1* result, unsigned long controlle
 // @f4 0x142414880  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_focusmanager.cpp:401
 uint64_t Scaleform_GFx_MovieImpl_GetControllerMaskByFocusGroup(uint64_t, uint32_t);
 
-uint64_t Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerMaskByFocusGroup(uint64_t self, uint64_t result, uint64_t focusGroupIdx)
+void Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerMaskByFocusGroup(uint64_t self, uint64_t result, uint64_t focusGroupIdx)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x80);
@@ -17226,10 +17225,9 @@ uint64_t Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerMaskByFocusG
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x10);
         const uint64_t callResult1 = Scaleform_GFx_MovieImpl_GetControllerMaskByFocusGroup(value5, static_cast<uint32_t>(focusGroupIdx));
         *reinterpret_cast<uint32_t*>(result) = static_cast<uint32_t>(callResult1);
-        return callResult1;
+        return;
     }
     *reinterpret_cast<uint32_t*>(result) = 0;
-    return value2;
 }
 
 // @f4 0x1424148d0  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_extensions.cpp:169

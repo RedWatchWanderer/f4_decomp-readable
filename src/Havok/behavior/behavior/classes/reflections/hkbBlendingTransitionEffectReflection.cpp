@@ -60,12 +60,11 @@ extern void* hkbBlendingTransitionEffect_Members_2_m_enum;
 extern void* hkbBlendingTransitionEffect_Members_3_m_enum;
 extern void* hkbBlendingTransitionEffect_Members_4_m_enum;
 
-void* init_hkbBlendingTransitionEffect_Members()
+void init_hkbBlendingTransitionEffect_Members()
 {
     hkbBlendingTransitionEffect_Members_2_m_enum = hkbBlendingTransitionEffectFlagBitsEnum;
     hkbBlendingTransitionEffect_Members_3_m_enum = hkbBlendingTransitionEffectEndModeEnum;
     hkbBlendingTransitionEffect_Members_4_m_enum = hkbBlendCurveUtilsBlendCurveEnum;
-    return hkbBlendCurveUtilsBlendCurveEnum;
 }
 
 // @f4 0x142af9e90  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectReflection.cpp:209

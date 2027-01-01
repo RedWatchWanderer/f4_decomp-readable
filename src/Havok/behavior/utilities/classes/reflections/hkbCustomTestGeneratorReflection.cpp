@@ -705,7 +705,7 @@ extern void* hkbCustomTestGeneratorComplexTypesClass_Members_25_m_enum;
 extern void* hkbCustomTestGeneratorComplexTypesClass_Members_26_m_enum;
 extern void* hkbCustomTestGeneratorComplexTypesClass_Members_27_m_enum;
 
-void* init_hkbCustomTestGeneratorComplexTypesClass_Members()
+void init_hkbCustomTestGeneratorComplexTypesClass_Members()
 {
     hkbCustomTestGeneratorComplexTypesClass_Members_4_m_enum = hkbCustomTestGeneratorComplexTypesCustomEnumEnum;
     hkbCustomTestGeneratorComplexTypesClass_Members_5_m_enum = hkbCustomTestGeneratorComplexTypesCustomEnumEnum;
@@ -731,7 +731,6 @@ void* init_hkbCustomTestGeneratorComplexTypesClass_Members()
     hkbCustomTestGeneratorComplexTypesClass_Members_25_m_enum = hkbCustomTestGeneratorComplexTypesCustomFlagEnum;
     hkbCustomTestGeneratorComplexTypesClass_Members_26_m_enum = hkbCustomTestGeneratorComplexTypesCustomFlagEnum;
     hkbCustomTestGeneratorComplexTypesClass_Members_27_m_enum = hkbCustomTestGeneratorComplexTypesCustomFlagEnum;
-    return hkbCustomTestGeneratorComplexTypesCustomFlagEnum;
 }
 
 // @f4 0x142b04220  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1466

@@ -87135,7 +87135,7 @@
 },
 {
 "address":"0x1419ab740",
-"symbol":"?hkaAnimationBinding_setIdentity@@YAHPEAUObject@@@Z",
+"symbol":"?hkaAnimationBinding_setIdentity@@YAXPEAUObject@@@Z",
 "size":9
 }
 ],
@@ -88036,7 +88036,7 @@
 },
 {
 "address":"0x1420169d0",
-"symbol":"?hkaPredictiveCompressedAnimation_getDataChunks@ns_hkaPredictiveCompressedAnimation_getDataChunks@@YAHPEAUhkaPredictiveCompressedAnimation@1@PEAX1PEAUObject@1@@Z",
+"symbol":"?hkaPredictiveCompressedAnimation_getDataChunks@ns_hkaPredictiveCompressedAnimation_getDataChunks@@YAXPEAUhkaPredictiveCompressedAnimation@1@PEAX1PEAUObject@1@@Z",
 "size":132
 },
 {
@@ -99785,7 +99785,7 @@
 },
 {
 "address":"0x142af9520",
-"symbol":"?init_hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members@@YAPEAXXZ",
+"symbol":"?init_hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members@@YAXXZ",
 "size":43
 }
 ],
@@ -118014,7 +118014,7 @@
 },
 {
 "address":"0x142af9e60",
-"symbol":"?init_hkbBlendingTransitionEffect_Members@@YAPEAXXZ",
+"symbol":"?init_hkbBlendingTransitionEffect_Members@@YAXXZ",
 "size":43
 },
 {

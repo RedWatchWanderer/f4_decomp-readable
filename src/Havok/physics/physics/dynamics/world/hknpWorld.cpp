@@ -5821,7 +5821,7 @@ uint64_t hknpThreadSafetyCheck_acquireReadAccess(uint64_t);
 uint64_t hknpThreadSafetyCheck_releaseReadAccess(uint64_t);
 uint64_t hkBitFieldBase_setSizeAndFill(uint64_t, uint32_t, uint32_t, uint32_t);
 
-uint64_t hknpWorldEx_onMaterialAddedSignal(uint64_t self)
+void hknpWorldEx_onMaterialAddedSignal(uint64_t self)
 {
     hknpThreadSafetyCheck_acquireReadAccess((self + 0x690));
     hknpThreadSafetyCheck_releaseReadAccess(self + 0x690);
@@ -5829,10 +5829,9 @@ uint64_t hknpWorldEx_onMaterialAddedSignal(uint64_t self)
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x30);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x5f0);
     if (value5 == value4) {
-        return value3;
+        return;
     }
-    const uint64_t callResult3 = hkBitFieldBase_setSizeAndFill(self + 0x5e0, 0, value4, 0);
-    return callResult3;
+    hkBitFieldBase_setSizeAndFill(self + 0x5e0, 0, value4, 0);
 }
 
 // @f4 0x1414c53f0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:3287
@@ -22513,7 +22512,7 @@ int hkSignal1_MemberSlot_matchMethod_hknpMaterialId(void* a, void* b, int c)
 }
 
 // @f4 0x1414d4580  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.inl:10
-uint32_t hknpConstraintManager_Iterator_next(int64_t *self)
+void hknpConstraintManager_Iterator_next(int64_t *self)
 {
   uint32_t value1;
 
@@ -22522,14 +22521,13 @@ uint32_t hknpConstraintManager_Iterator_next(int64_t *self)
   if (value1 < ((uint32_t *)self)[2]) {
     do {
       if (*(int *)((uint64_t)value1 * 0x38 + *self) != 0x7fffffff) {
-        return value1;
+        return;
       }
       value1 = value1 + 1;
       *(uint32_t *)((int64_t)self + 0xc) = value1;
     } while (value1 < ((uint32_t *)self)[2]);
   }
   *(uint32_t *)((int64_t)self + 0xc) = 0x7fffffff;
-  return value1;
 }
 
 // @f4 0x1414d45d0  Havok/common/base/types/hkBaseTypes.h:807

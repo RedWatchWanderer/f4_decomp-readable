@@ -1482,9 +1482,9 @@ extern "C" hkClass* hkClass_ctor(
     unsigned int version);
 
 // Constructs the hkbIntVariableSequencedData reflection descriptor.  // src: PDB 1.10.155
-hkClass* init_hkbIntVariableSequencedDataClass()
+void init_hkbIntVariableSequencedDataClass()
 {
-    return hkClass_ctor(
+    hkClass_ctor(
         (hkClass*)hkbIntVariableSequencedDataClass,
         "hkbIntVariableSequencedData",
         (const hkClass*)hkbSequencedDataClass,

@@ -13138,12 +13138,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_MakeObject(void* object, void* destination, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor(found, source);
-    return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
 
 // @f4 0x1423cadd0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:437
@@ -13166,7 +13166,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* context);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* context);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* source, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeObject(void* output, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeObject(void* output, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -13184,7 +13184,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeObject(void* output, v
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeObject
 
@@ -13282,7 +13282,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeObject(void* context, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeObject(void* context, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -13298,7 +13298,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeObject(void* contex
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeObject
 
@@ -13355,7 +13355,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeObject(void* context, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeObject(void* context, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -13371,7 +13371,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeObject(void* context
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeObject
 
@@ -13432,7 +13432,7 @@ struct Scaleform_Render_Point3_double { double x; double y; double z; };   // th
 
 double sqrt_2(double, double, double);
 
-double Scaleform_Render_Point3_double_Normalize(Scaleform_Render_Point3_double* self)
+void Scaleform_Render_Point3_double_Normalize(Scaleform_Render_Point3_double* self)
 {
     const double value111 = self->x;
     const double value201 = self->y;
@@ -13441,7 +13441,6 @@ double Scaleform_Render_Point3_double_Normalize(Scaleform_Render_Point3_double* 
     self->x = (value111 / callResult711);
     self->y = (value201 / callResult711);
     self->z = (value371 / callResult711);
-    return callResult711;
 }
 }   // namespace ns_Scaleform_Render_Point3_double_Normalize
 
@@ -13841,14 +13840,13 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Rectan
 // @f4 0x1423cbd50  Scaleform/render/Render_Matrix4x4.h:608
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
-uint64_t Scaleform_Render_Matrix4x4_double_SetIdentity(uint64_t self)
+void Scaleform_Render_Matrix4x4_double_SetIdentity(uint64_t self)
 {
     memset_2(self, 0, 0x80);
     *reinterpret_cast<uint64_t*>(self) = 0x3ff0000000000000ULL;
     *reinterpret_cast<uint64_t*>(self + 0x28) = 0x3ff0000000000000ULL;
     *reinterpret_cast<uint64_t*>(self + 0x50) = 0x3ff0000000000000ULL;
     *reinterpret_cast<uint64_t*>(self + 0x78) = 0x3ff0000000000000ULL;
-    return 0x3ff0000000000000ULL;
 }
 
 // @f4 0x1423cbd90  Scaleform/render/Render_Matrix2x4.h:907
@@ -16327,7 +16325,7 @@ struct Vector3D
     double x; // +0x40
     double y; // +0x48
     double z; // +0x50
-    double lengthSquaredGet(Object2* apArg2);
+    void lengthSquaredGet(Object2* apArg2);
 };
 
 struct Object2
@@ -16336,11 +16334,9 @@ struct Object2
 };
 
 
-double Vector3D::lengthSquaredGet(Object2* result)
+void Vector3D::lengthSquaredGet(Object2* result)
 {
-    double value = y * y;
     result->m0 = ((x * x) + (y * y)) + (z * z);
-    return value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthSquaredGet
 
@@ -16781,11 +16777,11 @@ struct Vector3D
     double m48; // +0x48
     double m50; // +0x50
     double m58; // +0x58
-    double project(const Scaleform::GFx::AS3::Value& result);
+    void project(const Scaleform::GFx::AS3::Value& result);
 };
 
 
-double Vector3D::project(const Scaleform::GFx::AS3::Value& result)
+void Vector3D::project(const Scaleform::GFx::AS3::Value& result)
 {
     double value = m58;
     double value2 = m48 / m58;
@@ -16793,7 +16789,6 @@ double Vector3D::project(const Scaleform::GFx::AS3::Value& result)
     double value3 = m50;
     m48 = value2;
     m50 = value3 / value;
-    return value3 / value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project
 

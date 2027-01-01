@@ -15026,7 +15026,7 @@ extern void* Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_7_NamespaceName;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_8_NamespaceName;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_9_NamespaceName;
 
-void* init_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti()
+void init_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_0_NamespaceName = Scaleform_GFx_AS3_NS_flash_proxy;
     Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_1_NamespaceName = Scaleform_GFx_AS3_NS_flash_proxy;
@@ -15038,5 +15038,4 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti()
     Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_7_NamespaceName = Scaleform_GFx_AS3_NS_flash_proxy;
     Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_8_NamespaceName = Scaleform_GFx_AS3_NS_flash_proxy;
     Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_9_NamespaceName = Scaleform_GFx_AS3_NS_flash_proxy;
-    return Scaleform_GFx_AS3_NS_flash_proxy;
 }

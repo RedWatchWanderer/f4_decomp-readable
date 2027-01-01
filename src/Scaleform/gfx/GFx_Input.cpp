@@ -214,7 +214,7 @@ struct Node {
 };
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
-Node* Scaleform_GFx_InputEventsQueue_AddGeolocationEvent(void* context, int idGeo, double latitude, double longitude,
+void Scaleform_GFx_InputEventsQueue_AddGeolocationEvent(void* context, int idGeo, double latitude, double longitude,
                               double altitude, double hAccuracy, double vAccuracy, double speed, double heading, double timestamp)
 {
     Node* node = reinterpret_cast<Node*>(Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(reinterpret_cast<RingBuffer*>(context)));
@@ -228,7 +228,6 @@ Node* Scaleform_GFx_InputEventsQueue_AddGeolocationEvent(void* context, int idGe
     node->f = speed;
     node->g = heading;
     node->h = timestamp;
-    return node;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddGeolocationEvent
 
@@ -296,12 +295,12 @@ struct Object {
 struct InputEventsQueue {
     uint8_t unk00[0x1f58];
     uint32_t LastMousePosMask;
-    Object* AddMouseButtonEvent(unsigned int index, layout::Render_Point_float* pos, unsigned int buttonsSt, uint8_t flags);
+    void AddMouseButtonEvent(unsigned int index, layout::Render_Point_float* pos, unsigned int buttonsSt, uint8_t flags);
 };
 
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
-Object* InputEventsQueue::AddMouseButtonEvent(unsigned int mouseIndex, layout::Render_Point_float* pos, unsigned int buttonsSt, uint8_t flags)
+void InputEventsQueue::AddMouseButtonEvent(unsigned int mouseIndex, layout::Render_Point_float* pos, unsigned int buttonsSt, uint8_t flags)
 {
     float x = pos->x;
     if (x != 1.17549435e-38f)
@@ -314,7 +313,6 @@ Object* InputEventsQueue::AddMouseButtonEvent(unsigned int mouseIndex, layout::R
     entry->unk0c = *reinterpret_cast<uint32_t*>(&pos->y);
     entry->unk10 = (uint16_t)buttonsSt;
     entry->unk13 = flags;
-    return entry;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddMouseButtonEvent
 
@@ -361,11 +359,11 @@ struct Object {
 struct InputEventsQueue {
     uint8_t unk00[0x1f58];
     uint32_t LastMousePosMask;
-    Object* AddMouseWheel(unsigned int index, const float* value, int flags);
+    void AddMouseWheel(unsigned int index, const float* value, int flags);
 };
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
-Object* InputEventsQueue::AddMouseWheel(unsigned int mouseIndex, const float* pos, int delta)
+void InputEventsQueue::AddMouseWheel(unsigned int mouseIndex, const float* pos, int delta)
 {
     float v = pos[0];
     if (v != 1.17549435e-38f)
@@ -379,7 +377,6 @@ Object* InputEventsQueue::AddMouseWheel(unsigned int mouseIndex, const float* po
     entry->unk12 = (uint8_t)delta;
     entry->unk10 = 0;
     entry->unk13 = 0x20;
-    return entry;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddMouseWheel
 

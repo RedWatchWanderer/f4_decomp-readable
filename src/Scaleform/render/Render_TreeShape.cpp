@@ -2233,12 +2233,12 @@ struct BundleEntry
     unsigned short IndexHint; // +0x12
     uint8_t pad14[0x14];
     void* pBundle; // +0x28
-    int clearBundlePtr();
+    void clearBundlePtr();
 };
 
 void Scaleform_RefCountNTSImpl_Release(void*);
 
-int BundleEntry::clearBundlePtr()
+void BundleEntry::clearBundlePtr()
 {
     if (pBundle != 0)
     {
@@ -2246,7 +2246,6 @@ int BundleEntry::clearBundlePtr()
     }
     pBundle = 0;
     IndexHint = 0;
-    return 0;
 }
 }   // namespace ns_Scaleform_Render_BundleEntry_clearBundlePtr
 

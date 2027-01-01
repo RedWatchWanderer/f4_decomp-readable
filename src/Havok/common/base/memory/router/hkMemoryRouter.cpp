@@ -17,9 +17,9 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long, void*);
 
-int hkMemoryRouter_replaceInstance(hkMemoryRouter* a)
+void hkMemoryRouter_replaceInstance(hkMemoryRouter* a)
 {
-    return TlsSetValue(hkMemoryRouter_s_memoryRouter, a);
+    TlsSetValue(hkMemoryRouter_s_memoryRouter, a);
 }
 }   // namespace ns_hkMemoryRouter_replaceInstance
 

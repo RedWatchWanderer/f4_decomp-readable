@@ -1391,7 +1391,7 @@ void hkLocalBuffer_unsigned_short::hkLocalBuffer_unsigned_short_dtor()
 }   // namespace ns_hkLocalBuffer_unsigned_short_dtor
 
 // @f4 0x141fbd6c0  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:223
-__int64 IteratorAB_next(__int64 self)
+void IteratorAB_next(__int64 self)
 {
     unsigned int v1004;
     __int64 v1003;
@@ -1460,13 +1460,12 @@ __int64 IteratorAB_next(__int64 self)
         }
         if ((int)*(int*)((char*)(v1006) + 40) <= (int)0) goto LCopy;
     } while ((int)*(int*)((char*)(v1006) + 44) > (int)0);
-    return (__int64)(v1005);
+    return;
     LocalL:;
     *(__int64*)((char*)(v1006) + 16) = (__int64)(v1005);
     *(__int64*)((char*)(v1006) + 8) = (__int64)(v1003);
     *(int*)((char*)(v1006)) = (int)(v1004);
     LCopy:;
-    return (__int64)(v1005);
 }
 
 // @f4 0x141fbd8b0  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:316

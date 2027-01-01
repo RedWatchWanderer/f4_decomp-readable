@@ -3424,7 +3424,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeObject(void* object, void* output, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeObject(void* object, void* output, void* source)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (created != NULL)
@@ -3436,7 +3436,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeObject(void*
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(output, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(output, created);
 }
 
 // @f4 0x1422aa900  Scaleform/gfx/as3/abc/as3_abc_type.h:265

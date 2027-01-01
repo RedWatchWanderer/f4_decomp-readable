@@ -13180,7 +13180,7 @@ struct DrawableImageContext
     void* TreeRootKillList_Data_Size;
 };
 
-void* Scaleform_Render_DrawableImageContext_OnCapture(DrawableImageContext* owner)
+void Scaleform_Render_DrawableImageContext_OnCapture(DrawableImageContext* owner)
 {
     if (owner->pNext)
         Scaleform_Render_ContextImpl_Context_Capture(owner->pNext);
@@ -13188,7 +13188,7 @@ void* Scaleform_Render_DrawableImageContext_OnCapture(DrawableImageContext* owne
     if (owner->TreeRootKillList_Data_Size)
         Scaleform_Render_DICommandQueue_OnCapture(owner->TreeRootKillList_Data_Size);
 
-    return Scaleform_Render_DrawableImageContext_processTreeRootKillList(reinterpret_cast<char*>(owner) - 0x10);
+    Scaleform_Render_DrawableImageContext_processTreeRootKillList(reinterpret_cast<char*>(owner) - 0x10);
 }
 }   // namespace ns_Scaleform_Render_DrawableImageContext_OnCapture
 

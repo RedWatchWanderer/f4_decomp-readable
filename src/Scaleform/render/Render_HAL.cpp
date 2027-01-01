@@ -2710,7 +2710,7 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t Scaleform_Render_HAL_Draw(uint64_t self, uint64_t i, uint64_t data)
+void Scaleform_Render_HAL_Draw(uint64_t self, uint64_t i, uint64_t data)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -2720,8 +2720,7 @@ uint64_t Scaleform_Render_HAL_Draw(uint64_t self, uint64_t i, uint64_t data)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value1 = i;
     localState1.value2 = data;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(self)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
-    return callResult1;
+    reinterpret_cast<DispatchInterface_16*>(self)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
 }
 
 // @f4 0x142332870  Scaleform/render/Render_HAL.cpp:744
@@ -4505,7 +4504,7 @@ struct HAL { char pad00[0x28]; Scaleform_Ptr_Scaleform_Render_MatrixState Matric
 
 uint64_t Scaleform_ArrayData_PushBack_Matrix4x4(uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_Render_HAL_PushProj3D(HAL* self, uint64_t m)
+void Scaleform_Render_HAL_PushProj3D(HAL* self, uint64_t m)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(m);
     MatrixState* value2 = self->Matrices.pObject;
@@ -4542,7 +4541,7 @@ uint64_t Scaleform_Render_HAL_PushProj3D(HAL* self, uint64_t m)
     *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[3][3]) = value32;
     MatrixState* value34 = self->Matrices.pObject;
     value34->UVPOChanged = true;
-    return Scaleform_ArrayData_PushBack_Matrix4x4((reinterpret_cast<uint64_t>(self) + 0x208), m, reinterpret_cast<uint64_t>(value2));
+    Scaleform_ArrayData_PushBack_Matrix4x4((reinterpret_cast<uint64_t>(self) + 0x208), m, reinterpret_cast<uint64_t>(value2));
 }
 }   // namespace ns_Scaleform_Render_HAL_PushProj3D
 

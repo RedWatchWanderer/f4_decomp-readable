@@ -2688,17 +2688,16 @@ struct LuaObject
     int m_object_t; // +0x8
     uint8_t padc[0x4];
     int m10; // +0x10
-    int Reset();
+    void Reset();
 };
 
 void hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList(void*);
 
-int LuaObject::Reset()
+void LuaObject::Reset()
 {
     hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList(this);
     m_object_t = 0;
     m10 = 0;
-    return 0;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_Reset
 
@@ -2712,17 +2711,16 @@ struct LuaObject
     int m_object_t; // +0x8
     uint8_t padc[0x4];
     int m10; // +0x10
-    bool AssignBoolean(void* apArg2, bool apArg3);
+    void AssignBoolean(void* apArg2, bool apArg3);
 };
 
 void hkbInternal_LuaPlus_LuaObject_ChangeState(void*, void*, unsigned char);
 
-bool LuaObject::AssignBoolean(void* state, bool value)
+void LuaObject::AssignBoolean(void* state, bool value)
 {
     hkbInternal_LuaPlus_LuaObject_ChangeState(this, state, value);
     m_object_t = 1;
     m10 = (value != 0);
-    return (value != 0);
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_AssignBoolean
 

@@ -14073,19 +14073,18 @@ struct VM { char pad00[0x40]; layout::AS3_ValueStack OpStack; };   // the member
 uint64_t Scaleform_GFx_AS3_Value_Convert2NumberInline(layout::AS3_Value*, uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_Value_SetNumber(layout::AS3_Value*, double);
 
-uint64_t Scaleform_GFx_AS3_VM_exec_convert_d(VM* self)
+void Scaleform_GFx_AS3_VM_exec_convert_d(VM* self)
 {
     uint8_t outputValue1;
     double outputValue2;
     layout::AS3_Value* value1 = self->OpStack.pCurrent;
-    const uint64_t callResult1 = Scaleform_GFx_AS3_Value_Convert2NumberInline(value1, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
+    Scaleform_GFx_AS3_Value_Convert2NumberInline(value1, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
     const uint8_t value3 = outputValue1;
     if (value3 == 0) {
-        return callResult1;
+        return;
     }
     const double value4 = outputValue2;
-    const uint64_t callResult2 = Scaleform_GFx_AS3_Value_SetNumber(value1, value4);
-    return callResult2;
+    Scaleform_GFx_AS3_Value_SetNumber(value1, value4);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_convert_d
 
@@ -19428,22 +19427,22 @@ namespace ns_Scaleform_GFx_AS3_VM_exec_increment {
 uint64_t Scaleform_GFx_AS3_Value_Convert2NumberInline(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_Value_SetNumber(uint64_t, double);
 
-uint64_t Scaleform_GFx_AS3_VM_exec_increment(uint64_t self)
+void Scaleform_GFx_AS3_VM_exec_increment(uint64_t self)
 {
     uint8_t outputValue1;
     double outputValue2;
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x40);
-    const uint64_t callResult231 = Scaleform_GFx_AS3_Value_Convert2NumberInline(value61, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
+    Scaleform_GFx_AS3_Value_Convert2NumberInline(value61, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
     const uint8_t value281 = outputValue1;
     if (value281 == 0) {
-        return callResult231;
+        return;
     } else {
         const double value351 = outputValue2;
-        const uint64_t callResult441 = Scaleform_GFx_AS3_Value_SetNumber(value61, value351);
+        Scaleform_GFx_AS3_Value_SetNumber(value61, value351);
         const double value491 = *reinterpret_cast<const double*>(value61 + 0x10);
         const double value541 = 1.0;
         *reinterpret_cast<double*>(value61 + 0x10) = (value491 + value541);
-        return callResult441;
+        return;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_increment
@@ -19568,7 +19567,7 @@ struct Object {
 struct VM {
     uint8_t unk00[0x68];
     Object* RegisterFile_pRF;
-    void* exec_kill(unsigned long index);
+    void exec_kill(unsigned long index);
 };
 
 extern uint32_t v_AS3_All;
@@ -19579,7 +19578,7 @@ void atexit_atonexit(void (*callback)());
 void atexit_Scaleform_GFx_AS3_Value_GetUndefined_v();
 void* Scaleform_GFx_AS3_Value_Assign_AS3_All(Object* entry, uint32_t* shared);
 
-void* VM::exec_kill(unsigned long v)
+void VM::exec_kill(unsigned long v)
 {
     uint32_t flags = S9_AS3_All;
     uint32_t idx = v;
@@ -19590,7 +19589,7 @@ void* VM::exec_kill(unsigned long v)
         v_Bonus_pWeakProxy_AS3_All = 0;
         atexit_atonexit(atexit_Scaleform_GFx_AS3_Value_GetUndefined_v);
     }
-    return Scaleform_GFx_AS3_Value_Assign_AS3_All(&ownerPtr->RegisterFile_pRF[idx], &v_AS3_All);
+    Scaleform_GFx_AS3_Value_Assign_AS3_All(&ownerPtr->RegisterFile_pRF[idx], &v_AS3_All);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_kill
 
@@ -25403,13 +25402,12 @@ struct VM { char pad00[0x40]; ValueStack OpStack; ValueRegisterFile RegisterFile
 
 uint64_t Scaleform_GFx_AS3_Value_Pick_AS3_All(uint64_t, Value*);
 
-uint64_t Scaleform_GFx_AS3_VM_exec_setlocal(VM* self, uint64_t v)
+void Scaleform_GFx_AS3_VM_exec_setlocal(VM* self, uint64_t v)
 {
     Value* value1 = self->OpStack.pCurrent;
     Value* value2 = self->RegisterFile.pRF;
-    const uint64_t callResult1 = Scaleform_GFx_AS3_Value_Pick_AS3_All(((static_cast<uint64_t>(static_cast<uint32_t>(v)) << 5) + reinterpret_cast<uint64_t>(value2)), value1);
+    Scaleform_GFx_AS3_Value_Pick_AS3_All(((static_cast<uint64_t>(static_cast<uint32_t>(v)) << 5) + reinterpret_cast<uint64_t>(value2)), value1);
     self->OpStack.pCurrent = reinterpret_cast<Value*>(reinterpret_cast<uint64_t>(self->OpStack.pCurrent) + 0xffffffffffffffe0ULL);
-    return callResult1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal
 

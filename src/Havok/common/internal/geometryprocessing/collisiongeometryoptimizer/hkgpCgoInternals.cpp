@@ -1197,7 +1197,7 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 void* computeUnionOfSortedArray_int_hkgpCgoInternal_ArrayCollector_int(Counter* first, Counter* second, hkgpCgoInternal_ArrayCollector_int* slot);
 
-void* computeUnionOfSortedArray_int(Counter* first, Counter* b, hkArray_int* output)
+void computeUnionOfSortedArray_int(Counter* first, Counter* b, hkArray_int* output)
 {
     int count = output->m_capacityAndFlags;
     output->m_size = 0;
@@ -1214,7 +1214,7 @@ void* computeUnionOfSortedArray_int(Counter* first, Counter* b, hkArray_int* out
     }
 
     slot.m_items = output;
-    return computeUnionOfSortedArray_int_hkgpCgoInternal_ArrayCollector_int(first, b, &slot);
+    computeUnionOfSortedArray_int_hkgpCgoInternal_ArrayCollector_int(first, b, &slot);
 }
 }   // namespace ns_computeUnionOfSortedArray_int
 

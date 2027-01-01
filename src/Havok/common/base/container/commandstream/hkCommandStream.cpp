@@ -243,13 +243,13 @@ public:
 
 struct hkPrimaryCommandDispatcher {
     hkSecondaryCommandDispatcher* handlers[1];
-    void* print(const Message* message) const;
+    void print(const Message* message) const;
 };
 
 // src: reasoned; passes the message to slot 5 of the handler its kind selects. Name unknown.
-void* hkPrimaryCommandDispatcher::print(const Message* command) const
+void hkPrimaryCommandDispatcher::print(const Message* command) const
 {
-    return handlers[command->kind]->print(command);
+    handlers[command->kind]->print(command);
 }
 }   // namespace ns_hkPrimaryCommandDispatcher_print
 
@@ -437,9 +437,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object g_errorDispatcher is statically initialised with the ErrorCommandDispatcher vtable)
 // Registers the exit-time destructor of that ErrorCommandDispatcher object.
-int RegisterExitDestructor_ErrorCommandDispatcher()
+void RegisterExitDestructor_ErrorCommandDispatcher()
 {
-    return atexit_atonexit(atexit_g_errorDispatcher);
+    atexit_atonexit(atexit_g_errorDispatcher);
 }
 
 // @f4 0x142bfca80

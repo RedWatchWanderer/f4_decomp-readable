@@ -66,10 +66,10 @@ struct RenderImageRef
 
 bool Scaleform_Render_DrawableImage_createTextureFromManager(TextureImage* destination, RenderImage* source, TextureManager* manager);
 
-bool Scaleform_Render_DICommand_CreateTexture_ExecuteHW(TextureImageRef* destination, RenderImageRef* source)
+void Scaleform_Render_DICommand_CreateTexture_ExecuteHW(TextureImageRef* destination, RenderImageRef* source)
 {
     TextureManager* manager = source->pHAL->dispatch->GetTextureManager(source->pHAL);
-    return Scaleform_Render_DrawableImage_createTextureFromManager(destination->pImage, source->pHAL, manager);
+    Scaleform_Render_DrawableImage_createTextureFromManager(destination->pImage, source->pHAL, manager);
 }
 
 // @f4 0x1423fa350  Scaleform/render/Render_DrawableImage_HW.cpp:109

@@ -26085,7 +26085,7 @@ struct Table
 struct Context
 {
     Table* table;
-    uint64_t Scaleform_Hash_Set_MovieImpl(Node** __restrict keyPtr, uint64_t* valuePtr) throw();
+    void Scaleform_Hash_Set_MovieImpl(Node** __restrict keyPtr, uint64_t* valuePtr) throw();
 };
 
 struct Scaleform_HashNode_NodeRef
@@ -26096,7 +26096,7 @@ struct Scaleform_HashNode_NodeRef
 
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(Node* node);
 extern "C" uint64_t Scaleform_HashSetBase_add_HashNode_GFx_ASString_AS3_All_2(Context* first, Context* second, Scaleform_HashNode_NodeRef* args, uint64_t hash) throw();
-uint64_t Context::Scaleform_Hash_Set_MovieImpl(Node** keyPtr, uint64_t* valuePtr)
+void Context::Scaleform_Hash_Set_MovieImpl(Node** keyPtr, uint64_t* valuePtr)
 {
     Node* __restrict key = *keyPtr;
     Table* table = this->table;
@@ -26137,7 +26137,7 @@ uint64_t Context::Scaleform_Hash_Set_MovieImpl(Node** keyPtr, uint64_t* valuePtr
             (&data->node)[0] = key;
             uint64_t result = *value;
             (&data->value)[0] = result;
-            return result;
+            return;
         }
         int64_t next = (&entry->next)[0];
         if (-1 == next)
@@ -26147,6 +26147,7 @@ uint64_t Context::Scaleform_Hash_Set_MovieImpl(Node** keyPtr, uint64_t* valuePtr
     }
 
 fail:
-    return Scaleform_HashSetBase_add_HashNode_GFx_ASString_AS3_All_2(self, self, &e, hash);
+    Scaleform_HashSetBase_add_HashNode_GFx_ASString_AS3_All_2(self, self, &e, hash);
+    return;
 }
 }   // namespace ns_Scaleform_Hash_Set_MovieImpl
