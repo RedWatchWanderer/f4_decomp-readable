@@ -2263,7 +2263,7 @@ public:
 	virtual void UpdateAnimation();
 	virtual void CollectPickNodes();
 	virtual void V161();
-	virtual void V162();
+	virtual void GetBiped();
 	virtual void GetCurrentBiped();
 	virtual void SetBiped();
 	virtual void AttachWeapon();

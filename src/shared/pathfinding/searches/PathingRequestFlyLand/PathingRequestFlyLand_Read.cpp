@@ -62,14 +62,14 @@ public:
     virtual void vslot09();
     virtual bool ReadBool(bool& arValue);                    // slot 10 (+0x50)
     virtual void vslot11();
-    virtual bool ReadUInt(unsigned int& arValue);            // slot 12 (+0x60)
+    virtual bool DoReadNumericID(unsigned int& arValue);            // slot 12 (+0x60)
     virtual void vslot13();
     virtual void vslot14();
     virtual void vslot15();
     virtual void vslot16();
     virtual void vslot17();
     virtual void vslot18();
-    virtual unsigned int GetStreamVersion() const;           // slot 19 (+0x98)
+    virtual unsigned int GetDynamicDataVersionNumber() const;           // slot 19 (+0x98)
 
     bool ReadPoint3(NiPoint3& arPoint)
     {
@@ -123,7 +123,7 @@ void PathingRequestFlyLand::Read(BSPathingStreamRead& arStream)
 
     arStream.ReadFloat(SearchRadius);
 
-    if (arStream.GetStreamVersion() >= 0x38)
+    if (arStream.GetDynamicDataVersionNumber() >= 0x38)
     {
         arStream.ReadFloat(SphereRadius);
         arStream.ReadUShort(MaxSearchAttempts);
@@ -137,7 +137,7 @@ void PathingRequestFlyLand::Read(BSPathingStreamRead& arStream)
     arStream.ReadBool(bSearchOverrideGoalAngle);
 
     unsigned int iformID = 0;
-    arStream.ReadUInt(iformID);
+    arStream.DoReadNumericID(iformID);
     TESObjectREFR* pRef = 0;
     const TESForm* pform = TESForm_GetFormByNumericID(iformID);
     if (pform)

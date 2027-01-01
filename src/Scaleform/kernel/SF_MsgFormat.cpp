@@ -2641,7 +2641,7 @@ struct LocaleProvider {
     virtual void unk00();
     virtual void MakeFormatter();
     virtual void GetLocale();
-    virtual void* unk18();
+    virtual void* GetDefaultRCProvider();
 };
 
 struct MsgFormat {
@@ -2681,7 +2681,7 @@ ResourceFormatter* Scaleform_ResourceFormatter_ctor(ResourceFormatter* result, M
     {
         LocaleProvider* provider = f->pLocaleProvider;
         if (provider != 0)
-            result->pRP = provider->unk18();
+            result->pRP = provider->GetDefaultRCProvider();
     }
     return result;
 }

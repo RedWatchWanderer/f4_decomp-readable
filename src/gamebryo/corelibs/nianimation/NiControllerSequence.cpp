@@ -2747,7 +2747,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void* data, uint32_t size);
+    virtual size_t DoRead(void* data, uint32_t size);
 
     size_t m_uiAbsoluteCurrentPos;
 };
@@ -2788,7 +2788,7 @@ void InterpArrayItem::LoadBinary(NiStream& kStream)
     AssignPointer(m_spInterpolator, kStream.ResolveLinkID());
     AssignPointer(m_spInterpCtlr, kStream.ResolveLinkID());
     NiBinaryStream* istr = kStream.m_pkIstr;
-    istr->m_uiAbsoluteCurrentPos += istr->Read(&m_ucPriority, 1);
+    istr->m_uiAbsoluteCurrentPos += istr->DoRead(&m_ucPriority, 1);
 }
 }   // namespace ns_NiControllerSequence_InterpArrayItem_LoadBinary
 
@@ -2938,7 +2938,7 @@ struct NiBlendInterpolator {
     virtual void vm57();
     virtual void vm58();
     virtual void vm59();
-    virtual bool vm60(void* a, float b, unsigned char c, float d); // 0x1e0
+    virtual bool AddInterpInfo(void* a, float b, unsigned char c, float d); // 0x1e0
 };
 
 
@@ -2954,7 +2954,7 @@ void NiControllerSequence::AttachInterpolators(char cPriority)
             InterpArrayItem* kItem = &m_pkInterpArray[ui];
             if (kItem->m_spInterpolator && kItem->m_pkBlendInterp) {
                 int idx = kItem->m_ucPriority == 0xff ? cPriority : kItem->m_ucPriority;
-                kItem->m_ucBlendIdx = ((NiBlendInterpolator*)kItem->m_pkBlendInterp)->vm60(kItem->m_spInterpolator, m_fSeqWeight,
+                kItem->m_ucBlendIdx = ((NiBlendInterpolator*)kItem->m_pkBlendInterp)->AddInterpInfo(kItem->m_spInterpolator, m_fSeqWeight,
                                                           (unsigned char)idx, scale);
             }
             ++ui;
@@ -3285,14 +3285,14 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoadEnum_NiTimeController_CycleType(NiBinaryStream* is, void* pValue)
 {
-	is->m_uiAbsoluteCurrentPos += is->Read(pValue, 4);
+	is->m_uiAbsoluteCurrentPos += is->DoRead(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiTimeController_CycleType
 

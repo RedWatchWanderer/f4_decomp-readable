@@ -2953,7 +2953,7 @@ public:
     virtual void Reserved0();
     virtual void Reserved1();
     virtual void getClassType();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
     union {
         volatile long referenceState;
         struct { unsigned short count; unsigned short memSizeAndFlags; };
@@ -2977,7 +2977,7 @@ public:
                 updated = expected ^ (((expected - 1) ^ expected) & 0xffff);
             } while (_InterlockedCompareExchange(&referenceState, updated, expected) != expected);
             if (static_cast<unsigned short>(updated) == 0)
-                Destroy();
+                deleteThisReferencedObject();
         }
     }
 };

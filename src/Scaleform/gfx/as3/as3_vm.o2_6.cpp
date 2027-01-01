@@ -16889,7 +16889,7 @@ public:
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
     virtual void* Realloc(void* oldPtr, unsigned __int64 newSize);

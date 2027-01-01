@@ -5292,7 +5292,7 @@ void NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAll(Contai
 namespace ns_NiTLargeArray_RemoveAll {
 struct NiRefObject {
     virtual void unk00();
-    virtual void release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -5312,7 +5312,7 @@ void NiTLargeArray_RemoveAll(NiTLargeArray* container)
             container->m_pBase[i] = 0;
             long count0 = _InterlockedDecrement(&object->m_uiRefCount);
             if (count0 == 0)
-                object->release();
+                object->DeleteThis();
         }
     }
     container->m_uiSize = 0;

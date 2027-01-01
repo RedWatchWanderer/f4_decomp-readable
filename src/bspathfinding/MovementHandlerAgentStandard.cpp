@@ -495,7 +495,7 @@ public:
     virtual void Slot16();
     virtual void GetType();
     virtual void GetStaticDataVersionNumber();
-    virtual unsigned int GetVersion() const;
+    virtual unsigned int GetDynamicDataVersionNumber() const;
 };
 
 
@@ -562,7 +562,7 @@ void MovementHandlerAgentStandard::LoadGame(BSPathingStreamRead& arStream)
     currentState = static_cast<State>(state);
 
     ReadPoint(arStream, lastRequestedVelocity);
-    if (arStream.GetVersion() >= 9)
+    if (arStream.GetDynamicDataVersionNumber() >= 9)
         arStream.ReadBool(useRequestedMovement);
     else
         useRequestedMovement = false;

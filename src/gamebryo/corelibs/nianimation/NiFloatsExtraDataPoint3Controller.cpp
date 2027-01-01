@@ -41,7 +41,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -66,7 +66,7 @@ void NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_LoadBi
 {
     NiExtraDataController_LoadBinary(this, &kStream);
     NiBinaryStream* s = kStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&m_iFloatsExtraDataIndex, 4);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(&m_iFloatsExtraDataIndex, 4);
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_LoadBinary
 

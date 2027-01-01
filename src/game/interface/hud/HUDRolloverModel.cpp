@@ -14289,7 +14289,7 @@ struct Source
 struct NiRefObject
 {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;                      // 0x08
 };
 
@@ -14320,7 +14320,7 @@ static inline void Release(Resolved* p)
 {
     NiRefObject* r = &p->owner;
     if (((_InterlockedExchangeAdd((long*)&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-        r->Destroy();
+        r->DeleteThis();
 }
 
 Cache* BSTCachedCalculation_lambda_38c007ce_operator_call(Cache* self)

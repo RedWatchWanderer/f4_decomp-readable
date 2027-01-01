@@ -2291,7 +2291,7 @@ public:
     virtual void SaveGameTest();
     virtual void GetSaveParentCell();
     virtual void SetParentCell();
-    virtual bool Call(bool flag);  // C0 (reasoned name)
+    virtual bool IsDead(bool flag);  // C0 (reasoned name)
 };
 
 // Stores the value into the cache, constructing it when it was empty (an optional-style assignment).
@@ -2318,7 +2318,7 @@ inline CachedObject* GetCached(HeldLazyCache* cache)
 bool HUDTargetHealthModel_lambda_3c71c23d_operator_call(HeldLazyCache** holder)
 {
     HeldLazyCache* cache = *holder;
-    return reinterpret_cast<Actor*>(GetCached(cache))->Call(true);
+    return reinterpret_cast<Actor*>(GetCached(cache))->IsDead(true);
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_3c71c23d_operator_call
 
@@ -4981,7 +4981,7 @@ public:
     virtual void SaveGameTest();
     virtual void GetSaveParentCell();
     virtual void SetParentCell();
-    virtual bool Call(bool flag);  // C0 (reasoned name)
+    virtual bool IsDead(bool flag);  // C0 (reasoned name)
 };
 
 // Stores the value into the cache, constructing it when it was empty (an optional-style assignment).
@@ -5021,7 +5021,7 @@ LazyObjectTest* BSTCachedCalculation_lambda_3c71c23d_operator_call(LazyObjectTes
 {
     if (!test->present) {
         HeldLazyCache* cache = test->inner;
-        AssignCached(test, reinterpret_cast<Actor*>(GetCached(cache))->Call(true));
+        AssignCached(test, reinterpret_cast<Actor*>(GetCached(cache))->IsDead(true));
     }
     return test;
 }

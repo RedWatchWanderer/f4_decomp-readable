@@ -23999,7 +23999,7 @@ struct Class {
     virtual void V18();
     virtual void V19();
     virtual void V20();
-    virtual void Call(const Value& _this, unsigned int argc, const Value* argv); // +0xa8
+    virtual void PostInit(const Value& _this, unsigned int argc, const Value* argv); // +0xa8
 };
 
 struct Traits {
@@ -24112,7 +24112,7 @@ unsigned int Scaleform::GFx::AS3::AvmDisplayObj::CallCtor(bool execute) {
         return 0;
     }
     uint64_t stackSize = vm->CallStack_Size;
-    ctor->Call(_this, 0, 0);
+    ctor->PostInit(_this, 0, 0);
     if (vm->CallStack_Size > stackSize) {
         if (execute) {
             vm->ExecuteCode(1);

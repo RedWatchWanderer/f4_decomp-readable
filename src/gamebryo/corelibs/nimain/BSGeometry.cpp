@@ -1560,7 +1560,7 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Write(const void* buffer, uint32_t bytes);
+    virtual uint64_t DoWrite(const void* buffer, uint32_t bytes);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };

@@ -40,7 +40,7 @@ struct NiBinaryStream
     virtual void Seek() = 0;
     virtual void GetPosition() = 0;
     virtual void GetBufferInfo() = 0;
-    virtual uint64_t Add(const void* value, uint32_t byteSize) = 0;
+    virtual uint64_t DoRead(const void* value, uint32_t byteSize) = 0;
 
     uint64_t m_uiAbsoluteCurrentPos;                                  // +0x08
 };
@@ -228,15 +228,15 @@ void NiPointLight_AppendParameters(NiPointLight* self, NiStream* stream)
     NiLight_LoadBinary(self, stream);
     {
         NiBinaryStream* collector = stream->m_pkIstr;
-        collector->m_uiAbsoluteCurrentPos += collector->Add(&self->m_fAtten0, 4);
+        collector->m_uiAbsoluteCurrentPos += collector->DoRead(&self->m_fAtten0, 4);
     }
     {
         NiBinaryStream* collector = stream->m_pkIstr;
-        collector->m_uiAbsoluteCurrentPos += collector->Add(&self->m_fAtten1, 4);
+        collector->m_uiAbsoluteCurrentPos += collector->DoRead(&self->m_fAtten1, 4);
     }
     {
         NiBinaryStream* collector = stream->m_pkIstr;
-        collector->m_uiAbsoluteCurrentPos += collector->Add(&self->m_fAtten2, 4);
+        collector->m_uiAbsoluteCurrentPos += collector->DoRead(&self->m_fAtten2, 4);
     }
 }
 }   // namespace ns_NiPointLight_LoadBinary

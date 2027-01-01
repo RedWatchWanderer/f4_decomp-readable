@@ -288,7 +288,7 @@ class NiRefObject
 {
 public:
     virtual void Unused();
-    virtual void Delete();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 };
@@ -349,7 +349,7 @@ NiPointer<T>& NiPointer<T>::operator=(const NiPointer<T>& rhs)
         {
             NiRefObject* pBase = &old->counted;
             if ((_InterlockedDecrement(&pBase->m_uiRefCount) & 0x3ff) == 0)
-                pBase->Delete();
+                pBase->DeleteThis();
         }
     }
     return *this;

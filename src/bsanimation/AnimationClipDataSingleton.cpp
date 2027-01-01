@@ -3288,14 +3288,14 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiStreamLoadBinary_int_NiBinaryStream(NiBinaryStream* binstream, void* value)
 {
-	binstream->m_uiAbsoluteCurrentPos += binstream->Read(value, 4);
+	binstream->m_uiAbsoluteCurrentPos += binstream->DoRead(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_int_NiBinaryStream
 

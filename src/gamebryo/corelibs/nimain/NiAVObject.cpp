@@ -169,7 +169,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual unsigned __int64 Read(void* pvBuffer, unsigned int uiBytes);
+    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned int uiBytes);
 
     unsigned __int64 m_uiAbsoluteCurrentPos;   // +0x08
 };
@@ -214,7 +214,7 @@ void NiAVObject::LoadBinary(NiStream& kStream)
 
     NiBinaryStream* pIstr = kStream.m_pkIstr;
     unsigned int uflags = 0;
-    pIstr->m_uiAbsoluteCurrentPos += pIstr->Read(&uflags, 4);
+    pIstr->m_uiAbsoluteCurrentPos += pIstr->DoRead(&uflags, 4);
 
     unsigned int uiObjectFlags = uflags;
     if (kStream.m_BSStreamHeader.uiVersion < 0x75)
@@ -233,7 +233,7 @@ void NiAVObject::LoadBinary(NiStream& kStream)
     m_kLocal.m_Rotate.NiMatrix3_LoadBinary(kStream);
 
     pIstr = kStream.m_pkIstr;
-    pIstr->m_uiAbsoluteCurrentPos += pIstr->Read(&m_kLocal.m_fScale, 4);
+    pIstr->m_uiAbsoluteCurrentPos += pIstr->DoRead(&m_kLocal.m_fScale, 4);
 
     if (kStream.m_BSStreamHeader.uiVersion < 0x44)
         kStream.NiStream_ReadMultipleLinkIDs();

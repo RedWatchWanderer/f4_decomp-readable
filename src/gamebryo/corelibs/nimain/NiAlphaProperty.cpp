@@ -508,7 +508,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -524,7 +524,7 @@ struct NiStream {
 void NiStream::NiStreamLoadBinary_unsigned_char_NiStream(void* value)
 {
     NiBinaryStream* s = m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 1);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_char_NiStream
 
@@ -537,7 +537,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void Unknown03();
     virtual void Unknown04();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -553,7 +553,7 @@ struct NiStream {
 void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty(void* value)
 {
     NiBinaryStream* s = m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty
 

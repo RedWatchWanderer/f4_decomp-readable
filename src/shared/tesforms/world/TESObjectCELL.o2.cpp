@@ -5579,7 +5579,7 @@ struct PadBase {
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 };
 
@@ -5588,7 +5588,7 @@ struct RefObj : PadBase, NiRefObject {
         NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
-            b->ReleaseThis();
+            b->DeleteThis();
         }
         return r;
     }
@@ -5671,11 +5671,11 @@ extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
 struct NiRefObject {
     virtual void Unused() {}
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
     uint32_t DecRef() {
         uint32_t r = (uint32_t)_InterlockedDecrement(&m_uiRefCount);
-        if (r == 0) ReleaseThis();
+        if (r == 0) DeleteThis();
         return r;
     }
 };
@@ -5814,7 +5814,7 @@ struct PadBase {
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 };
 
@@ -5823,7 +5823,7 @@ struct RefObj : PadBase, NiRefObject {
         NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
-            b->ReleaseThis();
+            b->DeleteThis();
         }
         return r;
     }
@@ -9824,7 +9824,7 @@ struct PadBase {
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 };
 
@@ -9833,7 +9833,7 @@ struct RefObj : PadBase, NiRefObject {
         NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
-            b->ReleaseThis();
+            b->DeleteThis();
         }
         return r;
     }
@@ -9921,11 +9921,11 @@ extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
 struct NiRefObject {
     virtual void Unused() {}
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
     uint32_t DecRef() {
         uint32_t r = (uint32_t)_InterlockedDecrement(&m_uiRefCount);
-        if (r == 0) ReleaseThis();
+        if (r == 0) DeleteThis();
         return r;
     }
 };
@@ -9968,13 +9968,13 @@ extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 
     uint32_t DecRef() {
         uint32_t r = (uint32_t)_InterlockedDecrement(&refCount);
         if (r == 0) {
-            ReleaseThis();
+            DeleteThis();
         }
         return r;
     }
@@ -10164,7 +10164,7 @@ struct PadBase {
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 };
 
@@ -10173,7 +10173,7 @@ struct RefObj : PadBase, NiRefObject {
         NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
-            b->ReleaseThis();
+            b->DeleteThis();
         }
         return r;
     }
@@ -10462,7 +10462,7 @@ namespace ns_BSTObjectArena_ClearFront_BSLeafAnimNode {
 // A reference-counted object; the second virtual slot is its release.  src: reasoned name
 struct NiRefObject {
     virtual void Destroy();
-    virtual void Release();
+    virtual void DeleteThis();
     int32_t m_uiRefCount;  // +0x08
 };
 
@@ -10492,7 +10492,7 @@ void PopEntry(BSTObjectArena* self, bool abFreeMemory)
     if (object != NULL) {
         long count = _InterlockedDecrement((long*)&object->m_uiRefCount);
         if (count == 0)
-            object->Release();
+            object->DeleteThis();
     }
 
     ++self->pCurrHeadPos;
@@ -11008,7 +11008,7 @@ extern "C" long _InterlockedDecrement(volatile long* addend);
 // Refcounted target: vtable pointer at +0, refcount at +8.
 struct NiRefObject {
     virtual void vfn0() = 0;
-    virtual void vfn1() = 0;
+    virtual void DeleteThis() = 0;
     volatile long m_uiRefCount;   // +8
 };
 
@@ -11030,7 +11030,7 @@ void BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_DestructItems(BS
         NiRefObject* p = ploc->sp3D;
         if (p) {
             if (_InterlockedDecrement(&p->m_uiRefCount) == 0)
-                p->vfn1();
+                p->DeleteThis();
         }
         ++ploc;
     }

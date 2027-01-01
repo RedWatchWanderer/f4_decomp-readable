@@ -131,7 +131,7 @@ public:
     virtual uint64_t Tell() const;
     virtual void Flush();
     virtual uint64_t Read(void* data, uint32_t size);
-    virtual uint64_t Write(const void* data, uint32_t size);
+    virtual uint64_t DoWrite(const void* data, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -185,7 +185,7 @@ struct NiStream
     void Write(const Field& field)
     {
         NiBinaryStream* output = m_pkOstr;
-        output->m_uiAbsoluteCurrentPos += output->Write(&field, sizeof(Field));
+        output->m_uiAbsoluteCurrentPos += output->DoWrite(&field, sizeof(Field));
     }
 };
 

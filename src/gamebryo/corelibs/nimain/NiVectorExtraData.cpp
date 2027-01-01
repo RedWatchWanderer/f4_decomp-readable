@@ -53,7 +53,7 @@ struct NiBinaryStream
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size); // slot 5
+    virtual uint64_t DoRead(void* buffer, uint32_t size); // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos; // 0x08
 };
@@ -66,7 +66,7 @@ public:
     void ReadBytes(void* buffer, uint32_t size)
     {
         NiBinaryStream* in = m_pkIstr;
-        in->m_uiAbsoluteCurrentPos += in->Read(buffer, size);
+        in->m_uiAbsoluteCurrentPos += in->DoRead(buffer, size);
     }
 
     uint8_t                unk000[0x398];

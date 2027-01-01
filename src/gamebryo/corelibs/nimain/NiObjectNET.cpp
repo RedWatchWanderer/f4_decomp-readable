@@ -207,7 +207,7 @@ struct NiBinaryStream
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Write(const void* data, uint32_t size);  // slot 6
+    virtual uint64_t DoWrite(const void* data, uint32_t size);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 0x08
 };
@@ -316,7 +316,7 @@ void NiObjectNET::NiObjectNET_SaveBinary(NiStream& kStream)
     {
         NiBinaryStream* writer = kStream.m_pkOstr;
         uint32_t count = 0;
-        writer->m_uiAbsoluteCurrentPos += writer->Write(&count, 4);
+        writer->m_uiAbsoluteCurrentPos += writer->DoWrite(&count, 4);
     }
     NiTimeController* pkController = m_spControllers;
     while (pkController && !pkController->IsStreamable())

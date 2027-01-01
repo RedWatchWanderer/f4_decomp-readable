@@ -3394,7 +3394,7 @@ struct MemoryHeap
     virtual void Realloc();
     virtual void Free(Object5*);
     virtual void vf13();
-    virtual Scaleform_StringHashLH* vf14(TextField*, int, void*);
+    virtual Scaleform_StringHashLH* AllocAutoHeap(TextField*, int, void*);
 };
 
 struct Scaleform_StringHashLH
@@ -3435,7 +3435,7 @@ void TextField::AddIdImageDescAssoc(void* idStr, ImageDesc* apArg3)
     if (pImageDescAssoc == 0)
     {
         tmp = 2;
-        Scaleform_StringHashLH* result = (Scaleform_StringHashLH*)(Scaleform_Memory_pGlobalHeap->vf14(this, 8, &tmp));
+        Scaleform_StringHashLH* result = (Scaleform_StringHashLH*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 8, &tmp));
         if (result != 0)
         {
             result->mHash = 0;
@@ -7118,7 +7118,7 @@ struct AvmDisplayObjBase
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual AvmTextFieldBase* vf4();
+    virtual AvmTextFieldBase* ToAvmTextFieldBase();
 };
 
 struct AvmTextFieldBase
@@ -7127,13 +7127,13 @@ struct AvmTextFieldBase
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void ToAvmTextFieldBase();
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
+    virtual void OnEventUnload();
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
@@ -7148,7 +7148,7 @@ struct AvmTextFieldBase
 #ifdef __clang__
     virtual const void* vf22();
 #else
-    virtual int vf22();
+    virtual int GetStyleSheet();
 #endif
 };
 
@@ -7163,8 +7163,8 @@ int TextField::GetStyleSheet() const
     if (this->AvmObjOffset != 0)
     {
         AvmDisplayObjBase* sub = (AvmDisplayObjBase*)((uint8_t*)this + ((unsigned __int64)(unsigned int)this->AvmObjOffset) * 4);
-        AvmTextFieldBase* result = sub->vf4();
-        return result->vf22();
+        AvmTextFieldBase* result = sub->ToAvmTextFieldBase();
+        return result->GetStyleSheet();
     }
     return 0;
 }
@@ -8858,7 +8858,7 @@ struct AvmTextFieldBase
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual void unk20() = 0;
+    virtual void ToAvmTextFieldBase() = 0;
     virtual void unk28() = 0;
     virtual void unk30() = 0;
     virtual void unk38() = 0;
@@ -8866,7 +8866,7 @@ struct AvmTextFieldBase
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void unk60() = 0;
+    virtual void ActsAsButton() = 0;
     virtual void unk68() = 0;
     virtual void unk70() = 0;
     virtual void unk78() = 0;
@@ -8878,7 +8878,7 @@ struct AvmTextFieldBase
     virtual void unka8() = 0;
     virtual void unkb0() = 0;
     virtual void unkb8() = 0;
-    virtual void unkc0() = 0;
+    virtual void NotifyChanged() = 0;
 };
 
 struct AvmDisplayObjBase
@@ -8887,7 +8887,7 @@ struct AvmDisplayObjBase
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual AvmTextFieldBase* unk20() = 0;
+    virtual AvmTextFieldBase* ToAvmTextFieldBase() = 0;
 };
 
 struct TextField
@@ -8906,8 +8906,8 @@ void* TextField::NotifyChanged()
     if (selector != 0)
     {
         AvmDisplayObjBase* child = reinterpret_cast<AvmDisplayObjBase*>(&slots[selector]);
-        AvmTextFieldBase* result = child->unk20();
-        result->unkc0();
+        AvmTextFieldBase* result = child->ToAvmTextFieldBase();
+        result->NotifyChanged();
     }
     return Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode((Outer*)this));
 }
@@ -9596,7 +9596,7 @@ struct AvmDisplayObjBase
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual AvmTextFieldBase* unk20();
+    virtual AvmTextFieldBase* ToAvmTextFieldBase();
 };
 
 void Scaleform_GFx_TextField_TextDocumentListener_OnScroll(uint8_t* base)
@@ -9608,7 +9608,7 @@ void Scaleform_GFx_TextField_TextDocumentListener_OnScroll(uint8_t* base)
     uint8_t* objAddr = (uint8_t*)((uint32_t*)base + count);
     objAddr += -0x130;
     AvmDisplayObjBase* obj = (AvmDisplayObjBase*)objAddr;
-    AvmTextFieldBase* result = obj->unk20();
+    AvmTextFieldBase* result = obj->ToAvmTextFieldBase();
     result->OnScroll();
 }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_OnScroll

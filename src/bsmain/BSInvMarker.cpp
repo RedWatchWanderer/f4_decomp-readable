@@ -101,7 +101,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Write(const void* data, uint32_t size);
+    virtual uint64_t DoRead(const void* data, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;      // 0x08
 };
@@ -124,13 +124,13 @@ struct InvMarkerData
 void InvMarkerData::LoadBinary(NiStream& arStream)
 {
     NiBinaryStream* s = arStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(&usXRot, 2);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(&usXRot, 2);
     s = arStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(&usYRot, 2);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(&usYRot, 2);
     s = arStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(&usZRot, 2);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(&usZRot, 2);
     s = arStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(&fScale, 4);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(&fScale, 4);
 }
 }   // namespace ns_InvMarkerData_LoadBinary
 

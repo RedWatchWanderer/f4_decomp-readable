@@ -152,7 +152,7 @@ namespace ns_NiBlendInterpolator_dtor {
 // src: PDB 1.10.155
 struct NiRefObject {
     virtual void GetRTTI() = 0;
-    virtual void Release() = 0;
+    virtual void DeleteThis() = 0;
     volatile long m_uiRefCount;
 };
 
@@ -203,7 +203,7 @@ NiBlendInterpolator::~NiBlendInterpolator()
             if (object != nullptr) {
                 unsigned int remaining = _InterlockedDecrement(&object->m_uiRefCount);
                 if (remaining == 0)
-                    object->Release();
+                    object->DeleteThis();
             }
         }
         if (MemoryManager_Instance_uiinitFence != 2)

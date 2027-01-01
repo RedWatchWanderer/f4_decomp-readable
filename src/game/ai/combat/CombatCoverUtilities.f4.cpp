@@ -3045,7 +3045,7 @@ public:
     virtual void Unused09();                                                                                // 9
     virtual void Unused10();                                                                                // 10
     virtual void Unused11();                                                                                // 11
-    virtual void WritePath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& arPath);  // 12
+    virtual void DoWritePathingRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& arPath);  // 12
 };
 
 // A stream that writes pathing data into a save game buffer.
@@ -3123,7 +3123,7 @@ void CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSea
     {
         PathingStreamSaveGame stream(apSaveGameBuffer);
         BSPathingStreamWrite* pStream = &stream;
-        pStream->WritePath(this->pRequest);
+        pStream->DoWritePathingRequest(this->pRequest);
     }
 
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(

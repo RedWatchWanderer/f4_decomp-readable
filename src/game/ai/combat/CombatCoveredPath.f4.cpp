@@ -767,7 +767,7 @@ public:
     virtual void Unused10();                                                                            // 10
     virtual void Unused11();                                                                            // 11
     virtual void Unused12();                                                                            // 12
-    virtual void WritePath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& arPath); // 13
+    virtual void DoWritePathingSolution(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& arPath); // 13
 };
 
 // A stream that writes pathing data into a save game buffer.
@@ -848,7 +848,7 @@ void CombatCoveredPathDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) c
 
     PathingStreamSaveGame stream(apSaveGameBuffer);
     BSPathingStreamWrite* pStream = &stream;
-    pStream->WritePath(spPath);
+    pStream->DoWritePathingSolution(spPath);
 
     apSaveGameBuffer->SaveString(Name.QString(), 0);
 

@@ -248,7 +248,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual size_t Write(const void* data, uint32_t size);
+    virtual size_t DoWrite(const void* data, uint32_t size);
 
     size_t m_uiAbsoluteCurrentPos;                // 0x08
 };
@@ -307,9 +307,9 @@ void BSValueNode::BSValueNode_SaveBinary(NiStream& arStream)
     NiNode_SaveBinary(&arStream);
     uint32_t ival = iValue;
     NiBinaryStream* out = arStream.m_pkOstr;
-    out->m_uiAbsoluteCurrentPos += out->Write(&ival, 4);
+    out->m_uiAbsoluteCurrentPos += out->DoWrite(&ival, 4);
     out = arStream.m_pkOstr;
-    out->m_uiAbsoluteCurrentPos += out->Write(&m_uFlags, 1);
+    out->m_uiAbsoluteCurrentPos += out->DoWrite(&m_uFlags, 1);
 }
 }   // namespace ns_BSValueNode_SaveBinary
 
@@ -961,7 +961,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -977,7 +977,7 @@ struct NiStream {
 void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode(void* value)
 {
     NiBinaryStream* s = m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 1);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode
 

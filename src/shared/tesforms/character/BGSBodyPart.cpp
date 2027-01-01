@@ -955,7 +955,7 @@ struct BSGeometry {
     virtual void slot0() = 0;
     virtual void DeleteThis() = 0;
     virtual void GetRTTI() = 0;
-    virtual void slot3() = 0;
+    virtual void IsNode() = 0;
     virtual void slot4() = 0;
     virtual void IsSwitchNode() = 0;
     virtual void IsFadeNode() = 0;

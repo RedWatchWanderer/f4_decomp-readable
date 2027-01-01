@@ -1726,7 +1726,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -1770,7 +1770,7 @@ void* CombatUtilities_CheckDistance_CombatHandlePtrProxy_Actor_NiPoint3(CombatUt
         result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result2 - 1) & 0x3ff) == 0)
         {
-            result3 = sub->vf1();
+            result3 = sub->DeleteThis();
         }
         value5 = tmp.m8;
     }
@@ -2656,7 +2656,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -2676,7 +2676,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m0 != 0)
@@ -2748,7 +2748,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -2768,7 +2768,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m0 != 0)

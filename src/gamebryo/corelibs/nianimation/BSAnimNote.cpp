@@ -21,7 +21,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
+    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
@@ -96,7 +96,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void* buffer, size_t bytes);         // slot 5
+    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
@@ -400,7 +400,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void* buffer, size_t bytes);         // slot 5
+    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
@@ -733,15 +733,15 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiStreamLoadBinary_BSAnimNote_AnimNoteType(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
-	pStream->m_uiAbsoluteCurrentPos += pStream->Read(value, 4);
+	pStream->m_uiAbsoluteCurrentPos += pStream->DoRead(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType
 

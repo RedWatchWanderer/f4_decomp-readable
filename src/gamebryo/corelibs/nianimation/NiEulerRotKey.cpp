@@ -107,7 +107,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size);
+    virtual uint64_t DoRead(void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -137,7 +137,7 @@ struct NiEulerRotKey {
 static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
 {
     NiBinaryStream* r = stream->m_pkIstr;
-    r->m_uiAbsoluteCurrentPos += r->Read(buffer, size);
+    r->m_uiAbsoluteCurrentPos += r->DoRead(buffer, size);
 }
 
 void NiEulerRotKey::LoadBinary(NiStream& stream)

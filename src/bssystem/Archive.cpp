@@ -1977,13 +1977,13 @@ public:
     virtual void GetBufferInfo();
     virtual void DoRead();
     virtual void DoWrite();
-    virtual void* Slot07(void* value, unsigned int count);
+    virtual void* Seek(void* value, unsigned int count);
 };
 
 // src: reasoned; vtable slot 7 with the value and a count of 1. Name unknown.
 void* ArchiveFile_Seek(ArchiveFile* stream, void* aiOffset)
 {
-    return stream->Slot07(aiOffset, 1);
+    return stream->Seek(aiOffset, 1);
 }
 }   // namespace ns_ArchiveFile_Seek
 
@@ -2617,13 +2617,13 @@ public:
     virtual void GetBufferInfo();
     virtual void DoRead();
     virtual void DoWrite();
-    virtual void* Slot07(void* value, unsigned int count);
+    virtual void* Seek(void* value, unsigned int count);
 };
 
 // src: reasoned; vtable slot 7 with the value and a count of 1 (a second stream type). Name unknown.
 void* CompressedArchiveFile_Seek(CompressedArchiveFile* stream, void* aiOffset)
 {
-    return stream->Slot07(aiOffset, 1);
+    return stream->Seek(aiOffset, 1);
 }
 }   // namespace ns_CompressedArchiveFile_Seek
 
@@ -3184,7 +3184,7 @@ class NiRefObject
 {
 public:
 	virtual ~NiRefObject();
-	virtual void Destroy();
+	virtual void DeleteThis();
 
 	unsigned int m_uiRefCount;
 };
@@ -3224,7 +3224,7 @@ BSTArray<T, Allocator>::~BSTArray()
 					NiRefObject* pRef = &pObj->referred;
 					long lCount = _InterlockedDecrement((long*)&pRef->m_uiRefCount);
 					if (lCount == 0) {
-						pRef->Destroy();
+						pRef->DeleteThis();
 					}
 				}
 				++iter;
@@ -3294,11 +3294,11 @@ namespace ns_NiPointer_Archive_operator_assign_2 {
 struct NiRefObject
 {
     virtual void Unused();
-    virtual void Destroy();
+    virtual void DeleteThis();
 
     volatile long m_uiRefCount;     // 0x08
 
-    void Release() { if (_InterlockedDecrement(&m_uiRefCount) == 0) Destroy(); }
+    void Release() { if (_InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
 
 struct Object

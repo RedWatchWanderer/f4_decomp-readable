@@ -92,7 +92,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void* data, uint32_t size);
+    virtual size_t DoRead(void* data, uint32_t size);
 
     size_t m_uiAbsoluteCurrentPos;
 };
@@ -120,7 +120,7 @@ void NiParticleSystem::LoadBinary(NiStream& kStream)
     NiParticles_LoadBinary(this, &kStream);
     uint8_t bWorldSpace;
     NiBinaryStream* input = kStream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&bWorldSpace, sizeof(bWorldSpace));
+    input->m_uiAbsoluteCurrentPos += input->DoRead(&bWorldSpace, sizeof(bWorldSpace));
     m_bWorldSpace = bWorldSpace != 0;
     if (m_bWorldSpace) {
         NiTransform_MakeIdentity(&m_kWorld);

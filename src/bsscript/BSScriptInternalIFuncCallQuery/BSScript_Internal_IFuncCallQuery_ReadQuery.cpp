@@ -122,14 +122,14 @@ namespace BSScript
     {
     public:
         virtual void unk00();
-        virtual void GetSize();
-        virtual void GetPosition();
-        virtual void Seek();
-        virtual void unk20();
-        virtual void unk28();
-        virtual void unk30();
-        virtual void unk38();
-        virtual bool Resolve(const BSFixedString& name, BSTSmartPointer<Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCount>& result);
+        virtual void SetLoader();
+        virtual void SetLinkedCallback();
+        virtual void Update();
+        virtual void UpdateTasklets();
+        virtual void SetOverstressed();
+        virtual void IsCompletelyFrozen();
+        virtual void RegisterObjectType();
+        virtual bool GetScriptObjectType(const BSFixedString& name, BSTSmartPointer<Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCount>& result);
     };
 }
 
@@ -267,7 +267,7 @@ bool BSScript::Internal::IFuncCallQuery::ReadQuery(const BSStorage& akStorage, c
     }
 
     if (sobjTypeName.pData != BSFixedString_QEmptyString_empty.pData) {
-        bool resolved = arkVM.Resolve(sobjTypeName, pobjType);
+        bool resolved = arkVM.GetScriptObjectType(sobjTypeName, pobjType);
         arbDataValid = resolved && pobjType.ptr != 0 && arbDataValid;
     } else {
         IFuncCallQuery* obj = pobjType.ptr;

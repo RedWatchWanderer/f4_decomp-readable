@@ -258,7 +258,7 @@ class NiBinaryStream {
 public:
     virtual ~NiBinaryStream();
     virtual void V08(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo(); virtual void DoRead();
-    virtual uint64_t Write(const void* apBuffer, uint32_t auiBytes);
+    virtual uint64_t DoWrite(const void* apBuffer, uint32_t auiBytes);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -303,7 +303,7 @@ void BSNodeReferences::SaveBinary(NiStream& arStream)
     unsigned int iIDs = RefNodeA_m_usESize;
     NiBinaryStream* pOstr = arStream.m_pkOstr;
     unsigned int uiLinks = iIDs * 2;
-    pOstr->m_uiAbsoluteCurrentPos += pOstr->Write(&uiLinks, 4);
+    pOstr->m_uiAbsoluteCurrentPos += pOstr->DoWrite(&uiLinks, 4);
     for (unsigned int i = 0; i < iIDs; ++i) {
         NiAVObject* pchild = RefNodeA_m_pBase[i];
         if (pchild) {

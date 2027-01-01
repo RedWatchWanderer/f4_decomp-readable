@@ -2355,7 +2355,7 @@ namespace ns_CombatPathingRequestCovered_CopyTo {
 class NiRefObject {
 public:
     virtual void Slot0();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 struct NiPointer_CombatCoverSearch { NiRefObject* m_pObject; };
@@ -2381,7 +2381,7 @@ void CopyCombatPathingRequest(CombatPathingRequest* self, CombatPathingRequest* 
         if (previous != NULL) {
             long left = _InterlockedDecrement(&previous->m_uiRefCount);
             if (left == 0)
-                previous->Release();
+                previous->DeleteThis();
         }
     }
 

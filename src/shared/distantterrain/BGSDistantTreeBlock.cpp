@@ -1976,14 +1976,14 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiStreamLoadBinary_float_NiBinaryStream(NiBinaryStream* binstream, void* value)
 {
-	binstream->m_uiAbsoluteCurrentPos += binstream->Read(value, 4);
+	binstream->m_uiAbsoluteCurrentPos += binstream->DoRead(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_float_NiBinaryStream
 
@@ -1996,7 +1996,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamLoadBinary_NiPointer_BSTriShape(void* buffer);
@@ -2005,7 +2005,7 @@ struct NiBinaryStream {
 // Reads 8 bytes and moves on by what was read.
 void NiBinaryStream::NiStreamLoadBinary_NiPointer_BSTriShape(void* value)
 {
-    m_uiAbsoluteCurrentPos += Read(value, 8);
+    m_uiAbsoluteCurrentPos += DoRead(value, 8);
 }
 }   // namespace ns_NiStreamLoadBinary_NiPointer_BSTriShape
 

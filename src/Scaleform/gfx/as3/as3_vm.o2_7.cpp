@@ -1531,10 +1531,10 @@ struct DisplayObjectBase {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60();
+    virtual void UpdateViewAndPerspective();
     virtual void unk68();
     virtual void unk70();
-    virtual void unk78();
+    virtual void GetBlendMode();
     virtual void unk80();
     virtual void unk88();
     virtual void unk90();
@@ -3165,7 +3165,7 @@ struct Image {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60();
+    virtual void GetUse();
     virtual void unk68();
     virtual void unk70();
     virtual void unk78();
@@ -15779,7 +15779,7 @@ public:
     virtual void Slot05();
     virtual void Slot06();
     virtual void Slot07();
-    virtual CheckResult Slot08(VM& vm, void* argument);
+    virtual CheckResult ToXMLString(VM& vm, void* argument);
 
     uint8_t unk08[0x20];
     bool Enabled;  // 28
@@ -15803,7 +15803,7 @@ void VM::exec_esc_xelem()
         ThrowErrorInternal(*Scaleform_GFx_AS3_VM_Error_ctor(&error, Scaleform::GFx::AS3::VM_ErrorID::eNotImplementedError, *this), Scaleform_GFx_AS3_fl_VerifyErrorTI);
         error.Message.Release();
     } else {
-        XMLSupport_->Slot08(*this, OpStack_pCurrent);
+        XMLSupport_->ToXMLString(*this, OpStack_pCurrent);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_esc_xelem

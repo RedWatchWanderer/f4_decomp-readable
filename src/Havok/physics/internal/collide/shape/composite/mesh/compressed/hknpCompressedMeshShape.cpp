@@ -10875,7 +10875,7 @@ struct hknpCompressedMeshShapeCinfo
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void getNumTriangles();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -10912,7 +10912,7 @@ struct hknpCompressedMeshShapeCinfo
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void getNumTriangles();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -10955,7 +10955,7 @@ struct hknpCompressedMeshShapeCinfo
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void getNumTriangles();
     virtual void vf3();
     virtual void vf4();
     virtual unsigned short vf5(void*, void*);
@@ -10989,7 +10989,7 @@ struct hknpCompressedMeshShapeCinfo
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void getNumTriangles();
     virtual void vf3();
     virtual void vf4();
     virtual unsigned short vf5(void*, void*);

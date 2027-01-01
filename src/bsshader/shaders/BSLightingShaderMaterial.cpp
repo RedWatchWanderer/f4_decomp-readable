@@ -1349,7 +1349,7 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Write(const void* data, uint32_t size);
+    virtual uint64_t DoWrite(const void* data, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -1368,11 +1368,11 @@ void BSLightingShaderMaterialEnvmap_SaveBinary(BSLightingShaderMaterialEnvmap* o
     BSLightingShaderMaterialBase_SaveBinary(object, &kStream);
 
     NiBinaryStream* stream = kStream.m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Write(&object->fEnvmapScale, 4);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&object->fEnvmapScale, 4);
     stream = kStream.m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Write(&object->bUseScreenSpaceReflections, 1);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&object->bUseScreenSpaceReflections, 1);
     stream = kStream.m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Write(&object->bWetnessControl_UseScreenSpaceReflections, 1);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&object->bWetnessControl_UseScreenSpaceReflections, 1);
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_SaveBinary
 
@@ -2311,7 +2311,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void* buffer, size_t bytes);         // slot 5
+    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
@@ -2401,7 +2401,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
+    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
@@ -5208,7 +5208,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void* buffer, size_t bytes);         // slot 5
+    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
@@ -5263,7 +5263,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
+    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
@@ -7270,8 +7270,8 @@ struct BSTextureSet
     virtual void IsNiControllerManager();
     virtual void GetTextureFilenameFS();
     virtual void GetTextureFilename();
-    virtual void vf42(void*, int, void*, unsigned char);
-    virtual void vf43(int, void*, unsigned char);
+    virtual void GetTexture(int, void*, unsigned char);
+    virtual void GetTexture(void*, int, void*, unsigned char);
 };
 
 struct BSLightingShaderMaterialFace
@@ -7313,11 +7313,11 @@ extern NiTexture* BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
 
 void BSLightingShaderMaterialFace_OnLoadTextureSet_BSResource(BSLightingShaderMaterialFace* apArg1, BSTextureSet* apTextureSet, Object5* apInHandles)
 {
-    apTextureSet->vf43(0, &apArg1->m48, 1);
-    apTextureSet->vf43(1, &apArg1->m50, 0);
-    apTextureSet->vf43(2, &apArg1->m58, 0);
-    apTextureSet->vf43(7, &apArg1->spSmoothnessSpecMaskTexture, 0);
-    apTextureSet->vf43(3, &apArg1->m68, 1);
+    apTextureSet->GetTexture(0, &apArg1->m48, 1);
+    apTextureSet->GetTexture(1, &apArg1->m50, 0);
+    apTextureSet->GetTexture(2, &apArg1->m58, 0);
+    apTextureSet->GetTexture(7, &apArg1->spSmoothnessSpecMaskTexture, 0);
+    apTextureSet->GetTexture(3, &apArg1->m68, 1);
 
     NiTexture* oldTexture = apArg1->spSmoothnessSpecMaskTexture;
     if (oldTexture == BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)
@@ -7341,7 +7341,7 @@ void BSLightingShaderMaterialFace_OnLoadTextureSet_BSResource(BSLightingShaderMa
         }
     }
 
-    apTextureSet->vf42(&apInHandles->m28, 5, &apArg1->spWrinklesTexture, 0);
+    apTextureSet->GetTexture(&apInHandles->m28, 5, &apArg1->spWrinklesTexture, 0);
 }
 }   // namespace ns_BSLightingShaderMaterialFace_OnLoadTextureSet_BSResource
 

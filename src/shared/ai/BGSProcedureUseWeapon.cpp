@@ -2840,7 +2840,7 @@ inline long AtomicDecrement(volatile long* value)
 
 struct NiRefObject {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -2869,7 +2869,7 @@ void ScrapArray::BSTArray_dtor_BGSAttackData()
                 NiRefObject* p = e->ptr;
                 if (p) {
                     if (AtomicDecrement(&p->m_uiRefCount) == 0)
-                        p->Destroy();
+                        p->DeleteThis();
                 }
                 ++e;
                 --i;

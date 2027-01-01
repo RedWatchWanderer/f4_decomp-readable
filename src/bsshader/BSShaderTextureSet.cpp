@@ -400,7 +400,7 @@ struct NiBinaryStream
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size); // slot 5
+    virtual uint64_t DoRead(void* buffer, uint32_t size); // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos; // 0x08
 };
@@ -433,7 +433,7 @@ void BSShaderTextureSet::LoadBinary(NiStream& kStream)
     NiObject_LoadBinary(this, &kStream);
     NiBinaryStream* in = kStream.m_pkIstr;
     int32_t count = 0;
-    in->m_uiAbsoluteCurrentPos += in->Read(&count, 4);
+    in->m_uiAbsoluteCurrentPos += in->DoRead(&count, 4);
     for (int32_t i = 0; i < count; ++i)
     {
         kStream.LoadCStringAsFixedString(&textures[i]);

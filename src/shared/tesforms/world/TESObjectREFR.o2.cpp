@@ -11990,7 +11990,7 @@ struct NiAVObject {
     virtual void DeleteThis() = 0;
     virtual void GetRTTI() = 0;
     virtual void unk18() = 0;
-    virtual void unk20() = 0;
+    virtual void IsNode() = 0;
     virtual void IsSwitchNode() = 0;
     virtual void IsFadeNode() = 0;
     virtual void IsMultiBoundNode() = 0;
@@ -19685,7 +19685,7 @@ struct NiAVObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -19739,7 +19739,7 @@ BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_428baf66(NiAVObject* 
         }
         else
         {
-            Node* pnode = apAVObject->unk20();
+            Node* pnode = apAVObject->IsNode();
             if (pnode)
             {
                 const unsigned int icount = pnode->mChildren.musSize;

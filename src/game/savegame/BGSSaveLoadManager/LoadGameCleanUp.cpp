@@ -25,8 +25,8 @@
 namespace BSScript {
     struct IObjectHandlePolicy {
         virtual ~IObjectHandlePolicy();
-        virtual void unk08(); virtual void unk10(); virtual void unk18();
-        virtual void unk20(); virtual void unk28(); virtual void unk30();
+        virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+        virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
         virtual uint64_t GetHandleForObject(uint32_t auiTypeID, const void* apObject) = 0;
     };
 

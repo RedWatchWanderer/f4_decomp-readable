@@ -6382,7 +6382,7 @@ struct Parser
 struct CompilerParseAcceptor
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void onParseStart();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -6394,7 +6394,7 @@ struct CompilerParseAcceptor
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual void onWhileStart();
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
@@ -6422,7 +6422,7 @@ struct CompilerParseAcceptor
     virtual void vf38();
     virtual void vf39();
     virtual void vf40();
-    virtual void vf41();
+    virtual void onRepeatStart();
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();
@@ -6543,7 +6543,7 @@ struct Parser
 struct CompilerParseAcceptor
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void onParseStart();
     virtual void vf2();
     virtual void onEnterBlock(int);
     virtual void onLeaveBlock();
@@ -6692,7 +6692,7 @@ struct Parser
 struct CompilerParseAcceptor
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void onParseStart();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -6749,7 +6749,7 @@ struct Parser
 struct CompilerParseAcceptor
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void onParseStart();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -6761,7 +6761,7 @@ struct CompilerParseAcceptor
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual void onWhileStart();
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
@@ -7220,7 +7220,7 @@ struct Parser
 struct CompilerParseAcceptor
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void onParseStart();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -7232,7 +7232,7 @@ struct CompilerParseAcceptor
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual void onWhileStart();
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
@@ -8159,7 +8159,7 @@ struct Parser
 struct CompilerParseAcceptor
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void onParseStart();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -8171,7 +8171,7 @@ struct CompilerParseAcceptor
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual void onWhileStart();
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
@@ -8199,7 +8199,7 @@ struct CompilerParseAcceptor
     virtual void vf38();
     virtual void vf39();
     virtual void vf40();
-    virtual void vf41();
+    virtual void onRepeatStart();
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();
@@ -8580,7 +8580,7 @@ struct hkbInternal_hks_CompilerToken
 struct CompilerParseAcceptor
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void onParseStart();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -8592,7 +8592,7 @@ struct CompilerParseAcceptor
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual void onWhileStart();
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
@@ -8620,7 +8620,7 @@ struct CompilerParseAcceptor
     virtual void vf38();
     virtual void vf39();
     virtual void vf40();
-    virtual void vf41();
+    virtual void onRepeatStart();
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();
@@ -8742,7 +8742,7 @@ struct Parser
 struct CompilerParseAcceptor
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void onParseStart();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -8754,7 +8754,7 @@ struct CompilerParseAcceptor
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual void onWhileStart();
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
@@ -8782,7 +8782,7 @@ struct CompilerParseAcceptor
     virtual void vf38();
     virtual void vf39();
     virtual void vf40();
-    virtual void vf41();
+    virtual void onRepeatStart();
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();
@@ -9074,9 +9074,9 @@ struct CompilerParseAcceptor {
     virtual void unk1c8();
     virtual void unk1d0();
     virtual void unk1d8();
-    virtual void unk1e0();
+    virtual void onLocalFunctionStart();
     virtual void unk1e8();
-    virtual void unk1f0();
+    virtual void onLocalFunctionEnd();
     virtual void unk1f8();
     virtual void unk200();
     virtual void unk208();
@@ -9090,7 +9090,7 @@ struct CompilerParseAcceptor {
     virtual void unk248();
     virtual void unk250();
     virtual void unk258();
-    virtual void unk260();
+    virtual void onFieldSeparator();
     virtual void unk268();
     virtual void unk270();
     virtual void unk278();
@@ -9742,7 +9742,7 @@ struct Parser
 struct CompilerParseAcceptor
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void onParseStart();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -9754,7 +9754,7 @@ struct CompilerParseAcceptor
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual void onWhileStart();
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
@@ -9782,7 +9782,7 @@ struct CompilerParseAcceptor
     virtual void vf38();
     virtual void vf39();
     virtual void vf40();
-    virtual void vf41();
+    virtual void onRepeatStart();
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();
@@ -9852,7 +9852,7 @@ void Parser::parseListField()
 namespace ns_hkbInternal_hks_Parser_parseRecordField {
 struct CompilerParseAcceptor {
     virtual void unk00();
-    virtual void unk08();
+    virtual void onParseStart();
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
@@ -9911,9 +9911,9 @@ struct CompilerParseAcceptor {
     virtual void unk1c8();
     virtual void unk1d0();
     virtual void unk1d8();
-    virtual void unk1e0();
+    virtual void onLocalFunctionStart();
     virtual void unk1e8();
-    virtual void unk1f0();
+    virtual void onLocalFunctionEnd();
     virtual void unk1f8();
     virtual void unk200();
     virtual void unk208();
@@ -9927,7 +9927,7 @@ struct CompilerParseAcceptor {
     virtual void unk248();
     virtual void unk250();
     virtual void unk258();
-    virtual void unk260();
+    virtual void onFieldSeparator();
     virtual void unk268();
     virtual void unk270();
     virtual void unk278();
@@ -10347,7 +10347,7 @@ struct Parser
 struct CompilerParseAcceptor
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void onParseStart();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -10359,7 +10359,7 @@ struct CompilerParseAcceptor
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual void onWhileStart();
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
@@ -10387,7 +10387,7 @@ struct CompilerParseAcceptor
     virtual void vf38();
     virtual void vf39();
     virtual void vf40();
-    virtual void vf41();
+    virtual void onRepeatStart();
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();

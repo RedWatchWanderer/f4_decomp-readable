@@ -6744,7 +6744,7 @@ struct hknpExternMeshShapeGeometry
     virtual void v03();
     virtual void v04();
     virtual void v05();
-    virtual unsigned int v06(unsigned int key);
+    virtual unsigned int getTriangleShapeTag(unsigned int key);
 };
 
 // Object at query+0x00.
@@ -6779,7 +6779,7 @@ struct hknpShapeTagCodec
     virtual void v02();
     virtual void v03();
     virtual void v04();
-    virtual void v05(unsigned short triangle, int count, void* first, void* second,
+    virtual void decode(unsigned short triangle, int count, void* first, void* second,
                      hknpExternMeshShape* state, int key, void* unused, const hknpQueryFilterData* aabb);
 };
 
@@ -6875,8 +6875,8 @@ unsigned int sum = (unsigned int)s->m_targetShape->m_numShapeKeyBits + (unsigned
     {
         void* zero = nullptr;
         hknpQueryFilterData aabb = *s->m_targetShapeFilterData;
-        unsigned int triangle = s->m_targetShape->m_geometry->v06(key);
-        s->m_shapeTagCodec->v05((unsigned short)triangle, 5, s->m_targetShapeInfo->m_body,
+        unsigned int triangle = s->m_targetShape->m_geometry->getTriangleShapeTag(key);
+        s->m_shapeTagCodec->decode((unsigned short)triangle, 5, s->m_targetShapeInfo->m_body,
                              s->m_targetShapeInfo->m_rootShape, s->m_targetShape, (int)leafKey, zero, &aabb);
 
         hknpAabbQuery* holder = s->m_query;
@@ -7390,7 +7390,7 @@ struct hknpExternMeshShapeGeometry
     virtual void v03();
     virtual void v04();
     virtual void v05();
-    virtual unsigned int v06(unsigned int key);
+    virtual unsigned int getTriangleShapeTag(unsigned int key);
 };
 
 // Object at query+0x00.
@@ -7425,7 +7425,7 @@ struct hknpShapeTagCodec
     virtual void v02();
     virtual void v03();
     virtual void v04();
-    virtual void v05(unsigned short triangle, int count, void* first, void* second,
+    virtual void decode(unsigned short triangle, int count, void* first, void* second,
                      hknpExternMeshShape* state, int key, void* unused, const hknpQueryFilterData* aabb);
 };
 
@@ -7520,8 +7520,8 @@ unsigned int sum = (unsigned int)s->m_targetShape->m_numShapeKeyBits + (unsigned
     {
         void* zero = nullptr;
         hknpQueryFilterData aabb = *s->m_targetShapeFilterData;
-        unsigned int triangle = s->m_targetShape->m_geometry->v06(key);
-        s->m_shapeTagCodec->v05((unsigned short)triangle, 5, s->m_targetShapeInfo->m_body,
+        unsigned int triangle = s->m_targetShape->m_geometry->getTriangleShapeTag(key);
+        s->m_shapeTagCodec->decode((unsigned short)triangle, 5, s->m_targetShapeInfo->m_body,
                              s->m_targetShapeInfo->m_rootShape, s->m_targetShape, (int)leafKey, zero, &aabb);
 
         hknpAabbQuery* holder = s->m_query;
@@ -17635,7 +17635,7 @@ struct hkMemoryAllocator
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void bufFree(void*, int);
 };
 
 struct hkBaseObject
@@ -17660,7 +17660,7 @@ struct hkArray
         m_size = 0;
         if (m_capacityAndFlags >= 0)
         {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->vf4(m_data, (m_capacityAndFlags & 0x3fffffff) * Stride);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * Stride);
         }
         m_data = 0;
         m_capacityAndFlags = 0x80000000;

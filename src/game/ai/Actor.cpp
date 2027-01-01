@@ -3407,7 +3407,7 @@ struct BSShaderProperty
     virtual void* unk178();
     virtual void* unk180();
     virtual void* unk188();
-    virtual void* unk190(float amount);
+    virtual void* SetMaterialAlpha(float amount);
 };
 
 void Actor_FadeSkins(Actor* target, NiAVObject* apObj, float afAlpha)
@@ -3419,7 +3419,7 @@ void Actor_FadeSkins(Actor* target, NiAVObject* apObj, float afAlpha)
         {
             BSShaderProperty* pnlp = *(BSShaderProperty**)((uint8_t*)node + 0x138);
             if (pnlp != nullptr)
-                pnlp->unk190(afAlpha);
+                pnlp->SetMaterialAlpha(afAlpha);
         }
     }
 

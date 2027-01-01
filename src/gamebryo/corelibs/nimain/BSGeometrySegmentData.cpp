@@ -497,7 +497,7 @@ struct NiBinaryStream {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual uint64_t Write(const void* pvData, uint32_t uiSize);  // +0x30
+    virtual uint64_t DoWrite(const void* pvData, uint32_t uiSize);  // +0x30
 
     uint64_t m_uiAbsoluteCurrentPos;  // +0x8
 };
@@ -550,34 +550,34 @@ void BSGeometrySegmentData::SaveBinary(NiStream& kStream) {
 
     {
         NiBinaryStream* pWriter = kStream.m_pkOstr;
-        pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&uiTotalNumPrimitives, 4);
+        pWriter->m_uiAbsoluteCurrentPos += pWriter->DoWrite(&uiTotalNumPrimitives, 4);
     }
     {
         NiBinaryStream* pWriter = kStream.m_pkOstr;
-        pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&uiNumSegments, 4);
+        pWriter->m_uiAbsoluteCurrentPos += pWriter->DoWrite(&uiNumSegments, 4);
     }
     {
         NiBinaryStream* pWriter = kStream.m_pkOstr;
-        pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&uiTotalNumSegments, 4);
+        pWriter->m_uiAbsoluteCurrentPos += pWriter->DoWrite(&uiTotalNumSegments, 4);
     }
 
     for (uint32_t uiarrayIndex = 0; uiarrayIndex < uiTotalNumSegments; ++uiarrayIndex) {
         Segment* rsegment = &pSegments[uiarrayIndex];
         {
             NiBinaryStream* pWriter = kStream.m_pkOstr;
-            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&rsegment->uiStartIndex, 4);
+            pWriter->m_uiAbsoluteCurrentPos += pWriter->DoWrite(&rsegment->uiStartIndex, 4);
         }
         {
             NiBinaryStream* pWriter = kStream.m_pkOstr;
-            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&rsegment->uiNumPrimitives, 4);
+            pWriter->m_uiAbsoluteCurrentPos += pWriter->DoWrite(&rsegment->uiNumPrimitives, 4);
         }
         {
             NiBinaryStream* pWriter = kStream.m_pkOstr;
-            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&rsegment->uiParentArrayIndex, 4);
+            pWriter->m_uiAbsoluteCurrentPos += pWriter->DoWrite(&rsegment->uiParentArrayIndex, 4);
         }
         {
             NiBinaryStream* pWriter = kStream.m_pkOstr;
-            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&rsegment->uiChildCount, 4);
+            pWriter->m_uiAbsoluteCurrentPos += pWriter->DoWrite(&rsegment->uiChildCount, 4);
         }
     }
 

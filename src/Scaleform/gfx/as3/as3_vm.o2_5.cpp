@@ -5967,7 +5967,7 @@ struct DisplayObjectBase
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14();
+    virtual void Has3D();
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
@@ -6012,7 +6012,7 @@ struct DisplayObjectBase
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
-    virtual uint8_t vf59();
+    virtual uint8_t GetVisible();
     char pad8[176];
     int mb8;
     int16_t mbc; // +0xbc
@@ -6020,7 +6020,7 @@ struct DisplayObjectBase
 
 bool AvmInteractiveObj::Scaleform_GFx_AS3_AvmInteractiveObj_IsTabable()
 {
-    if (0 == ((((AvmInteractiveObj*)((bool*)this - 0x20))->m0)->vf59()))
+    if (0 == ((((AvmInteractiveObj*)((bool*)this - 0x20))->m0)->GetVisible()))
     {
         return false;
     }
@@ -8367,7 +8367,7 @@ struct MemoryHeap
     virtual void AddRef();
     virtual void Release();
     virtual void vf9();
-    virtual void* vf10(int, void*);
+    virtual void* Alloc(int, void*);
 };
 
 struct Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Array
@@ -8383,7 +8383,7 @@ void* Scaleform_GFx_AS3_VM_MakeArray(Scaleform_GFx_AS3_VM* apArg1, Scaleform_Pic
     Scaleform_GFx_AS3_ClassTraits_fl_Array* value = apArg1->TraitsArray;
     tmp = 0x151;
     void* value2 = value->ITraits;
-    void* result = value->ITraits->pVM->MHeap->vf10(value->ITraits->MemSize, &tmp);
+    void* result = value->ITraits->pVM->MHeap->Alloc(value->ITraits->MemSize, &tmp);
     if (result != 0)
     {
         void* result2 = Scaleform_GFx_AS3_Instances_fl_Array_ctor(result, value2);
@@ -14937,7 +14937,7 @@ struct MemoryHeap
     virtual void Realloc();
     virtual void Free();
     virtual void vf13();
-    virtual Object3* vf14(void*, int, void*);
+    virtual Object3* AllocAutoHeap(void*, int, void*);
 };
 
 struct Stage
@@ -14974,7 +14974,7 @@ void Scaleform_GFx_AS3_Stage_OnInsertionAsLevel(Stage* apArg1, int level)
         int tmp;
         int tmp2;
         tmp = 0x142;
-        Object3* result = (Object3*)(Scaleform_Memory_pGlobalHeap->vf14(apArg1, 0xe0, &tmp));
+        Object3* result = (Object3*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(apArg1, 0xe0, &tmp));
         if (result != 0)
         {
             void* value2 = apArg1->pASRoot;

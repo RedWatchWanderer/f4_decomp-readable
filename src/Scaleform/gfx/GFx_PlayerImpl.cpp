@@ -10102,7 +10102,7 @@ struct ASMovieRootBase
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10() throw();
+    virtual void ForceEmergencyCollect() throw();
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
@@ -14005,7 +14005,7 @@ public:
     virtual void v30();
     virtual void v31();
     virtual void v32();
-    virtual void* Slot33(void* a, void* b, void* c);
+    virtual void* PrintObjectsReport(void* a, void* b, void* c);
     virtual void v34();
     virtual void* GetDisplayObjectsTree(void* a);
 };
@@ -14020,7 +14020,7 @@ struct MovieImpl
 
 void MovieImpl::Scaleform_GFx_MovieImpl_PrintObjectsReport(void* flags, void* log, void* swfName, Scaleform_Ptr_Scaleform_AmpMovieObjectDesc* root, void* heap)
 {
-    pASMovieRoot->Slot33(flags, log, swfName);
+    pASMovieRoot->PrintObjectsReport(flags, log, swfName);
     if (root)
     {
         void* result = pASMovieRoot->GetDisplayObjectsTree(heap);
@@ -14249,7 +14249,7 @@ struct ASMovieRootBase
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
+    virtual void ForceEmergencyCollect();
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();

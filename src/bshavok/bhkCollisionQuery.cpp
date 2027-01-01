@@ -4541,7 +4541,7 @@ struct hkReferencedObject
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void getClassType() = 0;
-    virtual void release() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     uint16_t refCount;
     uint16_t flags;
 };
@@ -4572,7 +4572,7 @@ void atexit_ClosestRequestA()
                 if (_InterlockedCompareExchange(reinterpret_cast<long*>(&object->refCount), static_cast<long>(newValue), static_cast<long>(oldValue)) == static_cast<long>(oldValue))
                 {
                     if (static_cast<uint16_t>(newValue) == 0)
-                        object->release();
+                        object->deleteThisReferencedObject();
                     break;
                 }
             }
@@ -4590,7 +4590,7 @@ struct hkReferencedObject
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void getClassType() = 0;
-    virtual void release() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     uint16_t refCount;
     uint16_t flags;
 };
@@ -4621,7 +4621,7 @@ void atexit_RayCastRequestA()
                 if (_InterlockedCompareExchange(reinterpret_cast<long*>(&object->refCount), static_cast<long>(newValue), static_cast<long>(oldValue)) == static_cast<long>(oldValue))
                 {
                     if (static_cast<uint16_t>(newValue) == 0)
-                        object->release();
+                        object->deleteThisReferencedObject();
                     break;
                 }
             }
@@ -4639,7 +4639,7 @@ struct hkReferencedObject
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void getClassType() = 0;
-    virtual void release() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     uint16_t refCount;
     uint16_t flags;
 };
@@ -4670,7 +4670,7 @@ void atexit_ShapeCastRequestA()
                 if (_InterlockedCompareExchange(reinterpret_cast<long*>(&object->refCount), static_cast<long>(newValue), static_cast<long>(oldValue)) == static_cast<long>(oldValue))
                 {
                     if (static_cast<uint16_t>(newValue) == 0)
-                        object->release();
+                        object->deleteThisReferencedObject();
                     break;
                 }
             }

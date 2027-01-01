@@ -47,7 +47,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -72,7 +72,7 @@ void NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_LoadBinary(N
 {
     NiBSplineFloatInterpolator_LoadBinary(this, &kStream);
     NiBinaryStream* s = kStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&m_afCompScalars, 8);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(&m_afCompScalars, 8);
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_LoadBinary
 

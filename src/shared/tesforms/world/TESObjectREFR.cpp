@@ -1053,8 +1053,8 @@ namespace ns_TESObjectREFR_BelongsInGroup {
 struct TESObjectREFR
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -1088,7 +1088,7 @@ struct TESObjectREFR
     virtual void unk108();
     virtual void unk110();
     virtual void unk118();
-    virtual void unk120();
+    virtual void GetOnLocalMap();
     virtual void unk128();
     virtual void unk130();
     virtual void unk138();
@@ -2315,7 +2315,7 @@ struct ActorState {
     virtual void unk108() {}
     virtual void unk110() {}
     virtual void unk118() {}
-    virtual uint32_t unk120() { return 0; }
+    virtual uint32_t DoGetSitSleepState() { return 0; }
 };
 
 class TESObjectREFR {
@@ -2551,7 +2551,7 @@ void TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* topic, bool apGree
             bool bhasVoice = TESTopic_InitDialogueItem(topic, voice, actor, pPlayer, 0, 0, 0);
             actor->m_uFlags |= 0x80;
             actor->hDialogueItemTarget = hPlayer;
-            if (actor->subobject.unk120() == 0 && AIProcess_GetGreetingFlag(actor->pCurrentProcess))
+            if (actor->subobject.DoGetSitSleepState() == 0 && AIProcess_GetGreetingFlag(actor->pCurrentProcess))
             {
                 Actor_EndInterruptPackage(actor, false);
                 AIProcess_CreateFollownoEscort(actor->pCurrentProcess, actor, true, false);
@@ -5985,7 +5985,7 @@ struct Object12
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     unsigned int m_uiRefCount; // +0x8
 };
 
@@ -6124,7 +6124,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren()
                 result12 = _InterlockedExchangeAdd((long*)&sub3->m_uiRefCount, -1);
                 if (((result12 - 1) & 0x3ff) == 0)
                 {
-                    result13 = sub3->vf1();
+                    result13 = sub3->DeleteThis();
                 }
                 value33 = value30;
             }
@@ -7512,13 +7512,13 @@ struct NiRefObject;
 struct TESObjectREFR
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetFormComponentType();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void InitializeData();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -11697,8 +11697,8 @@ class ExtraDataList;
 struct TESObjectREFR
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -12293,13 +12293,13 @@ struct TESObjectREFR;
 struct TESObjectREFR
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetFormComponentType();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void InitializeData();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -13677,13 +13677,13 @@ struct TESObjectREFR;
 struct TESObjectREFR
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetFormComponentType();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void InitializeData();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -14873,7 +14873,7 @@ struct TESObjectREFR
     virtual void unk05();
     virtual void unk06();
     virtual void unk07();
-    virtual void unk08();
+    virtual void ClearData();
     virtual void unk09();
     virtual void unk0A();
     virtual void unk0B();
@@ -15124,13 +15124,13 @@ struct TESObjectREFR;
 struct TESObjectREFR
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetFormComponentType();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void InitializeData();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -15496,8 +15496,8 @@ struct ExtraDataList
 struct TESObjectREFR
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void GetFormComponentType() = 0;
+    virtual void InitializeDataComponent() = 0;
     virtual float GetBaseActorValue(const void* avInfo) const = 0;
     uint8_t unk08_pad[0xa0];
     ExtraDataList* extraList;
@@ -20978,13 +20978,13 @@ struct LOADED_REF_DATA
 struct NiControllerSequence
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void IsMultiBoundNode();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -21098,13 +21098,13 @@ struct TESObjectREFR;
 struct TESObjectREFR
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetFormComponentType();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void InitializeData();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -22081,8 +22081,8 @@ namespace ns_TESObjectREFR_SetAltered {
 struct TESObjectCELL
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -22116,7 +22116,7 @@ struct TESObjectCELL
     virtual void unk108();
     virtual void unk110();
     virtual void unk118();
-    virtual void unk120();
+    virtual void GetOnLocalMap();
     virtual void unk128();
     virtual void unk130();
     virtual void unk138();
@@ -22127,8 +22127,8 @@ struct TESObjectCELL
 struct TESObjectREFR
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -22162,7 +22162,7 @@ struct TESObjectREFR
     virtual void unk108();
     virtual void unk110();
     virtual void unk118();
-    virtual void unk120();
+    virtual void GetOnLocalMap();
     virtual void unk128();
     virtual void unk130();
     virtual void unk138();

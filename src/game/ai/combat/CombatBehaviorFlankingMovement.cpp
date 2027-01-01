@@ -677,7 +677,7 @@ public:
     virtual void VirtualSlot14();
     virtual void SetAccelerationDecelerationMult(float afAcceleration, float afDeceleration);
     virtual void VirtualSlot16();
-    virtual CombatPathRequestData* VirtualSlot17();
+    virtual CombatPathRequestData* GetRequest();
 
     bool IsStateActive() const { return uiState >= 1 && uiState <= 4; }
 
@@ -779,7 +779,7 @@ void CombatBehaviorDistract::Update()
             const float fChance = fCombatFlankingDistractSwitchDirectionChance.uValue.f;
             if (!(BSRandom::Float0To1() > fChance)) {
                 spSearchData->uiSide = !spSearchData->uiSide;
-                CombatPathRequestData* pRequest = spPath->VirtualSlot17();
+                CombatPathRequestData* pRequest = spPath->GetRequest();
                 pRequest->ucFlags &= ~3;
                 pRequest->fUnknown40 = FLT_MAX;
             }
@@ -1679,12 +1679,12 @@ class BGSLoadGameBuffer;
 class NiRefObject {
 public:
     virtual void Unknown();
-    virtual void Destroy();
+    virtual void DeleteThis();
     void DecRefCount()
     {
         uint32_t count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0) {
-            Destroy();
+            DeleteThis();
         }
     }
 
@@ -3582,7 +3582,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -3609,7 +3609,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m10->m_uiRefCount);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m8 != 0)

@@ -33,7 +33,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size);
+    virtual uint64_t DoRead(void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -66,16 +66,16 @@ void BSLagBoneController::LoadBinary(NiStream& arStream)
     NiTimeController::LoadBinary(arStream);
 
     NiBinaryStream* stream = ((NiStreamLocal*)&arStream)->stream;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&fLinVelocity, 4);
+    stream->m_uiAbsoluteCurrentPos += stream->DoRead(&fLinVelocity, 4);
 
     stream = ((NiStreamLocal*)&arStream)->stream;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&fRotVelocity, 4);
+    stream->m_uiAbsoluteCurrentPos += stream->DoRead(&fRotVelocity, 4);
 
     float minimum = 1.57f;
     fRotVelocity = fRotVelocity > minimum ? minimum : fRotVelocity;
 
     stream = ((NiStreamLocal*)&arStream)->stream;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&fMaxDistance, 4);
+    stream->m_uiAbsoluteCurrentPos += stream->DoRead(&fMaxDistance, 4);
 
     etMemContextS = saved.previousState;
 }

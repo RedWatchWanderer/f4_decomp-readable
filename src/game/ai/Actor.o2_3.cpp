@@ -12730,7 +12730,7 @@ namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_Clear {
 class NiRefObject {
 public:
     virtual void Slot0();
-    virtual void Release();  // vtable slot 1
+    virtual void DeleteThis();  // vtable slot 1
 
     long m_uiRefCount;  // +0x08
 };
@@ -12768,7 +12768,7 @@ static __forceinline void ReleaseRefA(NiRefObject* ref)
     if (ref != NULL) {
         long remaining = _InterlockedDecrement(&ref->m_uiRefCount);
         if (remaining == 0)
-            ref->Release();
+            ref->DeleteThis();
     }
 }
 
@@ -13724,7 +13724,7 @@ struct TBO_InstanceData
 struct NiRefObject
 {
     virtual void Unknown00() throw();
-    virtual void Release() throw();
+    virtual void DeleteThis() throw();
     volatile long refCount;     // 0x08
 };
 
@@ -13746,7 +13746,7 @@ struct PtrB
     {
         NiRefObject* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
-            p->Release();
+            p->DeleteThis();
     }
 };
 

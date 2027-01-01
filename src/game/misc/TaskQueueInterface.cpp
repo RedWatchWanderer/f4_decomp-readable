@@ -7337,7 +7337,7 @@ struct NiAVObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual Node* v4();
+    virtual Node* IsNode();
 };
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_046e47ec(NiAVObject* apAVObject, void** visitor)
@@ -7348,7 +7348,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_046e47ec(NiAVObject* apAVObject, 
         if (casted) {
             BSClothExtraData_ScaleSkinBones(casted, *visitor);
         }
-        Node* node = apAVObject->v4();
+        Node* node = apAVObject->IsNode();
         if (node) {
             uint32_t count = node->children.esize;
             for (uint32_t i = 0; i < count && result != 1; ++i) {

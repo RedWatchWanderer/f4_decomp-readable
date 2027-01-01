@@ -101,7 +101,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -126,7 +126,7 @@ void BSParentVelocityModifier::BSParentVelocityModifier_LoadBinary(NiStream& arS
 {
     NiPSysModifier_LoadBinary(this, &arStream);
     NiBinaryStream* s = arStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&fDamping, 4);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(&fDamping, 4);
 }
 }   // namespace ns_BSParentVelocityModifier_LoadBinary
 

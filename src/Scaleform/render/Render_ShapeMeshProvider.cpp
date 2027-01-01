@@ -3261,7 +3261,7 @@ struct ShapeDataInterface
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual void unk20(uint32_t arg, void* out) = 0;
+    virtual void GetFillStyle(uint32_t arg, void* out) = 0;
 };
 
 struct MorphShapeData
@@ -3309,14 +3309,14 @@ extern void Scaleform_RefCountImpl_Release(void* ptr);
 
 void Scaleform_Render_MorphInterpolator_GetFillStyle(MorphInterpolator* context, uint32_t idx, FillStyleType* f1)
 {
-    context->pShapeData->unk20(idx, f1);
+    context->pShapeData->GetFillStyle(idx, f1);
 
     if (context->pMorphData != 0 && context->MorphRatio != 0.0f)
     {
         WorkState state;
         state.unk10 = 0;
 
-        context->pMorphData->pMorphTo->unk20(idx, &state.unk08);
+        context->pMorphData->pMorphTo->GetFillStyle(idx, &state.unk08);
 
         if (f1->pFill == 0)
         {

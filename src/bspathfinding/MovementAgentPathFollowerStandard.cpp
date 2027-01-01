@@ -1152,7 +1152,7 @@ public:
 class IMovementControllerRegisterInterface {
 public:
     virtual void v00(); virtual void RegisterInterface(); virtual void v02();
-    virtual IMovementSelectIdle* v03(const void* key);
+    virtual IMovementSelectIdle* GetInterface(const void* key);
 };
 
 // src: RTTI (.?AVMovementAgentPathFollowerStandard@@); fields from this function
@@ -1183,7 +1183,7 @@ void MovementAgentPathFollowerStandard_Init(MovementAgentPathFollowerStandard* a
     int32_t state = agent->eState;
     if (state == 2 || state == 6) {
         if (agent->pRegisterInterface) {
-            IMovementSelectIdle* entry = agent->pRegisterInterface->v03(&IMovementSelectIdle_TypeString);
+            IMovementSelectIdle* entry = agent->pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
             if (entry) {
                 entry->FlushIdle();
             }

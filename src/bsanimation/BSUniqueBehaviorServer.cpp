@@ -2670,7 +2670,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void getClassType();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -2706,7 +2706,7 @@ public:
                 desired = old ^ (((old - 1) ^ old) & 0xffff);
             } while (_InterlockedCompareExchange(&state, desired, old) != old);
             if ((desired & 0xffff) == 0)
-                Destroy();
+                deleteThisReferencedObject();
         }
     }
 };

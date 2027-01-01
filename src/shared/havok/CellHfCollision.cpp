@@ -1893,7 +1893,7 @@ public:
     virtual void m_unk00();
     virtual void m_unk08();
     virtual void m_unk10();
-    virtual void DeleteThis();  // +0x18
+    virtual void deleteThisReferencedObject();  // +0x18
 
     union RefCount
     {
@@ -1964,7 +1964,7 @@ void hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_dtor(hkArray* self)
                                                static_cast<long>(oldValue)) != static_cast<long>(oldValue));
             if ((newValue & 0xffff) == 0)
             {
-                object->DeleteThis();
+                object->deleteThisReferencedObject();
             }
         }
         element->m_constraint = 0;
@@ -3495,7 +3495,7 @@ struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
     virtual void getClassType() = 0;
-    virtual void deleteThis() const = 0;
+    virtual void deleteThisReferencedObject() const = 0;
     union {
         long m_refCountAndSize;
         struct {
@@ -3517,7 +3517,7 @@ struct hkRefPtr {
                 nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
             } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
             if ((short)nextVal == 0) {
-                p->deleteThis();
+                p->deleteThisReferencedObject();
             }
         }
         m_pntr = 0;
@@ -3912,7 +3912,7 @@ struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
     virtual void getClassType() = 0;
-    virtual void deleteThis() const = 0;
+    virtual void deleteThisReferencedObject() const = 0;
     union {
         long m_refCountAndSize;
         struct {
@@ -3934,7 +3934,7 @@ struct hkRefPtr {
                 nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
             } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
             if ((short)nextVal == 0) {
-                p->deleteThis();
+                p->deleteThisReferencedObject();
             }
         }
         m_pntr = 0;

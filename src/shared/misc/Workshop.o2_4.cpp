@@ -10553,7 +10553,7 @@ class NiRefObject
 {
 public:
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
 
     uint32_t m_uiRefCount;      // 0x08
 };
@@ -10578,7 +10578,7 @@ struct BSPointerHandleSmartPointer
         {
             NiRefObject* object = &m_pObject->object;
             if (((_InterlockedExchangeAdd((long*)&object->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-                object->Destroy();
+                object->DeleteThis();
         }
     }
     Entry* m_pObject;

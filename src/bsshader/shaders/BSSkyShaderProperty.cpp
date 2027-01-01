@@ -173,7 +173,7 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual size_t Write(const void* data, uint32_t size);
+    virtual size_t DoWrite(const void* data, uint32_t size);
 
     size_t m_uiAbsoluteCurrentPos;
 };
@@ -201,7 +201,7 @@ void BSSkyShaderProperty::SaveBinary(NiStream& kStream)
     BSShaderProperty_SaveBinary(this, &kStream);
     NiStream_SaveCString(&kStream, BSFixedString_QString(&TextureFilename));
     NiBinaryStream* output = kStream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->Write(&SkyObjectType, sizeof(SkyObjectType));
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&SkyObjectType, sizeof(SkyObjectType));
 }
 }   // namespace ns_BSSkyShaderProperty_SaveBinary
 

@@ -1427,7 +1427,7 @@ struct Visitor {
 
 struct NiNode {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -1484,7 +1484,7 @@ struct NiNode {
     virtual void vf55();
     virtual void vf56();
     virtual void vf57();
-    virtual void vf58(void*, bool);
+    virtual void AttachChild(void*, bool);
 };
 
 struct TargetHolder {
@@ -1514,7 +1514,7 @@ struct BSGeometry {
 
 struct NiObject {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -1567,7 +1567,7 @@ int BSConnectPoint_lambda_8e277268_operator_call(SelfObj* self, NiObject* apObje
                     }
                 }
                 pskin->pRootParent = self->apParent->target;
-                self->apParent->target->vf58(inner, true);
+                self->apParent->target->AttachChild(inner, true);
                 BSTScatterTableBase_dtor_NiObject_bool_256(&cp.b);
                 BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&cp.a);
             }
@@ -2560,7 +2560,7 @@ struct bhkPhysicsSystem {
     virtual void vf40();
     virtual void vf48();
     virtual void vf50();
-    virtual void vf58();
+    virtual void IsDynamicTriShape();
     virtual void vf60();
     virtual void vf68();
     virtual void vf70();

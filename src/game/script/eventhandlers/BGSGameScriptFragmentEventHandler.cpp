@@ -2143,10 +2143,10 @@ struct PayloadLink {
 struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool HandleIsType(int id, void* payload);   // +0x08
-    virtual void vm02();
-    virtual void vm03();
-    virtual void vm04();
-    virtual void vm05();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual void* EmptyHandle();                        // +0x30
     virtual void* GetHandleForObject(int kind, void* key);     // +0x38
 };
@@ -2155,56 +2155,56 @@ struct IObjectHandlePolicy {
 // slot 53 returns the service the dispatch is forwarded to.
 struct IVirtualMachine {
     virtual void vm00();
-    virtual void vm01();
-    virtual void vm02();
-    virtual void vm03();
-    virtual void vm04();
-    virtual void vm05();
-    virtual void vm06();
-    virtual void vm07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void vm08();
     virtual void vm09();
     virtual void vm10();
     virtual void vm11();
     virtual bool GetTypeIDForScriptObject(void* value, int* id);     // +0x60
-    virtual void vm13();
-    virtual void vm14();
-    virtual void vm15();
-    virtual void vm16();
-    virtual void vm17();
-    virtual void vm18();
-    virtual void vm19();
-    virtual void vm20();
-    virtual void vm21();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void vm22();
     virtual void vm23();
-    virtual void vm24();
+    virtual void CreateStruct();
     virtual void vm25();
     virtual void vm26();
-    virtual void vm27();
+    virtual void BindNativeMethod();
     virtual void vm28();
     virtual void vm29();
-    virtual void vm30();
-    virtual void vm31();
-    virtual void vm32();
-    virtual void vm33();
-    virtual void vm34();
-    virtual void vm35();
-    virtual void vm36();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void vm37();
     virtual void vm38();
-    virtual void vm39();
-    virtual void vm40();
-    virtual void vm41();
-    virtual void vm42();
-    virtual void vm43();
-    virtual void vm44();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void vm45();
     virtual void vm46();
-    virtual void vm47();
-    virtual void vm48();
-    virtual void vm49();
-    virtual void vm50();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void vm51();
     virtual void vm52();
     virtual void* GetObjectBindPolicy();                        // +0x1a8

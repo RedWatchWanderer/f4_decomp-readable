@@ -210,7 +210,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Write(const void* buffer, uint32_t size);
+    virtual uint64_t DoWrite(const void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -237,7 +237,7 @@ public:
 
 __forceinline void WriteValue(NiStream* stream, const void* value) {
     NiBinaryStream* output = stream->m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->Write(value, 4);
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(value, 4);
 }
 
 struct NiPoint3A {
@@ -730,14 +730,14 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(NiBinaryStream* is, void* pValue)
 {
-	is->m_uiAbsoluteCurrentPos += is->Read(pValue, 4);
+	is->m_uiAbsoluteCurrentPos += is->DoRead(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType
 
@@ -807,15 +807,15 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
-	pStream->m_uiAbsoluteCurrentPos += pStream->Read(value, 4);
+	pStream->m_uiAbsoluteCurrentPos += pStream->DoRead(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType
 
@@ -828,15 +828,15 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
-	pStream->m_uiAbsoluteCurrentPos += pStream->Read(value, 4);
+	pStream->m_uiAbsoluteCurrentPos += pStream->DoRead(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType
 

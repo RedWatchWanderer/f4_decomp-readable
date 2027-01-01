@@ -3928,7 +3928,7 @@ struct ExecuteTag {
     virtual void unk03();
     virtual void unk04();
     virtual void unk05();
-    virtual void unk30(void* arg, uint32_t index);
+    virtual void AddToTimelineSnapshot(void* arg, uint32_t index);
 };
 
 struct ElementArray {
@@ -3961,7 +3961,7 @@ void Scaleform_GFx_TimelineSnapshot_MakeSnapshot(void* arg, TimelineDef* pdef, u
         ElementArray elements;
         pdef->GetPlaylist(&elements, index);
         for (uint32_t i = 0; i < elements.size; ++i) {
-            elements.data[i]->unk30(arg, index);
+            elements.data[i]->AddToTimelineSnapshot(arg, index);
         }
     }
 }

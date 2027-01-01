@@ -8212,7 +8212,7 @@ class NiRefObject
 {
 public:
 	virtual void v0();
-	virtual void Destroy() throw();
+	virtual void DeleteThis() throw();
 	volatile long refCount;        // 0x08
 };
 
@@ -8254,7 +8254,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_bhkNPCollisionObject_BSNavmes
 					NiRefObject* v = entry->value;
 					entry->next = 0;
 					if (v && AtomicDecrement(&v->refCount) == 0)
-						v->Destroy();
+						v->DeleteThis();
 				}
 				++entry;
 			} while (n);

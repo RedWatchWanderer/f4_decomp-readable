@@ -2501,7 +2501,7 @@ struct MemoryHeap
     virtual void AddRef();
     virtual void Release();
     virtual void unk48();
-    virtual void* unk50(uint32_t size, uint32_t flags);
+    virtual void* Alloc(uint32_t size, uint32_t flags);
 };
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2529,7 +2529,7 @@ bool ShaderInterface::SetStaticShader(uint32_t shader, VertexFormat* pformat)
     if (pformat != 0 && pformat->pSysFormat == 0)
     {
         MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
-        void* block = allocator->unk50(0x120, 0);
+        void* block = allocator->Alloc(0x120, 0);
         void* newValue;
         if (block != 0)
         {

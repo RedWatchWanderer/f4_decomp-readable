@@ -63,7 +63,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -88,7 +88,7 @@ void NiPlane::NiPlane_LoadBinary(NiStream& stream)
 {
     NiPoint3_LoadBinary(this, &stream);
     NiBinaryStream* s = stream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&m_fConstant, 4);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(&m_fConstant, 4);
 }
 }   // namespace ns_NiPlane_LoadBinary
 

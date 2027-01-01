@@ -370,13 +370,13 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Write(const void* data, uint64_t size);
+    virtual uint64_t DoRead(const void* data, uint64_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;      // 0x08
 
     void WriteDwords(const void* data, uint32_t count)
     {
-        m_uiAbsoluteCurrentPos += Write(data, (uint64_t)count * 4);
+        m_uiAbsoluteCurrentPos += DoRead(data, (uint64_t)count * 4);
     }
 };
 
@@ -530,15 +530,15 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
-	pStream->m_uiAbsoluteCurrentPos += pStream->Read(value, 4);
+	pStream->m_uiAbsoluteCurrentPos += pStream->DoRead(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM
 
@@ -551,15 +551,15 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
-	pStream->m_uiAbsoluteCurrentPos += pStream->Read(value, 4);
+	pStream->m_uiAbsoluteCurrentPos += pStream->DoRead(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE
 

@@ -1099,7 +1099,7 @@ struct MemoryHeap
     virtual void AddRef();
     virtual void Release();
     virtual void vf9();
-    virtual void* vf10(int, int);
+    virtual void* Alloc(int, int);
 };
 
 struct Scaleform_Ptr_Scaleform_GFx_ASIMEManager
@@ -1112,7 +1112,7 @@ void* Scaleform_GFx_AS3_IMEManager_ctor(void*);
 
 void* Scaleform_GFx_AS3Support_CreateASIMEManager(void* apArg1, Scaleform_Ptr_Scaleform_GFx_ASIMEManager* apArg2)
 {
-    void* result = Scaleform_Memory_pGlobalHeap->vf10(0xe0, 0);
+    void* result = Scaleform_Memory_pGlobalHeap->Alloc(0xe0, 0);
     if (result != 0)
     {
         void* result2 = Scaleform_GFx_AS3_IMEManager_ctor(result);

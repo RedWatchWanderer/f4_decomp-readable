@@ -113,7 +113,7 @@ struct IVirtualMachine
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Method08();
-    virtual bool GetObjectType(uint32_t formType, ObjectTypeInfo*& type);
+    virtual bool GetScriptObjectType(uint32_t formType, ObjectTypeInfo*& type);
     virtual void Method10();
     virtual void Method11();
     virtual void GetTypeIDForScriptObject();
@@ -455,7 +455,7 @@ void GameScript_BindGameToScript(IVirtualMachine*& machine)
             AllocationContext typeContext;
             typeContext.Enter(0x12);
             playerType = 0;
-            ScriptType playerResult = machine->GetObjectType(0x41, playerType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(playerType, false) : ScriptType(ScriptType::kObject);
+            ScriptType playerResult = machine->GetScriptObjectType(0x41, playerType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(playerType, false) : ScriptType(ScriptType::kObject);
             ReleaseObjectType(playerType);
             player->returnType = playerResult;
             typeContext.Leave();

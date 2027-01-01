@@ -1910,7 +1910,7 @@ namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_RemoveLast 
 struct NiRefObject
 {
     virtual void Unknown0();  // +0x00
-    virtual void Destroy();   // +0x08
+    virtual void DeleteThis();   // +0x08
     volatile long m_uiRefCount;   // +0x08
 };
 
@@ -1932,7 +1932,7 @@ void PointerArray::Pop()
     if (p)
     {
         if (_InterlockedDecrement(&p->m_uiRefCount) == 0)
-            p->Destroy();
+            p->DeleteThis();
     }
     --m_uiCount;
 }

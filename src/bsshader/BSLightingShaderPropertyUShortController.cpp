@@ -138,7 +138,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -163,7 +163,7 @@ void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortCon
 {
     NiFloatInterpController_LoadBinary(this, &kStream);
     NiBinaryStream* s = kStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(&uiType, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_LoadBinary
 

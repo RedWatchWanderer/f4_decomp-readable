@@ -2701,7 +2701,7 @@ struct Context;
 
 struct RaycastCollector {
     virtual void unk00() = 0;
-    virtual uint32_t unk08(uint32_t code, Context* context, float* saved) = 0;
+    virtual uint32_t processLeaf(uint32_t code, Context* context, float* saved) = 0;
 };
 
 struct WrappedRaycastQuery_hkcdStaticTree_DefaultTreeStorage6 {
@@ -2735,7 +2735,7 @@ uint32_t hkcdStaticTree_Tree_processLeaf_RayCastWrapper(void* unused, hkcdTreeQu
     __m128 saved = _mm_shuffle_ps(vec, vec, 0xff);
     float* savedPtr = saved.m128_f32;
     uint32_t code = ((uint32_t)tag->m_hiData << 16) | tag->m_loData;
-    uint32_t result = object->unk08(code, leaf, savedPtr);
+    uint32_t result = object->processLeaf(code, leaf, savedPtr);
     inner->m_hasHit |= result;
     __m128 current = q->m_ray_m_direction;
     __m128 combined = _mm_unpackhi_ps(current, _mm_load_ps(savedPtr));
@@ -8003,7 +8003,7 @@ namespace hkcdAabbTreeQueries {
 struct AllPairsCollector
 {
     virtual void vf0();
-    virtual void vf1(unsigned int leafA, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& a, unsigned int leafB, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& b);
+    virtual void processPair(unsigned int leafA, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& a, unsigned int leafB, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& b);
 };
 }
 
@@ -8020,7 +8020,7 @@ void WrappedAllPairsQuery<hkcdStaticTree::DefaultTreeStorage6>::processLeaves(co
 {
     unsigned int leafDataB = b.m_node->getData();
     unsigned int leafDataA = a.m_node->getData();
-    m_collector->vf1(leafDataA, a, leafDataB, b);
+    m_collector->processPair(leafDataA, a, leafDataB, b);
 }
 }   // namespace ns_WrappedAllPairsQuery_hkcdStaticTree_DefaultTreeStorage6_processLeaves
 

@@ -2651,7 +2651,7 @@ public:
     virtual void unresolved_vfunc_9();    // slot 9 (+0x48)
     virtual void unresolved_vfunc_10();   // slot 10 (+0x50)
     virtual void unresolved_vfunc_11();   // slot 11 (+0x58)
-    virtual void unresolved_vfunc_12();   // slot 12 (+0x60)
+    virtual void OnRemovedFromMenuStack();   // slot 12 (+0x60)
 };
 
 // The lambda that calls a virtual of every menu and removes it.
@@ -2660,7 +2660,7 @@ class lambda_9442a515b248f98a0933759081dda7a4
 public:
     BSContainer::ForEachResult operator()(const Scaleform::Ptr<IMenu>& arspMenu, bool& rbRemove) const
     {
-        arspMenu->unresolved_vfunc_12();
+        arspMenu->OnRemovedFromMenuStack();
         rbRemove = true;
         return BSContainer::Continue;
     }

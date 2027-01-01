@@ -308,7 +308,7 @@ struct BSPathingStreamRead
     virtual void unk48();
     virtual void unk50(bool* needed);
     virtual void unk58();
-    virtual void unk60(void* data);
+    virtual void DoReadNumericID(void* data);
 };
 
 void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPathingStreamRead* source)
@@ -328,7 +328,7 @@ void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPat
             target->spIdleData = fresh;
             BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(old);
         }
-        source->unk60(&target->spIdleData->IdleData_IdleFormID);
+        source->DoReadNumericID(&target->spIdleData->IdleData_IdleFormID);
     }
     uint32_t value;
     source->unk20(&value);

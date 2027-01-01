@@ -2765,7 +2765,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void getClassType();
-    virtual void DeleteThis();  // slot 3
+    virtual void deleteThisReferencedObject();  // slot 3
 
     // Drops one reference (the low 16 bits at +8), deleting the object on the last one; nothing when its size is 0.
     void RemoveReference()
@@ -2779,7 +2779,7 @@ public:
                 next = (((old - 1) ^ old) & 0xFFFF) ^ old;
             } while (static_cast<uint32_t>(_InterlockedCompareExchange(word, next, old)) != old);
             if (!static_cast<uint16_t>(next)) {
-                DeleteThis();
+                deleteThisReferencedObject();
             }
         }
     }

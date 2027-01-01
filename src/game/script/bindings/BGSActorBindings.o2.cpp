@@ -6770,7 +6770,7 @@ public:
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unk08();
-    virtual bool GetObjectTypeInfo(uint32_t formType, ObjectTypePointer& type);
+    virtual bool GetScriptObjectType(uint32_t formType, ObjectTypePointer& type);
 };
 
 // Returns the array type of the script object type registered for form type 0x41.
@@ -6778,7 +6778,7 @@ TypeInfo BSScript_ArrayWrapper_Actor_QTypeInfo(IVirtualMachine* arVM)
 {
     ObjectTypePointer type;
     type.object = 0;
-    TypeInfo info = arVM->GetObjectTypeInfo(0x41, type) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(type, false) : TypeInfo(1);
+    TypeInfo info = arVM->GetScriptObjectType(0x41, type) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(type, false) : TypeInfo(1);
     type.Release();
     TypeInfo result = info;
     result.SetArray();
@@ -7126,7 +7126,7 @@ public:
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void v8();
-    virtual bool Get(uint32_t id, ObjectTypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t id, ObjectTypeInfo** out);
 };
 
 Result BSScript_TypeTraits_BGSTextureSet_QTypeInfo(IVirtualMachine* src)
@@ -7135,7 +7135,7 @@ Result BSScript_TypeTraits_BGSTextureSet_QTypeInfo(IVirtualMachine* src)
     Result tmp;
     Result one;
     Result* p;
-    if (src->Get(9, &pobjType))
+    if (src->GetScriptObjectType(9, &pobjType))
         p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &pobjType, 0);
     else
     {

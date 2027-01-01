@@ -20,7 +20,7 @@ public:
     virtual void WriteBool(bool value);
     virtual void v09();
     virtual void v0a();
-    virtual void EndBlock(uint32_t flags);
+    virtual void DoWriteNumericID(uint32_t flags);
 };
 
 class BSPathingLockData {
@@ -59,7 +59,7 @@ void BSPathingActorAttributes::BSPathingActorAttributes_Write(BSPathingStreamWri
     } else {
         arStream.WriteUInt32(0);
     }
-    arStream.EndBlock(0);
+    arStream.DoWriteNumericID(0);
 }
 
 // @f4 0x1425621c0  bspathfinding/BSPathingActorAttributes.cpp:51

@@ -2166,7 +2166,7 @@ class CombatThreat;
 struct NiRefObject
 {
     virtual void Unknown0();  // +0x00
-    virtual void Destroy();   // +0x08
+    virtual void DeleteThis();   // +0x08
     volatile long refCount;   // +0x08
 };
 
@@ -2193,7 +2193,7 @@ struct NiPointer
         if (pObject)
         {
             if (_InterlockedDecrement(&pObject->refCount) == 0)
-                pObject->Destroy();
+                pObject->DeleteThis();
         }
     }
 };

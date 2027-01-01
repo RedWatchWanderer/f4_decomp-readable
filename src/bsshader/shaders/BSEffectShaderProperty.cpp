@@ -1063,14 +1063,14 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual size_t Write(const void* data, uint32_t size);  // slot 6
+    virtual size_t DoWrite(const void* data, uint32_t size);  // slot 6
     size_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // Writes count 16-byte records and adds the bytes written to the total at +8.
 void NiBinaryStreamSave_NiColorA(NiBinaryStream* os, const void* pValue, uint32_t uiNumEls)
 {
-    os->m_uiAbsoluteCurrentPos += os->Write(pValue, uiNumEls << 4);
+    os->m_uiAbsoluteCurrentPos += os->DoWrite(pValue, uiNumEls << 4);
 }
 }   // namespace ns_NiBinaryStreamSave_NiColorA
 
@@ -1142,7 +1142,7 @@ struct NiBinaryStream
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Write(const void* data, uint32_t size);  // slot 6
+    virtual uint64_t DoWrite(const void* data, uint32_t size);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 0x08
 };
@@ -1159,7 +1159,7 @@ struct NiStream
 void NiStreamSaveBinary_NiColorA(NiStream& kStream, const NiColorA& value)
 {
     NiBinaryStream* writer = kStream.m_pkOstr;
-    writer->m_uiAbsoluteCurrentPos += writer->Write(&value, sizeof(NiColorA));
+    writer->m_uiAbsoluteCurrentPos += writer->DoWrite(&value, sizeof(NiColorA));
 }
 }   // namespace ns_NiStreamSaveBinary_NiColorA
 

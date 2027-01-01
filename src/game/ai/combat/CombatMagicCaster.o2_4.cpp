@@ -1272,7 +1272,7 @@ public:
     virtual void vm19();
     virtual void vm20();
     virtual void vm21();
-    virtual void* vm22();       // slot 0xb0: the object the caster keeps
+    virtual void* GetMagic();       // slot 0xb0: the object the caster keeps
     volatile long refCount;     // +0x8
 };
 
@@ -1309,7 +1309,7 @@ class CombatMagicCaster : public NiRefObject {
 public:
     CombatMagicCaster(CombatInventoryItemStaff* a_item) : item(a_item)
     {
-        caster = item.object->vm22();
+        caster = item.object->GetMagic();
     }
     virtual void vm00();
     NiPointer<CombatInventoryItemStaff> item;  // +0x10

@@ -20,7 +20,7 @@ public:
     virtual void WriteByte(unsigned char) = 0;
     virtual void WriteString(const char *) = 0;
     virtual void WriteBool(bool) = 0;
-    virtual void WriteNumericID(unsigned int) = 0;
+    virtual void DoWriteNumericID(unsigned int) = 0;
 };
 
 class TESIdleForm : public TESForm {};
@@ -114,7 +114,7 @@ template <class T> static inline void WriteForm(BSPathingStreamWrite &arStream, 
     bool bHasForm = apForm != 0;
     arStream.WriteBool(bHasForm);
     if (bHasForm)
-        arStream.WriteNumericID(apForm->GetFormID());
+        arStream.DoWriteNumericID(apForm->GetFormID());
 }
 
 class PathingRequestFly {

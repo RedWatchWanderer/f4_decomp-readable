@@ -136,7 +136,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -161,7 +161,7 @@ void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatControlle
 {
     NiFloatInterpController_LoadBinary(this, &kStream);
     NiBinaryStream* s = kStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(&uiType, 4);
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_LoadBinary
 
@@ -202,7 +202,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual size_t Write(const void* data, uint32_t size);
+    virtual size_t DoWrite(const void* data, uint32_t size);
 
     size_t m_uiAbsoluteCurrentPos;                // 0x08
 };
@@ -258,7 +258,7 @@ void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatControlle
 {
     NiFloatInterpController_SaveBinary(&kStream);
     NiBinaryStream* out = kStream.m_pkOstr;
-    out->m_uiAbsoluteCurrentPos += out->Write(&uiType, 4);
+    out->m_uiAbsoluteCurrentPos += out->DoWrite(&uiType, 4);
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_SaveBinary
 

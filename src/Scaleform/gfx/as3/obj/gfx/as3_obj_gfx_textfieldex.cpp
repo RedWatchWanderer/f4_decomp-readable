@@ -17191,7 +17191,7 @@ public:
 	virtual void V54();
 	virtual void V55();
 	virtual void V56();
-	virtual unsigned int V57(unsigned int);
+	virtual unsigned int GetControllerFocusGroup(unsigned int);
 };
 
 struct Arg1
@@ -17204,7 +17204,7 @@ void FocusManager::getControllerFocusGroup(Arg1* result, unsigned long controlle
 	Type2_80* p802 = pTraits->pVM;
 	if (p802->u3c0)
 	{
-	unsigned int r0 = p802->p2d0->p10->V57((unsigned int)controllerIdx);
+	unsigned int r0 = p802->p2d0->p10->GetControllerFocusGroup((unsigned int)controllerIdx);
 	unsigned __int64 v1 = r0;
 	result->u0 = (unsigned int)v1;
 	return;
@@ -19263,10 +19263,10 @@ public:
     virtual void v46();
     virtual void v47();
     virtual void v48();
-    virtual void Call188(uint32_t mode);
+    virtual void ForceCollectGarbage(uint32_t mode);
     virtual void v50();
     virtual void v51();
-    virtual void Call1a0(uint32_t a, uint32_t b, void* c, void* d, void* e);
+    virtual void PrintObjectsReport(uint32_t a, uint32_t b, void* c, void* d, void* e);
 };
 
 struct Level3 { char pad[0x10]; MovieImpl* target; };
@@ -19284,8 +19284,8 @@ void SystemEx::printObjectsReport(uint32_t result, bool runGarbageCollector, uns
 {
     MovieImpl* target = pTraits->pVM->next->target;
     if (runGarbageCollector)
-        target->Call188(2);
-    target->Call1a0(reportFlags, 0, **swfFilter, 0, 0);
+        target->ForceCollectGarbage(2);
+    target->PrintObjectsReport(reportFlags, 0, **swfFilter, 0, 0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_printObjectsReport
 
@@ -19359,13 +19359,13 @@ struct MovieImpl
     virtual void vf30();
     virtual void vf31();
     virtual void vf32();
-    virtual void vf33(float);
+    virtual void SetBackgroundAlpha(float);
 };
 
 
 void SystemEx::setBackgroundAlpha(void* result, double value)
 {
-    pTraits->pVM->m2d0->m10->vf33((float)value);
+    pTraits->pVM->m2d0->m10->SetBackgroundAlpha((float)value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_setBackgroundAlpha
 
@@ -19529,7 +19529,7 @@ public:
 	virtual void V53();
 	virtual void V54();
 	virtual void V55();
-	virtual unsigned char V56(unsigned int, unsigned int);
+	virtual unsigned char SetControllerFocusGroup(unsigned int, unsigned int);
 };
 
 struct Arg1
@@ -19542,7 +19542,7 @@ void FocusManager::setControllerFocusGroup(Arg1* result, unsigned long controlle
 	Type2_80* p802 = pTraits->pVM;
 	if (p802->u3c0)
 	{
-	unsigned char r0 = p802->p2d0->p10->V56((unsigned int)controllerIdx, (unsigned int)focusGroupIdx);
+	unsigned char r0 = p802->p2d0->p10->SetControllerFocusGroup((unsigned int)controllerIdx, (unsigned int)focusGroupIdx);
 	unsigned __int64 v1 = r0;
 	result->u0 = (unsigned char)v1;
 	return;

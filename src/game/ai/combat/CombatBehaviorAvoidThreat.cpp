@@ -477,7 +477,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
@@ -507,7 +507,7 @@ uint64_t CombatBehaviorContextAvoidThreat_LoadGame(CombatBehaviorContextAvoidThr
                 return callResult531;
             } else {
                 const uint64_t value891 = *reinterpret_cast<const uint64_t*>(value581);
-                const uint64_t callResult921 = reinterpret_cast<NiRefObject*>(value581)->Invoke();
+                const uint64_t callResult921 = reinterpret_cast<NiRefObject*>(value581)->DeleteThis();
                 return callResult921;
             }
         }
@@ -3650,7 +3650,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -3676,7 +3676,7 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorAvoidThreat(CombatBehaviorStac
         long count0 = _InterlockedDecrement((long*)&sub->m10->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m8 != 0)
@@ -3704,7 +3704,7 @@ namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAvoidThreatCover {
 class NiRefObject {
 public:
     virtual void vfunc00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -3741,7 +3741,7 @@ void CombatBehaviorStack::Deallocate()
     if (node) {
         uint32_t newRefCount = _InterlockedDecrement(&node->m_uiRefCount);
         if (newRefCount == 0)
-            node->Destroy();
+            node->DeleteThis();
     }
     uiSize -= sizeof(Entry);
 }
@@ -3796,7 +3796,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -3822,7 +3822,7 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorDodgeThreat(CombatBehaviorStac
         long count0 = _InterlockedDecrement((long*)&sub->m10->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m8 != 0)
@@ -3863,7 +3863,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -3889,7 +3889,7 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorEvadeThreat(CombatBehaviorStac
         long count0 = _InterlockedDecrement((long*)&sub->m10->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m8 != 0)
@@ -16439,7 +16439,7 @@ public:
     virtual void Unk09();
     virtual void Unk0A();
     virtual void DoWriteNumericID();
-    virtual void WriteObject(const PathingObjectPointer& object);
+    virtual void DoWritePathingRequest(const PathingObjectPointer& object);
 };
 
 // Stack image of a PathingStreamSaveGame (vtable and save buffer).
@@ -16485,7 +16485,7 @@ void CombatPathRequestGeneric::CombatPathRequestGeneric_SaveGame_CombatPathingGo
         copy.object = spRequest;
         if (copy.object)
             _InterlockedIncrement(&copy.object->uiRefCount);
-        reinterpret_cast<BSPathingStreamWrite*>(&stream)->WriteObject(copy);
+        reinterpret_cast<BSPathingStreamWrite*>(&stream)->DoWritePathingRequest(copy);
         copy.Release();
         PathingStreamSaveGame_dtor(&stream);
     }
