@@ -1529,10 +1529,9 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aValue->kBound_m_kCenter_x;
@@ -1550,7 +1549,7 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 	v2->u18 = aValue->uiFlags;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 

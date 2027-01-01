@@ -33,31 +33,20 @@ struct VolPointer
 __int64 BSResource_MemoryFileLocation_ctor(__int64 self, __int64 apName)
 {
     __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
     unsigned int v1007;
     unsigned int v1008;
     unsigned int v1009;
     __int64 v1010;
-    __int64 v1011;
     __int64 v1012;
     __int64 v1026;
-    __int64 v1027;
-    unsigned int v1028;
-    __int64 v1029;
-    unsigned int v1030;
     __int64 allocate;
     unsigned int v1044;
     __int64 v1045;
     __int64 v1046;
-    __int64 v1047;
     __int64 v1052;
     __int64 v1061;
-    __int64 v1062;
     __int64 v1079;
     v1004 = (__int64)BSResource_MemoryFileLocation_vftable;
-    v1005 = apName;
-    v1006 = self;
     *(unsigned char*)((char*)(self) + 8) = (unsigned char)0;
     v1007 = (unsigned int)(1);
     v1008 = (unsigned int)(31);
@@ -75,19 +64,14 @@ __int64 BSResource_MemoryFileLocation_ctor(__int64 self, __int64 apName)
     *(__int64*)((char*)(self) + 40) = v1010;
     *(int*)((char*)(self) + 36) = (int)(v1007);
     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-        v1011 = (__int64)MemoryManager_Instance_uiinitFence;
         v1012 = (__int64)MemoryManager_Instance_cbuffer;
-        MemoryManager_UpdateInitState(v1012, v1011, (int)(v1008));
+        MemoryManager_UpdateInitState(v1012, (__int64)MemoryManager_Instance_uiinitFence, (int)(v1008));
     }
     v1026 = v1007;
-    v1027 = (__int64)MemoryManager_Instance_cbuffer;
-    v1028 = (unsigned int)0;
-    v1029 = v1026 << (unsigned char)5;
-    v1030 = (unsigned int)0;
-    allocate = MemoryManager_Allocate(v1027, v1029, (int)(v1030), (int)(v1028));
-    *(__int64*)((char*)(v1006) + 56) = allocate;
+    allocate = MemoryManager_Allocate((__int64)MemoryManager_Instance_cbuffer, v1026 << (unsigned char)5, (int)(0), (int)(0));
+    *(__int64*)((char*)(self) + 56) = allocate;
     if (allocate != (__int64)0) {
-        v1044 = (unsigned int)(*(int*)((char*)(v1006) + 28));
+        v1044 = (unsigned int)(*(int*)((char*)(self) + 28));
         if (v1044 != (unsigned int)0) {
             v1045 = allocate + (__int64)24;
             v1046 = (unsigned int)0;
@@ -98,13 +82,11 @@ __int64 BSResource_MemoryFileLocation_ctor(__int64 self, __int64 apName)
             } while (v1044 != (unsigned int)0);
         }
     }
-    v1047 = v1006 + (__int64)64;
-    v1052 = BSReadWriteLock_ctor(v1047);
-    v1061 = v1006 + (__int64)72;
-    v1062 = v1005;
+    v1052 = BSReadWriteLock_ctor(self + (__int64)64);
+    v1061 = self + (__int64)72;
     ((VolPointer*)v1052)->value;
-    BSFixedString_ctor_char(v1061, v1062);
-    v1079 = v1006;
+    BSFixedString_ctor_char(v1061, apName);
+    v1079 = self;
     return v1079;
 }
 }   // namespace ns_BSResource_MemoryFileLocation_ctor

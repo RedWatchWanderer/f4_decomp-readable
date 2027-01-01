@@ -739,20 +739,12 @@ void BSTScatterTableBase_Rehash_NiAVObject_BSTSetKeyValuePolicy(__int64);
 void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 apObj)
 {
     __int64 v1002;
-    __int64 v1003;
-    unsigned int v1004;
-    __int64 v1018;
-    unsigned int v1019;
-    __int64 v1020;
     __int64 v1034;
     unsigned int v1035;
     __int64 v1036;
     int v_lh2;
     __int64 v1037;
-    __int64 v1038;
-    __int64 v1039;
     __int64 v1040;
-    __int64 v1041;
     __int64 v1042;
     unsigned int v1043;
     __int64 v1044;
@@ -781,27 +773,19 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 apObj)
     __int64 t35;
     int t37;
     v1002 = apObj;
-    v1003 = (__int64)BSPreCulledObjects_CallbackMapsLock;
-    v1004 = (unsigned int)0;
-    BSSpinLock_Lock(v1003, (int)(v1004));
-    v1018 = (__int64)&v_lh2;
-    v1019 = (unsigned int)0;
-    v1020 = v1002;
-    BSCRC32_GenerateCRC_uint64(v1018, v1020, (int)(v1019));
+    BSSpinLock_Lock((__int64)BSPreCulledObjects_CallbackMapsLock, (int)(0));
+    BSCRC32_GenerateCRC_uint64((__int64)&v_lh2, v1002, (int)(0));
     v1034 = *(__int64*)BSPreCulledObjects_ObjToCallbackMap_pTable;
     if (v1034 != (__int64)0) {
         v1035 = (unsigned int)(*(int*)BSPreCulledObjects_ObjToCallbackMap_uiSize);
         v1036 = (unsigned int)(v_lh2);
         v1037 = v1035 - (unsigned int)1;
-        v1038 = v1037 & v1036;
-        v1039 = v1038 << (unsigned char)5;
-        v1040 = v1039 + v1034;
+        v1040 = ((v1037 & v1036) << (unsigned char)5) + v1034;
         if (v1040 != (__int64)0 && *(__int64*)((char*)(v1040) + 24) != (__int64)0) {
-            v1041 = *(__int64*)BSPreCulledObjects_ObjToCallbackMap_pTerminator;
             for (;;) {
                 if (*(__int64*)((char*)(v1040)) != v1002) {
                     v1040 = *(__int64*)((char*)(v1040) + 24);
-                    if (v1040 != (__int64)0 && v1040 != v1041) continue;
+                    if (v1040 != (__int64)0 && v1040 != *(__int64*)BSPreCulledObjects_ObjToCallbackMap_pTerminator) continue;
                 } else {
                     v1042 = (__int64)&v_lh3;
                     v1043 = (unsigned int)0;
@@ -1342,20 +1326,12 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 void BSPreCulledObjects_TrackVisibility_uint(unsigned int auiID)
 {
     unsigned int v1002;
-    __int64 v1003;
-    unsigned int v1004;
-    __int64 v1018;
-    unsigned int v1019;
-    unsigned int v1020;
     __int64 v1034;
     unsigned int v1035;
     __int64 v1036;
     int v_lh2;
     __int64 v1037;
-    __int64 v1038;
-    __int64 v1039;
     __int64 v1040;
-    __int64 v1041;
     __int64 v1042;
     unsigned int v1043;
     unsigned int v1044;
@@ -1384,27 +1360,19 @@ void BSPreCulledObjects_TrackVisibility_uint(unsigned int auiID)
     __int64 t35;
     int t37;
     v1002 = auiID;
-    v1003 = (__int64)BSPreCulledObjects_CallbackMapsLock;
-    v1004 = (unsigned int)0;
-    BSSpinLock_Lock(v1003, (int)(v1004));
-    v1018 = (__int64)&v_lh2;
-    v1019 = (unsigned int)0;
-    v1020 = v1002;
-    BSCRC32_GenerateCRC_2(v1018, (int)(v1020), (int)(v1019));
+    BSSpinLock_Lock((__int64)BSPreCulledObjects_CallbackMapsLock, (int)(0));
+    BSCRC32_GenerateCRC_2((__int64)&v_lh2, (int)(v1002), (int)(0));
     v1034 = *(__int64*)BSPreCulledObjects_IDtoCallbackMap_pTable;
     if (v1034 != (__int64)0) {
         v1035 = (unsigned int)(*(int*)BSPreCulledObjects_IDtoCallbackMap_uiSize);
         v1036 = (unsigned int)(v_lh2);
         v1037 = v1035 - (unsigned int)1;
-        v1038 = v1037 & v1036;
-        v1039 = v1038 << (unsigned char)5;
-        v1040 = v1039 + v1034;
+        v1040 = ((v1037 & v1036) << (unsigned char)5) + v1034;
         if (v1040 != (__int64)0 && *(__int64*)((char*)(v1040) + 24) != (__int64)0) {
-            v1041 = *(__int64*)BSPreCulledObjects_IDtoCallbackMap_pTerminator;
             for (;;) {
                 if (*(int*)((char*)(v1040)) != (int)(v1002)) {
                     v1040 = *(__int64*)((char*)(v1040) + 24);
-                    if (v1040 != (__int64)0 && v1040 != v1041) continue;
+                    if (v1040 != (__int64)0 && v1040 != *(__int64*)BSPreCulledObjects_IDtoCallbackMap_pTerminator) continue;
                 } else {
                     v1042 = (__int64)&v_lh3;
                     v1043 = (unsigned int)0;

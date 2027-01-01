@@ -4652,10 +4652,8 @@ uint64_t BSTArray_Add_PlayerCamera(uint64_t, uint64_t);
 uint64_t PlayerCamera_PushState(layout::PlayerCamera* self, uint64_t aeState)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(static_cast<uint32_t>(aeState)) * 8) + 0xe0);
-    TESCameraState* value2 = self->spCurrentState.pPtr;
-    if (value2 != 0) {
-        TESCameraState* value3 = self->CameraStatesA[6].pPtr;
-        if (value2 == value3) {
+    if (self->spCurrentState.pPtr != 0) {
+        if (self->spCurrentState.pPtr == self->CameraStatesA[6].pPtr) {
             const uint64_t callResult1 = BSTArray_Add_PlayerCamera((reinterpret_cast<uint64_t>(&self->TempReturnStatesA)), value1);
             return value1;
         }
@@ -5600,7 +5598,6 @@ uint64_t BleedoutCameraState_dtor(uint64_t self)
     if (value231 != 0) {
         const uint32_t atomicValue351 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
         if (atomicValue351 == 0) {
-            const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value231);
             reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
@@ -5609,7 +5606,6 @@ uint64_t BleedoutCameraState_dtor(uint64_t self)
     if (value471 != 0) {
         const uint32_t atomicValue691 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value471)->value));
         if (atomicValue691 == 0) {
-            const uint64_t value751 = *reinterpret_cast<const uint64_t*>(value471);
             reinterpret_cast<DispatchInterface_4e*>(value471)->DeleteThis();
         }
     }

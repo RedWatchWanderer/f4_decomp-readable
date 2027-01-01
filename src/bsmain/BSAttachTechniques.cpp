@@ -47,7 +47,6 @@ void BSAttachTechniques_AttachTechniqueInput_dtor(uint64_t self)
     if (oldAttaching != 0) {
         const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAttaching)->value));
         if (atomicValue321 == 0) {
-            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(oldAttaching);
             reinterpret_cast<NiRefObject*>(oldAttaching)->DeleteThis();
         }
     }
@@ -55,7 +54,6 @@ void BSAttachTechniques_AttachTechniqueInput_dtor(uint64_t self)
     if (oldRoot != 0) {
         const uint32_t atomicValue531 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldRoot)->value));
         if (atomicValue531 == 0) {
-            const uint64_t value591 = *reinterpret_cast<const uint64_t*>(oldRoot);
             reinterpret_cast<DispatchInterface_3e*>(oldRoot)->DeleteThis();
         }
     }
@@ -86,7 +84,6 @@ void BSAttachTechniques_AttachTechniqueInput_Clear(uint64_t self)
         *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldRoot)->value));
         if (atomicValue331 == 0) {
-            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(oldRoot);
             reinterpret_cast<NiRefObject*>(oldRoot)->DeleteThis();
         }
     }
@@ -95,7 +92,6 @@ void BSAttachTechniques_AttachTechniqueInput_Clear(uint64_t self)
         *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
         const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAttaching)->value));
         if (atomicValue581 == 0) {
-            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(oldAttaching);
             reinterpret_cast<DispatchInterface_43*>(oldAttaching)->DeleteThis();
         }
     }

@@ -1762,7 +1762,6 @@ void* CombatUtilities_CheckDistance_CombatHandlePtrProxy_Actor_NiPoint3(CombatUt
     void* result;
     NiRefObject* sub;
     long oldRefCount;
-    void* result3;
     tmp.m0 = 0;
     void* value5;
     if (arArg1->hObject != 0)
@@ -1778,7 +1777,7 @@ void* CombatUtilities_CheckDistance_CombatHandlePtrProxy_Actor_NiPoint3(CombatUt
         oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((oldRefCount - 1) & 0x3ff) == 0)
         {
-            result3 = sub->DeleteThis();
+            sub->DeleteThis();
         }
         value5 = tmp.m8;
     }
@@ -6116,7 +6115,6 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
     if (request != 0) {
         const uint32_t atomicValue581 = reinterpret_cast<std::atomic<uint32_t>*>(request + 0x8)->fetch_sub(1) - 1;
         if (atomicValue581 == 0) {
-            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(request);
             delete reinterpret_cast<CombatPathingRequest*>(request);
         }
     }

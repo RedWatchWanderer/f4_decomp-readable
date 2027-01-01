@@ -1856,8 +1856,7 @@ void CombatInventory_ForceEquipmentUpdate(uint64_t self, uint64_t arg2, uint64_t
                 if (value541 != 0) {
                     const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value541)->value));
                     if (atomicValue621 == 0) {
-                        const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value541);
-                        loopValue1 = value681;
+                        loopValue1 = *reinterpret_cast<const uint64_t*>(value541);
                         const uint64_t callResult711 = reinterpret_cast<NiRefObject*>(value541)->DeleteThis();
                         loopValue1 = callResult711;
                     }

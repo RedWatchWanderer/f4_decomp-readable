@@ -2365,7 +2365,6 @@ void BSScript_Internal_VirtualMachine_MarkSaveInvalid(uint64_t self, uint64_t ar
     const uint8_t useStreamBuffer = *reinterpret_cast<const uint8_t*>(arBuffer + 0x18);
     uint16_t outputValue1 = static_cast<uint16_t>(0xffff);
     if ((useStreamBuffer == 0) || ((*reinterpret_cast<const uint64_t*>(arBuffer + 0x10)) == 0)) {
-        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(arBuffer);
         reinterpret_cast<BSStorage*>(arBuffer)->Write(2, reinterpret_cast<uintptr_t>(&outputValue1));
     } else {
         const uint64_t callResult401 = BSStorage_PrepareStreamBuffer(arBuffer, 2);
@@ -3929,11 +3928,6 @@ void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint(__int64 self,
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
-    __int64 v1038;
-    unsigned int v1039;
-    __int64 v1040;
-    __int64 v1054;
-    __int64 v1068;
     rkErrorLogger = *(__int64*)((char*)(self) + 128);
     v1005 = (__int64)&aStackID;
     *(__int64*)((char*)((__int64)&lframe) + 24) = self;
@@ -3950,14 +3944,9 @@ void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint(__int64 self,
     v1024 = (__int64)&lframe + (__int64)24;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1024;
     BSFixedString_ctor(v1023);
-    v1038 = (__int64)&lframe;
-    v1039 = v1008;
-    v1040 = rkErrorLogger;
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(v1040, v1038, (int)(v1039));
-    v1054 = (__int64)&lframe + (__int64)16;
-    BSFixedString_dtor(v1054);
-    v1068 = (__int64)&lframe;
-    BSScript_ICachedErrorMessage_dtor(v1068);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(rkErrorLogger, (__int64)&lframe, (int)(v1008));
+    BSFixedString_dtor((__int64)&lframe + (__int64)16);
+    BSScript_ICachedErrorMessage_dtor((__int64)&lframe);
     return;
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint
@@ -6721,10 +6710,9 @@ unsigned int BSTArray_Add_BSScriptInternalVirtualMachine(Object* apThis, unsigne
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v2 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem1_0* v2 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aP0;
@@ -6734,7 +6722,7 @@ unsigned int BSTArray_Add_BSScriptInternalVirtualMachine(Object* apThis, unsigne
 	}
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSScriptInternalVirtualMachine
 

@@ -552,17 +552,14 @@ void ScopeMenu::OnEnteringFade()
     Object4* value6;
     ImageSpaceModifierInstance* value10;
     void* value5;
-    void* result2;
-    void* result5;
     void* result6;
-    void* result7;
     void* result = IMenu_SetMenuCanBeVisible(this, true);
     if (0 != bWasIn3rdPerson)
     {
-        result2 = PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
+        PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     }
-    void* result3 = TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
-    void* result4 = Actor_GetCurrentWeapon(pPlayer, &weapon, BGSEquipIndex_DEFAULT);
+    TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
+    Actor_GetCurrentWeapon(pPlayer, &weapon, BGSEquipIndex_DEFAULT);
     if (weapon.pObject != 0)
     {
         if (weapon.spInstanceData != 0)
@@ -580,7 +577,7 @@ void ScopeMenu::OnEnteringFade()
 L_82:
     if ((spImageSpaceMod_m_pObject == 0 && value6 != 0) && value6->m38 != 0)
     {
-        result5 = ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(value6->m38);
+        ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(value6->m38);
         result6 = ImageSpaceModifierInstanceForm_Trigger(value6->m38, 1.0f, 0);
         if (spImageSpaceMod_m_pObject != result6)
         {
@@ -597,7 +594,7 @@ L_82:
                 long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    result7 = value10->DeleteThis();
+                    value10->DeleteThis();
                 }
             }
         }

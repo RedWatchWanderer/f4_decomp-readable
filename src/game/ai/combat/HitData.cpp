@@ -1745,13 +1745,10 @@ uint32_t HitData_lambda_591cfa57_operator_call(lambda_591cfa57* self, TESForm* a
 {
     if (apwForm != 0) {
         if (static_cast<uint32_t>(auiValue) != 0) {
-            const uint8_t value1 = apwForm->cFormType;
-            if (value1 == 12) {
-                const uint64_t value2 = reinterpret_cast<uint64_t>(self->afDamageMultiplier);
-                const uint64_t value3 = reinterpret_cast<uint64_t>(self->apTarget);
+            if (apwForm->cFormType == 12) {
                 const uint64_t taskQueueInterface = TaskQueueInterface_pInstance;
-                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
-                const float value6 = *reinterpret_cast<const float*>(value2);
+                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self->apTarget);
+                const float value6 = *reinterpret_cast<const float*>(self->afDamageMultiplier);
                 const uint64_t value7 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(apwForm) + 0x20);
                 TaskQueueInterface_QueueUpdateDestructibleObject(taskQueueInterface, value5, (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(static_cast<uint32_t>(auiValue)))) * value6), value7, 0);
                 return BSContainer::Continue;

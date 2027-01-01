@@ -6915,12 +6915,9 @@ void AIProcess_SetFurnitureEntryPosition(uint64_t self, uint64_t arPoint)
 {
     const uint64_t middleHighProcess = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (middleHighProcess != 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arPoint);
-        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xdc) = value2;
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
-        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xe0) = value4;
-        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
-        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xe4) = value6;
+        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xdc) = *reinterpret_cast<const uint32_t*>(arPoint);
+        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xe0) = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
+        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xe4) = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
     }
 }
 
@@ -7542,11 +7539,9 @@ void AIProcess_SetCurrentFurnitureToOccupied(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value1 != 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x3a4);
-        *reinterpret_cast<uint32_t*>(value1 + 0x3a8) = value2;
+        *reinterpret_cast<uint32_t*>(value1 + 0x3a8) = *reinterpret_cast<const uint32_t*>(value1 + 0x3a4);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4 + 0x478);
-        *reinterpret_cast<uint32_t*>(value4 + 0x47c) = value5;
+        *reinterpret_cast<uint32_t*>(value4 + 0x47c) = *reinterpret_cast<const uint32_t*>(value4 + 0x478);
     }
 }
 
@@ -7666,12 +7661,9 @@ void AIProcess_SetHorseMountEntryPosition(uint64_t self, uint64_t arPoint)
 {
     const uint64_t middleHighProcess = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (middleHighProcess != 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arPoint);
-        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xd0) = value2;
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
-        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xd4) = value4;
-        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
-        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xd8) = value6;
+        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xd0) = *reinterpret_cast<const uint32_t*>(arPoint);
+        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xd4) = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
+        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xd8) = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
     }
 }
 
@@ -7743,8 +7735,7 @@ void AIProcess_ModTorchEvalTimer(AIProcess* self)
     const uint64_t middleHighProcess = reinterpret_cast<uint64_t>(self->pMiddleHigh);
     if (middleHighProcess != 0) {
         const float torchEvalTimer = *reinterpret_cast<const float*>(middleHighProcess + 0x444);
-        const float value3 = appTimer_fDelta;
-        *reinterpret_cast<float*>(middleHighProcess + 0x444) = (torchEvalTimer - value3);
+        *reinterpret_cast<float*>(middleHighProcess + 0x444) = (torchEvalTimer - appTimer_fDelta);
     }
 }
 }   // namespace ns_AIProcess_ModTorchEvalTimer
@@ -10911,15 +10902,12 @@ void AIProcess_SetWeaponIdleSound(uint64_t self, uint64_t aEquipIndex, uint64_t 
     const uint64_t callResult231 = AIProcess_GetEquippedWeaponData(self, aEquipIndex, reinterpret_cast<uintptr_t>(&spequippedWeaponData), arg4);
     const uint64_t value281 = spequippedWeaponData;
     if (static_cast<uint8_t>(callResult231) != 0) {
-        const uint64_t value371 = *reinterpret_cast<const uint64_t*>(ahSound);
-        *reinterpret_cast<uint64_t*>(value281 + 0x70) = value371;
+        *reinterpret_cast<uint64_t*>(value281 + 0x70) = *reinterpret_cast<const uint64_t*>(ahSound);
     }
     if (value281 != 0) {
         const uint32_t atomicValue491 = reinterpret_cast<std::atomic<uint32_t>*>(value281 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue491 == 0) {
-            const uint64_t value551 = spequippedWeaponData;
-            const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value551);
-            reinterpret_cast<NiRefObject*>(value551)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(spequippedWeaponData)->DeleteThis();
         }
     }
 }
@@ -14154,8 +14142,7 @@ void AIProcess_StartDeferredKillTimer(AIProcess* self)
     if (deferredKill <= 0) {
         return;
     }
-    const float value3 = fBetaDeferredKillTimer_uValue_str;
-    *reinterpret_cast<float*>(middleHighProcess + 0x454) = value3;
+    *reinterpret_cast<float*>(middleHighProcess + 0x454) = fBetaDeferredKillTimer_uValue_str;
 }
 }   // namespace ns_AIProcess_StartDeferredKillTimer
 
@@ -17293,8 +17280,7 @@ uint32_t AIProcess_MiddleHigh_lambda_78bb82ff_operator_call(lambda_78bb82ff* sel
     BSTObjectArena_SubgraphIdentifier* value1 = self->identifiersToSaveDataFor;
     const uint64_t callResult1 = BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(value1);
     if (callResult1 != 0) {
-        const uint64_t value3 = arIdentifier->ulIdentifier;
-        *reinterpret_cast<uint64_t*>(callResult1) = value3;
+        *reinterpret_cast<uint64_t*>(callResult1) = arIdentifier->ulIdentifier;
         return BSContainer::Continue;
     }
     return BSContainer::Continue;
@@ -17828,8 +17814,7 @@ unsigned int MagicSystem_CheckEffectFlares(unsigned __int64);
 unsigned int AIProcess_MiddleHigh_lambda_d9fb5679_operator_call(Object* apThis, Arg1* arspEffect)
 {
 	unsigned __int64 r0 = ActiveEffect_QEffectSetting(arspEffect->pPtr);
-	unsigned __int64 v0 = r0;
-	unsigned int etype = MagicSystem_CheckEffectFlares(v0);
+	unsigned int etype = MagicSystem_CheckEffectFlares(r0);
 	apThis->uiflags->u0 |= etype;
 	return BSContainer::Continue;
 }

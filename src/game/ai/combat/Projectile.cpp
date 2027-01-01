@@ -345,7 +345,6 @@ void Projectile_ImpactData_dtor(const ImpactData* typed1)
     if (oldClosestBone != 0) {
         const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldClosestBone)->value));
         if (atomicValue371 == 0) {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(oldClosestBone);
             reinterpret_cast<NiRefObject*>(oldClosestBone)->DeleteThis();
         }
     }
@@ -353,7 +352,6 @@ void Projectile_ImpactData_dtor(const ImpactData* typed1)
     if (oldColObj != 0) {
         const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldColObj)->value));
         if (atomicValue581 == 0) {
-            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(oldColObj);
             reinterpret_cast<DispatchInterface_43*>(oldColObj)->DeleteThis();
         }
     }

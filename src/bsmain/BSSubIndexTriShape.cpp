@@ -29,8 +29,7 @@ public:
 void BSSubIndexTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     BSTriShape_CopyMembers();
-    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(self + 0x170);
-    const uint64_t callResult281 = NiObject_Clone(value211);
+    const uint64_t callResult281 = NiObject_Clone(*reinterpret_cast<const uint64_t*>(self + 0x170));
     const uint64_t oldSegmentData = *reinterpret_cast<const uint64_t*>(pkDest + 0x170);
     if (oldSegmentData != callResult281) {
         if (callResult281 != 0) {
@@ -40,7 +39,6 @@ void BSSubIndexTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
         if (oldSegmentData != 0) {
             const uint32_t atomicValue661 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldSegmentData)->value));
             if (atomicValue661 == 0) {
-                const uint64_t value721 = *reinterpret_cast<const uint64_t*>(oldSegmentData);
                 reinterpret_cast<DispatchInterface_4b*>(oldSegmentData)->DeleteThis();
                 return;
             } else {
@@ -629,7 +627,6 @@ void BSSubIndexTriShape::SetCustomIndexBuffer(unsigned int aNewNumCustomIndices,
 	}
 	pCustomIndexBuffer = arNewCustomIndexBuffer;
 	unsigned __int64 indexBuffer = BSGraphics_Renderer_IncRef_IndexBuffer(BSGraphics_gRenderer, arNewCustomIndexBuffer);
-	unsigned __int64 v1 = indexBuffer;
 	uiNumCustomIndices = aNewNumCustomIndices;
 }
 }   // namespace ns_BSSubIndexTriShape_SetCustomIndexBuffer

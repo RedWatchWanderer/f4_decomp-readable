@@ -4542,15 +4542,13 @@ bool CombatUtilities::IsOffensiveItem(const BGSObjectInstance& arItem)
 uint8_t CombatUtilities_IsSecondaryItem(layout::BGSObjectInstance* arItem)
 {
     uint8_t result;
-    TESForm* value1 = arItem->pObject;
-    const uint8_t value31 = value1->cFormType;
-    if (value31 == 0x2b) {
+    if (arItem->pObject->cFormType == 0x2b) {
         TBO_InstanceData* instanceData = arItem->spInstanceData.pPtr;
         if (instanceData != 0) {
             const uint32_t value181 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(instanceData) + 0x110);
             result = (static_cast<uint8_t>((value181 >> 0x17)) & 1);
         } else {
-            const uint32_t value301 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value1) + 0x2a8);
+            const uint32_t value301 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(arItem->pObject) + 0x2a8);
             result = (static_cast<uint8_t>((value301 >> 0x17)) & 1);
         }
     } else {

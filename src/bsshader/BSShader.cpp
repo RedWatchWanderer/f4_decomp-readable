@@ -1144,14 +1144,11 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
 {
     __int64 vertexShaderMapTable;
     __int64 v1006;
-    __int64 v1007;
     __int64 v1008;
     __int64 v1009;
     unsigned int vertexShaderMapSize;
     __int64 v1011;
     __int64 v1012;
-    __int64 v1013;
-    __int64 v1014;
     __int64 v1015;
     __int64 v1016;
     unsigned char v1017;
@@ -1161,7 +1158,6 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     __int64 v1021;
     __int64 v1022;
     __int64 v1023;
-    __int64 v1024;
     __int64 v1025;
     __int64 domainShaderMapTable;
     unsigned int domainShaderMapSize;
@@ -1192,18 +1188,15 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     uint64_t dsFound;
     vertexShaderMapTable = *(__int64*)((char*)(self) + 72);
     v1006 = (unsigned int)0;
-    v1007 = self;
     v1008 = auiDsID;
     v1009 = (unsigned int)(v1006);
     hsFound = v1006;
     dsFound = v1006;
     if (vertexShaderMapTable != (__int64)0) {
-        vertexShaderMapSize = (unsigned int)(*(int*)((char*)(v1007) + 44));
+        vertexShaderMapSize = (unsigned int)(*(int*)((char*)(self) + 44));
         v1011 = auiVsID;
         v1012 = vertexShaderMapSize - (unsigned int)1;
-        v1013 = v1012 & v1011;
-        v1014 = v1013 << (unsigned char)4;
-        v1015 = v1014 + vertexShaderMapTable;
+        v1015 = ((v1012 & v1011) << (unsigned char)4) + vertexShaderMapTable;
         if (v1015 != (__int64)0) {
             if (*(__int64*)((char*)(v1015) + 8) != v1009) {
                 LocalL:;
@@ -1211,7 +1204,7 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
                 if (*(int*)((char*)(v1016)) != (int)(auiVsID)) {
                     v1015 = *(__int64*)((char*)(v1015) + 8);
                     if (v1015 != (__int64)0) {
-                        if (v1015 != *(__int64*)((char*)(v1007) + 56)) goto LocalL;
+                        if (v1015 != *(__int64*)((char*)(self) + 56)) goto LocalL;
                     }
                 } else {
                     v1009 = v1015;
@@ -1227,15 +1220,14 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
         v1018 = *(__int64*)BSShader_pCurrentVertexShader;
     }
     if (auiHsID != (unsigned int)0) {
-        hullShaderMapTable = *(__int64*)((char*)(v1007) + 120);
+        hullShaderMapTable = *(__int64*)((char*)(self) + 120);
         if (hullShaderMapTable != (__int64)0) {
-            hullShaderMapSize = (unsigned int)(*(int*)((char*)(v1007) + 92));
+            hullShaderMapSize = (unsigned int)(*(int*)((char*)(self) + 92));
             v1021 = auiHsID;
             v1022 = hullShaderMapSize - (unsigned int)1;
             v1023 = v1022 & v1021;
             t11 = v1023 << 1;
-            v1024 = v1023 + t11;
-            t12 = v1024 << 3;
+            t12 = (v1023 + t11) << 3;
             v1009 = hullShaderMapTable + t12;
             if (v1009 != (__int64)0) {
                 if (*(__int64*)((char*)(v1009) + 16) != v1006) {
@@ -1246,7 +1238,7 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
                     }
                     v1009 = *(__int64*)((char*)(v1009) + 16);
                     if (v1009 != (__int64)0) {
-                        if (v1009 != *(__int64*)((char*)(v1007) + 104)) goto LType;
+                        if (v1009 != *(__int64*)((char*)(self) + 104)) goto LType;
                     }
                 }
             }
@@ -1256,9 +1248,9 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     v1025 = *(__int64*)BSShader_pCurrentHullShader;
     L142891e7f:;
     if ((unsigned int)(v1008) != (unsigned int)0) {
-        domainShaderMapTable = *(__int64*)((char*)(v1007) + 168);
+        domainShaderMapTable = *(__int64*)((char*)(self) + 168);
         if (domainShaderMapTable != (__int64)0) {
-            domainShaderMapSize = (unsigned int)(*(int*)((char*)(v1007) + 140));
+            domainShaderMapSize = (unsigned int)(*(int*)((char*)(self) + 140));
             v1028 = domainShaderMapSize - (unsigned int)1;
             v1029 = v1028 & v1008;
             t20 = v1029 << 1;
@@ -1274,7 +1266,7 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
                     }
                     v1009 = *(__int64*)((char*)(v1009) + 16);
                     if (v1009 != (__int64)0) {
-                        if (v1009 != *(__int64*)((char*)(v1007) + 152)) goto L142891eb0;
+                        if (v1009 != *(__int64*)((char*)(self) + 152)) goto L142891eb0;
                     }
                 }
             }
@@ -1283,9 +1275,9 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     L142891eca:;
     v1031 = *(__int64*)BSShader_pCurrentDomainShader;
     L142891ed1:;
-    pixelShaderMapTable = *(__int64*)((char*)(v1007) + 216);
+    pixelShaderMapTable = *(__int64*)((char*)(self) + 216);
     if (pixelShaderMapTable == (__int64)0) goto L142891f4a;
-    pixelShaderMapSize = (unsigned int)(*(int*)((char*)(v1007) + 188));
+    pixelShaderMapSize = (unsigned int)(*(int*)((char*)(self) + 188));
     v1035 = (unsigned int)((int)(auiPsID));
     v1036 = pixelShaderMapSize - (unsigned int)1;
     v1037 = v1036 & v1035;
@@ -1298,7 +1290,7 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
         if (*(int*)((char*)(v1039)) == (int)((unsigned int)(v1035))) goto L142891f47;
         v1009 = *(__int64*)((char*)(v1009) + 8);
         if (v1009 == (__int64)0) break;
-    } while (v1009 != *(__int64*)((char*)(v1007) + 200));
+    } while (v1009 != *(__int64*)((char*)(self) + 200));
     goto L142891f4a;
     L142891f1c:;
     if (hsFound > (uint64_t)0) {

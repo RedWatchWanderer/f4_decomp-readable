@@ -696,32 +696,19 @@ layout::PipboyPrimitiveValue_unsigned_int* PipboyObject_GetMember_PipboyPrimitiv
 
 int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent, __int64 a2)
 {
-    __int64 v1004;
-    __int64 v1005;
     const TESBoundObject* v1006;
     __int64 v1007;
     unsigned int v1008;
     bool isStimpak;
     __int64 v1010;
     unsigned char v1011;
-    unsigned int v1012;
-    __int64 v1015;
     __int64 player;
-    __int64 v1030;
     __int64 inventoryObjectCount;
     __int64 v1044;
-    __int64 v1045;
     __int64 sinksBuffer;
     unsigned int v1059;
     layout::PipboyPrimitiveValue_unsigned_int* pipboyInventoryData;
-    __int64 v1073;
-    layout::PipboyPrimitiveValue_unsigned_int* v1074;
-    __int64 v1088;
-    unsigned int v1104;
-    unsigned int v1106;
-    v1004 = *(__int64*)pPlayer;
-    v1005 = self;
-    if ((__int64)arEvent->pEquipper == v1004) {
+    if ((__int64)arEvent->pEquipper == *(__int64*)pPlayer) {
         v1006 = arEvent->pItem;
         if (v1006 != (__int64)0) {
             v1007 = *(__int64*)StimpakObject_pForm;
@@ -747,39 +734,30 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
             LCopy:;
             if (isStimpak == (unsigned char)0) {
                 if (v1011 == (unsigned char)0) {
-                    v1012 = (unsigned int)0;
-                    return (int)(v1012);
+                    return (int)(0);
                 }
             }
-            v1015 = self + (__int64)(-184);
-            PipboyDataGroup_LockDataGroup(v1015);
+            PipboyDataGroup_LockDataGroup(self + (__int64)(-184));
             player = *(__int64*)pPlayer;
             if (isStimpak != (unsigned char)0) {
-                v1030 = *(__int64*)StimpakObject_pForm;
-                inventoryObjectCount = TESObjectREFR_GetInventoryObjectCount(player, v1030);
+                inventoryObjectCount = TESObjectREFR_GetInventoryObjectCount(player, *(__int64*)StimpakObject_pForm);
                 v1044 = (__int64)PipboyStatsData_StimpakCountKeySC;
             } else {
-                v1045 = *(__int64*)RadAwayObject_pForm;
-                inventoryObjectCount = TESObjectREFR_GetInventoryObjectCount(player, v1045);
+                inventoryObjectCount = TESObjectREFR_GetInventoryObjectCount(player, *(__int64*)RadAwayObject_pForm);
                 v1044 = (__int64)PipboyStatsData_RadawayCountKeySC;
             }
-            sinksBuffer = *(__int64*)((char*)(v1005) + 16);
+            sinksBuffer = *(__int64*)((char*)(self) + 16);
             v1059 = (unsigned int)(inventoryObjectCount) + (unsigned int)(-1);
             pipboyInventoryData = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(sinksBuffer, v1044);
             if ((int)pipboyInventoryData->Value != (int)(v1059)) {
-                v1073 = *(__int64*)((char*)(pipboyInventoryData));
-                v1074 = pipboyInventoryData;
                 pipboyInventoryData->Value = (int)(v1059);
-                ((vc0*)(v1074))->OnValueChanged();
+                ((vc0*)(pipboyInventoryData))->OnValueChanged();
             }
-            v1088 = v1005 + (__int64)(-184);
-            PipboyDataGroup_UnlockDataGroup(v1088);
-            v1104 = (unsigned int)0;
-            return (int)(v1104);
+            PipboyDataGroup_UnlockDataGroup(self + (__int64)(-184));
+            return (int)(0);
         }
     }
-    v1106 = (unsigned int)0;
-    return (int)(v1106);
+    return (int)(0);
 }
 }   // namespace ns_PipboyStatsData_ProcessEvent_ActorItemEquipped
 
@@ -1823,15 +1801,12 @@ EffectSetting* ActiveEffect_QEffectSetting(unsigned __int64);
 unsigned char nsPipboyStatsData_ShouldStoreEffectData(Object* arspEffect)
 {
 	unsigned int effectIconID = nsPipboyStatsData_GetEffectIconID();
-	unsigned __int64 v0 = arspEffect->pPtr;
-	unsigned int v1 = effectIconID;
-	if (v0)
+	if (arspEffect->pPtr)
 	{
-	EffectSetting* effectSetting = ActiveEffect_QEffectSetting(v0);
-	EffectSetting* v2 = effectSetting;
+	EffectSetting* effectSetting = ActiveEffect_QEffectSetting(arspEffect->pPtr);
 	if (!((unsigned char)(effectSetting->data_iFlags >> 0xf) & 1))
 	{
-	if (v1 != 0x3b)
+	if (effectIconID != 0x3b)
 	{
 	return 1;
 	}

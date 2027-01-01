@@ -1507,10 +1507,8 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 uint64_t CombatBehaviorController_GetCurrentCombatController()
 {
-    const uint64_t value241 = CombatBehaviorController_pCurrentThread;
-    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value241 + 0x158);
-    const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value281 + 0x68);
-    return value351;
+    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(CombatBehaviorController_pCurrentThread + 0x158);
+    return *reinterpret_cast<const uint64_t*>(value281 + 0x68);
 }
 }   // namespace ns_CombatBehaviorController_GetCurrentCombatController
 
@@ -2867,8 +2865,7 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 bool CombatBehaviorController_QUpdating()
 {
-    const uint64_t value261 = CombatBehaviorController_pCurrentThread;
-    return value261 != static_cast<uint64_t>(0);
+    return CombatBehaviorController_pCurrentThread != static_cast<uint64_t>(0);
 }
 
 // @f4 0x1410c2d10  bscore/BSTScatterTable.h:1616

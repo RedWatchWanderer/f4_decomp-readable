@@ -1354,7 +1354,6 @@ unsigned __int64 BSTSmartPointer_operator_assign_BSFile(void*);
 void BSFile_SetPageCache(BSFile* apThis, void*, unsigned char aBasePageOffset)
 {
 	unsigned __int64 k1982 = BSTSmartPointer_operator_assign_BSFile(&apThis->k198);
-	unsigned __int64 v0 = k1982;
 	apThis->BasePageOffset = aBasePageOffset;
 }
 }   // namespace ns_BSFile_SetPageCache

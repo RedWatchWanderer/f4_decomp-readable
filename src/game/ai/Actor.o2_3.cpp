@@ -4754,12 +4754,10 @@ void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 char* FindActorsToRespondToCrimeinHighListVisitor_ctor(char* self, char* arOutActorArray, char* arCrime)
 {
     *reinterpret_cast<char**>(self) = arOutActorArray;
-    uint32_t v1 = *reinterpret_cast<uint32_t*>((arCrime + 0xC));
-    uint32_t l30 = v1;
+    uint32_t l30 = *reinterpret_cast<uint32_t*>((arCrime + 0xC));
     *reinterpret_cast<char**>((self + 0x8)) = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&l30, (self + 0x8));
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((arCrime + 0x8));
-    l30 = v3;
+    l30 = *reinterpret_cast<uint32_t*>((arCrime + 0x8));
     *reinterpret_cast<char**>((self + 0x10)) = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&l30, (self + 0x10));
     return self;
@@ -4772,8 +4770,7 @@ void InventoryInterface_Handle_ConstructHandle(char*, uint32_t*, unsigned int);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* self, char* ahItemOwner, unsigned int auiInventoryIndex)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
-    uint32_t    out1 = value1;
+    uint32_t    out1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
     InventoryInterface_Handle_ConstructHandle(self, &out1, auiInventoryIndex);
     return self;
 }
@@ -7628,8 +7625,7 @@ unsigned char AddLevItemToActor(unsigned __int64, unsigned __int64);
 unsigned int DeathItemAdder_operator_call(Object* apThis, unsigned __int64 arRefAlias)
 {
 	unsigned __int64 deathItem = BGSRefAlias_GetDeathItem(arRefAlias);
-	unsigned __int64 v0 = deathItem;
-	unsigned char r1 = AddLevItemToActor(v0, apThis->rActor);
+	unsigned char r1 = AddLevItemToActor(deathItem, apThis->rActor);
 	apThis->bAdded |= r1;
 	return BSContainer::Continue;
 }

@@ -576,10 +576,9 @@ unsigned char BSNavmeshInfo_GetNavMesh_BSTSmartPointer(unsigned __int64, BSTSmar
 
 unsigned char CombatCoverEdge::GetNavMesh(BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>& arspRetNavmesh)
 {
-	unsigned __int64 v0 = hEdge_pNavMeshInfo;
-	if (v0)
+	if (hEdge_pNavMeshInfo)
 	{
-	unsigned char bSTSmartPointer = BSNavmeshInfo_GetNavMesh_BSTSmartPointer(v0, arspRetNavmesh);
+	unsigned char bSTSmartPointer = BSNavmeshInfo_GetNavMesh_BSTSmartPointer(hEdge_pNavMeshInfo, arspRetNavmesh);
 	unsigned __int64 v1 = bSTSmartPointer;
 	if ((unsigned char)v1)
 	{
@@ -1781,15 +1780,14 @@ public:
 
 void CombatCoverSearch_StartedSearch(CombatCoverSearch* self)
 {
-    CombatCoverSearchResult* value1 = self->pCoverSearchResult;
-    if (value1 == 0) {
+    if (self->pCoverSearchResult == 0) {
         return;
     }
-    CombatCoverLocation* value2 = value1->spCoverLocation.m_pObject;
+    CombatCoverLocation* value2 = self->pCoverSearchResult->spCoverLocation.m_pObject;
     if (value2 == 0) {
         return;
     }
-    value1->spCoverLocation.m_pObject = nullptr;
+    self->pCoverSearchResult->spCoverLocation.m_pObject = nullptr;
     const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(&value2->m_uiRefCount)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return;
@@ -5302,8 +5300,7 @@ void CombatCoverSearchDebugData_LoadGame(CombatCoverSearchDebugData* apArg1, BGS
         CombatPathingSearchArea* value12 = apArg1->spSearchArea;
         if (result6)
         {
-            void* value11 = apArg1->spSearchArea;
-            value12 = (CombatPathingSearchArea*)value11;
+            value12 = (CombatPathingSearchArea*)apArg1->spSearchArea;
             _InterlockedIncrement((long*)&result6->m_uiRefCount);
         }
         apArg1->spSearchArea = (CombatPathingSearchArea*)result6;
@@ -8482,17 +8479,13 @@ uint8_t BSPathingStreamRead_Read_BSNavmeshEdgeHandle(uint64_t self, uint64_t arR
     const uint32_t value4 = outputValue1;
     if (value4 != 0) {
         const uint64_t instanceS = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(instanceS);
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(instanceS)->GetNavmeshInfo(value4);
         *reinterpret_cast<uint64_t*>(arRetVal) = callResult2;
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(arRetVal + 0x8);
-        const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<DispatchInterface_5b*>(self)->DoRead(arRetVal + 0x10);
         return 1;
     }
     *reinterpret_cast<uint64_t*>(arRetVal) = 0;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(arRetVal + 0x8);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(self)->DoRead(arRetVal + 0x10);
     return 1;
@@ -8543,15 +8536,12 @@ uint8_t BSPathingStreamRead_Read_BSNavmeshTriHandle(uint64_t self, BSNavmeshTriH
     const uint32_t value4 = outputValue1;
     if (value4 != 0) {
         const uint64_t instanceS = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(instanceS);
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(instanceS)->GetNavmeshInfo(value4);
         arRetVal->pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(callResult2);
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(reinterpret_cast<uint64_t>(arRetVal) + 0x8);
         return 1;
     }
     arRetVal->pNavMeshInfo = nullptr;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(reinterpret_cast<uint64_t>(arRetVal) + 0x8);
     return 1;
 }

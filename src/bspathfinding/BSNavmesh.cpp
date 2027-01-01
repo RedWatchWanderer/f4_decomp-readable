@@ -5608,9 +5608,7 @@ uint64_t BSNavmeshObstacleCutter_CutNavmesh(BSNavmeshObstacleCutter*, BSNavmesh*
 
 uint32_t BSNavmesh_lambda_979a66ba_operator_call(lambda_979a66ba* self, uint64_t arPtr)
 {
-    BSNavmesh* value1 = self->__this;
-    BSNavmeshObstacleCutter* value2 = self->cutter;
-    BSNavmeshObstacleCutter_CutNavmesh(value2, value1, arPtr, 1, 1);
+    BSNavmeshObstacleCutter_CutNavmesh(self->cutter, self->__this, arPtr, 1, 1);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSNavmesh_lambda_979a66ba_operator_call
@@ -10660,16 +10658,11 @@ public:
 
 uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Write(uint64_t arStream, BSNavmeshWaypoint* arVal)
 {
-    const float value2 = arVal->Position.x;
-    reinterpret_cast<DispatchInterface_17*>(arStream)->DoWrite(value2);
-    const float value5 = arVal->Position.y;
-    reinterpret_cast<DispatchInterface_25*>(arStream)->DoWrite(value5);
-    const float value8 = arVal->Position.z;
-    reinterpret_cast<DispatchInterface_33*>(arStream)->DoWrite(value8);
-    const uint16_t value11 = arVal->usTriangleIndex;
-    reinterpret_cast<DispatchInterface_40*>(arStream)->DoWrite(static_cast<uint32_t>(value11));
-    const uint32_t value14 = arVal->uiFlags;
-    reinterpret_cast<DispatchInterface_4c*>(arStream)->DoWrite(value14);
+    reinterpret_cast<DispatchInterface_17*>(arStream)->DoWrite(arVal->Position.x);
+    reinterpret_cast<DispatchInterface_25*>(arStream)->DoWrite(arVal->Position.y);
+    reinterpret_cast<DispatchInterface_33*>(arStream)->DoWrite(arVal->Position.z);
+    reinterpret_cast<DispatchInterface_40*>(arStream)->DoWrite(static_cast<uint32_t>(arVal->usTriangleIndex));
+    reinterpret_cast<DispatchInterface_4c*>(arStream)->DoWrite(arVal->uiFlags);
     return 1;
 }
 

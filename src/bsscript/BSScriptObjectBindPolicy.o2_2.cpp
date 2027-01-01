@@ -54,17 +54,13 @@ void BSTScatterTableKernel_ConstructEntry_MergedBoundScript(BSTScatterTableEntry
 {
     if (apEntry != 0) {
         BSFixedString_ctor_2(reinterpret_cast<uint64_t>(apEntry), aKey);
-        layout::BSScript_BoundScript* value371 = aValue->pkChildScript.pPtr;
-        apEntry->Value.pkChildScript.pPtr = value371;
-        layout::BSScript_BoundScript* value441 = aValue->pkChildScript.pPtr;
-        if (value441 != 0) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value441)->value);
+        apEntry->Value.pkChildScript.pPtr = aValue->pkChildScript.pPtr;
+        if (aValue->pkChildScript.pPtr != 0) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(aValue->pkChildScript.pPtr)->value);
         }
-        layout::BSScript_BoundScript* value551 = aValue->pkParentScript.pPtr;
-        apEntry->Value.pkParentScript.pPtr = value551;
-        layout::BSScript_BoundScript* value631 = aValue->pkParentScript.pPtr;
-        if (value631 != 0) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value631)->value);
+        apEntry->Value.pkParentScript.pPtr = aValue->pkParentScript.pPtr;
+        if (aValue->pkParentScript.pPtr != 0) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(aValue->pkParentScript.pPtr)->value);
         }
         apEntry->pNext = reinterpret_cast<BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript*>(apNext);
     }

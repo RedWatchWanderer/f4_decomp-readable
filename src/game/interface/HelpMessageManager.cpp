@@ -789,8 +789,7 @@ uint32_t HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage(int64_t
 {
   int64_t index2;
 
-  uint32_t *value1 = (uint32_t *)(self + 0x40);
-  SpinLockGuard guard((BSSpinLock *)(value1));
+  SpinLockGuard guard((BSSpinLock *)(self + 0x40));
   uint32_t activeArray_iSize = ((fields::HelpMessageManager *)self)->ActiveArray_iSize;
   uint32_t result = 0xffffffff;
   uint32_t index = 0;

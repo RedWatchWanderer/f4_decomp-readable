@@ -1805,8 +1805,7 @@ void bhkCharProxyController_SetWorldImpl(uint64_t self, uint64_t apNewWorld)
         return;
     } else {
         if (callResult391 != 0) {
-            const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x470);
-            hknpBSCharacterProxy_clearOverlappingTriggers(value551);
+            hknpBSCharacterProxy_clearOverlappingTriggers(*reinterpret_cast<const uint64_t*>(self + 0x470));
             const uint64_t value671 = *reinterpret_cast<const uint64_t*>(self);
             (*reinterpret_cast<const MemberCallback_49*>(value671 + 0x178))(self);
         }
@@ -1832,8 +1831,7 @@ uint64_t bhkCharProxyController_GetWorldImpl(uint64_t self)
     uint32_t outputValue1;
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
     (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x208))(self, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value231 = outputValue1;
-    if (value231 != 0x7fffffff) {
+    if (outputValue1 != 0x7fffffff) {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value331 + 0x210))(self);
         const uint32_t value451 = *reinterpret_cast<const uint32_t*>(callResult391 + 0x6c);
@@ -1843,8 +1841,7 @@ uint64_t bhkCharProxyController_GetWorldImpl(uint64_t self)
                 const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
                 const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x38);
                 if (value711 != 0) {
-                    const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
-                    return value801;
+                    return *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
                 } else {
                     return static_cast<uint64_t>(0);
                 }
@@ -1855,8 +1852,7 @@ uint64_t bhkCharProxyController_GetWorldImpl(uint64_t self)
             const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x38);
             if (value711 != 0) {
-                const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
-                return value801;
+                return *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
             } else {
                 return static_cast<uint64_t>(0);
             }

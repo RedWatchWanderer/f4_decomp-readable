@@ -12229,17 +12229,13 @@ struct InterlockedWord4At0 {
 uint64_t BSTScatterTableEntry_ctor_MergedBoundScript(BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* self, uint64_t apNext, uint64_t aKey, layout::BSScript_MergedBoundScript* aValue)
 {
     BSFixedString_ctor_2(reinterpret_cast<uint64_t>(self), aKey);
-    layout::BSScript_BoundScript* value321 = aValue->pkChildScript.pPtr;
-    self->Value.pkChildScript.pPtr = value321;
-    layout::BSScript_BoundScript* value391 = aValue->pkChildScript.pPtr;
-    if (value391 != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value391)->value);
+    self->Value.pkChildScript.pPtr = aValue->pkChildScript.pPtr;
+    if (aValue->pkChildScript.pPtr != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(aValue->pkChildScript.pPtr)->value);
     }
-    layout::BSScript_BoundScript* value501 = aValue->pkParentScript.pPtr;
-    self->Value.pkParentScript.pPtr = value501;
-    layout::BSScript_BoundScript* value581 = aValue->pkParentScript.pPtr;
-    if (value581 != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value581)->value);
+    self->Value.pkParentScript.pPtr = aValue->pkParentScript.pPtr;
+    if (aValue->pkParentScript.pPtr != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(aValue->pkParentScript.pPtr)->value);
     }
     self->pNext = reinterpret_cast<BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript*>(apNext);
     return reinterpret_cast<uint64_t>(self);
@@ -13129,10 +13125,9 @@ unsigned int BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScr
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->p0 = aValue->pkChildScript;
@@ -13149,7 +13144,7 @@ unsigned int BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScr
 	}
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScriptObjectBindPolicy
 

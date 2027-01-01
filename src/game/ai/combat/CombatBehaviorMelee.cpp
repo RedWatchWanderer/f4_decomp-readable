@@ -1216,9 +1216,8 @@ int CombatBehaviorMelee_lambda_c9021b2b_operator_call(Object3* apArg1, void* apA
             _InterlockedIncrement((long*)&apArg3->m_pObject->m_uiRefCount);
             value4 = value3;
         }
-        void* value5 = apArg1->__this;
         tmp2 = value4;
-        BSTArray_Add_CombatAttackData_BGSAttackData(value5, &tmp2);
+        BSTArray_Add_CombatAttackData_BGSAttackData(apArg1->__this, &tmp2);
         if ((1 & (uint8_t)(apArg3->m_pObject->Data_uiFlags >> 3)) != 0)
         {
             void* value9 = apArg3->m_pObject;

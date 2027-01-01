@@ -23,7 +23,6 @@ void amsg_exit(int);
 
 void pre_cpp_init(Tag)
 {
-    __int64 v1001;
     unsigned int v1015;
     unsigned int v1016;
     __int64 v1017;
@@ -31,9 +30,7 @@ void pre_cpp_init(Tag)
     __int64 v1019;
     __int64 v1020;
     unsigned int v1025;
-    unsigned int v1034;
-    v1001 = (__int64)RTC_Terminate;
-    atexit_atonexit(v1001);
+    atexit_atonexit((__int64)RTC_Terminate);
     v1015 = (unsigned int)(*(int*)newmode);
     v1016 = (unsigned int)(*(int*)dowildcard);
     *(int*)startinfo = (int)(v1015);
@@ -44,8 +41,7 @@ void pre_cpp_init(Tag)
     v1025 = ((int (*)(__int64, __int64, __int64, int, __int64))(*(__int64*)imp_getmainargs))(v1020, v1019, v1018, (int)(v1016), v1017);
     *(int*)argret = (int)(v1025);
     if ((int)(v1025) < 0) {
-        v1034 = (unsigned int)(8);
-        amsg_exit((int)(v1034));
+        amsg_exit((int)(8));
     }
     return;
 }

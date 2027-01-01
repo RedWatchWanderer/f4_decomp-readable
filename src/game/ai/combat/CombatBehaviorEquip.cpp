@@ -342,12 +342,10 @@ uint32_t CombatBehaviorEquipContext_GetEquipmentType(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value61 != 0) {
-        const uint64_t value401 = CombatBehaviorController_pCurrentThread;
-        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value401 + 0x158);
+        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(CombatBehaviorController_pCurrentThread + 0x158);
         const uint64_t value511 = *reinterpret_cast<const uint64_t*>(value441 + 0x68);
         const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value511 + 0x50);
-        const uint32_t value591 = *reinterpret_cast<const uint32_t*>(self);
-        const uint64_t callResult611 = CombatInventory_GetEquipSlot(value551, value591);
+        const uint64_t callResult611 = CombatInventory_GetEquipSlot(value551, *reinterpret_cast<const uint32_t*>(self));
         if (callResult611 != 0) {
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             const uint64_t callResult821 = CombatInventoryItemSlot_GetSlotIndex(value711 + 0x28, callResult611);

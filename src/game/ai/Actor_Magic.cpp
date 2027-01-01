@@ -6422,15 +6422,12 @@ uint64_t Actor_Magic_lambda_e732fd04_operator_call(lambda_e732fd04* self, uint64
         if (static_cast<uint32_t>(callResult271) == 0) {
             const uint64_t callResult431 = reinterpret_cast<EnchantmentItem*>(apEnch)->GetDelivery();
             if (static_cast<uint32_t>(callResult431) == 0) {
-                Actor* value531 = self->__this;
-                const uint64_t callResult601 = Actor_CanCastWornEnchantment(value531, apEnch);
-                const uint64_t value651 = reinterpret_cast<uint64_t>(self->bretval);
-                *reinterpret_cast<uint8_t*>(value651) = static_cast<uint8_t>(callResult601);
+                const uint64_t callResult601 = Actor_CanCastWornEnchantment(self->__this, apEnch);
+                *reinterpret_cast<uint8_t*>(self->bretval) = static_cast<uint8_t>(callResult601);
             }
         }
     }
-    const uint64_t value701 = reinterpret_cast<uint64_t>(self->bretval);
-    const uint8_t value801 = *reinterpret_cast<const uint8_t*>(value701);
+    const uint8_t value801 = *reinterpret_cast<const uint8_t*>(self->bretval);
     return static_cast<uint8_t>(value801 != static_cast<uint8_t>(0));
 }
 }   // namespace ns_Actor_Magic_lambda_e732fd04_operator_call
@@ -8467,10 +8464,9 @@ public:
 
 unsigned int Actor_Magic_lambda_794956d3_operator_call(Object* apThis, EquippedItem* arEquippedItem)
 {
-	TESForm* v0 = arEquippedItem->Item_pObject;
 	if (arEquippedItem->Item_pObject->cFormType == apThis->aeFormType->u0)
 	{
-	apThis->arFunctor->arFunctor->__this->ReloadWeapon(arEquippedItem, arEquippedItem->EquipIndex, v0);
+	apThis->arFunctor->arFunctor->__this->ReloadWeapon(arEquippedItem, arEquippedItem->EquipIndex, arEquippedItem->Item_pObject);
 	}
 	return BSContainer::Continue;
 }

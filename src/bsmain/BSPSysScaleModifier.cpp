@@ -41,7 +41,6 @@ void BSPSysScaleModifier_CopyMembers(uint64_t self, uint64_t pkDest)
         if (oldTableCurve != 0) {
             const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldTableCurve)->value));
             if (atomicValue521 == 0) {
-                const uint64_t value581 = *reinterpret_cast<const uint64_t*>(oldTableCurve);
                 reinterpret_cast<DispatchInterface_3d*>(oldTableCurve)->DeleteThis();
             }
         }

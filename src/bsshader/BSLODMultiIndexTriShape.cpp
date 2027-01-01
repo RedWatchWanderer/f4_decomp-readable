@@ -133,9 +133,7 @@ int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int aLodLevel, int auiMat
     unsigned int value6;
     unsigned int i;
     __int64 value8;
-    unsigned int value9;
     __int64 value10;
-    unsigned int value11;
     __int64 cursor;
     __int64 value12;
     __int64 count;
@@ -147,11 +145,9 @@ int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int aLodLevel, int auiMat
         i = value3;
         value8 = value3;
         if ((int)uiactiveindex >= 2) {
-            value9 = uiactiveindex - 2;
             value10 = (__int64)(unsigned int)auiMaterial + 126;
-            value11 = value9 >> 1;
             cursor = obj + (value10 << 2);
-            value12 = value11 + 1;
+            value12 = ((uiactiveindex - 2) >> 1) + 1;
             count = (unsigned int)value12;
             i = (unsigned int)value12 + (unsigned int)value12;
             value8 = value12 + value12;

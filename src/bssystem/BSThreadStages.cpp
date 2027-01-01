@@ -215,9 +215,7 @@ extern "C" __declspec(dllimport) void __stdcall ResetEvent(void*);
 
 void BSThreadStagesManager_ResetThreadStages()
 {
-    Object2* __restrict value7;
     auto t1 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8;
-    value7 = (Object2*)((t1)[uiThreadStageIndex]);
     if (0 != (((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[uiThreadStageIndex]))
     {
         auto t3 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8;

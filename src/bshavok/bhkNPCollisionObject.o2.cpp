@@ -682,8 +682,7 @@ bool bhkNPCollisionObject::GetLinearVelocity(hkVector4f& arLinVel)
         hknpBodyId* value4;
         if (spSystem != 0)
         {
-            hknpBodyId* result2 = bhkPhysicsSystem_GetBodyId(spSystem, &tmp, uiSystemBodyIdx);
-            value4 = result2;
+            value4 = bhkPhysicsSystem_GetBodyId(spSystem, &tmp, uiSystemBodyIdx);
         }
         else
         {
@@ -691,8 +690,7 @@ bool bhkNPCollisionObject::GetLinearVelocity(hkVector4f& arLinVel)
             value4 = (hknpBodyId*)&tmp;
         }
         int value5 = value4->m_value;
-        void* result3 = bhkPhysicsSystem_getWorld(spSystem);
-        Object3* bodyLinearVelocity = hknpWorld_getBodyLinearVelocity(result3, value5);
+        Object3* bodyLinearVelocity = hknpWorld_getBodyLinearVelocity(bhkPhysicsSystem_getWorld(spSystem), value5);
         arLinVel.m_quad = bodyLinearVelocity->m_quad;
         return true;
     }

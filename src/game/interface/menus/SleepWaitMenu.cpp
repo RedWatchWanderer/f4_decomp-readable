@@ -346,8 +346,7 @@ void BSTEventSource_HoursPassed_Event_Notify(char*, uint8_t*);
 void HoursPassed_NotifyOfHoursPassed(bool abSleeping)
 {
     uint8_t out1 = abSleeping;
-    char* result1 = HoursPassed_QEventSource();
-    BSTEventSource_HoursPassed_Event_Notify(result1, &out1);
+    BSTEventSource_HoursPassed_Event_Notify(HoursPassed_QEventSource(), &out1);
 }
 }   // namespace ns_HoursPassed_NotifyOfHoursPassed
 

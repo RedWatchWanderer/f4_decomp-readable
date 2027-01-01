@@ -176,17 +176,14 @@ void NVFlex_DebrisInstanceData_Read(uint64_t self, function* reader)
     if (value121 == 0) {
         std::_Xbad_function_call();
     } else {
-        const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value121);
         reinterpret_cast<DispatchInterface_23*>(value121)->_Do_call((self + 16));
         _Func_base_void* value381 = reader->_Impl;
         if (value381 != 0) {
-            const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
             reinterpret_cast<DispatchInterface_38*>(value381)->_Delete_this(reinterpret_cast<uint64_t>(value381) != reinterpret_cast<uint64_t>(reader));
             reader->_Impl = 0;
         }
         _Func_base_void* value671 = reader->_Impl;
         if (value671 != 0) {
-            const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value671);
             reinterpret_cast<DispatchInterface_55*>(value671)->_Delete_this(reinterpret_cast<uint64_t>(value671) != reinterpret_cast<uint64_t>(reader));
             reader->_Impl = 0;
         }
@@ -225,14 +222,12 @@ void NVFlex_DebrisInstanceData_DeleteThis(uint64_t self)
         NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(oldOwner, self);
         const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldOwner)->value));
         if (atomicValue441 == 0) {
-            const uint64_t value501 = *reinterpret_cast<const uint64_t*>(oldOwner);
             reinterpret_cast<NiRefObject*>(oldOwner)->DeleteThis();
             return;
         } else {
             return;
         }
     } else {
-        const uint64_t value651 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<DebrisInstanceData*>(self)->Invoke(1);
         return;
     }

@@ -234,12 +234,11 @@ void BGSCreatedObjectManager_DecrementRef(unsigned __int64, TESForm*);
 
 void BaseLoadedInventoryModel_dtor(BaseLoadedInventoryModel* apThis)
 {
-	TESBoundObject* v0 = apThis->pModelObj;
-	if (v0)
+	if (apThis->pModelObj)
 	{
-	if ((unsigned char)(v0->iFormFlags >> 0xe) & 1)
+	if ((unsigned char)(apThis->pModelObj->iFormFlags >> 0xe) & 1)
 	{
-	delete v0;
+	delete apThis->pModelObj;
 	}
 	}
 	NiAVObject* p102 = apThis->spModel;
@@ -473,7 +472,6 @@ void BSFixedString_dtor(uint8_t *);
 
 void Inventory3DManager_dtor(uint8_t *self)
 {
-    int *v2;
     uint8_t *_Src;
     int64_t *v5;
     int64_t *_Dst;
@@ -525,8 +523,7 @@ void Inventory3DManager_dtor(uint8_t *self)
     }
     uint64_t *oldLoadTask = *(uint64_t * *)&((fields::Inventory3DManager *)self)->spLoadTask_m_pObject;
     if (oldLoadTask != nullptr) {
-        v2 = (int *)(oldLoadTask + 6);
-        if (_InterlockedDecrement((long *)&*v2) == 0) {
+        if (_InterlockedDecrement((long *)&*(int *)(oldLoadTask + 6)) == 0) {
             delete (nsInventory3DManager::NewInventoryMenuItemLoadTask *)oldLoadTask;
         }
     }
@@ -2341,8 +2338,7 @@ void Inventory3DManager_QueueLoad3D(layout::Inventory3DManager* self, BGSInvento
     if (apItemBaseOverride != 0) {
         self->pItemBase = reinterpret_cast<TESForm*>(apItemBaseOverride);
     } else {
-        TESBoundObject* value2 = arItem->pObject;
-        self->pItemBase = reinterpret_cast<TESForm*>(value2);
+        self->pItemBase = reinterpret_cast<TESForm*>(arItem->pObject);
     }
     self->bQueueShowItem = true;
 }
@@ -2745,8 +2741,7 @@ addToTable:
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t Inventory3DManager_lambda_fd0cb865_operator_call(void* self, layout::NiPointer_NiAVObject* arspObj, char* apParent)
 {
-    NiAVObject* v2 = arspObj->m_pObject;
-    reinterpret_cast<NiNode*>(apParent)->DetachChild(v2);
+    reinterpret_cast<NiNode*>(apParent)->DetachChild(arspObj->m_pObject);
     return 1;
 }
 
@@ -3079,8 +3074,7 @@ add_entry:
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t Inventory3DManager_lambda_e25afece_operator_call(void* self, layout::NiPointer_NiAVObject* arspObj, char* apParent)
 {
-    NiAVObject* v2 = arspObj->m_pObject;
-    reinterpret_cast<NiNode*>(apParent)->DetachChild(v2);
+    reinterpret_cast<NiNode*>(apParent)->DetachChild(arspObj->m_pObject);
     return 1;
 }
 
@@ -6457,10 +6451,8 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(N
         void* value7 = sub->pBuffer;
         if (sub->m10 != 0)
         {
-            void* value3 = sub->pBuffer;
-            int value4 = sub->m10;
-            void* cur = value3;
-            unsigned __int64 cur2 = (unsigned int)value4;
+            void* cur = sub->pBuffer;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSFixedString_dtor(cur);
@@ -7906,9 +7898,7 @@ unsigned int BSTInterpolator_QFinished(BSTInterpolator* self) {
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Inventory3DManager_QInputEnabled(layout::Inventory3DManager* self)
 {
-    uint8_t value1 = self->DisableInputUserCount;
-    bool value2 = value1 == 0;
-    return value2;
+    return self->DisableInputUserCount == 0;
 }
 
 // @f4 0x141295810  bscore/BSTScatterTable.h:1615

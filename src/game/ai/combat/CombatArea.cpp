@@ -1326,7 +1326,6 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
         int value20 = apArg1->iActiveAreaIndex;
         Help_1(apSaveGameBuffer, value22, value19, value23, value20);
     }
-    void* __restrict value24 = apSaveGameBuffer->Buffer;
     (*(int*)((uint8_t*)apSaveGameBuffer->Buffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value23;
     apSaveGameBuffer->iBufferPosition = value22;
 }
@@ -4058,9 +4057,8 @@ void CombatArea_lambda_7ac1b119_operator_call(char*, uint32_t*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void BSTSetBase_SetForEachConstShimFunctor_lambda_7ac1b119_operator_call(char* self, char* akKey)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(akKey);
     char* value2 = *reinterpret_cast<char**>(self);
-    uint32_t out1 = value1;
+    uint32_t out1 = *reinterpret_cast<uint32_t*>(akKey);
     CombatArea_lambda_7ac1b119_operator_call(value2, &out1);
 }
 

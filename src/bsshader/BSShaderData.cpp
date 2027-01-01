@@ -498,7 +498,6 @@ void SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
         if (value241 != 0) {
             const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value241)->value));
             if (atomicValue541 == 0) {
-                const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value241);
                 reinterpret_cast<NiRefObject*>(value241)->DeleteThis(apShaderProp, oldMaterial);
             }
         }

@@ -1934,9 +1934,7 @@ extern uint32_t MenuModeHandler_RadioPauseCounter;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t TESAudio_QRadioCategoryPaused()
 {
-    uint32_t value1 = MenuModeHandler_RadioPauseCounter;
-    bool value2 = value1 > 0;
-    return value2;
+    return MenuModeHandler_RadioPauseCounter > 0;
 }
 
 // @f4 0x140c8ee70  game/audio/TESAudio.cpp:1686
@@ -3001,8 +2999,7 @@ uint32_t TESAudio_lambda_4d886659_operator_call(uint64_t self, TESForm* apForm)
     if (apForm == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value1 = apForm->iFormFlags;
-    if ((static_cast<uint8_t>((value1 >> 5)) & 1) != 0) {
+    if ((static_cast<uint8_t>((apForm->iFormFlags >> 5)) & 1) != 0) {
         return BSContainer::Continue;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(apForm) + 0x40);
@@ -4197,9 +4194,7 @@ void TESAudio_VoiceCategoryMgmt_HandleDialogueCtrlrINI(const Setting& arSetting)
 {
 	unsigned short r0 = BSAudioUtil_ClampFadeTimeSeconds(arSetting.uValue_i);
 	TESAudio_VoiceCategoryMgmt_DialogueCtrlr_CooldownMS = r0;
-	unsigned int v0 = r0;
-	float v1 = arSetting.uValue_i;
-	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v1);
+	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(arSetting.uValue_i);
 	unsigned int v2 = clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_DialogueCamCtrlr_CooldownMS = v2;
 }
@@ -4220,8 +4215,7 @@ unsigned short BSAudioUtil_ClampFadeTimeSeconds(float);
 
 void TESAudio_VoiceCategoryMgmt_HandleInterestingCtrlrINI(const Setting& arSetting)
 {
-	float v0 = arSetting.uValue_i;
-	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v0);
+	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(arSetting.uValue_i);
 	unsigned int v1 = clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_InterestingCtrlr_CooldownMS = v1;
 }
@@ -4242,8 +4236,7 @@ unsigned short BSAudioUtil_ClampFadeTimeSeconds(float);
 
 void TESAudio_VoiceCategoryMgmt_HandleHighlightCtrlrINI(const Setting& arSetting)
 {
-	float v0 = arSetting.uValue_i;
-	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v0);
+	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(arSetting.uValue_i);
 	unsigned int v1 = clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_HighlightCtrlr_CooldownMS = v1;
 }
@@ -9719,12 +9712,10 @@ void HandleDetail_AsKeyStorage_dtor_TESAudio(AsKeyStorage* self)
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
-            uint32_t value3 = value1->CurrSound.iSoundID;
-            if (value3 != 0xFFFFFFFF) {
+            if (value1->CurrSound.iSoundID != 0xFFFFFFFF) {
                 BSSoundHandle_FadeOutAndRelease((reinterpret_cast<char*>(&value1->CurrSound)), 0x1F4);
             }
-            int value5 = MemoryManager_Instance_uiinitFence;
-            if (value5 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
@@ -10249,12 +10240,10 @@ void BSTScatterTableEntry_dtor_TESAudio(BSTScatterTableEntry* self)
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
-            uint32_t value3 = value1->CurrSound.iSoundID;
-            if (value3 != 0xFFFFFFFF) {
+            if (value1->CurrSound.iSoundID != 0xFFFFFFFF) {
                 BSSoundHandle_FadeOutAndRelease((reinterpret_cast<char*>(&value1->CurrSound)), 0x1F4);
             }
-            int value5 = MemoryManager_Instance_uiinitFence;
-            if (value5 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
@@ -10503,8 +10492,7 @@ void BSTSmartPointer_ChildMarkerSet_BSTSmartPointerIntrusiveRefCount_dtor(char* 
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
             BSTScatterTableBase_dtor_PipboyMapData((value1 + 0x10));
-            int value4 = MemoryManager_Instance_uiinitFence;
-            if (value4 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -10533,12 +10521,10 @@ void BSTSmartPointer_dtor_RepeaterData(BSTSmartPointer* self)
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
-            uint32_t value3 = value1->CurrSound.iSoundID;
-            if (value3 != 0xFFFFFFFF) {
+            if (value1->CurrSound.iSoundID != 0xFFFFFFFF) {
                 BSSoundHandle_FadeOutAndRelease((reinterpret_cast<char*>(&value1->CurrSound)), 0x1F4);
             }
-            int value5 = MemoryManager_Instance_uiinitFence;
-            if (value5 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
@@ -10612,13 +10598,11 @@ uint64_t AudioPrefSetting_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(SettingT_INIPrefSettingCollection_vftable);
     SettingT_INIPrefSettingCollection_InitCollection();
-    const uint64_t value3 = SettingT_INIPrefSettingCollection_pCollection;
-    reinterpret_cast<DispatchInterface_30*>(value3)->Remove(self + 0x18);
+    reinterpret_cast<DispatchInterface_30*>(SettingT_INIPrefSettingCollection_pCollection)->Remove(self + 0x18);
     Setting_dtor(self + 0x18);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(SettingT_INIPrefSettingCollection_vftable);
     SettingT_INIPrefSettingCollection_InitCollection();
-    const uint64_t value9 = SettingT_INIPrefSettingCollection_pCollection;
-    reinterpret_cast<DispatchInterface_51*>(value9)->Remove(self);
+    reinterpret_cast<DispatchInterface_51*>(SettingT_INIPrefSettingCollection_pCollection)->Remove(self);
     return Setting_dtor(self);
 }
 }   // namespace ns_AudioPrefSetting_dtor
@@ -10997,12 +10981,11 @@ void BSSoundCategoryHandle_Unpause(void*, unsigned char, unsigned int);
 unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_2eb0e3dc_operator_call(Object* apThis, Arg1* akKey)
 {
 	Local8 kLocal8;
-	unsigned __int64 v0 = akKey->u0;
 	Type2_0* v1 = apThis->p0;
-	unsigned __int64 v2 = v0;
-	if (v0)
+	unsigned __int64 v2 = akKey->u0;
+	if (akKey->u0)
 	{
-	v2 = v0 + 0x30;
+	v2 = akKey->u0 + 0x30;
 	}
 	unsigned char v3 = v1->u0;
 	if (v2)
@@ -11034,12 +11017,10 @@ void BSSoundHandle_FadeOutAndRelease(char*, uint32_t);
 void KillEmAll_operator_call(KillEmAll* arg0, char* arg1, char* apValue)
 {
     if (apValue != 0) {
-        uint8_t value1 = arg0->bFadeEmOut;
-        if (value1 != 0) {
+        if (arg0->bFadeEmOut != 0) {
             BSSoundHandle_FadeOutAndRelease(apValue, 0x12C);
         }
-        int value3 = MemoryManager_Instance_uiinitFence;
-        if (value3 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(apValue, false);
@@ -12448,9 +12429,8 @@ void BSTArray_Clear_TESAudio(BSTArray* apArg1, unsigned char abFreeMemory)
         if (apArg1->iSize != 0)
         {
             void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
             Object2* cur = (Object2*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             void* value6;
             do
             {
@@ -13031,9 +13011,8 @@ extern char* NonDialogSubCategory_pNonDialogVoiceCategory;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool NonDialogSubCategory_GetBlockSpeedChange()
 {
-    char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
-    if (value1 != 0) {
-        return reinterpret_cast<BSISoundCategory*>(value1)->GetBlockSpeedChange();
+    if (NonDialogSubCategory_pNonDialogVoiceCategory != 0) {
+        return reinterpret_cast<BSISoundCategory*>(NonDialogSubCategory_pNonDialogVoiceCategory)->GetBlockSpeedChange();
     }
     return false;
 }
@@ -13151,12 +13130,10 @@ extern char* NonDialogSubCategory_pNonDialogVoiceCategory;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float NonDialogSubCategory_GetCategoryFrequency()
 {
-    char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
-    if (value1 != 0) {
-        return reinterpret_cast<BSISoundCategory*>(value1)->GetCategoryFrequency();
+    if (NonDialogSubCategory_pNonDialogVoiceCategory != 0) {
+        return reinterpret_cast<BSISoundCategory*>(NonDialogSubCategory_pNonDialogVoiceCategory)->GetCategoryFrequency();
     }
-    float value2 = 1.0f;
-    return value2;
+    return 1.0f;
 }
 }   // namespace ns_NonDialogSubCategory_GetCategoryFrequency
 
@@ -13167,9 +13144,8 @@ extern char* NonDialogSubCategory_pNonDialogVoiceCategory;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float NonDialogSubCategory_GetCategoryVolume()
 {
-    char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
-    if (value1 != 0) {
-        return reinterpret_cast<BSISoundCategory*>(value1)->GetCategoryVolume();
+    if (NonDialogSubCategory_pNonDialogVoiceCategory != 0) {
+        return reinterpret_cast<BSISoundCategory*>(NonDialogSubCategory_pNonDialogVoiceCategory)->GetCategoryVolume();
     }
     return 0.0f;
 }
@@ -13248,12 +13224,10 @@ extern char* NonDialogSubCategory_pNonDialogVoiceCategory;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float NonDialogSubCategory_GetMinFrequencyMult()
 {
-    char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
-    if (value1 != 0) {
-        return reinterpret_cast<BSISoundCategory*>(value1)->GetMinFrequencyMult();
+    if (NonDialogSubCategory_pNonDialogVoiceCategory != 0) {
+        return reinterpret_cast<BSISoundCategory*>(NonDialogSubCategory_pNonDialogVoiceCategory)->GetMinFrequencyMult();
     }
-    float value2 = 0.1f;
-    return value2;
+    return 0.1f;
 }
 }   // namespace ns_NonDialogSubCategory_GetMinFrequencyMult
 
@@ -13574,9 +13548,8 @@ extern char* NonDialogSubCategory_pNonDialogVoiceCategory;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool NonDialogSubCategory_GetSkipOPMOverrides()
 {
-    char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
-    if (value1 != 0) {
-        return reinterpret_cast<BSISoundCategory*>(value1)->GetSkipOPMOverrides();
+    if (NonDialogSubCategory_pNonDialogVoiceCategory != 0) {
+        return reinterpret_cast<BSISoundCategory*>(NonDialogSubCategory_pNonDialogVoiceCategory)->GetSkipOPMOverrides();
     }
     return false;
 }

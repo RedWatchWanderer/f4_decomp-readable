@@ -606,8 +606,7 @@ void BSResource_CacheDrive_Task_CleanFilesFromDrive(uint64_t self, uint64_t arCt
     if (cleanFilesList == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arCtx + 0x20);
-    uint64_t functor = value2;
+    uint64_t functor = *reinterpret_cast<const uint64_t*>(arCtx + 0x20);
     BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(cleanFilesList, reinterpret_cast<uintptr_t>(&functor));
 }
 }   // namespace ns_BSResource_CacheDrive_Task_CleanFilesFromDrive

@@ -1779,13 +1779,11 @@ uint32_t BarterMenu_lambda_43a0c523_operator_call(uint64_t self, uint64_t arEntr
     if (callResult1 != value3) {
         return BSContainer::Continue;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
     InventoryUserUIInterfaceEntry_RemoveStackID(arEntry, value5);
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arEntry + 0x18);
     *reinterpret_cast<uint8_t*>(arbRemove) = static_cast<uint8_t>(value7 == 0);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    *reinterpret_cast<uint8_t*>(value9) = 1;
+    *reinterpret_cast<uint8_t*>(*reinterpret_cast<const uint64_t*>(self + 0x10)) = 1;
     return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_43a0c523_operator_call
@@ -1799,7 +1797,6 @@ void BGSInventoryItem_ForEachStack_lambda_6847ba7c(__int64, __int64);
 int BarterMenu_lambda_86793691_operator_call(__int64 self, __int64 arEntry, __int64 a2)
 {
     struct { __int64 q[7]; } lframe;
-    __int64 v1004;
     __int64 v1005;
     __int64 v1006;
     __int64 requestInventoryItem;
@@ -1807,7 +1804,6 @@ int BarterMenu_lambda_86793691_operator_call(__int64 self, __int64 arEntry, __in
     unsigned int v1021;
     __int64 v1022;
     __int64 v1023;
-    __int64 v1024;
     __int64 v1025;
     __int64 requestInventoryItem2;
     __int64 v1039;
@@ -1816,30 +1812,23 @@ int BarterMenu_lambda_86793691_operator_call(__int64 self, __int64 arEntry, __in
     __int64 v1041;
     int v_lh1;
     __int64 v1042;
-    __int64 v1043;
     __int64 v1057;
-    __int64 v1058;
-    __int64 v1059;
     unsigned int v1060;
-    unsigned int v1061;
-    __int64 v1062;
     __int64 v_l8;
     __int64 v_w_rsp;
-    v1004 = self;
     v1005 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
     v1006 = arEntry;
     requestInventoryItem = BGSInventoryInterface_RequestInventoryItem(v1005, arEntry, a2);
-    v1020 = *(__int64*)((char*)(v1004));
+    v1020 = *(__int64*)((char*)(self));
     v1021 = (unsigned int)0;
     if (requestInventoryItem == *(__int64*)((char*)(v1020))) {
-        v1022 = *(__int64*)((char*)(v1004) + 8);
+        v1022 = *(__int64*)((char*)(self) + 8);
         v1023 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-        v1024 = v1006;
         *(__int64*)((char*)((__int64)&lframe)) = v1022;
-        v1025 = *(__int64*)((char*)(v1004) + 16);
+        v1025 = *(__int64*)((char*)(self) + 16);
         *(__int64*)((char*)((__int64)&lframe) + 16) = v1006;
         *(__int64*)((char*)((__int64)&lframe) + 8) = v1025;
-        requestInventoryItem2 = BGSInventoryInterface_RequestInventoryItem(v1023, v1024, v1020);
+        requestInventoryItem2 = BGSInventoryInterface_RequestInventoryItem(v1023, v1006, v1020);
         if (requestInventoryItem2 != (__int64)0) {
             v1039 = (__int64)&v_lh0;
             v1040 = (__int64)&lframe + (__int64)24;
@@ -1851,18 +1840,13 @@ int BarterMenu_lambda_86793691_operator_call(__int64 self, __int64 arEntry, __in
             v1042 = (__int64)&lframe;
             *(__int64*)((char*)((__int64)&lframe) + 24) = v1006;
             *(__int64*)((char*)((__int64)&lframe) + 48) = v1042;
-            v1043 = requestInventoryItem2;
-            BGSInventoryItem_ForEachStack_lambda_6847ba7c(v1043, v1040);
+            BGSInventoryItem_ForEachStack_lambda_6847ba7c(requestInventoryItem2, v1040);
         }
     }
-    v1057 = *(__int64*)((char*)(v1004) + 16);
-    v1058 = (__int64)&v_l8;
-    v1059 = *(__int64*)((char*)(v1058) + 40);
+    v1057 = *(__int64*)((char*)(self) + 16);
     v1060 = (unsigned char)(*(unsigned char*)((char*)(v1057)) == (unsigned char)(v1021));
-    v1061 = v1060;
-    v1062 = *(__int64*)((char*)(v1058) + 32);
-    v_w_rsp = v1058;
-    return (int)(v1061);
+    v_w_rsp = (__int64)&v_l8;
+    return (int)(v1060);
 }
 }   // namespace ns_BarterMenu_lambda_86793691_operator_call
 
@@ -2647,7 +2631,6 @@ struct Type3_8
 
 unsigned int BarterMenu_lambda_90691672_operator_call(Object* apThis, void*, unsigned int aStackID)
 {
-	Type2_0* v0 = apThis->pbarterData->p0;
 	unsigned int partialQuantity = 0;
 	Get(apThis->pbarterData->p0->k0, aStackID, partialQuantity);
 	apThis->barterQuantity->u0 += partialQuantity;
@@ -2746,7 +2729,6 @@ struct Type3_8
 
 unsigned int BarterMenu_lambda_5ead4c7d_operator_call(Object* apThis, void*, unsigned int aStackID)
 {
-	Type2_0* v0 = apThis->pbarterData->p0;
 	unsigned int partialQuantity = 0;
 	Get(apThis->pbarterData->p0->k0, aStackID, partialQuantity);
 	apThis->barterQuantity->u0 += partialQuantity;
@@ -6384,8 +6366,7 @@ void InventoryInterface_Handle_ctor_BGSInventoryInterface(char*, void*);
 char* BSTScatterTableEntry_ctor_InventoryInterface(char* self, char* apNext, void* aKey, char* aValue)
 {
     InventoryInterface_Handle_ctor_BGSInventoryInterface(self, aKey);
-    char* v2 = *reinterpret_cast<char**>(aValue);
-    *reinterpret_cast<char**>((self + 0x8)) = v2;
+    *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(aValue);
     *reinterpret_cast<char**>((self + 0x10)) = apNext;
     return self;
 }
@@ -6561,8 +6542,7 @@ uint32_t BSContainer_HashMapDeleter_operator_call_InventoryInterface(char* self,
 {
     if (apItem != 0) {
         BSTScatterTableBase_dtor_uint_int((apItem + 0x8));
-        int value2 = MemoryManager_Instance_uiinitFence;
-        if (value2 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(apItem, false);
@@ -6582,11 +6562,9 @@ void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
 void nsBarterMenu_CancelTradeInProgressCallback_operator_call(CancelTradeInProgressCallback* arg0, uint8_t acButtonPressed)
 {
     if (acButtonPressed == 0) {
-        BarterMenu* value1 = arg0->pThisMenu;
-        BarterMenu_ClearTradingData(value1);
+        BarterMenu_ClearTradingData(arg0->pThisMenu);
     }
-    BarterMenu* value3 = arg0->pThisMenu;
-    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(value3), 0);
+    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(arg0->pThisMenu), 0);
 }
 }   // namespace ns_nsBarterMenu_CancelTradeInProgressCallback_operator_call
 
@@ -6601,12 +6579,9 @@ void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
 void nsBarterMenu_ConfirmInvestmentCallback_operator_call(ConfirmInvestmentCallback* arg0, uint8_t acButtonPressed)
 {
     if (acButtonPressed == 0) {
-        uint32_t value1 = arg0->NumCaps;
-        BarterMenu* value2 = arg0->pThisMenu;
-        BarterMenu_CompleteInvestment(value2, value1);
+        BarterMenu_CompleteInvestment(arg0->pThisMenu, arg0->NumCaps);
     }
-    BarterMenu* value4 = arg0->pThisMenu;
-    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(value4), 0);
+    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(arg0->pThisMenu), 0);
 }
 }   // namespace ns_nsBarterMenu_ConfirmInvestmentCallback_operator_call
 
@@ -6621,13 +6596,10 @@ void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
 void nsBarterMenu_ConfirmTradeCallback_operator_call(ConfirmTradeCallback* arg0, uint8_t acButtonPressed)
 {
     if (acButtonPressed == 0) {
-        BarterMenu* value1 = arg0->pThisMenu;
-        BarterMenu_CompleteTrade(value1);
+        BarterMenu_CompleteTrade(arg0->pThisMenu);
     }
-    BarterMenu* value3 = arg0->pThisMenu;
-    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(value3), 0);
-    BarterMenu* value5 = arg0->pThisMenu;
-    value5->ConfirmingTrade = false;
+    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(arg0->pThisMenu), 0);
+    arg0->pThisMenu->ConfirmingTrade = false;
 }
 }   // namespace ns_nsBarterMenu_ConfirmTradeCallback_operator_call
 
@@ -6645,13 +6617,10 @@ void nsBarterMenu_HideMenuCallback_operator_call(HideMenuCallback* arg0, uint8_t
 {
     if (acButtonPressed == 0) {
         char* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        char* result2 = InterfaceStrings_QBarterMenu();
-        UIMessageQueue_AddMessage(uiMessageQueue, result2, UIMT_HIDE);
+        UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QBarterMenu(), UIMT_HIDE);
     }
-    BarterMenu* value4 = arg0->pThisMenu;
-    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(value4), 0);
-    BarterMenu* value6 = arg0->pThisMenu;
-    value6->ConfirmingTrade = false;
+    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(arg0->pThisMenu), 0);
+    arg0->pThisMenu->ConfirmingTrade = false;
 }
 }   // namespace ns_nsBarterMenu_HideMenuCallback_operator_call
 
@@ -6796,13 +6765,10 @@ void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
 void nsBarterMenu_VendorCapsTooLowCallback_operator_call(VendorCapsTooLowCallback* arg0, uint8_t arg1)
 {
     if (arg1 == 0) {
-        BarterMenu* value1 = arg0->pThisMenu;
-        BarterMenu_CompleteTrade(value1);
+        BarterMenu_CompleteTrade(arg0->pThisMenu);
     }
-    BarterMenu* value3 = arg0->pThisMenu;
-    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(value3), 0);
-    BarterMenu* value5 = arg0->pThisMenu;
-    value5->ConfirmingTrade = false;
+    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(arg0->pThisMenu), 0);
+    arg0->pThisMenu->ConfirmingTrade = false;
 }
 }   // namespace ns_nsBarterMenu_VendorCapsTooLowCallback_operator_call
 
@@ -7661,9 +7627,7 @@ void Scaleform_GFx_Value_Invoke_BarterMenu(char* self, char* name, char* presult
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
     char* value2 = *reinterpret_cast<char**>((self + 0x10));
     char* objectInterface = *reinterpret_cast<char**>(self);
-    uint32_t value4 = value1 & 0x8f;
-    bool value5 = value4 == 0xA;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, value2, presult, name, 0, 0, value5);
+    Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, value2, presult, name, 0, 0, (value1 & 0x8f) == 0xA);
 }
 }   // namespace ns_Scaleform_GFx_Value_Invoke_BarterMenu
 

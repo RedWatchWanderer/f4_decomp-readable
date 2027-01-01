@@ -1261,7 +1261,6 @@ void BSFlattenedBoneSmartRef_ClearRef(BSFlattenedBoneSmartRef* self)
     if (pobj != 0) {
         const uint32_t atomicValue171 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pobj)->value));
         if (atomicValue171 == 0) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(pobj);
             reinterpret_cast<DispatchInterface_1f*>(pobj)->DeleteThis();
         }
         NiAVObject* oldBaseObj = self->BaseRef.spBaseObj.m_pObject;
@@ -1269,7 +1268,6 @@ void BSFlattenedBoneSmartRef_ClearRef(BSFlattenedBoneSmartRef* self)
             self->BaseRef.spBaseObj.m_pObject = nullptr;
             const uint32_t atomicValue491 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBaseObj)->value));
             if (atomicValue491 == 0) {
-                const uint64_t value551 = *reinterpret_cast<const uint64_t*>(oldBaseObj);
                 reinterpret_cast<DispatchInterface_3a*>(oldBaseObj)->DeleteThis();
             }
         }

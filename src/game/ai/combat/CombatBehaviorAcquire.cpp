@@ -5304,7 +5304,6 @@ void CombatBehaviorAcquireFurniture_dtor(const CombatBehaviorAcquireFurniture* t
     if (oldInstanceData != 0) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInstanceData)->value));
         if (atomicValue221 == 0) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(oldInstanceData);
             delete reinterpret_cast<TBO_InstanceData*>(oldInstanceData);
         }
     }
@@ -5312,7 +5311,6 @@ void CombatBehaviorAcquireFurniture_dtor(const CombatBehaviorAcquireFurniture* t
     if (oldAimController != 0) {
         const uint32_t atomicValue471 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAimController)->value));
         if (atomicValue471 == 0) {
-            const uint64_t value531 = *reinterpret_cast<const uint64_t*>(oldAimController);
             reinterpret_cast<NiRefObject*>(oldAimController)->DeleteThis();
         }
     }
@@ -5320,7 +5318,6 @@ void CombatBehaviorAcquireFurniture_dtor(const CombatBehaviorAcquireFurniture* t
     if (oldPath != 0) {
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPath)->value));
         if (atomicValue671 == 0) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(oldPath);
             reinterpret_cast<DispatchInterface_4c*>(oldPath)->DeleteThis();
         }
     }

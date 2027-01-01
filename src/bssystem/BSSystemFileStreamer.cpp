@@ -3933,9 +3933,8 @@ unsigned __int64 BSSystemFile_DoReadAt(BSSystemFile*, unsigned __int64, unsigned
 void BSSystemFile::ReadAt(unsigned __int64 apvBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos, unsigned __int64 auiRead)
 {
 	unsigned __int64 doReadAt = BSSystemFile_DoReadAt(this, apvBuffer, auiBytes, auiPos, auiRead);
-	unsigned __int64 v0 = doReadAt;
 	uiFlags &= 0x80000000;
-	uiFlags |= (unsigned int)v0;
+	uiFlags |= (unsigned int)doReadAt;
 }
 }   // namespace ns_BSSystemFile_ReadAt
 
@@ -4048,25 +4047,19 @@ __int64 BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(__int64, __in
 
 __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(layout::BSSystemFileStreamer_Streamer* self, __int64 apReq)
 {
-    __int64 v1005;
     __int64 req;
 
-    __int64 v1009;
     __int64 v1014;
     unsigned int uival;
     __int64 v1024;
-    __int64 v1004;
     auto t1 = reinterpret_cast<__int64>(self->pControlRequestQueue);
-    v1004 = t1;
-    v1005 = apReq;
     req = *(__int64*)((char*)(apReq));
     __int64 v1007;
     v1007 = *(__int64*)((char*)(req) + 112);
     {
       __int64 v1008;
     v1008 = *(__int64*)((char*)(req) + 64);
-    v1009 = v1004 + (__int64)1376768;
-    v1014 = BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(v1009, req);
+    v1014 = BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(t1 + (__int64)1376768, req);
     if (v1007 != (__int64)0) {
         uival = (unsigned int)(*(int*)((char*)(v1007)));
         {
@@ -4082,7 +4075,7 @@ __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(layout::BSSystemFileStreame
         v1014 = ((__int64 (*)(__int64))(*(__int64*)imp_SetEvent))(v1024);
     }
     }
-    *(__int64*)((char*)(v1005)) = (__int64)0;
+    *(__int64*)((char*)(apReq)) = (__int64)0;
     return v1014;
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_ReleaseRequest

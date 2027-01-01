@@ -2718,9 +2718,8 @@ void* BSScript_Internal_RawFuncCallQuery_dtor(RawFuncCallQuery* apArg1)
         if (apArg1->kArgs_iSize != 0)
         {
             void* value = apArg1->kArgs_pBuffer;
-            int value2 = apArg1->kArgs_iSize;
             void* cur = value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->kArgs_iSize;
             do
             {
                 BSScript_Variable_Cleanup(cur);
@@ -2740,10 +2739,9 @@ void* BSScript_Internal_RawFuncCallQuery_dtor(RawFuncCallQuery* apArg1)
     ObjectTypeInfo* hoist0 = apArg1->pObjType;
     if (hoist0 != 0)
     {
-        ObjectTypeInfo* value13 = hoist0;
         if (_InterlockedDecrement((long*)&apArg1->pObjType->uiRefCount) == 0)
         {
-            delete value13;
+            delete hoist0;
         }
     }
     apArg1->m0 = BSScript_Internal_IFuncCallQuery_vftable;
@@ -3934,13 +3932,11 @@ uint32_t BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedS
     if (value2 != 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1 + 0x80);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
-    uint32_t outputValue1 = value3;
+    uint32_t outputValue1 = *reinterpret_cast<const uint32_t*>(value1 + 0x80);
     BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(value4, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg2);
-    BSScript_Stack_DumpDebugInfo_BSTSmartPointer(value8, arg2 + 0x8, value7);
+    BSScript_Stack_DumpDebugInfo_BSTSmartPointer(value8, arg2 + 0x8, *reinterpret_cast<const uint64_t*>(arg1 + 0x8));
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedStack
@@ -4083,8 +4079,7 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_FunctionMessage(uint64_t
     if (value1 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    BSScript_Internal_IFuncCallQuery_PreSave(value1, value2);
+    BSScript_Internal_IFuncCallQuery_PreSave(value1, *reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_FunctionMessage
@@ -4118,8 +4113,7 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Array(uint64_t arg1, uin
     if (value2 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
-    BSScript_Array_PreSave(value2, value3);
+    BSScript_Array_PreSave(value2, *reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 
@@ -4132,12 +4126,10 @@ uint64_t BSScript_Object_PreSave(layout::BSScript_Object*, IVMSaveLoadInterface*
 
 uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Object(PreSaveFunctor* arg1, layout::BSTSmartPointer_Object* apObj)
 {
-    layout::BSScript_Object* value1 = apObj->pPtr;
-    if (value1 == 0) {
+    if (apObj->pPtr == 0) {
         return BSContainer::Continue;
     }
-    IVMSaveLoadInterface* value2 = arg1->rSaveLoadInterface;
-    BSScript_Object_PreSave(value1, value2);
+    BSScript_Object_PreSave(apObj->pPtr, arg1->rSaveLoadInterface);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_Object
@@ -4152,8 +4144,7 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Struct(uint64_t arg1, ui
     if (value2 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
-    BSScript_Struct_PreSave(value2, value3);
+    BSScript_Struct_PreSave(value2, *reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 
@@ -4168,8 +4159,7 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_AttachedScript(uint64_t 
     if ((value2 & 0xfffffffffffffffeULL) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
-    BSScript_Object_PreSave((value2 & 0xfffffffffffffffeULL), value3);
+    BSScript_Object_PreSave((value2 & 0xfffffffffffffffeULL), *reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_AttachedScript
@@ -4290,8 +4280,7 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_uint64(uint64_t arg1, ui
     if (value1 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    BSScript_Internal_EventRelay_PreSave(value1, value2);
+    BSScript_Internal_EventRelay_PreSave(value1, *reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 
@@ -4917,10 +4906,8 @@ uint64_t BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk(WriteSingl
 
 bool BSScript_Internal_WriteSingleObjectFunctor_operator_call_AttachedScript(WriteSingleObjectFunctor* arg1, AttachedScript* akObj)
 {
-    const uint64_t value1 = akObj->uiPtrAndFlagsStorage;
-    BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk(arg1, (value1 & 0xfffffffffffffffeULL));
-    const uint8_t value3 = arg1->bSuccess;
-    return value3 != static_cast<uint8_t>(0);
+    BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk(arg1, (akObj->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL));
+    return arg1->bSuccess != static_cast<uint8_t>(0);
 }
 }   // namespace ns_BSScript_Internal_WriteSingleObjectFunctor_operator_call_AttachedScript
 
@@ -7479,8 +7466,7 @@ unsigned int BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Ad
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = iindex;
-	BSScript_Internal_FunctionMessage* ploc = &((BSScript_Internal_FunctionMessage*)apThis->k0.data)[(unsigned __int64)(v1)];
+	BSScript_Internal_FunctionMessage* ploc = &((BSScript_Internal_FunctionMessage*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (ploc)
 	{
 	ploc->eType = amValue->eType;
@@ -7497,7 +7483,7 @@ unsigned int BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Ad
 	_InterlockedIncrement(&p102->uiRefCount);
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine
 
@@ -7590,18 +7576,16 @@ unsigned int BSTArray_Add_QueuedUnbindRefs(Object* apThis, QueuedUnbindRefs* amV
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
-	unsigned int v2 = r0;
 	if (ploc)
 	{
 	ploc->u0 = amValue->pObj;
-	unsigned __int64 v3 = amValue->pObj;
-	if (v3)
+	if (amValue->pObj)
 	{
-	BSScript_Object_IncRef(v3);
+	BSScript_Object_IncRef(amValue->pObj);
 	}
 	ploc->u8 = amValue->uiRefCount;
 	}
-	return v2;
+	return r0;
 }
 }   // namespace ns_BSTArray_Add_QueuedUnbindRefs
 
@@ -7647,10 +7631,9 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->p0 = aValue->pStack;
@@ -7667,7 +7650,7 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add
 	}
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add
 
@@ -7714,7 +7697,6 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	BSScript_Internal_SuspendedStack* ploc = &((BSScript_Internal_SuspendedStack*)apThis->k0.data)[(unsigned __int64)(r0)];
-	unsigned int v2 = r0;
 	if (ploc)
 	{
 	ploc->pStack = amValue->pStack;
@@ -7730,7 +7712,7 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add
 	_InterlockedIncrement(&v4->uiRefCount);
 	}
 	}
-	return v2;
+	return r0;
 }
 }   // namespace ns_BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine
 
@@ -8716,9 +8698,8 @@ void BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Clear(BSTAr
         if (apArg1->iSize != 0)
         {
             void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
             Object2* cur = (Object2*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             void* value11;
             do
             {

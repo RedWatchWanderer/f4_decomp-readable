@@ -253,13 +253,9 @@ __int64 BSInstanceGroup_Add(BSInstanceGroup* self, layout::BSGeometry* apGeom)
 {
     struct { __int64 q[17]; } lframe;
     __int64 v1004;
-    layout::BSGeometry* v1005;
-    BSInstanceGroup* v1006;
     unsigned int v1007;
     __int64 v1008;
     __int64 v1009;
-    __int64 v1010;
-    unsigned int v1011;
     unsigned int addUninitialized;
     __int64 v1025;
     __int64 v1026;
@@ -277,12 +273,6 @@ __int64 BSInstanceGroup_Add(BSInstanceGroup* self, layout::BSGeometry* apGeom)
     __int64 v1038;
     NiObject* niCloningProcess;
     NiProperty* v1052;
-    __int64 v1053;
-    __int64 v1067;
-    __int64 v1081;
-    __int64 v1094;
-    __int64 v1095;
-    __int64 v1096;
     __int64 v_l8;
     __int64 t6;
     __int64 t13;
@@ -291,28 +281,24 @@ __int64 BSInstanceGroup_Add(BSInstanceGroup* self, layout::BSGeometry* apGeom)
     int t19;
     __int64 v_w_rsp;
     v1004 = (__int64)(self) + (__int64)352;
-    v1005 = apGeom;
-    v1006 = self;
     v1007 = (unsigned int)(*(int*)((char*)(v1004) + 8));
     v1008 = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     v1009 = (__int64)&lframe;
-    v1010 = v1004 + (__int64)16;
-    v1011 = (unsigned int)(8);
     *(__int64*)((char*)((__int64)&lframe)) = v1008;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1004;
-    addUninitialized = BSTArrayBase_AddUninitialized(v1010, v1009, (int)(v1007), (int)(v1011));
+    addUninitialized = BSTArrayBase_AddUninitialized(v1004 + (__int64)16, v1009, (int)(v1007), (int)(8));
     if (addUninitialized != (unsigned int)(-1)) {
         v1025 = addUninitialized;
         v1026 = *(__int64*)((char*)(v1004));
         t6 = v1025 << 3;
         v1027 = v1026 + t6;
         if (v1027 != (__int64)0) {
-            *(__int64*)((char*)(v1027)) = (__int64)(v1005);
+            *(__int64*)((char*)(v1027)) = (__int64)(apGeom);
         }
     }
     v1028 = 34359738368;
-    v1005->m_uFlags.Flags |= v1028;
-    if ((__int64)v1006->spProperties[1].m_pObject == (__int64)0) {
+    apGeom->m_uFlags.Flags |= v1028;
+    if ((__int64)self->spProperties[1].m_pObject == (__int64)0) {
         v1029 = *(float*)NiPoint3_UNIT_ALL;
         v1030 = *(float*)NiPoint3_UNIT_ALL_y;
         v1031 = (unsigned int)0;
@@ -333,35 +319,29 @@ __int64 BSInstanceGroup_Add(BSInstanceGroup* self, layout::BSGeometry* apGeom)
         v1036 = (unsigned int)(*NiObjectNET_ms_cAppendCharacter);
         *(int*)((char*)((__int64)&lframe) + 84) = (int)((unsigned int)(v1031));
         *(__int64*)((char*)((__int64)&lframe) + 104) = v1031;
-        v1037 = v1005->spProperties[1].m_pObject;
+        v1037 = apGeom->spProperties[1].m_pObject;
         v1038 = (__int64)&lframe + (__int64)16;
         *(unsigned char*)((char*)((__int64)&lframe) + 116) = (unsigned char)(v1036);
         niCloningProcess = NiObject_Clone_NiCloningProcess((void*)v1037, (void*)v1038);
-        v1052 = v1006->spProperties[1].m_pObject;
+        v1052 = self->spProperties[1].m_pObject;
         if (reinterpret_cast<__int64>(v1052) != reinterpret_cast<__int64>(niCloningProcess)) {
             if (niCloningProcess != (__int64)0) {
                 t13 = (__int64)&niCloningProcess->m_uiRefCount;
                 t15 = (int)_InterlockedIncrement((long*)(t13));
             }
-            v1006->spProperties[1].m_pObject = reinterpret_cast<NiProperty*>((__int64)(niCloningProcess));
+            self->spProperties[1].m_pObject = reinterpret_cast<NiProperty*>((__int64)(niCloningProcess));
             if (v1052 != (__int64)0) {
                 t17 = (__int64)&v1052->m_uiRefCount;
                 t19 = (int)_InterlockedDecrement((long*)(t17));
                 if (t19 == 0) {
-                    v1053 = *(__int64*)((char*)(v1052));
                     ((vc0*)(v1052))->DeleteThis();
                 }
             }
         }
-        v1067 = (__int64)&lframe + (__int64)72;
-        BSTScatterTableBase_dtor_NiObject_bool_256(v1067);
-        v1081 = (__int64)&lframe + (__int64)24;
-        v1028 = BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(v1081);
+        BSTScatterTableBase_dtor_NiObject_bool_256((__int64)&lframe + (__int64)72);
+        v1028 = BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256((__int64)&lframe + (__int64)24);
     }
-    v1094 = (__int64)&v_l8;
-    v1095 = *(__int64*)((char*)(v1094) + 24);
-    v1096 = *(__int64*)((char*)(v1094) + 32);
-    v_w_rsp = v1094;
+    v_w_rsp = (__int64)&v_l8;
     return v1028;
 }
 }   // namespace ns_BSInstanceGroup_Add

@@ -545,7 +545,6 @@ void BSShaderManager_State_dtor(uint64_t self)
     if (oldClipVolumeGeom != 0) {
         const uint32_t atomicValue251 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldClipVolumeGeom)->value));
         if (atomicValue251 == 0) {
-            const uint64_t value311 = *reinterpret_cast<const uint64_t*>(oldClipVolumeGeom);
             reinterpret_cast<NiRefObject*>(oldClipVolumeGeom)->DeleteThis();
         }
     }
@@ -553,7 +552,6 @@ void BSShaderManager_State_dtor(uint64_t self)
     if (oldPipboyFXTexture != 0) {
         const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPipboyFXTexture)->value));
         if (atomicValue461 == 0) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(oldPipboyFXTexture);
             reinterpret_cast<DispatchInterface_37*>(oldPipboyFXTexture)->DeleteThis();
         }
     }

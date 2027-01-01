@@ -4767,15 +4767,12 @@ uint32_t StatInventoryVisitor_operator_call(uint64_t arg1, BGSInventoryItem* arg
     };
     LocalHelperState1 localState1;
     uint32_t localState2;
-    const uint32_t value1 = hPlayer;
     const uint64_t value2 = reinterpret_cast<uint64_t>(arg2->pObject);
-    uint32_t localState3 = value1;
+    uint32_t localState3 = hPlayer;
     InventoryInterface_Handle_ctor_TESBoundObject(reinterpret_cast<uintptr_t>(&localState2), reinterpret_cast<uintptr_t>(&localState3), value2);
-    const uint64_t value5 = pPlayer;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5 + 0x14);
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(pPlayer + 0x14);
     const uint64_t callResult2 = BGSInventoryItem_SumStackCounts(arg2);
-    const uint32_t value8 = localState2;
-    localState1.value2 = value8;
+    localState1.value2 = localState2;
     const uint64_t inventoryInterface = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
     localState1.value1 = value6;
     localState1.value3 = static_cast<uint32_t>(callResult2);
@@ -5971,10 +5968,9 @@ unsigned int BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->p0 = aValue->First;
@@ -5987,7 +5983,7 @@ unsigned int BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(
 	v2->u8 = aValue->Second;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add
 

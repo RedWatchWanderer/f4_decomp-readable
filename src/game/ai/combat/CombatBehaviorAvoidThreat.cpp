@@ -759,14 +759,12 @@ void CombatBehaviorAvoidThreatBase_LoadGame(uint64_t self, uint64_t apLoadGameBu
         if (oldPath != 0) {
             const uint32_t atomicValue491 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPath)->value));
             if (atomicValue491 == 0) {
-                const uint64_t value551 = *reinterpret_cast<const uint64_t*>(oldPath);
                 reinterpret_cast<NiRefObject*>(oldPath)->DeleteThis();
             }
         }
     }
     PathingStreamLoadGame_ctor(reinterpret_cast<uintptr_t>(&stream), apLoadGameBuffer);
-    const uint64_t value741 = stream;
-    (*reinterpret_cast<const MemberCallback_58*>(value741 + 0x68))(reinterpret_cast<uintptr_t>(&stream), self + 0x8);
+    (*reinterpret_cast<const MemberCallback_58*>(stream + 0x68))(reinterpret_cast<uintptr_t>(&stream), self + 0x8);
     PathingStreamLoadGame_dtor(reinterpret_cast<uintptr_t>(&stream));
 }
 }   // namespace ns_CombatBehaviorAvoidThreatBase_LoadGame
@@ -6776,7 +6774,6 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
     if (request != 0) {
         const uint32_t atomicValue461 = reinterpret_cast<std::atomic<uint32_t>*>(request + 0x8)->fetch_sub(1) - 1;
         if (atomicValue461 == 0) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(request);
             delete reinterpret_cast<CombatPathingRequest*>(request);
         }
     }
@@ -6997,7 +6994,6 @@ void CombatBehaviorAvoidThreat_dtor(const CombatBehaviorAvoidThreat* typed1)
     if (oldAimController != 0) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAimController)->value));
         if (atomicValue221 == 0) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(oldAimController);
             reinterpret_cast<NiRefObject*>(oldAimController)->DeleteThis();
         }
     }
@@ -7005,7 +7001,6 @@ void CombatBehaviorAvoidThreat_dtor(const CombatBehaviorAvoidThreat* typed1)
     if (oldInterruptedPath != 0) {
         const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInterruptedPath)->value));
         if (atomicValue431 == 0) {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(oldInterruptedPath);
             delete reinterpret_cast<BSPathingRequest*>(oldInterruptedPath);
         }
     }
@@ -7013,7 +7008,6 @@ void CombatBehaviorAvoidThreat_dtor(const CombatBehaviorAvoidThreat* typed1)
     if (oldPath != 0) {
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPath)->value));
         if (atomicValue671 == 0) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(oldPath);
             reinterpret_cast<DispatchInterface_4c*>(oldPath)->DeleteThis();
         }
     }
@@ -7218,7 +7212,6 @@ void CombatBehaviorDodgeThreat_dtor(const CombatBehaviorDodgeThreat* typed1)
     if (oldAimController != 0) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAimController)->value));
         if (atomicValue221 == 0) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(oldAimController);
             reinterpret_cast<NiRefObject*>(oldAimController)->DeleteThis();
         }
     }
@@ -7226,7 +7219,6 @@ void CombatBehaviorDodgeThreat_dtor(const CombatBehaviorDodgeThreat* typed1)
     if (oldInterruptedPath != 0) {
         const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInterruptedPath)->value));
         if (atomicValue431 == 0) {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(oldInterruptedPath);
             delete reinterpret_cast<BSPathingRequest*>(oldInterruptedPath);
         }
     }
@@ -7234,7 +7226,6 @@ void CombatBehaviorDodgeThreat_dtor(const CombatBehaviorDodgeThreat* typed1)
     if (oldPath != 0) {
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPath)->value));
         if (atomicValue671 == 0) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(oldPath);
             reinterpret_cast<DispatchInterface_4c*>(oldPath)->DeleteThis();
         }
     }
@@ -7275,7 +7266,6 @@ void CombatBehaviorEvadeThreat_dtor(const CombatBehaviorEvadeThreat* typed1)
     if (oldAimController != 0) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAimController)->value));
         if (atomicValue221 == 0) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(oldAimController);
             reinterpret_cast<NiRefObject*>(oldAimController)->DeleteThis();
         }
     }
@@ -7283,7 +7273,6 @@ void CombatBehaviorEvadeThreat_dtor(const CombatBehaviorEvadeThreat* typed1)
     if (oldInterruptedPath != 0) {
         const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInterruptedPath)->value));
         if (atomicValue431 == 0) {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(oldInterruptedPath);
             delete reinterpret_cast<BSPathingRequest*>(oldInterruptedPath);
         }
     }
@@ -7291,7 +7280,6 @@ void CombatBehaviorEvadeThreat_dtor(const CombatBehaviorEvadeThreat* typed1)
     if (oldPath != 0) {
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPath)->value));
         if (atomicValue671 == 0) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(oldPath);
             reinterpret_cast<DispatchInterface_4c*>(oldPath)->DeleteThis();
         }
     }

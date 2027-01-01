@@ -9672,8 +9672,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSearchInvestigateFr
     typed2->Stack_uiSize = (stackSize + 16);
     const uint64_t value451 = typed2->Stack_pBuffer;
     if ((static_cast<uint64_t>(oldStackSize) + value451) != 0) {
-        const float value501 = 0.25f;
-        CombatBehaviorIdle_ctor((static_cast<uint64_t>(oldStackSize) + value451), value501);
+        CombatBehaviorIdle_ctor((static_cast<uint64_t>(oldStackSize) + value451), 0.25f);
         *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x8) = 0;
     }
     const uint32_t stackPosition = typed2->uiStackPosition;
@@ -9689,7 +9688,6 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSearchInvestigateFr
         if (value1021 != 0) {
             const uint32_t atomicValue1291 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1021)->value));
             if (atomicValue1291 == 0) {
-                const uint64_t value1351 = *reinterpret_cast<const uint64_t*>(value1021);
                 reinterpret_cast<NiRefObject*>(value1021)->DeleteThis();
                 return;
             } else {

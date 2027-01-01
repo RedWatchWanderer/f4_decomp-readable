@@ -1450,8 +1450,7 @@ int BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call(Objec
         }
     }
     hknpBodyId* result6 = bhkNPCollisionObject_GetBodyId(apArg2, &tmp4);
-    void* result7 = bhkNPCollisionObject_AccessWorld(apArg2);
-    SubscribeToBodyContact_hknpBodyId_hknpBSWorld(result6->m_value, result7);
+    SubscribeToBodyContact_hknpBodyId_hknpBSWorld(result6->m_value, bhkNPCollisionObject_AccessWorld(apArg2));
     return BSVisit::Continue;
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call
@@ -1509,9 +1508,8 @@ uint64_t BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(uint6
 
 uint32_t BSRagdollContactListenerModifierInterfac_lambda_79390127_operator_call(lambda_79390127* self, layout::bhkNPCollisionObject* apColObj)
 {
-    bhkPhysicsSystem* value1 = apColObj->spSystem.m_pObject;
     BSTScrapSet_bhkPhysicsSystem* value2 = self->physicsSystemSet;
-    uint64_t outputValue1 = reinterpret_cast<uint64_t>(value1);
+    uint64_t outputValue1 = reinterpret_cast<uint64_t>(apColObj->spSystem.m_pObject);
     BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(reinterpret_cast<uint64_t>(value2), reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue1));
     return BSVisit::Continue;
 }
@@ -1570,12 +1568,9 @@ int BSTBTreePolicy_IterateNode_bhkPhysicsSystem(void*, void*);
 bool BSRagdollContactListenerModifierInterfac_lambda_fc862017_operator_call(Object2* apArg1, void* arContactListenerData, Object* arbRemove)
 {
     StackObj20 tmp;
-    void* value3;
     int32_t value10;
     __int64 value4;
-    int value5;
     Object5* cur;
-    void* value6;
     (&arbRemove->m0)[0] = 0;
     int cur2;
     (&tmp.m8)[0] = arbRemove;
@@ -1590,13 +1585,10 @@ bool BSRagdollContactListenerModifierInterfac_lambda_fc862017_operator_call(Obje
         value10 = (&apArg1->physicsSystemSet->Map_pRoot->uiUsedEntries)[0];
         if (0 != (&apArg1->physicsSystemSet->Map_pRoot->uiUsedEntries)[0])
         {
-            value3 = apArg1->physicsSystemSet;
             unsigned char* hoist0 = &apArg1->physicsSystemSet->Map_pRoot->m30;
-            value5 = apArg1->physicsSystemSet->Map_pRoot->uiUsedEntries;
-            value6 = hoist0;
-            cur = (Object5*)value6;
+            cur = (Object5*)hoist0;
             value4 = ((uint8_t*)apArg1->physicsSystemSet->Map_pRoot) - (hoist0);
-            cur2 = value5;
+            cur2 = apArg1->physicsSystemSet->Map_pRoot->uiUsedEntries;
             do
             {
                 if (!((!cur->m0 || BSTBTreePolicy_IterateNode_bhkPhysicsSystem((&cur->m0)[0], &tmp2) == BSContainer::Continue) && (BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(tmp2, (*(void**)((uint8_t*)cur + value4)))) == 1))

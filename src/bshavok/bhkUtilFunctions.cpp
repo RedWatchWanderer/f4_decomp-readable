@@ -3363,8 +3363,7 @@ void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t ar
                 const uint64_t value481 = *reinterpret_cast<const uint64_t*>(loopValue2);
                 if (value481 == 0) {
                     const uint32_t value711 = *reinterpret_cast<const uint32_t*>(loopValue1);
-                    const uint64_t value731 = outputValue1;
-                    const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(value731, value711);
+                    const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(outputValue1, value711);
                     if (static_cast<uint32_t>(callResult781) != 1) {
                         return;
                     } else {
@@ -3387,8 +3386,7 @@ void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t ar
                         return;
                     } else {
                         const uint32_t value711 = *reinterpret_cast<const uint32_t*>(loopValue1);
-                        const uint64_t value731 = outputValue1;
-                        const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(value731, value711);
+                        const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(outputValue1, value711);
                         if (static_cast<uint32_t>(callResult781) != 1) {
                             return;
                         } else {

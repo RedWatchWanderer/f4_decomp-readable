@@ -497,8 +497,7 @@ void BSPathingNode::SetTeleportDoor(BSTSmartPointer_BSPathingDoor* aspDoor)
         Object4* value7 = (Object4*)memory;
         if (memory != 0)
         {
-            Object4* result6 = MovementMessageActivateDoor_ctor(memory, aspDoor);
-            value7 = result6;
+            value7 = MovementMessageActivateDoor_ctor(memory, aspDoor);
         }
         if (value7 != (void*)spActionAtNode)
         {

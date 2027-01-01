@@ -10762,8 +10762,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t self, uint64_t apTex
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), reinterpret_cast<void*>(self + 0x60), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(3, reinterpret_cast<void*>(self + 0x68), true);
     const uint64_t oldSmoothnessSpecMaskTexture = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    const uint64_t value1391 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-    if (oldSmoothnessSpecMaskTexture == value1391) {
+    if (oldSmoothnessSpecMaskTexture == BSGraphics_gState_pDefaultTextureNormalMap_m_pObject) {
         const uint64_t value1481 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
         if (oldSmoothnessSpecMaskTexture != value1481) {
             if (value1481 != 0) {
@@ -10773,7 +10772,6 @@ void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t self, uint64_t apTex
             if (oldSmoothnessSpecMaskTexture != 0) {
                 const uint32_t atomicValue1781 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldSmoothnessSpecMaskTexture)->value));
                 if (atomicValue1781 == 0) {
-                    const uint64_t value1841 = *reinterpret_cast<const uint64_t*>(oldSmoothnessSpecMaskTexture);
                     reinterpret_cast<NiRefObject*>(oldSmoothnessSpecMaskTexture)->DeleteThis();
                 }
             }
@@ -10805,8 +10803,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t self, uin
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x38), 7, reinterpret_cast<void*>(self + 0x60), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x18), 3, reinterpret_cast<void*>(self + 0x68), true);
     const uint64_t oldSmoothnessSpecMaskTexture = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    const uint64_t value1851 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-    if (oldSmoothnessSpecMaskTexture == value1851) {
+    if (oldSmoothnessSpecMaskTexture == BSGraphics_gState_pDefaultTextureNormalMap_m_pObject) {
         const uint64_t value1941 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
         if (oldSmoothnessSpecMaskTexture != value1941) {
             if (value1941 != 0) {
@@ -10816,7 +10813,6 @@ void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t self, uin
             if (oldSmoothnessSpecMaskTexture != 0) {
                 const uint32_t atomicValue2241 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldSmoothnessSpecMaskTexture)->value));
                 if (atomicValue2241 == 0) {
-                    const uint64_t value2301 = *reinterpret_cast<const uint64_t*>(oldSmoothnessSpecMaskTexture);
                     reinterpret_cast<NiRefObject*>(oldSmoothnessSpecMaskTexture)->DeleteThis();
                 }
             }
