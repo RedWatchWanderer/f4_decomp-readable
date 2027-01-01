@@ -606,7 +606,6 @@ struct Value;
 struct TESForm;
 struct BSString;
 
-extern "C" const char str_empty[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
@@ -647,7 +646,7 @@ struct BSString {
     }
 
     const char* c_str() const {
-        return data ? data : str_empty;
+        return data ? data : "";
     }
 };
 
@@ -1152,8 +1151,6 @@ class PlayerCamera : public TESCamera // src: PC_PDB_2019 0x14124e7f0
 
 extern Actor* pPlayer_2;
 extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
-extern const char str_empty[];
-extern const char str_OK[];
 extern const char pValidChars[];
 extern const char* sSalesmanActorID_uValue_str;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -1170,13 +1167,13 @@ void SPECIALMenu::TryAccept()
 {
     if (pPlayer_2->GetNPC()->GetFullNameLength() == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create(str_empty, "$SpecialNameEmpty", 0, WARNING_SPECIAL_MENU, str_OK, 0, 0, 0, false);
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$SpecialNameEmpty", 0, WARNING_SPECIAL_MENU, "$OK", 0, 0, 0, false);
         return;
     }
 
     if (strspn(pPlayer_2->GetNPC()->GetFullName(), pValidChars) != pPlayer_2->GetNPC()->GetFullNameLength())
     {
-        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create(str_empty, "$SpecialNameCharacter", 0, WARNING_SPECIAL_MENU, str_OK, 0, 0, 0, false);
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$SpecialNameCharacter", 0, WARNING_SPECIAL_MENU, "$OK", 0, 0, 0, false);
         return;
     }
 
@@ -1184,7 +1181,7 @@ void SPECIALMenu::TryAccept()
     stage.GetMember("pointsRemaining", &ret);
     if (ret.GetInt() > 0)
     {
-        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create(str_empty, "$SpecialPointsRemaining", 0, WARNING_SPECIAL_MENU, str_OK, 0, 0, 0, false);
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$SpecialPointsRemaining", 0, WARNING_SPECIAL_MENU, "$OK", 0, 0, 0, false);
     }
     else
     {

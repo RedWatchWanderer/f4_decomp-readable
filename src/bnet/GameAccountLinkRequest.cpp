@@ -20,9 +20,6 @@ struct ErrBox { ErrorDetail* p; };
 struct ErrorState { char pad0[0xc60]; ErrorDetail detail; };
 struct Account { char pad0[0x1f0]; unsigned __int64 clientIdLen; char clientId[8]; };
 
-extern "C" char const str_empty[];
-extern "C" char const str_xb1[];
-extern "C" char const str_ps4[];
 extern "C" bool bnet_BaseHttpRequest_HasBNETKey(void*);
 extern "C" Account* bnet_GlobalInfo_GetProduct(void const*);
 extern "C" char const* bnet_impl_StringUtil_CodePointLength_char(char const*);
@@ -73,11 +70,11 @@ GameAccountLinkRequest::GameAccountLinkRequest(GlobalInfo const& info, User cons
         writer.BeginObject();
         char const* s;
         switch (scheme) {
-            case AUTH_UNKNOWN: s = str_xb1; break;
-            case AUTH_1: s = str_ps4; break;
+            case AUTH_UNKNOWN: s = "xb1"; break;
+            case AUTH_1: s = "ps4"; break;
             case AUTH_2: s = "steam"; break;
             case AUTH_3: s = "google"; break;
-            default: s = str_empty; break;
+            default: s = ""; break;
         }
         bnet_impl_JsonBuilder_AddKeyValue_char(&writer, "scheme", s);
         bnet_impl_JsonBuilder_AddKeyValue_char(&writer, "target_session_token", bnet_User_GetSessionId(&user));

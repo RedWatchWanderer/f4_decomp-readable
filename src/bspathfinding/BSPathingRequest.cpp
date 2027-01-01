@@ -916,8 +916,6 @@ void BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(char* object, ui
 // @f4 0x1424c2930  bspathfinding/BSPathingRequest.cpp:330
 typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-extern uint8_t str_Origin_s[];
-extern uint8_t str_Destination_s[];
 void BSPathingLocation_PrintDebugText(uint64_t, uint64_t, uint64_t);
 
 void BSPathingRequest_PrintDebugText(int64_t self,int64_t *apDebugText)
@@ -926,9 +924,9 @@ void BSPathingRequest_PrintDebugText(int64_t self,int64_t *apDebugText)
   uint8_t buffer [272];
 
   BSPathingLocation_PrintDebugText((uint64_t)(self + 0x10),(uint64_t)(buffer),(uint64_t)(0x104));
-  (*reinterpret_cast<const StoredCallback1*>((*apDebugText + 0x30)))((uint64_t)(apDebugText), (uint64_t)(0), (uint64_t)(1), (uint64_t)(str_Origin_s), (uint64_t)(buffer));
+  (*reinterpret_cast<const StoredCallback1*>((*apDebugText + 0x30)))((uint64_t)(apDebugText), (uint64_t)(0), (uint64_t)(1), (uint64_t)("Origin: %s"), (uint64_t)(buffer));
   BSPathingLocation_PrintDebugText((uint64_t)(self + 0x58),(uint64_t)(buffer),(uint64_t)(0x104));
-  (*reinterpret_cast<const StoredCallback2*>((*apDebugText + 0x30)))((uint64_t)(apDebugText), (uint64_t)(0), (uint64_t)(1), (uint64_t)(str_Destination_s), (uint64_t)(buffer));
+  (*reinterpret_cast<const StoredCallback2*>((*apDebugText + 0x30)))((uint64_t)(apDebugText), (uint64_t)(0), (uint64_t)(1), (uint64_t)("Destination: %s"), (uint64_t)(buffer));
   return;
 }
 

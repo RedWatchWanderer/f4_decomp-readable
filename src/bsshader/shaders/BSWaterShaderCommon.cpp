@@ -190,7 +190,6 @@ int BSWaterShaderPixelConstants_GetSize(unsigned int auiIndex)
 }
 
 // @f4 0x1428dfeb0  bsshader/shaders/BSWaterShaderCommon.cpp:144
-extern "C" char str_Add_your_constant_to_BSWaterShaderSample[];
 
 // BSWaterShaderSamplers_GetString (src: reasoned from the sampler-name jump table in the executable).
 char const* BSWaterShaderSamplers_GetString(unsigned int auiIndex)
@@ -209,7 +208,7 @@ char const* BSWaterShaderSamplers_GetString(unsigned int auiIndex)
     case 9:  return "SSRSampler";
     case 10: return "SSRBlendSampler";
     case 11: return "MaterialIdSampler";
-    default: return str_Add_your_constant_to_BSWaterShaderSample;
+    default: return "Add-your-constant-to-BSWaterShaderSamplers::GetString()";
     }
 }
 

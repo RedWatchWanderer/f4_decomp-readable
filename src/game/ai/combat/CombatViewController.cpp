@@ -319,7 +319,6 @@ void CombatViewController_FinishLoadGame()
 // @f4 0x1409bc000  game/ai/combat/CombatViewController.cpp:53
 namespace ns_CombatViewController_GetObjectType {
 extern uint32_t CombatViewController_GetClassType_local_static_guard;
-extern const char str_CombatViewController[];
 extern uint32_t CombatViewController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -327,7 +326,7 @@ uint32_t CombatViewController_GetObjectType()
 {
     if ((CombatViewController_GetClassType_local_static_guard & 1) == 0) {
         CombatViewController_GetClassType_local_static_guard |= 1;
-        CombatViewController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatViewController);
+        CombatViewController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatViewController");
     }
     return CombatViewController_GetClassType_uiclassType;
 }
@@ -373,7 +372,6 @@ void* CombatViewControllerStandard_ctor(CombatViewControllerStandard* apArg1, Co
 // @f4 0x1409bc380  game/ai/combat/CombatViewController.cpp:54
 namespace ns_CombatViewControllerStandard_GetObjectType {
 extern uint32_t CombatViewControllerStandard_GetClassType_local_static_guard;
-extern const char str_CombatViewControllerStandard[];
 extern uint32_t CombatViewControllerStandard_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -381,7 +379,7 @@ uint32_t CombatViewControllerStandard_GetObjectType()
 {
     if ((CombatViewControllerStandard_GetClassType_local_static_guard & 1) == 0) {
         CombatViewControllerStandard_GetClassType_local_static_guard |= 1;
-        CombatViewControllerStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatViewControllerStandard);
+        CombatViewControllerStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatViewControllerStandard");
     }
     return CombatViewControllerStandard_GetClassType_uiclassType;
 }
@@ -557,7 +555,6 @@ void CombatViewControllerGlance_LoadGame(CombatViewControllerGlance* self, BGSLo
 // @f4 0x1409bc6f0  game/ai/combat/CombatViewController.cpp:55
 namespace ns_CombatViewControllerGlance_GetObjectType {
 extern uint32_t CombatViewControllerGlance_GetClassType_local_static_guard;
-extern const char str_CombatViewControllerGlance[];
 extern uint32_t CombatViewControllerGlance_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -565,7 +562,7 @@ uint32_t CombatViewControllerGlance_GetObjectType()
 {
     if ((CombatViewControllerGlance_GetClassType_local_static_guard & 1) == 0) {
         CombatViewControllerGlance_GetClassType_local_static_guard |= 1;
-        CombatViewControllerGlance_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatViewControllerGlance);
+        CombatViewControllerGlance_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatViewControllerGlance");
     }
     return CombatViewControllerGlance_GetClassType_uiclassType;
 }
@@ -808,7 +805,6 @@ extern "C" void CombatViewControllerPath_FinishLoadGame(CombatViewControllerPath
 
 // @f4 0x1409bcc10  game/ai/combat/CombatViewController.cpp:56
 extern uint32_t CombatViewControllerPath_GetClassType_local_static_guard;
-extern const char str_CombatViewControllerPath[];
 extern uint32_t CombatViewControllerPath_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -816,7 +812,7 @@ uint32_t CombatViewControllerPath_GetObjectType()
 {
     if ((CombatViewControllerPath_GetClassType_local_static_guard & 1) == 0) {
         CombatViewControllerPath_GetClassType_local_static_guard |= 1;
-        CombatViewControllerPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatViewControllerPath);
+        CombatViewControllerPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatViewControllerPath");
     }
     return CombatViewControllerPath_GetClassType_uiclassType;
 }
@@ -2403,7 +2399,6 @@ void FlagWordOwner::ClearSecondBit()
 // @f4 0x1409bde30  game/ai/combat/CombatViewController.h:79
 namespace ns_CombatViewController_GetClassType {
 extern uint32_t CombatViewController_GetClassType_local_static_guard;
-extern const char str_CombatViewController[];
 extern uint32_t CombatViewController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -2411,7 +2406,7 @@ uint32_t CombatViewController_GetClassType()
 {
     if ((CombatViewController_GetClassType_local_static_guard & 1) == 0) {
         CombatViewController_GetClassType_local_static_guard |= 1;
-        CombatViewController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatViewController);
+        CombatViewController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatViewController");
     }
     return CombatViewController_GetClassType_uiclassType;
 }
@@ -2420,7 +2415,6 @@ uint32_t CombatViewController_GetClassType()
 // @f4 0x1409bde70  game/ai/combat/CombatViewController.h:124
 namespace ns_CombatViewControllerGlance_GetClassType {
 extern uint32_t CombatViewControllerGlance_GetClassType_local_static_guard;
-extern const char str_CombatViewControllerGlance[];
 extern uint32_t CombatViewControllerGlance_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -2428,7 +2422,7 @@ uint32_t CombatViewControllerGlance_GetClassType()
 {
     if ((CombatViewControllerGlance_GetClassType_local_static_guard & 1) == 0) {
         CombatViewControllerGlance_GetClassType_local_static_guard |= 1;
-        CombatViewControllerGlance_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatViewControllerGlance);
+        CombatViewControllerGlance_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatViewControllerGlance");
     }
     return CombatViewControllerGlance_GetClassType_uiclassType;
 }
@@ -2436,7 +2430,6 @@ uint32_t CombatViewControllerGlance_GetClassType()
 
 // @f4 0x1409bdeb0  game/ai/combat/CombatViewController.h:155
 extern uint32_t CombatViewControllerPath_GetClassType_local_static_guard;
-extern const char str_CombatViewControllerPath[];
 extern uint32_t CombatViewControllerPath_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -2444,7 +2437,7 @@ uint32_t CombatViewControllerPath_GetClassType()
 {
     if ((CombatViewControllerPath_GetClassType_local_static_guard & 1) == 0) {
         CombatViewControllerPath_GetClassType_local_static_guard |= 1;
-        CombatViewControllerPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatViewControllerPath);
+        CombatViewControllerPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatViewControllerPath");
     }
     return CombatViewControllerPath_GetClassType_uiclassType;
 }
@@ -2452,7 +2445,6 @@ uint32_t CombatViewControllerPath_GetClassType()
 // @f4 0x1409bdef0  game/ai/combat/CombatViewController.h:103
 namespace ns_CombatViewControllerStandard_GetClassType {
 extern uint32_t CombatViewControllerStandard_GetClassType_local_static_guard;
-extern const char str_CombatViewControllerStandard[];
 extern uint32_t CombatViewControllerStandard_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -2460,7 +2452,7 @@ uint32_t CombatViewControllerStandard_GetClassType()
 {
     if ((CombatViewControllerStandard_GetClassType_local_static_guard & 1) == 0) {
         CombatViewControllerStandard_GetClassType_local_static_guard |= 1;
-        CombatViewControllerStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatViewControllerStandard);
+        CombatViewControllerStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatViewControllerStandard");
     }
     return CombatViewControllerStandard_GetClassType_uiclassType;
 }

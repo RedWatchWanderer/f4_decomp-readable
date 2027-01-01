@@ -56,7 +56,6 @@ int BGSBGSSceneBindings_lambda_df608cef_helper_func_cdecl(Closable221* apAlias)
 
 // @f4 0x1413b5960  game/script/bindings/BGSBGSSceneBindings.cpp:26
 namespace ns_GameScript_mem_Scene_ForceStart {
-extern const char str_cannot_force_start_scene_because_its_par[];  // error text: the scene's quest is not running
 
 class TESForm {
 public:
@@ -107,7 +106,7 @@ namespace GameScript {
             if (pQuest && pQuest->IsRunning() && !pQuest->IsStopping() && !pQuest->pStartingEvent)
                 apSelf->ForceSceneStart();
             else
-                LogFormError(apSelf, str_cannot_force_start_scene_because_its_par, apVM, auiStackID, BSScript::ErrorLogger::kError);
+                LogFormError(apSelf, "cannot force start scene because its parent quest was not running", apVM, auiStackID, BSScript::ErrorLogger::kError);
         }
     }
 
@@ -119,7 +118,6 @@ namespace ns_GameScript_mem_Scene_Start {
 extern "C" void BGSScene_SetSceneActive(void* object, bool flag);
 extern "C" void GameScript_LogFormError_TESForm(void* object, const char* message, void* argument,
                               uint32_t value, uint32_t kind);
-extern "C" char str_cannot_start_scene_because_its_parent_qu[];
 
 // The state object the third argument may carry at +0xa8.
 // src: reasoned name
@@ -161,7 +159,7 @@ void ReportAction(void* apVM, uint32_t auiStackID, Owner* apSelf)
     BGSScene_SetSceneActive(apSelf, true);
     return;
 report:
-    GameScript_LogFormError_TESForm(apSelf, str_cannot_start_scene_because_its_parent_qu, apVM, auiStackID, 2);
+    GameScript_LogFormError_TESForm(apSelf, "cannot start scene because its parent quest was not running", apVM, auiStackID, 2);
 }
 }   // namespace ns_GameScript_mem_Scene_Start
 
@@ -1823,7 +1821,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSSceneBindings()
 
 // @f4 0x142ad7e90  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSceneBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSSceneBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1831,7 +1828,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSceneBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSSceneBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSSceneBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSSceneBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSceneBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSceneBindings
@@ -1870,7 +1867,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSSceneBindings()
 
 // @f4 0x142ad7f20  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSceneBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSSceneBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1878,7 +1874,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSceneBindings(
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSceneBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSSceneBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSSceneBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSceneBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSceneBindings

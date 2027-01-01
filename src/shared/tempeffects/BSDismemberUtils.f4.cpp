@@ -926,7 +926,6 @@ public:
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char str_empty[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 
 // src: PC_PDB_2019 0x143848bf0: a bone found in a flattened tree, or nothing with the -1 index.
@@ -944,7 +943,7 @@ public:
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+            new (&BSFixedString_QEmptyString_empty) BSFixedString("");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         if (!spBaseObj.m_pObject)

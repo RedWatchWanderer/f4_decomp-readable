@@ -248,8 +248,6 @@ extern void bnet_JsonSubString_CopyTo_256_1(const JsonSubString *, void *);
 extern void bnet_JsonSubString_CopyTo_10_1(const JsonSubString *, void *);
 extern _impl::FixedString<128, 1, 1> &
 bnet_impl_detail_FixedString_format_128_1(_impl::FixedString<128, 1, 1> *, const char *, ...);
-extern const char str_Content_comment_converter_username_not_f[], str_Content_comment_converter_comment_id_not[], str_Content_comment_converter_comment_not_fo[],
-    str_Content_comment_converter_avatar_not_fou[], str_Content_comment_converter_published_not[], str_Content_comment_converter_author_id_not[];
 inline void missing(_impl::FixedString<512> &error, const char *message) {
   error.length = 0;
   error.buffer[0] = 0;
@@ -262,17 +260,17 @@ void UgcConverter::ConvertComment(const ElementNode *node, UgcComment &out,
   result = MissingField;
   JsonSubString field;
   if (bnet_ElementNode_GetString(node, "username", &field))
-    return missing(error, str_Content_comment_converter_username_not_f);
+    return missing(error, "Content comment converter: \"username\" not found in Json");
   bnet_JsonSubString_CopyTo_64_1(&field, &out.m_username);
   field.data = 0;
   field.size = 0;
   if (bnet_ElementNode_GetString(node, "comment_id", &field))
-    return missing(error, str_Content_comment_converter_comment_id_not);
+    return missing(error, "Content comment converter: \"comment_id\" not found in Json");
   bnet_JsonSubString_CopyTo_32_1(&field, &out.m_commentId);
   field.data = 0;
   field.size = 0;
   if (bnet_ElementNode_GetString(node, "comment", &field))
-    return missing(error, str_Content_comment_converter_comment_not_fo);
+    return missing(error, "Content comment converter: \"comment\" not found in Json");
   bnet_JsonSubString_CopyTo_512_1_0(&field, &out.m_comment);
   field.data = 0;
   field.size = 0;
@@ -281,19 +279,19 @@ void UgcConverter::ConvertComment(const ElementNode *node, UgcComment &out,
   field.data = 0;
   field.size = 0;
   if (bnet_ElementNode_GetString(node, "avatar", &field))
-    return missing(error, str_Content_comment_converter_avatar_not_fou);
+    return missing(error, "Content comment converter: \"avatar\" not found in Json");
   bnet_JsonSubString_CopyTo_256_1(&field, &out.m_avatar);
   field.data = 0;
   field.size = 0;
   if (bnet_ElementNode_GetString(node, "published", &field))
-    return missing(error, str_Content_comment_converter_published_not);
+    return missing(error, "Content comment converter: \"published\" not found in Json");
   bnet_JsonSubString_CopyTo_33_1(&field, &out.m_published);
   field.data = 0;
   field.size = 0;
   if (bnet_ElementNode_GetString(node, "author_id", &field)) {
     unsigned authorId = 0;
     if (bnet_ElementNode_GetInteger(node, "author_id", &authorId))
-      return missing(error, str_Content_comment_converter_author_id_not);
+      return missing(error, "Content comment converter: \"author_id\" not found in Json");
     _impl::FixedString<128, 1, 1> formatted;
     bnet_impl_detail_FixedString_format_128_1(&formatted, "\"%d\"", authorId);
     field.data = formatted.text();
@@ -552,7 +550,6 @@ typedef bnet::_impl::FixedVector<const bnet::ElementNode*, 25, 1, bnet::_impl::S
 typedef bnet::_impl::FixedVector<bnet::UgcComment, 20, 1, bnet::_impl::StdAllocator<bnet::UgcComment> > UgcCommentArray;
 
 // "missing comments array" message.
-extern const char str_Content_comment_array_converter_comments[];
 
 // Parses the "comments" array of a reply into comments; stops at the first element that fails.
 // src: PC_PDB_2019 0x1426ad480
@@ -562,7 +559,7 @@ void bnet::UgcConverter::ConvertCommentArray(const bnet::ElementNode* apRoot, Ug
     arError = static_cast<bnet::BNetError>(0x0002000000000005ull);
     ElementNodeArray kNodes;
     if (apRoot->bnet_ElementNode_GetElementNodeArray_25("comments", kNodes) != bnet::ElementNode::kOK) {
-        arErrorText = str_Content_comment_array_converter_comments;
+        arErrorText = "Content comment array converter: \"comments\" not found in Json";
         return;
     }
     arError = bnet::BNET_OK;
@@ -585,69 +582,6 @@ namespace ns_bnet_UgcConverter_ConvertContent {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);
 
-extern const char str_version[];  // "version"
-extern const char str_lang[];  // "lang"
-extern const char str_description[];  // "description"
-extern const char str_name[];  // "name"
-extern const char str_price[];  // "price"
-extern const char str_rating[];  // "rating"
-extern const char str_state[];  // "state"
-extern const char str_content_id[];  // "content_id"
-extern const char str_categories[];  // "categories"
-extern const char str_required_mods[];  // "required_mods"
-extern const char str_required_dlc[];  // "required_dlc"
-extern const char str_wip[];  // "wip"
-extern const char str_cc_mod[];  // "cc_mod"
-extern const char str_bundle[];  // "bundle"
-extern const char str_entitlement_id[];  // "entitlement_id"
-extern const char str_is_public[];  // "is_public"
-extern const char str_is_published[];  // "is_published"
-extern const char str_product[];  // "product"
-extern const char str_platform[];  // "platform"
-extern const char str_username[];  // "username"
-extern const char str_catalog_item_id[];  // "catalog_item_id"
-extern const char str_Content_converter_content_id_not_found_i[];  // "Content converter: \"content_id\" not found in Json"
-extern const char str_d_4[];  // "\"%d\""
-extern const char str_Content_converter_name_not_found_in_Json[];  // "Content converter: \"name\" not found in Json"
-extern const char str_Content_converter_description_not_found[];  // "Content converter: \"description\" not found in Json"
-extern const char str_Content_converter_product_not_found_in_J[];  // "Content converter: \"product\" not found in Json"
-extern const char str_published[];  // "published"
-extern const char str_updated[];  // "updated"
-extern const char str_Content_converter_updated_not_found_in_J[];  // "Content converter: \"updated\" not found in Json"
-extern const char str_Content_converter_content_id_not_found_a[];  // "Content converter: \"content_id\" not found a required mod in Json"
-extern const char str_platform_data[];  // "platform_data"
-extern const char str_Content_converter_entitlement_id_not_fou[];  // "Content converter: \"entitlement_id\" not found in Json"
-extern const char str_author_id[];  // "author_id"
-extern const char str_Content_converter_author_id_not_found_in[];  // "Content converter: \"author_id\" not found in Json"
-extern const char str_Content_converter_username_not_found_in[];  // "Content converter: \"username\" not found in Json"
-extern const char str_cdp_branch_id[];  // "cdp_branch_id"
-extern const char str_cdp_product_id[];  // "cdp_product_id"
-extern const char str_Content_converter_version_not_found_in_J[];  // "Content converter: \"version\" not found in Json"
-extern const char str_depot_size[];  // "depot_size"
-extern const char str_preview_file_url[];  // "preview_file_url"
-extern const char str_preview_file_size[];  // "preview_file_size"
-extern const char str_Content_converter_preview_file_size_not[];  // "Content converter: \"preview_file_size\" not found in Json"
-extern const char str_view_count[];  // "view_count"
-extern const char str_Content_converter_view_count_not_found_i[];  // "Content converter: \"view_count\" not found in Json"
-extern const char str_follower_count[];  // "follower_count"
-extern const char str_Content_converter_follower_count_not_fou[];  // "Content converter: \"follower_count\" not found in Json"
-extern const char str_like_count[];  // "like_count"
-extern const char str_Content_converter_like_count_not_found_i[];  // "Content converter: \"like_count\" not found in Json"
-extern const char str_rating_count[];  // "rating_count"
-extern const char str_is_subscribed[];  // "is_subscribed"
-extern const char str_Content_converter_is_subscribed_not_foun[];  // "Content converter: \"is_subscribed\" not found in Json"
-extern const char str_can_mark_as_public[];  // "can_mark_as_public"
-extern const char str_mark_public_date[];  // "mark_public_date"
-extern const char str_download_count_all[];  // "download_count_all"
-extern const char str_Content_converter_download_count_all_not[];  // "Content converter: \"download_count_all\" not found in Json"
-extern const char str_download_count_week[];  // "download_count_week"
-extern const char str_Content_converter_download_count_week_no[];  // "Content converter: \"download_count_week\" not found in Json"
-extern const char str_media[];  // "media"
-extern const char str_Content_converter_catalog_item_id_not_fo[];  // "Content converter: \"catalog_item_id\" not found in Json"
-extern const char str_prices[];  // "prices"
-extern const char str_ConvertItem_prices_or_price_not_found_in[];  // "ConvertItem: \"prices\" or \"price\" not found in JSON"
-extern const char str_Content_converter_state_not_found_on_a_p[];  // "Content converter: \"state\" not found on a platform in platform_data"
-extern const char str_Content_converter_state_contained_an_inv[];  // "Content converter: \"state\" contained an invalid value"
 
 // Callees by bound address.
 extern int bnet_ElementNode_GetString(const void* node, const char* key, void* out);
@@ -1756,9 +1690,9 @@ using bnet::UgcContent;
 // Q14: the platform state lookup and its missing-state message sit in a small helper; this keeps the two platform error tails separate
 inline bool ReadPlatformState(const ElementNode* platformNode, int& state, ErrorMessageString& message)
 {
-    if (bnet_ElementNode_GetInteger(platformNode, str_state, &state) != 0)
+    if (bnet_ElementNode_GetInteger(platformNode, "state", &state) != 0)
     {
-        message.Assign(str_Content_converter_state_not_found_on_a_p);
+        message.Assign("Content converter: \"state\" not found on a platform in platform_data");
         return false;
     }
     return true;
@@ -1784,15 +1718,15 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
 
     JsonSubString contentIdValue;
 
-    if (bnet_ElementNode_GetString(node, str_content_id, &contentIdValue) != 0)
+    if (bnet_ElementNode_GetString(node, "content_id", &contentIdValue) != 0)
     {
         int contentIdNumber = 0;
-        if (bnet_ElementNode_GetInteger(node, str_content_id, &contentIdNumber) != 0)
+        if (bnet_ElementNode_GetInteger(node, "content_id", &contentIdNumber) != 0)
         {
-            message.Assign(str_Content_converter_content_id_not_found_i);
+            message.Assign("Content converter: \"content_id\" not found in Json");
             return;
         }
-        bnet_impl_detail_FixedString_format_128_1(&contentIdText, str_d_4, contentIdNumber);
+        bnet_impl_detail_FixedString_format_128_1(&contentIdText, "\"%d\"", contentIdNumber);
         contentIdValue.m_str = const_cast<char*>(contentIdText.c_str());
         contentIdValue.m_length = contentIdText.m_length;
     }
@@ -1800,43 +1734,43 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
     contentIdValue.CopyToContentId(content.GetContentId());
 
     JsonSubString nameValue;
-    if (bnet_ElementNode_GetString(node, str_name, &nameValue) != 0)
+    if (bnet_ElementNode_GetString(node, "name", &nameValue) != 0)
     {
-        message.Assign(str_Content_converter_name_not_found_in_Json);
+        message.Assign("Content converter: \"name\" not found in Json");
         return;
     }
     bnet_JsonSubString_CopyTo_128_1(&nameValue, &content.GetName());
 
     JsonSubString descriptionValue;
-    if (bnet_ElementNode_GetString(node, str_description, &descriptionValue) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetString(node, "description", &descriptionValue) != 0 && !options.allowMissing)
     {
-        message.Assign(str_Content_converter_description_not_found);
+        message.Assign("Content converter: \"description\" not found in Json");
         return;
     }
     bnet_JsonSubString_CopyTo_512_1_0(&descriptionValue, &content.GetDescription());
 
     JsonSubString productValue;
-    if (bnet_ElementNode_GetString(node, str_product, &productValue) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetString(node, "product", &productValue) != 0 && !options.allowMissing)
     {
-        message.Assign(str_Content_converter_product_not_found_in_J);
+        message.Assign("Content converter: \"product\" not found in Json");
         return;
     }
     bnet_JsonSubString_CopyTo_128_1(&productValue, &content.GetProduct());
 
     JsonSubString publishedValue;
-    bnet_ElementNode_GetString(node, str_published, &publishedValue);
+    bnet_ElementNode_GetString(node, "published", &publishedValue);
     bnet_JsonSubString_CopyTo_33_1(&publishedValue, &content.GetPublished());
 
     JsonSubString updatedValue;
-    if (bnet_ElementNode_GetString(node, str_updated, &updatedValue) != 0)
+    if (bnet_ElementNode_GetString(node, "updated", &updatedValue) != 0)
     {
-        message.Assign(str_Content_converter_updated_not_found_in_J);
+        message.Assign("Content converter: \"updated\" not found in Json");
         return;
     }
     bnet_JsonSubString_CopyTo_33_1(&updatedValue, &content.GetUpdated());
 
     CategoryVectorLocal categoryValues;
-    if (bnet_ElementNode_GetSubStringArray_40(node, str_categories, &categoryValues) == 0)
+    if (bnet_ElementNode_GetSubStringArray_40(node, "categories", &categoryValues) == 0)
     {
         JsonSubString* category = categoryValues.begin();
         JsonSubString* categoryEnd = categoryValues.end();
@@ -1848,16 +1782,16 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
 
     {
         FixedVector<const ElementNode*, 16, 1> requiredModNodes;
-        if (node->bnet_ElementNode_GetElementNodeArray_16(str_required_mods, requiredModNodes) == 0)
+        if (node->bnet_ElementNode_GetElementNodeArray_16("required_mods", requiredModNodes) == 0)
         {
             const ElementNode** requiredMod = requiredModNodes.begin();
             const ElementNode** requiredModEnd = requiredModNodes.end();
             for (; requiredMod != requiredModEnd; ++requiredMod)
             {
                 JsonSubString requiredModId;
-                if (bnet_ElementNode_GetString(*requiredMod, str_content_id, &requiredModId) != 0)
+                if (bnet_ElementNode_GetString(*requiredMod, "content_id", &requiredModId) != 0)
                 {
-                    message.Assign(str_Content_converter_content_id_not_found_a);
+                    message.Assign("Content converter: \"content_id\" not found a required mod in Json");
                     return;
                 }
                 bnet_impl_FixedVector_push_back_FixedString_16(&content.GetRequiredMods(), requiredModId.bnet_JsonSubString_str_10_1());
@@ -1867,7 +1801,7 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
 
     {
         FixedVector<JsonSubString, 16, 1> dlcValues;
-        if (node->bnet_ElementNode_GetSubStringArray_16(str_required_dlc, dlcValues) == 0)
+        if (node->bnet_ElementNode_GetSubStringArray_16("required_dlc", dlcValues) == 0)
         {
             const JsonSubString* dlc = dlcValues.begin();
             const JsonSubString* dlcEnd = dlcValues.end();
@@ -1879,14 +1813,14 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
     }
 
     JsonSubString languageValue;
-    if (bnet_ElementNode_GetString(node, str_lang, &languageValue) == 0)
+    if (bnet_ElementNode_GetString(node, "lang", &languageValue) == 0)
     {
         languageValue.CopyToLanguage(content.GetLanguage());
     }
 
     {
         FixedVector<JsonSubString, 10, 1> platformValues;
-        if (node->bnet_ElementNode_GetSubStringArray_10(str_platform, platformValues) == 0)
+        if (node->bnet_ElementNode_GetSubStringArray_10("platform", platformValues) == 0)
         {
             JsonSubString* platform = platformValues.begin();
             JsonSubString* platformEnd = platformValues.end();
@@ -1899,7 +1833,7 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
 
     {
         ElementNode* platformData;
-        if (bnet_ElementNode_GetNode(node, str_platform_data, reinterpret_cast<void**>(&platformData)) == 0)
+        if (bnet_ElementNode_GetNode(node, "platform_data", reinterpret_cast<void**>(&platformData)) == 0)
         {
             ElementNode* platformNode = platformData->m_children;
             ElementNode* platformNodeEnd = platformNode + platformData->m_childCount;
@@ -1920,7 +1854,7 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
                     content.AddPublicPlatform(platform);
                     break;
                 default:
-                    message.Assign(str_Content_converter_state_contained_an_inv);
+                    message.Assign("Content converter: \"state\" contained an invalid value");
                     return;
                 }
             }
@@ -1928,9 +1862,9 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
     }
 
     int entitlementId = -1;
-    if (bnet_ElementNode_GetInteger(node, str_entitlement_id, &entitlementId) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetInteger(node, "entitlement_id", &entitlementId) != 0 && !options.allowMissing)
     {
-        message.Assign(str_Content_converter_entitlement_id_not_fou);
+        message.Assign("Content converter: \"entitlement_id\" not found in Json");
         return;
     }
     content.SetEntitlementId(entitlementId);
@@ -1938,34 +1872,34 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
     AuthorLongStringLocal authorIdText;
 
     JsonSubString authorIdValue;
-    if (bnet_ElementNode_GetString(node, str_author_id, &authorIdValue) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetString(node, "author_id", &authorIdValue) != 0 && !options.allowMissing)
     {
         int authorIdNumber = 0;
-        if (bnet_ElementNode_GetInteger(node, str_author_id, &authorIdNumber) != 0)
+        if (bnet_ElementNode_GetInteger(node, "author_id", &authorIdNumber) != 0)
         {
-            message.AssignShort(str_Content_converter_author_id_not_found_in);
+            message.AssignShort("Content converter: \"author_id\" not found in Json");
             return;
         }
-        bnet_impl_detail_FixedString_format_128_1(&authorIdText, str_d_4, authorIdNumber);
+        bnet_impl_detail_FixedString_format_128_1(&authorIdText, "\"%d\"", authorIdNumber);
         authorIdValue.Set(authorIdText.c_str(), authorIdText.m_length);
     }
     bnet_JsonSubString_CopyTo_40_1(&authorIdValue, &content.GetAuthorId());
 
     JsonSubString usernameValue;
-    if (bnet_ElementNode_GetString(node, str_username, &usernameValue) != 0)
+    if (bnet_ElementNode_GetString(node, "username", &usernameValue) != 0)
     {
-        message.Assign(str_Content_converter_username_not_found_in);
+        message.Assign("Content converter: \"username\" not found in Json");
         return;
     }
     bnet_JsonSubString_CopyTo_64_1(&usernameValue, &content.GetUsername());
 
     int projectId = -1;
     int branchId = -1;
-    if (bnet_ElementNode_GetInteger(node, str_cdp_branch_id, &branchId) != 0)
+    if (bnet_ElementNode_GetInteger(node, "cdp_branch_id", &branchId) != 0)
     {
         branchId = -1;
     }
-    else if (bnet_ElementNode_GetInteger(node, str_cdp_product_id, &projectId) != 0)
+    else if (bnet_ElementNode_GetInteger(node, "cdp_product_id", &projectId) != 0)
     {
         projectId = 20;
     }
@@ -1973,19 +1907,19 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
     content.SetBranchId(branchId);
 
     int version = -1;
-    if (bnet_ElementNode_GetInteger(node, str_version, &version) != 0)
+    if (bnet_ElementNode_GetInteger(node, "version", &version) != 0)
     {
-        message.AssignShort(str_Content_converter_version_not_found_in_J);
+        message.AssignShort("Content converter: \"version\" not found in Json");
         return;
     }
     content.SetVersion(version);
 
     unsigned __int64 fileSize = 0;
-    if (bnet_ElementNode_GetUnsignedLongLong(node, str_depot_size, &fileSize) != 0)
+    if (bnet_ElementNode_GetUnsignedLongLong(node, "depot_size", &fileSize) != 0)
     {
         fileSize = 0;
         JsonSubString fileSizeValue;
-        if (bnet_ElementNode_GetString(node, str_depot_size, &fileSizeValue) == 0)
+        if (bnet_ElementNode_GetString(node, "depot_size", &fileSizeValue) == 0)
         {
             int fileSizeNumber = atoi(fileSizeValue.bnet_JsonSubString_str_128_1().c_str());
             fileSize = static_cast<unsigned __int64>(std::max(0, fileSizeNumber));
@@ -1994,7 +1928,7 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
     content.SetFileSize(fileSize);
 
     JsonSubString previewValue;
-    if (bnet_ElementNode_GetString(node, str_preview_file_url, &previewValue) != 0)
+    if (bnet_ElementNode_GetString(node, "preview_file_url", &previewValue) != 0)
     {
         previewValue.m_str = nullptr;
         previewValue.m_length = 0;
@@ -2002,96 +1936,96 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
     bnet_JsonSubString_CopyTo_256_1(&previewValue, &content.GetUrlPreview());
 
     unsigned __int64 previewSize = 0;
-    if (bnet_ElementNode_GetSizeType(node, str_preview_file_size, &previewSize) != 0)
+    if (bnet_ElementNode_GetSizeType(node, "preview_file_size", &previewSize) != 0)
     {
         previewSize = 0;
         if (previewValue.m_length != 0)
         {
-            message.AssignShort(str_Content_converter_preview_file_size_not);
+            message.AssignShort("Content converter: \"preview_file_size\" not found in Json");
             return;
         }
     }
     content.SetPreviewSize(previewSize);
 
     int viewCount = 0;
-    if (bnet_ElementNode_GetInteger(node, str_view_count, &viewCount) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetInteger(node, "view_count", &viewCount) != 0 && !options.allowMissing)
     {
-        message.AssignShort(str_Content_converter_view_count_not_found_i);
+        message.AssignShort("Content converter: \"view_count\" not found in Json");
         return;
     }
     content.SetViewCount(viewCount);
 
     int followerCount = 0;
-    if (bnet_ElementNode_GetInteger(node, str_follower_count, &followerCount) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetInteger(node, "follower_count", &followerCount) != 0 && !options.allowMissing)
     {
-        message.AssignShort(str_Content_converter_follower_count_not_fou);
+        message.AssignShort("Content converter: \"follower_count\" not found in Json");
         return;
     }
     content.SetFollowerCount(followerCount);
 
     int likeCount = 0;
-    if (bnet_ElementNode_GetInteger(node, str_like_count, &likeCount) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetInteger(node, "like_count", &likeCount) != 0 && !options.allowMissing)
     {
-        message.AssignShort(str_Content_converter_like_count_not_found_i);
+        message.AssignShort("Content converter: \"like_count\" not found in Json");
         return;
     }
     content.SetLikeCount(likeCount);
 
     double rating = 0.0;
-    bnet_ElementNode_GetDouble(node, str_rating, &rating);
+    bnet_ElementNode_GetDouble(node, "rating", &rating);
     content.SetRating(static_cast<float>(rating));
 
     int ratingCount = 0;
-    bnet_ElementNode_GetInteger(node, str_rating_count, &ratingCount);
+    bnet_ElementNode_GetInteger(node, "rating_count", &ratingCount);
     content.SetRatingCount(ratingCount);
 
     bool isPublished = true;
-    bnet_ElementNode_GetBool(node, str_is_published, &isPublished);
+    bnet_ElementNode_GetBool(node, "is_published", &isPublished);
     content.SetIsPublished(isPublished);
 
     bool isSubscribed = true;
-    if (bnet_ElementNode_GetBool(node, str_is_subscribed, &isSubscribed) != 0)
+    if (bnet_ElementNode_GetBool(node, "is_subscribed", &isSubscribed) != 0)
     {
-        message.AssignShort(str_Content_converter_is_subscribed_not_foun);
+        message.AssignShort("Content converter: \"is_subscribed\" not found in Json");
         return;
     }
     content.SetIsSubscribed(isSubscribed);
 
     bool isPublic = true;
-    bnet_ElementNode_GetBool(node, str_is_public, &isPublic);
+    bnet_ElementNode_GetBool(node, "is_public", &isPublic);
     content.SetIsPublic(isPublic);
 
-    if (bnet_ElementNode_GetBool(node, str_can_mark_as_public, &content.m_canBeMarkedPublic) != 0)
+    if (bnet_ElementNode_GetBool(node, "can_mark_as_public", &content.m_canBeMarkedPublic) != 0)
         content.m_canBeMarkedPublic = true;
 
     {
         JsonSubString publicDateValue;
-        bnet_ElementNode_GetString(node, str_mark_public_date, &publicDateValue);
+        bnet_ElementNode_GetString(node, "mark_public_date", &publicDateValue);
         bnet_JsonSubString_CopyTo_33_1(&publicDateValue, &content.GetCanBeMarkedPublicDate());
     }
 
-    if (bnet_ElementNode_GetBool(node, str_wip, &content.m_isWip) != 0)
+    if (bnet_ElementNode_GetBool(node, "wip", &content.m_isWip) != 0)
         content.m_isWip = false;
 
     int downloadCount = 0;
-    if (bnet_ElementNode_GetInteger(node, str_download_count_all, &downloadCount) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetInteger(node, "download_count_all", &downloadCount) != 0 && !options.allowMissing)
     {
-        message.AssignShort(str_Content_converter_download_count_all_not);
+        message.AssignShort("Content converter: \"download_count_all\" not found in Json");
         return;
     }
     content.SetDownloadCount(downloadCount);
 
     int weekDownloadCount = 0;
-    if (bnet_ElementNode_GetInteger(node, str_download_count_week, &weekDownloadCount) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetInteger(node, "download_count_week", &weekDownloadCount) != 0 && !options.allowMissing)
     {
-        message.AssignShort(str_Content_converter_download_count_week_no);
+        message.AssignShort("Content converter: \"download_count_week\" not found in Json");
         return;
     }
     bnet_UgcContent_SetWeekDownloadCount(&content, weekDownloadCount);
     bnet_UgcContent_SetIsBrief(&content, options.allowMissing);
 
     ElementNode* mediaNode = nullptr;
-    if (bnet_ElementNode_GetNode(node, str_media, reinterpret_cast<void**>(&mediaNode)) == 0)
+    if (bnet_ElementNode_GetNode(node, "media", reinterpret_cast<void**>(&mediaNode)) == 0)
     {
         void* mediaLinks = bnet_UgcContent_GetMediaLinksInternal(&content);
         void* mediaImages = bnet_UgcContent_GetMediaImagesInternal(&content);
@@ -2104,22 +2038,22 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
     if (error != BNetError_None)
         return;
 
-    if (bnet_ElementNode_GetBool(node, str_cc_mod, &content.m_cc_isCreationClubContent) != 0)
+    if (bnet_ElementNode_GetBool(node, "cc_mod", &content.m_cc_isCreationClubContent) != 0)
         content.m_cc_isCreationClubContent = false;
 
     if (bnet_UgcContent_IsCreationClubContent(&content))
     {
-        if (bnet_ElementNode_GetInteger(node, str_catalog_item_id, &content.m_cc_catalogItemId) != 0)
+        if (bnet_ElementNode_GetInteger(node, "catalog_item_id", &content.m_cc_catalogItemId) != 0)
         {
-            bnet_impl_FixedString_operator_assign_512_0_2(&message, str_Content_converter_catalog_item_id_not_fo);
+            bnet_impl_FixedString_operator_assign_512_0_2(&message, "Content converter: \"catalog_item_id\" not found in Json");
             return;
         }
 
         PriceNodeVectorLocal priceNodes;
-        if (bnet_ElementNode_GetElementNodeArray_32(node, str_prices, &priceNodes) != 0)
+        if (bnet_ElementNode_GetElementNodeArray_32(node, "prices", &priceNodes) != 0)
         {
             ElementNode* priceNode = nullptr;
-            if (bnet_ElementNode_GetNode(node, str_price, reinterpret_cast<void**>(&priceNode)) == 0)
+            if (bnet_ElementNode_GetNode(node, "price", reinterpret_cast<void**>(&priceNode)) == 0)
             {
                 bnet_impl_FixedVector_push_back_VCCS(&content.m_priceList, bnet_VCCS_Price_ctor_2());
                 bnet_VCCS_Converter_ConvertPrice(priceNode, bnet_impl_FixedVector_back_Price(&content.m_priceList), &error, &message);
@@ -2129,7 +2063,7 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
             else
             {
                 error = BNetError_InvalidData;
-                bnet_impl_FixedString_operator_assign_512_0_2(&message, str_ConvertItem_prices_or_price_not_found_in);
+                bnet_impl_FixedString_operator_assign_512_0_2(&message, "ConvertItem: \"prices\" or \"price\" not found in JSON");
                 return;
             }
         }
@@ -2149,7 +2083,7 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
         }
     }
 
-    if (bnet_ElementNode_GetBool(node, str_bundle, &content.m_isBundle) != 0)
+    if (bnet_ElementNode_GetBool(node, "bundle", &content.m_isBundle) != 0)
         content.m_isBundle = false;
 
     error = BNetError_None;
@@ -2394,10 +2328,6 @@ struct NotificationParseError
     char message[1];
 };
 
-extern const char str_Content_notification_converter_action_no[];
-extern const char str_Content_notification_converter_text_not[];
-extern const char str_Content_notification_converter_published[];
-extern const char str_Content_notification_converter_content_i[];
 
 int bnet_ElementNode_GetString(ElementNode* parser, const char* key, BasicSubString* value);
 int bnet_ElementNode_GetInteger(ElementNode* parser, const char* key, int* value);
@@ -2421,7 +2351,7 @@ void bnet_UgcConverter_ConvertNotification(ElementNode* parser, UgcNotification*
     {
         error->messageLength = 0;
         error->message[0] = '\0';
-        bnet_impl_detail_FixedString_Append_char_512_0_uint64(error, str_Content_notification_converter_action_no, bnet_impl_StringUtil_CodePointLength_char(str_Content_notification_converter_action_no));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(error, "Content notification converter: \"action\" not found in Json", bnet_impl_StringUtil_CodePointLength_char("Content notification converter: \"action\" not found in Json"));
         return;
     }
     bnet_JsonSubString_CopyTo_14_1(&action, &item->action);
@@ -2431,7 +2361,7 @@ void bnet_UgcConverter_ConvertNotification(ElementNode* parser, UgcNotification*
     {
         error->messageLength = 0;
         error->message[0] = '\0';
-        bnet_impl_detail_FixedString_Append_char_512_0_uint64(error, str_Content_notification_converter_text_not, bnet_impl_StringUtil_CodePointLength_char(str_Content_notification_converter_text_not));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(error, "Content notification converter: \"text\" not found in Json", bnet_impl_StringUtil_CodePointLength_char("Content notification converter: \"text\" not found in Json"));
         return;
     }
     bnet_JsonSubString_CopyTo_20_1(&text, &item->text);
@@ -2445,7 +2375,7 @@ void bnet_UgcConverter_ConvertNotification(ElementNode* parser, UgcNotification*
     {
         error->messageLength = 0;
         error->message[0] = '\0';
-        bnet_impl_detail_FixedString_Append_char_512_0_uint64(error, str_Content_notification_converter_published, bnet_impl_StringUtil_CodePointLength_char(str_Content_notification_converter_published));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(error, "Content notification converter: \"published\" not found in Json", bnet_impl_StringUtil_CodePointLength_char("Content notification converter: \"published\" not found in Json"));
         return;
     }
     bnet_JsonSubString_CopyTo_33_1(&published, &item->published);
@@ -2458,7 +2388,7 @@ void bnet_UgcConverter_ConvertNotification(ElementNode* parser, UgcNotification*
         {
             error->messageLength = 0;
             error->message[0] = '\0';
-            bnet_impl_detail_FixedString_Append_char_512_0_uint64(error, str_Content_notification_converter_content_i, bnet_impl_StringUtil_CodePointLength_char(str_Content_notification_converter_content_i));
+            bnet_impl_detail_FixedString_Append_char_512_0_uint64(error, "Content notification converter: \"content_id\" not found in Json", bnet_impl_StringUtil_CodePointLength_char("Content notification converter: \"content_id\" not found in Json"));
             return;
         }
 
@@ -2531,9 +2461,6 @@ extern void bnet_JsonSubString_CopyTo_512_1_0(const EscapedStringView *, FixedSt
 extern int bnet_PlatformStringToEnum(const char *);
 extern void bnet_impl_detail_FixedString_format_10_1(FixedString<16> *, const char *, ...);
 extern void bnet_impl_detail_FixedString_format_32_1(FixedString<32> *, const char *, ...);
-extern const char str_d[], str_Content_release_note_converter_note_id_i[], str_Content_release_note_converter_note_id_n[],
-    str_Content_release_note_converter_version_n[], str_Content_release_note_converter_updated_n[], str_Content_release_note_converter_published[], str_Content_release_note_converter_descripti[],
-    str_Content_release_note_converter_platform[];
 void bnet_UgcConverter_ConvertReleaseNote(const JsonObject *object, Note *note,
                    unsigned __int64 *result, ResponseError *error) {
   *result = 0x2000000000005ULL;
@@ -2544,17 +2471,17 @@ void bnet_UgcConverter_ConvertReleaseNote(const JsonObject *object, Note *note,
       if (status == 32) {
         unsigned value;
         if (bnet_ElementNode_GetInteger(object, "note_id", &value))
-          return error->assign(str_Content_release_note_converter_note_id_i);
-        bnet_impl_detail_FixedString_format_10_1(&note->id, str_d, value);
+          return error->assign("Content release note converter: \"note_id\" invalid in Json");
+        bnet_impl_detail_FixedString_format_10_1(&note->id, "%d", value);
       } else
-        return error->assign(str_Content_release_note_converter_note_id_n);
+        return error->assign("Content release note converter: \"note_id\" not found in Json");
     } else
       bnet_JsonSubString_CopyTo_10_1(&id, &note->id);
   }
   {
     unsigned version = -1;
     if (bnet_ElementNode_GetInteger(object, "version", &version))
-      return error->assign(str_Content_release_note_converter_version_n);
+      return error->assign("Content release note converter: \"version\" not found in Json");
     note->version = version;
   }
   {
@@ -2562,30 +2489,30 @@ void bnet_UgcConverter_ConvertReleaseNote(const JsonObject *object, Note *note,
     if (!bnet_ElementNode_GetString(object, "version_name", &name))
       bnet_JsonSubString_CopyTo_32_1(&name, &note->versionName);
     else
-      bnet_impl_detail_FixedString_format_32_1(&note->versionName, str_d, note->version);
+      bnet_impl_detail_FixedString_format_32_1(&note->versionName, "%d", note->version);
   }
   {
     EscapedStringView updated;
     if (bnet_ElementNode_GetString(object, "updated", &updated))
-      return error->assign(str_Content_release_note_converter_updated_n);
+      return error->assign("Content release note converter: \"updated\" not found in Json");
     bnet_JsonSubString_CopyTo_33_1(&updated, &note->updated);
   }
   {
     EscapedStringView published;
     if (bnet_ElementNode_GetString(object, "published", &published))
-      return error->assign(str_Content_release_note_converter_published);
+      return error->assign("Content release note converter: \"published\" not found in Json");
     bnet_JsonSubString_CopyTo_33_1(&published, &note->published);
   }
   {
     EscapedStringView description;
     if (bnet_ElementNode_GetString(object, "description", &description))
-      return error->assign(str_Content_release_note_converter_descripti);
+      return error->assign("Content release note converter: \"description\" not found in Json");
     bnet_JsonSubString_CopyTo_512_1_0(&description, &note->description);
   }
   {
     EscapedStringView platform;
     if (bnet_ElementNode_GetString(object, "platform", &platform))
-      return error->assign(str_Content_release_note_converter_platform);
+      return error->assign("Content release note converter: \"platform\" not found in Json");
     note->platform = bnet_PlatformStringToEnum(platform.bnet_JsonSubString_str().c_str());
   }
   *result = 0;

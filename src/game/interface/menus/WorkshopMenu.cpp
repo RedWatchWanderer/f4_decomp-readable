@@ -2089,14 +2089,7 @@ extern "C"
 {
     extern const char* sWorkshopThousandsAbbreviation_uValue_str;       // sWorkshopThousandsAbbreviation.uValue.str
     extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_FavoritesManager;  // FavoritesManager singleton instance
-    extern const char str_text[];      // "text"
-    extern const char str_taggedForSearch[];      // "taggedForSearch"
     extern const char str_0_2[];      // "/0"
-    extern const char str_counts[];      // "counts"
-    extern const char str_font_color_6X_s_font[];      // "<font color='#%.6X'>%s</font>"
-    extern const char str_font_color_6X_u_font[];      // "<font color='#%.6X'>%u</font>"
-    extern const char str_font_color_6X_u_u_font[];      // "<font color='#%.6X'>%u/%u</font>"
-    extern const char str_font_color_6X_u_s_u_font[];      // "<font color='#%.6X'>%u%s/%u</font>"
 
     int BSsprintf_char_uint64(char* apBuffer, unsigned int auiSize, const char* apFormat, ...);   // BSsprintf
     const char* TESFullName_GetFullName_TESForm(void* apForm);                                             // TESFullName::GetFullName
@@ -2234,16 +2227,16 @@ unsigned int lambda_5eb2d4b77f96aff595f427b1c2191fe2::operator()(BGSComponent* a
             uiNameColor = 0x888888;
         unsigned int uiCountColor = 0xFFFFFF;
 
-        BSsprintf_char_uint64(tmp, sizeof(tmp), str_font_color_6X_s_font, uiNameColor, TESFullName_GetFullName_TESForm(apComponent));
+        BSsprintf_char_uint64(tmp, sizeof(tmp), "<font color='#%.6X'>%s</font>", uiNameColor, TESFullName_GetFullName_TESForm(apComponent));
 
         UIUtils_CreateManagedString(rMenu.pMovie, &str, tmp);
-        Scaleform_GFx_Value_ObjectInterface_SetMember(obj.pObjectInterface, obj.mValue.pData, str_text, &str,
+        Scaleform_GFx_Value_ObjectInterface_SetMember(obj.pObjectInterface, obj.mValue.pData, "text", &str,
                       (obj.Type & kTypeMask) == kDisplayObject);
 
         value.mValue.BValue = FavoritesManager_IsComponentFavorite((void*)BSTSingletonSDMBase_pinstanceS_FavoritesManager, apComponent);
         value.pObjectInterface = nullptr;
         value.Type = kBoolean;
-        Scaleform_GFx_Value_ObjectInterface_SetMember(obj.pObjectInterface, obj.mValue.pData, str_taggedForSearch, &value,
+        Scaleform_GFx_Value_ObjectInterface_SetMember(obj.pObjectInterface, obj.mValue.pData, "taggedForSearch", &value,
                       (obj.Type & kTypeMask) == kDisplayObject);
         if ((unsigned char)(value.Type >> 6) & 1)
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.mValue.pData);
@@ -2256,25 +2249,25 @@ unsigned int lambda_5eb2d4b77f96aff595f427b1c2191fe2::operator()(BGSComponent* a
 
         if (rbScrapping)
         {
-            BSsprintf_char_uint64(tmp, sizeof(tmp), str_font_color_6X_u_font, 0xFFFFFF, uiNeeded);
+            BSsprintf_char_uint64(tmp, sizeof(tmp), "<font color='#%.6X'>%u</font>", 0xFFFFFF, uiNeeded);
         }
         else if (uiInventoryCount < 10000)
         {
             if (uiInventoryCount < uiNeeded)
                 uiCountColor = 0x888888;
-            BSsprintf_char_uint64(tmp, sizeof(tmp), str_font_color_6X_u_u_font, uiCountColor, uiInventoryCount, uiNeeded);
+            BSsprintf_char_uint64(tmp, sizeof(tmp), "<font color='#%.6X'>%u/%u</font>", uiCountColor, uiInventoryCount, uiNeeded);
         }
         else
         {
             unsigned int uiThousands = uiInventoryCount / 1000;
             if (uiInventoryCount < uiNeeded)
                 uiCountColor = 0x888888;
-            BSsprintf_char_uint64(tmp, sizeof(tmp), str_font_color_6X_u_s_u_font, uiCountColor, uiThousands,
+            BSsprintf_char_uint64(tmp, sizeof(tmp), "<font color='#%.6X'>%u%s/%u</font>", uiCountColor, uiThousands,
                           sWorkshopThousandsAbbreviation_uValue_str, uiNeeded);
         }
 
         UIUtils_CreateManagedString(rMenu.pMovie, &str, tmp);
-        Scaleform_GFx_Value_ObjectInterface_SetMember(obj.pObjectInterface, obj.mValue.pData, str_counts, &str,
+        Scaleform_GFx_Value_ObjectInterface_SetMember(obj.pObjectInterface, obj.mValue.pData, "counts", &str,
                       (obj.Type & kTypeMask) == kDisplayObject);
         Scaleform_GFx_Value_ObjectInterface_PushBack(rArray.pObjectInterface, rArray.mValue.pData, &obj);
 

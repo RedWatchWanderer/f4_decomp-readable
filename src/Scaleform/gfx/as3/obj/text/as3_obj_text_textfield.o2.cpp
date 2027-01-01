@@ -484,11 +484,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct TextField { unsigned char unknown[0x28]; Runtime* runtime;
     void getImageReference() const;
 };
-extern const char str_The_method_TextField_getImageReference_i[];
 
 void TextField::getImageReference() const
 {
-    runtime->services->log->Output(2, str_The_method_TextField_getImageReference_i);
+    runtime->services->log->Output(2, "The method TextField::getImageReference() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_SPtr
 
@@ -867,11 +866,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct TextField { unsigned char unknown[0x28]; Runtime* runtime;
     void gridFitTypeGet() const;
 };
-extern const char str_The_method_TextField_gridFitTypeGet_is_n[];
 
 void TextField::gridFitTypeGet() const
 {
-    runtime->services->log->Output(2, str_The_method_TextField_gridFitTypeGet_is_n);
+    runtime->services->log->Output(2, "The method TextField::gridFitTypeGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeGet
 
@@ -887,11 +885,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct TextField { unsigned char unknown[0x28]; Runtime* runtime;
     void gridFitTypeSet() const;
 };
-extern const char str_The_method_TextField_gridFitTypeSet_is_n[];
 
 void TextField::gridFitTypeSet() const
 {
-    runtime->services->log->Output(2, str_The_method_TextField_gridFitTypeSet_is_n);
+    runtime->services->log->Output(2, "The method TextField::gridFitTypeSet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeSet
 
@@ -2499,11 +2496,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct TextField { unsigned char unknown[0x28]; Runtime* runtime;
     void sharpnessGet() const;
 };
-extern const char str_The_method_TextField_sharpnessGet_is_not[];
 
 void TextField::sharpnessGet() const
 {
-    runtime->services->log->Output(2, str_The_method_TextField_sharpnessGet_is_not);
+    runtime->services->log->Output(2, "The method TextField::sharpnessGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessGet
 
@@ -2519,11 +2515,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct TextField { unsigned char unknown[0x28]; Runtime* runtime;
     void sharpnessSet() const;
 };
-extern const char str_The_method_TextField_sharpnessSet_is_not[];
 
 void TextField::sharpnessSet() const
 {
-    runtime->services->log->Output(2, str_The_method_TextField_sharpnessSet_is_not);
+    runtime->services->log->Output(2, "The method TextField::sharpnessSet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessSet
 
@@ -3756,11 +3751,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct TextField { unsigned char unknown[0x28]; Runtime* runtime;
     void thicknessGet() const;
 };
-extern const char str_The_method_TextField_thicknessGet_is_not[];
 
 void TextField::thicknessGet() const
 {
-    runtime->services->log->Output(2, str_The_method_TextField_thicknessGet_is_not);
+    runtime->services->log->Output(2, "The method TextField::thicknessGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessGet
 
@@ -3776,11 +3770,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct TextField { unsigned char unknown[0x28]; Runtime* runtime;
     void thicknessSet() const;
 };
-extern const char str_The_method_TextField_thicknessSet_is_not[];
 
 void TextField::thicknessSet() const
 {
-    runtime->services->log->Output(2, str_The_method_TextField_thicknessSet_is_not);
+    runtime->services->log->Output(2, "The method TextField::thicknessSet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessSet
 

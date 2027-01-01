@@ -293,12 +293,6 @@ public:
     short m_pelvisIndex;       // 0x10e // src: PDB 1.10.155
 };
 
-extern const char str_rootBoneIndex[];  // "rootBoneIndex"
-extern const char str_otherBoneIndex[];  // "otherBoneIndex"
-extern const char str_anotherBoneIndex[];  // "anotherBoneIndex"
-extern const char str_pelvisIndex[];  // "pelvisIndex"
-extern const char str_You_must_specify_all_four_bone_indices[];  // "You must specify all four bone indices."
-extern const char str_You_must_specify_unique_bone_indices_for_2[];  // "You must specify unique bone indices for the pose matching bones."
 
 // hkbPoseMatchingGenerator::isValid  // src: PC_PDB_2019 0x1419bcbd0
 // Requires the base generator to be valid, all four bone indices to be set
@@ -312,17 +306,17 @@ bool hkbPoseMatchingGenerator_isValid(const hkbPoseMatchingGenerator* self, cons
     hkbVariableBindingSet* bindingSet = self->m_variableBindingSet.m_pntr;
 
     bool hasRootBone = self->m_rootBoneIndex >= 0
-        || bindingSet != nullptr && bindingSet->findBindingByMemberPath(str_rootBoneIndex) != nullptr;
+        || bindingSet != nullptr && bindingSet->findBindingByMemberPath("rootBoneIndex") != nullptr;
     bool hasOtherBone = self->m_otherBoneIndex >= 0
-        || bindingSet != nullptr && bindingSet->findBindingByMemberPath(str_otherBoneIndex) != nullptr;
+        || bindingSet != nullptr && bindingSet->findBindingByMemberPath("otherBoneIndex") != nullptr;
     bool hasAnotherBone = self->m_anotherBoneIndex >= 0
-        || bindingSet != nullptr && bindingSet->findBindingByMemberPath(str_anotherBoneIndex) != nullptr;
+        || bindingSet != nullptr && bindingSet->findBindingByMemberPath("anotherBoneIndex") != nullptr;
     bool hasPelvis = self->m_pelvisIndex >= 0
-        || bindingSet != nullptr && bindingSet->findBindingByMemberPath(str_pelvisIndex) != nullptr;
+        || bindingSet != nullptr && bindingSet->findBindingByMemberPath("pelvisIndex") != nullptr;
 
     if (hasRootBone + hasOtherBone + hasAnotherBone + hasPelvis < 4)
     {
-        errorString = str_You_must_specify_all_four_bone_indices;
+        errorString = "You must specify all four bone indices.";
         return false;
     }
 
@@ -339,7 +333,7 @@ bool hkbPoseMatchingGenerator_isValid(const hkbPoseMatchingGenerator* self, cons
         || rootBoneIndex != otherBoneIndex && rootBoneIndex != anotherBoneIndex && otherBoneIndex != anotherBoneIndex)
         return true;
 
-    errorString = str_You_must_specify_unique_bone_indices_for_2;
+    errorString = "You must specify unique bone indices for the pose matching bones.";
     return false;
 }
 }   // namespace ns_hkbPoseMatchingGenerator_isValid

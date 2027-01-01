@@ -2195,7 +2195,6 @@ struct TreeBuilder;
 
 // --- Forward declarations ---
 
-extern const char str_ValueNode_s[];
 extern const unsigned char CombatBehaviorTreeValueNodeT_vftable_MagicSystem_CastingType[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2236,7 +2235,7 @@ TreeBuilder* CombatBehaviorTree_AddValueNodeT_unsigned_int_MagicSystem_CastingTy
     BSFixedString_operator_assign_2((BSFixedString*)(apNode + 8), pStr);
     BSFixedString_dtor(&v13);
 
-    BSsprintf_char_uint64(pname, 0x104, str_ValueNode_s, apName);
+    BSsprintf_char_uint64(pname, 0x104, "ValueNode - %s", apName);
     CombatBehaviorTree_AddNode(result, pname, node);
     return result;
 }

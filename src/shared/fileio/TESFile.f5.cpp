@@ -6,7 +6,6 @@
 
 // @f4 0x14012e4a0  shared/fileio/TESFile.cpp:556
 extern __declspec(thread) unsigned etMemContextS;
-extern char const str_empty_13[];
 extern bool bEnableFileStreamerForESM_uValue_str;
 extern unsigned iESMFileStreamerPriority_uValue_str;
 
@@ -131,7 +130,7 @@ bool TESFile::OpenTES(char const *apPath, char const *apFilename,
     FilePathUtilities_Join(apPath, apFilename, &szFilename);
     FilePathUtilities_NormPath(szFilename.c_str(), &szFilename, false);
     char const *path = szFilename.c_str();
-    if (*path != '/' && !BSstristr_BGSModelMaterialSwap(path, str_empty_13)) {
+    if (*path != '/' && !BSstristr_BGSModelMaterialSwap(path, ":")) {
       BSResource::Location *ploc = 0;
       BSResource::Info info;
       int error = BSResource_GetInfoAndLocation(szFilename.c_str(), &info, &ploc, 0);

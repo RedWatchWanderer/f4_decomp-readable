@@ -5338,7 +5338,6 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_GetEventClass {
 struct NetStatusEventDispatcher;
 struct LocalObject;
 
-extern char str_flash_events_IOErrorEvent[];
 
 struct Object2 {
     const char* data;
@@ -5434,7 +5433,7 @@ void Scaleform_GFx_AS3_VM_GetClass(NetStatusEventDispatcher*,LocalObject*,void*)
 void Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_GetEventClass(IOErrorEvent* object)
 {
     Object2 name;
-    name.data = str_flash_events_IOErrorEvent;
+    name.data = "flash.events.IOErrorEvent";
     name.length = 0x19;
 
     Inner* inner = (Inner*)object->unk28;

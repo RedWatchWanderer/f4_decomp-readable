@@ -8,7 +8,6 @@
 #include "types/HUDComponentBase.h"
 
 // @f4 0x140aa76e0  game/interface/hud/HUDRadiationMeter.cpp:92
-extern "C" const char str_empty[];
 
 
 template <class T, int N, class Pol>
@@ -17,7 +16,7 @@ class BSStringT
 public:
     BSStringT() : pString(0), uiLength(0) {}
 
-    const char* c_str() const { return pString ? pString : str_empty; }
+    const char* c_str() const { return pString ? pString : ""; }
     bool operator!=(const char* apString) const
     {
         const char* own = c_str();

@@ -1544,7 +1544,6 @@ struct CombatBehaviorTreeBow {
 // vtable of CombatBehaviorTreeBow (src: RTTI)
 extern const void* const CombatBehaviorTreeBow_vftable[];
 // tree name "Bow"
-extern const char str_Bow[];
 
 // CombatBehaviorTree base constructor (tree name).
 void CombatBehaviorTree_ctor(void* tree, const char* name);
@@ -1552,7 +1551,7 @@ void CombatBehaviorTree_ctor(void* tree, const char* name);
 // src: RTTI + STRING "Bow": constructor of CombatBehaviorTreeBow
 CombatBehaviorTreeBow* ConstructCombatBehaviorTreeBow(CombatBehaviorTreeBow* tree)
 {
-    CombatBehaviorTree_ctor(tree, str_Bow);
+    CombatBehaviorTree_ctor(tree, "Bow");
     tree->vtable = CombatBehaviorTreeBow_vftable;
     return tree;
 }
@@ -2801,7 +2800,6 @@ extern CombatBehaviorTreeBow BowTree;
 // vtable of CombatBehaviorTreeBow (src: RTTI)
 extern const void* const CombatBehaviorTreeBow_vftable[];
 // tree name "Bow"
-extern const char str_Bow[];
 
 // CombatBehaviorTree base constructor (tree name).
 void CombatBehaviorTree_ctor(void* tree, const char* name);
@@ -2812,7 +2810,7 @@ int atexit_atonexit(void (*func)());
 // src: RTTI + STRING "Bow": dynamic initializer of the global CombatBehaviorTreeBow
 void InitCombatBehaviorTreeBow()
 {
-    CombatBehaviorTree_ctor(&BowTree, str_Bow);
+    CombatBehaviorTree_ctor(&BowTree, "Bow");
     BowTree.vtable = CombatBehaviorTreeBow_vftable;
     atexit_atonexit(atexit_BowTree);
 }

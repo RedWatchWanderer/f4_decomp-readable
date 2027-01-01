@@ -238,7 +238,6 @@ namespace ns_BShkbUtils_LinkClipsAndSetupAnimationBindings {
 // array, joins the project root with the project's animation path, hands everything to the clip
 // loader, then reports the animation binding set's capability word.
 
-extern char str_empty[];
 
 class hkbCharacter;
 class hkbCharacterSetup;
@@ -258,7 +257,7 @@ public:
 
     BSStaticStringT() : m_pString(0), m_len(0) {}
 
-    char const* c_str() const { return m_pString ? m_pString : str_empty; }
+    char const* c_str() const { return m_pString ? m_pString : ""; }
 };
 
 namespace FilePathUtilities
@@ -2342,7 +2341,6 @@ void LoadClipsHelper( // LoadClipsHelper
     bool *arbHasUserControlledGenerators);
 
 // DAT from DECLS.txt
-extern const unsigned char str_empty[];
 
 void LoadAnimationClips(
     const char *apRootPath,
@@ -2372,7 +2370,7 @@ void LoadAnimationClips(
         if (sanimationPath.pString != nullptr)
             apAnimationPath = sanimationPath.pString;
 
-        const char *pPath = (sanimationPath.pString != nullptr) ? sanimationPath.pString : (const char *)str_empty;
+        const char *pPath = (sanimationPath.pString != nullptr) ? sanimationPath.pString : "";
 
         LoadClipsHelper(
             m_pntr,

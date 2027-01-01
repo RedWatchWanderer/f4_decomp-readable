@@ -1053,7 +1053,6 @@ MasterTexture *MasterTextureDB::Create(const Info &arInfo, unsigned auiRequiredS
 
 // @f4 0x141cebb20  bsmain/BSTextureArray.cpp:1071
 namespace ns_BSTextureArray_MasterTextureDB_DumpContents {
-extern const char str_Texture_Array_u_u_u_u_u[];
 extern int BSprintf(const char* fmt, ...);
 extern bool BSBTreeFile_BPTree_CursorGoto_MasterTextureDB(const void* tree, void* cursor, const void* info);
 extern bool BSBTreeFile_BPTree_CursorNext_BSTextureArray(const void* tree, void* cursor, void* entry);
@@ -1106,7 +1105,7 @@ void MasterTextureDB::DumpContents() {
     const Info& info = LocalEntry.info;
     while (BSBTreeFile_BPTree_CursorNext_BSTextureArray(Tr, Cursor, &LocalEntry)) {
         BSprintf(
-            str_Texture_Array_u_u_u_u_u,
+            "Texture Array: %u, %u, %u, %u, %u\n",
             info.field0,
             info.field4,
             info.field8,

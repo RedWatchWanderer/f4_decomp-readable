@@ -35,7 +35,6 @@ public:
                          bool abSRGB, bool abAllowDegrade);
 };
 
-extern const char str_empty[];
 
 template<class T, int MaxLen> class DynamicMemoryManagementPol {};
 
@@ -47,7 +46,7 @@ template<class T, int MaxLen, template<class, int> class Policy>
 class BSStringT : public Policy<T, MaxLen> {
 public:
   unsigned GetLength() const { return sLen == 65535 ? static_cast<unsigned>(strlen(pString)) : sLen; }
-  const T *c_str() const { return pString ? pString : str_empty; }
+  const T *c_str() const { return pString ? pString : ""; }
   T *pString;
   unsigned short sLen, sMaxLen;
   explicit BSStringT(const T *str) : pString(0), sLen(0), sMaxLen(0) {

@@ -238,8 +238,6 @@ void init_hknpVehicleDefaultAerodynamicsClass()
 
 // @f4 0x142b11f00  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAerodynamicsReflection.cpp:103
 namespace ns_init_hknpVehicleDefaultAerodynamicsTypeInfo {
-extern const char str_hknpVehicleDefaultAerodynamics[];  // "hknpVehicleDefaultAerodynamics"
-extern const char str_hknpVehicleDefaultAerodynamics_2[];  // "!hknpVehicleDefaultAerodynamics"
 extern unsigned __int64 hknpVehicleDefaultAerodynamicsTypeInfo;
 extern unsigned __int64 hknpVehicleDefaultAerodynamicsTypeInfo_m_scopedName;
 extern unsigned __int64 hknpVehicleDefaultAerodynamicsTypeInfo_m_finishLoadedObjectFunction;
@@ -255,9 +253,9 @@ void *init_hknpVehicleDefaultAerodynamicsTypeInfo(void)
 {
   void *vtable = getVtablehknpVehicleDefaultAerodynamics();
   hknpVehicleDefaultAerodynamicsTypeInfo_m_size = 0x30;
-  hknpVehicleDefaultAerodynamicsTypeInfo = (unsigned __int64)str_hknpVehicleDefaultAerodynamics;
+  hknpVehicleDefaultAerodynamicsTypeInfo = (unsigned __int64)"hknpVehicleDefaultAerodynamics";
   hknpVehicleDefaultAerodynamicsTypeInfo_m_vtable = (unsigned __int64)vtable;
-  hknpVehicleDefaultAerodynamicsTypeInfo_m_scopedName = (unsigned __int64)str_hknpVehicleDefaultAerodynamics_2;
+  hknpVehicleDefaultAerodynamicsTypeInfo_m_scopedName = (unsigned __int64)"!hknpVehicleDefaultAerodynamics";
   hknpVehicleDefaultAerodynamicsTypeInfo_m_finishLoadedObjectFunction = (unsigned __int64)finishLoadedObjecthknpVehicleDefaultAerodynamics;
   hknpVehicleDefaultAerodynamicsTypeInfo_m_cleanupLoadedObjectFunction = (unsigned __int64)cleanupLoadedObjecthknpVehicleDefaultAerodynamics;
   return vtable;

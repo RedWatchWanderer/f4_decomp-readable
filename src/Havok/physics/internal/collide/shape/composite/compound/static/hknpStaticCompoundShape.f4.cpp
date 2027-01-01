@@ -31,8 +31,6 @@ class hkGeometry;
 
 typedef hkUint32 hknpShapeKey;
 
-extern const char str_The_compound_shape_at_0x_p_has_no_enable[];
-extern const char str_The_compound_shape_at_0x_p_has_no_instan[];
 
 struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
@@ -412,7 +410,7 @@ bool hknpStaticCompoundShape::updateAabb()
         if (aabb.isEmpty())
         {
             hkStringBuf str;
-            str.printf(str_The_compound_shape_at_0x_p_has_no_enable, this);
+            str.printf("The compound shape at 0x%p has no enabled instances. Setting a dummy AABB.", this);
             hkAabb domain;
             tree.getDomain(domain);
             hkVector4f center;
@@ -423,7 +421,7 @@ bool hknpStaticCompoundShape::updateAabb()
     else
     {
         hkStringBuf str;
-        str.printf(str_The_compound_shape_at_0x_p_has_no_instan, this);
+        str.printf("The compound shape at 0x%p has no instances. Setting a dummy AABB.", this);
         aabb.includePoint(hkVector4f::getConstant<HK_QUADREAL_0>());
     }
     if (!aabb.equals(m_aabb))
@@ -2009,9 +2007,7 @@ struct hknpCompoundShapeInternals
     static void calcAabbImpl(const hknpStaticCompoundShape* shape, hkAabb& aabbOut);
 };
 
-extern const char str_The_compound_shape_at_0x_p_has_no_enable[];
 extern const hkIntVector hkcdStaticTree_Codec3Axis_v_mask;
-extern const char str_The_compound_shape_at_0x_p_has_no_instan[];
 
 // src: PC_PDB_2019 0x141546c60
 template<> template<>
@@ -2095,7 +2091,7 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::calcAabbImpl<
         if (aabbOut.isEmpty())
         {
             hkStringBuf str;
-            str.printf(str_The_compound_shape_at_0x_p_has_no_enable, shape);
+            str.printf("The compound shape at 0x%p has no enabled instances. Setting a dummy AABB.", shape);
             hkVector4f center;
             const hkAabb& domain = tree.uiUnknown10;
             domain.getCenter(center);
@@ -2105,7 +2101,7 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::calcAabbImpl<
     else
     {
         hkStringBuf str;
-        str.printf(str_The_compound_shape_at_0x_p_has_no_instan, shape);
+        str.printf("The compound shape at 0x%p has no instances. Setting a dummy AABB.", shape);
         aabbOut.includePoint(hkVector4f::getZero());
     }
 }
@@ -2883,7 +2879,6 @@ namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpStaticCompoundShape
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -3458,7 +3453,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkc
     const StaticNodeContext& context) {
     StaticRayCast0* rc = query.m_query;
     hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
-    ScopeTimer _t(ms, "TtprocessLeaf", str_Et);
+    ScopeTimer _t(ms, "TtprocessLeaf", "Et");
     processRayCastLeaf<false>(rc, context);
     rc->m_collector->hasHit();
 }

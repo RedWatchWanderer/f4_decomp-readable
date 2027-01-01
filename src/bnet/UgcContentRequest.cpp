@@ -89,8 +89,6 @@ public:
 typedef bnet::UniquePtr<bnet::BaseCallback> BNetResultPtr;
 
 extern "C" void* (*bnet_impl_Memory_s_allocator)(size_t size);
-extern "C" const char str_platform_response_content[];   // "platform.response.content"
-extern "C" const char str_platform_response_content_not_found_in_J[];   // the not-found message
 
 // The parsed content payload (0xbfe0 bytes) with its own constructor (0x142629670).
 struct BNetPayload {
@@ -174,8 +172,8 @@ bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse
     }
 
     void* node;
-    if (bnet_ElementNode_GetNode(bnet_HttpResponse_GetData(resp), str_platform_response_content, &node) != 0) {
-        this->LogError(str_platform_response_content_not_found_in_J);
+    if (bnet_ElementNode_GetNode(bnet_HttpResponse_GetData(resp), "platform.response.content", &node) != 0) {
+        this->LogError("\"platform.response.content\" not found in Json");
         return this->MakeError(0x2000000000005ULL);
     }
 

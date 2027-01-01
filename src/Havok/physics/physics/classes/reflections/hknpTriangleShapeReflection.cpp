@@ -76,8 +76,6 @@ extern void (*hknpTriangleShapeTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hknpTriangleShapeTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpTriangleShapeTypeInfo_m_vtable;
 extern unsigned __int64 hknpTriangleShapeTypeInfo_m_size;
-extern char str_hknpTriangleShape[];
-extern char str_hknpTriangleShape_2[];
 void* getVtablehknpTriangleShape();
 void finishLoadedObjecthknpTriangleShape();
 void cleanupLoadedObjecthknpTriangleShape();
@@ -85,8 +83,8 @@ void cleanupLoadedObjecthknpTriangleShape();
 void init_hknpTriangleShapeTypeInfo()
 {
 	void* pResult = getVtablehknpTriangleShape();
-	hknpTriangleShapeTypeInfo = str_hknpTriangleShape;
-	hknpTriangleShapeTypeInfo_m_scopedName = str_hknpTriangleShape_2;
+	hknpTriangleShapeTypeInfo = "hknpTriangleShape";
+	hknpTriangleShapeTypeInfo_m_scopedName = "!hknpTriangleShape";
 	hknpTriangleShapeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpTriangleShape;
 	hknpTriangleShapeTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpTriangleShape;
 	hknpTriangleShapeTypeInfo_m_vtable = pResult;

@@ -441,7 +441,6 @@ extern "C" void atexit_BSFixedString_QEmptyString_empty();
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
-extern "C" char str_empty;
 
 namespace BGSAnimationSystemUtils {
 
@@ -461,7 +460,7 @@ void ApplyActiveDynamicIdlesForLoadedActor(Actor& arActor,
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     ExtraDataList_SetSavedDynamicIdles(arActor.extraDataList, &BSFixedString_QEmptyString_empty, &loadedDynamicIdleA);
@@ -1844,7 +1843,6 @@ namespace ns_StripPrefix {
 
 const char* BSstristr_BGSModelMaterialSwap(const char* string, const char* search);
 
-extern const char str_empty[];
 
 struct BSStaticString260
 {
@@ -1855,7 +1853,7 @@ struct BSStaticString260
 
     BSStaticString260() : pString(0), sLen(0), sMaxLen(0) {}
 
-    const char* c_str() const { return pString ? pString : str_empty; }
+    const char* c_str() const { return pString ? pString : ""; }
     uint32_t GetLength() const { return sLen == 0xffff ? static_cast<uint32_t>(strlen(pString)) : sLen; }
 
     bool BSStringT_char_260_FixedLengthMemoryManagementPol_Set(const char* string, size_t maxLength);
@@ -1864,7 +1862,7 @@ struct BSStaticString260
 void StripPrefix(BSStaticString260& arFilePathString, const BSFixedString& arPrefixC)
 {
     BSStaticString260 snewKeyword;
-    const char* empty = str_empty;
+    const char* empty = "";
     if ((arPrefixC.QLength()) && (arFilePathString.GetLength() > arPrefixC.QLength())) {
             const char* prefix = arPrefixC.QString();
             const char* found = BSstristr_BGSModelMaterialSwap(arFilePathString.c_str(), prefix);
@@ -4587,12 +4585,11 @@ BSContainer::ForEachResult LocalSubBehaviorReleaseFunctor::SubBehaviorReleaseFun
 namespace ns_BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils {
 uint64_t BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(uint64_t, uint64_t);
 
-extern unsigned char str_empty[];
 
 uint64_t BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils(uint64_t self, uint64_t arString)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arString + 0x108);
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty));
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(""));
     return self;
 }
 }   // namespace ns_BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils

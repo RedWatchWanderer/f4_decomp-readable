@@ -27,7 +27,6 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_BSUserContent[];
-extern const char str_bnet_Ugc_GetDetailedContent[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnGetUGC();
@@ -163,7 +162,7 @@ uint64_t BSModsManager::GetUGCAsync(const char* apContentId, Fn_t aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_GetDetailedContent);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::GetDetailedContent");
         }
     }
     return uiReqId;
@@ -186,7 +185,6 @@ extern void* bnet_CallbackBind_vftable_bnet_std_BSModsManager[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char str_bnet_Ugc_Delete[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
@@ -300,7 +298,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Delete);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::Delete");
         }
     }
     return uiReqId;
@@ -319,7 +317,6 @@ extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char str_bnet_Ugc_DownloadPreview[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnDownloadImage();
@@ -451,7 +448,7 @@ uint64_t BSModsManager::DownloadImageAsync(const char* apImageURL, uint8_t* apIm
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_DownloadPreview);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::DownloadPreview");
         }
     }
     return uiReqId;
@@ -474,7 +471,6 @@ extern void* bnet_CallbackBind_vftable_bnet_std_BSModsManager[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char str_bnet_Ugc_Subscribe[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
@@ -588,7 +584,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Subscribe);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::Subscribe");
         }
     }
     return uiReqId;
@@ -611,7 +607,6 @@ extern void* bnet_CallbackBind_vftable_bnet_std_BSModsManager[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char str_bnet_Ugc_Unsubscribe[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
@@ -725,7 +720,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Unsubscribe);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::Unsubscribe");
         }
     }
     return uiReqId;
@@ -748,7 +743,6 @@ extern void* bnet_CallbackBind_vftable_bnet_std_BSModsManager[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char str_bnet_Ugc_Follow[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
@@ -862,7 +856,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Follow);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::Follow");
         }
     }
     return uiReqId;
@@ -885,7 +879,6 @@ extern void* bnet_CallbackBind_vftable_bnet_std_BSModsManager[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char str_bnet_Ugc_Unfollow[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
@@ -999,7 +992,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Unfollow);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::Unfollow");
         }
     }
     return uiReqId;
@@ -1022,7 +1015,6 @@ extern void* bnet_CallbackBind_vftable_bnet_std_BSModsManager[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char str_bnet_Ugc_Rate[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
@@ -1136,7 +1128,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, int32_t aiRating, Func aC
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Rate);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::Rate");
         }
     }
     return uiReqId;
@@ -1159,7 +1151,6 @@ extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* bnet_CallbackBind_vftable_bnet_std_BSModsManager[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char str_bnet_Ugc_Flag[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnFlagContent();
@@ -1287,7 +1278,7 @@ uint64_t BSModsManager::FlagContentAsync(const char* apContentId, int32_t aeAbus
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Flag);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::Flag");
         }
     }
     return uiReqId;
@@ -1308,7 +1299,6 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_BSTArray_BSUserContent[];
-extern const char str_bnet_Ugc_ListFeatured[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnGetFeaturedContentList();
@@ -1444,7 +1434,7 @@ uint64_t BSModsManager::GetFeaturedContentListAsync(Fn_t aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListFeatured);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::ListFeatured");
         }
     }
     return uiReqId;
@@ -1465,7 +1455,6 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_BSStringT[];
-extern const char str_bnet_Ugc_ListCategories[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnUnsubscribe();
@@ -1602,7 +1591,7 @@ uint64_t BSModsManager::GetCategoriesListAsync(Fn_t aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListCategories);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::ListCategories");
         }
     }
     return uiReqId;
@@ -1690,7 +1679,6 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_BSStringT[];
-extern const char str_bnet_Ugc_ListBlacklistedContent[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnUnsubscribe();
@@ -1827,7 +1815,7 @@ uint64_t BSModsManager::GetBlacklistAsync(Fn_t aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListBlacklistedContent);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::ListBlacklistedContent");
         }
     }
     return uiReqId;
@@ -1937,7 +1925,6 @@ public:
 };
 }
 
-extern const char str_empty[];
 
 namespace BSPlatform {
 enum BNetResult { BNETRESULT_OK = 0 };
@@ -2004,7 +1991,7 @@ void BSModsManager::OnCreateUGC(uint64_t aOperationId, bnet::UniquePtr<bnet::Ugc
         if (aspResult.get() && eresult == BNETRESULT_OK) {
           prequest->callback(eresult, aOperationId, aspResult.get()->id.c_str());
         } else {
-          prequest->callback(eresult, aOperationId, str_empty);
+          prequest->callback(eresult, aOperationId, "");
         }
       }
     }
@@ -2576,7 +2563,6 @@ void BSPlatform::BSModsManager::OnUploadBinaryData(unsigned __int64 aOperationId
 
 // @f4 0x142582fb0  bsplatform/BSModsManager.cpp:879
 namespace ns_BSPlatform_BSModsManager_OnDownloadBinaryData {
-extern const char str_empty[];
 extern const uint64_t bnet_FileChunk_UNKNOWN_SIZE;
 
 namespace bnet {
@@ -2648,7 +2634,7 @@ public:
     unsigned short sLen, sMaxLen;
   } sFileName;
   const char *GetFileName() const {
-    return sFileName.pString ? sFileName.pString : str_empty;
+    return sFileName.pString ? sFileName.pString : "";
   }
 };
 class BSBethesdaPlatform {
@@ -4680,7 +4666,6 @@ extern "C"
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
 }
@@ -4760,7 +4745,7 @@ private:
         if (!text)
         {
             if (LogNull && bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= kWarning && bnet_Logger_s_maxDetail >= 0)
-                Logger::Log<BdkMemoryLogT>(kWarning, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+                Logger::Log<BdkMemoryLogT>(kWarning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         else
         {

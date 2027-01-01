@@ -16,8 +16,6 @@ namespace ns_hclInstantiationUtil_instantiateBuffers {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-extern "C" const char str_Utilities_Instantiation_hclInstantiation[];
-extern "C" const char str_Unknown_buffer_type_Can_t_instantiate_cl[];
 
 class RefObject {
 public:
@@ -232,8 +230,8 @@ void hclInstantiationUtil::instantiateBuffers()
             char assertBuf[0x200];
             uint64_t ostr[3];
             hkErrStream_ctor(ostr, assertBuf, 0x200);
-            hkOstream_operator_shl_char_2(ostr, str_Unknown_buffer_type_Can_t_instantiate_cl);
-            hkError_messageWarning(0xabba38ad, assertBuf, str_Utilities_Instantiation_hclInstantiation, 0x156);
+            hkOstream_operator_shl_char_2(ostr, "Unknown buffer type. Can't instantiate cloth.");
+            hkError_messageWarning(0xabba38ad, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 0x156);
             hkErrStream_dtor(ostr);
             *m_output = 1;
             break;
@@ -404,14 +402,6 @@ struct hclInstantiationUtil : hkReferencedObject
     void handleBufferVerificationError(unsigned int bufferIndex); // hclInstantiationUtil::handleBufferVerificationError(uint)  // src: PDB 1.10.155
 };
 
-extern const char str_Utilities_Instantiation_hclInstantiation[]; // "Utilities\\Instantiation\\hclInstantiationUtil.cpp"
-extern const char str_Particle_buffer_definition[]; // "Particle buffer definition ""
-extern const char str_does_not_match_generated_buffer[]; // "" does not match generated buffer"
-extern const char str_Display_buffer_definition[]; // "Display buffer definition ""
-extern const char str_Static_buffer_definition[]; // "Static buffer definition ""
-extern const char str_Scratch_buffer_definition[]; // "Scratch buffer definition ""
-extern const char str_Shadow_buffer_definition[]; // "Shadow buffer definition ""
-extern const char str_Static_shadow_buffer_definition[]; // "Static shadow buffer definition ""
 
 int hkError_messageWarning(int id, const char* description, const char* file, int line); // hkError::messageWarning  // src: PDB 1.10.155
 void hkErrStream_ctor(hkErrStream* stream, void* buffer, int bufferSize);          // hkErrStream::hkErrStream  // src: PDB 1.10.155
@@ -430,10 +420,10 @@ void hclInstantiationUtil::handleBufferVerificationError(unsigned int bufferInde
         char assertBuf[512];
         hkErrStream ostr;
         hkErrStream_ctor(&ostr, assertBuf, 512);
-        hkOstream* stream = hkOstream_operator_shl_char_2(&ostr, str_Particle_buffer_definition);
+        hkOstream* stream = hkOstream_operator_shl_char_2(&ostr, "Particle buffer definition \"");
         stream = hkOstream_operator_shl_hkStringPtr(stream, definition->m_name);
-        hkOstream_operator_shl_char_2(stream, str_does_not_match_generated_buffer);
-        hkError_messageWarning(0xABBA46FA, assertBuf, str_Utilities_Instantiation_hclInstantiation, 87);
+        hkOstream_operator_shl_char_2(stream, "\" does not match generated buffer");
+        hkError_messageWarning(0xABBA46FA, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 87);
         hkErrStream_dtor(&ostr);
         break;
     }
@@ -442,10 +432,10 @@ void hclInstantiationUtil::handleBufferVerificationError(unsigned int bufferInde
         char assertBuf[512];
         hkErrStream ostr;
         hkErrStream_ctor(&ostr, assertBuf, 512);
-        hkOstream* stream = hkOstream_operator_shl_char_2(&ostr, str_Particle_buffer_definition);
+        hkOstream* stream = hkOstream_operator_shl_char_2(&ostr, "Particle buffer definition \"");
         stream = hkOstream_operator_shl_hkStringPtr(stream, definition->m_name);
-        hkOstream_operator_shl_char_2(stream, str_does_not_match_generated_buffer);
-        hkError_messageWarning(0xABBA46FB, assertBuf, str_Utilities_Instantiation_hclInstantiation, 92);
+        hkOstream_operator_shl_char_2(stream, "\" does not match generated buffer");
+        hkError_messageWarning(0xABBA46FB, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 92);
         hkErrStream_dtor(&ostr);
         break;
     }
@@ -454,10 +444,10 @@ void hclInstantiationUtil::handleBufferVerificationError(unsigned int bufferInde
         char assertBuf[512];
         hkErrStream ostr;
         hkErrStream_ctor(&ostr, assertBuf, 512);
-        hkOstream* stream = hkOstream_operator_shl_char_2(&ostr, str_Display_buffer_definition);
+        hkOstream* stream = hkOstream_operator_shl_char_2(&ostr, "Display buffer definition \"");
         stream = hkOstream_operator_shl_hkStringPtr(stream, definition->m_name);
-        hkOstream_operator_shl_char_2(stream, str_does_not_match_generated_buffer);
-        hkError_messageWarning(0xABBA46FC, assertBuf, str_Utilities_Instantiation_hclInstantiation, 97);
+        hkOstream_operator_shl_char_2(stream, "\" does not match generated buffer");
+        hkError_messageWarning(0xABBA46FC, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 97);
         hkErrStream_dtor(&ostr);
         break;
     }
@@ -466,10 +456,10 @@ void hclInstantiationUtil::handleBufferVerificationError(unsigned int bufferInde
         char assertBuf[512];
         hkErrStream ostr;
         hkErrStream_ctor(&ostr, assertBuf, 512);
-        hkOstream* stream = hkOstream_operator_shl_char_2(&ostr, str_Static_buffer_definition);
+        hkOstream* stream = hkOstream_operator_shl_char_2(&ostr, "Static buffer definition \"");
         stream = hkOstream_operator_shl_hkStringPtr(stream, definition->m_name);
-        hkOstream_operator_shl_char_2(stream, str_does_not_match_generated_buffer);
-        hkError_messageWarning(0xABBA46FD, assertBuf, str_Utilities_Instantiation_hclInstantiation, 102);
+        hkOstream_operator_shl_char_2(stream, "\" does not match generated buffer");
+        hkError_messageWarning(0xABBA46FD, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 102);
         hkErrStream_dtor(&ostr);
         break;
     }
@@ -478,10 +468,10 @@ void hclInstantiationUtil::handleBufferVerificationError(unsigned int bufferInde
         char assertBuf[512];
         hkErrStream ostr;
         hkErrStream_ctor(&ostr, assertBuf, 512);
-        hkOstream* stream = hkOstream_operator_shl_char_2(&ostr, str_Scratch_buffer_definition);
+        hkOstream* stream = hkOstream_operator_shl_char_2(&ostr, "Scratch buffer definition \"");
         stream = hkOstream_operator_shl_hkStringPtr(stream, definition->m_name);
-        hkOstream_operator_shl_char_2(stream, str_does_not_match_generated_buffer);
-        hkError_messageWarning(0xABBA46FE, assertBuf, str_Utilities_Instantiation_hclInstantiation, 107);
+        hkOstream_operator_shl_char_2(stream, "\" does not match generated buffer");
+        hkError_messageWarning(0xABBA46FE, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 107);
         hkErrStream_dtor(&ostr);
         break;
     }
@@ -490,10 +480,10 @@ void hclInstantiationUtil::handleBufferVerificationError(unsigned int bufferInde
         char assertBuf[512];
         hkErrStream ostr;
         hkErrStream_ctor(&ostr, assertBuf, 512);
-        hkOstream* stream = hkOstream_operator_shl_char_2(&ostr, str_Shadow_buffer_definition);
+        hkOstream* stream = hkOstream_operator_shl_char_2(&ostr, "Shadow buffer definition \"");
         stream = hkOstream_operator_shl_hkStringPtr(stream, definition->m_name);
-        hkOstream_operator_shl_char_2(stream, str_does_not_match_generated_buffer);
-        hkError_messageWarning(0xABBA46FF, assertBuf, str_Utilities_Instantiation_hclInstantiation, 112);
+        hkOstream_operator_shl_char_2(stream, "\" does not match generated buffer");
+        hkError_messageWarning(0xABBA46FF, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 112);
         hkErrStream_dtor(&ostr);
         break;
     }
@@ -502,10 +492,10 @@ void hclInstantiationUtil::handleBufferVerificationError(unsigned int bufferInde
         char assertBuf[512];
         hkErrStream ostr;
         hkErrStream_ctor(&ostr, assertBuf, 512);
-        hkOstream* stream = hkOstream_operator_shl_char_2(&ostr, str_Static_shadow_buffer_definition);
+        hkOstream* stream = hkOstream_operator_shl_char_2(&ostr, "Static shadow buffer definition \"");
         stream = hkOstream_operator_shl_hkStringPtr(stream, definition->m_name);
-        hkOstream_operator_shl_char_2(stream, str_does_not_match_generated_buffer);
-        hkError_messageWarning(0xABBA4600, assertBuf, str_Utilities_Instantiation_hclInstantiation, 117);
+        hkOstream_operator_shl_char_2(stream, "\" does not match generated buffer");
+        hkError_messageWarning(0xABBA4600, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 117);
         hkErrStream_dtor(&ostr);
         break;
     }
@@ -529,14 +519,6 @@ void hkError_messageWarning(unsigned int code, const char* message, const char* 
 void hkErrStream_dtor(void* stream);
 }
 
-extern const char str_Particle_buffer[];  // "Particle buffer \""
-extern const char str_failed_to_instantiate[];  // "\" failed to instantiate"
-extern const char str_Utilities_Instantiation_hclInstantiation[];  // "Utilities\\Instantiation\\hclInstantiationUtil.cpp"
-extern const char str_Display_buffer[];  // "Display buffer \""
-extern const char str_Static_buffer[];  // "Static buffer \""
-extern const char str_Scratch_buffer[];  // "Scratch buffer \""
-extern const char str_Shadow_buffer[];  // "Shadow buffer \""
-extern const char str_Static_shadow_buffer[];  // "Static shadow buffer \""
 
 struct BufferInfo
 {
@@ -581,71 +563,71 @@ void hclInstantiationUtil_handleBufferInstantiationError(hclInstantiationUtil* s
     case 1:
         hkErrStream_ctor(ostr, assertBuf, 0x200);
         {
-            void* out = hkOstream_operator_shl_char_2(ostr, str_Particle_buffer);
+            void* out = hkOstream_operator_shl_char_2(ostr, "Particle buffer \"");
             out = hkOstream_operator_shl_hkStringPtr(out, &info->name);
-            hkOstream_operator_shl_char_2(out, str_failed_to_instantiate);
+            hkOstream_operator_shl_char_2(out, "\" failed to instantiate");
         }
-        hkError_messageWarning(0xabba16fa, assertBuf, str_Utilities_Instantiation_hclInstantiation, 36);
+        hkError_messageWarning(0xabba16fa, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 36);
         hkErrStream_dtor(ostr);
         break;
     case 2:
         hkErrStream_ctor(ostr, assertBuf, 0x200);
         {
-            void* out = hkOstream_operator_shl_char_2(ostr, str_Particle_buffer);
+            void* out = hkOstream_operator_shl_char_2(ostr, "Particle buffer \"");
             out = hkOstream_operator_shl_hkStringPtr(out, &info->name);
-            hkOstream_operator_shl_char_2(out, str_failed_to_instantiate);
+            hkOstream_operator_shl_char_2(out, "\" failed to instantiate");
         }
-        hkError_messageWarning(0xabba16fb, assertBuf, str_Utilities_Instantiation_hclInstantiation, 41);
+        hkError_messageWarning(0xabba16fb, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 41);
         hkErrStream_dtor(ostr);
         break;
     case 4:
         hkErrStream_ctor(ostr, assertBuf, 0x200);
         {
-            void* out = hkOstream_operator_shl_char_2(ostr, str_Display_buffer);
+            void* out = hkOstream_operator_shl_char_2(ostr, "Display buffer \"");
             out = hkOstream_operator_shl_hkStringPtr(out, &info->name);
-            hkOstream_operator_shl_char_2(out, str_failed_to_instantiate);
+            hkOstream_operator_shl_char_2(out, "\" failed to instantiate");
         }
-        hkError_messageWarning(0xabba16fc, assertBuf, str_Utilities_Instantiation_hclInstantiation, 46);
+        hkError_messageWarning(0xabba16fc, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 46);
         hkErrStream_dtor(ostr);
         break;
     case 5:
         hkErrStream_ctor(ostr, assertBuf, 0x200);
         {
-            void* out = hkOstream_operator_shl_char_2(ostr, str_Static_buffer);
+            void* out = hkOstream_operator_shl_char_2(ostr, "Static buffer \"");
             out = hkOstream_operator_shl_hkStringPtr(out, &info->name);
-            hkOstream_operator_shl_char_2(out, str_failed_to_instantiate);
+            hkOstream_operator_shl_char_2(out, "\" failed to instantiate");
         }
-        hkError_messageWarning(0xabba16fd, assertBuf, str_Utilities_Instantiation_hclInstantiation, 51);
+        hkError_messageWarning(0xabba16fd, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 51);
         hkErrStream_dtor(ostr);
         break;
     case 6:
         hkErrStream_ctor(ostr, assertBuf, 0x200);
         {
-            void* out = hkOstream_operator_shl_char_2(ostr, str_Scratch_buffer);
+            void* out = hkOstream_operator_shl_char_2(ostr, "Scratch buffer \"");
             out = hkOstream_operator_shl_hkStringPtr(out, &info->name);
-            hkOstream_operator_shl_char_2(out, str_failed_to_instantiate);
+            hkOstream_operator_shl_char_2(out, "\" failed to instantiate");
         }
-        hkError_messageWarning(0xabba16fe, assertBuf, str_Utilities_Instantiation_hclInstantiation, 56);
+        hkError_messageWarning(0xabba16fe, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 56);
         hkErrStream_dtor(ostr);
         break;
     case 7:
         hkErrStream_ctor(ostr, assertBuf, 0x200);
         {
-            void* out = hkOstream_operator_shl_char_2(ostr, str_Shadow_buffer);
+            void* out = hkOstream_operator_shl_char_2(ostr, "Shadow buffer \"");
             out = hkOstream_operator_shl_hkStringPtr(out, &info->name);
-            hkOstream_operator_shl_char_2(out, str_failed_to_instantiate);
+            hkOstream_operator_shl_char_2(out, "\" failed to instantiate");
         }
-        hkError_messageWarning(0xabba16ff, assertBuf, str_Utilities_Instantiation_hclInstantiation, 61);
+        hkError_messageWarning(0xabba16ff, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 61);
         hkErrStream_dtor(ostr);
         break;
     case 8:
         hkErrStream_ctor(ostr, assertBuf, 0x200);
         {
-            void* out = hkOstream_operator_shl_char_2(ostr, str_Static_shadow_buffer);
+            void* out = hkOstream_operator_shl_char_2(ostr, "Static shadow buffer \"");
             out = hkOstream_operator_shl_hkStringPtr(out, &info->name);
-            hkOstream_operator_shl_char_2(out, str_failed_to_instantiate);
+            hkOstream_operator_shl_char_2(out, "\" failed to instantiate");
         }
-        hkError_messageWarning(0xabba1600, assertBuf, str_Utilities_Instantiation_hclInstantiation, 66);
+        hkError_messageWarning(0xabba1600, assertBuf, "Utilities\\Instantiation\\hclInstantiationUtil.cpp", 66);
         hkErrStream_dtor(ostr);
         break;
     default:

@@ -4707,7 +4707,6 @@ struct ResultFlag
 };
 
 extern void* Scaleform_Memory_pGlobalHeap;
-extern char str_empty[];
 
 void Scaleform_StringBuffer_ctor_SF_String_2(StringBuffer* name, void* source);
 void Scaleform_StringBuffer_dtor(StringBuffer* name);
@@ -4732,8 +4731,8 @@ ResultFlag* Scaleform_GFx_AS3_XMLSupportImpl_EqualsXML(void* unused, ResultFlag*
 
         uint32_t equal;
         if (lbuf.Size == rbuf.Size &&
-            strncmp_2(lbuf.pData ? lbuf.pData : str_empty,
-                          rbuf.pData ? rbuf.pData : str_empty,
+            strncmp_2(lbuf.pData ? lbuf.pData : "",
+                          rbuf.pData ? rbuf.pData : "",
                           lbuf.Size) == 0)
         {
             equal = 1;

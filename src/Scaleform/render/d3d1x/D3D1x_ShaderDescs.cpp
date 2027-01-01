@@ -980,7 +980,6 @@ bool Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(int32_t kind)
 
 // @f4 0x142343d50
 extern const char pcre_error_texts[];
-extern const char str_Error_text_not_found_please_report[];
 
 // src: PC_PDB_2019 0x142343d50
 static inline void Help_1(int8_t& ch, const char*& p)
@@ -1004,7 +1003,7 @@ const char* find_error_text(int errorCode)
         } while (ch != '\0');
         if (*p == '\0')
         {
-            return str_Error_text_not_found_please_report;
+            return "Error text not found (please report)";
         }
     }
     return p;

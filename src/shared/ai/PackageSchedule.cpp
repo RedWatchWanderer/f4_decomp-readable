@@ -134,7 +134,6 @@ uint8_t PackageSchedule_Compare(Entry* first, Entry* apCompare)
 }
 
 // @f4 0x140728fc0  shared/ai/PackageSchedule.cpp:181
-extern unsigned char str_Any[];
 extern unsigned char DayOfWeekNames[];
 
 uint64_t PackageSchedule_GetDayOfWeekName(uint64_t self)
@@ -144,11 +143,10 @@ uint64_t PackageSchedule_GetDayOfWeekName(uint64_t self)
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(DayOfWeekNames) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int8_t>(static_cast<uint8_t>(static_cast<uint32_t>(value1))))) * 8));
         return value2;
     }
-    return reinterpret_cast<uintptr_t>(str_Any);
+    return reinterpret_cast<uintptr_t>("Any");
 }
 
 // @f4 0x140728ff0  shared/ai/PackageSchedule.cpp:192
-extern unsigned char str_Any[];
 extern unsigned char MonthNames[];
 
 uint64_t PackageSchedule_GetMonthName(uint64_t self)
@@ -158,7 +156,7 @@ uint64_t PackageSchedule_GetMonthName(uint64_t self)
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(MonthNames) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int8_t>(static_cast<uint8_t>(static_cast<uint32_t>(value1))))) * 8));
         return value2;
     }
-    return reinterpret_cast<uintptr_t>(str_Any);
+    return reinterpret_cast<uintptr_t>("Any");
 }
 
 // @f4 0x140729020  shared/ai/PackageSchedule.h:134

@@ -2907,7 +2907,6 @@ void PipboyMapData::UpdateQuestMarkers(PipboyArray& arQuestMarkers, BSTHashMap<R
 namespace ns_PipboyMapData_UpdateQuestTargetMarker {
 extern char MemoryManager_Instance_cbuffer;              // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
-extern const char str_empty[];      // ""
 
 class MemoryManager
 {
@@ -2937,7 +2936,7 @@ public:
     }
 
     bool Set(const T* apText, unsigned __int64 auiLength) throw();
-    const T* c_str() const { return pString ? pString : str_empty; }
+    const T* c_str() const { return pString ? pString : ""; }
 
     T* pString;                 // 0x00
     unsigned short sLength;     // 0x08
@@ -4704,7 +4703,6 @@ protected:
     static void UpdateInitState(char* buffer, unsigned int* fence);
 };
 
-extern const char str_empty[];
 
 
 template <class Char, int Capacity, class Policy>
@@ -4713,7 +4711,7 @@ class BSStringT
 public:
     BSStringT(const BSStringT& other) : pString(nullptr), sLen(0), sMaxLen(0)
     {
-        Set(other.pString ? other.pString : str_empty, 0);
+        Set(other.pString ? other.pString : "", 0);
     }
 
     ~BSStringT()

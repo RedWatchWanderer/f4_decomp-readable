@@ -788,7 +788,6 @@ float NiControllerSequence::GetTimeAt(NiTextKeyMatch* pkMatchObject, float fCurr
 namespace ns_NiControllerSequence_GetKeyTimeAt_BSFixedString {
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
 extern unsigned char real_ff7fffff[];
-extern unsigned char str_empty[];
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char NiTextKeyMatch_vftable[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
@@ -850,7 +849,7 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(__int64 self, __int64 kTex
     t1 = (unsigned char)((unsigned char)(v1007) & (unsigned char)1);
     if (t1 == (unsigned char)0) {
         v1010 = (unsigned int)(v1007 | (unsigned int)1);
-        v1011 = (__int64)((__int64)str_empty);
+        v1011 = (__int64)((__int64)"");
         v1012 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
         *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1010);
         BSFixedString_ctor_char((__int64)(v1012), (__int64)(v1011));
@@ -962,8 +961,6 @@ float NiControllerSequence::NiControllerSequence_GetKeyTimeAt_NiTextKeyMatch(NiT
 namespace ns_NiControllerSequence_GetObjectNameAt {
 char* BSFixedString_QString(void* entry);
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
-extern char str_PROP[];
-extern char str_s_s_s_4[];
 
 // One 32-byte record in the table that marks which entries are present.
 struct InterpArrayItem {
@@ -1003,8 +1000,8 @@ void NiControllerSequence::GetObjectNameAt(uint32_t uiIndex, char* pcObjectName)
 
     if (BSFixedString_QString(&kIDTag->second) != nullptr) {
         uiStrLen += (uint32_t)strlen(BSFixedString_QString(&kIDTag->second)) + 6;
-        FormatTextBuffer(pcObjectName, uiStrLen, str_s_s_s_4,
-                         BSFixedString_QString(&kIDTag->first), str_PROP,
+        FormatTextBuffer(pcObjectName, uiStrLen, "%s\n%s%s",
+                         BSFixedString_QString(&kIDTag->first), "PROP\n",
                          BSFixedString_QString(&kIDTag->second));
     } else {
         strcpy_s(pcObjectName, uiStrLen, BSFixedString_QString(&kIDTag->first));
@@ -4066,7 +4063,6 @@ struct Object
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor(void*);
 void* BSFixedString_ctor_char(void*, void*);
@@ -4080,27 +4076,27 @@ void NiControllerSequence_IDTag_default_ctor_closure(Object* apArg1)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
             if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
             {
                 BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-                BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+                BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
                 atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
                 if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
                 {
                     BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-                    BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+                    BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
                     atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
                     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
                     {
                         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-                        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+                        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
                         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
                     }
                 }

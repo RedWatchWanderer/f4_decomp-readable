@@ -30,7 +30,6 @@ extern "C" {
     extern BSFixedString strWorkbenchItem3D;
     extern BSFixedString BSFixedString_QEmptyString_empty;
     extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-    extern char str_empty[];
     extern void atexit_BSFixedString_QEmptyString_empty();
     extern char hCraftingSoundLoop[];
     extern void* pPlayer_2;
@@ -45,7 +44,7 @@ struct InitHelper {
     void run() throw() {
         flags |= 1;
         BSFixedString_QEmptyString_local_static_guard = flags;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 };

@@ -47,12 +47,6 @@ struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 extern Unknown_Array BGSAddToPlayerInventoryEvent_MemberArray;
 
 // Second strings of the members.
-extern const char str_R1[];
-extern const char str_R2[];
-extern const char str_L1[];
-extern const char str_V1[];
-extern const char str_V2[];
-extern const char str_F1[];
 
 // The story manager event raised by the player adding an item to the inventory.  src: PC_PDB_2019 0x1407e9880
 class BGSAddToPlayerInventoryEvent {
@@ -64,12 +58,12 @@ protected:
 // src: PC_PDB_2019 0x1407e9880
 void BGSAddToPlayerInventoryEvent::CreateMembers()
 {
-    BGSAddToPlayerInventoryEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "OwnerRef", str_R1);
-    BGSAddToPlayerInventoryEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "OriginalContainer", str_R2);
-    BGSAddToPlayerInventoryEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(2), "Location", str_L1);
-    BGSAddToPlayerInventoryEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(1), "ObjectForm", str_F1);
-    BGSAddToPlayerInventoryEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "AquireType", str_V1);
-    BGSAddToPlayerInventoryEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "ItemValue", str_V2);
+    BGSAddToPlayerInventoryEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "OwnerRef", "R1");
+    BGSAddToPlayerInventoryEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "OriginalContainer", "R2");
+    BGSAddToPlayerInventoryEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(2), "Location", "L1");
+    BGSAddToPlayerInventoryEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(1), "ObjectForm", "F1");
+    BGSAddToPlayerInventoryEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "AquireType", "V1");
+    BGSAddToPlayerInventoryEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "ItemValue", "V2");
 }
 }   // namespace ns_BGSAddToPlayerInventoryEvent_CreateMembers
 
@@ -116,11 +110,6 @@ struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 extern Unknown_Array BGSCrimeGoldEvent_MemberArray;
 
 // Second strings of the members.
-extern const char str_R1[];
-extern const char str_R2[];
-extern const char str_F1[];
-extern const char str_V1[];
-extern const char str_V2[];
 
 // src: PC_PDB_2019 0x1407ea440
 class BGSCrimeGoldEvent {
@@ -132,11 +121,11 @@ protected:
 // src: PC_PDB_2019 0x1407ea440
 void BGSCrimeGoldEvent::CreateMembers()
 {
-    BGSCrimeGoldEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Victim", str_R1);
-    BGSCrimeGoldEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Criminal", str_R2);
-    BGSCrimeGoldEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(1), "CrimeFaction", str_F1);
-    BGSCrimeGoldEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "GoldValue", str_V1);
-    BGSCrimeGoldEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "iCrimeType", str_V2);
+    BGSCrimeGoldEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Victim", "R1");
+    BGSCrimeGoldEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Criminal", "R2");
+    BGSCrimeGoldEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(1), "CrimeFaction", "F1");
+    BGSCrimeGoldEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "GoldValue", "V1");
+    BGSCrimeGoldEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "iCrimeType", "V2");
 }
 
 }   // namespace ns_BGSCrimeGoldEvent_CreateMembers
@@ -184,8 +173,6 @@ struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 extern Unknown_Array BGSEscapeJailEvent_MemberArray;
 
 // Second strings of the members.
-extern const char str_L1[];
-extern const char str_F1[];
 
 // The event raised when the player escapes from jail.  src: PC_PDB_2019 0x1407ea970
 class BGSEscapeJailEvent {
@@ -197,8 +184,8 @@ protected:
 // src: PC_PDB_2019 0x1407ea970
 void BGSEscapeJailEvent::CreateMembers()
 {
-    BGSEscapeJailEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(2), "Location", str_L1);
-    BGSEscapeJailEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(1), "pCrimeGroup", str_F1);
+    BGSEscapeJailEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(2), "Location", "L1");
+    BGSEscapeJailEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(1), "pCrimeGroup", "F1");
 }
 }   // namespace ns_BGSEscapeJailEvent_CreateMembers
 
@@ -253,14 +240,12 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSFavorEvent_MemberArray;
-extern const char str_L1[];
-extern const char str_R1[];
 
 // Adds the location and actor entries to the global list.
 void BGSFavorEvent_CreateMembers()
 {
-    BGSFavorEvent_MemberArray.Add(2, "Location", str_L1);
-    BGSFavorEvent_MemberArray.Add(0, "Actor ", str_R1);
+    BGSFavorEvent_MemberArray.Add(2, "Location", "L1");
+    BGSFavorEvent_MemberArray.Add(0, "Actor ", "R1");
 }
 }   // namespace ns_BGSFavorEvent_CreateMembers
 
@@ -307,10 +292,6 @@ struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 extern Unknown_Array BGSJailEvent_MemberArray;
 
 // Second strings of the members.
-extern const char str_L1[];
-extern const char str_F1[];
-extern const char str_V1[];
-extern const char str_R1[];
 
 // The event raised when the player is sent to jail.  src: PC_PDB_2019 0x1407eb140
 class BGSJailEvent {
@@ -322,10 +303,10 @@ protected:
 // src: PC_PDB_2019 0x1407eb140
 void BGSJailEvent::CreateMembers()
 {
-    BGSJailEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "hGuard", str_R1);
-    BGSJailEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(1), "pCrimeGroup", str_F1);
-    BGSJailEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(2), "Location", str_L1);
-    BGSJailEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "Crime Gold", str_V1);
+    BGSJailEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "hGuard", "R1");
+    BGSJailEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(1), "pCrimeGroup", "F1");
+    BGSJailEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(2), "Location", "L1");
+    BGSJailEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "Crime Gold", "V1");
 }
 }   // namespace ns_BGSJailEvent_CreateMembers
 
@@ -380,14 +361,12 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSOnActorAttachEvent_MemberArray;
-extern const char str_L1[];
-extern const char str_R1[];
 
 // Adds the location and actor entries to the global list.
 void BGSOnActorAttachEvent_CreateMembers()
 {
-    BGSOnActorAttachEvent_MemberArray.Add(2, "Location", str_L1);
-    BGSOnActorAttachEvent_MemberArray.Add(0, "Actor ", str_R1);
+    BGSOnActorAttachEvent_MemberArray.Add(2, "Location", "L1");
+    BGSOnActorAttachEvent_MemberArray.Add(0, "Actor ", "R1");
 }
 }   // namespace ns_BGSOnActorAttachEvent_CreateMembers
 
@@ -434,12 +413,6 @@ struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 extern Unknown_Array BGSRemoveFromPlayerEvent_MemberArray;
 
 // Second strings of the members.
-extern const char str_R1[];
-extern const char str_R2[];
-extern const char str_L1[];
-extern const char str_V1[];
-extern const char str_V2[];
-extern const char str_F1[];
 
 // The story manager event raised by the player removing an item from the inventory.  src: PC_PDB_2019 0x1407ebbb0
 class BGSRemoveFromPlayerEvent {
@@ -451,12 +424,12 @@ protected:
 // src: PC_PDB_2019 0x1407ebbb0
 void BGSRemoveFromPlayerEvent::CreateMembers()
 {
-    BGSRemoveFromPlayerEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "OwnerRef", str_R1);
-    BGSRemoveFromPlayerEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "ItemRef", str_R2);
-    BGSRemoveFromPlayerEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(2), "Location", str_L1);
-    BGSRemoveFromPlayerEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(1), "ObjectForm", str_F1);
-    BGSRemoveFromPlayerEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "RemoveType", str_V1);
-    BGSRemoveFromPlayerEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "ItemValue", str_V2);
+    BGSRemoveFromPlayerEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "OwnerRef", "R1");
+    BGSRemoveFromPlayerEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "ItemRef", "R2");
+    BGSRemoveFromPlayerEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(2), "Location", "L1");
+    BGSRemoveFromPlayerEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(1), "ObjectForm", "F1");
+    BGSRemoveFromPlayerEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "RemoveType", "V1");
+    BGSRemoveFromPlayerEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "ItemValue", "V2");
 }
 }   // namespace ns_BGSRemoveFromPlayerEvent_CreateMembers
 
@@ -503,12 +476,6 @@ struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 extern Unknown_Array BGSScriptEvent_MemberArray;
 
 // Second strings of the members.
-extern const char str_R1[];
-extern const char str_R2[];
-extern const char str_L1[];
-extern const char str_V1[];
-extern const char str_V2[];
-extern const char str_K1[];
 
 // The story manager event raised by a script raising a story event.  src: PC_PDB_2019 0x1407ebe20
 class BGSScriptEvent {
@@ -520,12 +487,12 @@ protected:
 // src: PC_PDB_2019 0x1407ebe20
 void BGSScriptEvent::CreateMembers()
 {
-    BGSScriptEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(4), "Keyword", str_K1);
-    BGSScriptEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(2), "Location", str_L1);
-    BGSScriptEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Ref 1", str_R1);
-    BGSScriptEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Ref 2", str_R2);
-    BGSScriptEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "Value 1", str_V1);
-    BGSScriptEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "Value 2", str_V2);
+    BGSScriptEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(4), "Keyword", "K1");
+    BGSScriptEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(2), "Location", "L1");
+    BGSScriptEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Ref 1", "R1");
+    BGSScriptEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Ref 2", "R2");
+    BGSScriptEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "Value 1", "V1");
+    BGSScriptEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "Value 2", "V2");
 }
 }   // namespace ns_BGSScriptEvent_CreateMembers
 
@@ -572,10 +539,6 @@ struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 extern Unknown_Array BGSServedTime_MemberArray;
 
 // Second strings of the members.
-extern const char str_L1[];
-extern const char str_F1[];
-extern const char str_V1[];
-extern const char str_V2[];
 
 // The event raised when the player serves jail time.  src: PC_PDB_2019 0x1407ec090
 class BGSServedTime {
@@ -587,9 +550,9 @@ protected:
 // src: PC_PDB_2019 0x1407ec090
 void BGSServedTime::CreateMembers()
 {
-    BGSServedTime_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(2), "Location", str_L1);
-    BGSServedTime_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(1), "pCrimeGroup", str_F1);
-    BGSServedTime_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "Crime Gold", str_V1);
-    BGSServedTime_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "Days Jail", str_V2);
+    BGSServedTime_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(2), "Location", "L1");
+    BGSServedTime_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(1), "pCrimeGroup", "F1");
+    BGSServedTime_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "Crime Gold", "V1");
+    BGSServedTime_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "Days Jail", "V2");
 }
 }   // namespace ns_BGSServedTime_CreateMembers

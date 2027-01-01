@@ -1561,7 +1561,6 @@ struct hkClassEnum;
 struct hkCustomAttributes;
 
 extern hkClass hkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeDataRunDataClass;                 // hkcdStaticMeshTreeBasePrimitiveDataRunBase<...>DataClass
-extern const char str_hkcdStaticMeshTreeBasePrimitiveDataRunBa[];            // "hkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeDataRunData"
 extern const unsigned char hkcdStaticMeshTreeBase_PrimitiveDataRunBase_Members[];   // PrimitiveDataRunBase<hknpCompressedMeshShapeTreeDataRunData>::Members
 
 // hkClass::hkClass  // src: PDB 1.10.155
@@ -1587,7 +1586,7 @@ void init_hkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeD
 {
 	hkClass_ctor(
 		&hkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeDataRunDataClass,
-		str_hkcdStaticMeshTreeBasePrimitiveDataRunBa,
+		"hkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeDataRunData",
 		nullptr,
 		4,
 		nullptr,

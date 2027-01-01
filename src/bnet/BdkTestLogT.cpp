@@ -4,9 +4,8 @@
 // @f4 0x14261d330
 // src: reasoned name
 
-extern unsigned char str_BDK_Test[];
 
 void* bnet_BdkTestLogT_GetName()
 {
-    return str_BDK_Test;
+    return "BDK Test";
 }

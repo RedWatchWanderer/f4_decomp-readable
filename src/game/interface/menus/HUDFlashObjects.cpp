@@ -153,9 +153,6 @@ extern void BSGFxObject_SetMemberString(void* object, const char* member, const 
 extern bool BSGFxDisplayObject_SetText(FlashLocationText* self, const char* text);
 extern void* FlashLocationText_vftable_BSGFxDisplayObject[];
 extern void* FlashLocationText_vftable_BSTEventSink[];
-extern const char str_empty_11[];
-extern const char str_autoSize[];
-extern const char str_left[];
 
 FlashLocationText* FlashLocationText::FlashLocationText_ctor(const void* arFlashObject, const char* apMemberName)
 {
@@ -164,8 +161,8 @@ FlashLocationText* FlashLocationText::FlashLocationText_ctor(const void* arFlash
     sinkVtable = FlashLocationText_vftable_BSTEventSink;
     LocationTextDisplayTimer.Clear();
     MostRecentLocationText.BSFixedString_ctor();
-    BSGFxObject_SetMemberString(flashObject, str_autoSize, str_left);
-    BSGFxDisplayObject_SetText(this, str_empty_11);
+    BSGFxObject_SetMemberString(flashObject, "autoSize", "left");
+    BSGFxDisplayObject_SetText(this, " ");
     return this;
 }
 }   // namespace ns_FlashLocationText_ctor
@@ -201,7 +198,6 @@ uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, u
 
 extern unsigned char FlashVaultBoyCondition_vftable_BSGFxDisplayObject[];
 extern unsigned char FlashVaultBoyCondition_vftable_BSTEventSink[];
-extern unsigned char str_ConditionBoy_mc[];
 
 uint64_t FlashVaultBoyCondition_ctor(uint64_t self, uint64_t arFlashObject, uint64_t apMemberName)
 {
@@ -215,7 +211,7 @@ uint64_t FlashVaultBoyCondition_ctor(uint64_t self, uint64_t arFlashObject, uint
     HUDComponentBase_ctor(self, arFlashObject, apMemberName, callResult1);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(FlashVaultBoyCondition_vftable_BSGFxDisplayObject);
     *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(FlashVaultBoyCondition_vftable_BSTEventSink);
-    const uint64_t callResult3 = BSGFxObject_GetMember(self + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(str_ConditionBoy_mc));
+    const uint64_t callResult3 = BSGFxObject_GetMember(self + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>("ConditionBoy_mc"));
     BSGFxDisplayObject_ctor_Scaleform_Value(self + 0xf8, callResult3);
     const uint32_t value22 = localState1.value2;
     if ((static_cast<uint8_t>((value22 >> 6)) & 1) == 0) {
@@ -480,7 +476,6 @@ uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, u
 
 extern unsigned char FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSGFxDisplayObject[];
 extern unsigned char FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSTEventSink[];
-extern unsigned char str_Arc_mc[];
 
 uint64_t FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_ctor(uint64_t self)
 {
@@ -493,7 +488,7 @@ uint64_t FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_ctor(uint64
     BSGFxShaderFXTarget_ctor_BSGFxDisplayObject();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSGFxDisplayObject);
     *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSTEventSink);
-    const uint64_t callResult2 = BSGFxObject_GetMember(self + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(str_Arc_mc));
+    const uint64_t callResult2 = BSGFxObject_GetMember(self + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>("Arc_mc"));
     BSGFxDisplayObject_ctor_Scaleform_Value(self + 0xb0, callResult2);
     const uint32_t value22 = localState1.value2;
     if ((static_cast<uint8_t>((value22 >> 6)) & 1) == 0) {

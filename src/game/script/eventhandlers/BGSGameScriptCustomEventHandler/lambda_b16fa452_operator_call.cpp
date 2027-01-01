@@ -264,7 +264,6 @@ static inline bool TraceEnabled() { return false; }
 // The vtable of the function-object callable that fills in the remote event's arguments
 // (std::_Func_impl of the argument lambda, allocated from the thread's scrap heap).
 extern "C" const void* const std_Func_impl_vftable_lambda_b71d28fc[];
-extern "C" const char str_remote_s[];   // "::remote_%s"
 
 // The vtable of the callable base class (std::_Func_base), which its constructor sets first.
 extern "C" const void* const std_Func_base_vftable_BSScrapArray[];
@@ -317,7 +316,7 @@ unsigned int lambda_b16fa4520795ed57f0ded420c2daaa9d::operator()(const BSTSmartP
     if (!this->spFoundType) {
         BSFixedString& sfunctionName = this->sFunctionName;
         BSString1024 sname;
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sname, str_remote_s, BSFixedString_QString(&this->sEventName));
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sname, "::remote_%s", BSFixedString_QString(&this->sEventName));
         BSFixedString_operator_shl(&sfunctionName, sname.QString());
 
         BSTSmartPointer<ObjectTypeInfo> ptype(apTargetObj->spType);

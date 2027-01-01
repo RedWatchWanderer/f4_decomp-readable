@@ -82,7 +82,6 @@ public:
   bool bIncompletePath;
 };
 class NullPathBuilderTracker : public IPathBuilderTracker {};
-extern const char str_Could_not_find_a_valid_goal_triangle_for[], str_Goal_location_is_not_on_the_navmesh[];
 // Each diagnostic calls a distinct tracker entry with the tracker first.
 extern void IPathBuilderTracker_Error(IPathBuilderTracker *, const char *, ...);
 extern void IPathBuilderTracker_Warning(IPathBuilderTracker *, const char *, ...);
@@ -189,11 +188,11 @@ resolveGoal:
       BSPathingLocation retPathLoc;
       BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_2(&retPathLoc, node.Location));
     } else {
-      IPathBuilderTracker_Warning(&tracker(), str_Goal_location_is_not_on_the_navmesh);
+      IPathBuilderTracker_Warning(&tracker(), "Goal location is not on the navmesh");
       return AppendGoalFromEdges(node, aRetPath, aRetEdges);
     }
   } else {
-    IPathBuilderTracker_Error(&tracker(), str_Could_not_find_a_valid_goal_triangle_for);
+    IPathBuilderTracker_Error(&tracker(), "Could not find a valid goal triangle for the search");
     return Failure;
   }
   return Success;

@@ -64,7 +64,6 @@ FutErrorCodeE futGetLastError(std::string& txt)
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* message, const char* text, size_t length);
 void std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(void* message, const char* text, size_t length);
 
-extern const char str_empty_40[];  // " : "
 extern int lastError;          // lastError.code
 extern char lastError_txt_0[];       // lastError.txt
 
@@ -123,7 +122,7 @@ bool futGetLastErrorMessage(std::string& txt)  // src: PC_PDB_2019 0x14292db60
     size_t iEnd = strlen(lastError_txt_0);
     if (iEnd != 0)
     {
-        std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(&txt, str_empty_40, 3);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(&txt, " : ", 3);
         if (lastError_txt_0[0] == 0)
         {
             iLen = 0;

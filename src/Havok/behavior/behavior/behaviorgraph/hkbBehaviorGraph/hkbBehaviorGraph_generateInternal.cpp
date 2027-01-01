@@ -8,9 +8,7 @@
 #include "hkbGeneratorOutput.h"
 #include "havok_base.h"
 
-extern const char str_Ttgenerate[], str_Ttgive_back_to_output_pool[];
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
   public:
     static hkMonitorStream &getInstance() {
@@ -369,7 +367,7 @@ void hkbBehaviorGraph::generateInternal(GenerateWorkingData &data) {
                 activeChildrenOutput[numActiveChildOutputs++] = data.m_nodeToOutputMap.getWithDefault(child, 0);
         }
         data.m_context.m_behavior = nodeInfo->m_behavior;
-        HK_TIMER_BEGIN(str_Ttgenerate);
+        HK_TIMER_BEGIN("Ttgenerate");
         if (nodeInfo->m_behavior != currentBehavior) {
             currentBehavior = nodeInfo->m_behavior;
             syncVariableSetup.setCurrentBehavior(*currentBehavior);
@@ -391,9 +389,9 @@ void hkbBehaviorGraph::generateInternal(GenerateWorkingData &data) {
         }
         if (data.m_timeOffsets == 0 && data.m_context.m_generatorOutputListener)
             data.m_context.m_generatorOutputListener->handleOutput(nodeInfo->m_nodeTemplate, *output);
-        HK_TIMER_END(str_Et);
+        HK_TIMER_END("Et");
         data.m_nodeToOutputMap.insert(nodeInfo->m_nodeClone, output);
-        HK_TIMER_BEGIN(str_Ttgive_back_to_output_pool);
+        HK_TIMER_BEGIN("Ttgive back to output pool");
         for (int i = 0; i < numChildren; i++) {
             hkbGenerator *child = nodeInfo->m_activeChildren[i].m_nodeClone;
             hkbNodeInfo *childInfo = child->m_nodeInfo;
@@ -406,7 +404,7 @@ void hkbBehaviorGraph::generateInternal(GenerateWorkingData &data) {
                 }
             }
         }
-        HK_TIMER_END(str_Et);
+        HK_TIMER_END("Et");
         if (data.m_nodeIndex == activeNodes.getSize() - 1 && output != &data.m_output) {
             hkbGeneratorOutputUtils_copyDataToRootGeneratorOutput(*output, data.m_context.m_character->m_setup->m_animationSkeleton, data.m_output);
             if (trackExists(data.m_output, TRACK_POSE))

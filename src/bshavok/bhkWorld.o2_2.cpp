@@ -66,7 +66,6 @@ extern unsigned long hkMonitorStream_m_instance;
 extern unsigned int bhkWorld_uiNumClothStepsS;
 extern int BSClothJobs_ClothJobA_m_size;
 extern ClothEntry* BSClothJobs_ClothJobA;
-extern const char str_Et[];
 
 struct hkMonitorTimerCommand {
     const char* m_commandAndMonitor;
@@ -110,5 +109,5 @@ void bhkWorld::BuildClothJobsForStep(BSJobs::JobList* apJobList, bool (*apFilter
             }
         }
     }
-    MonitorTimer(pStream, str_Et);
+    MonitorTimer(pStream, "Et");
 }

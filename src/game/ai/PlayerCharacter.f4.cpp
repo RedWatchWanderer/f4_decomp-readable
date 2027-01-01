@@ -9908,7 +9908,6 @@ TESPackage* AIProcess_GetPackageThatIsRunning_2(const AIProcess* process);
 TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(const AIProcess* process);
 bool Actor_IsPathingComplete(const Actor* actor);
 const BGSKeyword* PowerArmor_GetFurnitureKeyword();
-extern const char str_empty[];
 unsigned* AIProcess_GetCurrentFurnitureHandle(void* process, unsigned* handle);
 bool ResolveHandle(const unsigned* handle, SmartPtr& reference);
 void PlayerCharacter_DeathMenu(unsigned char button);
@@ -10068,7 +10067,7 @@ void PlayerCharacter::UpdateWhenAIControlledOrDead(float afDelta) {
         DetachCharController();
         if (pSaveLoadManager->HasMostRecentSaveGame()) {
             DefaultMessageBoxCallback* callback = new DefaultMessageBoxCallback(PlayerCharacter_DeathMenu);
-            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create(str_empty, sMiscPlayerDeadMessage.uValue.str, callback, kReloadAfterDeath,
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", sMiscPlayerDeadMessage.uValue.str, callback, kReloadAfterDeath,
                                   sMiscPlayerDeadLoadOption.uValue.str, sMiscPlayerDeadMenuOption.uValue.str, 0, 0,
                                   false);
         } else if (!pSaveLoadManager->HasMostRecentSaveGame()) {

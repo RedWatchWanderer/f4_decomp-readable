@@ -129,7 +129,6 @@ UI3DSceneManager::~UI3DSceneManager() throw() {
 
 // @f4 0x1412b6690  game/interface/UI3DSceneManager.cpp:494
 namespace ns_UI3DSceneManager_AttachChild {
-extern const char str_LoadScreen01_0[];  // "LoadScreen01:0"
 
 extern "C" void UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME(void* pManager, void* apChild, int eLightScheme);
 extern "C" void* BSFixedString_ctor_char(void* pString, const char* pValue);
@@ -150,7 +149,7 @@ void UI3DSceneManager_AttachChild(UI3DSceneManager* pManager, NiAVObject* apNewC
 
     void** vtable = apNewChild->vtable;
     BSFixedString name;
-    void* pName = BSFixedString_ctor_char(&name, str_LoadScreen01_0);
+    void* pName = BSFixedString_ctor_char(&name, "LoadScreen01:0");
     NiAVObject* pscreen = ((GetObjectByNameFn)vtable[0x170 / 8])(apNewChild, pName);
     BSFixedString_dtor(&name);
 

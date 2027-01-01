@@ -520,17 +520,13 @@ Descriptor* BSImagespaceShaderSAOBlurH_GetImagespaceFXMacros(Describer* describe
 
 // @f4 0x142803650  bsshader/shaders/bsimagespaceshadersaoblurcs.h:47
 namespace ns_BSImagespaceShaderSAOBlurHCS_GetImagespaceFXMacros {
-extern const char str_AXIS_H[];
-extern const char str_empty[];
-extern const char str_GRID_SIZE[];
-extern const char str_972[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    apMacros[0] = str_AXIS_H;
-    apMacros[1] = str_empty;
-    apMacros[2] = str_GRID_SIZE;
-    apMacros[3] = str_972;
+    apMacros[0] = "AXIS_H";
+    apMacros[1] = "";
+    apMacros[2] = "GRID_SIZE";
+    apMacros[3] = "972";
     apMacros[4] = nullptr;
     apMacros[5] = nullptr;
     return apMacros;
@@ -564,17 +560,14 @@ Descriptor* BSImagespaceShaderSAOBlurV_GetImagespaceFXMacros(Describer* describe
 }   // namespace ns_BSImagespaceShaderSAOBlurV_GetImagespaceFXMacros
 
 // @f4 0x1428036c0  bsshader/shaders/bsimagespaceshadersaoblurcs.h:75
-extern const char str_AXIS_V[];
 extern const char str_empty[];
-extern const char str_GRID_SIZE[];
-extern const char str_552[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    apMacros[0] = str_AXIS_V;
-    apMacros[1] = str_empty;
-    apMacros[2] = str_GRID_SIZE;
-    apMacros[3] = str_552;
+    apMacros[0] = "AXIS_V";
+    apMacros[1] = "";
+    apMacros[2] = "GRID_SIZE";
+    apMacros[3] = "552";
     apMacros[4] = nullptr;
     apMacros[5] = nullptr;
     return apMacros;
@@ -656,9 +649,6 @@ struct ShaderMacroTable {
     ShaderMacro entries[3];
 };
 
-extern const char str_MOTION_VECTORS[];   // "MOTION_VECTORS"
-extern const char str_empty[];   // ""
-extern const char str_EDITOR[];   // "EDITOR"
 
 struct BSImagespaceShaderSAORawAOEditor {
     ShaderMacroTable GetImagespaceFXMacros();
@@ -667,8 +657,8 @@ struct BSImagespaceShaderSAORawAOEditor {
 ShaderMacroTable BSImagespaceShaderSAORawAOEditor::GetImagespaceFXMacros()
 {
     ShaderMacroTable defines = { {
-        ShaderMacro(str_MOTION_VECTORS, str_empty),
-        ShaderMacro(str_EDITOR, str_empty),
+        ShaderMacro("MOTION_VECTORS", ""),
+        ShaderMacro("EDITOR", ""),
         ShaderMacro(0, 0)
     } };
     return defines;
@@ -874,8 +864,6 @@ struct ShaderDefines {
     const char* terminatorValue;
 };
 
-extern const char str_empty[];
-extern const char str_SLICE_INTERP[];
 
 struct BSImagespaceShaderVLSSliceInterp {
     ShaderDefines GetImagespaceFXMacros();
@@ -884,7 +872,7 @@ struct BSImagespaceShaderVLSSliceInterp {
 ShaderDefines BSImagespaceShaderVLSSliceInterp::GetImagespaceFXMacros()
 {
     ShaderDefines defines = {
-        str_SLICE_INTERP, str_empty, 0, 0
+        "SLICE_INTERP", "", 0, 0
     };
     return defines;
 }

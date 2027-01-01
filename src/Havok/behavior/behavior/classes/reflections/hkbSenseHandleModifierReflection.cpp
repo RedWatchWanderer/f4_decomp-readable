@@ -255,8 +255,6 @@ extern void (*hkbSenseHandleModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbSenseHandleModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbSenseHandleModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbSenseHandleModifierTypeInfo_m_size;
-extern char str_hkbSenseHandleModifier[];
-extern char str_hkbSenseHandleModifier_2[];
 void* getVtablehkbSenseHandleModifier();
 void finishLoadedObjecthkbSenseHandleModifier();
 void cleanupLoadedObjecthkbSenseHandleModifier();
@@ -264,8 +262,8 @@ void cleanupLoadedObjecthkbSenseHandleModifier();
 void init_hkbSenseHandleModifierTypeInfo()
 {
 	void* pResult = getVtablehkbSenseHandleModifier();
-	hkbSenseHandleModifierTypeInfo = str_hkbSenseHandleModifier;
-	hkbSenseHandleModifierTypeInfo_m_scopedName = str_hkbSenseHandleModifier_2;
+	hkbSenseHandleModifierTypeInfo = "hkbSenseHandleModifier";
+	hkbSenseHandleModifierTypeInfo_m_scopedName = "!hkbSenseHandleModifier";
 	hkbSenseHandleModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSenseHandleModifier;
 	hkbSenseHandleModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSenseHandleModifier;
 	hkbSenseHandleModifierTypeInfo_m_vtable = pResult;

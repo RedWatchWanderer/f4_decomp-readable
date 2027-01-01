@@ -166,7 +166,6 @@ BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator()
 namespace ns_BGSGamebryoSequenceGenerator_generate {
 extern hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 struct hkMonitorStream {
   struct TimerCommand {
@@ -264,7 +263,7 @@ void BGSGamebryoSequenceGenerator::generate(const hkbContext &context, const hkb
   output.accessWorldFromModel() = context.m_character->getGeneratorOutput()->getWorldFromModel();
   output.m_tracks->m_trackHeaders[0].m_onFraction = 1.0f;
   output.clearPoseData();
-  hkMonitorStream::getInstance().timer(str_Et);
+  hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_BGSGamebryoSequenceGenerator_generate
 

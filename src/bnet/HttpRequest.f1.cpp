@@ -17,7 +17,6 @@
 // @f4 0x14260ca10
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_bnet_std {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -68,7 +67,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_bnet_std
 
@@ -156,7 +155,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142623100
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcPagedContentListResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -207,7 +205,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcPagedContentListResult
 
@@ -295,7 +293,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142625ff0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_Count {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -346,7 +343,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_Count
 
@@ -434,7 +431,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x1426282b0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcType {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -485,7 +481,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcType
 
@@ -573,7 +569,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142629ce0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_UniquePtr_UgcContent {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -624,7 +619,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_UniquePtr_UgcContent
 
@@ -712,7 +707,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x14262ab10
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcUploadDetails {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -763,7 +757,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcUploadDetails
 
@@ -851,7 +845,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x14262cc50
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcCreationResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -902,7 +895,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcCreationResult
 
@@ -990,7 +983,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x14262e7e0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcContent_25 {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -1041,7 +1033,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcContent_25
 
@@ -1129,7 +1121,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x14262fde0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcListCategoriesResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -1180,7 +1171,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcListCategoriesResult
 
@@ -1268,7 +1259,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142632090
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_32_16 {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -1319,7 +1309,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_32_16
 
@@ -1407,7 +1397,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142633f00
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_Platform {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -1458,7 +1447,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_Platform
 
@@ -1546,7 +1535,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142635e10
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_128_8 {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -1597,7 +1585,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_128_8
 
@@ -1685,7 +1673,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142637930
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcAuthor {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -1736,7 +1723,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcAuthor
 
@@ -1824,7 +1811,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142638d80
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcNotification {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -1875,7 +1861,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcNotification
 
@@ -1967,7 +1953,6 @@ namespace ns_bnet_HttpRequest_AddUserAgentHeader_10_16 {
 
 struct GlobalInfo;
 
-extern char str_X_BNET_Agent[];              // header name text
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);      // operator delete
 
 extern unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* text);
@@ -2021,7 +2006,7 @@ extern void bnet_BaseHttpRequest_AddHeader(void* request, HttpHeaderName&& key, 
 
 void bnet_HttpRequest_AddUserAgentHeader_FixedVector(void* self, const GlobalInfo& info)
 {
-    bnet_BaseHttpRequest_AddHeader(self, HttpHeaderName((const wchar_t*)str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(info));
+    bnet_BaseHttpRequest_AddHeader(self, HttpHeaderName(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(info));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_10_16
 
@@ -2109,7 +2094,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x14263eb00
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcReleaseNote {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -2160,7 +2144,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_UgcReleaseNote
 
@@ -2248,7 +2232,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x14264cb30
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_bool {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -2299,7 +2282,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_bool
 
@@ -2387,7 +2370,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x1426508a0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_AccountLinkingResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -2438,7 +2420,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_AccountLinkingResult
 
@@ -2526,7 +2508,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x14265e020
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_TwitchAccountInfoResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -2577,7 +2558,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_TwitchAccountInfoResult
 
@@ -2665,7 +2646,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x14265fb00
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_SessionValidateResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -2716,7 +2696,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_SessionValidateResult
 
@@ -2804,7 +2784,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142660960
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_AccountInfoResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -2855,7 +2834,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_AccountInfoResult
 
@@ -2943,7 +2922,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142665ad0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_ExternalIdAccountInfo {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -2994,7 +2972,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_ExternalIdAccountInfo
 
@@ -3082,7 +3060,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x1426680d0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_FixedString_2000 {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -3133,7 +3110,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_FixedString_2000
 
@@ -3221,7 +3198,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142671510
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_Vector {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -3272,7 +3248,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_Vector
 
@@ -3360,7 +3336,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142673b20
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_ConsumeResponse {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -3411,7 +3386,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_ConsumeResponse
 
@@ -3499,7 +3474,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142685350
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_Balance {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -3550,7 +3524,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_Balance
 
@@ -3638,7 +3612,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142686440
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_PurchaseResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -3689,7 +3662,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_PurchaseResult
 
@@ -3777,7 +3750,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x14268c3f0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_Catalog_Item {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -3828,7 +3800,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_Catalog_Item
 
@@ -3916,7 +3888,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142690e70
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_ListItemsResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -3967,7 +3938,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_ListItemsResult
 
@@ -4055,7 +4026,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142693ca0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_CMS {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -4106,7 +4076,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_CMS
 
@@ -4194,7 +4164,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142695cb0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_Status {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -4245,7 +4214,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_Status
 
@@ -4333,7 +4302,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x142697e20
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_uint64 {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -4384,7 +4352,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_uint64
 
@@ -4472,7 +4440,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x14269af80
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_CdpFileInfoResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -4523,7 +4490,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_CdpFileInfoResult
 
@@ -4611,7 +4578,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x14269d520
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_CdpKeyResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -4662,7 +4628,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_CdpKeyResult
 
@@ -4750,7 +4716,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x1426bbfe0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_LegalDocument {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -4801,7 +4766,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_LegalDocument
 
@@ -4889,7 +4854,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x1426c1fd0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_BeamUserData {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -4940,7 +4904,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_BeamUserData
 
@@ -5028,7 +4992,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x1426c4310
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_UpgradeTokenResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -5079,7 +5042,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_UpgradeTokenResult
 
@@ -5167,7 +5130,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x1426c6ee0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_ExternalAccountInfo {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -5218,7 +5180,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_ExternalAccountInfo
 
@@ -5306,7 +5268,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x1426da1c0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_SessionAuthResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -5357,7 +5318,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_SessionAuthResult
 
@@ -5445,7 +5406,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x1426dc6f0
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_CdpAuthenticationResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -5496,7 +5456,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_CdpAuthenticationResult
 
@@ -5584,7 +5544,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x1426dd900
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_FixedString_40 {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -5635,7 +5594,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_FixedString_40
 
@@ -5723,7 +5682,6 @@ void ReqHandler::OnHttpError(HttpResp* resp) {
 // @f4 0x1426de020
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_BeamAuthResult {
 extern "C" {
-    extern const wchar_t str_X_BNET_Agent[];
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
     unsigned long long bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* s);
 }
@@ -5774,7 +5732,7 @@ struct HttpRequest {
 
 // src: PDB 1.10.155
 void HttpRequest::AddUserAgentHeader(const void* globalInfo) {
-    bnet_BaseHttpRequest_AddHeader(this, NetString48(str_X_BNET_Agent), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
+    bnet_BaseHttpRequest_AddHeader(this, NetString48(L"X-BNET-Agent"), bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(globalInfo));
 }
 }   // namespace ns_bnet_HttpRequest_AddUserAgentHeader_BeamAuthResult
 

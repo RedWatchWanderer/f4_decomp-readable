@@ -378,7 +378,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSMusicTypeBindings()
 
 // @f4 0x142ad7530  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSMusicTypeBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -386,7 +385,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSMusicTypeBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSMusicTypeBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings
@@ -424,7 +423,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSMusicTypeBindings()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSMusicTypeBindings
 
 // @f4 0x142ad75c0  bsscript/bsscriptconstants.h:43
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -432,7 +430,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindi
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings);
 }
 

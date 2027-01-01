@@ -3067,7 +3067,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectCELLBindings()
 
 // @f4 0x142adb730  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectCELLBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESObjectCELLBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3075,7 +3074,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectCELLBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectCELLBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESObjectCELLBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESObjectCELLBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectCELLBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectCELLBindings
@@ -3112,7 +3111,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectCELLBindings()
 
 // @f4 0x142adb7c0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3120,7 +3118,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBind
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings

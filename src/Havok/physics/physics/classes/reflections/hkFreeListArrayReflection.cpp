@@ -350,7 +350,6 @@ void* hkFreeListArray_hknpMotionProperties_hknpMotionPropertiesId_8_ScalarDeleti
 // checker binds only placeholders.
 
 extern unsigned char hkFreeListArray_Members_hknpMaterial[];
-extern char str_hkFreeListArrayhknpMaterialhknpMaterialI[];
 extern unsigned char hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperationsClass[];
 
 void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
@@ -360,7 +359,7 @@ void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize
 
 void init_hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperationsClass()
 {
-    hkClass_ctor(hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperationsClass, str_hkFreeListArrayhknpMaterialhknpMaterialI, 0, 24,
+    hkClass_ctor(hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperationsClass, "hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperations", 0, 24,
                   0, 0, 0, 0, hkFreeListArray_Members_hknpMaterial, 2, 0, 0, 0, 0);
 }
 
@@ -392,7 +391,6 @@ void hkClassInit_hkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpM
 // @f4 0x142ae3dc0  Havok/physics/physics/classes/reflections/hkFreeListArrayReflection.cpp:174
 namespace ns_init_hkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstanceClass {
 extern char hkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstanceClass;
-extern char str_hkFreeListArrayhknpShapeInstancehkHandle;
 extern char hkFreeListArray_Members_hknpShapeInstance;
 
 extern void hkClass_ctor(
@@ -405,7 +403,7 @@ void init_hkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdD
 {
     hkClass_ctor(
         &hkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstanceClass,
-        &str_hkFreeListArrayhknpShapeInstancehkHandle,
+        "hkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstance",
         0,
         0x18,
         0,

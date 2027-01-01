@@ -59,7 +59,6 @@ void hkbLayerGenerator::activate(const hkbContext& context)
 namespace ns_hkbLayerGenerator_update {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct TimerRecord {
     const char* name;
     unsigned ticks;
@@ -168,7 +167,7 @@ void hkbLayerGenerator::update(const hkbContext& context,float timestep)
         state.m_useMotion = m_layers[i]->m_useMotion;
     }
     if (changed) context.getRootBehavior()->requestUpdateActiveNodes(context,this,true);
-    static_cast<Monitor*>(TlsGetValue(hkMonitorStream_m_instance))->timer(str_Et);
+    static_cast<Monitor*>(TlsGetValue(hkMonitorStream_m_instance))->timer("Et");
 }
 }   // namespace ns_hkbLayerGenerator_update
 
@@ -216,7 +215,6 @@ public:
     hkArray<hkbLayer*> m_layers;
 };
 
-extern const char str_At_least_one_child_needs_to_have_a_weigh[];
 
 // src: PC_PDB_2019 0x141eeadd0
 bool hkbLayerGenerator::isValid(hkbCharacter const* character, hkStringPtr& errorString) const {
@@ -237,7 +235,7 @@ bool hkbLayerGenerator::isValid(hkbCharacter const* character, hkStringPtr& erro
     }
 
     if (!atLeastOnePositiveWeight) {
-        errorString = str_At_least_one_child_needs_to_have_a_weigh;
+        errorString = "At least one child needs to have a weight of non zero.";
     }
 
     return true;

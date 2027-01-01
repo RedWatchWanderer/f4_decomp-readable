@@ -21,7 +21,6 @@ public:
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const unsigned char str_empty[];
 extern __declspec(thread) int32_t etMemContextS;
 
 void BSFixedString_ctor_char(BSFixedString* self, const char* text);
@@ -263,7 +262,7 @@ bool BSScript::Internal::IFuncCallQuery::ReadQuery(const BSStorage& akStorage, c
 
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, (const char*)str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 

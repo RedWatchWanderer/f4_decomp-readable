@@ -22,7 +22,6 @@ public:
 extern void* bnet_Logger_s_logFct;
 extern int32_t bnet_Logger_s_minSeverity;
 extern int32_t bnet_Logger_s_maxDetail;
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern const wchar_t* bnet_WinHttpTransport_AddHeader_data;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* pMemory);
 
@@ -105,7 +104,7 @@ bool WinHttpTransport_AddHeader(LocalWinHttpTransport* pTransport, const HttpHea
     const wchar_t* pSeparator = bnet_WinHttpTransport_AddHeader_data;
     if (!pSeparator) {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-            bnet::Logger::Log<bnet::BdkMemoryLogT>((bnet::LoggerSeverity)4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+            bnet::Logger::Log<bnet::BdkMemoryLogT>((bnet::LoggerSeverity)4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     } else {
         bnet_impl_detail_FixedString_Append_wchar_t_2000_uint64(&kLine, pSeparator, bnet_impl_StringUtil_CodePointLength_wchar_t(pSeparator));
     }

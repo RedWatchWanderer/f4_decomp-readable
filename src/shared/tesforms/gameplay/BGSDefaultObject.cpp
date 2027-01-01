@@ -307,7 +307,6 @@ uint32_t BGSDefaultObjectPtrArray::AddUninitialized()
 
 // @f4 0x1402d2400  shared/tesforms/gameplay/BGSDefaultObject.cpp:34
 namespace ns_DefaultObjectFormFactory_Create {
-extern const char str_empty[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -322,7 +321,7 @@ void DefaultObjectFormFactory_Create()
     }
     void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 56, 0, 0);
     if (result != 0) {
-        BGSDefaultObject_ctor(result, str_empty, 0, str_empty);
+        BGSDefaultObject_ctor(result, "", 0, "");
     }
 }
 }   // namespace ns_DefaultObjectFormFactory_Create

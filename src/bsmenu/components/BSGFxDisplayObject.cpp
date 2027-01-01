@@ -305,8 +305,6 @@ extern "C" BSGFxDisplayObject* BSGFxDisplayObject_ctor_Movie(BSGFxDisplayObject*
 // @f4 0x14210d340  bsmenu/components/BSGFxDisplayObject.cpp:107
 namespace ns_BSGFxDisplayObject_ctor_DisplayObjectInit {
 extern const void* const BSGFxDisplayObject_vftable[];
-extern const char str_height[];
-extern const char str_width[];
 
 struct BSGFxDisplayObject
 {
@@ -353,8 +351,8 @@ BSGFxDisplayObject* BSGFxDisplayObject_ctor_DisplayObjectInit(BSGFxDisplayObject
     object->vtable = BSGFxDisplayObject_vftable;
     object->pParentDisplayObject = arParentObject;
 
-    float height = BSGFxObject_GetMemberFloat(&object->pObjectInterface, str_height);
-    float width = BSGFxObject_GetMemberFloat(&object->pObjectInterface, str_width);
+    float height = BSGFxObject_GetMemberFloat(&object->pObjectInterface, "height");
+    float width = BSGFxObject_GetMemberFloat(&object->pObjectInterface, "width");
 
     object->height = height;
     object->width = width;
@@ -481,8 +479,6 @@ void BSGFxDisplayObject::BSGFxDisplayObject_GotoAndStopI(uint32_t frame)
 
 // @f4 0x14210d680  bsmenu/components/BSGFxDisplayObject.cpp:537
 namespace ns_BSGFxDisplayObject_SetText {
-extern "C" const char str_empty_11[];
-extern "C" const char str_text[];
 
 struct TextBuffer {
     void* data;
@@ -517,12 +513,12 @@ bool BSGFxDisplayObject::BSGFxDisplayObject_SetText(const char* ptext)
         TextSource* src = &source;
         TextBuffer buffer;
         void* converted = BSGFxObject_CreateManagedString(src, &buffer, ptext);
-        bool result = Scaleform_GFx_Value_ObjectInterface_SetMember(src->heap, src->context, str_text, converted, (src->flags & 0x8f) == 0xa);
+        bool result = Scaleform_GFx_Value_ObjectInterface_SetMember(src->heap, src->context, "text", converted, (src->flags & 0x8f) == 0xa);
         if ((bool)((buffer.flags >> 6) & 1))
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(buffer.data, &buffer, buffer.owner);
         return result;
     }
-    return Scaleform_GFx_Value_ObjectInterface_SetText(source.heap, source.context, str_empty_11, 0);
+    return Scaleform_GFx_Value_ObjectInterface_SetText(source.heap, source.context, " ", 0);
 }
 }   // namespace ns_BSGFxDisplayObject_SetText
 

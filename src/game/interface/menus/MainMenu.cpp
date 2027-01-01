@@ -676,7 +676,6 @@ struct Player {
 
 
 extern const char* sCharGenQuest_G_uValue_str;
-extern const char str_x_2[];
 extern uint8_t Main_bGameSystemsShouldUpdate;
 extern uint8_t EyeTrackingService_bLookAtCamera;
 extern uint8_t MainMenu_bNewGameSelected;
@@ -696,7 +695,7 @@ void MainMenu::StartNewGame()
     Main_DoBeforeNewOrLoad(this);
     Main_bGameSystemsShouldUpdate = 1;
     uint32_t uimainQuestID = 0;
-    sscanf_s(sCharGenQuest_G_uValue_str, str_x_2, &uimainQuestID);
+    sscanf_s(sCharGenQuest_G_uValue_str, "%x", &uimainQuestID);
     Form* form = TESForm_GetFormByNumericID(uimainQuestID);
     if (form && form->type == 0x50) {
         uint8_t flag = 0;
@@ -785,8 +784,6 @@ struct NiTexture
     void* pRendererTexture;
 };
 
-extern const char str_empty[];
-extern const char str_ShowGamerTagAndIcon[];
 extern const char* sGamerIconTextureName_uValue_str;
 extern unsigned char BSGraphics_gRenderer[];
 
@@ -808,7 +805,7 @@ void MainMenu::ShowGamerTagAndIcon(bool abShow)
 {
     Value GamerTagParams;
 
-    GamerTagParams.mValue.pString = str_empty;
+    GamerTagParams.mValue.pString = "";
     GamerTagParams.pObjectInterface = nullptr;
     GamerTagParams.Type = Value::kString;
     if (abShow) {
@@ -854,7 +851,7 @@ void MainMenu::ShowGamerTagAndIcon(bool abShow)
     }
 
     Scaleform_GFx_Value_ObjectInterface_Invoke(this->MenuObj.pObjectInterface, this->MenuObj.mValue.pStringManaged, nullptr,
-                  str_ShowGamerTagAndIcon, &GamerTagParams, 1,
+                  "ShowGamerTagAndIcon", &GamerTagParams, 1,
                   (this->MenuObj.Type & Value::kTypeMask) == Value::kDisplayObject);
 
     if (((unsigned char)(GamerTagParams.Type >> 6) & 1) != 0)
@@ -1351,7 +1348,6 @@ struct ObjectInterface {
     void* handler;
 };
 
-extern char str_empty;
 extern char* LoginFunctions_strDefaultEmail;
 extern uint16_t LoginFunctions_strDefaultEmail_sLen;
 extern uint16_t LoginFunctions_strDefaultEmail_sMaxLen;
@@ -1397,7 +1393,7 @@ void PopulateEmail(char const* apEmail)
     tempVal.flags = 0;
 
     UIUtils_CreateManagedString(LoginFunctions_LoginObj->handler, &tempVal,
-                  LoginFunctions_strDefaultEmail != nullptr ? LoginFunctions_strDefaultEmail : &str_empty);
+                  LoginFunctions_strDefaultEmail != nullptr ? LoginFunctions_strDefaultEmail : "");
 
     Scaleform_GFx_Value_ObjectInterface_SetMember(LoginFunctions_LoginObj, LoginFunctions_LoginObj_mValue_IValue, "DefaultEmail", &tempVal, (LoginFunctions_LoginObj_Type & 0x8f) == 0xa);
 
@@ -1506,8 +1502,6 @@ extern void* LoginFunctions_LoginObj_mValue_IValue;
 extern uint32_t LoginFunctions_LoginObj_Type;
 extern uint8_t std_Func_impl_vftable_Callable_fun_BSPlatform;
 extern uint8_t LoginFunctions_FirstPartyLinkCallback_address;
-extern char str_FAILED_TO_LINK_TO_STEAM[];
-extern char str_ShowLoginScreen[];
 
 struct AuthResult
 {
@@ -1577,7 +1571,7 @@ void LoginFunctions::SteamAuthLinkCallback(int)
         return;
 
     LogArg* args = storage.args;
-    args[1].unk10 = str_FAILED_TO_LINK_TO_STEAM;
+    args[1].unk10 = "FAILED_TO_LINK_TO_STEAM";
     args[1].unk18 = args[0].unk18;
     bool flag = (LoginFunctions_LoginObj_Type & 0x8f) == 0xa;
     args[1].unk08 = 6;
@@ -1585,7 +1579,7 @@ void LoginFunctions::SteamAuthLinkCallback(int)
     args[0].unk08 = 0;
     args[1].unk00 = 0;
 
-    Scaleform_GFx_Value_ObjectInterface_Invoke(LoginFunctions_LoginObj, LoginFunctions_LoginObj_mValue_IValue, 0, str_ShowLoginScreen, args, 2, flag);
+    Scaleform_GFx_Value_ObjectInterface_Invoke(LoginFunctions_LoginObj, LoginFunctions_LoginObj_mValue_IValue, 0, "ShowLoginScreen", args, 2, flag);
 
     LogArg* current = args + 2;
     int count = 1;
@@ -2071,7 +2065,6 @@ extern MenuValueInterface* LoginFunctions_LoginObj;
 extern uint32_t LoginFunctions_LoginObj_Type;
 extern void* LoginFunctions_LoginObj_mValue_IValue;
 extern UiManager* BSTSingletonSDMBase_pinstanceS_BSPlatform;
-extern const char str_MainMenu_AsyncRequestHandler_Did_not_han[];
 
 const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(int menuId);
 void BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet(unsigned int a, unsigned int b, long long menuId, const void* bindings, const char* name);
@@ -2081,7 +2074,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* owner, StoredValue*
 void LoginFunctions_ReturnToLoginAfterFailure(int aResult)
 {
     const char* name = BSPlatform_BSBethesdaPlatform_GetBNetResultString(aResult);
-    BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet(BSPlatform::Logger::MainMenu_AsyncRequestHandler, 0, aResult, str_MainMenu_AsyncRequestHandler_Did_not_han, name);
+    BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet(BSPlatform::Logger::MainMenu_AsyncRequestHandler, 0, aResult, "MainMenu.AsyncRequestHandler: Did not handle: %s", name);
     LoginFunctions_ManagerObj->Scaleform_GFx_Value_ObjectInterface_Invoke(LoginFunctions_ManagerObj_mValue_IValue, 0, "BackToLogin", 0, 0, (LoginFunctions_ManagerObj_Type & 0x8f) == 10);
     StoredValue errorString = {0, 6, const_cast<char*>(name)};
     LoginFunctions_LoginObj->Scaleform_GFx_Value_ObjectInterface_Invoke(LoginFunctions_LoginObj_mValue_IValue, 0, "ShowLoginScreen_AfterFailure", &errorString, 1, (LoginFunctions_LoginObj_Type & 0x8f) == 10);
@@ -2317,8 +2310,6 @@ struct Result1
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
-extern char str_empty[];
-extern char str_NoProfileSelected[];
 extern void* nsMainMenu_NoDurangoUserSignedInCallback_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
 void MessageMenuManager_CreateOKMessage(unsigned __int64, void*, void*, Result1*, unsigned int, unsigned char);
@@ -2335,7 +2326,7 @@ void MainMenu_lambda_c4414c9f_operator_call()
 	r1->u8 = 0;
 	r1->pVtable = nsMainMenu_NoDurangoUserSignedInCallback_vftable;
 	}
-	MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_NoProfileSelected, r1, WARN_SAVELOAD, 0);
+	MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", "$NoProfileSelected", r1, WARN_SAVELOAD, 0);
 }
 }   // namespace ns_MainMenu_lambda_c4414c9f_operator_call
 
@@ -3687,7 +3678,6 @@ void BSSystemUtility_SetNoUserWarningCallback(char* self, char* val)
 
 // @f4 0x1412a6ce0  game/interface/menus/MainMenu.cpp:264
 namespace ns_nsMainMenu_TriggerMainMenuMusic {
-extern const char str_empty[];
 extern char* nsMainMenu_strMainMenuMusicFilename_pString;
 extern uint16_t nsMainMenu_MainMusicAttenuation;
 extern bool nsMainMenu_MusicCategoryApplied;
@@ -3716,10 +3706,10 @@ void BSSoundHandle_Play(MusicCache* cache);
 // Points the music cache at the data folder's music directory.
 void nsMainMenu_TriggerMainMenuMusic() {
     MusicPath music;
-    music.path = BSResource_PrepareName(music.buffer, sizeof(music.buffer), nsMainMenu_strMainMenuMusicFilename_pString ? nsMainMenu_strMainMenuMusicFilename_pString : str_empty, "music\\");
+    music.path = BSResource_PrepareName(music.buffer, sizeof(music.buffer), nsMainMenu_strMainMenuMusicFilename_pString ? nsMainMenu_strMainMenuMusicFilename_pString : "", "music\\");
     ID tmpID;
     BSResource_ID_ctor_char_BSResourceID(&tmpID, music.path);
-    BSAudioManager_GetSoundHandleByFile(BSAudioManager_QInstance(), &nsMainMenu_hMainMenuMusicHandle, &tmpID, 0x30, 0x80, nsMainMenu_strMainMenuMusicFilename_pString ? nsMainMenu_strMainMenuMusicFilename_pString : str_empty);
+    BSAudioManager_GetSoundHandleByFile(BSAudioManager_QInstance(), &nsMainMenu_hMainMenuMusicHandle, &tmpID, 0x30, 0x80, nsMainMenu_strMainMenuMusicFilename_pString ? nsMainMenu_strMainMenuMusicFilename_pString : "");
     BSSoundHandle_SetStaticAttenuation(&nsMainMenu_hMainMenuMusicHandle, nsMainMenu_MainMusicAttenuation);
     BSSoundHandle_Play(&nsMainMenu_hMainMenuMusicHandle);
     nsMainMenu_MusicCategoryApplied = false;

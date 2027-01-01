@@ -8,8 +8,6 @@
 // @f4 0x14178d180  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:751
 namespace ns_hknpHybridBroadPhase_queryPoint {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
-extern const char str_TtQueryPoint[]; // TtQueryPoint
 struct hkMonitorStream {
     struct Command {
         const char *m_commandAndMonitor;
@@ -205,14 +203,14 @@ struct hknpShapeQueryInterface {
                                          const hknpShapeQueryInfo &targetShapeInfo,
                                          hknpCollisionQueryCollector *collector) {
         hkMonitorStream &monitor = hkMonitorStream::getInstance();
-        monitor.timer(str_TtQueryPoint);
+        monitor.timer("TtQueryPoint");
         hknpShapeQueryInfo info(targetShapeInfo);
         info.m_shapeConvexRadius = targetShape->m_convexRadius;
 
         collector->m_earlyOutThreshold.setMin(collector->m_earlyOutThreshold,
                                               hkSimdFloat32::fromFloat(query.m_maxDistance));
         targetShape->vtable->queryPoint(targetShape, context, query, targetShapeFilterData, info, collector);
-        monitor.timer(str_Et);
+        monitor.timer("Et");
     }
 };
 class PointQueryVisitor {
@@ -383,8 +381,6 @@ void hknpHybridBroadPhase::queryPoint(const hknpPointQuery &query, const hknpBod
 // @f4 0x14179e6e0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:2058
 namespace ns_hknpHybridBroadPhaseUtils_queryPoint {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
-extern const char str_TtQueryPoint[]; // TtQueryPoint
 struct hkMonitorStream {
     struct Command {
         const char *m_commandAndMonitor;
@@ -579,14 +575,14 @@ struct hknpShapeQueryInterface {
                                          const hknpShapeQueryInfo &targetShapeInfo,
                                          hknpCollisionQueryCollector *collector) {
         hkMonitorStream &monitor = hkMonitorStream::getInstance();
-        monitor.timer(str_TtQueryPoint);
+        monitor.timer("TtQueryPoint");
         hknpShapeQueryInfo info(targetShapeInfo);
         info.m_shapeConvexRadius = targetShape->m_convexRadius;
 
         collector->m_earlyOutThreshold.setMin(collector->m_earlyOutThreshold,
                                               hkSimdFloat32::fromFloat(query.m_maxDistance));
         targetShape->vtable->queryPoint(targetShape, context, query, targetShapeFilterData, info, collector);
-        monitor.timer(str_Et);
+        monitor.timer("Et");
     }
 };
 class PointQueryVisitor {

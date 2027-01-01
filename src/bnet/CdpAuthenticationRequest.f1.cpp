@@ -11,8 +11,6 @@
 struct JsonObject;
 
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
-extern const char str_token[];
-extern const char str_token_not_found_in_Json[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 // src: reasoned name for the string constructed from the authentication token.
@@ -182,9 +180,9 @@ bnet::CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback
     JsonToken token;
     token.value = nullptr;
     token.length = 0;
-    if (bnet_ElementNode_GetString(bnet_HttpResponse_GetData(response), str_token, &token) != 0)
+    if (bnet_ElementNode_GetString(bnet_HttpResponse_GetData(response), "token", &token) != 0)
     {
-        LogError(str_token_not_found_in_Json);
+        LogError("\"token\" not found in Json");
         return CompleteWithError(0x2000000000005ULL);
     }
 

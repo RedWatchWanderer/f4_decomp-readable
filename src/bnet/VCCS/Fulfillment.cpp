@@ -28,9 +28,6 @@ void* bnet_VCCS_Fulfillment_Entitlement_scalar_deleting_dtor(void* apArg1, int a
 namespace ns_bnet_VCCS_Fulfillment_StatusStringToEnum {
 int bnet_impl_StringUtil_AsciiCaseCompare(const char* str, const char* ref);
 
-extern const char str_A[];
-extern const char str_I[];
-extern const char str_All[];
 
 struct Match {
     int result;
@@ -51,21 +48,21 @@ void* bnet_VCCS_Fulfillment_StatusStringToEnum(void* self, const char* ref)
     s.v = 0;
     int r;
 
-    r = bnet_impl_StringUtil_AsciiCaseCompare(str_A, ref);
+    r = bnet_impl_StringUtil_AsciiCaseCompare("A", ref);
     if (r == 0) {
         match->matched = 1;
         (&match->result)[0] = r;
         return match;
     }
 
-    r = bnet_impl_StringUtil_AsciiCaseCompare(str_I, ref);
+    r = bnet_impl_StringUtil_AsciiCaseCompare("I", ref);
     if (r == 0) {
         (&match->matched)[0] = 1;
         match->result = 1;
         return match;
     }
 
-    r = bnet_impl_StringUtil_AsciiCaseCompare(str_All, ref);
+    r = bnet_impl_StringUtil_AsciiCaseCompare("All", ref);
     if (r == 0) {
         (&match->matched)[0] = 1;
         match->result = 2;

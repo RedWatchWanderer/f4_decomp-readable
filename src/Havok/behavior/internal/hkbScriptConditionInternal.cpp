@@ -8,7 +8,6 @@
 
 // @f4 0x141ef29b0  Havok/behavior/internal/hkbScriptConditionInternal.cpp:16
 extern "C" DWORD hkMonitorStream_m_instance;
-extern "C" const char str_Et[];
 
 struct TimerEntry
 {
@@ -89,6 +88,6 @@ bool hkbScriptCondition::isTrue(hkbContext const& context) const
     hkbLuaBase::callLua(&options, false, &returnValue);
 
     tls = (TimerBuf*)TlsGetValue(hkMonitorStream_m_instance);
-    timer_begin(tls, str_Et);
+    timer_begin(tls, "Et");
     return returnValue;
 }

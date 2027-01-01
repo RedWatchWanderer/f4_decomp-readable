@@ -21,7 +21,6 @@ public:
 };
 
 // the empty string
-extern const char str_empty[];
 
 namespace BSPlatform
 {
@@ -174,7 +173,7 @@ namespace BSPlatform
 BSPlatform::BNetResult BSPlatform::BSCoreServicesManager::GetMOTD(BSStringT<char, -1, DynamicMemoryManagementPol>& arMessageOut)
 {
     BNetResult eresult = static_cast<BNetResult>(4);
-    arMessageOut.Set(str_empty);
+    arMessageOut.Set("");
     if (pParent && pParent->bFlag0A)
     {
         if (!sCachedMotdMessage.QLength())

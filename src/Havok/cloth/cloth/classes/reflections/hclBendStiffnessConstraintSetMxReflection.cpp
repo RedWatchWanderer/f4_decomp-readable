@@ -328,8 +328,6 @@ extern void (*hclBendStiffnessConstraintSetMxTypeInfo_m_finishLoadedObjectFuncti
 extern void (*hclBendStiffnessConstraintSetMxTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclBendStiffnessConstraintSetMxTypeInfo_m_vtable;
 extern unsigned __int64 hclBendStiffnessConstraintSetMxTypeInfo_m_size;
-extern char str_hclBendStiffnessConstraintSetMx[];
-extern char str_hclBendStiffnessConstraintSetMx_2[];
 void* getVtablehclBendStiffnessConstraintSetMx();
 void finishLoadedObjecthclBendStiffnessConstraintSetMx();
 void cleanupLoadedObjecthclBendStiffnessConstraintSetMx();
@@ -337,8 +335,8 @@ void cleanupLoadedObjecthclBendStiffnessConstraintSetMx();
 void init_hclBendStiffnessConstraintSetMxTypeInfo()
 {
 	void* pResult = getVtablehclBendStiffnessConstraintSetMx();
-	hclBendStiffnessConstraintSetMxTypeInfo = str_hclBendStiffnessConstraintSetMx;
-	hclBendStiffnessConstraintSetMxTypeInfo_m_scopedName = str_hclBendStiffnessConstraintSetMx_2;
+	hclBendStiffnessConstraintSetMxTypeInfo = "hclBendStiffnessConstraintSetMx";
+	hclBendStiffnessConstraintSetMxTypeInfo_m_scopedName = "!hclBendStiffnessConstraintSetMx";
 	hclBendStiffnessConstraintSetMxTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclBendStiffnessConstraintSetMx;
 	hclBendStiffnessConstraintSetMxTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclBendStiffnessConstraintSetMx;
 	hclBendStiffnessConstraintSetMxTypeInfo_m_vtable = pResult;

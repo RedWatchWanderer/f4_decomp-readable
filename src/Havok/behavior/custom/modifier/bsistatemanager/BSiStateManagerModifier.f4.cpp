@@ -96,9 +96,6 @@ public:
     uint8_t m_type;  // src: Havok (the node type; 8 is a state machine)
 };
 
-extern const char str_Not_enough_states_set_up_in_manager_shou[];
-extern const char str_Generator_set_at_array_index_d_is_not_ac[];
-extern const char str_The_State_machine_ID_inside_array_index[];
 
 // src: PC_PDB_2019 (class name)
 class BSIStateManagerModifier {
@@ -132,7 +129,7 @@ public:
 bool BSIStateManagerModifier::isValid(const hkbCharacter* character, hkStringPtr& arErrorString) const
 {
     if (numStates < 2) {
-        arErrorString = str_Not_enough_states_set_up_in_manager_shou;
+        arErrorString = "Not enough states set up in manager (should have at least 2 to make this worthwhile).";
         return false;
     }
 
@@ -146,11 +143,11 @@ bool BSIStateManagerModifier::isValid(const hkbCharacter* character, hkStringPtr
             arErrorString = errorString.cString();
         } else if (stateMachine->m_type != 8) {
             hkStringBuf errorString;
-            errorString.printf(str_Generator_set_at_array_index_d_is_not_ac, i);
+            errorString.printf("Generator set at array index %d is not actually a state machine", i);
             arErrorString = errorString.cString();
         } else if (stateMachine->getStateIndex(stateData[i].stateID) == -1) {
             hkStringBuf errorString;
-            errorString.printf(str_The_State_machine_ID_inside_array_index, i);
+            errorString.printf("The State machine ID inside array index %d is not valid.", i);
             arErrorString = errorString.cString();
         } else {
             valid = true;

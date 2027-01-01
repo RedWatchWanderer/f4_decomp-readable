@@ -81,7 +81,6 @@ class hknpWorld;
 extern "C" void* hknpManifoldStatusEvent_getStatusAsString(void* self);
 extern "C" void* hkOstream_operator_shl_char_2(void* self, const char* str);
 extern "C" void* hkOstream_operator_shl_uint(void* self, uint32_t value);
-extern "C" const char str_empty_14[];
 
 struct hknpManifoldStatusEvent {
     uint8_t unk00[8];
@@ -98,7 +97,7 @@ extern "C" void* hknpManifoldStatusEvent_printCommand(hknpManifoldStatusEvent* s
     r = hkOstream_operator_shl_char_2(r, static_cast<const char*>(rbx));
     r = hkOstream_operator_shl_char_2(r, " bodyIds=");
     r = hkOstream_operator_shl_uint(r, v08);
-    r = hkOstream_operator_shl_char_2(r, str_empty_14);
+    r = hkOstream_operator_shl_char_2(r, ",");
     return hkOstream_operator_shl_uint(r, v0c);
 }
 }   // namespace ns_hknpManifoldStatusEvent_printCommand
@@ -975,10 +974,6 @@ void hknpManifoldProcessedEvent::printCommand(hknpWorld* world, hkOstream& out) 
 
 // @f4 0x141739e80  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:79
 class hknpWorld;
-extern char str_empty_14[];
-extern char str_TriggerEvent_bodyIds[];
-extern char str_Status_Entered[];
-extern char str_Status_Exited[];
 
 struct hknpTriggerEvent
 {
@@ -997,12 +992,12 @@ void hknpTriggerEvent::printCommand(hknpWorld* unused, void* stream)
 {
     uint32_t exitId = this->exitId;
     uint32_t enterId = this->enterId;
-    void* result = hkOstream_operator_shl_char_2(stream, str_TriggerEvent_bodyIds);
+    void* result = hkOstream_operator_shl_char_2(stream, "TriggerEvent bodyIds=");
     result = hkOstream_operator_shl_uint(result, enterId);
-    result = hkOstream_operator_shl_char_2(result, str_empty_14);
+    result = hkOstream_operator_shl_char_2(result, ",");
     result = hkOstream_operator_shl_uint(result, exitId);
     if (m_status == 0)
-        hkOstream_operator_shl_char_2(stream, str_Status_Entered);
+        hkOstream_operator_shl_char_2(stream, " Status=Entered");
     else
-        hkOstream_operator_shl_char_2(stream, str_Status_Exited);
+        hkOstream_operator_shl_char_2(stream, " Status=Exited");
 }

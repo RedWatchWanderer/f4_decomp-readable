@@ -76,7 +76,6 @@ bnet::_detail::Composite::~Composite() {}
 // @f4 0x1425ec710
 namespace ns_bnet_detail_Composite_AppendNewJobs {
 // src: string "vector<T> too long".
-extern const char str_vector_T_too_long[];
 
 namespace bnet
 {
@@ -194,7 +193,7 @@ void bnet::_detail::Composite::bnet_detail_Composite_AppendNewJobs()
     if (required > capacity && static_cast<size_t>(jobs->storageEnd - jobs->first) < required)
     {
         if (required > static_cast<size_t>(-1) / sizeof(FinishedJob))
-            std::_Xlength_error(str_vector_T_too_long);
+            std::_Xlength_error("vector<T> too long");
         std_vector_Reallocate_Job(jobs, required);
     }
 

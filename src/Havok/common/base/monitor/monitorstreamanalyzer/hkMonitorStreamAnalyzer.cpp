@@ -1815,14 +1815,6 @@ struct Node {
     const char* m_name;
 };
 
-extern "C" {
-extern const char str_empty_67[];
-extern const char str_s_i_4_1f[];
-extern const char str_s_i[];
-extern const char str_34s_s[];
-extern const char str_12_3f[];
-extern const char str_empty_12[];
-}
 
 void printSingleNodeValues(hkOstream* outstream, float maxMem, const Node* node)
 {
@@ -1836,19 +1828,19 @@ void printSingleNodeValues(hkOstream* outstream, float maxMem, const Node* node)
     }
 
     if (maxMem > 0.0f) {
-        hkString::snprintf(buffer, 200, str_s_i_4_1f, node->m_name, maxCount,
+        hkString::snprintf(buffer, 200, "%s (%i) %4.1f%%", node->m_name, maxCount,
                            node->m_samples[1] * 100.0f / maxMem);
     } else {
-        hkString::snprintf(buffer, 200, str_s_i, node->m_name, maxCount);
+        hkString::snprintf(buffer, 200, "%s (%i)", node->m_name, maxCount);
     }
-    outstream->printf(str_34s_s, buffer, str_empty_67);
+    outstream->printf("%-34s%s", buffer, "\t\t\t");
 
     for (int i = 0; i < 12; ++i) {
         if (node->m_counts[i] != 0) {
-            outstream->printf(str_12_3f, node->m_samples[i]);
+            outstream->printf("% 12.3f: ", node->m_samples[i]);
         }
     }
-    outstream->printf(str_empty_12);
+    outstream->printf("\n");
 }
 }   // namespace ns_printSingleNodeValues
 

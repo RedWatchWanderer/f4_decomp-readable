@@ -800,7 +800,6 @@ bool BSScript_Internal_ReadableStringTable_ReadString(StringTable *, Store *, BS
 
 extern const char *BSFixedString_QString(const BSFixedString *);
 
-extern const char str_Error_reading_variable_s_initial_value_f[];
 namespace BSScript {
 namespace UnlinkedTypes {
 struct ObjVariable {
@@ -862,7 +861,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
         ErrorLogger &logger = rErrorHandler;
         BSScript_ErrorLogger_PostCachedError_char(&logger,
                       Internal::CachedErrorMessageImpl<const char *>(
-                          str_Error_reading_variable_s_initial_value_f),
+                          "Error reading variable's initial value from store."),
                       source, 3);
         bvarValid = false;
       }
@@ -1868,7 +1867,6 @@ public:
     const void* data;
 };
 
-extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -1880,7 +1878,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -1903,7 +1901,6 @@ struct ErrorValue
 class Destination;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char str_Native_function_s_cannot_have_code[];   // the message format
 const char* BSFixedString_QString(Owner* owner);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
@@ -1913,7 +1910,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_GetErrorMsg(ErrorV
     {
         char buffer[0x400];
         Owner* owner = value->link->owner;
-        FormatTextBuffer(buffer, sizeof(buffer), str_Native_function_s_cannot_have_code, BSFixedString_QString(owner));
+        FormatTextBuffer(buffer, sizeof(buffer), "Native function \"%s\" cannot have code", BSFixedString_QString(owner));
         value->text = buffer;
     }
     BSFixedString_operator_assign(arMessage, &value->text);
@@ -1941,7 +1938,6 @@ public:
     const void* data;
 };
 
-extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -1953,7 +1949,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -1976,7 +1972,6 @@ struct ErrorValue
 class Destination;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char str_Duplicate_static_function_s[];   // the message format
 const char* BSFixedString_QString(Owner* owner);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
@@ -1986,7 +1981,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_GetErrorMsg(ErrorV
     {
         char buffer[0x400];
         Owner* owner = value->link->owner;
-        FormatTextBuffer(buffer, sizeof(buffer), str_Duplicate_static_function_s, BSFixedString_QString(owner));
+        FormatTextBuffer(buffer, sizeof(buffer), "Duplicate static function \"%s\"", BSFixedString_QString(owner));
         value->text = buffer;
     }
     BSFixedString_operator_assign(arMessage, &value->text);
@@ -2014,7 +2009,6 @@ public:
     const void* data;
 };
 
-extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -2026,7 +2020,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -2049,7 +2043,6 @@ struct ErrorValue
 class Destination;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char str_Unable_to_find_object_s[];   // the message format
 const char* BSFixedString_QString(Owner* owner);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
@@ -2059,7 +2052,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_7ebb8ff6_GetErrorMsg(ErrorV
     {
         char buffer[0x400];
         Owner* owner = value->link->owner;
-        FormatTextBuffer(buffer, sizeof(buffer), str_Unable_to_find_object_s, BSFixedString_QString(owner));
+        FormatTextBuffer(buffer, sizeof(buffer), "Unable to find object \"%s\"", BSFixedString_QString(owner));
         value->text = buffer;
     }
     BSFixedString_operator_assign(arMessage, &value->text);

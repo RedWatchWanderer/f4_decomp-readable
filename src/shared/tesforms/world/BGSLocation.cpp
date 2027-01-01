@@ -1121,7 +1121,6 @@ namespace ns_BGSLocation_CheckLocationCleared {
 // src: PC_PDB_2019 0x14037ffc0 — BGSLocation::CheckLocationCleared
 
 extern "C" void* BossLocRefTypeList_pForm;
-extern "C" char str_empty[];
 
 extern "C" void BGSLocation_ForEachSpecialRef_RefTypeFlagCheckCounter(void* location, void* counter);
 extern "C" void BGSLocation_SetLocationCleared(void* location, bool cleared);
@@ -1207,7 +1206,7 @@ bool BGSLocation::CheckLocationCleared(unsigned int auiCurrentTime, bool abForce
         if (keywordChecker.HasKeyword(manager->clearedKeyword, 0)) {
             void* music = BGSAudio_QDungeonClearedMusic();
             if (music) {
-                BSMusicEvent event = { static_cast<char*>(music) + 0x20, 0, str_empty };
+                BSMusicEvent event = { static_cast<char*>(music) + 0x20, 0, "" };
                 BSMusicEvent_ProcessEvent(&event);
             }
             BSTEventSource_LocationCleared_Event_Notify(LocationCleared_QEventSource(), &clearedEvent);
@@ -3614,8 +3613,6 @@ public:
     void PrintLine(const char* format, ...);
 };
 
-extern "C" const char str_empty[];
-extern "C" const char str_empty_11[];
 
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -3724,7 +3721,7 @@ int BGSLocation_lambda_b6e3d904_operator_call(void* capture, SpecialRefData* arD
     StatusString status;
     status.pString = 0;
     status.sLen = 0;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&status, str_empty_11, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&status, " ", 0);
     if (BGSLocation_IsRefDisabled(arData->refID) != 0)
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&status, "Disabled  ");
 
@@ -3763,8 +3760,8 @@ int BGSLocation_lambda_b6e3d904_operator_call(void* capture, SpecialRefData* arD
             BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&status, "Destroyed  ");
     }
 
-    const char* statusText = str_empty;
-    const char* bossMarker = str_empty;
+    const char* statusText = "";
+    const char* bossMarker = "";
     if (BossLocRefTypeList_pForm != 0)
     {
         int itemIndex = BGSListForm_GetItemIndex(BossLocRefTypeList_pForm, arData->form);

@@ -80,8 +80,6 @@ extern void (*hkbComputeDirectionModifierTypeInfo_m_finishLoadedObjectFunction)(
 extern void (*hkbComputeDirectionModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbComputeDirectionModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbComputeDirectionModifierTypeInfo_m_size;
-extern char str_hkbComputeDirectionModifier[];
-extern char str_hkbComputeDirectionModifier_2[];
 void* getVtablehkbComputeDirectionModifier();
 void finishLoadedObjecthkbComputeDirectionModifier();
 void cleanupLoadedObjecthkbComputeDirectionModifier();
@@ -89,8 +87,8 @@ void cleanupLoadedObjecthkbComputeDirectionModifier();
 void init_hkbComputeDirectionModifierTypeInfo()
 {
 	void* pResult = getVtablehkbComputeDirectionModifier();
-	hkbComputeDirectionModifierTypeInfo = str_hkbComputeDirectionModifier;
-	hkbComputeDirectionModifierTypeInfo_m_scopedName = str_hkbComputeDirectionModifier_2;
+	hkbComputeDirectionModifierTypeInfo = "hkbComputeDirectionModifier";
+	hkbComputeDirectionModifierTypeInfo_m_scopedName = "!hkbComputeDirectionModifier";
 	hkbComputeDirectionModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbComputeDirectionModifier;
 	hkbComputeDirectionModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbComputeDirectionModifier;
 	hkbComputeDirectionModifierTypeInfo_m_vtable = pResult;

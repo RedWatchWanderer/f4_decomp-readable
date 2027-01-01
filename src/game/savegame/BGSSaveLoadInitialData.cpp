@@ -1095,7 +1095,6 @@ extern bool TESObjectREFR_GetPermanentlyPersistent(TESObjectREFR const *);
 extern int WorldToCellCoord(float);
 extern bool TESObjectREFR_CanBeMoved(TESObjectREFR *);
 extern void SaveGameWarning(const char *, ...);
-extern const char str_Could_not_get_editor_location_for_refere[];
 extern BGSLoadGameSubBuffer const &ExtraDataList_GetSavedHavokData(ExtraDataList const *);
 extern void TESObjectREFR_SaveHavokData(TESObjectREFR *, BGSSaveFormBuffer *);
 class BGSSaveLoadInitialData {
@@ -1201,7 +1200,7 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
       TESForm *baseObject = ref->pBaseObject;
       unsigned refID = ref->GetFormID();
       unsigned baseID = baseObject->GetFormID();
-      SaveGameWarning(str_Could_not_get_editor_location_for_refere, ref->GetFormEditorID(), refID,
+      SaveGameWarning("Could not get editor location for reference '%s' (%08X) of type '%s' (%08X), %s", ref->GetFormEditorID(), refID,
                       baseObject->GetFormEditorID(), baseID,
                       TESObjectREFR_CanBeMoved(ref) ? "true" : "false");
     }

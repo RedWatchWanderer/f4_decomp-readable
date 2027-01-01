@@ -798,7 +798,6 @@ extern TESForm* Workshop_WorkshopLocationShareResourcesKeyword_pForm;
 extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern unsigned int hPlayer_2;
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
-extern "C" const char str_workshopLinkedLocs[];
 
 // Q14: the checked keyword cast of the default-object form (form type 4)
 static inline BGSKeyword* AsKeyword(TESForm* apForm)
@@ -921,10 +920,10 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
             Value markerObj;
             Value linkedLocArray;
             arMarkerArray.GetElement(linkedWorkshopLocs[index].first, &markerObj);
-            if (!markerObj.GetMember(str_workshopLinkedLocs, &linkedLocArray))
+            if (!markerObj.GetMember("workshopLinkedLocs", &linkedLocArray))
             {
                 apMovie->CreateArray(&linkedLocArray);
-                markerObj.SetMember(str_workshopLinkedLocs, linkedLocArray);
+                markerObj.SetMember("workshopLinkedLocs", linkedLocArray);
             }
             linkedLocArray.PushBack(Value(linkedWorkshopLocs[index].second));
         }
@@ -1087,7 +1086,6 @@ public:
 
 extern "C" const PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern "C" const BSFixedString PipboyMapData_MarkerRotationKeySC;
-extern "C" const char str_empty[];
 
 class PipboyMapMenu {
 public:
@@ -1103,7 +1101,7 @@ void PipboyMapMenu::UpdatePlayerMarker(Scaleform::GFx::Value& arMarkerArray, Sca
     const PipboyObject& marker = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->MapData.GetPlayerMarker(aeScope);
     Scaleform::GFx::Value sfPlayerMarker;
     apMovie->CreateObject(&sfPlayerMarker);
-    UpdateMarker(sfPlayerMarker, marker, str_empty, kPlayer);
+    UpdateMarker(sfPlayerMarker, marker, "", kPlayer);
     sfPlayerMarker.SetMember("rotation", Scaleform::GFx::Value(marker.GetPrimitiveMember<float>(PipboyMapData_MarkerRotationKeySC)->Value));
     arMarkerArray.PushBack(sfPlayerMarker);
 }
@@ -1781,8 +1779,6 @@ const char* BSFixedStringCS_QString(const BSFixedStringCS* text);
 extern BSFixedStringCS PipboyMapData_MarkerPositionXKeySC;
 extern BSFixedStringCS PipboyMapData_MarkerPositionYKeySC;
 extern BSFixedStringCS PipboyMapData_MarkerHeightStateKeySC;
-extern "C" const char str_x[];
-extern "C" const char str_y[];
 uint32_t PipboyValue_GetId(PipboyObject* object);
 
 struct TextBase_BSFixedStringCS_dtor : BSFixedStringCS
@@ -1886,8 +1882,8 @@ void PipboyMapMenu_UpdateMarker(Value* arSfMarker, PipboyObject* arMarkerData, c
     arSfMarker->SetMember("arrayIndex", PipboyValue_GetId(arMarkerData));
     arSfMarker->SetMember("name", strName);
     arSfMarker->SetMember("type", aeType);
-    arSfMarker->SetMember(str_x, (double)FindMember<float>(arMarkerData, PipboyMapData_MarkerPositionXKeySC)->value);
-    arSfMarker->SetMember(str_y, (double)FindMember<float>(arMarkerData, PipboyMapData_MarkerPositionYKeySC)->value);
+    arSfMarker->SetMember("x", (double)FindMember<float>(arMarkerData, PipboyMapData_MarkerPositionXKeySC)->value);
+    arSfMarker->SetMember("y", (double)FindMember<float>(arMarkerData, PipboyMapData_MarkerPositionYKeySC)->value);
     PrimitiveValue<uint8_t>* height = FindMember<uint8_t>(arMarkerData, PipboyMapData_MarkerHeightStateKeySC);
     if (height)
         arSfMarker->SetMember("heightState", (uint32_t)height->value);
@@ -2100,7 +2096,6 @@ void PipboyMapMenu::OnLeftStickInput(float afXDelta, float afYDelta) {
 
 // @f4 0x140b883b0  game/interface/menus/PipboyMapMenu.cpp:989
 namespace ns_PipboyMapMenu_OnRightStickInput {
-extern const char str_OnRightStickInput[];
 extern __declspec(thread) uint32_t etMemContextS;
 
 class ScrapHeapContextScope
@@ -2184,7 +2179,7 @@ void PipboyMapMenu::OnRightStickInput(float afXDelta, float afYDelta)
     if ((uiState & 0x8f) == 0x0a)
     {
         Scaleform::GFx::Value params[2] = { Scaleform::GFx::Value(afXDelta), Scaleform::GFx::Value(afYDelta) };
-        pInterface->Invoke(pValue, 0, str_OnRightStickInput, params, 2, (uiState & 0x8f) == 0x0a);
+        pInterface->Invoke(pValue, 0, "OnRightStickInput", params, 2, (uiState & 0x8f) == 0x0a);
     }
 }
 }   // namespace ns_PipboyMapMenu_OnRightStickInput

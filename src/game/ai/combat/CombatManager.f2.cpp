@@ -85,11 +85,10 @@ class BGSMusicType : public TESForm, public BSIMusicType {};
 
 extern BGSMusicType *BGSAudio_QBattleMusic();
 
-extern const char str_empty[];
 
 struct BSMusicEvent {
     BSMusicEvent(BSIMusicType *apMusicType, unsigned int auiEventType)
-        : pMusicType(apMusicType), uiEventType(auiEventType), pName(str_empty) {}
+        : pMusicType(apMusicType), uiEventType(auiEventType), pName("") {}
     BSIMusicType *pMusicType;
     unsigned int uiEventType;
     const char *pName;

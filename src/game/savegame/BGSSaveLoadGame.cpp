@@ -1565,7 +1565,6 @@ public:
 
 void SaveGameWarning(const char* apFormat, ...);
 
-extern const char str_FORMS_Trying_to_set_new_form_ID_08X_for[];
 
 class BGSSaveLoadGame {
 public:
@@ -1626,7 +1625,7 @@ void BGSSaveLoadGame::AddChangedFormID(unsigned int aiOldFormID, unsigned int ai
 {
     unsigned int ipreviousID;
     if (ChangedFormIDMap.GetAt(aiOldFormID, ipreviousID))
-        SaveGameWarning(str_FORMS_Trying_to_set_new_form_ID_08X_for, aiNewFormID, aiOldFormID, ipreviousID);
+        SaveGameWarning("FORMS: Trying to set new form ID %08X for old form ID %08X, but already in map with value %08X", aiNewFormID, aiOldFormID, ipreviousID);
     ChangedFormIDMap.SetAt(aiOldFormID, aiNewFormID);
 }
 }   // namespace ns_BGSSaveLoadGame_AddChangedFormID

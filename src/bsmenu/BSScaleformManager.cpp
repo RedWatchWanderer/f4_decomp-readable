@@ -215,35 +215,30 @@ namespace ns_BSScaleformManager_GetMovieFilename {
 uint64_t BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(uint64_t, uint64_t, uint64_t);
 uint64_t BSScaleformFileOpener_ExistsIn(uint64_t);
 
-extern unsigned char str_Interface_s_swf[];
-extern unsigned char str_empty[];
-extern unsigned char str_Programs_s[];
-extern unsigned char str_Programs_s_2[];
-extern unsigned char str_Interface_Exported_s_gfx[];
 
 uint64_t BSScaleformManager_GetMovieFilename(uint64_t self, uint64_t apMenuName, uint64_t arFilepath)
 {
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>(str_Interface_s_swf), apMenuName);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>("Interface/%s.swf"), apMenuName);
     const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arFilepath + 0x108);
-    const uint64_t callResult631 = BSScaleformFileOpener_ExistsIn((value391 != 0) ? value391 : reinterpret_cast<uintptr_t>(str_empty));
+    const uint64_t callResult631 = BSScaleformFileOpener_ExistsIn((value391 != 0) ? value391 : reinterpret_cast<uintptr_t>(""));
     if (static_cast<uint8_t>(callResult631) != 0) {
         return callResult631;
     } else {
-        BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>(str_Programs_s), apMenuName);
+        BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>("/Programs/%s"), apMenuName);
         const uint64_t value941 = *reinterpret_cast<const uint64_t*>(arFilepath + 0x108);
-        const uint64_t callResult1111 = BSScaleformFileOpener_ExistsIn((value941 != 0) ? value941 : reinterpret_cast<uintptr_t>(str_empty));
+        const uint64_t callResult1111 = BSScaleformFileOpener_ExistsIn((value941 != 0) ? value941 : reinterpret_cast<uintptr_t>(""));
         if (static_cast<uint8_t>(callResult1111) != 0) {
             return callResult1111;
         } else {
-            BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>(str_Programs_s_2), apMenuName);
+            BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>("Programs/%s"), apMenuName);
             const uint64_t value1381 = *reinterpret_cast<const uint64_t*>(arFilepath + 0x108);
-            const uint64_t callResult1551 = BSScaleformFileOpener_ExistsIn((value1381 != 0) ? value1381 : reinterpret_cast<uintptr_t>(str_empty));
+            const uint64_t callResult1551 = BSScaleformFileOpener_ExistsIn((value1381 != 0) ? value1381 : reinterpret_cast<uintptr_t>(""));
             if (static_cast<uint8_t>(callResult1551) != 0) {
                 return callResult1551;
             } else {
-                BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>(str_Interface_Exported_s_gfx), apMenuName);
+                BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>("Interface/Exported/%s.gfx"), apMenuName);
                 const uint64_t value1821 = *reinterpret_cast<const uint64_t*>(arFilepath + 0x108);
-                const uint64_t callResult1991 = BSScaleformFileOpener_ExistsIn((value1821 != 0) ? value1821 : reinterpret_cast<uintptr_t>(str_empty));
+                const uint64_t callResult1991 = BSScaleformFileOpener_ExistsIn((value1821 != 0) ? value1821 : reinterpret_cast<uintptr_t>(""));
                 return callResult1991;
             }
         }
@@ -295,7 +290,6 @@ bool BSScaleformManager::BSScaleformManager_LoadMovieDef(Scaleform::GFx::MovieDe
 
 // @f4 0x142111a90  bsmenu/BSScaleformManager.cpp:672
 namespace ns_BSScaleformManager_IsNameValidANSI {
-extern const char str_empty[];
 
 struct BSScaleformManager {
     bool BSScaleformManager_IsNameValidANSI(const char* characters);
@@ -311,7 +305,7 @@ struct BSScaleformManager {
 bool BSScaleformManager::BSScaleformManager_IsNameValidANSI(const char* astrName) {
     size_t count = strlen(astrName);
     bool binString = count != 0;
-    const char* pcheck = ValidNameChars_pString ? ValidNameChars_pString : str_empty;
+    const char* pcheck = ValidNameChars_pString ? ValidNameChars_pString : "";
     if (binString) {
         do {
             char c = *astrName;
@@ -353,7 +347,6 @@ namespace Scaleform
 	}
 }
 
-extern const char str_empty[];  // ""
 
 class BSScaleformManager
 {

@@ -3352,7 +3352,6 @@ class Creator;
 class Context;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char str_ConditionalNode_s[];   // "ConditionalNode - %s"
 Node* CombatBehaviorTree_CreateConditionalNode_Actor_CombatBehaviorAttacker(Creator* creator, int unknown);
 void CombatBehaviorTreeNode_AddChild(Node* node, Context* context);
 void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* context);
@@ -3361,7 +3360,7 @@ Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorFunc1(Result
 {
     Node* pnode = CombatBehaviorTree_CreateConditionalNode_Actor_CombatBehaviorAttacker(arCondition, 0);
     char pname[0x104];
-    FormatTextBuffer(pname, sizeof(pname), str_ConditionalNode_s, apName);
+    FormatTextBuffer(pname, sizeof(pname), "ConditionalNode - %s", apName);
     pnode->name.BSFixedString_operator_assign_2(BSFixedString(pname));
     CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);

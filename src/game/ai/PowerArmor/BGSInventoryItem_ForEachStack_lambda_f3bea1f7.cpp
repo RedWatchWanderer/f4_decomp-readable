@@ -15,8 +15,6 @@ class TESBoundObject;
 // Constants and globals of the power armor damage model. // src: PDB 1.10.155
 extern const unsigned char BGSInventoryItem_CheckStackIDFunctor_vftable[];   // BGSInventoryItem::CheckStackIDFunctor vftable
 extern const unsigned char BGSInventoryItem_SetHealthFunctor_vftable[];   // BGSInventoryItem::SetHealthFunctor vftable
-extern const char str_UIPowerArmorPartStatusDestroyed[];            // "UIPowerArmorPartStatusDestroyed"
-extern const char str_UIPowerArmorPartStatusRed[];            // "UIPowerArmorPartStatusRed"
 extern float PowerArmor_fPowerArmorNPCArmorDamageMultiplier_uValue_str;                   // 2.0f: fPowerArmorNPCArmorDamageMultiplier
 extern float PowerArmor_fPowerArmorPCArmorDamageMultiplier_uValue_str;                   // 1.0f: fPowerArmorPCArmorDamageMultiplier
 extern float fPowerArmorCriticalDamagePercent_uValue_str;                   // 25.0f: fPowerArmorCriticalDamagePercent
@@ -258,13 +256,13 @@ unsigned int BGSInventoryItem_ForEachStack_lambda_f3bea1f7(BGSInventoryItem* apI
                 }
 
                 if (arFunctor->arHitActor == TESObjectREFR_pPlayerRefr)
-                    UIUtils_PlayMenuSound_char(str_UIPowerArmorPartStatusDestroyed);
+                    UIUtils_PlayMenuSound_char("UIPowerArmorPartStatusDestroyed");
             }
             else if (arFunctor->arHitActor == TESObjectREFR_pPlayerRefr
                      && fHealthPercent * fHealth > fPowerArmorCriticalDamagePercent_uValue_str * fFractionOfPercent
                      && fNewHealth < fPowerArmorCriticalDamagePercent_uValue_str * fFractionOfPercent)
             {
-                UIUtils_PlayMenuSound_char(str_UIPowerArmorPartStatusRed);
+                UIUtils_PlayMenuSound_char("UIPowerArmorPartStatusRed");
             }
 
             if (arFunctor->arExternalBodyPart->Data.pActorValue != nullptr)

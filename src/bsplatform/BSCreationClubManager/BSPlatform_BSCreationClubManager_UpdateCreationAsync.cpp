@@ -9,13 +9,11 @@
 #include <functional>
 #include <new>
 
-extern const char str_empty[];
-extern const char str_bnet_Ugc_EditContent[];
 
 struct CreationString {
   char *text;
   unsigned short length, capacity;
-  const char *c_str() const { return text ? text : str_empty; }
+  const char *c_str() const { return text ? text : ""; }
 };
 
 struct CategoryIterator {
@@ -260,7 +258,7 @@ uint64_t BSCreationClubManager::UpdateCreationAsync(const BSCreation &arCreation
       typedef BSAsyncRequest<Completion> Request;
       Request *request = new Request(asyncProxy, std::move(aCallback));
       BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uirequestId, request);
-      BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Ugc_EditContent);
+      BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, "bnet::Ugc::EditContent");
     }
   }
   return uirequestId;

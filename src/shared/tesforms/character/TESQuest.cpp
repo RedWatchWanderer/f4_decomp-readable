@@ -724,7 +724,6 @@ struct Object2
 
 extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
@@ -788,7 +787,7 @@ void TESQuest_ClearData(TESQuest* apArg1)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&apArg1->me8, BSFixedString_QEmptyString_empty);
@@ -3735,7 +3734,6 @@ template <class T, int N, class P> struct BSStringT {
     char* pString;
     bool Set(const char* str, unsigned __int64 len) throw();
 };
-extern char str_empty[];
 
 struct TESQuest {
     char pad[0x2b0];
@@ -3750,7 +3748,7 @@ bool TESQuest::SetFormEditorID(const char* apEditorID)
     MemoryManager::AutoScrapBuffer kbuf(size, 8);
     char* text = kbuf.buffer;
     strcpy_s(text, size, apEditorID);
-    const char* current = cFormEditorID.pString ? cFormEditorID.pString : str_empty;
+    const char* current = cFormEditorID.pString ? cFormEditorID.pString : "";
     bool result = false;
     if (text) {
         if (_stricmp(current, text) != 0)

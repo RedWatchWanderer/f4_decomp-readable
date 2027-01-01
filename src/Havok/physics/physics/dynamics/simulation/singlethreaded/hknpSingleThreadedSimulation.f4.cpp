@@ -16,7 +16,6 @@
 #pragma push_macro("HK_TIMER_CMD")
 namespace ns_hknpSingleThreadedSimulation_collide {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
-extern const char str_Et[];    // end-of-timer command
 
 class hkMonitorStream
 {
@@ -463,7 +462,7 @@ void hknpSingleThreadedSimulation::collide(hknpSimulationContext& simulationCont
     {
         HK_TIMER_CMD("TtSortNewCaches");
         hknpCollisionCacheSorter::sortCaches(*tl, &cacheManager->m_newCacheStream, &cacheManager->m_newChildCacheStream, 0, 0);
-        HK_TIMER_CMD(str_Et);
+        HK_TIMER_CMD("Et");
     }
 
     hknpSingleThreadedSimulation_collideInternal(*tl, cacheManager, &threadData.m_solverTempsStream, &threadData.m_jacMovingStream, &threadData.m_jacFixedStream,
@@ -472,7 +471,7 @@ void hknpSingleThreadedSimulation::collide(hknpSimulationContext& simulationCont
     world->m_threadSafetyCheck.acquireReadAccess();
     world->m_threadSafetyCheck.releaseReadAccess();
 
-    HK_TIMER_CMD(str_Et);
+    HK_TIMER_CMD("Et");
 
     tl->endCacheRange();
     tl->beginCacheRange();
@@ -487,7 +486,6 @@ void hknpSingleThreadedSimulation::collide(hknpSimulationContext& simulationCont
 #pragma push_macro("HK_TIMER_STREAM_LIST")
 namespace ns_hknpSingleThreadedSimulation_solve {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
-extern const char str_lt[];    // end-of-list timer command
 
 class hkMonitorStream
 {
@@ -1077,7 +1075,7 @@ void hknpSingleThreadedSimulation::solve(hknpSimulationContext& simulationContex
         solverTempsWriter.finalize();
         schemaWriter.finalize();
     }
-    HK_TIMER_STREAM_CMD(timerStream, str_lt);
+    HK_TIMER_STREAM_CMD(timerStream, "lt");
 
     tl->beginCacheRange();
 
@@ -1085,7 +1083,7 @@ void hknpSingleThreadedSimulation::solve(hknpSimulationContext& simulationContex
     hknpMotionUtil::buildSolverVelocities(tl, world, *world->m_activeMotions,
         reinterpret_cast<hkArray<hknpSolverVelocity>&>(world->m_solverVelocities),
         reinterpret_cast<hkArray<hknpSolverSumVelocity>&>(world->m_solverSumVelocities));
-    HK_TIMER_STREAM_CMD(timerStream, str_lt);
+    HK_TIMER_STREAM_CMD(timerStream, "lt");
 
     {
         hknpCsAbstractJacGrid jacGrids[3];
@@ -1118,7 +1116,7 @@ void hknpSingleThreadedSimulation::solve(hknpSimulationContext& simulationContex
         world->m_deactivationManager->garbageCollectInactiveCaches(*tl, &world->m_collisionCacheManager->m_inactiveCacheStream,
             &world->m_collisionCacheManager->m_inactiveChildCacheStream, false);
     }
-    HK_TIMER_STREAM_CMD(timerStream, str_lt);
+    HK_TIMER_STREAM_CMD(timerStream, "lt");
 
     if (world->isDeactivationEnabled())
     {
@@ -1129,7 +1127,7 @@ void hknpSingleThreadedSimulation::solve(hknpSimulationContext& simulationContex
         HK_TIMER_STREAM_CMD(timerStream, "StFindIsland");
         deactivationStepInfo->createDeactivatedIslands(*tl, *world, tl->m_deactivationData->m_solverVelOkToDeactivate, 0, false);
         delete deactivationStepInfo;
-        HK_TIMER_STREAM_CMD(timerStream, str_lt);
+        HK_TIMER_STREAM_CMD(timerStream, "lt");
     }
 
     tl->endCacheRange();

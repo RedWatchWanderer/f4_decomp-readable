@@ -6,8 +6,6 @@
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long slot);
 
 extern unsigned hkMonitorStream_m_instance;        // TLS slot of this thread's hkMonitorStream
-extern const char str_TtSingle_Bend_Links[];    // "TtSingle Bend Links"
-extern const char str_Et[];    // "Et"
 
 // A timer command in the monitor stream: the command name and its start time.
 struct hkMonitorStreamEntry
@@ -79,7 +77,7 @@ void hclBendLinkConstraintSetMx::_solveSingles(hkVector4f* positions, const hkSi
     if (stream->m_end < stream->m_capacityMinus16)
     {
         hkMonitorStreamEntry* entry = (hkMonitorStreamEntry*)stream->m_end;
-        entry->m_commandAndMonitor = str_TtSingle_Bend_Links;
+        entry->m_commandAndMonitor = "TtSingle Bend Links";
         entry->m_time = (unsigned int)__rdtsc();
         stream->m_end = (char*)(entry + 1);
     }
@@ -124,7 +122,7 @@ void hclBendLinkConstraintSetMx::_solveSingles(hkVector4f* positions, const hkSi
     if (stream->m_end < stream->m_capacityMinus16)
     {
         hkMonitorStreamEntry* entry = (hkMonitorStreamEntry*)stream->m_end;
-        entry->m_commandAndMonitor = str_Et;
+        entry->m_commandAndMonitor = "Et";
         entry->m_time = (unsigned int)__rdtsc();
         stream->m_end = (char*)(entry + 1);
     }

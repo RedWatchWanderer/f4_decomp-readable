@@ -6,19 +6,13 @@
 #include <stdlib.h>
 #include "types/ScrapHeap.h"
 
-extern const char str_Error_reading_property_name_from_store[]; // Error reading property name from store.
-extern const char str_Error_reading_property_type_from_store[]; // Error reading property type from store.
-extern const char str_Error_reading_property_docstring_from_st[]; // Error reading property docstring from store.
-extern const char str_Error_reading_property_flags_from_store[]; // Error reading property flags from store.
-extern const char str_Error_reading_property_user_flags_from_s[]; // Error reading property user-flags from store.
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[], str_Property_flags_are_invalid_must_specify[], str_Error_reading_property_auto_var_name_fro[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 static __forceinline const BSFixedString &EmptyDocString() {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -113,10 +107,10 @@ bool BSScript::CompiledScriptLoader::ReadProperty(BSFixedString &arsName, Proper
     Property newProperty = {3, BSFixedString(), 0, 0, BSFixedString(), EmptyDocString(), 0};
     bool ok = true;
     if (!StringTable.ReadString(*pScriptStore, arsName)) {
-        Report(str_Error_reading_property_name_from_store);
+        Report("Error reading property name from store.");
         ok = false;
     } else if (!StringTable.ReadString(*pScriptStore, newProperty.sType)) {
-        Report(str_Error_reading_property_type_from_store);
+        Report("Error reading property type from store.");
         ok = false;
     } else {
         bool readDoc;
@@ -131,13 +125,13 @@ bool BSScript::CompiledScriptLoader::ReadProperty(BSFixedString &arsName, Proper
             unsigned char bits;
         } flags;
         if (!readDoc) {
-            Report(str_Error_reading_property_docstring_from_st);
+            Report("Error reading property docstring from store.");
             ok = false;
         } else if (!pScriptStore->ReadValue(newProperty.uiUserFlags)) {
-            Report(str_Error_reading_property_user_flags_from_s);
+            Report("Error reading property user-flags from store.");
             ok = false;
         } else if (!pScriptStore->ReadValue(flags)) {
-            Report(str_Error_reading_property_flags_from_store);
+            Report("Error reading property flags from store.");
             ok = false;
         } else {
             unsigned char readable = flags.bits & PropertyFlags::Read;
@@ -148,14 +142,14 @@ bool BSScript::CompiledScriptLoader::ReadProperty(BSFixedString &arsName, Proper
             } else if ((writable = flags.bits & PropertyFlags::Write) != 0)
                 newProperty.ePermissions = 2;
             else {
-                BSScript_ErrorLogger_PostError_char_71(&rErrorHandler, str_Property_flags_are_invalid_must_specify, pScriptStore->GetName().QString(),
+                BSScript_ErrorLogger_PostError_char_71(&rErrorHandler, "Property flags are invalid - must specify readable, writable, or both.", pScriptStore->GetName().QString(),
                               ErrorLogger::ERR_FATAL);
                 ok = false;
             }
             if (ok) {
                 if (flags.bits & PropertyFlags::Auto) {
                     if (!StringTable.ReadString(*pScriptStore, newProperty.sAutoVar)) {
-                        BSScript_ErrorLogger_PostError_char_49(&rErrorHandler, str_Error_reading_property_auto_var_name_fro, pScriptStore->GetName().QString(),
+                        BSScript_ErrorLogger_PostError_char_49(&rErrorHandler, "Error reading property auto var name from store.", pScriptStore->GetName().QString(),
                                       ErrorLogger::ERR_FATAL);
                         ok = false;
                     }

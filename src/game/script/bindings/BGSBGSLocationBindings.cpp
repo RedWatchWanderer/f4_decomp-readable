@@ -79,7 +79,6 @@ enum FLAG {
 }
 
 
-extern const char str_Cannot_get_a_count_from_a_None_location[];
 
 namespace BSScript {
 struct ErrorMessageVTable;
@@ -159,7 +158,7 @@ unsigned int mem_Location_GetRefTypeAliveCount(BSScript::IVirtualMachine* apVM, 
         count = apSelf->GetRefTypeFlagValueCount(arg1, SpecialRefMetaData::kDead, false, nullptr, true);
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> message;
-        message.Initialize(BSScript_Internal_CachedErrorMessageImpl_char_vftable, str_Cannot_get_a_count_from_a_None_location);
+        message.Initialize(BSScript_Internal_CachedErrorMessageImpl_char_vftable, "Cannot get a count from a None location ref type");
         apVM->PostCachedErrorToLogger(message, auiStackID, BSScript::ErrorLogger::kError);
         message.Destroy();
     }
@@ -193,8 +192,6 @@ struct BGSKeyword;
 
 extern "C" {
 extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_evaluate_links_for_None_Location[];  // "Cannot evaluate links for None Location"
-extern const char str_Cannot_evaluate_links_for_None_Keyword[];  // "Cannot evaluate links for None Keyword"
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* self);  // ICachedErrorMessage ctor  // src: PDB 1.10.155
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* self);  // ICachedErrorMessage dtor  // src: PDB 1.10.155
 void BSFixedString_ctor(BSFixedString* self);       // BSFixedString ctor  // src: PDB 1.10.155
@@ -214,7 +211,7 @@ bool mem_Location_IsLinkedLocation(IVirtualMachine* apVM, unsigned int auiStackI
         CachedErrorMessage msg;
         BSScript_ICachedErrorMessage_ctor(&msg);
         msg.vftable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        msg.Message = str_Cannot_evaluate_links_for_None_Location;
+        msg.Message = "Cannot evaluate links for None Location";
         BSFixedString_ctor(&msg.sCachedValue);
 
         // PostCachedErrorToLogger is virtual, at slot 0x1e0 / 8 = 60.  // src: PDB 1.10.155
@@ -226,7 +223,7 @@ bool mem_Location_IsLinkedLocation(IVirtualMachine* apVM, unsigned int auiStackI
     }
     else if (arg2 == nullptr)
     {
-        BSScript_IVirtualMachine_PostErrorToLogger_char_39_uint(apVM, str_Cannot_evaluate_links_for_None_Keyword, auiStackID, 2);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_39_uint(apVM, "Cannot evaluate links for None Keyword", auiStackID, 2);
     }
     else
     {
@@ -4047,7 +4044,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationBindings
 
 // @f4 0x142ad6f50  bsscript/bsscriptconstants.h:42
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSLocationBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4055,7 +4051,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSLocationBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSLocationBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings);
 }
 
@@ -4093,7 +4089,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSLocationBindings()
 
 // @f4 0x142ad6fe0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSLocationBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4101,7 +4096,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindin
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSLocationBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSLocationBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings

@@ -8421,7 +8421,6 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 class Object;
 class Value;
 namespace Classes { namespace fl_geom { class Point; } }
-extern const char str_flash_geom_Point[];
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* v) throw();
 
 class Value
@@ -8517,7 +8516,7 @@ public:
 void Point::interpolate(SPtr<Instances::fl_geom::Point>& result, Instances::fl_geom::Point* pt1, Instances::fl_geom::Point* pt2, double f)
 {
     Value args[2] = { Value((pt1->x - pt2->x) * f + pt2->x), Value((pt1->y - pt2->y) * f + pt2->y) };
-    pTraits->GetVM().constructBuiltinObject((SPtr<Object>&)result, str_flash_geom_Point, 2, args);
+    pTraits->GetVM().constructBuiltinObject((SPtr<Object>&)result, "flash.geom.Point", 2, args);
 }
 
 } }
@@ -9651,7 +9650,6 @@ struct GFxValue {
 };
 
 // The script method name.  src: STRING "flash.geom.Point"
-extern "C" char str_flash_geom_Point[];
 
 extern "C" void Scaleform_GFx_AS3_VM_constructBuiltinObject(void* object, void* out, void* argument, const char* name,
                               int count, GFxValue* values);
@@ -9665,6 +9663,6 @@ void Rectangle::topLeftGet(void* result)
     args[1].SetNumber(y);
 
     void* out;
-    Scaleform_GFx_AS3_VM_constructBuiltinObject(pTraits->pVM, &out, result, str_flash_geom_Point, 2, args);
+    Scaleform_GFx_AS3_VM_constructBuiltinObject(pTraits->pVM, &out, result, "flash.geom.Point", 2, args);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_SPtr

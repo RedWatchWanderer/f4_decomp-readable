@@ -385,7 +385,6 @@ public:
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RC = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer { public: T* pPtr; };
 
-extern const char str_Unable_to_thaw_stack_missing_tasklet_inf[];
 
 namespace BSScript {
 class Stack;
@@ -459,7 +458,7 @@ bool VirtualMachine::AttemptStackThaw(Stack* apStack)
                 apStack->eFreezeState = 0;
             } else {
                 char serrorString[1024];
-                FormatError(apStack, str_Unable_to_thaw_stack_missing_tasklet_inf, ErrorLogger::kError, serrorString, 1024);
+                FormatError(apStack, "Unable to thaw stack (missing tasklet information)", ErrorLogger::kError, serrorString, 1024);
                 ErrorLogger* pLogger = rkErrorLogger;
                 pLogger->PostCachedError(CachedErrorMessageImpl<char*>(serrorString), ErrorLogger::kError);
             }

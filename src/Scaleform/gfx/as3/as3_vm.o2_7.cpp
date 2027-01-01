@@ -5066,8 +5066,6 @@ CheckResult Scaleform_GFx_AS3_SetSuperProperty(VM& vm, Traits* ot, Value const& 
 
 // @f4 0x1420d36c0  Scaleform/gfx/as3/as3_gfxvalueimpl.cpp:1373
 namespace ns_Scaleform_GFx_Value_ObjectInterface_SetText_char {
-extern const char str_htmlText[];
-extern const char str_text[];
 
 namespace Scaleform {
 class RefCountVImpl { public: void Release() throw(); };
@@ -5240,7 +5238,7 @@ bool Value::ObjectInterface::SetText(void* pdata, const char* ptext, bool reqHtm
     AS3::DisplayNode* node = obj->pDispObj;
     if (node->GetType() != 4) {
         Value v(ptext);
-        return SetMember(pdata, reqHtml ? str_htmlText : str_text, v, true);
+        return SetMember(pdata, reqHtml ? "htmlText" : "text", v, true);
     }
     TextField* tf = (TextField*)node;
     bool isHtml = ((unsigned char)(tf->Flags >> 1) & 1) != 0;
@@ -5257,8 +5255,6 @@ bool Value::ObjectInterface::SetText(void* pdata, const char* ptext, bool reqHtm
 
 // @f4 0x1420d3840  Scaleform/gfx/as3/as3_gfxvalueimpl.cpp:1391
 namespace ns_Scaleform_GFx_Value_ObjectInterface_SetText_wchar_t {
-extern const char str_htmlText[];
-extern const char str_text[];
 
 namespace Scaleform {
 class RefCountVImpl { public: void Release() throw(); };
@@ -5431,7 +5427,7 @@ bool Value::ObjectInterface::SetText(void* pdata, const wchar_t* ptext, bool req
     AS3::DisplayNode* node = obj->pDispObj;
     if (node->GetType() != 4) {
         Value v(ptext);
-        return SetMember(pdata, reqHtml ? str_htmlText : str_text, v, true);
+        return SetMember(pdata, reqHtml ? "htmlText" : "text", v, true);
     }
     ((TextField*)node)->SetText(ptext, reqHtml);
     return true;
@@ -12627,7 +12623,6 @@ struct ValueHeap
 };
 
 extern ValueHeap* Scaleform_Memory_pGlobalHeap;
-extern const char str_flash_utils_ByteArray[]; // src: STRING "flash.utils.ByteArray"
 void Scaleform_GFx_AS3_Multiname_ctor_StringDataPtr(Multiname* name, VM* vm, const StringView* text);
 ByteArrayClass* Scaleform_GFx_AS3_VM_Resolve2ClassTraits_Multiname_VMAppDomain(VM* vm, const Multiname* name, ApplicationDomain* domain);
 bool Scaleform_GFx_AS3_ClassTraits_Traits_IsOfType(ByteArrayClass* actual, ByteArrayClass* expected);
@@ -12638,7 +12633,7 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Namespace* nameSpace, 
 bool TryTransferByteArray(ValueInterface* source, ByteArray* pdata, void* srcBuff, size_t writeSize)
 {
     VM* vm = source->movie->runtime->vm;
-    StringView className = {str_flash_utils_ByteArray, sizeof("flash.utils.ByteArray") - 1};
+    StringView className = {"flash.utils.ByteArray", sizeof("flash.utils.ByteArray") - 1};
     Multiname mn;
     Scaleform_GFx_AS3_Multiname_ctor_StringDataPtr(&mn, vm, &className);
 
@@ -15624,7 +15619,6 @@ void* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void* manager
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
-extern const char str_empty[];
 
 // src: PC_PDB_2019 0x1420e32f0
 void Scaleform::GFx::AS3::VM::exec_esc_xattr()
@@ -15659,7 +15653,7 @@ void Scaleform::GFx::AS3::VM::exec_esc_xattr()
         if (--textNode->refCount == 0) Scaleform_GFx_ASStringNode_ReleaseNode(textNode);
     }
     Scaleform::ASStringNode* node = static_cast<Scaleform::ASStringNode*>(
-        Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(managerRef.manager, escaped.data ? escaped.data : str_empty, escaped.length));
+        Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(managerRef.manager, escaped.data ? escaped.data : "", escaped.length));
     {
         Scaleform::ASStringNode* wrappedNode = node;
         Scaleform::ASString wrapped;

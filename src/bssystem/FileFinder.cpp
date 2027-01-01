@@ -81,8 +81,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
-extern const char str_empty_4[];
-extern const char str_empty_23[];
 extern bool ArchiveManager_bUseArchives;
 extern bool ArchiveManager_bInvalidateOlderFiles;
 
@@ -104,7 +102,7 @@ UnkResult* FileFinder_BuildFileList(const char* apSearchName, const char* apBase
     if (!apSearchName || !apBaseFilename) {
         return 0;
     }
-    if (!strstr(apSearchName, str_empty_4) && !strstr(apSearchName, str_empty_23)) {
+    if (!strstr(apSearchName, "*") && !strstr(apSearchName, "?")) {
         return FileFinder_BuildSingleFileList(apSearchName, apBaseFilename, aiArchiveType, apFileList);
     }
     if (!apFileList) {

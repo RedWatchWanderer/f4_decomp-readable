@@ -104,7 +104,6 @@ struct hkMonitorStream
 };
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const unsigned char hknpSpaceSplitter_s_cellPairToLinkIdlookup[];
 extern "C" unsigned __int64 __rdtsc(void);
 
@@ -205,7 +204,7 @@ void hknpConstraintAtomSolverSetup::ConstraintStates::sortReactivated(
 
     beginTimer("TtSort");
     hkAlgorithm_explicitStackQuickSort(&(*this)[m_numActive], m_size - m_numActive, 0);
-    beginTimer(str_Et);
+    beginTimer("Et");
 }
 }   // namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_sortReactivated
 
@@ -213,8 +212,6 @@ void hknpConstraintAtomSolverSetup::ConstraintStates::sortReactivated(
 namespace ns_hknpConstraintAtomSolverSetup_ConstraintGroups_init {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long tlsIndex);
 
-extern const char str_Et[];  // "Et"
-extern const char str_TtSort[];  // "TtSort"
 extern unsigned hkMonitorStream_m_instance;
 
 
@@ -334,7 +331,7 @@ void ConstraintGroups::init(hknpWorld* world, const ConstraintStates& states, in
     unsigned __int64 cursor = pValue[1];
     if (cursor < pValue[3])
     {
-        *(unsigned __int64*)cursor = (unsigned __int64)str_TtSort;
+        *(unsigned __int64*)cursor = (unsigned __int64)"TtSort";
         *(unsigned int*)(cursor + 8) = (unsigned int)__rdtsc();
         pValue[1] = cursor + 16;
     }
@@ -346,7 +343,7 @@ void ConstraintGroups::init(hknpWorld* world, const ConstraintStates& states, in
     cursor = pValue[1];
     if (cursor < pValue[3])
     {
-        *(unsigned __int64*)cursor = (unsigned __int64)str_Et;
+        *(unsigned __int64*)cursor = (unsigned __int64)"Et";
         *(unsigned int*)(cursor + 8) = (unsigned int)__rdtsc();
         pValue[1] = cursor + 16;
     }

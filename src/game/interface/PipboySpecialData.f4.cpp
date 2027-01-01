@@ -24,7 +24,6 @@ protected:
     return out ? count : 0;
   }
 };
-extern char str_empty[];
 template <class T, int Limit, template <class, int> class Allocator>
 class BSStringT : public Allocator<T, Limit> {
 public:
@@ -34,7 +33,7 @@ public:
   BSStringT(const BSStringT &other) : pString(0), sLen(0), sMaxLen(0) {
     Set(other.c_str(), 0);
   }
-  const T *c_str() const { return pString ? pString : str_empty; }
+  const T *c_str() const { return pString ? pString : ""; }
   // @f4-second-body 0x140044040
   bool Set(const T *apString, size_t auiMaxLen) {
     size_t sourceLength = apString ? strlen(apString) : 0;

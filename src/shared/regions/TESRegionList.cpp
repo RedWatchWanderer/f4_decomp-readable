@@ -361,7 +361,6 @@ TESRegion* TESRegionList::Find(uint32_t aiID)
 // @f4 0x1402926e0  shared/regions/TESRegionList.cpp:338
 namespace ns_TESRegionList_Find_BSStringT {
 class TESRegionList;
-extern char str_empty[];
 extern "C" void* TESRegionList_Find_char(void* self, const char* s);
 
 void* TESRegionList_Find_BSStringT(TESRegionList* self, const char** apName)
@@ -369,7 +368,7 @@ void* TESRegionList_Find_BSStringT(TESRegionList* self, const char** apName)
     if (!apName)
         return nullptr;
     const char* r = *apName;
-    const char* s = r ? r : str_empty;
+    const char* s = r ? r : "";
     return TESRegionList_Find_char(self, s);
 }
 }   // namespace ns_TESRegionList_Find_BSStringT

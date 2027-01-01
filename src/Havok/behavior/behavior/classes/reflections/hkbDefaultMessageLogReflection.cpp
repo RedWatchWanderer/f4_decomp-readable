@@ -51,7 +51,6 @@ struct hkClassEnum;
 struct hkClassMember;
 struct hkCustomAttributes;
 
-extern const char str_hkbDefaultMessageLog[]; // "hkbDefaultMessageLog"
 extern hkClass hkbDefaultMessageLogClass;
 
 void hkClass_ctor(
@@ -75,7 +74,7 @@ void init_hkbDefaultMessageLogClass(void)
 {
     hkClass_ctor(
         &hkbDefaultMessageLogClass,
-        str_hkbDefaultMessageLog,
+        "hkbDefaultMessageLog",
         nullptr,
         1,
         nullptr,

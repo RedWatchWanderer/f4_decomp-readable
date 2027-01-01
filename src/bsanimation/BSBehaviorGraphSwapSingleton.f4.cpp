@@ -1651,7 +1651,6 @@ public:
     void BSFixedString_dtor();                       // BSFixedString::~BSFixedString()
 };
 
-extern const char str_empty[];   // ""
 
 class hkbBehaviorGraphStringData
 {
@@ -1750,7 +1749,7 @@ int SubGraphEventSymbolMap::getExternal(int aiInternalID) const
     if (pdata && (pStrings = pdata->m_stringData) != 0 && iID < pStrings->m_eventNamesSize)
         pName = pStrings->GetEventName(iID);
     else
-        pName = str_empty;
+        pName = "";
     KeyString eventName(pName);
     int iResult = -1;
     if (pGraph->GetEventNameMap())
@@ -1764,7 +1763,6 @@ namespace ns_SubGraphVariableSymbolMap_getExternal {
 // src: PC_PDB_2019 0x1416f5010
 // `anonymous namespace'::SubGraphVariableSymbolMap::getExternal
 
-extern const char str_empty[];
 
 struct BSFixedString {
     BSFixedString(const char* s);
@@ -1860,9 +1858,9 @@ int SubGraphVariableSymbolMap::getExternal(int aiInternalID) const {
         if (array && index < array->count)
             variableName = (const char*)((uintptr_t)array->data[index] & ~(uintptr_t)1);
         else
-            variableName = str_empty;
+            variableName = "";
     } else {
-        variableName = str_empty;
+        variableName = "";
     }
 
     BSFixedString variableNameString(variableName);
@@ -1948,7 +1946,6 @@ struct BehaviorGraphHolder
     BehaviorGraphData* m_pData;
 };
 
-extern "C" const char str_empty[];
 
 struct BehaviorGraphRoot
 {
@@ -1963,7 +1960,7 @@ struct BehaviorGraphRoot
             if (aiExternalID >= 0 && aiExternalID < pTable->m_iCount)
                 return reinterpret_cast<const char*>(pTable->m_pNames[aiExternalID] & ~static_cast<uintptr_t>(1));
         }
-        return str_empty;
+        return "";
     }
 };
 
@@ -2072,7 +2069,6 @@ public:
     const char* data;
 };
 namespace BSCRC32 { void GenerateCRC(unsigned int&, uint64_t, unsigned int); }
-extern const char str_empty[];
 
 struct hkbBehaviorGraphStringData {
     char pad00[0x40];
@@ -2103,7 +2099,7 @@ struct BShkbAnimationGraph {
             if (id >= 0 && id < names.getSize())
                 return names[id].cString();
         }
-        return str_empty;
+        return "";
     }
 };
 

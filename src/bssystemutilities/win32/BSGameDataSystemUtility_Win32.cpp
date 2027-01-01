@@ -61,9 +61,6 @@ void BSWin32GameDataSystemUtility_FindAndRegisterDLC(Object* object, bool AllowR
 // @f4 0x14292ccc0  bssystemutilities/win32/BSGameDataSystemUtility_Win32.cpp:81
 namespace ns_BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call {
 // Strings in the game image.
-extern const char str_Data_s[];   // "Data\\%s"
-extern const char str_s_ba2[];   // "%s*.ba2"
-extern const char str_empty[];   // empty default
 
 extern "C" {
 char* BSFixedString_QString(const void* fixedString);   // BSFixedString::QString
@@ -130,14 +127,14 @@ int BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(ArchiveSearchCon
     extension.sLen = 0;
     FilePathUtilities_SplitExt(BSFixedString_QString(arRegisteredESM), &rootName, &extension);
 
-    const char* root = rootName.pString != nullptr ? rootName.pString : str_empty;
-    BSsprintf_char_uint64(context->searchPath, 0x104, str_s_ba2, root);
+    const char* root = rootName.pString != nullptr ? rootName.pString : "";
+    BSsprintf_char_uint64(context->searchPath, 0x104, "%s*.ba2", root);
 
     void* handle = FindFirstFileA(context->searchPath, context->findData);
     if (handle != (void*)-1) {
         do {
             if (BSGameDataSystemUtility_ShouldRegisterArchive(context->findData->cFileName)) {
-                BSsprintf_char_uint64(context->archivePath, 0x104, str_Data_s, context->findData->cFileName);
+                BSsprintf_char_uint64(context->archivePath, 0x104, "Data\\%s", context->findData->cFileName);
 
                 BSFixedString archiveName;
                 const BSFixedString* pArchiveName = (const BSFixedString*)BSFixedString_ctor_char(&archiveName, context->archivePath);

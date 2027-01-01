@@ -289,7 +289,6 @@ extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern void atexit_BSScript_Variable_QNoneValue_noneVar();
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char str_Cannot_apply_a_zero_length_force_vector;
 extern char GameScript_ApplyHavokImpulseFunctor_vftable;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern NiPoint3 NiPoint3_ZERO;
@@ -312,7 +311,7 @@ bool IVirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(uns
     bool result = true;
     if (self->Get3D()) {
         if (arg1 == NiPoint3_ZERO.x && arg2 == NiPoint3_ZERO.y && arg3 == NiPoint3_ZERO.z) {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint(this, &str_Cannot_apply_a_zero_length_force_vector, auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint(this, "Cannot apply a zero-length force vector to object", auiStackID, 2);
         } else {
             float length = sqrtf(arg1*arg1 + arg2*arg2 + arg3*arg3);
             float nx;
@@ -437,7 +436,6 @@ struct TESObjectREFR
 
 // vftable of CachedErrorMessageImpl<char const *>.  // src: PDB 1.10.155
 extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_get_the_heading_angle_to_a_None_o[];  // "Cannot get the heading angle to a None object"
 extern float RAD_TO_DEG_BGSTESObjectREFRBindings;         // RAD_TO_DEG
 
 extern "C" {
@@ -493,7 +491,7 @@ extern "C" float mem_ObjectReference_GetHeadingAngle(
 
     BSScript_ICachedErrorMessage_ctor(&kheadingToTarget.error);
     kheadingToTarget.error.vftable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    kheadingToTarget.error.message = str_Cannot_get_the_heading_angle_to_a_None_o;
+    kheadingToTarget.error.message = "Cannot get the heading angle to a None object";
     BSFixedString_ctor(&kheadingToTarget.error.sCachedValue);
 
     // PostCachedErrorToLogger lives at vtable slot 60.  // src: PDB 1.10.155
@@ -947,7 +945,6 @@ struct LiteralErrorMessage
 };
 
 extern const char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_empty[];
 extern "C" void BSScript_ICachedErrorMessage_ctor(LiteralErrorMessage* error);
 extern "C" void BSScript_ICachedErrorMessage_dtor(LiteralErrorMessage* error);
 extern "C" void BSFixedString_ctor(const char** text);
@@ -970,7 +967,7 @@ void mem_ObjectReference_SetValue(BSScript::IVirtualMachine* apVM, unsigned int 
             BSString strerror;
             FormatBSString(&strerror, "- attempt made to set illegal value (%.2f).", arg2);
             char* message = strerror.GetBuffer();
-            GameScript_LogOPError(arg1, message ? message : str_empty, apVM, auiStackID);
+            GameScript_LogOPError(arg1, message ? message : "", apVM, auiStackID);
             DynamicMemoryManagementPol::Deallocate(message);
             return;
         }

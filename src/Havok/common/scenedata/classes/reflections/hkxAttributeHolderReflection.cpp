@@ -79,8 +79,6 @@ struct hkTypeInfo
 };
 
 extern hkTypeInfo hkxAttributeHolderTypeInfo;
-extern const char str_hkxAttributeHolder[];  // "hkxAttributeHolder"
-extern const char str_hkxAttributeHolder_2[];  // "!hkxAttributeHolder"
 
 void** getVtablehkxAttributeHolder();          // getVtablehkxAttributeHolder
 void finishLoadedObjecthkxAttributeHolder(void*, int);  // finishLoadedObjecthkxAttributeHolder
@@ -90,9 +88,9 @@ void cleanupLoadedObjecthkxAttributeHolder(void*);       // cleanupLoadedObjecth
 void init_hkxAttributeHolderTypeInfo()
 {
     void** vtable = getVtablehkxAttributeHolder();
-    hkxAttributeHolderTypeInfo.m_typeName = str_hkxAttributeHolder;
+    hkxAttributeHolderTypeInfo.m_typeName = "hkxAttributeHolder";
     hkxAttributeHolderTypeInfo.m_size = 32;  // sizeof(hkxAttributeHolder)
-    hkxAttributeHolderTypeInfo.m_scopedName = str_hkxAttributeHolder_2;
+    hkxAttributeHolderTypeInfo.m_scopedName = "!hkxAttributeHolder";
     hkxAttributeHolderTypeInfo.m_finishLoadedObjectFunction = finishLoadedObjecthkxAttributeHolder;
     hkxAttributeHolderTypeInfo.m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkxAttributeHolder;
     hkxAttributeHolderTypeInfo.m_vtable = vtable;

@@ -112,7 +112,6 @@ extern "C" __declspec(dllimport) void* __stdcall WinHttpOpen(const wchar_t* agen
 extern "C" __declspec(dllimport) int __stdcall WinHttpSetOption(void* handle, unsigned long option, void* buffer, unsigned long length);
 extern "C" __declspec(dllimport) void* __stdcall WinHttpConnect(void* session, const wchar_t* server, unsigned short port, unsigned long reserved);
 
-extern const wchar_t str_bnet[];
 
 struct Config
 {
@@ -151,7 +150,7 @@ uint64_t Session::bnet_HttpConnection_Connect(Config* config)
     if (connection)
         return 0x3000000000004ULL;
     flag = *((uint8_t*)config + 0x242);
-    session = WinHttpOpen(str_bnet, 0, 0, 0, 0x10000000);
+    session = WinHttpOpen(L"bnet", 0, 0, 0, 0x10000000);
     if (!session)
         return bnet_WindowsToSDKError_GetLastError();
     unsigned long option = 0xa80;

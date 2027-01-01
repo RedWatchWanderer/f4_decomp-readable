@@ -4050,7 +4050,6 @@ bool HUDRolloverModel_lambda_34357358_operator_call(Object* apArg1)
 
 // @f4 0x140abae40  game/interface/hud/HUDRolloverModel.cpp:360
 namespace ns_HUDRolloverModel_lambda_2b8d0fee_operator_call {
-extern const char str_empty[];
 
 extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void* str, const char* text, size_t length) throw();
 
@@ -4068,7 +4067,7 @@ struct HUDRolloverNameEntry
         text = 0;
         length = 0;
         capacity = 0;
-        const char* src = str_empty;
+        const char* src = "";
         if (other.text)
             src = other.text;
         BSStringT_char_1_DynamicMemoryManagementPol_Set(this, src, 0);
@@ -4117,14 +4116,13 @@ namespace ns_HUDRolloverModel_lambda_9752f469_operator_call {
 // top bit of the capacity word marks the inline buffer): its BSString text (set via BSStringT_char_1_DynamicMemoryManagementPol_Set, "" when empty),
 // counted object, value and flag. Real names unknown.
 
-extern const char str_empty[];   // ""
 
 // src: modding community (BSStringT<char>)
 struct LocalBSString
 {
     LocalBSString(const LocalBSString& other) : data(0), length(0), capacity(0)
     {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(other.data ? other.data : str_empty, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(other.data ? other.data : "", 0);
     }
     void BSStringT_char_1_DynamicMemoryManagementPol_Set(const char* text, uint32_t length) throw();
 
@@ -5244,7 +5242,6 @@ struct StringHolder {
     uint32_t length;
 };
 
-extern char str_empty[];
 
 void* BSTCachedCalculation_lambda_2b8d0fee_operator_call(void* source);
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(StringHolder* result, const char* text, unsigned int flags);
@@ -5254,7 +5251,7 @@ StringHolder* HUDRolloverModel_lambda_98a736ae_operator_call(void** source, Stri
     void* resolved = BSTCachedCalculation_lambda_2b8d0fee_operator_call(*source);
     result->data = 0;
     result->length = 0;
-    const char* text = str_empty;
+    const char* text = "";
     void* candidate = *(void**)resolved;
     if (candidate != 0)
         text = (const char*)candidate;
@@ -5460,8 +5457,6 @@ TESObjectREFR** BSTCachedCalculation_lambda_074410dc_operator_call(void*);
 const detail::BSFixedString<char, 1>* BSTCachedCalculation_lambda_2a81b530_operator_call(void*);
 const char** BSTCachedCalculation_lambda_2b8d0fee_operator_call(void*);
 const char** BSTCachedCalculation_lambda_61e1e618_operator_call(void*);
-extern const char str_empty[];
-extern const char str_empty_12[];
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 BSString* HUDRolloverModel_lambda_0dc22272_operator_call(HUDNameContext* context, BSString* result)
@@ -5479,8 +5474,8 @@ BSString* HUDRolloverModel_lambda_0dc22272_operator_call(HUDNameContext* context
     case 1: {
         char* remainder = 0;
         const char* value = *BSTCachedCalculation_lambda_2b8d0fee_operator_call(context->first);
-        strcpy_s(ptemp, sizeof(ptemp), value ? value : str_empty);
-        *result += strtok_s(ptemp, str_empty_12, &remainder);
+        strcpy_s(ptemp, sizeof(ptemp), value ? value : "");
+        *result += strtok_s(ptemp, "\n", &remainder);
         break;
     }
     case 2:
@@ -5492,7 +5487,7 @@ BSString* HUDRolloverModel_lambda_0dc22272_operator_call(HUDNameContext* context
     case 4: {
         char* remainder = 0;
         strcpy_s(ptemp, sizeof(ptemp), HUDRolloverModel_lambda_58e7e61a_operator_call(context->fourth));
-        *result += strtok_s(ptemp, str_empty_12, &remainder);
+        *result += strtok_s(ptemp, "\n", &remainder);
         break;
     }
     case 5:
@@ -5568,9 +5563,6 @@ bool Resolve(LazyValue* field)
 } // namespace
 
 extern "C" {
-extern const char str_empty[];
-extern const char str_empty_12[];
-extern const char str_s_s_5[];
 
 uint8_t HUDRolloverModel_lambda_34357358_operator_call(uint64_t*);
 uint8_t HUDRolloverModel_lambda_9e6a14c7_operator_call(uint64_t*);
@@ -5601,13 +5593,13 @@ OutputString* HUDRolloverModel_lambda_0e508ef3_operator_call(RolloverQuery* quer
         if (Resolve<HUDRolloverModel_lambda_9e6a14c7_operator_call>(query->secondary)) {
             pstrtokRemainder = nullptr;
             const char** info = static_cast<const char**>(BSTCachedCalculation_lambda_2b8d0fee_operator_call(query->activateInfo));
-            text = *info ? *info : str_empty;
+            text = *info ? *info : "";
             strcpy_s(ptemp, 0x200, text);
-            strtok_s(ptemp, str_empty_12, &pstrtokRemainder);
+            strtok_s(ptemp, "\n", &pstrtokRemainder);
             text = pstrtokRemainder;
         } else {
             const char** info = static_cast<const char**>(BSTCachedCalculation_lambda_98a736ae_operator_call(query->displayInfo));
-            text = *info ? *info : str_empty;
+            text = *info ? *info : "";
         }
     } else if (Resolve<HUDRolloverModel_lambda_ffd5fc98_operator_call>(query->target)) {
         if (*BSTCachedCalculation_lambda_074410dc_operator_call(query->objectInfo) == nullptr) {
@@ -5620,14 +5612,14 @@ OutputString* HUDRolloverModel_lambda_0e508ef3_operator_call(RolloverQuery* quer
             void* object = *BSTCachedCalculation_lambda_074410dc_operator_call(query->objectInfo);
             const char** prefix = BSTCachedCalculation_lambda_0ce233d3_operator_call(query->prefixInfo);
             const char* name = TESObjectREFR_GetDisplayFullName(object);
-            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(output, str_s_s_5, *prefix, name);
+            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(output, "%s %s", *prefix, name);
             return output;
         }
     } else if (Resolve<HUDRolloverModel_lambda_f869deba_operator_call>(query->note)) {
         pstrtokRemainder = nullptr;
         text = HUDRolloverModel_lambda_58e7e61a_operator_call(query->noteInfo);
         strcpy_s(ptemp, 0x200, text);
-        strtok_s(ptemp, str_empty_12, &pstrtokRemainder);
+        strtok_s(ptemp, "\n", &pstrtokRemainder);
         text = pstrtokRemainder;
     } else {
         return output;
@@ -5665,7 +5657,6 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(uint64_
 uint64_t BSTCachedCalculation_lambda_17c8e172_operator_call(uint64_t);
 uint64_t HUDRolloverModel_lambda_34357358_operator_call(uint64_t);
 
-extern unsigned char str_empty[];
 
 struct ObservedLayout2 {
     uint64_t field0;
@@ -5711,7 +5702,7 @@ uint64_t HUDRolloverModel_lambda_f9dbb486_operator_call(const ObservedLayout1* t
             const uint64_t value1011 = typed1->field10;
             const uint64_t callResult1051 = BSTCachedCalculation_lambda_9752f469_operator_call(value1011);
             const uint64_t value1171 = *reinterpret_cast<const uint64_t*>(callResult1051);
-            BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(reinterpret_cast<uintptr_t>(typed2), (value1171 != 0) ? value1171 : reinterpret_cast<uintptr_t>(str_empty));
+            BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(reinterpret_cast<uintptr_t>(typed2), (value1171 != 0) ? value1171 : reinterpret_cast<uintptr_t>(""));
         }
     }
     return reinterpret_cast<uintptr_t>(typed2);
@@ -6158,13 +6149,12 @@ bool HUDRolloverModel_lambda_6153a362_operator_call(uint64_t *self)
 // @f4 0x140abcac0  game/interface/hud/HUDRolloverModel.cpp:640
 namespace ns_HUDRolloverModel_lambda_2d8a3232_operator_call {
 extern "C" const char* sPickpocket_uValue_str;
-extern "C" const char str_empty[];
 
 struct StrWrap {
     const char* str;
 
     int Compare(const char* other) const {
-        const char* s = str ? str : str_empty;
+        const char* s = str ? str : "";
         if (other) {
             return _stricmp(s, other);
         }
@@ -13216,14 +13206,13 @@ struct StringHolder {
     const char* data;   // +0x00
 };
 
-extern "C" char str_empty[];
 
 // Tells whether the holder's string equals the given text, ignoring case.
 // A null argument only matches a holder with no string.
 bool BSStringT_char_1_DynamicMemoryManagementPol_operator_eq(StringHolder* self, const char* apString)
 {
     int diff = 0;
-    const char* text = self->data ? self->data : str_empty;
+    const char* text = self->data ? self->data : "";
     if (apString != NULL)
         diff = _stricmp(text, apString);
     else

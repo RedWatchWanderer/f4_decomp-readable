@@ -45,14 +45,6 @@ hknpPrepareConstraintsTask* hknpPrepareConstraintsTask_ctor(hknpPrepareConstrain
 namespace ns_hknpPrepareConstraintsTask_process {
 extern "C" uint32_t hkThreadNumber;
 extern "C" uint32_t hkMonitorStream_m_instance;
-extern "C" const char str_TtPhysics[];
-extern "C" const char str_TtCollide[];
-extern "C" const char str_LtPrepareConstraints[];
-extern "C" const char str_StGather[];
-extern "C" const char str_StGroup[];
-extern "C" const char str_MiNumConstraints[];
-extern "C" const char str_lt[];
-extern "C" const char str_Et[];
 
 
 class hknpConstraint;
@@ -167,16 +159,16 @@ void hknpPrepareConstraintsTask::process()
 
     if (threadIndex > 0)
     {
-        PushStamp(profile, str_TtPhysics);
-        PushStamp(profile, str_TtCollide);
+        PushStamp(profile, "TtPhysics");
+        PushStamp(profile, "TtCollide");
     }
-    PushPair(profile, str_LtPrepareConstraints, str_StGather);
+    PushPair(profile, "LtPrepareConstraints", "StGather");
 
     hknpWorld* world = m_simulationContext.threadContexts[threadIndex].world;
     const hknpConstraint* constraint = world->constraint;
     hknpConstraintAtomSolverSetup_ConstraintStates_init(m_constraintStates, world, constraint, world->count + 1);
 
-    PushStamp(profile, str_StGroup);
+    PushStamp(profile, "StGroup");
 
     int32_t groupCount = m_constraintStates->m_numActive - 1;
     hknpConstraintAtomSolverSetup_ConstraintGroups_init(m_activeConstraintGroups, world, *m_constraintStates, 0, groupCount, constraint);
@@ -186,7 +178,7 @@ void hknpPrepareConstraintsTask::process()
     if (cursor < limit)
     {
         FloatProfileMarker* marker = reinterpret_cast<FloatProfileMarker*>(cursor);
-        marker->name = str_MiNumConstraints;
+        marker->name = "MiNumConstraints";
         float fv = static_cast<float>(m_constraintStates->m_size);
         profile->current = cursor + 0x10;
         marker->value = fv;
@@ -196,7 +188,7 @@ void hknpPrepareConstraintsTask::process()
     if (cursor < limit)
     {
         ProfileMarker* marker = reinterpret_cast<ProfileMarker*>(cursor);
-        marker->name = str_lt;
+        marker->name = "lt";
         uint64_t stamp = __rdtsc();
         marker->stamp = static_cast<uint32_t>(stamp);
         profile->current = cursor + 0x10;
@@ -208,7 +200,7 @@ void hknpPrepareConstraintsTask::process()
         if (cursor < limit)
         {
             ProfileMarker* marker = reinterpret_cast<ProfileMarker*>(cursor);
-            marker->name = str_Et;
+            marker->name = "Et";
             uint64_t stamp = __rdtsc();
             marker->stamp = static_cast<uint32_t>(stamp);
             profile->current = cursor + 0x10;
@@ -217,7 +209,7 @@ void hknpPrepareConstraintsTask::process()
         if (cursor < profile->end)
         {
             ProfileMarker* marker = reinterpret_cast<ProfileMarker*>(cursor);
-            marker->name = str_Et;
+            marker->name = "Et";
             uint64_t stamp = __rdtsc();
             marker->stamp = static_cast<uint32_t>(stamp);
             profile->current = cursor + 0x10;
@@ -285,7 +277,6 @@ hknpBuildConstraintJacobiansTask::hknpBuildConstraintJacobiansTask(hknpBuildCons
 namespace ns_hknpBuildConstraintJacobiansTask_process {
 extern unsigned long hkThreadNumber;
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 struct hkMonitorStream {
   struct TimerCommand {
@@ -417,7 +408,7 @@ void hknpBuildConstraintJacobiansTask::process() {
                   streams.m_constraintJacobiansStream,
                   streams.m_constraintSolverTempsStream,
                   active ? &streams.m_activePairStream : 0);
-    HK_TIMER_INTERN(*monitor, str_Et);
+    HK_TIMER_INTERN(*monitor, "Et");
     if (monitor->memoryAvailable()) {
       hkMonitorStream::AddValueCommand *__restrict record =
           reinterpret_cast<hkMonitorStream::AddValueCommand *>(monitor->getEnd());
@@ -426,10 +417,10 @@ void hknpBuildConstraintJacobiansTask::process() {
       monitor->setEnd(reinterpret_cast<char *>(record + 1));
     }
   }
-  HK_TIMER_INTERN(*monitor, str_Et);
+  HK_TIMER_INTERN(*monitor, "Et");
   if (id > 0) {
-    monitor->timer(str_Et);
-    monitor->timer(str_Et);
+    monitor->timer("Et");
+    monitor->timer("Et");
   }
 }
 }   // namespace ns_hknpBuildConstraintJacobiansTask_process

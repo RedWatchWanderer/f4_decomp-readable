@@ -12,7 +12,6 @@ public:
 extern void BSFixedString_ctor(BSFixedString*);
 extern void BSFixedString_dtor(BSFixedString*);
 extern const char* BSFixedString_QString(const BSFixedString*);
-extern const char str_Obj_s[], str_Logs_Script_Profiling[];
 int FormatTextBuffer(char*, size_t, const char*, ...);
 namespace BSScript {
 struct IObjectHandlePolicy {
@@ -181,14 +180,14 @@ void Profiler::RegisterObjectForProfile(unsigned __int64 ahCObj) {
             vm->GetObjectHandlePolicy()->GetHandleName(handle, sobjName);
             unsigned uibufferSize = static_cast<unsigned>(strlen(BSFixedString_QString(&sobjName))) + 5;
             char* name = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uibufferSize,8));
-            FormatTextBuffer(name,uibufferSize,str_Obj_s,BSFixedString_QString(&sobjName));
+            FormatTextBuffer(name,uibufferSize,"Obj_%s",BSFixedString_QString(&sobjName));
             unsigned length = uibufferSize - 1;
             if (length >= 36) { name[36] = 0; length = 36; }
             for (unsigned i = 0; i < length; ++i) {
                 char c = name[i];
                 if (c != '_' && !isalnum(c)) name[i] = '_';
             }
-            plog = new BSLog(name,str_Logs_Script_Profiling,false,4,2048);
+            plog = new BSLog(name,"Logs/Script/Profiling",false,4,2048);
             kWatchedObjects.kernel.Insert(ahCObj,plog,ObjectLogKernel::Hash(handle));
             MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(name);
             BSFixedString_dtor(&sobjName);

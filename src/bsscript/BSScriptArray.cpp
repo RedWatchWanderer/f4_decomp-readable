@@ -558,7 +558,6 @@ struct MessageOwner {
 };
 
 // The format of the failure message.  src: reasoned name
-extern "C" char str_Failed_to_read_element_data_for_element[];
 
 // Writes a formatted message into the caller's buffer.  src: reasoned name
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
@@ -571,7 +570,7 @@ BSFixedString& FormatElementError(MessageOwner* self, BSFixedString* arsError)
 {
     char serrorText[0x400];
 
-    BSsprintf_char_uint64(serrorText, 0x400, str_Failed_to_read_element_data_for_element, *self->m_index,
+    BSsprintf_char_uint64(serrorText, 0x400, "Failed to read element data for element %u in array 0x%016llX from save", *self->m_index,
                   self->m_source->GetSaveHandleForArray(*self->m_argument));
 
     return *arsError = serrorText;
@@ -609,8 +608,6 @@ void BSFixedString_operator_shl(BSFixedString* string, const char* text);
 const char* BSFixedString_QString(BSFixedString* string);
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStringBuffer1024* buffer, const char* format, const char* text, unsigned int index);
 
-extern const unsigned char str_empty[];
-extern const char str_s_u_2[];  // "%s[%u]"
 
 // Formats one array element name as "<name>[<index>]" and hands it to the sink.
 // src: PC_PDB_2019 0x142718c80
@@ -627,9 +624,9 @@ void BSScriptArray_lambda_2f5407eb_operator_call(ElementDumpCapture* capture, BS
     buffer.sMaxLen = 0;
 
     const char* name = BSFixedString_QString(&namePrefix);
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_s_u_2, name, capture->element->index);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%s[%u]", name, capture->element->index);
 
-    const char* text = reinterpret_cast<const char*>(str_empty);
+    const char* text = "";
     if (buffer.pString != nullptr)
         text = buffer.pString;
     BSFixedString_operator_shl(arName, text);
@@ -1188,7 +1185,6 @@ struct Object6
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern void* BSFixedString_QEmptyString_empty;
 void* BSsprintf_char_uint64(void*, int, const char*, int, void*);
 void* BSFixedString_ctor_char(void*, void*);
@@ -1202,7 +1198,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_GetErrorMsg(Object
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     Object2* sub = (Object2*)&apArg1->m10;
@@ -1275,7 +1271,6 @@ struct Object5
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern void* BSFixedString_QEmptyString_empty;
 void* BSsprintf_char_uint64(void*, int, const char*, int, void*);
 void* BSFixedString_ctor_char(void*, void*);
@@ -1289,7 +1284,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_GetErrorMsg(Object
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     Object2* sub = (Object2*)&apArg1->m10;
@@ -1603,7 +1598,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptArray()
 
 // @f4 0x142b485f0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptArray {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptArray[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1611,7 +1605,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptArray();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptArray()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptArray, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptArray, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptArray);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptArray
@@ -1649,7 +1643,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptArray()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptArray
 
 // @f4 0x142b48680  bsscript/bsscriptconstants.h:43
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptArray[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1657,7 +1650,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptArray, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptArray, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray);
 }
 

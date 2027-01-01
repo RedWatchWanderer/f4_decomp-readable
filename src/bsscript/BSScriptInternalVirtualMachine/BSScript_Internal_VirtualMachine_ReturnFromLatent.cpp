@@ -28,8 +28,6 @@ int BSsprintf(char* apDest, unsigned __int64 auiSize, const char* apFormat, ...)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names; layouts of the stand-in
 // types; untouched ranges are gaps named by their offset)
 
-extern const char str_Received_a_latent_return_for_stack_u_but[];
-extern const char str_error_Received_a_latent_return_for_stack[];
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerators)
 enum MEM_CONTEXT
@@ -780,7 +778,7 @@ void BSScript::Internal::VirtualMachine::ReturnFromLatent(unsigned int auiStackI
             {
                 AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
                 char serrorText[1024];
-                BSsprintf(serrorText, 1024, str_Received_a_latent_return_for_stack_u_but, auiStackID);
+                BSsprintf(serrorText, 1024, "Received a latent return for stack %u, but stack is not waiting on a latent - ignoring.", auiStackID);
                 char stext[1024];
                 FormatError(kstack, serrorText, ErrorLogger::ERR_ERROR, stext, 1024);
                 rkErrorLogger.PostError<char*>(stext, ErrorLogger::ERR_ERROR);
@@ -790,7 +788,7 @@ void BSScript::Internal::VirtualMachine::ReturnFromLatent(unsigned int auiStackI
         {
             AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
             char serrorText[1024];
-            BSsprintf(serrorText, 1024, str_error_Received_a_latent_return_for_stack, auiStackID);
+            BSsprintf(serrorText, 1024, "error: Received a latent return for stack %u, but stack is no longer running - ignoring.", auiStackID);
             rkErrorLogger.PostError<char*>(serrorText, ErrorLogger::ERR_ERROR);
         }
     }

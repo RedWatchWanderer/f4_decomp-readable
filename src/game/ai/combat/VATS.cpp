@@ -6167,7 +6167,6 @@ namespace ns_VATSCameraContext_ctor {
 void UIUtils_PlayMenuSound_char(const char* soundName); // plays a UI sound by name
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* object);          // releases a reference
 
-extern const char str_UIVATSCameraOut[]; // "UIVATSCameraOut"
 
 // A released-on-reset reference.
 struct VATSCameraContext_ctor_Ptr
@@ -6210,7 +6209,7 @@ VATSCameraContext* VATSCameraContext::VATSCameraContext_ctor()
     if (bPlayCameraZoomSounds)
     {
         bPlayCameraZoomSounds = false;
-        UIUtils_PlayMenuSound_char(str_UIVATSCameraOut);
+        UIUtils_PlayMenuSound_char("UIVATSCameraOut");
     }
     bCalculateHitFrame = 0;
     target.Reset();

@@ -3075,7 +3075,6 @@ bool HashMap::BSTScatterTableBase_GetAtImpl_QueuedPromoteLargeReferencesTask(con
 // @f4 0x140377d90  shared/tesforms/world/BGSLargeRefData.cpp:56
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 
-extern "C" const char str_QueuedPromoteLargeReferencesTask_for_i_i[];
 
 struct Target_QueuedPromoteLargeReferencesTask_GetDescription {
     virtual void Unk00();
@@ -3155,7 +3154,7 @@ bool QueuedPromoteLargeReferencesTask_GetDescription(Owner_QueuedPromoteLargeRef
 {
     Target_QueuedPromoteLargeReferencesTask_GetDescription* target = owner->target;
     uint32_t value = target->value;
-    FormatTextBuffer(buffer, size, str_QueuedPromoteLargeReferencesTask_for_i_i, TESObjectCELL_GetDataX(target), TESObjectCELL_GetDataY(target), target->GetFormEditorID(), value);
+    FormatTextBuffer(buffer, size, "QueuedPromoteLargeReferencesTask for (%i, %i) '%s' (%08X)", TESObjectCELL_GetDataX(target), TESObjectCELL_GetDataY(target), target->GetFormEditorID(), value);
     return true;
 }
 

@@ -161,9 +161,6 @@ uint32_t BSScript_ObjectTypeInfo_GetVariableCount(ObjectTypeInfo* type);
 void BSScript_ObjectTypeInfo_GetNameForVariable(ObjectTypeInfo* type, BSFixedString* name, uint32_t index);
 bool BSScript_Variable_WriteVariable(ScriptVariable* variable, BSStorage* stream, IVMSaveLoadInterface* vm);
 
-extern "C" const char str_Failed_to_write_basic_script_data_for_s[];
-extern "C" const char str_Failed_to_write_variable_s_on_script_s_a[];
-extern "C" const char str_unknown_variable[];
 
 class ScriptObject {
 public:
@@ -216,7 +213,7 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
         {
             CachedString_BSFixedString_ctor typeName;
             BSScript_Object_pHandlePolicy->ConvertHandleToString(handle, &typeName.str);
-            FormatTextBuffer(serrorText, 0x400, str_Failed_to_write_basic_script_data_for_s, BSFixedString_QString(&type->sName), BSFixedString_QString(&typeName.str));
+            FormatTextBuffer(serrorText, 0x400, "Failed to write basic script data for %s attached to %s", BSFixedString_QString(&type->sName), BSFixedString_QString(&typeName.str));
             ErrorText error(serrorText);
             akVM->PostCachedErrorToLogger(error, 2);
         }
@@ -231,9 +228,9 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
             if (!result) {
                 CachedString_BSFixedString_ctor typeName;
                 BSScript_Object_pHandlePolicy->ConvertHandleToString(handle, &typeName.str);
-                BSFixedString varName(str_unknown_variable);
+                BSFixedString varName("<unknown variable>");
                 BSScript_ObjectTypeInfo_GetNameForVariable(type, &varName, i);
-                FormatTextBuffer(serrorText, 0x400, str_Failed_to_write_variable_s_on_script_s_a, BSFixedString_QString(&varName), BSFixedString_QString(&type->sName), BSFixedString_QString(&typeName.str));
+                FormatTextBuffer(serrorText, 0x400, "Failed to write variable %s on script %s attached to %s to save game", BSFixedString_QString(&varName), BSFixedString_QString(&type->sName), BSFixedString_QString(&typeName.str));
                 ErrorText error(serrorText);
                 akVM->PostCachedErrorToLogger(error, 2);
             }
@@ -304,7 +301,6 @@ public:
     bool UseStreamBuffer;           // +0x18
 };
 
-extern const char str_empty[];
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 void atexit_BSFixedString_QEmptyString_empty();
@@ -356,7 +352,7 @@ bool Object::SaveEmptyObject(BSStorage& arkStorage, const IVMSaveLoadInterface& 
     if (arkStorage.Write(false) == BSStorageDefs::kSuccess) {
         if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+            new (&BSFixedString_QEmptyString_empty) BSFixedString("");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         unsigned int uiZero = 0;

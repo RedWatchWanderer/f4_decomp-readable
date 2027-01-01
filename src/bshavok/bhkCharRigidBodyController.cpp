@@ -552,9 +552,7 @@ struct StackObj30
 };
 
 extern int hkMonitorStream_m_instance;
-extern unsigned char str_TtbhkCharRigidBodyController_BetweenPhys[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-extern unsigned char str_Et[];
 extern "C" void* (*imp_TlsGetValue)(int);
 void bhkCharRigidBodyController_PostCollide(void*, void*, void*, void*, void*);
 void* hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve(void*, void*, void*, void*);
@@ -566,7 +564,7 @@ void bhkCharRigidBodyController::BetweenPhysicsCollideAndSolve(void* arCollideOu
     if (result->m8 < result->m18)
     {
         Object2* h = result->m8;
-        result->m8->m0 = (const char*)str_TtbhkCharRigidBodyController_BetweenPhys;
+        result->m8->m0 = "TtbhkCharRigidBodyController-BetweenPhysicsCollideAndSolve";
         h->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&h->m10;
     }
@@ -595,7 +593,7 @@ void bhkCharRigidBodyController::BetweenPhysicsCollideAndSolve(void* arCollideOu
     if (result->m8 < result->m18)
     {
         Object2* value10 = result->m8;
-        result->m8->m0 = (const char*)str_Et;
+        result->m8->m0 = "Et";
         value10->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value10->m10;
     }

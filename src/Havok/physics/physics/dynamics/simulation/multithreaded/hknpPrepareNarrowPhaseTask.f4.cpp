@@ -14,7 +14,6 @@
 // @f4 0x1418f9660  Havok/physics/physics/dynamics/simulation/multithreaded/hknpPrepareNarrowPhaseTask.cpp:31
 extern unsigned long hkThreadNumber;
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 struct TimerRecord
 {
@@ -177,14 +176,14 @@ void hknpPrepareNarrowPhaseTask::process()
     void *memory = hkMemoryRouter::getInstance().heap().blockAlloc(0x160);
     simulation->m_solverData =
         memory ? new (memory) hknpSolverData(thread, thread.persistent, thread.temp, numThreads, cells, links) : 0;
-    monitor->timer(str_Et);
+    monitor->timer("Et");
     thread.range.begin(thread.commands->writer);
     monitor->timer("TtSortNewCaches");
     hknpCollisionCacheManager *manager = world->m_collisionCacheManager;
     hknpCollisionCacheManager_sortNewCaches(manager, thread);
     hknpThreadSafetyCheck_acquireReadAccess(&world->access);
     hknpThreadSafetyCheck_releaseReadAccess(&world->access);
-    monitor->timer(str_Et);
+    monitor->timer("Et");
     LinkedRange &range = thread.range;
     hkBlockStreamBase_Range_setEndPoint(&range, &thread.commands->writer);
     StreamWriter &writer = thread.commands->writer;
@@ -214,10 +213,10 @@ void hknpPrepareNarrowPhaseTask::process()
     hknpNarrowPhaseTask_init(simulation->m_2ndRoundNarrowPhaseTask, *context, simulation->m_solverData, *manager, false);
     cursor = monitor->end;
     cap = monitor->limit;
-    monitor->timerAt(str_Et, cursor, cap);
+    monitor->timerAt("Et", cursor, cap);
     if (id > 0)
     {
-        monitor->timerAt(str_Et, monitor->end, cap);
-        monitor->timer(str_Et);
+        monitor->timerAt("Et", monitor->end, cap);
+        monitor->timer("Et");
     }
 }

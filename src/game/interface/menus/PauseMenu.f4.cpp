@@ -699,7 +699,6 @@ extern BSFixedString TogglePauseFS;
 extern bool bSaveGameOnQuitToMainMenu_uValue_str;
 extern bool bQuitConfirmed;
 extern int BSGraphics_gState_TaaDisableCounter;
-extern const char str_empty[];
 extern const void *NoExitSaveQuitConfirmCallBack_vftable[];
 extern const void *NoExitSaveQuitToDesktopConfirmCallBack_vftable[];
 extern const void *nsPauseMenu_UserDisengagedCallback_vftable[];
@@ -816,12 +815,12 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
           if (!NoProfileSelected) {
             void *storage = operator_new(16);
  PauseCallback *cb = storage ? MakeCallback(storage, NoExitSaveQuitConfirmCallBack_vftable) : 0;
-            MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$sNoExitSaveQuitConfirm",
+            MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", "$sNoExitSaveQuitConfirm",
                           (IMessageBoxCallback *)cb, WARN_MENUS, false, false);
           } else {
             void *storage = operator_new(16);
  PauseCallback *cb = storage ? MakeCallback(storage, NoExitSaveQuitConfirmCallBack_vftable) : 0;
-            MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$sNoExitSaveQuit",
+            MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", "$sNoExitSaveQuit",
                           (IMessageBoxCallback *)cb, WARN_MENUS, false);
           }
           menuObj.Invoke("ReturnToMainState", 0, 0, 0);
@@ -842,7 +841,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
             !BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager) && !bQuitConfirmed) {
           void *storage = operator_new(16);
  PauseCallback *cb = storage ? MakeCallback(storage, NoExitSaveQuitToDesktopConfirmCallBack_vftable) : 0;
-          MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty,
+          MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "",
                         "$sNoExitSaveQuitToDesktopConfirm",
                         (IMessageBoxCallback *)cb, WARN_MENUS, false, false);
           menuObj.Invoke("ReturnToMainState", 0, 0, 0);
@@ -860,7 +859,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
         NoProfileSelected = true;
         void *storage = operator_new(16);
  PauseCallback *cb = storage ? MakeCallback(storage, nsPauseMenu_UserDisengagedCallback_vftable) : 0;
-        MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$NoProfileSelected",
+        MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", "$NoProfileSelected",
                       (IMessageBoxCallback *)cb, WARN_SAVELOAD, false);
       }
     }

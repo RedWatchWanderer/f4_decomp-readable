@@ -576,7 +576,6 @@ class BSPathing
 extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
 // The error reported when no navmesh path joins start and goal.
-extern const char str_BuildNavMeshInfoPath_returning_only_1_Vi[];
 void IPathBuilderTracker_Error(IPathBuilderTracker* apTracker, const char* apFormatString, ...);  // IPathBuilderTracker::Error
 
 
@@ -669,7 +668,7 @@ bool BSPathBuilder::BuildNavMeshInfoPath(const BSNavmeshInfo* apStartMesh, const
     }
     else if (infoPath.Infos.QSize() == 1 && !bResult)
     {
-        IPathBuilderTracker_Error(&QPathBuilderTracker(), str_BuildNavMeshInfoPath_returning_only_1_Vi);
+        IPathBuilderTracker_Error(&QPathBuilderTracker(), "BuildNavMeshInfoPath returning only 1 VirtualNode - May need to refinalize navmesh if failing to path through a door");
     }
 
     return bResult;

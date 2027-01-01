@@ -90,10 +90,6 @@ extern const char* ArchiveManager_sArchiveInvalidationFile;
 extern const char* ArchiveManager_sMasterArchiveList;
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" const char str_empty[];
-extern "C" const char str_r[];
-extern "C" const char str_empty_24[];
-extern "C" const char str_empty_14[];
 
 void     MemoryManager_UpdateInitState(MemoryManager* heap, int* initState);
 int      FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
@@ -129,9 +125,9 @@ bool ArchiveManager::OpenMasterArchives()
         char* list = (char*)MemoryManager_Instance_cbuffer.Allocate(0x8000, 0, false);
         strcpy_s(list, 0x8000, ArchiveManager_sMasterArchiveList);
         char pPluginsTxtPath[0x104];
-        FormatTextBuffer(pPluginsTxtPath, 0x104, "%sPlugins.txt", str_empty);
+        FormatTextBuffer(pPluginsTxtPath, 0x104, "%sPlugins.txt", "");
         FILE* pPlugins = 0;
-        fopen_s(&pPlugins, pPluginsTxtPath, str_r);
+        fopen_s(&pPlugins, pPluginsTxtPath, "r");
         if (pPlugins && !feof(pPlugins)) {
             do {
                 char pPlugName[0x104];
@@ -151,7 +147,7 @@ bool ArchiveManager::OpenMasterArchives()
                         if (_access(pPlugArchivePath, 0) != -1) {
                             if (list[strlen(list) - 2] == '\n')
                                 list[strlen(list) - 2] = 0;
-                            strcat_s(list, 0x104, str_empty_24);
+                            strcat_s(list, 0x104, ", ");
                             strcat_s(list, 0x104, pPlugName);
                         }
                     }
@@ -160,7 +156,7 @@ bool ArchiveManager::OpenMasterArchives()
         }
         char* start = list;
         char* pstring = list;
-        strtok_s(list, str_empty_14, &list);
+        strtok_s(list, ",", &list);
         while (*pstring) {
             while (*pstring == ' ' || (uint8_t)(*pstring - 9) <= 1)
                 ++pstring;
@@ -178,7 +174,7 @@ bool ArchiveManager::OpenMasterArchives()
                 bResult = false;
             }
             pstring = list;
-            strtok_s(list, str_empty_14, &list);
+            strtok_s(list, ",", &list);
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

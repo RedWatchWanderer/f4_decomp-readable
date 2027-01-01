@@ -1460,7 +1460,6 @@ uint64_t Actor_SetSelectedSpell(uint64_t, uint32_t, uint64_t);
 uint64_t UIUtils_PlayMenuSound_char(uint64_t);
 
 extern uint64_t TESObjectREFR_pPlayerRefr;
-extern unsigned char str_UIMagicSelect[];
 
 void ActorEquipManager_DoEquip_SpellItem_MagicEquipParams(uint64_t self, uint64_t apEquipper, uint64_t apSpell, uint64_t arParams)
 {
@@ -1472,7 +1471,7 @@ void ActorEquipManager_DoEquip_SpellItem_MagicEquipParams(uint64_t self, uint64_
                 Actor_SetSelectedSpell(apEquipper, static_cast<uint32_t>(callResult371), apSpell);
                 const uint64_t value551 = TESObjectREFR_pPlayerRefr;
                 if (!(apEquipper != value551)) {
-                    UIUtils_PlayMenuSound_char(reinterpret_cast<uintptr_t>(str_UIMagicSelect));
+                    UIUtils_PlayMenuSound_char(reinterpret_cast<uintptr_t>("UIMagicSelect"));
                 }
             }
         }

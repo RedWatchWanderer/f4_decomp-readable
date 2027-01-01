@@ -204,8 +204,6 @@ extern void (*hkpPointToPathConstraintDataTypeInfo_m_finishLoadedObjectFunction)
 extern void (*hkpPointToPathConstraintDataTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkpPointToPathConstraintDataTypeInfo_m_vtable;
 extern unsigned __int64 hkpPointToPathConstraintDataTypeInfo_m_size;
-extern char str_hkpPointToPathConstraintData[];
-extern char str_hkpPointToPathConstraintData_2[];
 void* getVtablehkpPointToPathConstraintData();
 void finishLoadedObjecthkpPointToPathConstraintData();
 void cleanupLoadedObjecthkpPointToPathConstraintData();
@@ -213,8 +211,8 @@ void cleanupLoadedObjecthkpPointToPathConstraintData();
 void init_hkpPointToPathConstraintDataTypeInfo()
 {
 	void* pResult = getVtablehkpPointToPathConstraintData();
-	hkpPointToPathConstraintDataTypeInfo = str_hkpPointToPathConstraintData;
-	hkpPointToPathConstraintDataTypeInfo_m_scopedName = str_hkpPointToPathConstraintData_2;
+	hkpPointToPathConstraintDataTypeInfo = "hkpPointToPathConstraintData";
+	hkpPointToPathConstraintDataTypeInfo_m_scopedName = "!hkpPointToPathConstraintData";
 	hkpPointToPathConstraintDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpPointToPathConstraintData;
 	hkpPointToPathConstraintDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpPointToPathConstraintData;
 	hkpPointToPathConstraintDataTypeInfo_m_vtable = pResult;

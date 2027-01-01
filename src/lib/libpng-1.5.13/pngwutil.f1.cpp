@@ -78,7 +78,6 @@ int deflateEnd_2(ZStream* stream);
 int deflateInit2_2(ZStream* stream, int level, int method, int windowBits, int memLevel, int strategy, const char* version, int streamSize);
 char* png_safecat(char* buffer, size_t capacity, char* end, const char* text);
 void __declspec(noreturn) png_error(DeflateCompressor* compressor, const char* message);
-extern const char str_end[];
 namespace alt {
 void png_error(DeflateCompressor*, const char*);
 }
@@ -93,7 +92,7 @@ void png_zlib_claim(DeflateCompressor* compressor, int mode) {
     if (state != static_cast<uint32_t>(mode)) {
         if (state != 0) {
             result = deflateEnd_2(&compressor->stream);
-            context = str_end;
+            context = "end";
             compressor->state = 0;
         }
         if (result == 0) {

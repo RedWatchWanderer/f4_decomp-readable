@@ -414,7 +414,6 @@ void hkbInternal_hks_CodeGenerator_onFunctionArgumentsListEnd(uint64_t self)
 
 // @f4 0x141a243c0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:860
 namespace ns_hkbInternal_hks_CodeGenerator_onFunctionBodystatStart {
-extern uint8_t str_self[];
 extern void hkbInternal_hks_CodeGenerator_FunctionGenerationState_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkbInternal_hks_CodeGenerator_FunctionGenerationState_pushConstantsHash(uint64_t);
 extern uint64_t hkbInternal_hks_CodeGenerator_getTopFun(uint64_t);
@@ -439,7 +438,7 @@ void hkbInternal_hks_CodeGenerator_onFunctionBodystatStart(int64_t self,int need
   value1 = hkbInternal_hks_CodeGenerator_getTopFun((uint64_t)(self));
   hkbInternal_hks_CodeGenerator_FunctionGenerationState_pushConstantsHash((uint64_t)(value1));
   if (needsSelf != 0) {
-    hkbInternal_hks_CodeGenerator_createLocalVariable_char((uint64_t)(self), (uint64_t)(str_self), (uint64_t)(0), (uint32_t)(0xffffffff), (uint64_t)(0));
+    hkbInternal_hks_CodeGenerator_createLocalVariable_char((uint64_t)(self), (uint64_t)("self"), (uint64_t)(0), (uint32_t)(0xffffffff), (uint64_t)(0));
     hkbInternal_hks_CodeGenerator_updateBlockVars((uint64_t)(self), (uint64_t)(1));
   }
   return;
@@ -1104,8 +1103,6 @@ void CodeGenerator::onExpressionString(InternString* str)
 namespace ns_hkbInternal_hks_CodeGenerator_onExpressionIntLiteral {
 extern uint64_t hkbInternal_hks_NilValue;
 extern uint64_t hkbInternal_hks_NilValue_v_cClosure;
-extern char str_int_literals_not_enabled_in_compiler_opt;
-extern char str_60_bit_literal_not_supported_without_HKS;
 
 void hkbInternal_hks_CodeGenerator_checkCondition(void* object, uint32_t mask, const char* name);
 void hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal(void* object, const char* name);
@@ -1176,14 +1173,14 @@ void hkbInternal::hks::CodeGenerator::onExpressionIntLiteral(unsigned __int64 n,
 
     if (tid == 0x400020)
     {
-        hkbInternal_hks_CodeGenerator_checkCondition(owner, owner->options & 1, (const char*)&str_int_literals_not_enabled_in_compiler_opt);
+        hkbInternal_hks_CodeGenerator_checkCondition(owner, owner->options & 1, "int literals not enabled in compiler options");
         *(uint64_t*)&ko[1] = (uint64_t)object;
         *(uint32_t*)&ko[0] = 2;
     }
     else if (tid == 0x400021)
     {
-        hkbInternal_hks_CodeGenerator_checkCondition(owner, owner->options & 2, (const char*)&str_int_literals_not_enabled_in_compiler_opt);
-        hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal(owner, (const char*)&str_60_bit_literal_not_supported_without_HKS);
+        hkbInternal_hks_CodeGenerator_checkCondition(owner, owner->options & 2, "int literals not enabled in compiler options");
+        hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal(owner, "60-bit literal not supported without HKS_UI64API");
     }
 
     void* stack = hkbInternal_hks_CodeGenerator_getExpStack(owner);
@@ -2583,7 +2580,6 @@ void hkbInternal_hks_CodeGenerator_onConditionalEnd(uint64_t self)
 
 // @f4 0x141a25b80  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator_struct.cpp:838
 extern uint64_t hkbInternal_hks_s_compilerTypeName_2[];
-extern uint8_t str_Only_number_is_allowed_as_a_type_for_num;
 
 void hkbInternal_hks_CodeGenerator_resolveTypeDecoration(void* self, void* arg, int* outIndex, void* outValue);
 void hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal_2(void* self, void* name, void* value);
@@ -2597,7 +2593,7 @@ void hkbInternal_hks_CodeGenerator_onForNumericIteratorTyped(void* self, void* a
 
     int idx = index;
     if ((uint32_t)(idx + 1) > 1 && idx != 3)
-        hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal_2(self, &str_Only_number_is_allowed_as_a_type_for_num, reinterpret_cast<void**>(hkbInternal_hks_s_compilerTypeName_2)[idx]);
+        hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal_2(self, "Only 'number' is allowed as a type for numeric FOR iterator. Got '%s'", reinterpret_cast<void**>(hkbInternal_hks_s_compilerTypeName_2)[idx]);
 
     hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(self, arg, 3, idx, (void*)outValue);
 }
@@ -2792,8 +2788,6 @@ namespace hkbInternal
 	struct lua_State;
 	enum HksObjectType { TANY = 0, TTABLE = 5 };
 
-	extern const char str_Invalid_type_name_s_for_meta_slot_Must_b[];
-	extern const char str_Undefined_structure_type_s_in_slot_defin[];
 
 	namespace hks
 	{
@@ -2846,7 +2840,7 @@ namespace hkbInternal
 				if (type == ::hkbInternal::TANY)
 					type = TANY;
 				else if (type != TTABLE)
-					signalError(str_Invalid_type_name_s_for_meta_slot_Must_b, typeName);
+					signalError("Invalid type name '%s' for meta slot. Must be a object/table/structure name.", typeName);
 				m_currentProto.enableMeta(type);
 			} else {
 				const StructProto* proto = StructUtil::findProto(m_state, typeName);
@@ -2854,7 +2848,7 @@ namespace hkbInternal
 					if (typeName == m_currentProto.m_name)
 						proto = &m_currentProto;
 					else
-						signalError(str_Undefined_structure_type_s_in_slot_defin, typeName);
+						signalError("Undefined structure type '%s' in slot definition.", typeName);
 				}
 				m_currentProto.enableMeta(proto);
 			}
@@ -2991,7 +2985,6 @@ void hkbInternal_hks_CodeGenerator_onDefstructEnd(int64_t self)
 
 // @f4 0x141a26190  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator_struct.cpp:204
 namespace ns_hkbInternal_hks_CodeGenerator_onMkStructStart {
-extern char str_Attempt_to_reference_an_undefined_struct[];
 
 void* hkbInternal_hks_StructUtil_findProto_InternString(void* object);
 void hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal(void* self, const char* name, void* arg);
@@ -3015,7 +3008,7 @@ void hkbInternal_hks_CodeGenerator_onMkStructStart(CodeGenerator* self, void* st
 
     void* result = hkbInternal_hks_StructUtil_findProto_InternString(self->unk10);
     if (result == 0)
-        hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal(self, str_Attempt_to_reference_an_undefined_struct, structName);
+        hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal(self, "Attempt to reference an undefined structure '%s'.", structName);
 
     self->unk9318 = result;
 }
@@ -4747,8 +4740,6 @@ protected:
     StructAssignmentType checkSlotAssign(InternString* slotName, const ExpDescription& val, StructResolutionChain& chain);
 };
 
-extern const char str_Attempt_to_assign_a_value_of_invalid_typ[];
-extern const char str_Attempt_to_assign_an_instance_of_s_to_sl[];
 
 // src: PC_PDB_2019 0x141a276c0
 CodeGenerator::StructAssignmentType CodeGenerator::checkSlotAssign(
@@ -4793,14 +4784,14 @@ CodeGenerator::StructAssignmentType CodeGenerator::checkSlotAssign(
         return static_cast<StructAssignmentType>(type + 3);
 
     if (chain.m_resultType != type)
-        signalError(str_Attempt_to_assign_a_value_of_invalid_typ, slotName, chain.m_resultType);
+        signalError("Attempt to assign a value of invalid type to slot '%s' (expected '%s').", slotName, chain.m_resultType);
 
     if (proto == chain.m_resultProto)
         return ASSIGN_POSSIBLE;
 
     InternString* foundName = proto->m_name;
     InternString* expectedName = chain.m_resultProto->m_name;
-    signalError(str_Attempt_to_assign_an_instance_of_s_to_sl, foundName, slotName, expectedName);
+    signalError("Attempt to assign an instance of '%s' to slot '%s' (expected '%s').", foundName, slotName, expectedName);
     return ASSIGN_POSSIBLE;
 }
 
@@ -4901,7 +4892,6 @@ protected:
     StructAssignmentType checkSlotAssign(InternString*, const ExpDescription&, StructResolutionChain&);
     StructAssignmentType checkStructSlotConstruct(const StructProto*, const ExpDescription&, const ExpDescription&, StructResolutionChain&);
 };
-extern const char str_Attempt_to_assign_slot_s_on_instances_of[], str_Attempt_to_assign_to_non_string_indexes[], str_Attempt_to_assign_to_number_indexes_on_i[];
 
 // src: PC_PDB_2019 0x141a27800
 CodeGenerator::StructAssignmentType CodeGenerator::checkStructSlotConstruct(
@@ -4926,12 +4916,12 @@ CodeGenerator::StructAssignmentType CodeGenerator::checkStructSlotConstruct(
             }
             if (proto->m_hasBacking)
                 return DynamicAssignment;
-            signalError(str_Attempt_to_assign_slot_s_on_instances_of, key.string, proto->m_name);
+            signalError("Attempt to assign slot '%s' on instances of '%s is not allowed.", key.string, proto->m_name);
             break;
         } else {
             if (proto->m_hasBacking)
                 return DynamicAssignment;
-            signalError(str_Attempt_to_assign_to_non_string_indexes, proto->m_name);
+            signalError("Attempt to assign to non-string indexes on instances of structure '%s' is not allowed.", proto->m_name);
             break;
         }
     }
@@ -4940,14 +4930,14 @@ CodeGenerator::StructAssignmentType CodeGenerator::checkStructSlotConstruct(
     case NumberLiteral:
         if (proto->m_hasBacking)
             return DynamicAssignment;
-        signalError(str_Attempt_to_assign_to_number_indexes_on_i, proto->m_name);
+        signalError("Attempt to assign to number indexes on instances of structure '%s' is not allowed.", proto->m_name);
         break;
     case Call:
     case VarArg:
         if (indexExp.m_inferredType != String && indexExp.m_inferredType != Unknown) {
             if (proto->m_hasBacking)
                 return DynamicAssignment;
-            signalError(str_Attempt_to_assign_to_non_string_indexes, proto->m_name);
+            signalError("Attempt to assign to non-string indexes on instances of structure '%s' is not allowed.", proto->m_name);
             break;
         }
         return UnresolvedAssignment;
@@ -4982,7 +4972,6 @@ public:
 protected:
   void signalError(const char* fmt, InternString* a, InternString* b);
 };
-extern const char str_Attempt_to_assign_slot_s_on_instances_of[];
 void CodeGenerator::checkConstructorSlotAssign(const StructProto* proto, InternString* slotName)
 {
   if (m_flag == 0 || !proto) return;
@@ -4992,7 +4981,7 @@ void CodeGenerator::checkConstructorSlotAssign(const StructProto* proto, InternS
   }
   if (found) return;
   if (proto->m_hasBacking != 0) return;
-  signalError(str_Attempt_to_assign_slot_s_on_instances_of, slotName, proto->m_name);
+  signalError("Attempt to assign slot '%s' on instances of '%s is not allowed.", slotName, proto->m_name);
 }
 }
 }
@@ -6193,7 +6182,6 @@ protected:
     void flushList(unsigned int baseRegister, unsigned int numElements, int elemsToStore);
 };
 
-extern const char str_Attempt_to_initialize_a_table_with_too_m[];
 
 // src: PC_PDB_2019 0x141a285d0
 void CodeGenerator::flushList(unsigned int baseRegister, unsigned int numElements, int elemsToStore)
@@ -6209,7 +6197,7 @@ void CodeGenerator::flushList(unsigned int baseRegister, unsigned int numElement
     else
     {
         if (block >= 0x1ffff)
-            signalError(str_Attempt_to_initialize_a_table_with_too_m);
+            signalError("Attempt to initialize a table with too many array literals. Please split into multiple statements.");
         appendCodeABC(OP_SETLIST, baseRegister, count, 0);
         appendCodeABx(OP_EXTRAARG, 0, block);
     }
@@ -7743,7 +7731,6 @@ struct FunctionGenerationState;
 
 FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(void* self);
 void hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal(void* self, const char* message);
-extern const char str_Function_or_expression_requires_too_many[];
 
 namespace hkbInternal {
 namespace hks {
@@ -7764,7 +7751,7 @@ unsigned int hkbInternal::hks::CodeGenerator::checkStackGrownBy(unsigned int cou
     if (grown > *(unsigned int*)((char*)hkbInternal_hks_CodeGenerator_getTopFun(this) + 0xc48))
     {
         if (grown >= 0xc8)
-            hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal(this, str_Function_or_expression_requires_too_many);
+            hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal(this, "Function or expression requires too many registers (too complex).");
         *(unsigned int*)((char*)hkbInternal_hks_CodeGenerator_getTopFun(this) + 0xc48) = grown;
     }
     return grown;
@@ -9145,7 +9132,6 @@ int CodeGenerator::fixExpressionForAssignment(unsigned numAssignments, unsigned 
 
 // @f4 0x141a2ac70  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1640
 namespace ns_hkbInternal_hks_CodeGenerator_storeVariable {
-extern char str_Cannot_resolve_slot_s_in_instance_of_s_f[];
 
 namespace hkbInternal
 {
@@ -9584,7 +9570,7 @@ void CodeGenerator::storeVariable(ExpDescription& var, ExpDescription& exp)
             }
             else
             {
-                signalError(str_Cannot_resolve_slot_s_in_instance_of_s_f, key.v.str, var.m_data.d.m_proto->m_name);
+                signalError("Cannot resolve slot '%s' in instance of '%s' for assignment.", key.v.str, var.m_data.d.m_proto->m_name);
             }
         }
         else
@@ -13349,7 +13335,6 @@ HashTable* GetCurrentCallingEvironment(lua_State* s) {
 
 // @f4 0x141a2de10  Havok/script/vm/virtualmachine/vm-core.cpp:1558
 namespace ns_hkbInternal_hks_vm_resume {
-extern const char str_C_stack_overflow_too_many_d_nested_C_fun[];
 
 namespace hkbInternal {
 
@@ -13543,7 +13528,7 @@ void vm_resume(lua_State* s, void* nargs, int, const hksInstruction*)
                 s->m_callStack.growApiStack(s, 20);
             int (*function)(lua_State*) = closure->m_function;
             if (++s->m_numberOfCCalls > 0x80)
-                hksi_luaL_error(s, str_C_stack_overflow_too_many_d_nested_C_fun, 0x80);
+                hksi_luaL_error(s, "C stack overflow: too many (%d) nested C function calls.\n", 0x80);
             int nresults = function(s);
             --s->m_numberOfCCalls;
             if (nresults == HKS_YIELD) {
@@ -14313,9 +14298,6 @@ void hkbInternal_hks_optimize_method(uint64_t s,int64_t m)
 
 // @f4 0x141a2e8a0  Havok/script/vm/virtualmachine/compiler/compilerinterface.cpp:216
 namespace ns_hkbInternal_hks_CompilerFunc {
-extern const char str_Attempting_to_load_bytecode_in_shared_mo[];
-extern const char str_Only_inplace_referenced_bytecode_may_be[];
-extern const char str_Attempt_to_load_source_code_into_a_secur[];
 
 namespace hkbInternal {
 
@@ -14587,13 +14569,13 @@ void CompilerFunc(lua_State* s, CompilerFuncArg* arg, int, const hksInstruction*
         const HksBytecodeSharingMode mode = s->global->bytecodeSharingMode;
         if (mode == HKS_BYTECODE_SHARING_OFF) {
             if (arg->settings->bytecodeSharingMode != HKS_BYTECODE_SHARING_OFF) {
-                hksi_lua_pushlstring(s, str_Attempting_to_load_bytecode_in_shared_mo, 69);
+                hksi_lua_pushlstring(s, "Attempting to load bytecode in shared mode into non-shared lua_State.", 69);
                 hksi_hks_error(s, HKS_ERRSYNTAX);
             }
         } else if (mode == HKS_BYTECODE_SHARING_SECURE) {
             if (arg->settings->bytecodeSharingMode != HKS_BYTECODE_SHARING_ON &&
                 arg->settings->bytecodeSharingMode != HKS_BYTECODE_SHARING_SECURE) {
-                hksi_lua_pushlstring(s, str_Only_inplace_referenced_bytecode_may_be, 73);
+                hksi_lua_pushlstring(s, "Only inplace/referenced bytecode may be loaded into non-shared lua_State.", 73);
                 hksi_hks_error(s, HKS_ERRSYNTAX);
             }
         }
@@ -14612,7 +14594,7 @@ void CompilerFunc(lua_State* s, CompilerFuncArg* arg, int, const hksInstruction*
     }
 
     if (s->global->bytecodeSharingMode == HKS_BYTECODE_SHARING_SECURE) {
-        hksi_lua_pushlstring(s, str_Attempt_to_load_source_code_into_a_secur, 48);
+        hksi_lua_pushlstring(s, "Attempt to load source code into a secure state.", 48);
         hksi_hks_error(s, HKS_ERRSYNTAX);
     }
 
@@ -14870,7 +14852,6 @@ using namespace hkbInternal;
 using hkbInternal::hks::Method;
 extern hks::HksClosure *hkbInternal_hks_CallStack_getLuaFunction(hks::CallStack *, lua_State *, int);
 extern const char *hkbInternal_getLuaLocal(Method *, const hksInstruction *, int);
-extern const char str_empty[], str_empty_23[], str_local[];
 namespace {
 enum Opcode {
     OP_GETFIELD = 0,
@@ -14922,29 +14903,13 @@ enum Opcode {
 };
 }
 
-extern const char str_upvalue[]; // "upvalue"
-extern const char str_mul[]; // "__mul"
-extern const char str_pow[]; // "__pow"
-extern const char str_mod[]; // "__mod"
-extern const char str_div[]; // "__div"
-extern const char str_newindex[]; // "__newindex"
-extern const char str_metamethod[]; // "metamethod"
-extern const char str_stripped[]; // "(*stripped)"
-extern const char str_index_2[]; // "__index"
-extern const char str_field[]; // "field"
-extern const char str_add_2[]; // "__add"
-extern const char str_unm[]; // "__unm"
-extern const char str_eq[]; // "__eq"
-extern const char str_sub[]; // "__sub"
-extern const char str_method[]; // "method"
-extern const char str_global[]; // "global"
 
 namespace hkbInternal {
 // src: PC_PDB_2019 0x141a2edc0
 void getFunctionName(lua_State *s, lua_Debug *db) {
     const int level = db->callstack_level;
     db->name = 0;
-    db->namewhat = str_empty;
+    db->namewhat = "";
     if (level < 1 || db->is_tail_call) return;
     const hksInstruction *pc = s->m_callStack.getPC(s, level - 1);
     if (s->m_callStack.getTailCallDepth(level) || !s->m_callStack.isLua(s, level - 1) || !pc)
@@ -14970,53 +14935,53 @@ void getFunctionName(lua_State *s, lua_Debug *db) {
             case OP_MOVE:
                 reg = instruction.regB();
                 if (reg >= method->m_numRegisters) break;
-                db->namewhat = str_local;
+                db->namewhat = "local";
                 db->name = method->m_debug && method->m_debug->localInfo.size ?
-                    hkbInternal_getLuaLocal(method, pc + 2, reg + 1) : str_stripped;
+                    hkbInternal_getLuaLocal(method, pc + 2, reg + 1) : "(*stripped)";
                 return;
             case OP_GETUPVAL: {
                 if (method->m_debug) {
-                    db->namewhat = str_upvalue;
+                    db->namewhat = "upvalue";
                     Method::DebugInfo *debug = method->m_debug;
                     int upvalue = instruction.regB();
                     if (upvalue < int(debug->upvalInfo.size))
                         db->name = debug->upvalInfo.data[upvalue]->m_data;
                 } else {
-                    db->namewhat = str_upvalue;
-                    db->name = str_stripped;
+                    db->namewhat = "upvalue";
+                    db->name = "(*stripped)";
                 }
                 return;
             }
             case OP_GETGLOBAL: case OP_GETGLOBAL_MEM: {
                 HksObject &value = constants[instruction.constantIndex()];
                 if (value.isString()) {
-                    db->namewhat = str_global;
+                    db->namewhat = "global";
                     db->name = value.v.str->m_data;
                 }
                 return;
             }
             case OP_SELF: {
-                db->namewhat = str_method;
+                db->namewhat = "method";
                 int key = instruction.operandC();
                 if (key >= 256)
                     db->name = constants[key & 255].v.str->m_data;
                 return;
             }
             case OP_GETTABLE: case OP_GETTABLE_S: {
-                db->namewhat = str_field;
+                db->namewhat = "field";
                 int key = instruction.operandC();
                 if (key >= 256) {
                     HksObject &value = constants[key & 255];
-                    db->name = value.isString() ? value.v.str->m_data : str_empty_23;
+                    db->name = value.isString() ? value.v.str->m_data : "?";
                 }
                 return;
             }
             case OP_GETFIELD: case OP_GETFIELD_R1: {
                 int field = static_cast<unsigned char>(instruction.code >> 8);
                 HksObject &value = constants[field];
-                db->namewhat = str_field;
+                db->namewhat = "field";
                 if (value.isString()) db->name = value.v.str->m_data;
-                else db->name = str_empty_23;
+                else db->name = "?";
                 return;
             }
             }
@@ -15024,46 +14989,46 @@ void getFunctionName(lua_State *s, lua_Debug *db) {
         break;
     }
     case OP_EQ: case OP_EQ_BK:
-        db->namewhat = str_metamethod;
-        db->name = str_eq;
+        db->namewhat = "metamethod";
+        db->name = "__eq";
         break;
     case OP_ADD: case OP_ADD_BK:
-        db->namewhat = str_metamethod;
-        db->name = str_add_2;
+        db->namewhat = "metamethod";
+        db->name = "__add";
         break;
     case OP_SUB: case OP_SUB_BK:
-        db->namewhat = str_metamethod;
-        db->name = str_sub;
+        db->namewhat = "metamethod";
+        db->name = "__sub";
         break;
     case OP_MUL: case OP_MUL_BK:
-        db->namewhat = str_metamethod;
-        db->name = str_mul;
+        db->namewhat = "metamethod";
+        db->name = "__mul";
         break;
     case OP_DIV: case OP_DIV_BK:
-        db->namewhat = str_metamethod;
-        db->name = str_div;
+        db->namewhat = "metamethod";
+        db->name = "__div";
         break;
     case OP_MOD: case OP_MOD_BK:
-        db->namewhat = str_metamethod;
-        db->name = str_mod;
+        db->namewhat = "metamethod";
+        db->name = "__mod";
         break;
     case OP_POW: case OP_POW_BK:
-        db->namewhat = str_metamethod;
-        db->name = str_pow;
+        db->namewhat = "metamethod";
+        db->name = "__pow";
         break;
     case OP_UNM:
-        db->namewhat = str_metamethod;
-        db->name = str_unm;
+        db->namewhat = "metamethod";
+        db->name = "__unm";
         break;
     case OP_GETFIELD: case OP_GETGLOBAL: case OP_SELF: case OP_GETTABLE_S:
     case OP_GETTABLE_N: case OP_GETTABLE: case OP_GETFIELD_R1: case OP_GETFIELD_MM: case OP_GETGLOBAL_MEM:
-        db->namewhat = str_metamethod;
-        db->name = str_index_2;
+        db->namewhat = "metamethod";
+        db->name = "__index";
         break;
     case OP_SETFIELD: case OP_SETTABLE_S: case OP_SETTABLE_S_BK: case OP_SETTABLE_N:
     case OP_SETTABLE_N_BK: case OP_SETTABLE: case OP_SETTABLE_BK: case OP_SETGLOBAL: case OP_SETFIELD_R1:
-        db->namewhat = str_metamethod;
-        db->name = str_newindex;
+        db->namewhat = "metamethod";
+        db->name = "__newindex";
         break;
     }
 }
@@ -15554,7 +15519,6 @@ void hks::InstructionProfiler::destroy(lua_State* s)
 
 // @f4 0x141a2f970  Havok/script/vm/virtualmachine/profile/InstructionProfiler.cpp:279
 namespace ns_hkbInternal_hks_InstructionProfiler_dump {
-extern char str_Instruction_profile[];
 extern int hkbInternal_hks_freq_comparison(const void* a, const void* b);
 
 namespace hkbInternal
@@ -15583,7 +15547,7 @@ public:
 
 void InstructionProfiler::dump(lua_State* s, void (*log)(lua_State*, const char*, ...))
 {
-    log(s, str_Instruction_profile);
+    log(s, "Instruction profile:\n");
 
     OpcodeProfiler* sorted[92];
     for (int i = 0; i < 92; ++i)
@@ -16062,8 +16026,6 @@ struct lua_State
 
 struct HksInstruction;
 
-extern "C" char str_operator_s_is_not_supported_for_s_s_s[0x30];
-extern "C" char str_operator_s_is_not_supported_for_s_s[0x28];
 
 inline bool hasValue(HksObject aValue) { return ((unsigned int)aValue.mWord0 & 0xf) != 0; }
 
@@ -16092,12 +16054,12 @@ void hkbInternal_hks_callBinaryHandler(lua_State* s, const HksObject* bv, const 
             {
                 const char* rightType = hkbInternal_hksi_lua_typename(L, (unsigned int)right->mWord0 & 0xf);
                 const char* leftType = hkbInternal_hksi_lua_typename(L, (unsigned int)left->mWord0 & 0xf);
-                hkbInternal_hksi_luaL_error(L, str_operator_s_is_not_supported_for_s_s_s, op, leftType, op, rightType);
+                hkbInternal_hksi_luaL_error(L, "operator %s is not supported for %s %s %s", op, leftType, op, rightType);
             }
             else
             {
                 const char* leftType = hkbInternal_hksi_lua_typename(L, (unsigned int)left->mWord0 & 0xf);
-                hkbInternal_hksi_luaL_error(L, str_operator_s_is_not_supported_for_s_s, op, op, leftType);
+                hkbInternal_hksi_luaL_error(L, "operator %s is not supported for %s %s", op, op, leftType);
             }
         }
     }
@@ -19953,7 +19915,6 @@ const char* hksi_lua_typename(lua_State*, int);
 int hksi_luaL_error(lua_State*, const char*, ...);
 void hksi_lua_call(lua_State*, int, int);
 
-extern "C" const char str_Error_saving_s_it_has_a_false_persist_va[];
 
 // @f4-second-body 0x141a540c0
 inline int hksi_lua_type(lua_State* s, int index)
@@ -20272,7 +20233,7 @@ void Serializer::persistTop()
         if (isBoolean && !hksi_lua_toboolean(m_state, -1))
         {
             lua_State* state = m_state;
-            hksi_luaL_error(state, str_Error_saving_s_it_has_a_false_persist_va, hksi_lua_typename(state, hksi_lua_type(state, -2)));
+            hksi_luaL_error(state, "Error saving %s, it has a 'false' __persist value.", hksi_lua_typename(state, hksi_lua_type(state, -2)));
         }
         if (hksi_lua_isfunction(m_state, -1))
         {
@@ -20877,7 +20838,6 @@ struct Serializer {
     void persistMethod();
 };
 
-extern const char str_Error_saving_lua_function[];
 
 void* hkbInternal_hks_Serializer_getReference(Serializer* context, LuaFunction* function,
                     HksObject* slot, lua_State* state);
@@ -20909,7 +20869,7 @@ void Serializer::persistMethod()
         tag = 0x11;
         hkbInternal_hks_Serializer_write(this, codePtr, 4);
         if (hkbInternal_hksi_lua_dump(this->state, unk10, unk20) != 0)
-            hkbInternal_hksi_luaL_error(this->state, str_Error_saving_lua_function);
+            hkbInternal_hksi_luaL_error(this->state, "Error saving lua function");
     }
 }
 }   // namespace ns_hkbInternal_hks_Serializer_persistMethod
@@ -20951,7 +20911,6 @@ private:
 }   // namespace hks
 }   // namespace hkbInternal
 
-extern "C" const char str_Cannot_save_a_C_function_The_function_ad[];
 
 namespace hkbInternal {
 
@@ -21011,7 +20970,7 @@ void Serializer::persistFunction()
 {
     if (hksi_lua_iscfunction(state)) {
         HksClosure* closure = state->top[-1].value.function;
-        hksi_luaL_error(state, str_Cannot_save_a_C_function_The_function_ad, closure->proto);
+        hksi_luaL_error(state, "Cannot save a C function. The function address is 0x%p (use the map file to find the function)", closure->proto);
     }
 
     persistMethod();
@@ -21605,7 +21564,6 @@ struct Serializer {
     void createPersistReference();
 };
 
-extern const char str_A_reference_to_s_already_exists[];
 
 extern "C" void* hkbInternal_hks_Serializer_getReference(Serializer* context);
 extern "C" char* hkbInternal_hks_obj_tolstring(lua_State* store, HksObject* record, int flag);
@@ -21620,7 +21578,7 @@ void Serializer::createPersistReference()
         HksObject* current = store->current;
         HksObject* previous = (HksObject*)((char*)current - 0x10);
         char* name = (previous < store->limit) ? 0 : hkbInternal_hks_obj_tolstring(store, previous, 0);
-        hkbInternal_hksi_luaL_error(this->store, str_A_reference_to_s_already_exists, name);
+        hkbInternal_hksi_luaL_error(this->store, "A reference to %s already exists", name);
     }
 
     lua_State* store = this->store;
@@ -21906,8 +21864,6 @@ namespace hkbInternal
     }
 }
 
-extern char str_File_header_is_not_valid_Tag_is_c_c_c_c[];
-extern char str_File_was_saved_with_version_d_but_the_ru[];
 
 // src: PC_PDB_2019 0x141a345b0
 void hkbInternal::hks::Serializer::unpersist()
@@ -21922,9 +21878,9 @@ void hkbInternal::hks::Serializer::unpersist()
     read(&header, sizeof(header));
 
     if (header.tag[0] != 'K' || header.tag[1] != 'O' || header.tag[2] != 'R' || header.tag[3] != 'E')
-        hksi_luaL_error(m_state, str_File_header_is_not_valid_Tag_is_c_c_c_c, header.tag[0], header.tag[1], header.tag[2], header.tag[3]);
+        hksi_luaL_error(m_state, "File header is not valid. Tag is %c%c%c%c when it should be \"KORE\"", header.tag[0], header.tag[1], header.tag[2], header.tag[3]);
     if (header.version != 4)
-        hksi_luaL_error(m_state, str_File_was_saved_with_version_d_but_the_ru, header.version, 4);
+        hksi_luaL_error(m_state, "File was saved with version %d, but the runtime version is %d", header.version, 4);
 
     unpersistNext();
     hksi_lua_remove(m_state, 1);
@@ -25749,8 +25705,6 @@ void hkbInternal::hks::HeapVisualizer::pre(lua_State* obj)
 // @f4 0x141a36350  Havok/script/vm/virtualmachine/visitors/HeapVisualizer.cpp:151
 namespace ns_hkbInternal_hks_HeapVisualizer_pre_UserData {
 // src: PC_PDB_2019 0x141a36350
-extern const char str_size_lld_size[];
-extern const char str_object_2[];
 namespace hkbInternal {
 struct HksObject { unsigned int t; unsigned long long v; };
 namespace hks {
@@ -25772,11 +25726,11 @@ private:
 void hkbInternal_hks_HeapVisualizer_pre_UserData(HeapVisualizer* self, UserData* obj)
 {
   self->print_object_start(obj, "UserData");
-  self->write(str_size_lld_size, (obj->m_bits >> 10) - 0x20);
+  self->write("\t\t<size>%lld</size>\n", (obj->m_bits >> 10) - 0x20);
   HashTable* env = obj->m_env;
   if (env != (HashTable*)self->m_root->globals.v)
     self->print_link(env, "environment");
-  self->write(str_object_2);
+  self->write("\t</object>\n");
 }
 }
 }
@@ -25784,10 +25738,6 @@ void hkbInternal_hks_HeapVisualizer_pre_UserData(HeapVisualizer* self, UserData*
 
 // @f4 0x141a363d0  Havok/script/vm/virtualmachine/visitors/HeapVisualizer.cpp:164
 namespace ns_hkbInternal_hks_HeapVisualizer_pre_cclosure {
-extern unsigned char str_object_2[];
-extern unsigned char str_environment[];
-extern unsigned char str_c_function[];
-extern unsigned char str_upvalues_d_upvalues[];
 void hkbInternal_hks_HeapVisualizer_write(__int64, __int64);
 void hkbInternal_hks_HeapVisualizer_write(__int64, __int64, int);
 void hkbInternal_hks_HeapVisualizer_print_object_start(__int64, __int64, __int64);
@@ -25799,8 +25749,8 @@ void hkbInternal_hks_HeapVisualizer_pre_cclosure(__int64 obj, __int64 obj2)
 {
     __int64 cursor;
     unsigned int value;
-    hkbInternal_hks_HeapVisualizer_print_object_start(obj, obj2, (__int64)str_c_function);
-    hkbInternal_hks_HeapVisualizer_write(obj, (__int64)str_upvalues_d_upvalues, (int)(unsigned int)*(short*)(obj2 + 0x20));
+    hkbInternal_hks_HeapVisualizer_print_object_start(obj, obj2, (__int64)"c_function");
+    hkbInternal_hks_HeapVisualizer_write(obj, (__int64)"\t\t<upvalues>%d</upvalues>\n", (int)(unsigned int)*(short*)(obj2 + 0x20));
     unsigned int index = 0;
     if ((short)(unsigned short)index < (short)*(unsigned short*)(obj2 + 0x20)) {
         cursor = obj2 + 48;
@@ -25817,9 +25767,9 @@ void hkbInternal_hks_HeapVisualizer_pre_cclosure(__int64 obj, __int64 obj2)
     }
     __int64 value2 = *(__int64*)(obj2 + 0x18);
     if (value2 != *(__int64*)((char*)*(__int64*)(obj + 0x20) + 0x78)) {
-        hkbInternal_hks_HeapVisualizer_print_link(obj, value2, (__int64)str_environment);
+        hkbInternal_hks_HeapVisualizer_print_link(obj, value2, (__int64)"environment");
     }
-    hkbInternal_hks_HeapVisualizer_write(obj, (__int64)str_object_2);
+    hkbInternal_hks_HeapVisualizer_write(obj, (__int64)"\t</object>\n");
 }
 }   // namespace ns_hkbInternal_hks_HeapVisualizer_pre_cclosure
 
@@ -25924,14 +25874,13 @@ void hkbInternal_hks_HeapVisualizer_print_object_start(void* apArg1, void* apArg
 
 // @f4 0x141a366a0  Havok/script/vm/virtualmachine/visitors/HeapVisualizer.cpp:41
 namespace ns_hkbInternal_hks_HeapVisualizer_print_field_link {
-extern const char str_link_field_d_destination_p_weak_s[];
 
 void hkbInternal_hks_HeapVisualizer_write(void* context, const char* format, int value, void* arg, const char* boolText);
 
 void hkbInternal_hks_HeapVisualizer_print_field_link(void* context, int f, void* to, bool weak)
 {
     const char* boolText = weak ? "true" : "false";
-    hkbInternal_hks_HeapVisualizer_write(context, str_link_field_d_destination_p_weak_s, f, to, boolText);
+    hkbInternal_hks_HeapVisualizer_write(context, "\t\t<link field=\"%d\" destination=\"%p\" weak=\"%s\" />\n", f, to, boolText);
 }
 }   // namespace ns_hkbInternal_hks_HeapVisualizer_print_field_link
 
@@ -26136,7 +26085,6 @@ void hksi_prepareLError(lua_State* s, const char* fmt, const char* extraMessage,
 }
 }
 
-extern const char str_empty_12;
 
 void hkbInternal::hks::hksi_prepareLError(hkbInternal::lua_State* s, const char* fmt,
     const char* extraMessage, char* argp)
@@ -26149,7 +26097,7 @@ void hkbInternal::hks::hksi_prepareLError(hkbInternal::lua_State* s, const char*
         hkbInternal::hksi_lua_pushlstring(s, extraMessage, strlen(extraMessage));
         level = 5;
     }
-    hkbInternal::hksi_lua_pushlstring(s, &str_empty_12, 1);
+    hkbInternal::hksi_lua_pushlstring(s, "\n", 1);
     hkbInternal::hksi_hks_traceback(s, s, 0, 10);
     hkbInternal::hksi_lua_concat(s, level);
 }
@@ -26547,11 +26495,6 @@ char const* hks_obj_tolstring(lua_State*, HksObject*, unsigned __int64*);
 int luaL_argerror(lua_State*, int, char const*);
 extern "C" void hkbInternal_lua_call(lua_State*, int, int);
 extern "C" {
-extern char str_tostring[];
-extern char str_s[];
-extern char str_empty_25[];
-extern char str_empty_12[];
-extern char str_tostring_did_not_return_a_string_to_prin[];
 extern void (*const imp_printf)(char const*, ...);
 }
 
@@ -26563,7 +26506,7 @@ int base_print(lua_State* s) {
     if (count >= index) {
         do {
             HksObject key = s->globals;
-            hksi_lua_pushlstring(s, str_tostring, 8);
+            hksi_lua_pushlstring(s, "tostring", 8);
             HksObject current = *(HksObject*)(s->top - 0x10);
             HksObject value = hks_obj_getfield(s, key, current);
             unsigned char* top = s->top;
@@ -26577,16 +26520,16 @@ int base_print(lua_State* s) {
             char const* text = hks_obj_tolstring(s, (HksObject*)item, 0);
             if (!text)
                 goto argerror;
-            imp_printf(str_s, text);
+            imp_printf("%s", text);
             if (index < count)
-                imp_printf(str_empty_25);
+                imp_printf("\t");
             ++index;
         } while (index <= count);
     }
-    imp_printf(str_empty_12);
+    imp_printf("\n");
     return 0;
 argerror:
-    return luaL_argerror(s, index, str_tostring_did_not_return_a_string_to_prin);
+    return luaL_argerror(s, index, "tostring did not return a string to print");
 }
 }
 }
@@ -26802,8 +26745,6 @@ int base_setfenv(lua_State* s)
 
 // @f4 0x141a37530  Havok/script/vm/virtualmachine/lib/lib-base.cpp:128
 namespace ns_hkbInternal_hks_base_getfenv {
-extern char str_f_2;
-extern char str_no_function_environment_for_tail_call_at;
 
 struct HksObject {
     uint32_t unk00;
@@ -26953,14 +26894,14 @@ int hkbInternal::hks::base_getfenv(lua_State* s)
         hkbInternal_luaL_argcheck(s, level >= 0, 1, "level must be non-negative");
         if (!hkbInternal_lua_getstack(s, level, &db))
             return hkbInternal_luaL_error(s, "invalid level %d", level);
-        hkbInternal_lua_getinfo(s, &str_f_2, &db);
+        hkbInternal_lua_getinfo(s, "f", &db);
 
         HksObject* last = s->m_apistack_top - 1;
         if (last < s->m_apistack_base)
             goto pushResult;
         if ((last->unk00 & 0xf) != 0)
             goto pushResult;
-        return hkbInternal_luaL_error(s, &str_no_function_environment_for_tail_call_at, level);
+        return hkbInternal_luaL_error(s, "no function environment for tail call at level %d", level);
 
     noNumber:
         {
@@ -26985,7 +26926,7 @@ int hkbInternal::hks::base_getfenv(lua_State* s)
     {
         if (!hkbInternal_lua_getstack(s, 1, &db))
             return hkbInternal_luaL_error(s, "Invalid level");
-        hkbInternal_lua_getinfo(s, &str_f_2, &db);
+        hkbInternal_lua_getinfo(s, "f", &db);
     }
 
 pushResult:
@@ -27175,9 +27116,6 @@ int luaL_error(lua_State* L, const char* fmt, ...);
 int luaL_getmetafield(lua_State* L, int obj, const char* name);
 void hksL_checktable(lua_State* L, int idx);
 
-extern const char str_nil_or_table_struct_expected[];
-extern const char str_metatable[];
-extern const char str_cannot_change_the_metatable[];
 
 namespace hks {
 
@@ -27201,9 +27139,9 @@ static inline bool isnil(lua_State* L, int idx)
 int base_setmetatable(lua_State* s)
 {
     hksL_checktable(s, 1);
-    luaL_argcheck(s, istable(s, 2) || isstruct(s, 2) || isnil(s, 2), 2, str_nil_or_table_struct_expected);
-    if (luaL_getmetafield(s, 1, str_metatable))
-        return luaL_error(s, str_cannot_change_the_metatable);
+    luaL_argcheck(s, istable(s, 2) || isstruct(s, 2) || isnil(s, 2), 2, "nil or table/struct expected");
+    if (luaL_getmetafield(s, 1, "__metatable"))
+        return luaL_error(s, "cannot change the metatable");
     HksObject* newtop = s->stack + 2;
     HksObject* t = s->top;
     while (t < newtop)
@@ -27850,8 +27788,6 @@ struct Pair
     uint32_t second;
 };
 
-extern "C" char str_load[];
-extern "C" char str_empty[];
 
 extern "C" void* hkbInternal_luaL_optlstring(lua_State* state, uint32_t mode, const char* name, uint32_t flags);
 extern "C" void hkbInternal_luaL_checktype(lua_State* state, uint32_t first, uint32_t second);
@@ -27864,9 +27800,9 @@ extern "C" void hkbInternal_luaL_unref(lua_State* state, int32_t index, uint32_t
 // src: PC_PDB_2019 0x141a37e70
 uint32_t hkbInternal_hks_base_load(lua_State* state)
 {
-    void* context = hkbInternal_luaL_optlstring(state, 2, str_load, 0);
+    void* context = hkbInternal_luaL_optlstring(state, 2, "=(load)", 0);
     hkbInternal_luaL_checktype(state, 1, 6);
-    hkbInternal_hksi_lua_pushlstring(state, str_empty, 0);
+    hkbInternal_hksi_lua_pushlstring(state, "", 0);
 
     Pair pair;
     pair.first = hkbInternal_luaL_ref(state, -10000);
@@ -28539,7 +28475,6 @@ int hkbInternal_hks_base_rawset(lua_State* s)
 
 // @f4 0x141a387a0  Havok/script/vm/virtualmachine/lib/lib-base.cpp:661
 namespace ns_hkbInternal_hks_base_select {
-extern const char str_index_out_of_bound[];
 
 extern "C" void hkbInternal_luaL_checkany(void* s, int n);
 extern "C" int hkbInternal_hks_obj_isnumber(void* s, const void* obj);
@@ -28585,7 +28520,7 @@ int base_select(void* s)
             index += count;
 
         if (index <= 0)
-            return hkbInternal_luaL_error(s, str_index_out_of_bound);
+            return hkbInternal_luaL_error(s, "index out of bound");
 
         int remaining = count - index;
         return remaining > 0 ? remaining : 0;
@@ -29078,7 +29013,6 @@ struct lua_State
     uint64_t unk00;
 };
 
-extern const char str_wrap_resume[];
 
 extern "C" void hkbInternal_hks_coroutine_create(lua_State* context);
 extern "C" void hkbInternal_hks_wrap_resume();
@@ -29087,7 +29021,7 @@ extern "C" void hkbInternal_hks_pushcclosure(lua_State* context, void (*callback
 int hkbInternal_hks_coroutine_wrap(lua_State* s)
 {
     hkbInternal_hks_coroutine_create(s);
-    hkbInternal_hks_pushcclosure(s, hkbInternal_hks_wrap_resume, 1, str_wrap_resume, 1, 0);
+    hkbInternal_hks_pushcclosure(s, hkbInternal_hks_wrap_resume, 1, "wrap_resume", 1, 0);
     return 1;
 }
 }   // namespace ns_hkbInternal_hks_coroutine_wrap
@@ -29579,7 +29513,6 @@ namespace hkbInternal
     }
 }
 
-extern const char str_level_out_of_range[];   // "level out of range"
 
 // src: PC_PDB_2019 0x141a397d0
 int hkbInternal_hks_debug_getlocal(hkbInternal::lua_State* s)   // db_getlocal
@@ -29593,7 +29526,7 @@ int hkbInternal_hks_debug_getlocal(hkbInternal::lua_State* s)   // db_getlocal
     if (level < 0)
         return 0;
     if (!lua_getstack(L1, level, &ar))   // out of range?
-        return luaL_argerror(s, arg + 1, str_level_out_of_range);
+        return luaL_argerror(s, arg + 1, "level out of range");
     const char* name = lua_getlocal(L1, &ar, n);
     if (!name)
         return 0;

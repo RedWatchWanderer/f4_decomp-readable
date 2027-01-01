@@ -70,8 +70,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern uint32_t StartMenuBase_DLC_DataVersion;
 extern uint32_t BSGraphics_gState_uiBackBufferWidth;
 extern uint32_t BSGraphics_gState_uiBackBufferHeight;
-extern "C" const char str_y[];
-extern "C" const char str_BackgroundAndBracketsHelpTopic_mc_HelpPa[];
 
 class MainMenu;
 
@@ -200,7 +198,7 @@ void MainMenu::StartMenuBase_InitializeMovie()
         Value blackBackground;
         if (GetMember(&menuObj, "BlackLoading_mc", &blackBackground)) {
             SetNumber(&blackBackground, "height", 802.0);
-            SetNumber(&blackBackground, str_y, -40.0);
+            SetNumber(&blackBackground, "y", -40.0);
         }
         ReleaseValue(&blackBackground);
     }
@@ -251,7 +249,7 @@ void MainMenu::StartMenuBase_InitializeMovie()
     clips.PushBack(splashScreenText);
     BSGFxObject_make_unique_ptr_Value_17(&controlsPanel, &menuObj, "ControlsPanel_mc");
     clips.PushBack(controlsPanel);
-    BSGFxObject_make_unique_ptr_Value_57(&helpPanel, &menuObj, str_BackgroundAndBracketsHelpTopic_mc_HelpPa);
+    BSGFxObject_make_unique_ptr_Value_57(&helpPanel, &menuObj, "BackgroundAndBracketsHelpTopic_mc.HelpPanelBackground_mc");
     StartMenuBase_SetUpPanelBackground(this, helpPanel);
     BSGFxObject_make_unique_ptr_Value_27(&helpPanelBackground, &menuObj, "HelpPanel_mc.background_mc");
     StartMenuBase_SetUpPanelBackground(this, helpPanelBackground);

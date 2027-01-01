@@ -255,8 +255,6 @@ uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_32_16(Unknown_Callback** appCallback);
 
 // str_platform_response_dlc and its "not found" message.
-extern const char str_platform_response_dlc[];
-extern const char str_platform_response_dlc_not_found_in_Json[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -289,8 +287,8 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_UgcListDlcRequest_ApplyResp
         return MakeResult(uiResult);
     }
     bnet::StringRefArray kNames;
-    if (apResp->bnet_HttpResponse_GetData()->GetSubStringArray(str_platform_response_dlc, kNames) != bnet::ElementNode::kOK) {
-        SetError(str_platform_response_dlc_not_found_in_Json);
+    if (apResp->bnet_HttpResponse_GetData()->GetSubStringArray("platform.response.dlc", kNames) != bnet::ElementNode::kOK) {
+        SetError("\"platform.response.dlc\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_32_16<Unknown_Dlcs> spDlcs(

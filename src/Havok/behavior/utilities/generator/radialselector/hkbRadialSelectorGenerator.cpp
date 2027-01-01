@@ -192,7 +192,6 @@ void hkbRadialSelectorGenerator::getChildren(
 }   // namespace ns_hkbRadialSelectorGenerator_getChildren
 
 // @f4 0x141f53900  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:159
-extern const char str_One_of_the_generator_pairs_does_not_have[];   // error string for a null generator
 class hkbCharacter;
 class hkbGenerator {
 public:
@@ -234,7 +233,7 @@ bool hkbRadialSelectorGenerator::isValid(const hkbCharacter*, hkStringPtr& error
     }
     for (int i = 0; i < m_generatorPairs.getSize(); i++) {
         if (m_generatorPairs[i].m_generators[0] == 0) {
-            errorString = str_One_of_the_generator_pairs_does_not_have;
+            errorString = "One of the generator pairs does not have a first generator.";
             return false;
         }
     }

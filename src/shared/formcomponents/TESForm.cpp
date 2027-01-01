@@ -352,7 +352,6 @@ uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
 extern uint8_t bFormFactoriesInitialized;
 extern unsigned char pFormFactoriesA[];
-extern unsigned char str_UNKNOWN[];
 
 uint64_t TESForm_GetFormTypeName(uint8_t acFormID)
 {
@@ -367,10 +366,10 @@ uint64_t TESForm_GetFormTypeName(uint8_t acFormID)
             const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value601);
             return reinterpret_cast<IFormFactory*>(value601)->GetFormName();
         } else {
-            return reinterpret_cast<uintptr_t>(str_UNKNOWN);
+            return reinterpret_cast<uintptr_t>("UNKNOWN");
         }
     } else {
-        return reinterpret_cast<uintptr_t>(str_UNKNOWN);
+        return reinterpret_cast<uintptr_t>("UNKNOWN");
     }
 }
 }   // namespace ns_TESForm_GetFormTypeName
@@ -463,11 +462,10 @@ public:
 	virtual void SetFormEditorID(void*);
 };
 
-extern char str_empty[];
 
 void TESForm_ClearDataComponent(TESForm* apThis)
 {
-	apThis->SetFormEditorID(str_empty);
+	apThis->SetFormEditorID("");
 }
 }   // namespace ns_TESForm_ClearDataComponent
 
@@ -475,7 +473,6 @@ void TESForm_ClearDataComponent(TESForm* apThis)
 namespace ns_TESForm_ClearDataAllComponents {
 // src: PC_PDB_2019 0x140152250
 
-extern char str_empty;
 extern uint32_t BGSLocalizedString_QEmptyString_local_static_guard;
 extern char BGSLocalizedString_QEmptyString_empty;
 extern char atexit_BGSLocalizedString_QEmptyString_empty;
@@ -591,7 +588,7 @@ void TESForm::ClearDataAllComponents()
     case 0x4b:
     case 0x4c:
     case 0x52:
-        this->SetFormEditorID(&str_empty);
+        this->SetFormEditorID("");
         break;
     default:
     {
@@ -606,7 +603,7 @@ void TESForm::ClearDataAllComponents()
     if ((BGSLocalizedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BGSLocalizedString_QEmptyString_local_static_guard |= 1;
-        BGSLocalizedString_ctor_char(&BGSLocalizedString_QEmptyString_empty, &str_empty);
+        BGSLocalizedString_ctor_char(&BGSLocalizedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BGSLocalizedString_QEmptyString_empty);
     }
     TESFullName_SetSparseFullName(this, &BGSLocalizedString_QEmptyString_empty);
@@ -1200,7 +1197,6 @@ public:
 extern "C" int atexit(void (__cdecl*)());
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
-extern "C" char str_empty;
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 extern "C" FormMap* TESForm_pAllFormsByEditorID;
 extern "C" BSReadWriteLock TESForm_AllFormsEditorIDMapLock;
@@ -1222,7 +1218,7 @@ TESForm* TESForm::GetFormByEditorID(BSFixedString const& arSearchID)
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
 
@@ -2010,14 +2006,12 @@ struct TESEffectShader {
 };
 
 extern const ShaderDescriptionEntry formEnumString_0_pFormString[];
-extern const char str_s_Form_s_08X[];
-extern const char str_empty[];
 
 int BSsprintf_char_uint64(char* buffer, size_t capacity, const char* format, ...);
 
 void TESForm_GetFormDetailedString(const TESEffectShader* shader, char* apDest, unsigned int auiSize) {
-    BSsprintf_char_uint64(apDest, auiSize, str_s_Form_s_08X,
-        formEnumString_0_pFormString[shader->descriptionIndex].name, str_empty, shader->formId);
+    BSsprintf_char_uint64(apDest, auiSize, "%s Form '%s' (%08X)",
+        formEnumString_0_pFormString[shader->descriptionIndex].name, "", shader->formId);
 }
 }   // namespace ns_TESForm_GetFormDetailedString
 
@@ -7198,7 +7192,6 @@ extern "C" void BSVMLoadTask_PostProcess(BSVMLoadTask* self)
 // @f4 0x140158810  bssystem/BSFixedString.h:104
 namespace ns_BSFixedString_QEmptyString {
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -7209,7 +7202,7 @@ void* BSFixedString_QEmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -8261,7 +8254,6 @@ int init_BSScript_Constants_sBaseObjectNameC_TESForm()
 
 // @f4 0x1429ac030  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESForm {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_TESForm[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -8269,7 +8261,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_TESForm();
 
 void init_BSScript_Constants_sEmptyStateNameC_TESForm()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_TESForm, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_TESForm, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_TESForm);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESForm
@@ -8308,7 +8300,6 @@ int init_BSScript_Constants_sStateVarNameC_TESForm()
 
 // @f4 0x1429ac0c0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESForm {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_TESForm[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -8316,7 +8307,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESForm();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESForm()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESForm, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESForm, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESForm);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESForm

@@ -234,7 +234,6 @@ typedef DynArray UgcContentArray;
 typedef bnet::_impl::TextBuffer<0x200> ContentErrorText;
 
 // "missing content array" message.
-extern const char str_Content_array_converter_content_not_foun[];
 
 // Parses one content element.
 void bnet_UgcConverter_ConvertContent(const bnet::ElementNode* apNode, bool abParseDetails, LocalItem* apContent, bnet::BNetError& arError,
@@ -248,7 +247,7 @@ void bnet_UgcConverter_ConvertContentArray(const bnet::ElementNode& arRoot, bool
     arError = bnet::kMissingContentArray;
     ElementNodeArray kNodes;
     if (arRoot.GetElementNodeArray("content", kNodes) != bnet::ElementNode::kOK) {
-        arErrorText = str_Content_array_converter_content_not_foun;
+        arErrorText = "Content array converter: \"content\" not found in Json";
         return;
     }
     arError = bnet::BNET_OK;

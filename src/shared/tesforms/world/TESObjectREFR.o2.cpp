@@ -5631,8 +5631,6 @@ struct Object2
     const char* unk00;
 };
 
-extern char str_empty;
-extern char str_s_on_s_08X;
 
 int BSStringT_char_256_FixedLengthMemoryManagementPol_SPrintF(Object* buffer, const char* format, ...);
 Object2* BSFixedString_operator_shl(Object2* str, const char* text);
@@ -5649,9 +5647,9 @@ void TESObjectREFR_lambda_9011be17_operator_call(Context* context, Object2* arsS
 
     const char* subject = context->unk00->unk00;
 
-    BSStringT_char_256_FixedLengthMemoryManagementPol_SPrintF(&buffer, &str_s_on_s_08X, subject, name, value);
+    BSStringT_char_256_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%s on %s (%08X)", subject, name, value);
 
-    const char* text = buffer.unk100 != 0 ? buffer.unk100 : &str_empty;
+    const char* text = buffer.unk100 != 0 ? buffer.unk100 : "";
     BSFixedString_operator_shl(arsStringOut, text);
 }
 }   // namespace ns_TESObjectREFR_lambda_9011be17_operator_call

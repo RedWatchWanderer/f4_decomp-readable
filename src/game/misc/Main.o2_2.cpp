@@ -2357,7 +2357,6 @@ extern unsigned __int64 sResourceArchiveMemoryCacheList_uValue_str;
 extern unsigned __int64 sResourceStartUpArchiveList_uValue_str;
 extern unsigned char bInvalidateOlderFiles_uValue_str;
 extern Type* sResourcePrefixList_uValue_str;
-extern char str_data[];
 void BSResource_RegisterArchiveRetainFileNameList(unsigned __int64);
 void BSResource_RegisterArchiveMemoryCacheList(unsigned __int64);
 void BSResource_RegisterArchiveList(unsigned __int64, unsigned int, unsigned int);
@@ -2377,12 +2376,12 @@ void Main_InitStartUpArchive()
 	{
 	if (v0->u0)
 	{
-	BSResource_RegisterPrefixList(v0, str_data, 0);
+	BSResource_RegisterPrefixList(v0, "data\\", 0);
 	BSTextureStreamer_RefreshFromSources();
 	return;
 	}
 	}
-	BSResource_RegisterPrefix(str_data, str_data, 0);
+	BSResource_RegisterPrefix("data\\", "data\\", 0);
 	}
 	BSTextureStreamer_RefreshFromSources();
 }
@@ -3495,8 +3494,6 @@ extern "C" void MessageMenuManager_CreateOKMessage(void* self, const char* a, co
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern "C" char MainMenu_AddonsMenuOpen;
-extern "C" const char str_empty[];
-extern "C" const char str_ChangedDLC_WarnReset[];
 
 extern "C" void CheckForNewlyInstalledDLC()
 {
@@ -3512,7 +3509,7 @@ extern "C" void CheckForNewlyInstalledDLC()
     if (MainMenu_AddonsMenuOpen != 0) {
         return;
     }
-    MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_ChangedDLC_WarnReset, nullptr, WARN_MENUS, true);
+    MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", "$ChangedDLC_WarnReset", nullptr, WARN_MENUS, true);
     void* mgr2 = BSGameDataSystemUtility_QInstance();
     *(reinterpret_cast<uint8_t*>(mgr2) + 0x671) = 0;
 }

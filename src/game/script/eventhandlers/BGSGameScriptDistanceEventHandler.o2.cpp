@@ -26,8 +26,6 @@ extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
-extern const char str_Object_with_save_ID_0x_016I64X_is_missin_12[];
 
 // Lazily formatted script error message, cached in a BSFixedString.  src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda_7bc3597ff58c6b9197f232777dc06e11>
 class CachedErrorMessage {
@@ -43,12 +41,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        FormatTextBuffer(buffer, 0x400, str_Object_with_save_ID_0x_016I64X_is_missin_12, **capture);
+        FormatTextBuffer(buffer, 0x400, "Object with save ID 0x%016I64X is missing, discarding distance event registration", **capture);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);

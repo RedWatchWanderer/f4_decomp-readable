@@ -87,14 +87,14 @@
 // @f4 0x140502f30  shared/tesforms/gameplay/TESScriptFunctions.cpp:1668
 namespace ns_Script_IsActorsAIOff {
 class TESObjectREFR;
-extern char Actor_RTTI_Type_Descriptor,TESObjectREFR_RTTI_Type_Descriptor;extern const char str_On[],str_Off[],str_s_processing_is_s[];extern __declspec(thread) bool Script_m_bSystemOutput;
+extern char Actor_RTTI_Type_Descriptor,TESObjectREFR_RTTI_Type_Descriptor;extern __declspec(thread) bool Script_m_bSystemOutput;
 void* RTDynamicCast(void*,int,const void*,const void*,int);
 struct Actor{unsigned long long unk000; unsigned long long unk008; unsigned long long unk010; unsigned long long unk018; unsigned long long unk020; unsigned long long unk028; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088; unsigned long long unk090; unsigned long long unk098; unsigned long long unk0a0; unsigned long long unk0a8; unsigned long long unk0b0; unsigned long long unk0b8; unsigned long long unk0c0; unsigned long long unk0c8; unsigned long long unk0d0; unsigned long long unk0d8; unsigned long long unk0e0; unsigned long long unk0e8; unsigned long long unk0f0; unsigned long long unk0f8; unsigned long long unk100; unsigned long long unk108; unsigned long long unk110; unsigned long long unk118; unsigned long long unk120; unsigned long long unk128; unsigned long long unk130; unsigned long long unk138; unsigned long long unk140; unsigned long long unk148; unsigned long long unk150; unsigned long long unk158; unsigned long long unk160; unsigned long long unk168; unsigned long long unk170; unsigned long long unk178; unsigned long long unk180; unsigned long long unk188; unsigned long long unk190; unsigned long long unk198; unsigned long long unk1a0; unsigned long long unk1a8; unsigned long long unk1b0; unsigned long long unk1b8; unsigned long long unk1c0; unsigned long long unk1c8; unsigned long long unk1d0; unsigned long long unk1d8; unsigned long long unk1e0; unsigned long long unk1e8; unsigned long long unk1f0; unsigned long long unk1f8; unsigned long long unk200; unsigned long long unk208; unsigned long long unk210; unsigned long long unk218; unsigned long long unk220; unsigned long long unk228; unsigned long long unk230; unsigned long long unk238; unsigned long long unk240; unsigned long long unk248; unsigned long long unk250; unsigned long long unk258; unsigned long long unk260; unsigned long long unk268; unsigned long long unk270; unsigned long long unk278; unsigned long long unk280; unsigned long long unk288; unsigned long long unk290; unsigned long long unk298; unsigned long long unk2a0; unsigned long long unk2a8; unsigned long long unk2b0; unsigned long long unk2b8; unsigned long long unk2c0; unsigned long long unk2c8;unsigned flags;bool Disabled()const{return (flags>>1)&1;}const char* TESObjectREFR_GetBaseFullName();};
 struct Console{void ConsoleLog_PrintLine(const char*,...);};extern Console* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 bool Script_IsActorsAIOff(void*,const char*,TESObjectREFR* apRefObject,void*,void*,void*,float& afReturnValue,unsigned&){
  Actor* actor=(Actor*)RTDynamicCast(apRefObject,0,&TESObjectREFR_RTTI_Type_Descriptor,&Actor_RTTI_Type_Descriptor,0);
  if(actor){if(!actor->Disabled())afReturnValue=1.0f;else afReturnValue=0.0f;
- if(Script_m_bSystemOutput){Console* console=BSTSingletonSDMBase_pinstanceS_ConsoleLog;console->ConsoleLog_PrintLine(str_s_processing_is_s,actor->TESObjectREFR_GetBaseFullName(),actor->Disabled()?str_On:str_Off);}}
+ if(Script_m_bSystemOutput){Console* console=BSTSingletonSDMBase_pinstanceS_ConsoleLog;console->ConsoleLog_PrintLine("%s processing is  %s",actor->TESObjectREFR_GetBaseFullName(),actor->Disabled()?"On":"Off");}}
  return true;
 }
 }   // namespace ns_Script_IsActorsAIOff
@@ -6952,9 +6952,6 @@ struct QuestStagePrinter
     TESQuest* pQuest;
 };
 
-extern const char str_empty[];
-extern const char str_Quest_s_Running_Current_Stage_u[];   // "Quest: %s - Running - Current Stage: %u"
-extern const char str_Quest_s_Stopped[];   // "Quest: %s - Stopped"
 
 extern bool Script_ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
     unsigned int& auiOffset, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
@@ -6991,15 +6988,15 @@ bool Script::ShowQuestStagesFunction(const SCRIPT_PARAMETER* apParameters, const
         if (((unsigned char)pquest->data.usFlags & 1) == 0 || ((unsigned char)(pquest->data.usFlags >> 7) & 1) != 0
             || pquest->spPromoteTask.m_pObject != nullptr)
         {
-            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&line, str_Quest_s_Stopped, pquest->GetFormEditorID());
+            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&line, "Quest: %s - Stopped", pquest->GetFormEditorID());
         }
         else
         {
             unsigned int uiCurrentStage = TESQuest_GetCurrentStage(pquest);
-            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&line, str_Quest_s_Running_Current_Stage_u, pquest->GetFormEditorID(), uiCurrentStage);
+            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&line, "Quest: %s - Running - Current Stage: %u", pquest->GetFormEditorID(), uiCurrentStage);
         }
 
-        const char* pText = line.pString != nullptr ? line.pString : str_empty;
+        const char* pText = line.pString != nullptr ? line.pString : "";
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, pText);
 
         char buf[260];
@@ -14216,10 +14213,6 @@ struct BSStringT
 };
 
 extern "C" {
-    extern const char str_u[];  // "%u"
-    extern const char str_done[];  // "(done)\t"
-    extern const char str_current[];  // "(current)\t"
-    extern const char str_not_set[];  // "(not set)\t"
     extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;         // ConsoleLog*
 
     void* TESQuestStage_GetStageItemAt(TESQuestStage* stage, uint32_t index);
@@ -14251,22 +14244,22 @@ int Lambda::TESScriptFunctions_lambda_be15c2ae_operator_call(TESQuestStage* apSt
 
         if ((apStage->m_Data.ucFlags & 1) != 0)
         {
-            BSStringT_char_1_DynamicMemoryManagementPol_Set(line, str_done, 0);
+            BSStringT_char_1_DynamicMemoryManagementPol_Set(line, "(done)\t", 0);
         }
         else
         {
             uint32_t stage = apStage->m_Data.usIndex;
             if (TESQuest_GetCurrentStage(pquest) == stage)
             {
-                BSStringT_char_1_DynamicMemoryManagementPol_Set(line, str_current, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_Set(line, "(current)\t", 0);
             }
             else
             {
-                BSStringT_char_1_DynamicMemoryManagementPol_Set(line, str_not_set, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_Set(line, "(not set)\t", 0);
             }
         }
 
-        BSsprintf_char_uint64(*buf, sizeof(*buf), str_u, apStage->m_Data.usIndex);
+        BSsprintf_char_uint64(*buf, sizeof(*buf), "%u", apStage->m_Data.usIndex);
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(line, *buf);
 
         const char* text = line->Get();

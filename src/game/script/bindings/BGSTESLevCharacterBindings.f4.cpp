@@ -27,11 +27,8 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-extern const char str_LeveledActor[];
-extern const char str_AddForm[];
 void GameScript_mem_LeveledActor_AddForm();
 void* __fastcall BSScript_NativeFunction2_TESLevCharacter_void_TESForm_unsigned_int_ctor(void* obj, const char* fnName, const char* clsName, void (*cb)(), void* vmHolder);
-extern const char str_Revert[];
 extern void* BSScript_NativeFunction0_TESLevCharacter_void_vftable[];
 void GameScript_BindTESLevCharacterToScript_mem_LeveledActor_Revert_LeveledActor_Revert();
 void __fastcall BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* obj, const char* fnName, const char* clsName, bool isStatic, uint32_t numParams);
@@ -85,7 +82,7 @@ void BindTESLevCharacterToScript(VMHolder* holder) {
     }
     NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
     if (obj0) {
-        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_TESLevCharacter_void_TESForm_unsigned_int_ctor(obj0, str_AddForm, str_LeveledActor, &GameScript_mem_LeveledActor_AddForm, holder));
+        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_TESLevCharacter_void_TESForm_unsigned_int_ctor(obj0, "AddForm", "LeveledActor", &GameScript_mem_LeveledActor_AddForm, holder));
     } else {
         obj0 = 0;
     }
@@ -95,7 +92,7 @@ void BindTESLevCharacterToScript(VMHolder* holder) {
     }
     NativeFn* obj1 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
     if (obj1) {
-        BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(obj1, str_Revert, str_LeveledActor, false, 0);
+        BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(obj1, "Revert", "LeveledActor", false, 0);
         obj1->vtbl = BSScript_NativeFunction0_TESLevCharacter_void_vftable;
         obj1->cb = &GameScript_BindTESLevCharacterToScript_mem_LeveledActor_Revert_LeveledActor_Revert;
         union { uint64_t raw; uint32_t lo; } ti;

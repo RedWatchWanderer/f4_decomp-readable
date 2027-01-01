@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x1428defc0  bsshader/BSFaceCustomizationShaderCommon.cpp:31
-extern const char str_Add_your_constant_to_BSFaceCustomization[];
 
 // The name of constant index (0 "World", 1 "QuadTransform").
 const char* BSFaceCustomizationShaderVertexConstants_GetString(uint32_t auiIndex)
@@ -16,7 +15,7 @@ const char* BSFaceCustomizationShaderVertexConstants_GetString(uint32_t auiIndex
     case 1:
         return "QuadTransform";
     }
-    return str_Add_your_constant_to_BSFaceCustomization;
+    return "Add-your-constant-to-BSFaceCustomizationShaderVertexConstants::GetString()";
 }
 
 // @f4 0x1428deff0  bsshader/BSFaceCustomizationShaderCommon.cpp:44
@@ -33,7 +32,6 @@ uint32_t BSFaceCustomizationShaderVertexConstants_GetSize(uint32_t auiIndex)
 }
 
 // @f4 0x1428df010  bsshader/BSFaceCustomizationShaderCommon.cpp:58
-extern const char str_Add_your_constant_to_BSDFLightShaderPixe[];
 
 const char* BSFaceCustomizationShaderPixelConstants_GetString(uint32_t auiIndex)
 {
@@ -49,7 +47,7 @@ const char* BSFaceCustomizationShaderPixelConstants_GetString(uint32_t auiIndex)
     case 4:
         return "MapIndex";
     default:
-        return str_Add_your_constant_to_BSDFLightShaderPixe;
+        return "Add-your-constant-to-BSDFLightShaderPixelConstants::GetString()";
     }
 }
 
@@ -73,7 +71,6 @@ int BSFaceCustomizationShaderPixelConstants_GetSize(int auiIndex)
 }
 
 // @f4 0x1428df080  bsshader/BSFaceCustomizationShaderCommon.cpp:91
-extern const char str_Add_your_constant_to_BSFaceCustomization_2[];
 
 const char* BSFaceCustomizationShaderSamplers_GetString(uint32_t auiIndex)
 {
@@ -90,7 +87,7 @@ const char* BSFaceCustomizationShaderSamplers_GetString(uint32_t auiIndex)
     case 4:
         return "ColorLookupSampler";
     default:
-        return str_Add_your_constant_to_BSFaceCustomization_2;
+        return "Add-your-constant-to-BSFaceCustomizationShaderSamplers::GetString()";
     }
 }
 

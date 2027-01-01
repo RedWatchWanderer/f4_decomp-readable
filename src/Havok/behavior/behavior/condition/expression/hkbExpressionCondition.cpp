@@ -41,7 +41,6 @@ void* hkbExpressionCondition_ctor(Object* apArg1)
 namespace ns_hkbExpressionCondition_compile {
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() throw() { return hkContainerTempAllocator_s_alloc; }
-extern const char str_empty[], str_empty_25[], str_empty_12[];
 
 class StrBuf;
 extern void hkStringBuf_ctor_hkStringPtr(StrBuf *self, const hkStringPtr &s) throw();
@@ -144,8 +143,8 @@ void hkbExpressionCondition::compile(const hkbContext &context) throw() {
         characterPropertyNameToIdMap.insert(stringData->m_characterPropertyNames[i].cString(), i);
     }
     StrBuf expression(m_expression);
-    hkStringBuf_replace_2(&expression, str_empty_25, str_empty, 1);
-    hkStringBuf_replace_2(&expression, str_empty_12, str_empty, 1);
+    hkStringBuf_replace_2(&expression, "\t", "", 1);
+    hkStringBuf_replace_2(&expression, "\n", "", 1);
     StrBuf errorStr;
     m_compiledExpressionSet->addExpression(expression.cString(), &varNameToIdMap, &characterPropertyNameToIdMap,
                                            errorStr);

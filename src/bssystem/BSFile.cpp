@@ -905,7 +905,6 @@ extern "C" uint64_t BSFile_GetLine(BSFile* self, char* pBuffer, uint64_t uiMaxBy
 
 // @f4 0x141b556d0  bssystem/BSFile.cpp:685
 namespace ns_BSFile_WriteString_wchar_t {
-extern "C" char str_empty_69;
 
 struct BSFile {
     uint8_t unk00[8];
@@ -935,7 +934,7 @@ extern "C" uint64_t BSFile_WriteString(BSFile* self, Arg* arString, bool abBinar
     }
     void* rcx = arString->data;
     uint64_t* r9 = *reinterpret_cast<uint64_t**>(self);
-    void* rdx = &str_empty_69;
+    void* rdx = L"";
     if (rcx != nullptr) {
         rdx = rcx;
     }

@@ -88,8 +88,6 @@ extern void (*hkbCombineTransformsModifierTypeInfo_m_finishLoadedObjectFunction)
 extern void (*hkbCombineTransformsModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbCombineTransformsModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbCombineTransformsModifierTypeInfo_m_size;
-extern char str_hkbCombineTransformsModifier[];
-extern char str_hkbCombineTransformsModifier_2[];
 void* getVtablehkbCombineTransformsModifier();
 void finishLoadedObjecthkbCombineTransformsModifier();
 void cleanupLoadedObjecthkbCombineTransformsModifier();
@@ -97,8 +95,8 @@ void cleanupLoadedObjecthkbCombineTransformsModifier();
 void init_hkbCombineTransformsModifierTypeInfo()
 {
 	void* pResult = getVtablehkbCombineTransformsModifier();
-	hkbCombineTransformsModifierTypeInfo = str_hkbCombineTransformsModifier;
-	hkbCombineTransformsModifierTypeInfo_m_scopedName = str_hkbCombineTransformsModifier_2;
+	hkbCombineTransformsModifierTypeInfo = "hkbCombineTransformsModifier";
+	hkbCombineTransformsModifierTypeInfo_m_scopedName = "!hkbCombineTransformsModifier";
 	hkbCombineTransformsModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCombineTransformsModifier;
 	hkbCombineTransformsModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCombineTransformsModifier;
 	hkbCombineTransformsModifierTypeInfo_m_vtable = pResult;

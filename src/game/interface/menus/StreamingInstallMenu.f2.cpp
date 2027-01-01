@@ -246,7 +246,6 @@ extern BSString StreamingInstallMenu_VideoToPlaySuffixToTry;   // VideoToPlaySuf
 extern Movie::PlaybackSettings StreamingInstallMenu_VideoToPlaySettings;   // VideoToPlaySettings, the static member by its PDB name
 extern bool bLoadVideoAsync_uValue_str;   // the preload-on-thread flag read here
 extern const char* sLanguage_uValue_str;   // the language name string passed to GetLanguage
-extern const char str_empty_15[];   // the suffix prefix string
 
 void StreamingInstallMenu::UpdateVideoPlaylist(float afTimeDelta)
 {
@@ -273,7 +272,7 @@ void StreamingInstallMenu::UpdateVideoPlaylist(float afTimeDelta)
 
         BSSysInfoSystemUtility::LANGUAGE languageC =
             BSSystemUtility::QInstance().QSystemInfoUtility().GetLanguage(sLanguage_uValue_str);
-        StreamingInstallMenu_VideoToPlaySuffixToTry.Set(str_empty_15, 0);
+        StreamingInstallMenu_VideoToPlaySuffixToTry.Set("_", 0);
         StreamingInstallMenu_VideoToPlaySuffixToTry += BSSystemUtility::QInstance().QSystemInfoUtility().QLanguageStrings()[languageC];
 
         if (bLoadVideoAsync_uValue_str)

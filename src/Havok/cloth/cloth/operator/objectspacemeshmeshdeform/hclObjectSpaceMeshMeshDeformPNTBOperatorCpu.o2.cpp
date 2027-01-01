@@ -177,7 +177,6 @@ struct MonitorStream
 };
 
 extern uint32_t hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 // Stand-in (layout not in the pack): names from PDB 1.10.155. The flag at +0x10 is read here as a sign-extended
@@ -283,6 +282,6 @@ void hclObjectSpaceMeshMeshDeformPNTBOperator::executeCpu(const hclBuffer& input
         default: _executeCpu<LocalBlockUnpackedPNTB, UnpackedBlockData, FloatComponent, FloatComponent, FloatComponent, FloatComponent>(m_localUnpackedPNTBs.begin(), inputMesh, bufferOut); break;
         }
     }
-    stream->Record(str_Et);
+    stream->Record("Et");
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_executeCpu

@@ -316,7 +316,6 @@ void BSFixedString_ctor_char(BSFixedString* self, const char* text);
 void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* source);
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty;
 extern char atexit_BSFixedString_QEmptyString_empty_address;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern const void* BSScript_NF_util_NativeFunctionBase_vftable[];
@@ -371,7 +370,7 @@ NativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunct
     function->dword44 = 0;
     if ((BSFixedString_QEmptyString_local_static_guard & 1u) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1u;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit((void*)&atexit_BSFixedString_QEmptyString_empty_address);
     }
     BSFixedString_ctor_2(&function->globalName, &BSFixedString_QEmptyString_empty);
@@ -415,7 +414,6 @@ extern const void* const BSScript_NF_util_NativeFunctionBase_vftable[];
 extern BSFixedString sEmptyStateNameC_BSScriptNativeFunction;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 extern char atexit_BSFixedString_QEmptyString_empty_address[];
 
 void BSFixedString_ctor_char(BSFixedString* s, const char* text);
@@ -447,7 +445,7 @@ NativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunct
     uint32_t bits = BSFixedString_QEmptyString_local_static_guard;
     if ((bits & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = bits | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         void (*cleanup)() = (void (*)())&atexit_BSFixedString_QEmptyString_empty_address; atexit(cleanup);
     }
     BSFixedString_ctor_2(&state->displayName, BSFixedString_QEmptyString_empty);
@@ -724,7 +722,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptNativeFunction()
 
 // @f4 0x142b47f60  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptNativeFunction[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -732,7 +729,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptNativeFunction, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptNativeFunction, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction
@@ -970,7 +967,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptNativeFunction()
 
 // @f4 0x142b48230  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptNativeFunction {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptNativeFunction[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -978,7 +974,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptNativeFuncti
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptNativeFunction()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptNativeFunction, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptNativeFunction, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptNativeFunction);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptNativeFunction

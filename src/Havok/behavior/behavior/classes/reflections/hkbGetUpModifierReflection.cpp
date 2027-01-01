@@ -85,8 +85,6 @@ extern void (*hkbGetUpModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbGetUpModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbGetUpModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbGetUpModifierTypeInfo_m_size;
-extern char str_hkbGetUpModifier[];
-extern char str_hkbGetUpModifier_2[];
 void* getVtablehkbGetUpModifier();
 void finishLoadedObjecthkbGetUpModifier();
 void cleanupLoadedObjecthkbGetUpModifier();
@@ -94,8 +92,8 @@ void cleanupLoadedObjecthkbGetUpModifier();
 void init_hkbGetUpModifierTypeInfo()
 {
 	void* pResult = getVtablehkbGetUpModifier();
-	hkbGetUpModifierTypeInfo = str_hkbGetUpModifier;
-	hkbGetUpModifierTypeInfo_m_scopedName = str_hkbGetUpModifier_2;
+	hkbGetUpModifierTypeInfo = "hkbGetUpModifier";
+	hkbGetUpModifierTypeInfo_m_scopedName = "!hkbGetUpModifier";
 	hkbGetUpModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbGetUpModifier;
 	hkbGetUpModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbGetUpModifier;
 	hkbGetUpModifierTypeInfo_m_vtable = pResult;

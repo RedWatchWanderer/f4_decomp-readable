@@ -84,7 +84,6 @@ struct Telemetry
 };
 
 extern Telemetry* bnet_g_bnet;
-extern const char str_empty[];
 
 // A point in time, passed by value.
 struct TimeValue { uint64_t uiValue; };
@@ -122,7 +121,7 @@ void bnet_EventLog_AddGenericHeader(const Context* apContext, JsonBuilder* apBui
     case 2: pEventType = "login"; break;
     case 3: pEventType = "logout"; break;
     case 4: pEventType = "game_heartbeat"; break;
-    default: pEventType = str_empty; break;
+    default: pEventType = ""; break;
     }
     bnet_impl_JsonBuilder_AddKeyValue_char(apBuilder, "event_type", pEventType);
     bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(apBuilder, "product_id", apProductId);
@@ -165,7 +164,6 @@ extern SdkServices* bnet_g_bnet;
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char str_EventLog_CollectErrorData_was_called_but[];
 void bnet_Logger_Log_bnet_EventLoggingLogT(int level, const char* message);
 
 struct EventLogResult;
@@ -202,7 +200,7 @@ EventLogResult bnet::EventLog::CollectErrorData(const EventData& data)
 {
     if (!bnet_g_bnet->features.Enabled(14)) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0)
-            bnet_Logger_Log_bnet_EventLoggingLogT(5, str_EventLog_CollectErrorData_was_called_but);
+            bnet_Logger_Log_bnet_EventLoggingLogT(5, "EventLog::CollectErrorData was called, but the EventLogging system was not enabled in the BDK");
         return EventLogResult();
     }
     EmptyCallback handler;
@@ -224,7 +222,6 @@ extern SdkServices* bnet_g_bnet;
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char str_EventLog_CollectLogData_was_called_but_t[];
 void bnet_Logger_Log_bnet_EventLoggingLogT(int level, const char* message);
 
 struct EventLogResult;
@@ -263,7 +260,7 @@ EventLogResult bnet::EventLog::CollectLogData(const EventData& data, unsigned in
 {
     if (!bnet_g_bnet->features.Enabled(14)) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0)
-            bnet_Logger_Log_bnet_EventLoggingLogT(5, str_EventLog_CollectLogData_was_called_but_t);
+            bnet_Logger_Log_bnet_EventLoggingLogT(5, "EventLog::CollectLogData was called, but the EventLogging system was not enabled in the BDK");
         return EventLogResult();
     }
     EmptyCallback handler;
@@ -284,7 +281,6 @@ struct Runtime {
 extern Runtime *bnet_g_bnet;
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
-extern const char str_EventLog_CollectLogData_was_called_but_t[], str_EventLog_CollectLogData_was_called_with[], str_EventLog_CollectLogData_was_called_with_2[];
 extern void bnet_Logger_Log_bnet_EventLoggingLogT(int level, const char *message, ...);
 
 static inline void logEventError(const char *message) {
@@ -344,15 +340,15 @@ bnet::EventLog::RequestHandle
 bnet_EventLog_CollectLogDataBatch(unsigned category, const bnet::EventLog::BatchRange &messages) {
   using namespace bnet::EventLog;
   if (!bnet_g_bnet->features.isEnabled(14)) {
-    logEventError(str_EventLog_CollectLogData_was_called_but_t);
+    logEventError("EventLog::CollectLogData was called, but the EventLogging system was not enabled in the BDK");
     return RequestHandle();
   }
   if (messages.count > 100) {
-    logEventError(str_EventLog_CollectLogData_was_called_with);
+    logEventError("EventLog::CollectLogData was called with an array view of messages greater than MAX_EVENT_MESSAGES");
     return RequestHandle();
   }
   if (!messages.count) {
-    logEventError(str_EventLog_CollectLogData_was_called_with_2);
+    logEventError("EventLog::CollectLogData was called with a zero sized array view of messages");
     return RequestHandle();
   }
   return DoCollectLogDataBatch(category, messages,

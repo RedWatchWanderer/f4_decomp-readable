@@ -62,7 +62,6 @@ void NiSearchPath_SetFilePath(uint64_t self, uint64_t pcFilePath)
 namespace ns_NiSearchPath_SetReferencePath {
 extern int (__cdecl *imp_strcpy_s)(char* dst, uint64_t size, const char* src);
 
-extern char str_empty;
 void NiFilename_ctor(void*);
 void NiFilename_GetFullPath(void*, void*, int);
 void NiPath_Standardize(void*);
@@ -79,8 +78,8 @@ void NiSearchPath::SetReferencePath(const char* pcReferencePath)
     {
         uint8_t kSearchPath[0x410];
         NiFilename_ctor(kSearchPath);
-        imp_strcpy_s((char*)kSearchPath + 0x203, 0x100, &str_empty);
-        imp_strcpy_s((char*)kSearchPath + 0x103, 0x100, &str_empty);
+        imp_strcpy_s((char*)kSearchPath + 0x203, 0x100, "");
+        imp_strcpy_s((char*)kSearchPath + 0x103, 0x100, "");
         NiFilename_GetFullPath(kSearchPath, path, 0x104);
         NiPath_Standardize(path);
     }
@@ -110,7 +109,6 @@ void NiSearchPath::NiSearchPath_Reset()
 
 // @f4 0x141b3fec0  gamebryo/corelibs/nisystem/NiSearchPath.cpp:73
 
-extern const char str_empty[];
 extern char NiSearchPath_ms_acDefPath[];
 
 
@@ -132,24 +130,24 @@ bool NiSearchPath::GetNextSearchPath(char* pcPath, unsigned int uiStringLen)
     case 0:
         break;
     case 1:
-        strcpy_s(kFullPath.m_acDrive, 3, str_empty);
-        strcpy_s(kFullPath.m_acDir, 0x100, str_empty);
+        strcpy_s(kFullPath.m_acDrive, 3, "");
+        strcpy_s(kFullPath.m_acDir, 0x100, "");
         break;
     case 2:
-        strcpy_s(kFullPath.m_acDrive, 3, str_empty);
+        strcpy_s(kFullPath.m_acDrive, 3, "");
         strcpy_s(kFullPath.m_acDir, 0x100, m_acReferencePath);
         NiFilename_ctor(&inputURL, m_acFilePath);
         strcpy_s(kFullPath.m_acSubDir, 0x100, inputURL.m_acDir);
         break;
     case 3:
-        strcpy_s(kFullPath.m_acDrive, 3, str_empty);
+        strcpy_s(kFullPath.m_acDrive, 3, "");
         strcpy_s(kFullPath.m_acDir, 0x100, m_acReferencePath);
-        strcpy_s(kFullPath.m_acSubDir, 0x100, str_empty);
+        strcpy_s(kFullPath.m_acSubDir, 0x100, "");
         break;
     case 4:
         if (NiSearchPath_ms_acDefPath[0] != 0)
         {
-            strcpy_s(kFullPath.m_acDrive, 3, str_empty);
+            strcpy_s(kFullPath.m_acDrive, 3, "");
             strcpy_s(kFullPath.m_acDir, 0x100, NiSearchPath_ms_acDefPath);
             break;
         }

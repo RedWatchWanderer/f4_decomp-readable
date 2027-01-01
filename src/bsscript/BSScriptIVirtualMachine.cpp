@@ -315,7 +315,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptIVirtualMachine()
 
 // @f4 0x142b47a20  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptIVirtualMachine {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptIVirtualMachine[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -323,7 +322,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptIVirtualMachine();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptIVirtualMachine()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptIVirtualMachine, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptIVirtualMachine, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptIVirtualMachine);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptIVirtualMachine
@@ -362,7 +361,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptIVirtualMachine()
 
 // @f4 0x142b47ab0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptIVirtualMachine {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptIVirtualMachine[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -370,7 +368,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptIVirtualMach
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptIVirtualMachine()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptIVirtualMachine, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptIVirtualMachine, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptIVirtualMachine);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptIVirtualMachine

@@ -297,7 +297,6 @@ void BGSAddonNodeSoundHandleExtra_dtor(void** apThis)
 
 // @f4 0x1402e1a30  shared/tesforms/objects/BGSAddonNode.cpp:455
 namespace ns_BGSAddonNodeSoundHandleExtra_InitSDM {
-extern const char str_ASH[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BGSAddonNodeSoundHandleExtra_pTag;
@@ -313,7 +312,7 @@ void BGSAddonNodeSoundHandleExtra_InitSDM()
     }
     void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 8, 0, 0);
     if (result != 0) {
-        BGSAddonNodeSoundHandleExtra_pTag = BSFixedString_ctor_char(result, str_ASH);
+        BGSAddonNodeSoundHandleExtra_pTag = BSFixedString_ctor_char(result, "ASH");
         return;
     }
     BGSAddonNodeSoundHandleExtra_pTag = 0;

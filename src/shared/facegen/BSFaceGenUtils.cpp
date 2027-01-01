@@ -266,7 +266,6 @@ struct NameEntry
 extern NameEntry BSFaceGenMorphData_Morphs[0x36];
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern "C" void atexit_atonexit(void (*fn)());
 extern "C" void atexit_BSFixedString_QEmptyString_empty_address();
 
@@ -276,7 +275,7 @@ BSFixedString* BSFaceGenUtils_GetFaceGenMorphText(uint32_t auiWhich)
     if (auiWhich < 0x36)
         return &BSFaceGenMorphData_Morphs[auiWhich].name;
 
-    const char* fallback = str_empty;
+    const char* fallback = "";
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if (!(guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard = guard | 1;
@@ -1229,9 +1228,6 @@ bool PollFaceCustomizationLoads(const FaceGenData& arFaceGenData)
 
 // @f4 0x14068ad20  shared/facegen/BSFaceGenUtils.cpp:473
 namespace ns_BSFaceGenUtils_GetAsNIFFile {
-extern char str_empty;
-extern char str_s_s_s;
-extern char str_nif;
 
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 
@@ -1247,7 +1243,7 @@ char* BSFaceGenUtils_GetAsNIFFile(char* apDest, const char* apModel)
         if (dot != 0)
         {
             *dot = 0;
-            BSsprintf_char_uint64(apDest, 0x104, &str_s_s_s, scratch, &str_empty, &str_nif);
+            BSsprintf_char_uint64(apDest, 0x104, "%s%s%s", scratch, "", ".nif");
             pout = apDest;
         }
     }
@@ -1258,7 +1254,6 @@ char* BSFaceGenUtils_GetAsNIFFile(char* apDest, const char* apModel)
 // @f4 0x14068ae40  shared/facegen/BSFaceGenUtils.cpp:500
 namespace ns_BSFaceGenUtils_GetAsDDSFile {
 int FormatTextBuffer(char* apBuffer, unsigned long long auiSize, const char* apFormat, ...);
-extern const char str_empty[];
 struct BSFaceGenUtils { static const char* GetAsDDSFile(char* apDest, const char* apModel); };
 // src: PC_PDB_2019 0x14068ae40
 const char* BSFaceGenUtils::GetAsDDSFile(char* apDest, const char* apModel)
@@ -1272,7 +1267,7 @@ const char* BSFaceGenUtils::GetAsDDSFile(char* apDest, const char* apModel)
         if (pDot)
         {
             *pDot = 0;
-            FormatTextBuffer(apDest, 0x104, "%s%s%s", acBuffer, str_empty, ".dds");
+            FormatTextBuffer(apDest, 0x104, "%s%s%s", acBuffer, "", ".dds");
             pout = apDest;
         }
     }
@@ -1283,7 +1278,6 @@ const char* BSFaceGenUtils::GetAsDDSFile(char* apDest, const char* apModel)
 // @f4 0x14068aed0  shared/facegen/BSFaceGenUtils.cpp:762
 namespace ns_BSFaceGenUtils_VerifyFileOkay {
 extern "C" {
-extern char str_empty[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 }
 
@@ -1316,7 +1310,7 @@ bool BSFaceGenUtils_VerifyFileOkay(const char* apModel, bool abVerifyMesh)
             char* dot = strrchr(buffer, '.');
             if (dot) {
                 *dot = '\0';
-                FormatTextBuffer(ptestfilename, sizeof(ptestfilename), "%s%s%s", buffer, str_empty, ".nif");
+                FormatTextBuffer(ptestfilename, sizeof(ptestfilename), "%s%s%s", buffer, "", ".nif");
                 path = ptestfilename;
             }
             BSResource_ID_GenerateFromPath(&id, path);
@@ -3742,7 +3736,6 @@ namespace ns_BSFaceGenUtils_DoBoneNamesMatch {
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" int (*imp_stricmp)(const char* a, const char* b);
-extern "C" char str_skin_s[];
 
 extern "C" bool BSFaceGenUtils_DoBoneNamesMatch(void** arName1, void** arName2)
 {
@@ -3750,7 +3743,7 @@ extern "C" bool BSFaceGenUtils_DoBoneNamesMatch(void** arName1, void** arName2)
     if (!bresult) {
         const char* name = static_cast<const char*>(BSFixedString_QString(arName2));
         char pfixedname[0x100];
-        BSsprintf_char_uint64(pfixedname, 0x100, str_skin_s, name);
+        BSsprintf_char_uint64(pfixedname, 0x100, "skin_%s", name);
         const char* selfName = static_cast<const char*>(BSFixedString_QString(arName1));
         bresult = (imp_stricmp(selfName, pfixedname) == 0);
     }
@@ -4153,7 +4146,6 @@ struct FaceGeometry {
 extern const char *BSFixedString_QString(const GeometryName *);
 extern unsigned __int64 BSGeometry_GetVertexDesc(FaceGeometry *);
 extern const char *BSstristr_BGSModelMaterialSwap(const char *, const char *);
-extern const char str_empty_15[], str_eye[];
 class lambda_8689f2c3bb318757c6a23e05d3fdd2e8 {
 public:
   FaceGeometry *&face, *&hairline, *&hair, *&eyes;
@@ -4173,7 +4165,7 @@ unsigned lambda_8689f2c3bb318757c6a23e05d3fdd2e8::operator()(
     char name[260] = "\0";
     strcpy_s(name, sizeof(name), BSFixedString_QString(&apGeometry->name));
     char *pch;
-    strtok_s(name, str_empty_15, &pch);
+    strtok_s(name, "_", &pch);
     if (!hairline && !_strnicmp(pch, "Hairline", 8))
       hairline = apGeometry->methods->asTriShape(apGeometry);
     if (_strnicmp(BSFixedString_QString(&apGeometry->name), "beard", 5) &&
@@ -4184,7 +4176,7 @@ unsigned lambda_8689f2c3bb318757c6a23e05d3fdd2e8::operator()(
   } else if (!palpha && plitmat && (pprop->flags & 1) > 0 &&
              (BSGeometry_GetVertexDesc(apGeometry) & 0x4010000000000000ULL) &&
              plitmat->Feature() != 4 &&
-             BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apGeometry->name), str_eye)) {
+             BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apGeometry->name), "eye")) {
     eyes = apGeometry->methods->asTriShape(apGeometry);
   }
   return 0;
@@ -6638,7 +6630,6 @@ struct EntryVisitor {
     void* extra;
 };
 
-extern const char str_skin_s[];
 int BSsprintf(char* buffer, size_t size, const char* format, ...);
 const char* BSFixedString_QString(BSFixedString* str);
 void BSVisit_TraverseScenegraphNodes_lambda_0b47755c(SkinNode* node, NodeVisitorArgs* args);
@@ -6702,7 +6693,7 @@ void MorphTable::ForEachImpl(const ForEachFunctor& aFunctor) const
                 char buffer[256];
                 bool match = node->name.pData == current->key.pData;
                 if (!match) {
-                    BSsprintf(buffer, sizeof(buffer), str_skin_s, BSFixedString_QString(&current->key));
+                    BSsprintf(buffer, sizeof(buffer), "skin_%s", BSFixedString_QString(&current->key));
                     match = _stricmp(BSFixedString_QString(&node->name), buffer) == 0;
                 }
                 if (match) {

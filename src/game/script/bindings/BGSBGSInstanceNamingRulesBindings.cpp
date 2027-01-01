@@ -21,7 +21,6 @@ extern "C" void* BSFixedString_ctor(void* pName);
 extern "C" char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 // "Cannot merge an InstanceNamingRules form with a None object".
 // src: string in the executable
-extern "C" char str_Cannot_merge_an_InstanceNamingRules_form[];
 
 // Ownership-checked string; only its destructor is needed here.  src: reasoned name
 class BSFixedString {
@@ -64,7 +63,7 @@ void GameScript_mem_InstanceNamingRules_MergeWith(void* apVM, uint32_t auiStackI
         ErrorBlock block;
         BSScript_ICachedErrorMessage_ctor(&block.error);
         block.error.m_pVtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        block.error.m_pText = str_Cannot_merge_an_InstanceNamingRules_form;
+        block.error.m_pText = "Cannot merge an InstanceNamingRules form with a None object";
         BSFixedString_ctor(block.name);
 
         (*(TargetVtbl**)apVM)->send(apVM, &block.error, auiStackID, 2);
@@ -509,7 +508,6 @@ void atexit_atonexit(char*);
 void BSFixedString_operator_shl(char*, char*);
 void BSFixedString_operator_assign(char*, char*);
 extern char atexit_BSFixedString_QEmptyString_empty[];
-extern char str_empty[];
 extern char* BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
@@ -520,7 +518,7 @@ void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSInstanceNam
     if ((value1 & 1) == 0) {
         uint32_t value2 = value1 | 1;
         BSFixedString_QEmptyString_local_static_guard = value2;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     char* value6 = BSFixedString_QEmptyString_empty;
@@ -733,7 +731,6 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings()
 
 // @f4 0x142ad2180  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -741,7 +738,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBinding
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings
@@ -778,7 +775,6 @@ int init_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings()
 
 // @f4 0x142ad2210  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -786,7 +782,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNaming
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings

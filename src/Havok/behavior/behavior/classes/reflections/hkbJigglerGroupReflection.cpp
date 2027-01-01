@@ -201,8 +201,6 @@ extern void (*hkbJigglerGroupTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbJigglerGroupTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbJigglerGroupTypeInfo_m_vtable;
 extern unsigned __int64 hkbJigglerGroupTypeInfo_m_size;
-extern char str_hkbJigglerGroup[];
-extern char str_hkbJigglerGroup_2[];
 void* getVtablehkbJigglerGroup();
 void finishLoadedObjecthkbJigglerGroup();
 void cleanupLoadedObjecthkbJigglerGroup();
@@ -210,8 +208,8 @@ void cleanupLoadedObjecthkbJigglerGroup();
 void init_hkbJigglerGroupTypeInfo()
 {
 	void* pResult = getVtablehkbJigglerGroup();
-	hkbJigglerGroupTypeInfo = str_hkbJigglerGroup;
-	hkbJigglerGroupTypeInfo_m_scopedName = str_hkbJigglerGroup_2;
+	hkbJigglerGroupTypeInfo = "hkbJigglerGroup";
+	hkbJigglerGroupTypeInfo_m_scopedName = "!hkbJigglerGroup";
 	hkbJigglerGroupTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbJigglerGroup;
 	hkbJigglerGroupTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbJigglerGroup;
 	hkbJigglerGroupTypeInfo_m_vtable = pResult;

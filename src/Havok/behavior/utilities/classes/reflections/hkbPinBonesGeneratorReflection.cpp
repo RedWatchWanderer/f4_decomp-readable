@@ -75,8 +75,6 @@ void init_hkbPinBonesGeneratorClass()
 namespace ns_init_hkbPinBonesGeneratorTypeInfo {
 // dynamic initializer for 'hkbPinBonesGeneratorTypeInfo' // src: PDB 1.10.155
 
-extern const char str_hkbPinBonesGenerator[];  // "hkbPinBonesGenerator"
-extern const char str_hkbPinBonesGenerator_2[];  // "!hkbPinBonesGenerator"
 extern unsigned __int64 hkbPinBonesGeneratorTypeInfo;
 extern unsigned __int64 hkbPinBonesGeneratorTypeInfo_m_scopedName;
 extern unsigned __int64 hkbPinBonesGeneratorTypeInfo_m_finishLoadedObjectFunction;
@@ -92,9 +90,9 @@ unsigned __int64 __fastcall init_hkbPinBonesGeneratorTypeInfo(void)
 {
     unsigned __int64 vtable = getVtablehkbPinBonesGenerator();
     hkbPinBonesGeneratorTypeInfo_m_size = 0xa8;
-    hkbPinBonesGeneratorTypeInfo = (unsigned __int64)str_hkbPinBonesGenerator;
+    hkbPinBonesGeneratorTypeInfo = (unsigned __int64)"hkbPinBonesGenerator";
     hkbPinBonesGeneratorTypeInfo_m_vtable = vtable;
-    hkbPinBonesGeneratorTypeInfo_m_scopedName = (unsigned __int64)str_hkbPinBonesGenerator_2;
+    hkbPinBonesGeneratorTypeInfo_m_scopedName = (unsigned __int64)"!hkbPinBonesGenerator";
     hkbPinBonesGeneratorTypeInfo_m_finishLoadedObjectFunction = (unsigned __int64)&finishLoadedObjecthkbPinBonesGenerator;
     hkbPinBonesGeneratorTypeInfo_m_cleanupLoadedObjectFunction = (unsigned __int64)&cleanupLoadedObjecthkbPinBonesGenerator;
     return vtable;

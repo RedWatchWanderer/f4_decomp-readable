@@ -75,7 +75,6 @@ struct AlchemyItem {
 
 extern int BSFixedString_QEmptyString_local_static_guard;                        // one-time initialization flag
 extern BSFixedString BSFixedString_QEmptyString_empty;              // lazily constructed static string
-extern char str_empty[];                     // string used to build the static
 extern char atexit_BSFixedString_QEmptyString_empty[];                     // argument passed to atexit_atonexit
 extern __declspec(thread) int etMemContextS;     // thread-local slot (SECREL 0x9c0)
 void atexit_atonexit(void* arg);
@@ -89,7 +88,7 @@ void AlchemyItem::TESTexture_InitializeDataComponent() {
     int flags = BSFixedString_QEmptyString_local_static_guard;
     if (!(flags & 1)) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_QEmptyString_empty.BSFixedString_ctor_char(str_empty);
+        BSFixedString_QEmptyString_empty.BSFixedString_ctor_char("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     sub.BSFixedString_operator_assign(BSFixedString_QEmptyString_empty);
@@ -181,7 +180,6 @@ struct StringHolder {
     char* data;
 };
 
-extern const char str_empty;
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(StringHolder* holder, const char* text, int flags);
 
@@ -205,7 +203,7 @@ const char* TESTexture_GetAsNormalFile_2(StringHolder* aOutFilename, const char*
     BSStringT_char_1_DynamicMemoryManagementPol_Set(aOutFilename, pfinalFilename, 0);
 
     char* result = aOutFilename->data;
-    const char* fallback = &str_empty;
+    const char* fallback = "";
     return result ? result : fallback;
 }
 }   // namespace ns_TESTexture_GetAsNormalFile_BSStringT_1_DynamicMemoryManagementPol_2
@@ -230,7 +228,6 @@ struct BSString {
 };
 
 extern "C" int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(BSString* out, const char* format, ...);
-extern "C" char str_empty[];
 
 // addr: 0x140169430
 // src: public PC_PDB_2019 0x140169430
@@ -256,7 +253,7 @@ const char* TESTexture_NormalFileToRegularFile(BSString& aOutFilename, const cha
     }
 
     BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&aOutFilename, "%s.dds", porigFilename);
-    return aOutFilename.pString ? aOutFilename.pString : str_empty;
+    return aOutFilename.pString ? aOutFilename.pString : "";
 }
 }   // namespace ns_TESTexture_NormalFileToRegularFile
 
@@ -387,14 +384,13 @@ uint64_t TESBipedModelForm_GetMessageIcon(uint64_t, uint64_t);
 
 extern unsigned char BGSMessageIcon_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
-extern unsigned char str_empty[];
 
 uint64_t TESTexture_GetMessageIconName(uint64_t apObj, uint64_t apRef)
 {
     const uint64_t picon = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSMessageIcon_RTTI_Type_Descriptor), 0);
     if (!(picon != 0)) {
         const uint64_t piconFilename = TESBipedModelForm_GetMessageIcon(apObj, apRef);
-        return (piconFilename != 0) ? piconFilename : reinterpret_cast<uintptr_t>(str_empty);
+        return (piconFilename != 0) ? piconFilename : reinterpret_cast<uintptr_t>("");
     }
     return BSFixedString_QString(picon + 0x10);
 }

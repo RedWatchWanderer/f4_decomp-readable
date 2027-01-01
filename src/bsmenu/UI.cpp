@@ -2219,7 +2219,6 @@ struct Object2
 
 extern Object2* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
 void* BSScaleformRenderer_BeginScene(void*);
@@ -2234,7 +2233,7 @@ int UI_lambda_5be6560c_operator_call(void* apArg1, IMenu* arMenu)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     unsigned char result3 = arMenu->PassesRenderConditionText(2, BSFixedString_QEmptyString_empty);
@@ -2406,7 +2405,6 @@ struct IMenu
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
 unsigned char IMenu_IsMenuDisplayEnabled(void*);
@@ -2418,7 +2416,7 @@ int UI_lambda_608bdc14_operator_call(void* apArg1, IMenu* arMenu)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     unsigned char result3 = arMenu->PassesRenderConditionText(1, BSFixedString_QEmptyString_empty);
@@ -2459,7 +2457,6 @@ struct Object2
 
 extern Object2* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
 void* BSScaleformRenderer_BeginScene(void*);
@@ -2473,7 +2470,7 @@ int UI_lambda_ea11dcdf_operator_call(void* apArg1, IMenu* arMenu)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     unsigned char result3 = arMenu->PassesRenderConditionText(5, BSFixedString_QEmptyString_empty);
@@ -2504,7 +2501,6 @@ struct IMenu
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
 unsigned char IMenu_IsMenuDisplayEnabled(void*);
@@ -2516,7 +2512,7 @@ int UI_lambda_fbafdd68_operator_call(void* apArg1, IMenu* arMenu)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     unsigned char result3 = arMenu->PassesRenderConditionText(6, BSFixedString_QEmptyString_empty);
@@ -2549,7 +2545,6 @@ struct IMenu
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
 unsigned char IMenu_IsMenuDisplayEnabled(void*);
@@ -2561,7 +2556,7 @@ int UI_lambda_fbafdd68_helper_func_cdecl(IMenu* arMenu)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     unsigned char result3 = arMenu->PassesRenderConditionText(6, BSFixedString_QEmptyString_empty);
@@ -3077,7 +3072,6 @@ extern ScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern BSReadWriteLock MenuStackRWLock;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
 extern void BSFixedString_ctor_char(BSFixedString*, const char*);
 extern "C" int atexit(void (*callback)());
@@ -3091,7 +3085,7 @@ void UI_EnumerateMenuStack_lambda_ea11dcdf(UI* ui)
         IMenu* item = *menu;
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         if (item->ShouldRender(5, BSFixedString_QEmptyString_empty)) {
@@ -3150,7 +3144,6 @@ public:
 extern BSReadWriteLock MenuStackRWLock;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
 extern void BSFixedString_ctor_char(BSFixedString*, const char*);
 extern "C" int atexit(void (*callback)());
@@ -3164,7 +3157,7 @@ void UI_EnumerateMenuStack_lambda_fbafdd68(UI* ui)
         IMenu* item = *menu;
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         if (item->ShouldRender(6, BSFixedString_QEmptyString_empty) && item->IsMenuDisplayEnabled())

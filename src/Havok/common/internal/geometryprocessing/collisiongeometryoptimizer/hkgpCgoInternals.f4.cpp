@@ -1214,7 +1214,6 @@ public:
   void updatePlane(const Triangle *);
   bool collapseEdge(EdgeInfo *);
 };
-extern const char str_Flip_edge[];
 extern void computeUnionOfSortedArray_hkgpCgoInternal_HTriangle(const hkArray<hkgpCgoInternal::HTriangle> &first,
                           const hkArray<hkgpCgoInternal::HTriangle> &second,
                           hkArray<hkgpCgoInternal::HTriangle> &merged);
@@ -1231,7 +1230,7 @@ bool hkgpCgoInternal::collapseEdge(EdgeInfo *e) {
     {
       char reportBuf[512];
       hkErrStream ostr(reportBuf, sizeof(reportBuf));
-      ostr << str_Flip_edge << e->m_error;
+      ostr << "Flip edge " << e->m_error;
       hkError::messageReport(0, reportBuf, 0, 0);
     }
     if (m_config.m_tracker)
@@ -1504,7 +1503,6 @@ void hkgpCgoInternal::getPlanes(int v0, int v1, hkArray<hkVector4f>& planes) con
 
 // @f4 0x1419f3f40  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:1234
 namespace ns_hkgpCgoInternal_checkIntegrity {
-extern const char str_GeometryProcessing_CollisionGeometryOpti[];
 
 struct CgoVertex {
     CgoVertex *m_next, *m_prev;
@@ -1587,7 +1585,7 @@ bool hkgpCgoInternal::checkIntegrity() const
                 char assertBuf[512];
                 hkErrStream ostr(assertBuf, sizeof(assertBuf));
                 ostr << "Invalid triangle vertices";
-                if (hkError::messageError(0x1fd03a80, assertBuf, str_GeometryProcessing_CollisionGeometryOpti, 1243))
+                if (hkError::messageError(0x1fd03a80, assertBuf, "GeometryProcessing\\CollisionGeometryOptimizer\\hkgpCgoInternals.cpp", 1243))
                     __debugbreak();
             }
             valid = false;
@@ -1608,7 +1606,7 @@ bool hkgpCgoInternal::checkIntegrity() const
                         char assertBuf[512];
                         hkErrStream ostr(assertBuf, sizeof(assertBuf));
                         ostr << "Invalid edge reference";
-                        if (hkError::messageError(0x166bbc3c, assertBuf, str_GeometryProcessing_CollisionGeometryOpti, 1258))
+                        if (hkError::messageError(0x166bbc3c, assertBuf, "GeometryProcessing\\CollisionGeometryOptimizer\\hkgpCgoInternals.cpp", 1258))
                             __debugbreak();
                     }
                     valid = false;
@@ -1618,7 +1616,7 @@ bool hkgpCgoInternal::checkIntegrity() const
                         char assertBuf[512];
                         hkErrStream ostr(assertBuf, sizeof(assertBuf));
                         ostr << "Non-null edge info";
-                        if (hkError::messageError(0x6029180d, assertBuf, str_GeometryProcessing_CollisionGeometryOpti, 1263))
+                        if (hkError::messageError(0x6029180d, assertBuf, "GeometryProcessing\\CollisionGeometryOptimizer\\hkgpCgoInternals.cpp", 1263))
                             __debugbreak();
                     }
                     valid = false;
@@ -1628,7 +1626,7 @@ bool hkgpCgoInternal::checkIntegrity() const
                     char assertBuf[512];
                     hkErrStream ostr(assertBuf, sizeof(assertBuf));
                     ostr << "Null edge info";
-                    if (hkError::messageError(0x6c583399, assertBuf, str_GeometryProcessing_CollisionGeometryOpti, 1271))
+                    if (hkError::messageError(0x6c583399, assertBuf, "GeometryProcessing\\CollisionGeometryOptimizer\\hkgpCgoInternals.cpp", 1271))
                         __debugbreak();
                 }
                 valid = false;
@@ -1639,7 +1637,7 @@ bool hkgpCgoInternal::checkIntegrity() const
                     char assertBuf[512];
                     hkErrStream ostr(assertBuf, sizeof(assertBuf));
                     ostr << "Cannot find triangle reference in vertex ring";
-                    if (hkError::messageError(0x109ee5be, assertBuf, str_GeometryProcessing_CollisionGeometryOpti, 1278))
+                    if (hkError::messageError(0x109ee5be, assertBuf, "GeometryProcessing\\CollisionGeometryOptimizer\\hkgpCgoInternals.cpp", 1278))
                         __debugbreak();
                 }
                 valid = false;

@@ -1,8 +1,6 @@
 #include "f4_common.h"
 
 // src: PDB 1.10.155 ServerInfo::SetServer
-extern wchar_t str_src_ServerInfo_cpp[];
-extern wchar_t str_static_cast_int_server[];
 extern "C" __declspec(dllimport) void __cdecl _wassert(const wchar_t*, const wchar_t*, unsigned int);
 
 extern "C" const char* bnet_impl_StringUtil_FindString_2(const char*, const char*);
@@ -89,7 +87,7 @@ void ServerInfo::SetServer(int server, const char* name1, const char* name2,
                            uint16_t code, Optional<Protocol, false> info, bool resolve)
 {
     if ((unsigned int)server > 0x13)
-        _wassert(str_static_cast_int_server, str_src_ServerInfo_cpp, 40);
+        _wassert(L"static_cast< int >( server ) >= 0 && server < BNetServer::Count", L"src\\ServerInfo.cpp", 40);
 
     int64_t idx = server;
     entries[idx].name.unk08 = 0;

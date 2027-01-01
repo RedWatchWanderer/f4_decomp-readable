@@ -98,7 +98,6 @@ namespace ns_GameScript_mem_ReferenceAlias_ApplyToRef {
 
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 extern uint8_t str_Cannot_apply_alias_data_to_non_aliased_r[];
-extern uint8_t str_Cannot_apply_alias_to_None_reference[];
 uint64_t TESObjectREFR_GetHandle(uint64_t, uint8_t*);
 void BGSRefAlias_ApplyToRef(uint8_t*, uint64_t, uint32_t);
 void GameScript_LogAliasError(uint8_t*, uint8_t*, uint8_t*, uint32_t, int32_t);
@@ -125,7 +124,7 @@ void GameScript_mem_ReferenceAlias_ApplyToRef(uint64_t apVM, uint32_t auiStackID
     } else {
         BSScript_ICachedErrorMessage_ctor(((uint8_t*)l28));
         *(uint64_t*)(l28) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)str_Cannot_apply_alias_to_None_reference;
+        *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)"Cannot apply alias to None reference";
         BSFixedString_ctor(((uint8_t*)l18));
         ((BSScript::IVirtualMachine *)apVM)->PostCachedErrorToLogger(*(const BSScript::ICachedErrorMessage *)l28, auiStackID, (BSScript::ErrorLogger::Severity)2);
         BSFixedString_dtor(((uint8_t*)l18));
@@ -155,7 +154,6 @@ struct BGSRefAlias {
     volatile unsigned int flags;   // +0x1c
 };
 
-extern const char str_Cannot_clear_a_non_optional_alias[];
 
 void GameScript_LogAliasError(const BGSRefAlias* alias, const char* message,
                    BSScript::IVirtualMachine* vm, unsigned int stackID,
@@ -174,7 +172,7 @@ void GameScript_mem_ReferenceAlias_Clear(BSScript::IVirtualMachine* apVM, unsign
     }
     else
     {
-        GameScript_LogAliasError(apSelf, str_Cannot_clear_a_non_optional_alias, apVM, auiStackID, ErrorLogger::kError);
+        GameScript_LogAliasError(apSelf, "Cannot clear a non-optional alias", apVM, auiStackID, ErrorLogger::kError);
     }
 }
 }   // namespace ns_GameScript_mem_ReferenceAlias_Clear
@@ -237,8 +235,6 @@ namespace ns_GameScript_mem_ReferenceAlias_ForceRefTo {
 uint64_t GameScript_LogAliasError(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t TESQuest_ForceRefIntoAlias(uint64_t, uint32_t, uint64_t);
 
-extern unsigned char str_Cannot_force_the_alias_s_reference_to_a[];
-extern unsigned char str_Cannot_force_into_an_alias_on_a_non_enab[];
 
 uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
@@ -250,12 +246,12 @@ uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiSta
                 const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apSelf + 0x18);
                 return TESQuest_ForceRefIntoAlias(value1, value3, arg1);
             }
-            const uint64_t callResult1 = GameScript_LogAliasError(apSelf, reinterpret_cast<uintptr_t>(str_Cannot_force_into_an_alias_on_a_non_enab), apVM, static_cast<uint32_t>(auiStackID), 2);
+            const uint64_t callResult1 = GameScript_LogAliasError(apSelf, reinterpret_cast<uintptr_t>("Cannot force into an alias on a non-enabled quest"), apVM, static_cast<uint32_t>(auiStackID), 2);
             return callResult1;
         }
         return apSelf;
     }
-    const uint64_t callResult1 = GameScript_LogAliasError(apSelf, reinterpret_cast<uintptr_t>(str_Cannot_force_the_alias_s_reference_to_a), apVM, static_cast<uint32_t>(auiStackID), 2);
+    const uint64_t callResult1 = GameScript_LogAliasError(apSelf, reinterpret_cast<uintptr_t>("Cannot force the alias's reference to a None reference"), apVM, static_cast<uint32_t>(auiStackID), 2);
     return callResult1;
 }
 }   // namespace ns_GameScript_mem_ReferenceAlias_ForceRefTo
@@ -1444,7 +1440,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSRefAliasBindings()
 
 // @f4 0x142ad7ae0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1452,7 +1447,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindin
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindings

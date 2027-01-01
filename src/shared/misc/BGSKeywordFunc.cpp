@@ -191,7 +191,6 @@ public:
 
 extern BSFixedString BSConnectPoint_Parents_TagS;
 extern BSFixedString sDefaultRemapTarget;
-extern const char str_empty[];
 
 void BSConnectPoint_Parents_FindMatch_BSFixedString(const BSConnectPoint::Parents* parents, BSConnectPoint::Parent** result,
                    const BSFixedString& name, const char* suffix);
@@ -210,7 +209,7 @@ int lambda_dc1c99aed9882c89044fb1299498e518::operator()(NiAVObject* apObject) co
             const BSFixedString& targetName =
                 parameters->elements.size > 2 ? parameters->elements[2] : sDefaultRemapTarget;
             BSConnectPoint::Parent* spparent;
-            BSConnectPoint_Parents_FindMatch_BSFixedString(parents, &spparent, targetName, str_empty);
+            BSConnectPoint_Parents_FindMatch_BSFixedString(parents, &spparent, targetName, "");
             if (spparent)
             {
                 NiPoint3 position;
@@ -281,7 +280,6 @@ typedef void (*KeywordFunction)(const KeywordFunctionParameters* params);
 
 extern "C" {
 extern unsigned char bFunctionsRegistered;         // registration flag
-extern const char str_remapNode[];          // "remapNode"
 extern unsigned char Process3DFunctionsM_at_8[];       // keyword scatter table
 extern void* Process3DFunctionsM_pTable;                 // scatter table entries
 
@@ -302,7 +300,7 @@ void BGSKeywordFunc_RegisterFunctions()
         unsigned int aiCRC;
         KeywordFunction aValue = BGSKeywordFunc_RemapNode;
         BSFixedString keyStorage;
-        BSFixedString* key = BSFixedString_ctor_char(&keyStorage, str_remapNode);
+        BSFixedString* key = BSFixedString_ctor_char(&keyStorage, "remapNode");
 
         BSCRC32_GenerateCRC_uint64(&aiCRC, *(uint64_t*)key, 0);
         unsigned int hash = aiCRC;
@@ -742,7 +740,6 @@ NiNode* BSConnectPoint_Parent_FindParent(const BSConnectPoint::Parent* parent, N
 
 extern BSFixedString sDefaultRemapTarget; // src: PC_PDB_2019 sDefaultRemapTarget
 extern BSFixedString BSConnectPoint_Parents_TagS; // src: PDB 1.10.155 BSConnectPoint::Parents::TagS
-extern const char str_empty[];
 
 // src: PDB 1.10.155
 class BSScrapArrayString : public BSScrapArrayAllocator {
@@ -823,7 +820,7 @@ namespace BSVisit
                     : sDefaultRemapTarget;
             typedef BSConnectPoint::Parent* ParentMatch;
             ParentMatch* match = new (&phase.parentMatch) ParentMatch;
-            BSConnectPoint_Parents_FindMatch_BSFixedString(parents, match, remapTarget, str_empty);
+            BSConnectPoint_Parents_FindMatch_BSFixedString(parents, match, remapTarget, "");
             if (!*match)
                 goto noMatch;
 

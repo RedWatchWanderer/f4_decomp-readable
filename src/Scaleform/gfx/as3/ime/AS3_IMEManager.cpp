@@ -598,7 +598,6 @@ void ReleaseOptionalObject(const void*, void* const* object)
 
 // @f4 0x142419ec0  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:269
 namespace ns_Scaleform_GFx_AS3_IMEManager_ASRootMovieCreated {
-extern const char str_SendLangBarMessage[];
 
 struct GFxValue
 {
@@ -764,7 +763,7 @@ void Scaleform::GFx::AS3::IMEManager::ASRootMovieCreated(Scaleform::Ptr<Scalefor
   char* callbackData = reinterpret_cast<char*>(&reinterpret_cast<SpriteLayout*>(spr.pObject)->table[reinterpret_cast<SpriteLayout*>(spr.pObject)->entryIndex]);
   if (callbackData != nullptr)
   {
-    thisa = reinterpret_cast<Scaleform::GFx::AS3::IMEManager*>(Scaleform_GFx_ASStringManager_CreateStringNode_char(movieRoot->strings, str_SendLangBarMessage));
+    thisa = reinterpret_cast<Scaleform::GFx::AS3::IMEManager*>(Scaleform_GFx_ASStringManager_CreateStringNode_char(movieRoot->strings, "SendLangBarMessage"));
     ++reinterpret_cast<ASStringNode*>(thisa)->refCount;
     Scaleform_GFx_AS3_Value_ctor_ASString(&name, reinterpret_cast<ASString*>(&thisa));
     Scaleform_GFx_AS3_Multiname_ctor_Instances(&mn1, movieRoot->vm->globalNamespace, &name);
@@ -1014,11 +1013,10 @@ void Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ErrorEventCallback()
 // @f4 0x14241ac90  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:118
 uint64_t Scaleform_String_operator_assign_char(uint64_t, uint64_t);
 
-extern unsigned char str_empty[];
 
 bool Scaleform_GFx_AS3_IMEManager_GetIMEMoviePath(uint64_t self, uint64_t candidateSwfPath)
 {
-    Scaleform_String_operator_assign_char(candidateSwfPath, reinterpret_cast<uintptr_t>(str_empty));
+    Scaleform_String_operator_assign_char(candidateSwfPath, reinterpret_cast<uintptr_t>(""));
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(candidateSwfPath);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>((value2 & 0xfffffffffffffffcULL));
     return (value3 & 0x7fffffffffffffffULL) != 0;

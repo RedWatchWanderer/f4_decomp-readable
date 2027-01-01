@@ -128,7 +128,6 @@ public:
     T* pPtr;
 };
 
-extern const char str_s_s_registered_for_distance_event_betwee[];   // the description format: prefix, object, A, B, "less than"/"greater than", distance
 
 namespace GameScript {
 namespace Internal {
@@ -176,7 +175,7 @@ void lambda_47fb9cba502debe7eadb015ef20a4823::operator()(BSFixedString& arMessag
     const float fDistance = sqrtf(arData.fDistanceSquared);
     const char* pObjectB = objString2.QString();
     const char* pObjectA = objString1.QString();
-    objectName.SPrintF(str_s_s_registered_for_distance_event_betwee, pPrefix, buffer, pObjectA, pObjectB,
+    objectName.SPrintF("%s%s registered for distance event between %s and %s at distance: %s %f units", pPrefix, buffer, pObjectA, pObjectB,
                         arData.iType == 0 ? "less than" : "greater than", fDistance);
     arMessage = objectName.QString();
 }

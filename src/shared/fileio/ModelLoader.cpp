@@ -1268,12 +1268,11 @@ struct QueuedAnimationObject {
     TESModel* resource;
 };
 
-extern const char str_Queued_animation_object_s[];
 int BSsprintf_char_uint64(char* buffer, size_t capacity, const char* format, ...);
 
 bool QueuedAnimationObject_GetDescription(const QueuedAnimationObject* animation, char* apDescription, unsigned int auiBufferSize) {
     const char* name = animation->resource->GetModel();
-    BSsprintf_char_uint64(apDescription, auiBufferSize, str_Queued_animation_object_s, name);
+    BSsprintf_char_uint64(apDescription, auiBufferSize, "Queued animation object '%s'", name);
     return true;
 }
 }   // namespace ns_QueuedAnimationObject_GetDescription
@@ -2309,7 +2308,6 @@ void ModelLoader_SetThreadAffinityEnabled()
 
 // @f4 0x1400e5800  shared/fileio/ModelLoader.cpp:2182
 namespace ns_ModelLoader_DebugMessage {
-extern "C" const char str_empty_12[];
 
 // src: reasoned name; formats a message and appends a missing newline.
 void FormatMessageWithNewline(void*, const char* apMessage, ...)
@@ -2321,7 +2319,7 @@ void FormatMessageWithNewline(void*, const char* apMessage, ...)
     va_end(args);
 
     if (pmessage[strlen(pmessage) - 1] != '\n')
-        strcat_s(pmessage, sizeof(pmessage), str_empty_12);
+        strcat_s(pmessage, sizeof(pmessage), "\n");
 }
 }   // namespace ns_ModelLoader_DebugMessage
 
@@ -7661,12 +7659,11 @@ void BSTaskThread_operator_delete(void* ptr)
 // @f4 0x1400eaeb0  bscore/bsstring.h:972
 uint64_t BSStringT_char_260_FixedLengthMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
-extern unsigned char str_empty[];
 
 uint64_t BSStaticStringT_260_operator_assign_ModelLoader(uint64_t self, uint64_t arString)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arString + 0x108);
-    BSStringT_char_260_FixedLengthMemoryManagementPol_Set(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty), 0);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_Set(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(""), 0);
     return self;
 }
 

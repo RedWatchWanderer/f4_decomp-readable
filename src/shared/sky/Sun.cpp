@@ -421,7 +421,6 @@ extern TypeNode BSSkyShaderProperty_ms_RTTI;
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty;
 extern uint64_t atexit_BSFixedString_QEmptyString_empty;
 
 void BSFixedString_ctor_char(FixedString* destination, const char* text);
@@ -479,7 +478,7 @@ static __forceinline void EnsureMarkerString()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 }

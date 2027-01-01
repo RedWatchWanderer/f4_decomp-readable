@@ -45,7 +45,6 @@ CodedEntry* CodedEntry::BGSStoryEventMember_ctor(int32_t aeType, SourceBuffer* a
 }
 
 // @f4 0x1407ee2f0  shared/events/BGSStoryEventMember.cpp:30
-extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x8, or "".
 struct BGSStoryEventMember
@@ -58,7 +57,7 @@ struct BGSStoryEventMember
 
 const char* BGSStoryEventMember::BGSStoryEventMember_QName() const
 {
-    return Name_pString ? Name_pString : str_empty;
+    return Name_pString ? Name_pString : "";
 }
 
 // @f4 0x1407ee310  shared/events/BGSStoryEventMember.h:47

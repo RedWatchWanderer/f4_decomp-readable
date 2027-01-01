@@ -136,15 +136,13 @@ int bnet_impl_StringUtil_Compare_wchar_t(const wchar_t* a, const wchar_t* b, uns
 
 // @f4 0x14259b7f0
 namespace ns_bnet_impl_StringUtil_ConvertUTF16toUTF8Code {
-extern wchar_t str_src_util_StringUtil_cpp[];
-extern wchar_t str_convertedCount_1_Format_e[];
 
 // Parses a four-digit hexadecimal field from the input text.
 unsigned short bnet_impl_StringUtil_ConvertUTF16toUTF8Code(const char* text)
 {
     unsigned short value;
     if (sscanf_s(text, "%4hx", &value) != 1)
-        _wassert(str_convertedCount_1_Format_e, str_src_util_StringUtil_cpp, 0x19f);
+        _wassert(L"convertedCount == 1 && \"Format error in UTF16 conversion\"", L"src\\util\\StringUtil.cpp", 0x19f);
     return value;
 }
 }   // namespace ns_bnet_impl_StringUtil_ConvertUTF16toUTF8Code
@@ -859,7 +857,6 @@ struct DynFixedString
 
 bool IsUrlUnreservedCharacter(char c);
 
-extern const char str_empty_10[];      // "%"
 extern const char* bnet_impl_StringUtil_HEX_DIGITS;       // hex digit table
 
 void bnet_impl_StringUtil_PercentEncode_4000_0(const char* str, DynFixedString* out)
@@ -877,7 +874,7 @@ void bnet_impl_StringUtil_PercentEncode_4000_0(const char* str, DynFixedString* 
         }
         else
         {
-            out->Append(str_empty_10, 1);
+            out->Append("%", 1);
             char c = *p;
             out->Append(bnet_impl_StringUtil_HEX_DIGITS + ((unsigned char)c >> 4), 1);
             out->Append(bnet_impl_StringUtil_HEX_DIGITS + (c & 0xf), 1);

@@ -205,7 +205,6 @@ namespace ns_hkbCharacterControllerModifier_modify {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned int hkMonitorStream_m_instance;  // TLS slot of the thread's monitor stream
-extern const char str_Et[];  // "Et" (end timer)
 
 struct hkMonitorStream
 {
@@ -258,7 +257,7 @@ void hkbCharacterControllerModifier::modify(const hkbContext& context, hkbGenera
 {
     hkMonitorStream::getInstance().Marker("TtCharacterControllerModifier");
     hkbCharacterControllerModifierUtils::characterControllersModifierModify(*this, inOut);
-    hkMonitorStream::getInstance().Marker(str_Et);
+    hkMonitorStream::getInstance().Marker("Et");
 }
 }   // namespace ns_hkbCharacterControllerModifier_modify
 

@@ -199,8 +199,6 @@ extern void (*hkbFootIkModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbFootIkModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbFootIkModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbFootIkModifierTypeInfo_m_size;
-extern char str_hkbFootIkModifier[];
-extern char str_hkbFootIkModifier_2[];
 void* getVtablehkbFootIkModifier();
 void finishLoadedObjecthkbFootIkModifier();
 void cleanupLoadedObjecthkbFootIkModifier();
@@ -208,8 +206,8 @@ void cleanupLoadedObjecthkbFootIkModifier();
 void init_hkbFootIkModifierTypeInfo()
 {
 	void* pResult = getVtablehkbFootIkModifier();
-	hkbFootIkModifierTypeInfo = str_hkbFootIkModifier;
-	hkbFootIkModifierTypeInfo_m_scopedName = str_hkbFootIkModifier_2;
+	hkbFootIkModifierTypeInfo = "hkbFootIkModifier";
+	hkbFootIkModifierTypeInfo_m_scopedName = "!hkbFootIkModifier";
 	hkbFootIkModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbFootIkModifier;
 	hkbFootIkModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbFootIkModifier;
 	hkbFootIkModifierTypeInfo_m_vtable = pResult;

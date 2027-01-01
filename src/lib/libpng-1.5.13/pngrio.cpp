@@ -44,7 +44,6 @@ struct Object
 
 extern "C" size_t __cdecl fread(void*, size_t, size_t, void*);
 void png_error(Object*, const char*);
-extern char str_Read_Error[];
 
 void png_default_read_data(Object* apArg1, void* apArg2, void* apArg3)
 {
@@ -52,7 +51,7 @@ void png_default_read_data(Object* apArg1, void* apArg2, void* apArg3)
     {
         if (fread(apArg2, 1, (size_t)apArg3, apArg1->m130) != (size_t)apArg3)
         {
-            png_error(apArg1, str_Read_Error);
+            png_error(apArg1, "Read Error");
             __debugbreak();
         }
     }
@@ -63,7 +62,6 @@ void png_default_read_data(Object* apArg1, void* apArg2, void* apArg3)
 uint64_t png_warning(uint64_t, uint64_t);
 
 extern unsigned char png_default_read_data_address[];
-extern unsigned char str_Can_t_set_both_read_data_fn_and_write_da[];
 
 void png_set_read_fn(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
@@ -73,7 +71,7 @@ void png_set_read_fn(uint64_t arg1, uint64_t arg2, uint64_t arg3)
         *reinterpret_cast<uint64_t*>(arg1 + 0x128) = (arg3 != 0) ? arg3 : reinterpret_cast<uintptr_t>(png_default_read_data_address);
         if (!(value271 == 0)) {
             *reinterpret_cast<uint64_t*>(arg1 + 0x120) = 0;
-            png_warning(arg1, reinterpret_cast<uintptr_t>(str_Can_t_set_both_read_data_fn_and_write_da));
+            png_warning(arg1, reinterpret_cast<uintptr_t>("Can't set both read_data_fn and write_data_fn in the same structure"));
         }
         *reinterpret_cast<uint64_t*>(arg1 + 0x2a0) = 0;
     }

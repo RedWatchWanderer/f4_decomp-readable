@@ -364,11 +364,10 @@ void* std_System_error_category_default_error_condition(void* apArg1, void* apAr
 // @f4 0x140d0cb90  VC/system_error:629
 // src: reasoned name
 
-extern unsigned char str_system[];
 
 void* std_System_error_category_name()
 {
-    return str_system;
+    return "system";
 }
 
 // @f4 0x140d0cba0  VC/system_error:679

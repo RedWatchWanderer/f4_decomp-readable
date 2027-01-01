@@ -6,7 +6,6 @@
 // @f4 0x14268c4e0
 namespace ns_bnet_VCCS_Catalog_AppendCatalogId {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char str_d[];
 
 struct CatalogNumber {
     char* first;
@@ -29,14 +28,13 @@ void bnet_Url_AppendQuery(DynFixedString*, const char*, const char*);
 // src: the catalog_id query key and numeric formatter in the target.
 void bnet_VCCS_Catalog_AppendCatalogId(DynFixedString* path, int id)
 {
-    bnet_Url_AppendQuery(path, "catalog_id", CatalogNumber().bnet_impl_detail_FixedString_format_32_1(str_d, id).Data());
+    bnet_Url_AppendQuery(path, "catalog_id", CatalogNumber().bnet_impl_detail_FixedString_format_32_1("%d", id).Data());
 }
 }   // namespace ns_bnet_VCCS_Catalog_AppendCatalogId
 
 // @f4 0x14268c590
 namespace ns_bnet_VCCS_Catalog_AppendItemId {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char str_d[];
 
 struct CatalogNumber {
     char* first;
@@ -59,7 +57,7 @@ void bnet_Url_AppendQuery(DynFixedString*, const char*, const char*);
 // src: the catalog_item_id query key and numeric formatter in the target.
 void bnet_VCCS_Catalog_AppendItemId(DynFixedString* path, int id)
 {
-    bnet_Url_AppendQuery(path, "catalog_item_id", CatalogNumber().bnet_impl_detail_FixedString_format_32_1(str_d, id).Data());
+    bnet_Url_AppendQuery(path, "catalog_item_id", CatalogNumber().bnet_impl_detail_FixedString_format_32_1("%d", id).Data());
 }
 }   // namespace ns_bnet_VCCS_Catalog_AppendItemId
 
@@ -70,7 +68,6 @@ namespace ns_bnet_VCCS_Catalog_BuildUrl_char_PageInfo {
 // start_row and stop_row query parameters.
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);        // bnet heap free hook
-extern "C" const char str_Iu[];          // "%llu"-style row format
 
 namespace bnet
 {
@@ -156,8 +153,8 @@ bnet::Url bnet_VCCS_Catalog_BuildUrl_char_PageInfo(const char* const& catalogExt
 	url.bnet_Url_AppendQuery("catalog_external_id", catalogExternalId);
 	if (page.count > 0)
 	{
-		url.bnet_Url_AppendQuery("start_row", bnet::DynFixedString<32>().bnet_impl_detail_FixedString_format_32_1(str_Iu, page.start).c_str());
-		url.bnet_Url_AppendQuery("stop_row", bnet::DynFixedString<32>().bnet_impl_detail_FixedString_format_32_1(str_Iu, page.GetLast()).c_str());
+		url.bnet_Url_AppendQuery("start_row", bnet::DynFixedString<32>().bnet_impl_detail_FixedString_format_32_1("%Iu", page.start).c_str());
+		url.bnet_Url_AppendQuery("stop_row", bnet::DynFixedString<32>().bnet_impl_detail_FixedString_format_32_1("%Iu", page.GetLast()).c_str());
 	}
 	return url;
 }
@@ -166,7 +163,6 @@ bnet::Url bnet_VCCS_Catalog_BuildUrl_char_PageInfo(const char* const& catalogExt
 // @f4 0x14268d380
 namespace ns_bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId_PageInfo {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char str_Iu[];
 
 // A row number formatted as text for a query value.
 struct RowNumber {
@@ -257,8 +253,8 @@ Url bnet::VCCS::Catalog::BuildUrl<bnet::VCCS::Catalog::CatalogId&>(CatalogId& ca
     }
     bnet_VCCS_Catalog_AppendCatalogId_2(&url, catalogId);
     if (page.RowCount() > 0) {
-        bnet_Url_AppendQuery(&url, "start_row", RowNumber().bnet_impl_detail_FixedString_format_32_1(str_Iu, page.FirstRow()).Data());
-        bnet_Url_AppendQuery(&url, "stop_row", RowNumber().bnet_impl_detail_FixedString_format_32_1(str_Iu, page.LastRow()).Data());
+        bnet_Url_AppendQuery(&url, "start_row", RowNumber().bnet_impl_detail_FixedString_format_32_1("%Iu", page.FirstRow()).Data());
+        bnet_Url_AppendQuery(&url, "stop_row", RowNumber().bnet_impl_detail_FixedString_format_32_1("%Iu", page.LastRow()).Data());
     }
     return url;
 }
@@ -267,7 +263,6 @@ Url bnet::VCCS::Catalog::BuildUrl<bnet::VCCS::Catalog::CatalogId&>(CatalogId& ca
 // @f4 0x142691290
 namespace ns_bnet_VCCS_Catalog_AppendCatalogId_2 {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char str_d[];
 
 struct CatalogNumber {
     char* first;
@@ -290,6 +285,6 @@ void bnet_Url_AppendQuery(DynFixedString*, const char*, const char*);
 // src: the catalog_id query key and numeric formatter in the target.
 void bnet_VCCS_Catalog_AppendCatalogId_2(DynFixedString* path, int id)
 {
-    bnet_Url_AppendQuery(path, "catalog_id", CatalogNumber().bnet_impl_detail_FixedString_format_32_1(str_d, id).Data());
+    bnet_Url_AppendQuery(path, "catalog_id", CatalogNumber().bnet_impl_detail_FixedString_format_32_1("%d", id).Data());
 }
 }   // namespace ns_bnet_VCCS_Catalog_AppendCatalogId_2

@@ -1167,7 +1167,6 @@ struct PipboyInventoryData
     static void GetAbbrev(EffectItem const* apEffect, BSStringT& arOutAbbrev);
 };
 
-extern char str_empty;
 extern const char* sItemCardMax_uValue_str;
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* str, const char* text, size_t length);
@@ -1179,7 +1178,7 @@ const char* ActorValueInfo_QAbbreviation(void* info);
 // src: PC_PDB_2019 0x140c0ce10
 void PipboyInventoryData::GetAbbrev(EffectItem const* apEffect, BSStringT& arOutAbbrev)
 {
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&arOutAbbrev, &str_empty, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&arOutAbbrev, "", 0);
     void* effectData = *(void* *)&(apEffect)->pEffectSetting;
     void* pinfo = *(void**)((uint8_t*)effectData + 0xd8);
     if (pinfo == 0)
@@ -4671,7 +4670,6 @@ extern void BSFixedStringCS_operator_assign_2(BSFixedStringCS* apDest, const BSF
 // ---------------------------------------------------------------------------
 // Globals
 // ---------------------------------------------------------------------------
-extern const char str_empty[];            // the empty string literal
 extern const unsigned char PipboyPrimitiveValue_bool_vftable[];   // vtable of the bool pipboy value
 extern char MemoryManager_Instance_cbuffer[];                  // the memory manager's buffer
 extern unsigned int MemoryManager_Instance_uiinitFence;            // its one-time init state
@@ -13704,7 +13702,6 @@ int init_PipboyInventoryData_ItemCardHPKeySC()
 
 // @f4 0x142a8f250  game/interface/PipboyInventoryData.cpp:93
 namespace ns_init_PipboyInventoryData_ItemCardHealthKeySC {
-extern const char str_health[];     // "$health"
 extern unsigned char PipboyInventoryData_ItemCardHealthKeySC[];  // ItemCardHealthKeySC fixed string
 
 void BSFixedStringCS_ctor_char(__int64, __int64);  // BSFixedStringCS::BSFixedStringCS(const char*)  // src: PDB 1.10.155
@@ -13714,7 +13711,7 @@ void atexit_PipboyInventoryData_ItemCardHealthKeySC();                  // dynam
 // dynamic initializer for 'PipboyInventoryData::ItemCardHealthKeySC'  // src: PDB 1.10.155
 __int64 init_PipboyInventoryData_ItemCardHealthKeySC()
 {
-	BSFixedStringCS_ctor_char((__int64)PipboyInventoryData_ItemCardHealthKeySC, (__int64)str_health);
+	BSFixedStringCS_ctor_char((__int64)PipboyInventoryData_ItemCardHealthKeySC, (__int64)"$health");
 	return atexit_atonexit((__int64)atexit_PipboyInventoryData_ItemCardHealthKeySC);
 }
 }   // namespace ns_init_PipboyInventoryData_ItemCardHealthKeySC

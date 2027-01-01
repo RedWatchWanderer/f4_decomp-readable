@@ -174,7 +174,6 @@ struct hclTransformSet {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern uint32_t hkMonitorStream_m_instance;
-extern char str_Et;
 extern Heap hkContainerHeapAllocator_s_alloc;
 
 char* hkLifoAllocator_allocateFromNewSlab(StackBlock* block, int32_t byteCount);
@@ -240,7 +239,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatCo
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
-    RecordTimer(timers, &str_Et);
+    RecordTimer(timers, "Et");
     hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNT_PackedBlockData_FloatComponent(worker->field_48, currentBlendValues, memory, bufferOut);
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
@@ -276,7 +275,6 @@ struct hclTransformSet {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern uint32_t hkMonitorStream_m_instance;
-extern char str_Et;
 extern Heap hkContainerHeapAllocator_s_alloc;
 
 char* hkLifoAllocator_allocateFromNewSlab(StackBlock* block, int32_t byteCount);
@@ -342,7 +340,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
-    RecordTimer(timers, &str_Et);
+    RecordTimer(timers, "Et");
     hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(worker->field_48, currentBlendValues, memory, bufferOut);
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
@@ -378,7 +376,6 @@ struct hclTransformSet {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern uint32_t hkMonitorStream_m_instance;
-extern char str_Et;
 extern Heap hkContainerHeapAllocator_s_alloc;
 
 char* hkLifoAllocator_allocateFromNewSlab(StackBlock* block, int32_t byteCount);
@@ -444,7 +441,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
-    RecordTimer(timers, &str_Et);
+    RecordTimer(timers, "Et");
     hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTO(worker->field_48, currentBlendValues, memory, bufferOut);
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
@@ -480,7 +477,6 @@ struct hclTransformSet {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern uint32_t hkMonitorStream_m_instance;
-extern char str_Et;
 extern Heap hkContainerHeapAllocator_s_alloc;
 
 char* hkLifoAllocator_allocateFromNewSlab(StackBlock* block, int32_t byteCount);
@@ -546,7 +542,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
-    RecordTimer(timers, &str_Et);
+    RecordTimer(timers, "Et");
     hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTO_2(worker->field_48, currentBlendValues, memory, bufferOut);
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
@@ -583,7 +579,6 @@ struct hclTransformSet {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern uint32_t hkMonitorStream_m_instance;
-extern char str_Et;
 extern Heap hkContainerHeapAllocator_s_alloc;
 
 char* hkLifoAllocator_allocateFromNewSlab(StackBlock* block, int32_t byteCount);
@@ -649,7 +644,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockDa
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
-    RecordTimer(timers, &str_Et);
+    RecordTimer(timers, "Et");
     hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(worker->field_48, currentBlendValues, memory, bufferOut);
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
@@ -686,7 +681,6 @@ struct hclTransformSet {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern uint32_t hkMonitorStream_m_instance;
-extern char str_Et;
 extern Heap hkContainerHeapAllocator_s_alloc;
 
 char* hkLifoAllocator_allocateFromNewSlab(StackBlock* block, int32_t byteCount);
@@ -752,7 +746,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockDa
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
-    RecordTimer(timers, &str_Et);
+    RecordTimer(timers, "Et");
     hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(worker->field_48, currentBlendValues, memory, bufferOut);
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
@@ -789,7 +783,6 @@ struct hclTransformSet {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern uint32_t hkMonitorStream_m_instance;
-extern char str_Et;
 extern Heap hkContainerHeapAllocator_s_alloc;
 
 char* hkLifoAllocator_allocateFromNewSlab(StackBlock* block, int32_t byteCount);
@@ -855,7 +848,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu(Work
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
-    RecordTimer(timers, &str_Et);
+    RecordTimer(timers, "Et");
     hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu(worker->field_48, currentBlendValues, memory, bufferOut);
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
@@ -892,7 +885,6 @@ struct hclTransformSet {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern uint32_t hkMonitorStream_m_instance;
-extern char str_Et;
 extern Heap hkContainerHeapAllocator_s_alloc;
 
 char* hkLifoAllocator_allocateFromNewSlab(StackBlock* block, int32_t byteCount);
@@ -958,7 +950,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu_2(Wo
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
-    RecordTimer(timers, &str_Et);
+    RecordTimer(timers, "Et");
     hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_2(worker->field_48, currentBlendValues, memory, bufferOut);
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);

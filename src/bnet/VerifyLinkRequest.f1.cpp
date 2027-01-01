@@ -2,13 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14265d4e0
-extern const char str_empty[];
-extern const char str_account_authentications[]; // "account.authentications."
-extern const char str_service_account_id[]; // ".service_account_id"
-extern const char str_ps4[]; // "ps4"
-extern const char str_xb1[]; // "xb1"
-extern const char str_steam[]; // "steam"
-extern const char str_google[]; // "google"
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
 
@@ -159,18 +152,18 @@ UniquePtr<BaseCallback> VerifyLinkRequest::ApplyResponse(HttpResponse&& response
         return Fail(error);
     }
 
-    _impl::_detail::FixedString<char, 64, true, true, _impl::StdAllocator<char> > key(str_account_authentications);
+    _impl::_detail::FixedString<char, 64, true, true, _impl::StdAllocator<char> > key("account.authentications.");
     const char* provider;
     switch (m_provider)
     {
-    case 0: provider = str_xb1; break;
-    case 1: provider = str_ps4; break;
-    case 2: provider = str_steam; break;
-    case 3: provider = str_google; break;
-    default: provider = str_empty; break;
+    case 0: provider = "xb1"; break;
+    case 1: provider = "ps4"; break;
+    case 2: provider = "steam"; break;
+    case 3: provider = "google"; break;
+    default: provider = ""; break;
     }
     key.append(provider);
-    key.append(str_service_account_id);
+    key.append(".service_account_id");
 
     JsonString accountId = { 0, 0 };
     const char* path = key.c_str();

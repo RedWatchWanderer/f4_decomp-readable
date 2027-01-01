@@ -9697,7 +9697,6 @@ struct TESObjectREFR {
     ExtraDataList* spExtraList;
 };
 
-extern char str_s_s_2[];
 extern Entry40bb30* BaseExtraList_GetExtraData(void* sub, uint8_t key);
 extern void* TESObjectREFR_GetDisplayFullName(TESObjectREFR* self);
 extern void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(void* arg2, const char* fmt, void* s, void* r);
@@ -9713,7 +9712,7 @@ bool LocalFn(TESObjectREFR* self, void* arstrResultString) {
     if (pextra && pextra->sub18) {
         void* r = pextra->sub18->sub20.vfn40();
         void* s = TESObjectREFR_GetDisplayFullName(self);
-        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, str_s_s_2, s, r);
+        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n%s", s, r);
         return true;
     }
     return self->data_pObjectReference->GetActivateText(self, arstrResultString);

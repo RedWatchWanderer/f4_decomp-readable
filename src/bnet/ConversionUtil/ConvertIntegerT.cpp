@@ -19,7 +19,6 @@ struct Json {
 int bnet_ElementNode_GetInteger(void* node, const char* key, uint64_t extra);
 void bnet_impl_detail_FixedString_format_512_0(void* log, const char* fmt, const char* a, const char* b);
 
-extern const char str_s_s_not_found_in_JSON[];
 
 bool bnet_ConversionUtil_ConvertIntegerT_operator_call(Json* self, const char* key, uint64_t extra, bool optional)
 {
@@ -27,7 +26,7 @@ bool bnet_ConversionUtil_ConvertIntegerT_operator_call(Json* self, const char* k
         return true;
     if (!optional)
     {
-        bnet_impl_detail_FixedString_format_512_0(self->log, str_s_s_not_found_in_JSON, self->name, key);
+        bnet_impl_detail_FixedString_format_512_0(self->log, "%s: \"%s\" not found in JSON", self->name, key);
         self->status->raw = 0x2000000000005ull;
     }
     return false;

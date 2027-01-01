@@ -9,10 +9,8 @@
 
 // @f4 0x14268a6c0
 namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor {
-extern unsigned char str_application_json[];
 extern unsigned char str_fulfillment_update_first_party_entitlem[];
 extern unsigned char bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_vftable[];
-extern unsigned char str_api_key[];
 void bnet_impl_JsonBuilder_AddKeyValue_char(__int64, __int64, __int64);
 void bnet_HttpRequest_ctor_bnet_std(__int64, int, __int64, __int64, int, __int64, unsigned char);
 void bnet_impl_JsonBuilder_ObjectBegin(__int64);
@@ -37,9 +35,9 @@ LocalC::LocalC(__int64 value, __int64 arg2, __int64 arg3, __int64 value2, __int6
     bnet_BaseHttpRequest_AddFingerprint(self);
     bnet_BaseHttpRequest_AddUserToken_char(self, value, 0);
     bnet_BaseHttpRequest_AddVCCSPlatform(self);
-    bnet_BaseHttpRequest_AddContentType(self, (__int64)str_application_json);
+    bnet_BaseHttpRequest_AddContentType(self, (__int64)"application/json");
     bnet_impl_JsonBuilder_ObjectBegin(self + 136664);
-    bnet_impl_JsonBuilder_AddKeyValue_char(self + 136664, (__int64)str_api_key, value2);
+    bnet_impl_JsonBuilder_AddKeyValue_char(self + 136664, (__int64)"api_key", value2);
     bnet_impl_JsonBuilder_ObjectEnd(self + 136664);
 }
 }   // namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor
@@ -217,9 +215,6 @@ struct AuthToken
     }
 };
 
-extern "C" const char str_application_json[]; // src: string "application/json".
-extern "C" const char str_api_key[]; // src: string "api_key".
-extern "C" const char str_token[]; // src: string "token".
 extern "C" void bnet_BaseHttpRequest_AddBNETKey(BaseHttpRequest* request);
 extern "C" void bnet_BaseHttpRequest_AddFingerprint(BaseHttpRequest* request);
 extern "C" void bnet_BaseHttpRequest_AddUserToken_char(BaseHttpRequest* request, const char* endpoint, int flags);
@@ -235,19 +230,19 @@ void EntitlementRequest::bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementReques
     bnet_BaseHttpRequest_AddFingerprint(this);
     bnet_BaseHttpRequest_AddUserToken_char(this, endpoint, 0);
     AddVCCSPlatform();
-    bnet_BaseHttpRequest_AddContentType(this, str_application_json);
+    bnet_BaseHttpRequest_AddContentType(this, "application/json");
 
     while (!auth)
     {
         json.BeginObject();
-        bnet_impl_JsonBuilder_AddKeyValue_char(&json, str_api_key, apiKey);
+        bnet_impl_JsonBuilder_AddKeyValue_char(&json, "api_key", apiKey);
         return bnet_impl_JsonBuilder_ObjectEnd(&json);
     }
 
     const char* token = auth->Text();
     json.BeginObject();
-    bnet_impl_JsonBuilder_AddKeyValue_char(&json, str_token, token);
-    bnet_impl_JsonBuilder_AddKeyValue_char(&json, str_api_key, apiKey);
+    bnet_impl_JsonBuilder_AddKeyValue_char(&json, "token", token);
+    bnet_impl_JsonBuilder_AddKeyValue_char(&json, "api_key", apiKey);
     return bnet_impl_JsonBuilder_ObjectEnd(&json);
 }
 }   // namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_Init
@@ -267,8 +262,6 @@ struct Object
 	Member215d8_Object k215d8;
 };
 
-extern char str_token[];
-extern char str_api_key[];
 void bnet_impl_JsonBuilder_ObjectBegin(void*);
 void bnet_impl_JsonBuilder_AddKeyValue_char(void*, void*, unsigned __int64);
 void bnet_impl_JsonBuilder_ObjectEnd(void*);
@@ -276,8 +269,8 @@ void bnet_impl_JsonBuilder_ObjectEnd(void*);
 void bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_SetBody(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	bnet_impl_JsonBuilder_ObjectBegin(&apThis->k215d8);
-	bnet_impl_JsonBuilder_AddKeyValue_char(&apThis->k215d8, str_token, auiArg1);
-	bnet_impl_JsonBuilder_AddKeyValue_char(&apThis->k215d8, str_api_key, auiArg2);
+	bnet_impl_JsonBuilder_AddKeyValue_char(&apThis->k215d8, "token", auiArg1);
+	bnet_impl_JsonBuilder_AddKeyValue_char(&apThis->k215d8, "api_key", auiArg2);
 	bnet_impl_JsonBuilder_ObjectEnd(&apThis->k215d8);
 }
 }   // namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_SetBody
@@ -297,7 +290,6 @@ struct Object
 	Member215d8_Object k215d8;
 };
 
-extern char str_api_key[];
 void bnet_impl_JsonBuilder_ObjectBegin(void*);
 void bnet_impl_JsonBuilder_AddKeyValue_char(void*, void*, unsigned __int64);
 void bnet_impl_JsonBuilder_ObjectEnd(void*);
@@ -305,7 +297,7 @@ void bnet_impl_JsonBuilder_ObjectEnd(void*);
 void bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_SetBody_2(Object* apThis, unsigned __int64 auiArg1)
 {
 	bnet_impl_JsonBuilder_ObjectBegin(&apThis->k215d8);
-	bnet_impl_JsonBuilder_AddKeyValue_char(&apThis->k215d8, str_api_key, auiArg1);
+	bnet_impl_JsonBuilder_AddKeyValue_char(&apThis->k215d8, "api_key", auiArg1);
 	bnet_impl_JsonBuilder_ObjectEnd(&apThis->k215d8);
 }
 }   // namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_SetBody_2

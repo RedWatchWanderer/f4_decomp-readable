@@ -51,7 +51,6 @@ void ModManagerPluginUtility_GetPluginFilesFromManifest(const SomeObj*, ScrapArr
 bool TESFile_GetChecked(void*);
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern unsigned char str_empty[];
 extern MovieInterface* ModManager_ModsDataMap;
 extern uint32_t ModManager_ModsDataMap_Type;
 extern uint64_t ModManager_ModsDataMap_mValue_IValue;
@@ -124,7 +123,7 @@ static inline bool MemberFound(void* result)
 
 static inline const char* StringOrEmpty(const char* const& value)
 {
-    return value ? value : reinterpret_cast<const char*>(str_empty);
+    return value ? value : "";
 }
 
 namespace BSPlatform
@@ -257,12 +256,12 @@ void BSUserContent::AddModInfoToMap(const BSPlatform::BSUserContent& arModInfo)
         const char* contentId = arModInfo.contentId;
         if (ModManager_IsModBlacklisted(StringOrEmpty(contentId))) {
             Scaleform_GFx_Value_ObjectInterface_SetMember(ModManager_BlacklistedMods, ModManager_BlacklistedMods_mValue_IValue,
-                          (&contentId)[0] ? (&contentId)[0] : reinterpret_cast<const char*>(str_empty),
+                          (&contentId)[0] ? (&contentId)[0] : "",
                           &newObject, (ModManager_BlacklistedMods_Type & 0x8f) == 10);
             newObject.SetMember("blacklisted", Value(true));
         } else {
             Scaleform_GFx_Value_ObjectInterface_SetMember(ModManager_ModsDataMap, ModManager_ModsDataMap_mValue_IValue,
-                          (&contentId)[0] ? (&contentId)[0] : reinterpret_cast<const char*>(str_empty),
+                          (&contentId)[0] ? (&contentId)[0] : "",
                           &newObject, (ModManager_ModsDataMap_Type & 0x8f) == 10);
         }
 

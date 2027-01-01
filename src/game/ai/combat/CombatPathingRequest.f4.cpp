@@ -887,7 +887,6 @@ CombatPathingRequestMultiGoal::CombatPathingRequestMultiGoal() : uiChosenGoal(0x
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestMultiGoal {
 // Memory manager and path request type identifiers.
 
-extern const char str_CombatPathingRequestMultiGoal[];      // "CombatPathingRequestMultiGoal"  // src: STRING
 extern char MemoryManager_Instance_cbuffer[];            // memory manager instance buffer
 extern unsigned int MemoryManager_Instance_uiinitFence;      // memory manager init fence
 extern unsigned int CombatPathingRequestMultiGoal_GetClassType_uiclassType;      // CombatPathingRequestMultiGoal class type
@@ -1015,7 +1014,7 @@ public:
         {
             unsigned int auiClassType = 0;
             CombatPathingRequestMultiGoal_GetClassType_local_static_guard |= 1u;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&auiClassType, str_CombatPathingRequestMultiGoal, BSCRC32::FORCE_CASE_NONE, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&auiClassType, "CombatPathingRequestMultiGoal", BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathingRequestMultiGoal_GetClassType_uiclassType = auiClassType;
         }
 
@@ -1070,7 +1069,6 @@ bool AutoRegisterPathBuilderFactory<CombatPathingRequestMultiGoal, CombatPathing
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestStandard {
 // Memory manager and path request type identifiers.
 
-extern const char str_CombatPathingRequestStandard[];      // "CombatPathingRequestStandard"  // src: STRING
 extern char MemoryManager_Instance_cbuffer[];            // memory manager instance buffer
 extern unsigned int MemoryManager_Instance_uiinitFence;      // memory manager init fence
 extern unsigned int CombatPathingRequestStandard_GetClassType_uiclassType;      // CombatPathingRequestStandard class type
@@ -1198,7 +1196,7 @@ public:
         {
             unsigned int auiClassType = 0;
             CombatPathingRequestStandard_GetClassType_local_static_guard |= 1u;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&auiClassType, str_CombatPathingRequestStandard, BSCRC32::FORCE_CASE_NONE, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&auiClassType, "CombatPathingRequestStandard", BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathingRequestStandard_GetClassType_uiclassType = auiClassType;
         }
 
@@ -1295,7 +1293,6 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
 extern long NiRefObject_ms_uiObjects;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
 class MemoryManager {
 protected:
@@ -1310,7 +1307,7 @@ public:
 inline const BSFixedString& EmptyName() {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new(&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new(&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;

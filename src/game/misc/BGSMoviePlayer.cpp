@@ -83,7 +83,6 @@ void BGSMoviePlayer_UnmuteAudio()
 // @f4 0x140d1d4e0  game/misc/BGSMoviePlayer.cpp:69
 namespace ns_BGSMoviePlayer_PauseMusic {
 void BSMusicEvent_ProcessEvent(void*);
-extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSMoviePlayer_PauseMusic()
@@ -96,7 +95,7 @@ void BGSMoviePlayer_PauseMusic()
     };
     Local20 out1;
     out1.f0 = 0x0;
-    out1.f10 = str_empty;
+    out1.f10 = "";
     out1.f8 = 0x3;
     BSMusicEvent_ProcessEvent(&out1);
 }
@@ -105,7 +104,6 @@ void BGSMoviePlayer_PauseMusic()
 // @f4 0x140d1d520  game/misc/BGSMoviePlayer.cpp:75
 namespace ns_BGSMoviePlayer_UnPauseMusic {
 void BSMusicEvent_ProcessEvent(void*);
-extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSMoviePlayer_UnPauseMusic()
@@ -118,7 +116,7 @@ void BGSMoviePlayer_UnPauseMusic()
     };
     Local20 out1;
     out1.f0 = 0x0;
-    out1.f10 = str_empty;
+    out1.f10 = "";
     out1.f8 = 0x4;
     BSMusicEvent_ProcessEvent(&out1);
 }

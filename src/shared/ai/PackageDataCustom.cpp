@@ -524,7 +524,6 @@ void* LinkedNode_GetFinalValue(TESCustomPackageData* node)
 namespace ns_TESCustomPackageData_GetName {
 extern "C" uint8_t BGSPackageDataList_GetUIDForData(void* self);
 extern "C" const char* BGSPackageDataNameMap_GetName(void* self, uint8_t index);
-extern "C" const char str_unknown[];
 
 extern "C" const char* TESCustomPackageData_GetName(void* self)
 {
@@ -535,7 +534,7 @@ extern "C" const char* TESCustomPackageData_GetName(void* self)
             return BGSPackageDataNameMap_GetName(table, uid);
         }
     }
-    return str_unknown;
+    return "<unknown>";
 }
 }   // namespace ns_TESCustomPackageData_GetName
 

@@ -181,8 +181,6 @@ extern void (*hclSimulateOperatorTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hclSimulateOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclSimulateOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclSimulateOperatorTypeInfo_m_size;
-extern char str_hclSimulateOperator[];
-extern char str_hclSimulateOperator_2[];
 void* getVtablehclSimulateOperator();
 void finishLoadedObjecthclSimulateOperator();
 void cleanupLoadedObjecthclSimulateOperator();
@@ -190,8 +188,8 @@ void cleanupLoadedObjecthclSimulateOperator();
 void init_hclSimulateOperatorTypeInfo()
 {
 	void* pResult = getVtablehclSimulateOperator();
-	hclSimulateOperatorTypeInfo = str_hclSimulateOperator;
-	hclSimulateOperatorTypeInfo_m_scopedName = str_hclSimulateOperator_2;
+	hclSimulateOperatorTypeInfo = "hclSimulateOperator";
+	hclSimulateOperatorTypeInfo_m_scopedName = "!hclSimulateOperator";
 	hclSimulateOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclSimulateOperator;
 	hclSimulateOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclSimulateOperator;
 	hclSimulateOperatorTypeInfo_m_vtable = pResult;

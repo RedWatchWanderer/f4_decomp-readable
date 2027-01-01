@@ -472,7 +472,6 @@ struct TempString {
     unsigned short sMaxLen;  // +0x0A
 };
 
-extern "C" const char str_BGSShaderParticleGeometryData_Undefined[];
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -515,7 +514,7 @@ void BGSShaderParticleGeometryData::InitializeData()
             strtmp.pString = nullptr;
             strtmp.sLen = 0;
             strtmp.sMaxLen = 0;
-            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&strtmp, str_BGSShaderParticleGeometryData_Undefined, (int)index);
+            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&strtmp, "BGSShaderParticleGeometryData - Undefined data type found (id=%d)", (int)index);
             char* pString = strtmp.pString;
             if (pString != nullptr)
             {

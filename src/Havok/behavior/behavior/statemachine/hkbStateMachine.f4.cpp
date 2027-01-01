@@ -928,7 +928,6 @@ hkbStateMachine::~hkbStateMachine() {
 // @f4 0x141898d60  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:1403
 namespace ns_hkbStateMachine_update {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_lt[];
 class hkMonitorStream {
   struct TimerCommand {
     const char *m_command;
@@ -1059,7 +1058,7 @@ void hkbStateMachine::update(const hkbContext &context, float timestep) {
   hkMonitorStream::getInstance().beginList("LthkbStateMachine::update",
                                            "StstateInfo.onUpdate");
   if (!m_isActive) {
-    hkMonitorStream::getInstance().timer(str_lt);
+    hkMonitorStream::getInstance().timer("lt");
     return;
   }
   {
@@ -1090,7 +1089,7 @@ void hkbStateMachine::update(const hkbContext &context, float timestep) {
       m_stateOrTransitionChanged = false;
     }
   }
-  hkMonitorStream::getInstance().timer(str_lt);
+  hkMonitorStream::getInstance().timer("lt");
 }
 }   // namespace ns_hkbStateMachine_update
 
@@ -2620,7 +2619,6 @@ void hkbStateMachine::updateActiveTransitions(const hkbContext& context)
 namespace ns_hkbStateMachine_getStartStateId {
 #define s_alloc hkContainerTempAllocator_s_alloc
 extern hkError *hkSingleton_hkError_s_instance;
-extern const char str_empty[], str_s_s_Start_state_selection_failed_Choosin[];
 struct hkbVariableValueSet {
   char base[16];
   int *m_wordVariableValues;
@@ -2734,10 +2732,10 @@ int hkbStateMachine::getStartStateId(const hkbContext &context) {
 
   if (getStateIndex(id) == -1 || !m_states[getStateIndex(id)]->m_enable) {
     hkStringBuf errStr;
-    errStr.printf(str_s_s_Start_state_selection_failed_Choosin,
+    errStr.printf("%s/%s: Start state selection failed.  Choosing an arbitrary state.",
                   context.getRootBehavior()
                       ? context.getRootBehavior()->m_name.cString()
-                      : str_empty,
+                      : "",
                   m_name.cString());
     hkSingleton_hkError_s_instance->message(hkError::MESSAGE_WARNING, 0xa781b89f,
                            errStr.cString(),

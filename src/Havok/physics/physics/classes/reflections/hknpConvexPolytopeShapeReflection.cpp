@@ -98,8 +98,6 @@ extern void (*hknpConvexPolytopeShapeTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hknpConvexPolytopeShapeTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpConvexPolytopeShapeTypeInfo_m_vtable;
 extern unsigned __int64 hknpConvexPolytopeShapeTypeInfo_m_size;
-extern char str_hknpConvexPolytopeShape[];
-extern char str_hknpConvexPolytopeShape_2[];
 void* getVtablehknpConvexPolytopeShape();
 void finishLoadedObjecthknpConvexPolytopeShape();
 void cleanupLoadedObjecthknpConvexPolytopeShape();
@@ -107,8 +105,8 @@ void cleanupLoadedObjecthknpConvexPolytopeShape();
 void init_hknpConvexPolytopeShapeTypeInfo()
 {
 	void* pResult = getVtablehknpConvexPolytopeShape();
-	hknpConvexPolytopeShapeTypeInfo = str_hknpConvexPolytopeShape;
-	hknpConvexPolytopeShapeTypeInfo_m_scopedName = str_hknpConvexPolytopeShape_2;
+	hknpConvexPolytopeShapeTypeInfo = "hknpConvexPolytopeShape";
+	hknpConvexPolytopeShapeTypeInfo_m_scopedName = "!hknpConvexPolytopeShape";
 	hknpConvexPolytopeShapeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpConvexPolytopeShape;
 	hknpConvexPolytopeShapeTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpConvexPolytopeShape;
 	hknpConvexPolytopeShapeTypeInfo_m_vtable = pResult;

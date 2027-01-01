@@ -270,7 +270,6 @@ extern "C" void BSFixedString_ctor_char(void* self, void* name);
 extern "C" void atexit_atonexit(void* self);
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" char BSFixedString_QEmptyString_empty;
-extern "C" char str_empty;
 extern "C" char atexit_BSFixedString_QEmptyString_empty;
 
 extern "C" void* BSJobs_JobList_GetName(void* self)
@@ -282,7 +281,7 @@ extern "C" void* BSJobs_JobList_GetName(void* self)
     uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     if ((flags & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
     return &BSFixedString_QEmptyString_empty;
@@ -672,7 +671,6 @@ public:
 extern "C" {
     extern int BSFixedString_QEmptyString_local_static_guard;               // guard for the function-local static
     extern BSFixedString BSFixedString_QEmptyString_empty;     // BSFixedString empty
-    extern char str_empty[];            // ""
     void atexit_BSFixedString_QEmptyString_empty();                   // atexit destructor for the static
 }
 
@@ -705,7 +703,7 @@ int Lambda_037b9db994ee83a1696f9f648c01023b::operator()(Job** apJobList)
         {
             BSFixedString_QEmptyString_local_static_guard = guard | 1;
             BSFixedString* e = &BSFixedString_QEmptyString_empty;
-            e->BSFixedString::BSFixedString(str_empty);
+            e->BSFixedString::BSFixedString("");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         n = &BSFixedString_QEmptyString_empty;
@@ -2817,7 +2815,6 @@ void atexit_atonexit(const char* id);
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty;
 extern char atexit_BSFixedString_QEmptyString_empty;
 extern BSTArrayHeapAllocator BSJobs_JobListLocal_JobListA;
 extern uint32_t BSJobs_JobListLocal_JobListA_iAllocSize;
@@ -2839,7 +2836,7 @@ void BSJobs_JobListLocal_Register(JobList* record)
         if ((flags & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = flags | 1;
-            BSFixedString_ctor_char(name, &str_empty);
+            BSFixedString_ctor_char(name, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
     }
@@ -3202,7 +3199,6 @@ extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* fo
 extern "C" void BSThread_Initialize(void* self, uint32_t a, const char* name);
 extern "C" void BSThread_SetThreadPriority(void* self, uint32_t a);
 extern "C" void* BSJobs_pInitCallback;
-extern "C" uint8_t str_JobThread_u[];
 extern "C" uint8_t BSJobs_JobThread_SecondaryRingBuffer[];
 extern "C" uint8_t BSJobs_JobThread_SecondaryNewWorkSema[];
 extern "C" uint8_t BSJobs_JobThread_PrimaryRingBuffer[];
@@ -3220,7 +3216,7 @@ extern "C" void BSJobs_JobThread_Start(JobThread* self, uint32_t aeStackSize, in
 {
     char threadNameA[0x20];
     self->unk_a70 = aThreadNum;
-    BSsprintf_char_uint64(threadNameA, 0x20, reinterpret_cast<const char*>(str_JobThread_u), aThreadNum);
+    BSsprintf_char_uint64(threadNameA, 0x20, "JobThread%u", aThreadNum);
     void* fn = BSJobs_pInitCallback;
     if (fn != nullptr) {
         reinterpret_cast<void(*)(JobThread*, uint32_t)>(fn)(self, aThreadNum);

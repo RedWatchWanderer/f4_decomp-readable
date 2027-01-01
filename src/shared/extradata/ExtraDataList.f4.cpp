@@ -6534,7 +6534,6 @@ namespace ns_ExtraDataList_SetSavedAnimation {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern const char str_SetSavedAnimation_is_being_called_when_t[];
 
 struct ScopedMemoryContext_140095ab0
 {
@@ -6586,7 +6585,7 @@ void ExtraDataList::SetSavedAnimation(const BGSLoadGameSubBuffer& arBuffer)
     ExtraSavedAnimation* pextra = (ExtraSavedAnimation*)GetExtraData(0x41);
     if (pextra)
     {
-        SaveGameWarning(str_SetSavedAnimation_is_being_called_when_t);
+        SaveGameWarning("SetSavedAnimation() is being called when there is already a saved animation.");
         pextra->DeleteBuffer();
     }
     else

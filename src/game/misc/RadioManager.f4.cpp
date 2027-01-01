@@ -52,12 +52,11 @@ namespace BGSAudio {
 BGSMusicType *QRadioMusicTypeOverride();
 }
 
-extern const char str_empty[];
 
 struct BSMusicEvent {
   BSMusicEvent(BSIMusicType *apMusicType, unsigned int auiEventType)
       : pMusicType(apMusicType), uiEventType(auiEventType),
-        pName(str_empty) {}
+        pName("") {}
   BSIMusicType *pMusicType;
   unsigned int uiEventType;
   const char *pName;
@@ -902,7 +901,6 @@ extern "C" ReceiverData* pPipboyReceiver;
 extern "C" bool LastDeactivateWasAuto;
 extern "C" TESObjectREFR* pPlayer_2;
 extern "C" BSTEventSource<RadioManager::PipboyRadioTuningEvent> PipboyRadioTuningEventSource;
-extern "C" const char str_empty[];
 
 // src: PC_PDB_2019 0x140cc1b90
 void RadioManager::EnablePlayerRadio(bool abEnable, bool abPlayOnOffSound)
@@ -914,7 +912,7 @@ void RadioManager::EnablePlayerRadio(bool abEnable, bool abPlayOnOffSound)
         if (abPlayOnOffSound)
             UIUtils::PlayMenuSound(abEnable ? "UIPipboyRadioOn" : "UIPipboyRadioOff");
 
-        BSMusicEvent musicEvent(BGSAudio::QRadioMusicTypeOverride(), str_empty);
+        BSMusicEvent musicEvent(BGSAudio::QRadioMusicTypeOverride(), "");
         if (abEnable) {
             musicEvent.action = BSMusicEvent::Add;
             musicEvent.Send();

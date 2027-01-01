@@ -2255,9 +2255,6 @@ void LocalTextStyleParserHandler::Scaleform_GFx_Text_TextStyleParserHandler_wcha
 
 // @f4 0x1424555e0  Scaleform/gfx/text/Text_StyleSheet.cpp:844
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleDisplay {
-extern const char str_inline[];
-extern const char str_block[];
-extern const char str_none[];
 
 namespace Scaleform {
 
@@ -2346,10 +2343,10 @@ void TextStyleParserHandler<wchar_t>::HandleDisplay(const Array<Render::Text::St
         len -= 2;
     }
     unsigned display = 1;
-    if (Render::Text::SGMLCharIter<wchar_t>::StrCompare(pStr, str_inline, Min<UPInt>(len, 6)) == 0) {
+    if (Render::Text::SGMLCharIter<wchar_t>::StrCompare(pStr, "inline", Min<UPInt>(len, 6)) == 0) {
         display = 0;
-    } else if (Render::Text::SGMLCharIter<wchar_t>::StrCompare(pStr, str_block, Min<UPInt>(len, 5)) != 0) {
-        display = (Render::Text::SGMLCharIter<wchar_t>::StrCompare(pStr, str_none, Min<UPInt>(len, 4)) == 0) ? 2 : 0;
+    } else if (Render::Text::SGMLCharIter<wchar_t>::StrCompare(pStr, "block", Min<UPInt>(len, 5)) != 0) {
+        display = (Render::Text::SGMLCharIter<wchar_t>::StrCompare(pStr, "none", Min<UPInt>(len, 4)) == 0) ? 2 : 0;
     }
     for (UPInt i = 0; i < styles.GetSize(); ++i) {
         styles[i]->SetDisplay(display);
@@ -2683,8 +2680,6 @@ template <class Char> class TextStyleParserHandler {
     void HandleKerning(const Styles& styles, const Tokens& tokens);
 };
 
-extern "C" const char str_true[5]; // "true"
-extern "C" const char str_false[6]; // "false"
 
 // src: PC_PDB_2019 0x142455b30
 template <> void TextStyleParserHandler<wchar_t>::HandleKerning(const Styles& styles, const Tokens& tokens)
@@ -2708,10 +2703,10 @@ template <> void TextStyleParserHandler<wchar_t>::HandleKerning(const Styles& st
     }
 
     typedef Render::Text::SGMLCharIter<wchar_t> CharIter;
-    if (CharIter::StrCompare(text, str_true, length < 4 ? length : 4) == 0) {
+    if (CharIter::StrCompare(text, "true", length < 4 ? length : 4) == 0) {
         for (size_t index = 0; index < styles.GetSize(); ++index)
             Render::Text::Scaleform_Render_Text_TextFormat_SetKerning(&styles[index]->textFormat, true);
-    } else if (CharIter::StrCompare(text, str_false, length < 5 ? length : 5) == 0) {
+    } else if (CharIter::StrCompare(text, "false", length < 5 ? length : 5) == 0) {
         for (size_t index = 0; index < styles.GetSize(); ++index)
             Render::Text::Scaleform_Render_Text_TextFormat_SetKerning(&styles[index]->textFormat, false);
     }

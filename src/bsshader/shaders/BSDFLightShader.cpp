@@ -1136,9 +1136,6 @@ int BSDFLightShader_GetShaderDeclFromID()
 
 // @f4 0x1428c43c0  bsshader/shaders/BSDFLightShader.cpp:1163
 namespace ns_BSDFLightShader_GetTechniqueName {
-extern const char str_BSDFLight[];
-extern const char str_Dir[];
-extern const char str_Pointomni[];
 
 int FormatTextBuffer(char* output, size_t size, const char* format, ...);
 
@@ -1148,12 +1145,12 @@ struct BSDFLightShader {
 
 void BSDFLightShader::GetTechniqueName(uint32_t auiTechniqueID, char* apBuffer, uint32_t auiBufferSize) const
 {
-    FormatTextBuffer(apBuffer, auiBufferSize, str_BSDFLight);
+    FormatTextBuffer(apBuffer, auiBufferSize, "BSDFLight");
     if (auiTechniqueID & 1) {
-        strcat_s(apBuffer, auiBufferSize, str_Dir);
+        strcat_s(apBuffer, auiBufferSize, "Dir");
     }
     if (auiTechniqueID & 4) {
-        strcat_s(apBuffer, auiBufferSize, str_Pointomni);
+        strcat_s(apBuffer, auiBufferSize, "Pointomni");
     }
 }
 }   // namespace ns_BSDFLightShader_GetTechniqueName

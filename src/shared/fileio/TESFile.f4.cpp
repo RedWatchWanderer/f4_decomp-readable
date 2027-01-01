@@ -776,7 +776,6 @@ extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT *self, cha
 extern int TESForm_GetFormTypeFromFormString(unsigned int aiFormString);
 extern int NiFile_ms_iSeekSet[];
 extern unsigned formEnumString_1_iFormString;
-extern const char str_esm[], str_esl[];
 class NiFile {
 public:
   enum OpenMode { READ_ONLY };
@@ -939,9 +938,9 @@ TES_RETURN_CODE TESFile::LoadTESInfo(TESFile *apParentFile) {
   } while (NextChunk());
   m_Flags &= ~0x391u;
   m_Flags |= m_currentform.flags & 0x391;
-  if (IsExtension(str_esm) || IsExtension(str_esl))
+  if (IsExtension("esm") || IsExtension("esl"))
     m_Flags |= 1;
-  if (IsExtension(str_esl))
+  if (IsExtension("esl"))
     m_Flags |= 0x200;
   while (GetFormType() == 1)
     NextForm(true);
@@ -990,7 +989,6 @@ struct MemoryContext {
   }
   ~MemoryContext() { etMemContextS = previous; }
 };
-extern const char str_s[];
 extern int FormatTextBuffer(char *, size_t, const char *, ...);
 class TESFile {
 public:
@@ -1027,7 +1025,7 @@ void TESFile::AddMaster(const char *szMaster) {
   }
   char message[MAX_PATH];
   WIN32_FIND_DATAA fdata;
-  FormatTextBuffer(message, sizeof(message), str_s, szMaster);
+  FormatTextBuffer(message, sizeof(message), "%s", szMaster);
   HANDLE htmp = FindFirstFileA(message, &fdata);
   if (htmp != reinterpret_cast<HANDLE>(-1))
     FindClose(htmp);

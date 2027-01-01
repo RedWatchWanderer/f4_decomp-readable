@@ -14,7 +14,6 @@
 namespace ns_hknpHybridBroadPhase_updateVolatileTree {
 class hknpBody;
 extern uint32_t hkMonitorStream_m_instance;
-extern const char str_Et;
 
 void hknpHybridBroadPhaseUtils_update(uint32_t arg1, void* item, void* arg2, uint32_t arg3, bool arg4, uint32_t arg5);
 
@@ -75,7 +74,7 @@ void hknpHybridBroadPhase::updateVolatileTree(hknpBody* bodies, int treeIndex)
     hknpHybridBroadPhaseUtils_update(0, item, bodies, 0, false, item->field24);
     state[treeIndex] = 0;
 
-    PushTrace((TraceState*)TlsGetValue(hkMonitorStream_m_instance), &str_Et);
+    PushTrace((TraceState*)TlsGetValue(hkMonitorStream_m_instance), "Et");
 }
 }   // namespace ns_hknpHybridBroadPhase_updateVolatileTree
 

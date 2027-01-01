@@ -948,9 +948,6 @@ public:
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiBufferSize, const char* apFormat, ...);
 
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
-extern const char str_Script_s_is_not_valid_ignoring_profiling[];
-extern const char str_Script_s_does_not_exist_ignoring_profili[];
-extern const char str_Script_profiling_is_disabled_profiling_r[];
 
 namespace GameScript
 {
@@ -970,20 +967,20 @@ void st_Debug_StartScriptProfiling(BSScript::IVirtualMachine* apVM, unsigned int
             else
             {
                 char sbuffer[1024];
-                FormatTextBuffer(sbuffer, 1024, str_Script_s_is_not_valid_ignoring_profiling, arg1.QString());
+                FormatTextBuffer(sbuffer, 1024, "Script %s is not valid - ignoring profiling request", arg1.QString());
                 apVM->PostErrorToLogger(sbuffer, auiStackID, BSScript::ErrorLogger::kError);
             }
         }
         else
         {
             char sbuffer[1024];
-            FormatTextBuffer(sbuffer, 1024, str_Script_s_does_not_exist_ignoring_profili, arg1.QString());
+            FormatTextBuffer(sbuffer, 1024, "Script %s does not exist - ignoring profiling request", arg1.QString());
             apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), auiStackID, BSScript::ErrorLogger::kError);
         }
     }
     else
     {
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Script_profiling_is_disabled_profiling_r), auiStackID, BSScript::ErrorLogger::kWarning);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Script profiling is disabled - profiling request ignored"), auiStackID, BSScript::ErrorLogger::kWarning);
     }
 }
 } // namespace GameScript
@@ -1106,7 +1103,6 @@ struct ObjectManager;
 extern ObjectManager* BSTSingletonSDMBase_pinstanceS_GameVM;
 Profiler* GameVM_GetProfiler(ObjectManager* a_manager);
 
-extern const char str_Script_profiling_is_disabled_profiling_r[];  // error text
 
 void GameScript_st_Debug_StopScriptProfiling(IVirtualMachine* apVM, uint32_t auiStackID, void* a_unused, void* arg1)
 {
@@ -1114,7 +1110,7 @@ void GameScript_st_Debug_StopScriptProfiling(IVirtualMachine* apVM, uint32_t aui
 	if (pprofiler) {
 		pprofiler->GameScript_Profiler_UnregisterScriptForProfile(arg1);
 	} else {
-		BSScript::Internal::CachedErrorMessageImpl<const char*> message(str_Script_profiling_is_disabled_profiling_r);
+		BSScript::Internal::CachedErrorMessageImpl<const char*> message("Script profiling is disabled - profiling request ignored");
 		apVM->PostCachedErrorToLogger(message, auiStackID, 1);
 	}
 }
@@ -3655,7 +3651,6 @@ public:
 extern PlayerCharacter* pPlayer_2;
 
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);
-extern const char str_LatentPlayerMover_could_not_find_destina[];
 
 namespace GameScript
 {
@@ -3716,7 +3711,7 @@ void LatentPlayerMover::MovePlayer(const BSFixedString& astrDest, MOVE_TYPE aeMo
             else
             {
                 char buf[128];
-                FormatTextBuffer(buf, sizeof(buf), str_LatentPlayerMover_could_not_find_destina, astrDest.QString());
+                FormatTextBuffer(buf, sizeof(buf), "LatentPlayerMover could not find destination reference: %s", astrDest.QString());
                 BSScript::IVirtualMachine* pVM = spVM;
                 unsigned int uiID = uiStackID;
                 pVM->PostError(BSScript::Internal::CachedErrorMessageImpl<char*>(buf), uiID, BSScript::ErrorLogger::kError);
@@ -4051,7 +4046,6 @@ public:
 };
 } // namespace BSScript
 
-extern const char str_Destination_string_is_empty_or_already_t[];
 
 namespace GameScript
 {
@@ -4081,7 +4075,7 @@ bool LatentPlayerMover::TryMovePlayer(const BSFixedString& astrDest, MOVE_TYPE a
     }
     else
     {
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Destination_string_is_empty_or_already_t), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Destination string is empty, or already teleporting"), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }

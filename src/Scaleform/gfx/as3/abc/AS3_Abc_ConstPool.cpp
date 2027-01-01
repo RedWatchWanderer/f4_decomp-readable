@@ -34,7 +34,6 @@ struct ConstPool
     void* mb0; // +0xb0
 };
 
-extern unsigned char str_empty[];
 
 ConstPool* Scaleform_GFx_AS3_Abc_ConstPool_ctor(ConstPool* apArg1)
 {
@@ -57,7 +56,7 @@ ConstPool* Scaleform_GFx_AS3_Abc_ConstPool_ctor(ConstPool* apArg1)
     apArg1->m90 = 0;
     apArg1->m98 = 0;
     (&apArg1->ma0)[0] = 0;
-    apArg1->ma8 = str_empty;
+    apArg1->ma8 = "";
     apArg1->mb0 = 0;
     return apArg1;
 }
@@ -1036,7 +1035,6 @@ struct Object2
     void* m8; // +0x8
 };
 
-extern unsigned char str_empty[];
 void Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char(void*, void*, __int64);
 int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(void*, Object2*);
 
@@ -1046,7 +1044,7 @@ void* Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(Object* apArg1, Object2* 
     tmp = apArg1->m0;
     if (apArg1->m0 == 0)
     {
-        apArg2->m0 = str_empty;
+        apArg2->m0 = "";
         apArg2->m8 = 0;
         return apArg2;
     }

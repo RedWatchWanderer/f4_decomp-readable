@@ -225,8 +225,6 @@ extern void (*hclConvexGeometryShapeTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hclConvexGeometryShapeTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclConvexGeometryShapeTypeInfo_m_vtable;
 extern unsigned __int64 hclConvexGeometryShapeTypeInfo_m_size;
-extern char str_hclConvexGeometryShape[];
-extern char str_hclConvexGeometryShape_2[];
 void* getVtablehclConvexGeometryShape();
 void finishLoadedObjecthclConvexGeometryShape();
 void cleanupLoadedObjecthclConvexGeometryShape();
@@ -234,8 +232,8 @@ void cleanupLoadedObjecthclConvexGeometryShape();
 void init_hclConvexGeometryShapeTypeInfo()
 {
 	void* pResult = getVtablehclConvexGeometryShape();
-	hclConvexGeometryShapeTypeInfo = str_hclConvexGeometryShape;
-	hclConvexGeometryShapeTypeInfo_m_scopedName = str_hclConvexGeometryShape_2;
+	hclConvexGeometryShapeTypeInfo = "hclConvexGeometryShape";
+	hclConvexGeometryShapeTypeInfo_m_scopedName = "!hclConvexGeometryShape";
 	hclConvexGeometryShapeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclConvexGeometryShape;
 	hclConvexGeometryShapeTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclConvexGeometryShape;
 	hclConvexGeometryShapeTypeInfo_m_vtable = pResult;

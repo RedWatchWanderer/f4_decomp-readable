@@ -120,7 +120,6 @@ struct hkCachedHashMap {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(hkCachedHashMap* self, hkStringMapOperations ops);
 
 extern void* hkDynamicClassNameRegistry_vftable[];
-extern const char str_hk_2014_1_0_r1[];
 extern void* hkDefaultClassNameRegistry_vftable[];
 
 struct hkDefaultClassNameRegistry {
@@ -134,7 +133,7 @@ hkDefaultClassNameRegistry* hkDefaultClassNameRegistry_ctor(hkDefaultClassNameRe
 {
     self->m_memSizeAndRefCount = 0xffff0001u;
     self->vtable = hkDynamicClassNameRegistry_vftable;
-    self->m_name = str_hk_2014_1_0_r1;
+    self->m_name = "hk_2014.1.0-r1";
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&self->m_map, hkStringMapOperations());
     self->vtable = hkDefaultClassNameRegistry_vftable;
     return self;

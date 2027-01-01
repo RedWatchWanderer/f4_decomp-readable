@@ -564,8 +564,6 @@ extern void (*hclClothDataTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hclClothDataTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclClothDataTypeInfo_m_vtable;
 extern unsigned __int64 hclClothDataTypeInfo_m_size;
-extern char str_hclClothData[];
-extern char str_hclClothData_2[];
 void* getVtablehclClothData();
 void finishLoadedObjecthclClothData();
 void cleanupLoadedObjecthclClothData();
@@ -573,8 +571,8 @@ void cleanupLoadedObjecthclClothData();
 void init_hclClothDataTypeInfo()
 {
 	void* pResult = getVtablehclClothData();
-	hclClothDataTypeInfo = str_hclClothData;
-	hclClothDataTypeInfo_m_scopedName = str_hclClothData_2;
+	hclClothDataTypeInfo = "hclClothData";
+	hclClothDataTypeInfo_m_scopedName = "!hclClothData";
 	hclClothDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclClothData;
 	hclClothDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclClothData;
 	hclClothDataTypeInfo_m_vtable = pResult;

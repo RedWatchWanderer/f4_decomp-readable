@@ -170,7 +170,6 @@ struct hkClassEnum;
 
 extern hkClass BSIStateManagerModifierBSIStateManagerStateListenerClass;
 extern hkClass hkbStateListenerClass;
-extern const char str_BSIStateManagerModifierBSIStateManagerSt[];
 extern const hkClassMember BSIStateManagerModifier_BSIStateManagerStateListener_Members[];
 
 void hkClass_ctor(hkClass* klass, const char* className, const hkClass* parentClass, int objectSizeInBytes,
@@ -181,7 +180,7 @@ void hkClass_ctor(hkClass* klass, const char* className, const hkClass* parentCl
 // Constructs the reflection class of BSIStateManagerModifier at startup.
 void init_BSIStateManagerModifierBSIStateManagerStateListenerClass()
 {
-    hkClass_ctor(&BSIStateManagerModifierBSIStateManagerStateListenerClass, str_BSIStateManagerModifierBSIStateManagerSt, &hkbStateListenerClass, 0x18, 0, 0, 0, 0, BSIStateManagerModifier_BSIStateManagerStateListener_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(&BSIStateManagerModifierBSIStateManagerStateListenerClass, "BSIStateManagerModifierBSIStateManagerStateListener", &hkbStateListenerClass, 0x18, 0, 0, 0, 0, BSIStateManagerModifier_BSIStateManagerStateListener_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_BSIStateManagerModifierBSIStateManagerStateListenerClass
 

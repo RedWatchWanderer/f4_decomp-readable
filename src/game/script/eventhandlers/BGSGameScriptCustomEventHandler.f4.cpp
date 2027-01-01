@@ -1259,7 +1259,6 @@ public:
 }
 }
 
-extern "C" const char str_Failed_to_load_event_target_list_for_eve[];
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_a57a479d_vftable[];
 
 void BSScript_ICachedErrorMessage_ctor(void* self);
@@ -1697,7 +1696,7 @@ bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadI
                     BSTScatterTableBase_Rehash_CustomEventTargets(&eventsMap.base);
             }
         } else {
-            arVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_load_event_target_list_for_eve), 2);
+            arVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Failed to load event target list for event relay"), 2);
         }
     }
     if (ok && (eventsMap.base.capacity - eventsMap.base.free) != 0) {

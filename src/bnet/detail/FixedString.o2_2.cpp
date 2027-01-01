@@ -43,7 +43,6 @@ bnet_impl_detail_FixedString_ctor_uint64::bnet_impl_detail_FixedString_ctor_uint
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int aeSeverity, const char* apFormat, const char* apMessage);
 
@@ -73,7 +72,7 @@ void LocalFixedString::Append(const char* apData, size_t aSize)
 	}
 
 	if (aSize != 0 && bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-		return bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+		return bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
 }
 #pragma pop_macro("_VARIADIC_MAX")
 

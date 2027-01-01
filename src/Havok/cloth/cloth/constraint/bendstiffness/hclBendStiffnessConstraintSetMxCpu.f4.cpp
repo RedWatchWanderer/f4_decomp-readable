@@ -11,7 +11,6 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 // Q14: Keep the capacity check and timestamp in separate inline methods.
 // The timer method and its parameter and local names are ours.
@@ -47,7 +46,7 @@ public:
 struct hkTimeFunctionHelper {
     hkMonitorStream *m_stream;
     hkTimeFunctionHelper(hkMonitorStream *stream) : m_stream(stream) {}
-    ~hkTimeFunctionHelper() { m_stream->timer(str_Et); }
+    ~hkTimeFunctionHelper() { m_stream->timer("Et"); }
 };
 
 // Q14: hkLocalArray follows the Havok SDK, whose destructor tests `wasReallocated() != true`. A plain negation

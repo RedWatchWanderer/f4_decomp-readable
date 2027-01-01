@@ -740,7 +740,6 @@ void CombatInventoryItemComposite_LoadGame(CombatInventoryItemComposite* item, C
 // @f4 0x14104ded0  game/ai/combat/CombatInventoryItem.cpp:265
 namespace ns_CombatInventoryItemComposite_GetDescription {
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
-extern "C" const char str_s_s_7[];
 extern "C" void* imp_strcpy_s;
 
 struct CombatInventoryItemComposite {
@@ -758,7 +757,7 @@ extern "C" int CombatInventoryItemComposite_GetDescription(CombatInventoryItemCo
         void* rbx = self->Item_pObject;
         const char* s1 = reinterpret_cast<TESForm*>(r9)->GetFormEditorID();
         const char* s2 = reinterpret_cast<TESForm*>(rbx)->GetFormEditorID();
-        return BSsprintf_char_uint64(apBuffer, auiBufferSize, str_s_s_7, s2, s1);
+        return BSsprintf_char_uint64(apBuffer, auiBufferSize, "%s/%s", s2, s1);
     }
     void* rcx = self->Item_pObject;
     void** vtbl = *reinterpret_cast<void***>(rcx);
@@ -1401,14 +1400,13 @@ void CombatInventoryItemMelee::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x14104e530  game/ai/combat/CombatInventoryItem.cpp:86
 namespace ns_CombatInventoryItemMelee_GetObjectType {
 extern uint32_t CombatInventoryItemMelee_GetClassType_local_static_guard, CombatInventoryItemMelee_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemMelee[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemMelee; caches the registered type ID.
 uint32_t CombatInventoryItemMelee_GetObjectType() {
     if (!(CombatInventoryItemMelee_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemMelee_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemMelee);
+        return CombatInventoryItemMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemMelee");
     }
     return CombatInventoryItemMelee_GetClassType_uiclassType;
 }
@@ -1959,14 +1957,13 @@ void CombatInventoryItemRanged_LoadGame(CombatInventoryItemRanged* apThis, unsig
 
 // @f4 0x14104ed30  game/ai/combat/CombatInventoryItem.cpp:94
 extern uint32_t CombatInventoryItemRanged_GetClassType_local_static_guard, CombatInventoryItemRanged_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemRanged[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemRanged; caches the registered type ID.
 uint32_t CombatInventoryItemRanged_GetObjectType() {
     if (!(CombatInventoryItemRanged_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemRanged_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemRanged_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemRanged);
+        return CombatInventoryItemRanged_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemRanged");
     }
     return CombatInventoryItemRanged_GetClassType_uiclassType;
 }
@@ -2122,14 +2119,13 @@ Result1* CombatInventoryItemThrown_Clone(CombatInventoryItemThrown* apThis)
 // @f4 0x14104efc0  game/ai/combat/CombatInventoryItem.cpp:97
 namespace ns_CombatInventoryItemThrown_GetObjectType {
 extern uint32_t CombatInventoryItemThrown_GetClassType_local_static_guard, CombatInventoryItemThrown_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemThrown[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemThrown; caches the registered type ID.
 uint32_t CombatInventoryItemThrown_GetObjectType() {
     if (!(CombatInventoryItemThrown_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemThrown_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemThrown_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemThrown);
+        return CombatInventoryItemThrown_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemThrown");
     }
     return CombatInventoryItemThrown_GetClassType_uiclassType;
 }
@@ -2229,14 +2225,13 @@ Result1* CombatInventoryItemGrenade_Clone(CombatInventoryItemGrenade* apThis)
 // @f4 0x14104f110  game/ai/combat/CombatInventoryItem.cpp:101
 namespace ns_CombatInventoryItemGrenade_GetObjectType {
 extern uint32_t CombatInventoryItemGrenade_GetClassType_local_static_guard, CombatInventoryItemGrenade_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemGrenade[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemGrenade; caches the registered type ID.
 uint32_t CombatInventoryItemGrenade_GetObjectType() {
     if (!(CombatInventoryItemGrenade_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemGrenade_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemGrenade_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemGrenade);
+        return CombatInventoryItemGrenade_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemGrenade");
     }
     return CombatInventoryItemGrenade_GetClassType_uiclassType;
 }
@@ -2765,14 +2760,13 @@ void CombatInventoryItemShield_LoadGame(CombatInventoryItemShield* apThis, unsig
 // @f4 0x14104f640  game/ai/combat/CombatInventoryItem.cpp:107
 namespace ns_CombatInventoryItemShield_GetObjectType {
 extern uint32_t CombatInventoryItemShield_GetClassType_local_static_guard, CombatInventoryItemShield_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemShield[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemShield; caches the registered type ID.
 uint32_t CombatInventoryItemShield_GetObjectType() {
     if (!(CombatInventoryItemShield_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemShield_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemShield_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemShield);
+        return CombatInventoryItemShield_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemShield");
     }
     return CombatInventoryItemShield_GetClassType_uiclassType;
 }
@@ -2926,14 +2920,13 @@ CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_Clone(const
 // @f4 0x14104f970  game/ai/combat/CombatInventoryItem.cpp:111
 namespace ns_CombatInventoryItemOneHandedBlock_GetObjectType {
 extern uint32_t CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard, CombatInventoryItemOneHandedBlock_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemOneHandedBlock[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemOneHandedBlock; caches the registered type ID.
 uint32_t CombatInventoryItemOneHandedBlock_GetObjectType() {
     if (!(CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemOneHandedBlock_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemOneHandedBlock);
+        return CombatInventoryItemOneHandedBlock_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemOneHandedBlock");
     }
     return CombatInventoryItemOneHandedBlock_GetClassType_uiclassType;
 }
@@ -3378,14 +3371,13 @@ void CombatInventoryItemTorch_LoadGame(CombatInventoryItemTorch* item, TorchLoad
 // @f4 0x14104ff70  game/ai/combat/CombatInventoryItem.cpp:118
 namespace ns_CombatInventoryItemTorch_GetObjectType {
 extern uint32_t CombatInventoryItemTorch_GetClassType_local_static_guard, CombatInventoryItemTorch_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemTorch[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemTorch; caches the registered type ID.
 uint32_t CombatInventoryItemTorch_GetObjectType() {
     if (!(CombatInventoryItemTorch_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemTorch_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemTorch_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemTorch);
+        return CombatInventoryItemTorch_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemTorch");
     }
     return CombatInventoryItemTorch_GetClassType_uiclassType;
 }
@@ -9388,14 +9380,13 @@ void BSTDerivedCreator_CombatInventoryItemTorch_CombatObjectBase_Destroy(void*, 
 // @f4 0x1410537d0  game/ai/combat/CombatInventoryItem.h:255
 namespace ns_CombatInventoryItemGrenade_GetClassType {
 extern uint32_t CombatInventoryItemGrenade_GetClassType_local_static_guard, CombatInventoryItemGrenade_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemGrenade[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemGrenade; caches the registered type ID.
 uint32_t CombatInventoryItemGrenade_GetClassType() {
     if (!(CombatInventoryItemGrenade_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemGrenade_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemGrenade_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemGrenade);
+        return CombatInventoryItemGrenade_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemGrenade");
     }
     return CombatInventoryItemGrenade_GetClassType_uiclassType;
 }
@@ -9404,14 +9395,13 @@ uint32_t CombatInventoryItemGrenade_GetClassType() {
 // @f4 0x141053810  game/ai/combat/CombatInventoryItem.h:183
 namespace ns_CombatInventoryItemMelee_GetClassType {
 extern uint32_t CombatInventoryItemMelee_GetClassType_local_static_guard, CombatInventoryItemMelee_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemMelee[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemMelee; caches the registered type ID.
 uint32_t CombatInventoryItemMelee_GetClassType() {
     if (!(CombatInventoryItemMelee_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemMelee_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemMelee);
+        return CombatInventoryItemMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemMelee");
     }
     return CombatInventoryItemMelee_GetClassType_uiclassType;
 }
@@ -9420,14 +9410,13 @@ uint32_t CombatInventoryItemMelee_GetClassType() {
 // @f4 0x141053850  game/ai/combat/CombatInventoryItem.h:302
 namespace ns_CombatInventoryItemOneHandedBlock_GetClassType {
 extern uint32_t CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard, CombatInventoryItemOneHandedBlock_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemOneHandedBlock[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemOneHandedBlock; caches the registered type ID.
 uint32_t CombatInventoryItemOneHandedBlock_GetClassType() {
     if (!(CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemOneHandedBlock_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemOneHandedBlock);
+        return CombatInventoryItemOneHandedBlock_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemOneHandedBlock");
     }
     return CombatInventoryItemOneHandedBlock_GetClassType_uiclassType;
 }
@@ -9436,14 +9425,13 @@ uint32_t CombatInventoryItemOneHandedBlock_GetClassType() {
 // @f4 0x141053890  game/ai/combat/CombatInventoryItem.h:217
 namespace ns_CombatInventoryItemRanged_GetClassType {
 extern uint32_t CombatInventoryItemRanged_GetClassType_local_static_guard, CombatInventoryItemRanged_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemRanged[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemRanged; caches the registered type ID.
 uint32_t CombatInventoryItemRanged_GetClassType() {
     if (!(CombatInventoryItemRanged_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemRanged_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemRanged_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemRanged);
+        return CombatInventoryItemRanged_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemRanged");
     }
     return CombatInventoryItemRanged_GetClassType_uiclassType;
 }
@@ -9452,14 +9440,13 @@ uint32_t CombatInventoryItemRanged_GetClassType() {
 // @f4 0x1410538d0  game/ai/combat/CombatInventoryItem.h:281
 namespace ns_CombatInventoryItemShield_GetClassType {
 extern uint32_t CombatInventoryItemShield_GetClassType_local_static_guard, CombatInventoryItemShield_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemShield[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemShield; caches the registered type ID.
 uint32_t CombatInventoryItemShield_GetClassType() {
     if (!(CombatInventoryItemShield_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemShield_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemShield_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemShield);
+        return CombatInventoryItemShield_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemShield");
     }
     return CombatInventoryItemShield_GetClassType_uiclassType;
 }
@@ -9468,14 +9455,13 @@ uint32_t CombatInventoryItemShield_GetClassType() {
 // @f4 0x141053910  game/ai/combat/CombatInventoryItem.h:240
 namespace ns_CombatInventoryItemThrown_GetClassType {
 extern uint32_t CombatInventoryItemThrown_GetClassType_local_static_guard, CombatInventoryItemThrown_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemThrown[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemThrown; caches the registered type ID.
 uint32_t CombatInventoryItemThrown_GetClassType() {
     if (!(CombatInventoryItemThrown_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemThrown_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemThrown_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemThrown);
+        return CombatInventoryItemThrown_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemThrown");
     }
     return CombatInventoryItemThrown_GetClassType_uiclassType;
 }
@@ -9484,14 +9470,13 @@ uint32_t CombatInventoryItemThrown_GetClassType() {
 // @f4 0x141053950  game/ai/combat/CombatInventoryItem.h:330
 namespace ns_CombatInventoryItemTorch_GetClassType {
 extern uint32_t CombatInventoryItemTorch_GetClassType_local_static_guard, CombatInventoryItemTorch_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemTorch[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemTorch; caches the registered type ID.
 uint32_t CombatInventoryItemTorch_GetClassType() {
     if (!(CombatInventoryItemTorch_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemTorch_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemTorch_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemTorch);
+        return CombatInventoryItemTorch_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemTorch");
     }
     return CombatInventoryItemTorch_GetClassType_uiclassType;
 }

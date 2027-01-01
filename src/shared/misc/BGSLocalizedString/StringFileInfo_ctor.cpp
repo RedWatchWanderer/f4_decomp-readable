@@ -14,7 +14,6 @@ void atexit_atonexit(void (*apFunction)(void));                                 
 void atexit_BSFixedString_QEmptyString_empty();                                                                // atexit destructor of the empty string
 
 extern const char* sLanguage_uValue_str;      // the language the game runs in
-extern const unsigned char str_empty[];  // the empty string
 extern const char* pStringsFileDirPathC;      // directory the strings files live in
 extern BSFixedString BSFixedString_QEmptyString_empty;    // the shared empty string
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;         // guard of the shared empty string
@@ -121,7 +120,7 @@ namespace
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, (const char*)str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
         BSFixedString_ctor_2(&this->FilePath, &BSFixedString_QEmptyString_empty);

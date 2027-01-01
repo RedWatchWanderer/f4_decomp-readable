@@ -863,7 +863,6 @@ void BSScript::Stack::DumpDebugInfo(const BSTSmartPointer<BSScript::Internal::IF
 // @f4 0x142705790  bsscript/BSScriptStack.cpp:1240
 namespace ns_BSScript_Stack_DumpDebugInfo_uint {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char str_empty[];
 
 class BSFixedString {
 public:
@@ -959,7 +958,7 @@ void Stack::DumpDebugInfo(unsigned int auiFrameOffset, ErrorLogger& arkErrorLogg
     unsigned int index = 0;
     for (const StackFrame* frame = pTop; frame; frame = frame->pNext) {
         if (index == auiFrameOffset) {
-            DumpFrameDebugInfo(*frame, str_empty, arkErrorLogger, abVerbose);
+            DumpFrameDebugInfo(*frame, "", arkErrorLogger, abVerbose);
             return;
         }
         ++index;
@@ -1709,37 +1708,31 @@ public:
 	uint32_t pageCount;
 };
 
-extern "C" const char str_s_s[];
-extern "C" const char str_s_IP_u[];
-extern "C" const char str_Instruction_u[];
-extern "C" const char str_Line_u[];
-extern "C" const char str_s_s_s_5[];
-extern "C" const char str_s_index_u_s[];
 
 void Stack::DumpFrameDebugInfo(StackFrame* akFrame, const char* asPrefix, ErrorLogger* arkErrorLogger, bool abVerbose)
 {
 	char sbuffer[0x400];
 	CachedString_BSFixedString_ctor stranslatedFrame;
 	TranslateStackFrame(akFrame, &stranslatedFrame, abVerbose);
-	FormatTextBuffer(sbuffer, 0x400, str_s_s, asPrefix, stranslatedFrame.QString());
+	FormatTextBuffer(sbuffer, 0x400, "%s%s", asPrefix, stranslatedFrame.QString());
 	arkErrorLogger->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), 0);
 
 	BSTSmartPointer<IFunction> function(akFrame->owningFunction);
 	if (abVerbose)
 	{
 		uint32_t ip = akFrame->ip;
-		FormatTextBuffer(sbuffer, 0x400, str_s_IP_u, asPrefix, ip);
+		FormatTextBuffer(sbuffer, 0x400, "%s\tIP: %u", asPrefix, ip);
 		if (!function.ptr->GetIsNative() && !function.ptr->GetIsEmpty())
 		{
 			uint32_t line = static_cast<ScriptFunction*>(function.ptr)->code.BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(ip);
 			uint32_t len = (uint32_t)strlen(sbuffer);
-			FormatTextBuffer(sbuffer + len, sizeof(sbuffer) - len, str_Instruction_u, line);
+			FormatTextBuffer(sbuffer + len, sizeof(sbuffer) - len, "\tInstruction: %u", line);
 		}
 		uint32_t uilineNumber = 0;
 		if (function.ptr->TranslateIPToLineNumber(ip, &uilineNumber))
 		{
 			uint32_t len = (uint32_t)strlen(sbuffer);
-			FormatTextBuffer(sbuffer + len, sizeof(sbuffer) - len, str_Line_u, uilineNumber);
+			FormatTextBuffer(sbuffer + len, sizeof(sbuffer) - len, "\tLine: %u", uilineNumber);
 		}
 		arkErrorLogger->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), 0);
 	}
@@ -1798,11 +1791,11 @@ void Stack::DumpFrameDebugInfo(StackFrame* akFrame, const char* asPrefix, ErrorL
 				char strimmedVarName[0x1e];
 				strncpy_s(strimmedVarName, svarName.QString(), 0x1d);
 				strimmedVarName[0x1d] = 0;
-				FormatTextBuffer(sbuffer, 0x400, str_s_s_s_5, asPrefix, strimmedVarName, svarString);
+				FormatTextBuffer(sbuffer, 0x400, "%s\t[%s]: %s", asPrefix, strimmedVarName, svarString);
 			}
 			else
 			{
-				FormatTextBuffer(sbuffer, 0x400, str_s_index_u_s, asPrefix, i, svarString);
+				FormatTextBuffer(sbuffer, 0x400, "%s\t[index %u]: %s", asPrefix, i, svarString);
 			}
 			arkErrorLogger->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), 0);
 		} while (++i, varOffset += sizeof(Variable), i < count);

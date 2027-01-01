@@ -163,7 +163,6 @@ bool BSTScatterTableBase_GetAtImpl_Actor_BSTSetKeyValuePolicy(const void* table,
 // @f4 0x14103b880  game/ai/combat/CombatGroup.h:292
 namespace ns_CombatCluster_GetClassType {
 extern uint32_t CombatCluster_GetClassType_local_static_guard;
-extern const char str_CombatCluster[];
 extern uint32_t CombatCluster_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -171,7 +170,7 @@ uint32_t CombatCluster_GetClassType()
 {
     if ((CombatCluster_GetClassType_local_static_guard & 1) == 0) {
         CombatCluster_GetClassType_local_static_guard |= 1;
-        CombatCluster_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatCluster);
+        CombatCluster_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatCluster");
     }
     return CombatCluster_GetClassType_uiclassType;
 }
@@ -1682,7 +1681,6 @@ extern "C" uint32_t init_CombatEventT_CombatGroupMergedEvent_uiEventID()
 }   // namespace ns_init_CombatEventT_CombatGroupMergedEvent_uiEventID
 
 // @f4 0x142ab8dc0  game/ai/combat/CombatGroup.cpp:189
-extern char str_CombatGroupMemberKilledSet;
 
 extern KeyObject CombatGroupMemberKilledSetKey;
 extern char CombatBlackboardKey_vftable_Actor;
@@ -1696,7 +1694,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatGroupMemberKilledSetKey() {
-    CombatBlackboardMemberBase_ctor(&CombatGroupMemberKilledSetKey, &str_CombatGroupMemberKilledSet);
+    CombatBlackboardMemberBase_ctor(&CombatGroupMemberKilledSetKey, "CombatGroupMemberKilledSet");
     CombatGroupMemberKilledSetKey.vtable = &CombatBlackboardKey_vftable_Actor;
     int saved = etMemContextS;
     etMemContextS = 0x71;

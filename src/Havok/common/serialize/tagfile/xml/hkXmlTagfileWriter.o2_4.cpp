@@ -33,8 +33,6 @@ public:
 
 void hkOstream_printf(void*,const char*,...);
 
-extern const char str_s_object_id_04i_type_s[];
-extern const char str_s_object[];
 
 struct HandleMap
 {
@@ -66,7 +64,7 @@ void Context::writeObject(const hkDataObject& obj, hkOstream& os)
 {
     hkDataObject_Handle nullHandle = { 0, 0 };
     int id = hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault(&unk18, obj.m_impl ? obj.m_impl->getHandle() : nullHandle, -1);
-    hkOstream_printf(&os, str_s_object_id_04i_type_s, unk00, id, obj.m_impl->getClass()->getName());
+    hkOstream_printf(&os, "\n%s<object id=\"#%04i\" type=\"%s\">", unk00, id, obj.m_impl->getClass()->getName());
     Context_writeObjectMembers(this, obj, os);
-    hkOstream_printf(&os, str_s_object, unk00);
+    hkOstream_printf(&os, "\n%s</object>", unk00);
 }

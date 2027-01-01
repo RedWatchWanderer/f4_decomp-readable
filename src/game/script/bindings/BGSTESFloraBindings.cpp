@@ -36,7 +36,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESFloraBindings()
 
 // @f4 0x142ada750  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESFloraBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESFloraBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -44,7 +43,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFloraBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESFloraBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESFloraBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESFloraBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFloraBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESFloraBindings
@@ -81,7 +80,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESFloraBindings()
 
 // @f4 0x142ada7e0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFloraBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESFloraBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -89,7 +87,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFloraBindings(
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFloraBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESFloraBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESFloraBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFloraBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFloraBindings

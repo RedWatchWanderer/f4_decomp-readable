@@ -172,8 +172,6 @@ extern void (*hkbCompiledExpressionSetTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbCompiledExpressionSetTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbCompiledExpressionSetTypeInfo_m_vtable;
 extern unsigned __int64 hkbCompiledExpressionSetTypeInfo_m_size;
-extern char str_hkbCompiledExpressionSet[];
-extern char str_hkbCompiledExpressionSet_2[];
 void* getVtablehkbCompiledExpressionSet();
 void finishLoadedObjecthkbCompiledExpressionSet();
 void cleanupLoadedObjecthkbCompiledExpressionSet();
@@ -181,8 +179,8 @@ void cleanupLoadedObjecthkbCompiledExpressionSet();
 void init_hkbCompiledExpressionSetTypeInfo()
 {
 	void* pResult = getVtablehkbCompiledExpressionSet();
-	hkbCompiledExpressionSetTypeInfo = str_hkbCompiledExpressionSet;
-	hkbCompiledExpressionSetTypeInfo_m_scopedName = str_hkbCompiledExpressionSet_2;
+	hkbCompiledExpressionSetTypeInfo = "hkbCompiledExpressionSet";
+	hkbCompiledExpressionSetTypeInfo_m_scopedName = "!hkbCompiledExpressionSet";
 	hkbCompiledExpressionSetTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCompiledExpressionSet;
 	hkbCompiledExpressionSetTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCompiledExpressionSet;
 	hkbCompiledExpressionSetTypeInfo_m_vtable = pResult;

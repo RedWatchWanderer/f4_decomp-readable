@@ -21,7 +21,6 @@ public:
 };
 
 // the empty string
-extern const char str_empty[];
 
 namespace BSPlatform
 {
@@ -167,8 +166,8 @@ namespace BSPlatform
 BSPlatform::BNetResult BSPlatform::BSBNetAccountManager::GetFirstPartyEmailAndCountryCode(BSStringT<char, -1, DynamicMemoryManagementPol>& arEmailAddressOut, BSStringT<char, -1, DynamicMemoryManagementPol>& arCountryCodeOut)
 {
     BNetResult eresult = static_cast<BNetResult>(4);
-    arEmailAddressOut.Set(str_empty);
-    arCountryCodeOut.Set(str_empty);
+    arEmailAddressOut.Set("");
+    arCountryCodeOut.Set("");
     if (pParent && pParent->bFlag0A)
     {
         const uint64_t uiRequestID = GetFirstPartyEmailAndCountryCodeAsync(EmailLambda(eresult, arEmailAddressOut, arCountryCodeOut));

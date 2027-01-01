@@ -1290,7 +1290,6 @@ public:
 extern uint64_t bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern "C" char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 
 extern "C" uint64_t bnet_impl_StringUtil_UTF16toUTF8_256_0(const char* text, int count, OutputBuffer* output);
 extern "C" uint8_t bnet_JsonSubString_GetSpecialChar(uint8_t ch);
@@ -1334,7 +1333,7 @@ void bnet_JsonSubString_CopyTo_256_0(const SourceText* source, OutputBuffer* out
         if (output->length + 1 > 255)
         {
             if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::LOG_SEV_ERROR, str_FixedString_Warning_s_Add_BNET_FIXED_STR,
+                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::LOG_SEV_ERROR, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                     "Source is bigger than available space on buffer");
         }
 

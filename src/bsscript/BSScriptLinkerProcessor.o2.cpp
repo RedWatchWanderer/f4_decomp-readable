@@ -461,7 +461,6 @@ void init_BSScript_sBoolTypeC_BSScriptLinkerProcessor()
 
 // @f4 0x142b49610  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptLinkerProcessor[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -469,7 +468,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptLinkerProcessor, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptLinkerProcessor, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor
@@ -585,7 +584,6 @@ void init_BSScript_sStringTypeC_BSScriptLinkerProcessor()
 
 // @f4 0x142b49790  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -593,7 +591,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProces
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor

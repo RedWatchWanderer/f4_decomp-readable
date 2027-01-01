@@ -104,7 +104,6 @@ bool DebugText::GetDebugText(char* apBuf, float afX, float afY, int aiJustify)
 }   // namespace ns_DebugText_GetDebugText_char
 
 // @f4 0x14211b8e0  bsmenu/DebugText.cpp:751
-extern unsigned char str_empty[];
 extern unsigned char pDebugTextList_0_fY[];
 extern unsigned char pDebugTextList_at_18[];
 extern unsigned char DebugText_GetDebugText_data[];
@@ -151,16 +150,15 @@ __int64 DebugText_GetDebugText(__int64 obj, float x, float afY, int value)
     return 0;
     done:
     value3 = *(__int64*)((char*)*(__int64*)*(__int64*)(ptr + (__int64)index2 * 8) + 0x18);
-    return value3 != 0 ? value3 : (__int64)str_empty;
+    return value3 != 0 ? value3 : (__int64)"";
     done2:
     value4 = (int)index;
     value5 = *(__int64*)((char*)(__int64)pDebugTextList_at_18 + (value4 + (value4 << 3)) * 8);
-    return value5 != 0 ? value5 : (__int64)str_empty;
+    return value5 != 0 ? value5 : (__int64)"";
 }
 
 // @f4 0x14211c190  bsmenu/DebugText.cpp:544
 namespace ns_DebugText_lambda_dd3fcfe4_operator_call {
-extern char str_empty[];
 
 struct DrawText {
     virtual void unk00();
@@ -201,9 +199,9 @@ bool DebugText_lambda_dd3fcfe4_operator_call(Source* source, MatchTarget** apPri
         target->value2 == *source->value2)
     {
         if (target->callback != 0)
-            target->callback->SetText(str_empty, -1);
+            target->callback->SetText("", -1);
 
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&(*apPrint)->unk18, str_empty, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&(*apPrint)->unk18, "", 0);
         *source->flag = 1;
     }
 

@@ -19,7 +19,6 @@ extern int BSsprintf(char *apDest, unsigned __int64 auiSize, const char *apForma
 
 extern BSFixedString sOnInitEventNameC;
 extern BSFixedString sEmptyStateNameC_BSScriptInternalVirtualMachine;
-extern const char str_error_Unable_to_call_member_function_OnI[];
 extern __declspec(thread) unsigned etMemContextS;
 
 struct BSMemoryContextScope {
@@ -299,7 +298,7 @@ void VirtualMachine::CallOnInit(const BSTSmartPointer<Object> &apSelf) {
         PendingStack pstack = {newStack};
         if (!pstack.stack || !QueueFunctionCall(pstack.stack, spQuery)) {
             char swarningText[1024];
-            BSsprintf(swarningText, sizeof(swarningText), str_error_Unable_to_call_member_function_OnI, pobjType.ptr->sName.QString());
+            BSsprintf(swarningText, sizeof(swarningText), "error: Unable to call member function OnInit on object %s due to stack creation failure or queue full, call ignored.", pobjType.ptr->sName.QString());
             ErrorLogger &logger = rkErrorLogger;
             // The temporary message dies before the failed stack is cleaned up.
             logger.PostCachedError(CachedErrorMessageImpl<char *>(swarningText), ErrorLogger::ERR_ERROR);

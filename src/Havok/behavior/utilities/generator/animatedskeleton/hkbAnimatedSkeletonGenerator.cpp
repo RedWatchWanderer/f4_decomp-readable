@@ -70,7 +70,6 @@ hkbAnimatedSkeletonGenerator::hkbAnimatedSkeletonGenerator(const hkbAnimatedSkel
 // hkbAnimatedSkeletonGenerator::update
 
 extern "C" DWORD hkMonitorStream_m_instance;
-extern "C" const char str_Et[];
 
 struct TimerEntry
 {
@@ -116,7 +115,7 @@ void hkbAnimatedSkeletonGenerator::update(hkbContext const& context, float times
     VirtualFn fn = ((VirtualFn*) * (void***)skel)[4];
     fn(skel, timestep);
     tls = (TimerBuf*)TlsGetValue(hkMonitorStream_m_instance);
-    timer_begin(tls, str_Et);
+    timer_begin(tls, "Et");
 }
 
 // @f4 0x141f43060  Havok/behavior/utilities/generator/animatedskeleton/hkbAnimatedSkeletonGenerator.cpp:51

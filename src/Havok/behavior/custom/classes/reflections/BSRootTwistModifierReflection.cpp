@@ -82,8 +82,6 @@ extern void (*BSRootTwistModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSRootTwistModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSRootTwistModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSRootTwistModifierTypeInfo_m_size;
-extern char str_BSRootTwistModifier[];
-extern char str_BSRootTwistModifier_2[];
 void* getVtableBSRootTwistModifier();
 void finishLoadedObjectBSRootTwistModifier();
 void cleanupLoadedObjectBSRootTwistModifier();
@@ -91,8 +89,8 @@ void cleanupLoadedObjectBSRootTwistModifier();
 void init_BSRootTwistModifierTypeInfo()
 {
 	void* pResult = getVtableBSRootTwistModifier();
-	BSRootTwistModifierTypeInfo = str_BSRootTwistModifier;
-	BSRootTwistModifierTypeInfo_m_scopedName = str_BSRootTwistModifier_2;
+	BSRootTwistModifierTypeInfo = "BSRootTwistModifier";
+	BSRootTwistModifierTypeInfo_m_scopedName = "!BSRootTwistModifier";
 	BSRootTwistModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSRootTwistModifier;
 	BSRootTwistModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSRootTwistModifier;
 	BSRootTwistModifierTypeInfo_m_vtable = pResult;

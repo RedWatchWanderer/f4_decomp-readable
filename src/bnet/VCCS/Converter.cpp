@@ -6,17 +6,6 @@
 
 // @f4 0x1426d8560
 // Strings and data the function reads.
-extern const unsigned char str_empty[];
-extern const char str_price_id[];  // "price_id"
-extern const char str_associated_media[];  // "associated_media"
-extern const char str_tag[];  // "tag"
-extern const char str_ConvertPrice[];  // "ConvertPrice"
-extern const char str_ConvertPrice_price_id_had_invalid_value[];  // "ConvertPrice: \"price_id\" had invalid value %lld"
-extern const char str_amount[];  // "amount"
-extern const char str_original_amount[];  // "original_amount"
-extern const char str_sale[];  // "sale"
-extern const char str_start_time[];  // "start_time"
-extern const char str_end_time[];  // "end_time"
 
 struct ElementNode;
 struct AssociatedMedia;
@@ -210,53 +199,53 @@ struct Converter
 void bnet::VCCS::Converter::ConvertPrice(ElementNode& node, Price& price, BNetError& error,
                                          ServerMessage& message)
 {
-    ConvertBase priceIdConverter(str_ConvertPrice, node, error, message);
-    ConvertBase amountConverter(str_ConvertPrice, node, error, message);
-    ConvertBase saleConverter(str_ConvertPrice, node, error, message);
-    ConvertBase mediaConverter(str_ConvertPrice, node, error, message);
+    ConvertBase priceIdConverter("ConvertPrice", node, error, message);
+    ConvertBase amountConverter("ConvertPrice", node, error, message);
+    ConvertBase saleConverter("ConvertPrice", node, error, message);
+    ConvertBase mediaConverter("ConvertPrice", node, error, message);
 
     error.code = 0;
 
     {
         __int64 priceId = 0;
-        if (!bnet_ConversionUtil_ConvertInteger64T_operator_call_bool(&priceIdConverter, str_price_id, priceId, false))
+        if (!bnet_ConversionUtil_ConvertInteger64T_operator_call_bool(&priceIdConverter, "price_id", priceId, false))
             return;
 
         if (priceId < 0)
         {
             error.code = 0x2000000000006ui64;
-            bnet_impl_detail_FixedString_format_512_0(&message, str_ConvertPrice_price_id_had_invalid_value, priceId);
+            bnet_impl_detail_FixedString_format_512_0(&message, "ConvertPrice: \"price_id\" had invalid value %lld", priceId);
             return;
         }
 
         price.m_id = static_cast<int>(priceId);
     }
 
-    if (!bnet_ConversionUtil_ConvertSizeTypeT_operator_call(&amountConverter, str_amount, price.m_amount, false))
+    if (!bnet_ConversionUtil_ConvertSizeTypeT_operator_call(&amountConverter, "amount", price.m_amount, false))
         return;
 
-    if (!bnet_ConversionUtil_ConvertSizeTypeT_operator_call(&amountConverter, str_original_amount, price.m_originalAmount, false))
+    if (!bnet_ConversionUtil_ConvertSizeTypeT_operator_call(&amountConverter, "original_amount", price.m_originalAmount, false))
         return;
 
-    if (!bnet_ConversionUtil_ConvertBoolT_operator_call(&saleConverter, str_sale, price.m_isOnSale, false))
+    if (!bnet_ConversionUtil_ConvertBoolT_operator_call(&saleConverter, "sale", price.m_isOnSale, false))
         return;
 
     {
         JsonSubString tag;
         tag.m_begin = 0;
         tag.m_end = 0;
-        if (bnet_ElementNode_GetString(&node, str_tag, tag) == 0)
+        if (bnet_ElementNode_GetString(&node, "tag", tag) == 0)
             bnet_JsonSubString_CopyTo_200_1(&tag, price.m_tag);
     }
 
-    bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia(&mediaConverter, str_associated_media, bnet_VCCS_Converter_ConvertAssociatedMedia, price.m_media, true);
+    bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia(&mediaConverter, "associated_media", bnet_VCCS_Converter_ConvertAssociatedMedia, price.m_media, true);
 
     int startTime = 0;
-    if (bnet_ElementNode_GetInteger(&node, str_start_time, startTime) == 0)
+    if (bnet_ElementNode_GetInteger(&node, "start_time", startTime) == 0)
         price.m_startTime = static_cast<__int64>(startTime) * 10000000;
 
     int endTime = 0;
-    if (bnet_ElementNode_GetInteger(&node, str_end_time, endTime) == 0)
+    if (bnet_ElementNode_GetInteger(&node, "end_time", endTime) == 0)
         price.m_endTime = static_cast<__int64>(endTime) * 10000000;
 
     {
@@ -264,7 +253,7 @@ void bnet::VCCS::Converter::ConvertPrice(ElementNode& node, Price& price, BNetEr
         bool ok = false;
         {
             ElementNode* priceNode;
-            if (bnet_ElementNode_GetNode(&node, reinterpret_cast<const char*>(str_empty), &priceNode) == 0)
+            if (bnet_ElementNode_GetNode(&node, "", &priceNode) == 0)
             {
                 bnet_VCCS_Currency_Converter_ConvertInfo(priceNode, &info, error, message);
                 ok = error.code == 0;

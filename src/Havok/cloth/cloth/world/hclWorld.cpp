@@ -442,10 +442,6 @@ struct hclWorldListener
 };
 
 extern int hkMonitorStream_m_instance;
-extern unsigned char str_Et[];
-extern unsigned char str_TtAdd_Cloth_Jobs[];
-extern unsigned char str_TtPre_Simulation_Callbacks[];
-extern unsigned char str_TtInitialize_Step[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 void hclWorld_allocateBuffers(hclWorld*, void*, int);
@@ -457,7 +453,7 @@ void hclWorld::addClothJobs(hkJobQueue* jobQueue, int maxNumThreads, float times
     if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
-        (&value2->m0)[0] = (const char*)str_TtAdd_Cloth_Jobs;
+        (&value2->m0)[0] = "TtAdd Cloth Jobs";
         (&value2->m8)[0] = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
@@ -466,7 +462,7 @@ void hclWorld::addClothJobs(hkJobQueue* jobQueue, int maxNumThreads, float times
     if (result3->m8 < result3->m18)
     {
         Object2* value5 = result3->m8;
-        (&value5->m0)[0] = (const char*)str_TtPre_Simulation_Callbacks;
+        (&value5->m0)[0] = "TtPre Simulation Callbacks";
         (&value5->m8)[0] = (int)__rdtsc();
         result3->m8 = (Object2*)&value5->m10;
     }
@@ -483,7 +479,7 @@ void hclWorld::addClothJobs(hkJobQueue* jobQueue, int maxNumThreads, float times
         } while (i < m48);
     }
     Object* result5 = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
-    const char* et = (const char*)str_Et;
+    const char* et = "Et";
     if (result5->m8 < result5->m18)
     {
         Object2* value12 = result5->m8;
@@ -495,7 +491,7 @@ void hclWorld::addClothJobs(hkJobQueue* jobQueue, int maxNumThreads, float times
     if (result6->m8 < result6->m18)
     {
         Object2* value14 = result6->m8;
-        (&value14->m0)[0] = (const char*)str_TtInitialize_Step;
+        (&value14->m0)[0] = "TtInitialize Step";
         (&value14->m8)[0] = (int)__rdtsc();
         result6->m8 = (Object2*)&value14->m10;
     }
@@ -524,10 +520,6 @@ namespace ns_hclWorld_addValidClothJobs {
 class hkJobQueue;
 extern "C" {
 extern uint32_t hkMonitorStream_m_instance;
-extern const char str_Et[];
-extern const char str_TtAdd_Cloth_Jobs[];
-extern const char str_TtPre_Simulation_Callbacks[];
-extern const char str_TtInitialize_Step[];
 extern void* (*imp_TlsGetValue)(uint32_t index);
 }
 
@@ -595,16 +587,16 @@ extern "C" void hclWorld_fullClothInitStep(hclWorld* world, void* queue, float v
 
 void hclWorld::addValidClothJobs(hkJobQueue* jobQueue, int32_t maxNumThreads, float timestep, void* buffer)
 {
-    AddTrace(str_TtAdd_Cloth_Jobs);
+    AddTrace("TtAdd Cloth Jobs");
     hclWorld_allocateBuffers(this, buffer, maxNumThreads);
-    AddTrace(str_TtPre_Simulation_Callbacks);
+    AddTrace("TtPre Simulation Callbacks");
 
     for (int32_t i = 0; i < jobCount; ++i)
         jobs[i]->preSimulationCallback(this, timestep);
 
-    const char* repeatedName = str_Et;
+    const char* repeatedName = "Et";
     AddTraceMid(repeatedName);
-    AddTrace(str_TtInitialize_Step);
+    AddTrace("TtInitialize Step");
     hclWorld_fullClothInitStep(this, jobQueue, timestep, true, buffer, 0);
     AddTrace(repeatedName);
     AddTrace(repeatedName);
@@ -620,8 +612,6 @@ namespace ns_hclWorld_stepSingleThreaded {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMonitorStream_m_instance;     // thread slot of the monitor stream
-extern const char str_Ot[];      // timer label of the per-instance begin mark
-extern const char str_Et[];      // timer end label
 
 struct TimerEvent
 {
@@ -758,7 +748,7 @@ void hclWorld::stepSingleThreaded(float timestep, void* buffer)
         const hclClothState* state = cloth->states[instance->currentState];
         if (MonitorStream::Get()->MemoryAvailable()) {
             ObjectTimerEvent* event = reinterpret_cast<ObjectTimerEvent*>(MonitorStream::Get()->GetEnd());
-            event->label = str_Ot;
+            event->label = "Ot";
             event->object = instance->clothData->name & ~static_cast<uintptr_t>(1);
             const uint64_t ticks = __rdtsc();
             const unsigned long slot = hkMonitorStream_m_instance;
@@ -773,14 +763,14 @@ void hclWorld::stepSingleThreaded(float timestep, void* buffer)
         MonitorStream* stream = MonitorStream::Get();
         if (stream->MemoryAvailable()) {
             TimerEvent* event = reinterpret_cast<TimerEvent*>(stream->GetEnd());
-            event->label = str_Et;
+            event->label = "Et";
             const uint32_t cycle = static_cast<uint32_t>(__rdtsc());
             stream->SetEnd(reinterpret_cast<char*>(event + 1));
             event->cycle = cycle;
         }
 
         instance->_postExecuteCloth(runtimeData);
-        MonitorStream::Get()->Mark(str_Et);
+        MonitorStream::Get()->Mark("Et");
     }
     return hclWorld_firePostSimulateCallback(timestep);
 }
@@ -1420,9 +1410,6 @@ private:
                             hkArray<hclFullClothJob, hkContainerHeapAllocator>* apOUTJobA);
 };
 
-extern const char str_World_hclWorld_cpp[];   // "World\\hclWorld.cpp"
-extern const char str_Invalid[];   // "Invalid \""
-extern const char str_cloth_instance_Ignoring[];   // "\" cloth instance. Ignoring."
 
 extern "C" int hkError_messageWarning(int id, const char* description, const char* file, int line);   // hkError::messageWarning
 extern "C" void hkErrStream_ctor(void* stream, void* buffer, int bufferSize);                   // hkErrStream::hkErrStream
@@ -1445,8 +1432,8 @@ void hclWorld::_fullClothInitStep(hkJobQueue* jobQueue, hkReal timestep, bool on
             __declspec(align(8)) char streamStorage[sizeof(hkErrStream)];
             hkErrStream& ostr = *(hkErrStream*)streamStorage;
             hkErrStream_ctor(streamStorage, assertBuf, 512);
-            ostr << str_Invalid << instance->m_clothData->m_name.cString() << str_cloth_instance_Ignoring;
-            hkError_messageWarning(0xabba7812, assertBuf, str_World_hclWorld_cpp, 367);
+            ostr << "Invalid \"" << instance->m_clothData->m_name.cString() << "\" cloth instance. Ignoring.";
+            hkError_messageWarning(0xabba7812, assertBuf, "World\\hclWorld.cpp", 367);
             hkErrStream_dtor(streamStorage);
             continue;
         }

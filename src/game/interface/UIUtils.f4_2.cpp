@@ -62,7 +62,6 @@ extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 inline UI *UI::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; }
 inline UIMessageQueue *UIMessageQueue::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_UIMessageQueue; }
-extern const char str_empty[];
 extern const char *sSelectBotToMod_uValue_str, *sModMenuNoPowerArmorToMod_uValue_str, *sModMenuNoWeaponsToMod_uValue_str,
     *sModMenuNoArmorToMod_uValue_str;
 extern void *operator_new(size_t);
@@ -167,7 +166,7 @@ void ShowCraftingMenu(TESObjectREFR *apFurniture) {
           ButtonArray buttonA;
           BuildBotList(callback, &buttonA);
           if (buttonA.size > 0)
-            CreateVariableButtons(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, sSelectBotToMod_uValue_str,
+            CreateVariableButtons(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", sSelectBotToMod_uValue_str,
                                   callback, 26, &buttonA, false, false);
           BSTArray_dtor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator(&buttonA);
         }

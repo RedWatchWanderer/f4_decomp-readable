@@ -310,7 +310,6 @@ void hclClothInstance::getActiveSimClothIndices(unsigned stateIndex,hkArray<unsi
 // @f4 0x141ddcd00  Havok/cloth/cloth/cloth/hclClothInstance.cpp:293
 namespace ns_hclClothInstance_preExecuteCloth {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct Command {
         const char *m_commandAndMonitor;
@@ -466,7 +465,7 @@ void hclClothInstance::_preExecuteCloth(hclOperatorExecutionData &executionData)
             shadow->m_biTangents.inheritIfEmpty(buffer->m_biTangents);
         }
     }
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 
     for (int i = 0; i < state->m_usedTransformSets.getSize(); ++i) {
         const unsigned index = state->m_usedTransformSets[i].m_transformSetIndex;
@@ -483,7 +482,7 @@ void hclClothInstance::_preExecuteCloth(hclOperatorExecutionData &executionData)
         const unsigned index = operators[i];
         executionData.m_clothInstance->m_clothData->m_operators[index]->notifyPreExecution(executionData);
     }
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hclClothInstance_preExecuteCloth
 
@@ -697,8 +696,6 @@ void hclClothInstance::_postExecuteCloth(hclOperatorExecutionData& executionData
 // @f4 0x141ddd2f0  Havok/cloth/cloth/cloth/hclClothInstance.cpp:453
 namespace ns_hclClothInstance_prepareTempBuffers {
 extern uint32_t hkMonitorStream_m_instance;
-extern const char str_TtRuntime_Buffers_Prepare[];
-extern const char str_Et[];
 extern void* (*imp_TlsGetValue)(uint32_t);
 
 struct TraceEntry
@@ -789,7 +786,7 @@ struct hclBuffer
 // src: PC_PDB_2019 0x141ddd2f0
 void* hclClothInstance_prepareTempBuffers(const hclClothInstance* instance, const hclWorld* world, void* runtimeBuffer)
 {
-    PushTrace(str_TtRuntime_Buffers_Prepare);
+    PushTrace("TtRuntime Buffers Prepare");
 
     SourceGroup* group = instance->m_clothData->groups[instance->m_currentState];
     uint8_t* cursor = static_cast<uint8_t*>(runtimeBuffer);
@@ -820,7 +817,7 @@ void* hclClothInstance_prepareTempBuffers(const hclClothInstance* instance, cons
             cursor = item->_prepareRuntimeBuffers(cursor);
     }
 
-    PushTrace(str_Et);
+    PushTrace("Et");
     return cursor;
 }
 }   // namespace ns_hclClothInstance_prepareTempBuffers

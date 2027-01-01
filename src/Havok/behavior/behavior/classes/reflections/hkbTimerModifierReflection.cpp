@@ -87,8 +87,6 @@ extern void (*hkbTimerModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbTimerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbTimerModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbTimerModifierTypeInfo_m_size;
-extern char str_hkbTimerModifier[];
-extern char str_hkbTimerModifier_2[];
 void* getVtablehkbTimerModifier();
 void finishLoadedObjecthkbTimerModifier();
 void cleanupLoadedObjecthkbTimerModifier();
@@ -96,8 +94,8 @@ void cleanupLoadedObjecthkbTimerModifier();
 void init_hkbTimerModifierTypeInfo()
 {
 	void* pResult = getVtablehkbTimerModifier();
-	hkbTimerModifierTypeInfo = str_hkbTimerModifier;
-	hkbTimerModifierTypeInfo_m_scopedName = str_hkbTimerModifier_2;
+	hkbTimerModifierTypeInfo = "hkbTimerModifier";
+	hkbTimerModifierTypeInfo_m_scopedName = "!hkbTimerModifier";
 	hkbTimerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbTimerModifier;
 	hkbTimerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbTimerModifier;
 	hkbTimerModifierTypeInfo_m_vtable = pResult;

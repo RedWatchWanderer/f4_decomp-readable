@@ -212,7 +212,6 @@ namespace ns_DynamicAnimationTaggingGenerator_generate {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMonitorStream_m_instance;   // TLS slot of the thread's monitor stream
-extern const char str_Et[];    // timer end command
 
 
 class hkbGeneratorOutputUtils
@@ -269,7 +268,7 @@ void DynamicAnimationTaggingGenerator::generate(const hkbContext&, const hkbGene
     if (&arOutput != childOutput && childOutput != 0)
         hkbGeneratorOutputUtils::copyGeneratorOutput(*childOutput, arOutput);
 
-    hkMonitorStream::getInstance().timerCommand(str_Et);
+    hkMonitorStream::getInstance().timerCommand("Et");
 }
 }   // namespace ns_DynamicAnimationTaggingGenerator_generate
 

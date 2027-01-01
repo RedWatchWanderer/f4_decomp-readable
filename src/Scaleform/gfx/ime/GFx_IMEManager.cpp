@@ -868,7 +868,6 @@ void LocalHash::Scaleform_Hash_Add_Movie(const Key& key, const Value& value)
 
 // @f4 0x1422e2d50  Scaleform/gfx/ime/GFx_IMEManager.h:368
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow {
-extern uint8_t str_empty[];
 
 void Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow(int64_t self)
 {
@@ -878,7 +877,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow(int64_t self)
   if (value1 == (int64_t *)0x0) {
     return;
   }
-                     ((Scaleform::GFx::ASIMEManager *)value1)->BroadcastDisplayStatusWindow((const char *)str_empty);
+                     ((Scaleform::GFx::ASIMEManager *)value1)->BroadcastDisplayStatusWindow("");
   return;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow
@@ -928,7 +927,6 @@ void Scaleform::GFx::IMEManagerBase::BroadcastIMEConversion(const wchar_t* pStri
 
 // @f4 0x1422e2d90  Scaleform/gfx/ime/GFx_IMEManager.h:358
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow {
-extern uint8_t str_empty[];
 
 void Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow(int64_t self)
 {
@@ -938,7 +936,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow(int64_t self)
   if (value1 == (int64_t *)0x0) {
     return;
   }
-                     ((Scaleform::GFx::ASIMEManager *)value1)->BroadcastRemoveStatusWindow((const char *)str_empty);
+                     ((Scaleform::GFx::ASIMEManager *)value1)->BroadcastRemoveStatusWindow("");
   return;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow

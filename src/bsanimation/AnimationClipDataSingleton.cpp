@@ -221,7 +221,6 @@ bool AnimationClipDataSingleton::AnimationClipData::GetEventTime(const BSFixedSt
 namespace ns_AnimationClipDataSingleton_GetClipInformation {
 class AnimationClipDataSingleton;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* AnimationClipDataSingleton_GetClipInformation_2(void*, void*, void*, void*, void*);
 void* BSFixedString_ctor_char(void*, void*, void*, void*);
@@ -233,7 +232,7 @@ void AnimationClipDataSingleton_GetClipInformation(void* apArg1, void* arIdentif
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty, arClipNameC, arAnimClipData);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "", arClipNameC, arAnimClipData);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     AnimationClipDataSingleton_GetClipInformation_2(apArg1, arIdentifierC, arClipNameC, BSFixedString_QEmptyString_empty, arAnimClipData);

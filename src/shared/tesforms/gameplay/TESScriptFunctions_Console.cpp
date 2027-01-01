@@ -303,12 +303,11 @@ bool Script_ToggleFullHelp()
 // @f4 0x140517cd0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:2388
 namespace ns_Script_ToggleCombatStatsFunction {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_Command_removed_Use_TDT_and_switch_to_CO[];
 void ConsoleLog_PrintLine(void*, const char*);
 
 bool Script_ToggleCombatStatsFunction()
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Command_removed_Use_TDT_and_switch_to_CO);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Command removed. Use TDT and switch to COMBAT INFO page.");
     return true;
 }
 }   // namespace ns_Script_ToggleCombatStatsFunction
@@ -549,9 +548,6 @@ uint64_t ConsoleLog_PrintLine(uint64_t, uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern __declspec(thread) uint8_t Script_m_bSystemOutput;
-extern unsigned char str_On[];
-extern unsigned char str_Off[];
-extern unsigned char str_Menus_s[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 uint8_t Script_ToggleMenusFunction()
@@ -567,7 +563,7 @@ uint8_t Script_ToggleMenusFunction()
         const uint64_t value791 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         const uint8_t value1001 = *reinterpret_cast<const uint8_t*>(value791 + 0x248);
         const uint64_t value1181 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        ConsoleLog_PrintLine(value1181, reinterpret_cast<uintptr_t>(str_Menus_s), (value1001 != 0) ? reinterpret_cast<uintptr_t>(str_On) : reinterpret_cast<uintptr_t>(str_Off));
+        ConsoleLog_PrintLine(value1181, reinterpret_cast<uintptr_t>("Menus -> %s"), (value1001 != 0) ? reinterpret_cast<uintptr_t>("On") : reinterpret_cast<uintptr_t>("Off"));
     }
     return 1;
 }
@@ -705,9 +701,6 @@ extern uint64_t tes_2;
 extern __declspec(thread) uint8_t Script_m_bSystemOutput;
 extern uint8_t TES_bCollisionDisable;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern unsigned char str_Off[];
-extern unsigned char str_On[];
-extern unsigned char str_Collision_s[];
 
 uint8_t Script_ToggleCollisionFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject)
 {
@@ -721,7 +714,7 @@ uint8_t Script_ToggleCollisionFunction(uint64_t apParameters, uint64_t apCompile
         if (!(value791 == 0)) {
             const uint8_t value851 = TES_bCollisionDisable;
             const uint64_t value921 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            ConsoleLog_PrintLine(value921, reinterpret_cast<uintptr_t>(str_Collision_s), (value851 != 0) ? reinterpret_cast<uintptr_t>(str_Off) : reinterpret_cast<uintptr_t>(str_On));
+            ConsoleLog_PrintLine(value921, reinterpret_cast<uintptr_t>("Collision -> %s"), (value851 != 0) ? reinterpret_cast<uintptr_t>("Off") : reinterpret_cast<uintptr_t>("On"));
         }
     }
     return 1;
@@ -740,8 +733,6 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // Whether the console prints the results of its commands on this thread.  src: reasoned
 extern __declspec(thread) bool Script_m_bSystemOutput;
 // The words the console prints for a switch that is on and off.  src: reasoned
-extern const char str_On[];
-extern const char str_Off[];
 
 // A console script.  src: RTTI
 class Script {
@@ -769,7 +760,7 @@ bool Script::ToggleWireframeFunction(SCRIPT_PARAMETER*, const char*, TESObjectRE
     renderer->wireframeChanged = false;
     renderer->wireframe = !renderer->wireframe;
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Wireframe -> %s", !renderer->wireframe ? str_Off : str_On);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Wireframe -> %s", !renderer->wireframe ? "Off" : "On");
     }
     return true;
 }
@@ -1008,7 +999,6 @@ extern const char* sWorldDefaultWorldSpace_G_uValue_str;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern NiAVObject* BGSTerrainManager_spWaterNode;
 extern BSSceneGraph* Main_spWorldRoot;
-extern const char str_Invalid_parameter_Please_specify_land_ob[];
 
 void BGSTerrainManager_RestoreCullState(BGSTerrainManager* apManager);
 TESWorldSpace* TESForm_GetFormByEditorID_char(const char* apEditorID);
@@ -1121,7 +1111,7 @@ bool Script::ToggleLODLandFunction(SCRIPT_PARAMETER const* apParameters, char co
             if (!bToggleWater && !cs.bCullLand && !cs.bCullObjects && !cs.bCullTrees && !cs.bCullInstanced &&
                 !cs.bCullRoot)
             {
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Invalid_parameter_Please_specify_land_ob);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Invalid parameter.  Please specify land, objects, trees, water, inst[anced], or all.");
             }
             else
             {
@@ -1444,7 +1434,6 @@ struct ShaderManager {
 
 extern ShaderManager* ImageSpaceManager_pInstance;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_ao_ambient_occlusion_settings_ao_on_off[];   // usage text
 
 extern bool ImageSpaceEffectAmbientOcclusion_bBlurEnabled;    // blur pass enabled
 extern float fAOLightingStrength_uValue_str;   // default lighting strength
@@ -1477,7 +1466,7 @@ bool Script_ToggleAO(const ScriptParameter* apParameters, const ScriptData* apCo
 
     ImageSpaceEffect* peffect = ImageSpaceManager_pInstance->state->ambientOcclusion;
     if (strcmp(input, "") == 0) {
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_ao_ambient_occlusion_settings_ao_on_off);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\nao - ambient occlusion settings\nao [on | off]\nao default\nao debug\nao blur\nao [lighting strength] [scene strength] [radius] [blur sigma]");
     } else {
         if (strcmp(input, "on") == 0) {
             peffect->bIsActive = true;
@@ -1758,8 +1747,6 @@ extern bool bScreenSpaceReflections_uValue_str;
 extern unsigned char bScreenSpaceReflections;
 extern void* ImageSpaceManager_pInstance;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_ON[];
-extern const char str_OFF[];
 extern void SettingHandlerMap_SettingUpdated(void* setting);
 extern void BSShaderManager_ClearAllRenderPasses();
 extern void ConsoleLog_PrintLine(void* console, const char* format, ...);
@@ -1780,7 +1767,7 @@ bool ToggleScreenSpaceReflections()
     }
     BSShaderManager_ClearAllRenderPasses();
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Screen Space Reflections are %s",
-        BSShaderManager_St_ScreenSpaceReflectionsEnabled ? str_ON : str_OFF);
+        BSShaderManager_St_ScreenSpaceReflectionsEnabled ? "ON" : "OFF");
     return true;
 }
 }   // namespace ns_Script_ToggleSSR
@@ -3138,7 +3125,6 @@ extern bool Script_ParseParameters(void *, void *, void *, FacingReference *, vo
                           void *, void *, ...);
 extern void *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern void ConsoleLog_PrintLine(void *, const char *, ...);
-extern const char str_SetFaceTarget_There_is_currently_no_SetS[], str_SetFaceTarget_Actor_doesn_t_have_a_movem[];
 extern char IMovementSetState_TypeString;
 extern FacingPoint NiPoint3_INFINITY_POINT3;
 extern float DEG_TO_RAD_TESScriptFunctions_Console;
@@ -3166,10 +3152,10 @@ bool SetFaceTarget_Execute(void *apParameters, void *apCompiledParams, FacingRef
             facing->apply(request);
           }
         } else
-          ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_SetFaceTarget_There_is_currently_no_SetS);
+          ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "SetFaceTarget - There is currently no SetStateInterface.");
         owned.release();
       } else
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_SetFaceTarget_Actor_doesn_t_have_a_movem);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "SetFaceTarget - Actor doesn't have a movement controller.");
     } else
       ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,
                     "SetFaceTarget - Could not parse parameters");
@@ -3304,7 +3290,6 @@ extern "C" {
     extern __declspec(thread) TESObjectREFR* Script_pScopeRef;
     extern unsigned BSUntypedPointerHandle_21_5_hNull;
     extern NiAVObject* Console_spNonRefPick3D;
-    extern const char str_Picked_Ref_08X_is_a_combined_object_unde_2[], str_Picked_Ref_08X_is_a_combined_object_unde[], str_08X_OC[];
     extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
     void Script_PutNumericIDInFloat(const unsigned&, float&);
     void BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_4b0f2976(BSTArray<NiNode*>*, const FindCombinedNode&);
@@ -3360,11 +3345,11 @@ bool Script::PickRefByIDFunction(const SCRIPT_PARAMETER* apParameters, const cha
             }
             unsigned combinedID = match ? match->value : 0;
             if (combinedID) {
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Picked_Ref_08X_is_a_combined_object_unde,
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Picked Ref (%08X) is a combined object under key (%08X).",
                                           ppickref->iFormID, combinedID);
                 if (pparentcell->HasAttachedCombinedObjects()) {
                     char pkeystring[13];
-                    BSsprintf(pkeystring, sizeof(pkeystring), str_08X_OC, combinedID);
+                    BSsprintf(pkeystring, sizeof(pkeystring), "%08X_OC_", combinedID);
                     NiNode* pfound = 0;
                     FindCombinedNode find = {pkeystring, pfound};
                     if (pparentcell->pLoadedData)
@@ -3375,7 +3360,7 @@ bool Script::PickRefByIDFunction(const SCRIPT_PARAMETER* apParameters, const cha
                     }
                 }
             } else {
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Picked_Ref_08X_is_a_combined_object_unde_2, ppickref->iFormID);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Picked Ref (%08X) is a combined object under key UNKNOWN.", ppickref->iFormID);
             }
         }
     }
@@ -3561,8 +3546,6 @@ extern "C"
 {
 extern const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern const char str_None[];
-extern const char str_Selected_Ref_s_08X[];
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern unsigned __int64 pPlayer_2;
@@ -3797,12 +3780,12 @@ bool Script::PickClosestActorFunction(
         else
         {
             formId = 0;
-            editorId = str_None;
+            editorId = "None";
         }
 
         ConsoleLog_PrintLine(
             reinterpret_cast<void*>(BSTSingletonSDMBase_pinstanceS_ConsoleLog),
-            str_Selected_Ref_s_08X,
+            "Selected Ref: %s (%08X)",
             editorId,
             formId);
 
@@ -4314,9 +4297,6 @@ extern __declspec(thread) bool Script_m_bSystemOutput;   // the console's condit
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;               // the console log
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;             // the process lists
 extern Actor* pPlayer_2;                    // the player
-extern const char str_AI_Detection_is_s[];              // "AI Detection is  %s"
-extern const char str_On[];              // "On"
-extern const char str_Off[];              // "Off"
 
 // Turns AI detection on or off; turning it off clears every detection state, the player's own knowledge included.
 // src: PC_PDB_2019 0x14051da80
@@ -4338,7 +4318,7 @@ bool Script::ToggleAiDetection(const SCRIPT_PARAMETER* apParameters, const char*
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_AI_Detection_is_s, BSTSingletonSDMBase_pinstanceS_ProcessLists->bRunDetection ? str_On : str_Off);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("AI Detection is  %s", BSTSingletonSDMBase_pinstanceS_ProcessLists->bRunDetection ? "On" : "Off");
     return true;
 }
 }   // namespace ns_Script_ToggleAiDetection
@@ -4419,9 +4399,6 @@ namespace ns_Script_ToggleMovement {
 struct MovementProc { char pad[0x215]; char flag; };
 extern MovementProc* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_On[];
-extern const char str_Off[];
-extern const char str_All_Movement_Processing_is_s[];
 extern __declspec(thread) char Script_m_bSystemOutput;
 
 void ProcessLists_ToggleMovement(MovementProc* p) throw();
@@ -4431,8 +4408,8 @@ bool Script_ToggleMovement()
 {
     ProcessLists_ToggleMovement(BSTSingletonSDMBase_pinstanceS_ProcessLists);
     if (Script_m_bSystemOutput) {
-        const char* s = BSTSingletonSDMBase_pinstanceS_ProcessLists->flag ? str_On : str_Off;
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_All_Movement_Processing_is_s, s);
+        const char* s = BSTSingletonSDMBase_pinstanceS_ProcessLists->flag ? "On" : "Off";
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "All Movement Processing is  %s", s);
     }
     return true;
 }
@@ -4445,9 +4422,6 @@ uint64_t ConsoleLog_PrintLine(uint64_t, uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern __declspec(thread) uint8_t Script_m_bSystemOutput;
-extern unsigned char str_On[];
-extern unsigned char str_Off[];
-extern unsigned char str_All_Animation_Processing_is_s[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 uint8_t Script_ToggleAnimations()
@@ -4459,7 +4433,7 @@ uint8_t Script_ToggleAnimations()
         const uint64_t value461 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
         const uint8_t value671 = *reinterpret_cast<const uint8_t*>(value461 + 0x216);
         const uint64_t value851 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        ConsoleLog_PrintLine(value851, reinterpret_cast<uintptr_t>(str_All_Animation_Processing_is_s), (value671 != 0) ? reinterpret_cast<uintptr_t>(str_On) : reinterpret_cast<uintptr_t>(str_Off));
+        ConsoleLog_PrintLine(value851, reinterpret_cast<uintptr_t>("All Animation Processing is  %s"), (value671 != 0) ? reinterpret_cast<uintptr_t>("On") : reinterpret_cast<uintptr_t>("Off"));
     }
     return 1;
 }
@@ -4582,8 +4556,6 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // Whether the console prints the results of its commands on this thread.  src: reasoned
 extern __declspec(thread) bool Script_m_bSystemOutput;
 // The words the console prints for a switch that is on and off.  src: reasoned
-extern const char str_On[];
-extern const char str_Off[];
 
 // A console script.  src: RTTI
 class Script {
@@ -4613,7 +4585,7 @@ bool Script::ToggleHighProcess(SCRIPT_PARAMETER*, const char*, TESObjectREFR*, T
     BSTSingletonSDMBase_pinstanceS_ProcessLists->runHighProcess = !BSTSingletonSDMBase_pinstanceS_ProcessLists->runHighProcess;
     if (Script_m_bSystemOutput) {
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("AI Processing for actors in high is  %s",
-                                     BSTSingletonSDMBase_pinstanceS_ProcessLists->runHighProcess ? str_On : str_Off);
+                                     BSTSingletonSDMBase_pinstanceS_ProcessLists->runHighProcess ? "On" : "Off");
     }
     if (!BSTSingletonSDMBase_pinstanceS_ProcessLists->runHighProcess) {
         BSTSingletonSDMBase_pinstanceS_ProcessLists->TurnOffMovementinHigh();
@@ -4634,8 +4606,6 @@ struct Settings
 
 extern Settings* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_On[];
-extern const char str_Off[];
 
 void ConsoleLog_PrintLine(void* console, const char* format, const char* arg);
 
@@ -4643,7 +4613,7 @@ bool Script_ToggleLowProcess()
 {
     BSTSingletonSDMBase_pinstanceS_ProcessLists->enabled = !BSTSingletonSDMBase_pinstanceS_ProcessLists->enabled;
     if (Script_m_bSystemOutput)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "AI Processing for actors in Low is  %s", BSTSingletonSDMBase_pinstanceS_ProcessLists->enabled ? str_On : str_Off);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "AI Processing for actors in Low is  %s", BSTSingletonSDMBase_pinstanceS_ProcessLists->enabled ? "On" : "Off");
     return true;
 }
 }   // namespace ns_Script_ToggleLowProcess
@@ -4732,9 +4702,6 @@ public:
                                    ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
 };
 
-extern const char str_empty[];
-extern const char str_s[];  // "%s"
-extern const char str_The_NPC_will_speak_the_sound_now[];  // "The NPC will speak the sound now."
 extern "C" unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
 extern "C" unsigned char Actor_RTTI_Type_Descriptor[];
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -4785,16 +4752,16 @@ bool Script::SpeakSoundFunction(const SCRIPT_PARAMETER* apParameters, const char
     if (Actor_GetCurrentProcessType(actor) != 0)
         return false;
 
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&filename, str_s, input);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&filename, "%s", input);
 
-    const char* soundName = filename.pString != nullptr ? filename.pString : str_empty;
+    const char* soundName = filename.pString != nullptr ? filename.pString : "";
     float delay = Actor_SpeakSoundFunction(actor, soundName, handle, nullptr, 0, false, nullptr, false, true, false);
 
     AIProcess_SetGreetingFlag(actor->pCurrentProcess, true);
     AIProcess_SetSoundDelay(actor->pCurrentProcess, delay);
 
     if (Script_m_bSystemOutput != 0)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_The_NPC_will_speak_the_sound_now);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "The NPC will speak the sound now.");
 
     return true;
 }
@@ -5303,12 +5270,11 @@ bool Script_ShowRenderPasses()
 // @f4 0x14051eb70  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:11019
 namespace ns_Script_FreezeRendererAccumulation {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_Deprecated_use_TFC_2_instead[];
 void ConsoleLog_PrintLine(void*, const char*);
 
 bool Script_FreezeRendererAccumulation()
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Deprecated_use_TFC_2_instead);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Deprecated, use TFC 2 instead");
     return true;
 }
 }   // namespace ns_Script_FreezeRendererAccumulation
@@ -5337,12 +5303,11 @@ bool Script_ToggleOcclusion(const SCRIPT_PARAMETER* apParameters, const char* ap
 // @f4 0x14051ebf0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:11047
 namespace ns_Script_OutputMemContexts {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_OutputMemContexts_is_no_longer_supported[];
 void ConsoleLog_PrintLine(void*, const char*);
 
 bool Script_OutputMemContexts()
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_OutputMemContexts_is_no_longer_supported);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "OutputMemContexts is no longer supported.  Use Sherlock or OutputMemStats for context info.");
     return true;
 }
 }   // namespace ns_Script_OutputMemContexts
@@ -5350,12 +5315,11 @@ bool Script_OutputMemContexts()
 // @f4 0x14051ec20  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:11062
 namespace ns_Script_ResetMemContexts {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_This_function_deprecated[];
 void ConsoleLog_PrintLine(void*, const char*);
 
 bool Script_ResetMemContexts()
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_This_function_deprecated);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "This function deprecated");
     return true;
 }
 }   // namespace ns_Script_ResetMemContexts
@@ -5537,9 +5501,6 @@ struct LocalActionInput {
 extern TESObjectREFR* pPlayer_2;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_Reference_s_08x_does_not_think_event_s_l[];
-extern const char str_Target_Reference_s_08x_does_not_think_ev[];
-extern const char str_Sync_scene_failed_Perhaps_turning_on_bDi[];
 extern uint8_t TESActionData_vftable[];
 extern uint8_t BGSActionData_vftable[];
 
@@ -5618,7 +5579,7 @@ bool Script_PlaySyncAnim(const SCRIPT_PARAMETER* apParameters, const char* apCom
                 void* logger = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 IdBox id = { action.targetRef->iFormID };
                 const char* name = ref->GetFormEditorID();
-                ConsoleLog_PrintLine(logger, str_Target_Reference_s_08x_does_not_think_ev, name, id.v, text.p);
+                ConsoleLog_PrintLine(logger, "Target Reference %s (%08x) does not think event %s leads to a sync anim.  Does the target respond to this event correctly?", name, id.v, text.p);
             }
         }
         else
@@ -5628,14 +5589,14 @@ bool Script_PlaySyncAnim(const SCRIPT_PARAMETER* apParameters, const char* apCom
             void* logger = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             IdBox id = { action.ref->iFormID };
             const char* name = ref->GetFormEditorID();
-            ConsoleLog_PrintLine(logger, str_Reference_s_08x_does_not_think_event_s_l, name, id.v, text.p);
+            ConsoleLog_PrintLine(logger, "Reference %s (%08x) does not think event %s leads to a sync anim.  Does the event name match the sync clip generator?", name, id.v, text.p);
         }
     }
     else
     {
         result = TESActionData_DoIt(&action);
         if (!result)
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Sync_scene_failed_Perhaps_turning_on_bDi);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Sync scene failed.  Perhaps turning on bDisplayMarkWarning:Animation custom INISetting will provide further insight?");
     }
 
     action.vptr = BGSActionData_vftable;
@@ -5711,13 +5672,12 @@ namespace ns_Script_QuitGame {
 uint64_t ConsoleLog_PrintLine(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern unsigned char str_Bye[];
 extern uint64_t appMain;
 
 uint8_t Script_QuitGame()
 {
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-    ConsoleLog_PrintLine(value1, reinterpret_cast<uintptr_t>(str_Bye));
+    ConsoleLog_PrintLine(value1, reinterpret_cast<uintptr_t>("Bye."));
     const uint64_t value3 = appMain;
     *reinterpret_cast<uint8_t*>(value3 + 0x24) = 1;
     return 1;
@@ -5849,8 +5809,6 @@ extern DetectionDebugData* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern Actor* pPlayer_2;
 extern BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_On[];
-extern const char str_Off[];
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
 class Script
@@ -5877,7 +5835,7 @@ bool Script::ToggleDetectionStats(const SCRIPT_PARAMETER* apParameters, const ch
 		pactor = pPlayer_2;
 	BSTSingletonSDMBase_pinstanceS_ProcessLists->hStatsActor = GetActorHandle(pactor);
 	if (Script_m_bSystemOutput)
-		BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("AI Detection stats printing is  %s", BSTSingletonSDMBase_pinstanceS_ProcessLists->bShowStats ? str_On : str_Off);
+		BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("AI Detection stats printing is  %s", BSTSingletonSDMBase_pinstanceS_ProcessLists->bShowStats ? "On" : "Off");
 	return true;
 }
 }   // namespace ns_Script_ToggleDetectionStats
@@ -5891,7 +5849,6 @@ struct SCRIPT_PARAMETER;  // src: PDB 1.10.155
 
 extern "C" unsigned char TESObjectREFR_RTTI_Type_Descriptor[];   // RTTI type descriptor of the reference's class
 extern "C" unsigned char Actor_RTTI_Type_Descriptor[];   // RTTI type descriptor of the actor class
-extern "C" const char str_s_refraction_has_been_set_to_f[];      // "%s refraction has been set to %f"
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;             // g_console
 extern "C" void* pPlayer_2;             // pPlayer.m_pObject
 extern __declspec(thread) unsigned char Script_m_bSystemOutput;  // console output enabled
@@ -5961,7 +5918,7 @@ bool Script_SetTargetRefraction(const SCRIPT_PARAMETER* apParameters, const char
     if (Script_m_bSystemOutput != 0 && pObject != nullptr)
     {
         void* pConsole = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        ConsoleLog_PrintLine(pConsole, str_s_refraction_has_been_set_to_f, TESObjectREFR_GetBaseFullName(pObject), famount[0]);
+        ConsoleLog_PrintLine(pConsole, "%s refraction has been set to %f", TESObjectREFR_GetBaseFullName(pObject), famount[0]);
     }
 
     return true;
@@ -6027,14 +5984,13 @@ uint64_t ConsoleLog_PrintLine(uint64_t, uint64_t);
 
 extern __declspec(thread) uint8_t Script_m_bSystemOutput;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern unsigned char str_This_function_is_no_longer_supported[];
 
 uint8_t Script_SetTargetDOF()
 {
     const uint8_t value281 = Script_m_bSystemOutput;
     if (!(value281 == 0)) {
         const uint64_t value341 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        ConsoleLog_PrintLine(value341, reinterpret_cast<uintptr_t>(str_This_function_is_no_longer_supported));
+        ConsoleLog_PrintLine(value341, reinterpret_cast<uintptr_t>("This function is no longer supported"));
     }
     return 1;
 }
@@ -6831,8 +6787,6 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern Actor* TESObjectREFR_pPlayerRefr;            // the player
 extern TESObjectREFR* pPlayer_2;    // holds the level-up values
-extern const char str_empty[];      // ""
-extern const char str_Modifiers_Temp_2f_Perm_2f_Damage_2f[];      // "...Modifiers: Temp: %.2f Perm: %.2f Damage: %.2f"
 
 bool Script_ParseParameters(void* paramInfo, void* scriptData, uint32_t* opcodeOffset, TESObjectREFR* thisObj,
                    void* containingObj, void* scriptObj, void* locals, ...);
@@ -6868,13 +6822,13 @@ bool Script_GetActorValueInfoFunction(void* apParameters, void* apCompiledParams
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "...Base Value components:");
             log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             ConsoleLog_PrintLine(log, "......Reference Base Value: %.2f %s", referenceBase,
-                          Actor_IsAutoCalc(actor) ? "(auto-calculated)" : str_empty);
+                          Actor_IsAutoCalc(actor) ? "(auto-calculated)" : "");
             if (hasDerived)
                 ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "......Derived Value: %.2f %s", fderivedBase,
-                              actor == TESObjectREFR_pPlayerRefr || Actor_IsAutoCalc(actor) ? str_empty : "(Ignored)");
+                              actor == TESObjectREFR_pPlayerRefr || Actor_IsAutoCalc(actor) ? "" : "(Ignored)");
 
             log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            ConsoleLog_PrintLine(log, str_Modifiers_Temp_2f_Perm_2f_Damage_2f, actor->GetModifier(ActorValueOwner::kModifier_Temporary, pinfo),
+            ConsoleLog_PrintLine(log, "...Modifiers: Temp: %.2f Perm: %.2f Damage: %.2f", actor->GetModifier(ActorValueOwner::kModifier_Temporary, pinfo),
                           actor->GetModifier(ActorValueOwner::kModifier_Permanent, pinfo),
                           actor->GetModifier(ActorValueOwner::kModifier_Damage, pinfo));
             if (actor == TESObjectREFR_pPlayerRefr) {
@@ -6892,7 +6846,7 @@ bool Script_GetActorValueInfoFunction(void* apParameters, void* apCompiledParams
             ConsoleLog_PrintLine(log, "...Current Value: %.2f Computed Base: %.2f ", owner->GetActorValue(pinfo),
                           computedBase);
             log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            ConsoleLog_PrintLine(log, str_Modifiers_Temp_2f_Perm_2f_Damage_2f, owner->GetModifier(ActorValueOwner::kModifier_Temporary, pinfo),
+            ConsoleLog_PrintLine(log, "...Modifiers: Temp: %.2f Perm: %.2f Damage: %.2f", owner->GetModifier(ActorValueOwner::kModifier_Temporary, pinfo),
                           owner->GetModifier(ActorValueOwner::kModifier_Permanent, pinfo),
                           owner->GetModifier(ActorValueOwner::kModifier_Damage, pinfo));
         }
@@ -6944,13 +6898,12 @@ public:
 int32_t ShowGlobalVarsFunctor(TESForm* global);
 
 // The title line of the list.  src: reasoned
-extern const char str_Global_Variables[];
 
 // The console command that lists the global variables.
 bool Script::ShowGlobalVarsFunction(SCRIPT_PARAMETER*, const char*, TESObjectREFR*, TESObjectREFR*, Script*,
                                     ScriptLocals*, float&, uint32_t&)
 {
-    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine(str_Global_Variables);
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("--- Global Variables -----------------------------");
     for (TESForm* global : BSTSingletonSDMBase_pinstanceS_TESDataHandler->forms) {
         if (global && !ShowGlobalVarsFunctor(global)) {
             break;
@@ -7265,9 +7218,6 @@ public:
 };
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_succeeded[];     // "succeeded"
-extern const char str_failed[];     // "failed"
-extern const char str_SetQuestAliases_s_s[];     // "SetQuestAliases '%s' %s"
 
 class TESQuest
 {
@@ -7360,7 +7310,7 @@ bool Script::SetQuestAliasesFunction(const SCRIPT_PARAMETER* apParameters, const
     {
         bool ok = pquest->FillAliases(0, 0, 0);
         ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        console->PrintLine(str_SetQuestAliases_s_s, pquest->GetFormEditorID(), ok ? str_succeeded : str_failed);
+        console->PrintLine("SetQuestAliases '%s' %s", pquest->GetFormEditorID(), ok ? "succeeded" : "failed");
     }
     return true;
 }
@@ -8601,7 +8551,6 @@ bool Script_TestAllCellsFunction()
 namespace ns_Script_RenderTestCellFunction {
 extern "C" void* pPlayer_2;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern "C" char str_RenderTestCell_complete_Check_warnings_f;
 extern "C" void TESObjectCELL_RenderTestCell(void* self, uint32_t a, uint32_t b);
 extern "C" void ConsoleLog_PrintLine(void* self, const char* msg);
 
@@ -8610,7 +8559,7 @@ extern "C" bool Script_RenderTestCellFunction()
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pPlayer_2) + 0xb8);
     if (p != nullptr) {
         TESObjectCELL_RenderTestCell(p, 0, 0);
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, &str_RenderTestCell_complete_Check_warnings_f);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "RenderTestCell complete. Check warnings file for more info.");
         return true;
     }
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "RenderTestCell failed: no cell");
@@ -9308,7 +9257,6 @@ class TESQuest { public: char pad[0x28]; QuestName name; static void GetQuestLog
 class TESQuestStageItem { public: char pad[0x18]; TESQuest* quest; const char* GetLogEntry(const TESQuest*) const; };
 class ConsoleLog { public: void PrintLine(const char*, ...); };
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_empty_22[], str_s[];
 extern "C" void BSSimpleList_TESQuestStageItem_dtor(BSSimpleList<TESQuestStageItem*>*);
 class Script { public:
     static bool ParseParameters(const SCRIPT_PARAMETER*, const char*, unsigned&, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
@@ -9331,10 +9279,10 @@ bool Script::ShowQuestLogFunction(const SCRIPT_PARAMETER* apParameters, const ch
         TESQuest* pQuest = pItem->quest;
         char message[260] = {};
         strncpy_s(message, pItem->GetLogEntry(pQuest), sizeof(message) - 1);
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_empty_22);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("------------------------------------------------");
         ConsoleLog* pC = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        pC->PrintLine(str_s, pItem->quest->name.methods->get(&pItem->quest->name));
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_s, message);
+        pC->PrintLine("%s", pItem->quest->name.methods->get(&pItem->quest->name));
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s", message);
     }
     BSSimpleList_TESQuestStageItem_dtor(&questLog);
     return true;
@@ -9623,7 +9571,6 @@ struct QuestTargetArray
 
 extern void* pPlayer_2;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_Target_index_out_of_bounds_Must_be_betwe[];
 
 bool Script_ParseParameters(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj, void* containingObj,
 	void* script, void* locals, void** reference, int32_t* index);
@@ -9652,7 +9599,7 @@ bool Script_MoveToQuestTargetFunction(void* apParameters, void* apCompiledParams
 	uint32_t count = ptargetArray->iSize;
 	if (iTargetNumber <= 0 || iTargetNumber > static_cast<int32_t>(count))
 	{
-		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Target_index_out_of_bounds_Must_be_betwe, count);
+		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Target index out of bounds.  Must be between 1 and %u", count);
 		return true;
 	}
 	TargetItem* item = ptargetArray->pBuffer[static_cast<uint32_t>(iTargetNumber - 1)];
@@ -12311,7 +12258,6 @@ class Script;
 class ScriptLocals;
 class TESObjectREFR;
 struct SCRIPT_PARAMETER;
-extern char str_data[];
 
 bool Script_ParseParameters(void* context, void* source, void* data, void* tag,
                    void* arg5, void* arg6, void* arg7, char* output);
@@ -12330,7 +12276,7 @@ bool Script_RegisterPrefix(void* apParameters, void* apCompiledParams, void* apR
                 input[length] = '\\';
                 input[length + 1] = '\0';
             }
-            BSResource_RegisterPrefix(input, str_data, 0);
+            BSResource_RegisterPrefix(input, "data\\", 0);
         }
     }
     return succeeded;
@@ -12438,12 +12384,11 @@ bool Cmd_FileStreamerStats_Execute(const SCRIPT_PARAMETER* apParameters, const c
 // @f4 0x1405279f0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:14439
 namespace ns_Script_SetGraphicMemoryHysteresis {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_Command_for_Durango_platform[];
 void ConsoleLog_PrintLine(void*, const char*);
 
 bool Script_SetGraphicMemoryHysteresis()
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Command_for_Durango_platform);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tCommand for Durango platform");
     return true;
 }
 }   // namespace ns_Script_SetGraphicMemoryHysteresis
@@ -12451,12 +12396,11 @@ bool Script_SetGraphicMemoryHysteresis()
 // @f4 0x140527a20  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:14503
 namespace ns_Script_AllocateGraphicMemory {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_Command_for_Durango_platform[];
 void ConsoleLog_PrintLine(void*, const char*);
 
 bool Script_AllocateGraphicMemory()
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Command_for_Durango_platform);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tCommand for Durango platform");
     return true;
 }
 }   // namespace ns_Script_AllocateGraphicMemory
@@ -12607,14 +12551,6 @@ public:
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;   // NiPoint3::ZERO
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;         // Pathing::pinstanceS
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;      // ConsoleLog::pinstanceS
-extern const char str_Distance_between_Ref_s_08x_and_Actor_s_0[];     // "... %s (%08X) ... %s (%08X)" header line
-extern const char str_Distance_from_start_of_path_to_point_on[];     // distance from start line
-extern const char str_Distance_from_point_on_path_to_goal_of_p[];     // distance to goal line
-extern const char str_GetDistanceFromActorsPath_Actor_s_does_n[];     // "no path" line
-extern const char str_GetDistanceFromActorsPath_must_have_an_a[];     // "not an actor" line
-extern const char str_Distance_from_ref_to_path_f_units[];     // str_Distance_from_ref_to_path_f_units
-extern const char str_Closest_point_on_path_f_f_f[];     // str_Closest_point_on_path_f_f_f
-extern const char str_Could_not_parse_parameters[];     // str_Could_not_parse_parameters
 
 class Script : public TESForm
 {
@@ -12637,7 +12573,7 @@ bool Script::GetDistanceFromActorsPath(const SCRIPT_PARAMETER* apParameters, con
             pActor = pTarget->cFormType == 0x41 ? static_cast<Actor*>(pTarget) : 0;
         if (!pActor)
         {
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_GetDistanceFromActorsPath_must_have_an_a);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetDistanceFromActorsPath must have an actor as the target");
         }
         else
         {
@@ -12656,23 +12592,23 @@ bool Script::GetDistanceFromActorsPath(const SCRIPT_PARAMETER* apParameters, con
                 unsigned int uiRefID = apRefObject->iFormID;
                 unsigned int uiActorID = pTarget->iFormID;
                 const char* pActorName = pTarget->GetFormEditorID();
-                pLog->PrintLine(str_Distance_between_Ref_s_08x_and_Actor_s_0, apRefObject->GetFormEditorID(), uiRefID, pActorName, uiActorID);
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Distance_from_ref_to_path_f_units, (double)info.fDistance);
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Closest_point_on_path_f_f_f, (double)info.kClosestPoint.x, (double)info.kClosestPoint.y, (double)info.kClosestPoint.z);
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Distance_from_start_of_path_to_point_on, (double)info.fDistanceFromStart);
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Distance_from_point_on_path_to_goal_of_p, (double)info.fDistanceToGoal);
+                pLog->PrintLine("Distance between Ref %s (%08x) and Actor %s (%08x):", apRefObject->GetFormEditorID(), uiRefID, pActorName, uiActorID);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Distance from ref to path: %f units", (double)info.fDistance);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Closest point on path: %f, %f, %f", (double)info.kClosestPoint.x, (double)info.kClosestPoint.y, (double)info.kClosestPoint.z);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Distance from start of path to point on path: %f units", (double)info.fDistanceFromStart);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Distance from point on path to goal of path: %f units", (double)info.fDistanceToGoal);
                 bResult = true;
             }
             else
             {
                 ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                pLog->PrintLine(str_GetDistanceFromActorsPath_Actor_s_does_n, pTarget->GetFormEditorID());
+                pLog->PrintLine("GetDistanceFromActorsPath - Actor %s does not have valid path data", pTarget->GetFormEditorID());
             }
         }
     }
     else
     {
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Could_not_parse_parameters);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Could not parse parameters");
     }
     return bResult;
 }
@@ -13678,9 +13614,6 @@ public:
 };
 
 extern "C" TESForm* TESForm_GetFormByEditorID_char(const char* apEditorID);
-extern "C" const char str_ChangeAnimArchetype_s_was_changed_to_ani[];
-extern "C" const char str_ChangeAnimArchetype_FAILED_s_is_not_a_va[];
-extern "C" const char str_ChangeAnimArchetype_FAILED_No_or_invalid[];
 
 namespace ActorUtils
 {
@@ -13743,17 +13676,17 @@ bool Script::ChangeAnimationArchetype(const SCRIPT_PARAMETER* apParameters, cons
             {
                 size_t len = strlen(archetype);
                 ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                pLog->PrintLine(str_ChangeAnimArchetype_s_was_changed_to_ani, actor->GetFormEditorID(), len ? archetype : "NeutralAnims");
+                pLog->PrintLine("ChangeAnimArchetype: %s was changed to anim archetype %s.", actor->GetFormEditorID(), len ? archetype : "NeutralAnims");
             }
             else
             {
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_ChangeAnimArchetype_FAILED_s_is_not_a_va, archetype);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("ChangeAnimArchetype: FAILED.  %s is not a valid anim archetype, or actor is already that type.", archetype);
             }
         }
     }
     else if (Script_m_bSystemOutput)
     {
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_ChangeAnimArchetype_FAILED_No_or_invalid);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("ChangeAnimArchetype: FAILED.  No or invalid actor selected.");
     }
 
     return bRes;
@@ -13852,10 +13785,6 @@ public:
 };
 
 extern "C" TESForm* TESForm_GetFormByEditorID_char(const char* apEditorID);
-extern "C" const char str_normal_i_e_no_flavor[];   // "normal (i.e. no flavor)"
-extern "C" const char str_ChangeAnimFlavor_s_was_changed_to_s[];   // "ChangeAnimFlavor: %s was changed to %s."
-extern "C" const char str_ChangeAnimFlavor_FAILED_s_is_not_a_valid[];
-extern "C" const char str_ChangeAnimFlavor_FAILED_No_or_invalid_ac[];
 
 namespace ActorUtils
 {
@@ -13917,17 +13846,17 @@ bool Script::ChangeAnimationFlavor(const SCRIPT_PARAMETER* apParameters, const c
             {
                 size_t len = strlen(flavortype);
                 ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                pLog->PrintLine(str_ChangeAnimFlavor_s_was_changed_to_s, actor->GetFormEditorID(), len ? flavortype : str_normal_i_e_no_flavor);
+                pLog->PrintLine("ChangeAnimFlavor: %s was changed to %s.", actor->GetFormEditorID(), len ? flavortype : "normal (i.e. no flavor)");
             }
             else
             {
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_ChangeAnimFlavor_FAILED_s_is_not_a_valid, flavortype);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("ChangeAnimFlavor: FAILED.  %s is not a valid anim flavor, or actor is already that type.", flavortype);
             }
         }
     }
     else if (Script_m_bSystemOutput)
     {
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_ChangeAnimFlavor_FAILED_No_or_invalid_ac);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("ChangeAnimFlavor: FAILED.  No or invalid actor selected.");
     }
 
     return bRes;
@@ -15694,12 +15623,11 @@ bool Script_TestPathFunction()
 // @f4 0x14052b150  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:20304
 namespace ns_Script_ToggleMTRFunction {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_Multi_threaded_Rendering_is_OFF[];
 void ConsoleLog_PrintLine(void*, const char*);
 
 bool Script_ToggleMTRFunction()
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Multi_threaded_Rendering_is_OFF);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Multi-threaded Rendering is OFF");
     return true;
 }
 }   // namespace ns_Script_ToggleMTRFunction
@@ -15846,14 +15774,13 @@ bool Cmd_SetBookOffset_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 
 // @f4 0x14052b760  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:20546
 namespace ns_Script_ToggleMTRDeferredLightsFunction {
-extern const char str_OFF[];
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 void ConsoleLog_PrintLine(void*, const char*, const char*);
 
 bool Script_ToggleMTRDeferredLightsFunction()
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Multi-threaded Deferred Lights Rendering is %s", str_OFF);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Multi-threaded Deferred Lights Rendering is %s", "OFF");
     return true;
 }
 }   // namespace ns_Script_ToggleMTRDeferredLightsFunction
@@ -15861,12 +15788,11 @@ bool Script_ToggleMTRDeferredLightsFunction()
 // @f4 0x14052b790  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:21598
 namespace ns_Script_SetNumMTRJobsFunction {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_Multi_threaded_Rendering_is_disabled[];
 void ConsoleLog_PrintLine(void*, const char*);
 
 bool Script_SetNumMTRJobsFunction()
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Multi_threaded_Rendering_is_disabled);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Multi-threaded Rendering is disabled.");
     return true;
 }
 }   // namespace ns_Script_SetNumMTRJobsFunction
@@ -15925,13 +15851,12 @@ uint64_t ConsoleLog_PrintLine(uint64_t, uint64_t);
 uint64_t Workshop_DumpPowerGrids(uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern unsigned char str_No_Workshop_or_workshop_item_provided[];
 
 uint8_t Script_DumpPowerGridsFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject)
 {
     if (apRefObject == 0) {
         const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        const uint64_t callResult1 = ConsoleLog_PrintLine(value1, reinterpret_cast<uintptr_t>(str_No_Workshop_or_workshop_item_provided));
+        const uint64_t callResult1 = ConsoleLog_PrintLine(value1, reinterpret_cast<uintptr_t>("No Workshop or workshop item provided."));
         return 1;
     }
     const uint64_t callResult1 = Workshop_DumpPowerGrids(apRefObject);
@@ -15939,7 +15864,7 @@ uint8_t Script_DumpPowerGridsFunction(uint64_t apParameters, uint64_t apCompiled
         return 1;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-    ConsoleLog_PrintLine(value2, reinterpret_cast<uintptr_t>(str_No_Workshop_or_workshop_item_provided));
+    ConsoleLog_PrintLine(value2, reinterpret_cast<uintptr_t>("No Workshop or workshop item provided."));
     return 1;
 }
 }   // namespace ns_Script_DumpPowerGridsFunction
@@ -16316,7 +16241,6 @@ extern "C" void ConsoleLog_PrintLine(void* a, const char* b);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern "C" char str_empty;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
@@ -16336,7 +16260,7 @@ extern "C" bool Script_PrintAudioDeviceInfo()
     reinterpret_cast<void(*)(void*, Str*)>(vtbl[0xc])(rax, &details);
     void* p = details.data;
     void* rcx = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-    const char* rdx = &str_empty;
+    const char* rdx = "";
     if (p != nullptr) {
         rdx = static_cast<const char*>(p);
     }
@@ -16863,14 +16787,13 @@ extern "C" bool BSPreCulledObjects_QTempDisabled();
 extern "C" bool BSPreCulledObjects_QEnabled();
 extern "C" void ConsoleLog_PrintLine(void* self, const char* fmt, ...);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern "C" const char str_Pre_culling_now_enabled_But_disabled_for[];
 
 extern "C" bool Script_TogglePreCulling()
 {
     bool v = BSPreCulledObjects_QWantEnabled();
     BSPreCulledObjects_SetWantEnabled(!v);
     if (BSPreCulledObjects_QWantEnabled() && BSPreCulledObjects_QTempDisabled()) {
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Pre_culling_now_enabled_But_disabled_for);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Pre-culling now enabled. But disabled for this area.");
         return true;
     }
     void* logger = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -16981,17 +16904,15 @@ bool Cmd_HideNonOccluders_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 // @f4 0x14052ccb0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:21830
 namespace ns_Script_ToggleContextRollOptim {
 extern bool BSGraphics_Renderer_bContextRollOptimEnabledS;
-extern const char str_Context_roll_optim_is_now_enabled[];
-extern const char str_Context_roll_optim_is_now_disabled[];
 extern void *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern void ConsoleLog_PrintLine(void *console, const char *text);
 // src: STRING Context roll optim; reasoned toggle and console confirmation.
 bool ToggleContextRollOptimization() {
   BSGraphics_Renderer_bContextRollOptimEnabledS = !BSGraphics_Renderer_bContextRollOptimEnabledS;
   if (BSGraphics_Renderer_bContextRollOptimEnabledS)
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Context_roll_optim_is_now_enabled);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Context roll optim is now enabled");
   else
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Context_roll_optim_is_now_disabled);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Context roll optim is now disabled");
   return true;
 }
 }   // namespace ns_Script_ToggleContextRollOptim

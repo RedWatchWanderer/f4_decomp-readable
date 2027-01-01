@@ -88,7 +88,6 @@ namespace ns_hkbAnimatedSkeletonGenerator_generate {
 #define g_vectorfConstants g_vectorfConstants_2
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -181,7 +180,7 @@ void hkbAnimatedSkeletonGenerator::generate(const hkbContext& context,const hkbG
     float *weights=reinterpret_cast<float*>(output.transforms(2)+output.getNumPoseLocal());
     for (int i=0;i<count;++i) weights[i]=1.0f;
     output.m_tracks->m_trackHeaders[2].m_onFraction=1.0f;
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
   }
   output.m_tracks->m_trackHeaders[0].m_onFraction=1.0f;
   if (output.hasTrack(1)) {

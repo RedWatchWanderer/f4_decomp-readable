@@ -257,7 +257,6 @@ void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 aulValue, unsigned int 
 }
 
 
-extern const char str_empty[];
 
 class NiBinaryStream {
 public:
@@ -379,7 +378,7 @@ static inline void LoadString(NiBinaryStream& arStream, BSFixedString& arString)
     unsigned char uiLength = 0;
     arStream.Read(&uiLength, 1);
     if (!uiLength) {
-        arString = str_empty;
+        arString = "";
     } else {
         MemoryManager::AutoScrapBuffer kBuffer(uiLength, 8);
         char* pBuffer = static_cast<char*>(kBuffer.pPtr);

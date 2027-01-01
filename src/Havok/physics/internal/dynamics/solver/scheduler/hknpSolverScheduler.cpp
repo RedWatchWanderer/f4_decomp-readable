@@ -22,9 +22,6 @@
 namespace ns_hknpSolverSchedulerTask_process {
 typedef __int64 (*Callback)(int);
 extern __int64 imp_TlsGetValue;
-extern unsigned char str_Et[];
-extern unsigned char str_TtPhysics[];
-extern unsigned char str_TtSolve[];
 extern int hkMonitorStream_m_instance;
 extern int hkThreadNumber;
 void hknpSolverScheduler_executeTask(__int64, __int64, int, int, int, __int64);
@@ -43,13 +40,13 @@ __int64 hknpSolverSchedulerTask_process(__int64 obj)
     if ((int)(unsigned int)value3 > 0) {
         ptr3 = *(__int64*)(ptr + 8);
         if ((unsigned __int64)ptr3 < (unsigned __int64)*(__int64*)(ptr + 0x18)) {
-            *(__int64*)ptr3 = (__int64)str_TtPhysics;
+            *(__int64*)ptr3 = (__int64)"TtPhysics";
             *(int*)(ptr3 + 8) = (unsigned int)__rdtsc();
             *(__int64*)(ptr2 + 8) = ptr3 + 16;
         }
         ptr4 = *(__int64*)(ptr2 + 8);
         if ((unsigned __int64)ptr4 < (unsigned __int64)*(__int64*)(ptr2 + 0x18)) {
-            *(__int64*)ptr4 = (__int64)str_TtSolve;
+            *(__int64*)ptr4 = (__int64)"TtSolve";
             *(int*)(ptr4 + 8) = (unsigned int)__rdtsc();
             *(__int64*)(ptr2 + 8) = ptr4 + 16;
         }
@@ -68,14 +65,14 @@ __int64 hknpSolverSchedulerTask_process(__int64 obj)
     if ((int)(unsigned int)value3 > 0) {
         ptr7 = *(__int64*)(ptr2 + 8);
         if ((unsigned __int64)ptr7 < (unsigned __int64)*(__int64*)(ptr2 + 0x18)) {
-            *(__int64*)ptr7 = (__int64)str_Et;
+            *(__int64*)ptr7 = (__int64)"Et";
             *(int*)(ptr7 + 8) = (unsigned int)__rdtsc();
             result = ptr7 + 16;
             *(__int64*)(ptr2 + 8) = result;
         }
         ptr8 = *(__int64*)(ptr2 + 8);
         if ((unsigned __int64)ptr8 < (unsigned __int64)*(__int64*)(ptr2 + 0x18)) {
-            *(__int64*)ptr8 = (__int64)str_Et;
+            *(__int64*)ptr8 = (__int64)"Et";
             *(int*)(ptr8 + 8) = (unsigned int)__rdtsc();
             result = ptr8 + 16;
             *(__int64*)(ptr2 + 8) = result;

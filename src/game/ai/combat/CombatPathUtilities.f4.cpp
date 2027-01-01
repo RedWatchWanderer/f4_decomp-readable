@@ -376,7 +376,6 @@ CombatPath* CombatPathUtilities::CreateFlyingAttackPath(Actor* apActor, TESObjec
 
 // @f4 0x1411f8e20  game/ai/combat/CombatPathUtilities.cpp:483
 namespace ns_CombatPathUtilities_GetChildPath {
-extern const char str_CombatCoveredPath[]; // "CombatCoveredPath"
 extern unsigned int CombatCoveredPath_GetClassType_uiclassType; // CombatCoveredPath::GetClassType class type
 extern unsigned int CombatCoveredPath_GetClassType_local_static_guard; // CombatCoveredPath::GetClassType static guard
 
@@ -454,7 +453,7 @@ public:
         if ((CombatCoveredPath_GetClassType_local_static_guard & 1) == 0)
         {
             CombatCoveredPath_GetClassType_local_static_guard |= 1;
-            uiClassType = CombatObjectBase::GenerateClassType(str_CombatCoveredPath);
+            uiClassType = CombatObjectBase::GenerateClassType("CombatCoveredPath");
             CombatCoveredPath_GetClassType_uiclassType = uiClassType;
         }
         else

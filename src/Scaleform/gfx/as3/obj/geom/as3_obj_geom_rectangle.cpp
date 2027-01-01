@@ -6035,12 +6035,11 @@ void GCHolder_Set(GCHolder* to, const GCPtr& from)
 // @f4 0x1423c3e80  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:43
 uint64_t Scaleform_GFx_ASStringManager_CreateConstStringNode(uint64_t, uint64_t, uint32_t, uint32_t);
 
-extern unsigned char str_eulerAngles[];
 
 uint64_t Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x208);
-    const uint64_t callResult1 = Scaleform_GFx_ASStringManager_CreateConstStringNode(value1, reinterpret_cast<uintptr_t>(str_eulerAngles), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xb), 0);
+    const uint64_t callResult1 = Scaleform_GFx_ASStringManager_CreateConstStringNode(value1, reinterpret_cast<uintptr_t>("eulerAngles"), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xb), 0);
     *reinterpret_cast<uint64_t*>(arg1) = callResult1;
     *reinterpret_cast<uint32_t*>(callResult1 + 0x18) = (*reinterpret_cast<const uint32_t*>(callResult1 + 0x18) + 1);
     return arg1;
@@ -14489,7 +14488,6 @@ struct Point {
     void clone(void* arg);
 };
 
-extern "C" char str_flash_geom_Point;
 
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(void* obj, void* output, void* arg, const char* className, uint32_t count, Value* values);
 
@@ -14504,7 +14502,7 @@ void Point::clone(void* arg)
     args[1].number = y;
 
     void* result;
-    Scaleform_GFx_AS3_VM_constructBuiltinObject(inner->target, &result, arg, &str_flash_geom_Point, 2, args);
+    Scaleform_GFx_AS3_VM_constructBuiltinObject(inner->target, &result, arg, "flash.geom.Point", 2, args);
 
     Value* p = args + 2;
     for (int i = 1; i >= 0; --i) {

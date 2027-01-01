@@ -153,12 +153,6 @@ TaggedNode* hkSignal_find(TaggedList* list, void* key, void* context, uint32_t f
 }
 
 // @f4 0x1416a5430  Havok/common/base/types/hkSignalSlots.cpp:181
-extern uint8_t str_empty_7[];
-extern uint8_t str_empty_9[];
-extern uint8_t str_Unnamed[];
-extern uint8_t str_empty_50[];
-extern uint8_t str_empty_51[];
-extern uint8_t str_empty_52[];
 void hkErrStream_ctor(uint64_t, uint64_t, uint64_t);
 uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 uint64_t hkOstream_operator_shl(uint64_t, uint64_t);
@@ -174,22 +168,22 @@ void hkSignal_printReport(uint64_t *self)
   uint8_t value4 [512];
 
   hkErrStream_ctor((uint64_t)(value3),(uint64_t)(value4),(uint64_t)(0x200));
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(value3),(uint64_t)(str_empty_9));
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(str_Unnamed));
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(str_empty_50));
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(value3),(uint64_t)("<"));
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)("Unnamed"));
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(">("));
   value2 = hkOstream_operator_shl((uint64_t)(value2),(uint64_t)(self));
-  hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(str_empty_7));
+  hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(")"));
   hkError_messageReport((uint64_t)(0),(uint64_t)(value4),(uint64_t)(0),(uint64_t)(0));
   hkErrStream_dtor((uint64_t)(value3));
   for (value1 = *self; value1 = value1 & 0xfffffffffffffffc, value1 != 0;
       value1 = *(uint64_t *)(value1 + 8)) {
     if ((*(uint8_t *)(value1 + 8) & 3) == 0) {
       hkErrStream_ctor((uint64_t)(value3),(uint64_t)(value4),(uint64_t)(0x200));
-      value2 = hkOstream_operator_shl_char_2((uint64_t)(value3),(uint64_t)(str_empty_51));
-      value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(str_Unnamed));
-      value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(str_empty_52));
+      value2 = hkOstream_operator_shl_char_2((uint64_t)(value3),(uint64_t)("\t["));
+      value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)("Unnamed"));
+      value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)("]("));
       value2 = hkOstream_operator_shl((uint64_t)(value2),(uint64_t)(value1));
-      hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(str_empty_7));
+      hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(")"));
       hkError_messageReport((uint64_t)(0),(uint64_t)(value4),(uint64_t)(0),(uint64_t)(0));
       hkErrStream_dtor((uint64_t)(value3));
     }

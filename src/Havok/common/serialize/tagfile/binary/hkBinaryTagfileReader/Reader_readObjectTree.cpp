@@ -72,8 +72,6 @@ enum TagType {
 }
 
 extern char *const HK_TAG_STRING_LIST[];
-extern char str_empty[];
-extern const char str_Unrecognised_tagfile_version[], str_Tagfile_Binary_hkBinaryTagfileReader_cpp[], str_This_does_not_look_like_a_binary_tagfile[];
 // The string table uses the out-of-line array append specialization.
 template <> void hkArrayBase<char *>::_append(hkMemoryAllocator &, char *const *, int);
 extern int hkError_messageWarning(int id, const char *description, const char *file, int line);
@@ -118,8 +116,8 @@ hkDataObject Reader::readObjectTree() {
         {
             char assertBuf[512];
             hkErrStream ostr(assertBuf, sizeof(assertBuf));
-            ostr << str_This_does_not_look_like_a_binary_tagfile;
-            hkError_messageWarning(0x2ab6036f, assertBuf, str_Tagfile_Binary_hkBinaryTagfileReader_cpp, 806);
+            ostr << "This does not look like a binary tagfile (magic number mismatch)";
+            hkError_messageWarning(0x2ab6036f, assertBuf, "Tagfile\\Binary\\hkBinaryTagfileReader.cpp", 806);
         }
         return hkDataObject();
     }
@@ -135,7 +133,7 @@ hkDataObject Reader::readObjectTree() {
                 if (readInt() != 1)
                     return hkDataObject();
                 m_strings.clear();
-                m_strings.pushBack(str_empty);
+                m_strings.pushBack("");
                 m_strings.pushBack(0);
                 m_strings.append(HK_TAG_STRING_LIST, 1752);
                 m_numPreviousStrings = 1754;
@@ -157,8 +155,8 @@ hkDataObject Reader::readObjectTree() {
             default: {
                 char assertBuf[512];
                 hkErrStream ostr(assertBuf, sizeof(assertBuf));
-                ostr << str_Unrecognised_tagfile_version << m_version;
-                hkError_messageWarning(0x2ab6036f, assertBuf, str_Tagfile_Binary_hkBinaryTagfileReader_cpp, 872);
+                ostr << "Unrecognised tagfile version " << m_version;
+                hkError_messageWarning(0x2ab6036f, assertBuf, "Tagfile\\Binary\\hkBinaryTagfileReader.cpp", 872);
             }
                 return hkDataObject();
             }

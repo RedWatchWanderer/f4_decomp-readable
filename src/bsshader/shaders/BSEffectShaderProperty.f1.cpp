@@ -68,7 +68,6 @@ public:
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
-extern "C" const char str_empty[];
 extern "C" unsigned int NiColorA_WHITE;
 extern "C" unsigned int NiColorA_WHITE_g;
 extern "C" unsigned int NiColorA_WHITE_b;
@@ -107,7 +106,7 @@ void BSEffectShaderProperty::ClearUnusedMaterialValues()
         if (!(BSFixedString_QEmptyString_local_static_guard & 1))
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+            new (&BSFixedString_QEmptyString_empty) BSFixedString("");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         pMaterial->m_str98 = BSFixedString_QEmptyString_empty;
@@ -115,7 +114,7 @@ void BSEffectShaderProperty::ClearUnusedMaterialValues()
         if (!(BSFixedString_QEmptyString_local_static_guard & 1))
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+            new (&BSFixedString_QEmptyString_empty) BSFixedString("");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         pMaterial->m_strA0 = BSFixedString_QEmptyString_empty;

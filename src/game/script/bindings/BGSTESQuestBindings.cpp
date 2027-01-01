@@ -105,7 +105,6 @@ struct Arg2
 	unsigned int u14;
 };
 
-extern char str_Quest_completed[];
 void TESQuest_SetCompleted(Arg2*, unsigned char);
 unsigned int GameScript_GetQuestFormIDToTrack(unsigned __int64);
 void GameScript_LogFormError_TESForm(Arg2*, void*, unsigned __int64, unsigned int, unsigned int);
@@ -117,7 +116,7 @@ void GameScript_mem_Quest_CompleteQuest(unsigned __int64 apVM, unsigned int auiS
 	unsigned int questFormIDToTrack = GameScript_GetQuestFormIDToTrack(apVM);
 	if ((unsigned int)questFormIDToTrack == u142)
 	{
-	GameScript_LogFormError_TESForm(apSelf, str_Quest_completed, apVM, (unsigned int)auiStackID, 0);
+	GameScript_LogFormError_TESForm(apSelf, "Quest completed", apVM, (unsigned int)auiStackID, 0);
 	}
 }
 }   // namespace ns_GameScript_mem_Quest_CompleteQuest
@@ -237,7 +236,6 @@ bool IsQuestObjectiveStateValid(void* apVM, unsigned int auiStackID, void* apSel
 // @f4 0x141448f60  game/script/bindings/BGSTESQuestBindings.cpp:106
 namespace ns_GameScript_mem_Quest_IsObjectiveDisplayed {
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
-extern const char str_unknown_quest_objective_u[];
 
 struct Objective { char pad[0x1f]; uint8_t type; };
 
@@ -256,7 +254,7 @@ bool GameScript_mem_Quest_IsObjectiveDisplayed(void* apVM, uint32_t auiStackID, 
     else
     {
         char serrorBuffer[260];
-        BSsprintf_char_uint64(serrorBuffer, sizeof(serrorBuffer), str_unknown_quest_objective_u, arg1);
+        BSsprintf_char_uint64(serrorBuffer, sizeof(serrorBuffer), "unknown quest objective %u", arg1);
         GameScript_LogFormError_TESForm(apSelf, serrorBuffer, apVM, auiStackID, 2);
     }
     return false;
@@ -265,7 +263,6 @@ bool GameScript_mem_Quest_IsObjectiveDisplayed(void* apVM, uint32_t auiStackID, 
 
 // @f4 0x141449000  game/script/bindings/BGSTESQuestBindings.cpp:127
 namespace ns_GameScript_mem_Quest_IsObjectiveFailed {
-extern const char str_unknown_quest_objective_u[];
 int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ...);
 
 struct BGSQuestObjective {
@@ -289,7 +286,7 @@ bool QuestFunctions::GameScript_mem_Quest_IsObjectiveFailed(uint32_t auiStackID,
         return bretVal;
     }
     char serrorBuffer[0x104];
-    FormatTextBuffer(serrorBuffer, sizeof(serrorBuffer), str_unknown_quest_objective_u, arg1);
+    FormatTextBuffer(serrorBuffer, sizeof(serrorBuffer), "unknown quest objective %u", arg1);
     GameScript_LogFormError_TESForm(apSelf, serrorBuffer, this, auiStackID, 2);
     return false;
 }
@@ -464,10 +461,6 @@ uint32_t GameScript_GetQuestFormIDToTrack(const IVirtualMachine* vm);
 void GameScript_LogFormError_TESForm(const TESQuest* form, const char* message, IVirtualMachine* vm, uint32_t stackID, uint32_t severity);
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 }
-extern char str_Objective_u_s[];
-extern char str_displayed[];
-extern char str_not_displayed[];
-extern char str_unknown_quest_objective_u[];
 
 void GameScript_mem_Quest_SetObjectiveDisplayed(IVirtualMachine* apVM, uint32_t auiStackID, TESQuest* apSelf, uint32_t arg1, bool arg2, bool arg3)
 {
@@ -488,11 +481,11 @@ void GameScript_mem_Quest_SetObjectiveDisplayed(IVirtualMachine* apVM, uint32_t 
         if (GameScript_GetQuestFormIDToTrack(apVM) != expected)
             return;
         char buffer[0x400];
-        BSsprintf_char_uint64(buffer, sizeof(buffer), str_Objective_u_s, arg1, arg2 ? str_displayed : str_not_displayed);
+        BSsprintf_char_uint64(buffer, sizeof(buffer), "Objective %u %s", arg1, arg2 ? "displayed" : "not displayed");
         GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, 0);
     } else {
         char buffer[0x104];
-        BSsprintf_char_uint64(buffer, sizeof(buffer), str_unknown_quest_objective_u, arg1);
+        BSsprintf_char_uint64(buffer, sizeof(buffer), "unknown quest objective %u", arg1);
         GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, 2);
     }
 }
@@ -518,10 +511,6 @@ uint32_t GameScript_GetQuestFormIDToTrack(const IVirtualMachine* vm);
 void GameScript_LogFormError_TESForm(const TESQuest* form, const char* message, IVirtualMachine* vm, uint32_t stackID, uint32_t severity);
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 }
-extern char str_failed[];
-extern char str_Objective_u_s[];
-extern char str_not_failed[];
-extern char str_unknown_quest_objective_u[];
 
 void GameScript_mem_Quest_SetObjectiveFailed(IVirtualMachine* apVM, uint32_t auiStackID, TESQuest* apSelf, uint32_t arg1, bool arg2)
 {
@@ -544,11 +533,11 @@ void GameScript_mem_Quest_SetObjectiveFailed(IVirtualMachine* apVM, uint32_t aui
         if (GameScript_GetQuestFormIDToTrack(apVM) != expected)
             return;
         char buffer[0x400];
-        BSsprintf_char_uint64(buffer, sizeof(buffer), str_Objective_u_s, arg1, arg2 ? str_failed : str_not_failed);
+        BSsprintf_char_uint64(buffer, sizeof(buffer), "Objective %u %s", arg1, arg2 ? "failed" : "not failed");
         GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, 0);
     } else {
         char buffer[0x104];
-        BSsprintf_char_uint64(buffer, sizeof(buffer), str_unknown_quest_objective_u, arg1);
+        BSsprintf_char_uint64(buffer, sizeof(buffer), "unknown quest objective %u", arg1);
         GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, 2);
     }
 }
@@ -4250,7 +4239,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESQuestBindings()
 
 // @f4 0x142adcaa0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESQuestBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESQuestBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4258,7 +4246,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESQuestBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESQuestBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESQuestBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESQuestBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESQuestBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESQuestBindings
@@ -4281,7 +4269,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESQuestBindings()
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings {
 // Constructs the "::State" fixed string for BSScript::Constants and registers the
 // matching dynamic destructor with atexit.
-extern const char str_State[]; // "::State"
 extern unsigned char sStateVarNameC_BGSTESQuestBindings[];
 
 void BSFixedString_ctor_char(void* fixedString, const char* stateName);
@@ -4290,14 +4277,13 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings();
 
 int init_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings()
 {
-    BSFixedString_ctor_char(sStateVarNameC_BGSTESQuestBindings, str_State);
+    BSFixedString_ctor_char(sStateVarNameC_BGSTESQuestBindings, "::State");
     return atexit_atonexit(&atexit_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings
 
 // @f4 0x142adcb30  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESQuestBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESQuestBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4305,7 +4291,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESQuestBindings(
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESQuestBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESQuestBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESQuestBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESQuestBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESQuestBindings

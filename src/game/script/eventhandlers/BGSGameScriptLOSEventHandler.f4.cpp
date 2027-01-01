@@ -1919,7 +1919,6 @@ public:
 
 }
 
-extern const char str_s_Viewer_s_Target_s_Detection_LOS_s[];
 
 namespace GameScript {
 namespace Internal {
@@ -1952,7 +1951,7 @@ void LOSDetectionEventData::ConvertToLogMessage(BSFixedString& arsMessage, const
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> smessageBuffer;
     const int32_t state = lost;
     const char* targetName = targetString.QString();
-    smessageBuffer.SPrintF(str_s_Viewer_s_Target_s_Detection_LOS_s, sobjectName, viewerText.QString(), targetName, state == 0 ? "gained" : "lost");
+    smessageBuffer.SPrintF("\t%s Viewer: %s Target: %s Detection LOS %s", sobjectName, viewerText.QString(), targetName, state == 0 ? "gained" : "lost");
     arsMessage = smessageBuffer.c_str();
 }
 
@@ -1975,7 +1974,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-extern const char str_empty[];
 
 template <class T, uint32_t N>
 class FixedLengthMemoryManagementPol
@@ -1991,7 +1989,7 @@ public:
     BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
     ~BSStringT() { pString = 0; }
     int SPrintF(const T* apFormat, ...);
-    const T* c_str() const { return pString ? pString : str_empty; }
+    const T* c_str() const { return pString ? pString : ""; }
 
     T* pString;
     uint16_t sLen;
@@ -2027,10 +2025,6 @@ namespace BSScript
     };
 }
 
-extern const char str_s_Viewer_s_Node_s_Target_s_Node_s_Direct[];
-extern const char str_nullptr[];
-extern const char str_gained[];
-extern const char str_lost[];
 
 namespace GameScript
 {
@@ -2064,7 +2058,7 @@ void LOSDirectEventData::ConvertToLogMessage(BSFixedString& arsMessage, const BS
     if (pObject)
         pObject->CastToString(sobjectName, 1024, false);
     else
-        strcpy_s(sobjectName, 1024, str_nullptr);
+        strcpy_s(sobjectName, 1024, "<nullptr>");
 
     BSFixedString viewerString;
     BSFixedString targetString;
@@ -2076,8 +2070,8 @@ void LOSDirectEventData::ConvertToLogMessage(BSFixedString& arsMessage, const BS
     const char* pTargetNode = sTargetNode.QString();
     const char* pTarget = targetString.QString();
     const char* pViewerNode = sViewerNode.QString();
-    smessageBuffer.SPrintF(str_s_Viewer_s_Node_s_Target_s_Node_s_Direct, sobjectName, viewerString.QString(), pViewerNode, pTarget, pTargetNode,
-                           uiLost == 0 ? str_gained : str_lost);
+    smessageBuffer.SPrintF("\t%s Viewer: %s Node: \"%s\" Target: %s Node: \"%s\" Direct LOS %s", sobjectName, viewerString.QString(), pViewerNode, pTarget, pTargetNode,
+                           uiLost == 0 ? "gained" : "lost");
     arsMessage = smessageBuffer.c_str();
 }
 

@@ -12639,7 +12639,6 @@ struct Value
 {
 };
 
-extern const char str_uri[];
 
 // src: PC_PDB_2019 0x142193320
 void Scaleform_GFx_AS3_Instances_fl_QName_GetNextPropertyName(QName* state, Value* name, uint32_t ind)
@@ -12653,7 +12652,7 @@ void Scaleform_GFx_AS3_Instances_fl_QName_GetNextPropertyName(QName* state, Valu
     switch (ind)
     {
     case 1:
-        str2.node = reinterpret_cast<StringNode*>(Scaleform_GFx_ASStringManager_CreateConstStringNode(level3->stringManager, (void*)str_uri, 3, 0));
+        str2.node = reinterpret_cast<StringNode*>(Scaleform_GFx_ASStringManager_CreateConstStringNode(level3->stringManager, (void*)"uri", 3, 0));
         ++str2.node->refCount;
         Scaleform_GFx_AS3_Value_Assign_ASString(name, reinterpret_cast<Node**>(&str2));
         node = str2.node;
@@ -12701,7 +12700,6 @@ struct XML
     Traits* unk28;
 };
 
-extern uint8_t str_0;
 
 VM* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* data, void* context, int count, int flags);
 void Scaleform_GFx_AS3_Value_Assign_ASString(void* context, VM** slot);
@@ -12720,7 +12718,7 @@ void Scaleform_GFx_AS3_Instances_fl_XML_GetNextPropertyName(XML* outer, void* na
     if (ind)
     {
         void* data = node->unk208;
-        VM* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(data, &str_0, 1, 0);
+        VM* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(data, "0", 1, 0);
         ++result->refCount;
         Scaleform_GFx_AS3_Value_Assign_ASString(name, &result);
         releaseIfZero(result);

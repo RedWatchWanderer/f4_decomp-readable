@@ -33,9 +33,6 @@ struct StringRange {
     char* end;
 };
 
-extern char str_Location_loc;
-extern char str_str_r;
-extern char str_empty_65;
 
 int hkString_lastIndexOf(char* buffer, uint8_t radix, void** values, int64_t index);
 void* hkOstream_operator_shl_char_2(void* builder, const char* text);
@@ -54,18 +51,17 @@ void writeStackTrace(char* text, Context* context)
     subText.begin = text;
     subText.end = text + length;
 
-    void* builder = hkOstream_operator_shl_char_2(context->builder, &str_Location_loc);
+    void* builder = hkOstream_operator_shl_char_2(context->builder, "Location( loc=");
     builder = hkOstream_operator_shl_uint64(builder, item);
-    builder = hkOstream_operator_shl_char_2(builder, &str_str_r);
+    builder = hkOstream_operator_shl_char_2(builder, ", str=r\"\"\"");
     builder = operator_shl(builder, &subText);
-    hkOstream_operator_shl_char_2(builder, &str_empty_65);
+    hkOstream_operator_shl_char_2(builder, "\"\"\" )\n");
 
     ++context->index;
 }
 }   // namespace ns_writeStackTrace
 
 // @f4 0x141a9da00  Havok/common/base/memory/tracker/report/hkVdbStreamReportUtil.cpp:42
-extern const char str_empty_66[];
 
 class hkOstream
 {
@@ -88,7 +84,7 @@ void _writeMemorySystemStats(const hkTrackerScanSnapshot* scanSnapshot, hkOstrea
         {
             *stream << "Statistics( str='";
             stream->write(stats, (int)(eol - stats));
-            *stream << str_empty_66;
+            *stream << "' )\n";
             stats = eol + 1;
             eol = hkString_strChr(stats, '\n');
         }

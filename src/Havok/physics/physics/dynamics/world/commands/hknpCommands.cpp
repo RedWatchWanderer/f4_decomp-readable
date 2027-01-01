@@ -554,8 +554,6 @@ void hknpSetBodyOrientationCommand::executeCommand(hknpWorld* world) const
 // @f4 0x141770cc0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:372
 namespace ns_hknpActivateBodyCommand_printCommand {
 class hknpWorld;
-extern const char str_activateBody_Id[];
-extern const char str_deactivateBody_Id[];
 
 void* hkOstream_operator_shl_char_2(void* logger, const char* message);
 void hkOstream_operator_shl_uint(void* stream, int id);
@@ -573,9 +571,9 @@ void hknpActivateBodyCommand::printCommand(hknpWorld* world, void* out) const
     void* stream;
 
     if (m_active)
-        stream = hkOstream_operator_shl_char_2(out, str_activateBody_Id);
+        stream = hkOstream_operator_shl_char_2(out, "activateBody Id=");
     else
-        stream = hkOstream_operator_shl_char_2(out, str_deactivateBody_Id);
+        stream = hkOstream_operator_shl_char_2(out, "deactivateBody Id=");
 
     hkOstream_operator_shl_uint(stream, id);
 }
@@ -718,7 +716,6 @@ void hknpApplyPointImpulseCommand::printCommand(hknpWorld* world, hkOstream& out
 
 // @f4 0x141770ec0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:277
 namespace ns_hknpAttachBodyCommand_printCommand {
-extern uint8_t str_to[];
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_int(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -733,7 +730,7 @@ void hknpAttachBodyCommand_printCommand(int64_t self,uint64_t world,uint64_t out
   bodyId_m_value = ((fields::hknpAttachBodyCommand *)self)->m_bodyId_m_value;
   value3 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("atachBody Id="));
   value3 = hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(bodyId_m_value));
-  value3 = hkOstream_operator_shl_char_2((uint64_t)(value3), (uint64_t)(str_to));
+  value3 = hkOstream_operator_shl_char_2((uint64_t)(value3), (uint64_t)(" to "));
   value3 = hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(compoundBodyId_m_value));
   value3 = hkOstream_operator_shl_char_2((uint64_t)(value3), (uint64_t)(" updateInertia="));
   hkOstream_operator_shl_int((uint64_t)(value3), (uint64_t)(*(uint32_t *)&((fields::hknpAttachBodyCommand *)self)->m_updateInertia));
@@ -849,7 +846,6 @@ void hknpRebuildBodyCollisionCachesCommand_printCommand(int64_t self,uint64_t wo
 // @f4 0x1417710a0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:312
 namespace ns_hknpReintegrateBodyCommand_printCommand {
 class hknpWorld;
-extern char str_t[];
 
 void* hkOstream_operator_shl_char_2(void* self, const char* text);
 void* hkOstream_operator_shl_uint(void* self, uint32_t value);
@@ -868,7 +864,7 @@ void* hknpReintegrateBodyCommand::printCommand(hknpWorld* world, void* out)
     uint32_t id = m_bodyId;
     void* result = hkOstream_operator_shl_char_2(out, "reintegrateBody Id=");
     result = hkOstream_operator_shl_uint(result, id);
-    result = hkOstream_operator_shl_char_2(result, str_t);
+    result = hkOstream_operator_shl_char_2(result, " t=");
     return hkOstream_operator_shl_float(result, m_t);
 }
 }   // namespace ns_hknpReintegrateBodyCommand_printCommand
@@ -1371,9 +1367,6 @@ struct hknpSetBodyQualityCommand
     void printCommand(hknpWorld* world, hkOstream& out) const;
 };
 
-extern char str_setBodyQuality_Id[];
-extern char str_qualityId[];
-extern char str_cacheBehavior[];
 
 hkOstream& hkOstream_operator_shl_char(hkOstream& stream, char value);
 hkOstream& hkOstream_operator_shl_char_2(hkOstream& stream, const char* text);
@@ -1385,12 +1378,12 @@ void hknpSetBodyQualityCommand::printCommand(hknpWorld* world, hkOstream& out) c
     unsigned char qualityId = m_qualityIdByte;
     unsigned int id = m_qualityId;
     const hknpSetBodyQualityCommand* self = this;
-    hkOstream& stream = hkOstream_operator_shl_char_2(out, str_setBodyQuality_Id);
+    hkOstream& stream = hkOstream_operator_shl_char_2(out, "setBodyQuality Id=");
     hkOstream& stream2 = hkOstream_operator_shl_uint(stream, id);
-    hkOstream& stream3 = hkOstream_operator_shl_char_2(stream2, str_qualityId);
+    hkOstream& stream3 = hkOstream_operator_shl_char_2(stream2, " qualityId=");
     hkOstream& stream4 = hkOstream_operator_shl_char(stream3, (char)qualityId);
     unsigned char cacheBehavior = self->m_collisionCacheBehavior;
-    hkOstream& stream5 = hkOstream_operator_shl_char_2(stream4, str_cacheBehavior);
+    hkOstream& stream5 = hkOstream_operator_shl_char_2(stream4, " cacheBehavior=");
     hkOstream_operator_shl_char(stream5, (char)cacheBehavior);
 }
 }   // namespace ns_hknpSetBodyQualityCommand_printCommand
@@ -1510,8 +1503,6 @@ struct hknpSetMaterialFrictionCommand
     void printCommand(hknpWorld* world, hkOstream& out) const;
 };
 
-extern const char str_setMaterialFriction_Id[];
-extern const char str_dynamicFriction[];
 
 extern "C" {
     hkOstream& hkOstream_operator_shl_char_2(hkOstream& out, const char* text);
@@ -1530,9 +1521,9 @@ void hknpSetMaterialFrictionCommand::printCommand(hknpWorld* world, hkOstream& o
     friction.bits = static_cast<uint32_t>(static_cast<int>(m_dynamicFriction) << 16);
     uint16_t materialId = m_materialId;
 
-    hkOstream* stream = &hkOstream_operator_shl_char_2(out, str_setMaterialFriction_Id);
+    hkOstream* stream = &hkOstream_operator_shl_char_2(out, "setMaterialFriction Id=");
     stream = &hkOstream_operator_shl_ushort(*stream, materialId);
-    stream = &hkOstream_operator_shl_char_2(*stream, str_dynamicFriction);
+    stream = &hkOstream_operator_shl_char_2(*stream, " dynamicFriction=");
     hkOstream_operator_shl_float(*stream, friction.value);
 }
 }   // namespace ns_hknpSetMaterialFrictionCommand_printCommand

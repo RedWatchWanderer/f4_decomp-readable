@@ -31,7 +31,6 @@ struct hkcdRay {
   }
 };
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 extern const hkVector4f xmm_3f8000003f8000003f8000003f800000;
 
@@ -186,7 +185,6 @@ struct hknpCollisionQueryContext {
       : m_dispatcher(0), m_shapeTagCodec(0), m_queryTriangle(0),
         m_targetTriangle(target), m_externallyAllocatedTriangles(1) {}
 };
-extern const char str_TtCastRay[];
 struct hknpShape {
   void **m_methods;
   char shapeData[12];
@@ -325,7 +323,7 @@ bool bhkCharacterController::CheckInsideOfObject() {
         const hknpBody *body = colA[i];
         const hknpShape *shape = body->m_shape;
         Monitor *monitor = static_cast<Monitor *>(TlsGetValue(hkMonitorStream_m_instance));
-        monitor->timer(str_TtCastRay);
+        monitor->timer("TtCastRay");
         {
           hknpInplaceTriangleShape triangle(0.0f);
           hknpCollisionQueryContext context(triangle.getTriangle());
@@ -342,7 +340,7 @@ bool bhkCharacterController::CheckInsideOfObject() {
           reinterpret_cast<Fn>(shape->m_methods[22])(shape, &context, query,
                                                      filter, info, &collector);
         }
-        monitor->timer(str_Et);
+        monitor->timer("Et");
       }
       hit = collector.m_hasHit;
     }
@@ -358,7 +356,7 @@ bool bhkCharacterController::CheckInsideOfObject() {
           const hknpBody *body = colA[i];
           const hknpShape *shape = body->m_shape;
           Monitor *monitor = static_cast<Monitor *>(TlsGetValue(hkMonitorStream_m_instance));
-          monitor->timer(str_TtCastRay);
+          monitor->timer("TtCastRay");
           {
             hknpInplaceTriangleShape triangle(0.0f);
             hknpCollisionQueryContext context(triangle.getTriangle());
@@ -375,7 +373,7 @@ bool bhkCharacterController::CheckInsideOfObject() {
             reinterpret_cast<Fn>(shape->m_methods[22])(
                 shape, &context, query, filter, info, &collector);
           }
-          monitor->timer(str_Et);
+          monitor->timer("Et");
         }
         inside = collector.m_hasHit;
       }

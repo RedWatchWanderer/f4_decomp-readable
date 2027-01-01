@@ -302,8 +302,6 @@ extern void (*hkMemoryMeshShapeTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkMemoryMeshShapeTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkMemoryMeshShapeTypeInfo_m_vtable;
 extern unsigned __int64 hkMemoryMeshShapeTypeInfo_m_size;
-extern char str_hkMemoryMeshShape[];
-extern char str_hkMemoryMeshShape_2[];
 void* getVtablehkMemoryMeshShape();
 void finishLoadedObjecthkMemoryMeshShape();
 void cleanupLoadedObjecthkMemoryMeshShape();
@@ -311,8 +309,8 @@ void cleanupLoadedObjecthkMemoryMeshShape();
 void init_hkMemoryMeshShapeTypeInfo()
 {
 	void* pResult = getVtablehkMemoryMeshShape();
-	hkMemoryMeshShapeTypeInfo = str_hkMemoryMeshShape;
-	hkMemoryMeshShapeTypeInfo_m_scopedName = str_hkMemoryMeshShape_2;
+	hkMemoryMeshShapeTypeInfo = "hkMemoryMeshShape";
+	hkMemoryMeshShapeTypeInfo_m_scopedName = "!hkMemoryMeshShape";
 	hkMemoryMeshShapeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkMemoryMeshShape;
 	hkMemoryMeshShapeTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkMemoryMeshShape;
 	hkMemoryMeshShapeTypeInfo_m_vtable = pResult;

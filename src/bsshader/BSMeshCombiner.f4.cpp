@@ -71,7 +71,6 @@ private:
 extern unsigned __int64 appTimer, BSTimer_uiFrequency, ulTotalTime;
 extern unsigned MemoryManager_Instance_uiinitFence, uiCallsRunningTotal, uiInputsRunningTotal, uiOutputsRunningTotal;
 extern char MemoryManager_Instance_cbuffer[];
-extern const char str_BSMeshCombiner_s_u_inputs_u_outputs_u_ed[], str_Ref_s_static_collection_aggregation_resu[], str_BSMeshCombiner_Ref_s_took_u_ms_to_combin[];
 extern __int64 BSTimer_GetHighPrecisionTime(const void *);
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
@@ -109,13 +108,13 @@ NiNode *BSMeshCombiner::DoCombine(const char *apDebugRefname) {
         ++uiCallsRunningTotal;
         uiInputsRunningTotal += inputCount;
         uiOutputsRunningTotal += outputCount;
-        BSCoreMessage_DebugString(str_BSMeshCombiner_s_u_inputs_u_outputs_u_ed, apDebugRefname ? apDebugRefname : "unnamed object", inputCount, outputCount, markers.size, uiInputsRunningTotal, uiOutputsRunningTotal, uiCallsRunningTotal);
+        BSCoreMessage_DebugString("BSMeshCombiner: %s - %u inputs => %u outputs, %u editor markers.  Total this session: %u inputs, %u outputs, %u calls.", apDebugRefname ? apDebugRefname : "unnamed object", inputCount, outputCount, markers.size, uiInputsRunningTotal, uiOutputsRunningTotal, uiCallsRunningTotal);
     } else {
-        BSCoreMessage_Warning_WARNING_TYPES(WARN_MODELS, str_Ref_s_static_collection_aggregation_resu, apDebugRefname);
+        BSCoreMessage_Warning_WARNING_TYPES(WARN_MODELS, "Ref %s static collection aggregation result in empty geometry.", apDebugRefname);
     }
     unsigned __int64 elapsed = static_cast<unsigned __int64>(Milliseconds()) - u0;
     ulTotalTime += elapsed;
-    BSCoreMessage_DebugString(str_BSMeshCombiner_Ref_s_took_u_ms_to_combin, apDebugRefname, static_cast<unsigned>(elapsed), static_cast<unsigned>(ulTotalTime));
+    BSCoreMessage_DebugString("BSMeshCombiner: Ref %s took %u ms to combine. Total time this session: %u.", apDebugRefname, static_cast<unsigned>(elapsed), static_cast<unsigned>(ulTotalTime));
     return root;
 }
 }   // namespace ns_BSMeshCombiner_DoCombine

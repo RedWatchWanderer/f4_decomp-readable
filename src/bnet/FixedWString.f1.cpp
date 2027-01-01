@@ -43,9 +43,6 @@ public:
 extern "C" uint64_t bnet_Logger_s_logFct;
 extern "C" int bnet_Logger_s_minSeverity;
 extern "C" int bnet_Logger_s_maxDetail;
-extern "C" char str_FixedString_Error_StringUtil_CharToWChar_2[];
-extern "C" char str_FixedString_Error_StringUtil_CharToWChar[];
-extern "C" char str_FixedString_Error_StringUtil_CharToWChar_3[];
 
 uint64_t Convert(wchar_t* out, uint64_t capacity, const char* src, uint64_t len);
 extern "C" void bnet_impl_detail_FixedString_resize_40_0(Output* output, uint64_t value);
@@ -54,7 +51,7 @@ static void ReportFailure(int64_t result, const char* shortFormat, const char* b
 {
     if (bnet_Logger_s_maxDetail >= 1)
         bnet::Logger::Log<bnet::BdkMemoryLogT>((bnet::LoggerSeverity)(result + 6),
-            str_FixedString_Error_StringUtil_CharToWChar, buffer);
+            "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", buffer);
     else
         bnet::Logger::Log<bnet::BdkMemoryLogT>((bnet::LoggerSeverity)(result + 6),
             shortFormat);
@@ -77,7 +74,7 @@ void bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_Set_uint64(Out
     if (value == -1)
     {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 5)
-            ReportFailure(value, str_FixedString_Error_StringUtil_CharToWChar_2, context.buffer);
+            ReportFailure(value, "FixedString Error: StringUtil::CharToWChar() count failed", context.buffer);
     }
     else
     {
@@ -86,7 +83,7 @@ void bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_Set_uint64(Out
         if (next == -1)
         {
             if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 5)
-                ReportFailure(next, str_FixedString_Error_StringUtil_CharToWChar_3, context.buffer);
+                ReportFailure(next, "FixedString Error: StringUtil::CharToWChar() failed", context.buffer);
         }
     }
 }

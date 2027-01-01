@@ -15,10 +15,10 @@
 namespace ns_BSResource_CacheDrive_RegisterTask {
 // src: checked FO4 owned-reference replacement reference. Target worker wait/start flow, count50, constructor and virtual slots recovered independently.
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-struct CacheDrive;struct Request;struct Task{virtual void v0();virtual void OnBeginInitial(unsigned,void*);};extern const char str_BSResource_CacheDrive_thread[];
+struct CacheDrive;struct Request;struct Task{virtual void v0();virtual void OnBeginInitial(unsigned,void*);};
 struct Impl{virtual ~Impl();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;long count;unsigned field54;void* field58;HANDLE handle;Task* task;unsigned field70,token;void* field78;void* field80;void* field88;void* field90;Impl(CacheDrive*,Request*,unsigned);void BSThread_Initialize(unsigned,const char*);};
 struct CacheDrive{void* field0;void* field8;Impl* worker;void* field18;void* field20;unsigned field28;unsigned char field2c;bool enabled;bool BSResource_CacheDrive_RegisterTask(Request*,unsigned);};
-bool CacheDrive::BSResource_CacheDrive_RegisterTask(Request* arspTask,unsigned auiPriority){if(worker)WaitForSingleObject(worker->handle,INFINITE);if(enabled){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Impl),0,false);Impl* result=memory?new(memory)Impl(this,arspTask,auiPriority):0;Impl* old=worker;if(result!=old){if(result)_InterlockedIncrement(&result->count);worker=result;if(old&&_InterlockedExchangeAdd(&old->count,-1)-1==0)delete old;}Impl* p=worker;p->BSThread_Initialize(0x4000,str_BSResource_CacheDrive_thread);if(p->token!=0xffffffffu)p->task->OnBeginInitial(p->token,&p->field78);}return enabled;}
+bool CacheDrive::BSResource_CacheDrive_RegisterTask(Request* arspTask,unsigned auiPriority){if(worker)WaitForSingleObject(worker->handle,INFINITE);if(enabled){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Impl),0,false);Impl* result=memory?new(memory)Impl(this,arspTask,auiPriority):0;Impl* old=worker;if(result!=old){if(result)_InterlockedIncrement(&result->count);worker=result;if(old&&_InterlockedExchangeAdd(&old->count,-1)-1==0)delete old;}Impl* p=worker;p->BSThread_Initialize(0x4000,"BSResource::CacheDrive thread");if(p->token!=0xffffffffu)p->task->OnBeginInitial(p->token,&p->field78);}return enabled;}
 }   // namespace ns_BSResource_CacheDrive_RegisterTask
 
 // @f4 0x141b88d20  bsresource/BSResourceCacheDrive.cpp:1493
@@ -166,15 +166,11 @@ private:
 };
 
 extern "C" BSTEventSource<BSResource::CacheEvent> BSResource_CacheEventSource;
-extern "C" const char str_VALIDATE_InvalidSource_s[];
-extern "C" const char str_VALIDATE_AlreadyCached_on_partition_u_s[];
-extern "C" const char str_VALIDATE_Removed_from_partition_u_s[];
 
-extern "C" const char str_empty[];
 
 inline const BSFixedString& BSShaderDataEmptyPath()
 {
-    static BSFixedString empty(str_empty);
+    static BSFixedString empty("");
     return empty;
 }
 
@@ -214,7 +210,7 @@ bool BSResource::CacheDrive::Task::ValidateFiles(ValidateContext& arCtx)
                     if (pPartition->DoGetInfo(pCachePath, cachedInfo, nullptr) == 0 &&
                         InfoEqual(cachedInfo, sourceInfo) && cachedInfo.uiFileSize == sourceInfo.uiFileSize)
                     {
-                        VMessage(str_VALIDATE_AlreadyCached_on_partition_u_s, i, pOp->pPtr->sUnknown18.QString());
+                        VMessage(">>>>>>>- VALIDATE: AlreadyCached on partition %u: '%s'\r\n", i, pOp->pPtr->sUnknown18.QString());
                         OnValid(*pOp, arCtx.rCacheDrive);
 
                         CacheEvent event;
@@ -230,7 +226,7 @@ bool BSResource::CacheDrive::Task::ValidateFiles(ValidateContext& arCtx)
                 }
                 const char* pPath = pOp->pPtr->sUnknown18.QString();
                 if (pPartition->DoDelete(pPath) == 0)
-                    VMessage(str_VALIDATE_Removed_from_partition_u_s, i, pOp->pPtr->sUnknown18.QString());
+                    VMessage(">>>>>>>- VALIDATE: Removed from partition %u:'%s'\r\n", i, pOp->pPtr->sUnknown18.QString());
             }
             if (bCached)
             {
@@ -247,7 +243,7 @@ bool BSResource::CacheDrive::Task::ValidateFiles(ValidateContext& arCtx)
         }
         else
         {
-            VMessage(str_VALIDATE_InvalidSource_s, pOp->pPtr->sUnknown18.QString());
+            VMessage(">>>>>>>- VALIDATE: InvalidSource: '%s'\r\n", pOp->pPtr->sUnknown18.QString());
             const unsigned int uiCount = arCtx.rCacheDrive.uiUnknown28;
             for (unsigned int i = 0; i < uiCount; ++i)
             {
@@ -292,9 +288,8 @@ typedef unsigned __int64 ByteCount;
 struct _FILETIME {
   unsigned long dwLowDateTime, dwHighDateTime;
 };
-extern const char str_empty[], str_Begin_AsyncCopy_s[], str_Begin_StandardCopy_s[], str_Copy_Failed_s[];
 inline const BSFixedString &BSShaderDataEmptyPath() {
-  static BSFixedString empty(str_empty);
+  static BSFixedString empty("");
   return empty;
 }
 extern void BSResource_MakeDirectoryTree(const BSFixedString &, BSFixedString &);
@@ -634,7 +629,7 @@ void CacheDrive::Task::Cache(CacheContext &arCtx) {
     if (op->pDestLocation->CreateAsyncStream(name, spdestAsync)) {
       if (op->spAsyncSource) {
         spdestAsync->Open();
-        VMessage(str_Begin_AsyncCopy_s, op->Path.QString());
+        VMessage(">>>>>>>- Begin AsyncCopy: '%s'\r\n", op->Path.QString());
         eerrorcode =
             BSResource_CacheDrive_Task_CopyStreamASync(this, arCtx, spdestAsync, AsyncFunctor(op->spAsyncSource, op->uiFileSize), op);
       } else if (op->spSource) {
@@ -642,7 +637,7 @@ void CacheDrive::Task::Cache(CacheContext &arCtx) {
         if (op->pDestLocation->CreateStream(name, spdest)) {
           eerrorcode = BSResource_CacheDrive_Task_SetDestStreamSize(spdest, op->uiFileSize);
           if (eerrorcode == Success) {
-            VMessage(str_Begin_StandardCopy_s, op->Path.QString());
+            VMessage(">>>>>>>- Begin StandardCopy: '%s'\r\n", op->Path.QString());
             eerrorcode =
                 BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(this, arCtx, spdest, StandardFunctor(op->spSource, op->uiFileSize), op);
           }
@@ -653,12 +648,12 @@ void CacheDrive::Task::Cache(CacheContext &arCtx) {
       if (op->pDestLocation->CreateStream(name, spdest)) {
         eerrorcode = BSResource_CacheDrive_Task_SetDestStreamSize(spdest, op->uiFileSize);
         if (op->spAsyncSource && eerrorcode == Success) {
-          VMessage(str_Begin_StandardCopy_s, op->Path.QString());
+          VMessage(">>>>>>>- Begin StandardCopy: '%s'\r\n", op->Path.QString());
           eerrorcode =
               BSResource_CacheDrive_Task_CopyStream_BSResource_AsyncFunctor(this, arCtx, spdest, AsyncFunctor(op->spAsyncSource, op->uiFileSize), op);
         }
         if (op->spSource && eerrorcode == Success) {
-          VMessage(str_Begin_StandardCopy_s, op->Path.QString());
+          VMessage(">>>>>>>- Begin StandardCopy: '%s'\r\n", op->Path.QString());
           eerrorcode = BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(this, arCtx, spdest, StandardFunctor(op->spSource, op->uiFileSize), op);
         }
       }
@@ -676,7 +671,7 @@ void CacheDrive::Task::Cache(CacheContext &arCtx) {
       }
       BSResource_CacheDrive_Task_OnValid(op, arCtx.rCacheDrive);
     } else {
-      VMessage(str_Copy_Failed_s, op->Path.QString());
+      VMessage(">>>>>>>- Copy Failed: '%s'\r\n", op->Path.QString());
       const char *path = op->Path.QString();
       arCtx.rCacheDrive.DoDelete(path);
     }

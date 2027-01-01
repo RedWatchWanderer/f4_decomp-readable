@@ -5523,7 +5523,6 @@ struct CombatBehaviorTreeGun {
 // vtable of CombatBehaviorTreeGun (src: RTTI)
 extern const void* const CombatBehaviorTreeGun_vftable[];
 // tree name "Gun"
-extern const char str_Gun[];
 
 // CombatBehaviorTree base constructor (tree name).
 void CombatBehaviorTree_ctor(void* tree, const char* name);
@@ -5531,7 +5530,7 @@ void CombatBehaviorTree_ctor(void* tree, const char* name);
 // src: RTTI + STRING "Gun": constructor of CombatBehaviorTreeGun
 CombatBehaviorTreeGun* ConstructCombatBehaviorTreeGun(CombatBehaviorTreeGun* tree)
 {
-    CombatBehaviorTree_ctor(tree, str_Gun);
+    CombatBehaviorTree_ctor(tree, "Gun");
     tree->vtable = CombatBehaviorTreeGun_vftable;
     return tree;
 }
@@ -8276,7 +8275,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunSuppressive
 
 // @f4 0x140897fe0  game/ai/combat/CombatPath.h:726
 extern uint32_t CombatAnimatedPath_GetClassType_local_static_guard;
-extern const char str_CombatAnimatedPath[];
 extern uint32_t CombatAnimatedPath_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -8284,7 +8282,7 @@ uint32_t CombatAnimatedPath_GetClassType()
 {
     if ((CombatAnimatedPath_GetClassType_local_static_guard & 1) == 0) {
         CombatAnimatedPath_GetClassType_local_static_guard |= 1;
-        CombatAnimatedPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAnimatedPath);
+        CombatAnimatedPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAnimatedPath");
     }
     return CombatAnimatedPath_GetClassType_uiclassType;
 }
@@ -10219,7 +10217,6 @@ extern CombatBehaviorTreeGun GunTree;
 // vtable of CombatBehaviorTreeGun (src: RTTI)
 extern const void* const CombatBehaviorTreeGun_vftable[];
 // tree name "Gun"
-extern const char str_Gun[];
 
 // CombatBehaviorTree base constructor (tree name).
 void CombatBehaviorTree_ctor(void* tree, const char* name);
@@ -10230,7 +10227,7 @@ int atexit_atonexit(void (*func)());
 // src: RTTI + STRING "Gun": dynamic initializer of the global CombatBehaviorTreeGun
 void InitCombatBehaviorTreeGun()
 {
-    CombatBehaviorTree_ctor(&GunTree, str_Gun);
+    CombatBehaviorTree_ctor(&GunTree, "Gun");
     GunTree.vtable = CombatBehaviorTreeGun_vftable;
     atexit_atonexit(atexit_GunTree);
 }

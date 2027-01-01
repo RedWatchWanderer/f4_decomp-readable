@@ -4925,7 +4925,6 @@ void init_ActorPreventSubsegmentDamage_DO()
 namespace ns_init_AttackInjuredAlt1 {
 struct StringSetting;
 extern StringSetting AttackInjuredAlt1;
-extern const char str_Keyword_applied_to_indicate_actor_s_Alt1;
 
 void BGSDefaultObject_ctor(StringSetting* setting, const char* key, uint8_t type, const char* defaultValue);
 void atexit_AttackInjuredAlt1();
@@ -4933,7 +4932,7 @@ int atexit_atonexit(void (*cleanup)());
 
 int init_AttackInjuredAlt1()
 {
-    BGSDefaultObject_ctor(&AttackInjuredAlt1, "AttackInjuredAlt1", 4, &str_Keyword_applied_to_indicate_actor_s_Alt1);
+    BGSDefaultObject_ctor(&AttackInjuredAlt1, "AttackInjuredAlt1", 4, "Keyword applied to indicate actor's Alt1 attack condition has been injured");
     return atexit_atonexit(atexit_AttackInjuredAlt1);
 }
 }   // namespace ns_init_AttackInjuredAlt1
@@ -5085,7 +5084,6 @@ namespace ns_init_IgnoreWeapAccBonusInUI {
 // registers its destructor.  src: string in the executable
 
 extern char IgnoreWeapAccBonusInUI;              // storage of the global default object
-extern const char str_If_a_weapon_has_this_keyword_its_accurac[];      // description text of that object
 extern void atexit_IgnoreWeapAccBonusInUI();            // destructor thunk for the global
 
 void* BGSDefaultObject_ctor(void* storage, const char* name, unsigned char formType, const char* description);
@@ -5093,7 +5091,7 @@ int atexit_atonexit(void (*function)());
 
 void init_IgnoreWeapAccBonusInUI()
 {
-    BGSDefaultObject_ctor(&IgnoreWeapAccBonusInUI, "IgnoreWeapAccBonusInUI", 4, str_If_a_weapon_has_this_keyword_its_accurac);
+    BGSDefaultObject_ctor(&IgnoreWeapAccBonusInUI, "IgnoreWeapAccBonusInUI", 4, "If a weapon has this keyword, its accuracy bonus is ignored in the UI.  (Still used in combat accuracy formulas.)");
     atexit_atonexit(atexit_IgnoreWeapAccBonusInUI);
 }
 }   // namespace ns_init_IgnoreWeapAccBonusInUI
@@ -5104,7 +5102,6 @@ namespace ns_init_KeywordCanBeThrownDO_SC {
 struct BGSDefaultObject;
 
 extern BGSDefaultObject KeywordCanBeThrownDO_SC;
-extern const char str_Keyword_used_to_denote_movable_statics_t[];
 
 void BGSDefaultObject_ctor(BGSDefaultObject* object, const char* name, uint8_t formType, const char* description);
 int atexit_atonexit(void (*function)());
@@ -5113,7 +5110,7 @@ void atexit_KeywordCanBeThrownDO_SC();
 // Dynamic initializer: registers the "KeywordCanBeThrown_DO" keyword slot and its release at exit.
 void init_KeywordCanBeThrownDO_SC()
 {
-    BGSDefaultObject_ctor(&KeywordCanBeThrownDO_SC, "KeywordCanBeThrown_DO", 4, str_Keyword_used_to_denote_movable_statics_t);
+    BGSDefaultObject_ctor(&KeywordCanBeThrownDO_SC, "KeywordCanBeThrown_DO", 4, "Keyword used to denote movable statics that can be thrown by an actor using the 'charging' combat style.");
     atexit_atonexit(atexit_KeywordCanBeThrownDO_SC);
 }
 }   // namespace ns_init_KeywordCanBeThrownDO_SC

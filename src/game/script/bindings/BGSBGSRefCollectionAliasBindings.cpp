@@ -1457,7 +1457,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSRefCollectionAliasBindings()
 
 // @f4 0x142ad7ba0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSRefCollectionAliasBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSRefCollectionAliasBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1465,7 +1464,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefCollectionAliasBindings
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSRefCollectionAliasBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSRefCollectionAliasBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSRefCollectionAliasBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefCollectionAliasBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSRefCollectionAliasBindings
@@ -1504,7 +1503,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSRefCollectionAliasBindings()
 
 // @f4 0x142ad7c30  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefCollectionAliasBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSRefCollectionAliasBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1512,7 +1510,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefCollectionA
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefCollectionAliasBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSRefCollectionAliasBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSRefCollectionAliasBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefCollectionAliasBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefCollectionAliasBindings

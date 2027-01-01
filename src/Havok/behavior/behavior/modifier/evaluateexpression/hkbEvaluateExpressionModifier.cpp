@@ -131,7 +131,6 @@ hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier() throw()
 #pragma push_macro("TIMER_LIST")
 namespace ns_hkbEvaluateExpressionModifier_update {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
 public:
   struct TimerCommand {
@@ -235,12 +234,12 @@ void hkbEvaluateExpressionModifier::update(const hkbContext &context, float time
       float result = 0.0f;
       TIMER_INTERN("TtevaluateExpression")
       bool ok = m_compiledExpressionSet->evaluateExpression(context, i, result);
-      TIMER_INTERN(str_Et)
+      TIMER_INTERN("Et")
       if (ok) {
         TIMER_INTERN("TtsetVariableValue")
         if (m_expressions->m_expressionsData[i].m_assignmentVariableIndex != -1)
           hkbEvaluateExpressionModifier_setVariableValue(m_expressions->m_expressionsData[i].m_assignmentVariableIndex, context, result);
-        TIMER_INTERN(str_Et)
+        TIMER_INTERN("Et")
         TIMER_INTERN("Ttsend event")
         hkbExpressionData &data = m_expressions->m_expressionsData[i];
         int eventId = m_expressions->m_expressionsData[i].m_assignmentEventIndex;
@@ -272,10 +271,10 @@ void hkbEvaluateExpressionModifier::update(const hkbContext &context, float time
           }
         }
         data.m_wasTrueInPreviousFrame = result > 0.0f;
-        TIMER_INTERN(str_Et)
+        TIMER_INTERN("Et")
       }
     }
-    TIMER_INTERN(str_Et)
+    TIMER_INTERN("Et")
   }
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_update

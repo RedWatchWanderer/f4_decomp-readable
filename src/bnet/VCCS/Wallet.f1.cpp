@@ -10,7 +10,6 @@ typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
 void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
-extern const char str_d[];
 
 class bnet_Url_dtor
 {
@@ -75,7 +74,7 @@ namespace WalletBalanceFile
 Url BuildUrl(Currency::Id currencyId)
 {
     Url url("/wallet/balance");
-    bnet_Url_AppendQuery(&url, "currency_id", NumberText().bnet_impl_detail_FixedString_format_32_1(str_d, currencyId).Data());
+    bnet_Url_AppendQuery(&url, "currency_id", NumberText().bnet_impl_detail_FixedString_format_32_1("%d", currencyId).Data());
     return url;
 }
 }

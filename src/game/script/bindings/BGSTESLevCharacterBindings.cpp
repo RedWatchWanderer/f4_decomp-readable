@@ -730,7 +730,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESLevCharacterBindings()
 
 // @f4 0x142adae10  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESLevCharacterBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESLevCharacterBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -738,13 +737,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESLevCharacterBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESLevCharacterBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESLevCharacterBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESLevCharacterBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESLevCharacterBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESLevCharacterBindings
 
 // @f4 0x142adae40  bsscript/bsscriptconstants.h:45
-extern const char str_self[];       // "self"
 extern unsigned char sSelfVarNameC_BGSTESLevCharacterBindings[];    // sSelfVarNameC
 
 void BSFixedString_ctor_char(unsigned char* self, const char* text);   // BSFixedString::BSFixedString
@@ -753,7 +751,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESLevCharacterBindings();      
 
 void init_BSScript_Constants_sSelfVarNameC_BGSTESLevCharacterBindings()   // src: PDB 1.10.155 - BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''
 {
-    BSFixedString_ctor_char(sSelfVarNameC_BGSTESLevCharacterBindings, str_self);
+    BSFixedString_ctor_char(sSelfVarNameC_BGSTESLevCharacterBindings, "self");
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSTESLevCharacterBindings);
 }
 
@@ -775,7 +773,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESLevCharacterBindings()
 
 // @f4 0x142adaea0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -783,7 +780,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevCharacterBi
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings

@@ -327,8 +327,6 @@ __declspec(dllimport) int CreateDirectoryA(const char*, void*);
 __declspec(dllimport) int DeleteFileA(const char*);
 }
 
-extern const char str_SAVE[];   // "-SAVE-"
-extern const char str_fos[];   // ".fos"
 extern char BSUtilities_pPersonalPath[];         // personal path
 extern const char* sLocalSavePath_uValue_str;    // local save path
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -357,8 +355,8 @@ void BGSSaveLoadManager::DeleteSaveFile(const char* apFileName, int aiDeviceID, 
 
     strcpy_s(Destination, 0x104, apFileName);
     size_t nameLength = strlen(Destination);
-    if (nameLength < 4 || _stricmp(Destination + nameLength - 4, str_fos) != 0)
-        strcat_s(Destination, 0x104, str_fos);
+    if (nameLength < 4 || _stricmp(Destination + nameLength - 4, ".fos") != 0)
+        strcat_s(Destination, 0x104, ".fos");
 
     strcpy_s(PathName, 0x104, BSUtilities_pPersonalPath);
     strcat_s(PathName, 0x104, sLocalSavePath_uValue_str);
@@ -383,7 +381,7 @@ void BGSSaveLoadManager::DeleteSaveFile(const char* apFileName, int aiDeviceID, 
     if (!abSkipRemainingSavesCheck)
     {
         BSSaveDataSystemUtility* utility = BSSaveDataSystemUtility_QInstance();
-        bHasSaveData = utility->GetSaveDataEntries(str_SAVE, nullptr, 0) != 0;
+        bHasSaveData = utility->GetSaveDataEntries("-SAVE-", nullptr, 0) != 0;
     }
 }
 }   // namespace ns_BGSSaveLoadManager_DeleteSaveFile
@@ -469,9 +467,6 @@ unsigned int BGSSaveLoadManager::GetSaveFileSize(unsigned __int64 apFileName)
 namespace ns_BGSSaveLoadManager_SaveGameOnMemory {
 // BGSSaveLoadManager_SaveGameOnMemory: BGSSaveLoadManager::SaveGameOnMemory  // src: PC_PDB_2019 0x140ced400
 
-extern const char str_Autosave[];   // "Autosave"
-extern const char str_Exitsave[];   // "Exitsave"
-extern const char str_Quicksave[];   // "Quicksave"
 extern unsigned __int64 pSaveLoadGame;  // pSaveLoadGame
 extern unsigned __int64 pPlayer_2;  // pPlayer.m_pObject
 
@@ -553,9 +548,9 @@ extern "C" bool BGSSaveLoadManager_SaveGameOnMemory(BGSSaveLoadManager* apThis, 
                               int aiDeviceID, unsigned int auiOutputStats, bool abCompress)
 {
     BGSSaveLoadFile* file = apFile;
-    bool bautosave = apFile != nullptr && _strnicmp(apFile->pSaveFileName, str_Autosave, 8) == 0;
-    bool isQuickSave = apFile != nullptr && _strnicmp(apFile->pSaveFileName, str_Quicksave, 9) == 0;
-    bool isExitSave = apFile != nullptr && _strnicmp(apFile->pSaveFileName, str_Exitsave, 8) == 0;
+    bool bautosave = apFile != nullptr && _strnicmp(apFile->pSaveFileName, "Autosave", 8) == 0;
+    bool isQuickSave = apFile != nullptr && _strnicmp(apFile->pSaveFileName, "Quicksave", 9) == 0;
+    bool isExitSave = apFile != nullptr && _strnicmp(apFile->pSaveFileName, "Exitsave", 8) == 0;
     bool clearDiskspaceFlag = bautosave || (apThis->uiQueuedTasks & 2) != 0;
 
     Actor_FadeIn(pPlayer_2);
@@ -1162,7 +1157,6 @@ extern "C" char BSUtilities_pPersonalPath[];
 extern "C" char* sLocalSavePath_uValue_str;
 
 // The file wildcard ("*").  src: reasoned name
-extern "C" char str_empty_4[];
 
 // The Win32 find data record.  src: reasoned name
 struct FindData {
@@ -1177,7 +1171,7 @@ bool HasSaveFile()
     strcpy_s(searchPath, 0x104, BSUtilities_pPersonalPath);
     strcat_s(searchPath, 0x104, sLocalSavePath_uValue_str);
     CreateDirectoryA(searchPath, NULL);
-    strcat_s(searchPath, 0x104, str_empty_4);
+    strcat_s(searchPath, 0x104, "*");
     strcat_s(searchPath, 0x104, ".fos");
 
     FindData data;
@@ -1207,7 +1201,6 @@ struct BGSSaveLoadFileEntry {  // src: PDB 1.10.155
 };
 
 extern "C" {
-extern const char str_empty_36[];  // "-_"
 void memset_2(void*, int, unsigned __int64);
 void SavefileMetadata_FillDataFromFileName(void*, const char*);
 void SavefileMetadata_dtor(void*);
@@ -1301,7 +1294,7 @@ void BGSSaveLoadManager::RemoveSaveGame(BGSSaveLoadFileEntry* apFileEntry) {  //
         playerID = 0;
         if (nameParser.FileNameA[0] != 0)
         {
-            const char* separator = strpbrk(nameParser.FileNameA, str_empty_36);
+            const char* separator = strpbrk(nameParser.FileNameA, "-_");
             if (separator != nullptr)
                 playerID = TranslateFileIDToPlayerID_char(separator + 1);
         }
@@ -1361,7 +1354,6 @@ bool BGSSaveLoadManager::UpdatePlayerIDUsed(uint64_t aPlayerID)
 }   // namespace ns_BGSSaveLoadManager_UpdatePlayerIDUsed
 
 // @f4 0x140cefa90  game/savegame/BGSSaveLoadManager.cpp:3615
-extern char str_empty_38[];
 
 void BGSSaveLoadManager_ScrubFileName(void* unused, char* apFileName)
 {
@@ -1377,7 +1369,7 @@ void BGSSaveLoadManager_ScrubFileName(void* unused, char* apFileName)
             {
                 apFileName[pos] = ' ';
             }
-            else if (strchr(str_empty_38, current) != 0)
+            else if (strchr(",\t\\/:*;=<>?|\"", current) != 0)
             {
                 apFileName[pos] = (apFileName[pos] == '"') ? (char)(0x27) : ' ';
             }
@@ -1388,14 +1380,13 @@ void BGSSaveLoadManager_ScrubFileName(void* unused, char* apFileName)
 
 // @f4 0x140cefb30  game/savegame/BGSSaveLoadManager.cpp:3639
 namespace ns_BGSSaveLoadManager_IsSaveFileNameGenerated {
-extern char str_Save[];
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char*, const char*, size_t);
 
 unsigned char BGSSaveLoadManager_IsSaveFileNameGenerated(unsigned __int64 apSaveFileName)
 {
 	if (apSaveFileName)
 	{
-	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)apSaveFileName, str_Save, 4);
+	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)apSaveFileName, "Save", 4);
 	if (!(unsigned int)strnicmp)
 	{
 	return 1;
@@ -1407,14 +1398,13 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameGenerated(unsigned __int64 apSave
 
 // @f4 0x140cefb70  game/savegame/BGSSaveLoadManager.cpp:3647
 namespace ns_BGSSaveLoadManager_IsSaveFileNameAutosave {
-extern char str_Autosave[];
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char*, const char*, size_t);
 
 unsigned char BGSSaveLoadManager_IsSaveFileNameAutosave(unsigned __int64 apSaveFileName)
 {
 	if (apSaveFileName)
 	{
-	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)apSaveFileName, str_Autosave, 8);
+	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)apSaveFileName, "Autosave", 8);
 	if (!(unsigned int)strnicmp)
 	{
 	return 1;
@@ -1426,14 +1416,13 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameAutosave(unsigned __int64 apSaveF
 
 // @f4 0x140cefbb0  game/savegame/BGSSaveLoadManager.cpp:3655
 namespace ns_BGSSaveLoadManager_IsSaveFileNameExitsave {
-extern char str_Exitsave[];
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char*, const char*, size_t);
 
 unsigned char BGSSaveLoadManager_IsSaveFileNameExitsave(unsigned __int64 apSaveFileName)
 {
 	if (apSaveFileName)
 	{
-	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)apSaveFileName, str_Exitsave, 8);
+	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)apSaveFileName, "Exitsave", 8);
 	if (!(unsigned int)strnicmp)
 	{
 	return 1;
@@ -1445,14 +1434,13 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameExitsave(unsigned __int64 apSaveF
 
 // @f4 0x140cefbf0  game/savegame/BGSSaveLoadManager.cpp:3663
 namespace ns_BGSSaveLoadManager_IsSaveFileNameQuicksave {
-extern char str_Quicksave[];
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char*, const char*, size_t);
 
 unsigned char BGSSaveLoadManager_IsSaveFileNameQuicksave(unsigned __int64 apSaveFileName)
 {
 	if (apSaveFileName)
 	{
-	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)apSaveFileName, str_Quicksave, 9);
+	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)apSaveFileName, "Quicksave", 9);
 	if (!(unsigned int)strnicmp)
 	{
 	return 1;
@@ -1467,18 +1455,14 @@ namespace ns_BGSSaveLoadManager_IsSaveFileNameCustom {
 class BGSSaveLoadManager;
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t n);
 
-extern "C" const char str_Save[];
-extern "C" const char str_Autosave[];
-extern "C" const char str_Quicksave[];
-extern "C" const char str_Exitsave[];
 
 extern "C" bool BGSSaveLoadManager_IsSaveFileNameCustom(const BGSSaveLoadManager* self, const char* apSaveFileName)
 {
     if (apSaveFileName != nullptr) {
-        if (_strnicmp(apSaveFileName, str_Save, 4) != 0) {
-            if (_strnicmp(apSaveFileName, str_Autosave, 8) != 0) {
-                if (_strnicmp(apSaveFileName, str_Quicksave, 9) != 0) {
-                    if (_strnicmp(apSaveFileName, str_Exitsave, 8) != 0) {
+        if (_strnicmp(apSaveFileName, "Save", 4) != 0) {
+            if (_strnicmp(apSaveFileName, "Autosave", 8) != 0) {
+                if (_strnicmp(apSaveFileName, "Quicksave", 9) != 0) {
+                    if (_strnicmp(apSaveFileName, "Exitsave", 8) != 0) {
                         return true;
                     }
                 }
@@ -1889,16 +1873,6 @@ extern unsigned char BGSSaveLoadManager_SaveGameOnMemory(BGSSaveLoadManager*,Sav
 extern void BGSSaveLoadFileEntry_ctor(Details*,const char*,unsigned),BGSSaveLoadHeader_LoadHeaderData(SaveJob*,Details*),BGSSaveLoadFileEntry_dtor(Details*);
 extern const char *BGSSaveLoadFileEntry_GetPlayTime(Details*),*BGSSaveLoadFileEntry_GetPlayerName(Details*);
 extern unsigned BGSSaveLoadFileEntry_GetPlayerLevel(Details*);
-extern const char str_08X[]; // "%08X"
-extern const char str_SAVE_PLAYER[]; // "-SAVE-PLAYER-"
-extern const char str_SAVE_EXIT[]; // "-SAVE-EXIT"
-extern const char str_s_s_9[]; // "%s-%s"
-extern const char str_SAVE_QUICK[]; // "-SAVE-QUICK"
-extern const char str_SAVE_AUTO[]; // "-SAVE-AUTO"
-extern const char str_s_u_s[]; // "%s%u-%s"
-extern const char str_s_s_10[]; // "%s  %s"
-extern const char str_Location[]; // "Location"
-extern const char str_empty[],str_S[],str_M_2[],str_s_s_u_s_s[],str_BGSSaveLoadManager_ExecuteSystemUtilityS[];
 extern unsigned SurvivalSaveFlag,ModdedSaveFlag;
 extern const char *sExitsaveAbbrev_uValue_str,*sQuicksaveAbbrev_uValue_str,*sAutosaveAbbrev_uValue_str,*sPlayTime_uValue_str,*sDefaultPlayerName_uValue_str,*sLevelAbbrev_uValue_str;
 extern bool TES_bLoadingMenuOpen;
@@ -1927,30 +1901,30 @@ bool BGSSaveLoadManager::ExecuteSystemUtilitySave(int aSaveCategory,bool abForce
     if(BGSSaveLoadManager_SaveGameOnMemory(this,job,-1,false,true)==1) {
         psaveDataFile->ops->Seek(psaveDataFile,psaveDataFile->ops->Length(psaveDataFile));
         Details entry;
-        BGSSaveLoadFileEntry_ctor(&entry,str_empty,0);
+        BGSSaveLoadFileEntry_ctor(&entry,"",0);
         BGSSaveLoadHeader_LoadHeaderData(job,&entry);
         entry.resolved=true;
         char pplayerID[16];
-        FormatTextBuffer(pplayerID,sizeof(pplayerID),str_08X,this->player);
-        if((this->player>>32)&SurvivalSaveFlag) strcat_s(pplayerID,sizeof(pplayerID),str_S);
-        if((this->player>>32)&ModdedSaveFlag) strcat_s(pplayerID,sizeof(pplayerID),str_M_2);
+        FormatTextBuffer(pplayerID,sizeof(pplayerID),"%08X",this->player);
+        if((this->player>>32)&SurvivalSaveFlag) strcat_s(pplayerID,sizeof(pplayerID),"S");
+        if((this->player>>32)&ModdedSaveFlag) strcat_s(pplayerID,sizeof(pplayerID),"M");
         switch(aSaveCategory) {
         case 1:
-            FormatTextBuffer(cdisplayName,sizeof(cdisplayName),str_s_u_s,str_SAVE_AUTO,autoSlot,pplayerID);
+            FormatTextBuffer(cdisplayName,sizeof(cdisplayName),"%s%u-%s","-SAVE-AUTO",autoSlot,pplayerID);
             strcpy_s(psaveDataFile->filename,sizeof(psaveDataFile->filename),cdisplayName);
             psaveDataFile->replace=true;
             break;
         case 2:
-            FormatTextBuffer(cdisplayName,sizeof(cdisplayName),str_s_s_9,str_SAVE_QUICK,pplayerID);
+            FormatTextBuffer(cdisplayName,sizeof(cdisplayName),"%s-%s","-SAVE-QUICK",pplayerID);
             strcpy_s(psaveDataFile->filename,sizeof(psaveDataFile->filename),cdisplayName);
             psaveDataFile->replace=true;
             break;
         case 3:
-            FormatTextBuffer(cdisplayName,sizeof(cdisplayName),str_s_s_9,str_SAVE_EXIT,pplayerID);
+            FormatTextBuffer(cdisplayName,sizeof(cdisplayName),"%s-%s","-SAVE-EXIT",pplayerID);
             strcpy_s(psaveDataFile->filename,sizeof(psaveDataFile->filename),cdisplayName);
             psaveDataFile->replace=true;
             break;
-        default: strcpy_s(psaveDataFile->filename,sizeof(psaveDataFile->filename),str_SAVE_PLAYER); break;
+        default: strcpy_s(psaveDataFile->filename,sizeof(psaveDataFile->filename),"-SAVE-PLAYER-"); break;
         }
 
         const char* location=entry.Location();
@@ -1958,25 +1932,25 @@ bool BGSSaveLoadManager::ExecuteSystemUtilitySave(int aSaveCategory,bool abForce
         if(length) {
             switch(aSaveCategory) {
             case 1:
-                FormatTextBuffer(cdisplayName,sizeof(cdisplayName),str_s_s_10,sAutosaveAbbrev_uValue_str,entry.Location());
+                FormatTextBuffer(cdisplayName,sizeof(cdisplayName),"%s  %s",sAutosaveAbbrev_uValue_str,entry.Location());
                 strcpy_s(psaveDataFile->title,sizeof(psaveDataFile->title),cdisplayName);
                 break;
             case 2:
-                FormatTextBuffer(cdisplayName,sizeof(cdisplayName),str_s_s_10,sQuicksaveAbbrev_uValue_str,entry.Location());
+                FormatTextBuffer(cdisplayName,sizeof(cdisplayName),"%s  %s",sQuicksaveAbbrev_uValue_str,entry.Location());
                 strcpy_s(psaveDataFile->title,sizeof(psaveDataFile->title),cdisplayName);
                 break;
             case 3:
-                FormatTextBuffer(cdisplayName,sizeof(cdisplayName),str_s_s_10,sExitsaveAbbrev_uValue_str,entry.Location());
+                FormatTextBuffer(cdisplayName,sizeof(cdisplayName),"%s  %s",sExitsaveAbbrev_uValue_str,entry.Location());
                 strcpy_s(psaveDataFile->title,sizeof(psaveDataFile->title),cdisplayName);
                 break;
             default: strcpy_s(psaveDataFile->title,sizeof(psaveDataFile->title),entry.Location()); break;
             }
-        } else strcpy_s(psaveDataFile->title,sizeof(psaveDataFile->title),str_Location);
+        } else strcpy_s(psaveDataFile->title,sizeof(psaveDataFile->title),"Location");
         const char* time=BGSSaveLoadFileEntry_GetPlayTime(&entry)?BGSSaveLoadFileEntry_GetPlayTime(&entry):sPlayTime_uValue_str;
         const char* player=BGSSaveLoadFileEntry_GetPlayerName(&entry)?BGSSaveLoadFileEntry_GetPlayerName(&entry):sDefaultPlayerName_uValue_str;
         const char* label=sLevelAbbrev_uValue_str;
         unsigned level=BGSSaveLoadFileEntry_GetPlayerLevel(&entry);
-        FormatTextBuffer(cdisplayName,sizeof(cdisplayName),str_s_s_u_s_s,player,label,level,sPlayTime_uValue_str,time);
+        FormatTextBuffer(cdisplayName,sizeof(cdisplayName),"%s\n%s %u\n%s: %s",player,label,level,sPlayTime_uValue_str,time);
         strcpy_s(psaveDataFile->description,sizeof(psaveDataFile->description),cdisplayName);
         psaveDataFile->primary.width=primary.width;
         psaveDataFile->primary.height=primary.height;
@@ -2003,7 +1977,7 @@ bool BGSSaveLoadManager::ExecuteSystemUtilitySave(int aSaveCategory,bool abForce
         success=true;
         BGSSaveLoadFileEntry_dtor(&entry);
     } else {
-        BSprintf(str_BGSSaveLoadManager_ExecuteSystemUtilityS);
+        BSprintf("BGSSaveLoadManager::ExecuteSystemUtilitySave failed to create the save game data file.\n");
         active=0;
         BGSSaveLoadFile_dtor(job);
         MemoryManager_Deallocate(Heap(),job,false);
@@ -2032,7 +2006,6 @@ inline MemoryManager* GetMemoryManager() {
     return &MemoryManager_Instance_cbuffer;
 }
 
-extern const char str_BGSSaveLoadManager_SysUtilLoadCompleteCa[];
 void BSprintf(const char* message);
 
 class BGSSaveLoadFile;
@@ -2055,7 +2028,7 @@ bool BGSSaveLoadManager::BGSSaveLoadManager_ExecuteLoadGameFromSystemUtilityData
     Main_DoBeforeNewOrLoad();
     bool bsuccess = LoadGameJob_Run(pSaveLoadFile, -1, 0, true, abIgnoreMissingContent);
     if (!bsuccess) {
-        BSprintf(str_BGSSaveLoadManager_SysUtilLoadCompleteCa);
+        BSprintf("BGSSaveLoadManager::SysUtilLoadCompleteCallback failed to load the game data.\n");
     }
     BGSSaveLoadManager_CleanUpSaveLoadFile();
     GetMemoryManager()->MemoryManager_CleanCompactingStore(false);
@@ -2107,7 +2080,6 @@ extern "C" float LoadingMenu_fLoadGameLevelThreshold;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
 extern "C" char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent[16];
-extern "C" const char str_empty[];
 
 extern "C" void* BSSaveDataSystemUtility_QInstance();
 extern "C" bool BSSaveDataSystemUtility_GetCanSave(void* self);
@@ -2159,7 +2131,7 @@ void Manager::QueueTask(unsigned int aeQueuedTask)
             if (BSSaveDataSystemUtility_GetCanSave(util))
             {
                 FileEntry entry;
-                BGSSaveLoadFileEntry_ctor(&entry, str_empty, 0);
+                BGSSaveLoadFileEntry_ctor(&entry, "", 0);
                 BGSSaveLoadHeader_LoadHeaderData(self->file, &entry);
                 entry.flag = 1;
                 BGSSaveLoadFileEntry_LoadData(&entry);
@@ -3194,7 +3166,6 @@ public:
 extern unsigned LoadingMenu_uiLoadGameLevel;
 extern float LoadingMenu_fLoadGameLevelProgress, LoadingMenu_fLoadGameLevelThreshold;
 extern const int BGSSaveLoadHeader_CURRENT_MAJOR_VERSION, BGSSaveLoadHeader_LAST_COMPATIBLE_MAJOR_VERSION;
-extern const char str_The_savegame_cannot_be_loaded_because_it[], str_OK[];
 extern const char* sSaveGameGameVersionOutdated_uValue_str;
 extern int FormatTextBuffer(char*, size_t, const char*, ...);
 extern void BGSSaveLoadFile_SeekCurrent(BGSSaveLoadFile*, int);
@@ -3246,11 +3217,11 @@ bool BGSSaveLoadManager::LoadGameHeader(BGSSaveLoadFile* apFile, bool aPushLevel
     }
     char pmessage[260];
     if (entry.iVersion < BGSSaveLoadHeader_CURRENT_MAJOR_VERSION)
-        FormatTextBuffer(pmessage, sizeof(pmessage), str_The_savegame_cannot_be_loaded_because_it, entry.iVersion, BGSSaveLoadHeader_CURRENT_MAJOR_VERSION);
+        FormatTextBuffer(pmessage, sizeof(pmessage), "The savegame cannot be loaded because it is outdated.  Its version is %i and the current version is %i.", entry.iVersion, BGSSaveLoadHeader_CURRENT_MAJOR_VERSION);
     else
         strcpy_s(pmessage, sizeof(pmessage), sSaveGameGameVersionOutdated_uValue_str);
     BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("Obsolete Save", pmessage, new ObsoleteSaveCallback, SaveLoadWarning,
-                          str_OK, 0, 0, 0, false);
+                          "$OK", 0, 0, 0, false);
     return false;
 }
 }   // namespace ns_BGSSaveLoadManager_LoadGameHeader
@@ -3584,9 +3555,6 @@ struct OwnedObject;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-extern const char str_empty[];
-extern const char str_empty_8[];
-extern const char str_empty_12[];
 extern void* pSaveLoadManager;
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void* pPlayer_2;
@@ -3628,7 +3596,7 @@ void BGSSaveLoadFileEntry_dtor(SaveFileEntry* entry);
 void GenerateMetadata(BGSSaveLoadFile* apfile)
 {
     SaveFileEntry entry;
-    BGSSaveLoadFileEntry_ctor(&entry, str_empty, 0);
+    BGSSaveLoadFileEntry_ctor(&entry, "", 0);
     BGSSaveLoadHeader_LoadHeaderData(apfile, &entry);
 
     if (BGSSaveLoadManager_IsSaveFileNameCustom(pSaveLoadManager, apfile->name)) {
@@ -3650,9 +3618,9 @@ void GenerateMetadata(BGSSaveLoadFile* apfile)
 
     const char* playerName = BGSSaveLoadFileEntry_GetPlayerName(&entry);
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "name");
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, str_empty_8);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "=");
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, playerName);
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, str_empty_12);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "\n");
 
     char* currentName = entry.name;
     if (!currentName)
@@ -3660,28 +3628,28 @@ void GenerateMetadata(BGSSaveLoadFile* apfile)
     currentName = entry.name;
 
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "location");
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, str_empty_8);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "=");
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, currentName);
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, str_empty_12);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "\n");
 
     const char* playtime = BGSSaveLoadFileEntry_GetPlayTime(&entry);
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "playtime");
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, str_empty_8);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "=");
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, playtime);
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, str_empty_12);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "\n");
 
     if (TESDataHandler_CheckModsLoaded(BSTSingletonSDMBase_pinstanceS_TESDataHandler, true)) {
         BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "modded");
-        BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, str_empty_8);
+        BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "=");
         BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "true");
-        BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, str_empty_12);
+        BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "\n");
     }
 
     if (PlayerCharacter_GetDifficultyLevel(pPlayer_2) == 6) {
         BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "survival");
-        BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, str_empty_8);
+        BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "=");
         BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "true");
-        BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, str_empty_12);
+        BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&entry.metadata, "\n");
     }
 
     entry.unk178 = 0;
@@ -3711,7 +3679,6 @@ extern "C" void BGSSaveLoadManager_lambda_e339fd25_operator_call(Cls* self, void
 // @f4 0x140cf3860  game/savegame/BGSSaveLoadManager.cpp:801
 namespace ns_nsBGSSaveLoadManager_GetPlayerIDFromFileName {
 extern "C" {
-extern const char str_empty_36[];
 void memset_2(void*, int, unsigned __int64);
 void SavefileMetadata_FillDataFromFileName(void*, const char*);
 void SavefileMetadata_dtor(void*);
@@ -3779,7 +3746,7 @@ unsigned __int64 nsBGSSaveLoadManager__GetPlayerIDFromFileName(const char* apFil
         playerId = 0;
         if (nameParser.FileNameA[0] != 0)
         {
-            const char* separator = strpbrk(nameParser.FileNameA, str_empty_36);
+            const char* separator = strpbrk(nameParser.FileNameA, "-_");
             if (separator != nullptr)
             {
                 playerId = TranslateFileIDToPlayerID_char(separator + 1);
@@ -8575,7 +8542,6 @@ UInt64BSFixedStringEntry* UInt64BSFixedStringEntryKernel::GetNewEntry(UInt64BSFi
 
 // @f4 0x140cfa560  game/savegame/BGSSaveLoadManager.cpp:671
 namespace ns_SavefileMetadata_GetPlayerID {
-extern const char str_empty_36[];
 
 struct SavefileMetadata
 {
@@ -8595,7 +8561,7 @@ void* SavefileMetadata::GetPlayerID()
     void* playerID = 0;
     if (unk00[0] != 0)
     {
-        char* separator = strpbrk((char*)unk00, str_empty_36);
+        char* separator = strpbrk((char*)unk00, "-_");
         if (separator != 0)
             playerID = TranslateFileIDToPlayerID_char((uint64_t)(separator + 1));
     }
@@ -10438,7 +10404,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadManager()
 
 // @f4 0x142a9d6b0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadManager {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSSaveLoadManager[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -10446,7 +10411,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadManager();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadManager()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSSaveLoadManager, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSSaveLoadManager, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadManager);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadManager
@@ -10485,7 +10450,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSSaveLoadManager()
 
 // @f4 0x142a9d800  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSaveLoadManager {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSSaveLoadManager[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -10493,7 +10457,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSaveLoadManager()
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSaveLoadManager()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSSaveLoadManager, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSSaveLoadManager, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSaveLoadManager);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSaveLoadManager

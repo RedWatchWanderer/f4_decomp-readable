@@ -1202,8 +1202,6 @@ extern void (*hkxMaterialTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkxMaterialTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkxMaterialTypeInfo_m_vtable;
 extern unsigned __int64 hkxMaterialTypeInfo_m_size;
-extern char str_hkxMaterial[];
-extern char str_hkxMaterial_2[];
 void* getVtablehkxMaterial();
 void finishLoadedObjecthkxMaterial();
 void cleanupLoadedObjecthkxMaterial();
@@ -1211,8 +1209,8 @@ void cleanupLoadedObjecthkxMaterial();
 void init_hkxMaterialTypeInfo()
 {
 	void* pResult = getVtablehkxMaterial();
-	hkxMaterialTypeInfo = str_hkxMaterial;
-	hkxMaterialTypeInfo_m_scopedName = str_hkxMaterial_2;
+	hkxMaterialTypeInfo = "hkxMaterial";
+	hkxMaterialTypeInfo_m_scopedName = "!hkxMaterial";
 	hkxMaterialTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkxMaterial;
 	hkxMaterialTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkxMaterial;
 	hkxMaterialTypeInfo_m_vtable = pResult;

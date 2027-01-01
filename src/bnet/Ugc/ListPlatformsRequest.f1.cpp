@@ -197,10 +197,6 @@ uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_Platform(Unknown_Callback** appCallback);
 
 // "platform.response", "platforms" and their "not found" messages.
-extern const char str_platform_response[];
-extern const char str_platform_response_not_found_in_Json[];
-extern const char str_platforms[];
-extern const char str_platforms_not_found_or_invalid_in_respon[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -233,13 +229,13 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_Ugc_ListPlatformsRequest_Ap
         return MakeResult(uiResult);
     }
     const bnet::ElementNode* pResponse;
-    if (apResp->bnet_HttpResponse_GetData()->GetNode(str_platform_response, &pResponse) != bnet::ElementNode::kOK) {
-        SetError(str_platform_response_not_found_in_Json);
+    if (apResp->bnet_HttpResponse_GetData()->GetNode("platform.response", &pResponse) != bnet::ElementNode::kOK) {
+        SetError("\"platform.response\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     bnet::Unknown_Names kNames;
-    if (pResponse->GetSubStringArray(str_platforms, kNames) != bnet::ElementNode::kOK) {
-        SetError(str_platforms_not_found_or_invalid_in_respon);
+    if (pResponse->GetSubStringArray("platforms", kNames) != bnet::ElementNode::kOK) {
+        SetError("\"platforms\" not found or invalid in response");
         return MakeResult(0x0002000000000005ull);
     }
     bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_Platform<SmallUIntArray> spPlatforms(

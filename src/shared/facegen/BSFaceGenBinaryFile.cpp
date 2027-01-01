@@ -802,7 +802,6 @@ struct Object
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern char str_vector_T_too_long[];
 
 extern "C" void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 extern "C" void* MemoryManager_Allocate(void* manager, size_t count, unsigned int itemSize, bool aligned);
@@ -822,7 +821,7 @@ bool std_vector_char_std_allocator_char_Buy(Object* vector, size_t _Capacity)
         return false;
 
     if (_Capacity > (size_t)-1)
-        std::_Xlength_error(str_vector_T_too_long);
+        std::_Xlength_error("vector<T> too long");
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -988,7 +987,6 @@ void std_basic_string_char_std_char_traits_char_std_allocator_char_compare_BSFac
 
 // @f4 0x14066b170  VC/xstring:2151
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64 {
-extern const char str_invalid_string_position[];  // "invalid string position"
 
 extern "C" int memcmp_2(const char* a, const char* b, size_t n);
 
@@ -1017,7 +1015,7 @@ int std::basic_string<char, std::char_traits<char>, std::allocator<char> >::comp
 {
     size_t mysize = this->size;
     if (mysize < _Off)
-        std::_Xout_of_range(str_invalid_string_position);
+        std::_Xout_of_range("invalid string position");
 
     if (mysize - _Off < _N0)
         _N0 = mysize - _Off;

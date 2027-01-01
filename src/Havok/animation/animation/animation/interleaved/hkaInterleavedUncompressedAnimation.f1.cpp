@@ -41,7 +41,6 @@ public:
 };
 
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
-extern const char str_Et[];    // timer end marker
 
 // src: PC_PDB_2019 0x141fa1d90
 void hkaInterleavedUncompressedAnimation::samplePartialWithDataChunks(
@@ -96,7 +95,7 @@ void hkaInterleavedUncompressedAnimation::samplePartialWithDataChunks(
 
     if (stream->m_end < stream->m_capacityMinus16) {
         hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end);
-        command->m_commandAndMonitor = str_Et;
+        command->m_commandAndMonitor = "Et";
         command->m_time0 = hkUint32(__rdtsc());
         stream->m_end = reinterpret_cast<char*>(command + 1);
     }

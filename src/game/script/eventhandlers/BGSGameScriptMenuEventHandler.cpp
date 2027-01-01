@@ -290,7 +290,6 @@ extern void atexit_BSFixedString_QEmptyString_empty(void* p);
 
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern unsigned char BSFixedString_QEmptyString_empty[];
-extern const unsigned char str_empty[];
 
 // src: PDB 1.10.155
 struct MenuEventHandler
@@ -333,7 +332,7 @@ void GameScript_MenuEventHandler_UnregisterForAllMenuOpenCloseEvents(MenuEventHa
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1u;
-            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
 
@@ -1641,8 +1640,6 @@ bool BGSGameScriptMenuEventHandler_lambda_fe3797e5_operator_call(Context* self, 
 
 // @f4 0x1413386b0  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:219
 extern "C" {
-    extern const char str_Object_with_save_ID_0x_016I64X_is_missin_9[];
-    extern const char str_empty[];
     void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(void* buf, const char* fmt, void* arg);
     void BSFixedString_operator_shl(void* dst, const char* s);
 }
@@ -1652,14 +1649,14 @@ struct FmtBuf {
     const char* ptr;
     uint32_t f408;
     FmtBuf() : ptr(0), f408(0) {}
-    const char* CStr() const { return ptr ? ptr : str_empty; }
+    const char* CStr() const { return ptr ? ptr : ""; }
 };
 
 // Formats the object tag string into a stack buffer and assigns the destination string.
 // src: reasoned name
 void FormatLabel(void*** a, void* dst) {
     FmtBuf b;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_Object_with_save_ID_0x_016I64X_is_missin_9, **a);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, "Object with save ID 0x%016I64X is missing, discarding menu open/close registrations", **a);
     BSFixedString_operator_shl(dst, b.CStr());
 }
 
@@ -1765,7 +1762,6 @@ struct TextBuffer
 
 void BSScript_Object_CastToString(void *object, char *buffer, uint32_t size, int flags);
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(TextBuffer *buffer, const char *format, ...);
-extern char str_empty;
 
 void BGSGameScriptMenuEventHandler_lambda_87334e7a_operator_call(Registration *registration, BSFixedString *arMessage)
 {
@@ -1776,7 +1772,7 @@ void BGSGameScriptMenuEventHandler_lambda_87334e7a_operator_call(Registration *r
     buffer.length = 0;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%s%s is registered for %s \"%s\"", registration->prefix,
                   objectName, registration->name, registration->event);
-    *arMessage = buffer.text ? buffer.text : &str_empty;
+    *arMessage = buffer.text ? buffer.text : "";
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_87334e7a_operator_call
 
@@ -2406,7 +2402,6 @@ int BGSGameScriptMenuEventHandler_lambda_ff8660c1_operator_call(RefHolder* apArg
 namespace ns_BGSGameScriptMenuEventHandler_lambda_3a36554d_operator_call {
 char* BSFixedString_QString(char*);
 void GameScript_Internal_EventRegistrationObjectList_DumpEventInformationToLog(char*, char*, const char*, char*, char*, char*, char*);
-extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSGameScriptMenuEventHandler_lambda_3a36554d_operator_call(char* self, char* aTutorialEvent, char* aspList)
@@ -2420,7 +2415,7 @@ uint32_t BGSGameScriptMenuEventHandler_lambda_3a36554d_operator_call(char* self,
         char* value6 = *reinterpret_cast<char**>((self + 0x8));
         char* value7 = *reinterpret_cast<char**>(self);
         char* value8 = *reinterpret_cast<char**>(aspList);
-        char* value9 = value5 != 0 ? value5 : str_empty;
+        char* value9 = value5 != 0 ? value5 : "";
         GameScript_Internal_EventRegistrationObjectList_DumpEventInformationToLog(value8, value9, "tutorial event", result2, value7, value6, value3);
     }
     return BSContainer::Continue;
@@ -3384,7 +3379,6 @@ int BSTArray_ForEach_lambda_ff8660c1(ElementList* list, void* functor)
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_3a36554d {
 // Source unit: Game/Script/EventHandlers/BGSGameScriptMenuEventHandler.cpp
 
-extern const char str_tutorial_event[];   // "tutorial event"
 
 namespace BSScript
 {
@@ -3515,7 +3509,7 @@ void BSTScatterTable::BSTScatterTableBase_ForEachImpl_lambda_3a36554d(const Dump
 			const char* pString = "";
 			if (aFunctor.indentedPrefix->pString != nullptr)
 				pString = aFunctor.indentedPrefix->pString;
-			GameScript_Internal_EventRegistrationObjectList_DumpEventInformationToLog(current.entry->Value.pPtr, pString, str_tutorial_event, pEventName,
+			GameScript_Internal_EventRegistrationObjectList_DumpEventInformationToLog(current.entry->Value.pPtr, pString, "tutorial event", pEventName,
 				aFunctor.aObject, aFunctor.aScriptName, aFunctor.arLogger);
 		}
 		do {
@@ -3529,7 +3523,6 @@ void BSTScatterTable::BSTScatterTableBase_ForEachImpl_lambda_3a36554d(const Dump
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_f544f7e4 {
 // Source unit: Game/Script/EventHandlers/BGSGameScriptMenuEventHandler.cpp
 
-extern const char str_tutorial_event[];   // "tutorial event"
 
 namespace BSScript
 {
@@ -6082,8 +6075,6 @@ struct FormattedMessageBuffer {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char str_empty[];
-extern char str_Object_with_save_ID_0x_016I64X_is_missin_9[];
 
 void BSFixedString_ctor_char(BSFixedString* message, const char* text);
 void BSFixedString_operator_shl(BSFixedString* message, const char* text);
@@ -6094,7 +6085,7 @@ void* BSFixedString_operator_assign(void* name, BSFixedString* message);
 
 // Virtual slot 1: formats the message once and binds it when the name is still the default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_4cddb4c3_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
-    const char* text = str_empty;
+    const char* text = "";
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
         guard |= 1;
@@ -6106,7 +6097,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4cddb4c3_GetErrorMsg(Cache
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_Object_with_save_ID_0x_016I64X_is_missin_9, **self->field_08);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Object with save ID 0x%016I64X is missing, discarding menu open/close registrations", **self->field_08);
         if (buffer.formatted != 0) {
             text = buffer.formatted;
         }
@@ -6120,7 +6111,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4cddb4c3_GetErrorMsg(Cache
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_87334e7a_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -6133,7 +6123,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_87334e7a_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -6147,7 +6137,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_87334e7a_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_911f8ecd_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -6160,7 +6149,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_911f8ecd_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -6190,8 +6179,6 @@ typedef BSStringT<char, 1024, FixedLengthMemoryManagementPol> Buffer;
 
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern "C" char str_empty[];
-extern "C" char str_sMenu_Events[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty_address();
 
 inline void* operator new(size_t, void* apWhere) throw() { return apWhere; }
@@ -6208,7 +6195,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_cf9010ab_GetErrorMsg(Self* 
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (self->sMessage.pData == BSFixedString_QEmptyString_empty.pData)
@@ -6216,8 +6203,8 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_cf9010ab_GetErrorMsg(Self* 
         const char* pName = *(const char**)self->pLambda;
         {
             Buffer buffer;
-            buffer.SPrintF(str_sMenu_Events, pName);
-            self->sMessage = (buffer.pString ? buffer.pString : str_empty);
+            buffer.SPrintF("%sMenu Events:", pName);
+            self->sMessage = (buffer.pString ? buffer.pString : "");
         }
     }
     arMessage = self->sMessage;
@@ -7664,7 +7651,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptMenuEventHandler()
 
 // @f4 0x142ad3d50  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptMenuEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptMenuEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -7672,7 +7658,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptMenuEventHandler();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptMenuEventHandler()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptMenuEventHandler, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptMenuEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptMenuEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptMenuEventHandler
@@ -7759,7 +7745,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptMenuEventHandler()
 
 // @f4 0x142ad3e70  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptMenuEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptMenuEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -7767,7 +7752,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptMenuEve
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptMenuEventHandler()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptMenuEventHandler, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptMenuEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptMenuEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptMenuEventHandler

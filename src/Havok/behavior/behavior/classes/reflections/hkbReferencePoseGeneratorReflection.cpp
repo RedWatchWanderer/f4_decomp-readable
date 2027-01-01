@@ -82,8 +82,6 @@ extern void (*hkbReferencePoseGeneratorTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbReferencePoseGeneratorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbReferencePoseGeneratorTypeInfo_m_vtable;
 extern unsigned __int64 hkbReferencePoseGeneratorTypeInfo_m_size;
-extern char str_hkbReferencePoseGenerator[];
-extern char str_hkbReferencePoseGenerator_2[];
 void* getVtablehkbReferencePoseGenerator();
 void finishLoadedObjecthkbReferencePoseGenerator();
 void cleanupLoadedObjecthkbReferencePoseGenerator();
@@ -91,8 +89,8 @@ void cleanupLoadedObjecthkbReferencePoseGenerator();
 void init_hkbReferencePoseGeneratorTypeInfo()
 {
 	void* pResult = getVtablehkbReferencePoseGenerator();
-	hkbReferencePoseGeneratorTypeInfo = str_hkbReferencePoseGenerator;
-	hkbReferencePoseGeneratorTypeInfo_m_scopedName = str_hkbReferencePoseGenerator_2;
+	hkbReferencePoseGeneratorTypeInfo = "hkbReferencePoseGenerator";
+	hkbReferencePoseGeneratorTypeInfo_m_scopedName = "!hkbReferencePoseGenerator";
 	hkbReferencePoseGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbReferencePoseGenerator;
 	hkbReferencePoseGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbReferencePoseGenerator;
 	hkbReferencePoseGeneratorTypeInfo_m_vtable = pResult;

@@ -911,7 +911,6 @@ bool (*const GameScript_mem_Actor_HasPerk_ref)(BSScript::IVirtualMachine*, unsig
 namespace ns_GameScript_mem_Actor_RemovePerk {
 extern "C" {
 extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_RemovePerk_called_with_invalid_Perk[];
 void __fastcall BSScript_ICachedErrorMessage_ctor(void* p);
 void __fastcall BSFixedString_ctor(void* dst);
 void __fastcall BSFixedString_dtor(void* s);
@@ -1012,7 +1011,7 @@ void PapyrusDispatch(IVirtualMachine* apVM, uint32_t auiStackID, void* apSelf, v
     if (arg1) {
         Actor_RemovePerk(apSelf, arg1); return;
     } else {
-        Packet pkt(str_RemovePerk_called_with_invalid_Perk);
+        Packet pkt("RemovePerk called with invalid Perk");
         apVM->PostCachedErrorToLogger(&pkt, auiStackID, 2);
     }
 }
@@ -1138,7 +1137,6 @@ public:
     MagicTarget kMagicTarget;
 };
 
-extern const char str_HasMagicEffectWithKeyword_called_with_in[];
 
 // GameScript::`anonymous namespace'::mem_Actor_HasMagicEffectWithKeyword
 // src: PC_PDB_2019 0x141387600
@@ -1151,7 +1149,7 @@ bool GameScript_mem_Actor_HasMagicEffectWithKeyword(BSScript::IVirtualMachine* a
     }
     else
     {
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_HasMagicEffectWithKeyword_called_with_in), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("HasMagicEffectWithKeyword called with invalid Keyword"), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }
@@ -2049,9 +2047,7 @@ public:
 };
 extern TaskQueueInterface* TaskQueueInterface_pInstance;   // TaskQueueInterface singleton
 
-extern const char str_armor_cannot_be_equipped_by_the_passed_i[];   // race-restriction error text
 extern const char str_has_no_3d_and_cannot_be_equipped[];   // str_has_no_3d_and_cannot_be_equipped
-extern const char str_Cannot_equip_a_None_item[];   // "Cannot equip a None item"
 
 namespace GameScript {
 void LogFormError(const TESForm* apForm, const char* apError, BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BSScript::ErrorLogger::Severity aeSeverity);
@@ -2062,7 +2058,7 @@ void mem_Actor_EquipItem(BSScript::IVirtualMachine* apVM, unsigned int auiStackI
     if (arg1) {
         if (arg1->IsBoundObject()) {
             if (arg1->cFormType == 0x1d && !static_cast<TESObjectARMO*>(arg1)->UseArmor(apSelf->pRace))
-                LogFormError(arg1, str_armor_cannot_be_equipped_by_the_passed_i, apVM, auiStackID, BSScript::ErrorLogger::kError);
+                LogFormError(arg1, "armor cannot be equipped by the passed in actor's race", apVM, auiStackID, BSScript::ErrorLogger::kError);
             else
             {
                 TaskQueueInterface* pQueue = TaskQueueInterface_pInstance;
@@ -2072,7 +2068,7 @@ void mem_Actor_EquipItem(BSScript::IVirtualMachine* apVM, unsigned int auiStackI
             LogFormError(arg1, "has no 3d and cannot be equipped", apVM, auiStackID, BSScript::ErrorLogger::kError);
         }
     } else {
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_equip_a_None_item), auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot equip a None item"), auiStackID, BSScript::ErrorLogger::kError);
     }
 }
 }
@@ -2192,7 +2188,6 @@ public:
 }
 }
 
-extern const char str_Casting_source_is_invalid[];
 class SpellItem;
 struct MagicManager;
 extern MagicManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
@@ -2203,7 +2198,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_26(BSScript::IVirtualMachin
 void GameScript_mem_Actor_EquipSpell(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf, SpellItem* arg1, uint32_t arg2) {
     if (arg1) {
         if (arg2 >= 3) {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_26(apVM, str_Casting_source_is_invalid, auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_26(apVM, "Casting source is invalid", auiStackID, 2);
         } else {
             ActorEquipManager_EquipSpell_MagicSystem(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apSelf, arg1, arg2);
         }
@@ -2653,7 +2648,6 @@ public:
     BGSAssociationType* pAssociationType;
 };
 
-extern const char str_Cannot_check_if_an_actor_has_a_None_asso[];
 
 // GameScript::`anonymous namespace'::mem_Actor_HasAssociation
 // src: PC_PDB_2019 0x141389010
@@ -2675,7 +2669,7 @@ bool GameScript_mem_Actor_HasAssociation(BSScript::IVirtualMachine* apVM, unsign
     }
     else
     {
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_check_if_an_actor_has_a_None_asso), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check if an actor has a None association type"), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }
@@ -2818,7 +2812,6 @@ public:
     TESNPC* pChildNPC;
 };
 
-extern const char str_Cannot_check_if_an_actor_has_a_parent_re[];
 
 // GameScript::`anonymous namespace'::mem_Actor_HasParentRelationship
 // src: PC_PDB_2019 0x1413891f0
@@ -2833,7 +2826,7 @@ bool GameScript_mem_Actor_HasParentRelationship(BSScript::IVirtualMachine* apVM,
     }
     else
     {
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_check_if_an_actor_has_a_parent_re), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check if an actor has a parent relationship with None"), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }
@@ -4109,8 +4102,6 @@ public:
 
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;   // the GameVM singleton
 extern Actor* TESObjectREFR_pPlayerRefr;    // the player
-extern const char str_cannot_be_moved[];     // "cannot be moved"
-extern const char str_Cannot_move_the_player_because_they_are[45];   // "Cannot move the player because they are dead"
 
 extern BSScript::Variable BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
@@ -4144,11 +4135,11 @@ namespace GameScript
             bool bReturnNone = true;
             if (!apSelf->CanBeMoved())
             {
-                LogFormError(apSelf, str_cannot_be_moved, apVM, auiStackID, BSScript::ErrorLogger::kError);
+                LogFormError(apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::kError);
             }
             else if (bIsPlayer && apSelf->IsDead(false))
             {
-                apVM->PostErrorToLogger(str_Cannot_move_the_player_because_they_are, auiStackID, BSScript::ErrorLogger::kError);
+                apVM->PostErrorToLogger("Cannot move the player because they are dead", auiStackID, BSScript::ErrorLogger::kError);
             }
             else
             {
@@ -4470,7 +4461,6 @@ public:
 
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;   // the GameVM singleton
 
-extern const char str_is_dead_from_the_editor_and_cannot_be_re[];
 extern BSScript::Variable BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -4502,7 +4492,7 @@ namespace GameScript
             if (apSelf->GetEditorDead())
             {
                 LogFormError(apSelf,
-                             str_is_dead_from_the_editor_and_cannot_be_re, apVM, auiStackID,
+                             "is dead from the editor and cannot be resurrected", apVM, auiStackID,
                              BSScript::ErrorLogger::kError);
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
@@ -4527,7 +4517,6 @@ namespace GameScript
 namespace ns_GameScript_mem_Actor_SendTrespassAlarm {
 extern "C" {
 extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_sound_trespass_alarm_on_a_None_ac[];
 void __fastcall BSScript_ICachedErrorMessage_ctor(void* p);
 void __fastcall BSFixedString_ctor(void* dst);
 void __fastcall BSFixedString_dtor(void* s);
@@ -4628,7 +4617,7 @@ void PapyrusDispatch(IVirtualMachine* apVM, uint32_t auiStackID, void* apSelf, v
     if (arg1) {
         Actor_TrespassAlarm(arg1, apSelf, *reinterpret_cast<void**>(static_cast<uint8_t*>(apSelf) + 0xe0), 0xffffffffu); return;
     } else {
-        Packet pkt(str_Cannot_sound_trespass_alarm_on_a_None_ac);
+        Packet pkt("Cannot sound trespass alarm on a None actor");
         apVM->PostCachedErrorToLogger(&pkt, auiStackID, 2);
     }
 }
@@ -4849,9 +4838,6 @@ public:
 };
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern const char str_Could_not_find_geometry_for_eye_headpart[];
-extern const char str_Has_no_headparts_tagged_as_eyes_and_thus[];
-extern const char str_Has_no_3D_and_thus_cannot_swap_his_eye_t[];
 
 namespace BSScript
 {
@@ -4976,13 +4962,13 @@ void GameScript_mem_Actor_SetEyeTexture(BSScript::IVirtualMachine* apVM, uint32_
                 if (peyegeom) {
                     TaskQueueInterface_pInstance->QueueSwapTextures(peyegeom, arg1);
                 } else {
-                    GameScript::LogFormError(apSelf, str_Could_not_find_geometry_for_eye_headpart, apVM, auiStackID, BSScript::ErrorLogger::kError);
+                    GameScript::LogFormError(apSelf, "Could not find geometry for eye headparts and thus cannot swap his eye textures.", apVM, auiStackID, BSScript::ErrorLogger::kError);
                 }
             } else {
-                GameScript::LogFormError(apSelf, str_Has_no_headparts_tagged_as_eyes_and_thus, apVM, auiStackID, BSScript::ErrorLogger::kError);
+                GameScript::LogFormError(apSelf, "Has no headparts tagged as eyes and thus cannot swap his eye textures.", apVM, auiStackID, BSScript::ErrorLogger::kError);
             }
         } else {
-            GameScript::LogFormError(apSelf, str_Has_no_3D_and_thus_cannot_swap_his_eye_t, apVM, auiStackID, BSScript::ErrorLogger::kError);
+            GameScript::LogFormError(apSelf, "Has no 3D and thus cannot swap his eye textures.", apVM, auiStackID, BSScript::ErrorLogger::kError);
         }
     } else {
         apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("nullptr TextureSet passed to SetEyeTexture"), auiStackID, BSScript::ErrorLogger::kError);
@@ -5535,7 +5521,6 @@ struct BSString {
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern "C" const char str_Actor_is_the_player_cannot_start_combat[];
 extern void* TaskQueueInterface_pInstance;
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSString* s, const char* text, uint32_t maxLength);
 void GameScript_LogFormError_TESForm(Actor* who, const char* message, IVirtualMachine* vm, uint32_t stackID, int severity);
@@ -5560,7 +5545,7 @@ void GameScript_mem_Actor_StartCombat(IVirtualMachine* apVM, uint32_t auiStackID
             BSString msg;
             BSStringT_char_1_DynamicMemoryManagementPol_Set(&msg, "Cannot start combat: ", 0);
             if (apSelf == TESObjectREFR_pPlayerRefr)
-                GameScript_LogFormError_TESForm(apSelf, str_Actor_is_the_player_cannot_start_combat, apVM, auiStackID, 2);
+                GameScript_LogFormError_TESForm(apSelf, "Actor is the player, cannot start combat", apVM, auiStackID, 2);
             else if (apSelf->IsDead(false))
                 GameScript_LogFormError_TESForm(apSelf, "Actor is dead, cannot start combat", apVM, auiStackID, 2);
             else if (arg1->IsDead(false))
@@ -6106,8 +6091,6 @@ public:
 };
 } // namespace BSScript
 
-extern const char str_Actor_is_dead_cannot_start_Vampire_Feed[];
-extern const char str_Actor_has_no_AI_process_cannot_feed_on_t[];
 
 namespace GameScript
 {
@@ -6133,11 +6116,11 @@ void mem_Actor_StartVampireFeed(BSScript::IVirtualMachine* apVM, unsigned int au
         }
         else if (arg1->IsDead(false))
         {
-            LogFormError(arg1, str_Actor_is_dead_cannot_start_Vampire_Feed, apVM, auiStackID, BSScript::ErrorLogger::kError);
+            LogFormError(arg1, "Actor is dead, cannot start Vampire Feed on the actor", apVM, auiStackID, BSScript::ErrorLogger::kError);
         }
         else if (!arg1->pCurrentProcess)
         {
-            LogFormError(apSelf, str_Actor_has_no_AI_process_cannot_feed_on_t, apVM, auiStackID, BSScript::ErrorLogger::kError);
+            LogFormError(apSelf, "Actor has no AI process, cannot feed on the actor", apVM, auiStackID, BSScript::ErrorLogger::kError);
         }
     }
     else
@@ -6292,7 +6275,6 @@ TESForm* PowerArmor_GetFurnitureKeyword();
 void GameScript_A0x930aebc0_SwitchFromHelper(Actor* apActor);
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern const char str_cannot_be_switched_to_armor_08X_already[];
 
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
@@ -6435,7 +6417,7 @@ void mem_Actor_SwitchToPowerArmor(BSScript::IVirtualMachine* apVM, unsigned int 
             if (sppreviousArmorFurniture != arg1)
             {
                 char ptemp[1024];
-                FormatTextBuffer(ptemp, sizeof(ptemp), str_cannot_be_switched_to_armor_08X_already, arg1->GetFormID(), sppreviousArmorFurniture->GetFormID());
+                FormatTextBuffer(ptemp, sizeof(ptemp), " cannot be switched to armor (%08X), already in different armor (%08X), ignoring SwitchToPowerArmor!", arg1->GetFormID(), sppreviousArmorFurniture->GetFormID());
                 LogFormError(apSelf, ptemp, apVM, auiStackID, BSScript::ErrorLogger::Severity_Error);
             }
         }
@@ -6480,7 +6462,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 
 // The empty string.
-extern const char str_empty[];
 
 // src: PC_PDB_2019 (BSStringT<char,-1,DynamicMemoryManagementPol>)
 class BSString
@@ -6497,7 +6478,7 @@ public:
             pString = 0;
         }
     }
-    const char* c_str() const { return pString ? pString : str_empty; }
+    const char* c_str() const { return pString ? pString : ""; }
 
     char* pString;
     unsigned short sLen;
@@ -7050,7 +7031,6 @@ public:
 }
 
 // src: reasoned name from the null keyword check
-extern const char str_Cannot_check_worn_items_against_a_None_k[];
 
 namespace GameScript
 {
@@ -7065,7 +7045,7 @@ bool mem_Actor_WornHasKeyword(BSScript::IVirtualMachine* apVM, unsigned int auiS
         hasKeyword = apSelf->WornHasKeyword(arg1);
     else
     {
-        BSScript::Internal::CachedErrorMessageImpl<const char*> error(str_Cannot_check_worn_items_against_a_None_k);
+        BSScript::Internal::CachedErrorMessageImpl<const char*> error("Cannot check worn items against a None keyword");
         apVM->PostCachedErrorToLogger(error, auiStackID, BSScript::ErrorLogger::kError);
     }
     return hasKeyword;

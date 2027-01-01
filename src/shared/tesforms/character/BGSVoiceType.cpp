@@ -324,7 +324,6 @@ template TESForm* ConcreteFormFactory<BGSVoiceType, 101>::Create();
 }   // namespace ns_ConcreteFormFactory_BGSVoiceType_101_Create
 
 // @f4 0x1405a17f0  shared/tesforms/character/BGSVoiceType.h:68
-extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x28, or "" when there is none.
 struct BGSVoiceType_GetFormEditorID_Object
@@ -337,7 +336,7 @@ struct BGSVoiceType_GetFormEditorID_Object
 
 const char* BGSVoiceType_GetFormEditorID_Object::BGSVoiceType_GetFormEditorID() const
 {
-    return (uintptr_t)name >= 1 ? name : str_empty;
+    return (uintptr_t)name >= 1 ? name : "";
 }
 
 // @f4 0x1405a1810  shared/formcomponents/TESForm.h:219

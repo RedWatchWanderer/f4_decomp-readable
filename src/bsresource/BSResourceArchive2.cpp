@@ -4153,7 +4153,7 @@ void BSBTreeFile_MemoryPager_ctor(uint32_t*, uint32_t, uint32_t);
 void BSResource_Archive2_Index_ctor(ArchiveContext*, uint32_t*);
 void BSTEventSource_BSResource_Archive2_RegisteredEvent_RegisterSink(IndexSet*, ArchiveContext*);
 void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_RegisterSink(IndexSet*, CacheInterface*);
-extern const char BSTScatterTableKernel_deadbeef_BSFixedString_BSTSetKeyValuePolicy[], str_MemoryCacheLocation[];
+extern const char BSTScatterTableKernel_deadbeef_BSFixedString_BSTSetKeyValuePolicy[];
 
 namespace BSResource {
 namespace Archive2 {
@@ -4219,7 +4219,7 @@ private:
     MemoryCacheLocation cacheLocation;
 };
 
-Manager::Manager() : ArchivePrefix(this), cacheLocation(str_MemoryCacheLocation) {
+Manager::Manager() : ArchivePrefix(this), cacheLocation("MemoryCacheLocation") {
     BSTEventSource_BSResource_Archive2_RegisteredEvent_RegisterSink(&primary, &context);
     ArchiveContext* archive = &context;
     BSTEventSource_BSResource_Archive2_ClearRegistryEvent_RegisterSink(&cached, archive ? &context.cache : 0);
@@ -4237,13 +4237,12 @@ struct MemoryCacheLocation
 	void** pVtable;
 };
 
-extern char str_MemoryCacheLocation[];
 extern void* BSResource_Archive2_Manager_MemoryCacheLocation_vftable[];
 void BSResource_MemoryFileLocation_ctor(MemoryCacheLocation*, void*);
 
 MemoryCacheLocation* BSResource_Archive2_Manager_MemoryCacheLocation_ctor(MemoryCacheLocation* apThis)
 {
-	BSResource_MemoryFileLocation_ctor(apThis, str_MemoryCacheLocation);
+	BSResource_MemoryFileLocation_ctor(apThis, "MemoryCacheLocation");
 	apThis->pVtable = BSResource_Archive2_Manager_MemoryCacheLocation_vftable;
 	return apThis;
 }

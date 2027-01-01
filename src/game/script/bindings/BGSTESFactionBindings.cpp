@@ -152,9 +152,7 @@ void BSScript_ICachedErrorMessage_dtor(void* message);
 void atexit_atonexit(void* arg);
 void BSScript_Variable_Assign(Out* out, InitState* state);
 
-extern const char str_is_not_a_faction_and_so_the_player_can_t[];
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern const char str_Can_t_send_the_player_to_a_None_faction[];
 extern uint8_t atexit_BSScript_Variable_QNoneValue_noneVar_address;
 extern Dispatcher* pPlayer_2;
 extern InitState BSScript_Variable_QNoneValue_noneVar;
@@ -171,7 +169,7 @@ Out* GameScript_SendPlayerToJailFunctor_operator_call(Request* request, Out* out
             DispatcherVtable* vtbl = dispatcher->vtbl;
             vtbl->unk6d0(dispatcher, pform, (flags & 1) != 0, ((flags >> 1) & 1) != 0);
         } else {
-            GameScript_LogFormError_TESForm(pform, str_is_not_a_faction_and_so_the_player_can_t, request->data, request->count, 2);
+            GameScript_LogFormError_TESForm(pform, "is not a faction and so the player can't be sent to its jail", request->data, request->count, 2);
         }
     } else {
         uint32_t id = request->count;
@@ -179,7 +177,7 @@ Out* GameScript_SendPlayerToJailFunctor_operator_call(Request* request, Out* out
         ErrorMessage message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtbl = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        message.text = str_Can_t_send_the_player_to_a_None_faction;
+        message.text = "Can't send the player to a None faction's jail";
         LocalString str;
         BSFixedString_ctor(&str);
         logger->vtbl->unk1e0(logger, &message, id, 2);
@@ -411,7 +409,6 @@ class Actor;
 class TESFaction;
 
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];  // CachedErrorMessageImpl<const char*> vtable
-extern const char str_Cannot_get_faction_reaction_against_a_No[];
 
 // Cached error message posted to the virtual machine.
 struct CachedStringMessage {
@@ -505,7 +502,7 @@ uint32_t GameScript_mem_Faction_GetFactionReaction(IVirtualMachine* apVM, uint32
         CachedStringMessage error;
         BSScript_ICachedErrorMessage_ctor(&error);
         error.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        error.text = str_Cannot_get_faction_reaction_against_a_No;
+        error.text = "Cannot get faction reaction against a None actor";
         BSFixedString_ctor(&error.message);
         apVM->PostError(&error, auiStackID, 2);
         BSFixedString_dtor(&error.message);
@@ -4477,7 +4474,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESFactionBindings()
 
 // @f4 0x142ada5a0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESFactionBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESFactionBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4485,7 +4481,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFactionBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESFactionBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESFactionBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESFactionBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFactionBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESFactionBindings
@@ -4538,7 +4534,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESFactionBindings()
 
 // @f4 0x142ada660  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFactionBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESFactionBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4546,7 +4541,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFactionBinding
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFactionBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESFactionBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESFactionBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFactionBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFactionBindings

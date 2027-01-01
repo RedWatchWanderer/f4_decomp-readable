@@ -33,7 +33,6 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSBGSCameraShot()
 
 // @f4 0x142ad1eb0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSCameraShot {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSCameraShot[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -41,7 +40,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSCameraShot();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSCameraShot()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSCameraShot, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSCameraShot, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSCameraShot);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSCameraShot
@@ -78,7 +77,6 @@ int init_BSScript_Constants_sStateVarNameC_BGSBGSCameraShot()
 
 // @f4 0x142ad1f40  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSCameraShot {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSCameraShot[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -86,7 +84,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSCameraShot();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSCameraShot()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSCameraShot, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSCameraShot, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSCameraShot);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSCameraShot

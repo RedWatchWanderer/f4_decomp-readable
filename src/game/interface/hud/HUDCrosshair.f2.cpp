@@ -106,8 +106,6 @@ struct HUDCrosshair
 extern "C" {
     extern void* HUDCrosshair_vftable_BSGFxDisplayObject[];
     extern void* HUDCrosshair_vftable_BSTEventSink[];
-    extern char str_CrosshairBase_mc[];
-    extern char str_None[];
 }
 extern uint32_t S21_HUDCrosshair;
 extern BSFixedStringCS NoneStr;
@@ -143,7 +141,7 @@ HUDCrosshair* HUDCrosshair_ctor(HUDCrosshair* self, const Value& arFlashObject, 
 
     {
         Value child;
-        Value* childValue = GetChildElement(&self->value, child, str_CrosshairBase_mc);
+        Value* childValue = GetChildElement(&self->value, child, "CrosshairBase_mc");
         HUDCrosshair_FXCrosshairBase_ctor(fxBase, childValue);
         unsigned int childFlags = child.Type >> 6;
         bool isRef = (childFlags & 1) != 0;
@@ -157,7 +155,7 @@ HUDCrosshair* HUDCrosshair_ctor(HUDCrosshair* self, const Value& arFlashObject, 
     if ((S21_HUDCrosshair & 1) == 0)
     {
         S21_HUDCrosshair |= 1;
-        BSFixedStringCS_ctor_char(&NoneStr, str_None);
+        BSFixedStringCS_ctor_char(&NoneStr, "None");
         atexit_atonexit(atexit_nsFlashCrosshair_QCSNone_NoneStr);
     }
     BSFixedStringCS_ctor_2(&self->fixedString, &NoneStr);
@@ -281,8 +279,6 @@ private:
     float fOldRadius;                           // 0x624
 };
 
-extern const char str_Standard[];              // "Standard"
-extern const char str_requestedRadius[];              // "requestedRadius"
 extern float RAD_TO_DEG_HUDCrosshair;                     // RAD_TO_DEG
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;             // BGSEquipIndex::DEFAULT
 extern BSFixedStringCS StandardStr;           // the "Standard" reticle state name
@@ -306,7 +302,7 @@ void HUDCrosshair::UpdateSpreadReticleRadius()
     if ((S22_HUDCrosshair & 1) == 0)
     {
         S22_HUDCrosshair |= 1;
-        BSFixedStringCS_ctor_char(&StandardStr, str_Standard);
+        BSFixedStringCS_ctor_char(&StandardStr, "Standard");
         atexit(atexit_nsFlashCrosshair_QCSStandard_StandardStr);
     }
 
@@ -342,7 +338,7 @@ void HUDCrosshair::UpdateSpreadReticleRadius()
             else if (fRequestedRadius < this->fMinRadius)
                 fRequestedRadius = this->fMinRadius;
 
-            this->CrosshairBase_mc.SetMemberFloat(str_requestedRadius, fRequestedRadius);
+            this->CrosshairBase_mc.SetMemberFloat("requestedRadius", fRequestedRadius);
 
             this->fOldRadius = fRadius;
         }

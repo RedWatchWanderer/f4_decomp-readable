@@ -603,9 +603,6 @@ void CellLoaderTask_Cancel(CellLoaderTask* apThis)
 // @f4 0x140391830  shared/tesforms/world/ExteriorCellLoader.cpp:254
 namespace ns_CellLoaderTask_GetDescription {
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
-extern "C" const char str_CellLoaderTask_for_interior_cell_s_08X[];
-extern "C" const char str_CellLoaderTask_for_interior_cell_NONE_ca[];
-extern "C" const char str_CellLoaderTask_for_cell_i_i[];
 
 struct CellLoaderTask {
     uint8_t unk00[0x48];
@@ -628,13 +625,13 @@ extern "C" bool CellLoaderTask_GetDescription(const CellLoaderTask* self, char* 
         if (p != nullptr) {
             int32_t ebx = reinterpret_cast<Sub*>(p)->unk14;
             const char* name = reinterpret_cast<TESObjectCELL*>(p)->GetFormEditorID();
-            BSsprintf_char_uint64(apDescription, aiBufferSize, str_CellLoaderTask_for_interior_cell_s_08X, name, ebx);
+            BSsprintf_char_uint64(apDescription, aiBufferSize, "CellLoaderTask for interior cell '%s' (%08X)", name, ebx);
             return true;
         }
-        BSsprintf_char_uint64(apDescription, aiBufferSize, str_CellLoaderTask_for_interior_cell_NONE_ca);
+        BSsprintf_char_uint64(apDescription, aiBufferSize, "CellLoaderTask for interior cell NONE (canceled)");
         return true;
     }
-    BSsprintf_char_uint64(apDescription, aiBufferSize, str_CellLoaderTask_for_cell_i_i, self->CellData_iX, self->CellData_iY);
+    BSsprintf_char_uint64(apDescription, aiBufferSize, "CellLoaderTask for cell ( %i, %i )", self->CellData_iX, self->CellData_iY);
     return true;
 }
 }   // namespace ns_CellLoaderTask_GetDescription

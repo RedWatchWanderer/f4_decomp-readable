@@ -123,7 +123,6 @@ void hclGatherSomeVerticesOperator_getTransformSetUsage(hclGatherSomeVerticesOpe
 // @f4 0x141e26920  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperatorCpu.cpp:26
 namespace ns_hclGatherSomeVerticesOperator_executeCpu {
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern "C" char str_Et[];
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
 
 struct hkVector4 {
@@ -218,7 +217,7 @@ void hclGatherSomeVerticesOperator::executeCpu(hclBuffer const& meshIn, hclBuffe
     write = profile->m_write;
     if (write < profile->m_end) {
         ProfileEvent* event = reinterpret_cast<ProfileEvent*>(write);
-        event->m_name = str_Et;
+        event->m_name = "Et";
         event->m_ticks = static_cast<unsigned int>(__rdtsc());
         profile->m_write = write + sizeof(ProfileEvent);
     }

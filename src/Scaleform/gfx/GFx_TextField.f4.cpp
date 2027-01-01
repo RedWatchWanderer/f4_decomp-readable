@@ -1647,10 +1647,6 @@ public:
 }
 }
 
-extern unsigned char str_a[];
-extern const char str_a_hover[];
-extern const char str_a_active[];
-extern const char str_a_link[];
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
@@ -1797,7 +1793,7 @@ bool Scaleform::GFx::TextField::ChangeUrlFormat(LinkEvent event, unsigned mouseI
         {
             if (purlZone->GetData().HitCount++ == 0)
             {
-                styleName = str_a_active;
+                styleName = "a:active";
             }
             else
                 return needsUpdate;
@@ -1820,7 +1816,7 @@ bool Scaleform::GFx::TextField::ChangeUrlFormat(LinkEvent event, unsigned mouseI
                 if (purlZone->GetData().HitCount != 0)
                     return needsUpdate;
                 if (purlZone->GetData().OverCount > 0)
-                    styleName = str_a_hover;
+                    styleName = "a:hover";
             }
         }
         break;
@@ -1859,7 +1855,7 @@ bool Scaleform::GFx::TextField::ChangeUrlFormat(LinkEvent event, unsigned mouseI
         {
             if (purlZone->GetData().HitCount == 0 && purlZone->GetData().OverCount++ == 0)
             {
-                styleName = str_a_hover;
+                styleName = "a:hover";
             }
             else
                 return needsUpdate;
@@ -1885,7 +1881,7 @@ bool Scaleform::GFx::TextField::ChangeUrlFormat(LinkEvent event, unsigned mouseI
                 if (purlZone->GetData().OverCount != 0)
                     return needsUpdate;
                 if (purlZone->GetData().HitCount > 0)
-                    styleName = str_a_active;
+                    styleName = "a:active";
             }
         }
         break;
@@ -1907,10 +1903,10 @@ bool Scaleform::GFx::TextField::ChangeUrlFormat(LinkEvent event, unsigned mouseI
         if (pstyle && purlZone)
         {
             const Style* pAstyle =
-                self->pCSSData->GetTextStyleManager()->GetStyle(StyleManagerBase::CSS_Tag, (const char*)str_a);
+                self->pCSSData->GetTextStyleManager()->GetStyle(StyleManagerBase::CSS_Tag, "a");
 
             const Style* pALinkStyle =
-                self->pCSSData->GetTextStyleManager()->GetStyle(StyleManagerBase::CSS_Tag, str_a_link);
+                self->pCSSData->GetTextStyleManager()->GetStyle(StyleManagerBase::CSS_Tag, "a:link");
 
             TextFormat fmt(Scaleform_Memory_pGlobalHeap->GetAllocHeap(this));
             if (pAstyle)

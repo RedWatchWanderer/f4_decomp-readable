@@ -2120,8 +2120,6 @@ namespace ns_ScriptCompiler_ScriptError {
 class ScriptCompileData;
 class BSString;
 
-extern const char str_empty[];
-extern const char str_SCRIPTS_Script_s_line_u_s[];
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -2177,8 +2175,8 @@ void ScriptCompiler::ScriptError(ScriptCompileData* apCompileData, const char* t
     cErrorMessage.length = 0;
 
     const char* scriptName = apCompileData->cScriptName.data;
-    const char* name = scriptName ? scriptName : str_empty;
-    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&cErrorMessage, str_SCRIPTS_Script_s_line_u_s, name, apCompileData->uiLastLineNumber, buffer);
+    const char* name = scriptName ? scriptName : "";
+    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&cErrorMessage, "SCRIPTS: Script '%s', line %u:\n%s", name, apCompileData->uiLastLineNumber, buffer);
 
     if (apCompileData->eCompilerIndex == SYSTEM_WINDOW_COMPILER)
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, buffer);
@@ -2243,7 +2241,6 @@ struct ScriptCompileData {
 
 struct Context;
 
-extern char str_You_need_to_start_scripts_with_scriptnam;
 uint32_t ScriptCompiler_GetNextExpression(Context* context, ScriptCompileData* target);
 bool ScriptCompiler_VerifyBlocks(Context* context, ScriptCompileData* target);
 void ScriptCompiler_ScriptError(ScriptCompileData* target, const void* text);
@@ -2268,14 +2265,14 @@ bool ScriptCompiler_Compile(Context* context, Script* apScript, ScriptCompileDat
         if (!apCompileData->bIsPartialScript) {
             ListNode* node = &apCompileData->listLines;
             if (!node || (!node->next && !node->item)) {
-                ScriptCompiler_ScriptError(apCompileData, &str_You_need_to_start_scripts_with_scriptnam);
+                ScriptCompiler_ScriptError(apCompileData, "You need to start scripts with \"scriptname ScriptName\"");
                 return false;
             }
             int32_t kind = node->item->sExpression;
             if (kind == 0xffff)
                 return false;
             if (kind != 0x1d) {
-                ScriptCompiler_ScriptError(apCompileData, &str_You_need_to_start_scripts_with_scriptnam);
+                ScriptCompiler_ScriptError(apCompileData, "You need to start scripts with \"scriptname ScriptName\"");
                 return false;
             }
             if (!ScriptCompiler_VerifyBlocks(context, apCompileData))
@@ -2308,11 +2305,6 @@ bool ScriptCompiler_Compile(Context* context, Script* apScript, ScriptCompileDat
 namespace ns_ScriptCompiler_GetNextExpression {
 #define BSSIMPLELIST_SPECIAL_MEMBERS
 
-extern const char str_Syntax_Error_s_Could_not_parse_this_line[]; // format for the line-read error
-extern const char str_Script_command_s_is_a_console_only_comma[]; // format for the console-only command error
-extern const char str_Script_command_s_not_found[]; // format for the command-not-found error
-extern const char str_Syntax_Error_Missing_script_name[]; // format for the missing script name error
-extern const char str_Syntax_Error_No_condition_specified_for[]; // format for the empty script name error
 
 class Script;
 class ScriptVariable;
@@ -2477,7 +2469,7 @@ SCRIPT_OUTPUT ScriptCompiler::GetNextExpression(ScriptCompileData* apCompileData
     {
         char cleanedLine[512];
         CleanLineText(cleanedLine, line->pLine);
-        ScriptError(apCompileData, str_Syntax_Error_s_Could_not_parse_this_line, cleanedLine);
+        ScriptError(apCompileData, "Syntax Error\r\n%s\r\nCould not parse this line.", cleanedLine);
         delete line;
         return (SCRIPT_OUTPUT)0xffff;
     }
@@ -2488,7 +2480,7 @@ SCRIPT_OUTPUT ScriptCompiler::GetNextExpression(ScriptCompileData* apCompileData
     {
         char cleanedLine[512];
         CleanText(cleanedLine, currentWord.pText);
-        ScriptError(apCompileData, str_Script_command_s_is_a_console_only_comma, cleanedLine);
+        ScriptError(apCompileData, "Script command \"%s\" is a console-only command.", cleanedLine);
         delete line;
         return (SCRIPT_OUTPUT)0xffff;
     }
@@ -2497,7 +2489,7 @@ SCRIPT_OUTPUT ScriptCompiler::GetNextExpression(ScriptCompileData* apCompileData
         ++apCompileData->uiLastLineNumber;
         char cleanedLine[512];
         CleanText(cleanedLine, currentWord.pText);
-        ScriptError(apCompileData, str_Script_command_s_not_found, cleanedLine);
+        ScriptError(apCompileData, "Script command \"%s\" not found.", cleanedLine);
         apCompileData->eLastError = (SCRIPT_ERROR)0xd;
         delete line;
         return (SCRIPT_OUTPUT)0xffff;
@@ -2519,7 +2511,7 @@ SCRIPT_OUTPUT ScriptCompiler::GetNextExpression(ScriptCompileData* apCompileData
         }
         else
         {
-            ScriptError(apCompileData, str_Syntax_Error_Missing_script_name);
+            ScriptError(apCompileData, "Syntax Error.  Missing script name.");
             apCompileData->eLastError = (SCRIPT_ERROR)1;
             delete line;
             return (SCRIPT_OUTPUT)0xffff;
@@ -2528,7 +2520,7 @@ SCRIPT_OUTPUT ScriptCompiler::GetNextExpression(ScriptCompileData* apCompileData
 
     if ((line->sExpression == FLOW_IF || line->sExpression == FLOW_ELSEIF) && pLine[0] == 0)
     {
-        ScriptError(apCompileData, str_Syntax_Error_No_condition_specified_for);
+        ScriptError(apCompileData, "Syntax Error.  No condition specified for 'if' or 'elseif'.");
         apCompileData->eLastError = (SCRIPT_ERROR)6;
         delete line;
         return (SCRIPT_OUTPUT)0xffff;
@@ -2616,7 +2608,6 @@ int ScriptCompiler::GetNextLine(ScriptCompileData* apCompileData, SCRIPT_LINE* p
 // @f4 0x1404ecc00  shared/tesforms/gameplay/TESScriptCompiler.cpp:1753
 namespace ns_ScriptCompiler_VerifyBlocks {
 // The error text for a line that sits outside every begin/end block.
-extern const char str_All_script_commands_must_be_inside_a_beg[];
 
 // One line of a console script being compiled.  src: PC_PDB_2019 (class name)
 struct ScriptLine {
@@ -2819,7 +2810,7 @@ bool ScriptCompiler::VerifyBlocks(ScriptCompileData* apCompileData)
         default:
             if (!bInsideBlock) {
                 apCompileData->errorLine = line->lineNumber;
-                ScriptError(apCompileData, str_All_script_commands_must_be_inside_a_beg);
+                ScriptError(apCompileData, "All script commands must be inside a begin/end block.");
                 return false;
             }
             break;
@@ -2918,7 +2909,6 @@ struct ScriptCompiler {
     int CountIfLines(ScriptCompiler* compiler, const uint32_t* line);
 };
 
-extern const char str_Mismatched_if_else_endif_block_starting[];
 
 void ScriptCompiler_ScriptError(ScriptCompiler* compiler, const char* format, ...);
 
@@ -2972,7 +2962,7 @@ int ScriptCompiler::CountIfLines(ScriptCompiler* apCompileData, const uint32_t* 
     }
     if (done)
         return count;
-    ScriptCompiler_ScriptError(apCompileData, str_Mismatched_if_else_endif_block_starting, *apStartingLine);
+    ScriptCompiler_ScriptError(apCompileData, "Mismatched if/else/endif block starting on line %u.", *apStartingLine);
     return -1;
 }
 }   // namespace ns_ScriptCompiler_CountIfLines
@@ -3249,8 +3239,6 @@ extern bool ScriptCompileData_GetReferencedObject_SCRIPT_WORD(ScriptCompileData*
 extern ScriptReference* ScriptCompileData_GetReferencedObject_uint(ScriptCompileData*, unsigned);
 extern bool ScriptCompiler_GetFunction(SCRIPT_WORD*);
 extern void ScriptCompiler_ScriptError(ScriptCompileData*, const char*, ...);
-extern const char str_Syntax_Error_Mismatched_quotes[], str_Syntax_Error_Reference_not_allowed_in_th[], str_Syntax_Error_Invalid_reference_syntax[], str_Unknown_object_s[];
-extern const char str_Unknown_variable_or_function_s[], str_Syntax_error_Invalid_reference_s_only_qu[], str_Syntax_error_Functions_may_not_be_called[];
 
 int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* apNextWord, char* apExpLine,
                   unsigned& auiLineOffset, bool abAllowVariable, bool abAllowUnknownRef) {
@@ -3263,7 +3251,7 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
             if (apExpLine[i] == '"')
                 ++quotes;
         if (quotes < 2 || (quotes & 1)) {
-            ScriptCompiler_ScriptError(apCompileData, str_Syntax_Error_Mismatched_quotes);
+            ScriptCompiler_ScriptError(apCompileData, "Syntax Error.  Mismatched quotes.");
             return 0;
         }
         char* open = strchr(apExpLine + auiLineOffset, '"');
@@ -3278,18 +3266,18 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
         // A dot after a quoted name starts a qualified reference.
         if (apExpLine[auiLineOffset] == '.') {
             if (!abAllowVariable) {
-                ScriptCompiler_ScriptError(apCompileData, str_Syntax_Error_Reference_not_allowed_in_th);
+                ScriptCompiler_ScriptError(apCompileData, "Syntax Error.  Reference not allowed in this context.");
                 return 0;
             }
             if (apNextWord->uiRefObjectIndex > 0) {
-                ScriptCompiler_ScriptError(apCompileData, str_Syntax_Error_Invalid_reference_syntax);
+                ScriptCompiler_ScriptError(apCompileData, "Syntax Error.  Invalid reference syntax.");
                 return 0;
             }
             ++auiLineOffset;
             if (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD(apCompileData, apNextWord, false, abAllowUnknownRef)) {
                 char cleanedLine[512];
                 apNextWord->diagnosticText(cleanedLine);
-                ScriptCompiler_ScriptError(apCompileData, str_Unknown_object_s, cleanedLine);
+                ScriptCompiler_ScriptError(apCompileData, "Unknown object '%s'.", cleanedLine);
                 return 0;
             }
             return ScriptCompiler_GetNextWord(apCompileData, apNextWord, apExpLine, auiLineOffset, true, abAllowUnknownRef);
@@ -3304,18 +3292,18 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
             if (apNextWord->text[length - 1] == '.') {
                 if (isalpha(static_cast<unsigned char>(apNextWord->text[0]))) {
                     if (!abAllowVariable) {
-                        ScriptCompiler_ScriptError(apCompileData, str_Syntax_Error_Reference_not_allowed_in_th);
+                        ScriptCompiler_ScriptError(apCompileData, "Syntax Error.  Reference not allowed in this context.");
                         return 0;
                     }
                     if (apNextWord->uiRefObjectIndex != 0) {
-                        ScriptCompiler_ScriptError(apCompileData, str_Syntax_Error_Invalid_reference_syntax);
+                        ScriptCompiler_ScriptError(apCompileData, "Syntax Error.  Invalid reference syntax.");
                         return 0;
                     }
                     apNextWord->text[length - 1] = 0;
                     if (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD(apCompileData, apNextWord, false, abAllowUnknownRef)) {
                         char cleanedLine[512];
                         apNextWord->diagnosticText(cleanedLine);
-                        ScriptCompiler_ScriptError(apCompileData, str_Unknown_object_s, cleanedLine);
+                        ScriptCompiler_ScriptError(apCompileData, "Unknown object '%s'.", cleanedLine);
                         return 0;
                     }
                     return ScriptCompiler_GetNextWord(apCompileData, apNextWord, apExpLine, auiLineOffset, true, abAllowUnknownRef);
@@ -3337,7 +3325,7 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
             if (!ScriptCompileData_GetVariable(apCompileData, apNextWord) && !ScriptCompiler_GetFunction(apNextWord)) {
                 char cleanedLine[512];
                 apNextWord->diagnosticText(cleanedLine);
-                ScriptCompiler_ScriptError(apCompileData, str_Unknown_variable_or_function_s, cleanedLine);
+                ScriptCompiler_ScriptError(apCompileData, "Unknown variable or function '%s'.", cleanedLine);
                 return 0;
             }
             ScriptReference* pScriptRefObj = ScriptCompileData_GetReferencedObject_uint(apCompileData, apNextWord->uiRefObjectIndex);
@@ -3345,11 +3333,11 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
             TESQuest* pQuestTest = dynamic_cast<TESQuest*>(pScriptRefObj->form);
             if (!pRefTest && !pQuestTest && !abAllowUnknownRef) {
                 if (pScriptRefObj->form)
-                    ScriptCompiler_ScriptError(apCompileData, str_Syntax_error_Invalid_reference_s_only_qu, pScriptRefObj->form->GetFormEditorID());
+                    ScriptCompiler_ScriptError(apCompileData, "Syntax error.  Invalid reference '%s' (only quests and object references are allowed in this context).", pScriptRefObj->form->GetFormEditorID());
                 return 0;
             }
             if (pQuestTest && apNextWord->cVariableType == 'X') {
-                ScriptCompiler_ScriptError(apCompileData, str_Syntax_error_Functions_may_not_be_called);
+                ScriptCompiler_ScriptError(apCompileData, "Syntax error.  Functions may not be called on quests.");
                 return 0;
             }
         }

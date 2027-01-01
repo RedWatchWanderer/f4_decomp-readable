@@ -12,7 +12,6 @@
 
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
 // The private logger entry receives the cached message by reference.
 extern void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger*, const BSScript::ICachedErrorMessage&,
@@ -24,7 +23,7 @@ static __forceinline const BSFixedString& EmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;

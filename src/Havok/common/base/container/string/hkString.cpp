@@ -746,12 +746,11 @@ int hkString::memCmp(const void* buf1, const void* buf2, int n)
 
 // @f4 0x142ae0940  Havok/common/base/container/string/hkString.cpp:28
 namespace ns_init_cLocale {
-extern const char str_C[];
 extern _locale_t cLocale;
 
 // Creates the "C" locale used for number formatting.
 void init_cLocale()
 {
-    cLocale = _create_locale(LC_ALL, str_C);
+    cLocale = _create_locale(LC_ALL, "C");
 }
 }   // namespace ns_init_cLocale

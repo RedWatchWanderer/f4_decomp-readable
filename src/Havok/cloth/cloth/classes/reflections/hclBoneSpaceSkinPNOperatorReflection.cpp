@@ -225,8 +225,6 @@ extern void (*hclBoneSpaceSkinPNOperatorTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hclBoneSpaceSkinPNOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclBoneSpaceSkinPNOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclBoneSpaceSkinPNOperatorTypeInfo_m_size;
-extern char str_hclBoneSpaceSkinPNOperator[];
-extern char str_hclBoneSpaceSkinPNOperator_2[];
 void* getVtablehclBoneSpaceSkinPNOperator();
 void finishLoadedObjecthclBoneSpaceSkinPNOperator();
 void cleanupLoadedObjecthclBoneSpaceSkinPNOperator();
@@ -234,8 +232,8 @@ void cleanupLoadedObjecthclBoneSpaceSkinPNOperator();
 void init_hclBoneSpaceSkinPNOperatorTypeInfo()
 {
 	void* pResult = getVtablehclBoneSpaceSkinPNOperator();
-	hclBoneSpaceSkinPNOperatorTypeInfo = str_hclBoneSpaceSkinPNOperator;
-	hclBoneSpaceSkinPNOperatorTypeInfo_m_scopedName = str_hclBoneSpaceSkinPNOperator_2;
+	hclBoneSpaceSkinPNOperatorTypeInfo = "hclBoneSpaceSkinPNOperator";
+	hclBoneSpaceSkinPNOperatorTypeInfo_m_scopedName = "!hclBoneSpaceSkinPNOperator";
 	hclBoneSpaceSkinPNOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclBoneSpaceSkinPNOperator;
 	hclBoneSpaceSkinPNOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclBoneSpaceSkinPNOperator;
 	hclBoneSpaceSkinPNOperatorTypeInfo_m_vtable = pResult;

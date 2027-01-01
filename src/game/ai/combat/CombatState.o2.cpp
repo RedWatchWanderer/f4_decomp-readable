@@ -95,7 +95,6 @@ extern "C" uint32_t init_CombatEventT_CombatUnreachableTargetAddedEvent_uiEventI
 
 // @f4 0x142aba7f0  game/ai/combat/CombatState.cpp:62
 namespace ns_init_CombatDisarmedTimeStampKey {
-extern char str_CombatDisarmedTimeStamp;
 
 extern KeyObject CombatDisarmedTimeStampKey;
 extern char CombatBlackboardKey_AITimeStamp_vftable;
@@ -109,7 +108,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatDisarmedTimeStampKey() {
-    CombatBlackboardMemberBase_ctor(&CombatDisarmedTimeStampKey, &str_CombatDisarmedTimeStamp);
+    CombatBlackboardMemberBase_ctor(&CombatDisarmedTimeStampKey, "CombatDisarmedTimeStamp");
     CombatDisarmedTimeStampKey.vtable = &CombatBlackboardKey_AITimeStamp_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;

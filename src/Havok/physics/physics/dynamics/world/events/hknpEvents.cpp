@@ -67,7 +67,6 @@ void hknpBodyBreachedExpandedAabbEvent::printCommand(hknpWorld* world, hkOstream
 }
 
 // @f4 0x1418eee20  Havok/physics/physics/dynamics/world/events/hknpEvents.cpp:45
-extern uint8_t str_empty_29[];
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
@@ -79,14 +78,13 @@ void hknpUnaryBodyDebugEvent_printCommand(int64_t self,uint64_t world,uint64_t o
   bodyId_m_value = ((fields::hknpUnaryBodyDebugEvent *)self)->m_bodyId_m_value;
   value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("UnaryBodyDebugEvent id="));
   value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
-  hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(str_empty_29));
+  hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(": "));
   hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)(self + 0xc));
   return;
 }
 
 // @f4 0x1418eee90  Havok/physics/physics/dynamics/world/events/hknpEvents.cpp:39
 namespace ns_hknpBinaryBodyDebugEvent_printCommand {
-extern uint8_t str_empty_29[];
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
@@ -102,7 +100,7 @@ void hknpBinaryBodyDebugEvent_printCommand(int64_t self,uint64_t world,uint64_t 
   value3 = hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(value2));
   value3 = hkOstream_operator_shl_char_2((uint64_t)(value3), (uint64_t)(", id[1]="));
   value3 = hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(value1));
-  hkOstream_operator_shl_char_2((uint64_t)(value3), (uint64_t)(str_empty_29));
+  hkOstream_operator_shl_char_2((uint64_t)(value3), (uint64_t)(": "));
   hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)(self + 0x10));
   return;
 }

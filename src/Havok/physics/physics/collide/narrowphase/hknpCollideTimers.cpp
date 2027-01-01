@@ -14,7 +14,6 @@
 
 // @f4 0x1419d1870  Havok/physics/physics/collide/narrowphase/hknpCollideTimers.cpp:68
 namespace ns_hknpCvxCvxDetectorTimers_exportTimers {
-extern const char str_Wt[];
 
 struct hkMonitorStream {
     char* m_start;
@@ -57,7 +56,7 @@ struct hkMonitorStream {
         if (m_end < cap) {
             TimerCommand* h = reinterpret_cast<TimerCommand*>(m_end);
             *h = t;
-            h->m_commandAndMonitor = str_Wt;
+            h->m_commandAndMonitor = "Wt";
             m_end = reinterpret_cast<char*>(h + 1);
         }
     }
@@ -68,7 +67,7 @@ struct hkMonitorStream {
             unsigned __int64* p = reinterpret_cast<unsigned __int64*>(m_end);
             p[1] = t.m_time0;
             p[2] = t.m_time1;
-            h->m_commandAndMonitor = str_Wt;
+            h->m_commandAndMonitor = "Wt";
             m_end = reinterpret_cast<char*>(h + 1);
         }
     }
@@ -134,9 +133,6 @@ void hknpCvxCvxDetectorTimers::exportTimers(hkMonitorStream& stream)
 // @f4 0x1419d1b40  Havok/physics/physics/collide/narrowphase/hknpCollideTimers.cpp:78
 // src: PC_PDB_2019 0x1419d1b40 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t str_Wt[];
-extern uint8_t str_YtbuildJac[];
-extern uint8_t str_YtSdf[];
 
 void hknpSdfDetectorTimers_exportTimers(uint8_t* self, uint8_t* stream)
 {
@@ -153,7 +149,7 @@ void hknpSdfDetectorTimers_exportTimers(uint8_t* self, uint8_t* stream)
     t0 = *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_end_m_storage;
     t1 = *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_capacityMinus16_m_storage;
     if ((t0 < t1)) {
-        *(uint64_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)8) - 0x8) = (uint64_t)str_YtSdf;
+        *(uint64_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)8) - 0x8) = (uint64_t)"YtSdf";
         *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_end_m_storage = (t0 + (uint64_t)8);
         v0 = (t0 + (uint64_t)8);
     } else {
@@ -162,7 +158,7 @@ void hknpSdfDetectorTimers_exportTimers(uint8_t* self, uint8_t* stream)
     if ((((fields::hknpSdfDetectorTimers *)self)->m_buildJac_m_callCount != 0)) {
         t2 = *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_end_m_storage;
         if ((t2 < t1)) {
-            *(uint64_t*)((uint8_t*)(uint8_t*)(t2 + (uint64_t)8) - 0x8) = (uint64_t)str_YtbuildJac;
+            *(uint64_t*)((uint8_t*)(uint8_t*)(t2 + (uint64_t)8) - 0x8) = (uint64_t)"YtbuildJac";
             *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_end_m_storage = (t2 + (uint64_t)8);
             v1 = (t2 + (uint64_t)8);
         } else {
@@ -172,7 +168,7 @@ void hknpSdfDetectorTimers_exportTimers(uint8_t* self, uint8_t* stream)
         if ((t3 < t1)) {
             *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) = *(uint64_t*)(self + 0x20);
             *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x10) = *(uint64_t*)(self + 0x28);
-            ((uint64_t*)((uint8_t*)(uint8_t*)t3))[0] = (uint64_t)str_Wt;
+            ((uint64_t*)((uint8_t*)(uint8_t*)t3))[0] = (uint64_t)"Wt";
             *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_end_m_storage = (t3 + (uint64_t)0x18);
             v2 = (t3 + (uint64_t)0x18);
         } else {
@@ -186,7 +182,7 @@ void hknpSdfDetectorTimers_exportTimers(uint8_t* self, uint8_t* stream)
     if ((t4 < t1)) {
         *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x8) = *(uint64_t*)(self + 0x8);
         *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x10) = *(uint64_t*)(self + 0x10);
-        ((uint64_t*)((uint8_t*)(uint8_t*)t4))[0] = (uint64_t)str_Wt;
+        ((uint64_t*)((uint8_t*)(uint8_t*)t4))[0] = (uint64_t)"Wt";
         *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_end_m_storage = (t4 + (uint64_t)0x18);
         v4 = (t4 + (uint64_t)0x18);
     } else {
@@ -196,7 +192,6 @@ void hknpSdfDetectorTimers_exportTimers(uint8_t* self, uint8_t* stream)
 
 // @f4 0x1419d1be0  Havok/physics/physics/collide/narrowphase/hknpCollideTimers.cpp:87
 namespace ns_hknpCvxCompositeKeysTimers_exportTimers {
-extern const char str_Wt[];
 
 struct hkMonitorStream {
     char* m_start;
@@ -239,7 +234,7 @@ struct hkMonitorStream {
         if (m_end < cap) {
             TimerCommand* h = reinterpret_cast<TimerCommand*>(m_end);
             *h = t;
-            h->m_commandAndMonitor = str_Wt;
+            h->m_commandAndMonitor = "Wt";
             m_end = reinterpret_cast<char*>(h + 1);
         }
     }
@@ -250,7 +245,7 @@ struct hkMonitorStream {
             unsigned __int64* p = reinterpret_cast<unsigned __int64*>(m_end);
             p[1] = t.m_time0;
             p[2] = t.m_time1;
-            h->m_commandAndMonitor = str_Wt;
+            h->m_commandAndMonitor = "Wt";
             m_end = reinterpret_cast<char*>(h + 1);
         }
     }
@@ -314,7 +309,6 @@ void hknpCvxCompositeKeysTimers::exportTimers(hkMonitorStream& stream)
 
 // @f4 0x1419d1eb0  Havok/physics/physics/collide/narrowphase/hknpCollideTimers.cpp:109
 namespace ns_hknpCvxCompositeTimers_exportTimers {
-extern const char str_Wt[];
 
 class hkMonitorStream {
 public:
@@ -357,7 +351,7 @@ public:
         if (m_end < cap) {
             TimerCommand* h = reinterpret_cast<TimerCommand*>(m_end);
             *h = t;
-            h->m_commandAndMonitor = str_Wt;
+            h->m_commandAndMonitor = "Wt";
             m_end = reinterpret_cast<char*>(h + 1);
         }
     }
@@ -368,7 +362,7 @@ public:
             unsigned __int64* p = reinterpret_cast<unsigned __int64*>(m_end);
             p[1] = t.m_time0;
             p[2] = t.m_time1;
-            h->m_commandAndMonitor = str_Wt;
+            h->m_commandAndMonitor = "Wt";
             m_end = reinterpret_cast<char*>(h + 1);
         }
     }
@@ -473,7 +467,6 @@ struct hkMonitorStream
     Object3* m_capacityMinus16_m_storage;
 };
 
-extern const char str_Wt[];
 void hknpCvxCompositeKeysTimers_exportTimers(void*, void*);
 
 void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
@@ -519,7 +512,7 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
             {
                 Object3* value9 = stream->m_end_m_storage;
                 *value9 = m48;
-                value9->m0 = str_Wt;
+                value9->m0 = "Wt";
                 stream->m_end_m_storage = value9 + 1;
             }
         }
@@ -527,7 +520,7 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
         {
             Object3* value10 = stream->m_end_m_storage;
             *value10 = m30;
-            value10->m0 = str_Wt;
+            value10->m0 = "Wt";
             stream->m_end_m_storage = value10 + 1;
         }
         if (stream->m_end_m_storage < value3)
@@ -535,7 +528,7 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
             Object3* value11 = stream->m_end_m_storage;
             (*(void**)&value11->m8) = m20;
             value11->m10 = (uint64_t)m28;
-            (&value11->m0)[0] = str_Wt;
+            (&value11->m0)[0] = "Wt";
             stream->m_end_m_storage = (Object3*)((uint8_t*)value11 + 0x18);
         }
         if (*(int*)&m188.m10 != 0)
@@ -558,7 +551,7 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
             {
                 Object3* value15 = stream->m_end_m_storage;
                 *value15 = m188;
-                value15->m0 = str_Wt;
+                value15->m0 = "Wt";
                 stream->m_end_m_storage = value15 + 1;
             }
         }
@@ -588,7 +581,7 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
         {
             Object3* value21 = stream->m_end_m_storage;
             *value21 = m68;
-            value21->m0 = str_Wt;
+            value21->m0 = "Wt";
             stream->m_end_m_storage = value21 + 1;
         }
         hknpCvxCompositeKeysTimers_exportTimers(&m88, stream);
@@ -597,7 +590,7 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
             Object3* value23 = stream->m_end_m_storage;
             (*(void**)&value23->m8) = m8;
             value23->m10 = (uint64_t)(*(void**)&m10);
-            (&value23->m0)[0] = str_Wt;
+            (&value23->m0)[0] = "Wt";
             stream->m_end_m_storage = (Object3*)((uint8_t*)value23 + 0x18);
         }
     }

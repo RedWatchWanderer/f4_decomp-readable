@@ -471,7 +471,6 @@ inline void CopyPoint(NiPoint3& arDest, const NiPoint3& arSrc)
 // Q14: the constant 100.0f in the image (__real@42c80000), which the shared symbol map does not name yet
 
 // the empty string literal "" the static below is built from (the terminator of another literal in the image)
-extern const char str_empty[];
 extern uint32_t BGSLocalizedString_QEmptyString_local_static_guard;
 extern BGSLocalizedString BGSLocalizedString_QEmptyString_empty;
 void atexit_BGSLocalizedString_QEmptyString_empty();
@@ -571,7 +570,7 @@ void TESNPC::InitializeData()
     // guard yet
     if (!(BGSLocalizedString_QEmptyString_local_static_guard & 1)) {
         BGSLocalizedString_QEmptyString_local_static_guard |= 1;
-        new (&BGSLocalizedString_QEmptyString_empty) BGSLocalizedString(str_empty);
+        new (&BGSLocalizedString_QEmptyString_empty) BGSLocalizedString("");
         atexit(atexit_BGSLocalizedString_QEmptyString_empty);
     }
     ShortName = BGSLocalizedString_QEmptyString_empty;

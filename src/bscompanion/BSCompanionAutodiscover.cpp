@@ -103,7 +103,6 @@ extern void* cBuffer_16_BSCompanionAutodiscover;
 extern void* cBuffer_24_BSCompanionAutodiscover;
 extern uint8_t cBuffer_120;
 extern void* BSCompanionAutodiscover_vftable;
-extern const char str_Auto_discover;
 
 void BSUDPSocket_ctor(void* arg);
 void* BSCompanionThread_ctor(uint8_t* arg);
@@ -126,7 +125,7 @@ void BSCompanionAutodiscover_InitSDM()
         BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover = obj;
     }
     obj->unk78 = 1;
-    BSCompanionThread_Start((char*)obj + 0x18, (void*)&BSCompanionAutodiscover_sRun, obj, &str_Auto_discover);
+    BSCompanionThread_Start((char*)obj + 0x18, (void*)&BSCompanionAutodiscover_sRun, obj, "Auto-discover");
 }
 }   // namespace ns_BSCompanionAutodiscover_InitSDM
 
@@ -298,7 +297,6 @@ struct sockaddr_in
 
 extern BSFixedString BSCompanionAutodiscover_IS_BUSY_KEY;   // IS_BUSY_KEY  // src: PDB 1.10.155
 extern BSFixedString BSCompanionAutodiscover_MACHINE_TYPE_KEY;   // MACHINE_TYPE_KEY  // src: PDB 1.10.155
-extern const char str_PC[];    // "PC"
 extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager buffer  // src: PDB 1.10.155
 extern unsigned MemoryManager_Instance_uiinitFence;        // MemoryManager init fence  // src: PDB 1.10.155
 
@@ -359,7 +357,7 @@ void BSCompanionAutodiscover::RespondToRequest(const sockaddr_in& clientAddr) co
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(&jsonReply, busyKey), busy);
 
     const char* machineKey = BSFixedString_QString(&BSCompanionAutodiscover_MACHINE_TYPE_KEY);
-    void* machine = Json_Value_ctor_char_jsoncpp_2(&machineValue, str_PC);
+    void* machine = Json_Value_ctor_char_jsoncpp_2(&machineValue, "PC");
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(&jsonReply, machineKey), machine);
 
     void* writerThis = Json_StyledWriter_ctor(&writer);

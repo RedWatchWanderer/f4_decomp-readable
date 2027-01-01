@@ -13,7 +13,6 @@
 const hkVariant* hkClassMember_getAttribute(const hkClassMember* member, const char* id);
 
 // the string "hk.DataObjectType" (missing from the shared map)
-extern "C" const char str_hk_DataObjectType[];
 
 
 
@@ -76,7 +75,7 @@ const hkClass* hkDataObjectToNative::getMemberClassAndCheck(const hkClassMember&
 	{
 		return objClass;
 	}
-	const hkVariant* attr = hkClassMember_getAttribute(&member, str_hk_DataObjectType);
+	const hkVariant* attr = hkClassMember_getAttribute(&member, "hk.DataObjectType");
 	if (attr)
 	{
 		const char* typeName = reinterpret_cast<const hkDataObjectTypeAttribute*>(attr->m_object)->m_typeName;

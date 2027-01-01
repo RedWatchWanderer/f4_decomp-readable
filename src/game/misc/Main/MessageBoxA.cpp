@@ -18,7 +18,6 @@ extern void *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern bool BSGraphics_gRenderer_Data_bInitialized;
 extern bool BSGraphics_gRenderer_Data_bAppFullScreen;
 extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
-extern const char str_empty[];
 extern BSTimer appTimer;
 extern const void *MessageMenuCallback_vftable[];
 extern SettingT<GameSettingCollection> pYesText;
@@ -72,7 +71,7 @@ int MessageBoxA(const char *apText, const char *apCaption, unsigned int aiType)
             pBtn2 = pNoText.uValue.str;
         }
         if (cType != 0 && cType != 2) {
-            MessageMenuManager_Create(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, apText, NewMessageMenuCallback(), WARN_DEFAULT, pBtn1, pBtn2, pBtn3, 0, false);
+            MessageMenuManager_Create(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", apText, NewMessageMenuCallback(), WARN_DEFAULT, pBtn1, pBtn2, pBtn3, 0, false);
         } else if (BSGraphics_gRenderer_Data_bInitialized && BSGraphics_gRenderer_Data_bAppFullScreen) {
             switch (cType) {
             case 2:

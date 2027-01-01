@@ -112,13 +112,12 @@ int PathingSpace_GetType(int unused)
 namespace ns_PathingSpace_GetClassType {
 uint64_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint64_t, uint64_t, uint32_t, uint32_t);
 
-extern unsigned char str_PathingSpace[];
 
 uint32_t PathingSpace_GetClassType()
 {
     uint32_t icrc;
     icrc = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&icrc), reinterpret_cast<uintptr_t>(str_PathingSpace), BSCRC32::FORCE_CASE_NONE, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&icrc), reinterpret_cast<uintptr_t>("PathingSpace"), BSCRC32::FORCE_CASE_NONE, 0);
     const uint32_t value3 = icrc;
     return value3;
 }

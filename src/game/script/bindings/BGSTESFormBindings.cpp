@@ -366,7 +366,6 @@ struct FormObject {
 
 extern ScriptVirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern char str_Script_profiling_is_disabled_profiling_r;
 
 Profiler* GameVM_GetProfiler(ScriptVirtualMachine* machine);
 void GameScript_Profiler_RegisterObjectForProfile(Profiler* handle, void* value);
@@ -389,7 +388,7 @@ void GameScript_mem_Form_StartObjectProfiling(ScriptVirtualMachine* apVM, uint32
         ErrorMessage message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        message.text = &str_Script_profiling_is_disabled_profiling_r;
+        message.text = "Script profiling is disabled - profiling request ignored";
         BSFixedString_ctor(&name);
         void** machineTable = apVM->vtable;
         reinterpret_cast<void (*)(ScriptVirtualMachine*, ErrorMessage*, uint32_t, uint32_t)>(machineTable[60])(
@@ -430,7 +429,6 @@ struct FormObject {
 
 extern ScriptVirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern char str_Script_profiling_is_disabled_profiling_r;
 
 Profiler* GameVM_GetProfiler(ScriptVirtualMachine* machine);
 void GameScript_Profiler_UnregisterObjectForProfile(Profiler* handle, void* value);
@@ -453,7 +451,7 @@ void GameScript_mem_Form_StopObjectProfiling(ScriptVirtualMachine* apVM, uint32_
         ErrorMessage message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        message.text = &str_Script_profiling_is_disabled_profiling_r;
+        message.text = "Script profiling is disabled - profiling request ignored";
         BSFixedString_ctor(&name);
         void** machineTable = apVM->vtable;
         reinterpret_cast<void (*)(ScriptVirtualMachine*, ErrorMessage*, uint32_t, uint32_t)>(machineTable[60])(
@@ -488,11 +486,10 @@ public:
 	virtual void RegisterObjectType(unsigned int, void*);
 };
 
-extern char str_Form[];
 
 void GameScript_BindTESFormTypeToScript(Object* apVM)
 {
-	apVM->p0->RegisterObjectType(0, str_Form);
+	apVM->p0->RegisterObjectType(0, "Form");
 }
 }   // namespace ns_GameScript_BindTESFormTypeToScript
 
@@ -2500,7 +2497,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESFormBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESFormBindings
 
 // @f4 0x142ada870  bsscript/bsscriptconstants.h:42
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESFormBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2508,7 +2504,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESFormBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESFormBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings);
 }
 
@@ -2546,7 +2542,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESFormBindings()
 
 // @f4 0x142ada900  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFormBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESFormBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2554,7 +2549,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFormBindings()
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFormBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESFormBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESFormBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFormBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFormBindings

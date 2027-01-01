@@ -355,7 +355,6 @@ public:
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager_global;
-extern const char str_Variable_sized_value_08X_is_too_large_to[];
 
 void SaveGameWarning(const char* apFormat, ...);
 
@@ -401,7 +400,7 @@ void BGSSaveGameBuffer::SaveVariableSizedValue(unsigned int aiVariableValue)
 		unsigned int ivalue = (aiVariableValue << 2) | 2;
 		WriteBytes(&ivalue, 4, iBufferPosition);
 	} else {
-		SaveGameWarning(str_Variable_sized_value_08X_is_too_large_to, aiVariableValue);
+		SaveGameWarning("Variable-sized value %08X is too large to be stored.", aiVariableValue);
 	}
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue
@@ -418,7 +417,6 @@ public:
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager_global;
-extern const char str_Variable_sized_value_08X_is_too_large_to[];
 
 void SaveGameWarning(const char* apFormat, ...);
 
@@ -467,7 +465,7 @@ void BGSSaveGameBuffer::SaveVariableSizedValue(unsigned int aiVariableValue, uns
 		unsigned int ivalue = (aiVariableValue << 2) | 2;
 		WriteBytes(&ivalue, 4, aiPosition);
 	} else {
-		SaveGameWarning(str_Variable_sized_value_08X_is_too_large_to, aiVariableValue);
+		SaveGameWarning("Variable-sized value %08X is too large to be stored.", aiVariableValue);
 	}
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue_2

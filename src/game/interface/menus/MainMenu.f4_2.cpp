@@ -190,16 +190,9 @@ public:
 };
 
 extern "C" {
-extern const char str_empty[];
-extern const char str_empty_15[];
-extern const char str_empty_32[];
 extern const unsigned char MainMenu_vftable_SWFToCodeFunctionHandler[];
 extern const unsigned char MainMenu_vftable_BSInputEventUser[];
 extern const unsigned char MainMenu_vftable[];
-extern const char str_UpdateBnetStatus[];
-extern const char str_SetToSplashScreen[];
-extern const char str_Grey[];
-extern const char str_Textures_Interface_DLCBannerDLC0_u_s_dds[];
 extern const char* const BSSysInfoSystemUtility_LanguageStringsA[];
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy[];
 extern const char* sLanguage_uValue_str;
@@ -358,7 +351,7 @@ MainMenu::MainMenu(const UIMessage&)
     Value args[2];
     args[0] = Value(false);
     args[1] = Value(false);
-    LoginFunctions_ManagerObj.Invoke(str_UpdateBnetStatus, args, 2);
+    LoginFunctions_ManagerObj.Invoke("UpdateBnetStatus", args, 2);
     LoginFunctions_bUpdateCreationClubAvailability = true;
     LoginFunctions_bCreationClubAvailable = true;
     if (BSSystemUtility_QInstance()->UserEngaged)
@@ -366,7 +359,7 @@ MainMenu::MainMenu(const UIMessage&)
     else if (!nsMainMenu_bInitialLoad)
         MainMenu_ShowEngagementPrompt(this);
     else
-        menu.Invoke(str_SetToSplashScreen);
+        menu.Invoke("SetToSplashScreen");
 
     if (MainMenu_bShowIntroBink && nsMainMenu_bInitialLoad) {
         DynamicString videoToPlay;
@@ -377,7 +370,7 @@ MainMenu::MainMenu(const UIMessage&)
         const float alternateIntroChance = BGSMoviePlayer_fChancesToPlayAlternateIntro_uValue_str;
         if (!(BSRandom_Float0To1() >= alternateIntroChance)) {
             VideoList alternateVideoA;
-            BSStringUtilities_Split(sStreamInstallVideoPlayList_uValue_str, str_empty_32, alternateVideoA, false);
+            BSStringUtilities_Split(sStreamInstallVideoPlayList_uValue_str, ";", alternateVideoA, false);
             if (alternateVideoA.size) {
                 size_t index = BSRandom_UnsignedInt_uint(alternateVideoA.size);
                 const char* path = "";
@@ -402,14 +395,14 @@ MainMenu::MainMenu(const UIMessage&)
             suffix.pString = nullptr;
             suffix.sLen = 0;
             suffix.sMaxLen = 0;
-            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&suffix, str_empty_15, 0);
+            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&suffix, "_", 0);
             BSSystemUtility_QInstance();
             BSSysInfoSystemUtility_QInstance();
             BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&suffix, BSSysInfoSystemUtility_LanguageStringsA[language]);
             BSSystemUtility_QInstance();
             BSSysInfoSystemUtility_QInstance();
             const char* languageSuffix = suffix.pString ? suffix.pString : "";
-            const char* sztexBuf = videoPath ? videoPath : str_empty;
+            const char* sztexBuf = videoPath ? videoPath : "";
             unsigned audioTrack = BSSysInfoSystemUtility_GetEFIGSLanguage(language);
             PlaybackSettings defaults;
             PlaybackSettings settings = *Movie_PlaybackSettings_Create(&defaults, sztexBuf,
@@ -432,8 +425,8 @@ MainMenu::MainMenu(const UIMessage&)
         for (unsigned index = 0; index < kDLCCount * 2; ++index) {
             char sztexBuf[260];
             unsigned dlc = index % kDLCCount + 1;
-            BSsprintf_char_uint64(sztexBuf, sizeof(sztexBuf), str_Textures_Interface_DLCBannerDLC0_u_s_dds, dlc,
-                index > dlc ? str_Grey : "");
+            BSsprintf_char_uint64(sztexBuf, sizeof(sztexBuf), "Textures\\Interface\\DLCBannerDLC0%u%s.dds", dlc,
+                index > dlc ? "Grey" : "");
             BSTextureDB::NameContext ctx(sztexBuf);
             if (BSTextureDB_Demand(ctx.pName, sptexture, true, false, 0, false, false, true) == 0)
                 BSScaleformExternalTexture_SetTexture(&DLCImageTextures[index], sptexture.m_pObject);

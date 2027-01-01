@@ -12,7 +12,6 @@ namespace ns_BSDismemberCompute_InitSDM {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSDismemberCompute_pDismemberCS;
-extern char str_DismemberCS[];
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSComputeShader_ctor(unsigned __int64, void*);
 void BSComputeShader_LoadTechniquesFromStream(unsigned __int64, unsigned __int64);
@@ -28,7 +27,7 @@ void BSDismemberCompute_InitSDM(unsigned __int64 apStream)
 	v0 = r1;
 	if (r1)
 	{
-	unsigned __int64 r2 = BSComputeShader_ctor(r1, str_DismemberCS);
+	unsigned __int64 r2 = BSComputeShader_ctor(r1, "DismemberCS");
 	v0 = r2;
 	}
 	BSDismemberCompute_pDismemberCS = v0;

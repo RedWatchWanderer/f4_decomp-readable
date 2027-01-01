@@ -155,7 +155,6 @@ extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern BSFixedString GenericMenu_strAnimClose;
 extern FullObject* pPlayer_2;
-extern char str_empty[];
 void atexit_BSFixedString_QEmptyString_empty();
 
 void GenericMenu_HideGenericMenu()
@@ -167,7 +166,7 @@ void GenericMenu_HideGenericMenu()
 
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
 
@@ -182,11 +181,10 @@ void GenericMenu_HideGenericMenu()
 namespace ns_GenericMenu_ShowGenericMenu {
 uint64_t GenericMenu_ShowGenericMenu_uint(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint64_t, uint64_t, uint8_t, uint8_t);
 
-extern unsigned char str_empty[];
 
 uint64_t GenericMenu_ShowGenericMenu(uint64_t apFileName, uint64_t apAnimName)
 {
-    const uint64_t callResult1 = GenericMenu_ShowGenericMenu_uint(apFileName, apAnimName, reinterpret_cast<uintptr_t>(str_empty), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0, static_cast<uint64_t>(0), static_cast<uint64_t>(0), 0, 0);
+    const uint64_t callResult1 = GenericMenu_ShowGenericMenu_uint(apFileName, apAnimName, reinterpret_cast<uintptr_t>(""), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0, static_cast<uint64_t>(0), static_cast<uint64_t>(0), 0, 0);
     return callResult1;
 }
 }   // namespace ns_GenericMenu_ShowGenericMenu
@@ -204,14 +202,13 @@ void GenericMenu_ShowPipboyPlugin()
 
 // @f4 0x140b33b20  game/interface/menus/GenericMenu.cpp:262
 namespace ns_GenericMenu_ShowPipboyBootSequence {
-extern const char str_empty[];
 
 void GenericMenu_ShowGenericMenu_uint(const char*, void*, const char*, uint32_t, int, int64_t, const char*, bool, bool);
 void* BSFixedString_QString();
 
 void GenericMenu_ShowPipboyBootSequence()
 {
-    GenericMenu_ShowGenericMenu_uint("pipboybootsequence", BSFixedString_QString(), str_empty, 1, 0, 0, "PipboyOpeningSequenceMenu", true, true);
+    GenericMenu_ShowGenericMenu_uint("pipboybootsequence", BSFixedString_QString(), "", 1, 0, 0, "PipboyOpeningSequenceMenu", true, true);
 }
 }   // namespace ns_GenericMenu_ShowPipboyBootSequence
 

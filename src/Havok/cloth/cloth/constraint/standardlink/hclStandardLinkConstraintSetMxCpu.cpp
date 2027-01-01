@@ -74,7 +74,6 @@ namespace ns_hclStandardLinkConstraintSetMx_apply {
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
     extern unsigned long hkMonitorStream_m_instance;
-    extern const char str_Et[];
 }
 
 struct hkMonitorStream {
@@ -111,7 +110,7 @@ struct hkMonitorStream {
     void timerEnd() {
         if (memoryAvailable()) {
             TimerCommand* h = reinterpret_cast<TimerCommand*>(m_end);
-            h->m_commandAndMonitor = str_Et;
+            h->m_commandAndMonitor = "Et";
             h->m_time0 = static_cast<hkUint32>(__rdtsc());
             m_end = reinterpret_cast<char*>(h + 1);
         }

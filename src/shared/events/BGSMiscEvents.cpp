@@ -2173,10 +2173,6 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char str_R1[];
-extern const char str_R2[];
-extern const char str_L1[];
-extern const char str_V1[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -2204,10 +2200,10 @@ extern Unknown_Array BGSArrestEvent_MemberArray;
 // Fills the table with the Victim, Attacker, Location and Crime entries.
 void BGSArrestEvent_CreateMembers()
 {
-    BGSArrestEvent_MemberArray.Add(0, "ArestingGuard", str_R1);
-    BGSArrestEvent_MemberArray.Add(0, "Criminal", str_R2);
-    BGSArrestEvent_MemberArray.Add(2, "Location", str_L1);
-    BGSArrestEvent_MemberArray.Add(3, "iCrimeType", str_V1);
+    BGSArrestEvent_MemberArray.Add(0, "ArestingGuard", "R1");
+    BGSArrestEvent_MemberArray.Add(0, "Criminal", "R2");
+    BGSArrestEvent_MemberArray.Add(2, "Location", "L1");
+    BGSArrestEvent_MemberArray.Add(3, "iCrimeType", "V1");
 }
 }   // namespace ns_BGSArrestEvent_CreateMembers
 
@@ -2232,10 +2228,6 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char str_R1[];
-extern const char str_R2[];
-extern const char str_L1[];
-extern const char str_V1[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -2263,10 +2255,10 @@ extern Unknown_Array BGSAttractionObject_MemberArray;
 // Fills the table with the Victim, Attacker, Location and Crime entries.
 void BGSAttractionObject_CreateMembers()
 {
-    BGSAttractionObject_MemberArray.Add(0, "ActorSeesObject", str_R1);
-    BGSAttractionObject_MemberArray.Add(0, "Object", str_R2);
-    BGSAttractionObject_MemberArray.Add(2, "Location", str_L1);
-    BGSAttractionObject_MemberArray.Add(3, "iCommanded", str_V1);
+    BGSAttractionObject_MemberArray.Add(0, "ActorSeesObject", "R1");
+    BGSAttractionObject_MemberArray.Add(0, "Object", "R2");
+    BGSAttractionObject_MemberArray.Add(2, "Location", "L1");
+    BGSAttractionObject_MemberArray.Add(3, "iCommanded", "V1");
 }
 }   // namespace ns_BGSAttractionObject_CreateMembers
 
@@ -2315,14 +2307,12 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSBribeNPCEvent_MemberArray;
-extern const char str_R1[];
-extern const char str_V1[];
 
 // Adds the "Actor" and "Gold Value" entries to the list.
 void BGSBribeNPCEvent_CreateMembers()
 {
-    BGSBribeNPCEvent_MemberArray.Add(0, "Actor", str_R1);
-    BGSBribeNPCEvent_MemberArray.Add(3, "Gold Value", str_V1);
+    BGSBribeNPCEvent_MemberArray.Add(0, "Actor", "R1");
+    BGSBribeNPCEvent_MemberArray.Add(3, "Gold Value", "V1");
 }
 }   // namespace ns_BGSBribeNPCEvent_CreateMembers
 
@@ -2347,10 +2337,6 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char str_R1[];
-extern const char str_R2[];
-extern const char str_L1[];
-extern const char str_F1[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -2378,10 +2364,10 @@ extern Unknown_Array BGSCastMagicEvent_MemberArray;
 // Fills the table with the Victim, Attacker, Location and Crime entries.
 void BGSCastMagicEvent_CreateMembers()
 {
-    BGSCastMagicEvent_MemberArray.Add(0, "CastingActor", str_R1);
-    BGSCastMagicEvent_MemberArray.Add(0, "SpellTarget", str_R2);
-    BGSCastMagicEvent_MemberArray.Add(2, "Location", str_L1);
-    BGSCastMagicEvent_MemberArray.Add(1, "SpellForm", str_F1);
+    BGSCastMagicEvent_MemberArray.Add(0, "CastingActor", "R1");
+    BGSCastMagicEvent_MemberArray.Add(0, "SpellTarget", "R2");
+    BGSCastMagicEvent_MemberArray.Add(2, "Location", "L1");
+    BGSCastMagicEvent_MemberArray.Add(1, "SpellForm", "F1");
 }
 }   // namespace ns_BGSCastMagicEvent_CreateMembers
 
@@ -2406,9 +2392,6 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char str_R1[];
-extern const char str_L1[];
-extern const char str_L2[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -2436,9 +2419,9 @@ extern Unknown_Array BGSChangeLocationEvent_MemberArray;
 // Fills the table with the Actor, Old Location and New Location entries.
 void BGSChangeLocationEvent_CreateMembers()
 {
-    BGSChangeLocationEvent_MemberArray.Add(0, "Actor", str_R1);
-    BGSChangeLocationEvent_MemberArray.Add(2, "Old Location", str_L1);
-    BGSChangeLocationEvent_MemberArray.Add(2, "New Location", str_L2);
+    BGSChangeLocationEvent_MemberArray.Add(0, "Actor", "R1");
+    BGSChangeLocationEvent_MemberArray.Add(2, "Old Location", "L1");
+    BGSChangeLocationEvent_MemberArray.Add(2, "New Location", "L2");
 }
 }   // namespace ns_BGSChangeLocationEvent_CreateMembers
 
@@ -2487,12 +2470,11 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSClearLocationEvent_MemberArray;
-extern const char str_L1[];
 
 // Adds the "Location" entry to the list.
 void BGSClearLocationEvent_CreateMembers()
 {
-    BGSClearLocationEvent_MemberArray.Add(2, "Location", str_L1);
+    BGSClearLocationEvent_MemberArray.Add(2, "Location", "L1");
 }
 }   // namespace ns_BGSClearLocationEvent_CreateMembers
 
@@ -2517,9 +2499,6 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char str_R1[];
-extern const char str_L1[];
-extern const char str_O1[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -2547,9 +2526,9 @@ extern Unknown_Array BGSCraftItemEvent_MemberArray;
 // Fills the table with the Actor, Old Location and New Location entries.
 void BGSCraftItemEvent_CreateMembers()
 {
-    BGSCraftItemEvent_MemberArray.Add(0, "Workbench", str_R1);
-    BGSCraftItemEvent_MemberArray.Add(2, "BenchLocation", str_L1);
-    BGSCraftItemEvent_MemberArray.Add(1, "CreatedObject", str_O1);
+    BGSCraftItemEvent_MemberArray.Add(0, "Workbench", "R1");
+    BGSCraftItemEvent_MemberArray.Add(2, "BenchLocation", "L1");
+    BGSCraftItemEvent_MemberArray.Add(1, "CreatedObject", "O1");
 }
 }   // namespace ns_BGSCraftItemEvent_CreateMembers
 
@@ -2598,12 +2577,11 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSCureEvent_MemberArray;
-extern const char str_F1[];
 
 // Adds the "Infection" entry to the list.
 void BGSCureEvent_CreateMembers()
 {
-    BGSCureEvent_MemberArray.Add(1, "Infection", str_F1);
+    BGSCureEvent_MemberArray.Add(1, "Infection", "F1");
 }
 }   // namespace ns_BGSCureEvent_CreateMembers
 
@@ -2709,16 +2687,13 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSDiscoverDeadBodyEvent_MemberArray;
-extern const char str_R1[];
-extern const char str_R2[];
-extern const char str_L1[];
 
 // Fills the table of entries.
 void BGSDiscoverDeadBodyEvent_CreateMembers()
 {
-    BGSDiscoverDeadBodyEvent_MemberArray.Add(0, "Actor", str_R1);
-    BGSDiscoverDeadBodyEvent_MemberArray.Add(0, "Dead Actor", str_R2);
-    BGSDiscoverDeadBodyEvent_MemberArray.Add(2, "Location", str_L1);
+    BGSDiscoverDeadBodyEvent_MemberArray.Add(0, "Actor", "R1");
+    BGSDiscoverDeadBodyEvent_MemberArray.Add(0, "Dead Actor", "R2");
+    BGSDiscoverDeadBodyEvent_MemberArray.Add(2, "Location", "L1");
 }
 }   // namespace ns_BGSDiscoverDeadBodyEvent_CreateMembers
 
@@ -2798,14 +2773,12 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSHackTerminal_MemberArray;
-extern const char str_R1[];
-extern const char str_V1[];
 
 // Adds the "Computer" and "Success" entries to the list.
 void BGSHackTerminal_CreateMembers()
 {
-    BGSHackTerminal_MemberArray.Add(0, "Computer", str_R1);
-    BGSHackTerminal_MemberArray.Add(3, "Success", str_V1);
+    BGSHackTerminal_MemberArray.Add(0, "Computer", "R1");
+    BGSHackTerminal_MemberArray.Add(3, "Success", "V1");
 }
 }   // namespace ns_BGSHackTerminal_CreateMembers
 
@@ -2910,12 +2883,11 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSIncreaseLevelEvent_MemberArray;
-extern const char str_V1[];
 
 // Adds the "New Level" entry to the list.
 void BGSIncreaseLevelEvent_CreateMembers()
 {
-    BGSIncreaseLevelEvent_MemberArray.Add(3, "New Level", str_V1);
+    BGSIncreaseLevelEvent_MemberArray.Add(3, "New Level", "V1");
 }
 }   // namespace ns_BGSIncreaseLevelEvent_CreateMembers
 
@@ -2964,14 +2936,12 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSInfectionEvent_MemberArray;
-extern const char str_R1[];
-extern const char str_F1[];
 
 // Adds the "Transmitting Actor" and "Infection" entries to the list.
 void BGSInfectionEvent_CreateMembers()
 {
-    BGSInfectionEvent_MemberArray.Add(0, "Transmitting Actor", str_R1);
-    BGSInfectionEvent_MemberArray.Add(1, "Infection", str_F1);
+    BGSInfectionEvent_MemberArray.Add(0, "Transmitting Actor", "R1");
+    BGSInfectionEvent_MemberArray.Add(1, "Infection", "F1");
 }
 }   // namespace ns_BGSInfectionEvent_CreateMembers
 
@@ -3051,14 +3021,12 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSIronSights_MemberArray;
-extern const char str_R1[];
-extern const char str_F1[];
 
 // Adds the "Actor in IronSights" and "Weapon Aimed" entries to the list.
 void BGSIronSights_CreateMembers()
 {
-    BGSIronSights_MemberArray.Add(0, "Actor in IronSights", str_R1);
-    BGSIronSights_MemberArray.Add(1, "Weapon Aimed", str_F1);
+    BGSIronSights_MemberArray.Add(0, "Actor in IronSights", "R1");
+    BGSIronSights_MemberArray.Add(1, "Weapon Aimed", "F1");
 }
 }   // namespace ns_BGSIronSights_CreateMembers
 
@@ -3107,12 +3075,11 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSLocationLoadedStoryEvent_MemberArray;
-extern const char str_L1[];
 
 // Adds the "Location" entry to the list.
 void BGSLocationLoadedStoryEvent_CreateMembers()
 {
-    BGSLocationLoadedStoryEvent_MemberArray.Add(2, "Location", str_L1);
+    BGSLocationLoadedStoryEvent_MemberArray.Add(2, "Location", "L1");
 }
 }   // namespace ns_BGSLocationLoadedStoryEvent_CreateMembers
 
@@ -3161,14 +3128,12 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSNewVoicePowerEvent_MemberArray;
-extern const char str_R1[];
-extern const char str_F1[];
 
 // Adds the "Actor" and "Voice Power" entries to the list.
 void BGSNewVoicePowerEvent_CreateMembers()
 {
-    BGSNewVoicePowerEvent_MemberArray.Add(0, "Actor", str_R1);
-    BGSNewVoicePowerEvent_MemberArray.Add(1, "Voice Power", str_F1);
+    BGSNewVoicePowerEvent_MemberArray.Add(0, "Actor", "R1");
+    BGSNewVoicePowerEvent_MemberArray.Add(1, "Voice Power", "F1");
 }
 }   // namespace ns_BGSNewVoicePowerEvent_CreateMembers
 
@@ -3193,10 +3158,6 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char str_R1[];
-extern const char str_R2[];
-extern const char str_F1[];
-extern const char str_V1[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -3224,10 +3185,10 @@ extern Unknown_Array BGSPayFine_MemberArray;
 // Fills the table with the Victim, Attacker, Location and Crime entries.
 void BGSPayFine_CreateMembers()
 {
-    BGSPayFine_MemberArray.Add(0, "hCriminal", str_R1);
-    BGSPayFine_MemberArray.Add(0, "hGuard", str_R2);
-    BGSPayFine_MemberArray.Add(1, "pCrimeGroup", str_F1);
-    BGSPayFine_MemberArray.Add(3, "Crime Gold", str_V1);
+    BGSPayFine_MemberArray.Add(0, "hCriminal", "R1");
+    BGSPayFine_MemberArray.Add(0, "hGuard", "R2");
+    BGSPayFine_MemberArray.Add(1, "pCrimeGroup", "F1");
+    BGSPayFine_MemberArray.Add(3, "Crime Gold", "V1");
 }
 }   // namespace ns_BGSPayFine_CreateMembers
 
@@ -3277,16 +3238,13 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSPickLockEvent_MemberArray;
-extern const char str_R1[];
-extern const char str_R2[];
-extern const char str_V1[];
 
 // Fills the table of entries.
 void BGSPickLockEvent_CreateMembers()
 {
-    BGSPickLockEvent_MemberArray.Add(0, "Actor", str_R1);
-    BGSPickLockEvent_MemberArray.Add(0, "Lock Object", str_R2);
-    BGSPickLockEvent_MemberArray.Add(3, "Is Crime", str_V1);
+    BGSPickLockEvent_MemberArray.Add(0, "Actor", "R1");
+    BGSPickLockEvent_MemberArray.Add(0, "Lock Object", "R2");
+    BGSPickLockEvent_MemberArray.Add(3, "Is Crime", "V1");
 }
 }   // namespace ns_BGSPickLockEvent_CreateMembers
 
@@ -3335,14 +3293,12 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSPickPocket_MemberArray;
-extern const char str_R1[];
-extern const char str_V1[];
 
 // Adds the "Target" and "Success" entries to the list.
 void BGSPickPocket_CreateMembers()
 {
-    BGSPickPocket_MemberArray.Add(0, "Target", str_R1);
-    BGSPickPocket_MemberArray.Add(3, "Success", str_V1);
+    BGSPickPocket_MemberArray.Add(0, "Target", "R1");
+    BGSPickPocket_MemberArray.Add(3, "Success", "V1");
 }
 }   // namespace ns_BGSPickPocket_CreateMembers
 
@@ -3398,10 +3354,6 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char str_R1[];
-extern const char str_R2[];
-extern const char str_V1[];
-extern const char str_V2[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -3429,10 +3381,10 @@ extern Unknown_Array BGSRelationshipChangeRankEvent_MemberArray;
 // Fills the table with the Victim, Attacker, Location and Crime entries.
 void BGSRelationshipChangeRankEvent_CreateMembers()
 {
-    BGSRelationshipChangeRankEvent_MemberArray.Add(0, "NPC 1", str_R1);
-    BGSRelationshipChangeRankEvent_MemberArray.Add(0, "NPC 2", str_R2);
-    BGSRelationshipChangeRankEvent_MemberArray.Add(3, "Old Relationship", str_V1);
-    BGSRelationshipChangeRankEvent_MemberArray.Add(3, "New Relationship", str_V2);
+    BGSRelationshipChangeRankEvent_MemberArray.Add(0, "NPC 1", "R1");
+    BGSRelationshipChangeRankEvent_MemberArray.Add(0, "NPC 2", "R2");
+    BGSRelationshipChangeRankEvent_MemberArray.Add(3, "Old Relationship", "V1");
+    BGSRelationshipChangeRankEvent_MemberArray.Add(3, "New Relationship", "V2");
 }
 }   // namespace ns_BGSRelationshipChangeRankEvent_CreateMembers
 
@@ -3481,12 +3433,11 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSStartQuestEvent_MemberArray;
-extern const char str_Q1[];
 
 // Adds the "Quest" entry to the list.
 void BGSStartQuestEvent_CreateMembers()
 {
-    BGSStartQuestEvent_MemberArray.Add(1, "Quest", str_Q1);
+    BGSStartQuestEvent_MemberArray.Add(1, "Quest", "Q1");
 }
 }   // namespace ns_BGSStartQuestEvent_CreateMembers
 
@@ -3511,10 +3462,6 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char str_R1[];
-extern const char str_R2[];
-extern const char str_L1[];
-extern const char str_V1[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -3542,10 +3489,10 @@ extern Unknown_Array BGSTrespassEvent_MemberArray;
 // Fills the table with the Victim, Attacker, Location and Crime entries.
 void BGSTrespassEvent_CreateMembers()
 {
-    BGSTrespassEvent_MemberArray.Add(0, "Victim", str_R1);
-    BGSTrespassEvent_MemberArray.Add(0, "Trespasser", str_R2);
-    BGSTrespassEvent_MemberArray.Add(2, "Location", str_L1);
-    BGSTrespassEvent_MemberArray.Add(3, "Crime", str_V1);
+    BGSTrespassEvent_MemberArray.Add(0, "Victim", "R1");
+    BGSTrespassEvent_MemberArray.Add(0, "Trespasser", "R2");
+    BGSTrespassEvent_MemberArray.Add(2, "Location", "L1");
+    BGSTrespassEvent_MemberArray.Add(3, "Crime", "V1");
 }
 }   // namespace ns_BGSTrespassEvent_CreateMembers
 

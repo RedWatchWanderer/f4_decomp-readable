@@ -3737,10 +3737,6 @@ extern "C"
 }
 
 extern BSFixedString sEmptyStateNameC_BSScriptInternalVirtualMachine;
-extern const char str_Function_s_in_the_empty_state_on_type_s[];
-extern const char str_Function_s_in_state_s_on_type_s_does_not[];
-extern const char str_Type_s_does_not_exist_Function_s_in_the[];
-extern const char str_Type_s_does_not_exist_Function_s_in_stat[];
 
 // src: PC_PDB_2019
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
@@ -4026,9 +4022,9 @@ namespace BSScript
                     {
                         char sbuffer[1024];
                         if (sstateFixed == sEmptyStateNameC_BSScriptInternalVirtualMachine)
-                            FormatTextBuffer(sbuffer, sizeof(sbuffer), str_Function_s_in_the_empty_state_on_type_s, asFunctionName, asObjectName);
+                            FormatTextBuffer(sbuffer, sizeof(sbuffer), "Function %s in the empty state on type %s does not exist. Function will not be flagged as callable from tasklets.", asFunctionName, asObjectName);
                         else
-                            FormatTextBuffer(sbuffer, sizeof(sbuffer), str_Function_s_in_state_s_on_type_s_does_not, asFunctionName,
+                            FormatTextBuffer(sbuffer, sizeof(sbuffer), "Function %s in state %s on type %s does not exist. Function will not be flagged as callable from tasklets.", asFunctionName,
                                              asStateName, asObjectName);
                         rkErrorLogger.PostError(sbuffer, ErrorLogger::Error);
                     }
@@ -4039,9 +4035,9 @@ namespace BSScript
                 {
                     char sbuffer[1024];
                     if (sstateFixed == sEmptyStateNameC_BSScriptInternalVirtualMachine)
-                        FormatTextBuffer(sbuffer, sizeof(sbuffer), str_Type_s_does_not_exist_Function_s_in_the, asObjectName, asFunctionName);
+                        FormatTextBuffer(sbuffer, sizeof(sbuffer), "Type %s does not exist. Function %s in the empty state will not be flagged as callable from tasklets.", asObjectName, asFunctionName);
                     else
-                        FormatTextBuffer(sbuffer, sizeof(sbuffer), str_Type_s_does_not_exist_Function_s_in_stat, asObjectName,
+                        FormatTextBuffer(sbuffer, sizeof(sbuffer), "Type %s does not exist. Function %s in state %s will not be flagged as callable from tasklets.", asObjectName,
                                          asFunctionName, asStateName);
                     rkErrorLogger.PostError(sbuffer, ErrorLogger::Error);
                 }
@@ -4478,14 +4474,13 @@ extern __declspec(thread) unsigned int etMemContextS;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 void atexit_BSFixedString_QEmptyString_empty();
-extern const char str_empty[];
 inline void* operator new(size_t, BSFixedString* p) throw() { return p; }
 inline const BSFixedString& BSShaderDataEmptyPath() throw()
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -4493,7 +4488,6 @@ inline const BSFixedString& BSShaderDataEmptyPath() throw()
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
-extern const char str_Property_s_on_object_s_is_write_only_can[];
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -4761,7 +4755,7 @@ bool BSScript::Internal::VirtualMachine::GetPropertyValue(
         else if (kpropInfo.mode == 2)
         {
             char serrorText[1024];
-            FormatTextBuffer(serrorText, sizeof(serrorText), str_Property_s_on_object_s_is_write_only_can, asPropName,
+            FormatTextBuffer(serrorText, sizeof(serrorText), "Property %s on object %s is write-only, cannot obtain a value.", asPropName,
                 pobjType.pPtr->name.QString());
             errorLogger.PostError(serrorText, ErrorLogger::kError);
         }
@@ -7047,14 +7041,7 @@ namespace ns_BSScript_Internal_VirtualMachine_InitObjectProperties {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-extern const char str_s_does_not_have_a_property_named_s_prope;
-extern const char str_Property_s_on_object_s_is_read_only_prop;
-extern const char str_The_type_of_property_s_on_object_s_does;
-extern const char str_error_Cannot_set_property_s_on_object_s;
-extern const char str_error_Unable_to_call_the_setter_for_prop;
-extern const char str_warning_stack_id_u_already_used_checking;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty();
 
 int BSsprintf(char* buffer, uint64_t size, const char* format, ...);
@@ -7086,7 +7073,7 @@ inline const BSFixedString& BSFixedString::QEmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(&str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(&atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -7741,7 +7728,7 @@ inline void BSScript::Internal::VirtualMachine::CreateStack(Stack::StackType eSt
     while (kAllRunningStacks.GetAt(uiNextStackID, spExisting))
     {
         char swarningText[1024];
-        BSsprintf(swarningText, sizeof(swarningText), &str_warning_stack_id_u_already_used_checking, uiNextStackID);
+        BSsprintf(swarningText, sizeof(swarningText), "warning: stack id %u already used - checking next one", uiNextStackID);
         rkErrorLogger.PostError(swarningText, ErrorLogger::kError);
         ++uiNextStackID;
     }
@@ -7778,7 +7765,7 @@ bool BSScript::Internal::VirtualMachine::InitObjectProperties(const BSTSmartPoin
                 char swarningText[1024];
                 const char* pPropStr = spropName.QString();
                 const char* pObjStr = pobjType->sName.QString();
-                BSsprintf(swarningText, sizeof(swarningText), &str_s_does_not_have_a_property_named_s_prope, pObjStr, pPropStr);
+                BSsprintf(swarningText, sizeof(swarningText), "%s does not have a property named %s, property skipped.", pObjStr, pPropStr);
                 rkErrorLogger.PostError(swarningText, ErrorLogger::kWarning);
                 arObj->DecrementPropInitCounter();
             }
@@ -7787,7 +7774,7 @@ bool BSScript::Internal::VirtualMachine::InitObjectProperties(const BSTSmartPoin
                 if (kpropInfo.unknown018 == 1)
                 {
                     char swarningText[1024];
-                    BSsprintf(swarningText, sizeof(swarningText), &str_Property_s_on_object_s_is_read_only_prop, spropName.QString(), pobjType->sName.QString());
+                    BSsprintf(swarningText, sizeof(swarningText), "Property %s on object %s is read-only, property skipped.", spropName.QString(), pobjType->sName.QString());
                     rkErrorLogger.PostError(swarningText, ErrorLogger::kWarning);
                     arObj->DecrementPropInitCounter();
                     break;
@@ -7815,7 +7802,7 @@ bool BSScript::Internal::VirtualMachine::InitObjectProperties(const BSTSmartPoin
                 if (!bMatched)
                 {
                     char swarningText[1024];
-                    BSsprintf(swarningText, sizeof(swarningText), &str_The_type_of_property_s_on_object_s_does, spropName.QString(), pobjType->sName.QString());
+                    BSsprintf(swarningText, sizeof(swarningText), "The type of property %s on object %s does not match the passed-in type at creation, property skipped.", spropName.QString(), pobjType->sName.QString());
                     rkErrorLogger.PostError(swarningText, ErrorLogger::kWarning);
                     arObj->DecrementPropInitCounter();
                     break;
@@ -7831,7 +7818,7 @@ bool BSScript::Internal::VirtualMachine::InitObjectProperties(const BSTSmartPoin
                     else
                     {
                         char serrorText[1024];
-                        BSsprintf(serrorText, sizeof(serrorText), &str_error_Cannot_set_property_s_on_object_s, spropName.QString(), pobjType->sName.QString());
+                        BSsprintf(serrorText, sizeof(serrorText), "error: Cannot set property %s on object %s because the object is flagged as invalid, property skipped.", spropName.QString(), pobjType->sName.QString());
                         rkErrorLogger.PostError(serrorText, ErrorLogger::kError);
                         arObj->DecrementPropInitCounter();
                         break;
@@ -7847,7 +7834,7 @@ bool BSScript::Internal::VirtualMachine::InitObjectProperties(const BSTSmartPoin
                     if (!pstack || !QueueFunctionCall(pstack.pPtr, prawQueryInfo))
                     {
                         char swarningText[1024];
-                        BSsprintf(swarningText, sizeof(swarningText), &str_error_Unable_to_call_the_setter_for_prop, spropName.QString(), pobjType->sName.QString());
+                        BSsprintf(swarningText, sizeof(swarningText), "error: Unable to call the setter for property %s on object %s due to stack creation failure or queue full, property skipped.", spropName.QString(), pobjType->sName.QString());
                         rkErrorLogger.PostError(swarningText, ErrorLogger::kError);
                         arObj->DecrementPropInitCounter();
                         CleanUpStack(pstack.pPtr);
@@ -10616,7 +10603,6 @@ public:
     Entry* pEntries;
 };
 
-extern "C" const char str_warning_stack_id_u_already_used_checking[];
 
 namespace BSScript {
 namespace Internal {
@@ -10649,7 +10635,7 @@ void BSScript::Internal::VirtualMachine::CreateStack(Stack::StackType aeType, co
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spstack;
     while (kAllRunningStacks.GetValue(uiNextStackID, spstack) && spstack) {
         char swarningString[1024];
-        FormatTextBuffer(swarningString, 1024, str_warning_stack_id_u_already_used_checking, uiNextStackID);
+        FormatTextBuffer(swarningString, 1024, "warning: stack id %u already used - checking next one", uiNextStackID);
         rkErrorLogger.PostError(swarningString, ErrorLogger::SEVERITY_WARNING);
         ++uiNextStackID;
     }
@@ -13016,7 +13002,6 @@ extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable[]
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_305d2cc5_vftable[];   // CachedErrorMessageImpl<lambda>: the struct could not be created
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_313bb608_vftable[];   // CachedErrorMessageImpl<lambda>: the handle is already in use
 
-extern const char str_Unable_to_load_struct_table_entry_from_s[];         // the read failure text
 
 // the message lambdas: each captures the struct handle
 struct StructHandleLambda
@@ -13217,7 +13202,7 @@ namespace BSScript
                     }
                 }
                 else
-                    PostError(TextMessage(str_Unable_to_load_struct_table_entry_from_s), ErrorLogger::kError);
+                    PostError(TextMessage("Unable to load struct table entry from save game"), ErrorLogger::kError);
             }
             return bResult;
         }
@@ -13859,12 +13844,11 @@ __declspec(noalias) const BSTSmartPointer<BSScript::Array, BSTSmartPointerIntrus
 
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiBufferSize, const char* apFormat, ...);
 
-extern const char str_empty[];   // ""
 
 // the engine's shared empty string
 inline const BSFixedString& BSShaderDataEmptyPath()
 {
-    static BSFixedString empty(str_empty);
+    static BSFixedString empty("");
     return empty;
 }
 
@@ -15860,7 +15844,6 @@ public:
 }
 }
 
-extern const char str_Failed_to_read_function_call_return_mess[];
 
 bool BSScript::Internal::VirtualMachine::LoadFuncMsgQueue(const BSStorage& akStorage, bool& arbDataValid)
 {
@@ -15880,7 +15863,7 @@ bool BSScript::Internal::VirtualMachine::LoadFuncMsgQueue(const BSStorage& akSto
                 kOverflowFuncMsgArray.Add(kcurMsg);
             ++uiWaitingFunctionMessages;
         } else {
-            TraceErrorSlot(CachedErrorMessageImpl<const char*>(str_Failed_to_read_function_call_return_mess), 2);
+            TraceErrorSlot(CachedErrorMessageImpl<const char*>("Failed to read function call/return message from save game"), 2);
             arbDataValid = false;
         }
     }
@@ -16849,7 +16832,6 @@ struct BSStorage {
 };
 extern int BSStorage_Write_unsigned_int64(BSStorage *, unsigned __int64);
 extern int FormatTextBuffer(char *, size_t, const char *, ...);
-extern const char str_Failed_to_write_script_s_attached_to_s_t[];
 extern __declspec(thread) unsigned etMemContextS;
 
 struct ScopedMemoryContext {
@@ -16954,7 +16936,7 @@ void WriteSingleObjectFunctor::WriteObjectToDisk(const Object *apObj) {
       BSFixedString sobjectAttachedTo;
       rkHandlePolicy.methods->ConvertHandleToString(&rkHandlePolicy, handle,
                                                     sobjectAttachedTo);
-      FormatTextBuffer(serrorText, sizeof(serrorText), str_Failed_to_write_script_s_attached_to_s_t,
+      FormatTextBuffer(serrorText, sizeof(serrorText), "Failed to write script %s attached to %s to save game",
                        sobjTypeName.QString(), sobjectAttachedTo.QString());
       const VirtualMachine &vm = rkVM;
       CachedErrorMessageImpl<char *> msg(serrorText);

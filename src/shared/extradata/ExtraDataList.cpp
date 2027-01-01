@@ -2784,7 +2784,6 @@ extern "C" {
     extern char MemoryManager_Instance_cbuffer[];
     extern unsigned int MemoryManager_Instance_uiinitFence;
     extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;
-    extern char str_empty[];
     void atexit_BSFixedStringCS_QEmptyString_empty();
     int atexit(void (*fn)());
     void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
@@ -2842,7 +2841,7 @@ void ExtraDataList::SetTextData(BGSMessage* apDisplayNameText, TESQuest* apOwner
     } else {
         if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {
             BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-            BSFixedStringCS_QEmptyString_empty.BSFixedStringCS::BSFixedStringCS(str_empty);
+            BSFixedStringCS_QEmptyString_empty.BSFixedStringCS::BSFixedStringCS("");
             atexit(atexit_BSFixedStringCS_QEmptyString_empty);
         }
         ExtraTextDisplayData* p = (ExtraTextDisplayData*)existing;
@@ -4845,7 +4844,6 @@ void BGSLocalizedString_ctor_char(void* string, const char* text);
 int atexit_atonexit(void (*callback)());
 void atexit_BGSLocalizedString_QEmptyString_empty();
 
-extern const char str_empty[];
 extern const char* BGSLocalizedString_QEmptyString_empty;
 extern uint32_t BGSLocalizedString_QEmptyString_local_static_guard;
 }
@@ -4864,7 +4862,7 @@ const char* const* GetFormStringOrDefault(void* form)
 
     if ((BGSLocalizedString_QEmptyString_local_static_guard & 1) == 0) {
         BGSLocalizedString_QEmptyString_local_static_guard |= 1;
-        BGSLocalizedString_ctor_char(&BGSLocalizedString_QEmptyString_empty, str_empty);
+        BGSLocalizedString_ctor_char(&BGSLocalizedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BGSLocalizedString_QEmptyString_empty);
     }
     return &BGSLocalizedString_QEmptyString_empty;
@@ -11099,7 +11097,6 @@ namespace ns_ExtraDataList_SetSavedHavokData {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern char str_SetSavedHavokData_is_being_called_when_t;
 
 struct ScopedMemoryContext
 {
@@ -11154,7 +11151,7 @@ void ExtraDataList::SetSavedHavokData(const uint64_t* arBuffer)
         BSExtraData* extra = GetByType(0x3c);
         if (extra)
         {
-            SaveGameWarning_char(&str_SetSavedHavokData_is_being_called_when_t);
+            SaveGameWarning_char("SetSavedHavokData() is being called when there is already saved havok data.");
             ExtraSavedHavokData_DeleteBuffer(extra);
         }
         else

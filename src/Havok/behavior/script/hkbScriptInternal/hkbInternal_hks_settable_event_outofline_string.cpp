@@ -271,7 +271,6 @@ extern int hksi_luaL_error(lua_State*, const char*, ...);
 
 }
 
-extern "C" const char str_loop_in_settable[];
 
 namespace hkbInternal {
 namespace hks {
@@ -347,7 +346,7 @@ void settable_event_outofline_string(
         hkbInternal::hks::vm_call_internal(s, reinterpret_cast<void*>(3), 0, PC);
     } else {
         if (!counter)
-            hkbInternal::hksi_luaL_error(s, str_loop_in_settable);
+            hkbInternal::hksi_luaL_error(s, "loop in settable");
         if (methodType == hkbInternal::hks::Table && !hkbInternal::hks::asTable(res)->m_meta)
             hkbInternal::hks::asTable(res)->insertString(s, key, value);
         else if (methodType == hkbInternal::hks::Structure &&

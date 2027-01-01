@@ -46,7 +46,6 @@ class hkMonitorStream
 };
 
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream__m_instance;
-extern "C" const char str_Et[]; // the timer end command ("Et")
 
 class hknpShape;
 class hknpShapeCollector;
@@ -415,7 +414,7 @@ __forceinline void hknpShape::castRay(const hknpRayCastQuery &query, const hkTra
         queryContext.m_queryTriangle->removeReference();
         queryContext.m_targetTriangle->removeReference();
     }
-    stream->timerCommand(str_Et);
+    stream->timerCommand("Et");
 }
 
 // src: PC_PDB_2019 (hknpShapeTagPathEntry, 0x20 bytes)

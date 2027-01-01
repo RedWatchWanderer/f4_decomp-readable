@@ -4,8 +4,6 @@
 
 // @f4 0x14245d0e0
 namespace ns_png_write_info_before_PLTE {
-extern const char str_MNG_features_are_not_allowed_in_a_PNG_da[];
-extern const char str_Writing_zero_length_unknown_chunk[];
 
 struct PngStruct
 {
@@ -97,7 +95,7 @@ void png_write_info_before_PLTE(PngStruct* png_ptr, PngInfo* info_ptr) // png_wr
 
         if ((png_ptr->mode & 0x1000u) != 0 && png_ptr->mngFeaturesPermitted != 0)
         {
-            png_warning(png_ptr, str_MNG_features_are_not_allowed_in_a_PNG_da);
+            png_warning(png_ptr, "MNG features are not allowed in a PNG datastream");
             png_ptr->mngFeaturesPermitted = 0;
         }
 
@@ -142,7 +140,7 @@ void png_write_info_before_PLTE(PngStruct* png_ptr, PngInfo* info_ptr) // png_wr
                      (keepUnsafe & 0x10000u) != 0))
                 {
                     if (up->size == 0)
-                        png_warning(png_ptr, str_Writing_zero_length_unknown_chunk);
+                        png_warning(png_ptr, "Writing zero-length unknown chunk");
 
                     png_write_chunk(png_ptr, up->name, up->data, up->size);
                 }
@@ -404,7 +402,6 @@ typedef struct png_struct png_struct;
 
 // png_warning(stream, message) // src: HINTS.txt call graph
 extern void png_warning(png_struct *png_ptr, const char *message);
-extern const char str_Only_compression_method_8_is_supported_b[];  // "Only compression method 8 is supported by PNG"
 
 // png_set_text_compression_method: sets the compression method on a PNG stream. Only method 8
 // (deflate) is valid; anything else goes through png_warning first.
@@ -416,7 +413,7 @@ void png_set_text_compression_method(png_struct *png_ptr, int compression_method
     }
 
     if (compression_method != 8) {
-        png_warning(png_ptr, str_Only_compression_method_8_is_supported_b);
+        png_warning(png_ptr, "Only compression method 8 is supported by PNG");
     }
 
     *(uint32_t *)((uint8_t *)png_ptr + 0x158) |= 0x10000000u;

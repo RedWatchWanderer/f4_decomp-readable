@@ -1498,7 +1498,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptUtils()
 
 // @f4 0x142ad4a70  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptUtils {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptUtils[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1506,7 +1505,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptUtils();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptUtils()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptUtils, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptUtils, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptUtils);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptUtils

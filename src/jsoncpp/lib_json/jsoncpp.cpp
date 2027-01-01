@@ -4956,7 +4956,6 @@ StyledWriter* Json_StyledWriter_ctor(StyledWriter* apThis)
 
 // @f4 0x141489a10  jsoncpp/src/lib_json/jsoncpp.cpp:2791
 namespace ns_Json_Value_ctor_jsoncpp {
-extern const wchar_t str_src_lib_json_jsoncpp_cpp[], str_false_2[];
 namespace Json {
 enum ValueType {nullValue, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue};
 class Value {
@@ -4998,7 +4997,7 @@ Value::Value(const Value& other) : type_(other.type_), allocated_(false), commen
         break;
     case arrayValue: case objectValue:
         value_.map_ = new ObjectValues(*other.value_.map_); break;
-    default: _wassert(str_false_2, str_src_lib_json_jsoncpp_cpp, 2818);
+    default: _wassert(L"false", L"src\\lib_json\\jsoncpp.cpp", 2818);
     }
     if (other.comments_) {
         comments_ = new CommentInfo[3];
@@ -6312,8 +6311,6 @@ struct Value
     CommentInfo* owned;
 };
 
-extern const wchar_t str_false_2[];
-extern const wchar_t str_src_lib_json_jsoncpp_cpp[];
 extern void Json_Value_CommentInfo_dtor(void*);
 
 extern "C" void std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(void* data, uint32_t* local, void* second, void* first);
@@ -6353,7 +6350,7 @@ void Json_Value_dtor(Value* value)
         break;
     }
     default:
-        _wassert(str_false_2, str_src_lib_json_jsoncpp_cpp, 0xb20);
+        _wassert(L"false", L"src\\lib_json\\jsoncpp.cpp", 0xb20);
         break;
     }
 
@@ -6468,8 +6465,6 @@ namespace ns_Json_Value_operator_assign {
 // src: PC_PDB_2019 0x14148aae0
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::operator=)
 
-extern wchar_t str_src_lib_json_jsoncpp_cpp[];
-extern wchar_t str_false_2[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -6578,7 +6573,6 @@ namespace ns_Json_Value_operator_eq {
 // src: PC_PDB_2019 0x14148aef0
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::operator==)
 
-extern wchar_t str_src_lib_json_jsoncpp_cpp[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -6613,7 +6607,6 @@ private:
   unsigned long long start_;
   unsigned long long limit_;
 };
-extern wchar_t str_false_2[];
 inline static void decodePrefixedString(bool isPrefixed, char const* prefixed, unsigned* length, char const** value) {
   if (!isPrefixed) {
     *length = unsigned(strlen(prefixed));
@@ -6658,7 +6651,7 @@ bool Value::operator==(const Value& other) const {
     return value_.map_->size() == other.value_.map_->size() &&
            (*value_.map_) == (*other.value_.map_);
   default:
-    if (!(false)) imp_wassert(str_false_2, str_src_lib_json_jsoncpp_cpp, 2978);
+    if (!(false)) imp_wassert(L"false", L"src\\lib_json\\jsoncpp.cpp", 2978);
   }
   return false;
 }
@@ -6726,8 +6719,6 @@ namespace ns_Json_Value_operator_index_uint_jsoncpp {
 
 namespace Json { class Value; }
 extern const Json::Value* Json_Value_nullRef;
-extern wchar_t str_src_lib_json_jsoncpp_cpp[];
-extern wchar_t str_false_oss_str_c_str[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -6840,7 +6831,7 @@ Value& Value::operator[](unsigned int index) {
   if (!(type_ == nullValue || type_ == arrayValue)) {
     std::ostringstream oss;
     oss << "in Json::Value::operator[](ArrayIndex): requires arrayValue";
-    imp_wassert(str_false_oss_str_c_str, str_src_lib_json_jsoncpp_cpp, 3309);
+    imp_wassert(L"false && oss.str().c_str()", L"src\\lib_json\\jsoncpp.cpp", 3309);
     abort();
   }
   if (type_ == nullValue)
@@ -7981,7 +7972,6 @@ namespace ns_Json_Value_operator_lt {
 // src: PC_PDB_2019 0x14148c380
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::operator<)
 
-extern wchar_t str_src_lib_json_jsoncpp_cpp[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -8016,7 +8006,6 @@ private:
   unsigned long long start_;
   unsigned long long limit_;
 };
-extern wchar_t str_false_2[];
 inline static void decodePrefixedString(bool isPrefixed, char const* prefixed, unsigned* length, char const** value) {
   if (!isPrefixed) {
     *length = unsigned(strlen(prefixed));
@@ -8067,7 +8056,7 @@ bool Value::operator<(const Value& other) const {
     return (*value_.map_) < (*other.value_.map_);
   }
   default:
-    if (!(false)) imp_wassert(str_false_2, str_src_lib_json_jsoncpp_cpp, 2928);
+    if (!(false)) imp_wassert(L"false", L"src\\lib_json\\jsoncpp.cpp", 2928);
   }
   return false;
 }
@@ -11075,8 +11064,6 @@ namespace ns_Json_Value_asUInt64 {
 // src: PC_PDB_2019 0x141490db0
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::asUInt64)
 
-extern wchar_t str_src_lib_json_jsoncpp_cpp[];
-extern wchar_t str_false_oss_str_c_str[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -11130,7 +11117,7 @@ Value::UInt64 Value::asUInt64() const {
     if (!(isUInt64())) {
       std::ostringstream oss;
       oss << "LargestInt out of UInt64 range";
-      imp_wassert(str_false_oss_str_c_str, str_src_lib_json_jsoncpp_cpp, 3109);
+      imp_wassert(L"false && oss.str().c_str()", L"src\\lib_json\\jsoncpp.cpp", 3109);
       abort();
     }
     return UInt64(value_.int_);
@@ -11140,7 +11127,7 @@ Value::UInt64 Value::asUInt64() const {
     if (!(InRange(value_.real_, 0, maxUInt64))) {
       std::ostringstream oss;
       oss << "double out of UInt64 range";
-      imp_wassert(str_false_oss_str_c_str, str_src_lib_json_jsoncpp_cpp, 3115);
+      imp_wassert(L"false && oss.str().c_str()", L"src\\lib_json\\jsoncpp.cpp", 3115);
       abort();
     }
     return UInt64(value_.real_);
@@ -11154,7 +11141,7 @@ Value::UInt64 Value::asUInt64() const {
   {
     std::ostringstream oss;
     oss << "Value is not convertible to UInt64.";
-    imp_wassert(str_false_oss_str_c_str, str_src_lib_json_jsoncpp_cpp, 3124);
+    imp_wassert(L"false && oss.str().c_str()", L"src\\lib_json\\jsoncpp.cpp", 3124);
     abort();
   }
 }

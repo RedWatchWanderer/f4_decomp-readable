@@ -82,7 +82,6 @@ extern void hkbRagdollUtils_computeRagdollBalancedCom(hkbPhysicsInterface *, con
                           const hkQsTransformf &, int, int, float, hkVector4f &);
 extern hkVector4f &hkbLuaBase_hkVector4_push(hkbInternal::lua_State *, const hkVector4f &);
 extern const hkVector4f xmm_0000000000000000000000003c75c28f;
-extern const char str_Character_must_have_a_ragdollInterface_c[];
 class hkbLuaUser {
     static int hklua_hkbGetRagdollBalanceErrorModelSpace(hkbInternal::lua_State *L);
 };
@@ -94,7 +93,7 @@ int hkbLuaUser::hklua_hkbGetRagdollBalanceErrorModelSpace(hkbInternal::lua_State
     const hkbContext *context = hkbLuaBase_accessContext(L, options);
     hkbRagdollInterface *ragdoll = context->m_character->m_ragdollInterface;
     hkbGeneratorOutput *output = context->m_character->m_generatorOutput;
-    hkbLuaBase_hklua_error(L, ragdoll != 0, str_Character_must_have_a_ragdollInterface_c);
+    hkbLuaBase_hklua_error(L, ragdoll != 0, "Character must have a ragdollInterface controller for balance error to be calculated.");
     int leftFoot = hkbInternal_lua_tointeger(L, 1);
     int rightFoot = hkbInternal_lua_tointeger(L, 2);
     int upAxis = hkbInternal_lua_tointeger(L, 3);

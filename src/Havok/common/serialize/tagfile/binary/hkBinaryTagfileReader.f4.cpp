@@ -216,7 +216,6 @@ IntReader::IntReader(hkIArchive* archive, int size)
 
 // @f4 0x1417e3910  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:133
 namespace ns_Reader_ctor_hkBinaryTagfileReader {
-extern "C" const char str_empty[];
 
 
 class hkIArchive {
@@ -249,7 +248,7 @@ Obj::Obj(hkStreamReader* sr, void* cont)
     , m_58(0)
 {
     m_38.pushBack(0);
-    m_48.pushBack(str_empty);
+    m_48.pushBack("");
     m_48.pushBack(0);
     m_58 = 2;
 }
@@ -1684,7 +1683,6 @@ public:
     hkDataArrayImpl* m_impl;
     int m_index;
 };
-extern const char str_Tagfile_Binary_hkBinaryTagfileReader_cpp[], str_corrupt_file[];
 namespace {
 class Reader {
 public:
@@ -1781,8 +1779,8 @@ hkDataObject Reader::readObjectTopLevel(hkBinaryTagfile::TagType objectTag,
     default: {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << str_corrupt_file;
-        if (hkError::messageError(0x484994d5, assertBuf, str_Tagfile_Binary_hkBinaryTagfileReader_cpp, 716))
+        ostr << "corrupt file";
+        if (hkError::messageError(0x484994d5, assertBuf, "Tagfile\\Binary\\hkBinaryTagfileReader.cpp", 716))
             __debugbreak();
         break;
     }

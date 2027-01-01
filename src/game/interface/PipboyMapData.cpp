@@ -7901,7 +7901,6 @@ void BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_RemoveFast(vo
 
 // @f4 0x140c2f620  game/interface/PipboyPrimitiveValue.h:159
 namespace ns_PipboyPrimitiveValue_SerialiseString {
-extern unsigned char str_empty[];
 
 void* Json_Value_ctor_StaticString(void* output, void** source);
 void Json_Value_operator_assign(void* object, void* value);
@@ -7921,7 +7920,7 @@ void PipboyPrimitiveValue_SerialiseString(Holder* object, void* arJson)
 {
     Output output;
     void* source = object->value;
-    void* chosen = str_empty;
+    void* chosen = "";
     if (source != nullptr)
         chosen = source;
     void* value = Json_Value_ctor_StaticString(&output, &chosen);
@@ -8018,7 +8017,6 @@ void PipboyPrimitiveValue_unsigned_char_Serialize(Source* source, void* arJson)
 
 // @f4 0x140c2f790  game/interface/PipboyPrimitiveValue.h:127
 namespace ns_PipboyPrimitiveValue_Serialize {
-extern unsigned char str_empty[];
 
 void* Json_Value_ctor_StaticString(void* output, void** source);
 void Json_Value_operator_assign(void* object, void* value);
@@ -8038,7 +8036,7 @@ void PipboyPrimitiveValue_Serialize(Holder* object, void* arJson)
 {
     Output output;
     void* source = object->value;
-    void* chosen = str_empty;
+    void* chosen = "";
     if (source != nullptr)
         chosen = source;
     void* value = Json_Value_ctor_StaticString(&output, &chosen);

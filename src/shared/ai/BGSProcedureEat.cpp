@@ -137,7 +137,6 @@ typedef BSTDerivedCreator<BGSProcedureEat, IProcedure>          ProcedureEatCrea
 
 extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
-extern "C" const char    str_Eat[];
 extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes;
 extern "C" uint64_t      autoRegBGSProcedureEat;
 extern "C" uint32_t      S14_BGSProcedureEat;
@@ -161,7 +160,7 @@ public:
 
 void RegisterProcedureEatFactory() // src: RTTI
 {
-    BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes.Assign( str_Eat );
+    BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes.Assign( "Eat" );
 
     if ( ( S14_BGSProcedureEat & 1 ) == 0 )
     {

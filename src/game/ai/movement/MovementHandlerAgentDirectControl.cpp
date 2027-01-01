@@ -1132,7 +1132,6 @@ extern "C" unsigned int S2_MovementHandlerAgentDirectControl;
 extern "C" void* autoRegisterMovementHandlerAgentDirectControl;
 extern "C" char AutoRegisterFactory_vftable_MovementHandlerAgentDirectControl;
 extern "C" char AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentDirectControl;
-extern "C" char str_Direct_Control;
 extern "C" char atexit_MovementHandlerAgentDirectControl_QClassAgentType_typeString;
 extern "C" char atexit_autoRegisterMovementHandlerAgentDirectControl;
 extern "C" void BSFixedString_ctor_char(void* str, const char* text);
@@ -1149,7 +1148,7 @@ void init_autoRegisterMovementHandlerAgentAngleGain()
 	if ((guard & 1) == 0)
 	{
 		S2_MovementHandlerAgentDirectControl = guard | 1;
-		BSFixedString_ctor_char(&typeString_MovementHandlerAgentDirectControl, &str_Direct_Control);
+		BSFixedString_ctor_char(&typeString_MovementHandlerAgentDirectControl, "Direct Control");
 		atexit_atonexit((void (*)())&atexit_MovementHandlerAgentDirectControl_QClassAgentType_typeString);
 	}
 

@@ -5091,7 +5091,6 @@ inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecreme
 
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 
-extern const char str_4u_s_02f[];
 
 struct Node
 {
@@ -5137,7 +5136,7 @@ int Logger2::BGSBtrDB_OutputModelInfoFunctor_operator_call(void* unused, Outer**
     if ((uint32_t)node->refCount > threshold)
     {
         const char* name = BSFixedString_QString(node->name);
-        FormatTextBuffer(text, 0x184, str_4u_s_02f, node->refCount, name ? name : "unnamed node", (double)node->value);
+        FormatTextBuffer(text, 0x184, "\t%4u\t%s\t%.02f\r\n", node->refCount, name ? name : "unnamed node", (double)node->value);
         if (target)
             NiBinaryStream_PutS(target, text);
     }

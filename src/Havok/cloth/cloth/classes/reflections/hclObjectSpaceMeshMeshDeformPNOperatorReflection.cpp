@@ -890,10 +890,8 @@ void init_hclObjectSpaceMeshMeshDeformPNOperatorClass()
 // @f4 0x142b0ce70  Havok/cloth/cloth/classes/reflections/hclObjectSpaceMeshMeshDeformPNOperatorReflection.cpp:104
 uint64_t getVtablehclObjectSpaceMeshMeshDeformPNOperator(uint64_t, uint64_t, uint64_t, uint64_t);
 
-extern unsigned char str_hclObjectSpaceMeshMeshDeformPNOperator[];
 extern uint64_t hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo_m_size;
 extern uint64_t hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo;
-extern unsigned char str_hclObjectSpaceMeshMeshDeformPNOperator_2[];
 extern uint64_t hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo_m_vtable;
 extern uint64_t hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo_m_scopedName;
 extern unsigned char finishLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator[];
@@ -905,9 +903,9 @@ uint64_t init_hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo(uint64_t arg1, uint
 {
     const uint64_t value1 = getVtablehclObjectSpaceMeshMeshDeformPNOperator(arg1, arg2, arg3, arg4);
     hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo_m_size = 0xc8;
-    hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo = reinterpret_cast<uintptr_t>(str_hclObjectSpaceMeshMeshDeformPNOperator);
+    hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo = reinterpret_cast<uintptr_t>("hclObjectSpaceMeshMeshDeformPNOperator");
     hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo_m_vtable = value1;
-    hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo_m_scopedName = reinterpret_cast<uintptr_t>(str_hclObjectSpaceMeshMeshDeformPNOperator_2);
+    hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo_m_scopedName = reinterpret_cast<uintptr_t>("!hclObjectSpaceMeshMeshDeformPNOperator");
     hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo_m_finishLoadedObjectFunction = reinterpret_cast<uintptr_t>(finishLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator);
     hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo_m_cleanupLoadedObjectFunction = reinterpret_cast<uintptr_t>(cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator);
     return value1;

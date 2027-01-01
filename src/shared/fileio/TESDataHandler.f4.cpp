@@ -1209,7 +1209,6 @@ namespace ns_TESDataHandler_RunCellEditorIDLookUp {
 // "center on cell" list: first the lines of COCInfo.dat beside the exe, else (or also
 // when asked) the editor IDs of every cell record found in the plugin files.
 
-extern const char str_empty[];
 
 class FixedStringBuffer260
 {
@@ -1219,7 +1218,7 @@ public:
     uint32_t length;
 
     FixedStringBuffer260() : text(0), length(0) {}
-    const char* c_str() const { return text ? text : str_empty; }
+    const char* c_str() const { return text ? text : ""; }
 };
 
 int FormatFixedString260(FixedStringBuffer260* out, const char* format, ...);
@@ -5654,7 +5653,6 @@ void TESDataHandler::CollectFiles(Unknown_Names& arFileA, bool abMasterOnly, boo
 
 // @f4 0x14011d180  shared/fileio/TESDataHandler.cpp:11509
 namespace ns_TESDataHandler_RegisterBaseArchivesForFile {
-extern const char str_empty[];
 class BSFixedString {
 public:
     const char *data;
@@ -5900,7 +5898,6 @@ private:
 };
 
 extern StartsEnabledQuestTable StartsEnabledQuestsMap_at_8;
-extern const char str_empty_2[];
 
 namespace {
 
@@ -5911,7 +5908,7 @@ void LoadInStartsEnabledQuestsForFile(TESFile* apFile)
     if (apFile)
         BSsprintf(pfile, sizeof(pfile), apFile->m_Filename);
 
-    char* extension = BSstristr(pfile, str_empty_2);
+    char* extension = BSstristr(pfile, ".");
     if (extension)
         *extension = '\0';
 
@@ -6005,7 +6002,6 @@ public:
 };
 
 extern "C" TESForm* TESForm_GetFormByEditorID_char(const char* apEditorID);
-extern "C" const char str_empty;
 
 namespace
 {
@@ -6022,7 +6018,7 @@ namespace
         BSStringT<char, 260, FixedLengthMemoryManagementPol> datFile;
         datFile.SPrintF("%sCOCInfo.dat", path);
 
-        BSFile file(datFile.pData ? datFile.pData : &str_empty, NiFile::READ_ONLY, 0x2800, false);
+        BSFile file(datFile.pData ? datFile.pData : "", NiFile::READ_ONLY, 0x2800, false);
         if (file.Open(false, false))
         {
             bFound = true;

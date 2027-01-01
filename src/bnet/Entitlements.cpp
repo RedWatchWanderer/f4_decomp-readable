@@ -385,7 +385,6 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 }   // namespace ns_bnet_Entitlements_SearchRequest_scalar_deleting_dtor
 
 // @f4 0x1426cbe20
-extern const char str_empty[]; // ""
 
 // The request: its name and arguments.
 struct Request
@@ -406,7 +405,7 @@ void bnet_Entitlements_ConvertPlatformId(void* a, void* b, void** out, void* d)
     request.name = "ConvertEntitlement-PlatformId";
     request.a = a;
     request.d = d;
-    bnet_ConversionUtil_ConvertIntegerT_operator_call(&request, str_empty, b, NULL);
+    bnet_ConversionUtil_ConvertIntegerT_operator_call(&request, "", b, NULL);
 }
 
 // @f4 0x1426cc240

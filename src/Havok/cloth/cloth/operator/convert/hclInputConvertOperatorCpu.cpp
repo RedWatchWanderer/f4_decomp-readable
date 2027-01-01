@@ -136,7 +136,6 @@ void hclInputConvertOperator_getTransformSetUsage(hclInputConvertOperator* objec
 // @f4 0x141ec08d0  Havok/cloth/cloth/operator/convert/hclInputConvertOperatorCpu.cpp:97
 namespace ns_hclInputConvertOperator_executeCpu {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
     struct TimerCommand {
         const char *m_command;
@@ -292,7 +291,7 @@ void hclInputConvertOperator::executeCpu(const hclBuffer &userBuffer, const hclB
             break;
         }
     }
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hclInputConvertOperator_executeCpu
 

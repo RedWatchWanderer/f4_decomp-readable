@@ -170,7 +170,6 @@ unsigned __int64 bnet_GlobalInfo_GetProduct()
 }
 
 // @f4 0x14264bc50
-extern char str_empty;
 
 class BGSProcedureRangeExecState
 {
@@ -180,7 +179,7 @@ public:
 
 const void* BGSProcedureRangeExecState::bnet_GlobalInfo_GetServerToken() const
 {
-    return &str_empty;
+    return "";
 }
 
 // @f4 0x14264bc60

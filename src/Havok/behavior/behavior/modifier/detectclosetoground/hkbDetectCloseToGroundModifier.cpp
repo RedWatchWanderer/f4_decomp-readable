@@ -271,10 +271,6 @@ struct Resolver
     int16_t animBoneIndexField;
 };
 
-extern const char str_boneIndex[];
-extern const char str_animBoneIndex[];
-extern uint8_t str_You_must_specify_a_valid_bone_index_for;
-extern uint8_t str_You_cannot_specify_both_a_ragdoll_bone_a;
 
 void* hkbVariableBindingSet_findBindingByMemberPath(void* holder, const char* name);
 void hkStringPtr_operator_assign_char(void*,const char*);
@@ -283,15 +279,15 @@ bool hkbDetectCloseToGroundModifier_isValid(Resolver* object, void* unused, void
 {
     void* holder = object->holder;
     bool hasBone = object->boneIndexField >= 0
-        || (holder != 0 && hkbVariableBindingSet_findBindingByMemberPath(holder, str_boneIndex) != 0);
+        || (holder != 0 && hkbVariableBindingSet_findBindingByMemberPath(holder, "boneIndex") != 0);
     bool hasAnimBone = object->animBoneIndexField >= 0
-        || (holder != 0 && hkbVariableBindingSet_findBindingByMemberPath(holder, str_animBoneIndex) != 0);
+        || (holder != 0 && hkbVariableBindingSet_findBindingByMemberPath(holder, "animBoneIndex") != 0);
 
     if (!hasBone)
     {
         if (!hasAnimBone)
         {
-            hkStringPtr_operator_assign_char(target, (const char*)&str_You_must_specify_a_valid_bone_index_for);
+            hkStringPtr_operator_assign_char(target, "You must specify a valid bone index for detecting the ground.");
             return false;
         }
     }
@@ -299,7 +295,7 @@ bool hkbDetectCloseToGroundModifier_isValid(Resolver* object, void* unused, void
     {
         if (hasAnimBone)
         {
-            hkStringPtr_operator_assign_char(target, (const char*)&str_You_cannot_specify_both_a_ragdoll_bone_a);
+            hkStringPtr_operator_assign_char(target, "You cannot specify both a ragdoll bone and an animation bone for detecting the ground.");
             return false;
         }
     }

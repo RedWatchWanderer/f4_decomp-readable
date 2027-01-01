@@ -1556,7 +1556,6 @@ extern "C" int atexit(void (*callback)());
 
 extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
 extern char BSFixedStringCS_QEmptyString_empty[];
-extern char str_empty[];
 
 struct BGSPerk {
     uint8_t pad[0x60];
@@ -1584,7 +1583,7 @@ void BGSPerk::BGSPerk_ClearData()
     TESCondition_ClearAllConditionItems(&PerkConditions);
     if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {
         BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-        BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, str_empty);
+        BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, "");
         atexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }
     BSFixedStringCS_operator_assign(&SWFFile, BSFixedStringCS_QEmptyString_empty);

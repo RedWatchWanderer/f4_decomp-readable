@@ -38,7 +38,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESWordOfPowerBindings()
 
 // @f4 0x142add480  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESWordOfPowerBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -46,7 +45,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESWordOfPowerBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESWordOfPowerBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings
@@ -83,7 +82,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESWordOfPowerBindings()
 
 // @f4 0x142add510  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -91,7 +89,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBin
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings

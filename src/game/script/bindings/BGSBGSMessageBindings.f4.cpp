@@ -196,9 +196,6 @@ public:
 namespace SendHUDMessage { void ShowHUDMessage(const char* text, const char* title, bool first, bool second); }
 
 // Empty string literal; the message for the error log; the default button caption; the reference for a button condition; the menu manager instance.
-extern const char str_empty[];
-extern const char str_contains_an_invalid_message_format_strin[];
-extern const char str_empty_11[];
 extern const char* sOk_uValue_str;
 extern TESObjectREFR* pPlayer_2;
 extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
@@ -232,11 +229,11 @@ bool latentMem_Message_Show(BSScript::IVirtualMachine* apVM, unsigned int auiSta
         BSString messtext;
         messtext.SPrintF(smessage.QString(), (double)arg1, (double)arg2, (double)arg3, (double)arg4, (double)arg5, (double)arg6, (double)arg7, (double)arg8, (double)arg9);
         char* text = messtext.data;   // Q14: the formatted text, kept for the bytes (the PDB lists no such local)
-        smessage = text ? text : str_empty;
+        smessage = text ? text : "";
         if (text)
             MemoryManager::Instance().Deallocate(text, false);
     } else {
-        LogFormError(apSelf, str_contains_an_invalid_message_format_strin, apVM, auiStackID, static_cast<BSScript::ErrorLogger::Severity>(2));
+        LogFormError(apSelf, "contains an invalid message format string and so will not have numbers inserted", apVM, auiStackID, static_cast<BSScript::ErrorLogger::Severity>(2));
     }
 
     if (apSelf->Flags & 1) {
@@ -249,7 +246,7 @@ bool latentMem_Message_Show(BSScript::IVirtualMachine* apVM, unsigned int auiSta
                 kbuttonText.Add(node->m_item->text.QString());
                 needDefault = false;
             } else {
-                kbuttonText.Add(str_empty_11);
+                kbuttonText.Add(" ");
             }
         }
         if (needDefault)
@@ -257,7 +254,7 @@ bool latentMem_Message_Show(BSScript::IVirtualMachine* apVM, unsigned int auiSta
         void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
         IMessageBoxCallback* callback = memory ? new (memory) ScriptMessageBoxCallback(apVM, auiStackID) : 0;
         MessageMenuManager* manager = BSTSingletonSDMBase_pinstanceS_MessageMenuManager;   // Q14: the menu manager, kept for the bytes (the PDB lists no such local)
-        manager->Create_VariableButtons(str_empty, smessage.QString(), callback, static_cast<WARNING_TYPES>(0x1a), kbuttonText, true, false);
+        manager->Create_VariableButtons("", smessage.QString(), callback, static_cast<WARNING_TYPES>(0x1a), kbuttonText, true, false);
     } else {
         if (smessage.QLength())
             SendHUDMessage::ShowHUDMessage(smessage.QString(), 0, true, true);

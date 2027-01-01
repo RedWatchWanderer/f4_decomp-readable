@@ -204,8 +204,6 @@ extern void (*hkaInterleavedUncompressedAnimationTypeInfo_m_finishLoadedObjectFu
 extern void (*hkaInterleavedUncompressedAnimationTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkaInterleavedUncompressedAnimationTypeInfo_m_vtable;
 extern unsigned __int64 hkaInterleavedUncompressedAnimationTypeInfo_m_size;
-extern char str_hkaInterleavedUncompressedAnimation[];
-extern char str_hkaInterleavedUncompressedAnimation_2[];
 void* getVtablehkaInterleavedUncompressedAnimation();
 void finishLoadedObjecthkaInterleavedUncompressedAnimation();
 void cleanupLoadedObjecthkaInterleavedUncompressedAnimation();
@@ -213,8 +211,8 @@ void cleanupLoadedObjecthkaInterleavedUncompressedAnimation();
 void init_hkaInterleavedUncompressedAnimationTypeInfo()
 {
 	void* pResult = getVtablehkaInterleavedUncompressedAnimation();
-	hkaInterleavedUncompressedAnimationTypeInfo = str_hkaInterleavedUncompressedAnimation;
-	hkaInterleavedUncompressedAnimationTypeInfo_m_scopedName = str_hkaInterleavedUncompressedAnimation_2;
+	hkaInterleavedUncompressedAnimationTypeInfo = "hkaInterleavedUncompressedAnimation";
+	hkaInterleavedUncompressedAnimationTypeInfo_m_scopedName = "!hkaInterleavedUncompressedAnimation";
 	hkaInterleavedUncompressedAnimationTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkaInterleavedUncompressedAnimation;
 	hkaInterleavedUncompressedAnimationTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkaInterleavedUncompressedAnimation;
 	hkaInterleavedUncompressedAnimationTypeInfo_m_vtable = pResult;

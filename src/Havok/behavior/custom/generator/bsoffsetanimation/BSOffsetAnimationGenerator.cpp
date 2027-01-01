@@ -313,8 +313,6 @@ bool BSOffsetAnimationGenerator_isValid(OffsetAnimationGeneratorView* generator,
 // @f4 0x141f700f0  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:159
 namespace ns_BSOffsetAnimationGenerator_update {
 extern DWORD hkMonitorStream_m_instance;
-extern const char str_Et[];
-extern const char str_TtBSOffsetAnimationGenerator_update[];
 
 struct ProfilerEntry {
     const char* name;
@@ -337,7 +335,7 @@ void BSOffsetAnimationGenerator_update(void* self, void* arContext)
     ProfilerEntry* entry = ctx->cursor;
     if (entry < ctx->end)
     {
-        entry->name = str_TtBSOffsetAnimationGenerator_update;
+        entry->name = "TtBSOffsetAnimationGenerator::update";
         uint64_t stamp = __rdtsc();
         entry->unk08 = (uint32_t)stamp;
         ctx->cursor = entry + 1;
@@ -349,7 +347,7 @@ void BSOffsetAnimationGenerator_update(void* self, void* arContext)
     entry = ctx->cursor;
     if (entry < ctx->end)
     {
-        entry->name = str_Et;
+        entry->name = "Et";
         uint64_t stamp = __rdtsc();
         entry->unk08 = (uint32_t)stamp;
         ctx->cursor = entry + 1;

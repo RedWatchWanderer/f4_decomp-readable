@@ -610,7 +610,6 @@ struct CacheFormNameLambda
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern FixedStringSetTable ValidMidairTags_at_8;   // the names from the setting
 extern const char* sValidMidairFootsteps_uValue_str;           // the setting's comma-separated list
-extern const char str_empty_14[];          // ","
 
 namespace
 {
@@ -643,13 +642,13 @@ void InitCachedFormData()
             char* pText = static_cast<char*>(buf.pPtr);
             strcpy_s(pText, uiLength, pList);
             char* ptokContext = 0;
-            char* pToken = strtok_s(pText, str_empty_14, &ptokContext);
+            char* pToken = strtok_s(pText, ",", &ptokContext);
             while (pToken)
             {
                 BSFixedString animTag(pToken);
                 if (animTag.QLength())
                     ValidMidairTags_at_8.InsertInline(animTag);
-                pToken = strtok_s(0, str_empty_14, &ptokContext);
+                pToken = strtok_s(0, ",", &ptokContext);
             }
         }
     }

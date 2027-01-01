@@ -235,7 +235,6 @@ extern "C" {
     bool BSLog_WriteEntry(void* log, const char* category, bool flush);
 
     extern uint64_t BSTimer_uiFrequency;
-    extern char str_empty[];
     extern unsigned int MemoryManager_Instance_uiinitFence;
     extern char MemoryManager_Instance_cbuffer[];
 }
@@ -317,7 +316,7 @@ void Profiler::UnregisterStackForProfile(unsigned int auiStackID)
             long long now = BSTimer_GetHighPrecisionTime(&lastTime);
             unsigned long long elapsed = (unsigned long long)(now - lastTime) * 1000000ULL / BSTimer_uiFrequency;
             BSStringT_char_36_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, "%I64u^DONE^%u", elapsed, auiStackID);
-            BSLog_WriteEntry(log, sbuffer.name ? sbuffer.name : str_empty, false);
+            BSLog_WriteEntry(log, sbuffer.name ? sbuffer.name : "", false);
             BSLog_dtor(log);
 
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -5116,7 +5115,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptProfiler()
 
 // @f4 0x142ad4050  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptProfiler {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptProfiler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -5124,7 +5122,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptProfiler();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptProfiler()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptProfiler, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptProfiler, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptProfiler);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptProfiler
@@ -5179,7 +5177,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptProfiler()
 
 // @f4 0x142ad4110  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptProfiler {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptProfiler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -5187,7 +5184,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptProfile
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptProfiler()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptProfiler, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptProfiler, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptProfiler);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptProfiler

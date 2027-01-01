@@ -228,7 +228,6 @@ struct TESTopic
     virtual const char* GetFormEditorID();
 };
 
-extern const char str_s[];
 extern Entry pTopicSubtypeData[];
 
 TESTopic* TESForm_GetFormByNumericID(uint32_t id);
@@ -246,7 +245,7 @@ int BGSTopicSubtypeUnion::BGSTopicSubtypeUnion_GetDescription(BSString* arBuf)
     if (eMode == 0) {
         TESTopic* ptopic = TESForm_GetFormByNumericID(index);
         const char* name = ptopic ? ptopic->GetFormEditorID() : "NONE";
-        return FormatBSString(arBuf, str_s, name);
+        return FormatBSString(arBuf, "%s", name);
     }
     return FormatBSString(arBuf, "(%s)", pTopicSubtypeData[index].name);
 }

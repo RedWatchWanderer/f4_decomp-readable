@@ -9,8 +9,6 @@
 extern const void* bnet_ENDPOINT_10;
 struct CbBase;
 
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
-extern const char str_application_json[]; // src: "application/json"
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
 extern void* bnet_Logger_s_logFct;
@@ -186,7 +184,7 @@ inline void bnet::_impl::JsonBuilder::Append(const InlineString<1800>& value)
     if (!text)
     {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= kWarning && bnet_Logger_s_maxDetail >= 0)
-            Logger::Log<BdkMemoryLogT>(kWarning, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+            Logger::Log<BdkMemoryLogT>(kWarning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     }
     else
     {
@@ -204,7 +202,7 @@ AccountUpgradeAnonymousToQuickRequest::AccountUpgradeAnonymousToQuickRequest(Glo
     : HttpRequest<UpgradeCallback>(2, &context, bnet_ENDPOINT_10, 1, callback, false)
 {
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddContentType(this, str_application_json);
+    bnet_BaseHttpRequest_AddContentType(this, "application/json");
     bnet_BaseHttpRequest_AddPlatform(this);
 
     _impl::JsonBuilder& writer = json;

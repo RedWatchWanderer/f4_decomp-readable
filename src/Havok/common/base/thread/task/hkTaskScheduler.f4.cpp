@@ -120,8 +120,6 @@ class hkTaskScheduler
 };
 
 // Report strings of hkTaskScheduler.cpp, not in the shared map: the message text and the file name (HK_CURRENT_FILE).
-extern "C" const char str_Too_many_available_tasks_for_the_buffer[];
-extern "C" const char str_Thread_Task_hkTaskScheduler_cpp[];
 
 // src: PC_PDB_2019 0x1418e5480
 void hkTaskScheduler::init(const hkTaskGraph* graph, ExecutionPolicy executionPolicy)
@@ -190,8 +188,8 @@ void hkTaskScheduler::init(const hkTaskGraph* graph, ExecutionPolicy executionPo
 			{
 				char assertBuf[512];
 				hkErrStream ostr(assertBuf, sizeof(assertBuf));
-				ostr << str_Too_many_available_tasks_for_the_buffer;
-				if (hkError::messageError(0xd2303d5, assertBuf, str_Thread_Task_hkTaskScheduler_cpp, 85))
+				ostr << "Too many available tasks for the buffer size";
+				if (hkError::messageError(0xd2303d5, assertBuf, "Thread\\Task\\hkTaskScheduler.cpp", 85))
 				{
 					__debugbreak();
 				}

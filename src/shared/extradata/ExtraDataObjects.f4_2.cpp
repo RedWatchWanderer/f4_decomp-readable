@@ -1349,7 +1349,6 @@ bool GetPotentialFirstPersonProject(const char* apProjectName, BSFixedString& ar
 }
 
 // The empty string.
-extern const char str_empty[];
 
 
 
@@ -1428,7 +1427,7 @@ bool ExtraAnimGraphPreload::LoadAnimGraphs(Actor& arActor, TESObjectREFR* apFurn
             projectToLoadA.Add(pfilename);
         }
     } else {
-        pfilename = str_empty;
+        pfilename = "";
     }
     if (&arActor == TESObjectREFR_pPlayerRefr) {
         BSFixedString firstPersonGraphName;

@@ -83,8 +83,6 @@ extern void (*hkbModifierListTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbModifierListTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbModifierListTypeInfo_m_vtable;
 extern unsigned __int64 hkbModifierListTypeInfo_m_size;
-extern char str_hkbModifierList[];
-extern char str_hkbModifierList_2[];
 void* getVtablehkbModifierList();
 void finishLoadedObjecthkbModifierList();
 void cleanupLoadedObjecthkbModifierList();
@@ -92,8 +90,8 @@ void cleanupLoadedObjecthkbModifierList();
 void init_hkbModifierListTypeInfo()
 {
 	void* pResult = getVtablehkbModifierList();
-	hkbModifierListTypeInfo = str_hkbModifierList;
-	hkbModifierListTypeInfo_m_scopedName = str_hkbModifierList_2;
+	hkbModifierListTypeInfo = "hkbModifierList";
+	hkbModifierListTypeInfo_m_scopedName = "!hkbModifierList";
 	hkbModifierListTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbModifierList;
 	hkbModifierListTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbModifierList;
 	hkbModifierListTypeInfo_m_vtable = pResult;

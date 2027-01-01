@@ -2494,7 +2494,6 @@ extern void* bnet_CallbackBind_vftable_bnet_std_BSCreationClubManager[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char str_bnet_Ugc_Delete[];
 }
 
 extern void bnet_AsyncOperationProxy_ctor(void* destination, void* source);
@@ -2693,7 +2692,7 @@ uint64_t BSCreationClubManager::DeleteCreationAsync(const char* apContentId, Del
         if (requestId != invalidRequest) {
             DeleteCreationRequest* request = new DeleteCreationRequest(asyncProxy, std::move(aCallback));
             pParent->AddRequest(requestId, request);
-            BSBNetLogger::SubmitRequestForLogging(requestId, str_bnet_Ugc_Delete);
+            BSBNetLogger::SubmitRequestForLogging(requestId, "bnet::Ugc::Delete");
         }
     }
     return requestId;
@@ -3558,7 +3557,6 @@ BSTArray<bnet::VCCS::Fulfillment::EntitlementId, BSTArrayHeapAllocator>::BSTArra
 
 // @f4 0x1425d12d0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:71
 namespace ns_bnet_Callback_ctor_Balance {
-extern const char str_In_Callback_copy_constructor_Copy_constr[];
 extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4[];
 bool bnet_impl_OnAssertFail(const char* expr, const char* file, const char* func, unsigned int line);
 
@@ -3619,7 +3617,7 @@ Callback<UniquePtr<VCCS::Wallet::Balance>, HttpResponseInfo>::Callback(const Cal
     : m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_error(0)
 {
     bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
-    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", "In Callback copy constructor: Copy construction only valid before the data is set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
         __debugbreak();
 }
 
@@ -3628,7 +3626,6 @@ Callback<UniquePtr<VCCS::Wallet::Balance>, HttpResponseInfo>::Callback(const Cal
 
 // @f4 0x1425d1420  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:71
 namespace ns_bnet_Callback_ctor_Catalog {
-extern const char str_In_Callback_copy_constructor_Copy_constr[];
 extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4[];
 bool bnet_impl_OnAssertFail(const char* expr, const char* file, const char* func, unsigned int line);
 
@@ -3689,7 +3686,7 @@ Callback<UniquePtr<VCCS::Catalog::Item>, HttpResponseInfo>::Callback(const Callb
     : m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_error(0)
 {
     bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
-    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", "In Callback copy constructor: Copy construction only valid before the data is set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
         __debugbreak();
 }
 

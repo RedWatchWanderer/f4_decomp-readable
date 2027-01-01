@@ -5989,8 +5989,6 @@ inline MemoryManager &GetMemoryManager() {
   return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
 }
 
-extern const char str_Cap[];
-extern const char str_empty_9[];
 
 class BSString {
 public:
@@ -6056,7 +6054,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
       }
       bool capitalize = false;
       if (dot) {
-        char *flag = strstr(dot, str_Cap);
+        char *flag = strstr(dot, "Cap");
         if (flag) {
           capitalize = true;
           *flag = 0;
@@ -6084,7 +6082,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
     }
     *open = 0;
     aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(cursor);
-    aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(str_empty_9);
+    aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign("<");
     cursor = open + 1;
     open = strchr(cursor, '<');
   }
@@ -10651,13 +10649,12 @@ namespace ns_BaseNameParserFunc_operator_call {
 
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* lhs, const char* rhs);
 
-extern const char str_empty[];   // ""
 
 // src: reasoned name (BSStringT-style string: data pointer, 16-bit length with 0xffff = not cached)
 struct BaseNameString
 {
     uint32_t length() const { return size == 0xffff ? (uint32_t)strlen(data) : size; }
-    const char* c_str() const { return data ? data : str_empty; }
+    const char* c_str() const { return data ? data : ""; }
 
     const char* GetBaseName(const char* key) const;
 

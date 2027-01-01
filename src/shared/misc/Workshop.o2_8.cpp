@@ -431,8 +431,6 @@ void __fastcall ComputeBodyTransf_Workshop(const NiTransform* arCurTransf,
 // @f4 0x1401fec90  shared/misc/Workshop.cpp:987
 // FUN_ placeholder not needed: real name is in an anonymous namespace.
 class BSStringPoolEntry;
-extern const char str_Dif2[];
-extern const char str_Dif[];
 const char* BSstristr(const char* a, const char* b);
 
 namespace {
@@ -444,12 +442,12 @@ bool ConnectPointNamesMatch(const BSFixedString* apParentName, const BSFixedStri
         return false;
     const char* pparentName = apParentName->QString();
     const char* pchildName = apChildName->QString();
-    const char* pparentsuffix = BSstristr(pparentName, str_Dif2);
-    const char* pchildsuffix = BSstristr(pchildName, str_Dif2);
+    const char* pparentsuffix = BSstristr(pparentName, "-Dif2");
+    const char* pchildsuffix = BSstristr(pchildName, "-Dif2");
     if (!pparentsuffix)
-        pparentsuffix = BSstristr(pparentName, str_Dif);
+        pparentsuffix = BSstristr(pparentName, "-Dif");
     if (!pchildsuffix)
-        pchildsuffix = BSstristr(pchildName, str_Dif);
+        pchildsuffix = BSstristr(pchildName, "-Dif");
     if (!pparentsuffix && !pchildsuffix)
         return strcmp(pparentName, pchildName) == 0 ? true : false;
     unsigned int parentLen = pparentsuffix ? (unsigned int)(pparentsuffix - pparentName) : (unsigned int)strlen(pparentName);

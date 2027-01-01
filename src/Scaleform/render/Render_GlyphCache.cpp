@@ -8683,7 +8683,6 @@ void Scaleform::ArrayPagedBase<Scaleform::Render::GlyphCache::UpdateRect, 6, 16,
 // @f4 0x142437f80  Scaleform/render/Render_GlyphCache.cpp:2127
 uint64_t Scaleform_Render_GlyphCache_LogWarning(uint64_t, uint64_t);
 
-extern unsigned char str_Warning_Increase_raster_glyph_cache_capa[];
 
 void Scaleform_Render_GlyphCache_cacheFullWarning(uint64_t self)
 {
@@ -8691,7 +8690,7 @@ void Scaleform_Render_GlyphCache_cacheFullWarning(uint64_t self)
     if (value1 == 0) {
         return;
     }
-    Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>(str_Warning_Increase_raster_glyph_cache_capa));
+    Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>("Warning: Increase raster glyph cache capacity - see GlyphCacheParams"));
     *reinterpret_cast<uint8_t*>(self + 0x1c94) = 0;
     return;
 }
@@ -9325,7 +9324,6 @@ GlyphNode* GlyphCache::getPrerasterizedGlyph(GlyphRunData& data, TextMeshProvide
 // @f4 0x14243a4c0  Scaleform/render/Render_GlyphCache.cpp:2136
 uint64_t Scaleform_Render_GlyphCache_LogWarning(uint64_t, uint64_t);
 
-extern unsigned char str_Warning_Raster_glyph_is_too_big_increase[];
 
 void Scaleform_Render_GlyphCache_rasterTooBigWarning(uint64_t self)
 {
@@ -9333,7 +9331,7 @@ void Scaleform_Render_GlyphCache_rasterTooBigWarning(uint64_t self)
     if (value1 == 0) {
         return;
     }
-    Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>(str_Warning_Raster_glyph_is_too_big_increase));
+    Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>("Warning: Raster glyph is too big - increase GlyphCacheParams.MaxSlotHeight"));
     *reinterpret_cast<uint8_t*>(self + 0x1c95) = 0;
     return;
 }

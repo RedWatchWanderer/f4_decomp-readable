@@ -46,7 +46,6 @@ public:
 
 extern "C" int flexInit(int version, void (*errorFunc)(int, const char *, const char *, int), int deviceIndex);
 extern void NVFlex_errorCallback(int, const char *, const char *, int);
-extern const char str_Error_d_could_not_initialize_flex[];
 
 namespace NVFlex {
 class DebrisInstanceManager;
@@ -94,7 +93,7 @@ void Initialize() {
         EnterCriticalSection(NVFlex_critSec);
         int result = flexInit(90, NVFlex_errorCallback, -1);
         if (result) {
-            printf(str_Error_d_could_not_initialize_flex, result);
+            printf("Error (%d), could not initialize flex\n", result);
             NVFlex_disabled = true;
         } else {
             if (!BSTSingletonSDMBase_pinstanceS_NVFlex)
@@ -240,7 +239,6 @@ extern bool NVFlex_screenShot;
 extern bool bNVFlexEnable_uValue_str;
 extern bool NVFlex_disabled;
 extern unsigned char NVFlex_spawnCritSec[];
-extern const char str_empty[];
 extern "C" __declspec(dllimport) void* __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void* __stdcall LeaveCriticalSection(void*);
 void* NVFlex_Timer_NVFlex_timer_CPU_ctor(void*, const char*);
@@ -282,9 +280,9 @@ void SpawnDebrisFromImpact(TESObjectCELL* cell, const char* collideeName, float 
     unsigned char t[32];
     NVFlex_Timer_NVFlex_timer_CPU_ctor(t, "NVFlex::SpawnDebrisFromImpact");
     if (!collideeName)
-        collideeName = str_empty;
+        collideeName = "";
     if (!nifName)
-        nifName = str_empty;
+        nifName = "";
     if (NVFlex_screenShot)
         TestScreenShot(nifName, matName, collideeName, NVFlex_screenShot);
     if (bNVFlexEnable_uValue_str && !NVFlex_disabled) {
@@ -479,8 +477,6 @@ struct Unknown_Functor {
 extern bool bNVFlexEnable_uValue_str;
 extern bool NVFlex_disabled;
 extern unsigned char NVFlex_spawnCritSec[];
-extern const char str_Non_Weapon[]; // "Non Weapon"
-extern const char str_Power_Armor[]; // "Power Armor"
 extern "C" __declspec(dllimport) void* __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void* __stdcall LeaveCriticalSection(void*);
 
@@ -575,9 +571,9 @@ void SpawnExplosion(TESObjectCELL* cell, BGSExplosion* expBase, BGSObjectInstanc
             if (weapInst.object)
                 name = weapInst.object->fullName.GetFullName();
             else if (expBase->formID == 0x49193 || expBase->formID == 0x84284)
-                name = str_Power_Armor;
+                name = "Power Armor";
             else
-                name = str_Non_Weapon;
+                name = "Non Weapon";
             SpawnExplosionEvent e;
             e.cell = cell;
             e.name = name;
@@ -696,7 +692,6 @@ static inline BSTArrayIterator<SpawnDebrisEvent> end(SpawnDebrisEvents &events) 
   return events.size == 0 ? 0 : static_cast<SpawnDebrisEvent *>(events.data) + events.size;
 }
 
-extern const char str_NVFlex_ProcessDebrisEvents[];
 namespace timer {
 class CPU;
 }
@@ -711,7 +706,7 @@ public:
 
 // src: PC_PDB_2019 0x140268d50
 void ProcessDebrisEvents() {
-  Timer<timer::CPU> t(str_NVFlex_ProcessDebrisEvents);
+  Timer<timer::CPU> t("NVFlex::ProcessDebrisEvents");
   bool validate = false;
   const hknpBSWorld *world = getHavokWorld();
   if (world) {

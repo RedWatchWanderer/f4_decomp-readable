@@ -489,7 +489,6 @@ namespace ns_bnet_BaseHttpRequest_FullEndpointPath {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern void bnet_Logger_Log_bnet_BdkMemoryLogT(int, const char*, ...);
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char*);
 extern size_t bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t*);
@@ -519,7 +518,7 @@ public:
         heap.clear();
         if (!text) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+                bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
             return;
         }
         bnet_impl_detail_FixedString_Append_wchar_t_2000_uint64(this, text, bnet_impl_StringUtil_CodePointLength_wchar_t(text));
@@ -661,7 +660,6 @@ struct Object {
 extern void* bnet_Logger_s_logFct;
 extern int32_t bnet_Logger_s_minSeverity;
 extern int32_t bnet_Logger_s_maxDetail;
-extern const char str_empty[];
 
 void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int level, const char* message);
 void bnet_ConnectionInfo_SetServer_2(const char* url, uint16_t port, const char* format, HttpServer* server);
@@ -692,7 +690,7 @@ void* GetHttpConnection(Object* self, uint32_t argument)
     {
         HttpServer server;
         const char* url = self->urlEnd == self->urlBegin ? self->urlInline : self->urlBegin;
-        bnet_ConnectionInfo_SetServer_2(url, self->port, str_empty, &server);
+        bnet_ConnectionInfo_SetServer_2(url, self->port, "", &server);
         self->status = (uint64_t)bnet_HttpConnection_Connect(&self->connection, &server, &self->source170);
         if (self->status != 0)
             return 0;

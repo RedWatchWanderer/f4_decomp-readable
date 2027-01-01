@@ -367,7 +367,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalIFuncCallQuery()
 
 // @f4 0x142b49400  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptInternalIFuncCallQuery[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -375,7 +374,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery()
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalIFuncCallQuery, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalIFuncCallQuery, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery
@@ -412,7 +411,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptInternalIFuncCallQuery()
 
 // @f4 0x142b49490  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -420,7 +418,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalIFun
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery

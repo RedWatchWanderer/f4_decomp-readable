@@ -29,9 +29,6 @@ int BSsprintf(char* apDest, unsigned __int64 auiSize, const char* apFormat, ...)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names; layouts of the stand-in
 // types; untouched ranges are gaps named by their offset)
 
-extern const char str_Stack_is_already_waiting_on_a_latent_cal[];
-extern const char str_Stack_u_is_waiting_but_was_requested_to[];
-extern const char str_Stack_u_is_not_running_but_was_requested[];
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerators)
 enum MEM_CONTEXT
@@ -734,7 +731,7 @@ void BSScript::Internal::VirtualMachine::SetWaitingForLatent(unsigned int auiSta
             {
                 AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
                 char serrorString[1024];
-                FormatError(kstack, str_Stack_is_already_waiting_on_a_latent_cal, ErrorLogger::ERR_ERROR, serrorString, 1024);
+                FormatError(kstack, "Stack is already waiting on a latent call (this should never happen) ignoring latent request", ErrorLogger::ERR_ERROR, serrorString, 1024);
                 rkErrorLogger.PostError<char*>(serrorString, ErrorLogger::ERR_ERROR);
             }
             else
@@ -750,7 +747,7 @@ void BSScript::Internal::VirtualMachine::SetWaitingForLatent(unsigned int auiSta
         {
             AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
             char serrorText[1024];
-            BSsprintf(serrorText, 1024, str_Stack_u_is_waiting_but_was_requested_to, auiStackID);
+            BSsprintf(serrorText, 1024, "Stack %u is waiting but was requested to wait on a latent call - ignoring request", auiStackID);
             char stext[1024];
             FormatError(kstack, serrorText, ErrorLogger::ERR_ERROR, stext, 1024);
             rkErrorLogger.PostError<char*>(stext, ErrorLogger::ERR_ERROR);
@@ -760,7 +757,7 @@ void BSScript::Internal::VirtualMachine::SetWaitingForLatent(unsigned int auiSta
     {
         AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
         char serrorText[1024];
-        BSsprintf(serrorText, 1024, str_Stack_u_is_not_running_but_was_requested, auiStackID);
+        BSsprintf(serrorText, 1024, "Stack %u is not running but was requested to wait on a latent call - ignoring request", auiStackID);
         char stext[1024];
         FormatError(0, serrorText, ErrorLogger::ERR_ERROR, stext, 1024);
         rkErrorLogger.PostError<char*>(stext, ErrorLogger::ERR_ERROR);

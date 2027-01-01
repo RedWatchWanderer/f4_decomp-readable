@@ -6329,7 +6329,6 @@ bool BSTScatterTableBase_GetAtImpl_BGSBaseAlias_uint(uint8_t* self, const uint64
 // @f4 0x1405f3dd0  shared/tesforms/character/TESQuest.cpp:824
 namespace ns_QueuedPromoteQuestTask_GetDescription {
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
-extern "C" char str_QueuedPromoteQuestTask_for_s_08X;
 
 class TESQuest;
 struct QueuedPromoteQuestTask {
@@ -6342,7 +6341,7 @@ extern "C" bool QueuedPromoteQuestTask_GetDescription(QueuedPromoteQuestTask* se
     void* obj = self->pQuest;
     uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0x14);
     const char* name = reinterpret_cast< ::TESQuest*>(obj)->GetFormEditorID();
-    BSsprintf_char_uint64(apDescription, aiSize, &str_QueuedPromoteQuestTask_for_s_08X, name, value);
+    BSsprintf_char_uint64(apDescription, aiSize, "QueuedPromoteQuestTask for '%s' (%08X)", name, value);
     return true;
 }
 }   // namespace ns_QueuedPromoteQuestTask_GetDescription

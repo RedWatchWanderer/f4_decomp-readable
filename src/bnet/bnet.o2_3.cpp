@@ -11,7 +11,6 @@
 #include <bitset>
 
 // @f4 0x1425a7700
-extern const char str_empty[];
 
 // Name of a log level (0 to 6); anything else gives the shared default string.
 const char* bnet_ToString_LoggerSeverity(int a_level)
@@ -26,7 +25,7 @@ const char* bnet_ToString_LoggerSeverity(int a_level)
 	case 5: return "Error";
 	case 6: return "Critical";
 	}
-	return str_empty;
+	return "";
 }
 
 // @f4 0x1425a7ed0

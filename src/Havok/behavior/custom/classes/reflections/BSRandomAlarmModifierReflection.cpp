@@ -80,8 +80,6 @@ extern void (*BSRandomAlarmModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSRandomAlarmModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSRandomAlarmModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSRandomAlarmModifierTypeInfo_m_size;
-extern char str_BSRandomAlarmModifier[];
-extern char str_BSRandomAlarmModifier_2[];
 void* getVtableBSRandomAlarmModifier();
 void finishLoadedObjectBSRandomAlarmModifier();
 void cleanupLoadedObjectBSRandomAlarmModifier();
@@ -89,8 +87,8 @@ void cleanupLoadedObjectBSRandomAlarmModifier();
 void init_BSRandomAlarmModifierTypeInfo()
 {
 	void* pResult = getVtableBSRandomAlarmModifier();
-	BSRandomAlarmModifierTypeInfo = str_BSRandomAlarmModifier;
-	BSRandomAlarmModifierTypeInfo_m_scopedName = str_BSRandomAlarmModifier_2;
+	BSRandomAlarmModifierTypeInfo = "BSRandomAlarmModifier";
+	BSRandomAlarmModifierTypeInfo_m_scopedName = "!BSRandomAlarmModifier";
 	BSRandomAlarmModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSRandomAlarmModifier;
 	BSRandomAlarmModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSRandomAlarmModifier;
 	BSRandomAlarmModifierTypeInfo_m_vtable = pResult;

@@ -3,10 +3,6 @@
 #include "hkbContext.h"
 #include "havok_base.h"
 
-extern const char str_null_2[];
-extern const char str_Generator_Clip_hkbClipGenerator_cpp[];
-extern const char str_Invalid_clip_generator_detected_behavior[];
-extern const char str_s_s_s_Animation_control_exists_but_bindi[];
 extern hkError* hkSingleton_hkError_s_instance;
 
 class hkaSkeletonMapper;
@@ -232,10 +228,10 @@ void hkbClipGenerator::activate(const hkbContext& context)
     if (bindingIndex == -1 && m_userData != externalClip && m_userData != dynamicClip) {
         if (!m_animationControl.val()) {
             hkStringBuf errStr;
-            errStr.printf(str_Invalid_clip_generator_detected_behavior, GetRootBehavior(context) ? GetRootBehavior(context)->m_name.cString() : str_null_2,
+            errStr.printf("Invalid clip generator detected (behavior %s's clip generator %s with animation named %s), creating an m_animationControl for now.", GetRootBehavior(context) ? GetRootBehavior(context)->m_name.cString() : "null",
                           m_name.cString(), m_animationName.cString());
             hkSingleton_hkError_s_instance->message(hkError::MESSAGE_WARNING, static_cast<int>(0xa781b89f), errStr.cString(),
-                                   str_Generator_Clip_hkbClipGenerator_cpp, 342);
+                                   "Generator\\Clip\\hkbClipGenerator.cpp", 342);
             m_animationControl.setAndDontIncrementRefCount(new hkaDefaultAnimationControl(m_binding, true, -1));
         }
 
@@ -249,10 +245,10 @@ void hkbClipGenerator::activate(const hkbContext& context)
 
         if (!m_animationControl->m_binding.val()) {
             hkStringBuf errStr;
-            errStr.printf(str_s_s_s_Animation_control_exists_but_bindi, GetRootBehavior(context) ? GetRootBehavior(context)->m_name.cString() : str_null_2,
+            errStr.printf("%s's %s: Animation control exists but binding (%s) was not created.  Was the animation loaded and connected to the control?", GetRootBehavior(context) ? GetRootBehavior(context)->m_name.cString() : "null",
                           m_name.cString(), m_animationName.cString());
             hkSingleton_hkError_s_instance->message(hkError::MESSAGE_WARNING, static_cast<int>(0xa781b89f), errStr.cString(),
-                                   str_Generator_Clip_hkbClipGenerator_cpp, 363);
+                                   "Generator\\Clip\\hkbClipGenerator.cpp", 363);
         }
     } else {
         hkbAnimationBindingSet* bindingSet = context.m_character->m_animationBindingSet.val();

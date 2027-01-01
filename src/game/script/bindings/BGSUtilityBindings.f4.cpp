@@ -20,7 +20,6 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message) throw();
 void BSFixedString_ctor(BSFixedString* text) throw();
 
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_GetCurrentBudget_not_supported_when_memo[];
 
 struct CachedErrorMessageBase
 {
@@ -113,7 +112,7 @@ BSFixedString GameScript_st_Utility_GetCurrentBudget(IVirtualMachine* apVM, uint
 {
     BSFixedString result;
     BSFixedString_ctor(&result);
-    CachedErrorMessageString message(str_GetCurrentBudget_not_supported_when_memo);
+    CachedErrorMessageString message("GetCurrentBudget not supported when memory tracking is disabled.");
     apVM->ReportError(&message, auiStackID, 2);
     return result;
 }
@@ -139,7 +138,6 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message) throw();
 void BSFixedString_ctor(BSFixedString* text) throw();
 
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_GetBudgetName_not_supported_when_memory[];
 
 struct CachedErrorMessageBase
 {
@@ -232,7 +230,7 @@ BSFixedString GameScript_st_Utility_GetBudgetName(IVirtualMachine* apVM, uint32_
 {
     BSFixedString result;
     BSFixedString_ctor(&result);
-    CachedErrorMessageString message(str_GetBudgetName_not_supported_when_memory);
+    CachedErrorMessageString message("GetBudgetName not supported when memory tracking is disabled.");
     apVM->ReportError(&message, auiStackID, 2);
     return result;
 }

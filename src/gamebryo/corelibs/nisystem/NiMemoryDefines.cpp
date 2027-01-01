@@ -975,15 +975,12 @@ extern void* hObject_2;
 extern unsigned char libpadSendOutputReportAsync_data[0x28];
 extern Node PadQueueNodes[32];
 extern __declspec(align(16)) unsigned char libpadSendOutputReportAsync_data_2[16];
-extern const wchar_t str_LibpadOutput[];
-extern const wchar_t str_Libpad[];
-extern const wchar_t str_CreateSemaphore_error[];
 }
 
 extern "C" void InitLibpad() {
-    hObject_2 = CreateSemaphoreW(nullptr, 0, 0x20, str_LibpadOutput);
+    hObject_2 = CreateSemaphoreW(nullptr, 0, 0x20, L"LibpadOutput");
     if (!hObject_2) {
-        MessageBoxW(nullptr, str_CreateSemaphore_error, str_Libpad, 0x10);
+        MessageBoxW(nullptr, L"CreateSemaphore error", L"Libpad", 0x10);
         return;
     }
     InitializeCriticalSection(libpadSendOutputReportAsync_data);

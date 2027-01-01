@@ -218,7 +218,6 @@ void IMenu::DoAdvanceMovie(uint32_t afTimeDelta)
 
 // @f4 0x14210f0d0  bsmenu/IMenu.cpp:413
 namespace ns_IMenu_OnSetSafeRect {
-extern "C" const char str_SetSafeRect[]; // "SetSafeRect"
 
 struct SafeRect
 {
@@ -295,7 +294,7 @@ void IMenu::OnSetSafeRect()
     if ((unsigned int)(menuType - 8) > 3)
         return;
 
-    if (!Scaleform_GFx_Value_ObjectInterface_HasMember(MenuObj.pObjectInterface, MenuObj.mValue.pObject, str_SetSafeRect, menuType == 10))
+    if (!Scaleform_GFx_Value_ObjectInterface_HasMember(MenuObj.pObjectInterface, MenuObj.mValue.pObject, "SetSafeRect", menuType == 10))
         return;
 
     Value paramsA[2];
@@ -303,7 +302,7 @@ void IMenu::OnSetSafeRect()
     menuType = MenuObj.Type & 0x8f;
     paramsA[1].SetNumber(safeRect.y1);
 
-    Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj.pObjectInterface, MenuObj.mValue.pObject, nullptr, str_SetSafeRect, paramsA, 2, menuType == 10);
+    Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj.pObjectInterface, MenuObj.mValue.pObject, nullptr, "SetSafeRect", paramsA, 2, menuType == 10);
 
     Value* cursor = paramsA + 2;
     for (int i = 1; i >= 0; --i)

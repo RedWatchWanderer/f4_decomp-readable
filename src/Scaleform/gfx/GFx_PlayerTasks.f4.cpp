@@ -623,7 +623,6 @@ extern const void* const Scaleform_GFx_Task_vftable[];
 // GFx::MoviePreloadTask vftable (no symbol-map name)
 extern const void* const Scaleform_GFx_MoviePreloadTask_vftable[];
 // ".swf" (no symbol-map name)
-extern const char str_swf[5];
 
 namespace Scaleform
 {
@@ -837,7 +836,7 @@ namespace Scaleform
             if (stripped)
             {
                 String urlStrGfx;
-                if (Url.GetSize() > 4 && String::CompareNoCase(Url.ToCStr() + (Url.GetSize() - 4), str_swf) == 0)
+                if (Url.GetSize() > 4 && String::CompareNoCase(Url.ToCStr() + (Url.GetSize() - 4), ".swf") == 0)
                 {
                     urlStrGfx.Clear();
                     urlStrGfx.AppendString(Url.ToCStr(), Url.GetSize() - 4);

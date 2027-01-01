@@ -93,8 +93,6 @@ struct Object2_6c4cf0
     unsigned char m248;
 };
 
-extern const char str_Possible_causes_No_account_found_matchin[];
-extern const char str_Possible_causes_Invalid_or_missing_X_Cli_2[];
 
 const char* bnet_BaseHttpRequest_GetAdditionalInfo(Object_6c4cf0*, int, void*);
 
@@ -104,14 +102,14 @@ const void* bnet_AccountDeletionRequest_GetAdditionalInfo(Object_6c4cf0* apArg1,
     switch (apArg2)
     {
     case 0x191:
-        return str_Possible_causes_Invalid_or_missing_X_Cli_2;
+        return "Possible causes:\n    - Invalid or missing X-Client-API-key header\n    - Invalid X-Access-Token header\n    - Attempted to delete another users account (unless current user is an admin)\n";
     case 0x194:
         is194 = true;
         break;
     }
     if (is194)
     {
-        return str_Possible_causes_No_account_found_matchin;
+        return "Possible causes:\n    - No account found matching account ID\n    - Multiple accounts found matching account ID\n";
     }
     if (apArg1->m22648 != 0)
     {

@@ -1849,7 +1849,6 @@ public:
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern const char str_VoiceSpellFireHandler_executeHandler_Mag[];
 
 class VoiceSpellFireHandler {
 protected:
@@ -1866,7 +1865,7 @@ bool VoiceSpellFireHandler::executeHandler(Actor& arActor, BSFixedString const&)
 
     MagicCaster* pCaster = arActor.GetMagicCaster(2);
     if (!pCaster || !pCaster->pCurrentSpell || !pCaster->ReleaseCast(nullptr, true)) {
-        pprocess->FinishCurrentShout(false, str_VoiceSpellFireHandler_executeHandler_Mag);
+        pprocess->FinishCurrentShout(false, "VoiceSpellFireHandler::executeHandler - MagicEventHelper::ReleaseCastForActor failed.");
         return false;
     }
 
@@ -7833,7 +7832,6 @@ bool PerformActivationHandler_executeHandler(void* pUnused, Actor* arActor)
 
 // @f4 0x140f6f0d0  game/ai/animation/AnimationEventHandlers.cpp:3583
 namespace ns_PipboyBootSequenceHandler_executeHandler {
-extern const char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
@@ -7846,7 +7844,7 @@ bool PipboyBootSequenceHandler_executeHandler()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     GenericMenu_ShowPipboyBootSequence(BSFixedString_QEmptyString_empty);

@@ -84,8 +84,6 @@ extern void (*hkbStateDependentModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbStateDependentModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbStateDependentModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbStateDependentModifierTypeInfo_m_size;
-extern char str_hkbStateDependentModifier[];
-extern char str_hkbStateDependentModifier_2[];
 void* getVtablehkbStateDependentModifier();
 void finishLoadedObjecthkbStateDependentModifier();
 void cleanupLoadedObjecthkbStateDependentModifier();
@@ -93,8 +91,8 @@ void cleanupLoadedObjecthkbStateDependentModifier();
 void init_hkbStateDependentModifierTypeInfo()
 {
 	void* pResult = getVtablehkbStateDependentModifier();
-	hkbStateDependentModifierTypeInfo = str_hkbStateDependentModifier;
-	hkbStateDependentModifierTypeInfo_m_scopedName = str_hkbStateDependentModifier_2;
+	hkbStateDependentModifierTypeInfo = "hkbStateDependentModifier";
+	hkbStateDependentModifierTypeInfo_m_scopedName = "!hkbStateDependentModifier";
 	hkbStateDependentModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbStateDependentModifier;
 	hkbStateDependentModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbStateDependentModifier;
 	hkbStateDependentModifierTypeInfo_m_vtable = pResult;

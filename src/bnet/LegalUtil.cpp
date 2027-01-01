@@ -11,7 +11,6 @@ typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
 void bnet_Url_AppendPath(Url* url, const char* segment);
-extern const char str_d[];
 
 class bnet_Url_dtor
 {
@@ -66,7 +65,7 @@ Url bnet::LegalUtil::GenerateAcceptUrl(const char* basePath, int documentId)
 {
     Url url(basePath);
     NumberText number;
-    number.bnet_impl_detail_FixedString_format_16_1(str_d, documentId);
+    number.bnet_impl_detail_FixedString_format_16_1("%d", documentId);
     bnet_Url_AppendPath(&url, number.Data());
     return url;
 }

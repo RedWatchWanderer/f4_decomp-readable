@@ -424,7 +424,6 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor()
 
 // @f4 0x142ad2510  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDelayFunctor {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptDelayFunctor[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -432,7 +431,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDelayFunctor();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDelayFunctor()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptDelayFunctor, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptDelayFunctor, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDelayFunctor);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDelayFunctor
@@ -469,7 +468,6 @@ int init_BSScript_Constants_sStateVarNameC_BGSGameScriptDelayFunctor()
 
 // @f4 0x142ad25a0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDelayFunctor {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptDelayFunctor[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -477,7 +475,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDelayFu
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDelayFunctor()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptDelayFunctor, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptDelayFunctor, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDelayFunctor);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDelayFunctor

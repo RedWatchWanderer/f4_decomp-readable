@@ -3033,7 +3033,6 @@ public:
 bool RandomBoolChance(float chance);
 
 // Name of the node that goes back to close movement.
-extern "C" const char str_Charging_Close_Movement_Too_Long_Without[];
 
 class CombatBehaviorTreeNode_ctor_;
 void CombatBehaviorTreeNode_AddChild(CombatBehaviorTreeNode_ctor_* parent, CombatBehaviorTreeNode_ctor_* child) throw();
@@ -3284,7 +3283,7 @@ void CombatBehaviorTreeChargingMovement_Initialize(CombatBehaviorTree* tree) {
                         TreeBuilder("Stomp-Roar", CreateObject3<CombatBehaviorAnimate, Anim, int, bool>(CombatAnimation::kAnimRoar, 1, false)).CombatBehaviorTree_TreeBuilder_operator_comma(
                             TreeBuilder("Set Stomp Roar Flag", CreateObject2<CombatBehaviorSetBlackboardFlag, CombatBlackboardFlag*, bool>(&InitialFlourishBlackboardFlag, true))))
                     .CombatBehaviorTree_TreeBuilder_operator_comma(
-                        CreateRandom<CombatBehaviorSequence, ConstChance>(str_Charging_Close_Movement_Too_Long_Without, ChanceTest(RandomBoolChance, ConstValue(&Context::CombatBehaviorContextChargingMovement_CalcTooLongWithoutHittingChance)), true, CreateObject<CombatBehaviorSequence>()).CombatBehaviorTree_TreeBuilder_operator_index(
+                        CreateRandom<CombatBehaviorSequence, ConstChance>("Charging Close Movement (Too Long Without Hitting Target)", ChanceTest(RandomBoolChance, ConstValue(&Context::CombatBehaviorContextChargingMovement_CalcTooLongWithoutHittingChance)), true, CreateObject<CombatBehaviorSequence>()).CombatBehaviorTree_TreeBuilder_operator_index(
                             TreeBuilder("Reset Timer", CreateExecute<Action>(ActionFunc(&Context::CombatBehaviorContextChargingMovement_ResetTooLongWithoutHittingTimer))).CombatBehaviorTree_TreeBuilder_operator_comma(
                                 TreeBuilder("ChargingCloseMovement", CombatBehaviorTree_CreateLink("ChargingCloseMovement")))))
                     .CombatBehaviorTree_TreeBuilder_operator_comma(

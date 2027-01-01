@@ -1306,7 +1306,6 @@ extern void AIProcess_ForEachEquippedItem_lambda_82386431(AIProcess* apProcess, 
 extern void ConsoleLog_PrintLine(void* apLog, const char* apFormat, ...);
 
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;         // ConsoleLog singleton  // src: PC_PDB_2019
-extern const char str_Is_Weapon_Out_0_2f[];  // "Is Weapon Out >> %0.2f"  // src: STRING "Is Weapon Out >> %0.2f"
 extern __declspec(thread) char Script_m_bSystemOutput;  // console output switch  // src: reasoned
 
 // The reference the function checks, with the fields it reads.
@@ -1361,7 +1360,7 @@ bool Script::GetIsWeaponOutConditionFunction(ConditionCheckParams& arData, void*
     }
 
     if (Script_m_bSystemOutput != 0)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Is_Weapon_Out_0_2f, (double)afReturnValue);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Is Weapon Out >> %0.2f", (double)afReturnValue);
 
     return true;
 }

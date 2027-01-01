@@ -7,7 +7,6 @@
 namespace ns_hkbBlenderGenerator_update {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct TimerRecord {
     const char* name;
     unsigned ticks;
@@ -83,13 +82,12 @@ void hkbBlenderGenerator::update(const hkbContext& context, float timestep)
     {
         context.getRootBehavior()->requestUpdateActiveNodes(context, this, true);
     }
-    static_cast<Monitor*>(TlsGetValue(hkMonitorStream_m_instance))->timer(str_Et);
+    static_cast<Monitor*>(TlsGetValue(hkMonitorStream_m_instance))->timer("Et");
 }
 }   // namespace ns_hkbBlenderGenerator_update
 
 // @f4 0x1418cbdc0  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:408
 namespace ns_hkbBlenderGenerator_isValid {
-extern const char str_Non_parametric_blend_children_should_hav[];      // non-parametric blend weight message
 
 
 class hkbCharacter;
@@ -155,7 +153,7 @@ bool hkbBlenderGenerator::isValid(const hkbCharacter* character, hkStringPtr& er
         }
         if (!(m_flags & 0x10)) {
             if (child->m_weight < 0.0f || child->m_weight > 1.0f) {
-                errorString = str_Non_parametric_blend_children_should_hav;
+                errorString = "Non parametric blend children should have weight between 0.0 and 1.0";
                 return false;
             }
         }

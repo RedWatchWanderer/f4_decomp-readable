@@ -1873,7 +1873,6 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_events_NetStatusEvent_MakeClassTraits(
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_KeyboardEvent_MakeClassTraits {
 // src: PC_PDB_2019 0x14220f040 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t str_keyDown[];
 extern uint8_t str_keyUp[];
 extern uint8_t Scaleform_GFx_AS3_fl_events_KeyboardEventCI[];
 extern uint8_t Scaleform_GFx_AS3_InstanceTraits_fl_events_KeyboardEvent_vftable[];
@@ -1935,8 +1934,8 @@ uint8_t* Scaleform_GFx_AS3_ClassTraits_fl_events_KeyboardEvent_MakeClassTraits(u
     if ((r8 != (uint64_t)0)) {
         Scaleform_GFx_AS3_Class_ctor((uint8_t*)r8, (uint8_t*)*(uint64_t*)(a0));
         *(uint64_t*)((uint8_t*)(uint8_t*)r8) = (uint64_t)Scaleform_GFx_AS3_Classes_fl_events_KeyboardEvent_vftable;
-        *(uint64_t*)((uint8_t*)(uint8_t*)r8 + 0x50) = (uint64_t)str_keyDown;
-        *(uint64_t*)((uint8_t*)(uint8_t*)r8 + 0x58) = (uint64_t)str_keyUp;
+        *(uint64_t*)((uint8_t*)(uint8_t*)r8 + 0x50) = (uint64_t)"keyDown";
+        *(uint64_t*)((uint8_t*)(uint8_t*)r8 + 0x58) = (uint64_t)"keyUp";
         v4 = r8;
         v5 = str_keyUp;
     } else {
@@ -3903,8 +3902,6 @@ extern "C" {
 extern uint8_t Scaleform_GFx_AS3_fl_events_GesturePhaseCI;
 extern uint8_t Scaleform_GFx_AS3_ClassTraits_fl_events_GesturePhase_vftable;
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_GesturePhase_vftable;
-extern uint8_t str_all;
-extern uint8_t str_end;
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ClassTraitsObj* self, VM& vm, const void* ci);
 InstanceTraitsObj* Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(void* mem, VM& vm, const void* ci);
 void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(ClassTraitsObj* ct, InstanceTraitsObj* it);
@@ -3932,9 +3929,9 @@ PickableClassTraits MakeClassTraits(VM& vm) {
     if (cls) {
         Scaleform_GFx_AS3_Class_ctor(cls, *result.pV);
         cls->vtbl = &Scaleform_GFx_AS3_Classes_fl_events_GesturePhase_vftable;
-        cls->f0 = (const char*)&str_all;
+        cls->f0 = "all";
         cls->f1 = "begin";
-        cls->f2 = (const char*)&str_end;
+        cls->f2 = "end";
         cls->f3 = "update";
     }
     return result;
@@ -9482,7 +9479,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_events_DataEvent_ctor(DataEvent* apArg1)
 
 // @f4 0x1422169a0  Scaleform/gfx/as3/obj/events/as3_obj_events_dataevent.cpp:57
 namespace ns_Scaleform_GFx_AS3_Classes_fl_events_DataEvent_ctor {
-extern uint8_t str_data_2[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_DataEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -9490,7 +9486,7 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_events_DataEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_DataEvent_vftable);
-  self[10] = reinterpret_cast<uint64_t>(str_data_2);
+  self[10] = reinterpret_cast<uint64_t>("data");
   self[0xb] = (uint64_t)"uploadCompleteData";
   return self;
 }
@@ -9592,10 +9588,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_events_Event_ctor(Event* apArg1)
 
 // @f4 0x142216ad0  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:442
 namespace ns_Scaleform_GFx_AS3_Classes_fl_events_Event_ctor {
-extern uint8_t str_open[];
-extern uint8_t str_init[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_Event_vftable[];
-extern uint8_t str_id3[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
 uint64_t * Scaleform_GFx_AS3_Classes_fl_events_Event_ctor(uint64_t *self)
@@ -9621,12 +9614,12 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_events_Event_ctor(uint64_t *self)
   self[0x1a] = (uint64_t)"htmlBoundsChange";
   self[0x1b] = (uint64_t)"htmlDOMInitialize";
   self[0x1c] = (uint64_t)"htmlRender";
-  self[0x1d] = reinterpret_cast<uint64_t>(str_id3);
-  self[0x1e] = reinterpret_cast<uint64_t>(str_init);
+  self[0x1d] = reinterpret_cast<uint64_t>("id3");
+  self[0x1e] = reinterpret_cast<uint64_t>("init");
   self[0x1f] = (uint64_t)"locationChange";
   self[0x20] = (uint64_t)"mouseLeave";
   self[0x21] = (uint64_t)"networkChange";
-  self[0x22] = reinterpret_cast<uint64_t>(str_open);
+  self[0x22] = reinterpret_cast<uint64_t>("open");
   self[0x23] = (uint64_t)"removed";
   self[0x24] = (uint64_t)"removedFromStage";
   self[0x25] = (uint64_t)"render";
@@ -10397,8 +10390,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_events_GesturePhase_ctor(GesturePhase* ap
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_GesturePhase_ctor
 
 // @f4 0x1422172c0  Scaleform/gfx/as3/obj/events/as3_obj_events_gesturephase.cpp:39
-extern uint8_t str_all[];
-extern uint8_t str_end[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_GesturePhase_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -10406,9 +10397,9 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_events_GesturePhase_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_GesturePhase_vftable);
-  self[10] = reinterpret_cast<uint64_t>(str_all);
+  self[10] = reinterpret_cast<uint64_t>("all");
   self[0xb] = (uint64_t)"begin";
-  self[0xc] = reinterpret_cast<uint64_t>(str_end);
+  self[0xc] = reinterpret_cast<uint64_t>("end");
   self[0xd] = (uint64_t)"update";
   return self;
 }
@@ -11762,14 +11753,13 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_events_SyncEvent_ctor(SyncEvent* apArg1)
 // @f4 0x142218080  Scaleform/gfx/as3/obj/events/as3_obj_events_syncevent.cpp:57
 namespace ns_Scaleform_GFx_AS3_Classes_fl_events_SyncEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_SyncEvent_vftable[];
-extern uint8_t str_sync[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
 uint64_t * Scaleform_GFx_AS3_Classes_fl_events_SyncEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_SyncEvent_vftable);
-  self[10] = reinterpret_cast<uint64_t>(str_sync);
+  self[10] = reinterpret_cast<uint64_t>("sync");
   return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_SyncEvent_ctor
@@ -11796,7 +11786,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_events_TextEvent_ctor(TextEvent* apArg1)
 
 // @f4 0x1422180e0  Scaleform/gfx/as3/obj/events/as3_obj_events_textevent.cpp:166
 namespace ns_Scaleform_GFx_AS3_Classes_fl_events_TextEvent_ctor {
-extern uint8_t str_link[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_TextEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -11804,7 +11793,7 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_events_TextEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_TextEvent_vftable);
-  self[10] = reinterpret_cast<uint64_t>(str_link);
+  self[10] = reinterpret_cast<uint64_t>("link");
   self[0xb] = (uint64_t)"textInput";
   return self;
 }

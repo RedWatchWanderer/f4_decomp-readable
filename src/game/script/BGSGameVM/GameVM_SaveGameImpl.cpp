@@ -145,15 +145,14 @@ extern GameScript::AnimCallbackMgr *BSTSingletonSDMBase_pinstanceS_AnimCallbackM
 extern GameScript::PathingCallbackMgr *BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
 extern GameScript::QuestCallbackMgr *BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr;
 extern GameScript::SoundCallbackMgr *BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr;
-extern const char str_Calculating_save_size[], str_Saving_game[];
 
 // src: PC_PDB_2019 0x1413765e0
 bool GameVM::SaveGameImpl(BSStorage &arStorage, bool abCalculatingFileSize) throw() {
   typedef BSScript::Internal::CachedErrorMessageImpl<const char *> Message;
   if (abCalculatingFileSize)
-    kLogger.PostCachedError(Message(str_Calculating_save_size), BSScript::ErrorLogger::kInfo);
+    kLogger.PostCachedError(Message("Calculating save size..."), BSScript::ErrorLogger::kInfo);
   else
-    kLogger.PostCachedError(Message(str_Saving_game), BSScript::ErrorLogger::kInfo);
+    kLogger.PostCachedError(Message("Saving game..."), BSScript::ErrorLogger::kInfo);
   SaveFileHandleReaderWriter handleReaderWriter(kHandlePolicy);
   bool saved = pSaveLoadInterface->Save(arStorage, handleReaderWriter, abCalculatingFileSize);
   MemoryContext context(0x12);

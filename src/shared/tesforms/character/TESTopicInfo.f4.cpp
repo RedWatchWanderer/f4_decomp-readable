@@ -2109,7 +2109,6 @@ struct Unknown_Functor {
 };
 
 // The empty string.
-extern const char str_empty[];
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer members)
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedStringCS members)
@@ -2169,7 +2168,7 @@ void BSStringUtilities_Split_BSFixedStringCS_BSScrapArrayAllocator(const char* a
     strcpy_s(text, length, apString);
     arSplitStrings.Clear();
     if (abAllowEmptyFields && length > 1 && apSplitOn && *apString == *apSplitOn) {
-        arSplitStrings.BSTArray_BSFixedStringCS_BSScrapArrayAllocator_Add(BSFixedStringCS(str_empty));
+        arSplitStrings.BSTArray_BSFixedStringCS_BSScrapArrayAllocator_Add(BSFixedStringCS(""));
     }
     char* ptokContext = nullptr;
     for (char* pcharSplitOn = strtok_s(text, apSplitOn, &ptokContext); pcharSplitOn; pcharSplitOn = strtok_s(nullptr, apSplitOn, &ptokContext)) {
@@ -2183,7 +2182,7 @@ void BSStringUtilities_Split_BSFixedStringCS_BSScrapArrayAllocator(const char* a
         }
     }
     if (abAllowEmptyFields && length > 1 && strchr(apSplitOn, apString[length - 2])) {
-        arSplitStrings.BSTArray_BSFixedStringCS_BSScrapArrayAllocator_Add(BSFixedStringCS(str_empty));
+        arSplitStrings.BSTArray_BSFixedStringCS_BSScrapArrayAllocator_Add(BSFixedStringCS(""));
     }
 }
 }   // namespace ns_BSStringUtilities_Split_BSFixedStringCS_BSScrapArrayAllocator

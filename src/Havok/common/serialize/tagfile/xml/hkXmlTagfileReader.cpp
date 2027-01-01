@@ -111,8 +111,6 @@ namespace ns_Reader_ctor_hkXmlTagfileReader {
 class hkStreamReader;
 class hkDataWorld;
 
-extern const unsigned char str_empty[];
-extern const char str_0000[];
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int elementSize);
@@ -197,12 +195,12 @@ namespace
           m_stringStack()
     {
         m_scopeStack.pushBack(nullptr);
-        m_parseStack.pushBack(str_empty);
+        m_parseStack.pushBack("");
         m_parseStack.pushBack(nullptr);
         m_depth = 2;
 
         hkSubString text;
-        const char* start = str_0000;
+        const char* start = "#0000";
         text.m_start = start;
         text.m_end = start + hkString_strLen(start);
         m_currentString = Reader_getString(this, &text);
@@ -778,8 +776,6 @@ public:
     virtual hkDataClassImpl* findClass(const char* name) const;
 };
 
-extern const char str_type[]; // src: STRING "type"
-extern const char str_id[];
 extern "C" const char* Reader_getAttribute(void* reader, const char* name);
 extern "C" hkResult* Reader_parseObject(void* reader, hkResult* result, const hkDataObject& obj);
 extern "C" hkResult* Reader_setReferencedObject(void* reader, hkResult* result, const char* id, const hkDataObject& obj);
@@ -823,7 +819,7 @@ private:
 hkResult Reader::_parseAndCreateObject(const hkDataClassImpl* klassImpl, hkDataObject& objOut)
 {
     if (!klassImpl) {
-        const char* type = Reader_getAttribute(this, str_type);
+        const char* type = Reader_getAttribute(this, "type");
         if (!type) {
             return HK_FAILURE;
         }
@@ -833,7 +829,7 @@ hkResult Reader::_parseAndCreateObject(const hkDataClassImpl* klassImpl, hkDataO
         }
     }
 
-    const char* id = Reader_getAttribute(this, str_id);
+    const char* id = Reader_getAttribute(this, "id");
     hkDataClass klass(klassImpl);
     hkDataObjectImpl* impl = m_world->newObject(klass, false);
     const hkDataObject obj(impl);

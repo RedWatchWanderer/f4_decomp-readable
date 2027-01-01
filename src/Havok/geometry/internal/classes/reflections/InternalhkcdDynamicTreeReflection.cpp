@@ -1363,7 +1363,6 @@ namespace ns_init_hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16Class {
 // checker binds only placeholders.
 
 extern unsigned char hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16Class[];
-extern const char str_hkcdDynamicTreeTreehkcdDynamicTreeDynami[];
 extern unsigned char hkcdDynamicTreeDynamicStorage16Class[];
 extern unsigned char hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16_typenameClass_Members[];
 
@@ -1374,7 +1373,7 @@ void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize
 
 void init_hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16Class()
 {
-    hkClass_ctor(hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16Class, str_hkcdDynamicTreeTreehkcdDynamicTreeDynami, hkcdDynamicTreeDynamicStorage16Class, 40,
+    hkClass_ctor(hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16Class, "hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16", hkcdDynamicTreeDynamicStorage16Class, 40,
                   0, 0, 0, 0, hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16_typenameClass_Members, 3, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16Class

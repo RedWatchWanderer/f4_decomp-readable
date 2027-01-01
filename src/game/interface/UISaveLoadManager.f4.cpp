@@ -748,8 +748,6 @@ namespace Scaleform
 
 using Scaleform::GFx::Value;
 
-extern const char str_id[];
-extern const char str_text[];
 
 struct CharacterID
 {
@@ -775,10 +773,10 @@ int SaveLoadLambda::UISaveLoadManager_lambda_1f2d4251_operator_call(CharacterID 
     {
 
         Scaleform_GFx_Movie_CreateObject(pMovie, pObject, 0, 0, 0);
-        pObject->SetMember(str_text, Value(arName.QString()));
+        pObject->SetMember("text", Value(arName.QString()));
         double id = aID.id;
         *pID = id;
-        pObject->SetMember(str_id, Value(id));
+        pObject->SetMember("id", Value(id));
         pArray->PushBack(*pObject);
 
     }

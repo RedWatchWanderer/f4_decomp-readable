@@ -115,7 +115,6 @@ struct StackObj40
     void* m10;
 };
 
-extern char str_QuestsList;
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 void* PipboyQuestMenu_lambda_28924bb7_operator_call(void*, void*);
 unsigned int PipboyArray_GetSize(void*);
@@ -131,7 +130,7 @@ void PipboyQuestMenu_UpdateData(PipboyQuestMenu* apThis)
     Value* value = apThis->rDataObj;
     sfQuestArray.m0 = 0;
     sfQuestArray.m8 = 0;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(value->pObjectInterface, value->mValue, &str_QuestsList, &sfQuestArray, (unsigned char)((value->m8 & 0x8f) == 0xau));
+    Scaleform_GFx_Value_ObjectInterface_GetMember(value->pObjectInterface, value->mValue, "QuestsList", &sfQuestArray, (unsigned char)((value->m8 & 0x8f) == 0xau));
     uint32_t value11 = 0;
     if ((0x8f & sfQuestArray.m8) == 9)
     {

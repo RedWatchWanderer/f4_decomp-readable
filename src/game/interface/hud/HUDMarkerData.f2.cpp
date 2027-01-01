@@ -336,7 +336,6 @@ const BSFixedStringCS& QCSLevelWithPlayer();
 
 extern unsigned BSFixedStringCS_QEmptyString_local_static_guard;
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
-extern const char str_empty[];
 extern const float real_42c80000;
 extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern void atexit_BSFixedStringCS_QEmptyString_empty();
@@ -368,7 +367,7 @@ const BSFixedStringCS& HUDMarkerData::GetMinorFrame() const
     empty:
         if ((BSFixedStringCS_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-            new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
+            new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS("");
             atexit(atexit_BSFixedStringCS_QEmptyString_empty);
         }
         return BSFixedStringCS_QEmptyString_empty;

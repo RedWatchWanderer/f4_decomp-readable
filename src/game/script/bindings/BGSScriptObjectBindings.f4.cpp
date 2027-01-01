@@ -56,7 +56,6 @@ void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_add_an_inventory_filter_to_an_unb[];
 
 struct CachedErrorMessageBase
 {
@@ -217,7 +216,7 @@ void GameScript_mem_ScriptObject_AddInventoryEventFilter(IVirtualMachine* apVM, 
             GameScript_LogFormError_TESForm(arg1, "is not a valid inventory item or form list", apVM, auiStackID, 2);
         }
     } else {
-        CachedErrorMessageString message(str_Cannot_add_an_inventory_filter_to_an_unb);
+        CachedErrorMessageString message("Cannot add an inventory filter to an unbound script");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -459,7 +458,6 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_register_unbound_script_to_receiv[];
 
 struct CachedErrorMessageBase
 {
@@ -622,7 +620,6 @@ public:
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
-extern const char str_Cannot_register_for_an_animation_event_o[];
 void BSScript_IVirtualMachine_PostErrorToLogger_char_57(IVirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 
 bool GameScript_mem_ScriptObject_RegisterForAnimationEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Form* arg1, const BSFixedString& arg2)
@@ -634,10 +631,10 @@ bool GameScript_mem_ScriptObject_RegisterForAnimationEvent(IVirtualMachine* apVM
             Unknown_Ref ref(apSelf);
             result = GameScript_AnimCallbackMgr_AddEvent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, AnimEvent(arg1->formID, arg2), ref);
         } else {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_57(apVM, str_Cannot_register_for_an_animation_event_o, auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_57(apVM, "Cannot register for an animation event on an None object", auiStackID, 2);
         }
     } else {
-        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv);
+        CachedErrorMessageString message("Cannot register unbound script to receive animation events");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
     return result;
@@ -665,9 +662,6 @@ void BSFixedString_ctor(BSFixedString* text);
 // src: RTTI (CachedErrorMessageImpl<const char*> and CachedErrorMessageImpl<char*> vtables)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable_2[];
-extern const char str_Cannot_register_unbound_script_to_receiv_2[];
-extern const char str_Cannot_register_for_a_custom_event_on_an[];
-extern const char str_s_cannot_register_for_s_events_because_i[];
 
 struct CachedErrorMessageBase
 {
@@ -845,15 +839,15 @@ void GameScript_mem_ScriptObject_RegisterForCustomEvent(IVirtualMachine* apVM, u
                 char objName[0x100];
                 BSScript_Object_CastToString(spself.object, objName, sizeof(objName), 0);
                 char buffer[0x400];
-                FormatTextBuffer(buffer, sizeof(buffer), str_s_cannot_register_for_s_events_because_i, objName, BSFixedString_QString(arg2));
+                FormatTextBuffer(buffer, sizeof(buffer), "%s cannot register for %s events, because it cannot handle them", objName, BSFixedString_QString(arg2));
                 CachedErrorMessageBuffer message(buffer);
                 apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
             }
         } else {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_53(apVM, str_Cannot_register_for_a_custom_event_on_an, auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_53(apVM, "Cannot register for a custom event on an None object", auiStackID, 2);
         }
     } else {
-        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_2);
+        CachedErrorMessageString message("Cannot register unbound script to receive custom events");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -965,7 +959,6 @@ struct ScriptObject {
 extern HandleSource* BSScript_Object_pHandlePolicy;
 extern void* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern char str_Cannot_register_unbound_script_to_receiv_3;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
@@ -1017,7 +1010,7 @@ void GameScript_mem_ScriptObject_RegisterForDetectionLOSGain(IVirtualMachine* ap
         ErrorMessage message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        message.text = &str_Cannot_register_unbound_script_to_receiv_3;
+        message.text = "Cannot register unbound script to receive LOS events";
         BSFixedString_ctor(message.name);
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
         BSFixedString_dtor(message.name);
@@ -1132,7 +1125,6 @@ struct ScriptObject {
 extern HandleSource* BSScript_Object_pHandlePolicy;
 extern void* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern char str_Cannot_register_unbound_script_to_receiv_3;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
@@ -1184,7 +1176,7 @@ void GameScript_mem_ScriptObject_RegisterForDetectionLOSLost(IVirtualMachine* ap
         ErrorMessage message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        message.text = &str_Cannot_register_unbound_script_to_receiv_3;
+        message.text = "Cannot register unbound script to receive LOS events";
         BSFixedString_ctor(message.name);
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
         BSFixedString_dtor(message.name);
@@ -1382,9 +1374,6 @@ public:
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
-extern const char str_Cannot_register_unbound_script_to_receiv_3[];
-extern const char str_Cannot_register_for_LOS_gain_events_with[];
-extern const char str_Cannot_register_for_LOS_gain_events_with_2[];
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
@@ -1403,13 +1392,13 @@ void GameScript_mem_ScriptObject_RegisterForDirectLOSGain(IVirtualMachine* apVM,
                 Unknown_Ref ref(apSelf);
                 GameScript_LOSEventHandler_RegisterForDirectGainLOSEvent(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, &ref, firstHandle, arg3, secondHandle, arg4);
             } else {
-                BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, str_Cannot_register_for_LOS_gain_events_with, auiStackID, 2);
+                BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, "Cannot register for LOS gain events with a None target", auiStackID, 2);
             }
         } else {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, str_Cannot_register_for_LOS_gain_events_with_2, auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, "Cannot register for LOS gain events with a None source", auiStackID, 2);
         }
     } else {
-        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_3);
+        CachedErrorMessageString message("Cannot register unbound script to receive LOS events");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -1435,7 +1424,6 @@ void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_register_unbound_script_to_receiv_3[];
 
 struct CachedErrorMessageBase
 {
@@ -1604,8 +1592,6 @@ extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 
 class Unknown_Handler;
 extern Unknown_Handler* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
-extern const char str_Cannot_register_for_LOS_lost_events_with[];
-extern const char str_Cannot_register_for_LOS_lost_events_with_2[];
 void BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(IVirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 void GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(Unknown_Handler* handler, Unknown_Ref* ref, Unknown_Info* first, Unknown_Extra* firstExtra, Unknown_Info* second, Unknown_Extra* secondExtra);
 
@@ -1621,13 +1607,13 @@ void GameScript_mem_ScriptObject_RegisterForDirectLOSLost(IVirtualMachine* apVM,
                 Unknown_Ref ref(apSelf);
                 GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, &ref, firstInfo, arg3, secondInfo, arg4);
             } else {
-                BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, str_Cannot_register_for_LOS_lost_events_with, auiStackID, 2);
+                BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, "Cannot register for LOS lost events with a None target", auiStackID, 2);
             }
         } else {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, str_Cannot_register_for_LOS_lost_events_with_2, auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, "Cannot register for LOS lost events with a None source", auiStackID, 2);
         }
     } else {
-        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_3);
+        CachedErrorMessageString message("Cannot register unbound script to receive LOS events");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -1653,7 +1639,6 @@ void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_register_unbound_script_to_receiv_4[];
 
 struct CachedErrorMessageBase
 {
@@ -1798,7 +1783,6 @@ extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
-extern const char str_Cannot_register_for_a_distance_less_than[];
 bool GameScript_DistanceEventHandler_ValidDistanceObject(Unknown* handler, Unknown_Type* type);
 void GameScript_DistanceEventHandler_RegisterForDistanceLessThanEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Type* first, Unknown_Type* second, float distance);
 void GameScript_LogHandleError(Unknown_Type* type, const char* text, IVirtualMachine* vm, uint32_t stackID, uint32_t severity);
@@ -1818,7 +1802,7 @@ void GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent(IVirtualMachin
                     Unknown_Ref ref(apSelf);
                     GameScript_DistanceEventHandler_RegisterForDistanceLessThanEvent(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, &ref, firstType, secondType, arg3);
                 } else {
-                    BSScript_IVirtualMachine_PostErrorToLogger_char_72(apVM, str_Cannot_register_for_a_distance_less_than, auiStackID, 2);
+                    BSScript_IVirtualMachine_PostErrorToLogger_char_72(apVM, "Cannot register for a distance less than event with a negative distance", auiStackID, 2);
                 }
             } else {
                 GameScript_LogHandleError(secondType, "is not a valid object to check distance with", apVM, auiStackID, 2);
@@ -1827,7 +1811,7 @@ void GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent(IVirtualMachin
             GameScript_LogHandleError(firstType, "is not a valid object to check distance with", apVM, auiStackID, 2);
         }
     } else {
-        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_4);
+        CachedErrorMessageString message("Cannot register unbound script to receive distance events");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -1853,8 +1837,6 @@ void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_register_unbound_script_to_receiv[];
-extern const char str_Cannot_register_for_a_distance_greater_t[];
 
 struct CachedErrorMessageBase
 {
@@ -2019,7 +2001,7 @@ void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent(IVirtualMac
                     Unknown_Ref ref(apSelf);
                     GameScript_DistanceEventHandler_RegisterForDistanceGreaterThanEvent(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, &ref, first, second, arg3);
                 } else {
-                    BSScript_IVirtualMachine_PostErrorToLogger_char_75(apVM, str_Cannot_register_for_a_distance_greater_t, auiStackID, 2);
+                    BSScript_IVirtualMachine_PostErrorToLogger_char_75(apVM, "Cannot register for a distance greater than event with a negative distance", auiStackID, 2);
                 }
             } else {
                 GameScript_LogHandleError(second, "is not a valid object to check distance with", apVM, auiStackID, 2);
@@ -2028,7 +2010,7 @@ void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent(IVirtualMac
             GameScript_LogHandleError(first, "is not a valid object to check distance with", apVM, auiStackID, 2);
         }
     } else {
-        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv);
+        CachedErrorMessageString message("Cannot register unbound script to receive animation events");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -2334,7 +2316,6 @@ void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_register_unbound_script_to_receiv_5[];
 
 struct CachedErrorMessageBase
 {
@@ -2486,7 +2467,7 @@ void GameScript_mem_ScriptObject_RegisterForLooksMenuEvent(IVirtualMachine* apVM
         Unknown_Ref ref(apSelf);
         GameScript_MenuEventHandler_RegisterForLooksMenuEvent(BSTSingletonSDMBase_pinstanceS_MenuEventHandler, &ref);
     } else {
-        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_5);
+        CachedErrorMessageString message("Cannot register unbound script to receive menu events");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -2513,7 +2494,6 @@ void BSFixedString_ctor(BSFixedString* text);
 // src: RTTI (CachedErrorMessageImpl<const char*> and CachedErrorMessageImpl<char*> vtables)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable_2[];
-extern const char str_Cannot_register_unbound_script_to_receiv_5[];
 
 struct CachedErrorMessageBase
 {
@@ -2692,7 +2672,7 @@ void GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent(IVirtualMachine* 
             apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
         }
     } else {
-        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_5);
+        CachedErrorMessageString message("Cannot register unbound script to receive menu events");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -2718,7 +2698,6 @@ void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_register_unbound_script_to_receiv_7[];
 
 struct CachedErrorMessageBase
 {
@@ -2871,7 +2850,7 @@ void GameScript_mem_ScriptObject_RegisterForPlayerSleep(IVirtualMachine* apVM, u
         Unknown_Ref ref(apSelf);
         GameScript_SleepEventHandler_RegisterObjForEvents(BSTSingletonSDMBase_pinstanceS_SleepEventHandler, &ref);
     } else {
-        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_7);
+        CachedErrorMessageString message("Cannot register unbound script to receive player sleep events");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -2897,7 +2876,6 @@ void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_register_unbound_script_to_receiv_8[];
 
 struct CachedErrorMessageBase
 {
@@ -3051,7 +3029,7 @@ void GameScript_mem_ScriptObject_RegisterForPlayerTeleport(IVirtualMachine* apVM
         Unknown_Ref ref(apSelf);
         GameScript_TeleportEventHandler_RegisterObjForEvents(BSTSingletonSDMBase_pinstanceS_TeleportEventHandler, &ref);
     } else {
-        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_8);
+        CachedErrorMessageString message("Cannot register unbound script to receive player teleport events");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -3077,7 +3055,6 @@ void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_register_unbound_script_to_receiv_9[];
 
 struct CachedErrorMessageBase
 {
@@ -3230,7 +3207,7 @@ void GameScript_mem_ScriptObject_RegisterForPlayerWait(IVirtualMachine* apVM, ui
         Unknown_Ref ref(apSelf);
         GameScript_WaitEventHandler_RegisterObjForEvents(BSTSingletonSDMBase_pinstanceS_WaitEventHandler, &ref);
     } else {
-        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_9);
+        CachedErrorMessageString message("Cannot register unbound script to receive player wait events");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -3423,8 +3400,6 @@ public:
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiBufferSize, const char* apFormat, ...);
 
 extern BSScript::IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
-extern const char str_s_does_not_receive_s_events_registration[];
-extern const char str_Cannot_register_unbound_script_to_receiv_10[];
 
 namespace GameScript
 {
@@ -3446,7 +3421,7 @@ bool mem_ScriptObject_RegisterForRemoteEvent(BSScript::IVirtualMachine* apVM, un
                 char objBuffer[1024];
                 arg1->CastToString(objBuffer, 1024, false);
                 char errorBuffer[1024];
-                FormatTextBuffer(errorBuffer, 1024, str_s_does_not_receive_s_events_registration, objBuffer, arg2.QString());
+                FormatTextBuffer(errorBuffer, 1024, "%s does not receive \"%s\" events, registration request ignored", objBuffer, arg2.QString());
                 apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(errorBuffer), auiStackID, BSScript::ErrorLogger::kError);
             }
         }
@@ -3457,7 +3432,7 @@ bool mem_ScriptObject_RegisterForRemoteEvent(BSScript::IVirtualMachine* apVM, un
     }
     else
     {
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_register_unbound_script_to_receiv_10), auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot register unbound script to receive remote events"), auiStackID, BSScript::ErrorLogger::kError);
     }
     return bResult;
 }
@@ -3485,7 +3460,6 @@ void BSFixedString_ctor(BSFixedString* text);
 // src: RTTI (CachedErrorMessageImpl<const char*> and CachedErrorMessageImpl<lambda> vtables)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 extern const void* BSScript_Internal_CachedErrorMessageImpl_lambda_87513c01_vftable[];
-extern const char str_Cannot_register_unbound_script_to_receiv_11[];
 
 struct CachedErrorMessageBase
 {
@@ -3661,7 +3635,7 @@ void GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent(IVirtualMachine* a
             apVM->ReportErrorNoStack(&message, 2);
         }
     } else {
-        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_11);
+        CachedErrorMessageString message("Cannot register unbound script to receive tracked stats events");
         apVM->ReportError(&message, auiStackID, 2);
     }
 }
@@ -4387,7 +4361,6 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_unregister_for_an_animation_event[];
 
 struct CachedErrorMessageBase
 {
@@ -4541,7 +4514,7 @@ void GameScript_mem_ScriptObject_UnregisterForAnimationEvent(IVirtualMachine* ap
         Unknown_Ref ref(apSelf);
         GameScript_AnimCallbackMgr_RemoveEvent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, AnimEvent(form->formID, arg2), ref);
     } else {
-        CachedErrorMessageString message(str_Cannot_unregister_for_an_animation_event);
+        CachedErrorMessageString message("Cannot unregister for an animation event on an None object");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -4570,7 +4543,6 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_unregister_for_a_custom_event_on[];
 
 struct CachedErrorMessageBase
 {
@@ -4707,7 +4679,7 @@ void GameScript_mem_ScriptObject_UnregisterForCustomEvent(IVirtualMachine* apVM,
         Unknown_Ref targetRef(target);
         GameScript_CustomEventHandler_UnregisterForCustomEvent(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, &targetRef, arg2, &sourceRef);
     } else {
-        CachedErrorMessageString message(str_Cannot_unregister_for_a_custom_event_on);
+        CachedErrorMessageString message("Cannot unregister for a custom event on an None object");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -4736,7 +4708,6 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_unregister_for_a_hit_event_from_a[];
 
 struct CachedErrorMessageBase
 {
@@ -4908,7 +4879,7 @@ void GameScript_mem_ScriptObject_UnregisterForHitEvent(IVirtualMachine* apVM, ui
         Unknown* handler = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
         GameScript_CombatEventHandler_UnregisterForHitEvent(handler, &ref, BSScript_Object_GetHandle(form), otherType, arg3, arg4, state1, state2, state3, state4, arg9);
     } else {
-        CachedErrorMessageString message(str_Cannot_unregister_for_a_hit_event_from_a);
+        CachedErrorMessageString message("Cannot unregister for a hit event from a None target");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -4934,7 +4905,6 @@ void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_unregister_for_a_magic_effect_app[];
 
 struct CachedErrorMessageBase
 {
@@ -5094,7 +5064,7 @@ void GameScript_mem_ScriptObject_UnregisterForMagicEffectApplyEvent(IVirtualMach
         Unknown* handler = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
         GameScript_CombatEventHandler_UnregisterForMagicEffectApplyEvent(handler, &ref, BSScript_Object_GetHandle(typeObject), baseType, arg3, arg4);
     } else {
-        CachedErrorMessageString message(str_Cannot_unregister_for_a_magic_effect_app);
+        CachedErrorMessageString message("Cannot unregister for a magic effect apply event from a None target");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -5565,7 +5535,6 @@ public:
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
-extern const char str_Cannot_unregister_for_a_radiation_damage[];
 void GameScript_CombatEventHandler_UnregisterForRadiationDamageEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Type* type);
 
 void GameScript_mem_ScriptObject_UnregisterForRadiationDamageEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* source)
@@ -5575,7 +5544,7 @@ void GameScript_mem_ScriptObject_UnregisterForRadiationDamageEvent(IVirtualMachi
         Unknown* handler = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
         GameScript_CombatEventHandler_UnregisterForRadiationDamageEvent(handler, &ref, BSScript_Object_GetHandle(source));
     } else {
-        CachedErrorMessageString message(str_Cannot_unregister_for_a_radiation_damage);
+        CachedErrorMessageString message("Cannot unregister for a radiation damage event from a None target");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
@@ -5601,7 +5570,6 @@ void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Cannot_unregister_for_an_event_from_a_No[];
 
 struct CachedErrorMessageBase
 {
@@ -5740,7 +5708,7 @@ void GameScript_mem_ScriptObject_UnregisterForRemoteEvent(IVirtualMachine* apVM,
         Unknown_Ref ref(apSelf);
         apVM->RemoveEventRelay(type, arg2, &ref);
     } else {
-        CachedErrorMessageString message(str_Cannot_unregister_for_an_event_from_a_No);
+        CachedErrorMessageString message("Cannot unregister for an event from a None object");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }

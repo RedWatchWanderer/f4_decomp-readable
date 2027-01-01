@@ -2681,7 +2681,6 @@ bool BSTScatterTableBase_GetAtImpl_TargetList(HashTable* table, uint64_t* aKey, 
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -2694,7 +2693,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -3361,7 +3360,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalEventRelay()
 
 // @f4 0x142b494f0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalEventRelay {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptInternalEventRelay[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3369,7 +3367,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalEventRelay();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalEventRelay()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalEventRelay, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalEventRelay, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalEventRelay);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalEventRelay
@@ -3406,7 +3404,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptInternalEventRelay()
 
 // @f4 0x142b49580  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3414,7 +3411,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEven
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay

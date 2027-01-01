@@ -8,13 +8,8 @@
 
 // @f4 0x14262e010
 namespace ns_bnet_UgcFlagRequest_ctor {
-extern unsigned char str_message[];
-extern unsigned char str_application_json[];
-extern unsigned char str_content_id[];
 extern unsigned char str_ugc_comment_flag[];
 extern unsigned char bnet_UgcFlagRequest_vftable[];
-extern unsigned char str_abuse_type[];
-extern unsigned char str_comment_id[];
 void bnet_impl_JsonBuilder_AddKeyValue_char(__int64, __int64, __int64);
 void bnet_HttpRequest_ctor_bnet_std(__int64, int, __int64, __int64, int, __int64, unsigned char);
 void bnet_impl_JsonBuilder_AddKeyValue_int(__int64, __int64, int);
@@ -38,13 +33,13 @@ LocalC::LocalC(__int64 value, __int64 arg2, __int64 value2, __int64 value3, __in
     bnet_BaseHttpRequest_AddBNETKey(self);
     bnet_BaseHttpRequest_AddFingerprint(self);
     bnet_BaseHttpRequest_AddUserToken_User_bool(self, value, 1);
-    bnet_BaseHttpRequest_AddContentType(self, (__int64)str_application_json);
+    bnet_BaseHttpRequest_AddContentType(self, (__int64)"application/json");
     __int64 value6 = self + 136664;
     bnet_impl_JsonBuilder_ObjectBegin(value6);
-    bnet_impl_JsonBuilder_AddKeyValue_char(value6, (__int64)str_content_id, value2);
-    bnet_impl_JsonBuilder_AddKeyValue_char(value6, (__int64)str_comment_id, value3);
-    bnet_impl_JsonBuilder_AddKeyValue_char(value6, (__int64)str_message, value4);
-    bnet_impl_JsonBuilder_AddKeyValue_int(value6, (__int64)str_abuse_type, (unsigned int)value5);
+    bnet_impl_JsonBuilder_AddKeyValue_char(value6, (__int64)"content_id", value2);
+    bnet_impl_JsonBuilder_AddKeyValue_char(value6, (__int64)"comment_id", value3);
+    bnet_impl_JsonBuilder_AddKeyValue_char(value6, (__int64)"message", value4);
+    bnet_impl_JsonBuilder_AddKeyValue_int(value6, (__int64)"abuse_type", (unsigned int)value5);
     bnet_impl_JsonBuilder_ObjectEnd(value6);
 }
 }   // namespace ns_bnet_UgcFlagRequest_ctor

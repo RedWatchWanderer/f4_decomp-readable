@@ -306,8 +306,6 @@ extern void (*hclBoneSpaceMeshMeshDeformPOperatorTypeInfo_m_finishLoadedObjectFu
 extern void (*hclBoneSpaceMeshMeshDeformPOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclBoneSpaceMeshMeshDeformPOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclBoneSpaceMeshMeshDeformPOperatorTypeInfo_m_size;
-extern char str_hclBoneSpaceMeshMeshDeformPOperator[];
-extern char str_hclBoneSpaceMeshMeshDeformPOperator_2[];
 void* getVtablehclBoneSpaceMeshMeshDeformPOperator();
 void finishLoadedObjecthclBoneSpaceMeshMeshDeformPOperator();
 void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPOperator();
@@ -315,8 +313,8 @@ void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPOperator();
 void init_hclBoneSpaceMeshMeshDeformPOperatorTypeInfo()
 {
 	void* pResult = getVtablehclBoneSpaceMeshMeshDeformPOperator();
-	hclBoneSpaceMeshMeshDeformPOperatorTypeInfo = str_hclBoneSpaceMeshMeshDeformPOperator;
-	hclBoneSpaceMeshMeshDeformPOperatorTypeInfo_m_scopedName = str_hclBoneSpaceMeshMeshDeformPOperator_2;
+	hclBoneSpaceMeshMeshDeformPOperatorTypeInfo = "hclBoneSpaceMeshMeshDeformPOperator";
+	hclBoneSpaceMeshMeshDeformPOperatorTypeInfo_m_scopedName = "!hclBoneSpaceMeshMeshDeformPOperator";
 	hclBoneSpaceMeshMeshDeformPOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclBoneSpaceMeshMeshDeformPOperator;
 	hclBoneSpaceMeshMeshDeformPOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPOperator;
 	hclBoneSpaceMeshMeshDeformPOperatorTypeInfo_m_vtable = pResult;

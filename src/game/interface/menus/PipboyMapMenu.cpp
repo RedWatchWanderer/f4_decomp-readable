@@ -423,7 +423,6 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern unsigned __int64 pPlayer_2;
-extern const char str_empty[];
 
 // src: PDB 1.10.155
 struct TravelMarkerFunctor
@@ -498,7 +497,7 @@ bool PipboyMapMenu::CheckFastTravel(unsigned int auiMarkerId)
 		BSStringT fastTravelFailureMessage;
 		bool canFastTravel = PlayerCharacter_CanFastTravel((void *)pPlayer_2, auiMarkerId, &fastTravelFailureMessage);
 		if (!canFastTravel)
-			SendHUDMessage_ShowHUDMessage(fastTravelFailureMessage.pString ? fastTravelFailureMessage.pString : str_empty, nullptr, true, true);
+			SendHUDMessage_ShowHUDMessage(fastTravelFailureMessage.pString ? fastTravelFailureMessage.pString : "", nullptr, true, true);
 		else
 			return canFastTravel;
 		return canFastTravel;
@@ -1384,7 +1383,6 @@ extern "C" uint32_t nsPipboy_LocalMap_RendererLock_uiLockCount;
 extern "C" void* nsPipboy_LocalMap_pMapRenderer;
 extern "C" uint32_t S23_PipboyMapMenu;
 extern "C" FixedString localMapTextureID;
-extern "C" const char str_LocalMap[];
 extern "C" CallbackTarget atexit_nsPipboy_LocalMap_RenderLocalMap_localMapTextureID;
 extern "C" BSScaleformExternalTexture* nsPipboy_LocalMap_LocalMapTexture;
 extern "C" int MemoryManager_Instance_uiinitFence;
@@ -1409,7 +1407,7 @@ void nsPipboy_LocalMap_RenderLocalMap()
         if (preturnTexture != 0) {
             if ((S23_PipboyMapMenu & 1) == 0) {
                 S23_PipboyMapMenu |= 1;
-                BSFixedString_ctor_char(&localMapTextureID, str_LocalMap);
+                BSFixedString_ctor_char(&localMapTextureID, "LocalMap");
                 atexit_atonexit(&atexit_nsPipboy_LocalMap_RenderLocalMap_localMapTextureID);
             }
             BSFixedString_operator_assign(&preturnTexture->name, &localMapTextureID);
@@ -1580,7 +1578,6 @@ protected:
     static void UpdateInitState(char* buffer, unsigned* initFence);
 };
 
-extern const char str_empty[];
 
 
 template <class Char, int MaxLength, class MemoryPolicy>
@@ -1639,9 +1636,9 @@ unsigned QuestMarkerCallback::PipboyMapMenu_lambda_de7ec03b_operator_call(unsign
     const MARKER_TYPE type = selected ? SelectedQuestMarker : (alternate ? AlternateQuestMarker : QuestMarker);
 
     const char* label = apQuestMarker.GetPrimitiveMember<BSFixedString>(PipboyMapData_MarkerNameKeySC)->value.data;
-    BSStringT<char, -1, DynamicMemoryManagementPol> markerLabel(label ? label : str_empty);
+    BSStringT<char, -1, DynamicMemoryManagementPol> markerLabel(label ? label : "");
     char* const labelBuffer = markerLabel.GetData();
-    PipboyMapMenu::UpdateMarker(*marker, apQuestMarker, labelBuffer ? labelBuffer : str_empty, type);
+    PipboyMapMenu::UpdateMarker(*marker, apQuestMarker, labelBuffer ? labelBuffer : "", type);
     if (labelBuffer) {
         MemoryManager::GetSingleton()->Deallocate(labelBuffer, false);
     }
@@ -3754,7 +3751,6 @@ void BSTEventSource_LocalMapRendered_Event_dtor(Object* object) {
 // @f4 0x140b8b7d0  game/interface/PipboyPrimitiveValue.h:111
 namespace ns_PipboyPrimitiveValue_operator_cast_BSStringT_char_1_DynamicMemoryManagementPol {
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(char*, char*, uint32_t);
-extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* PipboyPrimitiveValue_operator_cast_BSStringT_char_1_DynamicMemoryManagementPol(char* arg0, char* arg1)
@@ -3762,7 +3758,7 @@ char* PipboyPrimitiveValue_operator_cast_BSStringT_char_1_DynamicMemoryManagemen
     *reinterpret_cast<char**>(arg1) = 0;
     *reinterpret_cast<uint32_t*>((arg1 + 0x8)) = 0;
     char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
-    char* value2 = value1 != 0 ? value1 : str_empty;
+    char* value2 = value1 != 0 ? value1 : "";
     BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1, value2, 0);
     return arg1;
 }

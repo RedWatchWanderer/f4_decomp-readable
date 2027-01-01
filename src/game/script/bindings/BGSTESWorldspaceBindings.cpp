@@ -85,7 +85,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESWorldspaceBindings()
 
 // @f4 0x142add5a0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESWorldspaceBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -93,7 +92,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESWorldspaceBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESWorldspaceBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings
@@ -130,7 +129,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESWorldspaceBindings()
 
 // @f4 0x142add630  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -138,7 +136,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBind
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings

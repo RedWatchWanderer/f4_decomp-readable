@@ -1683,7 +1683,6 @@ inline const char* SettingString(const Setting& arSetting) { return arSetting.uV
 extern SettingT<GameSettingCollection> sExitWorkbenchMenu;
 extern SettingT<GameSettingCollection> sScrapItem;
 extern SettingT<GameSettingCollection> sModMenuCannotBuild;
-extern const char str_empty[];
 extern SettingT<GameSettingCollection> sCannotScrap;
 extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern void ExamineMenu_VirtualKeyboardUserCancelled(void*, const char*);  // ExamineMenu::VirtualKeyboardUserCancelled
@@ -1930,7 +1929,7 @@ void ExamineMenu::Call(const Scaleform::GFx::FunctionHandler::Params& arParams)
         VerifyComponents(arParams);
         break;
     case 32:
-        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage(str_empty, SettingString(sModMenuCannotBuild), 0, WARN_INGAME_MESSAGE, false);
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage("", SettingString(sModMenuCannotBuild), 0, WARN_INGAME_MESSAGE, false);
         UIUtils::PlayMenuSound("UIMenuCancel");
         break;
     case 33:
@@ -3414,13 +3413,6 @@ struct SlotEntryLambda
     Scaleform::GFx::Value* pEntryList;
 };
 
-extern const char str_text[];   // "text"
-extern const char str_filterFlag[];   // "filterFlag"
-extern const char str_entryList[];   // "entryList"
-extern const char str_noScroll[];   // "noScroll"
-extern const char str_None_2[];   // "$None"
-extern const char str_filterer[];   // "filterer"
-extern const char str_itemFilter[];   // "itemFilter"
 extern const BGSKeyword* InspectMenu_NullMod_pForm;   // the keyword of the "no mod" entry
 
 // src: PC_PDB_2019 (WorkbenchMenuBase: its movie at 0x40)
@@ -3547,7 +3539,7 @@ void ExamineMenu::FindWeaponMods(TESBoundObject* apObj, Scaleform::GFx::Value& a
 
     const BGSKeyword* pinspectMenuNullModKeyword = InspectMode ? InspectMenu_NullMod_pForm : 0;
     Scaleform::GFx::Value entryList;
-    if (arModList.GetMember(str_entryList, &entryList))
+    if (arModList.GetMember("entryList", &entryList))
     {
         entryList.ClearElements();
         SlotObjects.ForEach(SlotEntryLambda(this, pinspectMenuNullModKeyword, entryList));
@@ -3555,17 +3547,17 @@ void ExamineMenu::FindWeaponMods(TESBoundObject* apObj, Scaleform::GFx::Value& a
         {
             Scaleform::GFx::Value obj;
             pMovie->CreateObject(&obj, 0, 0, 0);
-            obj.SetMember(str_text, str_None_2);
-            obj.SetMember(str_noScroll, !InspectMode);
-            obj.SetMember(str_filterFlag, 1);
+            obj.SetMember("text", "$None");
+            obj.SetMember("noScroll", !InspectMode);
+            obj.SetMember("filterFlag", 1);
             entryList.PushBack(obj);
         }
     }
 
     Scaleform::GFx::Value filterer;
-    arModList.GetMember(str_filterer, &filterer);
-    filterer.SetMember(str_itemFilter, 1);
-    arModList.SetMember(str_entryList, entryList);
+    arModList.GetMember("filterer", &filterer);
+    filterer.SetMember("itemFilter", 1);
+    arModList.SetMember("entryList", entryList);
 }
 }   // namespace ns_ExamineMenu_FindWeaponMods
 
@@ -3799,7 +3791,6 @@ public:
 };
 
 // The name of the list member of a Scaleform list ("entryList").  src: reasoned
-extern const char str_entryList[];
 
 // Fills the slot list with the components of a misc item: collects them from its recipe, highlights the last
 // part on the 3D model and adds one list entry for each component.
@@ -3814,7 +3805,7 @@ void ExamineMenu::FindMiscItemComponents(TESBoundObject* apObj)
     if (ComponentFunctor.components.size > 0) {
         _3DModelManager.HighlightPart(ComponentFunctor.components[ComponentFunctor.partCount - 1].second);
         Scaleform::GFx::Value entryList;
-        if (ModSlotList.GetMember(str_entryList, &entryList)) {
+        if (ModSlotList.GetMember("entryList", &entryList)) {
             entryList.RemoveElements();
             _lambda_889f7d8b20ef4d2199d8513aac8e41c8_ lambda = { this, entryList };
             BSTTuple<BGSComponent*, unsigned char>* it = ComponentFunctor.components.begin();
@@ -6323,7 +6314,6 @@ public:
 };
 
 extern const void* const ModConfirmCallback_vftable[];
-extern const char str_autoBuild[10];
 
 class ExamineMenu;
 
@@ -6419,7 +6409,7 @@ bool ExamineMenu::TryCreate()
     if (GetCurrentModChoiceData())
     {
         Scaleform::GFx::Value autoBuild;
-        MenuObj.GetMember(str_autoBuild, &autoBuild);
+        MenuObj.GetMember("autoBuild", &autoBuild);
         bretVal = CheckRequirements(*GetCurrentModChoiceData(), true);
         if (bretVal)
         {
@@ -7082,9 +7072,6 @@ public:
 };
 
 // The names the slot lists use (selectedIndex, RequestUpdate, RepositionCurrentModsList).  src: reasoned
-extern const char str_selectedIndex[];
-extern const char str_RequestUpdate[];
-extern const char str_RepositionCurrentModsList[];
 
 // Rebuilds the list of modification slots of the examined item: the components of a misc item, or the mods of a
 // weapon or armor in the slot list (the current mods list in inspect mode), keeping the selection on the chosen
@@ -7104,13 +7091,13 @@ void ExamineMenu::UpdateModSlotList()
             FindWeaponMods(pobj, *list);
             Scaleform::GFx::Value currentSlotObjectIndex;
             Scaleform::GFx::Value weapIndex(uiSlotObjectIndex);
-            if (list->GetMember(str_selectedIndex, &currentSlotObjectIndex) && currentSlotObjectIndex.IsInt() && currentSlotObjectIndex.GetInt() == -1) {
+            if (list->GetMember("selectedIndex", &currentSlotObjectIndex) && currentSlotObjectIndex.IsInt() && currentSlotObjectIndex.GetInt() == -1) {
                 weapIndex = Scaleform::GFx::Value(0u);
-                list->SetMember(str_selectedIndex, weapIndex);
+                list->SetMember("selectedIndex", weapIndex);
             }
-            list->Invoke(str_RequestUpdate, 0, &weapIndex, 1);
+            list->Invoke("RequestUpdate", 0, &weapIndex, 1);
             if (InspectMode) {
-                menuObj.Invoke(str_RepositionCurrentModsList);
+                menuObj.Invoke("RepositionCurrentModsList");
             }
         }
         if (uiSlotObjectIndex > SlotObjects.size) {
@@ -8239,29 +8226,17 @@ public:
 
 // The alpha of a shaded background (1.0).  src: reasoned
 // A movie path.  src: reasoned
-extern const char str_VaultBoySafeRectGroup_mc_FeaturedItemVau[];
 // "InventoryBase_mc"  src: reasoned (the movie clip name)
-extern const char str_InventoryBase_mc[];
 // "PerkPanel0_mc"  src: reasoned (the movie clip name)
-extern const char str_PerkPanel0_mc[];
 // "PerkPanel1_mc"  src: reasoned (the movie clip name)
-extern const char str_PerkPanel1_mc[];
 // "ItemName_tf"  src: reasoned (the movie clip name)
-extern const char str_ItemName_tf[];
 // "LegendaryItemDescription_tf"  src: reasoned (the movie clip name)
-extern const char str_LegendaryItemDescription_tf[];
 // "InventoryBracketBase_mc"  src: reasoned (the movie clip name)
-extern const char str_InventoryBracketBase_mc[];
 // "ModSlotBracketBase_mc"  src: reasoned (the movie clip name)
-extern const char str_ModSlotBracketBase_mc[];
 // "ModBracketBase_mc"  src: reasoned (the movie clip name)
-extern const char str_ModBracketBase_mc[];
 // "ItemCardList_mc"  src: reasoned (the movie clip name)
-extern const char str_ItemCardList_mc[];
 // "CurrentModsBase_mc"  src: reasoned (the movie clip name)
-extern const char str_CurrentModsBase_mc[];
 // "visible"  src: reasoned (the movie clip name)
-extern const char str_visible[];
 
 
 namespace ExamineMenu {
@@ -8307,17 +8282,17 @@ namespace ExamineMenu {
 // src: PC_PDB_2019 0x140b21c70
 ExamineMenu::FXExamineMenu::FXExamineMenu(const Scaleform::GFx::Value& arFlashObject)
     : BSGFxShaderFXTarget(arFlashObject),
-      inventoryBase(*GetChildElement(this, GFxValue(), str_InventoryBase_mc)),
-      perkPanel0(*GetChildElement(this, GFxValue(), str_PerkPanel0_mc)),
-      perkPanel1(*GetChildElement(this, GFxValue(), str_PerkPanel1_mc)),
-      perkPanelPath(GetMemberObjectByPath(str_VaultBoySafeRectGroup_mc_FeaturedItemVau)),
-      itemName(*GetChildElement(this, GFxValue(), str_ItemName_tf)),
-      legendaryItemDescription(*GetChildElement(this, GFxValue(), str_LegendaryItemDescription_tf)),
-      inventoryBracketBase(*GetChildElement(this, GFxValue(), str_InventoryBracketBase_mc)),
-      modSlotBracketBase(*GetChildElement(this, GFxValue(), str_ModSlotBracketBase_mc)),
-      modBracketBase(*GetChildElement(this, GFxValue(), str_ModBracketBase_mc)),
-      itemCardList(*GetChildElement(this, GFxValue(), str_ItemCardList_mc)),
-      currentModsBase(*GetChildElement(this, GFxValue(), str_CurrentModsBase_mc))
+      inventoryBase(*GetChildElement(this, GFxValue(), "InventoryBase_mc")),
+      perkPanel0(*GetChildElement(this, GFxValue(), "PerkPanel0_mc")),
+      perkPanel1(*GetChildElement(this, GFxValue(), "PerkPanel1_mc")),
+      perkPanelPath(GetMemberObjectByPath("VaultBoySafeRectGroup_mc.FeaturedItemVaultboy_mc")),
+      itemName(*GetChildElement(this, GFxValue(), "ItemName_tf")),
+      legendaryItemDescription(*GetChildElement(this, GFxValue(), "LegendaryItemDescription_tf")),
+      inventoryBracketBase(*GetChildElement(this, GFxValue(), "InventoryBracketBase_mc")),
+      modSlotBracketBase(*GetChildElement(this, GFxValue(), "ModSlotBracketBase_mc")),
+      modBracketBase(*GetChildElement(this, GFxValue(), "ModBracketBase_mc")),
+      itemCardList(*GetChildElement(this, GFxValue(), "ItemCardList_mc")),
+      currentModsBase(*GetChildElement(this, GFxValue(), "CurrentModsBase_mc"))
 {
     BSGFxShaderFXTarget* sub = &inventoryBase;
     shaderFXObjects.Add(sub);
@@ -8335,7 +8310,7 @@ ExamineMenu::FXExamineMenu::FXExamineMenu(const Scaleform::GFx::Value& arFlashOb
     shaderFXObjects.Add(&modBracketBase);
     shaderFXObjects.Add(&itemCardList);
     shaderFXObjects.Add(&currentModsBase);
-    perkPanelPath.SetMemberBool(str_visible, false);
+    perkPanelPath.SetMemberBool("visible", false);
 }
 }   // namespace ns_ExamineMenu_FXExamineMenu_ctor
 
@@ -8620,7 +8595,6 @@ public:
 
 // The alpha of a shaded background (1.0).  src: reasoned
 // "Brackets_mc"  src: reasoned (the movie clip name)
-extern const char str_Brackets_mc[];
 
 namespace ExamineMenu {
     // The examine menu's movie root.  src: PC_PDB_2019 (class name)
@@ -8640,7 +8614,7 @@ namespace ExamineMenu {
 // Builds the brackets from the movie's clip and registers them for the shader effects.  src: PC_PDB_2019 0x140b225b0
 ExamineMenu::FXExamineMenu::FXExamineSubMenu::FXExamineSubMenu(const Scaleform::GFx::Value& arFlashObject)
     : BSGFxShaderFXTarget(arFlashObject),
-      brackets(*GetChildElement(this, GFxValue(), str_Brackets_mc))
+      brackets(*GetChildElement(this, GFxValue(), "Brackets_mc"))
 {
     brackets.EnableShadedBackground(kBackgroundColorStandard, 1.0f);
     shaderFXObjects.Add(&brackets);
@@ -9137,9 +9111,6 @@ public:
 class BGSObjectInstanceExtra;
 
 // Names of the members the examine menu sets on each slot object.
-extern const char str_slotName[];
-extern const char str_enabled[];
-extern const char str_filterFlag[];
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
@@ -9214,8 +9185,8 @@ BSContainer::ForEachResult ExamineSlotLambda::operator()(const BSTTuple<unsigned
     pMenu->uiMovie->Scaleform_GFx_Movie_CreateObject(&obj, 0, 0, 0);
     bool bnameFound = false;
     Scaleform::GFx::Value slotName(atuple.second->GetDisplayName());
-    obj.SetMember(str_slotName, slotName);
-    obj.SetMember(str_enabled, Scaleform::GFx::Value(true));
+    obj.SetMember("slotName", slotName);
+    obj.SetMember("enabled", Scaleform::GFx::Value(true));
     BGSObjectInstanceExtra* pmodextra = pMenu->GetObjectInstanceExtra();
     if (pmodextra)
     {
@@ -9227,7 +9198,7 @@ BSContainer::ForEachResult ExamineSlotLambda::operator()(const BSTTuple<unsigned
     }
     if (!pMenu->bFlag5ed && !bnameFound && atuple.second->GetDisplayName() && strlen(atuple.second->GetDisplayName()))
     {
-        obj.SetMember(str_filterFlag, Scaleform::GFx::Value(pMenu->ShouldShowModSlot(atuple.second) ? 1 : 2));
+        obj.SetMember("filterFlag", Scaleform::GFx::Value(pMenu->ShouldShowModSlot(atuple.second) ? 1 : 2));
         obj.SetMember("text", Scaleform::GFx::Value(atuple.second->GetDisplayName()));
         rslotList.PushBack(obj);
     }
@@ -9288,14 +9259,13 @@ void Scaleform_GFx_Movie_CreateArray(MovieView* movie, Value* out);
 void UIUtils_CreateManagedString(MovieView* movie, Value* out, const char* text);
 
 
-extern "C" const char str_empty[];
 
 class BSString
 {
 public:
     BSString() : data(0), size(0), capacity(0) {}
     ~BSString();
-    const char* c_str() const { return data ? data : str_empty; }
+    const char* c_str() const { return data ? data : ""; }
     char* data;
     uint16_t size;
     uint16_t capacity;
@@ -9465,16 +9435,6 @@ struct PerkSearch
 extern PerkSearch* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 extern void* nsUIUtils_pModdedObject;
 extern void* nsUIUtils_pModdedInstanceData;
-extern "C" const char str_empty[];
-extern "C" const char str_nullMod[];  // "nullMod"
-extern "C" const char str_s_s_5[];  // "%s %s"
-extern "C" const char str_rank[];  // "rank"
-extern "C" const char str_modTaggedForSearch[];  // "modTaggedForSearch"
-extern "C" const char str_perkData[];  // "perkData"
-extern "C" const char str_text[];  // "text"
-extern "C" const char str_noScroll[];  // "noScroll"
-extern "C" const char str_description[];  // "description"
-extern "C" const char str_hasRequired[];  // "hasRequired"
 
 
 struct PerkListBuilder;
@@ -9543,7 +9503,7 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
     Value nullMod;
     Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &tmpObj, 0, 0, 0);
     nullMod.SetBoolean(pmod->keywords.BGSTypedKeywordValueArray_4_HasKeyword(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->nullModKeyword));
-    tmpObj.Set(str_nullMod, nullMod);
+    tmpObj.Set("nullMod", nullMod);
     uint8_t rank = entry->rank;
     char ptemp[260];
     memset(ptemp, 0, sizeof(ptemp));
@@ -9551,16 +9511,16 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
     {
         BGSPerk* form = pmod;
         const char* rankText = menu->GetRankText(rank);
-        FormatTextBuffer(ptemp, sizeof(ptemp), str_s_s_5, form->fullName.GetFullName(), rankText);
+        FormatTextBuffer(ptemp, sizeof(ptemp), "%s %s", form->fullName.GetFullName(), rankText);
     }
     else
         strcpy_s(ptemp, sizeof(ptemp), pmod->fullName.GetFullName());
     Value str;
     UIUtils_CreateManagedString(menu->pUIMovie, &str, strlen(ptemp) ? ptemp : pmod->GetEditorName());
-    tmpObj.Set(str_text, str);
+    tmpObj.Set("text", str);
     {
         Value noScroll(true);
-        tmpObj.Set(str_noScroll, noScroll);
+        tmpObj.Set("noScroll", noScroll);
     }
     bool looseModFound = false;
     {
@@ -9594,13 +9554,13 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
     }
     {
         Value rankValue((uint32_t)rank);
-        tmpObj.Set(str_rank, rankValue);
+        tmpObj.Set("rank", rankValue);
     }
     BSString modDescription;
     pmod->description.Get(&modDescription, 0);
     {
         Value descriptionValue(modDescription.c_str());
-        tmpObj.Set(str_description, descriptionValue);
+        tmpObj.Set("description", descriptionValue);
     }
     menu->Refresh();
     bool hasRequired = (BGSConstructibleObject_ListHasRequiredItems(entry->owner, menu->requirementList, 0, 0)
@@ -9609,19 +9569,19 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
         || looseModFound;
     {
         Value hasRequiredValue(hasRequired);
-        tmpObj.Set(str_hasRequired, hasRequiredValue);
+        tmpObj.Set("hasRequired", hasRequiredValue);
     }
     PerkSearch* search = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
     nsUIUtils_pModdedObject = 0;
     nsUIUtils_pModdedInstanceData = 0;
     Value tmpVal;
     tmpVal.SetBoolean(search->FavoritesManager_IsModFavorite(entry->link));
-    tmpObj.Set(str_modTaggedForSearch, tmpVal);
+    tmpObj.Set("modTaggedForSearch", tmpVal);
     Value tmpArray;
     Scaleform_GFx_Movie_CreateArray(menu->pUIMovie, &tmpArray);
     if (entry->link)
         ExamineMenu_FillPerkArrayForRecipe(menu, entry, &tmpArray);
-    tmpObj.Set(str_perkData, tmpArray);
+    tmpObj.Set("perkData", tmpArray);
     list->PushBack(tmpObj);
     if (*source && *selectIndex == -1)
     {
@@ -13976,7 +13936,6 @@ FXExamineMenu::~FXExamineMenu()
 
 // @f4 0x140b2f8f0  game/interface/menus/ExamineMenu.cpp:660
 namespace ns_MiscItemFinder_operator_call {
-extern const char str_filterFlag[]; // filterFlag
 using Scaleform::GFx::Movie;
 using Scaleform::GFx::Value;
 
@@ -14117,9 +14076,9 @@ BSContainer::ForEachResult MiscItemFinder::operator()(BGSInventoryItem const &ar
     Scaleform_GFx_Value_ObjectInterface_VisitElements(outArray->pObjectInterface, outArray->mValue.pData, &find, 0, -1);
     if (find.found) {
       ScopedValue tmpVal, tmpArray;
-      getMember(find.result, str_filterFlag, tmpVal);
+      getMember(find.result, "filterFlag", tmpVal);
       setUInt(tmpVal, tmpVal.mValue.UIValue | (1u << total));
-      setMember(find.result, str_filterFlag, tmpVal);
+      setMember(find.result, "filterFlag", tmpVal);
       getMember(find.result, "componentCountA", tmpArray);
       setUInt(tmpVal, count);
       Scaleform_GFx_Value_ObjectInterface_SetElement(tmpArray.pObjectInterface, tmpArray.mValue.pData, total, tmpVal);
@@ -14140,7 +14099,7 @@ BSContainer::ForEachResult MiscItemFinder::operator()(BGSInventoryItem const &ar
       accountedFor += count;
       setMember(obj, "usedCount", ScopedValue(count));
       setUInt(tmpVal, 1u << total);
-      setMember(obj, str_filterFlag, tmpVal);
+      setMember(obj, "filterFlag", tmpVal);
       setUInt(tmpVal, count);
       if (getMember(obj, "componentCountA", tmpArray)) {
         Scaleform_GFx_Value_ObjectInterface_SetElement(tmpArray.pObjectInterface, tmpArray.mValue.pData, total, tmpVal);

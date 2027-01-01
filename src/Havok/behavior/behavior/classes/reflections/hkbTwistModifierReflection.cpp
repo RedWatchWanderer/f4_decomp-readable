@@ -87,8 +87,6 @@ extern void (*hkbTwistModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbTwistModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbTwistModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbTwistModifierTypeInfo_m_size;
-extern char str_hkbTwistModifier[];
-extern char str_hkbTwistModifier_2[];
 void* getVtablehkbTwistModifier();
 void finishLoadedObjecthkbTwistModifier();
 void cleanupLoadedObjecthkbTwistModifier();
@@ -96,8 +94,8 @@ void cleanupLoadedObjecthkbTwistModifier();
 void init_hkbTwistModifierTypeInfo()
 {
 	void* pResult = getVtablehkbTwistModifier();
-	hkbTwistModifierTypeInfo = str_hkbTwistModifier;
-	hkbTwistModifierTypeInfo_m_scopedName = str_hkbTwistModifier_2;
+	hkbTwistModifierTypeInfo = "hkbTwistModifier";
+	hkbTwistModifierTypeInfo_m_scopedName = "!hkbTwistModifier";
 	hkbTwistModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbTwistModifier;
 	hkbTwistModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbTwistModifier;
 	hkbTwistModifierTypeInfo_m_vtable = pResult;

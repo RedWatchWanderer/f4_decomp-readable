@@ -456,7 +456,6 @@ public:
     void FillCharacterList(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value& arEntryList);
 };
 
-extern const char str_id[];
 extern BGSSaveLoadManager* pSaveLoadManager;
 
 bool Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* object, void* data, uint32_t count, int mode);
@@ -514,7 +513,7 @@ void UISaveLoadManager::FillCharacterList(Scaleform::GFx::Movie& arMovie, Scalef
         value.payload.number = id;
         value.object = 0;
         value.flags = 5;
-        SetMemberAndRelease(obj, str_id, value);
+        SetMemberAndRelease(obj, "id", value);
     }
 
     Scaleform_GFx_Value_ObjectInterface_PushBack(arEntryList.object, arEntryList.payload.pointer, &obj);
@@ -817,7 +816,6 @@ public:
 
 extern BGSSaveLoadManager* pSaveLoadManager;
 extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
-extern const char str_empty[];
 extern const char* sSaveNotAvailable_uValue_str;
 extern const char* sSaveGameCorruptMenuMessage_uValue_str;
 
@@ -844,11 +842,11 @@ bool UISaveLoadManager::ContinueLastSavedGame()
         BGSSaveLoadFileEntry* psave = pSaveLoadManager->ppSaveGames[pSaveLoadManager->uiNumSaveGames - 1];
         if (!psave)
         {
-            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage(str_empty, sSaveNotAvailable_uValue_str, 0, kWarningType6, false);
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage("", sSaveNotAvailable_uValue_str, 0, kWarningType6, false);
         }
         else if (psave->IsCorrupt() || psave->GetNeedsSync())
         {
-            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage(str_empty, sSaveGameCorruptMenuMessage_uValue_str, 0, kWarningType6, false);
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage("", sSaveGameCorruptMenuMessage_uValue_str, 0, kWarningType6, false);
         }
         else
         {
@@ -1063,7 +1061,6 @@ extern void UIUtils_CreateManagedString(Movie& movie, Scaleform::GFx::Value* val
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* dst, size_t size, const char* src);
 extern "C" __declspec(dllimport) int __cdecl strcat_s(char* dst, size_t size, const char* src);
 
-extern const char str_empty[];
 extern const char* sMenuDisplayExitsaveName_uValue_str;
 extern const char* sMenuDisplayQuicksaveName_uValue_str;
 extern const char* sMenuDisplayUnknownLocationString_uValue_str;
@@ -1071,7 +1068,7 @@ extern const char* sMenuDisplayUnknownLocationString_uValue_str;
 void SetLocationName(Scaleform::GFx::Value& arPanelObj, BGSSaveLoadFileEntry* apEntry)
 {
     char ptemp[0x104];
-    strcpy_s(ptemp, sizeof(ptemp), BGSSaveLoadFileEntry_IsModded(apEntry) ? "[M] " : str_empty);
+    strcpy_s(ptemp, sizeof(ptemp), BGSSaveLoadFileEntry_IsModded(apEntry) ? "[M] " : "");
 
     const char* location;
     if (apEntry->IsQuicksave()) {

@@ -119,7 +119,6 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_char[];
-extern const char str_bnet_CMS_ListMessages[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSCoreServicesManager_OnGetMOTD();
@@ -254,7 +253,7 @@ uint64_t BSCoreServicesManager::GetMOTDAsync(Fn_t aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_CMS_ListMessages);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::CMS::ListMessages");
         }
     }
     return uiReqId;
@@ -266,7 +265,6 @@ uint64_t BSCoreServicesManager::GetMOTDAsync(Fn_t aCallback) {
 
 // @f4 0x1425da4b0  bsplatform/BSCoreServicesManager.cpp:222
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* logger, const char* text, int32_t level);
-extern "C" const char str_empty[];
 
 // A record whose enabled flag decides whether a name is reported.  src: reasoned name.
 struct ReportRecord {
@@ -286,7 +284,7 @@ struct ReportSource {
 // Reports the source name through the logger, or a dot when no name is given.  src: reasoned name.
 extern "C" int32_t BSPlatform_BSCoreServicesManager_GetMOTDCached(ReportSource* source, void* arMessageOut)
 {
-    const char* label = str_empty;
+    const char* label = "";
     BSStringT_char_1_DynamicMemoryManagementPol_Set(arMessageOut, label, 0);
 
     ReportRecord* record = source->record;
@@ -310,7 +308,6 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_BSExternalServerStatusInfo[];
-extern const char str_bnet_Status_GetExtServerStatus[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSCoreServicesManager_OnGetExternalServerStatus();
@@ -445,7 +442,7 @@ uint64_t BSCoreServicesManager::GetExternalServerStatusAsync(Fn_t aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Status_GetExtServerStatus);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Status::GetExtServerStatus");
         }
     }
     return uiReqId;

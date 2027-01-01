@@ -228,7 +228,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 
 // Thread-local slot id of hkMonitorStream and the stream's end marker.
 extern uint32_t hkMonitorStream_m_instance;
-extern char str_Et;
 
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* oldValue, void* newValue);
 
@@ -260,7 +259,7 @@ void BSiStateTaggingGenerator_generate(void*, void*, void** apActiveChildrenOutp
         hkbGeneratorOutputUtils_copyGeneratorOutput(oldValue, arOutput);
     }
 
-    AddMonitorEvent(&str_Et);
+    AddMonitorEvent("Et");
 }
 }   // namespace ns_BSiStateTaggingGenerator_generate
 

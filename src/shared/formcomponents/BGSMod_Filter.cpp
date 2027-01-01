@@ -438,8 +438,6 @@ bool BGSMod_Filter_Compiler_2048_Push_char(MessageBuffer* buffer, const char* ap
 }   // namespace ns_BGSMod_Filter_Compiler_2048_Push_char
 
 // @f4 0x14004f590  shared/formcomponents/BGSMod_Filter.cpp:261
-extern char str_d;
-extern char str_f;
 
 void BGSMod_Filter_Compiler_2048_Push_char(void* target, const char* str);
 void BGSMod_Filter_Compiler_2048_Push_int(void* target, int value);
@@ -457,7 +455,7 @@ bool BGSMod_Filter_Compiler_2048_Push_OP_char(void* target, int aeType, const ch
     case 1:
     {
         int value;
-        if (sscanf_s(apValue, &str_d, &value) == 1)
+        if (sscanf_s(apValue, "%d", &value) == 1)
         {
             BGSMod_Filter_Compiler_2048_Push_int(target, value);
             ok = true;
@@ -467,7 +465,7 @@ bool BGSMod_Filter_Compiler_2048_Push_OP_char(void* target, int aeType, const ch
     case 0:
     {
         float value;
-        if (sscanf_s(apValue, &str_f, &value) == 1)
+        if (sscanf_s(apValue, "%f", &value) == 1)
         {
             BGSMod_Filter_Compiler_2048_Push_float(target, value);
             ok = true;

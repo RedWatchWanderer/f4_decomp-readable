@@ -16,8 +16,6 @@
 namespace ns_BSImagespaceShader_ctor {
 // src: PDB 1.10.155
 
-extern "C" char str_GeometryOffset[];
-extern "C" char str_ImagespaceShader[];
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a);
 void BSTArrayBase_ctor(BSTArrayBase* b);
@@ -80,8 +78,8 @@ BSImagespaceShader::BSImagespaceShader(const char* apFXPFilename)
 {
     shaderType = 12;
     name2 = 0;
-    arr1e0.Push(str_GeometryOffset);
-    name1 = str_ImagespaceShader;
+    arr1e0.Push("GeometryOffset");
+    name1 = "ImagespaceShader";
     uiVersion = 0;
     ucMinTempRegisters = 0;
 }

@@ -607,8 +607,6 @@ public:
 
 int FormatTextBuffer(char* apBuffer, size_t aSize, const char* apFormat, ...);
 
-extern const char str_Dm[];
-extern const char str_Ds[];
 
 // src: PC_PDB_2019 0x140323ac0
 void TESObject::GetScaledDirectionalMaterialFilename(TESObjectREFR* apRef, char* apScaledDirMaterialFilename, bool abSinglePass)
@@ -622,11 +620,11 @@ void TESObject::GetScaledDirectionalMaterialFilename(TESObjectREFR* apRef, char*
     if (!abSinglePass) {
         strcpy_s(apScaledDirMaterialFilename + strlen(apScaledDirMaterialFilename),
                  260 - strlen(apScaledDirMaterialFilename),
-                 str_Dm);
+                 "Dm");
     } else {
         strcpy_s(apScaledDirMaterialFilename + strlen(apScaledDirMaterialFilename),
                  260 - strlen(apScaledDirMaterialFilename),
-                 str_Ds);
+                 "Ds");
     }
 }
 }   // namespace ns_TESObject_GetScaledDirectionalMaterialFilename

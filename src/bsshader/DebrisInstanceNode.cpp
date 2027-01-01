@@ -335,7 +335,6 @@ void* NVFlex_DebrisInstanceNode_ctor(DebrisInstanceNode* apArg1)
 
 // @f4 0x142834a70  bsshader/DebrisInstanceNode.cpp:217
 namespace ns_NVFlex_DebrisInstanceNode_ctor_uint64 {
-extern uint8_t str_FLEX[];
 extern uint8_t NVFlex_DebrisInstanceNode_vftable[];
 void BSNiNode_ctor();
 uint64_t BSFixedString_ctor_char(uint64_t, uint64_t);
@@ -362,7 +361,7 @@ uint64_t * NVFlex_DebrisInstanceNode_ctor_uint64(uint64_t *self,uint64_t key,int
   self[0x39] = 0;
   self[0x3a] = 0;
   self[0x3b] = 0;
-  value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)((uint64_t)str_FLEX));
+  value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)((uint64_t)"FLEX"));
   NiObjectNET_SetName_2((uint64_t)(self),(uint64_t)(value1));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   NVFlex_DebrisInstanceNode_CacheProperties((uint64_t)(self));

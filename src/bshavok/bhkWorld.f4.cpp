@@ -1112,8 +1112,6 @@ namespace ns_bhkWorld_InitializeClothJobs {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_TtbhkWorld_InitializeClothJobs[];
-extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -1223,7 +1221,7 @@ static_assert(sizeof(hkMonitorStream)==40, "monitor");
 // src: PC_PDB_2019 0x141d6f7b0
 void bhkWorld::InitializeClothJobs(unsigned auiThreadCount) {
     hkMonitorStream &timer = hkMonitorStream::getInstance();
-    timer.timer(str_TtbhkWorld_InitializeClothJobs);
+    timer.timer("TtbhkWorld::InitializeClothJobs");
     {
     ReadGuard guard;
     guard.Acquire(&spClothWorld->WorldLock);
@@ -1289,7 +1287,7 @@ void bhkWorld::InitializeClothJobs(unsigned auiThreadCount) {
         }
     }
     }
-    timer.timer(str_Et);
+    timer.timer("Et");
 }
 }   // namespace ns_bhkWorld_InitializeClothJobs
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -1564,7 +1562,6 @@ public:
 };
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 struct TimerRecord {
   const char *name;
@@ -1722,7 +1719,7 @@ bool bhkWorld::PickObject(bhkPickData &arPickData) {
       }
     }
     static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance))
-        ->timer(str_Et);
+        ->timer("Et");
   }
   return hit;
 }

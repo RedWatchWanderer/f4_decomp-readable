@@ -1582,7 +1582,6 @@ public:
     static ConsoleLog* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_ConsoleLog; }
     void PrintLine(const char* apFormat, ...);
 };
-extern const char str_Enable_is_being_called_on_reference_s_08[];   // "Enable is being called on reference '%s' (%08X) even though it has enable state parent '%s' (%08X). ..."
 
 class TES {
 public:
@@ -1664,7 +1663,7 @@ bool Script::EnableFunction(const SCRIPT_PARAMETER* apParameters, const char* ap
             apRefObject->GetEnableStateParent());
         if (spparentRef) {
             if (Script_m_bSystemOutput)
-                ConsoleLog::GetSingleton()->PrintLine(str_Enable_is_being_called_on_reference_s_08, apRefObject->GetFormEditorID(),
+                ConsoleLog::GetSingleton()->PrintLine("Enable is being called on reference '%s' (%08X) even though it has enable state parent '%s' (%08X).  This is not valid behavior and will be ignored.", apRefObject->GetFormEditorID(),
                                                       apRefObject->GetFormID(), spparentRef->GetFormEditorID(),
                                                       spparentRef->GetFormID());
             return true;
@@ -4153,7 +4152,6 @@ public:
 ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* params, TESObjectREFR* subject);
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_GetGraphVariableFloat_Variable_s_was_not[];
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
 // src: PC_PDB_2019 0x14050dfb0
@@ -4178,7 +4176,7 @@ bool Script::GetGraphVariableFloatFunction(const SCRIPT_PARAMETER* apParameters,
         if (Script_m_bSystemOutput && bResult)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetGraphVariableFloat >> %0.2f", arReturnValue);
         else if (Script_m_bSystemOutput)
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_GetGraphVariableFloat_Variable_s_was_not, pstring, apRefObject ? apRefObject->GetFormEditorID() : "None",
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetGraphVariableFloat: Variable '%s' was not found for ref %s %08X", pstring, apRefObject ? apRefObject->GetFormEditorID() : "None",
                                      apRefObject ? apRefObject->formID : 0);
     }
     else

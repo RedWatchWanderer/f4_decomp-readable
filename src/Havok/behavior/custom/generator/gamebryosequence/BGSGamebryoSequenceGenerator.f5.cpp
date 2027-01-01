@@ -11,7 +11,6 @@
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream_m_instance; // hkMonitorStream__m_instance
-extern "C" char str_Et[];
 
 class hkbBehaviorGraph;
 class hkbBindableCollector;
@@ -299,7 +298,7 @@ void BGSGamebryoSequenceGenerator::update(const hkbContext& context, float times
     if (stream2->m_end < stream2->m_capacityMinus16)
     {
         hkMonitorStream::TimerCommand* entry2 = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream2->m_end);
-        entry2->m_commandAndMonitor = str_Et;
+        entry2->m_commandAndMonitor = "Et";
         entry2->m_time0 = static_cast<unsigned int>(__rdtsc());
         stream2->m_end = reinterpret_cast<char*>(entry2 + 1);
     }

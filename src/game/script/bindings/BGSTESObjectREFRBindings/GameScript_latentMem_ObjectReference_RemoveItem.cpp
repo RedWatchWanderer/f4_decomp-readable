@@ -51,7 +51,6 @@ class FormOrInventoryObj {
 extern BSScript::Variable BSScript_Variable_QNoneValue_noneVar;
 extern unsigned BSScript_Variable_QNoneValue_local_static_guard;
 extern void atexit_BSScript_Variable_QNoneValue_noneVar();
-extern const char str_Cannot_remove_None_from_a_container[36];
 // PostErrorToLogger receives the machine first, then the message, stack ID and severity.
 extern void BSScript_IVirtualMachine_PostErrorToLogger_char_36_uint(const BSScript::IVirtualMachine *, const char (&)[36], unsigned,
                           BSScript::ErrorLogger::Severity);
@@ -134,7 +133,7 @@ bool latentMem_ObjectReference_RemoveItem(BSScript::IVirtualMachine *apVM, unsig
     bool result = true;
     bool returnNone = true;
     if (!form && !pcontainer) {
-        BSScript_IVirtualMachine_PostErrorToLogger_char_36_uint(apVM, str_Cannot_remove_None_from_a_container, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_36_uint(apVM, "Cannot remove None from a container", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     } else if (!pcontainer || pcontainer == apSelf) {
         RemoveItemFunctor *functor = new RemoveItemFunctor(
             apVM, auiStackID, static_cast<InventoryReference *>(apSelf)->TESObjectREFR_GetHandle(),

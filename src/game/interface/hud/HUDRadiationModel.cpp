@@ -496,7 +496,6 @@ void ReferenceTracker::RemoveReference(TESObjectREFR* const& arDamageData)
 // @f4 0x140aaab90  game/interface/hud/HUDRadiationModel.cpp:475
 namespace ns_HUDRadiationModel_InitializeRadSoundTierThreshholds {
 extern "C" const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];  // base IAllocatorFunctor vtable
-extern "C" const unsigned char str_empty_14[];  // ","
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_vftable[];  // BSTArrayAllocatorFunctor vtable
 extern "C" unsigned __int64 sRadSoundTierThresholds_uValue_str;       // setting string pointer
 
@@ -550,7 +549,7 @@ void InitializeRadSoundTierThreshholds(HUDRadiationModel* self)
     strcpy_s(text, bufSize, setting);
 
     char* ptokContext = nullptr;
-    char* token = strtok_s(text, (const char*)str_empty_14, &ptokContext);
+    char* token = strtok_s(text, ",", &ptokContext);
     if (token != nullptr) {
         while (token != nullptr) {
             if (self->thresholds.base.size >= 0x1Au)
@@ -582,7 +581,7 @@ void InitializeRadSoundTierThreshholds(HUDRadiationModel* self)
                 break;
             }
 
-            token = strtok_s(nullptr, (const char*)str_empty_14, &ptokContext);
+            token = strtok_s(nullptr, ",", &ptokContext);
         }
     }
 

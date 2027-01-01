@@ -621,7 +621,6 @@ public:
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern const char str_M[];
 
 class TESBipedModelForm {
 public:
@@ -664,7 +663,7 @@ void TESBipedModelForm::CalcFemaleFilename(
     if (apMaleFilename && *apMaleFilename) {
         char filename[260];
         strcpy_s(filename, sizeof(filename), apMaleFilename);
-        char* marker = strstr(filename, str_M);
+        char* marker = strstr(filename, "\\M\\");
         if (marker) {
             marker[1] = 'F';
             aOutFemaleFilename.Set(filename, 0);

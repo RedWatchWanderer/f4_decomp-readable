@@ -243,7 +243,6 @@ struct MapMarker {
 
 extern BSFixedString BSFixedStringCS_QEmptyString_empty;
 extern unsigned BSFixedStringCS_QEmptyString_local_static_guard;
-extern const char str_empty[];
 void BSFixedStringCS_ctor_char(BSFixedString*, const char*);
 void atexit_BSFixedStringCS_QEmptyString_empty();
 int atexit_atonexit(void (*cleanup)());
@@ -432,7 +431,7 @@ const BSFixedString& HUDMarkerData_GetFlashSymbolNameForMapMarker(const MapMarke
     default:
         if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {
             BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-            BSFixedStringCS_ctor_char(&BSFixedStringCS_QEmptyString_empty, str_empty);
+            BSFixedStringCS_ctor_char(&BSFixedStringCS_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
         }
         return BSFixedStringCS_QEmptyString_empty;
@@ -2359,7 +2358,6 @@ void* nsHUDMarkerData_QCSHubMarker()
 
 // @f4 0x140a3b660  game/interface/hud/HUDMarkerData.cpp:131
 namespace ns_nsHUDMarkerData_QCSKiddieKingdomeMarker {
-extern const char str_KiddieKingdomeMarker[];  // "KiddieKingdomeMarker"
 extern unsigned char KiddieKingdomeMarkerStr[];  // the static KiddieKingdomeMarkerStr
 extern unsigned S97;         // its one-time-initialization guard
 
@@ -2373,7 +2371,7 @@ const unsigned char* nsHUDMarkerData_QCSKiddieKingdomeMarker()
 	if ((S97 & 1) == 0)
 	{
 		S97 |= 1;
-		BSFixedStringCS_ctor_char((__int64)KiddieKingdomeMarkerStr, (__int64)str_KiddieKingdomeMarker);
+		BSFixedStringCS_ctor_char((__int64)KiddieKingdomeMarkerStr, (__int64)"KiddieKingdomeMarker");
 		atexit_atonexit((__int64)&atexit_nsHUDMarkerData_QCSKiddieKingdomeMarker_KiddieKingdomeMarkerStr);
 	}
 	return KiddieKingdomeMarkerStr;

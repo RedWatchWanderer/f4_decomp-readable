@@ -4817,7 +4817,6 @@ namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyF
 // BSCRC32::GenerateCRC - CRC of a class name, written through the result pointer.
 void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* result, const char* name, int caseMode, int startValue);
 
-extern const char str_CombatPathBuilderStandard[];  // "CombatPathBuilderStandard"
 extern unsigned int CombatPathBuilderStandard_GetClassType_uiclassType;  // CombatPathBuilderStandard::GetClassType's class type
 extern unsigned int CombatPathBuilderStandard_GetClassType_local_static_guard;  // and the guard of its one-time initialisation
 
@@ -4848,7 +4847,7 @@ unsigned int CombatPathingRequestStandard::GetBuilderType() const
         if ((CombatPathBuilderStandard_GetClassType_local_static_guard & 1) == 0)
         {
             CombatPathBuilderStandard_GetClassType_local_static_guard |= 1;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&uiFirstClassType, str_CombatPathBuilderStandard, BSCRC32::FORCE_CASE_NONE, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&uiFirstClassType, "CombatPathBuilderStandard", BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathBuilderStandard_GetClassType_uiclassType = uiFirstClassType;
             return uiFirstClassType;
         }
@@ -4858,7 +4857,7 @@ unsigned int CombatPathingRequestStandard::GetBuilderType() const
         if ((CombatPathBuilderStandard_GetClassType_local_static_guard & 1) == 0)
         {
             CombatPathBuilderStandard_GetClassType_local_static_guard |= 1;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&uiLastClassType, str_CombatPathBuilderStandard, BSCRC32::FORCE_CASE_NONE, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&uiLastClassType, "CombatPathBuilderStandard", BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathBuilderStandard_GetClassType_uiclassType = uiLastClassType;
             return uiLastClassType;
         }
@@ -4868,7 +4867,7 @@ unsigned int CombatPathingRequestStandard::GetBuilderType() const
         if ((CombatPathBuilderStandard_GetClassType_local_static_guard & 1) == 0)
         {
             CombatPathBuilderStandard_GetClassType_local_static_guard |= 1;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&uiNoneClassType, str_CombatPathBuilderStandard, BSCRC32::FORCE_CASE_NONE, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&uiNoneClassType, "CombatPathBuilderStandard", BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathBuilderStandard_GetClassType_uiclassType = uiNoneClassType;
             return uiNoneClassType;
         }
@@ -5287,8 +5286,6 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
 
 // @f4 0x141222100  game/ai/combat/CombatPath.h:260
 namespace ns_CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
-extern const char str_CombatPathDestinationActor[];  // "CombatPathDestinationActor"
-extern const char str_CombatPathRequestStandard[];  // "CombatPathRequestStandard"
 extern unsigned CombatPathDestinationActor_GetClassType_uiclassType;
 extern unsigned CombatPathDestinationActor_GetClassType_local_static_guard;
 extern unsigned CombatPathRequestStandard_GetClassType_uiclassType;
@@ -5309,7 +5306,7 @@ unsigned int CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_Combat
         if ((CombatPathRequestStandard_GetClassType_local_static_guard & 1u) == 0)
         {
             CombatPathRequestStandard_GetClassType_local_static_guard |= 1u;
-            classType = CombatObjectBase_GenerateClassType(str_CombatPathRequestStandard);
+            classType = CombatObjectBase_GenerateClassType("CombatPathRequestStandard");
             CombatPathRequestStandard_GetClassType_uiclassType = classType;
         }
         else
@@ -5320,7 +5317,7 @@ unsigned int CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_Combat
         if ((CombatPathDestinationActor_GetClassType_local_static_guard & 1u) == 0)
         {
             CombatPathDestinationActor_GetClassType_local_static_guard |= 1u;
-            v1 = CombatObjectBase_GenerateClassType(str_CombatPathDestinationActor);
+            v1 = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
             CombatPathDestinationActor_GetClassType_uiclassType = v1;
         }
         else
@@ -7737,9 +7734,6 @@ extern uint32_t CombatPathingGoalPolicyFollow_GetClassType_local_static_guard;
 extern uint32_t CombatPathingGoalPolicyFollow_GetClassType_uiclassType;
 extern uint32_t CombatPathingSearchPolicyStandard_GetClassType_local_static_guard;
 extern uint32_t CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
-extern "C" const char str_CombatPathingGoalPolicyFollow[];
-extern "C" const char str_CombatPathingSearchPolicyStandard[];
-extern "C" const char str_CombatPathingRequestGeneric[];
 
 inline uint32_t StringHash(const char* text)
 {
@@ -7759,7 +7753,7 @@ inline uint32_t GoalPolicy()
 {
     if (!(CombatPathingGoalPolicyFollow_GetClassType_local_static_guard & 1)) {
         CombatPathingGoalPolicyFollow_GetClassType_local_static_guard |= 1;
-        CombatPathingGoalPolicyFollow_GetClassType_uiclassType = StringHash(str_CombatPathingGoalPolicyFollow);
+        CombatPathingGoalPolicyFollow_GetClassType_uiclassType = StringHash("CombatPathingGoalPolicyFollow");
     }
     return CombatPathingGoalPolicyFollow_GetClassType_uiclassType;
 }
@@ -7768,7 +7762,7 @@ inline uint32_t SearchPolicy()
 {
     if (!(CombatPathingSearchPolicyStandard_GetClassType_local_static_guard & 1)) {
         CombatPathingSearchPolicyStandard_GetClassType_local_static_guard |= 1;
-        CombatPathingSearchPolicyStandard_GetClassType_uiclassType = StringHash(str_CombatPathingSearchPolicyStandard);
+        CombatPathingSearchPolicyStandard_GetClassType_uiclassType = StringHash("CombatPathingSearchPolicyStandard");
     }
     return CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
 }
@@ -7778,7 +7772,7 @@ uint32_t CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow(
     if (!(CombatPathingRequestGeneric_local_static_guard_CombatPathingGoalPolicyFollow & 1)) {
         CombatPathingRequestGeneric_local_static_guard_CombatPathingGoalPolicyFollow |= 1;
         uint64_t key = ((uint64_t)GoalPolicy() << 32) | SearchPolicy();
-        CombatPathingRequestGeneric_uiclassType_CombatPathingGoalPolicyFollow = StringHash(str_CombatPathingRequestGeneric) ^ KeyHash(key);
+        CombatPathingRequestGeneric_uiclassType_CombatPathingGoalPolicyFollow = StringHash("CombatPathingRequestGeneric") ^ KeyHash(key);
     }
     return CombatPathingRequestGeneric_uiclassType_CombatPathingGoalPolicyFollow;
 }
@@ -7787,14 +7781,13 @@ uint32_t CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow(
 // @f4 0x141224f20  game/ai/combat/CombatPath.h:641
 namespace ns_CombatPathDestinationFollowActor_GetClassType {
 extern uint32_t CombatPathDestinationFollowActor_GetClassType_local_static_guard, CombatPathDestinationFollowActor_GetClassType_uiclassType;
-extern const char str_CombatPathDestinationFollowActor[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathDestinationFollowActor; caches the registered type ID.
 uint32_t CombatPathDestinationFollowActor_GetClassType() {
     if (!(CombatPathDestinationFollowActor_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationFollowActor_GetClassType_local_static_guard |= 1;
-        return CombatPathDestinationFollowActor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathDestinationFollowActor);
+        return CombatPathDestinationFollowActor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationFollowActor");
     }
     return CombatPathDestinationFollowActor_GetClassType_uiclassType;
 }
@@ -7803,14 +7796,13 @@ uint32_t CombatPathDestinationFollowActor_GetClassType() {
 // @f4 0x141224f60  game/ai/combat/CombatPath.h:554
 namespace ns_CombatPathDestinationLocations_GetClassType {
 extern uint32_t CombatPathDestinationLocations_GetClassType_local_static_guard, CombatPathDestinationLocations_GetClassType_uiclassType;
-extern const char str_CombatPathDestinationLocations[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathDestinationLocations; caches the registered type ID.
 uint32_t CombatPathDestinationLocations_GetClassType() {
     if (!(CombatPathDestinationLocations_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocations_GetClassType_local_static_guard |= 1;
-        return CombatPathDestinationLocations_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocations);
+        return CombatPathDestinationLocations_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocations");
     }
     return CombatPathDestinationLocations_GetClassType_uiclassType;
 }
@@ -7819,14 +7811,13 @@ uint32_t CombatPathDestinationLocations_GetClassType() {
 // @f4 0x141224fa0  game/ai/combat/CombatPath.h:577
 namespace ns_CombatPathDestinationRef_GetClassType {
 extern uint32_t CombatPathDestinationRef_GetClassType_local_static_guard, CombatPathDestinationRef_GetClassType_uiclassType;
-extern const char str_CombatPathDestinationRef[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathDestinationRef; caches the registered type ID.
 uint32_t CombatPathDestinationRef_GetClassType() {
     if (!(CombatPathDestinationRef_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationRef_GetClassType_local_static_guard |= 1;
-        return CombatPathDestinationRef_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathDestinationRef);
+        return CombatPathDestinationRef_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationRef");
     }
     return CombatPathDestinationRef_GetClassType_uiclassType;
 }
@@ -7835,14 +7826,13 @@ uint32_t CombatPathDestinationRef_GetClassType() {
 // @f4 0x141224fe0  game/ai/combat/CombatPath.h:598
 namespace ns_CombatPathDestinationRefs_GetClassType {
 extern uint32_t CombatPathDestinationRefs_GetClassType_local_static_guard, CombatPathDestinationRefs_GetClassType_uiclassType;
-extern const char str_CombatPathDestinationRefs[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathDestinationRefs; caches the registered type ID.
 uint32_t CombatPathDestinationRefs_GetClassType() {
     if (!(CombatPathDestinationRefs_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationRefs_GetClassType_local_static_guard |= 1;
-        return CombatPathDestinationRefs_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathDestinationRefs);
+        return CombatPathDestinationRefs_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationRefs");
     }
     return CombatPathDestinationRefs_GetClassType_uiclassType;
 }
@@ -7851,14 +7841,13 @@ uint32_t CombatPathDestinationRefs_GetClassType() {
 // @f4 0x141225020  game/ai/combat/CombatPath.h:391
 namespace ns_CombatPathRequestFlight_GetClassType {
 extern uint32_t CombatPathRequestFlight_GetClassType_local_static_guard, CombatPathRequestFlight_GetClassType_uiclassType;
-extern const char str_CombatPathRequestFlight[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathRequestFlight; caches the registered type ID.
 uint32_t CombatPathRequestFlight_GetClassType() {
     if (!(CombatPathRequestFlight_GetClassType_local_static_guard & 1)) {
         CombatPathRequestFlight_GetClassType_local_static_guard |= 1;
-        return CombatPathRequestFlight_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathRequestFlight);
+        return CombatPathRequestFlight_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathRequestFlight");
     }
     return CombatPathRequestFlight_GetClassType_uiclassType;
 }
@@ -7867,14 +7856,13 @@ uint32_t CombatPathRequestFlight_GetClassType() {
 // @f4 0x141225060  game/ai/combat/CombatPath.h:460
 namespace ns_CombatPathRequestFlyingAttack_GetClassType {
 extern uint32_t CombatPathRequestFlyingAttack_GetClassType_local_static_guard, CombatPathRequestFlyingAttack_GetClassType_uiclassType;
-extern const char str_CombatPathRequestFlyingAttack[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathRequestFlyingAttack; caches the registered type ID.
 uint32_t CombatPathRequestFlyingAttack_GetClassType() {
     if (!(CombatPathRequestFlyingAttack_GetClassType_local_static_guard & 1)) {
         CombatPathRequestFlyingAttack_GetClassType_local_static_guard |= 1;
-        return CombatPathRequestFlyingAttack_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathRequestFlyingAttack);
+        return CombatPathRequestFlyingAttack_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathRequestFlyingAttack");
     }
     return CombatPathRequestFlyingAttack_GetClassType_uiclassType;
 }
@@ -7883,14 +7871,13 @@ uint32_t CombatPathRequestFlyingAttack_GetClassType() {
 // @f4 0x1412250a0  game/ai/combat/CombatPath.h:442
 namespace ns_CombatPathRequestHover_GetClassType {
 extern uint32_t CombatPathRequestHover_GetClassType_local_static_guard, CombatPathRequestHover_GetClassType_uiclassType;
-extern const char str_CombatPathRequestHover[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathRequestHover; caches the registered type ID.
 uint32_t CombatPathRequestHover_GetClassType() {
     if (!(CombatPathRequestHover_GetClassType_local_static_guard & 1)) {
         CombatPathRequestHover_GetClassType_local_static_guard |= 1;
-        return CombatPathRequestHover_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathRequestHover);
+        return CombatPathRequestHover_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathRequestHover");
     }
     return CombatPathRequestHover_GetClassType_uiclassType;
 }
@@ -7899,14 +7886,13 @@ uint32_t CombatPathRequestHover_GetClassType() {
 // @f4 0x1412250e0  game/ai/combat/CombatPath.h:422
 namespace ns_CombatPathRequestLanding_GetClassType {
 extern uint32_t CombatPathRequestLanding_GetClassType_local_static_guard, CombatPathRequestLanding_GetClassType_uiclassType;
-extern const char str_CombatPathRequestLanding[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathRequestLanding; caches the registered type ID.
 uint32_t CombatPathRequestLanding_GetClassType() {
     if (!(CombatPathRequestLanding_GetClassType_local_static_guard & 1)) {
         CombatPathRequestLanding_GetClassType_local_static_guard |= 1;
-        return CombatPathRequestLanding_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathRequestLanding);
+        return CombatPathRequestLanding_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathRequestLanding");
     }
     return CombatPathRequestLanding_GetClassType_uiclassType;
 }
@@ -7914,14 +7900,13 @@ uint32_t CombatPathRequestLanding_GetClassType() {
 
 // @f4 0x141225120  game/ai/combat/CombatPath.h:340
 extern uint32_t CombatPathRequestMultiGoal_GetClassType_local_static_guard, CombatPathRequestMultiGoal_GetClassType_uiclassType;
-extern const char str_CombatPathRequestMultiGoal[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathRequestMultiGoal; caches the registered type ID.
 uint32_t CombatPathRequestMultiGoal_GetClassType() {
     if (!(CombatPathRequestMultiGoal_GetClassType_local_static_guard & 1)) {
         CombatPathRequestMultiGoal_GetClassType_local_static_guard |= 1;
-        return CombatPathRequestMultiGoal_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathRequestMultiGoal);
+        return CombatPathRequestMultiGoal_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathRequestMultiGoal");
     }
     return CombatPathRequestMultiGoal_GetClassType_uiclassType;
 }
@@ -7929,14 +7914,13 @@ uint32_t CombatPathRequestMultiGoal_GetClassType() {
 // @f4 0x141225160  game/ai/combat/CombatPath.h:404
 namespace ns_CombatPathRequestOrbit_GetClassType {
 extern uint32_t CombatPathRequestOrbit_GetClassType_local_static_guard, CombatPathRequestOrbit_GetClassType_uiclassType;
-extern const char str_CombatPathRequestOrbit[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathRequestOrbit; caches the registered type ID.
 uint32_t CombatPathRequestOrbit_GetClassType() {
     if (!(CombatPathRequestOrbit_GetClassType_local_static_guard & 1)) {
         CombatPathRequestOrbit_GetClassType_local_static_guard |= 1;
-        return CombatPathRequestOrbit_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathRequestOrbit);
+        return CombatPathRequestOrbit_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathRequestOrbit");
     }
     return CombatPathRequestOrbit_GetClassType_uiclassType;
 }
@@ -7945,14 +7929,13 @@ uint32_t CombatPathRequestOrbit_GetClassType() {
 // @f4 0x1412251a0  game/ai/combat/CombatPath.h:332
 namespace ns_CombatPathRequestStandard_GetClassType {
 extern uint32_t CombatPathRequestStandard_GetClassType_local_static_guard, CombatPathRequestStandard_GetClassType_uiclassType;
-extern const char str_CombatPathRequestStandard[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathRequestStandard; caches the registered type ID.
 uint32_t CombatPathRequestStandard_GetClassType() {
     if (!(CombatPathRequestStandard_GetClassType_local_static_guard & 1)) {
         CombatPathRequestStandard_GetClassType_local_static_guard |= 1;
-        return CombatPathRequestStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathRequestStandard);
+        return CombatPathRequestStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathRequestStandard");
     }
     return CombatPathRequestStandard_GetClassType_uiclassType;
 }
@@ -7961,14 +7944,13 @@ uint32_t CombatPathRequestStandard_GetClassType() {
 // @f4 0x1412251e0  game/ai/combat/CombatPath.h:370
 namespace ns_CombatPathRequestStraightPath_GetClassType {
 extern uint32_t CombatPathRequestStraightPath_GetClassType_local_static_guard, CombatPathRequestStraightPath_GetClassType_uiclassType;
-extern const char str_CombatPathRequestStraightPath[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathRequestStraightPath; caches the registered type ID.
 uint32_t CombatPathRequestStraightPath_GetClassType() {
     if (!(CombatPathRequestStraightPath_GetClassType_local_static_guard & 1)) {
         CombatPathRequestStraightPath_GetClassType_local_static_guard |= 1;
-        return CombatPathRequestStraightPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathRequestStraightPath);
+        return CombatPathRequestStraightPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathRequestStraightPath");
     }
     return CombatPathRequestStraightPath_GetClassType_uiclassType;
 }
@@ -7977,14 +7959,13 @@ uint32_t CombatPathRequestStraightPath_GetClassType() {
 // @f4 0x141225220  game/ai/combat/CombatPath.h:353
 namespace ns_CombatPathRequestWeightedMultiGoal_GetClassType {
 extern uint32_t CombatPathRequestWeightedMultiGoal_GetClassType_local_static_guard, CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType;
-extern const char str_CombatPathRequestWeightedMultiGoal[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathRequestWeightedMultiGoal; caches the registered type ID.
 uint32_t CombatPathRequestWeightedMultiGoal_GetClassType() {
     if (!(CombatPathRequestWeightedMultiGoal_GetClassType_local_static_guard & 1)) {
         CombatPathRequestWeightedMultiGoal_GetClassType_local_static_guard |= 1;
-        return CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathRequestWeightedMultiGoal);
+        return CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathRequestWeightedMultiGoal");
     }
     return CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType;
 }
@@ -8013,14 +7994,13 @@ unsigned int GetTypeCRC_CombatPathingGoalPolicyFollow()
 // @f4 0x1412252b0  game/ai/combat/CombatPathUtilities.h:255
 namespace ns_CombatPathingTweener_GetClassType {
 extern uint32_t CombatPathingTweener_GetClassType_local_static_guard, CombatPathingTweener_GetClassType_uiclassType;
-extern const char str_CombatPathingTweener[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathingTweener; caches the registered type ID.
 uint32_t CombatPathingTweener_GetClassType() {
     if (!(CombatPathingTweener_GetClassType_local_static_guard & 1)) {
         CombatPathingTweener_GetClassType_local_static_guard |= 1;
-        return CombatPathingTweener_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathingTweener);
+        return CombatPathingTweener_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathingTweener");
     }
     return CombatPathingTweener_GetClassType_uiclassType;
 }
@@ -8127,7 +8107,6 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPat
 // @f4 0x1412253a0  game/ai/combat/CombatPathBuilder.inl:554
 extern "C" {
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* out, const void* s, uint32_t a, uint32_t b);
-extern const uint8_t str_CombatPathingGoalPolicyFollow[];
 extern uint32_t CombatPathingGoalPolicyFollow_GetClassType_local_static_guard;
 extern uint32_t CombatPathingGoalPolicyFollow_GetClassType_uiclassType;
 }
@@ -8138,7 +8117,7 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPat
     if (!(CombatPathingGoalPolicyFollow_GetClassType_local_static_guard & 1)) {
         CombatPathingGoalPolicyFollow_GetClassType_local_static_guard |= 1;
         uint32_t tmp = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, str_CombatPathingGoalPolicyFollow, BSCRC32::FORCE_CASE_NONE, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, "CombatPathingGoalPolicyFollow", BSCRC32::FORCE_CASE_NONE, 0);
         val = tmp;
         CombatPathingGoalPolicyFollow_GetClassType_uiclassType = val;
     } else {
@@ -8908,13 +8887,12 @@ void CombatPathT_GetObjectType_CombatPath_CombatPathRequestWeightedMultiGoal_Com
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathUtilities {
 extern "C" uint32_t CombatPathDestinationFollowActor_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathDestinationFollowActor_GetClassType_uiclassType;
-extern "C" const char str_CombatPathDestinationFollowActor[];
 extern "C" uint32_t CombatObjectBase_GenerateClassType(const char* name);
 void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathUtilities(char* self, uint32_t auiType) {
     uint32_t v;
     if ((CombatPathDestinationFollowActor_GetClassType_local_static_guard & 1) == 0) {
         CombatPathDestinationFollowActor_GetClassType_local_static_guard |= 1;
-        v = CombatObjectBase_GenerateClassType(str_CombatPathDestinationFollowActor);
+        v = CombatObjectBase_GenerateClassType("CombatPathDestinationFollowActor");
         CombatPathDestinationFollowActor_GetClassType_uiclassType = v;
     } else {
         v = CombatPathDestinationFollowActor_GetClassType_uiclassType;
@@ -8976,13 +8954,12 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 extern "C" uint32_t CombatPathDestinationRef_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathDestinationRef_GetClassType_uiclassType;
-extern "C" const char str_CombatPathDestinationRef[];
 extern "C" uint32_t CombatObjectBase_GenerateClassType(const char* name);
 void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPathRequestFlight_CombatPathDestinationRef(char* self, uint32_t auiType) {
     uint32_t v;
     if ((CombatPathDestinationRef_GetClassType_local_static_guard & 1) == 0) {
         CombatPathDestinationRef_GetClassType_local_static_guard |= 1;
-        v = CombatObjectBase_GenerateClassType(str_CombatPathDestinationRef);
+        v = CombatObjectBase_GenerateClassType("CombatPathDestinationRef");
         CombatPathDestinationRef_GetClassType_uiclassType = v;
     } else {
         v = CombatPathDestinationRef_GetClassType_uiclassType;
@@ -8997,7 +8974,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPathRequestFlight_C
 // @f4 0x1412265f0  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationNone[];
 extern uint32_t CombatPathDestinationNone_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationNone_GetClassType_uiclassType;
 }
@@ -9007,7 +8983,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
     uint32_t val;
     if (!(CombatPathDestinationNone_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationNone);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         CombatPathDestinationNone_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationNone_GetClassType_uiclassType;
@@ -9021,7 +8997,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
 // @f4 0x141226660  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationNone[];
 extern uint32_t CombatPathDestinationNone_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationNone_GetClassType_uiclassType;
 }
@@ -9031,7 +9006,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPathRequestHover_Co
     uint32_t val;
     if (!(CombatPathDestinationNone_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationNone);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         CombatPathDestinationNone_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationNone_GetClassType_uiclassType;
@@ -9045,7 +9020,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPathRequestHover_Co
 // @f4 0x1412266d0  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocation[];
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocation_GetClassType_uiclassType;
 }
@@ -9055,7 +9029,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
     uint32_t val;
     if (!(CombatPathDestinationLocation_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocation);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocation_GetClassType_uiclassType;
@@ -9069,7 +9043,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
 // @f4 0x141226740  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocations[];
 extern uint32_t CombatPathDestinationLocations_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocations_GetClassType_uiclassType;
 }
@@ -9079,7 +9052,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
     uint32_t val;
     if (!(CombatPathDestinationLocations_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocations_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocations);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocations");
         CombatPathDestinationLocations_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocations_GetClassType_uiclassType;
@@ -9094,13 +9067,12 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 extern "C" uint32_t CombatPathDestinationRefs_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathDestinationRefs_GetClassType_uiclassType;
-extern "C" const char str_CombatPathDestinationRefs[];
 extern "C" uint32_t CombatObjectBase_GenerateClassType(const char* name);
 void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(char* self, uint32_t auiType) {
     uint32_t v;
     if ((CombatPathDestinationRefs_GetClassType_local_static_guard & 1) == 0) {
         CombatPathDestinationRefs_GetClassType_local_static_guard |= 1;
-        v = CombatObjectBase_GenerateClassType(str_CombatPathDestinationRefs);
+        v = CombatObjectBase_GenerateClassType("CombatPathDestinationRefs");
         CombatPathDestinationRefs_GetClassType_uiclassType = v;
     } else {
         v = CombatPathDestinationRefs_GetClassType_uiclassType;
@@ -9115,7 +9087,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
 // @f4 0x141226820  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocation[];
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocation_GetClassType_uiclassType;
 }
@@ -9125,7 +9096,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
     uint32_t val;
     if (!(CombatPathDestinationLocation_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocation);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocation_GetClassType_uiclassType;
@@ -9209,13 +9180,12 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
 extern "C" uint32_t CombatPathDestinationRef_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathDestinationRef_GetClassType_uiclassType;
-extern "C" const char str_CombatPathDestinationRef[];
 extern "C" uint32_t CombatObjectBase_GenerateClassType(const char* name);
 void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPathRequestStandard_CombatPathDestinationRef(char* self, uint32_t auiType) {
     uint32_t v;
     if ((CombatPathDestinationRef_GetClassType_local_static_guard & 1) == 0) {
         CombatPathDestinationRef_GetClassType_local_static_guard |= 1;
-        v = CombatObjectBase_GenerateClassType(str_CombatPathDestinationRef);
+        v = CombatObjectBase_GenerateClassType("CombatPathDestinationRef");
         CombatPathDestinationRef_GetClassType_uiclassType = v;
     } else {
         v = CombatPathDestinationRef_GetClassType_uiclassType;
@@ -9253,7 +9223,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
 // @f4 0x141226ac0  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocations[];
 extern uint32_t CombatPathDestinationLocations_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocations_GetClassType_uiclassType;
 }
@@ -9263,7 +9232,7 @@ void* CombatPathT_GetPathDestination_CombatPathUtilities(uint8_t* obj, uint32_t 
     uint32_t val;
     if (!(CombatPathDestinationLocations_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocations_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocations);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocations");
         CombatPathDestinationLocations_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocations_GetClassType_uiclassType;
@@ -9278,13 +9247,12 @@ void* CombatPathT_GetPathDestination_CombatPathUtilities(uint8_t* obj, uint32_t 
 namespace ns_CombatPathT_GetPathDestination_CombatPathUtilities_2 {
 extern "C" uint32_t CombatPathDestinationRefs_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathDestinationRefs_GetClassType_uiclassType;
-extern "C" const char str_CombatPathDestinationRefs[];
 extern "C" uint32_t CombatObjectBase_GenerateClassType(const char* name);
 void* CombatPathT_GetPathDestination_CombatPathUtilities_2(char* self, uint32_t auiType) {
     uint32_t v;
     if ((CombatPathDestinationRefs_GetClassType_local_static_guard & 1) == 0) {
         CombatPathDestinationRefs_GetClassType_local_static_guard |= 1;
-        v = CombatObjectBase_GenerateClassType(str_CombatPathDestinationRefs);
+        v = CombatObjectBase_GenerateClassType("CombatPathDestinationRefs");
         CombatPathDestinationRefs_GetClassType_uiclassType = v;
     } else {
         v = CombatPathDestinationRefs_GetClassType_uiclassType;
@@ -9299,7 +9267,6 @@ void* CombatPathT_GetPathDestination_CombatPathUtilities_2(char* self, uint32_t 
 // @f4 0x141226ba0  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationFollowActor[];
 extern uint32_t CombatPathDestinationFollowActor_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationFollowActor_GetClassType_uiclassType;
 }
@@ -9309,7 +9276,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     uint32_t val;
     if (!(CombatPathDestinationFollowActor_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationFollowActor_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationFollowActor);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationFollowActor");
         CombatPathDestinationFollowActor_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationFollowActor_GetClassType_uiclassType;
@@ -9346,7 +9313,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
 // @f4 0x141226c80  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocation[];
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocation_GetClassType_uiclassType;
 }
@@ -9356,7 +9322,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     uint32_t val;
     if (!(CombatPathDestinationLocation_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocation);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocation_GetClassType_uiclassType;
@@ -9400,7 +9366,6 @@ CombatPathDestinationRef* CombatPathT_GetPathDestination_CombatSharedPathT_Comba
 // @f4 0x141226d60  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationNone[];
 extern uint32_t CombatPathDestinationNone_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationNone_GetClassType_uiclassType;
 }
@@ -9410,7 +9375,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     uint32_t val;
     if (!(CombatPathDestinationNone_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationNone);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         CombatPathDestinationNone_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationNone_GetClassType_uiclassType;
@@ -9424,7 +9389,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
 // @f4 0x141226dd0  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationNone[];
 extern uint32_t CombatPathDestinationNone_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationNone_GetClassType_uiclassType;
 }
@@ -9434,7 +9398,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     uint32_t val;
     if (!(CombatPathDestinationNone_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationNone);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         CombatPathDestinationNone_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationNone_GetClassType_uiclassType;
@@ -9448,7 +9412,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
 // @f4 0x141226e40  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocation[];
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocation_GetClassType_uiclassType;
 }
@@ -9458,7 +9421,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     uint32_t val;
     if (!(CombatPathDestinationLocation_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocation);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocation_GetClassType_uiclassType;
@@ -9520,7 +9483,6 @@ void* CombatPathToLocations::CombatPathT_GetPathDestination_CombatSharedPathT_Co
 // @f4 0x141226f20  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationRefs[];
 extern uint32_t CombatPathDestinationRefs_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationRefs_GetClassType_uiclassType;
 }
@@ -9530,7 +9492,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestMultiGoal_Comba
     uint32_t val;
     if (!(CombatPathDestinationRefs_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationRefs_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationRefs);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationRefs");
         CombatPathDestinationRefs_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationRefs_GetClassType_uiclassType;
@@ -9669,7 +9631,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
 // @f4 0x1412270e0  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocation[];
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocation_GetClassType_uiclassType;
 }
@@ -9679,7 +9640,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     uint32_t val;
     if (!(CombatPathDestinationLocation_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocation);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocation_GetClassType_uiclassType;
@@ -9693,7 +9654,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
 // @f4 0x141227150  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationRef[];
 extern uint32_t CombatPathDestinationRef_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationRef_GetClassType_uiclassType;
 }
@@ -9703,7 +9663,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     uint32_t val;
     if (!(CombatPathDestinationRef_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationRef_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationRef);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationRef");
         CombatPathDestinationRef_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationRef_GetClassType_uiclassType;
@@ -9717,7 +9677,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
 // @f4 0x1412271c0  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocation[];
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocation_GetClassType_uiclassType;
 }
@@ -9727,7 +9686,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     uint32_t val;
     if (!(CombatPathDestinationLocation_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocation);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocation_GetClassType_uiclassType;
@@ -9741,7 +9700,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
 // @f4 0x141227230  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocations[];
 extern uint32_t CombatPathDestinationLocations_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocations_GetClassType_uiclassType;
 }
@@ -9751,7 +9709,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathUtil
     uint32_t val;
     if (!(CombatPathDestinationLocations_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocations_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocations);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocations");
         CombatPathDestinationLocations_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocations_GetClassType_uiclassType;
@@ -9765,7 +9723,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathUtil
 // @f4 0x1412272a0  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationRefs[];
 extern uint32_t CombatPathDestinationRefs_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationRefs_GetClassType_uiclassType;
 }
@@ -9775,7 +9732,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     uint32_t val;
     if (!(CombatPathDestinationRefs_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationRefs_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationRefs);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationRefs");
         CombatPathDestinationRefs_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationRefs_GetClassType_uiclassType;
@@ -9789,7 +9746,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
 // @f4 0x141227310  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationFollowActor[];
 extern uint32_t CombatPathDestinationFollowActor_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationFollowActor_GetClassType_uiclassType;
 }
@@ -9799,7 +9755,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_
     uint32_t val;
     if (!(CombatPathDestinationFollowActor_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationFollowActor_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationFollowActor);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationFollowActor");
         CombatPathDestinationFollowActor_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationFollowActor_GetClassType_uiclassType;
@@ -9871,7 +9827,6 @@ uint8_t* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestFligh
 
 // @f4 0x141227460  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
-extern const char str_CombatPathDestinationRef[];  // "CombatPathDestinationRef"
 extern unsigned int CombatPathDestinationRef_GetClassType_uiclassType;  // cached class type of the destination
 extern unsigned int CombatPathDestinationRef_GetClassType_local_static_guard;  // local static guard of the class type
 
@@ -9893,7 +9848,7 @@ CombatPathDestinationRef* CombatPathT_GetPathDestination_CombatCoveredPath_Comba
     if ((CombatPathDestinationRef_GetClassType_local_static_guard & 1) == 0)
     {
         CombatPathDestinationRef_GetClassType_local_static_guard |= 1;
-        classType = CombatObjectBase_GenerateClassType(str_CombatPathDestinationRef);
+        classType = CombatObjectBase_GenerateClassType("CombatPathDestinationRef");
         CombatPathDestinationRef_GetClassType_uiclassType = classType;
     }
     else
@@ -9909,7 +9864,6 @@ CombatPathDestinationRef* CombatPathT_GetPathDestination_CombatCoveredPath_Comba
 // @f4 0x1412274d0  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationNone[];
 extern uint32_t CombatPathDestinationNone_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationNone_GetClassType_uiclassType;
 }
@@ -9919,7 +9873,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestFlyingAt
     uint32_t val;
     if (!(CombatPathDestinationNone_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationNone);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         CombatPathDestinationNone_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationNone_GetClassType_uiclassType;
@@ -9933,7 +9887,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestFlyingAt
 // @f4 0x141227540  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationNone[];
 extern uint32_t CombatPathDestinationNone_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationNone_GetClassType_uiclassType;
 }
@@ -9943,7 +9896,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestHover_Co
     uint32_t val;
     if (!(CombatPathDestinationNone_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationNone);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         CombatPathDestinationNone_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationNone_GetClassType_uiclassType;
@@ -9957,7 +9910,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestHover_Co
 // @f4 0x1412275b0  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocation[];
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocation_GetClassType_uiclassType;
 }
@@ -9967,7 +9919,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestLanding(
     uint32_t val;
     if (!(CombatPathDestinationLocation_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocation);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocation_GetClassType_uiclassType;
@@ -9981,7 +9933,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestLanding(
 // @f4 0x141227620  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocations[];
 extern uint32_t CombatPathDestinationLocations_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocations_GetClassType_uiclassType;
 }
@@ -9991,7 +9942,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestMultiGoa
     uint32_t val;
     if (!(CombatPathDestinationLocations_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocations_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocations);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocations");
         CombatPathDestinationLocations_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocations_GetClassType_uiclassType;
@@ -10005,7 +9956,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestMultiGoa
 // @f4 0x141227690  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationRefs[];
 extern uint32_t CombatPathDestinationRefs_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationRefs_GetClassType_uiclassType;
 }
@@ -10015,7 +9965,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestMultiGoa
     uint32_t val;
     if (!(CombatPathDestinationRefs_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationRefs_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationRefs);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationRefs");
         CombatPathDestinationRefs_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationRefs_GetClassType_uiclassType;
@@ -10029,7 +9979,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestMultiGoa
 // @f4 0x141227700  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocation[];
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocation_GetClassType_uiclassType;
 }
@@ -10039,7 +9988,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestOrbit(ui
     uint32_t val;
     if (!(CombatPathDestinationLocation_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocation);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocation_GetClassType_uiclassType;
@@ -10053,7 +10002,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestOrbit(ui
 // @f4 0x141227770  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocation[];
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocation_GetClassType_uiclassType;
 }
@@ -10063,7 +10011,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestRotatePa
     uint32_t val;
     if (!(CombatPathDestinationLocation_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocation);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocation_GetClassType_uiclassType;
@@ -10100,7 +10048,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard
 // @f4 0x141227850  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocation[];
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocation_GetClassType_uiclassType;
 }
@@ -10110,7 +10057,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard
     uint32_t val;
     if (!(CombatPathDestinationLocation_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocation);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocation_GetClassType_uiclassType;
@@ -10124,7 +10071,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard
 // @f4 0x1412278c0  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationRef[];
 extern uint32_t CombatPathDestinationRef_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationRef_GetClassType_uiclassType;
 }
@@ -10134,7 +10080,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard
     uint32_t val;
     if (!(CombatPathDestinationRef_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationRef_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationRef);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationRef");
         CombatPathDestinationRef_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationRef_GetClassType_uiclassType;
@@ -10148,7 +10094,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard
 // @f4 0x141227930  game/ai/combat/CombatPath.inl:45
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
-extern const uint8_t str_CombatPathDestinationLocation[];
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationLocation_GetClassType_uiclassType;
 }
@@ -10158,7 +10103,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStraight
     uint32_t val;
     if (!(CombatPathDestinationLocation_GetClassType_local_static_guard & 1)) {
         CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
-        val = CombatObjectBase_GenerateClassType(str_CombatPathDestinationLocation);
+        val = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = val;
     } else {
         val = CombatPathDestinationLocation_GetClassType_uiclassType;

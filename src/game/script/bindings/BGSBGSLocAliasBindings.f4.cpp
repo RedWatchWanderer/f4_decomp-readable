@@ -39,7 +39,6 @@ public:
     unsigned int uiAliasID;
 };
 
-extern const char str_Cannot_force_the_alias_s_location_to_a_N[]; // error text for a missing location argument
 
 namespace BSScript {
 
@@ -140,7 +139,7 @@ void mem_LocationAlias_ForceLocationTo(BSScript::IVirtualMachine* apVM, unsigned
             pQuest->ForceLocIntoAlias(apSelf->uiAliasID, arg1);
         }
     } else {
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_force_the_alias_s_location_to_a_N), auiStackID, 2);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot force the alias's location to a None location"), auiStackID, 2);
     }
 }
 

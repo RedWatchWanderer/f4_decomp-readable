@@ -1923,8 +1923,6 @@ void    TESTexture_LoadTextureChunk(TESTexture* texture, TESFile* file);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void    TESForm_LoadSoundTagComponent(ActorValueInfo* form, TESFile* file);
 int     FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
-extern "C" const char str_AV[];
-extern "C" const char str_s[];
 
 bool ActorValueInfo::Load(TESFile* apFile)
 {
@@ -2014,9 +2012,9 @@ bool ActorValueInfo::Load(TESFile* apFile)
             break;
         chunk = TESFile_GetTESChunk(apFile);
     }
-    if (apFile->version < 0x4f && !_strnicmp(GetFormEditorID(), str_AV, 2)) {
+    if (apFile->version < 0x4f && !_strnicmp(GetFormEditorID(), "AV", 2)) {
         char buf[0x104];
-        FormatTextBuffer(buf, 0x104, str_s, GetFormEditorID() + 2);
+        FormatTextBuffer(buf, 0x104, "%s", GetFormEditorID() + 2);
         SetFormEditorID(buf);
     }
     return true;
@@ -3581,7 +3579,6 @@ ActorValueInfo* ConcreteFormFactory_ActorValueInfo_98_Create()
 }   // namespace ns_ConcreteFormFactory_ActorValueInfo_98_Create
 
 // @f4 0x1406a1810  shared/ai/ActorValue.h:447
-extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x68, or "" when there is none.
 struct ActorValueInfo_GetFormEditorID_Object
@@ -3594,7 +3591,7 @@ struct ActorValueInfo_GetFormEditorID_Object
 
 const char* ActorValueInfo_GetFormEditorID_Object::ActorValueInfo_GetFormEditorID() const
 {
-    return (uintptr_t)name >= 1 ? name : str_empty;
+    return (uintptr_t)name >= 1 ? name : "";
 }
 
 // @f4 0x1406a1830  shared/ai/ActorValue.h:445

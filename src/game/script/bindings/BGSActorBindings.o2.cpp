@@ -4749,7 +4749,6 @@ struct Item
 extern "C" {
 extern uint8_t BSFixedString_QEmptyString_empty[];
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern uint8_t atexit_BSFixedString_QEmptyString_empty[];
 
 uint32_t BSScript_Stack_GetPageForFrame(void* object, StackFrame* state);
@@ -4777,7 +4776,7 @@ extern "C" void BSScript_NativeFunction2_MarshallAndDispatch_Actor(Holder* first
         if ((flag & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = flag | 1;
-            BSFixedString_ctor_char(p1, str_empty);
+            BSFixedString_ctor_char(p1, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
     }
@@ -6576,7 +6575,6 @@ uint32_t BSScript_Stack_GetPageForFrame(void* parent, const StackFrame* frame);
 const Variable* BSScript_Stack_GetStackFrameVariable(void* parent, const StackFrame* frame, uint32_t idx, uint32_t baseIdx);
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty;
 extern void (*atexit_BSFixedString_QEmptyString_empty)();
 const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
@@ -6591,7 +6589,7 @@ static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty));
     }
     return &BSFixedString_QEmptyString_empty;
@@ -8501,7 +8499,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSActorBindings()
 
 // @f4 0x142ad6000  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSActorBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSActorBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -8509,7 +8506,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSActorBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSActorBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSActorBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSActorBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSActorBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSActorBindings
@@ -8575,7 +8572,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSActorBindings()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSActorBindings
 
 // @f4 0x142ad60f0  bsscript/bsscriptconstants.h:43
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSActorBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -8583,7 +8579,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorBindings();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSActorBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSActorBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorBindings);
 }
 

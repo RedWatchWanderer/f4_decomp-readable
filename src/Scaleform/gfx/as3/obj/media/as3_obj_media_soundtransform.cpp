@@ -4827,11 +4827,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void bytesLoadedGet() const;
 };
-extern const char str_The_method_Sound_bytesLoadedGet_is_not_i[];
 
 void Sound::bytesLoadedGet() const
 {
-    runtime->services->log->Output(2, str_The_method_Sound_bytesLoadedGet_is_not_i);
+    runtime->services->log->Output(2, "The method Sound::bytesLoadedGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesLoadedGet
 
@@ -4847,11 +4846,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void bytesTotalGet() const;
 };
-extern const char str_The_method_Sound_bytesTotalGet_is_not_im[];
 
 void Sound::bytesTotalGet() const
 {
-    runtime->services->log->Output(2, str_The_method_Sound_bytesTotalGet_is_not_im);
+    runtime->services->log->Output(2, "The method Sound::bytesTotalGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesTotalGet
 
@@ -4867,11 +4865,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void close() const;
 };
-extern const char str_The_method_Sound_close_is_not_implemente[];
 
 void Sound::close() const
 {
-    runtime->services->log->Output(2, str_The_method_Sound_close_is_not_implemente);
+    runtime->services->log->Output(2, "The method Sound::close() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_close
 
@@ -4887,11 +4884,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void id3Get() const;
 };
-extern const char str_The_method_Sound_id3Get_is_not_implement[];
 
 void Sound::id3Get() const
 {
-    runtime->services->log->Output(2, str_The_method_Sound_id3Get_is_not_implement);
+    runtime->services->log->Output(2, "The method Sound::id3Get() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_SPtr
 
@@ -4907,11 +4903,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void isBufferingGet() const;
 };
-extern const char str_The_method_Sound_isBufferingGet_is_not_i[];
 
 void Sound::isBufferingGet() const
 {
-    runtime->services->log->Output(2, str_The_method_Sound_isBufferingGet_is_not_i);
+    runtime->services->log->Output(2, "The method Sound::isBufferingGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_isBufferingGet
 
@@ -4927,11 +4922,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
     void leftPeakGet() const;
 };
-extern const char str_The_method_SoundChannel_leftPeakGet_is_n[];
 
 void SoundChannel::leftPeakGet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundChannel_leftPeakGet_is_n);
+    runtime->services->log->Output(2, "The method SoundChannel::leftPeakGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_leftPeakGet
 
@@ -4947,11 +4941,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void leftToLeftGet() const;
 };
-extern const char str_The_method_SoundTransform_leftToLeftGet[];
 
 void SoundTransform::leftToLeftGet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundTransform_leftToLeftGet);
+    runtime->services->log->Output(2, "The method SoundTransform::leftToLeftGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftGet
 
@@ -4967,11 +4960,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void leftToLeftSet() const;
 };
-extern const char str_The_method_SoundTransform_leftToLeftSet[];
 
 void SoundTransform::leftToLeftSet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundTransform_leftToLeftSet);
+    runtime->services->log->Output(2, "The method SoundTransform::leftToLeftSet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftSet
 
@@ -4987,11 +4979,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void leftToRightGet() const;
 };
-extern const char str_The_method_SoundTransform_leftToRightGet[];
 
 void SoundTransform::leftToRightGet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundTransform_leftToRightGet);
+    runtime->services->log->Output(2, "The method SoundTransform::leftToRightGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightGet
 
@@ -5007,11 +4998,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void leftToRightSet() const;
 };
-extern const char str_The_method_SoundTransform_leftToRightSet[];
 
 void SoundTransform::leftToRightSet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundTransform_leftToRightSet);
+    runtime->services->log->Output(2, "The method SoundTransform::leftToRightSet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightSet
 
@@ -5027,11 +5017,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void lengthGet() const;
 };
-extern const char str_The_method_Sound_lengthGet_is_not_implem[];
 
 void Sound::lengthGet() const
 {
-    runtime->services->log->Output(2, str_The_method_Sound_lengthGet_is_not_implem);
+    runtime->services->log->Output(2, "The method Sound::lengthGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_lengthGet
 
@@ -5047,11 +5036,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void load() const;
 };
-extern const char str_The_method_Sound_load_is_not_implemented[];
 
 void Sound::load() const
 {
-    runtime->services->log->Output(2, str_The_method_Sound_load_is_not_implemented);
+    runtime->services->log->Output(2, "The method Sound::load() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_load
 
@@ -5067,11 +5055,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void panGet() const;
 };
-extern const char str_The_method_SoundTransform_panGet_is_not[];
 
 void SoundTransform::panGet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundTransform_panGet_is_not);
+    runtime->services->log->Output(2, "The method SoundTransform::panGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panGet
 
@@ -5087,11 +5074,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void panSet() const;
 };
-extern const char str_The_method_SoundTransform_panSet_is_not[];
 
 void SoundTransform::panSet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundTransform_panSet_is_not);
+    runtime->services->log->Output(2, "The method SoundTransform::panSet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panSet
 
@@ -5107,11 +5093,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void play() const;
 };
-extern const char str_The_method_Sound_play_is_not_implemented[];
 
 void Sound::play() const
 {
-    runtime->services->log->Output(2, str_The_method_Sound_play_is_not_implemented);
+    runtime->services->log->Output(2, "The method Sound::play() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_play
 
@@ -5127,11 +5112,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
     void positionGet() const;
 };
-extern const char str_The_method_SoundChannel_positionGet_is_n[];
 
 void SoundChannel::positionGet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundChannel_positionGet_is_n);
+    runtime->services->log->Output(2, "The method SoundChannel::positionGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_positionGet
 
@@ -5147,11 +5131,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
     void rightPeakGet() const;
 };
-extern const char str_The_method_SoundChannel_rightPeakGet_is[];
 
 void SoundChannel::rightPeakGet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundChannel_rightPeakGet_is);
+    runtime->services->log->Output(2, "The method SoundChannel::rightPeakGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_rightPeakGet
 
@@ -5167,11 +5150,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void rightToLeftGet() const;
 };
-extern const char str_The_method_SoundTransform_rightToLeftGet[];
 
 void SoundTransform::rightToLeftGet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundTransform_rightToLeftGet);
+    runtime->services->log->Output(2, "The method SoundTransform::rightToLeftGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftGet
 
@@ -5187,11 +5169,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void rightToLeftSet() const;
 };
-extern const char str_The_method_SoundTransform_rightToLeftSet[];
 
 void SoundTransform::rightToLeftSet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundTransform_rightToLeftSet);
+    runtime->services->log->Output(2, "The method SoundTransform::rightToLeftSet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftSet
 
@@ -5207,11 +5188,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void rightToRightGet() const;
 };
-extern const char str_The_method_SoundTransform_rightToRightGe[];
 
 void SoundTransform::rightToRightGet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundTransform_rightToRightGe);
+    runtime->services->log->Output(2, "The method SoundTransform::rightToRightGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightGet
 
@@ -5227,17 +5207,15 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void rightToRightSet() const;
 };
-extern const char str_The_method_SoundTransform_rightToRightSe[];
 
 void SoundTransform::rightToRightSet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundTransform_rightToRightSe);
+    runtime->services->log->Output(2, "The method SoundTransform::rightToRightSet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightSet
 
 // @f4 0x1423bc320  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:138
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_AS3_Obj_Media_All {
-extern const char str_The_method_SoundChannel_soundTransformGe[];
 
 // Receives messages at a severity level.
 struct FlashUI
@@ -5278,7 +5256,7 @@ struct SoundChannel
 ResultHandle SoundChannel::Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_AS3_Obj_Media_All()
 {
     ResultHandle result;
-    pTraits->owner->sink->Output(2, str_The_method_SoundChannel_soundTransformGe);
+    pTraits->owner->sink->Output(2, "The method SoundChannel::soundTransformGet() is not implemented\n");
     return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_AS3_Obj_Media_All
@@ -5295,11 +5273,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
     void soundTransformGet() const;
 };
-extern const char str_The_method_SoundChannel_soundTransformGe[];
 
 void SoundChannel::soundTransformGet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundChannel_soundTransformGe);
+    runtime->services->log->Output(2, "The method SoundChannel::soundTransformGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_SPtr
 
@@ -5315,11 +5292,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
     void soundTransformSet() const;
 };
-extern const char str_The_method_SoundChannel_soundTransformSe[];
 
 void SoundChannel::soundTransformSet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundChannel_soundTransformSe);
+    runtime->services->log->Output(2, "The method SoundChannel::soundTransformSet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformSet
 
@@ -5335,11 +5311,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
     void stop() const;
 };
-extern const char str_The_method_SoundChannel_stop_is_not_impl[];
 
 void SoundChannel::stop() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundChannel_stop_is_not_impl);
+    runtime->services->log->Output(2, "The method SoundChannel::stop() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_stop
 
@@ -5355,11 +5330,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void urlGet() const;
 };
-extern const char str_The_method_Sound_urlGet_is_not_implement[];
 
 void Sound::urlGet() const
 {
-    runtime->services->log->Output(2, str_The_method_Sound_urlGet_is_not_implement);
+    runtime->services->log->Output(2, "The method Sound::urlGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_urlGet
 
@@ -5375,11 +5349,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void volumeGet() const;
 };
-extern const char str_The_method_SoundTransform_volumeGet_is_n[];
 
 void SoundTransform::volumeGet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundTransform_volumeGet_is_n);
+    runtime->services->log->Output(2, "The method SoundTransform::volumeGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeGet
 
@@ -5395,11 +5368,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void volumeSet() const;
 };
-extern const char str_The_method_SoundTransform_volumeSet_is_n[];
 
 void SoundTransform::volumeSet() const
 {
-    runtime->services->log->Output(2, str_The_method_SoundTransform_volumeSet_is_n);
+    runtime->services->log->Output(2, "The method SoundTransform::volumeSet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeSet
 

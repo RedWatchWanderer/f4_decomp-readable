@@ -289,8 +289,6 @@ extern void (*hclConvexPlanesShapeTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hclConvexPlanesShapeTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclConvexPlanesShapeTypeInfo_m_vtable;
 extern unsigned __int64 hclConvexPlanesShapeTypeInfo_m_size;
-extern char str_hclConvexPlanesShape[];
-extern char str_hclConvexPlanesShape_2[];
 void* getVtablehclConvexPlanesShape();
 void finishLoadedObjecthclConvexPlanesShape();
 void cleanupLoadedObjecthclConvexPlanesShape();
@@ -298,8 +296,8 @@ void cleanupLoadedObjecthclConvexPlanesShape();
 void init_hclConvexPlanesShapeTypeInfo()
 {
 	void* pResult = getVtablehclConvexPlanesShape();
-	hclConvexPlanesShapeTypeInfo = str_hclConvexPlanesShape;
-	hclConvexPlanesShapeTypeInfo_m_scopedName = str_hclConvexPlanesShape_2;
+	hclConvexPlanesShapeTypeInfo = "hclConvexPlanesShape";
+	hclConvexPlanesShapeTypeInfo_m_scopedName = "!hclConvexPlanesShape";
 	hclConvexPlanesShapeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclConvexPlanesShape;
 	hclConvexPlanesShapeTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclConvexPlanesShape;
 	hclConvexPlanesShapeTypeInfo_m_vtable = pResult;

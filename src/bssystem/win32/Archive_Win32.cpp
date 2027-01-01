@@ -19,8 +19,6 @@ const char* ArchiveManager_TrimFileName(const char* apFileName)
 
 // @f4 0x141b69b40  bssystem/win32/Archive_Win32.cpp:52
 namespace ns_Archive_InvalidateOlderFilesByPath {
-extern char str_empty_70;
-extern char str_empty_3;
 
 struct Object;
 struct BSHash;
@@ -41,7 +39,7 @@ unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* apB
     char ppath[260];
     strcpy_s(ppath, 260, apBasePath);
     strcat_s(ppath, 260, apPath);
-    strcat_s(ppath, 260, &str_empty_70);
+    strcat_s(ppath, 260, "*.*");
 
     WIN32_FIND_DATAA findData;
     HANDLE handle = FindFirstFileA(ppath, &findData);
@@ -65,7 +63,7 @@ unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* apB
         {
             strcpy_s(ppath, 260, apPath);
             strcat_s(ppath, 260, findData.cFileName);
-            strcat_s(ppath, 260, &str_empty_3);
+            strcat_s(ppath, 260, "\\");
             inumInvalidated += Archive_InvalidateOlderFilesByPath(archive, apBasePath, ppath, apArchiveTime);
         }
         else if (hasDirectory && CompareFileTime(&findData.ftLastWriteTime, apArchiveTime) > 0)

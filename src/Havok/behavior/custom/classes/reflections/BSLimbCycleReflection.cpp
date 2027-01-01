@@ -72,8 +72,6 @@ extern void (*BSLimbCycleModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSLimbCycleModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSLimbCycleModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSLimbCycleModifierTypeInfo_m_size;
-extern char str_BSLimbCycleModifier[];
-extern char str_BSLimbCycleModifier_2[];
 void* getVtableBSLimbCycleModifier();
 void finishLoadedObjectBSLimbCycleModifier();
 void cleanupLoadedObjectBSLimbCycleModifier();
@@ -81,8 +79,8 @@ void cleanupLoadedObjectBSLimbCycleModifier();
 void init_BSLimbCycleModifierTypeInfo()
 {
 	void* pResult = getVtableBSLimbCycleModifier();
-	BSLimbCycleModifierTypeInfo = str_BSLimbCycleModifier;
-	BSLimbCycleModifierTypeInfo_m_scopedName = str_BSLimbCycleModifier_2;
+	BSLimbCycleModifierTypeInfo = "BSLimbCycleModifier";
+	BSLimbCycleModifierTypeInfo_m_scopedName = "!BSLimbCycleModifier";
 	BSLimbCycleModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSLimbCycleModifier;
 	BSLimbCycleModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSLimbCycleModifier;
 	BSLimbCycleModifierTypeInfo_m_vtable = pResult;

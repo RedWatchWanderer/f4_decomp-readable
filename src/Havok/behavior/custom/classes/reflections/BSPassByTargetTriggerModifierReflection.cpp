@@ -73,8 +73,6 @@ extern void (*BSPassByTargetTriggerModifierTypeInfo_m_finishLoadedObjectFunction
 extern void (*BSPassByTargetTriggerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSPassByTargetTriggerModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSPassByTargetTriggerModifierTypeInfo_m_size;
-extern char str_BSPassByTargetTriggerModifier[];
-extern char str_BSPassByTargetTriggerModifier_2[];
 void* getVtableBSPassByTargetTriggerModifier();
 void finishLoadedObjectBSPassByTargetTriggerModifier();
 void cleanupLoadedObjectBSPassByTargetTriggerModifier();
@@ -82,8 +80,8 @@ void cleanupLoadedObjectBSPassByTargetTriggerModifier();
 void init_BSPassByTargetTriggerModifierTypeInfo()
 {
 	void* pResult = getVtableBSPassByTargetTriggerModifier();
-	BSPassByTargetTriggerModifierTypeInfo = str_BSPassByTargetTriggerModifier;
-	BSPassByTargetTriggerModifierTypeInfo_m_scopedName = str_BSPassByTargetTriggerModifier_2;
+	BSPassByTargetTriggerModifierTypeInfo = "BSPassByTargetTriggerModifier";
+	BSPassByTargetTriggerModifierTypeInfo_m_scopedName = "!BSPassByTargetTriggerModifier";
 	BSPassByTargetTriggerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSPassByTargetTriggerModifier;
 	BSPassByTargetTriggerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSPassByTargetTriggerModifier;
 	BSPassByTargetTriggerModifierTypeInfo_m_vtable = pResult;

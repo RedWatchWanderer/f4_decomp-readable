@@ -96,10 +96,8 @@ uint64_t hkSignal1_subscribe_hknpBSCharacterRigidBody(uint64_t, uint64_t, uint64
 uint64_t hknpWorld_getEventSignal_hknpBodyId(uint64_t, uint32_t, uint32_t);
 uint64_t hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody(uint64_t, uint64_t, uint64_t, uint64_t);
 
-extern unsigned char str_hknpCharacterRigidBody[];
 extern unsigned char hknpCharacterRigidBody_onPreCollideSignal[];
 extern unsigned char hknpCharacterRigidBody_onPostSolveSignal[];
-extern unsigned char str_hknpBSCharacterRigidBody_manifold_proces[];
 extern unsigned char hknpCharacterRigidBody_vcall_32[];
 
 void hknpBSCharacterRigidBody_addWorldSubscriptions(uint64_t self)
@@ -112,13 +110,13 @@ void hknpBSCharacterRigidBody_addWorldSubscriptions(uint64_t self)
     if (value2 != 0) {
         return;
     }
-    hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody((value1 + 0x578), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPreCollideSignal), reinterpret_cast<uintptr_t>(str_hknpCharacterRigidBody));
+    hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody((value1 + 0x578), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPreCollideSignal), reinterpret_cast<uintptr_t>("hknpCharacterRigidBody"));
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    hkSignal1_subscribe_hknpBSCharacterRigidBody((value4 + 0x590), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPostSolveSignal), reinterpret_cast<uintptr_t>(str_hknpCharacterRigidBody));
+    hkSignal1_subscribe_hknpBSCharacterRigidBody((value4 + 0x590), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPostSolveSignal), reinterpret_cast<uintptr_t>("hknpCharacterRigidBody"));
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, hknpEventType::MANIFOLD_PROCESSED, value6);
-    hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody(callResult3, self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_vcall_32), reinterpret_cast<uintptr_t>(str_hknpBSCharacterRigidBody_manifold_proces));
+    hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody(callResult3, self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_vcall_32), reinterpret_cast<uintptr_t>("hknpBSCharacterRigidBody manifold processed"));
     *reinterpret_cast<uint8_t*>(self + 0xa8) = 1;
     return;
 }

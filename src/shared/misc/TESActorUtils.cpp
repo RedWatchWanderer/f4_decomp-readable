@@ -83,7 +83,6 @@ unsigned __int64 ActorUtils_GetBodyPart3D_TESObject(Object* apThis, unsigned __i
 namespace ns_ActorUtils_GetWeaponBoneName {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern uint8_t BSFixedString_QEmptyString_empty[];
-extern const char str_empty;
 extern void BSFixedString_ctor_char(void* str, const char* text);
 extern void __cdecl atexit_BSFixedString_QEmptyString_empty();
 extern int __cdecl atexit(void (*func)());
@@ -127,7 +126,7 @@ const BSFixedString& ActorUtils::GetWeaponBoneName(const TESRace& arRace, BGSEqu
         if (!(guard & 1))
         {
             BSFixedString_QEmptyString_local_static_guard = guard | 1;
-            BSFixedString_ctor_char(name, &str_empty);
+            BSFixedString_ctor_char(name, "");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
     }

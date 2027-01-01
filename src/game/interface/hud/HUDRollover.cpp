@@ -66,7 +66,6 @@ struct HUDRollover
     void ShowRollover(ShowRolloverParameters* arRolloverParams);
 };
 
-extern unsigned char str_PLAY[];
 void HUDComponentBase_EnableWidgetDisplay(void*, void*);
 void ButtonHintData_SetButtonText(void*, void*);
 void ButtonHintData_SetButtonDisabled(void*, bool);
@@ -130,7 +129,7 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
             if (arRolloverParams->Holotape != 0)
             {
                 ButtonHintData_SetButtonVisible(&m478, 1);
-                void* result26 = BSFixedStringCS_ctor_char(&tmp, str_PLAY);
+                void* result26 = BSFixedStringCS_ctor_char(&tmp, "$PLAY");
                 ButtonHintData_SetButtonText(&m478, result26);
                 BSFixedStringCS_dtor(&tmp);
                 ButtonHintData_SetButtonDisabled(&m478, (arRolloverParams->ActivateButtonEnabled == 0));
@@ -402,8 +401,6 @@ extern Object UserEvents_QReadyWeapon_ReadyWeaponStr;
 extern uint32_t UserEvents_QReadyWeapon_local_static_guard;
 extern uint8_t atexit_UserEvents_QActivate_ActivateStr;
 extern uint8_t atexit_UserEvents_QReadyWeapon_ReadyWeaponStr;
-extern char str_Activate;
-extern char str_ReadyWeapon;
 }
 
 void BSFixedString_ctor_char(Object* str, const char* text);
@@ -425,7 +422,7 @@ void HUDRollover_RefreshRolloverIconsFromMappings(uint64_t* owner)
     if (!(flags & 1))
     {
         UserEvents_QActivate_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&UserEvents_QActivate_ActivateStr, &str_Activate);
+        BSFixedString_ctor_char(&UserEvents_QActivate_ActivateStr, "Activate");
         atexit_atonexit(&atexit_UserEvents_QActivate_ActivateStr);
     }
 
@@ -436,7 +433,7 @@ void HUDRollover_RefreshRolloverIconsFromMappings(uint64_t* owner)
     if (!(flags & 1))
     {
         UserEvents_QReadyWeapon_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&UserEvents_QReadyWeapon_ReadyWeaponStr, &str_ReadyWeapon);
+        BSFixedString_ctor_char(&UserEvents_QReadyWeapon_ReadyWeaponStr, "ReadyWeapon");
         atexit_atonexit(&atexit_UserEvents_QReadyWeapon_ReadyWeaponStr);
     }
 

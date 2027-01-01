@@ -179,7 +179,6 @@ hclBufferDefinition* hclBufferDefinition_scalar_deleting_dtor(hclBufferDefinitio
 }   // namespace ns_hclBufferDefinition_scalar_deleting_dtor
 
 // @f4 0x142b0ba60  Havok/cloth/cloth/classes/reflections/hclBufferDefinitionReflection.cpp:90
-extern const char str_hclBufferDefinition[];          // "hclBufferDefinition"
 extern const unsigned char hclBufferDefinitionClass_Members[]; // member descriptions
 extern unsigned char hkReferencedObjectClass_2[];       // hkReferencedObjectClass
 extern unsigned char hclBufferDefinitionClass[];       // hclBufferDefinitionClass
@@ -191,7 +190,7 @@ extern "C" void* hkClass_ctor(const void* cls, const char* name, const void* par
 
 void* init_hclBufferDefinitionClass() // src: PDB 1.10.155 dynamic initializer for 'hclBufferDefinitionClass'
 {
-    return hkClass_ctor(hclBufferDefinitionClass, str_hclBufferDefinition, hkReferencedObjectClass_2, 72,
+    return hkClass_ctor(hclBufferDefinitionClass, "hclBufferDefinition", hkReferencedObjectClass_2, 72,
                          nullptr, 0, nullptr, 0, hclBufferDefinitionClass_Members, 6,
                          nullptr, nullptr, 0, 1u);
 }
@@ -204,8 +203,6 @@ extern void (*hclBufferDefinitionTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hclBufferDefinitionTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclBufferDefinitionTypeInfo_m_vtable;
 extern unsigned __int64 hclBufferDefinitionTypeInfo_m_size;
-extern char str_hclBufferDefinition[];
-extern char str_hclBufferDefinition_2[];
 void* getVtablehclBufferDefinition();
 void finishLoadedObjecthclBufferDefinition();
 void cleanupLoadedObjecthclBufferDefinition();
@@ -213,8 +210,8 @@ void cleanupLoadedObjecthclBufferDefinition();
 void init_hclBufferDefinitionTypeInfo()
 {
 	void* pResult = getVtablehclBufferDefinition();
-	hclBufferDefinitionTypeInfo = str_hclBufferDefinition;
-	hclBufferDefinitionTypeInfo_m_scopedName = str_hclBufferDefinition_2;
+	hclBufferDefinitionTypeInfo = "hclBufferDefinition";
+	hclBufferDefinitionTypeInfo_m_scopedName = "!hclBufferDefinition";
 	hclBufferDefinitionTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclBufferDefinition;
 	hclBufferDefinitionTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclBufferDefinition;
 	hclBufferDefinitionTypeInfo_m_vtable = pResult;

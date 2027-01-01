@@ -38,12 +38,11 @@ public:
     BSStringPool::Entry* pData;   // 0x0
 };
 
-extern const char str_empty[];   // ""
 
 // The empty string the default input event starts with.
 inline const BSFixedString& BSShaderDataEmptyPath()
 {
-    static BSFixedString empty(str_empty);
+    static BSFixedString empty("");
     return empty;
 }
 
@@ -61,9 +60,6 @@ extern BSFixedString UserEvents_QPrimaryAttack_PrimaryAttackStr;   // UserEvents
 extern unsigned int UserEvents_QPrimaryAttack_local_static_guard;    // init guard of that string
 extern BSFixedString UserEvents_QSecondaryAttack_SecondaryAttackStr;   // UserEvents::QSecondaryAttack's "SecondaryAttack"
 extern unsigned int UserEvents_QSecondaryAttack_local_static_guard;    // init guard of that string
-extern const char str_DualAttack[];    // "DualAttack"
-extern const char str_PrimaryAttack[];    // "PrimaryAttack"
-extern const char str_SecondaryAttack[];    // "SecondaryAttack"
 void atexit_UserEvents_QDualAttack_DualAttackStr();   // dynamic atexit destructor for "DualAttack"
 void atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr();   // dynamic atexit destructor for "PrimaryAttack"
 void atexit_UserEvents_QSecondaryAttack_SecondaryAttackStr();   // dynamic atexit destructor for "SecondaryAttack"
@@ -245,7 +241,7 @@ void AttackBlockHandler::HandleEvent(const ButtonEvent* apEvent)
         if ((UserEvents_QDualAttack_local_static_guard & 1) == 0)
         {
             UserEvents_QDualAttack_local_static_guard |= 1;
-            new (&UserEvents_QDualAttack_DualAttackStr) BSFixedString(str_DualAttack);
+            new (&UserEvents_QDualAttack_DualAttackStr) BSFixedString("DualAttack");
             atexit(atexit_UserEvents_QDualAttack_DualAttackStr);
         }
         if (attackEvent.QUserEvent().pData == UserEvents_QDualAttack_DualAttackStr.pData)
@@ -265,7 +261,7 @@ void AttackBlockHandler::HandleEvent(const ButtonEvent* apEvent)
         if ((UserEvents_QSecondaryAttack_local_static_guard & 1) == 0)
         {
             UserEvents_QSecondaryAttack_local_static_guard |= 1;
-            new (&UserEvents_QSecondaryAttack_SecondaryAttackStr) BSFixedString(str_SecondaryAttack);
+            new (&UserEvents_QSecondaryAttack_SecondaryAttackStr) BSFixedString("SecondaryAttack");
             atexit(atexit_UserEvents_QSecondaryAttack_SecondaryAttackStr);
         }
         if (attackEvent.QUserEvent().pData == UserEvents_QSecondaryAttack_SecondaryAttackStr.pData)
@@ -277,7 +273,7 @@ void AttackBlockHandler::HandleEvent(const ButtonEvent* apEvent)
         if ((UserEvents_QPrimaryAttack_local_static_guard & 1) == 0)
         {
             UserEvents_QPrimaryAttack_local_static_guard |= 1;
-            new (&UserEvents_QPrimaryAttack_PrimaryAttackStr) BSFixedString(str_PrimaryAttack);
+            new (&UserEvents_QPrimaryAttack_PrimaryAttackStr) BSFixedString("PrimaryAttack");
             atexit(atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr);
         }
         if (attackEvent.QUserEvent().pData == UserEvents_QPrimaryAttack_PrimaryAttackStr.pData)
@@ -729,7 +725,6 @@ namespace SendHUDMessage
 
 extern unsigned UserEvents_QForceRelease_local_static_guard;
 extern BSFixedString UserEvents_QForceRelease_ForceReleaseStr;
-extern const char str_ForceRelease[];  // "ForceRelease"
 extern float fZKeyDelay_uValue_str;
 extern float fPowerArmorExitDelay_uValue_str;
 extern ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
@@ -761,7 +756,7 @@ void ActivateHandler::HandleNormalActivate(const ButtonEvent* apEvent)
     if (!(UserEvents_QForceRelease_local_static_guard & 1))
     {
         UserEvents_QForceRelease_local_static_guard |= 1;
-        BSFixedString_ctor_char(&UserEvents_QForceRelease_ForceReleaseStr, str_ForceRelease);
+        BSFixedString_ctor_char(&UserEvents_QForceRelease_ForceReleaseStr, "ForceRelease");
         atexit_atonexit(atexit_UserEvents_QForceRelease_ForceReleaseStr);
     }
 

@@ -1678,10 +1678,6 @@ struct Record
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern char* BGSInstanceNamingRulesUtils_pCurrentTarget;
 extern const char* BGSInstanceNamingRulesUtils_OperatorTextA[];
-extern "C" const char str_u[];
-extern "C" const char str_empty[];
-extern "C" const char str_empty_19[];
-extern "C" const char str_empty_20[];
 
 const char* TESDataHandler_GetFormName(void* handler, uint8_t kind);
 IFormFactory* IFormFactory_GetFormFactory(uint8_t kind);
@@ -1723,7 +1719,7 @@ int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(LineContext* context, R
     AddField((*context->object)->GetName(), length);
 
     char idText[4] = { 0 };
-    FormatTextBuffer(idText, 4, str_u, *context->id);
+    FormatTextBuffer(idText, 4, "%u", *context->id);
     AddField(idText, 0);
 
     _itoa(record->number, priorityAsString, 10);
@@ -1739,7 +1735,7 @@ int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(LineContext* context, R
         AddField(list->GetViewablePropertyName(index), 0);
         AddField(BGSInstanceNamingRulesUtils_OperatorTextA[record->kindIndex], 0);
         char* data = FormatValue(record->value);
-        AddField(data ? data : str_empty, 0);
+        AddField(data ? data : "", 0);
         if (data)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1749,9 +1745,9 @@ int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(LineContext* context, R
     }
     else
     {
-        AddField(str_empty_19, 1);
-        AddField(str_empty_19, 1);
-        AddField(str_empty_19, 1);
+        AddField("-", 1);
+        AddField("-", 1);
+        AddField("-", 1);
     }
 
     bool extra;
@@ -1763,7 +1759,7 @@ int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(LineContext* context, R
         stream->Write(buff.data, BGSInstanceNamingRulesUtils_pCurrentTarget - buff.data, &uibytesWritten);
     stream = context->file->stream;
     if (stream->uiFlags & 1)
-        stream->Write(str_empty_20, 2, &uibytesWritten);
+        stream->Write("\r\n", 2, &uibytesWritten);
 
     MemoryManager_AutoScrapBuffer_dtor(&buff);
     return BSContainer::Continue;

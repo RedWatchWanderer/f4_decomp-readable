@@ -219,8 +219,6 @@ inline MemoryManager &GetMemoryManager() {
   return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
 }
 
-extern const char str_Cap[];
-extern const char str_empty_9[];
 
 class BSString {
 public:
@@ -288,7 +286,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
         *eq = 0;
       bool bforcecap = false;
       if (dot) {
-        char *flag = strstr(dot, str_Cap);
+        char *flag = strstr(dot, "Cap");
         if (flag) {
           bforcecap = true;
           *flag = 0;
@@ -307,7 +305,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
     } else {
       *open = 0;
       aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(cursor);
-      aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(str_empty_9);
+      aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign("<");
       cursor = open + 1;
     }
     open = strchr(cursor, '<');
@@ -355,13 +353,12 @@ public:
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* dst, const char* text, uint32_t arg);
 int FormatBSString(BSString* target, const char* format, ...);
-extern "C" const char str_empty[];
 
 // Rebuild the name from its stored prefix/suffix around the supplied text,
 // then hand back the resulting string or the empty fallback.
 const char* DescriptionReplaceTagsFunc_operator_call(BSString* self, const char* apTag)
 {
-    const char* fallback = str_empty;
+    const char* fallback = "";
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self, fallback, 0);
     FormatBSString(self, "%s%s%s", self->prefix, apTag, self->suffix);
     return self->value ? self->value : fallback;

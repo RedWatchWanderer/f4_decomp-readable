@@ -515,9 +515,6 @@ struct BSImagespaceShaderLensFlareVisibility
 	unsigned int u1d8;
 };
 
-extern char str_BSLensFlareVis[];
-extern char str_LensFlare[];
-extern char str_LensFlareVis[];
 extern void* BSImagespaceShaderLensFlareVisibility_vftable_NiRefObject[];
 extern void* BSImagespaceShaderLensFlareVisibility_vftable_BSReloadShaderI[];
 extern void* BSImagespaceShaderLensFlareVisibility_vftable[];
@@ -526,13 +523,13 @@ void BSImagespaceShader_Initialize(BSImagespaceShaderLensFlareVisibility*);
 
 BSImagespaceShaderLensFlareVisibility* BSImagespaceShaderLensFlareVisibility_ctor(BSImagespaceShaderLensFlareVisibility* apThis)
 {
-	BSImagespaceShader_ctor(apThis, str_LensFlareVis);
+	BSImagespaceShader_ctor(apThis, "LensFlareVis");
 	apThis->pVtable = BSImagespaceShaderLensFlareVisibility_vftable_NiRefObject;
 	apThis->u1d8 = 1;
 	apThis->pVtable10 = BSImagespaceShaderLensFlareVisibility_vftable_BSReloadShaderI;
 	apThis->pVtable118 = BSImagespaceShaderLensFlareVisibility_vftable;
-	apThis->p1c8 = str_BSLensFlareVis;
-	apThis->p1d0 = str_LensFlare;
+	apThis->p1c8 = "BSLensFlareVis";
+	apThis->p1d0 = "LensFlare";
 	BSImagespaceShader_Initialize(apThis);
 	return apThis;
 }

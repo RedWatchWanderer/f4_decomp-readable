@@ -509,8 +509,6 @@ struct BSGFxObject {
     void ClearElements();
 };
 
-extern const char str_length[];
-extern const char str_splice[];
 int32_t BSGFxObject_GetArraySize(BSGFxObject* value);
 void Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* context, void* object, uint32_t start, int32_t count);
 uint32_t BSGFxObject_GetMemberUInt(BSGFxObject* value, const char* name);
@@ -524,7 +522,7 @@ void BSGFxObject::ClearElements() {
             Scaleform_GFx_Value_ObjectInterface_RemoveElements(pObjectInterface, mValue, 0, -1);
         }
     } else if ((kind == 8 || kind == 9 || kind == 10 || kind == 11) && kind != 9) {
-        BSGFxObject_InvokeT_int_unsigned_int(this, str_splice, 0, BSGFxObject_GetMemberUInt(this, str_length));
+        BSGFxObject_InvokeT_int_unsigned_int(this, "splice", 0, BSGFxObject_GetMemberUInt(this, "length"));
     }
 }
 }   // namespace ns_BSGFxObject_ClearElements

@@ -35,7 +35,6 @@ private:
 
 namespace GFx {
 
-extern const char str_RGBA_0_1_2_3[];
 
 // src: PC_PDB_2019 0x142129e50
 char* Format(char* buf, uint64_t bufSize, const Render::Color& color)
@@ -49,7 +48,7 @@ char* Format(char* buf, uint64_t bufSize, const Render::Color& color)
     int g = color.Green;
     int r = color.Red;
     MsgFormat f(sink);
-    f.Parse(str_RGBA_0_1_2_3);
+    f.Parse("RGBA: {0} {1} {2} {3}\n");
     f.FormatD1(r);
     f.FormatD1(g);
     f.FormatD1(b);

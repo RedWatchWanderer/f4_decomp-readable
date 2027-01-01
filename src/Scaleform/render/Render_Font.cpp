@@ -6,12 +6,6 @@ namespace ns_Scaleform_Render_Font_calcLowerUpperTop {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Font.cpp, Font::calcLowerUpperTop
 // src: PC_PDB_2019 0x1424686a0
 
-extern const unsigned char str_HEFTUVWXZ[10];
-extern const unsigned char str_zxvwy[6];
-extern const char str_empty[];
-extern const char str_Italic[];
-extern const char str_Bold[];
-extern const char str_Font_s_s_s_No_hinting_chars_any_of_HEFTU[];
 
 namespace Scaleform {
 
@@ -91,8 +85,8 @@ void Font::calcLowerUpperTop(GlyphCache* log)
     {
         UByte upperCaseCandidates[10];
         UByte lowerCaseCandidates[6];
-        memcpy(upperCaseCandidates, str_HEFTUVWXZ, sizeof(upperCaseCandidates));
-        memcpy(lowerCaseCandidates, str_zxvwy, sizeof(lowerCaseCandidates));
+        memcpy(upperCaseCandidates, "HEFTUVWXZ", sizeof(upperCaseCandidates));
+        memcpy(lowerCaseCandidates, "zxvwy", sizeof(lowerCaseCandidates));
 
         const UByte* p;
         for (p = upperCaseCandidates; *p; ++p)
@@ -128,10 +122,10 @@ void Font::calcLowerUpperTop(GlyphCache* log)
     else
     {
         if (log)
-            Scaleform_Render_GlyphCache_LogWarning(log, str_Font_s_s_s_No_hinting_chars_any_of_HEFTU,
+            Scaleform_Render_GlyphCache_LogWarning(log, "Font '%s%s%s': No hinting chars (any of 'HEFTUVWXZ' and 'zxvwy'). Auto-Hinting disabled.",
                             GetName(),
-                            IsBold() ? str_Bold : str_empty,
-                            IsItalic() ? str_Italic : str_empty);
+                            IsBold() ? " Bold" : "",
+                            IsItalic() ? " Italic" : "");
         LowerCaseTop = -1;
         UpperCaseTop = -1;
     }

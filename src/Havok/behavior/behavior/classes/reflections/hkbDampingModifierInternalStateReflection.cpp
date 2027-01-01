@@ -159,8 +159,6 @@ extern void (*hkbDampingModifierInternalStateTypeInfo_m_finishLoadedObjectFuncti
 extern void (*hkbDampingModifierInternalStateTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbDampingModifierInternalStateTypeInfo_m_vtable;
 extern unsigned __int64 hkbDampingModifierInternalStateTypeInfo_m_size;
-extern char str_hkbDampingModifierInternalState[];
-extern char str_hkbDampingModifierInternalState_2[];
 void* getVtablehkbDampingModifierInternalState();
 void finishLoadedObjecthkbDampingModifierInternalState();
 void cleanupLoadedObjecthkbDampingModifierInternalState();
@@ -168,8 +166,8 @@ void cleanupLoadedObjecthkbDampingModifierInternalState();
 void init_hkbDampingModifierInternalStateTypeInfo()
 {
 	void* pResult = getVtablehkbDampingModifierInternalState();
-	hkbDampingModifierInternalStateTypeInfo = str_hkbDampingModifierInternalState;
-	hkbDampingModifierInternalStateTypeInfo_m_scopedName = str_hkbDampingModifierInternalState_2;
+	hkbDampingModifierInternalStateTypeInfo = "hkbDampingModifierInternalState";
+	hkbDampingModifierInternalStateTypeInfo_m_scopedName = "!hkbDampingModifierInternalState";
 	hkbDampingModifierInternalStateTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbDampingModifierInternalState;
 	hkbDampingModifierInternalStateTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbDampingModifierInternalState;
 	hkbDampingModifierInternalStateTypeInfo_m_vtable = pResult;

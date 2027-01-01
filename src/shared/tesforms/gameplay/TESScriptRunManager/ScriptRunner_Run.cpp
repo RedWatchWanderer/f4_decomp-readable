@@ -15,8 +15,6 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern const char str_Unknown_reference_object_for_function_s[];
-extern const char str_Unknown_reference_object_Execution_of_sc[];
 
 void CExpression_dtor(CExpression* expression);
 void ScriptLocals_dtor(ScriptLocals* locals);
@@ -231,10 +229,10 @@ bool ScriptRunner::Run(Script* apScript, TESObjectREFR* apOwnerObject, ScriptLoc
             {
                 SCRIPT_FUNCTION* pFunctionDef = ScriptCompiler::GetFunctionDef(eOutput);
                 if (pFunctionDef != nullptr)
-                    ScriptError(apScript, str_Unknown_reference_object_for_function_s, pFunctionDef->pFunctionName,
+                    ScriptError(apScript, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", pFunctionDef->pFunctionName,
                                              apScript->GetFormEditorID());
                 else
-                    ScriptError(apScript, str_Unknown_reference_object_Execution_of_sc, apScript->GetFormEditorID());
+                    ScriptError(apScript, "Unknown reference object.  Execution of script '%s' stopped.", apScript->GetFormEditorID());
 
                 apScript->m_header.dataSize = 0;
                 break;

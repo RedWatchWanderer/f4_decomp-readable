@@ -593,7 +593,6 @@ struct BGSAttackData
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BGSSaveGameBuffer_SaveString(void*, void*, int);
 void AITimer_SaveGame(void*, void*);
@@ -614,7 +613,7 @@ void CombatBehaviorAttack::SaveGame(void* apSaveGameBuffer)
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
         value3 = BSFixedString_QEmptyString_empty;
@@ -5349,7 +5348,6 @@ Entry* CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextMelee(E
 
 // @f4 0x14116c090  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_GetClassType {
-extern const char str_CombatBehaviorTreeNodeObject[];  // "CombatBehaviorTreeNodeObject"
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_GetClassType_type[];
 extern unsigned CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAttack;
 
@@ -5363,7 +5361,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_GetClassType()
     unsigned guard = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAttack;
     if ((guard & 1) == 0) {
         CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAttack = guard | 1;
-        BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_GetClassType_type, str_CombatBehaviorTreeNodeObject);
+        BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttack);
     }
     return CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_GetClassType_type;
@@ -5413,14 +5411,13 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorSpecialAttack(
 // @f4 0x14116c1b0  game/ai/combat/CombatBehaviorMelee.h:242
 namespace ns_CombatMeleeDebugData_GetClassType {
 extern uint32_t CombatMeleeDebugData_GetClassType_local_static_guard, CombatMeleeDebugData_GetClassType_uiclassType;
-extern const char str_CombatMeleeDebugData[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMeleeDebugData; caches the registered type ID.
 uint32_t CombatMeleeDebugData_GetClassType() {
     if (!(CombatMeleeDebugData_GetClassType_local_static_guard & 1)) {
         CombatMeleeDebugData_GetClassType_local_static_guard |= 1;
-        return CombatMeleeDebugData_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMeleeDebugData);
+        return CombatMeleeDebugData_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMeleeDebugData");
     }
     return CombatMeleeDebugData_GetClassType_uiclassType;
 }
@@ -6221,7 +6218,6 @@ extern "C" uint32_t init_CombatEventT_CombatMotionStateChangeEvent_uiEventID_Com
 
 // @f4 0x142abe4c0  game/ai/combat/CombatBehaviorMelee.cpp:65
 namespace ns_init_CombatLastAnimationDrivenAttackTimeStampKey {
-extern char str_LastAnimationDrivenAttackTimeStamp;
 
 extern KeyObject CombatLastAnimationDrivenAttackTimeStampKey;
 extern char CombatBlackboardKey_AITimeStamp_vftable;
@@ -6235,7 +6231,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatLastAnimationDrivenAttackTimeStampKey() {
-    CombatBlackboardMemberBase_ctor(&CombatLastAnimationDrivenAttackTimeStampKey, &str_LastAnimationDrivenAttackTimeStamp);
+    CombatBlackboardMemberBase_ctor(&CombatLastAnimationDrivenAttackTimeStampKey, "LastAnimationDrivenAttackTimeStamp");
     CombatLastAnimationDrivenAttackTimeStampKey.vtable = &CombatBlackboardKey_AITimeStamp_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;

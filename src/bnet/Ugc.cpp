@@ -1569,7 +1569,6 @@ bnet::AsyncOperationProxy bnet_Ugc_ListDlc(const CbBase& a_callback)
 // @f4 0x1425e4170
 namespace ns_bnet_Ugc_ListFeatured_ListFeaturedParams {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t aSize);
-extern const char str_ugc_workshop_list_featured_mods[];
 
 namespace bnet
 {
@@ -1634,7 +1633,7 @@ extern RequestManager* bnet_g_bnet;
 bnet::AsyncOperationProxy bnet_Ugc_ListFeatured_ListFeaturedParams(const bnet::UgcListFeaturedContentOptions& arOptions, const bnet::UgcContentListCallback& arCallback)
 {
     bnet::Session session;
-    return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(new (bnet_impl_Memory_s_allocator(sizeof(bnet::UgcListFeaturedContentRequest))) bnet::UgcListFeaturedContentRequest(&session, str_ugc_workshop_list_featured_mods, arOptions, arCallback)));
+    return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(new (bnet_impl_Memory_s_allocator(sizeof(bnet::UgcListFeaturedContentRequest))) bnet::UgcListFeaturedContentRequest(&session, "/ugc-workshop/list/featured-mods", arOptions, arCallback)));
 }
 }   // namespace ns_bnet_Ugc_ListFeatured_ListFeaturedParams
 

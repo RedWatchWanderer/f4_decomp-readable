@@ -345,7 +345,6 @@ namespace ns_BSInvMarker_CreateObject {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty;
 extern uint8_t atexit_BSFixedString_QEmptyString_empty_address;
 extern uint8_t BSInvMarker_TagS;
 
@@ -396,7 +395,7 @@ Marker* BSInvMarker_CreateObject()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
 

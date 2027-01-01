@@ -85,11 +85,10 @@ bool utility_lambda_4b841932_operator_call(void* context, ManagedObject* const& 
 // @f4 0x140274780  shared/nvflex/utility.cpp:170
 namespace ns_NVFlex_errorCallback {
 extern "C" __declspec(dllimport) int __cdecl printf(const char*, ...);
-extern const char str_Flex_s_s_d[];
 
 void NVFlex_errorCallback()
 {
-    printf(str_Flex_s_s_d);
+    printf("Flex: %s - %s:%d\n");
 }
 }   // namespace ns_NVFlex_errorCallback
 
@@ -289,7 +288,6 @@ int NVFlex_printInt(const hkAabb16& a)
 }   // namespace ns_NVFlex_printInt
 
 // @f4 0x14027b8e0  shared/nvflex/utility.cpp:1745
-extern const char str_LOD[];
 
 const char* NVFlex_shapeString(int32_t index)
 {
@@ -309,7 +307,7 @@ const char* NVFlex_shapeString(int32_t index)
     case 11: return "SCALED_CONVEX";
     case 12: return "MASKED";
     case 13: return "MASKED_COMPOUND";
-    case 14: return str_LOD;
+    case 14: return "LOD";
     case 15: return "DUMMY";
     case 16: return "USER_0";
     case 17: return "USER_1";

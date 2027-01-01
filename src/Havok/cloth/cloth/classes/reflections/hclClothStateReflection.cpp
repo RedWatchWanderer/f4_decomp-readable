@@ -557,8 +557,6 @@ extern void (*hclClothStateTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hclClothStateTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclClothStateTypeInfo_m_vtable;
 extern unsigned __int64 hclClothStateTypeInfo_m_size;
-extern char str_hclClothState[];
-extern char str_hclClothState_2[];
 void* getVtablehclClothState();
 void finishLoadedObjecthclClothState();
 void cleanupLoadedObjecthclClothState();
@@ -566,8 +564,8 @@ void cleanupLoadedObjecthclClothState();
 void init_hclClothStateTypeInfo()
 {
 	void* pResult = getVtablehclClothState();
-	hclClothStateTypeInfo = str_hclClothState;
-	hclClothStateTypeInfo_m_scopedName = str_hclClothState_2;
+	hclClothStateTypeInfo = "hclClothState";
+	hclClothStateTypeInfo_m_scopedName = "!hclClothState";
 	hclClothStateTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclClothState;
 	hclClothStateTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclClothState;
 	hclClothStateTypeInfo_m_vtable = pResult;

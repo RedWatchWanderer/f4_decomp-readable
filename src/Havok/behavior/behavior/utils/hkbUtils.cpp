@@ -186,7 +186,6 @@ uint64_t hkbUtils_collectNodesLeafFirst(uint64_t rootNode, uint64_t behavior, ui
 namespace ns_hkbUtils_collectActiveNodes {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
-extern "C" char str_Et[];
 
 struct ProfileEvent {
     const char* name;
@@ -273,7 +272,7 @@ void hkbUtils::collectActiveNodes(hkbContext const& context, hkArray<hkbNodeInfo
     log = (ProfileLog*)TlsGetValue(hkMonitorStream_m_instance);
     if (log->current < log->end) {
         ProfileEvent* event = log->current;
-        event->name = str_Et;
+        event->name = "Et";
         event->ticks = (unsigned int)__rdtsc();
         log->current = event + 1;
     }

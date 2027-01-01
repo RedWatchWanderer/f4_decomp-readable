@@ -2212,7 +2212,6 @@ extern "C" void* SceneGraph_ctor(void* self, const char* name, bool a, uint32_t 
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* Main_spMenuRoot;
-extern "C" const char str_Menu[];
 
 struct RefCounted {
     void** vtbl;
@@ -2226,7 +2225,7 @@ extern "C" void Main_CreateMenuRootNode()
     }
     void* obj = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x170, 0x10, true);
     if (obj != nullptr) {
-        obj = SceneGraph_ctor(obj, str_Menu, true, 0);
+        obj = SceneGraph_ctor(obj, "Menu", true, 0);
     }
     void* old = Main_spMenuRoot;
     if (old != obj) {

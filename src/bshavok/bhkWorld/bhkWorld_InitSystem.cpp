@@ -146,11 +146,6 @@ public:
     bool SetSize(uint32_t auiSize);
 };
 
-extern const char str_bhkNPCollisionObject[21];   // "bhkNPCollisionObject"
-extern const char str_bhknpCollisionObject[21];   // "bhknpCollisionObject"
-extern const char str_bhkPhysicsSystem[17];   // "bhkPhysicsSystem"
-extern const char str_bhkRagdollSystem[17];   // "bhkRagdollSystem"
-extern const char str_BSClothExtraData[17];   // "BSClothExtraData"
 extern bool hkBaseSystemIsInitialized;
 extern int iSolverBufferSizeSC;
 extern hkMemorySystem* pmemSysS;
@@ -197,11 +192,11 @@ void bhkWorld::InitSystem()
     hkBaseSystem::init(pRouter, (void (*)(const char*, void*))BSprintf, 0);
     bhkVisualDebugger::AddThread();
 
-    NiStream::RegisterLoader(str_bhkNPCollisionObject, CreateNS_bhkNPCollisionObject_Create);
-    NiStream::RegisterLoader(str_bhknpCollisionObject, CreateNS_bhkNPCollisionObject_Create);
-    NiStream::RegisterLoader(str_bhkPhysicsSystem, CreateNS_bhkPhysicsSystem_Create);
-    NiStream::RegisterLoader(str_bhkRagdollSystem, CreateNS_bhkRagdollSystem_Create);
-    NiStream::RegisterLoader(str_BSClothExtraData, CreateNS_BSClothExtraData_Create);
+    NiStream::RegisterLoader("bhkNPCollisionObject", CreateNS_bhkNPCollisionObject_Create);
+    NiStream::RegisterLoader("bhknpCollisionObject", CreateNS_bhkNPCollisionObject_Create);
+    NiStream::RegisterLoader("bhkPhysicsSystem", CreateNS_bhkPhysicsSystem_Create);
+    NiStream::RegisterLoader("bhkRagdollSystem", CreateNS_bhkRagdollSystem_Create);
+    NiStream::RegisterLoader("BSClothExtraData", CreateNS_BSClothExtraData_Create);
 
     if (!BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem)
         BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem = new (BSTSingletonSDMOpStaticBuffer_bhkMultithreadedSystem_QBuffer_cBuffer) bhkMultithreadedSystem();

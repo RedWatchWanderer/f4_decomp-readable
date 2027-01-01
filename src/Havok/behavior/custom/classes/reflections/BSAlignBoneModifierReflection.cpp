@@ -89,8 +89,6 @@ extern void (*BSAlignBoneModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSAlignBoneModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSAlignBoneModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSAlignBoneModifierTypeInfo_m_size;
-extern char str_BSAlignBoneModifier[];
-extern char str_BSAlignBoneModifier_2[];
 void* getVtableBSAlignBoneModifier();
 void finishLoadedObjectBSAlignBoneModifier();
 void cleanupLoadedObjectBSAlignBoneModifier();
@@ -98,8 +96,8 @@ void cleanupLoadedObjectBSAlignBoneModifier();
 void init_BSAlignBoneModifierTypeInfo()
 {
 	void* pResult = getVtableBSAlignBoneModifier();
-	BSAlignBoneModifierTypeInfo = str_BSAlignBoneModifier;
-	BSAlignBoneModifierTypeInfo_m_scopedName = str_BSAlignBoneModifier_2;
+	BSAlignBoneModifierTypeInfo = "BSAlignBoneModifier";
+	BSAlignBoneModifierTypeInfo_m_scopedName = "!BSAlignBoneModifier";
 	BSAlignBoneModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSAlignBoneModifier;
 	BSAlignBoneModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSAlignBoneModifier;
 	BSAlignBoneModifierTypeInfo_m_vtable = pResult;

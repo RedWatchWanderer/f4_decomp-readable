@@ -1194,8 +1194,6 @@ hkXmlStreamParser::Token hkXmlStreamParser::_advance()
 }   // namespace ns_hkXmlStreamParser_advance_2
 
 // @f4 0x141942ed0  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:269
-extern uint8_t str_empty_8[];
-extern uint8_t str_empty_11[];
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void operator_shl(uint64_t, uint64_t);
 extern uint64_t hkXmlStreamParser_getBlockName(uint64_t, uint64_t);
@@ -1217,9 +1215,9 @@ void dumpAttributes(int64_t argument1,uint64_t argument2)
     index2 = 0;
     do {
       value1 = *(uint64_t *)(index2 + *(int64_t *)(argument1 + 0x28));
-      value2 = hkOstream_operator_shl_char_2((uint64_t)(argument2), (uint64_t)(str_empty_11));
+      value2 = hkOstream_operator_shl_char_2((uint64_t)(argument2), (uint64_t)(" "));
       value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(value1));
-      hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(str_empty_8));
+      hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)("="));
       frame28[0] = 0;
       frame28[1] = 0;
       hkXmlStreamParser_getValue((uint64_t)(argument1), (uint64_t)(buffer8), (uint64_t)(value1), (uint64_t)(frame28));

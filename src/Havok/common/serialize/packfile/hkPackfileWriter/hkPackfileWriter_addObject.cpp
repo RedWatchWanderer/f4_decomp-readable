@@ -12,9 +12,6 @@ extern "C" const hkClass hkClassClass;
 extern "C" int hkError_messageWarning( int id, const char* description, const char* file, int line );
 
 // Warning text pieces in hkPackfileWriter.cpp
-extern "C" const char str_Derived_class_will_not_be_serialized_unl[];
-extern "C" const char str_All_saved_pointers_to_this_object_will_b[];
-extern "C" const char str_Saved_file_will_not_generate_warnings_or[];
 
 
 // Havok 2014.1 hkRelocationInfo.h
@@ -280,7 +277,7 @@ void hkPackfileWriter::addObject( const void* pointerIn, const hkClass& klassIn,
 		{
 			char assertBuf[512];
 			hkErrStream ostr( assertBuf, sizeof( assertBuf ) );
-			ostr << "Found an un-registered class derived from " << klassIn.getName() << str_Derived_class_will_not_be_serialized_unl << str_All_saved_pointers_to_this_object_will_b << str_Saved_file_will_not_generate_warnings_or;
+			ostr << "Found an un-registered class derived from " << klassIn.getName() << ". Derived class will not be serialized unless added to class registry.\n" << "All saved pointers to this object will be set to NULL.\n" << "Saved file will not generate warnings (or asserts) on load but NULL pointers may cause runtime crashes.";
 			hkError_messageWarning( 0xabbaabba, assertBuf, "Packfile\\hkPackfileWriter.cpp", 0x113 );
 		}
 		m_knownObjects.insert( pointerIn, INDEX_IGNORE );

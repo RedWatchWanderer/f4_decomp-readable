@@ -1316,7 +1316,6 @@ protected:
 extern BSFixedString PipboyInventoryData_InventoryComponentsKeySC;
 extern BSFixedString PipboyInventoryData_ComponentFormIDKeySC;
 extern BSFixedString PipboyInventoryData_TaggedForSearchKeySC;
-extern const char str_d;
 
 // Stores a flag in its pipboy value when it changed
 void SetPipboyValue(PipboyPrimitiveValue<bool>& arValue, bool abValue)
@@ -1352,10 +1351,10 @@ BSEventNotifyControl PipboyInventoryData::ProcessEvent(const FavoriteMgr_Events:
 
     lambda_c2c85e48c587e3423afd91b2ce165a49 fnProcessPipboyArray = { &arEvent };
     char arrayKeyChar[10];
-    BSsprintf(arrayKeyChar, 10, &str_d, 35);
+    BSsprintf(arrayKeyChar, 10, "%d", 35);
     BSFixedString arrayKey(arrayKeyChar);
     fnProcessPipboyArray(pSinksA_pBuffer->GetMember<PipboyArray>(arrayKey));
-    BSsprintf(arrayKeyChar, 10, &str_d, 48);
+    BSsprintf(arrayKeyChar, 10, "%d", 48);
     arrayKey = arrayKeyChar;
     fnProcessPipboyArray(pSinksA_pBuffer->GetMember<PipboyArray>(arrayKey));
     return BSEventNotifyControl_Continue;
@@ -2564,7 +2563,6 @@ extern const BGSInventoryItem *BGSInventoryInterface_RequestInventoryItem(const 
 extern StackPtr BGSInventoryItem_GetStackAt(const BGSInventoryItem *, unsigned);
 extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern BSFixedString PipboyInventoryData_FormIDKeySC, PipboyInventoryData_HandleIDKeySC, PipboyInventoryData_StackIDKeySC, PipboyInventoryData_ItemCardInfoKeySC, PipboyInventoryData_ComponentsKeySC;
-extern const char str_d[];
 extern int BSsprintf_char_uint64(char *, size_t, const char *, ...);
 extern unsigned PipboyArray_GetSize(const PipboyArray *);
 extern void PipboyObject_RemoveMember(PipboyObject *, const BSFixedString &);
@@ -2584,7 +2582,7 @@ class PipboyInventoryData {
 void PipboyInventoryData::RepopulateItemCardOnSection(ENUM_FORM_ID aiItemtypeID) {
   CardSet updatedItemCards;
   char arrayKeyChar[10];
-  BSsprintf_char_uint64(arrayKeyChar, sizeof(arrayKeyChar), str_d, aiItemtypeID);
+  BSsprintf_char_uint64(arrayKeyChar, sizeof(arrayKeyChar), "%d", aiItemtypeID);
   BSFixedString arrayKey(arrayKeyChar);
   PipboyArray *items = rInventoryObject.Get<PipboyArray>(arrayKey);
   if (items) {
@@ -3008,7 +3006,6 @@ namespace BSCRC32
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);
 
 
-extern "C" const char str_d[];
 
 class PipboyValue
 {
@@ -3092,7 +3089,7 @@ private:
 void PipboyInventoryData::ClearAllItemsOnSection(ENUM_FORM_ID aiItemtypeID)
 {
     char arrayKeyChar[10];
-    FormatTextBuffer(arrayKeyChar, 10, str_d, aiItemtypeID);
+    FormatTextBuffer(arrayKeyChar, 10, "%d", aiItemtypeID);
     BSFixedString arrayKey(arrayKeyChar);
     PipboyValue* pValue = 0;
     pSections->GetMember(arrayKey, pValue);

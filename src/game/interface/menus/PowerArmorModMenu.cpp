@@ -1383,14 +1383,13 @@ public:
 };
 
 void ExamineMenu_PopulateInventoryItemObj(PowerArmorModMenu* menu, const SelectionKey* key) throw();
-extern const char str_equipState[];
 
 void PowerArmorModMenu_PopulateInventoryItemObj(PowerArmorModMenu* menu, const SelectionKey* ahOwner, SelectionContext* arEntry,
     Scaleform::GFx::Value* arItemObj) {
     const SelectionKey selected = *ahOwner;
     ExamineMenu_PopulateInventoryItemObj(menu, &selected);
     Scaleform::GFx::Value value(menu->GetInventoryEntryEquipState(arEntry));
-    arItemObj->SetMember(str_equipState, value);
+    arItemObj->SetMember("equipState", value);
 }
 }   // namespace ns_PowerArmorModMenu_PopulateInventoryItemObj
 

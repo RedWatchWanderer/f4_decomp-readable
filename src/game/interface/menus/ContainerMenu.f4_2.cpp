@@ -383,8 +383,6 @@ public:
 };
 
 extern bool InventoryUpdateData_bSuppressInventoryUpdateMessages;
-extern const char str_PlayerHasJunk[];
-extern const char str_InvalidateLists[];
 
 struct ItemListPart {
     InventoryUserUIInterfaceEntry* pData;
@@ -482,8 +480,8 @@ void ContainerMenu::StoreAllMiscItems()
     InventoryUpdateData_bSuppressInventoryUpdateMessages = false;
     UpdateEncumbrance(false);
     UpdateEncumbrance(true);
-    menuObj.SetMember(str_PlayerHasJunk, Scaleform::GFx::Value(false));
-    menuObj.Invoke(str_InvalidateLists);
+    menuObj.SetMember("PlayerHasJunk", Scaleform::GFx::Value(false));
+    menuObj.Invoke("InvalidateLists");
     UpdateList(false, false);
     UpdateList(true, false);
 }

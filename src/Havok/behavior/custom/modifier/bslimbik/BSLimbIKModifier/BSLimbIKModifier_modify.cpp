@@ -12,7 +12,6 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 class hkMonitorStream {
 public:
@@ -500,5 +499,5 @@ void BSLimbIKModifier::modify(const hkbContext& context, hkbGeneratorOutput& inO
         hkDeallocateStack<char>(poseMemory, poseBytes);
     }
 
-    TIMER_INTERN(str_Et)
+    TIMER_INTERN("Et")
 }

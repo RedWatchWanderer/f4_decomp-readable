@@ -606,7 +606,6 @@ void hknpWorld::queryAabb(const hknpAabbQuery& query, hknpCollisionQueryCollecto
 // @f4 0x14151fc50  Havok/physics/physics/dynamics/world/hknpWorldQueries.cpp:21
 namespace ns_hknpWorld_castRay {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 class hknpWorld;
 struct hknpBodyIdPair;
@@ -787,7 +786,7 @@ void hknpWorld::castRay(const hknpRayCastQuery& query, hknpCollisionQueryCollect
 
     if (monitor->m_end < monitor->m_capacityMinus16) {
         hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(monitor->m_end);
-        command->m_commandAndMonitor = str_Et;
+        command->m_commandAndMonitor = "Et";
         command->m_time0 = static_cast<hkUint32>(__rdtsc());
         monitor->m_end = reinterpret_cast<char*>(command + 1);
     }

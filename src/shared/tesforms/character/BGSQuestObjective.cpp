@@ -172,7 +172,6 @@ namespace ns_BGSQuestObjective_ctor {
 extern "C" {
 void BGSLocalizedString_ctor(void* p);
 void BGSLocalizedString_SetString(void* p, const char* name);
-extern const char str_empty[];
 }
 
 // Stand-in layout for the object this initializer resets.
@@ -189,7 +188,7 @@ struct BGSQuestObjective {
 BGSQuestObjective* BGSQuestObjective_ctor(BGSQuestObjective* self) {
     BGSLocalizedString_ctor(self);
     self->usIndex = 0;
-    BGSLocalizedString_SetString(self, str_empty);
+    BGSLocalizedString_SetString(self, "");
     self->unk1e = 0;
     self->pOwnerQuest = 0;
     self->uiFlags = 0;
@@ -225,13 +224,12 @@ struct BGSQuestObjective
     void InitializeData();
 };
 
-extern char str_empty[];
 unsigned __int64 BGSLocalizedString_SetString(BGSQuestObjective*, void*);
 
 void BGSQuestObjective::InitializeData()
 {
 	usIndex = 0;
-	unsigned __int64 setString = BGSLocalizedString_SetString(this, str_empty);
+	unsigned __int64 setString = BGSLocalizedString_SetString(this, "");
 	unsigned __int64 v0 = setString;
 	u1e = 0;
 	pOwnerQuest = 0;

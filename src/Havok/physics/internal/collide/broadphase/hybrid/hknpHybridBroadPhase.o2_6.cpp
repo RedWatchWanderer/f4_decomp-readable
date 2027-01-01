@@ -34,8 +34,6 @@ static inline void MonitorTimer(hkMonitorStream* apStream, const char* apName)
 }
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
-extern const char str_TtUpdateBroadPhase[];
 extern void* (*imp_TlsGetValue)(unsigned long);
 
 struct hknpHybridTree { unsigned char pad[0x28]; int m_numLeaves; };
@@ -74,7 +72,7 @@ public:
 void hknpHybridBroadPhase::update(hknpBody* bodies, hknpBroadPhase::UpdateMode mode)
 {
     hkMonitorStream* mStream = (hkMonitorStream*)imp_TlsGetValue(hkMonitorStream_m_instance);
-    MonitorTimer(mStream, str_TtUpdateBroadPhase);
+    MonitorTimer(mStream, "TtUpdateBroadPhase");
     if (m_minDirtyBodiesBit <= m_maxDirtyBodiesBit)
         updateDirtyBodies(bodies);
     bool updateAll = (mode == UPDATE_ALL);
@@ -89,7 +87,7 @@ void hknpHybridBroadPhase::update(hknpBody* bodies, hknpBroadPhase::UpdateMode m
         m_isTreeDirty[i] = 0;
     }
     mStream = (hkMonitorStream*)imp_TlsGetValue(hkMonitorStream_m_instance);
-    MonitorTimer(mStream, str_Et);
+    MonitorTimer(mStream, "Et");
 }
 }   // namespace ns_hknpHybridBroadPhase_update
 
@@ -199,7 +197,6 @@ namespace ns_hknpHybridBroadPhase_findAllPairs {
 // then the timer marker is closed.
 
 extern unsigned int hkMonitorStream_m_instance;    // monitor stream thread-local slot
-extern const char str_Et[];    // timer-end marker token
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsSlot);
 
@@ -238,7 +235,7 @@ public:
         hkMonitorStreamTimer* timer = m_current;
         if (timer < m_limit)
         {
-            timer->m_name = str_Et;
+            timer->m_name = "Et";
             timer->m_time = (unsigned int)__rdtsc();
             m_current = timer + 1;
         }

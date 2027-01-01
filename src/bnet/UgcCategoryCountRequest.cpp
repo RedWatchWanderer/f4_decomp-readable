@@ -287,12 +287,6 @@ uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_Count(Unknown_Callback** appCallback);
 
 // "platform.response.categories", "count", "name" and their "not found" messages.
-extern const char str_platform_response_categories[];
-extern const char str_platform_response_categories_not_found_i[];
-extern const char str_count[];
-extern const char str_count_not_found_in_Json[];
-extern const char str_name[];
-extern const char str_name_not_found_in_Json[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -325,8 +319,8 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_UgcCategoryCountRequest_App
         return MakeResult(uiResult);
     }
     Unknown_Nodes kNodes;
-    if (apResp->bnet_HttpResponse_GetData()->GetElementNodeArray(str_platform_response_categories, kNodes) != bnet::ElementNode::kOK) {
-        SetError(str_platform_response_categories_not_found_i);
+    if (apResp->bnet_HttpResponse_GetData()->GetElementNodeArray("platform.response.categories", kNodes) != bnet::ElementNode::kOK) {
+        SetError("\"platform.response.categories\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_Count<Unknown_Categories> spCategories(
@@ -335,14 +329,14 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_UgcCategoryCountRequest_App
     for (const bnet::ElementNode* const* pNode = kNodes.begin(), * const* pEnd = kNodes.end(); pNode != pEnd; ++pNode) {
         pCategories->push_back(Unknown_Category());
         int iCount = 0;
-        if ((*pNode)->GetInteger(str_count, &iCount) != bnet::ElementNode::kOK) {
-            SetError(str_count_not_found_in_Json);
+        if ((*pNode)->GetInteger("count", &iCount) != bnet::ElementNode::kOK) {
+            SetError("\"count\" not found in Json");
             return MakeResult(0x0002000000000005ull);
         }
         pCategories->back().iCount = iCount;
         bnet::StringRef kName;
-        if ((*pNode)->GetString(str_name, &kName) != bnet::ElementNode::kOK) {
-            SetError(str_name_not_found_in_Json);
+        if ((*pNode)->GetString("name", &kName) != bnet::ElementNode::kOK) {
+            SetError("\"name\" not found in Json");
             return MakeResult(0x0002000000000005ull);
         }
         kName.bnet_JsonSubString_CopyTo_64_1(&pCategories->back().kName);

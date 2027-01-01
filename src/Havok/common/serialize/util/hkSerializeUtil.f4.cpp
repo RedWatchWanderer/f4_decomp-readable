@@ -699,9 +699,7 @@ struct hkTagfileError {
 extern "C" {
     hkUint64 hkVersionPatchManager_getUid(const hkVersionPatchManager*, const char*, int);
     extern const char loadVersion0FailedBoilerPlate[];
-    extern const char str_Unable_to_load_class_s_version_0x0_s[];
     extern const char versioningFailedBoilerPlate[];
-    extern const char str_Unable_to_version_data_of_class_s_versio[];
 }
 
 int checkVersionedClasses(
@@ -722,9 +720,9 @@ int checkVersionedClasses(
             if ((int)versionManager->m_map.getWithDefault(key, ~0ULL) == -1) {
                 hkStringBuf sb;
                 if (version == 0) {
-                    sb.printf(str_Unable_to_load_class_s_version_0x0_s, name, loadVersion0FailedBoilerPlate);
+                    sb.printf("Unable to load class %s, version 0x0\n%s", name, loadVersion0FailedBoilerPlate);
                 } else {
-                    sb.printf(str_Unable_to_version_data_of_class_s_versio, name, (hkInt64)version, versioningFailedBoilerPlate);
+                    sb.printf("Unable to version data of class %s, version 0x%p\n%s", name, (hkInt64)version, versioningFailedBoilerPlate);
                 }
                 if (errorOut->m_code == 0) {
                     errorOut->m_code = 4;

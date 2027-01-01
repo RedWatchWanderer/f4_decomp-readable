@@ -1197,14 +1197,13 @@ TESForm* BGSHeadPartFormFactory::Create()
 
 // @f4 0x1405675c0  shared/tesforms/character/BGSHeadPart.h:184
 extern const char *BSFixedString_QString(const void *string);
-extern const char str_empty[];
 // src: RTTI for BGSHeadPart, reasoned optional fixed-string name with an empty
 // default.
 const char *GetHeadPartName(const void *part) {
   const void *name = static_cast<const uint8_t *>(part) + 0x170;
   if (BSFixedString_QString(name))
     return BSFixedString_QString(name);
-  return str_empty;
+  return "";
 }
 
 // @f4 0x140567600  shared/tesforms/character/BGSHeadPart.h:182

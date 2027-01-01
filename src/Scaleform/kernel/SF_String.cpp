@@ -232,7 +232,6 @@ struct MemoryHeap {
     virtual void* unk50(size_t size, uint32_t flags) = 0;
 };
 
-extern char str_empty;
 extern void* Scaleform_String_NullData;
 extern long Scaleform_String_NullData_RefCount;
 extern Object* Scaleform_Memory_pGlobalHeap;
@@ -241,7 +240,7 @@ StringData** Scaleform_String_ctor_StringBuffer(StringData** out, const StringBu
 {
     const char* name = src->name;
     size_t length = src->length;
-    const char* text = name != 0 ? name : &str_empty;
+    const char* text = name != 0 ? name : "";
 
     StringData* data;
     if (length == 0)
@@ -512,7 +511,6 @@ Scaleform::String::String() {
 
 // @f4 0x142122ee0  Scaleform/kernel/SF_String.cpp:864
 namespace ns_Scaleform_StringBuffer_ctor_SF_String {
-extern char str_empty;
 
 struct StringBuffer {
     const char* name;
@@ -545,7 +543,7 @@ Target* Scaleform_StringBuffer_ctor_SF_String(Target* target, StringBuffer* src,
 
     const char* name = src->name;
     uint64_t extra = src->unk08;
-    const char* chosen = name != 0 ? name : &str_empty;
+    const char* chosen = name != 0 ? name : "";
     Scaleform_StringBuffer_AppendString_char(self, chosen, extra);
 
     self->flag = src->flag;
@@ -1953,7 +1951,6 @@ void Scaleform_StringBuffer_operator_assign_String(uint64_t *argument1,uint64_t 
 
 // @f4 0x142123b70  Scaleform/kernel/SF_String.cpp:985
 namespace ns_Scaleform_StringBuffer_operator_assign_char {
-extern char str_empty;
 
 struct StringBuilder
 {
@@ -1964,7 +1961,7 @@ void Scaleform_StringBuffer_Resize(StringBuilder* self, size_t length);
 
 void Scaleform_StringBuffer_operator_assign_char(StringBuilder* self, const char* pstr)
 {
-    const char* source = pstr ? pstr : &str_empty;
+    const char* source = pstr ? pstr : "";
     size_t length = strlen(source);
     Scaleform_StringBuffer_Resize(self, length);
     memcpy(self->data, source, length);

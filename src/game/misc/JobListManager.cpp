@@ -511,7 +511,6 @@ extern "C" void* tes_2;
 
 extern "C" void JobListManager_UIJob();
 extern "C" void JobListManager_AsyncCollisionQuery();
-extern "C" char str_UI[];
 
 extern "C" void BSJobs_JobList_AddJob(void* entry, void* callback, int32_t zero, void* data);
 extern "C" void Projectile_Manager_Update_RunAnimationsParams(void* owner, RunAnimationsParams* params);
@@ -528,7 +527,7 @@ void JobListManager_TESAnimations(void)
     params.pAnimJobList = table[JobListManager_ActorProcessJobListIndex];
     params.pPostRenderJobList = table[JobListManager_DynamicJobListIndex];
 
-    BSJobs_JobList_AddJob(params.pAnimJobList, &JobListManager_UIJob, 0, str_UI);
+    BSJobs_JobList_AddJob(params.pAnimJobList, &JobListManager_UIJob, 0, "UI");
     BSJobs_JobList_AddJob(params.pPostRenderJobList, &JobListManager_AsyncCollisionQuery, 0, 0);
 
     Projectile_Manager_Update_RunAnimationsParams(BSTSingletonSDMBase_pinstanceS_Projectile, &params);
@@ -3386,7 +3385,6 @@ void init_BSScript_Constants_sBaseObjectNameC_JobListManager()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_JobListManager
 
 // @f4 0x142a9b7a0  bsscript/bsscriptconstants.h:42
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_JobListManager[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3394,7 +3392,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_JobListManager();
 
 void init_BSScript_Constants_sEmptyStateNameC_JobListManager()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_JobListManager, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_JobListManager, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_JobListManager);
 }
 
@@ -3432,7 +3430,6 @@ void init_BSScript_Constants_sStateVarNameC_JobListManager()
 
 // @f4 0x142a9b830  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_JobListManager {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_JobListManager[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3440,7 +3437,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_JobListManager();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_JobListManager()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_JobListManager, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_JobListManager, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_JobListManager);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_JobListManager

@@ -7687,7 +7687,7 @@ extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_dec
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskX;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskY;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskZ;
-extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[], str_Compression_method[], str_not_implemented[];
+extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[];
 
 // Packed vertices are stored in 64-bit words. Narrower vertices run in reverse order within each word.
 static __forceinline int swap16(int i) { return (i & 0xfffffffc) - (i & 3) + 3; }
@@ -7849,9 +7849,9 @@ void CustomGeometryConverter::appendCustomPrimitiveToGeometry(const MeshTree::De
     default: {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << str_Compression_method
+        ostr << "Compression method #"
              << ((decoder.m_sharedVerticesIndex[decoder.m_primitives[primitiveIndex].m_indices[0]] >> 4) & 3)
-             << str_not_implemented;
+             << " not implemented";
         if (hkError::messageError(0x902f09ed, assertBuf, str_P_P4_Other_DevRel_Clients_Bethesda_Insti, 499)) {
             __debugbreak();
         }
@@ -8949,8 +8949,6 @@ hknpConvexShape* hknpCompressedMeshShapeInternals::decodeCustomPrimitive(hknpCom
 
 // @f4 0x141600f90  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:711
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_rebuildGlobalSAH {
-extern const char str_empty_49[];
-extern const char str_empty_29[];
 extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti_3[];
 namespace hkcdDynamicTree {
 struct CodecRawUlong {
@@ -9004,7 +9002,7 @@ void Tree<DynamicStoragePtr>::rebuildGlobalSAH(int minBins, int maxBins,
         {
           char reportBuf[512];
           hkErrStream ostr(reportBuf, sizeof(reportBuf));
-          ostr << str_empty_49 << i << str_empty_29 << newCost.getReal();
+          ostr << "#" << i << ": " << newCost.getReal();
           hkError::messageReport(-1, reportBuf, str_P_P4_Other_DevRel_Clients_Bethesda_Insti_3, 720);
         }
         copyTo(current);

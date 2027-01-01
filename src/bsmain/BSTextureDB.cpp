@@ -1392,9 +1392,6 @@ struct ID
     uint64_t unk08;
 };
 
-extern const char str_NullStream[];
-extern const char str_empty[];
-extern const char str_textures_sky[];
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* result, const char* text);
 ID* BSResource_ID_ctor_char_BSResourceID(ID* result, const char* text);
@@ -1404,13 +1401,13 @@ void BSFixedString_dtor(BSFixedString* value);
 void BSTextureDB_InitNullTextures()
 {
     BSFixedString nullStream;
-    BSFixedString_ctor_char(&nullStream, str_NullStream);
+    BSFixedString_ctor_char(&nullStream, "NullStream");
 
     ID id;
-    ID* idPtr = BSResource_ID_ctor_char_BSResourceID(&id, str_empty);
+    ID* idPtr = BSResource_ID_ctor_char_BSResourceID(&id, "");
     BSResource_ReplicateAt(&nullStream, idPtr, true, 0);
 
-    idPtr = BSResource_ID_ctor_char_BSResourceID(&id, str_textures_sky);
+    idPtr = BSResource_ID_ctor_char_BSResourceID(&id, "textures\\sky");
     BSResource_ReplicateAt(&nullStream, idPtr, true, 0);
 
     BSFixedString_dtor(&nullStream);

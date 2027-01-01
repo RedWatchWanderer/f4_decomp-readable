@@ -17,7 +17,6 @@ namespace ns_hknpWorldShiftUtil_shiftBroadPhase {
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
   public:
     struct Command {
@@ -281,7 +280,7 @@ void hknpWorldShiftUtil::shiftBroadPhase(hknpWorld *world, const hkVector4f &req
                         _mm_load_si128(reinterpret_cast<const __m128i *>(&bounds)));
     }
     world->m_broadPhase->markAllBodiesDirty(manager.m_bodies.begin(), 1);
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hknpWorldShiftUtil_shiftBroadPhase
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

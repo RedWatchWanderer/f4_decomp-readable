@@ -26,7 +26,6 @@ struct FixedStringBuffer260 {
 
 // The plugin list name prefix and the fallback text.  src: reasoned name
 extern "C" char BSUtilities_pLocalAppDataPath[];
-extern "C" char str_empty[];
 
 // Formats a string into a fixed buffer; the BSFixedString constructor.
 // src: symbol table
@@ -38,7 +37,7 @@ void* PluginsFile_GetPluginsFileAndPath(void* self)
 {
     FixedStringBuffer260 outPath;
     BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&outPath, "%sPlugins.txt", BSUtilities_pLocalAppDataPath);
-    const char* text = outPath.m_pData ? outPath.m_pData : str_empty;
+    const char* text = outPath.m_pData ? outPath.m_pData : "";
     BSFixedString_ctor_char(self, text);
     return self;
 }

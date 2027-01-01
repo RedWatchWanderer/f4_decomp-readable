@@ -475,7 +475,6 @@ struct CachedErrorMessage {
 };
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Attempting_to_stop_an_invalid_sound_inst[];
 
 void BSSoundHandle_Stop(BSSoundHandle* handle);
 void BSFixedString_ctor(void* string);
@@ -501,7 +500,7 @@ void st_Sound_StopInstance(BSScript::IVirtualMachine* apVM, unsigned int auiStac
 
     BSScript_ICachedErrorMessage_ctor(&error);
     error.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    error.text = str_Attempting_to_stop_an_invalid_sound_inst;
+    error.text = "Attempting to stop an invalid sound instance";
     message = reinterpret_cast<uint8_t*>(&error) + 0x10;
     BSFixedString_ctor(message);
     reinterpret_cast<void(__fastcall**)(void*, CachedErrorMessage*, unsigned int, unsigned int)>(
@@ -534,7 +533,6 @@ void BSFixedString_dtor(void** str);
 }
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Attempting_to_set_the_volume_of_an_inval[];
 
 namespace GameScript {
 namespace {
@@ -566,7 +564,7 @@ void st_Sound_SetInstanceVolume(BSScript::IVirtualMachine* apVM, unsigned int au
     ErrorMessage error;
     BSScript_ICachedErrorMessage_ctor(&error);
     error.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    error.text = str_Attempting_to_set_the_volume_of_an_inval;
+    error.text = "Attempting to set the volume of an invalid sound instance";
     BSFixedString_ctor(&error.message);
     reinterpret_cast<void (*)(BSScript::IVirtualMachine*, ErrorMessage*, uint32_t, uint32_t)>(apVM->vtable[60])(apVM, &error, stackId, 2);
     BSFixedString_dtor(&error.message);
@@ -1602,7 +1600,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings(
 
 // @f4 0x142add050  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1610,7 +1607,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBinding
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings
@@ -1647,7 +1644,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSSoundDescriptorFormBindings()
 
 // @f4 0x142add0e0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1655,7 +1651,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundDescripto
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings

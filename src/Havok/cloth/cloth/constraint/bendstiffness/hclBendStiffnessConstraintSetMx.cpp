@@ -24,7 +24,6 @@ public:
 // src: PDB, monitor stream thread-local instance.
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
 // src: Reasoned from the end command in the monitor stream.
-extern const char str_Et[];
 
 
 // src: PC_PDB_2019 0x14200fd80
@@ -130,7 +129,7 @@ void hclBendStiffnessConstraintSetMx::_solveSinglesRestPoseConfig(hkVector4f* __
     {
         hkMonitorStream::TimerCommand* timer =
             reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end);
-        timer->m_command = str_Et;
+        timer->m_command = "Et";
         timer->m_time0 = static_cast<hkUint32>(__rdtsc());
         stream->m_end = reinterpret_cast<char*>(timer + 1);
     }

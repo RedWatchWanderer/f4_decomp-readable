@@ -2271,14 +2271,13 @@ void CombatApproachTargetPathController::LoadGame(BGSLoadGameBuffer* apLoadGameB
 // @f4 0x1411fa2e0  game/ai/combat/CombatPathUtilities.cpp:861
 namespace ns_CombatApproachTargetPathController_GetObjectType {
 extern uint32_t CombatApproachTargetPathController_GetClassType_local_static_guard, CombatApproachTargetPathController_GetClassType_uiclassType;
-extern const char str_CombatApproachTargetPathController[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatApproachTargetPathController; caches the registered type ID.
 uint32_t CombatApproachTargetPathController_GetObjectType() {
     if (!(CombatApproachTargetPathController_GetClassType_local_static_guard & 1)) {
         CombatApproachTargetPathController_GetClassType_local_static_guard |= 1;
-        return CombatApproachTargetPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatApproachTargetPathController);
+        return CombatApproachTargetPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatApproachTargetPathController");
     }
     return CombatApproachTargetPathController_GetClassType_uiclassType;
 }
@@ -3044,14 +3043,13 @@ void CombatPathingTweener_LoadGame(CombatPathingTweener* apThis, BGSLoadGameBuff
 // @f4 0x1411fc270  game/ai/combat/CombatPathUtilities.cpp:1333
 namespace ns_CombatPathingTweener_GetObjectType {
 extern uint32_t CombatPathingTweener_GetClassType_local_static_guard, CombatPathingTweener_GetClassType_uiclassType;
-extern const char str_CombatPathingTweener[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathingTweener; caches the registered type ID.
 uint32_t CombatPathingTweener_GetObjectType() {
     if (!(CombatPathingTweener_GetClassType_local_static_guard & 1)) {
         CombatPathingTweener_GetClassType_local_static_guard |= 1;
-        return CombatPathingTweener_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathingTweener);
+        return CombatPathingTweener_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathingTweener");
     }
     return CombatPathingTweener_GetClassType_uiclassType;
 }
@@ -3078,14 +3076,13 @@ void CombatPathMovementMessage_Read(CombatPathMovementMessage*)
 // @f4 0x1411fc2d0  game/ai/combat/CombatPathUtilities.cpp:1367
 namespace ns_CombatPathMovementMessage_GetMessageType {
 extern uint32_t CombatPathMovementMessage_GetClassType_local_static_guard, CombatPathMovementMessage_GetClassType_uiclassType;
-extern const char str_CombatPathMovementMessage[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathMovementMessage; caches the registered type ID.
 uint32_t CombatPathMovementMessage_GetMessageType() {
     if (!(CombatPathMovementMessage_GetClassType_local_static_guard & 1)) {
         CombatPathMovementMessage_GetClassType_local_static_guard |= 1;
-        return CombatPathMovementMessage_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathMovementMessage);
+        return CombatPathMovementMessage_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathMovementMessage");
     }
     return CombatPathMovementMessage_GetClassType_uiclassType;
 }
@@ -3094,14 +3091,13 @@ uint32_t CombatPathMovementMessage_GetMessageType() {
 // @f4 0x1411fc310  game/ai/combat/CombatPathUtilities.cpp:1374
 namespace ns_CombatPathMovementMessage_GetType {
 extern uint32_t CombatPathMovementMessage_GetClassType_local_static_guard, CombatPathMovementMessage_GetClassType_uiclassType;
-extern const char str_CombatPathMovementMessage[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPathMovementMessage; caches the registered type ID.
 uint32_t CombatPathMovementMessage_GetType() {
     if (!(CombatPathMovementMessage_GetClassType_local_static_guard & 1)) {
         CombatPathMovementMessage_GetClassType_local_static_guard |= 1;
-        return CombatPathMovementMessage_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathMovementMessage);
+        return CombatPathMovementMessage_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathMovementMessage");
     }
     return CombatPathMovementMessage_GetClassType_uiclassType;
 }

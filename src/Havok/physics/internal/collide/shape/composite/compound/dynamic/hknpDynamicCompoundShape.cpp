@@ -313,8 +313,6 @@ class hknpTriangleShape;
 
 // Per-thread Havok timer stream (hkMonitorStream::m_instance is a thread-local slot).
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_TtCompoundCastShape[];
-extern const char str_Et[];
 
 class hkMonitorStream
 {
@@ -359,7 +357,7 @@ public:
         if (m_stream->memoryAvailable())
         {
             hkMonitorStream::TimerCommand* h = (hkMonitorStream::TimerCommand*)m_stream->getEnd();
-            h->m_commandAndMonitor = str_Et;
+            h->m_commandAndMonitor = "Et";
             h->setTime();
             m_stream->setEnd((char*)(h + 1));
         }
@@ -591,7 +589,7 @@ __forceinline void hknpCompoundShapeInternals<INTERNALS>::castShapeImpl(
     const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
     bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector, hknpCollisionQueryCollector* startCollector)
 {
-    hkTimeBlock timeBlock(str_TtCompoundCastShape);
+    hkTimeBlock timeBlock("TtCompoundCastShape");
 
     hknpTransformWithScale queryToTargetWithScale;
     {
@@ -643,7 +641,6 @@ void hknpDynamicCompoundShape::castShapeImpl(
 // @f4 0x141523020  Havok/physics/internal/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:215
 namespace ns_hknpDynamicCompoundShape_getClosestPointsImpl {
 extern "C" uint32_t hkMonitorStream_m_instance;
-extern "C" const char str_Et[];
 extern "C" const __m128 g_vectorfConstants_2_m128_f32_0;
 
 class hkMonitorStream {
@@ -871,7 +868,7 @@ void hknpDynamicCompoundShape::getClosestPointsImpl(
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::closest(
         compoundShape.m_boundingVolumeData->m_tree, queryAabb, treeQuery, maxDistSq);
 
-    TimerCommand(stream, str_Et);
+    TimerCommand(stream, "Et");
 }
 }   // namespace ns_hknpDynamicCompoundShape_getClosestPointsImpl
 
@@ -3042,7 +3039,6 @@ struct hknpDynamicCompoundShape {
     hknpDynamicCompoundShapeData* m_boundingVolumeData;
 };
 
-extern char str_Et;
 extern char hknpCompoundShapeInternals_ScaleAndTransformCollector_vftable_hknpDynamicCompoundShapeInternals;
 extern char hkBaseObject_vftable;
 extern __m128 g_vectorfConstants_34_m128_f32_0;
@@ -3110,7 +3106,7 @@ void hknpCompoundShapeInternals_castRayImpl_hknpDynamicCompoundShapeInternals(hk
         hkcdTreeQueries_rayCastExternal_hknpDynamicCompoundShapeTree(targetShape->m_boundingVolumeData->field_10, query->field_20, &cmpQuery);
     cmpQuery.vtable = &hkBaseObject_vftable;
 
-    RecordTimer(_timerStreamPtr1167, &str_Et);
+    RecordTimer(_timerStreamPtr1167, "Et");
 }
 }   // namespace ns_hknpCompoundShapeInternals_castRayImpl_hknpDynamicCompoundShapeInternals
 
@@ -9801,7 +9797,6 @@ namespace ns_hknpCompoundShapeInternals_RayCast_processLeaf_hknpDynamicCompoundS
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -10367,7 +10362,7 @@ bool hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0>::
     timerMark(ms, "TtprocessLeaf");
     processRayCastLeaf<false>(this, leaf);
     const bool keepGoing = !m_collector->hasHit();
-    timerMark(ms, str_Et);
+    timerMark(ms, "Et");
     return keepGoing;
 }
 }   // namespace ns_hknpCompoundShapeInternals_RayCast_processLeaf_hknpDynamicCompoundShapeInternals
@@ -10989,7 +10984,6 @@ namespace ns_hkcdTreeQueries_VisibilityWrapper_processLeaf_hknpDynamicCompoundSh
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -11558,7 +11552,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::VisibilityWrapper<D
         hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
         timerMark(ms, "TtprocessLeaf");
         const bool keepGoing = processRayCastLeafKeepGoing<false>(rc, leaf);
-        timerMark(ms, str_Et);
+        timerMark(ms, "Et");
         m_keepGoing = selectKeepGoing(keepGoing, hkFalse32);
     }
 }
@@ -15031,7 +15025,6 @@ namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpDynamicCompoundShap
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -15602,7 +15595,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkc
     timerMark(ms, "TtprocessLeaf");
     processRayCastLeaf<false>(rc, context);
     rc->m_collector->hasHit();
-    timerMark(ms, str_Et);
+    timerMark(ms, "Et");
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpDynamicCompoundShapeTree_ushort_RayCastWrapperExternal
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -15614,7 +15607,6 @@ namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpDynamicCompoundShap
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -16190,7 +16182,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkc
         hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
         timerMark(ms, "TtprocessLeaf");
         const bool keepGoing = processRayCastLeafKeepGoing<false>(rc, context);
-        timerMark(ms, str_Et);
+        timerMark(ms, "Et");
         query.m_keepGoing = selectKeepGoing(keepGoing, hkFalse32);
     }
 }
@@ -21673,7 +21665,6 @@ namespace ns_hkcdTreeQueries_unary_ushort_VisibilityWrapper {
 
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[], str_TtprocessLeaf[];
 class hkMonitorStream {
 public:
   struct Command {
@@ -22155,10 +22146,10 @@ struct hkcdTreeQueries {
         return;
       Q &query = this->m_query;
       hkMonitorStream &stream = hkMonitorStream::getInstance();
-      stream.timer(str_TtprocessLeaf);
+      stream.timer("TtprocessLeaf");
       query.processLeaf(context.getLeafData());
       const hkUint8 visible = !query.m_collector->hasHit();
-      stream.timer(str_Et);
+      stream.timer("Et");
       m_visible = visible;
     }
 

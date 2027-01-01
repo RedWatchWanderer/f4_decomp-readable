@@ -554,10 +554,6 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char str_R1[];
-extern const char str_R2[];
-extern const char str_L1[];
-extern const char str_V1[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -585,10 +581,10 @@ extern Unknown_Array BGSAssualtActorEvent_MemberArray;
 // Fills the table with the Victim, Attacker, Location and Crime entries.
 void BGSAssualtActorEvent_CreateMembers()
 {
-    BGSAssualtActorEvent_MemberArray.Add(0, "Victim", str_R1);
-    BGSAssualtActorEvent_MemberArray.Add(0, "Attacker", str_R2);
-    BGSAssualtActorEvent_MemberArray.Add(2, "Location", str_L1);
-    BGSAssualtActorEvent_MemberArray.Add(3, "Crime", str_V1);
+    BGSAssualtActorEvent_MemberArray.Add(0, "Victim", "R1");
+    BGSAssualtActorEvent_MemberArray.Add(0, "Attacker", "R2");
+    BGSAssualtActorEvent_MemberArray.Add(2, "Location", "L1");
+    BGSAssualtActorEvent_MemberArray.Add(3, "Crime", "V1");
 }
 }   // namespace ns_BGSAssualtActorEvent_CreateMembers
 
@@ -755,8 +751,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSCombatEvents()
 
 // @f4 0x142a69720  shared/events/BGSCombatEvents.cpp:38
 namespace ns_init_RegisterBGSAssualtActorEvent {
-extern const char str_ASSU[];  // "ASSU"
-extern const char str_Assualt_Actor_Event[];  // "Assualt Actor Event"
 extern unsigned int BGSAssualtActorEvent_uiIndex;
 extern unsigned char BGSAssualtActorEvent_MemberArray[];
 extern "C" __declspec(thread) int etMemContextS;
@@ -773,7 +767,7 @@ unsigned int init_RegisterBGSAssualtActorEvent()
 
     BGSAssualtActorEvent_CreateMembers();
     void* manager = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    unsigned int result = BGSStoryEventManager_RegisterEvent(manager, str_Assualt_Actor_Event, str_ASSU, BGSAssualtActorEvent_MemberArray, false);
+    unsigned int result = BGSStoryEventManager_RegisterEvent(manager, "Assualt Actor Event", "ASSU", BGSAssualtActorEvent_MemberArray, false);
 
     etMemContextS = savedGuard;
     BGSAssualtActorEvent_uiIndex = result;

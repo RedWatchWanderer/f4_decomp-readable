@@ -67,7 +67,6 @@ private:
 };
 
 extern int BSsprintf(char*, size_t, const char*, ...);
-extern const char str_Could_not_find_type_s_in_the_type_table[], str_Variable_index_u_from_variable_index_tab_2[], str_Failed_to_read_variable_data_for_variabl_2[], str_Failed_to_read_variable_count_for_struct[];
 extern const unsigned BSScript_Internal_ReadableTypeTable_uiInvalidVariableIndexC;
 extern const BSFixedString sBaseObjectNameC_BSScriptStruct;
 
@@ -188,7 +187,7 @@ bool Struct::LoadStruct(Struct* apStructToLoad, const BSStorage& aStorage, const
             indexValid = aSaveLoadInterface.GetReadableTypeTable()->GetTypeIndexArray(name, kvarIndexArray);
             if (!indexValid) {
                 char serrorText[1024];
-                BSsprintf(serrorText, sizeof(serrorText), str_Could_not_find_type_s_in_the_type_table, apStructToLoad->pType.pPtr->sName.QString());
+                BSsprintf(serrorText, sizeof(serrorText), "Could not find type %s in the type table in save", apStructToLoad->pType.pPtr->sName.QString());
                 arVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_WARNING);
             }
         }
@@ -210,14 +209,14 @@ bool Struct::LoadStruct(Struct* apStructToLoad, const BSStorage& aStorage, const
                                     dest = kvariableRead;
                             } else {
                                 char serrorText[1024];
-                                BSsprintf(serrorText, sizeof(serrorText), str_Variable_index_u_from_variable_index_tab_2, uivarIndex, apStructToLoad->pType.pPtr->sName.QString());
+                                BSsprintf(serrorText, sizeof(serrorText), "Variable index %u from variable index table on struct %s loaded from save is out of range. Variable NOT loaded.", uivarIndex, apStructToLoad->pType.pPtr->sName.QString());
                                 arVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_WARNING);
                             }
                         }
                     }
                 } else {
                     char serrorText[1024];
-                    BSsprintf(serrorText, sizeof(serrorText), str_Failed_to_read_variable_data_for_variabl_2, i, apStructToLoad->pType.pPtr->sName.QString());
+                    BSsprintf(serrorText, sizeof(serrorText), "Failed to read variable data for variable %u on struct %s from save", i, apStructToLoad->pType.pPtr->sName.QString());
                     arVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_ERROR);
                 }
             }
@@ -228,7 +227,7 @@ bool Struct::LoadStruct(Struct* apStructToLoad, const BSStorage& aStorage, const
         success = false;
         if (apStructToLoad) {
             char serrorText[1024];
-            BSsprintf(serrorText, sizeof(serrorText), str_Failed_to_read_variable_count_for_struct, apStructToLoad->pType.pPtr->sName.QString());
+            BSsprintf(serrorText, sizeof(serrorText), "Failed to read variable count for struct %s from save", apStructToLoad->pType.pPtr->sName.QString());
             arVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_ERROR);
         }
     }

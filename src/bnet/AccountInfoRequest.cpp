@@ -97,7 +97,6 @@ HttpRequest::~HttpRequest() {
 }   // namespace ns_bnet_AccountInfoRequest_dtor
 
 // @f4 0x142660c50
-extern uint8_t str_Possible_causes_Invalid_or_missing_X_Cli_3;
 
 struct GameData {
     uint8_t unk22648[0x258];
@@ -108,7 +107,7 @@ void* bnet_BaseHttpRequest_GetAdditionalInfo(void* gameData, int index);
 void* bnet_AccountInfoRequest_GetAdditionalInfo(GameData* gameData, int index)
 {
     if (index == 0x191)
-        return &str_Possible_causes_Invalid_or_missing_X_Cli_3;
+        return "Possible causes:\n    - Invalid or missing X-Client-API-key header\n";
 
     void* result = *(void**)(gameData->unk22648 + 0x22648);
     if (result != 0)

@@ -93,14 +93,13 @@ extern SteamUserStatsFn imp_SteamUserStats;
 
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 
-extern const char str_NEW_ACHIEVEMENT_d_0[];
 
 void BSSteamAwardsSystemUtility_DoUnlockAward(int unused, int achievementIndex)
 {
     char buf[0x20];
 
     if (imp_SteamUserStats() != 0) {
-        BSsprintf_char_uint64(buf, 0x20, str_NEW_ACHIEVEMENT_d_0, achievementIndex);
+        BSsprintf_char_uint64(buf, 0x20, "NEW_ACHIEVEMENT_%d_0", achievementIndex);
         SteamUserStatsInterface* stats = imp_SteamUserStats();
         if (stats->unk38(buf)) {
             imp_SteamUserStats()->unk50();

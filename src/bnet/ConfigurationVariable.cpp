@@ -129,7 +129,6 @@ void bnet_ConfigurationVariable_int_dtor(void)
 }
 
 // @f4 0x1425f54b0
-extern "C" const wchar_t str_success_type_conversion_not_2[];
 extern "C" const wchar_t str_c_projects_tools_bethesdanet_cu[];
 extern "C" void* imp_wassert;
 
@@ -155,6 +154,6 @@ extern "C" void bnet_ConfigurationVariable_int_OnNotify(Target* self, Object* ob
     if (!result) {
         void (__stdcall* assertFn)(const wchar_t*, const wchar_t*, unsigned int) =
             reinterpret_cast<void (__stdcall*)(const wchar_t*, const wchar_t*, unsigned int)>(imp_wassert);
-        assertFn(str_success_type_conversion_not_2, str_c_projects_tools_bethesdanet_cu, 0x21);
+        assertFn(L"success && \"type conversion not supported\"", str_c_projects_tools_bethesdanet_cu, 0x21);
     }
 }

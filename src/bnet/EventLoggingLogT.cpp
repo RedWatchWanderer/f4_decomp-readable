@@ -6,9 +6,8 @@
 // @f4 0x14260e8a0
 // src: reasoned name
 
-extern unsigned char str_EventLogging[];
 
 void* bnet_EventLoggingLogT_GetName()
 {
-    return str_EventLogging;
+    return "EventLogging";
 }

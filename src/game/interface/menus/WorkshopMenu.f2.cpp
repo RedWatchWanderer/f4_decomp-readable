@@ -187,8 +187,6 @@ extern unsigned __int64 appTimer_uiLastTime;       // appTimer.uiLastTime
 extern float fWorkshopAnimTime_uValue_str;                  // fWorkshopAnimTime
 extern const char* sWorkshopCanBuildNoMore_uValue_str;            // sWorkshopCanBuildNoMore.uValue.str
 extern const char* pAnimVarNames[4];         // pAnimVarNames
-extern const char str_filter[];           // "filter"
-extern const char str_UIWorkshopModeMenuVerticalForward[];           // "UIWorkshopModeMenuVerticalForward"
 
 extern "C" void* BSFixedString_ctor_char(void* pStorage, const char* apString);
 extern "C" void BSFixedString_dtor(void* pStorage);
@@ -327,7 +325,7 @@ void WorkshopMenu::DPadUp()
         value.pObjectInterface = nullptr;
         value.mValue.UIValue = 2;
         value.Type = kUInt;
-        Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj.pObjectInterface, MenuObj.mValue.pData, str_filter, &value,
+        Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj.pObjectInterface, MenuObj.mValue.pData, "filter", &value,
                       (MenuObj.Type & kTypeMask) == kDisplayObject);
         unsigned int valueType = value.Type;
         if ((unsigned char)(valueType >> 6) & 1)
@@ -351,7 +349,7 @@ void WorkshopMenu::DPadUp()
             SendHUDMessage::ShowHUDMessage(sWorkshopCanBuildNoMore_uValue_str, nullptr, true, true);
     }
 
-    UIUtils::PlayMenuSound(str_UIWorkshopModeMenuVerticalForward);
+    UIUtils::PlayMenuSound("UIWorkshopModeMenuVerticalForward");
     UpdateRequirements(false);
     UpdateDisplayName();
 }

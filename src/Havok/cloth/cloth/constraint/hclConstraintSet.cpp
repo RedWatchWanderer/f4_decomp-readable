@@ -7,7 +7,6 @@
 // @f4 0x141f78270  Havok/cloth/cloth/constraint/hclConstraintSet.cpp:14
 namespace ns_hclConstraintSet_ctor_hclConstraintSetType {
 extern "C" void* hclConstraintSet_vftable;
-extern "C" const char str_Unnamed[];
 extern "C" void hkStringPtr_ctor_char(void* self, const char* name);
 
 struct hclConstraintSet {
@@ -22,7 +21,7 @@ extern "C" hclConstraintSet* hclConstraintSet_ctor_hclConstraintSetType(hclConst
 {
     self->m_memSizeAndRefCount = 0xFFFF0001;
     self->vtable = &hclConstraintSet_vftable;
-    hkStringPtr_ctor_char(reinterpret_cast<uint8_t*>(self) + 0x10, str_Unnamed);
+    hkStringPtr_ctor_char(reinterpret_cast<uint8_t*>(self) + 0x10, "Unnamed");
     self->m_type = type;
     return self;
 }

@@ -14,7 +14,6 @@ extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_u
 extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint;
 extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort;
 extern "C" const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[];
-extern "C" const char str_Collide_Shape_Composite_Mesh_Compressed[];
 
 // src: PDB 1.10.155 (hkcdVertex, assign and the vector base)
 class hkcdVertex : public hkVector4f
@@ -1269,7 +1268,7 @@ int hknpCompressedMeshShape::getLeafShapes(const unsigned int* keys, int numKeys
             char assertBuf[512];
             hkErrStream ostr(assertBuf, sizeof(assertBuf));
             ostr << "Unknown primitive type in compressed mesh";
-            if (hkError::messageError(0x3e89bfa8, assertBuf, str_Collide_Shape_Composite_Mesh_Compressed, 0x29e))
+            if (hkError::messageError(0x3e89bfa8, assertBuf, "Collide\\Shape\\Composite\\Mesh\\Compressed\\hknpCompressedMeshShape.cpp", 0x29e))
             {
                 __debugbreak();
             }

@@ -33,7 +33,6 @@
 namespace ns_BGSLocalizedString_ctor {
 class BGSLocalizedString;
 extern int BSFixedStringCS_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedStringCS_QEmptyString_empty[];
 void BSFixedStringCS_ctor_char(void*, void*);
 void BSFixedStringCS_ctor_2(void*, void*);
@@ -45,7 +44,7 @@ void* BGSLocalizedString_ctor(BGSLocalizedString* apArg1)
     if ((BSFixedStringCS_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedStringCS_QEmptyString_local_static_guard = BSFixedStringCS_QEmptyString_local_static_guard | 1;
-        BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, str_empty);
+        BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }
     BSFixedStringCS_ctor_2(apArg1, BSFixedStringCS_QEmptyString_empty);
@@ -67,7 +66,6 @@ public:
 
 extern "C" {
 void atexit_atonexit(void* arg) throw();
-extern const char str_empty[];
 extern uint8_t atexit_BSFixedStringCS_QEmptyString_empty_address;
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
@@ -99,7 +97,7 @@ BGSLocalizedString::BGSLocalizedString(const char* apString) : StringData()
         uint32_t flags = BSFixedStringCS_QEmptyString_local_static_guard;
         if (!(flags & 1)) {
             BSFixedStringCS_QEmptyString_local_static_guard = flags | 1;
-            new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
+            new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS("");
             atexit_atonexit(&atexit_BSFixedStringCS_QEmptyString_empty_address);
         }
         StringData = BSFixedStringCS_QEmptyString_empty;
@@ -750,7 +748,6 @@ Object* ErrorScrapString(Object* apThis)
 namespace ns_EmptyScrapString {
 extern "C" void MemoryManager_AutoScrapBuffer_ctor_uint64(void* self, int a, int b);
 extern "C" __declspec(dllimport) int __stdcall strcpy_s(char* dest, size_t size, const char* src);
-extern "C" char str_empty;
 
 struct Cls_1401b42e0 {
     char* str;
@@ -761,7 +758,7 @@ extern "C" Cls_1401b42e0* EmptyScrapString(Cls_1401b42e0* self)
 {
     MemoryManager_AutoScrapBuffer_ctor_uint64(self, 1, 8);
     self->unk08 = 0;
-    strcpy_s(self->str, 1, &str_empty);
+    strcpy_s(self->str, 1, "");
     return self;
 }
 }   // namespace ns_EmptyScrapString
@@ -3229,7 +3226,6 @@ void BSTScatterTableBase_ReserveImpl_BSFixedStringCS(SlotTable* table, uint32_t 
 // @f4 0x1401b7940  shared/misc/BGSLocalizedString.cpp:1834
 namespace ns_PersistentStringInfo_ResolveID {
 extern unsigned char atexit_BSFixedStringCS_QEmptyString_empty[];
-extern unsigned char str_empty[];
 extern unsigned char BSFixedStringCS_QEmptyString_empty[];
 extern unsigned char BSFixedStringCS_QEmptyString_local_static_guard[];
 extern unsigned char ErrorStringC[];
@@ -3260,7 +3256,7 @@ void PersistentStringInfo_ResolveID(__int64 self, unsigned int auiID, __int64 ar
         t2 = (unsigned char)((unsigned char)(v1003) & (unsigned char)1);
         if (t2 == (unsigned char)0) {
             v1004 = (unsigned int)(v1003 | (unsigned int)1);
-            v1005 = (__int64)((__int64)str_empty);
+            v1005 = (__int64)((__int64)"");
             v1006 = (__int64)((__int64)BSFixedStringCS_QEmptyString_empty);
             *(int*)BSFixedStringCS_QEmptyString_local_static_guard = (int)(v1004);
             BSFixedStringCS_ctor_char((__int64)(v1006), (__int64)(v1005));
@@ -3792,7 +3788,6 @@ extern "C" void MemoryManager_AutoScrapBuffer_ctor(char** buffer);
 extern "C" void MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapAllocation* buffer, uint64_t count, uint64_t alignment);
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(ScrapAllocation* buffer);
 extern "C" bool TESFile_GetChunkData_char(TESFile* file, char* data);
-extern "C" const char str_empty[];
 extern "C" errno_t(__cdecl* imp_strcpy_s)(char*, size_t, const char*);
 
 // src: PC_PDB_2019 0x1401b46b0
@@ -3821,7 +3816,7 @@ ScrapStringBuffer LoadTextFromTESFile(TESFile& arFile)
     {
         MemoryManager_AutoScrapBuffer_ctor_uint64(&temp, 1, zero + 8);
         temp.Size = zero;
-        imp_strcpy_s(temp.pPtr, 1, str_empty);
+        imp_strcpy_s(temp.pPtr, 1, "");
         char** bufferSlot = &result.Buffer;
         uint64_t* offsetSlot = &result.Offset;
         char* pPtr = temp.pPtr;

@@ -1010,7 +1010,6 @@ TESModel* TESObjectARMA::TESObjectARMA_GetBipedTESModel1stPerson(int32_t aSex)
 namespace ns_TESObjectARMA_GetBipedModel {
 
 extern "C" uint32_t BSFixedString_QLength(const void* str);
-extern const char str_empty[];
 
 struct BGSModelMaterialSwapVtbl
 {
@@ -1052,7 +1051,7 @@ const char* TESObjectARMA::GetBipedModel(SEX aeSex)
     BGSModelMaterialSwap* model = (BGSModelMaterialSwap*)((uint8_t*)this + 0x50 + ((uint64_t)index << 6));
     if (model != 0)
         return model->vtbl->getModel(model);
-    return str_empty;
+    return "";
 }
 }   // namespace ns_TESObjectARMA_GetBipedModel
 
@@ -1259,7 +1258,6 @@ public:
   }
 };
 extern NiPoint3 NiPoint3_ZERO;
-extern const char str_empty[];
 namespace BSResource {
 class NameContext {
 public:

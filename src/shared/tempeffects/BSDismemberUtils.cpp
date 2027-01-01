@@ -1025,7 +1025,6 @@ struct String {
     const char* text;
 };
 
-extern "C" const char str_empty;
 extern "C" void* BSFlattenedBoneTree_Find(void* allocator, int count);
 extern "C" int BSDismemberUtils_lambda_8f881acc_operator_call(Context* context, const void* value);
 extern "C" const char* BSFixedString_QString(const char* name);
@@ -1049,7 +1048,7 @@ int BSDismember_FindSkinnedBoneIndex(Instance* apSkinInstance, const char* arDis
     strSkinBone.info.unk08 = 0;
     const char* source = BSFixedString_QString(arDismemberBoneName);
     BSStringT_char_4096_FixedLengthMemoryManagementPol_SPrintF(strSkinBone.buffer, "%s_skin", source);
-    const char* chosen = strSkinBone.info.name != 0 ? strSkinBone.info.name : &str_empty;
+    const char* chosen = strSkinBone.info.name != 0 ? strSkinBone.info.name : "";
     void* built = BSFixedString_ctor_char(&value, chosen);
     int outcome = BSDismemberUtils_lambda_8f881acc_operator_call(&findboneid, built);
     BSFixedString_dtor(&value);
@@ -4736,11 +4735,10 @@ void DismembermentData::BSDismember_DismembermentData_dtor()
 
 // @f4 0x1402a0520  bscore/bsstring.h:587
 namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_operator_cast_char {
-extern char str_empty;
 struct LocalS { char pad0[0x1000]; void* p; };
 void* BSStringT_char_4096_FixedLengthMemoryManagementPol_operator_cast_char(LocalS* self)
 {
-    return self->p ? self->p : (void*)&str_empty;
+    return self->p ? self->p : (void*)"";
 }
 }   // namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_operator_cast_char
 
@@ -5943,7 +5941,6 @@ struct Object3
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
 void* atexit_atonexit(void (*)());
@@ -5954,7 +5951,7 @@ void* BSFlattenedBoneRef::GetName()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (spBaseObj != 0)
@@ -6354,11 +6351,10 @@ unsigned int BSDismember_DismembermentData_QStride(void* self)
 
 // @f4 0x1402a1a10  bscore/bsstring.h:698
 namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_QString {
-extern char str_empty;
 struct LocalS { char pad0[0x1000]; void* p; };
 void* BSStringT_char_4096_FixedLengthMemoryManagementPol_QString(LocalS* self)
 {
-    return self->p ? self->p : (void*)&str_empty;
+    return self->p ? self->p : (void*)"";
 }
 }   // namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_QString
 

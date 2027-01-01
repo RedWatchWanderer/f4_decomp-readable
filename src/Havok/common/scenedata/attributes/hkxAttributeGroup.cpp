@@ -119,10 +119,6 @@ struct LocalFrame
     char buffer[0x200];
 };
 
-extern const char str_Matrix_attribute[];
-extern const char str_not_found_in[];
-extern const char str_attribute_group[];
-extern const char str_Attributes_hkxAttributeGroup_cpp[];
 
 hkxAnimatedMatrix* hkxAttributeGroup_findMatrixAttributeByName(void* group, const char* name);
 void hkMatrix4f_set4x4ColumnMajor(void* context, void* value);
@@ -147,13 +143,13 @@ int* hkxAttributeGroup_getMatrixValue(void* group, int* result, const char* name
             LocalFrame ostr;
             hkErrStream_ctor(&ostr.message, ostr.buffer, 0x200);
 
-            MessageBuilder* builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(&ostr.message, str_Matrix_attribute));
+            MessageBuilder* builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(&ostr.message, "Matrix attribute "));
             builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(builder, name));
-            builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(builder, str_not_found_in));
+            builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(builder, " not found in "));
             builder = hkOstream_operator_shl_hkStringPtr(builder, group);
-            hkOstream_operator_shl_char_2(builder, str_attribute_group);
+            hkOstream_operator_shl_char_2(builder, " attribute group");
 
-            hkError_messageWarning(0xabbaab81, ostr.buffer, str_Attributes_hkxAttributeGroup_cpp, 0xc1);
+            hkError_messageWarning(0xabbaab81, ostr.buffer, "Attributes\\hkxAttributeGroup.cpp", 0xc1);
             hkErrStream_dtor(&ostr.message);
         }
         *result = 1;

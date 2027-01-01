@@ -572,7 +572,6 @@ namespace ns_hkMemorySnapshot_dumpAllocation {
 // hkMemorySnapshot::dumpAllocation
 // src: PC_PDB_2019 0x141a7cf00
 
-extern const char str_empty_12[];
 
 class hkStackTracer {
 public:
@@ -603,8 +602,8 @@ public:
 void hkMemorySnapshot::dumpAllocation(const Allocation& alloc, hkOstream& stream) const
 {
     stream << "Alloc: ";
-    stream << alloc.m_start << " Size: " << alloc.m_size << str_empty_12;
-    stream << alloc.m_start << " Provider: " << alloc.m_sourceId << str_empty_12;
+    stream << alloc.m_start << " Size: " << alloc.m_size << "\n";
+    stream << alloc.m_start << " Provider: " << alloc.m_sourceId << "\n";
     const char* status;
     if (alloc.m_status == STATUS_OVERHEAD) {
         status = "overhead";
@@ -613,7 +612,7 @@ void hkMemorySnapshot::dumpAllocation(const Allocation& alloc, hkOstream& stream
     } else {
         status = "unused";
     }
-    stream << alloc.m_start << " Status: " << status << str_empty_12;
+    stream << alloc.m_start << " Status: " << status << "\n";
     m_callTree.dumpTrace(alloc.m_traceId, stream);
 }
 }   // namespace ns_hkMemorySnapshot_dumpAllocation

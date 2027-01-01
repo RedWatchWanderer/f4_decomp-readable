@@ -429,7 +429,6 @@ struct SpecialRefMetaData
 };
 
 
-extern const char str_Cannot_get_a_count_from_a_None_location[];
 
 // GameScript::`anonymous namespace'::mem_Location_GetRefTypeDeadCount
 // src: PC_PDB_2019 0x1413aa900
@@ -442,7 +441,7 @@ unsigned int GameScript_mem_Location_GetRefTypeDeadCount(BSScript::IVirtualMachi
     }
     else
     {
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_get_a_count_from_a_None_location), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot get a count from a None location ref type"), auiStackID, BSScript::Severity_Error);
     }
     return uiResult;
 }
@@ -1199,7 +1198,6 @@ public:
 } // namespace BSScript
 
 // "Cannot check location against a None location"
-extern const char str_Cannot_check_location_against_a_None_loc[];
 
 // The script machine; slot 60 reports an error on a stack.
 class IVirtualMachine {
@@ -1295,7 +1293,7 @@ bool GameScript_mem_Location_IsChild(IVirtualMachine* apVM, uint32_t auiStackID,
             }
         } while (arg1 && !result);
     } else {
-        BSScript::Internal::CachedErrorMessageImpl<const char*> message(str_Cannot_check_location_against_a_None_loc);
+        BSScript::Internal::CachedErrorMessageImpl<const char*> message("Cannot check location against a None location");
         apVM->PostCachedErrorToLogger(message, auiStackID, 2);
     }
     return result;

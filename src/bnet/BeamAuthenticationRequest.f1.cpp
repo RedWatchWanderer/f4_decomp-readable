@@ -201,7 +201,6 @@ uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_BeamAuthResult(Unknown_Callback** appCallback);
 
 // "legal_documents".
-extern const char str_legal_documents[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -236,7 +235,7 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_BeamAuthenticationRequest_A
     bnet::UniquePtr<Unknown_Documents> spDocuments;
     Unknown_Nodes kNodes;
     Unknown_ErrorText kDocumentsError;
-    if (apResp->bnet_HttpResponse_GetData()->GetElementNodeArray(str_legal_documents, kNodes) == bnet::ElementNode::kOK) {
+    if (apResp->bnet_HttpResponse_GetData()->GetElementNodeArray("legal_documents", kNodes) == bnet::ElementNode::kOK) {
         uint64_t uiError = 0;
         spDocuments = bnet_LegalConverter_CreateLegalDocs(kNodes, &uiError, &kDocumentsError);
         if (uiError != 0) {

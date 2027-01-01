@@ -1274,7 +1274,6 @@ struct Ctx {
 };
 
 extern char* TESObjectCELL_sDefaultCellName_uValue_str;
-extern char str_empty;
 
 void* ExtraDataList_GetEditorID(void* object);
 
@@ -1285,7 +1284,7 @@ char* TESObjectCELL_GetFormEditorID(Ctx* ctx)
 
     if (!(ctx->flags & 1))
         return TESObjectCELL_sDefaultCellName_uValue_str;
-    return &str_empty;
+    return "";
 }
 
 // @f4 0x1403af4a0  shared/tesforms/world/TESObjectCELL.cpp:9409
@@ -10669,7 +10668,6 @@ public:
 };
 
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
-extern const char str_empty_3[];
 
 // src: PC_PDB_2019 0x1403bc550
 void TESObjectCELL::GetLocalMapTexturePath(BSStringT<char, -1, DynamicMemoryManagementPol>& aString) {
@@ -10678,7 +10676,7 @@ void TESObjectCELL::GetLocalMapTexturePath(BSStringT<char, -1, DynamicMemoryMana
     if (pFile) {
         FormatTextBuffer(ppath, 260, "%s%s", ".\\Data\\Textures\\Maps\\", pFile->cFilename);
         ppath[strlen(ppath) - 4] = '\0';
-        strcat_s(ppath, 260, str_empty_3);
+        strcat_s(ppath, 260, "\\");
     } else {
         FormatTextBuffer(ppath, 260, ".\\Data\\Textures\\Maps\\");
     }
@@ -10782,17 +10780,15 @@ public:
 
 void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(Out_BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign* out, const char* text);
 
-extern const char str_NONE[];   // "NONE"
-extern const char str_s_02i_02i_dds[];   // "%s.%02i.%02i.dds"
 
 void TESObjectCELL::TESObjectCELL_GetExteriorLocalMapTextureName(Out_BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign* aString)
 {
     if (IsEmpty())
         return;
     TESObjectCELL_GetLocalMapTexturePath(aString);
-    const char* name = (!IsEmpty() && named) ? named->GetFormEditorID() : str_NONE;
+    const char* name = (!IsEmpty() && named) ? named->GetFormEditorID() : "NONE";
     char pfilename[0x104];
-    FormatTextBuffer(pfilename, sizeof(pfilename), str_s_02i_02i_dds, name, GetFirst(), GetSecond());
+    FormatTextBuffer(pfilename, sizeof(pfilename), "%s.%02i.%02i.dds", name, GetFirst(), GetSecond());
     BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(aString, pfilename);
 }
 }   // namespace ns_TESObjectCELL_GetExteriorLocalMapTextureName

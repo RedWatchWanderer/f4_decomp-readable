@@ -164,14 +164,6 @@ typedef bnet::_impl::TextBuffer<0x200> Unknown_ErrorText;
 typedef bnet::UniquePtr<bnet::Unknown_Account> Unknown_AccountPtr;
 
 // The reply's field names and their "... not found in Json" messages.
-extern const char str_access_token[];
-extern const char str_access_token_not_found_in_Json[];
-extern const char str_account[];
-extern const char str_account_not_found_in_Json[];
-extern const char str_id[];
-extern const char str_id_not_found_in_Json[];
-extern const char str_username[];
-extern const char str_username_not_found_in_Json[];
 
 // Makes a new account.
 bnet::Unknown_Account* bnet_impl_Memory_New_bnet_BeamUserData();
@@ -183,27 +175,27 @@ Unknown_AccountPtr bnet_UserConverter_CreateBeamUserData(const bnet::ElementNode
 {
     *apError = bnet::BNET_OK;
     bnet::StringRef kToken;
-    if (apRoot->GetString(str_access_token, &kToken) != bnet::ElementNode::kOK) {
+    if (apRoot->GetString("access_token", &kToken) != bnet::ElementNode::kOK) {
         *apError = static_cast<bnet::BNetError>(0x0002000000000005ull);
-        *apErrorText = str_access_token_not_found_in_Json;
+        *apErrorText = "\"access_token\" not found in Json";
         return Unknown_AccountPtr();
     }
     const bnet::ElementNode* pAccount;
-    if (apRoot->bnet_ElementNode_GetNode(str_account, &pAccount) != bnet::ElementNode::kOK) {
+    if (apRoot->bnet_ElementNode_GetNode("account", &pAccount) != bnet::ElementNode::kOK) {
         *apError = static_cast<bnet::BNetError>(0x0002000000000005ull);
-        *apErrorText = str_account_not_found_in_Json;
+        *apErrorText = "\"account\" not found in Json";
         return Unknown_AccountPtr();
     }
     bnet::StringRef kId;
-    if (pAccount->GetString(str_id, &kId) != bnet::ElementNode::kOK) {
+    if (pAccount->GetString("id", &kId) != bnet::ElementNode::kOK) {
         *apError = static_cast<bnet::BNetError>(0x0002000000000005ull);
-        *apErrorText = str_id_not_found_in_Json;
+        *apErrorText = "\"id\" not found in Json";
         return Unknown_AccountPtr();
     }
     bnet::StringRef kUsername;
-    if (pAccount->GetString(str_username, &kUsername) != bnet::ElementNode::kOK) {
+    if (pAccount->GetString("username", &kUsername) != bnet::ElementNode::kOK) {
         *apError = static_cast<bnet::BNetError>(0x0002000000000005ull);
-        *apErrorText = str_username_not_found_in_Json;
+        *apErrorText = "\"username\" not found in Json";
         return Unknown_AccountPtr();
     }
     bnet::Unknown_TokenTemp_bnet_AccessToken_ctor_int kAccessToken(kToken.bnet_JsonSubString_str_1100_1(), aiKind);
@@ -227,7 +219,6 @@ struct EscapedStringView
     }
 };
 void UnescapeString(const EscapedStringView* view, void* output);
-extern const char str_CreateExternalAccountInfo_s_not_a_valid[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 namespace bnet
 {
@@ -417,7 +408,7 @@ void bnet::UserConverter::CreateExternalAccountInfo(const ElementNode& node, Ext
                 if (countryCode == UnknownCountry)
                 {
                     error = InvalidCountry;
-                    bnet_impl_detail_FixedString_format_512_0(&message, str_CreateExternalAccountInfo_s_not_a_valid, country.c_str());
+                    bnet_impl_detail_FixedString_format_512_0(&message, "\"CreateExternalAccountInfo\": \"%s\" not a valid country", country.c_str());
                 }
                 else
                 {

@@ -311,7 +311,6 @@ void GameScript_AddRefItem(TESObjectREFR* apContainer, TESObjectREFR* apItem, bo
 void GameScript_AddInventoryRefItem(TESObjectREFR* apContainer, TESObjectREFR* apItem, unsigned short ausUniqueID, bool abSilent, unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
 
 // "Forcing item count to 1 ..." literal (86 chars incl. NUL), shared data in the exe
-extern const char str_Forcing_item_count_to_1_cannot_add_more[86];
 extern const BGSEquipIndex BGSEquipIndex_DEFAULT;
 
 extern BSScript::Variable BSScript_Variable_QNoneValue_noneVar;
@@ -344,7 +343,7 @@ BSScript::Variable GameScript::AddItemFunctor::operator()()
                 if (pitemRef)
                 {
                     if (iCount != 1)
-                        pVM->PostErrorToLogger(str_Forcing_item_count_to_1_cannot_add_more, uiStackID, BSScript::ErrorLogger::kWarning);
+                        pVM->PostErrorToLogger("Forcing item count to 1 - cannot add more then one copy of a reference to a container", uiStackID, BSScript::ErrorLogger::kWarning);
                     GameScript_AddInventoryRefItem(pcontainer, pitemRef, usUniqueID, bSilent, uiStackID, pVM);
                 }
                 else
@@ -355,7 +354,7 @@ BSScript::Variable GameScript::AddItemFunctor::operator()()
             else if (pitemRef)
             {
                 if (iCount != 1)
-                    pVM->PostErrorToLogger(str_Forcing_item_count_to_1_cannot_add_more, uiStackID, BSScript::ErrorLogger::kWarning);
+                    pVM->PostErrorToLogger("Forcing item count to 1 - cannot add more then one copy of a reference to a container", uiStackID, BSScript::ErrorLogger::kWarning);
                 GameScript_AddRefItem(pcontainer, pitemRef, bSilent, uiStackID, pVM);
             }
             else

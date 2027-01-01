@@ -601,7 +601,6 @@ public:
     const char* data;
 };
 
-extern "C" const char str_empty[];
 
 // A text read back from the save file into a local buffer.
 struct SaveText {
@@ -609,7 +608,7 @@ struct SaveText {
     char* data;
     uint32_t length;
     SaveText() : data(0), length(0) {}
-    const char* c_str() const { return data ? data : str_empty; }
+    const char* c_str() const { return data ? data : ""; }
 };
 
 // The name pointer of a setting; the low bit is a flag.
@@ -1387,7 +1386,6 @@ __forceinline void hkbClipGenerator::RestorePlaybackTime(float time)
     }
 }
 
-extern "C" const char str_empty[];
 
 
 namespace BShkbUtils {

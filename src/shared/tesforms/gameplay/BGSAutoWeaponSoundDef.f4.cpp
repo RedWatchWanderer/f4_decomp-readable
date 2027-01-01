@@ -12,7 +12,6 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-extern const char str_sound[];
 class TESFile {
 public:
   CHUNK_ID GetTESChunk();
@@ -45,7 +44,7 @@ struct PreparedName {
   char buffer[260];
   const char *name;
   PreparedName(const char *raw)
-      : name(PrepareName(buffer, sizeof(buffer), raw, str_sound)) {}
+      : name(PrepareName(buffer, sizeof(buffer), raw, "sound\\")) {}
 };
 } // namespace BSResource
 template <class T>

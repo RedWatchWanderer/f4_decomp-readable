@@ -61,9 +61,7 @@ namespace ns_BSSystemDir_DoOpen {
 extern int (*imp_strcpy_s)(char* dst, size_t size, const char* src);
 extern void* (__stdcall *imp_FindFirstFileA)(const char* name, void* data);
 extern unsigned long (__stdcall *imp_GetLastError)();
-extern const char str_empty[];
 
-extern const char str_empty_4[];
 
 struct PathBuffer
 {
@@ -101,8 +99,8 @@ uint32_t BSSystemDir::BSSystemDir_DoOpen(const char* apcPath)
     PathBuffer joinedPath;
     joinedPath.str = 0;
     joinedPath.length = 0;
-    FilePathUtilities_Join(apcPath, str_empty_4, &joinedPath);
-    imp_strcpy_s(path, 0x104, joinedPath.str ? joinedPath.str : str_empty);
+    FilePathUtilities_Join(apcPath, "*", &joinedPath);
+    imp_strcpy_s(path, 0x104, joinedPath.str ? joinedPath.str : "");
     Handle_ = imp_FindFirstFileA(path, findData);
     if (Handle_ == (void*)-1)
         result = BSTranslateFileError_ulong(imp_GetLastError());

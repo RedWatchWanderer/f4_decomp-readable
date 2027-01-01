@@ -8662,12 +8662,11 @@ void* Scaleform_ArrayDataBase_GetCapacity_ShapeDataBase(Unk* self) {
 }   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_ShapeDataBase
 
 // @f4 0x14230a4c0  Scaleform/render/Render_Font.h:288
-extern unsigned char str_empty[];
 void Scaleform_String_ctor_char_SF_String_2(void*, void*);
 
 void* Scaleform_Render_Font_GetCharRanges(void* apArg1, void* apArg2)
 {
-    Scaleform_String_ctor_char_SF_String_2(apArg2, str_empty);
+    Scaleform_String_ctor_char_SF_String_2(apArg2, "");
     return apArg2;
 }
 
@@ -12235,7 +12234,6 @@ unsigned char GetIndirectArrayByte(const unsigned char* const* const* values, un
 // @f4 0x14230eca0  Scaleform/gfx/GFx_FontResource.cpp:643
 namespace ns_Scaleform_GFx_FontData_ReadCodeTable {
 // "reading code table at offset %d\n"
-extern const char str_reading_code_table_at_offset_d[];
 
 namespace Scaleform
 {
@@ -12577,7 +12575,7 @@ namespace Scaleform
         // src: PC_PDB_2019 0x14230eca0
         void FontData::ReadCodeTable(Stream* in)
         {
-            in->LogParse(str_reading_code_table_at_offset_d, in->Tell());
+            in->LogParse("reading code table at offset %d\n", in->Tell());
 
             CodeTable.SetCapacity(Glyphs.GetSize());
 

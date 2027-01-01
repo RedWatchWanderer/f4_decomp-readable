@@ -2707,7 +2707,6 @@ extern bool BSScript_ObjectBindPolicy_ReadBoundInfo(const BSStorage &aStorage, c
 extern void BSScript_ObjectBindPolicy_AddBoundInfo(void *self, unsigned __int64 auiCObjHandle,
                           const void *akBoundScripts);
 extern void BSScript_IVirtualMachine_PostErrorToLogger_char_56_BSScriptObjectBindPolicy(void *self, void *aFunctorOrString, int aSeverity);
-extern const char str_Master_file_version_too_old_Must_be_vers[56];
 extern __declspec(thread) unsigned etMemContextS;
 
 namespace BSScript {
@@ -2842,7 +2841,7 @@ void BSScript::ObjectBindPolicy::LoadFromBoundInfoBuffer(
       if (kattached.size > 0)
         BSScript_ObjectBindPolicy_AddBoundInfo(this, auiCObjHandle, &kattached);
     } else {
-      BSScript_IVirtualMachine_PostErrorToLogger_char_56_BSScriptObjectBindPolicy(pVM, const_cast<char *>(str_Master_file_version_too_old_Must_be_vers), 2);
+      BSScript_IVirtualMachine_PostErrorToLogger_char_56_BSScriptObjectBindPolicy(pVM, "Master file version too old. Must be version 4 or newer", 2);
     }
   }
 }
@@ -3282,7 +3281,6 @@ public:
 // The function-local empty type name and its guard.
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 void atexit_BSFixedString_QEmptyString_empty();
 
 namespace BSScript {
@@ -3309,7 +3307,7 @@ bool ObjectBindPolicy::ReadBoundInfo(const BSStorage& aStorage, const IHandleRea
     bool bretVal = ReadString(aStorage, stypeName);
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (stypeName != BSFixedString_QEmptyString_empty) {

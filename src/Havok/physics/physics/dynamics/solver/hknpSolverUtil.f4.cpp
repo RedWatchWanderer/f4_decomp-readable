@@ -23,7 +23,6 @@ namespace ns_hknpSolverUtil_solveSt {
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-extern const char str_lt[];   // end-of-list timer command
 
 class hkMonitorStream
 {
@@ -815,7 +814,7 @@ void hknpSolverUtil::solveSt(hknpSimulationContext& simulationContext, hknpSimul
             spaceSplitterData, 0, 0, 0);
     }
 
-    timerStream.addTimer(str_lt);
+    timerStream.addTimer("lt");
 }
 }   // namespace ns_hknpSolverUtil_solveSt
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

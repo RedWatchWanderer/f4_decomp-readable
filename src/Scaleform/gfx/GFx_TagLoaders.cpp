@@ -114,8 +114,6 @@ struct MemoryHeap {
     virtual __int64 s10(int, int);
 };
 
-extern unsigned char str_Image_file_handler_registry_is_not_insta_2[];
-extern unsigned char str_Jpeg_System_is_not_installed_can_t_load[];
 void Scaleform_RefCountImpl_AddRef(__int64);
 void Scaleform_RefCountImpl_Release(__int64);
 __int64 Scaleform_Render_JPEG_TablesHeader_ctor(__int64, __int64, __int64);
@@ -168,7 +166,7 @@ void Scaleform_GFx_GFx_JpegTablesLoader(__int64 p, __int64 tagInfo)
         reader = (__int64)Scaleform_Render_ImageFileHandlerRegistry_GetReader((__int64)(v1007), (int)((int)(v1008)));
         if (reader == (__int64)0) {
             v1011 = (__int64)(v1010 + (__int64)32);
-            v1012 = (__int64)((__int64)str_Jpeg_System_is_not_installed_can_t_load);
+            v1012 = (__int64)((__int64)"Jpeg System is not installed - can't load jpeg image data");
             Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError((__int64)(v1011), (__int64)(v1012));
             v1013 = (__int64)(v1005);
             Scaleform_RefCountImpl_Release((__int64)(v1013));
@@ -211,7 +209,7 @@ void Scaleform_GFx_GFx_JpegTablesLoader(__int64 p, __int64 tagInfo)
         Scaleform_RefCountImpl_Release((__int64)(v1034));
         return;
     }
-    v1036 = (__int64)((__int64)str_Image_file_handler_registry_is_not_insta_2);
+    v1036 = (__int64)((__int64)"Image file handler registry is not installed - can't load jpeg image data");
     v1035 = (__int64)((__int64)(p) + (__int64)32);
     Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError((__int64)(v1035), (__int64)(v1036));
     return;
@@ -1443,8 +1441,6 @@ struct ASSupport {
 };
 
 extern unsigned char Scaleform_GFx_PlaceObject3Tag_vftable[];
-extern unsigned char str_PlaceObject3Tag[];
-extern unsigned char str_GFx_PlaceObject3Loader_AS2_support_is_no[];
 __int64 Scaleform_GFx_LoadProcess_AddExecuteTag(__int64, __int64);
 __int64 Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(__int64, __int64);
 void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(__int64, __int64);
@@ -1489,7 +1485,7 @@ __int64 Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p)
     __int64 v1151;
     unsigned char t7;
     v1006 = (__int64)((__int64)(p));
-    v1007 = (__int64)((__int64)str_PlaceObject3Tag);
+    v1007 = (__int64)((__int64)"  PlaceObject3Tag\n");
     v1008 = (__int64)((__int64)(p) + (__int64)32);
     Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse((__int64)(v1008), (__int64)(v1007));
     v1022 = (__int64)(*(__int64*)((char*)(v1006) + 1048));
@@ -1510,7 +1506,7 @@ __int64 Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p)
             v1054 = (__int64)(*(__int64*)((char*)(v1006) + 24));
             v1055 = (__int64)(*(__int64*)((char*)(v1054) + 72));
             if (v1055 == (__int64)0) {
-                v1056 = (__int64)((__int64)str_GFx_PlaceObject3Loader_AS2_support_is_no);
+                v1056 = (__int64)((__int64)"GFx_PlaceObject3Loader - AS2 support is not installed. Tag is skipped.");
                 v1057 = (__int64)(v1006 + (__int64)32);
                 v1062 = (__int64)Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError((__int64)(v1057), (__int64)(v1056));
                 goto LCopy;
@@ -1654,8 +1650,6 @@ struct RemoveObjectTag
 };
 
 extern unsigned char Scaleform_GFx_RemoveObjectTag_vftable[];
-extern const char str_GFx_RemoveObjectLoader_AS2_support_is_no[];
-extern const char str_RemoveObject_d_d[];
 
 void Scaleform_GFx_LoadProcess_AddExecuteTag(void*, RemoveObjectTag*);
 void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(void*, const char*);
@@ -1669,7 +1663,7 @@ void Scaleform_GFx_GFx_RemoveObjectLoader(LoadProcess* p)
     {
         if (p->m18->m48 == 0)
         {
-            Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(&p->m20, str_GFx_RemoveObjectLoader_AS2_support_is_no);
+            Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(&p->m20, "GFx_RemoveObjectLoader - AS2 support is not installed. Tag is skipped.");
             return;
         }
         RemoveObjectTag* result = p->m18->m48->AllocRemoveObjectTag(p);
@@ -1703,7 +1697,7 @@ void Scaleform_GFx_GFx_RemoveObjectLoader(LoadProcess* p)
     if (value9 != 0)
     {
         value9->vf8(p);
-        Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(&p->m20, str_RemoveObject_d_d, value9->m10, value9->m8);
+        Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(&p->m20, "  RemoveObject(%d, %d)\n", value9->m10, value9->m8);
         Scaleform_GFx_LoadProcess_AddExecuteTag(p, value9);
     }
 }
@@ -1759,8 +1753,6 @@ struct ASSupport
     virtual void DoActionLoader(void* self, void* arg);
 };
 
-extern char str_GFx_DoActionLoader_AS2_support_is_not_in;
-extern char str_GFx_DoActionLoader_DoAction_tag_shouldn;
 
 void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(void* self, const char* message);
 
@@ -1773,20 +1765,19 @@ void Scaleform_GFx_GFx_DoActionLoader(LoadProcess* p, void* tagInfo)
         ASSupport* handler = (ASSupport*)inner->unk48;
         if (handler == 0)
         {
-            Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError((uint8_t*)p + 0x20, &str_GFx_DoActionLoader_AS2_support_is_not_in);
+            Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError((uint8_t*)p + 0x20, "GFx_DoActionLoader - AS2 support is not installed. Tag is skipped.");
             return;
         }
         handler->DoActionLoader(p, tagInfo);
         return;
     }
 
-    Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError((uint8_t*)p + 0x20, &str_GFx_DoActionLoader_DoAction_tag_shouldn);
+    Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError((uint8_t*)p + 0x20, "GFx_DoActionLoader - DoAction tag shouldn't appear in AS3 swf. Tag is skipped.");
 }
 }   // namespace ns_Scaleform_GFx_GFx_DoActionLoader
 
 // @f4 0x1421312d0  Scaleform/gfx/GFx_TagLoaders.cpp:1005
 namespace ns_Scaleform_GFx_GFx_ButtonCharacterLoader {
-extern const char str_button_GFxCharacter_loader_CharId_d[];
 
 namespace Scaleform {
 namespace GFx {
@@ -1898,7 +1889,7 @@ void GFx_ButtonCharacterLoader(LoadProcess* p, TagInfo const& tagInfo)
         static_cast<uint16_t>(stream->pBuffer[stream->Pos]));
     stream->Pos += 2;
 
-    Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(&p->LogBase, str_button_GFxCharacter_loader_CharId_d, chId);
+    Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(&p->LogBase, "  button GFxCharacter loader: CharId = %d\n", chId);
 
     void* mem = p->pLoadData->pHeap->Alloc(0x60, 0);
     ButtonDef* ch = mem ? Scaleform_GFx_ButtonDef_ctor(mem) : 0;
@@ -2014,7 +2005,6 @@ struct LoadProcess
     void* unk418;
 };
 
-extern uint8_t str_Frame_label_s;
 extern Object* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_StringDH_ctor_MemoryHeap_SF_String(Handle* out, void* source);
@@ -2039,7 +2029,7 @@ void Scaleform_GFx_GFx_FrameLabelLoader(LoadProcess* p)
         p->unk38->dispatch(&name, extra);
 
     RefObject* memberOwner = untag(name.object);
-    Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(&p->unk20, &str_Frame_label_s, &memberOwner->unk0c);
+    Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(&p->unk20, "  Frame label: \"%s\"\n", &memberOwner->unk0c);
 
     RefObject* dying = untag(name.object);
     if (_InterlockedDecrement(&dying->refCount) == 0)
@@ -2224,7 +2214,6 @@ struct GlobalAlloc {
     GlobalAllocVTable* vtbl;
 };
 extern "C" GlobalAlloc* Scaleform_Memory_pGlobalHeap;
-extern "C" char str_metadata_s[];
 
 struct TagInfo {
     unsigned int TagType;
@@ -2252,7 +2241,7 @@ void GFx_MetadataLoader(LoadProcess* p, TagInfo const& tagInfo) {
         p->pLoadData->SetMetadata(data, (unsigned int)length);
         int zeroAt = length < 0xff ? length : 0xff;
         data[zeroAt] = 0;
-        p->LogParse(str_metadata_s, data);
+        p->LogParse("  metadata: %s\n", data);
         Scaleform_Memory_pGlobalHeap->vtbl->deallocate(Scaleform_Memory_pGlobalHeap, data);
     }
 }

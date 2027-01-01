@@ -843,12 +843,11 @@ extern unsigned BSTArray_Add_BSFaceGenDB(HandleArray *, HandleEntry &&) throw();
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 extern const char *BSResource_PrepareName(char *, unsigned, const char *,
                                  const char *) throw();
-extern const char str_meshes[]; // Mesh resource path prefix.
 struct NameContext {
   char cBuff[260];
   const char *pName;
   explicit NameContext(const char *model)
-      : pName(BSResource_PrepareName(cBuff, sizeof(cBuff), model, str_meshes)) {}
+      : pName(BSResource_PrepareName(cBuff, sizeof(cBuff), model, "meshes\\")) {}
 };
 class QueuedHandles {
   char taskHeader[15];
@@ -1036,7 +1035,6 @@ typedef Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData, BSTSmartPointerIntrusi
 typedef RHandleType<FGEntry, FGEntryDB> FGHandle;
 }
 
-extern "C" const char str_meshes[];
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSFaceGenDB_FG;
 extern "C" void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 
@@ -1309,7 +1307,7 @@ BSResource::ErrorCode BSFaceGenDB::FG::Demand(const char* apNameText,
         return BSResource::EC_NOT_FOUND;
 
     BSResourceNameContext ctx;
-    ctx.pName = BSResource_PrepareName(ctx.cBuff, 260, apNameText, str_meshes);
+    ctx.pName = BSResource_PrepareName(ctx.cBuff, 260, apNameText, "meshes\\");
 
     BSResource::FGHandle handle;
     handle.pEntry = NULL;
@@ -1381,7 +1379,6 @@ extern "C" BSResourceID* BSResource_ID_ctor_char_BSResourceID(BSResourceID* apID
 // BSResource::IEntryDB::ExistsIn // src: PDB 1.10.155
 extern "C" bool BSResource_IEntryDB_ExistsIn(unsigned __int64 aEntryDB, const BSResourceID* apID);
 
-extern "C" const char str_meshes[];      // "meshes\\"
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSFaceGenDB_FG;  // the face gen entry database instance
 
 // BSResource::NameContext: a path buffer and the resolved name inside it. // src: PDB 1.10.155
@@ -1396,7 +1393,7 @@ bool BSFaceGenDB_FG_ExistsIn(const char* apNameText)
 {
     BSResourceID id;
     BSResourceNameContext ctx;
-    const char* pName = BSResource_PrepareName(ctx.cBuff, 260, apNameText, str_meshes);
+    const char* pName = BSResource_PrepareName(ctx.cBuff, 260, apNameText, "meshes\\");
     unsigned __int64 database = BSTSingletonSDMBase_pinstanceS_BSFaceGenDB_FG;
     ctx.pName = pName;
     return BSResource_IEntryDB_ExistsIn(database, BSResource_ID_ctor_char_BSResourceID(&id, pName));
@@ -9445,7 +9442,6 @@ namespace ns_BSFaceGenDB_OutputDataInfoFunctor_OutputName {
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" void NiBinaryStream_PutS(void* self, void* a);
-extern "C" char str_3u_s[];
 
 struct Cls {
     uint8_t unk00[0x208];
@@ -9456,7 +9452,7 @@ extern "C" void BSFaceGenDB_OutputDataInfoFunctor_OutputName(Cls* self, void* ar
 {
     void* r = BSFixedString_QString(reinterpret_cast<uint8_t*>(arData) + 8);
     uint32_t n = *reinterpret_cast<uint32_t*>(arData);
-    BSsprintf_char_uint64(reinterpret_cast<char*>(self), 0x208, str_3u_s, n - 1, r);
+    BSsprintf_char_uint64(reinterpret_cast<char*>(self), 0x208, "\t%3u\t%s\r\n", n - 1, r);
     void* p = self->ptr208;
     NiBinaryStream_PutS(p, self);
 }

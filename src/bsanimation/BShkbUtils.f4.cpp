@@ -1857,7 +1857,6 @@ namespace BShkbUtils
 namespace ns_BSResourceAssetLoader_loadAsset {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-extern const char str_empty[];  // the empty string
 
 
 struct hkTypeInfoRegistry;
@@ -1879,7 +1878,7 @@ public:
 	BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 	~BSStringT() {}
 
-	const char* QString() const { return pString ? pString : str_empty; }
+	const char* QString() const { return pString ? pString : ""; }
 	unsigned int QLength() const { return sLen == 0xffff ? static_cast<unsigned int>(strlen(pString)) : sLen; }
 	void SetChar(unsigned __int64 aIndex, const char& aChar)
 	{

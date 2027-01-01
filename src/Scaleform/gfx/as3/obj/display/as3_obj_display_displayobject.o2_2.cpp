@@ -3198,7 +3198,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_currentSceneGet_AS3_Obj_D
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_currentSceneGet_SPtr {
 struct SceneInfo;
 
-extern const char str_flash_display_Scene[]; // "flash.display.Scene"
 extern void* Scaleform_GFx_AS3_VM_GetClass(void* vm, const void* name, void* domain);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* object);
 extern void Scaleform_GFx_AS3_ASVM_constructInstance(void* vm, void* result, void* cls, unsigned int flags, const void* args);
@@ -3362,7 +3361,7 @@ void MovieClip::currentSceneGet(SPtr<Scene>& result)
             }
             Traits* foundTraits = pTraits;
             StringDataPtr gname;
-            gname.pStr = str_flash_display_Scene;
+            gname.pStr = "flash.display.Scene";
             gname.Size = 19;
             VM* vmForClass = (VM*)foundTraits->pVM;
             void* cls = Scaleform_GFx_AS3_VM_GetClass(vmForClass, &gname, vmForClass->CurrentDomain);
@@ -3375,7 +3374,7 @@ after_search:
     if (result.pObject == nullptr)
     {
         StringDataPtr gname;
-        gname.pStr = str_flash_display_Scene;
+        gname.pStr = "flash.display.Scene";
         gname.Size = 19;
         VM* vm2 = (VM*)pTraits->pVM;
         void* cls = Scaleform_GFx_AS3_VM_GetClass(vm2, &gname, vm2->CurrentDomain);
@@ -11215,7 +11214,6 @@ struct ErrorHolder {
 };
 
 extern "C" {
-extern char str_The_method_instance_DisplayObjectContain;
 void Scaleform_GFx_AS3_AvmDisplayObjContainer_RemoveChildAt(void* handler, int position);
 void* Scaleform_GFx_AS3_VM_Error_ctor(ErrorHolder* holder, int code, VM* child);
 void Scaleform_GFx_AS3_VM_ThrowRangeError(VM* child, void* error);
@@ -11236,7 +11234,7 @@ void DisplayObjectContainer::removeChildren(void* result, long beginIndex, long 
         for (int i = beginIndex; i < endIndex && i < count; ++i)
             Scaleform_GFx_AS3_AvmDisplayObjContainer_RemoveChildAt(handler, beginIndex);
 
-        manager->child->worker->Output(2, &str_The_method_instance_DisplayObjectContain);
+        manager->child->worker->Output(2, "The method instance::DisplayObjectContainer::removeChildren() is not implemented\n");
     } else {
         VM* child = manager->child;
         ErrorHolder holder;
@@ -12858,7 +12856,6 @@ public:
 
 } } }   // namespace Scaleform::GFx::AS3
 
-extern const char str_The_method_LoaderInfo_sharedEventsGet_is[];   // the "not implemented" warning for this getter
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display {
 
@@ -12866,7 +12863,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 SPtr<fl_events::EventDispatcher> LoaderInfo::sharedEventsGet()
 {
     SPtr<fl_events::EventDispatcher> result;
-    GetVM().GetUI().Output(FlashUI::Output_Warning, str_The_method_LoaderInfo_sharedEventsGet_is);
+    GetVM().GetUI().Output(FlashUI::Output_Warning, "The method LoaderInfo::sharedEventsGet() is not implemented\n");
     return result;
 }
 
@@ -15022,7 +15019,6 @@ extern "C" void* Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateEve
 extern "C" bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(void* self, Scaleform::GFx::AS3::Instances::fl_events::Event* event, Scaleform::GFx::DisplayObject_263df0* target);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(const Scaleform::GFx::AS3::RefCountBaseGC* object);
 
-extern const char str_tabChildrenChange[];
 
 // src: PC_PDB_2019 0x142263df0
 void Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer::tabChildrenSet(const Scaleform::GFx::AS3::Value& result, bool value)
@@ -15035,7 +15031,7 @@ void Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer::tabChil
 
     Scaleform::GFx::ASString name;
     Scaleform::GFx::ASStringManager* manager = traits.object->vm->holder->manager;
-    name.node = Scaleform_GFx_ASStringManager_CreateConstStringNode(manager, str_tabChildrenChange, 0x11, 0);
+    name.node = Scaleform_GFx_ASStringManager_CreateConstStringNode(manager, "tabChildrenChange", 0x11, 0);
     ++name.node->RefCount;
 
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event> event;

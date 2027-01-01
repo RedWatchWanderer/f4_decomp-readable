@@ -483,7 +483,6 @@ struct WorldVisitor {
 };
 
 extern Obj BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, BSTSingletonSDMBase_pinstanceS_PlayerControls, BSTSingletonSDMBase_pinstanceS_PipboyManager, BSTSingletonSDMBase_pinstanceS_VATS, BSTSingletonSDMBase_pinstanceS_AnimationObjects, BSTSingletonSDMBase_pinstanceS_ConsoleLog, BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern const char str_Workshop_Budget_Details[], str_References_Scrapped_u_Stored_u[], str_Draws_Before_u_After_u_From_Scrap_Store[], str_Triangles_Before_u_After_u_From_Scrap_St[];
 extern U8 NiSwitchNode_ms_RTTI[];
 inline Obj magicTarget(Obj ref) {
 	return ref ? vcall<0x3e8, Obj>(ref) : 0;
@@ -1190,10 +1189,10 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		U32 drawsAfter = 0, trianglesAfter = 0;
 		Workshop_GetLoadedCounts(&drawsAfter,&trianglesAfter);
 		U32 a = arTask.pTaskDataA[1].uiData, b = arTask.pTaskDataA[2].uiData, c = arTask.pTaskDataA[3].uiData, d = arTask.pTaskDataA[4].uiData;
-		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,str_Workshop_Budget_Details);
-		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,str_References_Scrapped_u_Stored_u,c,d);
-		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,str_Draws_Before_u_After_u_From_Scrap_Store,a,drawsAfter,a-drawsAfter);
-		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,str_Triangles_Before_u_After_u_From_Scrap_St,b,trianglesAfter,b-trianglesAfter);
+		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,"Workshop Budget Details:");
+		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,"\tReferences Scrapped: %u Stored: %u.",c,d);
+		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,"\tDraws: Before: %u After: %u From Scrap/Store Items: %u",a,drawsAfter,a-drawsAfter);
+		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,"\tTriangles: Before: %u After: %u From Scrap/Store Items: %u",b,trianglesAfter,b-trianglesAfter);
 		break;
 	}
 	case 50: {

@@ -498,7 +498,6 @@ extern bool TESObjectBOOK_Read(TESObjectBOOK *self, TESObjectREFR *apActionRef);
 
 extern __declspec(thread) unsigned etMemContextS;
 extern char BookMenu_strBookText[];
-extern char str_empty[];
 extern ExtraTextDisplayData *BookMenu_pTextExtra;
 extern const ExtraDataList *BookMenu_pBookExtraDataList;
 extern TESObjectBOOK *BookMenu_pBookObject;
@@ -531,7 +530,7 @@ void BookMenu::OpenBookMenu(const BSStringT<char, -1, DynamicMemoryManagementPol
                             TESObjectBOOK *apBookObject, NiPoint3 aLocation,
                             const NiMatrix3 &aRotation, float afScale, bool abInWorld) {
     MemoryContext context;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(BookMenu_strBookText, astrBookText.pString ? astrBookText.pString : str_empty, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(BookMenu_strBookText, astrBookText.pString ? astrBookText.pString : "", 0);
     BookMenu_pTextExtra = apExtraDataList ? ExtraDataList_GetTextData(apExtraDataList) : 0;
     BookMenu_pBookExtraDataList = apExtraDataList;
     BookMenu_pBookObject = apBookObject;
@@ -772,14 +771,13 @@ protected:
 };
 
 // The empty string.  src: reasoned
-extern const char str_empty[];
 
 
 // The engine's string.  src: PC_PDB_2019 (class name and layout); member functions src: reasoned (the inlined code)
 template <class C, int N, class Policy>
 class BSStringT {
 public:
-    const C* c_str() const { return pString ? pString : str_empty; }
+    const C* c_str() const { return pString ? pString : ""; }
     __forceinline unsigned int GetLength() const { return sLen == 0xffff ? static_cast<unsigned int>(strlen(pString)) : sLen; }
 
     C* pString;
@@ -799,7 +797,6 @@ extern ExtraTextDisplayData* BookMenu_pTextExtra;
 extern BSStringT<char, -1, DynamicMemoryManagementPol> BookMenu_strBookText;
 
 // The movie's function that shows the text ("SetBookText").  src: reasoned
-extern const char str_SetBookText[];
 
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {
@@ -844,7 +841,7 @@ void BookMenu::SetBookText()
     PrepareBookText(text, length);
     if (uiMovie) {
         Scaleform::GFx::Value params[2] = { Scaleform::GFx::Value(text), Scaleform::GFx::Value(bNote) };
-        menuObj.Invoke(str_SetBookText, 0, params, 2);
+        menuObj.Invoke("SetBookText", 0, params, 2);
         bBookInitialized = true;
     }
     MemoryManager::GetSingleton().Deallocate(text, false);

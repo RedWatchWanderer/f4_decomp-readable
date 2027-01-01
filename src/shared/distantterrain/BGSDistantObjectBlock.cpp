@@ -4743,8 +4743,6 @@ struct Reporter {
     uint32_t limit;         // +0x18c
 };
 
-extern "C" const char str_4u_s_02f[];
-extern "C" const char str_unnamed_node[];
 extern const char* BSFixedString_QString(void* nameData);
 extern void NiBinaryStream_PutS(void* sink, void* text);
 extern int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
@@ -4755,7 +4753,7 @@ int BGSBtoDB_OutputModelInfoFunctor_operator_call(Reporter* self, void* unused, 
     if (node) _InterlockedIncrement((long*)&node->refCount);
     if (node->refCount > self->limit) {
         const char* name = BSFixedString_QString(node->nameData);
-        FormatTextBuffer(self->text, 0x184, str_4u_s_02f, node->refCount, name ? name : str_unnamed_node, (double)node->weight);
+        FormatTextBuffer(self->text, 0x184, "\t%4u\t%s\t%.02f\r\n", node->refCount, name ? name : "unnamed node", (double)node->weight);
         if (self->sink) NiBinaryStream_PutS(self->sink, self->text);
     }
     uint32_t n = _InterlockedDecrement((long*)&node->refCount);

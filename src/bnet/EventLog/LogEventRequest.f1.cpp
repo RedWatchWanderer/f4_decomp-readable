@@ -158,7 +158,6 @@ struct Telemetry {
 };
 
 extern Telemetry* bnet_g_bnet;
-extern const char str_empty[];   // ""
 
 void bnet_BaseHttpRequest_AddBNETKey(bnet::EventLog::LogEventRequest* apRequest);                                          // sets the request up
 void bnet_BaseHttpRequest_AddContentType(bnet::EventLog::LogEventRequest* apRequest, const char* apContentType);               // sets the content type
@@ -183,7 +182,7 @@ LocalDynFixedString BuildCollectLogDataPath(const char* apPrefix, const char* ap
 bnet::EventLog::LogEventRequest::LogEventRequest(const void* apContext, unsigned __int64 auiProductId, unsigned __int64 auiPathArg,
     unsigned __int64 auiEventType, unsigned __int64 auiReason, unsigned __int64 auiTime, const char* apPersistentUuid,
     const char* apBuid, const CbBase& arCallback)
-    : HttpRequest<Callback<bnet_std::void_t, HttpResponseInfo> >(14, apContext, str_empty, 1, arCallback, false)
+    : HttpRequest<Callback<bnet_std::void_t, HttpResponseInfo> >(14, apContext, "", 1, arCallback, false)
 {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");

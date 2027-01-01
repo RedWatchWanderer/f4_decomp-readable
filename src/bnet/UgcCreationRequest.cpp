@@ -10,7 +10,6 @@ extern const void *bnet_UgcCreationRequest_ENDPOINT;
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[], str_Endpoint_recommends_at_least_one_platfor[];
 extern void bnet_Logger_Log_bnet_BdkMemoryLogT(int logLevel, char const *format, ...);
 extern char const *bnet_PlatformEnumToString(int platform);
 extern int bnet_GetCurrentPlatform();
@@ -117,7 +116,7 @@ public:
     void Append(const char *text) {
         if (!text) {
             if (LogWarnings())
-                bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+                bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
             return;
         }
         bnet_impl_detail_FixedString_Append_4096_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
@@ -217,7 +216,7 @@ UgcCreationRequest::UgcCreationRequest(const User &user, const GlobalInfo &conte
         bnet_impl_JsonBuilder_ArrayBegin_char(&json, "platforms");
         bnet_impl_JsonBuilder_Push_char(&json, bnet_PlatformEnumToString(bnet_GetCurrentPlatform()));
         if (LogWarnings())
-            bnet_Logger_Log_bnet_UgcLogT(4, str_Endpoint_recommends_at_least_one_platfor);
+            bnet_Logger_Log_bnet_UgcLogT(4, "Endpoint recommends at least one platform should be specified in UGC Create");
     }
     bnet_impl_JsonBuilder_ArrayEnd(&json);
     if (info.m_requiredMods.m_size) {
@@ -466,13 +465,6 @@ uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 Unknown_Result bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcCreationResult(Unknown_Callback** appCallback);
 
 // The reply's element names and their "not found" messages.
-extern const char str_platform_response[];
-extern const char str_platform_response_not_found_in_Json[];
-extern const char str_entitlement_id[];
-extern const char str_entitlement_id_not_found_in_Json[];
-extern const char str_document_id[];
-extern const char str_document_id_not_found_in_Json[];
-extern const char str_author[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -506,24 +498,24 @@ Unknown_Result ReqHandler::bnet_UgcCreationRequest_ApplyResponse(HttpResp* apRes
         return MakeResult(uiResult);
     }
     const bnet::ElementNode* pResponse;
-    if (apResp->bnet_HttpResponse_GetData()->GetNode(str_platform_response, &pResponse) != bnet::ElementNode::kOK) {
-        SetError(str_platform_response_not_found_in_Json);
+    if (apResp->bnet_HttpResponse_GetData()->GetNode("platform.response", &pResponse) != bnet::ElementNode::kOK) {
+        SetError("\"platform.response\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     int iEntitlement;
-    if (pResponse->GetInteger(str_entitlement_id, &iEntitlement) != bnet::ElementNode::kOK) {
-        SetError(str_entitlement_id_not_found_in_Json);
+    if (pResponse->GetInteger("entitlement_id", &iEntitlement) != bnet::ElementNode::kOK) {
+        SetError("\"entitlement_id\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     bnet::StringRef kDocument;
-    if (pResponse->GetString(str_document_id, &kDocument) != bnet::ElementNode::kOK) {
-        SetError(str_document_id_not_found_in_Json);
+    if (pResponse->GetString("document_id", &kDocument) != bnet::ElementNode::kOK) {
+        SetError("\"document_id\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     bnet::UserProfile kAuthor;
     {
         const bnet::ElementNode* pAuthor;
-        if (pResponse->GetNode(str_author, &pAuthor) == bnet::ElementNode::kOK) {
+        if (pResponse->GetNode("author", &pAuthor) == bnet::ElementNode::kOK) {
             bnet::BNetError eError;
             Unknown_ErrorText kErrorText;
             bnet_UgcConverter_ConvertCreationClubAuthorData(pAuthor, &kAuthor, &eError, &kErrorText);

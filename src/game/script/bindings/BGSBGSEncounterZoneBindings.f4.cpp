@@ -225,14 +225,10 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-extern const char str_EncounterZone[];
-extern const char str_CountActors[];
 void GameScript_mem_EncounterZone_CountActors();
 void* __fastcall BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(void* obj, const char* fnName, const char* clsName, void (*cb)(), void* vmHolder);
-extern const char str_GetActors[];
 void GameScript_mem_EncounterZone_GetActors();
 void* __fastcall BSScript_NativeFunction2_ctor_BGSEncounterZone(void* obj, const char* fnName, const char* clsName, void (*cb)(), void* vmHolder);
-extern const char str_Reset[];
 extern void* BSScript_NativeFunction0_BGSEncounterZone_void_vftable[];
 void GameScript_mem_EncounterZone_Reset();
 void __fastcall BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* obj, const char* fnName, const char* clsName, bool isStatic, uint32_t numParams);
@@ -286,7 +282,7 @@ void BindBGSEncounterZoneToScript(VMHolder* holder) {
     }
     NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
     if (obj0) {
-        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(obj0, str_CountActors, str_EncounterZone, &GameScript_mem_EncounterZone_CountActors, holder));
+        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(obj0, "CountActors", "EncounterZone", &GameScript_mem_EncounterZone_CountActors, holder));
     } else {
         obj0 = 0;
     }
@@ -296,7 +292,7 @@ void BindBGSEncounterZoneToScript(VMHolder* holder) {
     }
     NativeFn* obj1 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
     if (obj1) {
-        obj1 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_ctor_BGSEncounterZone(obj1, str_GetActors, str_EncounterZone, &GameScript_mem_EncounterZone_GetActors, holder));
+        obj1 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_ctor_BGSEncounterZone(obj1, "GetActors", "EncounterZone", &GameScript_mem_EncounterZone_GetActors, holder));
     } else {
         obj1 = 0;
     }
@@ -306,7 +302,7 @@ void BindBGSEncounterZoneToScript(VMHolder* holder) {
     }
     NativeFn* obj2 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
     if (obj2) {
-        BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(obj2, str_Reset, str_EncounterZone, false, 0);
+        BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(obj2, "Reset", "EncounterZone", false, 0);
         obj2->vtbl = BSScript_NativeFunction0_BGSEncounterZone_void_vftable;
         obj2->cb = &GameScript_mem_EncounterZone_Reset;
         union { uint64_t raw; uint32_t lo; } ti;

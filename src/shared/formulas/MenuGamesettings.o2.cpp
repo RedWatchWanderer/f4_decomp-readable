@@ -350,7 +350,6 @@ void init_HardcoreIconColorKeywordRed_DO()
 namespace ns_init_HardcoreIconColorKeywordYellow_DO {
 struct DefaultObjectDefinition;
 extern DefaultObjectDefinition HardcoreIconColorKeywordYellow_DO;
-extern const char str_Keyword_that_marks_the_active_effect_ico[];
 extern void atexit_HardcoreIconColorKeywordYellow_DO();
 
 void BGSDefaultObject_ctor(DefaultObjectDefinition* definition, const char* key, uint8_t formType, const char* description);
@@ -358,7 +357,7 @@ int atexit_atonexit(void (*cleanup)());
 
 int init_HardcoreIconColorKeywordYellow_DO()
 {
-    BGSDefaultObject_ctor(&HardcoreIconColorKeywordYellow_DO, "HardcoreIconColorKeywordYellow_DO", 4, str_Keyword_that_marks_the_active_effect_ico);
+    BGSDefaultObject_ctor(&HardcoreIconColorKeywordYellow_DO, "HardcoreIconColorKeywordYellow_DO", 4, "Keyword that marks the active effect icon on the hud should be yellow.");
     return atexit_atonexit(atexit_HardcoreIconColorKeywordYellow_DO);
 }
 }   // namespace ns_init_HardcoreIconColorKeywordYellow_DO
@@ -809,7 +808,6 @@ namespace ns_init_KeywordBottlecapMine_DO {
 struct BGSDefaultObject;
 
 extern BGSDefaultObject KeywordBottlecapMine_DO;
-extern const char str_This_keyword_is_used_to_identify_any_bot[];
 
 void BGSDefaultObject_ctor(BGSDefaultObject* object, const char* name, uint8_t formType, const char* description);
 int atexit_atonexit(void (*function)());
@@ -818,7 +816,7 @@ void atexit_KeywordBottlecapMine_DO();
 // Dynamic initializer: registers the "KeywordBottlecapMine_DO" keyword slot and its release at exit.
 void init_KeywordBottlecapMine_DO()
 {
-    BGSDefaultObject_ctor(&KeywordBottlecapMine_DO, "KeywordBottlecapMine_DO", 4, str_This_keyword_is_used_to_identify_any_bot);
+    BGSDefaultObject_ctor(&KeywordBottlecapMine_DO, "KeywordBottlecapMine_DO", 4, "This keyword is used to identify any bottlecap mine weapons.");
     atexit_atonexit(atexit_KeywordBottlecapMine_DO);
 }
 }   // namespace ns_init_KeywordBottlecapMine_DO
@@ -852,8 +850,6 @@ void init_KeywordCryoGrenade_DO()
 // @f4 0x142a3d320  shared/formulas/MenuGamesettings.cpp:1045
 namespace ns_init_KeywordCryoMine_DO {
 extern unsigned char KeywordCryoMine_DO[]; // src: PDB 1.10.155 (KeywordCryoMine_DO)
-extern const char str_KeywordCryoMine_DO[];    // "KeywordCryoMine_DO"
-extern const char str_This_keyword_is_used_to_identify_any_cry[];    // "This keyword is used to identify any cryo mine weapons."
 
 void BGSDefaultObject_ctor(void* obj, const char* name, unsigned char type, const char* description); // src: PDB 1.10.155 (BGSDefaultObject::BGSDefaultObject)
 __int64 atexit_atonexit(__int64 func); // src: PDB 1.10.155 (atexit)
@@ -862,7 +858,7 @@ void atexit_KeywordCryoMine_DO(void); // src: PDB 1.10.155 (dynamic atexit destr
 // dynamic initializer for 'KeywordCryoMine_DO'  // src: PDB 1.10.155
 __int64 init_KeywordCryoMine_DO()
 {
-    BGSDefaultObject_ctor(&KeywordCryoMine_DO, str_KeywordCryoMine_DO, 4, str_This_keyword_is_used_to_identify_any_cry);
+    BGSDefaultObject_ctor(&KeywordCryoMine_DO, "KeywordCryoMine_DO", 4, "This keyword is used to identify any cryo mine weapons.");
     return atexit_atonexit((__int64)atexit_KeywordCryoMine_DO);
 }
 }   // namespace ns_init_KeywordCryoMine_DO
@@ -1001,7 +997,6 @@ namespace ns_init_KeywordLaserMusket_DO {
 struct DefaultObjectDefinition;
 
 extern DefaultObjectDefinition KeywordLaserMusket_DO;
-extern const char str_This_keyword_is_used_to_identify_any_las[];
 
 void BGSDefaultObject_ctor(DefaultObjectDefinition* definition, const char* key,
                    uint8_t formType, const char* description);
@@ -1010,7 +1005,7 @@ int atexit_atonexit(void (*cleanup)());
 
 int init_KeywordLaserMusket_DO()
 {
-    BGSDefaultObject_ctor(&KeywordLaserMusket_DO, "KeywordLaserMusket_DO", 4, str_This_keyword_is_used_to_identify_any_las);
+    BGSDefaultObject_ctor(&KeywordLaserMusket_DO, "KeywordLaserMusket_DO", 4, "This keyword is used to identify any laser musket weapons.");
     return atexit_atonexit(atexit_KeywordLaserMusket_DO);
 }
 }   // namespace ns_init_KeywordLaserMusket_DO
@@ -1416,8 +1411,6 @@ void init_PerkImmuneCold()
 // @f4 0x142a3dd20  shared/formulas/MenuGamesettings.cpp:1054
 namespace ns_init_PerkImmuneFire {
 extern unsigned char PerkImmuneFire[]; // src: PDB 1.10.155 (PerkImmuneFire_DO)
-extern const char str_PerkImmuneFire_DO[];    // "PerkImmuneFire_DO"
-extern const char str_Perk_indicating_an_actor_is_immune_to_fi[];    // "Perk indicating an actor is immune to fire."
 
 void BGSDefaultObject_ctor(void* obj, const char* name, unsigned char type, const char* description); // src: PDB 1.10.155 (BGSDefaultObject::BGSDefaultObject)
 __int64 atexit_atonexit(__int64 func); // src: PDB 1.10.155 (atexit)
@@ -1426,7 +1419,7 @@ void atexit_PerkImmuneFire(void);            // src: PDB 1.10.155 (dynamic atexi
 // dynamic initializer for 'PerkImmuneFire'  // src: PDB 1.10.155
 __int64 init_PerkImmuneFire()
 {
-    BGSDefaultObject_ctor(&PerkImmuneFire, str_PerkImmuneFire_DO, 0x5f, str_Perk_indicating_an_actor_is_immune_to_fi);
+    BGSDefaultObject_ctor(&PerkImmuneFire, "PerkImmuneFire_DO", 0x5f, "Perk indicating an actor is immune to fire.");
     return atexit_atonexit((__int64)atexit_PerkImmuneFire);
 }
 }   // namespace ns_init_PerkImmuneFire
@@ -1796,13 +1789,12 @@ void BGSDefaultObject_ctor(void* self, const char* name, unsigned char delimiter
 void atexit_atonexit(void* target);
 
 extern unsigned char RobotWorkBench_ModRaceChangeList;
-extern unsigned char str_List_of_lists_of_mods_correspond_to_race;
 extern unsigned char atexit_RobotWorkBench_ModRaceChangeList;
 
 // Registers the RobotWorkBench_ModRaceChangeList handler: parses the entry name with the
 // caret delimiter into the parse result, then initializes the registration target.
 void init_RobotWorkBench_ModRaceChangeList() {
-    BGSDefaultObject_ctor(&RobotWorkBench_ModRaceChangeList, "RobotWorkBench_ModRaceChangeList", '^', &str_List_of_lists_of_mods_correspond_to_race);
+    BGSDefaultObject_ctor(&RobotWorkBench_ModRaceChangeList, "RobotWorkBench_ModRaceChangeList", '^', "List of lists of mods correspond to races held in RobotWorkBench_RaceChangeList.");
     atexit_atonexit(&atexit_RobotWorkBench_ModRaceChangeList);
 }
 }   // namespace ns_init_RobotWorkBench_ModRaceChangeList
@@ -2057,14 +2049,13 @@ void init_VATSMysteriousStrangerPerk()
 
 // @f4 0x142a3e8a0  shared/formulas/MenuGamesettings.cpp:569
 extern char VATSMysteriousStrangerSoundCategorySnapshot;
-extern char str_Sound_category_snapshot_applied_when_Mys;
 extern char atexit_VATSMysteriousStrangerSoundCategorySnapshot;
 void BGSDefaultObject_ctor(void *, const char *, unsigned char, void *);
 void atexit_atonexit(void *);
 
 void init_VATSMysteriousStrangerSoundCategorySnapshot()
 {
-    BGSDefaultObject_ctor(&VATSMysteriousStrangerSoundCategorySnapshot, "VATSMysteriousStrangerSoundCategorySnapshot", 0x98, &str_Sound_category_snapshot_applied_when_Mys);
+    BGSDefaultObject_ctor(&VATSMysteriousStrangerSoundCategorySnapshot, "VATSMysteriousStrangerSoundCategorySnapshot", 0x98, "Sound category snapshot applied when Mysterious Stranger appears.");
     atexit_atonexit(&atexit_VATSMysteriousStrangerSoundCategorySnapshot);
 }
 

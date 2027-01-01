@@ -784,7 +784,6 @@ struct Object
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 Object* BGSMaterialType_GetMaterialFromID(void*, void*);
 void* BSFixedString_ctor_char(void*, void*);
@@ -805,7 +804,7 @@ bool BGSMaterialType_GetMaterialName(void* auiMaterialCRC, void* arMaterialName)
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
         value4 = BSFixedString_QEmptyString_empty;

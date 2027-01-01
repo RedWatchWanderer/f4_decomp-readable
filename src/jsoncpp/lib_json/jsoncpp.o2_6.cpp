@@ -258,8 +258,6 @@ uint64_t* std_stack_Json_Value_std_deque_Json_Value_std_allocator_Json_Value_top
 
 // @f4 0x1414a0f20  jsoncpp/src/lib_json/jsoncpp.cpp:4959
 namespace ns_Json_BuiltStyledStreamWriter_unindent {
-extern const char str_src_lib_json_jsoncpp_cpp[];
-extern const char str_indentString_size_indentat[];
 extern "C" __declspec(dllimport) void __cdecl _wassert(const wchar_t* msg, const wchar_t* file, unsigned line);
 
 struct String140262570
@@ -300,7 +298,7 @@ struct BuiltStyledStreamWriter
 void BuiltStyledStreamWriter::unindent()
 {
     if (!(indentString_.size >= indentation___Mysize))
-        _wassert((const wchar_t*)str_indentString_size_indentat, (const wchar_t*)str_src_lib_json_jsoncpp_cpp, 0x1360);
+        _wassert(L"indentString_.size() >= indentation_.size()", L"src\\lib_json\\jsoncpp.cpp", 0x1360);
     indentString_.Resize(indentString_.size - indentation___Mysize, 0);
 }
 }   // namespace ns_Json_BuiltStyledStreamWriter_unindent
@@ -310,8 +308,6 @@ namespace ns_Json_StyledStreamWriter_unindent {
 // src: PC_PDB_2019 0x1414a0f90
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledStreamWriter::unindent)
 
-extern wchar_t str_src_lib_json_jsoncpp_cpp[];
-extern wchar_t str_indentString_size_indentat[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -328,7 +324,7 @@ private:
 };
 
 void StyledStreamWriter::unindent() {
-  if (!(indentString_.size() >= indentation_.size())) imp_wassert(str_indentString_size_indentat, str_src_lib_json_jsoncpp_cpp, 4680);
+  if (!(indentString_.size() >= indentation_.size())) imp_wassert(L"indentString_.size() >= indentation_.size()", L"src\\lib_json\\jsoncpp.cpp", 4680);
   indentString_.resize(indentString_.size() - indentation_.size());
 }
 }

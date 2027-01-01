@@ -82,7 +82,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSComponentBindings()
 
 // @f4 0x142add810  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSComponentBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSComponentBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -90,7 +89,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSComponentBindi
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSComponentBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSComponentBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSComponentBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSComponentBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSComponentBindings

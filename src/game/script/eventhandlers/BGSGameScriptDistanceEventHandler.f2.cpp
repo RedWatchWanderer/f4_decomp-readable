@@ -81,11 +81,6 @@ bool GameScript::Internal::DistanceEventData::Update(BSScript::IObjectHandlePoli
 
 // @f4 0x14147b960  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:263
 namespace ns_GameScript_Internal_DistanceEventData_ConvertToLogMessage {
-extern const unsigned char str_empty[];
-extern const char str_nullptr[];
-extern const char str_less_than[];
-extern const char str_greater_than[];
-extern const char str_s_Source_s_Target_s_Distance_s_f_units[];
 
 class BSFixedString {  // src: PDB 1.10.155
 public:
@@ -161,7 +156,7 @@ void GameScript::Internal::DistanceEventData::ConvertToLogMessage(
     if (pPtr != nullptr)
         BSScript_Object_CastToString(pPtr, sobjectName, 0x400, false);
     else
-        strcpy_s(sobjectName, 0x400, str_nullptr);
+        strcpy_s(sobjectName, 0x400, "<nullptr>");
 
     BSFixedString sobjString1;
     BSFixedString sobjString2;
@@ -177,12 +172,12 @@ void GameScript::Internal::DistanceEventData::ConvertToLogMessage(
 
     const char* v8 = sobjString2.QString();
     const char* v9 = sobjString1.QString();
-    const char* v10 = (this->eEventType == 0) ? str_less_than : str_greater_than;
+    const char* v10 = (this->eEventType == 0) ? "less than" : "greater than";
 
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&smessageBuffer, str_s_Source_s_Target_s_Distance_s_f_units, sobjectName, v9, v8, v10,
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&smessageBuffer, "\t%s Source: %s Target: %s Distance: %s %f units", sobjectName, v9, v8, v10,
                   (double)fDistV);
 
-    arsMessage = (smessageBuffer.pString != nullptr) ? smessageBuffer.pString : (const char*)str_empty;
+    arsMessage = (smessageBuffer.pString != nullptr) ? smessageBuffer.pString : "";
     smessageBuffer.pString = nullptr;
 }
 }   // namespace ns_GameScript_Internal_DistanceEventData_ConvertToLogMessage

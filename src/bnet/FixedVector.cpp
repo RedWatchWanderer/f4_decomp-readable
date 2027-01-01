@@ -550,7 +550,6 @@ struct CallbackQueue
     CallbackItem items[1];
 };
 
-extern char str_vector_T_too_long;
 extern void (*imp_Xlength_error_std_YAXPEBD_Z)(const char*);
 
 void std_vector_Reallocate_Job(CallbackQueue* queue, uint64_t size);
@@ -563,7 +562,7 @@ void bnet_impl_FixedVector_CopyStaticToDynamic_UniquePtr(CallbackQueue* queue, u
     {
         if (size > 0x0fffffffffffffffULL)
         {
-            imp_Xlength_error_std_YAXPEBD_Z(&str_vector_T_too_long);
+            imp_Xlength_error_std_YAXPEBD_Z("vector<T> too long");
             __assume(0);
         }
         std_vector_Reallocate_Job(queue, size);
@@ -1073,7 +1072,6 @@ void bnet_impl_FixedVector_CopyStaticToDynamic_BNetErrorResult(EntryBatch* batch
 
 // @f4 0x1425f3d80
 namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_4_1 {
-extern const char str_vector_T_too_long[];  // "vector<T> too long"
 
 namespace std
 {
@@ -1099,7 +1097,7 @@ void bnet_impl_FixedVector_CopyStaticToDynamic_4_1(FixedVectorU64* self, size_t 
     if ((size_t)(self->storageEnd - self->first) < n)
     {
         if (n > 0x1FFFFFFFFFFFFFFFULL)
-            std::_Xlength_error(str_vector_T_too_long);
+            std::_Xlength_error("vector<T> too long");
         std_vector_Reallocate_bnet(self, n);
     }
 
@@ -1762,7 +1760,6 @@ struct FixedVectorStorage
     void bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(unsigned __int64 requestedSize);
 };
 
-extern const char str_vector_T_too_long[];
 namespace std
 {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
@@ -1779,7 +1776,7 @@ void FixedVectorStorage::bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(unsig
     if (static_cast<unsigned __int64>(vector->end - vector->first) < requestedSize)
     {
         if (requestedSize > 0x1FFFFFFFFFFFFFFFULL)
-            std::_Xlength_error(str_vector_T_too_long);
+            std::_Xlength_error("vector<T> too long");
         std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Reallocate();
     }
 
@@ -4365,7 +4362,6 @@ void SmallVector::bnet_impl_FixedVector_push_back_JsonSubString_40(const Element
 
 // @f4 0x142630bc0
 namespace ns_bnet_impl_FixedVector_reserve_JsonSubString_40 {
-extern const char str_vector_T_too_long[]; // "vector<T> too long"
 
 namespace std
 {
@@ -4407,7 +4403,7 @@ size_t bnet_impl_FixedVector_reserve_JsonSubString_40(FixedVector* self, size_t 
         {
             if (count > 0x0FFFFFFFFFFFFFFFULL)
             {
-                std::_Xlength_error(str_vector_T_too_long);
+                std::_Xlength_error("vector<T> too long");
                 __debugbreak();
             }
             return std_vector_Reallocate_JsonSubString(self, count);
@@ -7964,7 +7960,6 @@ public:
 extern void* bnet_Logger_s_logFct;          // the log sink, when one is set
 extern int bnet_Logger_s_minSeverity;            // the most severe level that is logged
 extern int bnet_Logger_s_maxDetail;            // the logging threshold
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];   // the library's log category
 
 unsigned __int64 bnet_impl_StringUtil_CodePointLength_char(const char* apText);   // std::char_traits<char>::length
 
@@ -7987,7 +7982,7 @@ public:
     {
         if (!apText) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= bnet::kLoggerSeverity_Error && bnet_Logger_s_maxDetail >= 0)
-                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kLoggerSeverity_Error, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kLoggerSeverity_Error, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         } else {
             Append(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
         }

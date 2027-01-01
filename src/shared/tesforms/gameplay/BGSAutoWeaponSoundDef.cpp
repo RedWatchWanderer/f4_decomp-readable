@@ -315,7 +315,6 @@ namespace BSCRC32 {
 }
 
 extern unsigned uiAutoWeaponSoundDefKey; // uiAutoWeaponSoundDefKey
-extern const char str_BGSAutoWeaponSoundDef[]; // "BGSAutoWeaponSoundDef"
 
 namespace BSResource {
     struct FileID {
@@ -384,7 +383,7 @@ bool BGSAutoWeaponSoundDef::DoResolve(Resolution& arResolution, float afDistance
         return false;
     if (apData) {
         if (!uiAutoWeaponSoundDefKey)
-            BSCRC32::GenerateCRC(uiAutoWeaponSoundDefKey, str_BGSAutoWeaponSoundDef, BSCRC32::PreserveCase, 0);
+            BSCRC32::GenerateCRC(uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", BSCRC32::PreserveCase, 0);
         if (apData->uiTypeID == uiAutoWeaponSoundDefKey && 0 < RateDataA.size) {
             unsigned rate = *static_cast<const unsigned*>(apData->pPayload);
             unsigned index = 0;
@@ -855,7 +854,6 @@ void* BGSAudio_FXContext_ctor(char* apThis, const char* apNameText)
 namespace ns_BSISoundDescriptor_Resolution_ctor {
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" uint8_t BSFixedString_QEmptyString_empty;
-extern "C" const char str_empty[];
 extern "C" uint8_t atexit_BSFixedString_QEmptyString_empty_address;
 
 extern "C" void BSFixedString_ctor_char(void* object, const char* text);
@@ -893,7 +891,7 @@ Resolution* BSISoundDescriptor_Resolution_ctor(Resolution* object)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
     void* value = BSFixedString_QString(&BSFixedString_QEmptyString_empty);

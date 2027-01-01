@@ -1210,7 +1210,6 @@ struct CharacterHandle {
 };
 
 extern "C" {
-extern char str_empty_2[];
 extern HeapObj* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode*);
 void Scaleform_String_ctor_SF_String_2(SFString*);
@@ -1235,7 +1234,7 @@ extern "C" void Scaleform_GFx_CharacterHandle_ChangeName(CharacterHandle* self, 
             VObj* v = (VObj*)((uint32_t*)pparent + off);
             v->GetPath(&tmp);
         }
-        Scaleform_String_AppendString_char(&tmp, str_empty_2, -1);
+        Scaleform_String_AppendString_char(&tmp, ".", -1);
         Scaleform_String_AppendString_char(&tmp, self->str10->data, -1);
 
         SFStringData* d = tmp.GetData();

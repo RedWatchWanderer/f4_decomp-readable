@@ -123,8 +123,6 @@ bool BGShkPhonemeController_Init(BGShkPhonemeController* pThis, ConstructionInfo
 
 // @f4 0x140666940  shared/facegen/BGShkPhonemeController.cpp:185
 namespace ns_BGShkPhonemeController_FindTarget {
-extern const char str_F[];   // "F"
-extern const char str_BSFaceGenNiNodeSkinned[];   // "BSFaceGenNiNodeSkinned"
 
 // NiRefObject.h is layout-only for the reference count; BSFixedString.h has no members yet, so the
 // string handle is declared here with the members this controller uses.
@@ -222,8 +220,8 @@ public:
 // src: PC_PDB_2019 0x140666940
 bool BGShkPhonemeController::FindTarget(const char* apName, NiAVObject* apRoot)
 {
-    if (_stricmp(apName, str_F) == 0)
-        apName = str_BSFaceGenNiNodeSkinned;
+    if (_stricmp(apName, "F") == 0)
+        apName = "BSFaceGenNiNodeSkinned";
 
     // The base looks the name up; a phoneme target has to be a BSFaceGenNiNode to stay attached.
 

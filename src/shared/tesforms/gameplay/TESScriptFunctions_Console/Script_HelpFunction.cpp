@@ -74,7 +74,6 @@ extern SCRIPT_FUNCTION scriptConsole[];
 extern SCRIPT_FUNCTION scriptFunctions_2[];
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern const char str_s[], str_filters_0_all_1_functions_2_settings_3_g[], str_form_type_is_4_characters_and_is_ignored[];
 
 extern const char* BSstristr(const char* apString1, const char* apString2);
 extern ENUM_FORM_ID TESForm_GetFormTypeFromString(const char* apFormTypeString);
@@ -298,7 +297,7 @@ bool Script::HelpFunction(const SCRIPT_PARAMETER* apParameters, const char* apCo
                     if (shortName && strlen(shortName))
                         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s (%s)", func->pFunctionName, shortName);
                     else
-                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_s, func->pFunctionName);
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s", func->pFunctionName);
                 }
             }
         }
@@ -319,7 +318,7 @@ bool Script::HelpFunction(const SCRIPT_PARAMETER* apParameters, const char* apCo
                     if (shortName && strlen(shortName))
                         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s (%s)", func->pFunctionName, shortName);
                     else
-                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_s, func->pFunctionName);
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s", func->pFunctionName);
                 }
             }
         }
@@ -370,8 +369,8 @@ bool Script::HelpFunction(const SCRIPT_PARAMETER* apParameters, const char* apCo
             }
         }
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("usage: help <matchstring> <filter> <form type>");
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_filters_0_all_1_functions_2_settings_3_g);
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_form_type_is_4_characters_and_is_ignored);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("filters: 0-all 1-functions, 2-settings, 3-globals, 4-other forms");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("form type is 4 characters and is ignored unless the filter is 4.");
     }
     return true;
 }

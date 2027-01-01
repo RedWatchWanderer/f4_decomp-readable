@@ -307,7 +307,6 @@ void hkbBehaviorLoadingUtils::saveBehavior(hkbBehaviorGraph* behavior, const cha
 namespace ns_hkbBehaviorLoadingUtils_loadClips {
 class hkClass;
 extern const hkClass hkaAnimationBindingClass;
-extern const char str_Animation_loaded_directly_from_clip_s_an[];
 extern int hkError_messageWarning(int id, const char *description, const char *file, int line);
 
 template <typename V, typename A>
@@ -438,7 +437,7 @@ void hkbBehaviorLoadingUtils::loadClips(const hkbCharacterStringData *stringData
         char assertBuf[512];
         {
           hkErrStream ostr(assertBuf, sizeof(assertBuf));
-          ostr << str_Animation_loaded_directly_from_clip_s_an << animationName << "\"; it will not be automatically unloaded.";
+          ostr << "Animation loaded directly from clip's animationName \"" << animationName << "\"; it will not be automatically unloaded.";
           hkError_messageWarning(0x16d3be86, assertBuf, "Utils\\hkbBehaviorLoadingUtils.cpp", 159);
         }
         hkaAnimation *animation = binding->m_animation;

@@ -64,7 +64,6 @@ extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(int, const char*, const char*
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(const char*);
 extern unsigned char bnet_Ugc_RefreshEntitlementRequest_vftable[];
 
@@ -97,7 +96,7 @@ bnet::Ugc::RefreshEntitlementRequest::RefreshEntitlementRequest(
         if (text == 0)
         {
             if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                bnet_Logger_Log_bnet_BdkMemoryLogT((int)(size_t)text + 4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+                bnet_Logger_Log_bnet_BdkMemoryLogT((int)(size_t)text + 4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         else
         {

@@ -46,11 +46,9 @@ extern "C" {
     int atexit(void (*aFn)());
     extern unsigned int UserEvents_QAccept_local_static_guard;
     extern BSFixedString UserEvents_QAccept_AcceptStr;
-    extern char str_Accept[];
     void atexit_UserEvents_QAccept_AcceptStr();
     extern char nsExamineConfirmMenu_LastResult;
     extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    extern char str_UIMenuCancel[];
 }
 
 inline void* operator new(size_t, void* aWhere) throw() { return aWhere; }
@@ -71,7 +69,7 @@ void ExamineConfirmMenu::HandleEvent(const ButtonEvent* apEvent)
     if (!(flags & 1)) {
         flags |= 1;
         UserEvents_QAccept_local_static_guard = flags;
-        new (&UserEvents_QAccept_AcceptStr) BSFixedString(str_Accept);
+        new (&UserEvents_QAccept_AcceptStr) BSFixedString("Accept");
         atexit(&atexit_UserEvents_QAccept_AcceptStr);
     }
 
@@ -86,7 +84,7 @@ void ExamineConfirmMenu::HandleEvent(const ButtonEvent* apEvent)
     if (menu->QUserEvent()->text != cancel.text)
         return;
 
-    UIUtils::PlayMenuSound(str_UIMenuCancel);
+    UIUtils::PlayMenuSound("UIMenuCancel");
     nsExamineConfirmMenu_LastResult = 0;
     goto done;
 

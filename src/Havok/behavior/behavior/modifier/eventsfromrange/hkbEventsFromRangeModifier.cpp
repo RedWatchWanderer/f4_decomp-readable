@@ -455,8 +455,6 @@ void hkbEventsFromRangeModifier::update(const hkbContext &context, float timeste
 
 // @f4 0x141ed4350  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.cpp:126
 namespace ns_hkbEventsFromRangeModifier_isValid {
-extern const char str_The_first_range_s_upper_bound_must_be_la[];   // error: first upper bound below lower bound
-extern const char str_Each_range_s_upper_bound_must_be_larger[];   // error: upper bounds not increasing
 class hkbCharacter;
 class hkbEventRangeDataArray {
 public:
@@ -490,11 +488,11 @@ bool hkbEventsFromRangeModifier::isValid(const hkbCharacter* character, hkString
         for (int i = 0; i < m_eventRanges->m_size; i++) {
             if (i == 0) {
                 if (m_lowerBound >= m_eventRanges->m_eventData[0].m_upperBound) {
-                    errorString = str_The_first_range_s_upper_bound_must_be_la;
+                    errorString = "The first range's upper bound must be larger than the lower bound.";
                     return false;
                 }
             } else if (m_eventRanges->m_eventData[i].m_upperBound <= m_eventRanges->m_eventData[i - 1].m_upperBound) {
-                errorString = str_Each_range_s_upper_bound_must_be_larger;
+                errorString = "Each range's upper bound must be larger than the previous range's.";
                 return false;
             }
         }

@@ -3951,7 +3951,6 @@ int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 
 
 extern const char* sexName[];
-extern const char str_Meshes_Actors_Character_CharacterAssets_2[];
 
 class TESRace {
 public:
@@ -4020,7 +4019,7 @@ public:
 // src: PC_PDB_2019 0x140606480
 void TESRace::GetFacialBoneRegionsFilename(SEX aeSex, char* apBuffer, unsigned __int64 auiBufferSize) const
 {
-    FormatTextBuffer(apBuffer, auiBufferSize, str_Meshes_Actors_Character_CharacterAssets_2, GetEditorID(), sexName[aeSex]);
+    FormatTextBuffer(apBuffer, auiBufferSize, "Meshes\\Actors\\Character\\CharacterAssets\\%sFacialBoneRegions%s.txt", GetEditorID(), sexName[aeSex]);
 }
 }   // namespace ns_TESRace_GetFacialBoneRegionsFilename
 
@@ -6097,7 +6096,6 @@ struct VtableSlot
 };
 
 extern "C" int BSFixedString_QEmptyString_local_static_guard;
-extern "C" char str_empty;
 extern "C" uint64_t BSFixedString_QEmptyString_empty;
 extern "C" void* atexit_BSFixedString_QEmptyString_empty;
 extern "C" void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -6119,7 +6117,7 @@ uint32_t BSTArray_EquipSlotData_BSTArrayHeapAllocator_Add_BGSEquipSlot(ElementAr
             if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
             {
                 BSFixedString_QEmptyString_local_static_guard |= 1;
-                BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+                BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
                 atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
             }
             element->object = aP0;
@@ -6469,7 +6467,6 @@ void BSTArray_ConstructItems_BGSCharacterMorph(Owner32* owner, uint32_t aiStartI
 // @f4 0x1406098e0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_EquipSlotData_BSTArrayHeapAllocator_ConstructItems_BGSEquipSlot {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern uint8_t atexit_BSFixedString_QEmptyString_empty;
 
 void BSFixedString_ctor_char(void* str, const char* text);
@@ -6500,7 +6497,7 @@ void BSTArray_EquipSlotData_BSTArrayHeapAllocator_ConstructItems_BGSEquipSlot(Sl
             if ((flags & 1) == 0)
             {
                 BSFixedString_QEmptyString_local_static_guard = flags | 1;
-                BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+                BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
                 atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
             }
             slot->unk00 = aP0;
@@ -12134,7 +12131,6 @@ void BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_Clear(int64_t *self
 extern "C" {
 void __fastcall BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 void __fastcall BSScrapArrayAllocator_Deallocate(void* alloc);
-extern const char str_empty[];
 void* __fastcall BSFixedString_operator_shl(void* s, const char* rhs);
 void __fastcall BSFixedString_dtor(void* s);
 }
@@ -12211,7 +12207,7 @@ void ArenaOwner::ResetOwner() {
         BSScrapArrayAllocator_Deallocate(&arr1);
         arr1.size = 0;
     }
-    BSFixedString_operator_shl(&label, str_empty);
+    BSFixedString_operator_shl(&label, "");
     arena.ClearAll();
 }
 
@@ -12736,7 +12732,6 @@ bool BSTScatterTableBase_GetAtImpl_BONE_MODIFIER_MIN_MAX(HashMap* map, const uin
 namespace ns_TESRace_GetFormEditorID {
 class TESRace;
 extern "C" void* BSFixedString_QString(void* self);
-extern "C" uint8_t str_empty;
 
 extern "C" void* TESRace_GetFormEditorID(void* self)
 {
@@ -12745,7 +12740,7 @@ extern "C" void* TESRace_GetFormEditorID(void* self)
     if (result != nullptr) {
         return BSFixedString_QString(sub);
     }
-    return &str_empty;
+    return "";
 }
 }   // namespace ns_TESRace_GetFormEditorID
 

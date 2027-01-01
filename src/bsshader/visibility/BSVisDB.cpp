@@ -735,7 +735,6 @@ struct Localm128
 	char pad00[0x10];
 };
 
-extern char str_vis[];
 unsigned __int64 BSResource_PrepareName(void*, unsigned int, unsigned __int64, void*);
 void BSResource_ID_ctor_char_BSResourceID(void*, unsigned __int64);
 void BSPrecomputedVisibility_BSVisDB_Request_ID(void*, unsigned __int64, unsigned int);
@@ -744,7 +743,7 @@ void BSPrecomputedVisibility_BSVisDB_Request_char(unsigned __int64 apNameText, u
 {
 	Localm128 srcID;
 	Localm118 ctx;
-	unsigned __int64 prepareName = BSResource_PrepareName(&ctx, 0x104, apNameText, str_vis);
+	unsigned __int64 prepareName = BSResource_PrepareName(&ctx, 0x104, apNameText, "vis\\");
 	ctx.u108 = prepareName;
 	BSResource_ID_ctor_char_BSResourceID(&srcID, prepareName);
 	BSPrecomputedVisibility_BSVisDB_Request_ID(&srcID, arResult, (unsigned int)aPriority);
@@ -1104,7 +1103,6 @@ struct Localm128
 	char pad00[0x10];
 };
 
-extern char str_vis[];
 unsigned __int64 BSResource_PrepareName(void*, unsigned int, unsigned __int64, void*);
 void BSResource_ID_ctor_char_BSResourceID(void*, unsigned __int64);
 void BSPrecomputedVisibility_BSVisDB_Demand_ID(void*, unsigned __int64);
@@ -1113,7 +1111,7 @@ void BSPrecomputedVisibility_BSVisDB_Demand_char(unsigned __int64 apNameText, un
 {
 	Localm128 srcID;
 	Localm118 ctx;
-	unsigned __int64 prepareName = BSResource_PrepareName(&ctx, 0x104, apNameText, str_vis);
+	unsigned __int64 prepareName = BSResource_PrepareName(&ctx, 0x104, apNameText, "vis\\");
 	ctx.u108 = prepareName;
 	BSResource_ID_ctor_char_BSResourceID(&srcID, prepareName);
 	BSPrecomputedVisibility_BSVisDB_Demand_ID(&srcID, arResult);

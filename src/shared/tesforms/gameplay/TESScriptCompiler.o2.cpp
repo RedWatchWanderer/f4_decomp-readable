@@ -28,7 +28,6 @@ public:
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern const char str_empty[];
 
 class MemoryManager
 {
@@ -91,7 +90,7 @@ ScriptCompileData::ScriptCompileData()
     bIsPartialScript = false;
     eCompilerIndex = 0;
     pCurrentScript = 0;
-    cScriptName.Set(str_empty, 0);
+    cScriptName.Set("", 0);
     eLastError = 0;
 }
 }   // namespace ns_ScriptCompileData_ctor

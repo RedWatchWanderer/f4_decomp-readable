@@ -386,8 +386,6 @@ extern void (*hkStorageSkinnedMeshShapeTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkStorageSkinnedMeshShapeTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkStorageSkinnedMeshShapeTypeInfo_m_vtable;
 extern unsigned __int64 hkStorageSkinnedMeshShapeTypeInfo_m_size;
-extern char str_hkStorageSkinnedMeshShape[];
-extern char str_hkStorageSkinnedMeshShape_2[];
 void* getVtablehkStorageSkinnedMeshShape();
 void finishLoadedObjecthkStorageSkinnedMeshShape();
 void cleanupLoadedObjecthkStorageSkinnedMeshShape();
@@ -395,8 +393,8 @@ void cleanupLoadedObjecthkStorageSkinnedMeshShape();
 void init_hkStorageSkinnedMeshShapeTypeInfo()
 {
 	void* pResult = getVtablehkStorageSkinnedMeshShape();
-	hkStorageSkinnedMeshShapeTypeInfo = str_hkStorageSkinnedMeshShape;
-	hkStorageSkinnedMeshShapeTypeInfo_m_scopedName = str_hkStorageSkinnedMeshShape_2;
+	hkStorageSkinnedMeshShapeTypeInfo = "hkStorageSkinnedMeshShape";
+	hkStorageSkinnedMeshShapeTypeInfo_m_scopedName = "!hkStorageSkinnedMeshShape";
 	hkStorageSkinnedMeshShapeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkStorageSkinnedMeshShape;
 	hkStorageSkinnedMeshShapeTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkStorageSkinnedMeshShape;
 	hkStorageSkinnedMeshShapeTypeInfo_m_vtable = pResult;

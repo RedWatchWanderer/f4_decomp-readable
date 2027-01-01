@@ -345,7 +345,6 @@ public:
 };
 
 // The action point meter's label.  src: reasoned
-extern const char str_AP[];
 
 // Builds the HUD's action point meter: the meter of the action points with their HUD modes, the segments, the
 // label, the melee-release event and the low sound.
@@ -356,7 +355,7 @@ HUDActionPointMeter::HUDActionPointMeter(const Scaleform::GFx::Value& arFlashObj
       ActionPointSegments_mc(GetMember("ActionPointSegments_mc")),
       SuppressLowAPSoundEffect(false)
 {
-    SetLabel(str_AP, false);
+    SetLabel("$AP", false);
     GetMeleeAttackJustReleasedEventSource()->source.RegisterSink(this);
     lowSoundName = "UIActionPointsLow";
     meterState = 0;

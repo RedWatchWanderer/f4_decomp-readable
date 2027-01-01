@@ -166,8 +166,6 @@ namespace ns_hclLocalRangeConstraintSet_apply {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long slot);
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
-extern const char str_TtLocal_Range_Constraints[];
 
 class hclSimClothInstance;
 class hclClothInstance;
@@ -274,7 +272,7 @@ void hclLocalRangeConstraintSet::apply(hclSimClothInstance* simClothInstance, co
         hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
         if (stream->m_end < stream->m_capacityMinus16) {
             hkMonitorStreamEntry* entry = (hkMonitorStreamEntry*)stream->m_end;
-            entry->m_commandAndMonitor = str_TtLocal_Range_Constraints;
+            entry->m_commandAndMonitor = "TtLocal Range Constraints";
             entry->m_time = (unsigned int)__rdtsc();
             stream->m_end = (char*)(entry + 1);
         }
@@ -320,7 +318,7 @@ void hclLocalRangeConstraintSet::apply(hclSimClothInstance* simClothInstance, co
         }
         if (stream->m_end < stream->m_capacityMinus16) {
             hkMonitorStreamEntry* entry = (hkMonitorStreamEntry*)stream->m_end;
-            entry->m_commandAndMonitor = str_Et;
+            entry->m_commandAndMonitor = "Et";
             entry->m_time = (unsigned int)__rdtsc();
             stream->m_end = (char*)(entry + 1);
         }

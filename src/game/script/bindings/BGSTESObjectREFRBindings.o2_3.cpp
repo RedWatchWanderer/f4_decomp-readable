@@ -2955,7 +2955,6 @@ void init_GameScript_sDropRefFunctorFactory()
 
 // @f4 0x142adc020  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectREFRBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESObjectREFRBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2963,7 +2962,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectREFRBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectREFRBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESObjectREFRBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESObjectREFRBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectREFRBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectREFRBindings
@@ -3181,7 +3180,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectREFRBindings()
 
 // @f4 0x142adc320  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectREFRBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESObjectREFRBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3189,7 +3187,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectREFRBind
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectREFRBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESObjectREFRBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESObjectREFRBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectREFRBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectREFRBindings

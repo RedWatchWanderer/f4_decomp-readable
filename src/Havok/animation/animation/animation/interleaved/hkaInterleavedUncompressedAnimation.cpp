@@ -120,7 +120,6 @@ namespace ns_hkaInterleavedUncompressedAnimation_samplePartialTracks {
 #define g_vectorfConstants g_vectorfConstants_2
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
     struct TimerCommand {
         const char *m_command;
@@ -221,7 +220,7 @@ void hkaInterleavedUncompressedAnimation::samplePartialTracks(float time, unsign
         getDataChunks(frame, delta, data, 3);
         samplePartialWithDataChunks(frame, delta, maxNumTransformTracks, transformTracksOut, maxNumFloatTracks, floatTracksOut, data, 3);
     }
-    stream.timer(str_Et);
+    stream.timer("Et");
 }
 }   // namespace ns_hkaInterleavedUncompressedAnimation_samplePartialTracks
 #pragma pop_macro("g_vectorfConstants")

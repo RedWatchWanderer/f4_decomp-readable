@@ -9,7 +9,6 @@
 // @f4 0x1413d4de0  game/script/bindings/BGSMathBindings.cpp:24
 namespace ns_GameScript_st_Math_acos {
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[16];
-extern unsigned char str_Argument_for_acos_out_of_range_Must_be_b[32];
 extern float RAD_TO_DEG_BGSMathBindings;
 
 void BSScript_ICachedErrorMessage_ctor(void*) throw();
@@ -34,7 +33,7 @@ float GameScript_st_Math_acos(void* apVM, unsigned int auiStackID, void* __forma
         FixedString str;
         BSScript_ICachedErrorMessage_ctor(&err);
         err.mVtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        err.mMsg = str_Argument_for_acos_out_of_range_Must_be_b;
+        err.mMsg = "Argument for acos out of range. Must be between -1 and 1";
         BSFixedString_ctor(&str);
         ((BSScript::IVirtualMachine *)apVM)->PostCachedErrorToLogger(*(const BSScript::ICachedErrorMessage *)&err, auiStackID, (BSScript::ErrorLogger::Severity)2);
         BSFixedString_dtor(&str);

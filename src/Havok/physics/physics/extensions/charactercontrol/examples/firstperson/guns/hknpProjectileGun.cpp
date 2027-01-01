@@ -328,7 +328,6 @@ void hknpGunProjectile_destroyBody(hknpGunProjectile* apArg1)
 // @f4 0x141f8cad0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:141
 namespace ns_hknpProjectileGun_ctor_hknpWorld {
 extern const void* const hknpProjectileGun_vftable[];
-extern const char str_ProjectileGun[];
 
 void hknpFirstPersonGun_ctor(void* object);
 void* hknpWorld_getEventSignal(void* context, uint32_t index);
@@ -375,7 +374,7 @@ hknpProjectileGun::hknpProjectileGun(hknpWorld* npWorld)
     (&m_projectiles.size)[0] = 0;
     m_npWorld = npWorld;
     void* signal = hknpWorld_getEventSignal(npWorld, hknpEventType::CONTACT_IMPULSE);
-    hkSignal2_subscribe_hknpProjectileGun(signal, this, hknpProjectileGun_onContactImpulseEvent, str_ProjectileGun);
+    hkSignal2_subscribe_hknpProjectileGun(signal, this, hknpProjectileGun_onContactImpulseEvent, "ProjectileGun");
 }
 }   // namespace ns_hknpProjectileGun_ctor_hknpWorld
 

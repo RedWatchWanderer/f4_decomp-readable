@@ -17,7 +17,6 @@ namespace ns_hclSimulateOperator_notifyPreExecution {
 #define g_vectorfConstants g_vectorfConstants_2
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 class hkMonitorStream {
   struct TimerCommand {
@@ -90,7 +89,7 @@ public:
         if (damping >= 1.0f) m_effectiveGlobalDampingInv = 0.0f;
         else if (damping == 0.0f) m_effectiveGlobalDampingInv = 1.0f;
         else m_effectiveGlobalDampingInv = powf(1.0f - damping, step);
-        hkMonitorStream::getInstance().timer(str_Et);
+        hkMonitorStream::getInstance().timer("Et");
     }
     static __forceinline void collect(const Actions& actions, Actions& active) {
         for (int i = 0; i < actions.getSize(); ++i)
@@ -163,7 +162,7 @@ void hclSimulateOperator::notifyPreExecution(const hclOperatorExecutionData& dat
                 sim->m_particlePositionsPrevious[i] = updated;
             }
             sim->m_lastTimeStepUsed = step;
-            hkMonitorStream::getInstance().timer(str_Et);
+            hkMonitorStream::getInstance().timer("Et");
             sim->updateDamping(step);
         }
     }
@@ -210,7 +209,6 @@ public:
 // hkMonitorStream::m_instance: the thread's monitor stream
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream_m_instance;
 
-extern const char str_Et[];   // "Et": the timer-end command
 extern const float real_3f800000;    // 1.0f
 
 // The particle state of a cloth simulation (reduced).
@@ -252,7 +250,7 @@ void updateParticlesTimeStep(ClothSimulationState* simClothInstance, float newTi
     }
     simClothInstance->m_lastTimeStep = newTimeStep;
 
-    timerBegin(str_Et);
+    timerBegin("Et");
 }
 }   // namespace ns_updateParticlesTimeStep
 

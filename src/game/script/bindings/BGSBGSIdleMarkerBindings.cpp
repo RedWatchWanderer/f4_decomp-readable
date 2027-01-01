@@ -32,7 +32,6 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSBGSIdleMarkerBindings()
 
 // @f4 0x142ad2090  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSIdleMarkerBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSIdleMarkerBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -40,7 +39,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSIdleMarkerBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSIdleMarkerBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSIdleMarkerBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSIdleMarkerBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSIdleMarkerBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSIdleMarkerBindings
@@ -77,7 +76,6 @@ int init_BSScript_Constants_sStateVarNameC_BGSBGSIdleMarkerBindings()
 
 // @f4 0x142ad2120  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSIdleMarkerBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSIdleMarkerBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -85,7 +83,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSIdleMarkerBind
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSIdleMarkerBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSIdleMarkerBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSIdleMarkerBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSIdleMarkerBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSIdleMarkerBindings

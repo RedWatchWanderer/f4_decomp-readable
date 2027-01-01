@@ -1114,7 +1114,6 @@ namespace ns_BSTOptional_MultiActivateManager_ButtonInfo_Create {
 // addr: 0x140aa18e0
 // src: reasoned name, PC_PDB_2019 0x140aa18e0
 
-extern "C" char str_empty[];
 extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void* apString, const char* apText, unsigned __int64 auiLength);
 
 
@@ -1141,7 +1140,7 @@ void BSTOptional_MultiActivateManager_ButtonInfo_Create(BSTOptional* self, const
         pInfo->pString = 0;
         pInfo->uiLength = 0;
         pInfo->uiCapacity = 0;
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(pInfo, arValue.pString ? arValue.pString : str_empty, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(pInfo, arValue.pString ? arValue.pString : "", 0);
         pInfo->pObject = arValue.pObject;
         if (arValue.pObject)
             _InterlockedIncrement(&arValue.pObject->refCount);

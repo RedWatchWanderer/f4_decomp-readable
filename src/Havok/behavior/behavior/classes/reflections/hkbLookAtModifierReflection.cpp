@@ -65,8 +65,6 @@ extern void (*hkbLookAtModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbLookAtModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbLookAtModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbLookAtModifierTypeInfo_m_size;
-extern char str_hkbLookAtModifier[];
-extern char str_hkbLookAtModifier_2[];
 void* getVtablehkbLookAtModifier();
 void finishLoadedObjecthkbLookAtModifier();
 void cleanupLoadedObjecthkbLookAtModifier();
@@ -74,8 +72,8 @@ void cleanupLoadedObjecthkbLookAtModifier();
 void init_hkbLookAtModifierTypeInfo()
 {
 	void* pResult = getVtablehkbLookAtModifier();
-	hkbLookAtModifierTypeInfo = str_hkbLookAtModifier;
-	hkbLookAtModifierTypeInfo_m_scopedName = str_hkbLookAtModifier_2;
+	hkbLookAtModifierTypeInfo = "hkbLookAtModifier";
+	hkbLookAtModifierTypeInfo_m_scopedName = "!hkbLookAtModifier";
 	hkbLookAtModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbLookAtModifier;
 	hkbLookAtModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbLookAtModifier;
 	hkbLookAtModifierTypeInfo_m_vtable = pResult;

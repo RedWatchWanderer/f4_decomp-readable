@@ -141,7 +141,6 @@ typedef BSTDerivedCreator<BGSProcedureSay, IProcedure>          ProcedureSayCrea
 
 extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
-extern "C" const char    str_Say[];
 extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes;
 extern "C" uint64_t      autoRegBGSProcedureSay;
 extern "C" uint32_t      S14_BGSProcedureSay;
@@ -165,7 +164,7 @@ public:
 
 void RegisterProcedureSayFactory() // src: RTTI
 {
-    BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes.Assign( str_Say );
+    BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes.Assign( "Say" );
 
     if ( ( S14_BGSProcedureSay & 1 ) == 0 )
     {

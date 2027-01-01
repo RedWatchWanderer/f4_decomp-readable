@@ -392,7 +392,6 @@ struct hkbVariableBindingSet
 
 extern "C"
 {
-extern const char str_hkb_RoleAttribute[]; // "hkb.RoleAttribute"
 // findMemberByPath writes a full hkClassMember::Type enum. Only the
 // destination in Binding is packed into one byte.
 typedef int MemberTypeOut;
@@ -434,7 +433,7 @@ void hkbVariableBindingSet::initMemberOffsetsInternal(Binding& binding, hkbBinda
     binding.m_memberType = type;
     binding.m_flags = 0;
 
-    const hkVariant* attribute = hkClassMember_getAttribute(classMember, str_hkb_RoleAttribute);
+    const hkVariant* attribute = hkClassMember_getAttribute(classMember, "hkb.RoleAttribute");
     if (attribute != nullptr && (attribute->m_object[2] & 0x10) != 0)
     {
         binding.m_flags = 1;

@@ -2134,7 +2134,6 @@ void* GetIndexedValue(TableHolder* self)
 
 // @f4 0x140c54070  game/magic/ActorMagicCaster.cpp:1529
 namespace ns_ActorMagicCaster_GetReleaseEvent {
-extern const unsigned char str_empty[];  // literal the shared empty string is built from
 extern unsigned char BSFixedString_QEmptyString_empty[];        // shared empty BSFixedString
 extern unsigned BSFixedString_QEmptyString_local_static_guard;               // its one-time-initialization guard
 extern unsigned char FixedStrings_strLeftSpellRelease[];        // left-hand spell release event name
@@ -2168,7 +2167,7 @@ void* ActorMagicCaster::GetReleaseEvent() const
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char((__int64)BSFixedString_QEmptyString_empty, (__int64)str_empty);
+            BSFixedString_ctor_char((__int64)BSFixedString_QEmptyString_empty, (__int64)"");
             atexit_atonexit((__int64)&atexit_BSFixedString_QEmptyString_empty);
         }
         return BSFixedString_QEmptyString_empty;

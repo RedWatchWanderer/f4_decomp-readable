@@ -4894,7 +4894,6 @@ extern "C" void BSFixedStringCS_ctor_char(void* self, void* name);
 extern "C" void atexit_atonexit(void* self);
 extern "C" uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
 extern "C" char BSFixedStringCS_QEmptyString_empty;
-extern "C" char str_empty;
 extern "C" char atexit_BSFixedStringCS_QEmptyString_empty_address;
 
 struct AIProcess {
@@ -4910,7 +4909,7 @@ extern "C" void* AIProcess_GetSubtitleItem(const AIProcess* self)
     }
     if ((BSFixedStringCS_QEmptyString_local_static_guard & 1U) == 0) {
         BSFixedStringCS_QEmptyString_local_static_guard |= 1U;
-        BSFixedStringCS_ctor_char(&BSFixedStringCS_QEmptyString_empty, &str_empty);
+        BSFixedStringCS_ctor_char(&BSFixedStringCS_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedStringCS_QEmptyString_empty_address);
     }
     return &BSFixedStringCS_QEmptyString_empty;
@@ -4936,7 +4935,6 @@ struct HighProcessData
 };
 
 extern int BSFixedStringCS_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedStringCS_QEmptyString_empty[];
 void* BSFixedStringCS_ctor_char(void*, void*);
 void BSFixedStringCS_operator_assign(void*, void*);
@@ -4950,7 +4948,7 @@ void AIProcess::ClearSubtitleItem()
         if ((BSFixedStringCS_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedStringCS_QEmptyString_local_static_guard = BSFixedStringCS_QEmptyString_local_static_guard | 1;
-            BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, str_empty);
+            BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
         }
         BSFixedStringCS_operator_assign(&pHigh->m2e0, BSFixedStringCS_QEmptyString_empty);
@@ -7081,8 +7079,6 @@ public:
 };
 
 // Data the unit reads, by address.
-extern "C" const char str_s_s[];         // "%s%s"
-extern "C" const char str_AnimFaceArchetypeAfraid[];         // "AnimFaceArchetypeAfraid"
 extern "C" unsigned __int64 sexName_1;     // the female entry of the sex-name table
 
 // Functions the unit calls, by address.
@@ -7130,11 +7126,11 @@ void AIProcess::StartCombatFleePackage(Actor* apActor, Actor* apTarget)
 	apActor->pVtbl->InitiateFlee(apActor, apTarget, true, true, false, nullptr, nullptr,
 		-1.0f, -1.0f);
 
-	BSFixedString_ctor_char(&sAfraid, str_AnimFaceArchetypeAfraid);
+	BSFixedString_ctor_char(&sAfraid, "AnimFaceArchetypeAfraid");
 
 	if (Actor_GetSex(apActor) == 1)
 	{
-		BSsprintf_char_uint64(buffer, 0x100, str_s_s, sexName_1,
+		BSsprintf_char_uint64(buffer, 0x100, "%s%s", sexName_1,
 			BSFixedString_QString(&sAfraid));
 		BSFixedString sExpression;
 		bool bTransitioned = AIProcess_TransitionToExpression(this, apActor, *BSFixedString_ctor_char(&sExpression, buffer));

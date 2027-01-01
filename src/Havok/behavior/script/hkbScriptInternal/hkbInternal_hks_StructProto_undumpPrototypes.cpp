@@ -1345,8 +1345,6 @@ static inline void hks_pop(lua_State* s, int n)
 }
 
 // src: PC_PDB_2019 0x141a0c880
-extern const char str_Header_mismatch_when_loading_prototype_d[];
-extern const char str_Too_many_structures_defined[];
 
 int hks::StructProto::undumpPrototypes(lua_State* s, int storagePlace, hks::BytecodeReader* bytecodeReader)
 {
@@ -1360,7 +1358,7 @@ int hks::StructProto::undumpPrototypes(lua_State* s, int storagePlace, hks::Byte
         int success = 1;
         if (format != 1)
         {
-            hksi_lua_pushlstring(s, str_Header_mismatch_when_loading_prototype_d, 51);
+            hksi_lua_pushlstring(s, "Header mismatch when loading prototype declarations", 51);
             return 0;
         }
 
@@ -1468,7 +1466,7 @@ int hks::StructProto::undumpPrototypes(lua_State* s, int storagePlace, hks::Byte
             {
                 if (nextProtoIndex >= 1024)
                 {
-                    hksi_lua_pushlstring(s, str_Too_many_structures_defined, 28);
+                    hksi_lua_pushlstring(s, "Too many structures defined.", 28);
                     return 0;
                 }
                 if (global->m_protoList.m_protoAllocSize == protoListSize)

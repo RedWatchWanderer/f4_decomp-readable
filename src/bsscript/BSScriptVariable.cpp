@@ -796,7 +796,6 @@ struct NamedHandle {
 
 struct FixedNameString;
 
-extern const char str_Variable_object_type_s_is_unknown_data_w[];
 const char* BSFixedString_QString(void* name);
 int BSsprintf_char_uint64(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(FixedNameString* out, const char* text);
@@ -806,7 +805,7 @@ void BSFixedString_operator_shl(FixedNameString* out, const char* text);
 void BSScriptVariable_lambda_e0c11438_operator_call(NamedHandle* handle, FixedNameString* arsError)
 {
     char serrorText[0x400];
-    BSsprintf_char_uint64(serrorText, sizeof(serrorText), str_Variable_object_type_s_is_unknown_data_w, BSFixedString_QString(handle->name));
+    BSsprintf_char_uint64(serrorText, sizeof(serrorText), "Variable object type %s is unknown - data will be ignored", BSFixedString_QString(handle->name));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptVariable_lambda_e0c11438_operator_call
@@ -816,7 +815,6 @@ namespace ns_BSScriptVariable_lambda_4db643e3_operator_call {
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" void* BSFixedString_operator_shl(void* self, const char* str);
-extern "C" const char str_Variable_struct_type_s_is_unknown_data_w[];
 
 struct BSScriptVariable_lambda_4db643e3_operator_call_Struct
 {
@@ -827,14 +825,13 @@ extern "C" void* BSScriptVariable_lambda_4db643e3_operator_call(BSScriptVariable
 {
     char serrorText[0x400];
     void* name = BSFixedString_QString(self->unk00);
-    BSsprintf_char_uint64(serrorText, 0x400, str_Variable_struct_type_s_is_unknown_data_w, name);
+    BSsprintf_char_uint64(serrorText, 0x400, "Variable struct type %s is unknown - data will be ignored", name);
     return BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptVariable_lambda_4db643e3_operator_call
 
 // @f4 0x1426f1350  bsscript/BSScriptVariable.cpp:458
 namespace ns_BSScriptVariable_lambda_312354d4_operator_call {
-extern char str_Array_handle_0x_016I64X_is_missing_from[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
@@ -843,14 +840,13 @@ void BSScriptVariable_lambda_312354d4_operator_call(void* apArg1, void* arsError
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
     char serrorText[1024];
-    FormatTextBuffer(serrorText, sizeof(serrorText), str_Array_handle_0x_016I64X_is_missing_from, v2);
+    FormatTextBuffer(serrorText, sizeof(serrorText), "Array handle 0x%016I64X is missing from the array table - variable value will be cleared", v2);
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptVariable_lambda_312354d4_operator_call
 
 // @f4 0x1426f13b0  bsscript/BSScriptVariable.cpp:499
 namespace ns_BSScriptVariable_lambda_37f85511_operator_call {
-extern char str_Object_handle_0x_016I64X_is_missing_from[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
@@ -859,14 +855,13 @@ void BSScriptVariable_lambda_37f85511_operator_call(void* apArg1, void* arsError
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
     char serrorText[1024];
-    FormatTextBuffer(serrorText, sizeof(serrorText), str_Object_handle_0x_016I64X_is_missing_from, v2);
+    FormatTextBuffer(serrorText, sizeof(serrorText), "Object handle 0x%016I64X is missing from the object table - variable value will be cleared", v2);
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptVariable_lambda_37f85511_operator_call
 
 // @f4 0x1426f1410  bsscript/BSScriptVariable.cpp:529
 namespace ns_BSScriptVariable_lambda_659ba9f0_operator_call {
-extern char str_Struct_handle_0x_016I64X_is_missing_from[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
@@ -875,7 +870,7 @@ void BSScriptVariable_lambda_659ba9f0_operator_call(void* apArg1, void* arsError
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
     char serrorText[1024];
-    FormatTextBuffer(serrorText, sizeof(serrorText), str_Struct_handle_0x_016I64X_is_missing_from, v2);
+    FormatTextBuffer(serrorText, sizeof(serrorText), "Struct handle 0x%016I64X is missing from the struct table - variable value will be cleared", v2);
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptVariable_lambda_659ba9f0_operator_call
@@ -2727,8 +2722,6 @@ extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
-extern const char str_Array_handle_0x_016I64X_is_missing_from[];
 
 // Lazily formatted script error message, cached in a BSFixedString.  src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda_312354d41c9d53b3e3cca87bbffefe1f>
 class CachedErrorMessage {
@@ -2744,12 +2737,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        FormatTextBuffer(buffer, 0x400, str_Array_handle_0x_016I64X_is_missing_from, **capture);
+        FormatTextBuffer(buffer, 0x400, "Array handle 0x%016I64X is missing from the array table - variable value will be cleared", **capture);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -2775,8 +2768,6 @@ extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
-extern const char str_Object_handle_0x_016I64X_is_missing_from[];
 
 // Lazily formatted script error message, cached in a BSFixedString.  src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda_37f85511682b6eea3f9aa523eb769f40>
 class CachedErrorMessage {
@@ -2792,12 +2783,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        FormatTextBuffer(buffer, 0x400, str_Object_handle_0x_016I64X_is_missing_from, **capture);
+        FormatTextBuffer(buffer, 0x400, "Object handle 0x%016I64X is missing from the object table - variable value will be cleared", **capture);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -2823,8 +2814,6 @@ extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
-extern const char str_Struct_handle_0x_016I64X_is_missing_from[];
 
 // Lazily formatted script error message, cached in a BSFixedString.  src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda_659ba9f00f15e9e5bf969b0686b6d7f5>
 class CachedErrorMessage {
@@ -2840,12 +2829,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        FormatTextBuffer(buffer, 0x400, str_Struct_handle_0x_016I64X_is_missing_from, **capture);
+        FormatTextBuffer(buffer, 0x400, "Struct handle 0x%016I64X is missing from the struct table - variable value will be cleared", **capture);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -2874,7 +2863,6 @@ struct Holder {
 extern "C" {
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
     extern BSFixedString BSFixedString_QEmptyString_empty;
-    extern const char str_empty[];
     extern void (__cdecl *imp_Xbad_function_call_std_YAXXZ)();
     void atexit_BSFixedString_QEmptyString_empty();
     int atexit(void (*fn)());
@@ -2898,7 +2886,7 @@ struct CachedErrorMessageImpl {
 void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cachedMsg == BSFixedString_QEmptyString_empty) {
@@ -3140,7 +3128,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptVariable()
 
 // @f4 0x142b476f0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptVariable {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptVariable[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3148,7 +3135,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptVariable();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptVariable()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptVariable, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptVariable, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptVariable);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptVariable
@@ -3156,7 +3143,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptVariable()
 // @f4 0x142b47720  bsscript/BSScriptVariable.cpp:29
 namespace ns_init_BSScript_sInvalidStringValueC {
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned char sInvalidStringValueC[];
 void BSFixedString_ctor_char(void*, void*);
@@ -3170,7 +3156,7 @@ void init_BSScript_sInvalidStringValueC()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_ctor_2(sInvalidStringValueC, BSFixedString_QEmptyString_empty);
@@ -3212,7 +3198,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptVariable()
 
 // @f4 0x142b477e0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptVariable {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptVariable[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3220,7 +3205,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptVariable();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptVariable()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptVariable, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptVariable, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptVariable);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptVariable

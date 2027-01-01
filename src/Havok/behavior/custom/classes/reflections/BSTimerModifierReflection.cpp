@@ -72,8 +72,6 @@ extern void (*BSTimerModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSTimerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSTimerModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSTimerModifierTypeInfo_m_size;
-extern char str_BSTimerModifier[];
-extern char str_BSTimerModifier_2[];
 void* getVtableBSTimerModifier();
 void finishLoadedObjectBSTimerModifier();
 void cleanupLoadedObjectBSTimerModifier();
@@ -81,8 +79,8 @@ void cleanupLoadedObjectBSTimerModifier();
 void init_BSTimerModifierTypeInfo()
 {
 	void* pResult = getVtableBSTimerModifier();
-	BSTimerModifierTypeInfo = str_BSTimerModifier;
-	BSTimerModifierTypeInfo_m_scopedName = str_BSTimerModifier_2;
+	BSTimerModifierTypeInfo = "BSTimerModifier";
+	BSTimerModifierTypeInfo_m_scopedName = "!BSTimerModifier";
 	BSTimerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSTimerModifier;
 	BSTimerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSTimerModifier;
 	BSTimerModifierTypeInfo_m_vtable = pResult;

@@ -607,7 +607,6 @@ inline uint32_t GetStringHandleCRC(const BSFixedString& key)
 }
 }
 
-extern const char str_empty[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
@@ -619,7 +618,7 @@ inline const BSFixedString& BSShaderDataEmptyPath()
     // Q14: Expand the shared empty-string initialization and its exit-time cleanup.
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -5918,7 +5917,6 @@ bool BSTScatterTableBase_GetAtImpl_BSBehaviorGraphSwapSingleton(HashTable* table
 
 // @f4 0x1416faf30  bssystem/IDeferredDeleter.h:579
 namespace ns_CleanupQueue_GetName_GlobalTransitionDataQueuePolicy {
-extern char str_DeferredDeleter_hkbBehaviorGraph_GlobalT;
 
 class BGSProcedureRangeExecState
 {
@@ -5928,7 +5926,7 @@ public:
 
 const void* BGSProcedureRangeExecState::CleanupQueue_GetName_GlobalTransitionDataQueuePolicy() const
 {
-    return &str_DeferredDeleter_hkbBehaviorGraph_GlobalT;
+    return "DeferredDeleter:hkbBehaviorGraph::GlobalTransitionData";
 }
 }   // namespace ns_CleanupQueue_GetName_GlobalTransitionDataQueuePolicy
 

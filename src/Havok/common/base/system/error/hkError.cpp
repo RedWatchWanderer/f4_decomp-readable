@@ -172,16 +172,6 @@ struct Object
     void hkReferenceCountError(void* apArg2);
 };
 
-extern unsigned char str_Reference_count_error_on_object[];
-extern unsigned char str_with_ref_count_of[];
-extern unsigned char str_in[];
-extern unsigned char str_empty_53[];
-extern unsigned char str_Are_you_calling_delete_instead_of_remove[];
-extern unsigned char str_Have_you_called_removeReference_too_many[];
-extern unsigned char str_In_a_multithreaded_environment_what_is_t[];
-extern unsigned char str_Is_this_a_valid_object[];
-extern unsigned char str_Do_you_have_more_than_32768_references_u[];
-extern unsigned char str_System_Error_hkError_cpp[];
 
 int hkError_messageError(int, void*, const char*, int) throw();
 void* hkErrStream_ctor(void*, void*, int);
@@ -198,19 +188,19 @@ void Object::hkReferenceCountError(void* why)
     unsigned char ostr[32];
     hkErrStream_ctor(ostr, assertBuf, 0x200);
     int32_t value2 = QLoad(self.m8);
-    void* result2 = hkOstream_operator_shl_char_2(ostr, str_Reference_count_error_on_object);
+    void* result2 = hkOstream_operator_shl_char_2(ostr, "Reference count error on object ");
 
     void* result3 = hkOstream_operator_shl(result2, this);
-    void* result5 = hkOstream_operator_shl_int((hkOstream_operator_shl_char_2(result3, str_with_ref_count_of)), value2);
-    void* result6 = hkOstream_operator_shl_char_2(result5, str_in);
+    void* result5 = hkOstream_operator_shl_int((hkOstream_operator_shl_char_2(result3, " with ref count of ")), value2);
+    void* result6 = hkOstream_operator_shl_char_2(result5, " in ");
     void* result7 = hkOstream_operator_shl_char_2(result6, why);
-    void* __restrict result8 = hkOstream_operator_shl_char_2(result7, str_empty_53);
-    void* result9 = hkOstream_operator_shl_char_2(result8, str_Are_you_calling_delete_instead_of_remove);
-    void* result10 = hkOstream_operator_shl_char_2(result9, str_Have_you_called_removeReference_too_many);
-    void* result11 = hkOstream_operator_shl_char_2(result10, str_In_a_multithreaded_environment_what_is_t);
-    void* result12 = hkOstream_operator_shl_char_2(result11, str_Is_this_a_valid_object);
-    hkOstream_operator_shl_char_2(result12, str_Do_you_have_more_than_32768_references_u);
-    int result14 = hkError_messageError(0x2c66f2d8, assertBuf, (const char *)(str_System_Error_hkError_cpp), 0x26);
+    void* __restrict result8 = hkOstream_operator_shl_char_2(result7, ".\n");
+    void* result9 = hkOstream_operator_shl_char_2(result8, " * Are you calling delete instead of removeReference?\n");
+    void* result10 = hkOstream_operator_shl_char_2(result9, " * Have you called removeReference too many times?\n");
+    void* result11 = hkOstream_operator_shl_char_2(result10, " * In a multithreaded environment, what is the hkReferencedObject lock mode you use (see setLockMode())?\n");
+    void* result12 = hkOstream_operator_shl_char_2(result11, " * Is this a valid object?\n");
+    hkOstream_operator_shl_char_2(result12, " * Do you have more than 32768 references? (unlikely)\n");
+    int result14 = hkError_messageError(0x2c66f2d8, assertBuf, (const char *)("System\\Error\\hkError.cpp"), 0x26);
     if (result14)
     {
         __debugbreak();
@@ -226,7 +216,6 @@ extern "C" void hkOstream_operator_shl_char_2(void* self, void* out);
 extern "C" int hkError_messageError(uint32_t id, void* buf, const char* file, uint32_t line);
 extern "C" void hkErrStream_dtor(void* self);
 
-extern "C" const char str_System_Error_hkError_cpp[];
 
 extern "C" void hkErrorMessage(void* c)
 {
@@ -234,7 +223,7 @@ extern "C" void hkErrorMessage(void* c)
     uint8_t ostr[0x20];
     hkErrStream_ctor(ostr, assertBuf, 0x200);
     hkOstream_operator_shl_char_2(ostr, c);
-    if (hkError_messageError(0x2636fe25U, assertBuf, str_System_Error_hkError_cpp, 0x2d) != 0) {
+    if (hkError_messageError(0x2636fe25U, assertBuf, "System\\Error\\hkError.cpp", 0x2d) != 0) {
         __debugbreak();
     }
     hkErrStream_dtor(ostr);

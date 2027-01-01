@@ -5744,8 +5744,6 @@ public:
     const char* data;
 };
 
-extern const char str_empty_5[];
-extern const char str_empty[];
 
 struct StringBuilder;
 void BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign(StringBuilder* builder, const char* text);
@@ -5754,7 +5752,7 @@ struct StringBuilder {
     StringBuilder() : data(0), length(0) {}
 
     void Append(const char* text) { BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign(this, text); }
-    const char* c_str() const { return data ? data : str_empty; }
+    const char* c_str() const { return data ? data : ""; }
 
     char buffer[0x100];
     char* data;
@@ -5778,7 +5776,7 @@ BSFixedString ConnectPointName::BSConnectPoint_ConnectPointName_GetFullName(cons
     if (apExtraBase) {
         fullName.Append(apExtraBase);
     }
-    fullName.Append(str_empty_5);
+    fullName.Append("|");
     fullName.Append(name);
     return BSFixedString(fullName.c_str());
 }

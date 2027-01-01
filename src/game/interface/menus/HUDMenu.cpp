@@ -1260,8 +1260,6 @@ extern unsigned char BSTValueEventSink_CurrentRadiationSourceCount_vftable[];
 extern unsigned char PowerArmorGeometry_vftable_SimpleAnimationGraphManagerHolder[];
 extern unsigned char PowerArmorGeometry_vftable_PreloadPowerArmor[];
 extern unsigned char PowerArmorGeometry_vftable_ExitPowerArmor[];
-extern unsigned char str_PowerArmorRenderer[];
-extern unsigned char str_HUDRainRenderer[];
 extern unsigned char BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry[];
 extern unsigned char BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent[];
 extern unsigned char BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent[];
@@ -1361,7 +1359,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     if (flag == 0) {
         value2 = value | 1;
         *(int*)S47_HUDMenu = value2;
-        BSFixedString_ctor_char((__int64)PowerArmorRendererStr, (__int64)str_PowerArmorRenderer);
+        BSFixedString_ctor_char((__int64)PowerArmorRendererStr, (__int64)"PowerArmorRenderer");
         atexit_atonexit((__int64)atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr_address);
     }
     value3 = Interface3D_Renderer_GetByName((__int64)PowerArmorRendererStr);
@@ -1378,7 +1376,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     if (flag2 == 0) {
         value7 = value6 | 1;
         *(int*)S48_HUDMenu = value7;
-        BSFixedString_ctor_char((__int64)HUDRainRendererStr, (__int64)str_HUDRainRenderer);
+        BSFixedString_ctor_char((__int64)HUDRainRendererStr, (__int64)"HUDRainRenderer");
         atexit_atonexit((__int64)atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr_address);
     }
     value8 = Interface3D_Renderer_GetByName((__int64)HUDRainRendererStr);

@@ -114,8 +114,6 @@ extern void (*hkpHingeLimitsDataTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkpHingeLimitsDataTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkpHingeLimitsDataTypeInfo_m_vtable;
 extern unsigned __int64 hkpHingeLimitsDataTypeInfo_m_size;
-extern char str_hkpHingeLimitsData[];
-extern char str_hkpHingeLimitsData_2[];
 void* getVtablehkpHingeLimitsData();
 void finishLoadedObjecthkpHingeLimitsData();
 void cleanupLoadedObjecthkpHingeLimitsData();
@@ -123,8 +121,8 @@ void cleanupLoadedObjecthkpHingeLimitsData();
 void init_hkpHingeLimitsDataTypeInfo()
 {
 	void* pResult = getVtablehkpHingeLimitsData();
-	hkpHingeLimitsDataTypeInfo = str_hkpHingeLimitsData;
-	hkpHingeLimitsDataTypeInfo_m_scopedName = str_hkpHingeLimitsData_2;
+	hkpHingeLimitsDataTypeInfo = "hkpHingeLimitsData";
+	hkpHingeLimitsDataTypeInfo_m_scopedName = "!hkpHingeLimitsData";
 	hkpHingeLimitsDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpHingeLimitsData;
 	hkpHingeLimitsDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpHingeLimitsData;
 	hkpHingeLimitsDataTypeInfo_m_vtable = pResult;

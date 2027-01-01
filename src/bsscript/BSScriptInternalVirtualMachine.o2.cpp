@@ -6111,7 +6111,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVirtualMachine()
 
 // @f4 0x142b48db0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVirtualMachine {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptInternalVirtualMachine[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -6119,7 +6118,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVirtualMachine()
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVirtualMachine()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalVirtualMachine, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalVirtualMachine, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVirtualMachine);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVirtualMachine
@@ -6173,7 +6172,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptInternalVirtualMachine()
 
 // @f4 0x142b48e70  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVirtualMachine {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptInternalVirtualMachine[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -6181,7 +6179,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVirt
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVirtualMachine()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalVirtualMachine, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalVirtualMachine, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVirtualMachine);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVirtualMachine

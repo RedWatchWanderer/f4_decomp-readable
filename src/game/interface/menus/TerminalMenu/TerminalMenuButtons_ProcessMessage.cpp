@@ -65,7 +65,6 @@ public:
 }
 }
 
-extern const char str_empty[1];
 
 
 template <class T, int N, class Policy>
@@ -87,7 +86,7 @@ public:
 
     __declspec(noalias) bool Set(const T* apString, unsigned __int64 auiLength);
     __declspec(noalias) int SPrintF(const T* apFormat, ...);
-    const T* c_str() const { return pString ? pString : str_empty; }
+    const T* c_str() const { return pString ? pString : ""; }
 
     T* pString;
     uint16_t sLen;

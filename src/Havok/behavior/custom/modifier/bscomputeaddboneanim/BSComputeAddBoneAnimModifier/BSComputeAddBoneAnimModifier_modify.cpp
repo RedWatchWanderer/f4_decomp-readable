@@ -5,7 +5,6 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 class hkMonitorStream {
 public:
@@ -275,5 +274,5 @@ void BSComputeAddBoneAnimModifier::modify(const hkbContext& context, hkbGenerato
         }
         hkDeallocateStack(storage, bytes);
     }
-    TIMER_INTERN(str_Et);
+    TIMER_INTERN("Et");
 }

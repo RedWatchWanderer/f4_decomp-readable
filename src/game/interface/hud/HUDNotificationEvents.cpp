@@ -158,7 +158,6 @@ struct StackObj20
 };
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char str_empty[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, void*, int);
 void BGSQuestInstanceText_ParseString(void*, void*, int);
@@ -192,7 +191,7 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
     if ((char)bSuppress == 0)
     {
         BGSQuestInstanceText_ParseString(&tempTitleString, apThis->pQuest, apThis->pQuest->m50);
-        BSFixedStringCS_operator_shl(&apThis->m8, (tempTitleString.m0 != 0 ? (void*)(tempTitleString.m0) : (void*)(str_empty)));
+        BSFixedStringCS_operator_shl(&apThis->m8, (tempTitleString.m0 != 0 ? (void*)(tempTitleString.m0) : (void*)("")));
     }
     Object4* pTemp = tempTitleString.m0;
     if (pTemp != 0)
@@ -287,9 +286,6 @@ void BSFixedStringCS_operator_shl(BSFixedStringCS* string, const char* text);
 void MemoryManager_UpdateInitState(void* manager, unsigned int* initFence);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-extern const char str_empty[];    // an empty string
-extern const char str_s_s_4[];    // "%s: %s"
-extern const char str_s_s_5[];    // "%s %s"
 extern const char* sHUDCompleted_uValue_str;     // the localized word of a completed objective
 extern const char* sHUDFailed_uValue_str;     // the localized word of a failed objective
 extern const char* sOr_uValue_str;     // the localized word "or"
@@ -326,25 +322,25 @@ HUDNotificationEvent::HUDNotificationEvent(const BSFixedString& arMessageType, B
         if (this->MessageType.pData == HUDCRC32_HDT_OBJECTIVE_ADDED)
         {
             if ((this->pObjective->uiFlags & 1) > 0)
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&finalString, str_s_s_5, sOr_uValue_str,
-                              tempTitleString.pString ? tempTitleString.pString : str_empty);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&finalString, "%s %s", sOr_uValue_str,
+                              tempTitleString.pString ? tempTitleString.pString : "");
             else
-                BSStringT_char_1_DynamicMemoryManagementPol_Set(&finalString, tempTitleString.pString ? tempTitleString.pString : str_empty, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_Set(&finalString, tempTitleString.pString ? tempTitleString.pString : "", 0);
         }
         else if (this->MessageType.pData == HUDCRC32_HDT_OBJECTIVE_COMPLETED)
         {
-            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&finalString, str_s_s_4, sHUDCompleted_uValue_str,
-                          tempTitleString.pString ? tempTitleString.pString : str_empty);
+            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&finalString, "%s: %s", sHUDCompleted_uValue_str,
+                          tempTitleString.pString ? tempTitleString.pString : "");
         }
         else
         {
-            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&finalString, str_s_s_4, sHUDFailed_uValue_str,
-                          tempTitleString.pString ? tempTitleString.pString : str_empty);
+            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&finalString, "%s: %s", sHUDFailed_uValue_str,
+                          tempTitleString.pString ? tempTitleString.pString : "");
         }
 
         char* messageText = finalString.pString;
         BSFixedStringCS_operator_shl(&this->MessageTitle,
-                      finalString.pString ? messageText : str_empty);
+                      finalString.pString ? messageText : "");
         if (messageText != nullptr)
         {
             if (MemoryManager_Instance_uiinitFence != 2)

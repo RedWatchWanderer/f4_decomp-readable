@@ -14,7 +14,6 @@ namespace ns_hknpThreadSafetyCheck_ctor {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-extern const char str_Base_ThreadSafetyCheck_hknpThreadSafetyC[];
 struct _LIST_ENTRY;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
@@ -61,7 +60,7 @@ hknpThreadSafetyCheck::hknpThreadSafetyCheck()
 		char assertBuf[512];
 		hkErrStream ostr(assertBuf, sizeof(assertBuf));
 		ostr << "Thread safety check packing error.";
-		if (hkError::messageError(0x3abd4369, assertBuf, str_Base_ThreadSafetyCheck_hknpThreadSafetyC, 28))
+		if (hkError::messageError(0x3abd4369, assertBuf, "Base\\ThreadSafetyCheck\\hknpThreadSafetyCheck.cpp", 28))
 		{
 			__debugbreak();
 		}

@@ -10,7 +10,6 @@
 // hkaPose, hkLifoAllocator and hkQsTransformf (the kit prelude)
 
 extern "C" unsigned int hkMonitorStream_m_instance; // hkMonitorStream thread-local slot index
-extern "C" char str_Et[];        // timer end command string
 
 // src: Havok 2014.1.0 SDK, Common/Base/Monitor/hkMonitorStream.h (class layout and timer command)
 class hkMonitorStream
@@ -61,7 +60,7 @@ public:
         if (mStream.memoryAvailable())
         {
             hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = str_Et;
+            h->m_commandAndMonitor = "Et";
             h->setTime();
             mStream.setEnd(reinterpret_cast<char*>(h + 1));
         }

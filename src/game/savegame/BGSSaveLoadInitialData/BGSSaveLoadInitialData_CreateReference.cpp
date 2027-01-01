@@ -102,8 +102,6 @@ bool BSPointerHandleManagerInterface<T,Manager>::GetSmartPointer(BSPointerHandle
 }
 typedef BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> ReferenceHandles;
 extern TESForm* TESForm_GetFormByNumericID(unsigned);
-extern const char str_Bound_object_08X_no_longer_exists_Refere[]; // Missing bound object warning.
-extern const char str_Invalid_created_reference_type_u_for_for[]; // Invalid reference type warning.
 extern void SaveGameWarning(const char*, ...);
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern void TESForm_SetInGameFormFlags(TESForm*, unsigned short, bool);
@@ -124,7 +122,7 @@ TESForm* BGSSaveLoadInitialData::CreateReference(unsigned aiFormID, ReferenceIni
     TESForm* form = apPreExistingForm ? apPreExistingForm : TESForm_GetFormByNumericID(aiFormID);
     TESBoundObject* pbound = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(apReferenceInitialData->baseID));
     if (!pbound) {
-        SaveGameWarning(str_Bound_object_08X_no_longer_exists_Refere, apReferenceInitialData->baseID, aiFormID);
+        SaveGameWarning("Bound object %08X no longer exists.  Reference %08X will not be created.", apReferenceInitialData->baseID, aiFormID);
         return 0;
     }
     if (form) {
@@ -158,7 +156,7 @@ TESForm* BGSSaveLoadInitialData::CreateReference(unsigned aiFormID, ReferenceIni
             spref.ptr->SetFormID(aiFormID, true);
             form = spref.ptr;
         } else {
-            SaveGameWarning(str_Invalid_created_reference_type_u_for_for,
+            SaveGameWarning("Invalid created reference type %u for form %08X with bound object %08X in location %08X",
                             ccreatedType, aiFormID, apReferenceInitialData->baseID, apReferenceInitialData->locationID);
         }
     }

@@ -8238,8 +8238,6 @@ void NumericBase::ULong2String(char* buff, unsigned long value, bool separator, 
 
 // @f4 0x1421ba550  Scaleform/kernel/SF_MsgFormat.cpp:495
 namespace ns_Scaleform_NumericBase_ULongLong2String {
-extern char str_0123456789ABCDEF[];
-extern char str_0123456789abcdef[];
 
 struct Flags0 {
     unsigned int Precision : 5;
@@ -8286,9 +8284,9 @@ void NumericBase::ULongLong2String(char* buff, uint64_t value, bool separator, u
         group = 1000;
     char* digits;
     if (this->b6.BigLetters)
-        digits = str_0123456789ABCDEF;
+        digits = "0123456789ABCDEF";
     else
-        digits = str_0123456789abcdef;
+        digits = "0123456789abcdef";
     if (baselocal - 2 > 14)
         return;
     do {

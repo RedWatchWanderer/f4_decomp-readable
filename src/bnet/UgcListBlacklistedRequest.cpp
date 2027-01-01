@@ -306,10 +306,6 @@ uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_BaseCallback(Unknown_Callback** appCallback);
 
 // "platform.response", "content" and their "not found" messages.
-extern const char str_platform_response[];
-extern const char str_platform_response_not_found_in_Json[];
-extern const char str_content[];
-extern const char str_content_not_found_in_platform_response[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -342,15 +338,15 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_UgcListBlacklistedRequest_A
         return MakeResult(uiResult);
     }
     const bnet::ElementNode* pResponse;
-    if (apResp->bnet_HttpResponse_GetData()->GetNode(str_platform_response, &pResponse) != bnet::ElementNode::kOK) {
-        SetError(str_platform_response_not_found_in_Json);
+    if (apResp->bnet_HttpResponse_GetData()->GetNode("platform.response", &pResponse) != bnet::ElementNode::kOK) {
+        SetError("\"platform.response\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_FixedVector<DynArray> spContent(
         new (bnet_impl_Memory_s_allocator(sizeof(DynArray))) DynArray);
     bnet::StringRefArray kNames;
-    if (pResponse->GetSubStringArray(str_content, kNames) != bnet::ElementNode::kOK) {
-        SetError(str_content_not_found_in_platform_response);
+    if (pResponse->GetSubStringArray("content", kNames) != bnet::ElementNode::kOK) {
+        SetError("\"content\" not found in platform response");
         return MakeResult(0x0002000000000005ull);
     }
     DynArray* pContent = spContent.m_pObject;

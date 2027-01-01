@@ -18,7 +18,6 @@ namespace ns_bhkCharacterControllerShapeManager_GetCapsuleShape {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
     struct TimerCommand {
         const char *m_command;
@@ -39,7 +38,6 @@ class hkMonitorStream {
     }
 };
 extern __declspec(thread) unsigned etMemContextS;
-extern const char str_TtbhkCharacterControllerShapeManager_Get_2[], str_TtbhkCharacterControllerShapeManager_Cre[];
 extern const float fBS2HkScaleSC_bhkCharacterController;
 class MemoryContextTracker {
     unsigned previous;
@@ -96,7 +94,7 @@ hknpCapsuleShape *bhkCharacterControllerShapeManager::GetCapsuleShape(const NiPo
         const NiPoint3 &arVertB, float afRadius) {
     MemoryContextTracker context(55);
     hkMonitorStream &stream = hkMonitorStream::getInstance();
-    stream.timer(str_TtbhkCharacterControllerShapeManager_Get_2);
+    stream.timer("TtbhkCharacterControllerShapeManager::GetCapsuleShape");
     CapsuleKey key = { arVertA, arVertB, afRadius };
     hknpCapsuleShape *shape = 0;
     {
@@ -112,7 +110,7 @@ hknpCapsuleShape *bhkCharacterControllerShapeManager::GetCapsuleShape(const NiPo
     }
     if (!shape) {
         hkMonitorStream &create = hkMonitorStream::getInstance();
-        create.timer(str_TtbhkCharacterControllerShapeManager_Cre);
+        create.timer("TtbhkCharacterControllerShapeManager::CreateCapsuleShape");
         hkVector4f vertA, vertB;
         vertA(0) = arVertA.x * fBS2HkScaleSC_bhkCharacterController;
         vertA(1) = arVertA.y * fBS2HkScaleSC_bhkCharacterController;
@@ -123,13 +121,13 @@ hknpCapsuleShape *bhkCharacterControllerShapeManager::GetCapsuleShape(const NiPo
         vertB(2) = arVertB.z * fBS2HkScaleSC_bhkCharacterController;
         vertB(3) = 0.0f;
         shape = hknpCapsuleShape::createCapsuleShape(vertA, vertB, afRadius);
-        create.timer(str_Et);
+        create.timer("Et");
         BSWriteLockGuard write(&Lock);
         CapsuleShapeIndicesA[uiCurrentCapsuleSlot] = key;
         CapsuleShapesA[uiCurrentCapsuleSlot] = shape;
         uiCurrentCapsuleSlot = (uiCurrentCapsuleSlot + 1) % 10;
     }
-    stream.timer(str_Et);
+    stream.timer("Et");
     return shape;
 }
 }   // namespace ns_bhkCharacterControllerShapeManager_GetCapsuleShape
@@ -139,7 +137,6 @@ hknpCapsuleShape *bhkCharacterControllerShapeManager::GetCapsuleShape(const NiPo
 // @f4 0x141da44e0  bshavok/bhkCharacterController.cpp:78
 namespace ns_bhkCharacterControllerShapeManager_GetPencilShape {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
     struct TimerCommand {
         const char *m_command;
@@ -160,7 +157,6 @@ class hkMonitorStream {
     }
 };
 extern __declspec(thread) unsigned etMemContextS;
-extern const char str_TtbhkCharacterControllerShapeManager_Get[];
 class MemoryContextTracker {
     unsigned previous;
 public:
@@ -206,7 +202,7 @@ hknpConvexShape *bhkCharacterControllerShapeManager::GetPencilShape(const NiPoin
         const NiPoint3A &arBottom, float afRadius, float afStepHeight, bool abShrinkConvex) {
     MemoryContextTracker context(55);
     hkMonitorStream &stream = hkMonitorStream::getInstance();
-    stream.timer(str_TtbhkCharacterControllerShapeManager_Get);
+    stream.timer("TtbhkCharacterControllerShapeManager::GetPencilShape");
     ConvexKey key = { arTop, arBottom, afRadius, afStepHeight, abShrinkConvex };
     hknpConvexShape *shape = 0;
     {
@@ -227,7 +223,7 @@ hknpConvexShape *bhkCharacterControllerShapeManager::GetPencilShape(const NiPoin
         ConvexShapesA[uiCurrentConvexSlot] = shape;
         uiCurrentConvexSlot = (uiCurrentConvexSlot + 1) % 10;
     }
-    stream.timer(str_Et);
+    stream.timer("Et");
     return shape;
 }
 }   // namespace ns_bhkCharacterControllerShapeManager_GetPencilShape

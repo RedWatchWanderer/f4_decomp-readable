@@ -2222,7 +2222,6 @@ extern float fHk2BSScaleSC_bhkCharacterController;
 extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_4_bhkCharacterController[4], hkVector4fComparison_maskToComparison_8_bhkCharacterController[4], hkVector4fComparison_maskToComparison_16_bhkCharacterController[4];
 extern __m128 vHk2BSScaleSC_bhkCharacterController;
 
-extern const char str_L_CHARBUMPER[];  // L_CHARBUMPER
 
 static __forceinline float component(__m128 v, __m128 mask) {
     __m128 lane = _mm_and_ps(mask, v);
@@ -2247,7 +2246,7 @@ static __forceinline NiPoint3A transformVertex(const NiTransform &transf, const 
 static __forceinline bool getBumperLayer(COL_LAYER &layer) {
     if (echarBumperLayer == L_NONE) {
         bhkCollisionFilter *filter = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
-        bool found = filter->FindLayerByName(BSFixedString(str_L_CHARBUMPER), echarBumperLayer);
+        bool found = filter->FindLayerByName(BSFixedString("L_CHARBUMPER"), echarBumperLayer);
         if (!found)
             return false;
     }

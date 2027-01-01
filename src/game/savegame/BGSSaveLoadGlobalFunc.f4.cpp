@@ -387,7 +387,6 @@ extern const char *BSFixedString_QString(const BSFixedString *) throw();
 extern void BSFixedString_ctor_char(BSFixedString *, const char *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 extern void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer *, const char *, unsigned);
-extern const char str_empty[];
 static inline bool ValidReference(const TESObjectREFR *ref) {
   struct State {
     bool attached, enabled;
@@ -440,7 +439,7 @@ void BSSaveGameAVObject(BGSSaveGameBuffer *apSaveGameBuffer,
   apSaveGameBuffer->Save(&valid, sizeof(valid), aiUnusuedMetaDataArg);
   if (valid) {
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pobjectReference, aiUnusuedMetaDataArg);
-    SceneName str(first ? BSFixedString_QString(&first->m_kName) : str_empty);
+    SceneName str(first ? BSFixedString_QString(&first->m_kName) : "");
     BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&str), aiUnusuedMetaDataArg);
     apSaveGameBuffer->Save(&itemCount, sizeof(itemCount), aiUnusuedMetaDataArg);
     apSaveGameBuffer->Save(&index, sizeof(index), aiUnusuedMetaDataArg);

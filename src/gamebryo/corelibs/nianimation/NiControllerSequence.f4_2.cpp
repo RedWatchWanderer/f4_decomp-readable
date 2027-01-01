@@ -649,7 +649,6 @@ public:
 // The function-local static of QEmptyString ("empty", its guard and its atexit destructor) at the game's addresses.
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 void atexit_BSFixedString_QEmptyString_empty();
 
 inline const BSFixedString& BSFixedString::QEmptyString()
@@ -657,7 +656,7 @@ inline const BSFixedString& BSFixedString::QEmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;

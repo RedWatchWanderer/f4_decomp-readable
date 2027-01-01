@@ -2470,7 +2470,6 @@ struct Object
     void* m438;
 };
 
-extern char str_Out_of_Memory[];
 
 void* png_error(void*, const char*);
 void* malloc_2(void*);
@@ -2506,7 +2505,7 @@ void* png_malloc_warn(Object* apArg1, void* apArg2)
             value6 = value4;
             goto L_6d;
         }
-        result3 = png_error(apArg1, str_Out_of_Memory);
+        result3 = png_error(apArg1, "Out of Memory");
         __debugbreak();
     }
     value6 = 0;

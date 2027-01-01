@@ -66,8 +66,6 @@ struct FormatBuffer
     FormatBuffer() : result(0), length(0) {}
 };
 
-extern char str_Failed_to_call_global_function_s_s_scrip;
-extern char str_empty;
 
 void* BSFixedString_QString(void* object);
 
@@ -80,8 +78,8 @@ void BGSUtilityBindings_lambda_2c634954_operator_call(Owner* owner, BSFixedStrin
     FormatBuffer buffer;
     void* first = BSFixedString_QString(owner->second);
     void* second = BSFixedString_QString(owner->first);
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, &str_Failed_to_call_global_function_s_s_scrip, second, first);
-    const char* text = buffer.result ? buffer.result : &str_empty;
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Failed to call global function %s.%s - script or function name likely invalid", second, first);
+    const char* text = buffer.result ? buffer.result : "";
     BSFixedString_operator_shl(arError, text);
 }
 }   // namespace ns_BGSUtilityBindings_lambda_2c634954_operator_call
@@ -233,8 +231,6 @@ struct Setting
 };
 
 extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable_2[];  // CachedErrorMessageImpl<char *> vftable
-extern const char str_INI_setting_s_does_not_exist[];            // "INI setting \"%s\" does not exist"
-extern const char str_INI_setting_s_is_not_an_int[];            // "INI setting \"%s\" is not an int"
 extern void* SettingT_INIPrefSettingCollection_pCollection;                   // INIPrefSettingCollection::pCollection
 extern void* SettingT_INISettingCollection_pCollection;                   // INISettingCollection::pCollection
 
@@ -268,7 +264,7 @@ void GameScript_st_Utility_SetINIInt(IVirtualMachine* apVM, unsigned int auiStac
         if (setting == nullptr)
         {
             name = BSFixedString_QString(arg1);
-            BSsprintf_char_uint64(sbuffer, 0x400, str_INI_setting_s_does_not_exist, name);
+            BSsprintf_char_uint64(sbuffer, 0x400, "INI setting \"%s\" does not exist", name);
             goto post_error;
         }
     }
@@ -281,7 +277,7 @@ void GameScript_st_Utility_SetINIInt(IVirtualMachine* apVM, unsigned int auiStac
     }
 
     name = BSFixedString_QString(arg1);
-    BSsprintf_char_uint64(sbuffer, 0x400, str_INI_setting_s_is_not_an_int, name);
+    BSsprintf_char_uint64(sbuffer, 0x400, "INI setting \"%s\" is not an int", name);
 
 post_error:
     BSScript_ICachedErrorMessage_ctor(&msg);
@@ -347,7 +343,6 @@ extern "C" void BSFixedString_ctor(void* self);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void* self);
 extern "C" void* BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern "C" const char str_CaptureFrameRate_not_supported_on_non_be[];
 
 struct Cls {
     uint8_t unk00[0x1e0];
@@ -363,7 +358,7 @@ extern "C" bool GameScript_latentST_Utility_CaptureFrameRate(Cls* apVM, uint32_t
     CachedErrorMessage msg;
     BSScript_ICachedErrorMessage_ctor(&msg);
     msg.vftable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    msg.message = str_CaptureFrameRate_not_supported_on_non_be;
+    msg.message = "CaptureFrameRate not supported on non-betaversion builds.";
     uint8_t buf[0x10];
     BSFixedString_ctor(buf);
     reinterpret_cast<BSScript::IVirtualMachine*>(apVM)->PostCachedErrorToLogger(*reinterpret_cast<const BSScript::ICachedErrorMessage*>(&msg), auiStackID, (BSScript::ErrorLogger::Severity)2);
@@ -465,7 +460,6 @@ struct IVirtualMachine
 };
 
 extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];  // CachedErrorMessageImpl<const char *> vftable
-extern const char str_GetAverageFrameRate_not_supported_on_non[];           // "GetAverageFrameRate not supported on non-betaversion builds."
 
 extern "C" {
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* self);  // ICachedErrorMessage ctor
@@ -481,7 +475,7 @@ float GameScript_st_Utility_GetAverageFrameRate(IVirtualMachine* apVM, unsigned 
 
     BSScript_ICachedErrorMessage_ctor(&msg);
     msg.vftable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    msg.Message = str_GetAverageFrameRate_not_supported_on_non;
+    msg.Message = "GetAverageFrameRate not supported on non-betaversion builds.";
     BSFixedString_ctor(&msg.sCachedValue);
 
     // PostCachedErrorToLogger is virtual, at slot 0x1e0 / 8 = 60.  // src: PDB 1.10.155
@@ -571,7 +565,6 @@ struct CachedErrorMessageImpl : CachedErrorMessageBase {
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern char str_GetMinFrameRate_not_supported_on_non_bet;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* object);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* object);
@@ -584,7 +577,7 @@ float GameScript_st_Utility_GetMinFrameRate(IVirtualMachine* apVM, unsigned int 
     CachedErrorMessageImpl errorMessage;
     BSScript_ICachedErrorMessage_ctor(&errorMessage);
     errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    errorMessage.message = &str_GetMinFrameRate_not_supported_on_non_bet;
+    errorMessage.message = "GetMinFrameRate not supported on non-betaversion builds.";
     BSFixedString_ctor(&errorMessage.name);
     apVM->PostCachedErrorToLogger(&errorMessage, auiStackID, 2);
     BSFixedString_dtor(&errorMessage.name);
@@ -670,7 +663,6 @@ struct CachedErrorMessageImpl : CachedErrorMessageBase {
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern char str_GetMaxFrameRate_not_supported_on_non_bet;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* object);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* object);
@@ -683,7 +675,7 @@ float GameScript_st_Utility_GetMaxFrameRate(IVirtualMachine* apVM, unsigned int 
     CachedErrorMessageImpl errorMessage;
     BSScript_ICachedErrorMessage_ctor(&errorMessage);
     errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    errorMessage.message = &str_GetMaxFrameRate_not_supported_on_non_bet;
+    errorMessage.message = "GetMaxFrameRate not supported on non-betaversion builds.";
     BSFixedString_ctor(&errorMessage.name);
     apVM->PostCachedErrorToLogger(&errorMessage, auiStackID, 2);
     BSFixedString_dtor(&errorMessage.name);
@@ -783,7 +775,6 @@ struct IVirtualMachine
 };
 
 extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];  // CachedErrorMessageImpl<const char *> vftable
-extern const char str_GetCurrentMemory_not_supported_when_memo[];           // "GetCurrentMemory not supported when memory tracking is disabled."
 
 extern "C" {
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* self);  // ICachedErrorMessage ctor
@@ -800,7 +791,7 @@ BSFixedString* GameScript_st_Utility_GetCurrentMemory(BSFixedString* result, IVi
     BSFixedString_ctor(result);
     BSScript_ICachedErrorMessage_ctor(&msg);
     msg.vftable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    msg.Message = str_GetCurrentMemory_not_supported_when_memo;
+    msg.Message = "GetCurrentMemory not supported when memory tracking is disabled.";
     BSFixedString_ctor(&msg.sCachedValue);
 
     // PostCachedErrorToLogger is virtual, at slot 0x1e0 / 8 = 60.  // src: PDB 1.10.155
@@ -849,7 +840,6 @@ extern "C" int GameScript_st_Utility_GetBudgetCount(void* apVM, uint32_t auiStac
 // @f4 0x141452a90  game/script/bindings/BGSUtilityBindings.cpp:784
 namespace ns_GameScript_st_Utility_GetBudgetLimit {
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern char str_GetBudgetLimit_not_supported_when_memory;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
@@ -869,7 +859,7 @@ void* GameScript_st_Utility_GetBudgetLimit(void* result, void* apVM, uint32_t au
     CachedErrorMessageImpl message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    message.lambda = &str_GetBudgetLimit_not_supported_when_memory;
+    message.lambda = "GetBudgetLimit not supported when memory tracking is disabled.";
     BSFixedString_ctor(&message.cachedMessage);
 
     void** vmVtable = *(void***)apVM;
@@ -888,7 +878,6 @@ namespace ns_GameScript_st_Utility_OverBudget {
 // src: reasoned name (from its error string). Script native stub used when memory tracking is disabled: reports
 // "OverBudget not supported when memory tracking is disabled." as an error on the calling stack and returns false.
 
-extern const char str_OverBudget_not_supported_when_memory_tra[];   // "OverBudget not supported when memory tracking is disabled."
 
 void BSFixedString_ctor(void* string) throw();   // BSFixedString default constructor
 
@@ -1010,7 +999,7 @@ namespace BSScript
 
 bool OverBudgetNotSupported(BSScript::IVirtualMachine* apVM, uint32_t auiStackID)
 {
-    apVM->Trace(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_OverBudget_not_supported_when_memory_tra), auiStackID, BSScript::kError);
+    apVM->Trace(BSScript::Internal::CachedErrorMessageImpl<const char*>("OverBudget not supported when memory tracking is disabled."), auiStackID, BSScript::kError);
     return false;
 }
 }   // namespace ns_GameScript_st_Utility_OverBudget
@@ -3314,7 +3303,6 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BGSUti
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -3327,7 +3315,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -3975,7 +3963,6 @@ struct Source {
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern char atexit_BSFixedString_QEmptyString_empty_address;
 
 void BSFixedString_ctor_char(BSFixedString* self, const char* text);
@@ -4001,7 +3988,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedStrin
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
     }
@@ -4057,7 +4044,6 @@ uint32_t BSScript_Stack_GetPageForFrame(void* parent, const StackFrame* frame);
 const Variable* BSScript_Stack_GetStackFrameVariable(void* parent, const StackFrame* frame, uint32_t idx, uint32_t baseIdx);
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty;
 extern void (*atexit_BSFixedString_QEmptyString_empty_address)();
 const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
@@ -4074,7 +4060,7 @@ static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty_address));
     }
     return &BSFixedString_QEmptyString_empty;
@@ -4140,7 +4126,6 @@ uint32_t BSScript_Stack_GetPageForFrame(void* parent, const StackFrame* frame);
 const Variable* BSScript_Stack_GetStackFrameVariable(void* parent, const StackFrame* frame, uint32_t idx, uint32_t baseIdx);
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty;
 extern void (*atexit_BSFixedString_QEmptyString_empty_address)();
 const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
@@ -4157,7 +4142,7 @@ static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty_address));
     }
     return &BSFixedString_QEmptyString_empty;
@@ -4224,7 +4209,6 @@ uint32_t BSScript_Stack_GetPageForFrame(void* parent, const StackFrame* frame);
 const Variable* BSScript_Stack_GetStackFrameVariable(void* parent, const StackFrame* frame, uint32_t idx, uint32_t baseIdx);
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty;
 extern void (*atexit_BSFixedString_QEmptyString_empty_address)();
 const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
@@ -4238,7 +4222,7 @@ static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty_address));
     }
     return &BSFixedString_QEmptyString_empty;
@@ -4758,7 +4742,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSUtilityBindings()
 
 // @f4 0x142add690  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSUtilityBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSUtilityBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4766,7 +4749,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSUtilityBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSUtilityBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSUtilityBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSUtilityBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSUtilityBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSUtilityBindings
@@ -4805,7 +4788,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSUtilityBindings()
 
 // @f4 0x142add720  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSUtilityBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSUtilityBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4813,7 +4795,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSUtilityBindings()
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSUtilityBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSUtilityBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSUtilityBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSUtilityBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSUtilityBindings

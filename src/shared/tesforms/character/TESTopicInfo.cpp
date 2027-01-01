@@ -970,7 +970,6 @@ extern "C" void TESTopicInfo_SetSpeaker(void* self, uint32_t a);
 extern "C" void TESTopicInfo_SetScene(void* self, uint32_t a);
 extern "C" void TESTopicInfo_SetGreetDistance(void* self, uint32_t a);
 extern "C" void TESTopicInfo_SetQuestStages(void* self, uint16_t a, uint16_t b);
-extern "C" char str_empty;
 extern "C" uint16_t TESQuestStage_usInvalidStageIndexC;
 
 struct TESTopicInfo {
@@ -991,7 +990,7 @@ extern "C" void TESTopicInfo_InitializeData(TESTopicInfo* self)
     self->pParentTopic = 0;
     self->pResetGlobal = 0;
     self->pDataInfo = 0;
-    TESTopicInfo_SetPrompt(self, &str_empty);
+    TESTopicInfo_SetPrompt(self, "");
     TESTopicInfo_SetSpeaker(self, 0);
     TESTopicInfo_SetScene(self, 0);
     TESTopicInfo_SetGreetDistance(self, 0);
@@ -1479,7 +1478,6 @@ protected:
     ResponseListWrapper responses;  // 48  src: reasoned name
 };
 
-extern const char str_empty_27[];
 
 // src: PC_PDB_2019 0x140620dc0
 void TESTopicInfo::GetInfoDisplayText(BSString& aString, bool abFirstOnly)
@@ -1496,7 +1494,7 @@ void TESTopicInfo::GetInfoDisplayText(BSString& aString, bool abFirstOnly)
     for (TESResponse* response = list->head; response; response = response->next) {
         aString += response->GetResponseText();
         if (response->next) {
-            aString += str_empty_27;
+            aString += " | ";
         }
         if (abFirstOnly) {
             break;

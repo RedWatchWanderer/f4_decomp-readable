@@ -29,7 +29,6 @@ extern "C" BSScript::VDescEntry_ BSScript_Internal_VDescTable_QEmpty_instance;
 extern "C" void __cdecl atexit_BSScript_Internal_VDescTable_QEmpty_instance(void);
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
-extern "C" const char str_empty[];
 extern "C" void __cdecl atexit_BSFixedString_QEmptyString_empty(void);
 
 namespace BSScript {
@@ -88,7 +87,7 @@ bool ScriptFunction::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedStrin
         if (!(BSFixedString_QEmptyString_local_static_guard & 1))
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+            new (&BSFixedString_QEmptyString_empty) BSFixedString("");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         arsVariableName = BSFixedString_QEmptyString_empty;

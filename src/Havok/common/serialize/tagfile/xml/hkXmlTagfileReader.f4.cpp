@@ -747,7 +747,6 @@ inline hkDataArray hkDataObject_Value::asArray() const
 }
 
 // the "int" name string (src: the integer case of this function)
-extern const char str_int[];
 
 // src: Havok 2014.1.0 SDK, hkXmlStreamParser.h (token at +0xb0)
 class hkXmlStreamParser
@@ -891,7 +890,7 @@ hkResult Reader::_parseMemberValue(const hkDataClass_MemberInfo& minfo, hkDataOb
     case hkTypeManager::SUB_TYPE_INT:
     {
         __int64 i;
-        hkResult res = _parseInt(str_int, i);
+        hkResult res = _parseInt("int", i);
         if (res != HK_SUCCESS)
             return res;
         valueOut = i;

@@ -28,7 +28,6 @@ struct DebrisInstanceNode
 	unsigned __int64 u1d8;
 };
 
-extern char str_FLEX[];
 extern void* NVFlex_DebrisInstanceNode_vftable[];
 void BSNiNode_ctor_NiNode(DebrisInstanceNode*, unsigned __int64, unsigned char);
 void NiObjectNET_SetName_2(DebrisInstanceNode*, const BSFixedString&);
@@ -42,7 +41,7 @@ DebrisInstanceNode* NVFlex_DebrisInstanceNode_ctor_NiNode(DebrisInstanceNode* ap
 	apThis->u1d0 = 0;
 	apThis->u1d8 = 0;
 	apThis->u148 = 0;
-	NiObjectNET_SetName_2(apThis, BSFixedString(str_FLEX));
+	NiObjectNET_SetName_2(apThis, BSFixedString("FLEX"));
 	return apThis;
 }
 

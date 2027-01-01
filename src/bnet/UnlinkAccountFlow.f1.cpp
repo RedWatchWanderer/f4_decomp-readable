@@ -6,7 +6,6 @@
 
 // @f4 0x14265b980
 namespace ns_bnet_UnlinkAccountFlow_ctor {
-extern const char str_empty[];
 extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 struct CbBase {
@@ -200,7 +199,7 @@ UnlinkAccountFlow::UnlinkAccountFlow(const SessionContext& session, const void* 
     : context(owner), output(completion), cancelled(false), status(0), provider(platform) {
     output->observer = GetObserver();
     const char* username = bnet_User_GetUsername(token);
-    UpgradeDetails details(1, username, password, 0, str_empty);
+    UpgradeDetails details(1, username, password, 0, "");
 
 
     IJobCollection::bnet_detail_Composite_Push(bnet_TransportFactory_Create(
@@ -213,7 +212,6 @@ UnlinkAccountFlow::UnlinkAccountFlow(const SessionContext& session, const void* 
 
 // @f4 0x14265bbf0
 namespace ns_bnet_UnlinkAccountFlow_ctor_SecretQuestion {
-extern const char str_empty[];
 extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 struct CbBase {
@@ -405,7 +403,7 @@ UnlinkAccountFlow::UnlinkAccountFlow(const SessionContext& session, const void* 
                                      const Completion& completion)
     : context(owner), output(completion), cancelled(false), status(0), provider(platform) {
     output->observer = GetObserver();
-    UpgradeDetails details(2, str_empty, str_empty, question, answer);
+    UpgradeDetails details(2, "", "", question, answer);
 
 
     IJobCollection::bnet_detail_Composite_Push(bnet_TransportFactory_Create(

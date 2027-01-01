@@ -12784,7 +12784,6 @@ public:
 };
 
 extern unsigned long hkMonitorStream_m_instance;  // Monitor stream TLS slot.
-extern const char str_Et[];  // Timer end marker.
 
 class hkMonitorStream
 {
@@ -12855,7 +12854,7 @@ void hknpShapeQueryInterface::castShape(hknpCollisionQueryContext* queryContext,
     queryToTarget._setMulInverseMul(*targetShapeInfo.m_shapeToWorld, *queryShapeInfo.m_shapeToWorld);
     queryContext->m_dispatcher->castShape(queryContext, query, queryShapeInfo, &targetShape, targetShapeFilterData, targetShapeInfo,
                                     queryToTarget, false, collector, startCollector);
-    monitor.addTimerCommand(str_Et);
+    monitor.addTimerCommand("Et");
 }
 }   // namespace ns_hknpShapeQueryInterface_castShape_hkRotationf
 
@@ -15539,8 +15538,6 @@ void init_Workshop_WorkshopPlacementWaterAllowedAV()
 // @f4 0x1429ba590  shared/misc/Workshop.cpp:5018
 namespace ns_init_Workshop_WorkshopPlacementWaterOnlyAV {
 extern unsigned char Workshop_WorkshopPlacementWaterOnlyAV[]; // src: PDB 1.10.155 (WorkshopPlacementWaterOnlyAV)
-extern const char str_WorkshopPlacementWaterOnlyAV[];    // "WorkshopPlacementWaterOnlyAV"
-extern const char str_Actor_Value_to_indicate_a_workshop_item[];    // "Actor Value to indicate a workshop item can only be placed in water."
 
 void BGSDefaultObject_ctor(void* obj, const char* name, unsigned char type, const char* description); // src: PDB 1.10.155 (BGSDefaultObject::BGSDefaultObject)
 __int64 atexit_atonexit(__int64 func); // src: PDB 1.10.155 (atexit)
@@ -15549,7 +15546,7 @@ void atexit_Workshop_WorkshopPlacementWaterOnlyAV(void); // src: PDB 1.10.155 (d
 // dynamic initializer for 'WorkshopPlacementWaterOnlyAV'  // src: PDB 1.10.155
 __int64 init_Workshop_WorkshopPlacementWaterOnlyAV()
 {
-    BGSDefaultObject_ctor(&Workshop_WorkshopPlacementWaterOnlyAV, str_WorkshopPlacementWaterOnlyAV, 0x62, str_Actor_Value_to_indicate_a_workshop_item);
+    BGSDefaultObject_ctor(&Workshop_WorkshopPlacementWaterOnlyAV, "WorkshopPlacementWaterOnlyAV", 0x62, "Actor Value to indicate a workshop item can only be placed in water.");
     return atexit_atonexit((__int64)atexit_Workshop_WorkshopPlacementWaterOnlyAV);
 }
 }   // namespace ns_init_Workshop_WorkshopPlacementWaterOnlyAV

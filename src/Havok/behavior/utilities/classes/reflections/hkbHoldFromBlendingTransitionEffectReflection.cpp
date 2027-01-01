@@ -158,8 +158,6 @@ extern void (*hkbHoldFromBlendingTransitionEffectTypeInfo_m_finishLoadedObjectFu
 extern void (*hkbHoldFromBlendingTransitionEffectTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbHoldFromBlendingTransitionEffectTypeInfo_m_vtable;
 extern unsigned __int64 hkbHoldFromBlendingTransitionEffectTypeInfo_m_size;
-extern char str_hkbHoldFromBlendingTransitionEffect[];
-extern char str_hkbHoldFromBlendingTransitionEffect_2[];
 void* getVtablehkbHoldFromBlendingTransitionEffect();
 void finishLoadedObjecthkbHoldFromBlendingTransitionEffect();
 void cleanupLoadedObjecthkbHoldFromBlendingTransitionEffect();
@@ -167,8 +165,8 @@ void cleanupLoadedObjecthkbHoldFromBlendingTransitionEffect();
 void init_hkbHoldFromBlendingTransitionEffectTypeInfo()
 {
 	void* pResult = getVtablehkbHoldFromBlendingTransitionEffect();
-	hkbHoldFromBlendingTransitionEffectTypeInfo = str_hkbHoldFromBlendingTransitionEffect;
-	hkbHoldFromBlendingTransitionEffectTypeInfo_m_scopedName = str_hkbHoldFromBlendingTransitionEffect_2;
+	hkbHoldFromBlendingTransitionEffectTypeInfo = "hkbHoldFromBlendingTransitionEffect";
+	hkbHoldFromBlendingTransitionEffectTypeInfo_m_scopedName = "!hkbHoldFromBlendingTransitionEffect";
 	hkbHoldFromBlendingTransitionEffectTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbHoldFromBlendingTransitionEffect;
 	hkbHoldFromBlendingTransitionEffectTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbHoldFromBlendingTransitionEffect;
 	hkbHoldFromBlendingTransitionEffectTypeInfo_m_vtable = pResult;

@@ -234,7 +234,6 @@ struct lua_Debug
     uint8_t buffer[0x224];
 };
 
-extern uint8_t str_l;
 
 int hkbInternal_hksi_lua_getstack(void* object, int mode, lua_Debug* state);
 void hkbInternal_hksi_lua_getinfo(void* object, const void* tag, lua_Debug* state);
@@ -262,7 +261,7 @@ void hkbInternal_hks_Debugger_HandleCallBackAction(Debugger* output, DebugInstan
     {
         lua_Debug record;
         if (hkbInternal_hksi_lua_getstack(payload, 0, &record) != 0)
-            hkbInternal_hksi_lua_getinfo(payload, &str_l, &record);
+            hkbInternal_hksi_lua_getinfo(payload, "l", &record);
         uint32_t value = record.currentline;
         output->m_targetState = payload;
         output->state.all = 3;
@@ -509,7 +508,6 @@ struct lua_State
 
 struct lua_Debug;
 
-extern const char str_KDB[];  // "KDB"
 
 void  hkbInternal_hksi_luaL_checkstack(lua_State* s, int n, const char* message);
 void  hkbInternal_hksi_lua_getfenv(lua_State* s, int functionIndex);
@@ -524,7 +522,7 @@ namespace hkbInternal { namespace hks {
 // src: PC_PDB_2019 0x141a13a40
 void runSideEffects(lua_State* s, lua_Debug* stackEntry, int functionIndex, int NilTable, int DiffTable)
 {
-    hkbInternal_hksi_luaL_checkstack(s, 5, str_KDB);
+    hkbInternal_hksi_luaL_checkstack(s, 5, "KDB");
     hkbInternal_hksi_lua_getfenv(s, functionIndex);
 
     HksObject* first = s->top;
@@ -2479,7 +2477,6 @@ struct HksObject
 
 struct LuaState;
 
-extern const char str_empty_12[];
 
 void hkbInternal_luaL_where(LuaState* state, int level);
 void hkbInternal_lua_pushvfstring(LuaState* state, const char* fmt, va_list args);
@@ -2504,7 +2501,7 @@ int LuaState::Error(const char* fmt, ...)
     hkbInternal_lua_pushvfstring(this, fmt, args);
     va_end(args);
 
-    HksObject obj = hkbInternal_hks_obj_newlstringhashed(this, str_empty_12, 1, 0x6b36abba);
+    HksObject obj = hkbInternal_hks_obj_newlstringhashed(this, "\n", 1, 0x6b36abba);
     HksObject* slot = top;
     *slot = obj;
     top = slot + 1;
@@ -2516,8 +2513,6 @@ int LuaState::Error(const char* fmt, ...)
 
 // @f4 0x141a16070  Havok/script/vm/luaplus/LuaObject.cpp:321
 namespace ns_hkbInternal_LuaPlus_LuaObject_Insert_int {
-extern const char str_table[];  // "table"
-extern const char str_insert[];  // "insert"
 
 namespace hkbInternal {
 namespace LuaPlus {
@@ -2564,9 +2559,9 @@ void hkbInternal::LuaPlus::LuaObject::Insert(int index, const LuaObject& obj)
     src.m_state = m_state;
     src.m_stackIndex = -10002;
     hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(&v9, &src);
-    hkbInternal_LuaPlus_LuaObject_operator_index_char(&v9, &table_table, str_table);
+    hkbInternal_LuaPlus_LuaObject_operator_index_char(&v9, &table_table, "table");
     hkbInternal_LuaPlus_LuaObject_dtor(&v9);
-    hkbInternal_LuaPlus_LuaObject_operator_index_char(&table_table, &table_insert, str_insert);
+    hkbInternal_LuaPlus_LuaObject_operator_index_char(&table_table, &table_insert, "insert");
     hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(&table_insert_func.m_functionObj, &table_insert);
 
     void* copiedObj = hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(&v9, &obj);
@@ -3736,7 +3731,6 @@ char* hkbInternal_hksf_fgets(char* buf, int size, FILE** pfile)
 namespace ns_hkbInternal_hksf_readFloat {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-extern char str_f[];
 
 namespace hkbInternal {
 struct HksFile {
@@ -3746,7 +3740,7 @@ struct HksFile {
 
 int hkbInternal_hksf_readFloat(hkbInternal::HksFile* file, float* d)
 {
-    return fscanf_s(file->stream, str_f, d);
+    return fscanf_s(file->stream, "%f", d);
 }
 }   // namespace ns_hkbInternal_hksf_readFloat
 
@@ -4053,7 +4047,6 @@ struct LuaStateOutFile
     void* field08;
 };
 
-extern char str_wb;
 
 void* hkbInternal_lua_getallocf(void* arg, void** out);
 void* hkbInternal_hksf_fopen(void* arg, const char* name, void* a, void* b);
@@ -4064,7 +4057,7 @@ bool hkbInternal_LuaPlus_LuaStateOutFile_Open(LuaStateOutFile* self, void* s, vo
 
     void* local;
     void* result = hkbInternal_lua_getallocf(s, &local);
-    void* created = hkbInternal_hksf_fopen(fileName, &str_wb, result, local);
+    void* created = hkbInternal_hksf_fopen(fileName, "wb", result, local);
     self->field08 = created;
     return created != 0;
 }
@@ -4238,9 +4231,6 @@ namespace ns_hkbInternal_LuaPlus_WriteKey {
 extern "C" __declspec(dllimport) int isdigit(int ch);
 extern "C" __declspec(dllimport) int isalnum(int ch);
 
-extern const char str_s[];
-extern const char str_empty_46[];
-extern const char str_empty_35[];
 
 namespace hkbInternal
 {
@@ -4307,15 +4297,15 @@ void WriteKey(LuaStateOutFile* file, LuaObject* key)
         if (valid)
         {
             const char* name = hks_obj_tolstring(key->m_state, reinterpret_cast<HksObject*>(&key->m_type), 0);
-            file->Print(str_s, name);
+            file->Print("%s", name);
             return;
         }
 
-        file->Print(str_empty_46);
+        file->Print("[");
         unsigned __int64 len = key->ObjLen();
         const char* rest = hks_obj_tolstring(key->m_state, reinterpret_cast<HksObject*>(&key->m_type), 0);
         hkbInternal_LuaPlus_luaI_addquotedbinary(file, rest, len);
-        file->Print(str_empty_35);
+        file->Print("]");
     }
 }
 }
@@ -4323,12 +4313,11 @@ void WriteKey(LuaStateOutFile* file, LuaObject* key)
 }   // namespace ns_hkbInternal_LuaPlus_WriteKey
 
 // @f4 0x141a17560  Havok/script/vm/platform/assert/assert.cpp:46
-extern const char str_Havok_Script_Assertion_r_build_0x_08X_fa[];
 
 // src: PC_PDB_2019 0x141a17560 hkbInternal::hksDefaultErrorFunction
 int hkbInternal_hksDefaultErrorFunction(void* a, int b, void* c, int e, void* f, void* g)
 {
-  printf(str_Havok_Script_Assertion_r_build_0x_08X_fa, e, f, c, g, a, b);
+  printf("Havok Script Assertion [r $build] 0x%08X failed:\n\tAssertion (%s) failed\n\tin %s() : \"%s\"\n\tat %s(%d)\n", e, f, c, g, a, b);
   return 1;
 }
 

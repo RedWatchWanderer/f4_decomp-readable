@@ -39,7 +39,6 @@ namespace BSCustomUtils {
 float CalcTimeDeltaAdjustedGain(float aGain, float aTimeStep);
 }
 extern hkError *hkSingleton_hkError_s_instance;
-extern const char str_The_BSDirectAtModifier_s_has_a_source_bo[], str_Modifier_BSDirectAt_BSDirectAtModifierUt[];
 
 // src: PC_PDB_2019 0x142007960
 void GetSourceBonePose(BSDirectAtModifier &arMod, const hkaSkeleton &arSkeleton,
@@ -48,8 +47,8 @@ void GetSourceBonePose(BSDirectAtModifier &arMod, const hkaSkeleton &arSkeleton,
     if (index == -1 || index >= arSkeleton.m_bones.getSize()) {
         if (index >= arSkeleton.m_bones.getSize()) {
             hkStringBuf errStr;
-            errStr.printf(str_The_BSDirectAtModifier_s_has_a_source_bo, arMod.m_name.cString());
-            hkSingleton_hkError_s_instance->message(hkError::MESSAGE_WARNING, 0, errStr.cString(), str_Modifier_BSDirectAt_BSDirectAtModifierUt, 77);
+            errStr.printf("The BSDirectAtModifier %s has a source bone out of index range.", arMod.m_name.cString());
+            hkSingleton_hkError_s_instance->message(hkError::MESSAGE_WARNING, 0, errStr.cString(), "Modifier\\BSDirectAt\\BSDirectAtModifierUtils.cpp", 77);
         }
         index = 0;
     }

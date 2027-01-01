@@ -467,7 +467,6 @@ ListRequiredLegalDocumentsRequest::ListRequiredLegalDocumentsRequest(const char*
 
 // @f4 0x1426bc0c0
 namespace ns_bnet_ListRequiredLegalDocumentsRequest_ApplyResponse {
-extern const char str_items[];  // The shared items key.
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 namespace bnet {
 class ElementNode;
@@ -584,7 +583,7 @@ RequestResult ReqHandler::bnet_ListRequiredLegalDocumentsRequest_ApplyResponse(H
         return Error(error);
     OwnedItems items;
     ItemNodes nodes;
-    if (bnet_HttpResponse_GetData(response)->GetElementNodeArray(str_items, nodes) == bnet::ElementNode::Success) {
+    if (bnet_HttpResponse_GetData(response)->GetElementNodeArray("items", nodes) == bnet::ElementNode::Success) {
         const void* parseError = 0;
         ErrorText message;
         items = bnet_LegalConverter_CreateLegalDocs(nodes, parseError, message);

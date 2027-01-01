@@ -2776,7 +2776,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSInputEnableLayerBindings()
 
 // @f4 0x142ad92e0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSInputEnableLayerBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSInputEnableLayerBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2784,7 +2783,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSInputEnableLayerBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSInputEnableLayerBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSInputEnableLayerBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSInputEnableLayerBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSInputEnableLayerBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSInputEnableLayerBindings
@@ -2823,7 +2822,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSInputEnableLayerBindings()
 
 // @f4 0x142ad9370  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2831,7 +2829,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSInputEnableLayerB
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings

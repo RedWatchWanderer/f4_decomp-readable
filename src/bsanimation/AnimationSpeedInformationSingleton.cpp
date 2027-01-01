@@ -109,7 +109,6 @@ void* AnimationSpeedInformationSingleton_GetSpeedInformationForSubgraph(void* ar
 
 // @f4 0x14164af30  bsanimation/AnimationSpeedInformationSingleton.cpp:194
 namespace ns_AnimationSpeedInformationSingleton_QueueSpeedInformationForSubgraph {
-extern char str_empty;
 extern char AnimationSpeedInformationDBDataNameSC;
 
 // Fixed-size text buffer used to build the animation speed info path.
@@ -118,7 +117,7 @@ class FixedStringBuffer260
 public:
     FixedStringBuffer260() : m_text(0), m_length(0) {}
 
-    const char* c_str() const { return m_text ? m_text : &str_empty; }
+    const char* c_str() const { return m_text ? m_text : ""; }
 
     char m_buffer[260];    // 0x000 inline character storage
     char* m_text;          // 0x108 formatted text, null while empty

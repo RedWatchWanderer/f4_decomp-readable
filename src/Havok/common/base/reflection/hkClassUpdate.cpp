@@ -101,8 +101,6 @@ namespace ns_updateClassVersion1Inplace {
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];             // hkContainerHeapAllocator::s_alloc
 extern const class hkClass hkClassVersion1Class;    // hkClass::staticClass()
-extern "C" const char str_hasVtable[];       // str_hasVtable
-extern "C" const char str_numImplementedInterfaces[];       // str_numImplementedInterfaces
 
 extern "C" hkUint64 hkMapBase_getWithDefault_uint64(const void* map, hkUint64 key, hkUint64 defaultValue);
 extern "C" void hkMapBase_insert_uint64(void* map, void* allocator, hkUint64 key, hkUint64 value);
@@ -124,7 +122,7 @@ void updateClassVersion1Inplace(const hkClass* classInOut, void* updateFlagFromC
     {
         hkMapBase_insert_uint64(updateFlagFromClass, hkContainerHeapAllocator_s_alloc, (hkUint64)classInOut, (hkUint64)(hkLong)status | 1);
 
-        int offset = hkClass_getMemberByName(&hkClassVersion1Class, str_hasVtable)->getOffset();
+        int offset = hkClass_getMemberByName(&hkClassVersion1Class, "hasVtable")->getOffset();
 
         const hkClass* cur = classInOut;
         while (hkClass_getParent_2(cur))
@@ -135,7 +133,7 @@ void updateClassVersion1Inplace(const hkClass* classInOut, void* updateFlagFromC
 
         if (*(const char*)((const char*)cur + offset))
         {
-            int ifaceOffset = hkClass_getMemberByName(&hkClassVersion1Class, str_numImplementedInterfaces)->getOffset();
+            int ifaceOffset = hkClass_getMemberByName(&hkClassVersion1Class, "numImplementedInterfaces")->getOffset();
             ++*(int*)((char*)cur + ifaceOffset);
         }
         *(void**)((char*)cur + offset) = 0;

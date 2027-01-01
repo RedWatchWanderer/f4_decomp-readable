@@ -442,7 +442,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSShaderParticleGeometryDataBind
 
 // @f4 0x142ad8040  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -450,7 +449,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSShaderParticle
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings

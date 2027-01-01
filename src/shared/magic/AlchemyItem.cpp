@@ -1448,11 +1448,10 @@ uint64_t BGSEquipType_GetEquipSlot_TBO_InstanceData(const BGSEquipType* object)
 namespace ns_TESForm_GetFormEditorID {
 // src: reasoned name
 
-extern unsigned char str_empty[];
 
 void* TESForm_GetFormEditorID()
 {
-    return str_empty;
+    return "";
 }
 }   // namespace ns_TESForm_GetFormEditorID
 
@@ -1690,11 +1689,10 @@ OBJECT_TYPE GetAlchemyItemFactoryObjectType(const IFormFactory*)
 namespace ns_TESForm_GetObjectTypeName {
 // src: reasoned name
 
-extern unsigned char str_empty[];
 
 void* TESForm_GetObjectTypeName()
 {
-    return str_empty;
+    return "";
 }
 }   // namespace ns_TESForm_GetObjectTypeName
 

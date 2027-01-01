@@ -12,7 +12,6 @@ struct TriangulatorVertexLayout
 };
 
 extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common_3[];
-extern const char str_Cycle_detected_during_point_location[];
 extern unsigned __int64 hkgpTopology_Edge_e_hkgpTriangulatorType;
 extern volatile unsigned hkgpTopology_Edge_local_static_guard_hkgpTriangulatorType;
 
@@ -339,7 +338,7 @@ __forceinline TriangulatorInstance::Location TriangulatorInstance::locateVertex(
     {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << str_Cycle_detected_during_point_location;
+        ostr << "Cycle detected during point location";
         if (hkError::messageError(0xb8c66b5f, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common_3, 938))
         {
             __debugbreak();

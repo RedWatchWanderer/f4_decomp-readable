@@ -26,16 +26,6 @@ struct AutoMemContext
     MEM_CONTEXT iOldMemContext;
 };
 
-extern const char str_Function_type_is_out_of_range_Stack_fram[];
-extern const char str_Object_s_is_flagged_as_invalid_Stack_fra[];
-extern const char str_Function_s_s_s_in_stack_frame_u_in_stack_2[];
-extern const char str_Function_s_s_s_in_stack_frame_u_in_stack_3[];
-extern const char str_Function_s_s_s_in_stack_frame_u_in_stack[];
-extern const char str_Variable_u_in_stack_frame_u_in_stack_u_l[];
-extern const char str_Failed_to_read_stack_frame_u_in_stack_u[];
-extern const char str_Function_s_s_in_s_differs_since_this_sav[];
-extern const char str_the_empty_state[];
-extern const char str_the_s_state[];
 extern const void* const BSTScatterTableKernel_deadbeef_BSFixedString_uint_BSTScatterTableScrapAllocator[];
 extern const void* const std_Func_impl_vftable_lambda_07eb95b2[];
 void BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(void* table);
@@ -778,7 +768,7 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
     else
     {
         char serrorText[1024];
-        BSsprintf(serrorText, 1024, str_Function_type_is_out_of_range_Stack_fram, auiFrameIndex, akParentStack->QStackID());
+        BSsprintf(serrorText, 1024, "Function type is out of range. Stack frame %u in stack %u will not be resumed", auiFrameIndex, akParentStack->QStackID());
         arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_WARNING);
         bframeValid = false;
     }
@@ -848,7 +838,7 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
                 {
                     bframeValid = false;
                     char serrorText[1024];
-                    BSsprintf(serrorText, 1024, str_Object_s_is_flagged_as_invalid_Stack_fra, static_cast<const char*>(sobjTypeName), auiFrameIndex, akParentStack->QStackID());
+                    BSsprintf(serrorText, 1024, "Object %s is flagged as invalid. Stack frame %u in stack %u will not be resumed", static_cast<const char*>(sobjTypeName), auiFrameIndex, akParentStack->QStackID());
                     arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_WARNING);
                 }
             }
@@ -862,7 +852,7 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
     else if (!pinGameFunction && psaveGameFunction)
     {
         char serrorText[1024];
-        BSsprintf(serrorText, 1024, str_Function_s_s_s_in_stack_frame_u_in_stack, static_cast<const char*>(sobjTypeName), static_cast<const char*>(sstateName), static_cast<const char*>(sfuncName), auiFrameIndex, akParentStack->QStackID());
+        BSsprintf(serrorText, 1024, "Function %s.%s.%s in stack frame %u in stack %u doesn't exist in the in-game resource files - using version from save", static_cast<const char*>(sobjTypeName), static_cast<const char*>(sstateName), static_cast<const char*>(sfuncName), auiFrameIndex, akParentStack->QStackID());
         arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_WARNING);
         pOwningFunction = psaveGameFunction;
     }
@@ -875,7 +865,7 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
         else if (!pinGameFunction->GetIsNative() && psaveGameFunction->GetIsNative())
         {
             char serrorText[1024];
-            BSsprintf(serrorText, 1024, str_Function_s_s_s_in_stack_frame_u_in_stack_2, static_cast<const char*>(sobjTypeName), static_cast<const char*>(sstateName), static_cast<const char*>(sfuncName), auiFrameIndex, akParentStack->QStackID());
+            BSsprintf(serrorText, 1024, "Function %s.%s.%s in stack frame %u in stack %u is native in the save, but non-native in game. Cannot restore function.", static_cast<const char*>(sobjTypeName), static_cast<const char*>(sstateName), static_cast<const char*>(sfuncName), auiFrameIndex, akParentStack->QStackID());
             arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_ERROR);
             bInstructionsValid = false;
             pOwningFunction = 0;
@@ -883,7 +873,7 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
         else
         {
             char serrorText[1024];
-            BSsprintf(serrorText, 1024, str_Function_s_s_s_in_stack_frame_u_in_stack_3, static_cast<const char*>(sobjTypeName), static_cast<const char*>(sstateName), static_cast<const char*>(sfuncName), auiFrameIndex, akParentStack->QStackID());
+            BSsprintf(serrorText, 1024, "Function %s.%s.%s in stack frame %u in stack %u differs from the in-game resource files - using version from save", static_cast<const char*>(sobjTypeName), static_cast<const char*>(sstateName), static_cast<const char*>(sfuncName), auiFrameIndex, akParentStack->QStackID());
             arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_WARNING);
             pOwningFunction = psaveGameFunction;
         }
@@ -930,7 +920,7 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
             else
             {
                 char serrorText[1024];
-                BSsprintf(serrorText, 1024, str_Variable_u_in_stack_frame_u_in_stack_u_l, i, auiFrameIndex, akParentStack->QStackID());
+                BSsprintf(serrorText, 1024, "Variable %u in stack frame %u in stack %u loaded from save doesn't match compiled type - this function will be prevented from running", i, auiFrameIndex, akParentStack->QStackID());
                 arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_WARNING);
             }
         }
@@ -939,18 +929,18 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
     if (!bsuccess || !bframeValid)
     {
         char serrorText[1024];
-        BSsprintf(serrorText, 1024, str_Failed_to_read_stack_frame_u_in_stack_u, auiFrameIndex, akParentStack->QStackID());
+        BSsprintf(serrorText, 1024, "Failed to read stack frame %u in stack %u from save", auiFrameIndex, akParentStack->QStackID());
         arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_ERROR);
     }
 
     if (!bInstructionsValid || !bValid)
     {
         char sprintableState[1024];
-        strcpy_s(sprintableState, 1024, str_the_empty_state);
+        strcpy_s(sprintableState, 1024, "the empty state");
         if (!sstateName.QEmpty())
-            BSsprintf(sprintableState, 1024, str_the_s_state, static_cast<const char*>(sstateName));
+            BSsprintf(sprintableState, 1024, "the \"%s\" state", static_cast<const char*>(sstateName));
         char serrorText[1024];
-        BSsprintf(serrorText, 1024, str_Function_s_s_in_s_differs_since_this_sav, static_cast<const char*>(sobjTypeName), static_cast<const char*>(sfuncName), sprintableState);
+        BSsprintf(serrorText, 1024, "Function %s.%s in %s differs since this save game was made - function will not be resumed", static_cast<const char*>(sobjTypeName), static_cast<const char*>(sfuncName), sprintableState);
         arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_WARNING);
     }
 

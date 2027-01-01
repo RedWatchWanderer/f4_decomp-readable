@@ -1252,7 +1252,6 @@ void CombatAimController_FinishLoadGame(CombatAimController* object)
 // @f4 0x140ff0e00  game/ai/combat/CombatAimController.cpp:109
 namespace ns_CombatAimController_GetObjectType {
 extern uint32_t CombatAimController_GetClassType_local_static_guard;
-extern const char str_CombatAimController[];
 extern uint32_t CombatAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -1260,7 +1259,7 @@ uint32_t CombatAimController_GetObjectType()
 {
     if ((CombatAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatAimController_GetClassType_local_static_guard |= 1;
-        CombatAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAimController);
+        CombatAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAimController");
     }
     return CombatAimController_GetClassType_uiclassType;
 }
@@ -1453,7 +1452,6 @@ void CombatTrackTargetAimController_LoadGame(CombatTrackTargetAimController* apT
 // @f4 0x140ff1390  game/ai/combat/CombatAimController.cpp:112
 namespace ns_CombatTrackTargetAimController_GetObjectType {
 extern uint32_t CombatTrackTargetAimController_GetClassType_local_static_guard;
-extern const char str_CombatTrackTargetAimController[];
 extern uint32_t CombatTrackTargetAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -1461,7 +1459,7 @@ uint32_t CombatTrackTargetAimController_GetObjectType()
 {
     if ((CombatTrackTargetAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatTrackTargetAimController_GetClassType_local_static_guard |= 1;
-        CombatTrackTargetAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTrackTargetAimController);
+        CombatTrackTargetAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatTrackTargetAimController");
     }
     return CombatTrackTargetAimController_GetClassType_uiclassType;
 }
@@ -1943,7 +1941,6 @@ void CombatMeleeAimController_LoadGame(CombatMeleeAimController* apThis, unsigne
 // @f4 0x140ff19c0  game/ai/combat/CombatAimController.cpp:114
 namespace ns_CombatMeleeAimController_GetObjectType {
 extern uint32_t CombatMeleeAimController_GetClassType_local_static_guard;
-extern const char str_CombatMeleeAimController[];
 extern uint32_t CombatMeleeAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -1951,7 +1948,7 @@ uint32_t CombatMeleeAimController_GetObjectType()
 {
     if ((CombatMeleeAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatMeleeAimController_GetClassType_local_static_guard |= 1;
-        CombatMeleeAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMeleeAimController);
+        CombatMeleeAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMeleeAimController");
     }
     return CombatMeleeAimController_GetClassType_uiclassType;
 }
@@ -2557,7 +2554,6 @@ struct HandleManager {
 };
 
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
-extern unsigned char str_empty[];
 extern unsigned char BSUntypedPointerHandle_21_5_hNull[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned char BSFixedString_QEmptyString_local_static_guard[];
@@ -2621,7 +2617,7 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
     t1 = (unsigned char)((unsigned char)(v1007) & (unsigned char)1);
     if (t1 == (unsigned char)0) {
         v1009 = (unsigned int)(v1007 | (unsigned int)1);
-        v1010 = (__int64)((__int64)str_empty);
+        v1010 = (__int64)((__int64)"");
         v1011 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
         *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1009);
         BSFixedString_ctor_char((__int64)(v1011), (__int64)(v1010));
@@ -2713,7 +2709,6 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
 // @f4 0x140ff38f0  game/ai/combat/CombatAimController.cpp:116
 namespace ns_CombatProjectileAimController_GetObjectType {
 extern uint32_t CombatProjectileAimController_GetClassType_local_static_guard;
-extern const char str_CombatProjectileAimController[];
 extern uint32_t CombatProjectileAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -2721,7 +2716,7 @@ uint32_t CombatProjectileAimController_GetObjectType()
 {
     if ((CombatProjectileAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatProjectileAimController_GetClassType_local_static_guard |= 1;
-        CombatProjectileAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatProjectileAimController);
+        CombatProjectileAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatProjectileAimController");
     }
     return CombatProjectileAimController_GetClassType_uiclassType;
 }
@@ -3279,7 +3274,6 @@ void CombatMatchTargetAimController::Update() {
 // @f4 0x140ff50f0  game/ai/combat/CombatAimController.cpp:118
 namespace ns_CombatMatchTargetAimController_GetObjectType {
 extern uint32_t CombatMatchTargetAimController_GetClassType_local_static_guard;
-extern const char str_CombatMatchTargetAimController[];
 extern uint32_t CombatMatchTargetAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -3287,7 +3281,7 @@ uint32_t CombatMatchTargetAimController_GetObjectType()
 {
     if ((CombatMatchTargetAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatMatchTargetAimController_GetClassType_local_static_guard |= 1;
-        CombatMatchTargetAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMatchTargetAimController);
+        CombatMatchTargetAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMatchTargetAimController");
     }
     return CombatMatchTargetAimController_GetClassType_uiclassType;
 }
@@ -8404,7 +8398,6 @@ Pair Holder::GetPair() const
 
 // @f4 0x140ff9030  game/ai/combat/CombatAimController.h:140
 namespace ns_CombatAimController_GetClassType {
-extern const char str_CombatAimController[];  // "CombatAimController"
 extern unsigned CombatAimController_GetClassType_uiclassType;      // cached class type
 extern unsigned CombatAimController_GetClassType_local_static_guard;      // one-time initialization guard
 
@@ -8418,7 +8411,7 @@ unsigned CombatAimController_GetClassType()
     if ((guard & 1) == 0)
     {
         CombatAimController_GetClassType_local_static_guard = guard | 1;
-        CombatAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAimController);
+        CombatAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAimController");
         return CombatAimController_GetClassType_uiclassType;
     }
     return CombatAimController_GetClassType_uiclassType;
@@ -8428,7 +8421,6 @@ unsigned CombatAimController_GetClassType()
 // @f4 0x140ff9070  game/ai/combat/CombatAimController.h:318
 namespace ns_CombatDisableAimController_GetClassType {
 extern uint32_t CombatDisableAimController_GetClassType_local_static_guard;
-extern const char str_CombatDisableAimController[];
 extern uint32_t CombatDisableAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -8436,7 +8428,7 @@ uint32_t CombatDisableAimController_GetClassType()
 {
     if ((CombatDisableAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatDisableAimController_GetClassType_local_static_guard |= 1;
-        CombatDisableAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatDisableAimController);
+        CombatDisableAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatDisableAimController");
     }
     return CombatDisableAimController_GetClassType_uiclassType;
 }
@@ -8445,7 +8437,6 @@ uint32_t CombatDisableAimController_GetClassType()
 // @f4 0x140ff90b0  game/ai/combat/CombatAimController.h:337
 namespace ns_CombatMatchTargetAimController_GetClassType {
 extern uint32_t CombatMatchTargetAimController_GetClassType_local_static_guard;
-extern const char str_CombatMatchTargetAimController[];
 extern uint32_t CombatMatchTargetAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -8453,7 +8444,7 @@ uint32_t CombatMatchTargetAimController_GetClassType()
 {
     if ((CombatMatchTargetAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatMatchTargetAimController_GetClassType_local_static_guard |= 1;
-        CombatMatchTargetAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMatchTargetAimController);
+        CombatMatchTargetAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMatchTargetAimController");
     }
     return CombatMatchTargetAimController_GetClassType_uiclassType;
 }
@@ -8462,7 +8453,6 @@ uint32_t CombatMatchTargetAimController_GetClassType()
 // @f4 0x140ff90f0  game/ai/combat/CombatAimController.h:204
 namespace ns_CombatMeleeAimController_GetClassType {
 extern uint32_t CombatMeleeAimController_GetClassType_local_static_guard;
-extern const char str_CombatMeleeAimController[];
 extern uint32_t CombatMeleeAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -8470,7 +8460,7 @@ uint32_t CombatMeleeAimController_GetClassType()
 {
     if ((CombatMeleeAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatMeleeAimController_GetClassType_local_static_guard |= 1;
-        CombatMeleeAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMeleeAimController);
+        CombatMeleeAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMeleeAimController");
     }
     return CombatMeleeAimController_GetClassType_uiclassType;
 }
@@ -8479,7 +8469,6 @@ uint32_t CombatMeleeAimController_GetClassType()
 // @f4 0x140ff9130  game/ai/combat/CombatAimController.h:268
 namespace ns_CombatProjectileAimController_GetClassType {
 extern uint32_t CombatProjectileAimController_GetClassType_local_static_guard;
-extern const char str_CombatProjectileAimController[];
 extern uint32_t CombatProjectileAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -8487,7 +8476,7 @@ uint32_t CombatProjectileAimController_GetClassType()
 {
     if ((CombatProjectileAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatProjectileAimController_GetClassType_local_static_guard |= 1;
-        CombatProjectileAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatProjectileAimController);
+        CombatProjectileAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatProjectileAimController");
     }
     return CombatProjectileAimController_GetClassType_uiclassType;
 }
@@ -8496,7 +8485,6 @@ uint32_t CombatProjectileAimController_GetClassType()
 // @f4 0x140ff9170  game/ai/combat/CombatAimController.h:407
 namespace ns_CombatProjectileDebugData_GetClassType {
 extern uint32_t CombatProjectileDebugData_GetClassType_local_static_guard;
-extern const char str_CombatProjectileDebugData[];
 extern uint32_t CombatProjectileDebugData_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -8504,7 +8492,7 @@ uint32_t CombatProjectileDebugData_GetClassType()
 {
     if ((CombatProjectileDebugData_GetClassType_local_static_guard & 1) == 0) {
         CombatProjectileDebugData_GetClassType_local_static_guard |= 1;
-        CombatProjectileDebugData_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatProjectileDebugData);
+        CombatProjectileDebugData_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatProjectileDebugData");
     }
     return CombatProjectileDebugData_GetClassType_uiclassType;
 }
@@ -8513,7 +8501,6 @@ uint32_t CombatProjectileDebugData_GetClassType()
 // @f4 0x140ff91b0  game/ai/combat/CombatAimController.h:176
 namespace ns_CombatTrackTargetAimController_GetClassType {
 extern uint32_t CombatTrackTargetAimController_GetClassType_local_static_guard;
-extern const char str_CombatTrackTargetAimController[];
 extern uint32_t CombatTrackTargetAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -8521,7 +8508,7 @@ uint32_t CombatTrackTargetAimController_GetClassType()
 {
     if ((CombatTrackTargetAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatTrackTargetAimController_GetClassType_local_static_guard |= 1;
-        CombatTrackTargetAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTrackTargetAimController);
+        CombatTrackTargetAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatTrackTargetAimController");
     }
     return CombatTrackTargetAimController_GetClassType_uiclassType;
 }
@@ -8530,7 +8517,6 @@ uint32_t CombatTrackTargetAimController_GetClassType()
 // @f4 0x140ff91f0  game/ai/combat/CombatAimController.h:406
 namespace ns_CombatProjectileDebugData_GetObjectType {
 extern uint32_t CombatProjectileDebugData_GetClassType_local_static_guard;
-extern const char str_CombatProjectileDebugData[];
 extern uint32_t CombatProjectileDebugData_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -8538,7 +8524,7 @@ uint32_t CombatProjectileDebugData_GetObjectType()
 {
     if ((CombatProjectileDebugData_GetClassType_local_static_guard & 1) == 0) {
         CombatProjectileDebugData_GetClassType_local_static_guard |= 1;
-        CombatProjectileDebugData_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatProjectileDebugData);
+        CombatProjectileDebugData_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatProjectileDebugData");
     }
     return CombatProjectileDebugData_GetClassType_uiclassType;
 }

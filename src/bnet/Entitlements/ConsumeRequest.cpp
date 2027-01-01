@@ -328,8 +328,6 @@ uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_ConsumeResponse(Unknown_Callback** appCallback);
 
 // "platform.response" and its "not found" message.
-extern const char str_platform_response[];
-extern const char str_platform_response_not_found_in_Json[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -362,8 +360,8 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_Entitlements_ConsumeRequest
         return MakeResult(uiResult);
     }
     const bnet::ElementNode* pResponse;
-    if (apResp->bnet_HttpResponse_GetData()->GetNode(str_platform_response, &pResponse) != bnet::ElementNode::kOK) {
-        SetError(str_platform_response_not_found_in_Json);
+    if (apResp->bnet_HttpResponse_GetData()->GetNode("platform.response", &pResponse) != bnet::ElementNode::kOK) {
+        SetError("\"platform.response\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     Unknown_Info kInfo;

@@ -68,8 +68,6 @@ extern void (*BSEventOnDeactivateModifierTypeInfo_m_finishLoadedObjectFunction)(
 extern void (*BSEventOnDeactivateModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSEventOnDeactivateModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSEventOnDeactivateModifierTypeInfo_m_size;
-extern char str_BSEventOnDeactivateModifier[];
-extern char str_BSEventOnDeactivateModifier_2[];
 void* getVtableBSEventOnDeactivateModifier();
 void finishLoadedObjectBSEventOnDeactivateModifier();
 void cleanupLoadedObjectBSEventOnDeactivateModifier();
@@ -77,8 +75,8 @@ void cleanupLoadedObjectBSEventOnDeactivateModifier();
 void init_BSEventOnDeactivateModifierTypeInfo()
 {
 	void* pResult = getVtableBSEventOnDeactivateModifier();
-	BSEventOnDeactivateModifierTypeInfo = str_BSEventOnDeactivateModifier;
-	BSEventOnDeactivateModifierTypeInfo_m_scopedName = str_BSEventOnDeactivateModifier_2;
+	BSEventOnDeactivateModifierTypeInfo = "BSEventOnDeactivateModifier";
+	BSEventOnDeactivateModifierTypeInfo_m_scopedName = "!BSEventOnDeactivateModifier";
 	BSEventOnDeactivateModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSEventOnDeactivateModifier;
 	BSEventOnDeactivateModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSEventOnDeactivateModifier;
 	BSEventOnDeactivateModifierTypeInfo_m_vtable = pResult;

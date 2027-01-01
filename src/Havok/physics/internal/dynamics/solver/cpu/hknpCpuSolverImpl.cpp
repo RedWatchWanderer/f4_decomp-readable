@@ -18,7 +18,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpCpuSolverImpl(const Vector4* r)
 
 // @f4 0x141a7b480  Havok/physics/internal/dynamics/solver/cpu/hknpCpuSolverImpl.cpp:98
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 struct TimerRecord
 {
@@ -229,6 +228,6 @@ void hknpSubIntegrateProcess(const hknpSimulationThreadContext &tl, int iStep, i
     tl.range.setStartPoint(tl.commands->m_writer);
     char *h = monitorStream->end;
     char *cap = monitorStream->limit;
-    monitorStream->timerAt(str_Et, h, cap);
-    monitorStream->timerAt(str_Et, monitorStream->end, cap);
+    monitorStream->timerAt("Et", h, cap);
+    monitorStream->timerAt("Et", monitorStream->end, cap);
 }

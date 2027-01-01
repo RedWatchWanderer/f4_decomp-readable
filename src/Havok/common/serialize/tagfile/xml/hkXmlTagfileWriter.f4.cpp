@@ -674,7 +674,6 @@ struct Context {
     text.setSize(text.getSize() - spaces);
   }
 };
-extern const char str_empty_56[], str_empty_57[], str_s_class[];
 void Context_writeClass(Context &indent, const hkDataClass &k,
                    hkOstream &os) {
   k.impl->getVersion();
@@ -684,7 +683,7 @@ void Context_writeClass(Context &indent, const hkDataClass &k,
                 name, version);
   if (k.impl->getParent())
     os.printf(" parent=\"%s\"", k.impl->getParent()->getName());
-  os.printf(str_empty_56);
+  os.printf(">\n");
   indent.push();
   hkArray<MemberInfo, hkContainerTempAllocator> minfos;
   minfos.setSize(k.impl->getNumDeclaredMembers());
@@ -712,10 +711,10 @@ void Context_writeClass(Context &indent, const hkDataClass &k,
     Type *terminal = type->findTerminal();
     if (terminal->subType == 6)
       os.printf(" class=\"%s\"", terminal->getTypeName());
-    os.printf(str_empty_57);
+    os.printf("/>\n");
   }
   indent.pop();
-  os.printf(str_s_class, indent.text.begin());
+  os.printf("%s</class>\n", indent.text.begin());
 }
 }   // namespace ns_Context_writeClass
 

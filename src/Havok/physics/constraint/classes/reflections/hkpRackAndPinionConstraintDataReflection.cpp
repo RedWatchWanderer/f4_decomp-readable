@@ -185,8 +185,6 @@ extern void (*hkpRackAndPinionConstraintDataTypeInfo_m_finishLoadedObjectFunctio
 extern void (*hkpRackAndPinionConstraintDataTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkpRackAndPinionConstraintDataTypeInfo_m_vtable;
 extern unsigned __int64 hkpRackAndPinionConstraintDataTypeInfo_m_size;
-extern char str_hkpRackAndPinionConstraintData[];
-extern char str_hkpRackAndPinionConstraintData_2[];
 void* getVtablehkpRackAndPinionConstraintData();
 void finishLoadedObjecthkpRackAndPinionConstraintData();
 void cleanupLoadedObjecthkpRackAndPinionConstraintData();
@@ -194,8 +192,8 @@ void cleanupLoadedObjecthkpRackAndPinionConstraintData();
 void init_hkpRackAndPinionConstraintDataTypeInfo()
 {
 	void* pResult = getVtablehkpRackAndPinionConstraintData();
-	hkpRackAndPinionConstraintDataTypeInfo = str_hkpRackAndPinionConstraintData;
-	hkpRackAndPinionConstraintDataTypeInfo_m_scopedName = str_hkpRackAndPinionConstraintData_2;
+	hkpRackAndPinionConstraintDataTypeInfo = "hkpRackAndPinionConstraintData";
+	hkpRackAndPinionConstraintDataTypeInfo_m_scopedName = "!hkpRackAndPinionConstraintData";
 	hkpRackAndPinionConstraintDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpRackAndPinionConstraintData;
 	hkpRackAndPinionConstraintDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpRackAndPinionConstraintData;
 	hkpRackAndPinionConstraintDataTypeInfo_m_vtable = pResult;

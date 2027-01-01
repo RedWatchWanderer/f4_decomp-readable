@@ -508,9 +508,6 @@ namespace ns_LevelUpMenu_SelectPerk {
 extern "C" void* pPlayer_2;
 
 // String constants addressed by their image addresses.  src: the executable's literals
-extern "C" char str_perkCount[];
-extern "C" char str_UIPerkMenuChoosePerkFirstRank[];
-extern "C" char str_UIPerkMenuChoosePerk[];
 
 // Per-frame UI bookkeeping.  src: traced callee
 extern "C" void PlayerCharacter_SelectPerk(void* ui);
@@ -565,13 +562,13 @@ void LevelUpMenu::SelectPerk(void* auiPerkID, unsigned int auiRank)
     value.type = 4;
     value.payload.value32 = count;
 
-    Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj_pObjectInterface, MenuObj_mValue, str_perkCount, &value, first);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj_pObjectInterface, MenuObj_mValue, "perkCount", &value, first);
 
     uint8_t flags = static_cast<uint8_t>(static_cast<uint32_t>(value.type) >> 6);
     if ((flags & 1) != 0)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.first, &value, value.payload.value64);
 
-    const char* menu = auiRank == 0 ? str_UIPerkMenuChoosePerkFirstRank : str_UIPerkMenuChoosePerk;
+    const char* menu = auiRank == 0 ? "UIPerkMenuChoosePerkFirstRank" : "UIPerkMenuChoosePerk";
     UIUtils_PlayMenuSound_char(menu);
 
     bPerkAdded = 1;

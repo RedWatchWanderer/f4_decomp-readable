@@ -983,8 +983,6 @@ extern "C" {
 }
 
 extern const char HK_CLOTH_KEYCODE[]; // the embedded keycode string
-extern const char str_Product_hcl_Key_Code_is_invalid_or_is_fo[]; // the invalid-key message string
-extern const char str_Product_hcl_Key_Code_has_expired_or_is_f[]; // the expired-key message string
 
 // ours: reads one hexadecimal digit (inlined by the compiler at its call sites, as in the game)
 static inline int hexDigit(char c) {
@@ -1046,7 +1044,7 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
     }
 
     if (!keyValid) {
-        hkErrorMessage(str_Product_hcl_Key_Code_is_invalid_or_is_fo);
+        hkErrorMessage("Product:hcl Key Code is invalid or is for a different product version.\nPlease contact Havok.com\nNo simulation possible.");
         return 1;
     }
 
@@ -1054,13 +1052,13 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
 
     const char* dot = findChar(keycode, '.');
     if (!dot) {
-        hkErrorMessage(str_Product_hcl_Key_Code_is_invalid_or_is_fo);
+        hkErrorMessage("Product:hcl Key Code is invalid or is for a different product version.\nPlease contact Havok.com\nNo simulation possible.");
         return 1;
     }
     ++dot;
     dot = findChar(dot, '.');
     if (!dot) {
-        hkErrorMessage(str_Product_hcl_Key_Code_is_invalid_or_is_fo);
+        hkErrorMessage("Product:hcl Key Code is invalid or is for a different product version.\nPlease contact Havok.com\nNo simulation possible.");
         return 1;
     }
 
@@ -1071,11 +1069,11 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
         int64_t currentTime = hkGetSystemTime() >> 8;
         int64_t timeRemaining = static_cast<int64_t>(expiryVal) - currentTime;
         if (currentTime < 0x50e0d5) {
-            hkErrorMessage(str_Product_hcl_Key_Code_has_expired_or_is_f);
+            hkErrorMessage("Product:hcl Key Code has expired or is for a different product version.\nPlease contact Havok.com for an extension.\nNo simulation possible.");
             return 2;
         }
         if (static_cast<int64_t>(expiryVal) < currentTime) {
-            hkErrorMessage(str_Product_hcl_Key_Code_has_expired_or_is_f);
+            hkErrorMessage("Product:hcl Key Code has expired or is for a different product version.\nPlease contact Havok.com for an extension.\nNo simulation possible.");
             return 2;
         }
         if (timeRemaining > 0 && timeRemaining < 3375) result = 3;
@@ -1108,7 +1106,7 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
     int64_t totalFromStr = (totalDays * 86400) >> 8;
 
     if (hkAbs64(totalFromStr - static_cast<int64_t>(expiryVal)) > 1012) {
-        hkErrorMessage(str_Product_hcl_Key_Code_has_expired_or_is_f);
+        hkErrorMessage("Product:hcl Key Code has expired or is for a different product version.\nPlease contact Havok.com for an extension.\nNo simulation possible.");
         return 2;
     }
 
@@ -1123,7 +1121,7 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
         total ^= 0x16d5ce4eu;
         total &= 0x7fffffffu;
         if (static_cast<uint32_t>(clientHash) != total) {
-            hkErrorMessage(str_Product_hcl_Key_Code_is_invalid_or_is_fo);
+            hkErrorMessage("Product:hcl Key Code is invalid or is for a different product version.\nPlease contact Havok.com\nNo simulation possible.");
             return 1;
         }
     }

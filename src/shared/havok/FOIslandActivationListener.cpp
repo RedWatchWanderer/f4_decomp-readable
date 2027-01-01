@@ -84,7 +84,6 @@ namespace ns_FOIslandActivationListener_AddToWorld {
 // src: STRING, PC_PDB_2019 0x140632080
 
 extern "C" __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;  // per-thread physics lock state
-extern const char str_FOIslandActivationListener[];                          // "FOIslandActivationListener"
 
 extern "C" void hknpBSWorld_markForWrite(void* apWorld);  // markForWrite
 extern "C" void hknpBSWorld_unmarkForWrite(void* apWorld);  // unmarkForWrite
@@ -132,9 +131,9 @@ void FOIslandActivationListener_AddToWorld(bhkWorld* apWorld)
     }
 
     void* pSignal = hknpWorld_getEventSignal(pWorld, hknpEventType::BODY_ACTIVATION);
-    hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(pSignal, (const void*)&FOIslandActivationListener_onBodyActivationEvent, str_FOIslandActivationListener);
-    hkSignal2_hknpWorld_hknpBodyId_subscribe_void_cdecl_hknpWorld_hknpBodyId(&pWorld->m_bodyAdded, (const void*)&FOIslandActivationListener_onBodyAddedSignal, str_FOIslandActivationListener);
-    hkSignal2_hknpWorld_hknpBodyId_subscribe_void_cdecl_hknpWorld_hknpBodyId(&pWorld->m_bodyRemoved, (const void*)&FOIslandActivationListener_onBodyRemovedSignal, str_FOIslandActivationListener);
+    hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(pSignal, (const void*)&FOIslandActivationListener_onBodyActivationEvent, "FOIslandActivationListener");
+    hkSignal2_hknpWorld_hknpBodyId_subscribe_void_cdecl_hknpWorld_hknpBodyId(&pWorld->m_bodyAdded, (const void*)&FOIslandActivationListener_onBodyAddedSignal, "FOIslandActivationListener");
+    hkSignal2_hknpWorld_hknpBodyId_subscribe_void_cdecl_hknpWorld_hknpBodyId(&pWorld->m_bodyRemoved, (const void*)&FOIslandActivationListener_onBodyRemovedSignal, "FOIslandActivationListener");
 
     if (pUnlockWorld != nullptr)
     {

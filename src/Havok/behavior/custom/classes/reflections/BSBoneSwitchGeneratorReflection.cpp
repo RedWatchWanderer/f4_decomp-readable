@@ -76,8 +76,6 @@ extern void (*BSBoneSwitchGeneratorTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSBoneSwitchGeneratorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSBoneSwitchGeneratorTypeInfo_m_vtable;
 extern unsigned __int64 BSBoneSwitchGeneratorTypeInfo_m_size;
-extern char str_BSBoneSwitchGenerator[];
-extern char str_BSBoneSwitchGenerator_2[];
 void* getVtableBSBoneSwitchGenerator();
 void finishLoadedObjectBSBoneSwitchGenerator();
 void cleanupLoadedObjectBSBoneSwitchGenerator();
@@ -85,8 +83,8 @@ void cleanupLoadedObjectBSBoneSwitchGenerator();
 void init_BSBoneSwitchGeneratorTypeInfo()
 {
 	void* pResult = getVtableBSBoneSwitchGenerator();
-	BSBoneSwitchGeneratorTypeInfo = str_BSBoneSwitchGenerator;
-	BSBoneSwitchGeneratorTypeInfo_m_scopedName = str_BSBoneSwitchGenerator_2;
+	BSBoneSwitchGeneratorTypeInfo = "BSBoneSwitchGenerator";
+	BSBoneSwitchGeneratorTypeInfo_m_scopedName = "!BSBoneSwitchGenerator";
 	BSBoneSwitchGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSBoneSwitchGenerator;
 	BSBoneSwitchGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSBoneSwitchGenerator;
 	BSBoneSwitchGeneratorTypeInfo_m_vtable = pResult;

@@ -28,7 +28,6 @@ public:
 extern "C" BSFixedString BSSplatterExtraData_sTag;
 
 // The new string contents.  src: data in the executable
-extern "C" char str_SPD[];
 
 // Swaps the two fixed strings.  src: traced callee
 extern "C" void BSFixedString_operator_assign_2(BSFixedString* pFirst, BSFixedString* pSecond);
@@ -39,7 +38,7 @@ extern "C" void BSFixedString_operator_assign_2(BSFixedString* pFirst, BSFixedSt
 // (`mov rdx,rax`), which is what the game does.
 void BSSplatterExtraData_InitSDM()
 {
-    BSFixedString_operator_assign_2(&BSSplatterExtraData_sTag, &BSFixedString(str_SPD));
+    BSFixedString_operator_assign_2(&BSSplatterExtraData_sTag, &BSFixedString("SPD"));
 }
 }   // namespace ns_BSSplatterExtraData_InitSDM
 

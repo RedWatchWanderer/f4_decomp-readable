@@ -216,8 +216,6 @@ struct MemoryContextScope
     uint32_t previous;
 };
 
-extern const char str_GetObjectComponentCount[]; // "GetObjectComponentCount"
-extern const char str_MiscObject[]; // "MiscObject"
 
 class IVirtualMachine;
 class NativeFunction;
@@ -253,7 +251,7 @@ void GameScript_BindTESObjectMISCToScript(IVirtualMachine** apVM)
     MemoryContextScope context(0x17);
     void* memory = MemoryManager::GetSingleton().Allocate(sizeof(NativeFunction), 0, false);
     NativeFunction* function =
-        memory ? static_cast<NativeFunction*>(memory)->BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor(str_GetObjectComponentCount, str_MiscObject, GameScript_mem_MiscObject_GetObjectComponentCount, apVM) : NULL;
+        memory ? static_cast<NativeFunction*>(memory)->BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor("GetObjectComponentCount", "MiscObject", GameScript_mem_MiscObject_GetObjectComponentCount, apVM) : NULL;
     (*apVM)->BindNativeMethod(function);
 }
 }   // namespace ns_GameScript_BindTESObjectMISCToScript

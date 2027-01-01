@@ -161,7 +161,6 @@ struct SavedActiveTransitionInfo {
 };
 }
 
-extern const char str_empty[];
 // Both context copies call the out-of-line copy constructor and destructor.
 extern void hkbContext_ctor(hkbContext*, const hkbContext&);
 extern void hkbContext_dtor(hkbContext*);
@@ -316,7 +315,7 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& arContext, hkbStateMac
     BShkbUtils::SavedStateMachineData stateDataSet;
     BSStaticStringT<260> behaviorStateName;
     BShkbUtils_CreateBehaviorPrependedName(behavior, arStateMachine.m_name, behaviorStateName);
-    BSFixedString stateName(behaviorStateName.pData ? behaviorStateName.pData : str_empty);
+    BSFixedString stateName(behaviorStateName.pData ? behaviorStateName.pData : "");
 
     bool wasTransitioning = arStateMachine.m_activeTransitions.getSize() > 0;
     if (wasTransitioning)

@@ -182,7 +182,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 // src: the thread-local hkMonitorStream instance slot read at every timer site in the listing (hkMonitorStream_m_instance).
 extern unsigned long hkMonitorStream_m_instance;
 // src: the HK_TIMER_END_LIST label "lt" (command "l" + type "t" + empty name) at 0x142dba830 in the listing.
-extern const char str_lt[];
 
 
 // src: Havok 2014.1.0 SDK Animation/Animation/Mapper/hkaSkeletonMapper.cpp, mapPose (model-space mapping)
@@ -357,7 +356,7 @@ void hkaSkeletonMapper::mapPose(const hkQsTransformf* poseAModelSpace, const hkQ
         if (mStream.m_cursor < mStream.m_end)
         {
             hkTimerEntry* h = mStream.m_cursor;
-            h->m_label = str_lt;
+            h->m_label = "lt";
             h->m_ticks = (unsigned int)__rdtsc();
             mStream.m_cursor = h + 1;
         }

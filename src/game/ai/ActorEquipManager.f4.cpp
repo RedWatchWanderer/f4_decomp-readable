@@ -481,7 +481,6 @@ struct BGSInventoryInterface {
 class Actor { public: bool ShouldQueueEquipObject(TESBoundObject*) const; };
 extern BGSEquipSlot* BGSEquipType_GetEquipSlotForForm(TESBoundObject*,const TBO_InstanceData*);
 extern void SendHUDMessage_ShowHUDMessage(const char*,const char*,bool,bool);
-extern const char str_UIMenuCancel[];
 extern const char *sCantEquipGeneric_uValue_str,*sCantUnequipGeneric_uValue_str,*sCantEquipBrokenItem_uValue_str,*sCantEquipNonPA_uValue_str,*sCantEquipPA_uValue_str,*sCantEquipMods_uValue_str;
 struct UnequipSlots {
     ActorEquipManager* manager;
@@ -564,11 +563,11 @@ bool ActorEquipManager::ToggleEquipItem(Actor* apActor, const InventoryInterface
         } else {
             success = false;
             switch (result) {
-            case 2: SendHUDMessage_ShowHUDMessage(sCantEquipMods_uValue_str,str_UIMenuCancel,true,true); break;
-            case 3: SendHUDMessage_ShowHUDMessage(sCantEquipPA_uValue_str,str_UIMenuCancel,true,true); break;
-            case 4: SendHUDMessage_ShowHUDMessage(sCantEquipNonPA_uValue_str,str_UIMenuCancel,true,true); break;
-            case 6: SendHUDMessage_ShowHUDMessage(sCantEquipBrokenItem_uValue_str,str_UIMenuCancel,true,true); break;
-            default: SendHUDMessage_ShowHUDMessage(equippedCount ? sCantUnequipGeneric_uValue_str : sCantEquipGeneric_uValue_str,str_UIMenuCancel,true,true); break;
+            case 2: SendHUDMessage_ShowHUDMessage(sCantEquipMods_uValue_str,"UIMenuCancel",true,true); break;
+            case 3: SendHUDMessage_ShowHUDMessage(sCantEquipPA_uValue_str,"UIMenuCancel",true,true); break;
+            case 4: SendHUDMessage_ShowHUDMessage(sCantEquipNonPA_uValue_str,"UIMenuCancel",true,true); break;
+            case 6: SendHUDMessage_ShowHUDMessage(sCantEquipBrokenItem_uValue_str,"UIMenuCancel",true,true); break;
+            default: SendHUDMessage_ShowHUDMessage(equippedCount ? sCantUnequipGeneric_uValue_str : sCantEquipGeneric_uValue_str,"UIMenuCancel",true,true); break;
             }
         }
     }

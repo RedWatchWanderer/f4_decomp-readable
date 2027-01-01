@@ -22,8 +22,6 @@ int hkaAnimation::hkaAnimation_getNumDataChunks()
 }   // namespace ns_hkaAnimation_getNumDataChunks
 
 // @f4 0x141a61310  Havok/animation/animation/animation/hkaAnimation.cpp:141
-extern char str_getDataChunks_not_implemented_for_this_t;
-extern const char str_Animation_hkaAnimation_cpp[];
 
 void hkErrStream_ctor(void* out, void* buffer, int size);
 void hkOstream_operator_shl_char_2(void* str, const char* format);
@@ -36,9 +34,9 @@ void hkaAnimation_getDataChunks()
     char message[0x20];
 
     hkErrStream_ctor(message, buffer, 0x200);
-    hkOstream_operator_shl_char_2(message, &str_getDataChunks_not_implemented_for_this_t);
+    hkOstream_operator_shl_char_2(message, "getDataChunks not implemented for this type of animation");
 
-    if (hkError_messageError(0x54e32124, buffer, str_Animation_hkaAnimation_cpp, 0x90))
+    if (hkError_messageError(0x54e32124, buffer, "Animation\\hkaAnimation.cpp", 0x90))
         __debugbreak();
 
     hkErrStream_dtor(message);

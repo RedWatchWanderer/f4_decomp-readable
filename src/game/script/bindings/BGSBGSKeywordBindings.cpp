@@ -132,7 +132,6 @@ struct StackObj40
 extern Object* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern int BGSScriptEvent_uiIndex;
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern char str_Cannot_SendStoryEvent_before_start_up_qu[];
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern "C" void* BGSScriptEvent_ctor(void*, void*, void*, void*, void*, int, int);
 extern "C" void* BGSStoryEventManager_AddEvent(void*, int, void*);
@@ -162,7 +161,7 @@ void GameScript_mem_Keyword_SendStoryEvent(IVirtualMachine* apVM, int auiStackID
         unsigned char errorText[16];
         BSScript_ICachedErrorMessage_ctor(&errorMsg);
         errorMsg.m0 = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        errorMsg.m8 = str_Cannot_SendStoryEvent_before_start_up_qu;
+        errorMsg.m8 = "Cannot SendStoryEvent before start up quests have been initialized.";
         BSFixedString_ctor(errorText);
         arg1->PostCachedErrorToLogger(&errorMsg, arg2, 2);
         BSFixedString_dtor(errorText);
@@ -981,7 +980,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSKeywordBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSKeywordBindings
 
 // @f4 0x142ad6d40  bsscript/bsscriptconstants.h:42
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSKeywordBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -989,7 +987,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSKeywordBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSKeywordBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSKeywordBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSKeywordBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSKeywordBindings);
 }
 
@@ -1027,7 +1025,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSKeywordBindings()
 
 // @f4 0x142ad6dd0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1035,7 +1032,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBinding
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings

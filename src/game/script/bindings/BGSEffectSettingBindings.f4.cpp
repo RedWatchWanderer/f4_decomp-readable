@@ -8,7 +8,6 @@
 
 // @f4 0x1413bece0  game/script/bindings/BGSEffectSettingBindings.cpp:27
 namespace ns_GameScript_latentMem_MagicEffect_GetAssociatedSkill {
-extern const char str_empty[];
 
 class BSFixedString
 {
@@ -180,7 +179,7 @@ public:
 
 bool GameScript_latentMem_MagicEffect_GetAssociatedSkill(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, EffectSetting* apSelf)
 {
-    const char* skillName = apSelf->associatedSkill ? apSelf->associatedSkill->GetFormEditorID() : str_empty;
+    const char* skillName = apSelf->associatedSkill ? apSelf->associatedSkill->GetFormEditorID() : "";
     BSFixedString name(skillName);
     BSScript::Variable result(BSScript::TypeInfo(2));
     result.FromString(name);

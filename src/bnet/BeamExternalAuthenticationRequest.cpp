@@ -15,7 +15,6 @@ struct ExternalCredentials {
     char inlineToken[16];
 };
 extern void* bnet_ENDPOINT_13;
-extern const char str_xb1[], str_ps4[], str_empty[];
 void bnet_BaseHttpRequest_AddPlatform(void*);
 int bnet_GlobalInfo_GetLanguage(void*);
 int RemapCodes8And11(int);
@@ -47,11 +46,11 @@ BeamExternalAuthenticationRequest::BeamExternalAuthenticationRequest(void* sessi
     bnet_impl_JsonBuilder_ObjectBegin(&payload);
     const char* scheme;
     switch(credentials.scheme) {
-    case 0: scheme = str_xb1; break;
-    case 1: scheme = str_ps4; break;
+    case 0: scheme = "xb1"; break;
+    case 1: scheme = "ps4"; break;
     case 2: scheme = "steam"; break;
     case 3: scheme = "google"; break;
-    default: scheme = str_empty; break;
+    default: scheme = ""; break;
     }
     bnet_impl_JsonBuilder_AddKeyValue_char(&payload,"scheme",scheme);
     bnet_impl_JsonBuilder_ObjectBegin_char(&payload,"payload");

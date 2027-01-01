@@ -213,7 +213,6 @@ public:
 };
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkVector4f g_vectorfConstants_3_m128_f32_0;
 extern const hkVector4f hclConverterByte4_s_q127p5;
 extern const hkQuadFloat32 hkIntVector_setConvertF32toU32_two31;
@@ -332,7 +331,7 @@ void hclOutputConvertOperator::executeCpu(const hclBuffer& shadowBuffer, const h
         hkMonitorStream& stream = *static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
         if (stream.m_end < stream.m_capacityMinus16) {
             hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);
-            command->m_command = str_Et;
+            command->m_command = "Et";
             command->m_time0 = static_cast<unsigned int>(__rdtsc());
             stream.m_end = reinterpret_cast<char*>(command + 1);
         }

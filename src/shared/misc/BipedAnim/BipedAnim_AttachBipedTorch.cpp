@@ -137,7 +137,6 @@ extern bool AIProcess_FindSpecialIdletoPlay(AIProcess *self, class Actor & arAct
 extern int BSsprintf_char_uint64(char * apDest, unsigned __int64 auiSize, char const * apFormat, ...);
 // The handle copy is passed by address in a parameter home.
 extern void ProcessLists_SuspendReferenceTempEffects_BSPointerHandle(ProcessLists *, const ObjectRefHandle &);
-extern const char str_Torch_s_08X[];  // Torch name format
 extern int weaponToBipedObject[];
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
@@ -210,7 +209,7 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipInd
         // Q14: Capture the numeric ID before the virtual editor name lookup.
         struct FormID { unsigned value; };
         const FormID formID = { object[slot].Parent.pObject->GetFormID() };
-        BSsprintf_char_uint64(torchName, sizeof(torchName), str_Torch_s_08X,
+        BSsprintf_char_uint64(torchName, sizeof(torchName), "Torch %s (%08X)",
                       object[slot].Parent.pObject->GetFormEditorID(), formID.value);
         NiAVObject *partClone = object[slot].spPartClone;
         partClone->SetName(BSFixedString(torchName));

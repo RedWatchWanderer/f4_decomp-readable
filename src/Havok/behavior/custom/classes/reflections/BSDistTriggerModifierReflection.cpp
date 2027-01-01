@@ -69,8 +69,6 @@ extern void (*BSDistTriggerModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSDistTriggerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSDistTriggerModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSDistTriggerModifierTypeInfo_m_size;
-extern char str_BSDistTriggerModifier[];
-extern char str_BSDistTriggerModifier_2[];
 void* getVtableBSDistTriggerModifier();
 void finishLoadedObjectBSDistTriggerModifier();
 void cleanupLoadedObjectBSDistTriggerModifier();
@@ -78,8 +76,8 @@ void cleanupLoadedObjectBSDistTriggerModifier();
 void init_BSDistTriggerModifierTypeInfo()
 {
 	void* pResult = getVtableBSDistTriggerModifier();
-	BSDistTriggerModifierTypeInfo = str_BSDistTriggerModifier;
-	BSDistTriggerModifierTypeInfo_m_scopedName = str_BSDistTriggerModifier_2;
+	BSDistTriggerModifierTypeInfo = "BSDistTriggerModifier";
+	BSDistTriggerModifierTypeInfo_m_scopedName = "!BSDistTriggerModifier";
 	BSDistTriggerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSDistTriggerModifier;
 	BSDistTriggerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSDistTriggerModifier;
 	BSDistTriggerModifierTypeInfo_m_vtable = pResult;

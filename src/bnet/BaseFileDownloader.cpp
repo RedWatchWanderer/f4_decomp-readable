@@ -347,7 +347,6 @@ void Job::bnet_BaseFileDownloader_OnFailure(void* apArg)
 }   // namespace ns_bnet_BaseFileDownloader_OnFailure
 
 // @f4 0x1426209b0
-extern unsigned char str_The_file_was_bigger_than_the_siz[];
 extern unsigned char bnet_BaseFileDownloader_UNKNOWN_SIZE[];
 extern unsigned char bnet_Logger_s_minSeverity[];
 extern unsigned char bnet_Logger_s_maxDetail[];
@@ -386,7 +385,7 @@ __int64 bnet_BaseFileDownloader_SubstractBytesRead(__int64 a0, __int64 a1)
                         if (v1008 <= 0 && v1008 >= 0) {
                             v1005 = (__int64)((__int64)(a0) + (__int64)392);
                         }
-                        v1009 = (__int64)((__int64)str_The_file_was_bigger_than_the_siz);
+                        v1009 = (__int64)((__int64)L"The file was bigger than the size returned by the server: %ls");
                         v1010 = (unsigned int)((int)2);
                         bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t((int)((int)(v1010)), (__int64)(v1009), (__int64)(v1005));
                     }

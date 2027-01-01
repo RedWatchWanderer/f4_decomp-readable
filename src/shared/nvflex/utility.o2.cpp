@@ -41,23 +41,14 @@ public:
     __declspec(align(16)) hkRelArray<hkVector4f> m_vertices;
 };
 
-extern const char str_nfaces_d[];
-extern const char str_rad_f[];
-extern const char str_min_f[];
-extern const char str_max_f[];
-extern const char str_max_min_f[];
-extern const char str_nVerts_d[];
-extern const char str_o_min_f[];
-extern const char str_o_max_f[];
-extern const char str_other_min_max_f[];
 
 namespace NVFlex
 {
 // src: PC_PDB_2019 0x14027a380
 void printHknpShapeInfo(const hknpShape& s)
 {
-    printf(str_nfaces_d, s.getNumberOfFaces());
-    printf(str_rad_f, s.m_convexRadius);
+    printf("\nnfaces = %d\n", s.getNumberOfFaces());
+    printf("rad = %f\n", s.m_convexRadius);
 
     hkAabb aabb;
     s.calcAabb(hkTransformf::getIdentity(), aabb);
@@ -77,9 +68,9 @@ void printHknpShapeInfo(const hknpShape& s)
     const float diameter = 2.0f * s.m_convexRadius;
     allMin -= diameter;
     allMax -= diameter;
-    printf(str_min_f, allMin);
-    printf(str_max_f, allMax);
-    printf(str_max_min_f, allMax / allMin);
+    printf("min %f\n", allMin);
+    printf("max %f\n", allMax);
+    printf("max/min %f\n", allMax / allMin);
 
     if (s.getType() == hknpShapeType::CONVEX)
     {
@@ -111,7 +102,7 @@ void printHknpShapeInfo(const hknpShape& s)
         coreAabb.m_min.add(transform.getTranslation());
         coreAabb.m_max.add(transform.getTranslation());
 
-        printf(str_nVerts_d, count);
+        printf("\nnVerts = %d\n", count);
 
         hkVector4f aabbLen;
         coreAabb.getExtents(aabbLen);
@@ -129,9 +120,9 @@ void printHknpShapeInfo(const hknpShape& s)
                 ? aabbLen.getComponent<0>()
                 : (aabbLen.getComponent<1>().isGreater(aabbLen.getComponent<2>()) ? aabbLen.getComponent<1>()
                                                                              : aabbLen.getComponent<2>());
-        printf(str_o_min_f, minVertexExtent.getReal());
-        printf(str_o_max_f, maxVertexExtent.getReal());
-        printf(str_other_min_max_f, maxVertexExtent.getReal() / minVertexExtent.getReal());
+        printf("o min %f\n", minVertexExtent.getReal());
+        printf("o max %f\n", maxVertexExtent.getReal());
+        printf("other min max %f\n", maxVertexExtent.getReal() / minVertexExtent.getReal());
     }
 }
 }

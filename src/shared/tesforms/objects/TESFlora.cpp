@@ -397,7 +397,6 @@ struct TESFlora
 
 extern const char* sHarvest_uValue_str;
 extern const char* sSteal_uValue_str;
-extern const char str_s_s_2[];
 
 bool TESObjectREFR_IsCrimeToActivate(TESObjectREFR* reference);
 const char* TESObjectREFR_GetDisplayFullName(TESObjectREFR* reference);
@@ -410,13 +409,13 @@ bool TESFlora::GetActivateText(TESObjectREFR* apItemActivated, BSString& arstrRe
     {
         if (TESObjectREFR_IsCrimeToActivate(apItemActivated))
         {
-            FormatBSString(&arstrResultString, str_s_s_2, TESObjectREFR_GetDisplayFullName(apItemActivated), sSteal_uValue_str);
+            FormatBSString(&arstrResultString, "%s\n%s", TESObjectREFR_GetDisplayFullName(apItemActivated), sSteal_uValue_str);
             return true;
         }
         if (TESObjectACTI_GetActivateText(this, apItemActivated, arstrResultString) && arstrResultString.length != 0)
             return true;
         const char* verb = TESObjectREFR_IsCrimeToActivate(apItemActivated) ? sSteal_uValue_str : sHarvest_uValue_str;
-        FormatBSString(&arstrResultString, str_s_s_2, TESObjectREFR_GetDisplayFullName(apItemActivated), verb);
+        FormatBSString(&arstrResultString, "%s\n%s", TESObjectREFR_GetDisplayFullName(apItemActivated), verb);
         return true;
     }
     return false;

@@ -150,10 +150,6 @@ struct MagicCaster
 
 extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern void* tes_2;
-extern const char str_Spell_is_permanent_e_g_an_ability_addict[];
-extern const char str_Ref_is_in_an_unloaded_cell_so_it_cannot[];
-extern const char str_Ref_does_not_have_capacity_to_cast_spell[];
-extern const char str_Cannot_cast_a_spell_from_a_None_source[];
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
@@ -170,7 +166,7 @@ void GameScript_CastHelper(CastSpell* apSpell, CastRef* apCaster, CastRef* apTar
         uint32_t type = apSpell->vt->GetCastingType(apSpell);
         if (type == 1 || type == 4 || type == 10)
         {
-            GameScript_LogFormError_TESForm(apSpell, str_Spell_is_permanent_e_g_an_ability_addict, apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(apSpell, "Spell is permanent (e.g. an ability/addiction/disease) and cannot be Cast.", apVM, auiStackID, 2);
             return;
         }
         MagicCaster* pcaster = apCaster->vt->GetMagicCaster(apCaster, 3);
@@ -184,12 +180,12 @@ void GameScript_CastHelper(CastSpell* apSpell, CastRef* apCaster, CastRef* apTar
             }
             else
             {
-                GameScript_LogFormError_TESForm(apCaster, str_Ref_is_in_an_unloaded_cell_so_it_cannot, apVM, auiStackID, 1);
+                GameScript_LogFormError_TESForm(apCaster, "Ref is in an unloaded cell, so it cannot cast spells.", apVM, auiStackID, 1);
             }
         }
         else
         {
-            GameScript_LogFormError_TESForm(apCaster, str_Ref_does_not_have_capacity_to_cast_spell, apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(apCaster, "Ref does not have capacity to cast spells.", apVM, auiStackID, 2);
         }
     }
     else
@@ -197,7 +193,7 @@ void GameScript_CastHelper(CastSpell* apSpell, CastRef* apCaster, CastRef* apTar
         CachedErrorMessage message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        message.text = str_Cannot_cast_a_spell_from_a_None_source;
+        message.text = "Cannot cast a spell from a None source";
         BSFixedString_ctor(&message.cached);
         apVM->vt->PostError(apVM, &message, auiStackID, 2);
         BSFixedString_dtor(&message.cached);
@@ -1863,7 +1859,6 @@ __int64 init_GameScript_sCastFunctorFactory()
 
 // @f4 0x142ad9e50  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSSpellItemBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSSpellItemBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1871,7 +1866,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSSpellItemBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSSpellItemBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSSpellItemBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSSpellItemBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSSpellItemBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSSpellItemBindings
@@ -1910,7 +1905,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSSpellItemBindings()
 
 // @f4 0x142ad9ee0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSpellItemBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSSpellItemBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1918,7 +1912,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSpellItemBindings
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSpellItemBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSSpellItemBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSSpellItemBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSpellItemBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSpellItemBindings

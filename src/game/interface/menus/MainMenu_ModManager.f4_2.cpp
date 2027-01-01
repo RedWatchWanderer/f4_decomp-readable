@@ -2101,7 +2101,6 @@ extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern const char* ModManager_pAbuseCategoryNames[8];
 
 // The empty string.
-extern const char str_empty[];
 
 class ModManager {
 public:
@@ -2133,7 +2132,7 @@ void ModManager::ReportMod_ConfirmCallback::operator()(char acButtonPressed)
         }
         categoryA.Add(ModManager_pAbuseCategoryNames[0]);
         categoryA.Add("$Cancel");
-        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create_VariableButtons(str_empty, "$ReportMod_ChooseCategory", new ReportMod_CategoryCallback(reportMod), WARNING_TYPE_REPORT_MOD, categoryA, true, false);
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create_VariableButtons("", "$ReportMod_ChooseCategory", new ReportMod_CategoryCallback(reportMod), WARNING_TYPE_REPORT_MOD, categoryA, true, false);
     }
 }
 }   // namespace ns_ModManager_ReportMod_ConfirmCallback_operator_call

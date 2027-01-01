@@ -495,8 +495,6 @@ template <unsigned int N>
 class __declspec(align(16)) BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {
 };
 
-extern const char str_empty[];
-extern const char str_empty_3[];
 
 namespace FilePathUtilities {
     bool SplitPath(const char* apPath, BSStaticStringT<260>& arDir, BSStaticStringT<260>& arFilename);
@@ -760,15 +758,15 @@ void DynamicIdleDataSingletonHelper::AddFileToLookup(const BSFixedString& arFile
     BSStaticStringT<260> dir;
     BSStaticStringT<260> filename;
     FilePathUtilities::SplitPath(arFileToAdd.QString(), dir, filename);
-    dir += str_empty_3;
-    BSResource::ID idToGetDirCRC(dir.pString ? dir.pString : str_empty);
+    dir += "\\";
+    BSResource::ID idToGetDirCRC(dir.pString ? dir.pString : "");
     BSTArray<FileInfo, BSTArrayHeapAllocator>* pfileA = 0;
     if (!DirectoryToFileLookup.GetAt(idToGetDirCRC.uiDir, pfileA)) {
         pfileA = new BSTArray<FileInfo, BSTArrayHeapAllocator>();
         DirectoryToFileLookup.SetAt(idToGetDirCRC.uiDir, pfileA);
     }
     {
-        FileInfo info(arFileToAdd, filename.pString ? filename.pString : str_empty);
+        FileInfo info(arFileToAdd, filename.pString ? filename.pString : "");
         if (pfileA->Find(info) == 0xffffffff)
             pfileA->Add(info);
     }

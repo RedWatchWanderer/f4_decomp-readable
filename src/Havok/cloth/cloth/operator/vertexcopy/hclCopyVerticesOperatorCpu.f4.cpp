@@ -6,8 +6,6 @@
 
 // @f4 0x141e27370  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperatorCpu.cpp:21
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_TtCopy_vertices[];
-extern const char str_Et[];
 
 class hkMonitorStream {
 public:
@@ -37,8 +35,8 @@ private:
 
 class CopyVerticesTimer {
 public:
-    CopyVerticesTimer() : stream(hkMonitorStream::getInstance()) { stream.addTimerCommand(str_TtCopy_vertices); }
-    ~CopyVerticesTimer() { stream.addTimerCommand(str_Et); }
+    CopyVerticesTimer() : stream(hkMonitorStream::getInstance()) { stream.addTimerCommand("TtCopy vertices"); }
+    ~CopyVerticesTimer() { stream.addTimerCommand("Et"); }
 private:
     hkMonitorStream& stream;
 };

@@ -82,7 +82,6 @@ struct hkcdTreeQueries {
   }
 };
 typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0> MeshQueries;
-extern const char str_hkgpMesh_fixTJunctions_as_been_deprecate[];
 extern int hkError_messageWarning(int, const char *, const char *, int);
 class hkGeometryProcessing {
 public:
@@ -128,7 +127,7 @@ void hkgpMesh::fixTJunctions(float maxDistanceToEdgeR, bool report) {
   {
     char assertBuf[512];
     hkErrStream ostr(assertBuf, sizeof(assertBuf));
-    ostr << str_hkgpMesh_fixTJunctions_as_been_deprecate;
+    ostr << "hkgpMesh::fixTJunctions as been deprecated, use hkGeometryProcessing::fixTJunctions instead.";
     hkError_messageWarning(0xbdc2708e, assertBuf,
                   "GeometryProcessing\\Mesh\\hkgpMesh.cpp", 2789);
   }

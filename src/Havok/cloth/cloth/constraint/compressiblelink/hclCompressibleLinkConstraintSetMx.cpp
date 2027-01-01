@@ -6,7 +6,6 @@
 
 // @f4 0x142010590  Havok/cloth/cloth/constraint/compressiblelink/hclCompressibleLinkConstraintSetMx.cpp:21
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 class hkMonitorStream
 {
@@ -81,5 +80,5 @@ void hclCompressibleLinkConstraintSetMx::_solveSingles(hkVector4f* positions, co
         a.addMul(correction * weightA, direction);
         b.addMul(correction * weightB, direction);
     }
-    timer->recordTimer(str_Et);
+    timer->recordTimer("Et");
 }

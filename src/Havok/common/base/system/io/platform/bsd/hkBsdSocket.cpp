@@ -404,8 +404,6 @@ namespace ns_hkBsdNetworkInit {
 extern "C" {
 __declspec(dllimport) int WSAStartup(unsigned short version, void* data);
 extern unsigned char g_defaultPlatformInitOnce;
-extern const char str_Windows_WSAStartup_failed_with_error[];
-extern const char str_System_Io_Platform_Bsd_hkBsdSocket_cpp[];
 void hkErrStream_ctor(void* stream, char* buffer, unsigned int capacity);
 void hkOstream_operator_shl_char_2(void* stream, const char* text);
 int hkError_messageError(unsigned int code, char* buffer, const char* file, int line);
@@ -423,8 +421,8 @@ void hkBsdNetworkInit()  // src: PC_PDB_2019 0x141a60e20
         if (WSAStartup(0x202, wsaData) == -1)
         {
             hkErrStream_ctor(ostr, assertBuf, 512);
-            hkOstream_operator_shl_char_2(ostr, str_Windows_WSAStartup_failed_with_error);
-            if (hkError_messageError(0x321825f8, assertBuf, str_System_Io_Platform_Bsd_hkBsdSocket_cpp, 0x53) != 0)
+            hkOstream_operator_shl_char_2(ostr, "(Windows)WSAStartup failed with error!");
+            if (hkError_messageError(0x321825f8, assertBuf, "System\\Io\\Platform\\Bsd\\hkBsdSocket.cpp", 0x53) != 0)
                 __debugbreak();
             hkErrStream_dtor(ostr);
         }

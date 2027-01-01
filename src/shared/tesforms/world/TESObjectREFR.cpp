@@ -22415,7 +22415,6 @@ void TESObjectREFR_SetAltered(TESObjectREFR* self, bool altered)
 
 // @f4 0x14040b510  shared/tesforms/world/TESObjectREFR.cpp:1283
 namespace ns_TESObjectREFR_GetFormEditorID {
-extern const char str_empty[]; // ""
 
 struct TESObjectREFR_GetFormEditorID_Manager
 {
@@ -22578,7 +22577,7 @@ const char* TESObjectREFR::TESObjectREFR_GetFormEditorID()
         }
         return name;
     }
-    return str_empty;
+    return "";
 }
 }   // namespace ns_TESObjectREFR_GetFormEditorID
 
@@ -22588,7 +22587,6 @@ namespace ns_TESObjectREFR_GetFormDetailedString {
 // TESObjectREFR::GetFormDetailedString: "<type> Form '<editor id>' (<form id>) to <base> in Cell <cell>".
 
 extern FORM_ENUM_STRING formEnumString[];
-extern const char str_empty[];   // ""
 
 // src: PC_PDB_2019 (TESForm vtable slot 26 is GetFormDetailedString, slot 58 GetFormEditorID)
 class TESFileArray;
@@ -22861,7 +22859,7 @@ void TESObjectREFR::GetFormDetailedString(char* apDest, unsigned int auiSize) co
     }
 
     FormatTextBuffer(apDest, auiSize, "%s Form '%s' (%08X)%s in Cell %s", formEnumString[cFormType].pFormString,
-                     str_empty, iFormID, pbasestring, cellString);
+                     "", iFormID, pbasestring, cellString);
 }
 }   // namespace ns_TESObjectREFR_GetFormDetailedString
 
@@ -26687,7 +26685,6 @@ namespace TESAudio {
     void CategorizeVoice(TESObjectREFR& arRef, BSSoundHandle& arHandle, BGSScene* apScene, TESTopic* apTopic, const BGSSoundOutput* apOutput);
 }
 
-extern const char str_sound[7];   // "sound\\"
 
 // src: PC_PDB_2019 0x1404122e0
 void TESObjectREFR::SpeakSoundHelper(const char* apSoundFile, BSSoundHandle& arSoundHand, BGSSoundOutput* apOutputType, TESTopic* apTopic)
@@ -26699,7 +26696,7 @@ void TESObjectREFR::SpeakSoundHelper(const char* apSoundFile, BSSoundHandle& arS
             char acBuffer[0x104];
             const char* pName;
         } path;
-        path.pName = BSResource::PrepareName(path.acBuffer, 0x104, apSoundFile, str_sound);
+        path.pName = BSResource::PrepareName(path.acBuffer, 0x104, apSoundFile, "sound\\");
         BSResource::ID tmpID(path.pName);
         BSAudioManager_QInstance()->GetSoundHandleByFile(arSoundHand, tmpID, 0x91, 0x80, apSoundFile);
         arSoundHand.SetPriority(0x40);

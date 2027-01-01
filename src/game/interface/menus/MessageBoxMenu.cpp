@@ -85,7 +85,6 @@ public:
 						 WARNING_TYPES aWarningContext, bool aEnsureUnique);
 };
 
-extern const char str_OK[];
 
 void MessageMenuManager_Create(MessageMenuManager *apManager, const char *apHeaderText, const char *apBodyText,
 				   IMessageBoxCallback *apCallback, WARNING_TYPES aWarningContext, const char *apButton1,
@@ -96,7 +95,7 @@ void MessageMenuManager::CreateOKMessage(const char *apHeaderText, const char *a
 										 IMessageBoxCallback *apCallback, WARNING_TYPES aWarningContext,
 										 bool aEnsureUnique)
 {
-	MessageMenuManager_Create(this, apHeaderText, apBodyText, apCallback, aWarningContext, str_OK, nullptr, nullptr,
+	MessageMenuManager_Create(this, apHeaderText, apBodyText, apCallback, aWarningContext, "$OK", nullptr, nullptr,
 				  nullptr, aEnsureUnique);
 }
 }   // namespace ns_MessageMenuManager_CreateOKMessage
@@ -112,17 +111,13 @@ public:
                 const char* btn1, const char* btn2, const char* btn3, const char* btn4, bool flag);
 };
 
-extern "C" {
-extern const char str_Yes_2[];
-extern const char str_No_2[];
-}
 
 extern "C" void MessageMenuManager_CreateYesNoMessage(MessageMenuManager* self, const char* apHeaderText, const char* apBodyText,
                               IMessageBoxCallback* apCallback, WARNING_TYPES aWarningContext, bool abReverse, bool aEnsureUnique) {
     if (!abReverse) {
-        self->Create(apHeaderText, apBodyText, apCallback, aWarningContext, str_Yes_2, str_No_2, 0, 0, aEnsureUnique);
+        self->Create(apHeaderText, apBodyText, apCallback, aWarningContext, "$Yes", "$No", 0, 0, aEnsureUnique);
     } else {
-        self->Create(apHeaderText, apBodyText, apCallback, aWarningContext, str_No_2, str_Yes_2, 0, 0, aEnsureUnique);
+        self->Create(apHeaderText, apBodyText, apCallback, aWarningContext, "$No", "$Yes", 0, 0, aEnsureUnique);
     }
 }
 }   // namespace ns_MessageMenuManager_CreateYesNoMessage
@@ -1090,12 +1085,11 @@ Registration* TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_ctor(Registrati
 
 // @f4 0x1412af320  game/interface/UIMessageData.h:169
 namespace ns_MessageBoxData_ctor {
-extern const char str_empty[];
 struct BSStringT;
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT* text, const char* source, unsigned int maxLen) throw();
 struct BSStringT {
     BSStringT() throw() {}
-    BSStringT(const BSStringT* source) throw() : pString(0), sLen(0) { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, source->pString ? source->pString : str_empty, 0); }
+    BSStringT(const BSStringT* source) throw() : pString(0), sLen(0) { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, source->pString ? source->pString : "", 0); }
     char* pString;      // 0x00
     uint32_t sLen;      // 0x08
 };

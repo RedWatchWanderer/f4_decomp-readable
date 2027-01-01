@@ -307,7 +307,6 @@ private:
     hkbExpressionDataArray* m_expressions;  // src: Havok
 };
 
-extern const char str_Evaluating_Expression_at_index_d[];
 
 // src: PC_PDB_2019 0x141ed12d0
 bool hkbEvaluateExpressionModifier::isValid(const hkbCharacter* character, hkStringPtr& errorString) const
@@ -318,7 +317,7 @@ bool hkbEvaluateExpressionModifier::isValid(const hkbCharacter* character, hkStr
         hkbCompiledExpressionSet compiledExpressionSet;
         for (int i = 0; i < m_expressions->m_expressionsData.getSize(); i++) {
             char temp[100];
-            hkString::sprintf(temp, str_Evaluating_Expression_at_index_d, i);
+            hkString::sprintf(temp, "\n\nEvaluating Expression at index: %d\n", i);
             hkStringBuf errorStringForEachExpression;
             errorStringForEachExpression += temp;
             hkStringBuf expression(m_expressions->m_expressionsData[i].m_expression);

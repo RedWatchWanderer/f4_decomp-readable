@@ -401,7 +401,6 @@ namespace ns_BGSMessage_ClearData {
 // and the empty string literal both it and ClearData pass as the source.
 extern unsigned char BSFixedStringCS_QEmptyString_empty[];
 extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;
-extern const char str_empty[]; // ""
 
 // BGSMessage // src: PDB 1.10.155 (class layout; RTTI: BGSMessage, vtable slot 8)
 class TESQuest;
@@ -435,12 +434,12 @@ void BGSMessage::ClearData()
     if ((BSFixedStringCS_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-        BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, str_empty);
+        BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }
 
     BSFixedStringCS_operator_assign(swfFile, BSFixedStringCS_QEmptyString_empty);
-    BGSLocalizedString_SetString(shortName, str_empty);
+    BGSLocalizedString_SetString(shortName, "");
 }
 }   // namespace ns_BGSMessage_ClearData
 

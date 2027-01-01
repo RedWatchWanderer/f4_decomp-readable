@@ -505,7 +505,6 @@ uint32_t PathDataDecoder::ReadEdge(uint32_t pos, int32_t* data) const {
 
 // @f4 0x142313670  Scaleform/gfx/GFx_FontResource.cpp:1655
 namespace ns_Scaleform_GFx_FontResource_calcLowerUpperTop {
-extern const char str_Font_s_s_s_has_no_hinting_chars_any_of_H[];
 
 namespace Scaleform {
 
@@ -596,7 +595,7 @@ void FontResource::calcLowerUpperTop(Log* log)
 
     if (log) {
         log->LogWarning(
-            str_Font_s_s_s_has_no_hinting_chars_any_of_H,
+            "Font '%s%s%s' has no hinting chars (any of 'HEFTUVWXZ' and 'zxvwy'). Auto-Hinting disabled.",
             pFont->GetName(),
             pFont->IsBold() ? " Bold" : "",
             pFont->IsItalic() ? " Italic" : "");

@@ -1110,7 +1110,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESImageSpaceModifierBindings()
 
 // @f4 0x142adac30  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESImageSpaceModifierBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESImageSpaceModifierBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1118,7 +1117,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESImageSpaceModifierBindings
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESImageSpaceModifierBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESImageSpaceModifierBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESImageSpaceModifierBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESImageSpaceModifierBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESImageSpaceModifierBindings
@@ -1155,7 +1154,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESImageSpaceModifierBindings()
 
 // @f4 0x142adacc0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESImageSpaceModifierBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESImageSpaceModifierBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1163,7 +1161,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESImageSpaceModi
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESImageSpaceModifierBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESImageSpaceModifierBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESImageSpaceModifierBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESImageSpaceModifierBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESImageSpaceModifierBindings

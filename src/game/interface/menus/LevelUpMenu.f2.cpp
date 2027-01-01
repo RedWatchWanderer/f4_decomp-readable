@@ -27,9 +27,6 @@ struct LevelUpMenu {
     void HandleEvent(ButtonEvent* apEvent); // src: PDB 1.10.155
 };
 
-extern const unsigned char str_empty[];
-extern const char str_ZoomIn[];
-extern const char str_ZoomOut[];
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString UserEvents_QZoomIn_ZoomInStr;
@@ -70,7 +67,7 @@ void LevelUpMenu::HandleEvent(ButtonEvent* apEvent)
     guard = UserEvents_QZoomIn_local_static_guard;
     if ((guard & 1) == 0) {
         UserEvents_QZoomIn_local_static_guard = guard | 1;
-        BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, str_ZoomIn);
+        BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
         atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
     }
     if (userEvent(apEvent)->pData == UserEvents_QZoomIn_ZoomInStr.pData)
@@ -78,7 +75,7 @@ void LevelUpMenu::HandleEvent(ButtonEvent* apEvent)
     guard = UserEvents_QZoomOut_local_static_guard;
     if ((guard & 1) == 0) {
         UserEvents_QZoomOut_local_static_guard = guard | 1;
-        BSFixedString_ctor_char(&UserEvents_QZoomOut_ZoomOutStr, str_ZoomOut);
+        BSFixedString_ctor_char(&UserEvents_QZoomOut_ZoomOutStr, "ZoomOut");
         atexit_atonexit(atexit_UserEvents_QZoomOut_ZoomOutStr);
     }
     if (userEvent(apEvent)->pData != UserEvents_QZoomOut_ZoomOutStr.pData)
@@ -90,7 +87,7 @@ zoomKey:
             guard = BSFixedString_QEmptyString_local_static_guard;
             if ((guard & 1) == 0) {
                 BSFixedString_QEmptyString_local_static_guard = guard | 1;
-                BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+                BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
                 atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
             }
             if (strCurrZoomDirection.pData != BSFixedString_QEmptyString_empty.pData)

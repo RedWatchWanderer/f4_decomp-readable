@@ -555,7 +555,6 @@ struct Object2
 
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern int S4_PipboyManager;
-extern unsigned char str_empty[];
 extern unsigned char strholotapeLoaded[];
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -619,7 +618,7 @@ void PipboyManager::PlayPipboyLoadHolotapeAnim(BGSNote* apHolotape, bool abNoAni
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        result3 = BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        result3 = BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         result4 = atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     result5 = BGSNote_GetNoteProgram(apHolotape);
@@ -712,7 +711,6 @@ extern "C" {
 
 extern Object2 BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty;
 extern Registry atexit_BSFixedString_QEmptyString_empty_address;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern GlobalState* pPlayer_2;
@@ -739,7 +737,7 @@ void PipboyManager::PlayPipboyGenericOpenAnim(void* astrMenuToOpen, void* astrAn
         if ((flags & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = flags | 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
 
@@ -781,7 +779,6 @@ struct Object3
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern void* BSFixedString_QEmptyString_empty;
 void* PipboyManager_OnPipboyOpened(void*);
@@ -798,7 +795,7 @@ void*PipboyManager::OnPipboyOpenAnim()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (strOpenAnimEvent == BSFixedString_QEmptyString_empty)
@@ -1414,7 +1411,6 @@ void PipboyManager::PipboyManager_RaisePipboy()
 // @f4 0x140c1fa60  game/interface/PipboyManager.cpp:504
 namespace ns_PipboyManager_PlayPipboyCloseAnim {
 extern "C" {
-extern const char str_pipboyClosed[];       // "pipboyClosed"
 extern unsigned __int64 strpipboyClosed;   // the interned "pipboyClosed" handle
 extern unsigned S6_PipboyManager;           // its one-time-initialization guard
 extern unsigned __int64 strForceClose;   // "forceClose" handle  // src: PDB 1.10.155
@@ -1447,7 +1443,7 @@ void PipboyManager::PlayPipboyCloseAnim(bool abNoAnim)
 	if ((S6_PipboyManager & 1) == 0)
 	{
 		S6_PipboyManager |= 1;
-		BSFixedString_ctor_char((unsigned __int64)&strpipboyClosed, (unsigned __int64)str_pipboyClosed);
+		BSFixedString_ctor_char((unsigned __int64)&strpipboyClosed, (unsigned __int64)"pipboyClosed");
 		atexit_atonexit((unsigned __int64)&atexit_PipboyManager_PlayPipboyCloseAnim_strpipboyClosed);
 	}
 	if (!bPipboyClosing && PipboyManager_QPipboyActive((unsigned __int64)this))
@@ -1623,7 +1619,6 @@ struct PipboyManager
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
 void* BSFixedString_operator_assign(void*, void*);
@@ -1637,21 +1632,21 @@ void PipboyManager::OnPipboyCloseAnimFailed()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&m190, BSFixedString_QEmptyString_empty);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&m198, BSFixedString_QEmptyString_empty);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&m1a0, BSFixedString_QEmptyString_empty);
@@ -2570,7 +2565,6 @@ void atexit_atonexit(char*);
 void BSFixedString_operator_assign(char*, char*);
 void PowerArmorGeometry_HidePipboyPAGeometry(char*);
 extern char atexit_BSFixedString_QEmptyString_empty[];
-extern char str_empty[];
 extern char BSFixedString_QEmptyString_empty[];
 extern char* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
@@ -2588,7 +2582,7 @@ void PipboyManager_DisablePipboyShader(char* self)
     if ((value6 & 1) == 0) {
         uint32_t value7 = value6 | 1;
         BSFixedString_QEmptyString_local_static_guard = value7;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign((self + 0x100), BSFixedString_QEmptyString_empty);

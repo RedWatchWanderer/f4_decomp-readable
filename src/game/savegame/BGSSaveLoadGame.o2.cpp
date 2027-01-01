@@ -35,8 +35,6 @@
 // @f4 0x140cddf70  game/savegame/BGSSaveLoadGame.cpp:1757
 namespace ns_BGSSaveLoadGame_ClearForm {
 void SaveGameWarning(const char* apFormat, ...);
-extern const char str_FORMS_Form_08X_with_form_type_i_s_was_re[];   // "FORMS: Form %08X with form type %i %s was re-numbered by BGSSaveLoadGame::ClearForm()"
-extern const char str_empty[];   // ""
 
 extern FORM_ENUM_STRING formEnumString_0_pFormString[];   // TESForm::FormEnumString
 
@@ -111,7 +109,7 @@ public:
 
     uint8_t GetFormType() const { return cFormType; }
     uint32_t GetFormID() const { return iFormID; }
-    static const char* GetFormTypeString(int aeType) { return aeType < 0x9f ? formEnumString_0_pFormString[aeType].pFormString : str_empty; }
+    static const char* GetFormTypeString(int aeType) { return aeType < 0x9f ? formEnumString_0_pFormString[aeType].pFormString : ""; }
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
     uint32_t iFormID;    // 14
@@ -161,7 +159,7 @@ void BGSSaveLoadGame::ClearForm(TESForm* apForm) {
         apForm->SetFormID(BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetNextID(), true);
         break;
     default:
-        SaveGameWarning(str_FORMS_Form_08X_with_form_type_i_s_was_re, apForm->GetFormID(), eType, TESForm::GetFormTypeString(eType));
+        SaveGameWarning("FORMS: Form %08X with form type %i %s was re-numbered by BGSSaveLoadGame::ClearForm()", apForm->GetFormID(), eType, TESForm::GetFormTypeString(eType));
         apForm->SetFormID(BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetNextID(), true);
         break;
     }
@@ -328,7 +326,6 @@ public:
 extern "C" TES* tes_2;
 extern "C" TESObjectREFR* pPlayer_2;
 extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern "C" const char str_CELLS_Worldspace_or_Cell_08X_could_not_b[];
 
 void SaveGameWarning(const char* apFormat, ...);
 
@@ -490,7 +487,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
                     if (einitialDataType == INITIAL_DATA_MOVED)
                         ReferencesMap.AddMovedReference(iformID);
                 } else {
-                    SaveGameWarning(str_CELLS_Worldspace_or_Cell_08X_could_not_b, refData.iLocationFormID, einitialDataType == INITIAL_DATA_CREATED ? "created" : "moved");
+                    SaveGameWarning("CELLS: Worldspace or Cell %08X could not be found while loading a %s reference.  Its loading will be skipped.", refData.iLocationFormID, einitialDataType == INITIAL_DATA_CREATED ? "created" : "moved");
                     apLoadFormData->usFlags |= 1;
                 }
                 if (pRef) {

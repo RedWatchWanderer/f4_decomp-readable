@@ -1470,7 +1470,6 @@ void MovieImpl::Capture(bool onChangeOnly)
 
 // @f4 0x1421001b0  Scaleform/gfx/GFx_PlayerImpl.cpp:4869
 namespace ns_Scaleform_GFx_MovieImpl_GetASTimerMs {
-extern const char str_timer[];
 extern const unsigned char Scaleform_String_InitStruct_vftable[];
 
 struct MemoryHeap
@@ -1585,7 +1584,7 @@ unsigned __int64 Scaleform_GFx_MovieImpl_GetASTimerMs(MovieImpl* movie) // src: 
             LongFormatter f;
             Scaleform_LongFormatter_ctor_uint64(&f, elapsed);
             Scaleform_LongFormatter_Convert(&f);
-            state.p->vptr->setTimerValue(state.p, str_timer, f.valueStr);
+            state.p->vptr->setTimerValue(state.p, "timer", f.valueStr);
             f.initVtable = (void*)Scaleform_String_InitStruct_vftable;
             Scaleform_Formatter_dtor(&f);
             return elapsed;
@@ -1593,7 +1592,7 @@ unsigned __int64 Scaleform_GFx_MovieImpl_GetASTimerMs(MovieImpl* movie) // src: 
 
         ScaleString tstr;
         Scaleform_String_ctor_SF_String_2(&tstr);
-        state.p->vptr->setTimerText(state.p, str_timer, &tstr);
+        state.p->vptr->setTimerText(state.p, "timer", &tstr);
         unsigned __int64 result = (unsigned __int64)strtoui64(
             (__int64)((char*)((uintptr_t)tstr.data & ~(uintptr_t)3) + 0xc), 0, 10);
         ScaleStringData* data = (ScaleStringData*)((uintptr_t)tstr.data & ~(uintptr_t)3);

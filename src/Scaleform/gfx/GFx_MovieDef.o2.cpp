@@ -3582,8 +3582,6 @@ struct VObject2 {
     virtual void AddImageFromResource(__int64, __int64);
 };
 
-extern unsigned char str_forcepack[];
-extern unsigned char str_forcepack_2[];
 __int64 Scaleform_HashSetBase_findIndex_uint(__int64, __int64);
 __int64 strstr_2(__int64, __int64);
 
@@ -3608,9 +3606,9 @@ void Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit(__int64
     }
     flag = value6 == 0;
     if (value2 != 0) {
-        value4 = strstr_2(value2, (__int64)str_forcepack);
+        value4 = strstr_2(value2, (__int64)"-forcepack");
         if (value4 == 0) {
-            value4 = strstr_2(value2, (__int64)str_forcepack_2);
+            value4 = strstr_2(value2, (__int64)".forcepack");
             if (value4 == 0) goto done;
         }
         flag2 = 1;

@@ -104,7 +104,6 @@ struct ActorPackageLoadFormBuffer
     TESPackage* pPackage;          // 0x08
 };
 
-extern char str_Resetting_out_of_date_exec_state_data_fr;                   // log format
 
 Actor* TESPackage_GetCustomPackageData(TESPackage* reference);
 void BGSLoadGameBuffer_LoadDataEndian(SaveBuffer* buffer, void* data, uint32_t size, uint32_t alignment);
@@ -156,7 +155,7 @@ void CustomActorPackageData::CustomActorPackageData_LoadGame(ActorPackageLoadFor
     if (actor && !TESForm_IsCreated(ppack) && !TESCustomPackageData_IsVersionCurrent(actor, isavedVersion))
     {
         uint32_t formID = ppack->iFormID;
-        SaveGameWarning_char(&str_Resetting_out_of_date_exec_state_data_fr, ppack->GetFormEditorID(), formID);
+        SaveGameWarning_char("Resetting out-of-date exec state data from savegame for package '%s' (%08X).", ppack->GetFormEditorID(), formID);
         BGSProcedureTreeExecStateFactory_DestroySafe(pProcedureExecState);
         pProcedureExecState = 0;
         Detach(ppack);

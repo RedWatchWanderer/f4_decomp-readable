@@ -4099,8 +4099,6 @@ extern void (*hkbCameraVariablesChangedCommandTypeInfo_m_finishLoadedObjectFunct
 extern void (*hkbCameraVariablesChangedCommandTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbCameraVariablesChangedCommandTypeInfo_m_vtable;
 extern unsigned __int64 hkbCameraVariablesChangedCommandTypeInfo_m_size;
-extern char str_hkbCameraVariablesChangedCommand[];
-extern char str_hkbCameraVariablesChangedCommand_2[];
 void* getVtablehkbCameraVariablesChangedCommand();
 void finishLoadedObjecthkbCameraVariablesChangedCommand();
 void cleanupLoadedObjecthkbCameraVariablesChangedCommand();
@@ -4108,8 +4106,8 @@ void cleanupLoadedObjecthkbCameraVariablesChangedCommand();
 void init_hkbCameraVariablesChangedCommandTypeInfo()
 {
 	void* pResult = getVtablehkbCameraVariablesChangedCommand();
-	hkbCameraVariablesChangedCommandTypeInfo = str_hkbCameraVariablesChangedCommand;
-	hkbCameraVariablesChangedCommandTypeInfo_m_scopedName = str_hkbCameraVariablesChangedCommand_2;
+	hkbCameraVariablesChangedCommandTypeInfo = "hkbCameraVariablesChangedCommand";
+	hkbCameraVariablesChangedCommandTypeInfo_m_scopedName = "!hkbCameraVariablesChangedCommand";
 	hkbCameraVariablesChangedCommandTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCameraVariablesChangedCommand;
 	hkbCameraVariablesChangedCommandTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCameraVariablesChangedCommand;
 	hkbCameraVariablesChangedCommandTypeInfo_m_vtable = pResult;
@@ -4139,8 +4137,6 @@ extern void (*hkbCharacterAddedInfoTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbCharacterAddedInfoTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbCharacterAddedInfoTypeInfo_m_vtable;
 extern unsigned __int64 hkbCharacterAddedInfoTypeInfo_m_size;
-extern char str_hkbCharacterAddedInfo[];
-extern char str_hkbCharacterAddedInfo_2[];
 void* getVtablehkbCharacterAddedInfo();
 void finishLoadedObjecthkbCharacterAddedInfo();
 void cleanupLoadedObjecthkbCharacterAddedInfo();
@@ -4148,8 +4144,8 @@ void cleanupLoadedObjecthkbCharacterAddedInfo();
 void init_hkbCharacterAddedInfoTypeInfo()
 {
 	void* pResult = getVtablehkbCharacterAddedInfo();
-	hkbCharacterAddedInfoTypeInfo = str_hkbCharacterAddedInfo;
-	hkbCharacterAddedInfoTypeInfo_m_scopedName = str_hkbCharacterAddedInfo_2;
+	hkbCharacterAddedInfoTypeInfo = "hkbCharacterAddedInfo";
+	hkbCharacterAddedInfoTypeInfo_m_scopedName = "!hkbCharacterAddedInfo";
 	hkbCharacterAddedInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCharacterAddedInfo;
 	hkbCharacterAddedInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCharacterAddedInfo;
 	hkbCharacterAddedInfoTypeInfo_m_vtable = pResult;
@@ -4315,8 +4311,6 @@ extern void (*hkbCharacterSkinInfoTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbCharacterSkinInfoTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbCharacterSkinInfoTypeInfo_m_vtable;
 extern unsigned __int64 hkbCharacterSkinInfoTypeInfo_m_size;
-extern char str_hkbCharacterSkinInfo[];
-extern char str_hkbCharacterSkinInfo_2[];
 void* getVtablehkbCharacterSkinInfo();
 void finishLoadedObjecthkbCharacterSkinInfo();
 void cleanupLoadedObjecthkbCharacterSkinInfo();
@@ -4324,8 +4318,8 @@ void cleanupLoadedObjecthkbCharacterSkinInfo();
 void init_hkbCharacterSkinInfoTypeInfo()
 {
 	void* pResult = getVtablehkbCharacterSkinInfo();
-	hkbCharacterSkinInfoTypeInfo = str_hkbCharacterSkinInfo;
-	hkbCharacterSkinInfoTypeInfo_m_scopedName = str_hkbCharacterSkinInfo_2;
+	hkbCharacterSkinInfoTypeInfo = "hkbCharacterSkinInfo";
+	hkbCharacterSkinInfoTypeInfo_m_scopedName = "!hkbCharacterSkinInfo";
 	hkbCharacterSkinInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCharacterSkinInfo;
 	hkbCharacterSkinInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCharacterSkinInfo;
 	hkbCharacterSkinInfoTypeInfo_m_vtable = pResult;
@@ -4728,8 +4722,6 @@ extern void (*hkbSetWordVariableCommandTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbSetWordVariableCommandTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbSetWordVariableCommandTypeInfo_m_vtable;
 extern unsigned __int64 hkbSetWordVariableCommandTypeInfo_m_size;
-extern char str_hkbSetWordVariableCommand[];
-extern char str_hkbSetWordVariableCommand_2[];
 void* getVtablehkbSetWordVariableCommand();
 void finishLoadedObjecthkbSetWordVariableCommand();
 void cleanupLoadedObjecthkbSetWordVariableCommand();
@@ -4737,8 +4729,8 @@ void cleanupLoadedObjecthkbSetWordVariableCommand();
 void init_hkbSetWordVariableCommandTypeInfo()
 {
 	void* pResult = getVtablehkbSetWordVariableCommand();
-	hkbSetWordVariableCommandTypeInfo = str_hkbSetWordVariableCommand;
-	hkbSetWordVariableCommandTypeInfo_m_scopedName = str_hkbSetWordVariableCommand_2;
+	hkbSetWordVariableCommandTypeInfo = "hkbSetWordVariableCommand";
+	hkbSetWordVariableCommandTypeInfo_m_scopedName = "!hkbSetWordVariableCommand";
 	hkbSetWordVariableCommandTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSetWordVariableCommand;
 	hkbSetWordVariableCommandTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSetWordVariableCommand;
 	hkbSetWordVariableCommandTypeInfo_m_vtable = pResult;

@@ -13973,7 +13973,6 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct CheckResult { bool ok; };
 CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value* self, CheckResult* out, ASString& res);
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Value* self, const ASString& s);
-extern uint8_t str_empty_14;
 }
 
 struct ASStringManager {
@@ -14104,7 +14103,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_String_6(
 ) {
     void* obj = ti.obj;
     ASStringManager* sm = vm.GetStringManager();
-    ASStringDef defStr(Scaleform_GFx_ASStringManager_CreateConstStringNode(sm, reinterpret_cast<const char*>(&str_empty_14), 1, 0));
+    ASStringDef defStr(Scaleform_GFx_ASStringManager_CreateConstStringNode(sm, ",", 1, 0));
     UnboxArgV1 args(vm, result, argc, argv, *reinterpret_cast<const ASString*>(&defStr));
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_String_6.adj;
@@ -14293,7 +14292,6 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct CheckResult { bool ok; };
 CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value* self, CheckResult* out, ASString& res);
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Value* self, const ASString& s);
-extern uint8_t str_empty_14;
 }
 
 struct ASStringManager {
@@ -14424,7 +14422,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_double_6(
 ) {
     void* obj = ti.obj;
     ASStringManager* sm = vm.GetStringManager();
-    ASStringDef defStr(Scaleform_GFx_ASStringManager_CreateConstStringNode(sm, reinterpret_cast<const char*>(&str_empty_14), 1, 0));
+    ASStringDef defStr(Scaleform_GFx_ASStringManager_CreateConstStringNode(sm, ",", 1, 0));
     UnboxArgV1 args(vm, result, argc, argv, *reinterpret_cast<const ASString*>(&defStr));
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_double_6.adj;
@@ -14613,7 +14611,6 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct CheckResult { bool ok; };
 CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value* self, CheckResult* out, ASString& res);
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Value* self, const ASString& s);
-extern uint8_t str_empty_14;
 }
 
 struct ASStringManager {
@@ -14744,7 +14741,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_int_6(
 ) {
     void* obj = ti.obj;
     ASStringManager* sm = vm.GetStringManager();
-    ASStringDef defStr(Scaleform_GFx_ASStringManager_CreateConstStringNode(sm, reinterpret_cast<const char*>(&str_empty_14), 1, 0));
+    ASStringDef defStr(Scaleform_GFx_ASStringManager_CreateConstStringNode(sm, ",", 1, 0));
     UnboxArgV1 args(vm, result, argc, argv, *reinterpret_cast<const ASString*>(&defStr));
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_int_6.adj;
@@ -14933,7 +14930,6 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct CheckResult { bool ok; };
 CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value* self, CheckResult* out, ASString& res);
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Value* self, const ASString& s);
-extern uint8_t str_empty_14;
 }
 
 struct ASStringManager {
@@ -15064,7 +15060,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_object_6(
 ) {
     void* obj = ti.obj;
     ASStringManager* sm = vm.GetStringManager();
-    ASStringDef defStr(Scaleform_GFx_ASStringManager_CreateConstStringNode(sm, reinterpret_cast<const char*>(&str_empty_14), 1, 0));
+    ASStringDef defStr(Scaleform_GFx_ASStringManager_CreateConstStringNode(sm, ",", 1, 0));
     UnboxArgV1 args(vm, result, argc, argv, *reinterpret_cast<const ASString*>(&defStr));
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_object_6.adj;
@@ -15253,7 +15249,6 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct CheckResult { bool ok; };
 CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value* self, CheckResult* out, ASString& res);
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Value* self, const ASString& s);
-extern uint8_t str_empty_14;
 }
 
 struct ASStringManager {
@@ -15384,7 +15379,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_uint_6(
 ) {
     void* obj = ti.obj;
     ASStringManager* sm = vm.GetStringManager();
-    ASStringDef defStr(Scaleform_GFx_ASStringManager_CreateConstStringNode(sm, reinterpret_cast<const char*>(&str_empty_14), 1, 0));
+    ASStringDef defStr(Scaleform_GFx_ASStringManager_CreateConstStringNode(sm, ",", 1, 0));
     UnboxArgV1 args(vm, result, argc, argv, *reinterpret_cast<const ASString*>(&defStr));
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_uint_6.adj;

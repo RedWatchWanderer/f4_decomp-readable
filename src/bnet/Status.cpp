@@ -101,7 +101,6 @@ AsyncOperationProxy bnet_Status_GetExtServerStatus(int aiType, const void* apDat
 // @f4 0x1426142c0
 extern "C" int bnet_impl_StringUtil_AsciiCaseCompare(const char*, const char*);
 
-extern const char str_Up[];
 
 struct Optional {
     int value;
@@ -122,7 +121,7 @@ void* bnet_Status_StatusEntryValueStringToEnum(void* self, const char* ref)
     s.v = 0;
     int cmp;
 
-    cmp = bnet_impl_StringUtil_AsciiCaseCompare(ref, str_Up);
+    cmp = bnet_impl_StringUtil_AsciiCaseCompare(ref, "Up");
     if (cmp == 0) {
         result->hasValue = 1;
         int v = cmp;

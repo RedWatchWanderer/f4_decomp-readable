@@ -304,8 +304,6 @@ extern void (*hknpVehicleInstanceTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hknpVehicleInstanceTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpVehicleInstanceTypeInfo_m_vtable;
 extern unsigned __int64 hknpVehicleInstanceTypeInfo_m_size;
-extern char str_hknpVehicleInstance[];
-extern char str_hknpVehicleInstance_2[];
 void* getVtablehknpVehicleInstance();
 void finishLoadedObjecthknpVehicleInstance();
 void cleanupLoadedObjecthknpVehicleInstance();
@@ -313,8 +311,8 @@ void cleanupLoadedObjecthknpVehicleInstance();
 void init_hknpVehicleInstanceTypeInfo()
 {
 	void* pResult = getVtablehknpVehicleInstance();
-	hknpVehicleInstanceTypeInfo = str_hknpVehicleInstance;
-	hknpVehicleInstanceTypeInfo_m_scopedName = str_hknpVehicleInstance_2;
+	hknpVehicleInstanceTypeInfo = "hknpVehicleInstance";
+	hknpVehicleInstanceTypeInfo_m_scopedName = "!hknpVehicleInstance";
 	hknpVehicleInstanceTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpVehicleInstance;
 	hknpVehicleInstanceTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpVehicleInstance;
 	hknpVehicleInstanceTypeInfo_m_vtable = pResult;

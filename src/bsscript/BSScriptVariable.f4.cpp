@@ -1764,7 +1764,6 @@ public:
     const void* data;
 };
 
-extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -1776,7 +1775,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -1799,7 +1798,6 @@ struct ErrorValue
 class Destination;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char str_Variable_struct_type_s_is_unknown_data_w[];   // the message format
 const char* BSFixedString_QString(Owner* owner);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
@@ -1809,7 +1807,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMsg(ErrorV
     {
         char buffer[0x400];
         Owner* owner = value->link->owner;
-        FormatTextBuffer(buffer, sizeof(buffer), str_Variable_struct_type_s_is_unknown_data_w, BSFixedString_QString(owner));
+        FormatTextBuffer(buffer, sizeof(buffer), "Variable struct type %s is unknown - data will be ignored", BSFixedString_QString(owner));
         value->text = buffer;
     }
     BSFixedString_operator_assign(arMessage, &value->text);
@@ -1837,7 +1835,6 @@ public:
     const void* data;
 };
 
-extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -1849,7 +1846,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -1872,7 +1869,6 @@ struct ErrorValue
 class Destination;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char str_Variable_object_type_s_is_unknown_data_w[];   // the message format
 const char* BSFixedString_QString(Owner* owner);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
@@ -1882,7 +1878,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_GetErrorMsg(ErrorV
     {
         char buffer[0x400];
         Owner* owner = value->link->owner;
-        FormatTextBuffer(buffer, sizeof(buffer), str_Variable_object_type_s_is_unknown_data_w, BSFixedString_QString(owner));
+        FormatTextBuffer(buffer, sizeof(buffer), "Variable object type %s is unknown - data will be ignored", BSFixedString_QString(owner));
         value->text = buffer;
     }
     BSFixedString_operator_assign(arMessage, &value->text);

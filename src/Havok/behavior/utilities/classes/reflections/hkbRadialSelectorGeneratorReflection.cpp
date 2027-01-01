@@ -114,8 +114,6 @@ extern void (*hkbRadialSelectorGeneratorTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hkbRadialSelectorGeneratorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbRadialSelectorGeneratorTypeInfo_m_vtable;
 extern unsigned __int64 hkbRadialSelectorGeneratorTypeInfo_m_size;
-extern char str_hkbRadialSelectorGenerator[];
-extern char str_hkbRadialSelectorGenerator_2[];
 void* getVtablehkbRadialSelectorGenerator();
 void finishLoadedObjecthkbRadialSelectorGenerator();
 void cleanupLoadedObjecthkbRadialSelectorGenerator();
@@ -123,8 +121,8 @@ void cleanupLoadedObjecthkbRadialSelectorGenerator();
 void init_hkbRadialSelectorGeneratorTypeInfo()
 {
 	void* pResult = getVtablehkbRadialSelectorGenerator();
-	hkbRadialSelectorGeneratorTypeInfo = str_hkbRadialSelectorGenerator;
-	hkbRadialSelectorGeneratorTypeInfo_m_scopedName = str_hkbRadialSelectorGenerator_2;
+	hkbRadialSelectorGeneratorTypeInfo = "hkbRadialSelectorGenerator";
+	hkbRadialSelectorGeneratorTypeInfo_m_scopedName = "!hkbRadialSelectorGenerator";
 	hkbRadialSelectorGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbRadialSelectorGenerator;
 	hkbRadialSelectorGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbRadialSelectorGenerator;
 	hkbRadialSelectorGeneratorTypeInfo_m_vtable = pResult;

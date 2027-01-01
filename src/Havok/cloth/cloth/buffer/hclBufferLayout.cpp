@@ -3,8 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1420101a0  Havok/cloth/cloth/buffer/hclBufferLayout.cpp:29
-extern const char str_empty_2[], str_s_vector_size_doesn_t_match_it_s_vector[], str_s_vector_size_should_be_zero_as_it_s_not[],
-    str_bytes_does_this_match_it_s_vector_conver[];
 extern int hkError_messageWarning(int, const char *, const char *, int);
 struct hclBufferLayout {
   enum VectorConversion { Vector4, Vector3, PackedVector, Short3, Half3 };
@@ -29,7 +27,7 @@ void hclBufferLayout::checkLayoutValidity() {
       char assertBuf[512];
       hkErrStream ostr(assertBuf, sizeof assertBuf);
       ostr << "Component " << i << " goes over the stride size of slot "
-             << int(slot) << str_empty_2;
+             << int(slot) << ".";
       hkError_messageWarning(0xabba7aaa, assertBuf, "Buffer\\hclBufferLayout.cpp", 40);
     }
     int expected = 0;
@@ -55,14 +53,14 @@ void hclBufferLayout::checkLayoutValidity() {
       if (e.m_vectorSize != expected) {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, sizeof assertBuf);
-        ostr << "Component " << i << str_s_vector_size_doesn_t_match_it_s_vector;
+        ostr << "Component " << i << "'s vector size doesn't match it's vector conversion type.";
         hkError_messageWarning(0xabba7aab, assertBuf, "Buffer\\hclBufferLayout.cpp", 74);
       }
     } else if (e.m_vectorConversion == 250) {
       if (e.m_vectorSize) {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, sizeof assertBuf);
-        ostr << "Component " << i << str_s_vector_size_should_be_zero_as_it_s_not;
+        ostr << "Component " << i << "'s vector size should be zero as it's not present.";
         hkError_messageWarning(0xabba7aac, assertBuf, "Buffer\\hclBufferLayout.cpp", 82);
       }
     } else {
@@ -70,7 +68,7 @@ void hclBufferLayout::checkLayoutValidity() {
       hkErrStream ostr(assertBuf, sizeof assertBuf);
       char size = static_cast<char>(e.m_vectorSize);
       ostr << "Component " << i << "'s vector size = " << size
-             << str_bytes_does_this_match_it_s_vector_conver;
+             << " (bytes), does this match it's vector conversion format?";
       hkError_messageWarning(0xabba7aad, assertBuf, "Buffer\\hclBufferLayout.cpp", 87);
     }
   }
@@ -87,7 +85,7 @@ void hclBufferLayout::checkLayoutValidity() {
           char assertBuf[512];
           hkErrStream ostr(assertBuf, sizeof assertBuf);
           ostr << "Component " << i << " and " << j << " overlap in slot "
-                 << int(a.m_slotId) << str_empty_2;
+                 << int(a.m_slotId) << ".";
           hkError_messageWarning(0xabba7aae, assertBuf, "Buffer\\hclBufferLayout.cpp", 107);
         }
       }

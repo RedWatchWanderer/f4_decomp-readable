@@ -64,8 +64,6 @@ void init_hkbnpPhysicsInterfaceClass()
 
 // @f4 0x142b09840  Havok/behavior/physicsbridge/classes/reflections/hkbnpPhysicsInterfaceReflection.cpp:119
 namespace ns_init_hkbnpPhysicsInterfaceTypeInfo {
-extern const char str_hkbnpPhysicsInterface[];  // "hkbnpPhysicsInterface"
-extern const char str_hkbnpPhysicsInterface_2[];  // "!hkbnpPhysicsInterface"
 extern unsigned __int64 hkbnpPhysicsInterfaceTypeInfo;
 extern unsigned __int64 hkbnpPhysicsInterfaceTypeInfo_m_scopedName;
 extern unsigned __int64 hkbnpPhysicsInterfaceTypeInfo_m_finishLoadedObjectFunction;
@@ -82,9 +80,9 @@ void* init_hkbnpPhysicsInterfaceTypeInfo()
 {
     void* vtable = getVtablehkbnpPhysicsInterface();
     hkbnpPhysicsInterfaceTypeInfo_m_size = 0xa0;
-    hkbnpPhysicsInterfaceTypeInfo = (unsigned __int64)str_hkbnpPhysicsInterface;
+    hkbnpPhysicsInterfaceTypeInfo = (unsigned __int64)"hkbnpPhysicsInterface";
     hkbnpPhysicsInterfaceTypeInfo_m_vtable = (unsigned __int64)vtable;
-    hkbnpPhysicsInterfaceTypeInfo_m_scopedName = (unsigned __int64)str_hkbnpPhysicsInterface_2;
+    hkbnpPhysicsInterfaceTypeInfo_m_scopedName = (unsigned __int64)"!hkbnpPhysicsInterface";
     hkbnpPhysicsInterfaceTypeInfo_m_finishLoadedObjectFunction = (unsigned __int64)finishLoadedObjecthkbnpPhysicsInterface;
     hkbnpPhysicsInterfaceTypeInfo_m_cleanupLoadedObjectFunction = (unsigned __int64)cleanupLoadedObjecthkbnpPhysicsInterface;
     return vtable;

@@ -36,7 +36,6 @@ private:
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 
 const char* bnet_EndpointRootPath(unsigned int index, unsigned char flag);
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* s);
@@ -59,7 +58,7 @@ void StringTable::bnet_ServerInfo_SetAllRootPaths(unsigned char flag)
         if (!s)
         {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kSeverityError, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kSeverityError, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         else
             names[i].Append(s, bnet_impl_StringUtil_CodePointLength_char(s));

@@ -93,7 +93,6 @@ struct PngState
     uint32_t unk4b0;
 };
 
-extern char str_length_exceeds_PNG_maxima[];
 
 void png_error(void* context, const char* message);
 void png_write_chunk_header(void* context, void* data, uint32_t length);
@@ -106,7 +105,7 @@ void png_write_complete_chunk(PngState* context, void* data, const void* extra, 
         return;
 
     if (length > 0xFFFFFFFFull) {
-        png_error(context, str_length_exceeds_PNG_maxima);
+        png_error(context, "length exceeds PNG maxima");
         __debugbreak();
         __assume(0);
     }

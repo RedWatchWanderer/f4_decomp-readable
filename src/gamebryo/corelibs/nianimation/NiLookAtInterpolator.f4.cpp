@@ -229,7 +229,6 @@ public:
 };
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
 class NiLookAtInterpolator : public NiInterpolator {
 public:
@@ -245,7 +244,7 @@ NiLookAtInterpolator::~NiLookAtInterpolator()
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new(&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new(&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     m_kLookAtName = BSFixedString_QEmptyString_empty;
@@ -286,7 +285,6 @@ extern BSFixedString* BSFixedString_operator_assign(BSFixedString* destination, 
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
 extern int atexit_atonexit(void (*cleanup)());
 
@@ -303,7 +301,7 @@ bool NiLookAtInterpolator::ResolveLookAtName()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&lookAtName, &BSFixedString_QEmptyString_empty);

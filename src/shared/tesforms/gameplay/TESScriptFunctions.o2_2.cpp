@@ -2347,7 +2347,6 @@ public:
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 extern void BSFixedString_ctor_char(BSFixedString*, const char*);
 extern void atexit_BSFixedString_QEmptyString_empty();
 extern "C" int atexit(void (*callback)());
@@ -2368,7 +2367,7 @@ BSContainer::ForEachResult DisplayInventoryFunctor::operator()(const ExtraDataLi
     uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     if ((flags & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     const char* empty = BSFixedString_QEmptyString_empty.QString();
@@ -3601,7 +3600,6 @@ void init_BSScript_Constants_sBaseObjectNameC_TESScriptFunctions()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_TESScriptFunctions
 
 // @f4 0x1429d1c80  bsscript/bsscriptconstants.h:42
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_TESScriptFunctions[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3609,7 +3607,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_TESScriptFunctions();
 
 void init_BSScript_Constants_sEmptyStateNameC_TESScriptFunctions()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_TESScriptFunctions, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_TESScriptFunctions, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_TESScriptFunctions);
 }
 
@@ -3647,7 +3645,6 @@ void init_BSScript_Constants_sStateVarNameC_TESScriptFunctions()
 
 // @f4 0x1429d1d10  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_TESScriptFunctions[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3655,7 +3652,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions()
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESScriptFunctions, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESScriptFunctions, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions

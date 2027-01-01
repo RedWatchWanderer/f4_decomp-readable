@@ -1094,7 +1094,6 @@ void CombatMovementRequestFollowActor::LoadGame(BGSLoadGameBuffer* apLoadGameBuf
 // @f4 0x140882f50  game/ai/combat/CombatBehaviorMovementRequest.cpp:25
 namespace ns_CombatMovementRequestFollowActor_GetObjectType {
 extern uint32_t CombatMovementRequestFollowActor_GetClassType_local_static_guard;
-extern const char str_CombatMovementRequestFollowActor[];
 extern uint32_t CombatMovementRequestFollowActor_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -1102,7 +1101,7 @@ uint32_t CombatMovementRequestFollowActor_GetObjectType()
 {
     if ((CombatMovementRequestFollowActor_GetClassType_local_static_guard & 1) == 0) {
         CombatMovementRequestFollowActor_GetClassType_local_static_guard |= 1;
-        CombatMovementRequestFollowActor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMovementRequestFollowActor);
+        CombatMovementRequestFollowActor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMovementRequestFollowActor");
     }
     return CombatMovementRequestFollowActor_GetClassType_uiclassType;
 }
@@ -4888,7 +4887,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorWaitForMovemen
 // @f4 0x140886190  game/ai/combat/CombatBehaviorMovementRequest.h:124
 namespace ns_CombatMovementRequestFollowActor_GetClassType {
 extern uint32_t CombatMovementRequestFollowActor_GetClassType_local_static_guard;
-extern const char str_CombatMovementRequestFollowActor[];
 extern uint32_t CombatMovementRequestFollowActor_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -4896,7 +4894,7 @@ uint32_t CombatMovementRequestFollowActor_GetClassType()
 {
     if ((CombatMovementRequestFollowActor_GetClassType_local_static_guard & 1) == 0) {
         CombatMovementRequestFollowActor_GetClassType_local_static_guard |= 1;
-        CombatMovementRequestFollowActor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMovementRequestFollowActor);
+        CombatMovementRequestFollowActor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMovementRequestFollowActor");
     }
     return CombatMovementRequestFollowActor_GetClassType_uiclassType;
 }

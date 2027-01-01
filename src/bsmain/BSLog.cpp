@@ -43,7 +43,6 @@ void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);
 struct BSSystemFile { unsigned int state; void* data; void BSSystemFile_dtor(); };
 struct Registry { void LogWriteThread_RemoveLog(void*); };
 Registry* BSTSingletonImplicit_LogWriteThread_QInstance();
-extern char str_Log_closed;
 struct BSLog {
     BSFixedString sLogName;
     BSFixedString sLogPath;
@@ -59,7 +58,7 @@ struct BSLog {
 };
 void BSLog::BSLog_dtor() {
     if (pBuffer) BSTSingletonImplicit_LogWriteThread_QInstance()->LogWriteThread_RemoveLog(this);
-    BSLog_WriteEntry(&str_Log_closed, true);
+    BSLog_WriteEntry("Log closed\n", true);
     void* p = pBuffer;
     if (MemoryManager_Instance_uiinitFence.state != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(p, false);
@@ -101,7 +100,6 @@ void BSLog_MakeLogPath(const char* apLogSubdir, FixedString* arOutPath)
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 BSFixedString& BSFixedString_operator_shl(BSFixedString* self, const char* text);
 
-extern const char str_s_s_s_u_log[];
 
 // Builds "<directory><separator><name>.<number>.log" into the result string, using backslash separators.
 void BSLog_MakeLogFilename(const char* apLogPath, const char* apLogName, uint32_t aLogIndex, BSFixedString* arOutFilename)
@@ -115,7 +113,7 @@ void BSLog_MakeLogFilename(const char* apLogPath, const char* apLogName, uint32_
         hasSlash = (last == '/' || last == '\\');
     }
     char pterminatingSlash[2] = { hasSlash ? 0 : '\\', 0 };
-    BSsprintf_char_uint64(pfilenameBuffer, sizeof(pfilenameBuffer), str_s_s_s_u_log, apLogPath, pterminatingSlash, apLogName, aLogIndex);
+    BSsprintf_char_uint64(pfilenameBuffer, sizeof(pfilenameBuffer), "%s%s%s.%u.log", apLogPath, pterminatingSlash, apLogName, aLogIndex);
     char* cursor = pfilenameBuffer;
     do {
         char c = *cursor;
@@ -609,7 +607,6 @@ unsigned LogWriteThread::ThreadProc() {
 extern "C" __declspec(dllimport) int64_t __cdecl _time64(int64_t* destTime);
 extern "C" __declspec(dllimport) int __cdecl _localtime64_s(void* tm, const int64_t* time);
 extern "C" __declspec(dllimport) size_t __cdecl strftime(char* dest, size_t count, const char* format, const void* tm);
-extern "C" char str_m_d_Y_I_M_S_p;
 
 extern "C" size_t GenerateTimestamp(char* apBuffer, uint32_t auiBufferSize)
 {
@@ -617,7 +614,7 @@ extern "C" size_t GenerateTimestamp(char* apBuffer, uint32_t auiBufferSize)
     _time64(&kcurTime);
     uint8_t newTime[0x30];
     _localtime64_s(newTime, &kcurTime);
-    return strftime(apBuffer, auiBufferSize, &str_m_d_Y_I_M_S_p, newTime);
+    return strftime(apBuffer, auiBufferSize, "[%m/%d/%Y - %I:%M:%S%p]", newTime);
 }
 
 // @f4 0x141cf49c0  bsmain/BSLog.cpp:148

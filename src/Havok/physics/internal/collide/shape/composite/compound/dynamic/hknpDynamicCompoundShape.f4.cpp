@@ -53,7 +53,6 @@ struct hknpShapeQueryInfo {
     hknpShapeKeyMask* m_shapeKeyMask;
 };
 
-extern char str_Et;
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 extern uint32_t hkMonitorStream_m_instance;
 
@@ -150,7 +149,7 @@ struct hkTimerScope {
     }
     ~hkTimerScope()
     {
-        RecordTimer(m_timers, &str_Et);
+        RecordTimer(m_timers, "Et");
     }
 };
 
@@ -1998,8 +1997,6 @@ struct hknpCompoundShapeInternals : public INTERNALS
     static void calcAabbImpl(const hknpDynamicCompoundShape* shape, hkAabb& aabbOut);
 };
 
-extern const char str_The_compound_shape_at_0x_p_has_no_enable[];
-extern const char str_The_compound_shape_at_0x_p_has_no_instan[];
 
 // src: PC_PDB_2019 0x1415268e0
 template <>
@@ -2034,7 +2031,7 @@ void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::calcAabbImpl
         if (aabbOut.isEmpty())
         {
             hkStringBuf str;
-            str.printf(str_The_compound_shape_at_0x_p_has_no_enable, shape);
+            str.printf("The compound shape at 0x%p has no enabled instances. Setting a dummy AABB.", shape);
             hkAabb domainAabb;
             tree->getDomain(domainAabb);
             hkVector4f center;
@@ -2045,7 +2042,7 @@ void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::calcAabbImpl
     else
     {
         hkStringBuf str;
-        str.printf(str_The_compound_shape_at_0x_p_has_no_instan, shape);
+        str.printf("The compound shape at 0x%p has no instances. Setting a dummy AABB.", shape);
         aabbOut.includePoint(hkVector4f::getZero());
     }
 }
@@ -2196,7 +2193,6 @@ namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processLeaf_hknpDynamicCompo
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -2764,7 +2760,7 @@ template <> template <> template <>
 void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExternal<DynamicRayCast0>::processLeaf<DynamicNodeContext>(const DynamicNodeContext& leaf) const {
     DynamicRayCast0* rc = m_query;
     hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
-    ScopeTimer _t(ms, "TtprocessLeaf", str_Et);
+    ScopeTimer _t(ms, "TtprocessLeaf", "Et");
     processRayCastLeaf<false>(rc, leaf);
     rc->m_collector->hasHit();
 }

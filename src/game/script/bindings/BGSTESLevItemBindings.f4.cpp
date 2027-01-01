@@ -27,11 +27,8 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-extern const char str_LeveledItem[];
-extern const char str_AddForm[];
 void GameScript_mem_LeveledItem_AddForm();
 void* __fastcall BSScript_NativeFunction3_ctor_TESLevItem(void* obj, const char* fnName, const char* clsName, void (*cb)(), void* vmHolder);
-extern const char str_Revert[];
 extern void* BSScript_NativeFunction0_TESLevItem_void_vftable[];
 void GameScript_BindTESLevItemToScript_mem_LeveledItem_Revert_LeveledItem_Revert();
 void __fastcall BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* obj, const char* fnName, const char* clsName, bool isStatic, uint32_t numParams);
@@ -85,7 +82,7 @@ void BindTESLevItemToScript(VMHolder* holder) {
     }
     NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
     if (obj0) {
-        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction3_ctor_TESLevItem(obj0, str_AddForm, str_LeveledItem, &GameScript_mem_LeveledItem_AddForm, holder));
+        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction3_ctor_TESLevItem(obj0, "AddForm", "LeveledItem", &GameScript_mem_LeveledItem_AddForm, holder));
     } else {
         obj0 = 0;
     }
@@ -95,7 +92,7 @@ void BindTESLevItemToScript(VMHolder* holder) {
     }
     NativeFn* obj1 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
     if (obj1) {
-        BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(obj1, str_Revert, str_LeveledItem, false, 0);
+        BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(obj1, "Revert", "LeveledItem", false, 0);
         obj1->vtbl = BSScript_NativeFunction0_TESLevItem_void_vftable;
         obj1->cb = &GameScript_BindTESLevItemToScript_mem_LeveledItem_Revert_LeveledItem_Revert;
         union { uint64_t raw; uint32_t lo; } ti;

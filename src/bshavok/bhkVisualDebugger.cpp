@@ -166,8 +166,6 @@ extern void* hkSingleton_hkProcessFactory_s_instance;
 
 int hkProcessFactory_getProcessId(void* table, const char* name);
 
-extern const char str_NP_Shapes_All[];  // "NP Shapes (All)"
-extern const char str_NP_Shapes[];  // "NP Shapes"
 
 inline bool HasShapeId(int i, const char* name)
 {
@@ -184,7 +182,7 @@ Result* GetLocalShapeViewer()
     {
         if (i >= LocalProcessA_m_size)
             break;
-        if (HasShapeId(i, str_NP_Shapes_All) || HasShapeId(i, str_NP_Shapes))
+        if (HasShapeId(i, "NP Shapes (All)") || HasShapeId(i, "NP Shapes"))
         {
             hkProcess* n = LocalProcessA[i];
             plocalViewer = n ? (Result*)((char*)n - 0x10) : 0;

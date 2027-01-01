@@ -437,8 +437,6 @@ inline size_t Format(const MsgFormat::Sink& result, const char* fmt, const First
 }
 
 // the "Token ... in path ..." message of the path resolver
-extern const char str_Token_0_in_path_1_was_not_resolved_to_a[];
-extern const char str_oot[];
 
 namespace GFx
 {
@@ -1785,7 +1783,7 @@ bool MovieRoot::GetASVariableAtPath(Value* pval, const char* ppathToVar) const
             offset += 7;
         break;
     case 'r':
-        if (!strncmp(ppath + 1, str_oot, 3))
+        if (!strncmp(ppath + 1, "oot", 3))
             offset += 4;
         break;
     case 's':
@@ -1868,7 +1866,7 @@ bool MovieRoot::GetASVariableAtPath(Value* pval, const char* ppathToVar) const
             if (plog)
             {
                 StringBuffer s;
-                Format(s, str_Token_0_in_path_1_was_not_resolved_to_a, token, ppathToVar);
+                Format(s, "Token '{0}' in path '{1}' was not resolved to a valid Object! This may be caused by a property that is not of Object type, or by using reserved words/properties for MovieClip names in the display tree.", token, ppathToVar);
                 plog->LogError(s);
             }
 

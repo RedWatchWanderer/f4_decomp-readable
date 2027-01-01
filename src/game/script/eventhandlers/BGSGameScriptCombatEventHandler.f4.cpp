@@ -2398,7 +2398,6 @@ bool MagicEffectApplyFilterSet::GameScript_MagicEffectApplyFilterSet_Load(const 
 
 // @f4 0x1412ee440  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:869
 namespace ns_BGSGameScriptCombatEventHandler_lambda_466dd68b_operator_call {
-extern const char str_empty[];  // ""
 
 // src: PC_PDB_2019 (FixedLengthMemoryManagementPol<T, N>: the characters live inside the string)
 template <class T, int N>
@@ -2417,7 +2416,7 @@ public:
     ~BSStringT() { pString = 0; }
 
     int SPrintF(const char* apFormat, ...);
-    const T* c_str() const { return pString ? pString : str_empty; }
+    const T* c_str() const { return pString ? pString : ""; }
 
     T* pString;        // 400
     uint16_t sLen;     // 408

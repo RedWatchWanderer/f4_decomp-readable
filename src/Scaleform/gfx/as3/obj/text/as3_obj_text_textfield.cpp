@@ -15944,7 +15944,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_Font_InitInstance(void* context, bool e
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_InitInstance {
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_CreateStageObject(void* self);
 void Scaleform_GFx_TextField_SetTextValue(void* target, const char* name, uint8_t flag, uint8_t value);
-extern const char str_empty[];
 
 struct TextField
 {
@@ -16012,7 +16011,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_InitInstance(TextField* node,
     DisplayObject* target = node->target;
     target->SetWidth(100.0);
     target->SetHeight(100.0);
-    Scaleform_GFx_TextField_SetTextValue(target, str_empty, 1, 1);
+    Scaleform_GFx_TextField_SetTextValue(target, "", 1, 1);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_InitInstance
 
@@ -18170,11 +18169,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct TextField { unsigned char unknown[0x28]; Runtime* runtime;
     void contextMenuGet() const;
 };
-extern const char str_The_method_instance_TextField_contextMen[];
 
 void TextField::contextMenuGet() const
 {
-    runtime->services->log->Output(2, str_The_method_instance_TextField_contextMen);
+    runtime->services->log->Output(2, "The method instance::TextField::contextMenuGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_contextMenuGet
 

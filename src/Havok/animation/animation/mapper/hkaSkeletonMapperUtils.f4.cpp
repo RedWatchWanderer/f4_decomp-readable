@@ -294,7 +294,6 @@ bool hkaSkeletonMapperUtils::createPartitionMapping(const Params& params, hkaSke
 // @f4 0x1419a85e0  Havok/animation/animation/mapper/hkaSkeletonMapperUtils.cpp:1032
 namespace ns_hkaSkeletonMapperUtils_lockTranslationsAutomatically {
 extern hkError *hkSingleton_hkError_s_instance;
-extern const char str_Mapper_hkaSkeletonMapperUtils_cpp[];
 extern int hkError_messageWarning(int id, const char *description, const char *file,
                          int line);
 struct hkaBone {
@@ -344,7 +343,7 @@ hkResult hkaSkeletonMapperUtils::lockTranslationsAutomatically(
           char assertBuf[512];
           hkErrStream ostr(assertBuf, sizeof(assertBuf));
           ostr << "Invalid mapping - cannot lock translation based on it";
-          hkError_messageWarning(0xabba782a, assertBuf, str_Mapper_hkaSkeletonMapperUtils_cpp, 1052);
+          hkError_messageWarning(0xabba782a, assertBuf, "Mapper\\hkaSkeletonMapperUtils.cpp", 1052);
         }
         return HK_FAILURE;
       }
@@ -355,7 +354,7 @@ hkResult hkaSkeletonMapperUtils::lockTranslationsAutomatically(
       char assertBuf[512];
       hkErrStream ostr(assertBuf, sizeof(assertBuf));
       ostr << "Invalid mapping - cannot lock translations based on it";
-      hkError_messageWarning(0xabba782a, assertBuf, str_Mapper_hkaSkeletonMapperUtils_cpp, 1061);
+      hkError_messageWarning(0xabba782a, assertBuf, "Mapper\\hkaSkeletonMapperUtils.cpp", 1061);
     }
     return HK_FAILURE;
   }
@@ -365,7 +364,7 @@ hkResult hkaSkeletonMapperUtils::lockTranslationsAutomatically(
     hkErrStream ostr(reportBuf, sizeof(reportBuf));
     ostr << "Locking translations in skeleton " << a.m_name << " from bone "
          << bonesA[boneA].m_name;
-    hkError::messageReport(-1, reportBuf, str_Mapper_hkaSkeletonMapperUtils_cpp, 1069);
+    hkError::messageReport(-1, reportBuf, "Mapper\\hkaSkeletonMapperUtils.cpp", 1069);
   }
   for (int i = 0; i < a.m_bones.getSize(); ++i)
     bonesA[i].m_lockTranslation = i > boneA;
@@ -374,7 +373,7 @@ hkResult hkaSkeletonMapperUtils::lockTranslationsAutomatically(
     hkErrStream ostr(reportBuf, sizeof(reportBuf));
     ostr << "Locking translations in skeleton " << b.m_name << " from bone "
          << b.m_bones[boneB].m_name;
-    hkError::messageReport(-1, reportBuf, str_Mapper_hkaSkeletonMapperUtils_cpp, 1078);
+    hkError::messageReport(-1, reportBuf, "Mapper\\hkaSkeletonMapperUtils.cpp", 1078);
   }
   for (int i = 0; i < b.m_bones.getSize(); ++i)
     b.m_bones[i].m_lockTranslation = i > boneB;

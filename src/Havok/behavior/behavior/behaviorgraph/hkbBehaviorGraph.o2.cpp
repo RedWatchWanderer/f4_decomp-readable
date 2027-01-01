@@ -69,7 +69,6 @@ void hkbBehaviorGraph::setRootGenerator(hkbGenerator* rootGenerator)
 // @f4 0x14173ca50  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:414
 namespace ns_hkbBehaviorGraph_handleEvents {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -152,7 +151,7 @@ void hkbBehaviorGraph::handleEvents(const hkbContext &context, hkbEventQueue &ev
     const hkbEvent e = eventQueue.dequeue();
     handleEventInternal(context, e);
   }
-  hkMonitorStream::getInstance().timer(str_Et);
+  hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hkbBehaviorGraph_handleEvents
 

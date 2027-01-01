@@ -38,9 +38,6 @@ extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
 extern const char* bnet_ConnectionInfo_HTTPS_PREFIX;
 extern int bnet_ConnectionInfo_HTTPS_PREFIX_SIZE;
-extern const char str_empty[];
-extern const wchar_t str_Start_downloading_file_ls[];
-extern const wchar_t str_GET_2[];
 
 // src: reasoned names for string storage and its inline character buffer.
 template <class Char, size_t Capacity>
@@ -179,7 +176,7 @@ void FileDownloader::DoStart() {
     if (bnet_impl_StringUtil_Compare_char_uint64(requestUrl.GetText(), bnet_ConnectionInfo_HTTPS_PREFIX, bnet_ConnectionInfo_HTTPS_PREFIX_SIZE) == 0) {
         port = 443;
     }
-    bnet_ConnectionInfo_SetServer_2(requestUrl.GetText(), static_cast<unsigned short>(port), str_empty, &endpoint);
+    bnet_ConnectionInfo_SetServer_2(requestUrl.GetText(), static_cast<unsigned short>(port), "", &endpoint);
 
     DownloadError error = bnet_HttpConnection_Connect(&http, &endpoint, &http.statusContext);
     if (error.code) {
@@ -195,10 +192,10 @@ void FileDownloader::DoStart() {
         requestFlags = 0x800000;
     }
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 2 && bnet_Logger_s_maxDetail >= 1) {
-        bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(2, str_Start_downloading_file_ls, url.GetText());
+        bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(2, L"Start downloading file: %ls", url.GetText());
     }
 
-    http.request = WinHttpOpenRequest(http.connection, str_GET_2, url.GetText() + objectOffset,
+    http.request = WinHttpOpenRequest(http.connection, L"GET", url.GetText() + objectOffset,
                                      0, 0, 0, requestFlags);
     if (!http.request) {
         ReportError(bnet_WindowsToSDKError_GetLastError().code);

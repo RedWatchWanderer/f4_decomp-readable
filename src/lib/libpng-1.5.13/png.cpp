@@ -29,7 +29,6 @@ void png_set_sig_bytes(void* aThis, int aByteCount)
 namespace ns_png_zalloc {
 extern "C" void png_warning(void* self, const char* msg);
 extern "C" void* png_malloc(void* self, uint64_t size);
-extern "C" const char str_Potential_overflow_in_png_zalloc[];
 
 struct Cls {
     uint8_t unk00[0x158];
@@ -41,7 +40,7 @@ extern "C" void* png_zalloc(Cls* self, uint32_t count, uint32_t itemSize)
     uint32_t saved = self->unk158;
     uint32_t maxCount = 0xFFFFFFFFU / itemSize;
     if (count > maxCount) {
-        png_warning(self, str_Potential_overflow_in_png_zalloc);
+        png_warning(self, "Potential overflow in png_zalloc()");
         return nullptr;
     }
     self->unk158 = saved | 0x100000U;

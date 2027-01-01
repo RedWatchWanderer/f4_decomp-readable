@@ -740,7 +740,6 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj()
 
 // @f4 0x142ad1d60  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptInventoryObj[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -748,7 +747,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptInventoryObj, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptInventoryObj, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj

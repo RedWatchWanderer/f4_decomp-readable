@@ -649,8 +649,6 @@ public:
 }
 }
 
-extern "C" const char str_Object_save_handle_0x_016I64X_doesn_t_ex_2[];
-extern "C" const char str_Failed_to_load_event_target_list_for_eve[];
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 
 class BSStorage {
@@ -1040,7 +1038,7 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
                 found:;
                 } else {
                     char sbuffer[0x400];
-                    BSsprintf_char_uint64(sbuffer, 0x400, str_Object_save_handle_0x_016I64X_doesn_t_ex_2, typeID);
+                    BSsprintf_char_uint64(sbuffer, 0x400, "Object save handle 0x%016I64X doesn't exist, event relay target will be dropped", typeID);
                     arkVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), 2);
                     *arbDataValid = false;
                 }
@@ -1059,7 +1057,7 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
                     BSTScatterTableBase_Rehash_TargetList(&kevents.base);
             }
         } else {
-            arkVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_load_event_target_list_for_eve), 2);
+            arkVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Failed to load event target list for event relay"), 2);
         }
     }
     if (ok && (kevents.base.capacity - kevents.base.free) != 0) {

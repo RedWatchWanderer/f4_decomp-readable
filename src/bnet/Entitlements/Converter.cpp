@@ -226,10 +226,6 @@ struct ConvertContext {
 
 typedef void (*ConvertCallback)();
 
-extern const char str_ConvertData[];
-extern const char str_status[];
-extern const char str_name[];
-extern const char str_s_s_not_found_in_JSON[];
 extern "C" char bnet_EntitlementsType_StatusStringToEnum_address;
 
 extern "C" bool bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool(ConvertPair* context, const char* key, ConvertCallback callback, InputData* input, bool flag);
@@ -241,7 +237,7 @@ extern "C" void bnet_impl_detail_FixedString_format_512_0(void* reporter, const 
 bool bnet_Entitlements_Converter_ConvertData(void* object, InputData* input, void* value, uint64_t* result, void* reporter)
 {
     ConvertContext context;
-    const char* convertData = str_ConvertData;
+    const char* convertData = "ConvertData";
 
     context.second.unk00 = (uint64_t)convertData;
     context.first.unk00 = (uint64_t)convertData;
@@ -252,19 +248,19 @@ bool bnet_Entitlements_Converter_ConvertData(void* object, InputData* input, voi
     context.second.unk18 = reporter;
     context.first.unk18 = reporter;
 
-    if (!bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool(&context.first, str_status, (ConvertCallback)&bnet_EntitlementsType_StatusStringToEnum_address, input, false))
+    if (!bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool(&context.first, "status", (ConvertCallback)&bnet_EntitlementsType_StatusStringToEnum_address, input, false))
         return false;
 
     if (!bnet_ConversionUtil_ConvertIntegerT_operator_call(&context.second, value, (InputData *)(&input->unk04), 0))
         return false;
 
     memset(&context.first, 0, 16);
-    if (bnet_ElementNode_GetString(object, str_name, &context.first) == 0) {
+    if (bnet_ElementNode_GetString(object, "name", &context.first) == 0) {
         bnet_JsonSubString_CopyTo_50_0(&context.first, (InputData *)(&input->unk08));
         return true;
     }
 
-    bnet_impl_detail_FixedString_format_512_0(reporter, str_s_s_not_found_in_JSON, convertData, str_name);
+    bnet_impl_detail_FixedString_format_512_0(reporter, "%s: \"%s\" not found in JSON", convertData, "name");
     *result = 0x2000000000005ull;
     return false;
 }
@@ -493,8 +489,6 @@ namespace ns_bnet_Entitlements_Converter_ConvertMapping {
 uint64_t bnet_Entitlements_Converter_ConvertBaseMapping();
 uint64_t bnet_ConversionUtil_ConvertInteger64T_operator_call_bool(uint64_t, uint64_t, uint64_t, uint32_t);
 
-extern unsigned char str_ConvertItem[];
-extern unsigned char str_quantity[];
 
 uint64_t bnet_Entitlements_Converter_ConvertMapping(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
@@ -508,23 +502,22 @@ uint64_t bnet_Entitlements_Converter_ConvertMapping(uint64_t arg1, uint64_t arg2
     localState1.value2 = arg1;
     localState1.value3 = arg3;
     localState1.value4 = arg4;
-    localState1.value1 = reinterpret_cast<uintptr_t>(str_ConvertItem);
+    localState1.value1 = reinterpret_cast<uintptr_t>("ConvertItem");
     const uint64_t callResult1 = bnet_Entitlements_Converter_ConvertBaseMapping();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    const uint64_t callResult2 = bnet_ConversionUtil_ConvertInteger64T_operator_call_bool(reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(str_quantity), arg2 + 0x728, 0);
+    const uint64_t callResult2 = bnet_ConversionUtil_ConvertInteger64T_operator_call_bool(reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>("quantity"), arg2 + 0x728, 0);
     return callResult2;
 }
 }   // namespace ns_bnet_Entitlements_Converter_ConvertMapping
 
 // @f4 0x1426cbe70
-extern char str_productID[];
 void bnet_Entitlements_Converter_ConvertData(unsigned __int64, unsigned __int64, void*, unsigned __int64, unsigned __int64);
 
 void bnet_Entitlements_Converter_ConvertProduct(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	bnet_Entitlements_Converter_ConvertData(auiArg0, auiArg1, str_productID, auiArg2, auiArg3);
+	bnet_Entitlements_Converter_ConvertData(auiArg0, auiArg1, "productID", auiArg2, auiArg3);
 }
 
 // @f4 0x1426cbe90

@@ -838,7 +838,6 @@ namespace ns_ControlMap_IsValidUserEvent {
 // ControlMap_IsValidUserEvent: 250 bytes. ControlMap::IsValidUserEvent
 // src: PDB 1.10.155 (ControlMap::IsValidUserEvent)
 
-extern const char str_Cursor[];         // "Cursor"
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern unsigned __int64 UserEvents_QCursor_CursorStr;
 extern unsigned UserEvents_QCursor_local_static_guard;
@@ -871,7 +870,7 @@ bool __fastcall ControlMap_IsValidUserEvent(  // src: PDB 1.10.155 (ControlMap::
     if ((UserEvents_QCursor_local_static_guard & 1) == 0)
     {
         UserEvents_QCursor_local_static_guard |= 1;
-        BSFixedString_ctor_char(&UserEvents_QCursor_CursorStr, str_Cursor);
+        BSFixedString_ctor_char(&UserEvents_QCursor_CursorStr, "Cursor");
         atexit_atonexit(atexit_UserEvents_QCursor_CursorStr);
     }
 

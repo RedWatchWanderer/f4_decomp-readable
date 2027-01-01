@@ -1083,14 +1083,13 @@ void CombatAcquireSearchDebugData::CombatAcquireSearchDebugData_LoadGame(BGSLoad
 // @f4 0x1410d0dc0  game/ai/combat/CombatBehaviorAcquire.cpp:1263
 namespace ns_CombatAcquireSearchDebugData_GetObjectType {
 extern uint32_t CombatAcquireSearchDebugData_GetClassType_local_static_guard, CombatAcquireSearchDebugData_GetClassType_uiclassType;
-extern const char str_CombatAcquireSearchDebugData[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatAcquireSearchDebugData; caches the registered type ID.
 uint32_t CombatAcquireSearchDebugData_GetObjectType() {
     if (!(CombatAcquireSearchDebugData_GetClassType_local_static_guard & 1)) {
         CombatAcquireSearchDebugData_GetClassType_local_static_guard |= 1;
-        return CombatAcquireSearchDebugData_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAcquireSearchDebugData);
+        return CombatAcquireSearchDebugData_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAcquireSearchDebugData");
     }
     return CombatAcquireSearchDebugData_GetClassType_uiclassType;
 }
@@ -8208,14 +8207,13 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_GetClassType()
 // @f4 0x1410d8360  game/ai/combat/CombatBehaviorAcquire.h:224
 namespace ns_CombatAcquireSearchDebugData_GetClassType {
 extern uint32_t CombatAcquireSearchDebugData_GetClassType_local_static_guard, CombatAcquireSearchDebugData_GetClassType_uiclassType;
-extern const char str_CombatAcquireSearchDebugData[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatAcquireSearchDebugData; caches the registered type ID.
 uint32_t CombatAcquireSearchDebugData_GetClassType() {
     if (!(CombatAcquireSearchDebugData_GetClassType_local_static_guard & 1)) {
         CombatAcquireSearchDebugData_GetClassType_local_static_guard |= 1;
-        return CombatAcquireSearchDebugData_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAcquireSearchDebugData);
+        return CombatAcquireSearchDebugData_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAcquireSearchDebugData");
     }
     return CombatAcquireSearchDebugData_GetClassType_uiclassType;
 }
@@ -9481,7 +9479,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAcquire(
 
 // @f4 0x142abc5d0  game/ai/combat/CombatBehaviorAcquire.cpp:82
 namespace ns_init_AcquireObjectTimerKey {
-extern char str_AcquireObjectTimer;
 
 extern KeyObject AcquireObjectTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -9495,7 +9492,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_AcquireObjectTimerKey() {
-    CombatBlackboardMemberBase_ctor(&AcquireObjectTimerKey, &str_AcquireObjectTimer);
+    CombatBlackboardMemberBase_ctor(&AcquireObjectTimerKey, "AcquireObjectTimer");
     AcquireObjectTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;

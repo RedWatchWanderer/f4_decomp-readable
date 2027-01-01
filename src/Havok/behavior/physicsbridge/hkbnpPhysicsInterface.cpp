@@ -1908,7 +1908,6 @@ void* hkbnpPhysicsInterface_castRay(hkbnpPhysicsInterface* apArg1, void* apArg2,
 // @f4 0x1418d5570  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:590
 namespace ns_hkbnpPhysicsInterface_castRay_uint {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
   struct TimerCommand {
     const char *name;
@@ -2092,7 +2091,7 @@ hkBool hkbnpPhysicsInterface::castRay(const hkVector4f &fromWS,
     hitFractionOut =
         _mm_cvtss_f32(_mm_andnot_ps(zeroFraction, fraction.m_real));
   }
-  hkMonitorStream::getInstance().timer(str_Et);
+  hkMonitorStream::getInstance().timer("Et");
   return hit;
 }
 }   // namespace ns_hkbnpPhysicsInterface_castRay_uint

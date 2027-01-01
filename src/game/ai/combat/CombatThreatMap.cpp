@@ -1330,7 +1330,6 @@ protected:
 extern float fCombatThreatBufferRadius_uValue_str;
 extern unsigned int CombatThreatExplosion_GetClassType_uiclassType;
 extern unsigned int CombatThreatExplosion_GetClassType_local_static_guard;
-extern const char str_CombatThreatExplosion[];
 
 // src: PC_PDB_2019 0x1410a83e0
 void CombatThreatMap::AddThreat(TESObjectREFR* apRef, float afRadius, float afDamage, float afTime)
@@ -1342,7 +1341,7 @@ void CombatThreatMap::AddThreat(TESObjectREFR* apRef, float afRadius, float afDa
     if ((CombatThreatExplosion_GetClassType_local_static_guard & 1) == 0)
     {
         CombatThreatExplosion_GetClassType_local_static_guard |= 1;
-        uiThreatClassType = CombatObjectBase::GenerateClassType(str_CombatThreatExplosion);
+        uiThreatClassType = CombatObjectBase::GenerateClassType("CombatThreatExplosion");
         CombatThreatExplosion_GetClassType_uiclassType = uiThreatClassType;
     }
     else
@@ -1374,7 +1373,6 @@ class Actor;
 extern float fCombatThreatMeleeExpireTime_uValue_str;
 extern uint32_t CombatThreatMelee_GetClassType_local_static_guard;
 extern uint32_t CombatThreatMelee_GetClassType_uiclassType;
-extern const char str_CombatThreatMelee[];
 
 struct ThreatInfo
 {
@@ -1459,7 +1457,7 @@ void CombatThreatMap_AddThreat_Actor(CombatThreatMap* manager, Actor* apActor, C
     if ((flags & 1) == 0)
     {
         CombatThreatMelee_GetClassType_local_static_guard = flags | 1;
-        typeId = CombatObjectBase_GenerateClassType(str_CombatThreatMelee);
+        typeId = CombatObjectBase_GenerateClassType("CombatThreatMelee");
         CombatThreatMelee_GetClassType_uiclassType = typeId;
     }
     else
@@ -5440,7 +5438,6 @@ namespace ns_AutoRegisterCombatObject_CombatThreatProjectile_ctor {
 // type with the combat object factory. The registration object becomes the
 // creator of its own type, keyed by the type's class type.  src: PDB 1.10.155
 
-extern const char str_CombatThreatProjectile[];  // "CombatThreatProjectile"
 extern void* AutoRegisterFactory_vftable_CombatThreatProjectile;         // vtable of the registration base class  src: PDB 1.10.155
 extern void* AutoRegisterCombatObject_CombatThreatProjectile_vftable;         // vtable of the registered creator  src: PDB 1.10.155
 extern unsigned int CombatThreatProjectile_GetClassType_uiclassType;  // cached class type of CombatThreatProjectile  src: PDB 1.10.155
@@ -5498,7 +5495,7 @@ void* AutoRegisterCombatObject_CombatThreatProjectile_ctor(void* self)
     if ((CombatThreatProjectile_GetClassType_local_static_guard & 1) == 0)
     {
         CombatThreatProjectile_GetClassType_local_static_guard |= 1;
-        classType = CombatObjectBase_GenerateClassType(str_CombatThreatProjectile);
+        classType = CombatObjectBase_GenerateClassType("CombatThreatProjectile");
         CombatThreatProjectile_GetClassType_uiclassType = classType;
     }
     else
@@ -7885,14 +7882,13 @@ bool HashMap32::BSTScatterTableBase_GetAtImpl_CombatThreat(const uint32_t& aKey,
 // @f4 0x1410ad500  game/ai/combat/CombatThreatMap.h:126
 namespace ns_CombatThreatExplosion_GetClassType {
 extern uint32_t CombatThreatExplosion_GetClassType_local_static_guard, CombatThreatExplosion_GetClassType_uiclassType;
-extern const char str_CombatThreatExplosion[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatExplosion; caches the registered type ID.
 uint32_t CombatThreatExplosion_GetClassType() {
     if (!(CombatThreatExplosion_GetClassType_local_static_guard & 1)) {
         CombatThreatExplosion_GetClassType_local_static_guard |= 1;
-        return CombatThreatExplosion_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatExplosion);
+        return CombatThreatExplosion_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatThreatExplosion");
     }
     return CombatThreatExplosion_GetClassType_uiclassType;
 }
@@ -7901,14 +7897,13 @@ uint32_t CombatThreatExplosion_GetClassType() {
 // @f4 0x1410ad540  game/ai/combat/CombatThreatMap.h:148
 namespace ns_CombatThreatLOF_GetClassType {
 extern uint32_t CombatThreatLOF_GetClassType_local_static_guard, CombatThreatLOF_GetClassType_uiclassType;
-extern const char str_CombatThreatLOF[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatLOF; caches the registered type ID.
 uint32_t CombatThreatLOF_GetClassType() {
     if (!(CombatThreatLOF_GetClassType_local_static_guard & 1)) {
         CombatThreatLOF_GetClassType_local_static_guard |= 1;
-        return CombatThreatLOF_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatLOF);
+        return CombatThreatLOF_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatThreatLOF");
     }
     return CombatThreatLOF_GetClassType_uiclassType;
 }
@@ -7917,14 +7912,13 @@ uint32_t CombatThreatLOF_GetClassType() {
 // @f4 0x1410ad580  game/ai/combat/CombatThreatMap.h:159
 namespace ns_CombatThreatMelee_GetClassType {
 extern uint32_t CombatThreatMelee_GetClassType_local_static_guard, CombatThreatMelee_GetClassType_uiclassType;
-extern const char str_CombatThreatMelee[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatMelee; caches the registered type ID.
 uint32_t CombatThreatMelee_GetClassType() {
     if (!(CombatThreatMelee_GetClassType_local_static_guard & 1)) {
         CombatThreatMelee_GetClassType_local_static_guard |= 1;
-        return CombatThreatMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatMelee);
+        return CombatThreatMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatThreatMelee");
     }
     return CombatThreatMelee_GetClassType_uiclassType;
 }
@@ -7933,14 +7927,13 @@ uint32_t CombatThreatMelee_GetClassType() {
 // @f4 0x1410ad5c0  game/ai/combat/CombatThreatMap.h:137
 namespace ns_CombatThreatProjectile_GetClassType {
 extern uint32_t CombatThreatProjectile_GetClassType_local_static_guard, CombatThreatProjectile_GetClassType_uiclassType;
-extern const char str_CombatThreatProjectile[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatProjectile; caches the registered type ID.
 uint32_t CombatThreatProjectile_GetClassType() {
     if (!(CombatThreatProjectile_GetClassType_local_static_guard & 1)) {
         CombatThreatProjectile_GetClassType_local_static_guard |= 1;
-        return CombatThreatProjectile_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatProjectile);
+        return CombatThreatProjectile_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatThreatProjectile");
     }
     return CombatThreatProjectile_GetClassType_uiclassType;
 }
@@ -7987,14 +7980,13 @@ UintNiPointerCombatThreatEntry* UintNiPointerCombatThreatEntryKernel::GetNewEntr
 // @f4 0x1410ad660  game/ai/combat/CombatThreatMap.h:125
 namespace ns_CombatThreatExplosion_GetObjectType {
 extern uint32_t CombatThreatExplosion_GetClassType_local_static_guard, CombatThreatExplosion_GetClassType_uiclassType;
-extern const char str_CombatThreatExplosion[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatExplosion; caches the registered type ID.
 uint32_t CombatThreatExplosion_GetObjectType() {
     if (!(CombatThreatExplosion_GetClassType_local_static_guard & 1)) {
         CombatThreatExplosion_GetClassType_local_static_guard |= 1;
-        return CombatThreatExplosion_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatExplosion);
+        return CombatThreatExplosion_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatThreatExplosion");
     }
     return CombatThreatExplosion_GetClassType_uiclassType;
 }
@@ -8002,14 +7994,13 @@ uint32_t CombatThreatExplosion_GetObjectType() {
 
 // @f4 0x1410ad6a0  game/ai/combat/CombatThreatMap.h:147
 extern uint32_t CombatThreatLOF_GetClassType_local_static_guard, CombatThreatLOF_GetClassType_uiclassType;
-extern const char str_CombatThreatLOF[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatLOF; caches the registered type ID.
 uint32_t CombatThreatLOF_GetObjectType() {
     if (!(CombatThreatLOF_GetClassType_local_static_guard & 1)) {
         CombatThreatLOF_GetClassType_local_static_guard |= 1;
-        return CombatThreatLOF_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatLOF);
+        return CombatThreatLOF_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatThreatLOF");
     }
     return CombatThreatLOF_GetClassType_uiclassType;
 }
@@ -8017,14 +8008,13 @@ uint32_t CombatThreatLOF_GetObjectType() {
 // @f4 0x1410ad6e0  game/ai/combat/CombatThreatMap.h:158
 namespace ns_CombatThreatMelee_GetObjectType {
 extern uint32_t CombatThreatMelee_GetClassType_local_static_guard, CombatThreatMelee_GetClassType_uiclassType;
-extern const char str_CombatThreatMelee[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatMelee; caches the registered type ID.
 uint32_t CombatThreatMelee_GetObjectType() {
     if (!(CombatThreatMelee_GetClassType_local_static_guard & 1)) {
         CombatThreatMelee_GetClassType_local_static_guard |= 1;
-        return CombatThreatMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatMelee);
+        return CombatThreatMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatThreatMelee");
     }
     return CombatThreatMelee_GetClassType_uiclassType;
 }
@@ -8033,14 +8023,13 @@ uint32_t CombatThreatMelee_GetObjectType() {
 // @f4 0x1410ad720  game/ai/combat/CombatThreatMap.h:136
 namespace ns_CombatThreatProjectile_GetObjectType {
 extern uint32_t CombatThreatProjectile_GetClassType_local_static_guard, CombatThreatProjectile_GetClassType_uiclassType;
-extern const char str_CombatThreatProjectile[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatProjectile; caches the registered type ID.
 uint32_t CombatThreatProjectile_GetObjectType() {
     if (!(CombatThreatProjectile_GetClassType_local_static_guard & 1)) {
         CombatThreatProjectile_GetClassType_local_static_guard |= 1;
-        return CombatThreatProjectile_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatProjectile);
+        return CombatThreatProjectile_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatThreatProjectile");
     }
     return CombatThreatProjectile_GetClassType_uiclassType;
 }

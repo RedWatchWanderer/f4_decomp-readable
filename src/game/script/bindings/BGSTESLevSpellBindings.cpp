@@ -59,8 +59,6 @@ extern "C" void BSScript_ICachedErrorMessage_ctor(BSScript::ICachedErrorMessage*
 extern "C" void BSScript_ICachedErrorMessage_dtor(BSScript::ICachedErrorMessage* message);
 
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern char str_Cannot_add_form_None_to_leveled_list;
-extern char str_Cannot_add_invalid_form_to_leveled_spell;
 
 namespace GameScript
 {
@@ -73,13 +71,13 @@ void mem_LeveledSpell_AddForm(BSScript::IVirtualMachine* apVM, unsigned int auiS
         if (apSelf->leveledList.GetCanContainFormsOfType(arg1->cFormType)) {
             TESLeveledList_AddScriptAddedLeveledObject(&apSelf->leveledList, apSelf, static_cast<uint16_t>(arg2), 1, arg1);
         } else {
-            GameScript_LogFormError_TESForm(arg1, &str_Cannot_add_invalid_form_to_leveled_spell, apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(arg1, "Cannot add invalid form to leveled spell", apVM, auiStackID, 2);
         }
     } else {
         BSScript::ICachedErrorMessage errorMessage;
         BSScript_ICachedErrorMessage_ctor(&errorMessage);
         errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        errorMessage.message = &str_Cannot_add_form_None_to_leveled_list;
+        errorMessage.message = "Cannot add form None to leveled list";
         BSFixedString_ctor(&errorMessage.name);
         void** vtable = *reinterpret_cast<void***>(apVM);
         reinterpret_cast<void (__fastcall *)(BSScript::IVirtualMachine*, BSScript::ICachedErrorMessage*, unsigned int, unsigned int)>(vtable[0x1e0 / 8])(apVM, &errorMessage, auiStackID, 2);
@@ -675,7 +673,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESLevSpellBindings()
 
 // @f4 0x142adb050  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESLevSpellBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -683,7 +680,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESLevSpellBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESLevSpellBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings
@@ -721,7 +718,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESLevSpellBindings()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESLevSpellBindings
 
 // @f4 0x142adb0e0  bsscript/bsscriptconstants.h:43
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -729,7 +725,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevSpellBindin
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings);
 }
 

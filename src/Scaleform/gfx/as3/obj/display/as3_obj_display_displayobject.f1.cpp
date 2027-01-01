@@ -40,7 +40,6 @@ void Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent(int64_t sel
 
 // @f4 0x142256ee0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:266
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_applyFilter {
-extern const char str_The_method_BitmapData_applyFilter_unsupp[];
 namespace Scaleform {
 namespace Render {
 template <class T> class Point {
@@ -196,7 +195,7 @@ void BitmapData::applyFilter(const Value &, BitmapData *sourceBitmapData,
   Render::Point<long> pt((long)destPoint->x, (long)destPoint->y);
   Render::Filter *f = filter->pFilter;
   if (!f) {
-    GetVM().pUI->Output(2, str_The_method_BitmapData_applyFilter_unsupp);
+    GetVM().pUI->Output(2, "The method BitmapData::applyFilter (unsupported filter type) is not implemented\n");
     return;
   }
   {
@@ -226,7 +225,7 @@ void BitmapData::applyFilter(const Value &, BitmapData *sourceBitmapData,
       break;
     }
     default:
-      GetVM().pUI->Output(2, str_The_method_BitmapData_applyFilter_unsupp);
+      GetVM().pUI->Output(2, "The method BitmapData::applyFilter (unsupported filter type) is not implemented\n");
       return;
     }
     dst->ApplyFilter(src, rect, pt, f);

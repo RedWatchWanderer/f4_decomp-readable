@@ -459,7 +459,6 @@ extern void* imp_CreateThread;
 extern void* imp_ResumeThread;
 extern void* imp_WaitForSingleObject;
 extern int iIntroSequencePriority_uValue_str;
-extern char str_MoviePlayer;
 
 void SetThreadName_ulong_char(unsigned long, char const*);
 void MoviePlayer_SetSequenceThreadPriority(void*, int);
@@ -488,7 +487,7 @@ void MoviePlayer::StartSequence(char const* apString, bool abLetterBoxed, int ai
     char const* sequenceName = apString;
 
     player->hSequenceThreadHandle = ((void* (__stdcall*)(void*, void*, unsigned long (*)(void*), void*, unsigned long, unsigned long*))imp_CreateThread)(nullptr, nullptr, MoviePlayer_PlaySequenceThread, (void*)sequenceName, 4, &isequenceThreadID);
-    SetThreadName_ulong_char(isequenceThreadID, &str_MoviePlayer);
+    SetThreadName_ulong_char(isequenceThreadID, "MoviePlayer");
     player->bLetterBoxedSequence = letterBoxed;
 
     int threadPriority = iIntroSequencePriority_uValue_str;
@@ -627,7 +626,6 @@ void MoviePlayer::ThreadLoadMovie(const char* apFileName, void (*afpCallback)())
 namespace ns_MoviePlayer_ThreadLoadMovieWithSettings {
 extern "C" void* __imp_CreateThread;
 extern "C" void* __imp_ResumeThread;
-extern "C" const char str_MovieLoader[];
 extern "C" void SetThreadName_ulong_char(uint32_t id, const char* name);
 extern "C" uint32_t MoviePlayer_MovieLoadingThreadWithSettings(void* param);
 
@@ -644,7 +642,7 @@ extern "C" void MoviePlayer_ThreadLoadMovieWithSettings(MoviePlayer* self, void*
     uint32_t imovieLoadingThreadID;
     void* h = reinterpret_cast<void*(*)(void*, size_t, void*, void*, uint32_t, uint32_t*)>(__imp_CreateThread)(nullptr, 0, &MoviePlayer_MovieLoadingThreadWithSettings, apSettings, 4, &imovieLoadingThreadID);
     self->hMovieLoadingThreadHandle = h;
-    SetThreadName_ulong_char(imovieLoadingThreadID, str_MovieLoader);
+    SetThreadName_ulong_char(imovieLoadingThreadID, "MovieLoader");
     reinterpret_cast<uint32_t(*)(void*)>(__imp_ResumeThread)(self->hMovieLoadingThreadHandle);
 }
 }   // namespace ns_MoviePlayer_ThreadLoadMovieWithSettings

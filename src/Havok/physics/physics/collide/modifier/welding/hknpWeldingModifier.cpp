@@ -708,7 +708,6 @@ struct hkMonitorStreamHolder
 };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 inline void hkTimerRecord(hkMonitorStreamHolder* stream, const char* label)
 {
 	if (stream->m_cursor < stream->m_end)
@@ -773,7 +772,7 @@ void hknpTriangleWeldingModifier::postMeshCollideCallback(const hknpSimulationTh
 		mn.store<1>(&m.m_minimumDistance);
 		m.m_normal = wn;
 	}
-	hkTimerRecord(ms, str_Et);
+	hkTimerRecord(ms, "Et");
 }
 }   // namespace ns_hknpTriangleWeldingModifier_postMeshCollideCallback
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -348,7 +348,6 @@ hkDataClassImpl* hkDataWorldDict::findClass(const char* name) const
 
 // @f4 0x1417cab10  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3314
 namespace ns_hkDataWorldDict_wrapClass {
-extern "C" const char str_typeName[];
 extern "C" const char* s_hkDataObjectTypeAttributeID;
 
 
@@ -506,7 +505,7 @@ hkDataClassImpl* hkDataWorldDict::wrapClass(const hkClass& klass)
                     const void* attribute = hkClassMember_getAttribute(member, s_hkDataObjectTypeAttributeID);
                     if (attribute != 0)
                     {
-                        hkClassMemberAccessor_ctor_hkVariant(&attrTypeName, attribute, str_typeName);
+                        hkClassMemberAccessor_ctor_hkVariant(&attrTypeName, attribute, "typeName");
                         typeName = *hkClassMemberAccessor_asCstring(&attrTypeName, 0);
                     }
                     else
@@ -514,7 +513,7 @@ hkDataClassImpl* hkDataWorldDict::wrapClass(const hkClass& klass)
                         attribute = hkClass_getAttribute(memberClass, s_hkDataObjectTypeAttributeID);
                         if (attribute != 0)
                         {
-                            hkClassMemberAccessor_ctor_hkVariant(&classAttrTypeName, attribute, str_typeName);
+                            hkClassMemberAccessor_ctor_hkVariant(&classAttrTypeName, attribute, "typeName");
                             typeName = *hkClassMemberAccessor_asCstring(&classAttrTypeName, 0);
                         }
                     }

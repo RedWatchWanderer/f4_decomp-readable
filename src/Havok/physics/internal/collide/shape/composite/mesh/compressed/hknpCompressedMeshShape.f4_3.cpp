@@ -18,7 +18,7 @@
 #define HKMASKALIGN_SPECIAL_MEMBERS
 // src: PC_PDB_2019 0x1415e28d0. Layouts from Mathisto.
 // Mesh codecs adapted from this worker's 1415fce10 candidate 867.
-extern "C" const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[], str_Compression_method[], str_not_implemented[];
+extern "C" const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[];
 extern const hkIntVector hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskX;
 extern const hkIntVector hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskY;
 extern const hkIntVector hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskZ;
@@ -303,7 +303,7 @@ public:
                     char assertBuf[512];
                     hkErrStream ostr(assertBuf, sizeof(assertBuf));
                     const int method = (getCustomPrimitive(primitiveIndex)[0] >> 4) & 3;
-                    ostr << str_Compression_method << method << str_not_implemented;
+                    ostr << "Compression method #" << method << " not implemented";
                     if (hkError::messageError(0x902f09ed, assertBuf, str_P_P4_Other_DevRel_Clients_Bethesda_Insti, 499))
                         __debugbreak();
 				}

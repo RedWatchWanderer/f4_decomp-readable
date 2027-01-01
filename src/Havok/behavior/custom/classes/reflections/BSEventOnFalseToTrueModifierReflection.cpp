@@ -69,8 +69,6 @@ extern void (*BSEventOnFalseToTrueModifierTypeInfo_m_finishLoadedObjectFunction)
 extern void (*BSEventOnFalseToTrueModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSEventOnFalseToTrueModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSEventOnFalseToTrueModifierTypeInfo_m_size;
-extern char str_BSEventOnFalseToTrueModifier[];
-extern char str_BSEventOnFalseToTrueModifier_2[];
 void* getVtableBSEventOnFalseToTrueModifier();
 void finishLoadedObjectBSEventOnFalseToTrueModifier();
 void cleanupLoadedObjectBSEventOnFalseToTrueModifier();
@@ -78,8 +76,8 @@ void cleanupLoadedObjectBSEventOnFalseToTrueModifier();
 void init_BSEventOnFalseToTrueModifierTypeInfo()
 {
 	void* pResult = getVtableBSEventOnFalseToTrueModifier();
-	BSEventOnFalseToTrueModifierTypeInfo = str_BSEventOnFalseToTrueModifier;
-	BSEventOnFalseToTrueModifierTypeInfo_m_scopedName = str_BSEventOnFalseToTrueModifier_2;
+	BSEventOnFalseToTrueModifierTypeInfo = "BSEventOnFalseToTrueModifier";
+	BSEventOnFalseToTrueModifierTypeInfo_m_scopedName = "!BSEventOnFalseToTrueModifier";
 	BSEventOnFalseToTrueModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSEventOnFalseToTrueModifier;
 	BSEventOnFalseToTrueModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSEventOnFalseToTrueModifier;
 	BSEventOnFalseToTrueModifierTypeInfo_m_vtable = pResult;

@@ -50,7 +50,6 @@ protected:
 
 extern char MemoryManager_Instance_cbuffer; // src: PC_PDB_2019 cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence; // src: PC_PDB_2019 uiinitFence
-extern const char str_empty; // src: reasoned empty string fallback
 
 inline MemoryManager* MemoryManager::GetSingleton() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -83,7 +82,7 @@ public:
     }
 
     const Char* c_str() const {
-        return data ? data : &str_empty;
+        return data ? data : "";
     }
 
     Char* data;

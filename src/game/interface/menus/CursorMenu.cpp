@@ -102,7 +102,6 @@ struct Member
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
-extern const char str_root1_Cursor_mc[];
 void BSScaleformManager_LoadMovie(void* manager, MenuBase_GameMenuBase_ctor*, Movie**, const char*, const char*, int, float);
 void* InterfaceStrings_QCursorMenu() throw();
 const char* BSFixedString_QString(void* string) throw();
@@ -121,7 +120,7 @@ public:
 CursorMenu::CursorMenu()
 {
     const char* name = BSFixedString_QString(InterfaceStrings_QCursorMenu());
-    const char* path = str_root1_Cursor_mc;
+    const char* path = "root1.Cursor_mc";
     BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, name, path, 1, 0.0f);
     movie->SetMouseCursorCount(1);
     MenuCursor_RegisterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);

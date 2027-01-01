@@ -139,10 +139,6 @@ uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 Unknown_Result bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UpgradeTokenResult(Unknown_Callback** appCallback);
 
 // "access_token", "upgraded" and their "not found" messages.
-extern const char str_access_token[];
-extern const char str_access_token_not_found_in_Json[];
-extern const char str_upgraded[];
-extern const char str_upgraded_not_found_in_Json[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -177,13 +173,13 @@ Unknown_Result ReqHandler::bnet_TokenUpgradeRequest_ApplyResponse(HttpResp* apRe
         return MakeResult(uiResult);
     }
     bnet::StringRef kAccessToken;
-    if (apResp->bnet_HttpResponse_GetData()->GetString(str_access_token, &kAccessToken) != bnet::ElementNode::kOK) {
-        SetError(str_access_token_not_found_in_Json);
+    if (apResp->bnet_HttpResponse_GetData()->GetString("access_token", &kAccessToken) != bnet::ElementNode::kOK) {
+        SetError("\"access_token\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     bool bUpgraded = false;
-    if (apResp->bnet_HttpResponse_GetData()->GetBool(str_upgraded, &bUpgraded) != bnet::ElementNode::kOK) {
-        SetError(str_upgraded_not_found_in_Json);
+    if (apResp->bnet_HttpResponse_GetData()->GetBool("upgraded", &bUpgraded) != bnet::ElementNode::kOK) {
+        SetError("\"upgraded\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     m_pCallback->uiResult = uiResult;

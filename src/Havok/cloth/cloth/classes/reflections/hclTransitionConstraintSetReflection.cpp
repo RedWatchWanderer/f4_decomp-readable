@@ -274,8 +274,6 @@ extern void (*hclTransitionConstraintSetTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hclTransitionConstraintSetTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclTransitionConstraintSetTypeInfo_m_vtable;
 extern unsigned __int64 hclTransitionConstraintSetTypeInfo_m_size;
-extern char str_hclTransitionConstraintSet[];
-extern char str_hclTransitionConstraintSet_2[];
 void* getVtablehclTransitionConstraintSet();
 void finishLoadedObjecthclTransitionConstraintSet();
 void cleanupLoadedObjecthclTransitionConstraintSet();
@@ -283,8 +281,8 @@ void cleanupLoadedObjecthclTransitionConstraintSet();
 void init_hclTransitionConstraintSetTypeInfo()
 {
 	void* pResult = getVtablehclTransitionConstraintSet();
-	hclTransitionConstraintSetTypeInfo = str_hclTransitionConstraintSet;
-	hclTransitionConstraintSetTypeInfo_m_scopedName = str_hclTransitionConstraintSet_2;
+	hclTransitionConstraintSetTypeInfo = "hclTransitionConstraintSet";
+	hclTransitionConstraintSetTypeInfo_m_scopedName = "!hclTransitionConstraintSet";
 	hclTransitionConstraintSetTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclTransitionConstraintSet;
 	hclTransitionConstraintSetTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclTransitionConstraintSet;
 	hclTransitionConstraintSetTypeInfo_m_vtable = pResult;

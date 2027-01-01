@@ -101,8 +101,6 @@ extern void (*hkbHandIkControlsModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbHandIkControlsModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbHandIkControlsModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbHandIkControlsModifierTypeInfo_m_size;
-extern char str_hkbHandIkControlsModifier[];
-extern char str_hkbHandIkControlsModifier_2[];
 void* getVtablehkbHandIkControlsModifier();
 void finishLoadedObjecthkbHandIkControlsModifier();
 void cleanupLoadedObjecthkbHandIkControlsModifier();
@@ -110,8 +108,8 @@ void cleanupLoadedObjecthkbHandIkControlsModifier();
 void init_hkbHandIkControlsModifierTypeInfo()
 {
 	void* pResult = getVtablehkbHandIkControlsModifier();
-	hkbHandIkControlsModifierTypeInfo = str_hkbHandIkControlsModifier;
-	hkbHandIkControlsModifierTypeInfo_m_scopedName = str_hkbHandIkControlsModifier_2;
+	hkbHandIkControlsModifierTypeInfo = "hkbHandIkControlsModifier";
+	hkbHandIkControlsModifierTypeInfo_m_scopedName = "!hkbHandIkControlsModifier";
 	hkbHandIkControlsModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbHandIkControlsModifier;
 	hkbHandIkControlsModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbHandIkControlsModifier;
 	hkbHandIkControlsModifierTypeInfo_m_vtable = pResult;

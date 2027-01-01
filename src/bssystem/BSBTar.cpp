@@ -392,7 +392,6 @@ public:
     T const* GetData() const throw() { return static_cast<T const*>(data); }
 };
 
-extern char const str_empty;
 
 namespace
 {
@@ -409,7 +408,7 @@ namespace
             BSFixedString extensionCI;
 
             if (FilePathUtilities::SplitExt(aFilename.QString(), root, extension))
-                extensionCI = BSFixedString(extension.pString ? extension.pString : &str_empty);
+                extensionCI = BSFixedString(extension.pString ? extension.pString : "");
 
             unsigned int index = 0xFFFFFFFFu;
             unsigned int count = apExtensionBlacklist->size;

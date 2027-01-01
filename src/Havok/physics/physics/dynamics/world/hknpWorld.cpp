@@ -5470,7 +5470,6 @@ struct hkMonitorStreamHolder
 };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 inline void hkTimerRecord(hkMonitorStreamHolder* stream, const char* label)
 {
 	if (stream->m_cursor < stream->m_end)
@@ -5492,7 +5491,7 @@ void hknpWorldEx::preSolve(hknpSolverData* solverData)
 			hkMonitorStreamHolder* ms = (hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance);
 			hkTimerRecord(ms, "TtPreSolveSignal");
 			m_signals.m_preSolve.fire(this, solverData);
-			hkTimerRecord(ms, str_Et);
+			hkTimerRecord(ms, "Et");
 		}
 		hknpSimulationContext* ctx = m_simulationContext;
 		for (int i = 0; i < ctx->m_numCpuThreads; i++)
@@ -22053,7 +22052,6 @@ public:
 
 // The empty string literal the node attribute buffer is set to.
 // src: PC_PDB_2019 0x142c4bb83 (pooled "")
-extern "C" const char str_empty[];
 
 // src: PC_PDB_2019 0x1414d42b0
 //
@@ -22063,7 +22061,7 @@ void hkTask::getName(hkStringBuf& nameOut, hkStringBuf* nodeAttributesOut) const
 {
     nameOut = "Unnamed";
     if (nodeAttributesOut != NULL)
-        *nodeAttributesOut = str_empty;
+        *nodeAttributesOut = "";
 }
 }   // namespace ns_hkTask_getName
 

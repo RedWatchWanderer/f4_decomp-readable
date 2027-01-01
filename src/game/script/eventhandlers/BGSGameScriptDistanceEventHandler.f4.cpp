@@ -1198,7 +1198,6 @@ public:
   } *methods;
 };
 } // namespace BSScript
-extern const char str_Distance_event_has_negative_squared_dist[];
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable[], BSScript_Internal_CachedErrorMessageImpl_lambda_7bc3597f_vftable[];
 extern void BSScript_ICachedErrorMessage_ctor(void *);
 extern void BSScript_ICachedErrorMessage_dtor(void *);
@@ -1269,7 +1268,7 @@ bool DistanceEventData::LoadAndCreate(
   }
   if (data->fDistanceSq < 0) {
     {
-      CachedError message(BSScript_Internal_CachedErrorMessageImpl_char_vftable, str_Distance_event_has_negative_squared_dist);
+      CachedError message(BSScript_Internal_CachedErrorMessageImpl_char_vftable, "Distance event has negative squared distance - possibly invalid save. Forcing the value positive");
       arVM.methods->post(&arVM, &message, 1);
     }
     data->fDistanceSq = -data->fDistanceSq;

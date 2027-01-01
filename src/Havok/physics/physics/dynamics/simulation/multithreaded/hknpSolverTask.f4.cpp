@@ -24,7 +24,6 @@
 // @f4 0x1418fdc10  Havok/physics/physics/dynamics/simulation/multithreaded/hknpSolverTask.cpp:28
 namespace ns_hknpSolverTask_ctor {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
-extern const char str_lt[];    // end-of-list timer command
 
 class hkMonitorStream
 {
@@ -616,7 +615,7 @@ hknpSolverTask::hknpSolverTask(hknpSimulationContext& simulationContext, hknpSol
         m_syncBuffer[i] = m_orgNumThreadsToRun + 1;
     }
 
-    timerStream.timerCommand(str_lt);
+    timerStream.timerCommand("lt");
 }
 }   // namespace ns_hknpSolverTask_ctor
 

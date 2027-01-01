@@ -178,8 +178,6 @@ extern uint32_t UserEvents_QZoomIn_local_static_guard;
 extern BSFixedString UserEvents_QZoomIn_ZoomInStr;
 extern uint8_t atexit_UserEvents_QZoomIn_ZoomInStr;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
-extern const char str_ZoomIn[];
-extern const char str_Camera_Zoom_Disable_Pipboy[];
 
 extern "C" int atexit_atonexit(void (*func)());
 extern "C" void BSFixedString_ctor_char(BSFixedString* string, const char* value);
@@ -196,7 +194,7 @@ void CameraZoomHandler::HandleEvent(const ButtonEvent* apEvent)
         if ((flags & 1) == 0)
         {
             UserEvents_QZoomIn_local_static_guard = flags | 1;
-            BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, str_ZoomIn);
+            BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
             atexit_atonexit((void (*)())&atexit_UserEvents_QZoomIn_ZoomInStr);
         }
 
@@ -210,7 +208,7 @@ void CameraZoomHandler::HandleEvent(const ButtonEvent* apEvent)
         }
 
         fDisablePipboyOnZoomTimer = 0.0f;
-        BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, str_Camera_Zoom_Disable_Pipboy);
+        BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, "Camera Zoom Disable Pipboy");
         BSInputEnableLayer* layer = spInputLayer.ptr;
         if (layer != 0)
             BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, layer->value, 0x100, false, 2);

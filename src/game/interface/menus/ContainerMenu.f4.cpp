@@ -3437,7 +3437,6 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // The message shown when a teammate cannot carry more.  src: PC_PDB_2019 (symbol name)
 extern SettingT<GameSettingCollection> sTeammateOverencumbered;
 // The format "%s %s".  src: reasoned
-extern const char str_s_s_5[];
 
 // The modes of the container menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum ContainerMenuMode {
@@ -3518,7 +3517,7 @@ void ContainerMenu::DoItemTransfer(unsigned int auiItemIndex, unsigned int auiAm
                 spcontainer = static_cast<NiPointer<TESObjectREFR>&&>(found);
             }
             char message[0x104];
-            FormatTextBuffer(message, 0x104, str_s_s_5, spcontainer->GetDisplayFullName(),
+            FormatTextBuffer(message, 0x104, "%s %s", spcontainer->GetDisplayFullName(),
                 sTeammateOverencumbered.uValue.str);
             SendHUDMessage::ShowHUDMessage(message, 0, true, true);
         } else {

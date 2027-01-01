@@ -662,7 +662,6 @@ void BSSystemUtility_DoDisplaySelectUserDialogAsync(OnceView* object, void (*apf
 }
 
 // @f4 0x141481ed0  bssystemutilities/BSSystemUtility.h:319
-extern char str_empty;
 
 class BGSProcedureRangeExecState
 {
@@ -672,7 +671,7 @@ public:
 
 const void* BGSProcedureRangeExecState::BSSystemUtility_DoGetAdditionalContentDataPrefix() const
 {
-    return &str_empty;
+    return "";
 }
 
 // @f4 0x141481ee0  bssystemutilities/BSSystemUtility.h:289

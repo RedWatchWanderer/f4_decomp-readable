@@ -473,7 +473,6 @@ struct Unk40 {
 };
 
 // the empty string literal "" the static below is built from (the terminator of another literal in the image)
-extern const char str_empty[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 void atexit_BSFixedString_QEmptyString_empty();
@@ -552,7 +551,7 @@ void BSInputEnableManager::Revert()
             // for it or its guard yet
             if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
                 BSFixedString_QEmptyString_local_static_guard |= 1;
-                new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+                new (&BSFixedString_QEmptyString_empty) BSFixedString("");
                 atexit(atexit_BSFixedString_QEmptyString_empty);
             }
             kDebugNames[i] = BSFixedString_QEmptyString_empty;

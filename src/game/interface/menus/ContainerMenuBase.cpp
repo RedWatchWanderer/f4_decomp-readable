@@ -161,7 +161,6 @@ struct VObject7 {
 };
 
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
-extern unsigned char str_empty[];
 extern unsigned char BSTEventSink_MenuOpenCloseEvent_vftable[];
 extern unsigned char BSTEventSink_InvInterfaceStateChangeEvent_vftable[];
 extern unsigned char ContainerMenuBase_vftable_SWFToCodeFunctionHandler[];
@@ -219,7 +218,7 @@ void ContainerMenuBase_dtor(__int64 obj)
     unsigned int value5 = BSFixedString_QEmptyString_local_static_guard;
     if (((unsigned char)value5 & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = value5 | 1;
-        BSFixedString_ctor_char((__int64)BSFixedString_QEmptyString_empty, (__int64)str_empty);
+        BSFixedString_ctor_char((__int64)BSFixedString_QEmptyString_empty, (__int64)"");
         atexit_atonexit((__int64)atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(obj + 864, (__int64)BSFixedString_QEmptyString_empty);
@@ -3260,7 +3259,6 @@ extern "C" char BSFixedString_QEmptyString_empty[];
 extern "C" int BSFixedString_QEmptyString_local_static_guard;
 
 // The empty string literal and the destructor registration.  src: reasoned name
-extern "C" char str_empty[];
 extern "C" char atexit_BSFixedString_QEmptyString_empty[];
 
 void BSFixedString_ctor_char(void* string, const char* text);
@@ -3272,7 +3270,7 @@ void Inventory3DManager::ClearInterface3DRenderer()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
 

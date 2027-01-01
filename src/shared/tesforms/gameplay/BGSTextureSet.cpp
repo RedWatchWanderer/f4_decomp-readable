@@ -616,7 +616,6 @@ struct BGSTextureSet {
 
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty(void);
 
 // src: PC_PDB_2019 0x1404c3800
@@ -637,7 +636,7 @@ BSFixedString const& BGSTextureSet_GetTextureFilenameFS(BGSTextureSet const* sel
         if (!(BSFixedString_QEmptyString_local_static_guard & 1))
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            (&BSFixedString_QEmptyString_empty)->BSFixedString::BSFixedString(str_empty);
+            (&BSFixedString_QEmptyString_empty)->BSFixedString::BSFixedString("");
             atexit(&atexit_BSFixedString_QEmptyString_empty);
         }
         return BSFixedString_QEmptyString_empty;
@@ -807,7 +806,6 @@ namespace ns_BGSTextureSet_GetTexturesFromMaterial {
 
 extern "C" __declspec(thread) char tlsLead[0x9c0];
 extern "C" __declspec(thread) int32_t etMemContextS;
-extern char str_empty[];
 
 class BSFixedString
 {
@@ -918,7 +916,7 @@ void BGSTextureSet::GetTexturesFromMaterial()
         ;
     else
     {
-        name = str_empty;
+        name = "";
         return;
     }
 

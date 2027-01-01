@@ -262,13 +262,6 @@ bnet::UniquePtr<LegalDocuments> bnet_impl_UniquePtrFactory_Create_LegalDocument_
 }
 
 // "url", "doctype", "full_name", "id" and their "not found" messages.
-extern const char str_url[];
-extern const char str_doctype[];
-extern const char str_doctype_not_found_in_Json[];
-extern const char str_full_name[];
-extern const char str_full_name_not_found_in_Json[];
-extern const char str_id[];
-extern const char str_id_not_found_in_Json[];
 
 // Reads the legal documents: id, url, type and full name of each.
 // src: PDB 1.10.155 0x1426db360
@@ -285,23 +278,23 @@ LegalDocumentsPtr bnet::LegalConverter::CreateLegalDocs(const ElementNodes& arNo
             return LegalDocumentsPtr();
         }
         bnet::StringRef kUrl;
-        pDocument->GetString(str_url, &kUrl);
+        pDocument->GetString("url", &kUrl);
         bnet::StringRef kType;
-        if (pDocument->GetString(str_doctype, &kType) != bnet::ElementNode::kOK) {
+        if (pDocument->GetString("doctype", &kType) != bnet::ElementNode::kOK) {
             arError = static_cast<BNetError>(0x0002000000000005ull);
-            arErrorText = str_doctype_not_found_in_Json;
+            arErrorText = "\"doctype\" not found in Json";
             return LegalDocumentsPtr();
         }
         bnet::StringRef kName;
-        if (pDocument->GetString(str_full_name, &kName) != bnet::ElementNode::kOK) {
+        if (pDocument->GetString("full_name", &kName) != bnet::ElementNode::kOK) {
             arError = static_cast<BNetError>(0x0002000000000005ull);
-            arErrorText = str_full_name_not_found_in_Json;
+            arErrorText = "\"full_name\" not found in Json";
             return LegalDocumentsPtr();
         }
         int iId;
-        if (pDocument->GetInteger(str_id, &iId) != bnet::ElementNode::kOK) {
+        if (pDocument->GetInteger("id", &iId) != bnet::ElementNode::kOK) {
             arError = static_cast<BNetError>(0x0002000000000005ull);
-            arErrorText = str_id_not_found_in_Json;
+            arErrorText = "\"id\" not found in Json";
             return LegalDocumentsPtr();
         }
         pDocuments->push_back(bnet::_impl::HttpRequestSlot(iId, kUrl.bnet_JsonSubString_str_70_1(), kType.bnet_JsonSubString_str_32_1(),

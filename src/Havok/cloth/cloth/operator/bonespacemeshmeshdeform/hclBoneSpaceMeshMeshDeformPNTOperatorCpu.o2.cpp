@@ -211,7 +211,6 @@ struct hclBoneSpaceMeshMeshDeformPNTOperator
 };
 
 extern int hkMonitorStream_m_instance;
-extern unsigned char str_Et[];
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent(void*, void*, void*, void*);
 void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(void*, void*, void*, void*);
@@ -256,7 +255,7 @@ void hclBoneSpaceMeshMeshDeformPNTOperator::hclBoneSpaceMeshMeshDeformPNTOperato
     }
     if (result->m8 < result->m18)
     {
-        result->m8->m0 = (const char*)str_Et;
+        result->m8->m0 = "Et";
         Object2* value16 = result->m8;
         value16->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value16->m10;

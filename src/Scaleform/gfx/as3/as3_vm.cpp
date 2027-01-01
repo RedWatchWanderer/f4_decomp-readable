@@ -16351,7 +16351,6 @@ Object* Scaleform_GFx_AS3_RefCountCollector_ListRootNode_ctor(Object* apThis)
 
 // @f4 0x142060620  Scaleform/gfx/as3/as3_movieroot.cpp:3073
 namespace ns_Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_utils {
-extern const char str_empty[];
 extern char Scaleform_GFx_LoadQueueEntry_vftable[];
 extern char Scaleform_GFx_AS3_LoadQueueEntry_vftable[];
 extern void* Scaleform_Memory_pGlobalHeap;
@@ -16439,7 +16438,7 @@ LoadQueueEntry* LoadQueueEntry::Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_utils(B
 {
     LoadQueueEntry* entry = this;
     {
-        const LocalString& name = LocalString(str_empty);
+        const LocalString& name = LocalString("");
 
         ((void**)entry)[0] = (void*)&Scaleform_GFx_LoadQueueEntry_vftable;
         Scaleform_String_ctor_SF_String_2(&entry->string18);
@@ -16586,7 +16585,6 @@ struct StackObj40
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-extern unsigned char str_empty[];
 extern unsigned char Scaleform_GFx_LoadQueueEntry_vftable[];
 extern unsigned char Scaleform_GFx_AS3_LoadQueueEntry_vftable[];
 void* Scaleform_GFx_AS3_SPtr_SetPtr_Loader(Object6*, void*);
@@ -16608,7 +16606,7 @@ void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_net_URLRequest(LoadQueueEntry* ap
     }
     else
     {
-        value2 = str_empty;
+        value2 = "";
     }
     Scaleform_String_ctor_char_SF_String_2(&tmp, value2);
     apArg1->m0 = Scaleform_GFx_LoadQueueEntry_vftable;
@@ -16725,7 +16723,6 @@ struct StackObj40
 
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-extern unsigned char str_empty[];
 extern unsigned char Scaleform_GFx_LoadQueueEntry_vftable[];
 extern unsigned char Scaleform_GFx_AS3_LoadQueueEntry_vftable[];
 void* Scaleform_GFx_AS3_SPtr_SetPtr_URLLoader(Object6*, void*);
@@ -16747,7 +16744,7 @@ void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_URLLoader(LoadQueueEntry* apArg1, vo
     }
     else
     {
-        value2 = str_empty;
+        value2 = "";
     }
     Scaleform_String_ctor_char_SF_String_2(&tmp, value2);
     apArg1->m0 = Scaleform_GFx_LoadQueueEntry_vftable;

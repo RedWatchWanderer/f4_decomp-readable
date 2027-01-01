@@ -8751,14 +8751,13 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_CombatPath(
 // @f4 0x1411e1b70  game/ai/combat/CombatPath.h:722
 namespace ns_CombatAnimatedPath_GetObjectType {
 extern uint32_t CombatAnimatedPath_GetClassType_local_static_guard, CombatAnimatedPath_GetClassType_uiclassType;
-extern const char str_CombatAnimatedPath[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatAnimatedPath; caches the registered type ID.
 uint32_t CombatAnimatedPath_GetObjectType() {
     if (!(CombatAnimatedPath_GetClassType_local_static_guard & 1)) {
         CombatAnimatedPath_GetClassType_local_static_guard |= 1;
-        return CombatAnimatedPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAnimatedPath);
+        return CombatAnimatedPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAnimatedPath");
     }
     return CombatAnimatedPath_GetClassType_uiclassType;
 }
@@ -8787,14 +8786,13 @@ int CombatAnimatedPath_GetPathRequest(const CombatAnimatedPath*)
 // @f4 0x1411e1bd0  game/ai/combat/CombatPath.h:723
 namespace ns_CombatAnimatedPath_GetPathType {
 extern uint32_t CombatAnimatedPath_GetClassType_local_static_guard, CombatAnimatedPath_GetClassType_uiclassType;
-extern const char str_CombatAnimatedPath[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatAnimatedPath; caches the registered type ID.
 uint32_t CombatAnimatedPath_GetPathType() {
     if (!(CombatAnimatedPath_GetClassType_local_static_guard & 1)) {
         CombatAnimatedPath_GetClassType_local_static_guard |= 1;
-        return CombatAnimatedPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAnimatedPath);
+        return CombatAnimatedPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAnimatedPath");
     }
     return CombatAnimatedPath_GetClassType_uiclassType;
 }
@@ -8835,14 +8833,13 @@ int CombatAnimatedPath_GetRequest(const CombatAnimatedPath*)
 // @f4 0x1411e1c50  game/ai/combat/CombatPath.h:724
 namespace ns_CombatAnimatedPath_GetRequestType {
 extern uint32_t CombatAnimatedPath_GetClassType_local_static_guard, CombatAnimatedPath_GetClassType_uiclassType;
-extern const char str_CombatAnimatedPath[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatAnimatedPath; caches the registered type ID.
 uint32_t CombatAnimatedPath_GetRequestType() {
     if (!(CombatAnimatedPath_GetClassType_local_static_guard & 1)) {
         CombatAnimatedPath_GetClassType_local_static_guard |= 1;
-        return CombatAnimatedPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAnimatedPath);
+        return CombatAnimatedPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAnimatedPath");
     }
     return CombatAnimatedPath_GetClassType_uiclassType;
 }

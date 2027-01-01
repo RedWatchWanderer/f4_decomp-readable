@@ -2387,7 +2387,6 @@ bool BSTScatterTableBase_GetAtImpl_PerThreadErrorCounts(Table* table, const uint
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -2400,7 +2399,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -2846,7 +2845,6 @@ void init_BSScript_sEmptyStackTraceC_BSScriptErrorLogger()
 }   // namespace ns_init_BSScript_sEmptyStackTraceC_BSScriptErrorLogger
 
 // @f4 0x142b47d80  bsscript/bsscriptconstants.h:42
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptErrorLogger[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2854,7 +2852,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptErrorLogger();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptErrorLogger()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptErrorLogger, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptErrorLogger, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptErrorLogger);
 }
 
@@ -2927,7 +2925,6 @@ void init_BSScript_sInvalidSeverityC()
 
 // @f4 0x142b47e70  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptErrorLogger {
-extern const char str_self[];    // "self"
 extern unsigned char sSelfVarNameC_BSScriptErrorLogger[]; // sSelfVarNameC
 
 void BSFixedString_ctor_char(unsigned char* self, const char* text);   // BSFixedString::BSFixedString // src: PDB 1.10.155
@@ -2936,7 +2933,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptErrorLogger();             
 
 void init_BSScript_Constants_sSelfVarNameC_BSScriptErrorLogger()   // BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''  // src: PDB 1.10.155
 {
-    BSFixedString_ctor_char(sSelfVarNameC_BSScriptErrorLogger, str_self);
+    BSFixedString_ctor_char(sSelfVarNameC_BSScriptErrorLogger, "self");
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BSScriptErrorLogger);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptErrorLogger
@@ -2959,7 +2956,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptErrorLogger()
 
 // @f4 0x142b47ed0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptErrorLogger {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptErrorLogger[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2967,7 +2963,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptErrorLogger(
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptErrorLogger()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptErrorLogger, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptErrorLogger, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptErrorLogger);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptErrorLogger

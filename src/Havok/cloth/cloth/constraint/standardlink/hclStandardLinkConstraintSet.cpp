@@ -73,7 +73,6 @@ unsigned int hclStandardLinkConstraintSet_spuElfsSupported(const hclStandardLink
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
 extern unsigned long hkMonitorStream_m_instance; // hkMonitorStream thread-local index
-extern const char str_Et[];  // timer end marker
 
 // Per-thread timer command stream.
 struct hkMonitorStream {
@@ -123,7 +122,7 @@ void TtLinkSolver_SolveLinks(TtLinkSolver* solver, TtLinkSolverInput* input, voi
         TimerCommand(stream, "TtSolve Links");
         __m128 step = _mm_set1_ps(stepSize);
         solveStandardLinkBatch_int_hkVector4f(solver->numLinks, links, bodies, solver->linkData, &step);
-        TimerCommand(stream, str_Et);
+        TimerCommand(stream, "Et");
     }
 }
 

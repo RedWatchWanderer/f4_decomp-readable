@@ -56,7 +56,6 @@ void GenerateCRC(uint32_t& arCRC, uint64_t aValue, uint32_t aSeed);
 }
 
 // The separators between the words of a keyword's editor ID.
-extern const char str_empty_15[];
 
 
 // src: f4decomp_symbols.json (BGSKeyword::IsType)
@@ -262,7 +261,7 @@ void BGSKeywordFunc::InterpretKeyword(NiAVObject* ap3D, const BGSKeyword* apKeyw
             strcpy_s(text, length, editorID);
             parameters.Words.Clear();
             char* ptokContext = nullptr;
-            for (char* token = strtok_s(text, str_empty_15, &ptokContext); token; token = strtok_s(nullptr, str_empty_15, &ptokContext)) {
+            for (char* token = strtok_s(text, "_", &ptokContext); token; token = strtok_s(nullptr, "_", &ptokContext)) {
                 parameters.Words.Add(BSFixedString(token));
             }
         }

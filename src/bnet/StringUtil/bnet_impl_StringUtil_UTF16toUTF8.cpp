@@ -1,8 +1,6 @@
 #include "f4_common.h"
 #include <algorithm>
 
-extern const char str_Source_is_bigger_than_available_space_on[];   // "Source is bigger than available space on buffer"
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];   // "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert."
 extern int bnet_Logger_s_minSeverity;            // log level
 extern int bnet_Logger_s_maxDetail;            // log level
 extern unsigned __int64 bnet_Logger_s_logFct;  // log sink
@@ -44,7 +42,7 @@ public:
     {
         const unsigned __int64 len = N - 1;
         if (m_Length + len > Size - 1 && bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, str_Source_is_bigger_than_available_space_on);
+            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Source is bigger than available space on buffer");
         const unsigned __int64 avail = Size - 1 - m_Length;
         const unsigned __int64 copy = std::min(avail, len);
         memcpy_2(&m_Data[m_Length], src, copy);

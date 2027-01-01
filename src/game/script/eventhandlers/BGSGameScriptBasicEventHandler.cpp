@@ -12341,7 +12341,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBasicEventHandler()
 
 // @f4 0x142adda00  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptBasicEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -12349,7 +12348,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler()
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptBasicEventHandler, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptBasicEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler

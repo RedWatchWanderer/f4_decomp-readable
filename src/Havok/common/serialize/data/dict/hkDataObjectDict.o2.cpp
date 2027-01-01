@@ -1824,8 +1824,6 @@ struct hkOstream {
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-extern const char str_is_about_to_be_removed_and_all_reference[];
-extern const char str_from_outside_the_world_and_it_will_lead[];
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern const char* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(const ClassNameMap* names, const char* name, const char* fallback);
@@ -1916,9 +1914,9 @@ void hkDataWorldDict::removeClass(hkDataClassImpl* klass)
                 hkOstream_operator_shl_int(
                     hkOstream_operator_shl_char_2(
                         hkOstream_operator_shl_char_2(hkOstream_operator_shl_char_2(ostr, "The object of class "), instanceName),
-                        str_is_about_to_be_removed_and_all_reference),
+                        " is about to be removed and all references to it will be invalid.\nHowever, the object is referenced ("),
                     references),
-                str_from_outside_the_world_and_it_will_lead);
+                ") from outside the world and it will lead to unexpected behavior or crash.");
             hkError_messageWarning(0x760d3794, assertBuf, "Data\\Dict\\hkDataObjectDict.cpp", 3028);
             hkErrStream_dtor(&ostr);
         }

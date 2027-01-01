@@ -606,7 +606,6 @@ namespace hkcdPlanarGeometryPrimitives {
     typedef hkHandle<hkUint32, INVALID_PLANE_ID, PlaneIdDiscriminant> PlaneId;
 }
 
-extern const char str_Node_d_Parent_d_Left_d_Right_d_PlaneId_d[];  // node print format
 
 // src: PC_PDB_2019 (class name)
 class hkcdPlanarEntityDebugger;
@@ -649,7 +648,7 @@ void hkcdPlanarSolid::dbgPrint() const
         const PlaneId printedId = nodePlaneId.isValid()
             ? PlaneId((nodePlaneId.value() & hkcdPlanarGeometryPrimitives::FLIPPED_PLANE_FLAG) | planeIdx)
             : PlaneId::invalid();
-        strb.printf(str_Node_d_Parent_d_Left_d_Right_d_PlaneId_d, k, node.m_parent, node.m_left, node.m_right, printedId.value(), planeIdx, node.m_typeAndFlags, node.m_data);
+        strb.printf("Node %d. Parent %d, Left %d, Right %d, PlaneId = %d (%d), Data = %d, Type = 0x%08X", k, node.m_parent, node.m_left, node.m_right, printedId.value(), planeIdx, node.m_typeAndFlags, node.m_data);
 
         char reportBuf[512];
         hkErrStream ostr(reportBuf, sizeof(reportBuf));

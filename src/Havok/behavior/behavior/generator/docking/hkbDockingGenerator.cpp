@@ -118,9 +118,6 @@ void hkbDockingGenerator::getChildren(int flags, ChildrenInfo& childrenInfo) {
 }   // namespace ns_hkbDockingGenerator_getChildren
 
 // @f4 0x141ecfbc0  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:118
-extern const char str_The_model_space_offset_position_is_inval[];
-extern const char str_The_model_space_offset_rotation_is_inval[];
-extern const char str_There_needs_to_be_a_child_generator[];
 
 struct GeneratorData
 {
@@ -156,17 +153,17 @@ bool hkbDockingGenerator_isValid(GeneratorData* data, void* unused, void* contex
 {
     __m128 position = _mm_load_ps(data->position);
     if ((_mm_movemask_ps(_mm_cmpord_ps(position, position)) & 7) != 7) {
-        hkStringPtr_operator_assign_char(context, str_The_model_space_offset_position_is_inval);
+        hkStringPtr_operator_assign_char(context, "The model space offset position is invalid");
         return false;
     }
 
     if (!hkQuaternionf_isOk(data->rotation, 0.001f)) {
-        hkStringPtr_operator_assign_char(context, str_The_model_space_offset_rotation_is_inval);
+        hkStringPtr_operator_assign_char(context, "The model space offset rotation is invalid");
         return false;
     }
 
     if (data->childGenerator == 0) {
-        hkStringPtr_operator_assign_char(context, str_There_needs_to_be_a_child_generator);
+        hkStringPtr_operator_assign_char(context, "There needs to be a child generator");
         return false;
     }
 

@@ -199,7 +199,6 @@ extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_BSTArray_BSUserContent[];
-extern const char str_bnet_Ugc_ListAuthoredContent[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
@@ -469,7 +468,7 @@ uint64_t BSModsManager::GetAuthoredContentListAsync(LocalFn aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListAuthoredContent);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::ListAuthoredContent");
         }
     }
     return uiReqId;
@@ -496,7 +495,6 @@ extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_BSTArray_BSUserContent[];
-extern const char str_bnet_Ugc_ListSubscribed[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
@@ -767,7 +765,7 @@ uint64_t BSModsManager::GetSubscribedContentListAsync(LocalFn aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListSubscribed);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::ListSubscribed");
         }
     }
     return uiReqId;
@@ -794,7 +792,6 @@ extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_BSTArray_BSUserContent[];
-extern const char str_bnet_Ugc_ListFollowed[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
@@ -1065,7 +1062,7 @@ uint64_t BSModsManager::GetFollowedContentListAsync(LocalFn aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListFollowed);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::ListFollowed");
         }
     }
     return uiReqId;
@@ -1304,7 +1301,6 @@ public:
 }
 
 bool BSstrempty(const char* s);
-extern const char str_empty;
 
 namespace BSPlatform {
 
@@ -1328,7 +1324,7 @@ void BSModsManager::OnGetSubscribedContentList(uint64_t aOperationId, bnet::Uniq
             BNetResult eresult = GetBNetResult(aeErrorCode);
             BSTArray<BSUserContent, BSTArrayHeapAllocator> contentList;
             if (eresult == BNET_SUCCESS && aspResult.m_ptr && aspResult.m_ptr->m_ugcContents.m_ptr) {
-                const char* pusername = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetBNetUser().bnet_User_GetUsername() : &str_empty;
+                const char* pusername = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetBNetUser().bnet_User_GetUsername() : "";
                 for (const bnet::UgcContent* it = aspResult.m_ptr->m_ugcContents.m_ptr->begin(); it != aspResult.m_ptr->m_ugcContents.m_ptr->end(); ++it) {
                     if (!pParent->bEditor && !IsValidForCurrentPlatform(*it))
                         continue;
@@ -1581,7 +1577,6 @@ public:
 }
 
 bool BSstrempty(const char* s);
-extern const char str_empty;
 
 namespace BSPlatform {
 
@@ -1605,7 +1600,7 @@ void BSModsManager::OnGetFollowedContentList(uint64_t aOperationId, bnet::Unique
             BNetResult eresult = GetBNetResult(aeErrorCode);
             BSTArray<BSUserContent, BSTArrayHeapAllocator> contentList;
             if (eresult == BNET_SUCCESS && aspResult.m_ptr && aspResult.m_ptr->m_ugcContents.m_ptr) {
-                const char* pusername = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetBNetUser().bnet_User_GetUsername() : &str_empty;
+                const char* pusername = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetBNetUser().bnet_User_GetUsername() : "";
                 for (const bnet::UgcContent* it = aspResult.m_ptr->m_ugcContents.m_ptr->begin(); it != aspResult.m_ptr->m_ugcContents.m_ptr->end(); ++it) {
                     if (!pParent->bEditor && !IsValidForCurrentPlatform(*it))
                         continue;
@@ -2094,7 +2089,6 @@ public:
 }
 
 bool BSstrempty(const char* s);
-extern const char str_empty;
 
 namespace BSPlatform {
 
@@ -2118,7 +2112,7 @@ void BSModsManager::OnSearchContent(uint64_t aOperationId, bnet::UniquePtr<bnet:
             BNetResult eresult = GetBNetResult(aeErrorCode);
             BSTArray<BSUserContent, BSTArrayHeapAllocator> contentList;
             if (eresult == BNET_SUCCESS && aspResult.m_ptr && aspResult.m_ptr->m_ugcContents.m_ptr) {
-                const char* pusername = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetBNetUser().GetUsername() : &str_empty;
+                const char* pusername = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetBNetUser().GetUsername() : "";
                 for (const bnet::UgcContent* it = aspResult.m_ptr->m_ugcContents.m_ptr->begin(); it != aspResult.m_ptr->m_ugcContents.m_ptr->end(); ++it) {
                     if (!pParent->bEditor && !IsValidForCurrentPlatform(*it))
                         continue;
@@ -10709,7 +10703,6 @@ BSPlatform::BSAsyncRequest<std::function<void(BSPlatform::BNetResult, uint64_t, 
 
 // @f4 0x14258c3c0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:71
 namespace ns_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_ctor {
-extern const char str_In_Callback_copy_constructor_Copy_constr[];
 extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4[];
 bool bnet_impl_OnAssertFail(const char* expression, const char* file, const char* function, unsigned int line);
 
@@ -10764,7 +10757,7 @@ template <>
 Callback<bnet_std::void_t, HttpResponseInfo>::Callback(const Callback& other)
     : m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_error(kNoError) {
     const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
-    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48)) {
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", "In Callback copy constructor: Copy construction only valid before the data is set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48)) {
         __debugbreak();
     }
 }
@@ -11175,7 +11168,6 @@ CallbackStub::CallbackStub(const CallbackStub &other)
 
 // @f4 0x14258ccd0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:71
 namespace ns_bnet_Callback_ctor_UgcListCategoriesResult {
-extern const char str_In_Callback_copy_constructor_Copy_constr[];
 extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4[];
 bool bnet_impl_OnAssertFail(const char* expr, const char* file, const char* func, unsigned int line);
 
@@ -11236,7 +11228,7 @@ Callback<UniquePtr<UgcListCategoriesResult>, HttpResponseInfo>::Callback(const C
     : m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_error(0)
 {
     bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
-    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", "In Callback copy constructor: Copy construction only valid before the data is set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
         __debugbreak();
 }
 
@@ -11245,7 +11237,6 @@ Callback<UniquePtr<UgcListCategoriesResult>, HttpResponseInfo>::Callback(const C
 
 // @f4 0x14258ce20  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:71
 namespace ns_bnet_Callback_ctor_UgcPagedContentListResult {
-extern const char str_In_Callback_copy_constructor_Copy_constr[];
 extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4[];
 bool bnet_impl_OnAssertFail(const char* expr, const char* file, const char* func, unsigned int line);
 
@@ -11306,7 +11297,7 @@ Callback<UniquePtr<UgcPagedContentListResult>, HttpResponseInfo>::Callback(const
     : m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_error(0)
 {
     bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
-    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", str_In_Callback_copy_constructor_Copy_constr, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", "In Callback copy constructor: Copy construction only valid before the data is set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
         __debugbreak();
 }
 
@@ -12993,8 +12984,6 @@ uint64_t bnet_impl_ScopedMutex_bnet_impl_SharedMutex_ctor(uint64_t self, uint64_
 // @f4 0x14258e420  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_bnet_std_void_t_BSModsManager {
 extern "C" {
-    extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
-    extern const char str_Expected_no_deleter_with_null_pointer[];
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2[];
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
@@ -13007,7 +12996,7 @@ struct Pair {
 Pair* bnet_UniquePtr_ctor_bnet_std_void_t_BSModsManager(Pair* self, void* ptr, void* deleter) {
     self->a = ptr;
     self->b = deleter;
-    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+    if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -13017,8 +13006,6 @@ Pair* bnet_UniquePtr_ctor_bnet_std_void_t_BSModsManager(Pair* self, void* ptr, v
 // @f4 0x14258e470  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_FixedString {
 extern "C" {
-    extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
-    extern const char str_Expected_no_deleter_with_null_pointer[];
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2[];
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
@@ -13031,7 +13018,7 @@ struct Pair {
 Pair* bnet_UniquePtr_ctor_FixedString(Pair* self, void* ptr, void* deleter) {
     self->a = ptr;
     self->b = deleter;
-    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+    if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -13041,8 +13028,6 @@ Pair* bnet_UniquePtr_ctor_FixedString(Pair* self, void* ptr, void* deleter) {
 // @f4 0x14258e4c0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_CallbackBind_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSModsManager {
 extern "C" {
-    extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
-    extern const char str_Expected_no_deleter_with_null_pointer[];
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2[];
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
@@ -13055,7 +13040,7 @@ struct Pair {
 Pair* bnet_UniquePtr_ctor_CallbackBind_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSModsManager(Pair* self, void* ptr, void* deleter) {
     self->a = ptr;
     self->b = deleter;
-    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+    if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -13065,8 +13050,6 @@ Pair* bnet_UniquePtr_ctor_CallbackBind_FixedVector_UgcContent_25_1_HttpResponseI
 // @f4 0x14258e510  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_FileChunk {
 extern "C" {
-    extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
-    extern const char str_Expected_no_deleter_with_null_pointer[];
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2[];
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
@@ -13079,7 +13062,7 @@ struct Pair {
 Pair* bnet_UniquePtr_ctor_FileChunk(Pair* self, void* ptr, void* deleter) {
     self->a = ptr;
     self->b = deleter;
-    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+    if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -13114,8 +13097,6 @@ PointerWithDeleter::PointerWithDeleter(void* ptr, PointerDeleter deleter)
 // @f4 0x14258e5b0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_UgcContent_BSModsManager {
 extern "C" {
-    extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
-    extern const char str_Expected_no_deleter_with_null_pointer[];
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2[];
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
@@ -13128,7 +13109,7 @@ struct Pair {
 Pair* bnet_UniquePtr_ctor_UgcContent_BSModsManager(Pair* self, void* ptr, void* deleter) {
     self->a = ptr;
     self->b = deleter;
-    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+    if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -13138,8 +13119,6 @@ Pair* bnet_UniquePtr_ctor_UgcContent_BSModsManager(Pair* self, void* ptr, void* 
 // @f4 0x14258e600  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_UgcCreationResult_BSModsManager {
 extern "C" {
-    extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
-    extern const char str_Expected_no_deleter_with_null_pointer[];
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2[];
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
@@ -13152,7 +13131,7 @@ struct Pair {
 Pair* bnet_UniquePtr_ctor_UgcCreationResult_BSModsManager(Pair* self, void* ptr, void* deleter) {
     self->a = ptr;
     self->b = deleter;
-    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+    if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -13162,8 +13141,6 @@ Pair* bnet_UniquePtr_ctor_UgcCreationResult_BSModsManager(Pair* self, void* ptr,
 // @f4 0x14258e650  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_UgcListCategoriesResult_BSModsManager {
 extern "C" {
-    extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
-    extern const char str_Expected_no_deleter_with_null_pointer[];
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2[];
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
@@ -13176,7 +13153,7 @@ struct Pair {
 Pair* bnet_UniquePtr_ctor_UgcListCategoriesResult_BSModsManager(Pair* self, void* ptr, void* deleter) {
     self->a = ptr;
     self->b = deleter;
-    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+    if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -15687,7 +15664,7 @@ struct _Container_base0 {
 }
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
-extern const char str_HasData[], str_Optional_did_not_have_valid_data_fix_the[], str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s[];
+extern const char str_Optional_did_not_have_valid_data_fix_the[], str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s[];
 // The assertion passes four arguments and tests the returned byte.
 extern bool bnet_impl_OnAssertFail(const char *condition, const char *message, const char *file, int line);
 
@@ -15754,17 +15731,17 @@ template<class T> class Optional {
     bool HasData() const { return m_hasData; }
 
     __forceinline const T &GetRefData() const {
-        if (!HasData() && bnet_impl_OnAssertFail(str_HasData, str_Optional_did_not_have_valid_data_fix_the, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 327))
+        if (!HasData() && bnet_impl_OnAssertFail("HasData()", str_Optional_did_not_have_valid_data_fix_the, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 327))
             __debugbreak();
         return *m_data;
     }
     __forceinline T &GetRefData() {
-        if (!HasData() && bnet_impl_OnAssertFail(str_HasData, str_Optional_did_not_have_valid_data_fix_the, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 322))
+        if (!HasData() && bnet_impl_OnAssertFail("HasData()", str_Optional_did_not_have_valid_data_fix_the, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 322))
             __debugbreak();
         return const_cast<T &>(static_cast<const Optional &>(*this).GetRefData());
     }
     __forceinline void DestroyData() {
-        if (!HasData() && bnet_impl_OnAssertFail(str_HasData, str_Optional_did_not_have_valid_data_fix_the, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 342))
+        if (!HasData() && bnet_impl_OnAssertFail("HasData()", str_Optional_did_not_have_valid_data_fix_the, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 342))
             __debugbreak();
         GetRefData().~T();
         m_hasData = false;

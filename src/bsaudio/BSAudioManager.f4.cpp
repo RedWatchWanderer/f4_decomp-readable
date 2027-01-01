@@ -1549,7 +1549,6 @@ public:
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;      // guard of the shared empty string
 extern BSFixedString BSFixedString_QEmptyString_empty;     // the shared empty string
-extern const char str_empty[];      // ""
 void atexit_BSFixedString_QEmptyString_empty();                   // destroys the shared empty string at exit
 
 // The shared empty string, made on first use.
@@ -1558,7 +1557,7 @@ inline const BSFixedString& QEmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;

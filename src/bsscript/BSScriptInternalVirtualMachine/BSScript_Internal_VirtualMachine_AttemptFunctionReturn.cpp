@@ -11,7 +11,6 @@
 extern __declspec(thread) unsigned etMemContextS;
 extern unsigned BSScript_Variable_QNoneValue_local_static_guard;
 extern void atexit_BSScript_Variable_QNoneValue_noneVar();
-extern const char str_Unable_to_resume_function_missing_taskle[];
 
 class BSMemoryContextScope {
     unsigned previous;
@@ -336,7 +335,7 @@ bool VirtualMachine::AttemptFunctionReturn(Stack *apStack, bool abPopFrame, bool
         }
     } else {
         char serrorString[1024];
-        FormatError(apStack, str_Unable_to_resume_function_missing_taskle, ErrorLogger::ERR_ERROR, serrorString, sizeof(serrorString));
+        FormatError(apStack, "Unable to resume function (missing tasklet information) - returning None", ErrorLogger::ERR_ERROR, serrorString, sizeof(serrorString));
         ErrorLogger &logger = rkErrorLogger;
         logger.PostCachedError(CachedErrorMessageImpl<char *>(serrorString), ErrorLogger::ERR_ERROR);
         // Without a tasklet the pending return has to be queued with an empty value.

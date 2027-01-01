@@ -1614,7 +1614,6 @@ namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestCovere
 // External symbols used by this function
 // ---------------------------------------------------------------------------
 
-extern const char str_CombatPathingRequestCovered[];      // "CombatPathingRequestCovered"  // src: STRING
 extern char MemoryManager_Instance_cbuffer[];            // memory manager instance buffer
 extern unsigned int MemoryManager_Instance_uiinitFence;      // memory manager init fence
 extern unsigned int CombatPathingRequestCovered_GetClassType_uiclassType;      // CombatPathingRequestCovered class type
@@ -1721,7 +1720,7 @@ public:
         {
             unsigned int auiClassType = 0;
             CombatPathingRequestCovered_GetClassType_local_static_guard |= 1u;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&auiClassType, str_CombatPathingRequestCovered, BSCRC32::FORCE_CASE_NONE, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&auiClassType, "CombatPathingRequestCovered", BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathingRequestCovered_GetClassType_uiclassType = auiClassType;
         }
 
@@ -1800,7 +1799,6 @@ public:
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;   // the first-use flags of the empty string below
 extern BSFixedString BSFixedString_QEmptyString_empty;  // "empty"; src: PC_PDB_2019 data names
-extern const char str_empty[];   // ""
 void __cdecl atexit_BSFixedString_QEmptyString_empty();        // destroys it at exit
 
 // The shared empty string, made on first use.
@@ -1809,7 +1807,7 @@ inline const BSFixedString& QEmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;

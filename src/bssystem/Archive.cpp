@@ -85,13 +85,12 @@ bool StandardizeTexturePath(char const* apInPath, char* apOutPath, unsigned int 
 
 // @f4 0x141b5a040  bssystem/Archive.cpp:154
 namespace ns_StandardizeModelPath {
-extern const char str_spt[];  // 3-char extension
 
 // src: PC_PDB_2019 0x141b5a040
 void StandardizeModelPath(const char* apFileName, char* apStandardizedFileName, unsigned __int64 auiOutSize)
 {
 	size_t ilength = strlen(apFileName);
-	if (ilength > 3 && !_stricmp(apFileName + ilength - 3, str_spt)) {
+	if (ilength > 3 && !_stricmp(apFileName + ilength - 3, "spt")) {
 		strcpy_s(apStandardizedFileName, auiOutSize, "Trees");
 		strcat_s(apStandardizedFileName, auiOutSize, apFileName);
 	} else if (_strnicmp(apFileName, "meshes\\", 7)) {
@@ -115,7 +114,6 @@ extern bool ArchiveManager_bUseArchives;
 extern void* ArchiveManager_sMasterArchiveList;
 extern char ArchiveManager_sMasterFilePath;
 extern uint64_t ArchiveManager_uiArchiveFileBufferSizeS;
-extern char str_empty;
 extern int (*imp_strcpy_s)(char* strDestination, size_t numberOfElements, const char* strSource);
 
 // src: PC_PDB_2019 0x141b5a110
@@ -146,7 +144,7 @@ void ArchiveManager_Init(bool abUseArchives, const char* apMasterFilePath, const
     if (apMasterFilePath != 0)
         imp_strcpy_s(&ArchiveManager_sMasterFilePath, 0x104, apMasterFilePath);
     else
-        imp_strcpy_s(&ArchiveManager_sMasterFilePath, 0x104, &str_empty);
+        imp_strcpy_s(&ArchiveManager_sMasterFilePath, 0x104, "");
     ArchiveManager_uiArchiveFileBufferSizeS = size;
 }
 }   // namespace ns_ArchiveManager_Init
@@ -905,10 +903,10 @@ const char* Archive::DoesFileCollide(BSHash& arDirectoryHash, BSHash& arFileName
 
 // @f4 0x141b5d3d0  bssystem/Archive.cpp:2493
 namespace ns_Archive_FindNewerAndInvalidate {
-struct Hash{unsigned __int64 value;int Compare(unsigned __int64 b)const{if(value<b)return -1;if(value>b)return 1;return 0;}};struct List{Hash** data;void* p8;unsigned count;bool Has(const unsigned __int64& h)const{for(unsigned i=0;i<count;++i)if(data[i]->Compare(h)==0)return true;return false;}};extern List* ArchiveManager_pInvalidateDirectoryHashes;extern List* ArchiveManager_pInvalidateFileNameHashes;extern char str_Data[],str_empty_3[],str_empty[];extern unsigned char ArchiveManager_sMasterFilePath;
+struct Hash{unsigned __int64 value;int Compare(unsigned __int64 b)const{if(value<b)return -1;if(value>b)return 1;return 0;}};struct List{Hash** data;void* p8;unsigned count;bool Has(const unsigned __int64& h)const{for(unsigned i=0;i<count;++i)if(data[i]->Compare(h)==0)return true;return false;}};extern List* ArchiveManager_pInvalidateDirectoryHashes;extern List* ArchiveManager_pInvalidateFileNameHashes;extern unsigned char ArchiveManager_sMasterFilePath;
 struct Sub{unsigned __int64 hash;unsigned f8,flags;void Clear(){flags&=0x80000000u;}};struct Entry{unsigned __int64 hash;unsigned count;Sub* subs;};struct Archive{
 void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;void* p138;void* p140;void* p148;void* p150;void* p158;void* p160;void* p168;void* p170;void* p178;void* p180;void* p188;void* p190;void* p198;void* p1a0;void* p1a8;void* p1b0;void* p1b8;void* p1c0;unsigned f1c8,flags,count,f1d4;void* p1d8;void* p1e0;Entry* entries;bool Flag1()const{return(flags&1)!=0;}bool Flag2()const{return(flags>>1)&1;}const char* Archive_GetDirectoryString(size_t);const char* Archive_GetFileString(size_t,size_t);void Archive_PlatformGetLastWriteTime(unsigned __int64*);unsigned Archive_InvalidateOlderFilesByPath(void*,const char*,unsigned __int64*);size_t Archive_FindNewerAndInvalidate();};
-size_t Archive::Archive_FindNewerAndInvalidate(){size_t result=0;if(Flag1()&&Flag2()){for(size_t i=0;i<count;++i){Entry* e=entries+i;if(ArchiveManager_pInvalidateDirectoryHashes&&ArchiveManager_pInvalidateDirectoryHashes->Has(e->hash)){for(unsigned k=0;k<e->count;++k)e->subs[k].Clear();result+=e->count;continue;}char pdirectoryName[260];strcpy_s(pdirectoryName,260,str_Data);strcat_s(pdirectoryName,260,Archive_GetDirectoryString(i));if(_access(pdirectoryName,0)!=-1){for(unsigned j=0;j<e->count;++j){Sub* sub=e->subs+j;if(ArchiveManager_pInvalidateFileNameHashes&&ArchiveManager_pInvalidateFileNameHashes->Has(sub->hash)){sub->Clear();++result;continue;}char pfileName[260];strcpy_s(pfileName,260,pdirectoryName);strcat_s(pfileName,260,str_empty_3);strcat_s(pfileName,260,Archive_GetFileString(i,j));if(_access(pfileName,0)!=-1){sub->Clear();++result;}}}}}else{unsigned __int64 LastWriteTime;Archive_PlatformGetLastWriteTime(&LastWriteTime);result=Archive_InvalidateOlderFilesByPath(&ArchiveManager_sMasterFilePath,str_empty,&LastWriteTime);}return result;}
+size_t Archive::Archive_FindNewerAndInvalidate(){size_t result=0;if(Flag1()&&Flag2()){for(size_t i=0;i<count;++i){Entry* e=entries+i;if(ArchiveManager_pInvalidateDirectoryHashes&&ArchiveManager_pInvalidateDirectoryHashes->Has(e->hash)){for(unsigned k=0;k<e->count;++k)e->subs[k].Clear();result+=e->count;continue;}char pdirectoryName[260];strcpy_s(pdirectoryName,260,"Data\\");strcat_s(pdirectoryName,260,Archive_GetDirectoryString(i));if(_access(pdirectoryName,0)!=-1){for(unsigned j=0;j<e->count;++j){Sub* sub=e->subs+j;if(ArchiveManager_pInvalidateFileNameHashes&&ArchiveManager_pInvalidateFileNameHashes->Has(sub->hash)){sub->Clear();++result;continue;}char pfileName[260];strcpy_s(pfileName,260,pdirectoryName);strcat_s(pfileName,260,"\\");strcat_s(pfileName,260,Archive_GetFileString(i,j));if(_access(pfileName,0)!=-1){sub->Clear();++result;}}}}}else{unsigned __int64 LastWriteTime;Archive_PlatformGetLastWriteTime(&LastWriteTime);result=Archive_InvalidateOlderFilesByPath(&ArchiveManager_sMasterFilePath,"",&LastWriteTime);}return result;}
 }   // namespace ns_Archive_FindNewerAndInvalidate
 
 // @f4 0x141b5d680  bssystem/Archive.cpp:2131

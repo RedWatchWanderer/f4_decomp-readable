@@ -268,7 +268,6 @@ void hkbModifierGenerator_cloneNode(uint64_t self)
 // @f4 0x141eefbb0  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:129
 namespace ns_hkbModifierGenerator_generate {
 extern "C" unsigned int hkMonitorStream_m_instance;
-extern "C" char str_Et[];
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern "C" void hkbGeneratorOutputUtils_copyGeneratorOutput(const void* source, void* destination);
@@ -335,7 +334,7 @@ void hkbModifierGenerator::generate(const hkbContext& context, const hkbGenerato
         TraceEntry* entry3 = owner3->current;
         if (entry3 < owner3->end)
         {
-            entry3->name = str_Et;
+            entry3->name = "Et";
             entry3->cycles = (int)__rdtsc();
             owner3->current = (TraceEntry*)&entry3->next;
         }
@@ -358,7 +357,7 @@ void hkbModifierGenerator::generate(const hkbContext& context, const hkbGenerato
         TraceEntry* entry5 = owner5->current;
         if (entry5 < owner5->end)
         {
-            entry5->name = str_Et;
+            entry5->name = "Et";
             entry5->cycles = (int)__rdtsc();
             owner5->current = (TraceEntry*)&entry5->next;
         }
@@ -368,7 +367,7 @@ void hkbModifierGenerator::generate(const hkbContext& context, const hkbGenerato
     TraceEntry* entry6 = owner6->current;
     if (entry6 < owner6->end)
     {
-        entry6->name = str_Et;
+        entry6->name = "Et";
         entry6->cycles = (int)__rdtsc();
         owner6->current = (TraceEntry*)&entry6->next;
     }

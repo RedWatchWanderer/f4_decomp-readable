@@ -210,7 +210,6 @@ struct RefCountedNode {
 
 extern RefCountedNode* BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty;
 extern uint8_t atexit_BSFixedString_QEmptyString_empty;
 
 void GetEntry_char(RefCountedNode** global, void* data, int zero);
@@ -222,7 +221,7 @@ RefCountedNode** BSFixedString_ctor(RefCountedNode** handle)
     if ((flags & 1) == 0) {
         BSFixedString_QEmptyString_empty = 0;
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        GetEntry_char(&BSFixedString_QEmptyString_empty, &str_empty, 0);
+        GetEntry_char(&BSFixedString_QEmptyString_empty, "", 0);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 
@@ -672,7 +671,6 @@ struct RefCountedNode {
 
 extern uint32_t BSFixedStringW_QEmptyString_local_static_guard;
 extern RefCountedNode* BSFixedStringW_QEmptyString_empty;
-extern uint8_t str_empty_69;
 extern uint8_t atexit_BSFixedStringW_QEmptyString_empty;
 
 void GetEntry_wchar_t(RefCountedNode** slot, const void* source, int arg);
@@ -686,7 +684,7 @@ RefCountedNode** BSFixedStringW_ctor(RefCountedNode** handle)
         flags |= 1;
         BSFixedStringW_QEmptyString_empty = 0;
         BSFixedStringW_QEmptyString_local_static_guard = flags;
-        GetEntry_wchar_t(&BSFixedStringW_QEmptyString_empty, &str_empty_69, 0);
+        GetEntry_wchar_t(&BSFixedStringW_QEmptyString_empty, L"", 0);
         atexit_atonexit(&atexit_BSFixedStringW_QEmptyString_empty);
     }
 
@@ -957,7 +955,6 @@ struct BSFixedStringCS {
 
 extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
 extern Entry* BSFixedStringCS_QEmptyString_empty;
-extern char str_empty;
 extern char atexit_BSFixedStringCS_QEmptyString_empty;
 
 void GetEntry_char(Entry** target, const char* name, bool flag);
@@ -971,7 +968,7 @@ BSFixedStringCS* BSFixedStringCS_ctor(BSFixedStringCS* result)
         flags |= 1;
         BSFixedStringCS_QEmptyString_empty = 0;
         BSFixedStringCS_QEmptyString_local_static_guard = flags;
-        GetEntry_char(&BSFixedStringCS_QEmptyString_empty, &str_empty, true);
+        GetEntry_char(&BSFixedStringCS_QEmptyString_empty, "", true);
         atexit_atonexit(&atexit_BSFixedStringCS_QEmptyString_empty);
     }
 
@@ -1329,7 +1326,6 @@ struct RefCountedNode
 
 extern uint32_t BSFixedStringWCS_QEmptyString_local_static_guard;
 extern RefCountedNode* BSFixedStringWCS_QEmptyString_empty;
-extern uint8_t str_empty_69;
 extern uint8_t atexit_BSFixedStringWCS_QEmptyString_empty;
 
 void GetEntry_wchar_t(void* destination, void* source, uint8_t flag);
@@ -1343,7 +1339,7 @@ RefCountedNode** BSFixedStringWCS_ctor(RefCountedNode** out)
         flags |= 1;
         BSFixedStringWCS_QEmptyString_empty = 0;
         BSFixedStringWCS_QEmptyString_local_static_guard = flags;
-        GetEntry_wchar_t(&BSFixedStringWCS_QEmptyString_empty, &str_empty_69, 1);
+        GetEntry_wchar_t(&BSFixedStringWCS_QEmptyString_empty, L"", 1);
         atexit_atonexit(&atexit_BSFixedStringWCS_QEmptyString_empty);
     }
 
@@ -3275,7 +3271,6 @@ void AlignedLock::BucketTable_AlignedLock_LockForWrite()
 // @f4 0x141b45500  bssystem/BSFixedString.h:187
 namespace ns_BSFixedStringW_QEmptyString {
 extern int BSFixedStringW_QEmptyString_local_static_guard;
-extern unsigned char str_empty_69[];
 extern void* BSFixedStringW_QEmptyString_empty;
 void GetEntry_wchar_t(void*, void*, int);
 void atexit_atonexit(void (*)());
@@ -3287,7 +3282,7 @@ void* BSFixedStringW_QEmptyString()
     {
         BSFixedStringW_QEmptyString_empty = 0;
         BSFixedStringW_QEmptyString_local_static_guard = BSFixedStringW_QEmptyString_local_static_guard | 1;
-        GetEntry_wchar_t(&BSFixedStringW_QEmptyString_empty, str_empty_69, 0);
+        GetEntry_wchar_t(&BSFixedStringW_QEmptyString_empty, L"", 0);
         atexit_atonexit(atexit_BSFixedStringW_QEmptyString_empty);
     }
     return &BSFixedStringW_QEmptyString_empty;
@@ -3296,7 +3291,6 @@ void* BSFixedStringW_QEmptyString()
 
 // @f4 0x141b45560  bssystem/BSFixedString.h:330
 extern int BSFixedStringWCS_QEmptyString_local_static_guard;
-extern unsigned char str_empty_69[];
 extern void* BSFixedStringWCS_QEmptyString_empty;
 void GetEntry_wchar_t(void*, void*, unsigned char);
 void atexit_atonexit(void (*)());
@@ -3308,7 +3302,7 @@ void* BSFixedStringWCS_QEmptyString()
     {
         BSFixedStringWCS_QEmptyString_empty = 0;
         BSFixedStringWCS_QEmptyString_local_static_guard = BSFixedStringWCS_QEmptyString_local_static_guard | 1;
-        GetEntry_wchar_t(&BSFixedStringWCS_QEmptyString_empty, str_empty_69, 1);
+        GetEntry_wchar_t(&BSFixedStringWCS_QEmptyString_empty, L"", 1);
         atexit_atonexit(atexit_BSFixedStringWCS_QEmptyString_empty);
     }
     return &BSFixedStringWCS_QEmptyString_empty;

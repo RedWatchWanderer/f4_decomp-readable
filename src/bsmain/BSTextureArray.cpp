@@ -109,7 +109,6 @@ extern "C" void BSTextureArray_Texture_PreRender(Texture* self)
 
 // @f4 0x141ce5ce0  bsmain/BSTextureArray.cpp:1159
 namespace ns_BSTextureArray_Texture_AddDataFromTexture {
-extern unsigned char str_noname[];
 __int64 BSResource_ID_ctor_char_BSResourceID(__int64, __int64);
 void BSTextureDB_NameContext_ctor(__int64, __int64, int);
 void BSTextureDB_NameContext_dtor(__int64);
@@ -166,7 +165,7 @@ int BSTextureArray_Texture_AddDataFromTexture(__int64 obj, __int64 apName)
     }
     value = 1;
     done:
-    BSTextureDB_NameContext_ctor((__int64)&locals.third, (unsigned char)value == 0 ? apName : (__int64)str_noname, value);
+    BSTextureDB_NameContext_ctor((__int64)&locals.third, (unsigned char)value == 0 ? apName : (__int64)"noname", value);
     item362 = ((BSTextureArray::Texture *)obj)->AddDataFromTexture(*(const BSResource::ID *)BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)locals.item36));
     third2 = (__int64)&locals.third;
     result = item362;
@@ -232,7 +231,6 @@ namespace BSResource {
     };
 }
 
-extern const char str_nonname[];  // "nonname"
 
 struct PathBuffer_141ce5e10
 {
@@ -298,7 +296,7 @@ public:
 int Texture::BSTextureArray_Texture_GetVirtualTextureIndex(const char* apName)
 {
     int empty = !apName || !apName[0];
-    const char* s = str_nonname;
+    const char* s = "nonname";
     if (!(uint8_t)empty) s = apName;
     PathBuffer_141ce5e10 ctx;
     BSTextureDB_NameContext_ctor(&ctx, s);

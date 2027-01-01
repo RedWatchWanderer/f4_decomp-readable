@@ -149,8 +149,6 @@ void hclObjectSpaceMeshMeshDeformPOperator_getBufferUsage(Object* apThis, unsign
 namespace ns_hclObjectSpaceMeshMeshDeformPOperator_executeCpu {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long tlsIndex);
 
-extern const char str_Et[];  // "Et"
-extern const char str_TtObject_Space_Mesh_Mesh_Deform_P[];  // "TtObject-Space Mesh Mesh Deform (P)"
 extern unsigned hkMonitorStream_m_instance;
 
 struct hclBuffer {
@@ -183,7 +181,7 @@ void __fastcall hclObjectSpaceMeshMeshDeformPOperator_executeCpu(
     unsigned __int64 cursor = pValue[1];
 
     if (cursor < pValue[3]) {
-        *(unsigned __int64*)cursor = (unsigned __int64)str_TtObject_Space_Mesh_Mesh_Deform_P;
+        *(unsigned __int64*)cursor = (unsigned __int64)"TtObject-Space Mesh Mesh Deform (P)";
         uint32_t timeLow = (uint32_t)__rdtsc();
         *(uint32_t*)(cursor + 8) = timeLow;
         pValue[1] = cursor + 16;
@@ -207,7 +205,7 @@ void __fastcall hclObjectSpaceMeshMeshDeformPOperator_executeCpu(
 
     unsigned __int64 cursor2 = pValue[1];
     if (cursor2 < pValue[3]) {
-        *(unsigned __int64*)cursor2 = (unsigned __int64)str_Et;
+        *(unsigned __int64*)cursor2 = (unsigned __int64)"Et";
         *(uint32_t*)(cursor2 + 8) = (uint32_t)__rdtsc();
         pValue[1] = cursor2 + 16;
     }

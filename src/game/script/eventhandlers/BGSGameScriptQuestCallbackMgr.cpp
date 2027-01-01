@@ -7324,7 +7324,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptQuestCallbackMgr()
 
 // @f4 0x142ad4280  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptQuestCallbackMgr {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptQuestCallbackMgr[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -7332,7 +7331,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptQuestCallbackMgr();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptQuestCallbackMgr()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptQuestCallbackMgr, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptQuestCallbackMgr, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptQuestCallbackMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptQuestCallbackMgr
@@ -7371,7 +7370,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptQuestCallbackMgr()
 
 // @f4 0x142ad4310  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptQuestCallbackMgr {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptQuestCallbackMgr[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -7379,7 +7377,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptQuestCa
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptQuestCallbackMgr()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptQuestCallbackMgr, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptQuestCallbackMgr, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptQuestCallbackMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptQuestCallbackMgr

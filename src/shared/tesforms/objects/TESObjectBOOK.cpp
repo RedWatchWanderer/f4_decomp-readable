@@ -1465,7 +1465,6 @@ extern "C" char* sSteal_uValue_str;   // "Steal"
 extern "C" char* sRead_uValue_str;   // "Read"
 
 // The line format.  src: string in the executable
-extern "C" char str_s_s_2[];  // "%s\n%s"
 
 extern "C" bool TESObjectREFR_IsCrimeToActivate(TESObjectREFR* item);
 extern "C" char* TESObjectREFR_GetDisplayFullName(TESObjectREFR* item);
@@ -1479,12 +1478,12 @@ bool TESObjectBOOK_GetActivateText(TESObjectBOOK* self, TESObjectREFR* apItemAct
     {
         const char* action = TESObjectREFR_IsCrimeToActivate(apItemActivated) ? sSteal_uValue_str : sTake_uValue_str;
         const char* name = TESObjectREFR_GetDisplayFullName(apItemActivated);
-        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, str_s_s_2, name, action);
+        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n%s", name, action);
         return true;
     }
 
     const char* name = TESObjectREFR_GetDisplayFullName(apItemActivated);
-    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, str_s_s_2, name, sRead_uValue_str);
+    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n%s", name, sRead_uValue_str);
     return true;
 }
 }   // namespace ns_TESObjectBOOK_GetActivateText

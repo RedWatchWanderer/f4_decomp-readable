@@ -477,7 +477,6 @@ struct hknpShapeCollectorWithInplaceTriangle : public hknpShapeCollector
 };
 
 // "Unhandled query shape dispatch type" and the hknpShapeUtil.inl source path.
-extern const char str_Unhandled_query_shape_dispatch_type[];
 extern const char str_E_Projects_Institute_Havok_Source_Physic[];
 
 class hknpShapeUtil
@@ -552,7 +551,7 @@ __forceinline int hknpShapeUtil::_getSignedDistanceContactsImpl(const hknpShape*
 	}
 	else
 	{
-		if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << str_Unhandled_query_shape_dispatch_type; if ( hkError::messageError(0xf034cdff, assertBuf, str_E_Projects_Institute_Havok_Source_Physic, 111) ) { __debugbreak();; } } else;
+		if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << "Unhandled query shape dispatch type"; if ( hkError::messageError(0xf034cdff, assertBuf, str_E_Projects_Institute_Havok_Source_Physic, 111) ) { __debugbreak();; } } else;
 		return 0;
 	}
 }
@@ -1033,7 +1032,6 @@ struct hknpShapeCollectorWithInplaceTriangle : public hknpShapeCollector
 };
 
 // "Unhandled query shape dispatch type" and the hknpShapeUtil.inl source path.
-extern const char str_Unhandled_query_shape_dispatch_type[];
 extern const char str_E_Projects_Institute_Havok_Source_Physic[];
 
 class hknpShapeUtil
@@ -1108,7 +1106,7 @@ int hknpShapeUtil::_getSignedDistanceContactsImpl(const hknpShape* sdfShape, con
 	}
 	else
 	{
-		if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << str_Unhandled_query_shape_dispatch_type; if ( hkError::messageError(0xf034cdff, assertBuf, str_E_Projects_Institute_Havok_Source_Physic, 111) ) { __debugbreak();; } } else;
+		if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << "Unhandled query shape dispatch type"; if ( hkError::messageError(0xf034cdff, assertBuf, str_E_Projects_Institute_Havok_Source_Physic, 111) ) { __debugbreak();; } } else;
 		return 0;
 	}
 }
@@ -1518,7 +1516,6 @@ struct hknpShapeCollectorWithInplaceTriangle : public hknpShapeCollector
 };
 
 // "Unhandled query shape dispatch type" and the hknpShapeUtil.inl source path.
-extern const char str_Unhandled_query_shape_dispatch_type[];
 extern const char str_E_Projects_Institute_Havok_Source_Physic[];
 
 class hknpShapeUtil
@@ -1592,7 +1589,7 @@ __forceinline int hknpShapeUtil::_getSignedDistanceContactsImpl(const hknpShape*
 	}
 	else
 	{
-		if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << str_Unhandled_query_shape_dispatch_type; if ( hkError::messageError(0xf034cdff, assertBuf, str_E_Projects_Institute_Havok_Source_Physic, 111) ) { __debugbreak();; } } else;
+		if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << "Unhandled query shape dispatch type"; if ( hkError::messageError(0xf034cdff, assertBuf, str_E_Projects_Institute_Havok_Source_Physic, 111) ) { __debugbreak();; } } else;
 		return 0;
 	}
 }

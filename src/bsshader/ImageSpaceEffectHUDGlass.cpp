@@ -353,7 +353,6 @@ void ImageSpaceEffectHUDGlass_Setup(ImageSpaceEffectHUDGlass* apArg1, void* apMa
 namespace ns_ImageSpaceEffectHUDGlass_Render {
 // ImageSpaceEffectHUDGlass::Render  // src: PDB 1.10.155
 
-extern "C" const char str_HUDGlass_Clear[];    // "HUDGlass Clear"
 extern "C" void* BSGraphics_pDefaultContext;           // BSGraphics::pDefaultContext  // src: CommonLibF4
 extern "C" unsigned char BSGraphics_gRenderer[]; // BSGraphics::gRenderer  // src: PDB 1.10.155
 extern "C" unsigned tls_index;        // _tls_index  // src: PDB 1.10.155
@@ -460,7 +459,7 @@ void ImageSpaceEffectHUDGlass::Render(BSDynamicTriShape* apGeometry, ImageSpaceE
 
     if (this->bClearMode)
     {
-        BSGraphics_Renderer_PushDebugMarker(BSGraphics_gRenderer, str_HUDGlass_Clear);
+        BSGraphics_Renderer_PushDebugMarker(BSGraphics_gRenderer, "HUDGlass Clear");
         ImageSpaceEffect_ApplyEffectTextures(this, 7);
 
         for (int i = 0; i < 15; ++i)

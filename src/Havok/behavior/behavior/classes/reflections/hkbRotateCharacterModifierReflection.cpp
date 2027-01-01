@@ -83,8 +83,6 @@ extern void (*hkbRotateCharacterModifierTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hkbRotateCharacterModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbRotateCharacterModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbRotateCharacterModifierTypeInfo_m_size;
-extern char str_hkbRotateCharacterModifier[];
-extern char str_hkbRotateCharacterModifier_2[];
 void* getVtablehkbRotateCharacterModifier();
 void finishLoadedObjecthkbRotateCharacterModifier();
 void cleanupLoadedObjecthkbRotateCharacterModifier();
@@ -92,8 +90,8 @@ void cleanupLoadedObjecthkbRotateCharacterModifier();
 void init_hkbRotateCharacterModifierTypeInfo()
 {
 	void* pResult = getVtablehkbRotateCharacterModifier();
-	hkbRotateCharacterModifierTypeInfo = str_hkbRotateCharacterModifier;
-	hkbRotateCharacterModifierTypeInfo_m_scopedName = str_hkbRotateCharacterModifier_2;
+	hkbRotateCharacterModifierTypeInfo = "hkbRotateCharacterModifier";
+	hkbRotateCharacterModifierTypeInfo_m_scopedName = "!hkbRotateCharacterModifier";
 	hkbRotateCharacterModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbRotateCharacterModifier;
 	hkbRotateCharacterModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbRotateCharacterModifier;
 	hkbRotateCharacterModifierTypeInfo_m_vtable = pResult;

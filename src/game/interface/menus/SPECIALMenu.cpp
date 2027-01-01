@@ -168,10 +168,6 @@ extern BSFixedString UserEvents_QXButton_XButtonStr;
 extern uint32_t UserEvents_QXButton_local_static_guard;
 extern uint8_t atexit_UserEvents_QYButton_YButtonStr;
 extern uint8_t atexit_UserEvents_QXButton_XButtonStr;
-extern const char str_editingName[];
-extern const char str_YButton[];
-extern const char str_XButton[];
-extern const char str_IncrementPoints[];
 
 extern "C" BSFixedString* BSFixedString_ctor_char(BSFixedString* str, const char* text);
 extern "C" void atexit_atonexit(void* obj);
@@ -189,11 +185,11 @@ bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString& ar
     Value editingName;
     editingName.object = 0;
     editingName.type = 0;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, str_editingName, &editingName, (menu->MenuObj_Type & 0x8F) == 0xA);
+    Scaleform_GFx_Value_ObjectInterface_GetMember(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, "editingName", &editingName, (menu->MenuObj_Type & 0x8F) == 0xA);
 
     if (!(UserEvents_QYButton_local_static_guard & 1)) {
         UserEvents_QYButton_local_static_guard |= 1;
-        BSFixedString_ctor_char(&UserEvents_QYButton_YButtonStr, str_YButton);
+        BSFixedString_ctor_char(&UserEvents_QYButton_YButtonStr, "YButton");
         atexit_atonexit(&atexit_UserEvents_QYButton_YButtonStr);
     }
     if (arEventName.pData == UserEvents_QYButton_YButtonStr.pData) {
@@ -202,7 +198,7 @@ bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString& ar
     } else {
         if (!(UserEvents_QXButton_local_static_guard & 1)) {
             UserEvents_QXButton_local_static_guard |= 1;
-            BSFixedString_ctor_char(&UserEvents_QXButton_XButtonStr, str_XButton);
+            BSFixedString_ctor_char(&UserEvents_QXButton_XButtonStr, "XButton");
             atexit_atonexit(&atexit_UserEvents_QXButton_XButtonStr);
         }
         if (arEventName.pData == UserEvents_QXButton_XButtonStr.pData) {
@@ -210,7 +206,7 @@ bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString& ar
                 SPECIALMenu_TryAccept(menu);
         } else if (arEventName.pData == UserEvents_QAccept()->pData) {
             if (!editingName.data.boolean)
-                Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, str_IncrementPoints, 0, 0, (menu->MenuObj_Type & 0x8F) == 0xA);
+                Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, "IncrementPoints", 0, 0, (menu->MenuObj_Type & 0x8F) == 0xA);
         } else if (arEventName.pData == UserEvents_QCancel()->pData) {
             if (!editingName.data.boolean)
                 Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, "DecrementPoints", 0, 0, (menu->MenuObj_Type & 0x8F) == 0xA);
@@ -982,10 +978,9 @@ static char* findNameKey(char* line, char* key) {
     return 0;
 }
 // The configuration option is named "validNameChars".
-extern const char str_validNameChars[15];
 void LoadValidChars() {
-    char key[sizeof(str_validNameChars)];
-    memcpy(key, str_validNameChars, sizeof(key));
+    char key[sizeof("validNameChars")];
+    memcpy(key, "validNameChars", sizeof(key));
     if (!pValidChars[0] && *sValidNameCharsFile_uValue_str) {
         BSResourceNiBinaryStream fontConfigFile;
         fontConfigFile.BSResourceNiBinaryStream_ctor_char(sValidNameCharsFile_uValue_str, 0, 0, false);

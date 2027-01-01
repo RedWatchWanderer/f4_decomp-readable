@@ -169,7 +169,6 @@ public:
 
 } // namespace bnet
 
-extern const char str_Session_was_expired_before_it_could_refr[]; // "Session was expired before it could refresh"
 
 class lambda_588386b9a62f46a0d077492bf9f69e10
 {
@@ -197,7 +196,7 @@ void bnet::UserProcessor::SessionProcessor::OnPump(UserProcessor& arUserProcesso
         if (arInternalUser.m_expiryTime < aNow)
         {
             BNetErrorResult errorResult = { 0x2000000000004ULL };
-            errorResult.m_message.append(str_Session_was_expired_before_it_could_refr);
+            errorResult.m_message.append("Session was expired before it could refresh");
             arUserProcessor.m_onInternalError.bnet_OnInternalError_operator_call(errorResult);
             m_errorReported = true;
         }

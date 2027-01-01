@@ -2285,7 +2285,6 @@ class VM
 }
 }
 
-extern const char str_empty[];
 extern int S9_AS3_All;
 extern int v_AS3_All;
 extern uint64_t v_Bonus_pWeakProxy_AS3_All;
@@ -2300,7 +2299,7 @@ Scaleform::GFx::AS3::Instances::fl::Namespace& Scaleform::GFx::AS3::VM::GetInter
     ASStringManager* stringManager = StringManagerRef->StringManager;
     int kindValue = static_cast<int>(kind);
     VM* self = const_cast<VM*>(this);
-    ASStringNode* node = Scaleform_GFx_ASStringManager_CreateStringNode_char(stringManager, name ? name : str_empty);
+    ASStringNode* node = Scaleform_GFx_ASStringManager_CreateStringNode_char(stringManager, name ? name : "");
     ASStringNode** nodeSlot = &node;
     ++node->RefCount;
 
@@ -6166,8 +6165,6 @@ struct Holder
     RefObject* target;
 };
 
-extern uint8_t str_empty_61;
-extern uint8_t str_empty_2;
 
 void* Scaleform_GFx_ASString_operator_add_char(RefObject** target, RefObject** out, void* data);
 void Scaleform_GFx_ASString_operator_add(void* token, void** out, RefObject** source);
@@ -6193,13 +6190,13 @@ void** Scaleform_GFx_AS3_XMLSupportImpl_GetQualifiedName(void** out, Holder* hol
     RefObject* held;
     if (f == 0)
     {
-        void* data = &str_empty_61;
+        void* data = "::";
         void* token = Scaleform_GFx_ASString_operator_add_char(&holder->target, &held, data);
         Scaleform_GFx_ASString_operator_add(token, out, name);
     }
     else
     {
-        void* data = &str_empty_2;
+        void* data = ".";
         void* token = Scaleform_GFx_ASString_operator_add_char(&holder->target, &held, data);
         Scaleform_GFx_ASString_operator_add(token, out, name);
     }

@@ -82,8 +82,6 @@ extern void (*hkbModifierGeneratorTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbModifierGeneratorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbModifierGeneratorTypeInfo_m_vtable;
 extern unsigned __int64 hkbModifierGeneratorTypeInfo_m_size;
-extern char str_hkbModifierGenerator[];
-extern char str_hkbModifierGenerator_2[];
 void* getVtablehkbModifierGenerator();
 void finishLoadedObjecthkbModifierGenerator();
 void cleanupLoadedObjecthkbModifierGenerator();
@@ -91,8 +89,8 @@ void cleanupLoadedObjecthkbModifierGenerator();
 void init_hkbModifierGeneratorTypeInfo()
 {
 	void* pResult = getVtablehkbModifierGenerator();
-	hkbModifierGeneratorTypeInfo = str_hkbModifierGenerator;
-	hkbModifierGeneratorTypeInfo_m_scopedName = str_hkbModifierGenerator_2;
+	hkbModifierGeneratorTypeInfo = "hkbModifierGenerator";
+	hkbModifierGeneratorTypeInfo_m_scopedName = "!hkbModifierGenerator";
 	hkbModifierGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbModifierGenerator;
 	hkbModifierGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbModifierGenerator;
 	hkbModifierGeneratorTypeInfo_m_vtable = pResult;

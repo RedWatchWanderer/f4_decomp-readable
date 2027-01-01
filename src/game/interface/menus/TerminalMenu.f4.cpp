@@ -1311,7 +1311,6 @@ public:
     }
 };
 
-extern const char str_empty[];
 
 template <class Char, int StaticSize, class Policy> class BSStringT {
 public:
@@ -1320,7 +1319,7 @@ public:
 
     bool Set(const Char* text, size_t length = 0);
     size_t QLength() const { return length == 0xffff ? static_cast<unsigned int>(strlen(data)) : length; }
-    const Char* c_str() const { return data ? data : str_empty; }
+    const Char* c_str() const { return data ? data : ""; }
 
 private:
     Char* data;

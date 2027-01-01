@@ -62,7 +62,6 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 extern const char* pCriticalStageNames[];                 // critical stage names
-extern const char str_IS[];                  // "IS"
 
 // src: string in the executable (console command table: IsInCriticalStage, condition function)
 bool Cmd_IsInCriticalStage_Eval(ConditionCheckParams& arData, int32_t apParam1, void* apParam2, float& afReturnValue)
@@ -76,7 +75,7 @@ bool Cmd_IsInCriticalStage_Eval(ConditionCheckParams& arData, int32_t apParam1, 
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Actor %s in stage %s.", afReturnValue == 1.0f ? str_IS : "IS NOT",
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Actor %s in stage %s.", afReturnValue == 1.0f ? "IS" : "IS NOT",
             pCriticalStageNames[apParam1]);
     return true;
 }
@@ -2556,10 +2555,6 @@ public:
 };
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_GetPathingTargetSpeed_0_2f[];
-extern const char str_GetPathingTargetSpeed_actor_is_not_in_Hi[];
-extern const char str_GetPathingTargetSpeed_Reference_is_not_a[];
-extern const char str_GetPathingTargetSpeed_No_reference_passe[];
 
 struct TlsFlagBlock {
     uint8_t logFlag;
@@ -2581,15 +2576,15 @@ bool Script::GetPathingTargetSpeedConditionFunction(ConditionCheckParams& arData
                 const NiPoint3& nv = process->AIProcess_QPathingDesiredMovementSpeed();
                 afReturnValue = sqrtf(nv.x*nv.x + nv.y*nv.y + nv.z*nv.z);
                 if (Script_m_bSystemOutput.logFlag)
-                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_GetPathingTargetSpeed_0_2f, afReturnValue);
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetPathingTargetSpeed >> %0.2f", afReturnValue);
             } else {
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_GetPathingTargetSpeed_actor_is_not_in_Hi);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetPathingTargetSpeed: actor is not in High Process");
             }
         } else {
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_GetPathingTargetSpeed_Reference_is_not_a);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetPathingTargetSpeed: Reference is not an actor");
         }
     } else {
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_GetPathingTargetSpeed_No_reference_passe);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetPathingTargetSpeed: No reference passed in");
     }
     return true;
 }
@@ -2630,11 +2625,6 @@ const PathPoint2* AIProcess_QPathingCurrentMovementSpeed(void* process);
 const PathPoint3* AIProcess_QPathingDesiredMovementSpeed(void* process);
 float NiPoint3_GetZAngleFromVector(const PathPoint2* point);
 
-extern const char str_GetPathingTargetSpeedAngle_No_reference[];
-extern const char str_GetPathingTargetSpeedAngle_Reference_is[];
-extern const char str_GetPathingTargetSpeedAngle_actor_is_not[];
-extern const char str_GetPathingTargetSpeedAngle_Wrong_axis_va[];
-extern const char str_GetPathingTargetSpeedAngle_c_0_2f[];
 
 static float SafeAcos(float value)
 {
@@ -2683,7 +2673,7 @@ bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** arData, si
 			}
 			break;
 		default:
-			ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_GetPathingTargetSpeedAngle_Wrong_axis_va);
+			ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetPathingTargetSpeedAngle: Wrong axis value");
 		case 'Y':
 			value = 0.0f;
 			goto store;
@@ -2695,16 +2685,16 @@ bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** arData, si
 	store:
 		*afReturnValue = value;
 		if (Script_m_bSystemOutput)
-			ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_GetPathingTargetSpeedAngle_c_0_2f, (int)apParam1, (double)value);
+			ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetPathingTargetSpeedAngle: %c >> %0.2f", (int)apParam1, (double)value);
 		return true;
 		}
-		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_GetPathingTargetSpeedAngle_actor_is_not);
+		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetPathingTargetSpeedAngle: actor is not in High Process");
 		return true;
 		}
-		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_GetPathingTargetSpeedAngle_Reference_is);
+		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetPathingTargetSpeedAngle: Reference is not an actor");
 		return true;
 	}
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_GetPathingTargetSpeedAngle_No_reference);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetPathingTargetSpeedAngle: No reference passed in");
 	return true;
 }
 }   // namespace ns_Script_GetPathingTargetSpeedAngleConditionFunction

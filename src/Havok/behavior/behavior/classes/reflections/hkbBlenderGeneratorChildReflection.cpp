@@ -114,8 +114,6 @@ extern void (*hkbBlenderGeneratorChildTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbBlenderGeneratorChildTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbBlenderGeneratorChildTypeInfo_m_vtable;
 extern unsigned __int64 hkbBlenderGeneratorChildTypeInfo_m_size;
-extern char str_hkbBlenderGeneratorChild[];
-extern char str_hkbBlenderGeneratorChild_2[];
 void* getVtablehkbBlenderGeneratorChild();
 void finishLoadedObjecthkbBlenderGeneratorChild();
 void cleanupLoadedObjecthkbBlenderGeneratorChild();
@@ -123,8 +121,8 @@ void cleanupLoadedObjecthkbBlenderGeneratorChild();
 void init_hkbBlenderGeneratorChildTypeInfo()
 {
 	void* pResult = getVtablehkbBlenderGeneratorChild();
-	hkbBlenderGeneratorChildTypeInfo = str_hkbBlenderGeneratorChild;
-	hkbBlenderGeneratorChildTypeInfo_m_scopedName = str_hkbBlenderGeneratorChild_2;
+	hkbBlenderGeneratorChildTypeInfo = "hkbBlenderGeneratorChild";
+	hkbBlenderGeneratorChildTypeInfo_m_scopedName = "!hkbBlenderGeneratorChild";
 	hkbBlenderGeneratorChildTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbBlenderGeneratorChild;
 	hkbBlenderGeneratorChildTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbBlenderGeneratorChild;
 	hkbBlenderGeneratorChildTypeInfo_m_vtable = pResult;

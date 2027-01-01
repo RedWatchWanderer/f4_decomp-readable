@@ -195,9 +195,8 @@ class Renderer;
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 extern void BSGraphics_Renderer_Lock(BSGraphics::Renderer *);
 extern void BSGraphics_Renderer_Unlock(BSGraphics::Renderer *);
-extern const char str_empty[];
 inline const BSFixedString &BSShaderDataEmptyPath() {
-    static BSFixedString empty(str_empty);
+    static BSFixedString empty("");
     return empty;
 }
 
@@ -1790,7 +1789,6 @@ public:
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;   // the first-use flags of the empty string below
 extern BSFixedString BSFixedString_QEmptyString_empty;  // "empty"; src: PC_PDB_2019 data names
-extern const char str_empty[];   // ""
 void __cdecl atexit_BSFixedString_QEmptyString_empty();        // destroys it at exit
 
 // The shared empty string, made on first use.
@@ -1799,7 +1797,7 @@ inline const BSFixedString& QEmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -2029,7 +2027,6 @@ public:
 };
 
 // the empty string literal "" the static below is built from (the terminator of another literal in the image)
-extern const char str_empty[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 void atexit_BSFixedString_QEmptyString_empty();
@@ -2040,7 +2037,7 @@ inline const BSFixedString& EmptyString()
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -2770,7 +2767,6 @@ public:
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
-extern const char str_empty[];
 void BSFixedString_ctor_char(BSFixedString* apString, const char* apText);   // BSFixedString::BSFixedString(const char*)
 
 static inline const BSFixedString& QEmptyString()
@@ -2778,7 +2774,7 @@ static inline const BSFixedString& QEmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;

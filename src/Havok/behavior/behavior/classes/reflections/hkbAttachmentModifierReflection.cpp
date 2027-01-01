@@ -65,7 +65,6 @@ void* getVtablehkbAttachmentModifier()
 // @f4 0x142af98f0  Havok/behavior/behavior/classes/reflections/hkbAttachmentModifierReflection.cpp:192
 // dynamic initializer for 'hkbAttachmentModifierClass'  // src: PDB 1.10.155
 
-extern const char str_hkbAttachmentModifier[];        // "hkbAttachmentModifier"
 extern const unsigned char hkbAttachmentModifier_Members[];
 extern const unsigned char hkbAttachmentModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -85,7 +84,7 @@ void* init_hkbAttachmentModifierClass()
 {
     return hkClass_ctor(
         hkbAttachmentModifierClass,   // object being constructed
-        str_hkbAttachmentModifier,   // class name
+        "hkbAttachmentModifier",   // class name
         hkbModifierClass,   // parent class (hkbModifierClass)
         208,             // object size in bytes
         nullptr,         // implemented interfaces

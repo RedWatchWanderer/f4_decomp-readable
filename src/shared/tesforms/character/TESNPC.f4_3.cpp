@@ -332,7 +332,6 @@ extern UILayout* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer
 extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern const char* sNoPickpocketAgain_uValue_str;
-extern const char str_empty[];
 extern float fPlayerGreetingSameActorTimer_uValue_str;
 
 int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ...);
@@ -535,7 +534,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
             void* name = &At<uint8_t>(Actor_GetNPC(target), 0x120);
             const char* pfullname = VFn<const char* (*)(void*)>(name, 8)(name);
             char strTemp[0x104];
-            FormatTextBuffer(strTemp, 0x104, "%s%s", pfullname ? pfullname : str_empty, sNoPickpocketAgain_uValue_str);
+            FormatTextBuffer(strTemp, 0x104, "%s%s", pfullname ? pfullname : "", sNoPickpocketAgain_uValue_str);
             SendHUDMessage_ShowHUDMessage(strTemp, 0, true, true);
             return false;
         }

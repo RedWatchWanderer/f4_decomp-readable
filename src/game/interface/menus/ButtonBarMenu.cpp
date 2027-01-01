@@ -126,30 +126,25 @@ struct ButtonHintData
     void ReadValues();
 };
 
-extern char str_ButtonText[];
-extern char str_ButtonDisabled[];
-extern char str_SecondaryButtonDisabled[];
-extern char str_ButtonVisible[];
-extern char str_ButtonFlashing[];
 unsigned __int64 BSGFxObject_GetMemberString(ButtonHintData*, void*);
 unsigned __int64 BSFixedStringCS_operator_shl(void*, unsigned __int64);
 unsigned char BSGFxObject_GetMemberBool(ButtonHintData*, void*);
 
 void ButtonHintData::ReadValues()
 {
-	unsigned __int64 memberString = BSGFxObject_GetMemberString(this, str_ButtonText);
+	unsigned __int64 memberString = BSGFxObject_GetMemberString(this, "ButtonText");
 	unsigned __int64 r1 = BSFixedStringCS_operator_shl(&ButtonText, memberString);
 	unsigned __int64 v0 = r1;
-	unsigned char memberBool = BSGFxObject_GetMemberBool(this, str_ButtonDisabled);
+	unsigned char memberBool = BSGFxObject_GetMemberBool(this, "ButtonDisabled");
 	bButtonDisabled = (unsigned char)memberBool;
 	unsigned __int64 v1 = memberBool;
-	unsigned char memberBool2 = BSGFxObject_GetMemberBool(this, str_SecondaryButtonDisabled);
+	unsigned char memberBool2 = BSGFxObject_GetMemberBool(this, "SecondaryButtonDisabled");
 	bSecondaryButtonDisabled = (unsigned char)memberBool2;
 	unsigned __int64 v2 = memberBool2;
-	unsigned char memberBool3 = BSGFxObject_GetMemberBool(this, str_ButtonVisible);
+	unsigned char memberBool3 = BSGFxObject_GetMemberBool(this, "ButtonVisible");
 	bButtonVisible = (unsigned char)memberBool3;
 	unsigned __int64 v3 = memberBool3;
-	unsigned char memberBool4 = BSGFxObject_GetMemberBool(this, str_ButtonFlashing);
+	unsigned char memberBool4 = BSGFxObject_GetMemberBool(this, "ButtonFlashing");
 	unsigned __int64 v4 = memberBool4;
 	bButtonFlashing = (unsigned char)v4;
 }
@@ -262,7 +257,6 @@ struct ButtonHintData
     void SetButtonText();
 };
 
-extern char str_ButtonText[];
 unsigned __int64 BSFixedStringCS_operator_assign(void*);
 unsigned __int64 BSFixedStringCS_QString(void*);
 void BSGFxObject_SetMemberString(ButtonHintData*, void*, unsigned __int64);
@@ -272,7 +266,7 @@ void ButtonHintData::SetButtonText()
 	unsigned __int64 k402 = BSFixedStringCS_operator_assign(&k40);
 	unsigned __int64 v0 = k402;
 	unsigned __int64 k403 = BSFixedStringCS_QString(&k40);
-	BSGFxObject_SetMemberString(this, str_ButtonText, k403);
+	BSGFxObject_SetMemberString(this, "ButtonText", k403);
 }
 }   // namespace ns_ButtonHintData_SetButtonText
 
@@ -400,7 +394,6 @@ struct ButtonHintDataVector
 	Member68_Object k68;
 };
 
-extern char str_Vector_Shared_AS3_BSButtonHintData[];
 unsigned __int64 BSGFxObject_BSGFxObjectInit_ctor(void*, void*, unsigned int, unsigned int);
 void BSGFxObject_ctor_BSGFxObjectInit(ButtonHintDataVector*, unsigned __int64, unsigned __int64);
 void BSFixedStringCS_dtor(void*);
@@ -410,7 +403,7 @@ void BSTArrayBase_ctor(void*);
 ButtonHintDataVector* ButtonHintDataVector_ctor(ButtonHintDataVector* apThis, unsigned __int64 arParentMovie)
 {
 	Localm28 kLocalm28;
-	unsigned __int64 r0 = BSGFxObject_BSGFxObjectInit_ctor(&kLocalm28, str_Vector_Shared_AS3_BSButtonHintData, 0, 0);
+	unsigned __int64 r0 = BSGFxObject_BSGFxObjectInit_ctor(&kLocalm28, "Vector.<Shared.AS3::BSButtonHintData>", 0, 0);
 	BSGFxObject_ctor_BSGFxObjectInit(apThis, arParentMovie, r0);
 	BSFixedStringCS_dtor(&kLocalm28);
 	apThis->SourceButtons_pObjectInterface = 0;
@@ -752,7 +745,6 @@ uint64_t BSGFxObject_Invoke_uint(uint64_t, uint64_t, uint32_t, uint64_t, uint32_
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(uint64_t, uint64_t, uint64_t);
 
-extern unsigned char str_SetButtonHintData[];
 
 void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
 {
@@ -779,7 +771,7 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     const uint32_t value14 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
     if ((static_cast<uint8_t>((value14 >> 6)) & 1) == 0) {
         const uint64_t value15 = *reinterpret_cast<const uint64_t*>(self + 0x90);
-        const uint64_t callResult3 = BSGFxObject_Invoke_uint((value15 + 8), reinterpret_cast<uintptr_t>(str_SetButtonHintData), 0, reinterpret_cast<uintptr_t>(&localState1), 1);
+        const uint64_t callResult3 = BSGFxObject_Invoke_uint((value15 + 8), reinterpret_cast<uintptr_t>("SetButtonHintData"), 0, reinterpret_cast<uintptr_t>(&localState1), 1);
         const uint32_t value24 = localState1.value2;
         *reinterpret_cast<uint32_t*>(self + 0x58) = (*reinterpret_cast<const uint32_t*>(self + 0x58) | 0x404);
         if ((static_cast<uint8_t>((value24 >> 6)) & 1) == 0) {
@@ -794,7 +786,7 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     localState1.value1 = value15;
     const uint64_t callResult3 = Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(value15, reinterpret_cast<uintptr_t>(&localState1), value10);
     const uint64_t value18 = *reinterpret_cast<const uint64_t*>(self + 0x90);
-    const uint64_t callResult4 = BSGFxObject_Invoke_uint((value18 + 8), reinterpret_cast<uintptr_t>(str_SetButtonHintData), 0, reinterpret_cast<uintptr_t>(&localState1), 1);
+    const uint64_t callResult4 = BSGFxObject_Invoke_uint((value18 + 8), reinterpret_cast<uintptr_t>("SetButtonHintData"), 0, reinterpret_cast<uintptr_t>(&localState1), 1);
     const uint32_t value20 = localState1.value2;
     *reinterpret_cast<uint32_t*>(self + 0x58) = (*reinterpret_cast<const uint32_t*>(self + 0x58) | 0x404);
     if ((static_cast<uint8_t>((value20 >> 6)) & 1) == 0) {

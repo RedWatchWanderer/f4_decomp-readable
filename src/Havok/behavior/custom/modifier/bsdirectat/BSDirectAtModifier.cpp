@@ -497,7 +497,6 @@ public:
 };
 
 extern BSIDirectAtModifierSingleton* BSIDirectAtModifierSingleton_pInstanceS;
-extern const char str_s_BSDirectAtModifier_s_m_startBoneIndex[];
 
 // src: PC_PDB_2019 0x141f65c70
 void BSDirectAtModifier::update(const hkbContext& context, float timestep)
@@ -527,7 +526,7 @@ void BSDirectAtModifier::update(const hkbContext& context, float timestep)
         m_boneChainIndices.clear();
         if (!hkaSkeletonUtils::getBoneChain(*skeleton, m_startBoneIndex, m_endBoneIndex, m_boneChainIndices)) {
             char pwarning[512];
-            hkString::sprintf(pwarning, str_s_BSDirectAtModifier_s_m_startBoneIndex, skeleton->m_name.cString());
+            hkString::sprintf(pwarning, "%s BSDirectAtModifier's m_startBoneIndex and m_endBoneIndex do not specify a valid chain of bones", skeleton->m_name.cString());
         }
     }
 }

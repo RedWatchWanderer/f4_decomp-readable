@@ -71,8 +71,6 @@ public:
 COMBAT_WEAPON_TYPE GetWeaponType(const CombatInventoryItem* item);
 
 // Names of two linked trees (short texts the checker cannot bind by content).
-extern "C" const char str_Bow[];
-extern "C" const char str_Gun[];
 
 class CombatBehaviorTreeNode_ctor_;
 void CombatBehaviorTreeNode_AddChild(CombatBehaviorTreeNode_ctor_* parent, CombatBehaviorTreeNode_ctor_* child) throw();
@@ -262,10 +260,10 @@ void CombatBehaviorTreeActionEquipmentSelector_Initialize(CombatBehaviorTree* tr
                                 CreateValueNode<CombatBehaviorSequence, unsigned int, ItemKind>("Ranged Sequence", CombatInventoryItem::kTypeRanged, CreateObject<CombatBehaviorSequence>()).CombatBehaviorTree_TreeBuilder_operator_index(
                                     TreeBuilder("Equip Ranged Weapon", CreateObject<CombatBehaviorEquipRangedWeapon>()).CombatBehaviorTree_TreeBuilder_operator_comma(
                                         CreateValueNode<ValueSelector, unsigned int, WeaponType>("Ranged Weapon Selector", ItemValue(GetWeaponType, ContextItem(&CombatBehaviorEquipContext::QEquippedItem)), CreateObject<ValueSelector>()).CombatBehaviorTree_TreeBuilder_operator_index(
-                                            CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Gun Link", kWeaponGun, CombatBehaviorTree_CreateLink(str_Gun)).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                            CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Gun Link", kWeaponGun, CombatBehaviorTree_CreateLink("Gun")).CombatBehaviorTree_TreeBuilder_operator_comma(
                                                 CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Grenade Link", kWeaponGrenade, CombatBehaviorTree_CreateLink("Grenade"))).CombatBehaviorTree_TreeBuilder_operator_comma(
                                                 CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Thrown Link", kWeaponThrown, CombatBehaviorTree_CreateLink("Throw"))).CombatBehaviorTree_TreeBuilder_operator_comma(
-                                                CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Bow Link", kWeaponBow, CombatBehaviorTree_CreateLink(str_Bow)))))))
+                                                CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Bow Link", kWeaponBow, CombatBehaviorTree_CreateLink("Bow")))))))
                             .CombatBehaviorTree_TreeBuilder_operator_comma(
                                 CreateValueNode<CombatBehaviorSequence, unsigned int, ItemKind>("Shield Sequence", CombatInventoryItem::kTypeShield, CreateObject<CombatBehaviorSequence>()).CombatBehaviorTree_TreeBuilder_operator_index(
                                     TreeBuilder("Equip Shield", CreateObject<CombatBehaviorEquipObject>()).CombatBehaviorTree_TreeBuilder_operator_comma(
@@ -323,7 +321,6 @@ class Creator;
 class Context;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char str_ConditionalNode_s[];   // "ConditionalNode - %s"
 Node* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorEquipContext(Creator* creator, int unknown);
 void CombatBehaviorTreeNode_AddChild(Node* node, Context* context);
 void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* context);
@@ -332,7 +329,7 @@ Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorEquipContext
 {
     Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorEquipContext(arCondition, 0);
     char pname[0x104];
-    FormatTextBuffer(pname, sizeof(pname), str_ConditionalNode_s, apName);
+    FormatTextBuffer(pname, sizeof(pname), "ConditionalNode - %s", apName);
     pnode->name.BSFixedString_operator_assign_2(BSFixedString(pname));
     CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);

@@ -398,10 +398,6 @@ extern ShadowSceneNode* BSShaderManager_St;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern BSFixedString UnknownGameVersionC;
-extern const char str_Loading_game_s_s[];
-extern const char str_Form_s_08X_was_saved_with_form_type_s_bu[];
-extern const char str_Finished_loading_game_s[];
-extern const char str_empty[];
 extern FormTypeNameEntry formEnumString[];
 extern NiPointer<PlayerCharacter> pPlayer;
 extern const char str_Reference_s_08X_with_type_s_and_with_cha[];
@@ -462,7 +458,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 
 	pSaveLoadManager->GetFullFileName(apFile->GetSaveFileName(), psaveFileName);
 	pSaveLoadManager->GetVersionInfo(pversionInfo, 0x104);
-	History.AddNote(str_Loading_game_s_s, psaveFileName, pversionInfo);
+	History.AddNote("***Loading game: %s (%s)", psaveFileName, pversionInfo);
 
 	LoadGameDataFromFileFunction(apFile, &cCurrentMinorVersion, 1);
 	LoadGameStringFromFile(apFile, SavedGameVersion);
@@ -559,8 +555,8 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 						else
 						{
 							const char* pcurrentTypeName = formEnumString[pform->cFormType].pName;
-							const char* psavedTypeName = eFormType < 0x9f ? formEnumString[eFormType].pName : str_empty;
-							SaveGameWarning(str_Form_s_08X_was_saved_with_form_type_s_bu, pform->GetFormEditorID(), uiFormID, psavedTypeName, pcurrentTypeName);
+							const char* psavedTypeName = eFormType < 0x9f ? formEnumString[eFormType].pName : "";
+							SaveGameWarning("Form '%s' (%08X) was saved with form type %s, but currently has form type %s.  Its loading will be skipped.", pform->GetFormEditorID(), uiFormID, psavedTypeName, pcurrentTypeName);
 							bSkip = true;
 							pformData->usFlags |= 1;
 						}
@@ -619,8 +615,8 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 				if (pform->cFormType != eFormType)
 				{
 					const char* pcurrentTypeName = formEnumString[pform->cFormType].pName;
-					const char* psavedTypeName = eFormType < 0x9f ? formEnumString[eFormType].pName : str_empty;
-					SaveGameWarning(str_Form_s_08X_was_saved_with_form_type_s_bu, pform->GetFormEditorID(), uiFormID, psavedTypeName, pcurrentTypeName);
+					const char* psavedTypeName = eFormType < 0x9f ? formEnumString[eFormType].pName : "";
+					SaveGameWarning("Form '%s' (%08X) was saved with form type %s, but currently has form type %s.  Its loading will be skipped.", pform->GetFormEditorID(), uiFormID, psavedTypeName, pcurrentTypeName);
 					pChangesMap->RemoveChanges(pformData->iFormID);
 					pformData->SkipData(apFile, 0);
 					delete pformData;
@@ -716,7 +712,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 
 		cCurrentMinorVersion = 0xff;
 		SavedGameVersion = UnknownGameVersionC;
-		History.AddNote(str_Finished_loading_game_s, psaveFileName);
+		History.AddNote("---Finished loading game: %s", psaveFileName);
 		iGlobalFlags &= ~1u;
 		SetLoadingSaveData(false);
 		iGlobalFlags &= ~2u;

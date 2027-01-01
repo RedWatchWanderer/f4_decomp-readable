@@ -203,8 +203,6 @@ namespace BSScript
     };
 }
 
-extern const char str_Cannot_remove_alias_data_from_a_ref_whic[];
-extern const char str_Cannot_remove_alias_data_from_non_aliase[];
 
 namespace GameScript
 {
@@ -232,10 +230,10 @@ namespace GameScript
                     if (spref != arg1)
                         apSelf->RemoveFromRef(arg1->GetHandle());
                     else
-                        LogAliasError(apSelf, str_Cannot_remove_alias_data_from_a_ref_whic, apVM, auiStackID, BSScript::ErrorLogger::kError);
+                        LogAliasError(apSelf, "Cannot remove alias data from a ref which is legitimately in the alias.", apVM, auiStackID, BSScript::ErrorLogger::kError);
                 } else {
                     // The alias does not allow removing its data this way.
-                    LogAliasError(apSelf, str_Cannot_remove_alias_data_from_non_aliase, apVM, auiStackID, BSScript::ErrorLogger::kError);
+                    LogAliasError(apSelf, "Cannot remove alias data from non-aliased refs for an alias which is not flagged to do so.", apVM, auiStackID, BSScript::ErrorLogger::kError);
                 }
             } else {
                 apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(

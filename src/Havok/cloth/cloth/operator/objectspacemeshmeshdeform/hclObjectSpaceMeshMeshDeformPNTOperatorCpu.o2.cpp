@@ -239,7 +239,6 @@ struct FlagsObject
 };
 
 extern uint32_t hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
 void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
@@ -298,5 +297,5 @@ void hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu(MeshObject* mesh, void* 
         }
     }
 
-    context->Push(str_Et);
+    context->Push("Et");
 }

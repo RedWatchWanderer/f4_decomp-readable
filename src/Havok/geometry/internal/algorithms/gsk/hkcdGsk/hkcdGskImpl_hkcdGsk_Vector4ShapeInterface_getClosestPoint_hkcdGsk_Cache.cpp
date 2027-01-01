@@ -15,7 +15,6 @@ extern const hkUint8 hkVector4Comparison_maskToFirstIndex_2[];
 extern const int hkcdGskBase_dimToMaskY[];	// hkcdGskBase::dimToMaskY
 extern const int hkcdGskBase_dimToMaskZ[];	// hkcdGskBase::dimToMaskZ
 extern unsigned long hkMonitorStream_m_instance;	// hkMonitorStream's thread-local slot
-extern const char str_Et[];	// "Et"
 
 class hkcdVertex : public hkVector4
 {
@@ -1116,7 +1115,7 @@ __forceinline hkcdGsk::GetClosestPointStatus hkcdGskImpl<SHAPE_INTERFACE>::getCl
 					if ( stream.memoryAvailable() )
 					{
 						hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>( stream.getEnd() );
-						h->m_commandAndMonitor = str_Et;
+						h->m_commandAndMonitor = "Et";
 						h->setTime();
 						stream.m_end = reinterpret_cast<char*>( h + 1 );
 					}

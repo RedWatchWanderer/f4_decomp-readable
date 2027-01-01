@@ -821,13 +821,12 @@ namespace ns_BSFaceGenBaseMorphExtraData_InitSDM {
 extern "C" void* BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSFixedString_operator_assign_2(void* self, void* str);
-extern "C" char str_FOD;
 extern "C" char BSFaceGenBaseMorphExtraData_sTag;
 
 extern "C" void BSFaceGenBaseMorphExtraData_InitSDM()
 {
     char buffer[8];
-    void* str = BSFixedString_ctor_char(buffer, &str_FOD);
+    void* str = BSFixedString_ctor_char(buffer, "FOD");
     BSFixedString_operator_assign_2(&BSFaceGenBaseMorphExtraData_sTag, str);
     BSFixedString_dtor(buffer);
 }

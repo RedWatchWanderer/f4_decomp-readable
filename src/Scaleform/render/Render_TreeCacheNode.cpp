@@ -3549,11 +3549,6 @@ void TreeCacheNode::UpdateInsertIntoParent(TreeCacheNode* pparent,
 }   // namespace ns_Scaleform_Render_TreeCacheNode_UpdateInsertIntoParent
 
 // @f4 0x1423638c0  Scaleform/render/Render_TreeCacheNode.cpp:1517
-extern unsigned char str_Null_pRoot_in_p_p_node[];
-extern unsigned char str_Null_pRoot_in_p_p_node_at_chain_loop_d[];
-extern unsigned char str_Frame_d_Null_NextPattern_after_p_count_d[];
-extern unsigned char str_SourceNode_p_parent_p[];
-extern unsigned char str_p_Depth_d[];
 extern int BundlePatternFrameId;
 __int64 printf_2(__int64, __int64, __int64);
 __int64 printf_2(__int64, __int64, __int64, int);
@@ -3576,7 +3571,7 @@ void Scaleform_Render_VerifyPattern(__int64 obj)
             ptr2 = *(__int64*)(ptr + 0x38);
             ptr3 = ptr;
             if (*(__int64*)(ptr2 + 0x18) == 0) {
-                ptr4 = printf_2((__int64)str_Null_pRoot_in_p_p_node, ptr, ptr2);
+                ptr4 = printf_2((__int64)"Null pRoot in %p - %p node\n", ptr, ptr2);
             }
             ptr5 = ptr + 8;
             value2 = 0;
@@ -3584,7 +3579,7 @@ void Scaleform_Render_VerifyPattern(__int64 obj)
                 do {
                     ptr4 = *(__int64*)(ptr3 + 0x38);
                     if (*(__int64*)(ptr4 + 0x18) == 0) {
-                        ptr4 = printf_2((__int64)str_Null_pRoot_in_p_p_node_at_chain_loop_d, ptr, *(__int64*)(ptr + 0x38), (int)(unsigned int)value2);
+                        ptr4 = printf_2((__int64)"Null pRoot in %p - %p node - at chain loop %d\n", ptr, *(__int64*)(ptr + 0x38), (int)(unsigned int)value2);
                     }
                     ptr3 = *(__int64*)ptr5;
                     value2 = (unsigned int)value2 + 1;
@@ -3593,12 +3588,12 @@ void Scaleform_Render_VerifyPattern(__int64 obj)
             }
             if (ptr != *(__int64*)(obj + 8)) {
                 if (*(__int64*)ptr == 0) {
-                    printf_2((__int64)str_Frame_d_Null_NextPattern_after_p_count_d, (int)(unsigned int)BundlePatternFrameId, ptr, (int)index);
+                    printf_2((__int64)"Frame %d: Null NextPattern after %p, count = %d\n", (int)(unsigned int)BundlePatternFrameId, ptr, (int)index);
                     ptr6 = *(__int64*)(ptr2 + 0x30);
-                    ptr4 = printf_2((__int64)str_SourceNode_p_parent_p, ptr2, ptr6);
+                    ptr4 = printf_2((__int64)"SourceNode = %p, parent = %p\n", ptr2, ptr6);
                     if (ptr6 != 0) {
                         do {
-                            ptr4 = printf_2((__int64)str_p_Depth_d, ptr6, (int)(unsigned int)*(unsigned short*)(ptr6 + 0x48));
+                            ptr4 = printf_2((__int64)"%p Depth = %d\n", ptr6, (int)(unsigned int)*(unsigned short*)(ptr6 + 0x48));
                             ptr6 = *(__int64*)(ptr6 + 0x30);
                         } while (ptr6 != 0);
                     }

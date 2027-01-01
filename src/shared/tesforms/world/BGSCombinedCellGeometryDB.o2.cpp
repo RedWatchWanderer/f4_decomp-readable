@@ -294,14 +294,13 @@ struct Thread
     void Start(unsigned __int64 auiArg1);
 };
 
-extern char str_UnpackTrishapeThread[];
 void BSThread_Initialize(Thread*, unsigned int, void*);
 void BSThread_SetThreadPriority(Thread*, unsigned int);
 
 void Thread::Start(unsigned __int64 auiArg1)
 {
 	pData = auiArg1;
-	BSThread_Initialize(this, BSThread::SS_64K, str_UnpackTrishapeThread);
+	BSThread_Initialize(this, BSThread::SS_64K, "UnpackTrishapeThread");
 	BSThread_SetThreadPriority(this, 0);
 }
 

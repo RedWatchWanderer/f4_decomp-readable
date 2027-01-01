@@ -147,7 +147,6 @@ unsigned int hclVolumeConstraint_spuElfsSupported(const hclVolumeConstraint*)
 // @f4 0x141f90e10  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintCpu.cpp:57
 namespace ns_hclVolumeConstraint_apply {
 extern unsigned long hkMonitorStream_m_instance; // Monitor stream TLS slot.
-extern const char str_Et[]; // Monitor stream timer-end command.
 
 class hkMonitorStream
 {
@@ -247,7 +246,7 @@ void hclVolumeConstraint::apply(hclSimClothInstance* simClothInstance, const hcl
         _calculateFrameRotation(data->m_frame, data->m_previousRotation, simClothInstance->getParticlePositions());
         _applyForcesCpu(data->m_frame, simClothInstance->getParticlePositions(), hkSimdFloat32::convert(_mm_set1_ps(constraintStiffness)));
 
-        monitor->addTimer(str_Et);
+        monitor->addTimer("Et");
     }
 }
 }   // namespace ns_hclVolumeConstraint_apply

@@ -229,8 +229,6 @@ extern void (*hkpLinearParametricCurveTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkpLinearParametricCurveTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkpLinearParametricCurveTypeInfo_m_vtable;
 extern unsigned __int64 hkpLinearParametricCurveTypeInfo_m_size;
-extern char str_hkpLinearParametricCurve[];
-extern char str_hkpLinearParametricCurve_2[];
 void* getVtablehkpLinearParametricCurve();
 void finishLoadedObjecthkpLinearParametricCurve();
 void cleanupLoadedObjecthkpLinearParametricCurve();
@@ -238,8 +236,8 @@ void cleanupLoadedObjecthkpLinearParametricCurve();
 void init_hkpLinearParametricCurveTypeInfo()
 {
 	void* pResult = getVtablehkpLinearParametricCurve();
-	hkpLinearParametricCurveTypeInfo = str_hkpLinearParametricCurve;
-	hkpLinearParametricCurveTypeInfo_m_scopedName = str_hkpLinearParametricCurve_2;
+	hkpLinearParametricCurveTypeInfo = "hkpLinearParametricCurve";
+	hkpLinearParametricCurveTypeInfo_m_scopedName = "!hkpLinearParametricCurve";
 	hkpLinearParametricCurveTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpLinearParametricCurve;
 	hkpLinearParametricCurveTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpLinearParametricCurve;
 	hkpLinearParametricCurveTypeInfo_m_vtable = pResult;

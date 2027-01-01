@@ -219,7 +219,6 @@ int ExamineConfirmClosure::operator()(const ExamineComponent& aComponent) const 
 
 // @f4 0x140b15a70  game/interface/menus/ExamineConfirmMenu.cpp:155
 namespace ns_ExamineConfirmMenu_lambda_fb438109_operator_call {
-extern const char str_empty[];
 
 class TESFullName
 {
@@ -462,7 +461,7 @@ BSContainer::ForEachResult lambda_fb438109b76026087756d29d044119a2::operator()(c
     if (apForm->IsBoundObject())
     {
         Scaleform::GFx::Value args[5];
-        args[0] = str_empty;
+        args[0] = "";
         args[1] = 1u;
         args[2] = TESFullName::GetFullName(apForm);
         args[3] = aNeeded;

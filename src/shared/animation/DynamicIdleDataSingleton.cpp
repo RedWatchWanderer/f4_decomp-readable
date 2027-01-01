@@ -147,7 +147,6 @@ class TESObjectREFRDynamicIdleView : public TESObjectREFR
 public:
 };
 
-extern const char str_empty[];
 class FixedLengthMemoryManagementPol
 {
 public:
@@ -159,7 +158,7 @@ class BSStringT : public Pol
 {
 public:
     bool Set(const CharType* apString, unsigned long long auiLength);
-    operator const char*() const { return pString ? pString : str_empty; }
+    operator const char*() const { return pString ? pString : ""; }
     BSStringT& operator=(const CharType* path) {
         Set(path, 0);
         return *this;
@@ -2558,7 +2557,6 @@ template <class T> struct Table {
   }
 };
 
-extern const char str_empty[], str_hkx[];
 extern const char *BSFixedString_QString(const BSFixedString *) throw();
 extern unsigned BSFixedString_QLength(const BSFixedString *) throw();
 extern BSFixedString *BSFixedString_ctor_char(BSFixedString *, const char *) throw();
@@ -2577,7 +2575,7 @@ public:
   unsigned Length() const {
     return usLen == 0xffff ? static_cast<unsigned>(strlen(pString)) : usLen;
   }
-  const C *c_str() const { return pString ? pString : str_empty; }
+  const C *c_str() const { return pString ? pString : ""; }
   bool Set(const C *, size_t);
   BSStringT &operator+=(const C *);
 };
@@ -2643,7 +2641,7 @@ bool DynamicIdleDataSingletonHelper::GetWildcardFilePath(
            WildCard::Match(BSFixedString_QString(&file.Filename), wildcardNoExt.c_str(),
                            0))) {
         BSStaticStringT<260> rpathWithExt(BSFixedString_QString(&file.FilePath));
-        rpathWithExt += str_hkx;
+        rpathWithExt += ".hkx";
         BSFixedString path;
         BSFixedString *added = BSFixedString_ctor_char(&path, rpathWithExt.c_str());
         arAnimPathListA.Add(static_cast<BSFixedString &&>(*added));

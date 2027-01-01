@@ -45,7 +45,6 @@ public:
 };
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern "C" const char str_empty[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 extern "C" int atexit(void (*)());
 
@@ -105,7 +104,7 @@ void NiLookAtInterpolator::CopyMembers(NiLookAtInterpolator* pkDest, NiCloningPr
     pkDest->m_pkLookAt = m_pkLookAt;
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString_ctor_char(str_empty);
+        BSFixedString_QEmptyString_empty.BSFixedString_ctor_char("");
         atexit(&atexit_BSFixedString_QEmptyString_empty);
     }
     pkDest->name.BSFixedString_operator_assign(BSFixedString_QEmptyString_empty);

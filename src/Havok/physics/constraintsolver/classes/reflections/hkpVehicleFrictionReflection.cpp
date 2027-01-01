@@ -235,8 +235,6 @@ extern void (*hkpVehicleFrictionDescriptionTypeInfo_m_finishLoadedObjectFunction
 extern void (*hkpVehicleFrictionDescriptionTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkpVehicleFrictionDescriptionTypeInfo_m_vtable;
 extern unsigned __int64 hkpVehicleFrictionDescriptionTypeInfo_m_size;
-extern char str_hkpVehicleFrictionDescription[];
-extern char str_hkpVehicleFrictionDescription_2[];
 void* getVtablehkpVehicleFrictionDescription();
 void finishLoadedObjecthkpVehicleFrictionDescription();
 void cleanupLoadedObjecthkpVehicleFrictionDescription();
@@ -244,8 +242,8 @@ void cleanupLoadedObjecthkpVehicleFrictionDescription();
 void init_hkpVehicleFrictionDescriptionTypeInfo()
 {
 	void* pResult = getVtablehkpVehicleFrictionDescription();
-	hkpVehicleFrictionDescriptionTypeInfo = str_hkpVehicleFrictionDescription;
-	hkpVehicleFrictionDescriptionTypeInfo_m_scopedName = str_hkpVehicleFrictionDescription_2;
+	hkpVehicleFrictionDescriptionTypeInfo = "hkpVehicleFrictionDescription";
+	hkpVehicleFrictionDescriptionTypeInfo_m_scopedName = "!hkpVehicleFrictionDescription";
 	hkpVehicleFrictionDescriptionTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpVehicleFrictionDescription;
 	hkpVehicleFrictionDescriptionTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpVehicleFrictionDescription;
 	hkpVehicleFrictionDescriptionTypeInfo_m_vtable = pResult;

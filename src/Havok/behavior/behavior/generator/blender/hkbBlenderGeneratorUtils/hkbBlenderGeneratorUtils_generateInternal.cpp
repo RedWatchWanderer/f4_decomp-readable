@@ -12,7 +12,6 @@
 
 class hkMonitorStream;
 extern "C" hkThreadLocalData<hkMonitorStream*> hkMonitorStream_m_instance;
-extern "C" const char str_Trying_to_mix_deprecated_and_current_add[];
 extern int hkError_messageWarning(int id, const char* description, const char* file, int line);
 
 // The SDK's monitor stream and timer macros (hkMonitorStream.h, hkMonitorStream.inl)
@@ -468,7 +467,7 @@ void hkbBlenderGeneratorUtils::generateInternal(const hkbBlenderGenerator& gen,
                 {
                     char assertBuf[512];
                     hkErrStream ostr(assertBuf, sizeof(assertBuf));
-                    ostr << str_Trying_to_mix_deprecated_and_current_add;
+                    ostr << "Trying to mix deprecated and current additive animations in blend, this is not supported. Older assets must be re-exported.";
                     hkError_messageWarning(0xabe00007, assertBuf, "Generator\\Blender\\hkbBlenderGeneratorUtils.cpp", 162);
                 }
                 blendTypeMask |= activeChildrenOutput[i]->getPoseAdditiveFlag();
@@ -480,7 +479,7 @@ void hkbBlenderGeneratorUtils::generateInternal(const hkbBlenderGenerator& gen,
                 {
                     char assertBuf[512];
                     hkErrStream ostr(assertBuf, sizeof(assertBuf));
-                    ostr << str_Trying_to_mix_deprecated_and_current_add;
+                    ostr << "Trying to mix deprecated and current additive animations in blend, this is not supported. Older assets must be re-exported.";
                     hkError_messageWarning(0xabe00007, assertBuf, "Generator\\Blender\\hkbBlenderGeneratorUtils.cpp", 181);
                 }
                 blendTypeMask |= Output::TRACK_FLAG_ADDITIVE_POSE;

@@ -96,7 +96,6 @@ private:
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 
 // src: PC_PDB_2019 0x1401e6f70
@@ -110,7 +109,7 @@ const BSFixedString& TESRace::GetEquipSlotNode(BGSEquipIndex aEquipIndex) const
     if (!(initialized & 1))
     {
         BSFixedString_QEmptyString_local_static_guard = initialized | 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         std::atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;

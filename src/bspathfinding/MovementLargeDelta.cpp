@@ -221,8 +221,6 @@ uint8_t MovementLargeDelta_SetToStateFromUInt32(uint32_t auiID, uint32_t *arToSt
 // @f4 0x1424f3830  bspathfinding/MovementLargeDelta.cpp:326
 namespace ns_MovementLargeDelta_GenerateIdleSelectionString_CurrentState {
 extern "C" unsigned char __ImageBase[];
-extern const char str_empty[];
-extern const char str_empty_15[];
 
 int BSsprintf(char*, unsigned long long, const char*, ...);
 
@@ -245,8 +243,8 @@ void MovementLargeDelta::GenerateIdleSelectionString(const CurrentState& arFromS
 
     bool bfromSpeedNotZero = arFromState.eFromSpeed != ::MovementLargeDelta::STANDING;
     BSsprintf(apBuffer, auiMaxBufferSize, "%s%s%s", speedNames[arFromState.eFromSpeed],
-              bfromSpeedNotZero ? str_empty_15 : str_empty,
-              bfromSpeedNotZero ? directionNames[arFromState.eFromDirection] : str_empty);
+              bfromSpeedNotZero ? "_" : "",
+              bfromSpeedNotZero ? directionNames[arFromState.eFromDirection] : "");
 }
 }   // namespace ns_MovementLargeDelta_GenerateIdleSelectionString_CurrentState
 

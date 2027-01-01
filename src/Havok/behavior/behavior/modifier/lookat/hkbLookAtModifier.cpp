@@ -251,9 +251,6 @@ struct hkbLookAtModifier
     int16_t m_neckIndex;
 };
 
-extern char str_headIndex[];
-extern char str_neckIndex[];
-extern char str_You_must_specify_both_the_head_and_the_n;
 
 void* hkbVariableBindingSet_findBindingByMemberPath(void* object, const char* name);
 void hkStringPtr_operator_assign_char(void* target, void* data);
@@ -263,14 +260,14 @@ bool hkbLookAtModifier_isValid(const hkbLookAtModifier* object, const hkbCharact
     void* lookup = object->m_variableBindingSet;
 
     bool head = (object->m_headIndex >= 0) ||
-                (lookup != 0 && hkbVariableBindingSet_findBindingByMemberPath(lookup, str_headIndex) != 0);
+                (lookup != 0 && hkbVariableBindingSet_findBindingByMemberPath(lookup, "headIndex") != 0);
 
     bool neck = (object->m_neckIndex >= 0) ||
-                (lookup != 0 && hkbVariableBindingSet_findBindingByMemberPath(lookup, str_neckIndex) != 0);
+                (lookup != 0 && hkbVariableBindingSet_findBindingByMemberPath(lookup, "neckIndex") != 0);
 
     if (head + neck < 2)
     {
-        hkStringPtr_operator_assign_char(errorString, &str_You_must_specify_both_the_head_and_the_n);
+        hkStringPtr_operator_assign_char(errorString, "You must specify both the head and the neck bone.");
         return false;
     }
     return true;
@@ -301,7 +298,6 @@ void hkbLookAtModifier_cloneNode(uint64_t self)
 namespace ns_hkbLookAtModifier_modify {
 class hkbLookAtModifier;
 extern uint32_t hkMonitorStream_m_instance;
-extern uint8_t str_Et;
 
 void hkbLookAtModifierUtils_modifyInternal(void* first, void* second, void* third, float factor);
 
@@ -351,7 +347,7 @@ void hkbLookAtModifier_modify(hkbLookAtModifier* first, const hkbContext& contex
     hkbLookAtModifierUtils_modifyInternal(first, context.m_character->m_setup_m_pntr->m_animationSkeleton_m_pntr, inOut, 0.0f);
 
     buffer = (ProfileBuffer*)TlsGetValue(hkMonitorStream_m_instance);
-    PushProfile(buffer, &str_Et);
+    PushProfile(buffer, "Et");
 }
 }   // namespace ns_hkbLookAtModifier_modify
 

@@ -13,7 +13,6 @@ extern "C" void hkbBehaviorGraph_generate_bool(void* a, void* b, void* c, uint8_
 extern "C" int hkJobQueue_finishJobAndGetNextJob(void* a, void* b, void* c, uint32_t d);
 
 extern "C" uint32_t hkMonitorStream_m_instance;
-extern "C" const char str_lt[];
 
 struct TlsSlot {
     uint8_t unk00[8];
@@ -68,7 +67,7 @@ extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* jobQueue,
     TlsSlot* tls3 = static_cast<TlsSlot*>(TlsGetValue(hkMonitorStream_m_instance));
     uint8_t* rcx2 = tls3->cursor;
     if (rcx2 < tls3->limit) {
-        *reinterpret_cast<const char**>(rcx2) = str_lt;
+        *reinterpret_cast<const char**>(rcx2) = "lt";
         uint64_t tsc = __rdtsc();
         *reinterpret_cast<uint32_t*>(rcx2 + 8) = static_cast<uint32_t>(tsc);
         tls3->cursor = rcx2 + 0x10;
@@ -166,7 +165,6 @@ int hkbCpuBehaviorJob_processUpdateCharacterJob(CharacterJobQueue* jobQueue, Job
 #pragma push_macro("TIMER_LIST")
 namespace ns_hkbCpuBehaviorJob_initNodeSetup {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[], str_lt[];
 class hkMonitorStream {
 public:
   struct TimerCommand {
@@ -302,7 +300,7 @@ void hkbCpuBehaviorJob::initNodeSetup(hkbGenerateNodesJobNodeSetup &nodeSetup, h
   case 4: {
     TIMER_INTERN("TthkbClipGenerator")
     initAttributes(job, data.m_behaviorGraph);
-    TIMER_INTERN(str_Et)
+    TIMER_INTERN("Et")
     break;
   }
   case 6: {
@@ -324,17 +322,17 @@ void hkbCpuBehaviorJob::initNodeSetup(hkbGenerateNodesJobNodeSetup &nodeSetup, h
         infos[i].m_modifierType = modifier->m_nodeType;
       }
     }
-    TIMER_INTERN(str_lt)
+    TIMER_INTERN("lt")
     break;
   }
   case 7: {
     TIMER_INTERN("TthkbReferencePoseGenerator")
     initAttributes(job, data.m_behaviorGraph);
-    TIMER_INTERN(str_Et)
+    TIMER_INTERN("Et")
     break;
   }
   }
-  TIMER_INTERN(str_Et)
+  TIMER_INTERN("Et")
 }
 }   // namespace ns_hkbCpuBehaviorJob_initNodeSetup
 #pragma pop_macro("TIMER_INTERN")

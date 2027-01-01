@@ -207,9 +207,6 @@ struct Object2
     unsigned char m248;
 };
 
-extern char str_Possible_causes_Fingerprint_signature_al[];
-extern char str_Possible_causes_Invalid_or_missing_X_Acc[];
-extern char str_Possible_causes_Empty_or_malformed_JSON_2[];
 
 const char* bnet_BaseHttpRequest_GetAdditionalInfo(AddFingerprintRequest*, int, void*);
 
@@ -219,16 +216,16 @@ const char* bnet_VerifyFingerprintRequest_GetAdditionalInfo(AddFingerprintReques
     switch (apArg2)
     {
     case 0x190:
-        return str_Possible_causes_Empty_or_malformed_JSON_2;
+        return "Possible causes:\n    - Empty or malformed JSON request body\n    - Otp not present in JSON request body\n    - Otp not valid\n";
     case 0x191:
-        return str_Possible_causes_Invalid_or_missing_X_Acc;
+        return "Possible causes:\n    - Invalid or missing X-Access-API-Key header\n";
     case 0x199:
         is199 = true;
         break;
     }
     if (is199)
     {
-        return str_Possible_causes_Fingerprint_signature_al;
+        return "Possible causes:\n    - Fingerprint signature already added to the account\n";
     }
     if (apArg1->m22648 != 0)
     {

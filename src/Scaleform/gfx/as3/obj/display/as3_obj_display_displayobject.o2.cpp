@@ -63,29 +63,21 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_StageAlign_ctor(StageAlign* apArg
 
 // @f4 0x142247ed0  Scaleform/gfx/as3/obj/display/as3_obj_display_stagealign.cpp:43
 namespace ns_Scaleform_GFx_AS3_Classes_fl_display_StageAlign_ctor {
-extern uint8_t str_L[];
-extern uint8_t str_R[];
-extern uint8_t str_B[];
-extern uint8_t str_T[];
-extern uint8_t str_TR[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_StageAlign_vftable[];
-extern uint8_t str_BL[];
-extern uint8_t str_BR[];
-extern uint8_t str_TL[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
 uint64_t * Scaleform_GFx_AS3_Classes_fl_display_StageAlign_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_StageAlign_vftable);
-  self[10] = reinterpret_cast<uint64_t>(str_B);
-  self[0xb] = reinterpret_cast<uint64_t>(str_BL);
-  self[0xc] = reinterpret_cast<uint64_t>(str_BR);
-  self[0xd] = reinterpret_cast<uint64_t>(str_L);
-  self[0xe] = reinterpret_cast<uint64_t>(str_R);
-  self[0xf] = reinterpret_cast<uint64_t>(str_T);
-  self[0x10] = reinterpret_cast<uint64_t>(str_TL);
-  self[0x11] = reinterpret_cast<uint64_t>(str_TR);
+  self[10] = reinterpret_cast<uint64_t>("B");
+  self[0xb] = reinterpret_cast<uint64_t>("BL");
+  self[0xc] = reinterpret_cast<uint64_t>("BR");
+  self[0xd] = reinterpret_cast<uint64_t>("L");
+  self[0xe] = reinterpret_cast<uint64_t>("R");
+  self[0xf] = reinterpret_cast<uint64_t>("T");
+  self[0x10] = reinterpret_cast<uint64_t>("TL");
+  self[0x11] = reinterpret_cast<uint64_t>("TR");
   return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_display_StageAlign_ctor
@@ -149,18 +141,15 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_StageQuality_ctor(StageQuality* a
 // @f4 0x142248000  Scaleform/gfx/as3/obj/display/as3_obj_display_stagequality.cpp:39
 namespace ns_Scaleform_GFx_AS3_Classes_fl_display_StageQuality_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_StageQuality_vftable[];
-extern uint8_t str_best[];
-extern uint8_t str_high[];
-extern uint8_t str_low[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
 uint64_t * Scaleform_GFx_AS3_Classes_fl_display_StageQuality_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_StageQuality_vftable);
-  self[10] = reinterpret_cast<uint64_t>(str_best);
-  self[0xb] = reinterpret_cast<uint64_t>(str_high);
-  self[0xc] = reinterpret_cast<uint64_t>(str_low);
+  self[10] = reinterpret_cast<uint64_t>("best");
+  self[0xb] = reinterpret_cast<uint64_t>("high");
+  self[0xc] = reinterpret_cast<uint64_t>("low");
   self[0xd] = (uint64_t)"medium";
   return self;
 }
@@ -9820,7 +9809,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_StageScaleMode_scalar_deleting_dtor(v
 
 // @f4 0x14224ef30  Scaleform/gfx/as3/obj/display/as3_obj_display_simplebutton.cpp:242
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_AS3Constructor {
-extern "C" const char str_flash_display_DisplayObject[];  // "flash.display.DisplayObject"
 
 // Type layouts from the project's symbol data; offsets are the ones the code reads.
 struct VMAppDomain;
@@ -9874,28 +9862,28 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_AS3Construct
 {
     AvmButton* hitButton = nullptr;
 
-    if (argc >= 1 && Scaleform_GFx_AS3_VM_IsOfType(thisPtr->pTraits->pVM, argv[0], str_flash_display_DisplayObject, thisPtr->pTraits->pVM->CurrentDomain))
+    if (argc >= 1 && Scaleform_GFx_AS3_VM_IsOfType(thisPtr->pTraits->pVM, argv[0], "flash.display.DisplayObject", thisPtr->pTraits->pVM->CurrentDomain))
     {
         DisplayObject* state = argv[0].pState->pLower;
         DisplayObject* displayObject = thisPtr->pDispObj;
         Scaleform_GFx_AS3_AvmButton_SetUpStateObject(displayObject == nullptr ? nullptr : (AvmButton*)((char*)displayObject + (unsigned __int64)displayObject->AvmObjOffset * 4), state);
     }
 
-    if (argc >= 2 && Scaleform_GFx_AS3_VM_IsOfType(thisPtr->pTraits->pVM, argv[1], str_flash_display_DisplayObject, thisPtr->pTraits->pVM->CurrentDomain))
+    if (argc >= 2 && Scaleform_GFx_AS3_VM_IsOfType(thisPtr->pTraits->pVM, argv[1], "flash.display.DisplayObject", thisPtr->pTraits->pVM->CurrentDomain))
     {
         DisplayObject* state = argv[1].pState->pLower;
         DisplayObject* displayObject = thisPtr->pDispObj;
         Scaleform_GFx_AS3_AvmButton_SetOverStateObject(displayObject == nullptr ? nullptr : (AvmButton*)((char*)displayObject + (unsigned __int64)displayObject->AvmObjOffset * 4), state);
     }
 
-    if (argc >= 3 && Scaleform_GFx_AS3_VM_IsOfType(thisPtr->pTraits->pVM, argv[2], str_flash_display_DisplayObject, thisPtr->pTraits->pVM->CurrentDomain))
+    if (argc >= 3 && Scaleform_GFx_AS3_VM_IsOfType(thisPtr->pTraits->pVM, argv[2], "flash.display.DisplayObject", thisPtr->pTraits->pVM->CurrentDomain))
     {
         DisplayObject* state = argv[2].pState->pLower;
         DisplayObject* displayObject = thisPtr->pDispObj;
         Scaleform_GFx_AS3_AvmButton_SetDownStateObject(displayObject == nullptr ? nullptr : (AvmButton*)((char*)displayObject + (unsigned __int64)displayObject->AvmObjOffset * 4), state);
     }
 
-    if (argc >= 4 && Scaleform_GFx_AS3_VM_IsOfType(thisPtr->pTraits->pVM, argv[3], str_flash_display_DisplayObject, thisPtr->pTraits->pVM->CurrentDomain))
+    if (argc >= 4 && Scaleform_GFx_AS3_VM_IsOfType(thisPtr->pTraits->pVM, argv[3], "flash.display.DisplayObject", thisPtr->pTraits->pVM->CurrentDomain))
     {
         DisplayObject* state = argv[3].pState->pLower;
         DisplayObject* displayObject = thisPtr->pDispObj;
@@ -10354,7 +10342,6 @@ struct StackObj30
     __int64 m8; // +0x8
 };
 
-extern unsigned char str_flash_display_Scene[];
 void* Scaleform_GFx_AS3_VM_GetClass(void*, void*, void*);
 void* Scaleform_GFx_AS3_ASVM_constructInstance(void*, void*, void*, int, __int64);
 void* Scaleform_RefCountNTSImpl_Release(void*);
@@ -10365,7 +10352,7 @@ void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_CreateFakeScene(Object* a
     Object2* value = apArg1->m28;
     tmp.m8 = 0x13;
     Object3* value2 = value->m80;
-    tmp.m0 = str_flash_display_Scene;
+    tmp.m0 = "flash.display.Scene";
     void* result = Scaleform_GFx_AS3_VM_GetClass(value2, &tmp, value2->m1a0);
     apArg2->m0 = 0;
     Scaleform_GFx_AS3_ASVM_constructInstance(value2, apArg2, result, 0, 0);

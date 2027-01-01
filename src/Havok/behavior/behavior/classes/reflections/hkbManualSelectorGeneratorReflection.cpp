@@ -83,8 +83,6 @@ extern void (*hkbManualSelectorGeneratorTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hkbManualSelectorGeneratorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbManualSelectorGeneratorTypeInfo_m_vtable;
 extern unsigned __int64 hkbManualSelectorGeneratorTypeInfo_m_size;
-extern char str_hkbManualSelectorGenerator[];
-extern char str_hkbManualSelectorGenerator_2[];
 void* getVtablehkbManualSelectorGenerator();
 void finishLoadedObjecthkbManualSelectorGenerator();
 void cleanupLoadedObjecthkbManualSelectorGenerator();
@@ -92,8 +90,8 @@ void cleanupLoadedObjecthkbManualSelectorGenerator();
 void init_hkbManualSelectorGeneratorTypeInfo()
 {
 	void* pResult = getVtablehkbManualSelectorGenerator();
-	hkbManualSelectorGeneratorTypeInfo = str_hkbManualSelectorGenerator;
-	hkbManualSelectorGeneratorTypeInfo_m_scopedName = str_hkbManualSelectorGenerator_2;
+	hkbManualSelectorGeneratorTypeInfo = "hkbManualSelectorGenerator";
+	hkbManualSelectorGeneratorTypeInfo_m_scopedName = "!hkbManualSelectorGenerator";
 	hkbManualSelectorGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbManualSelectorGenerator;
 	hkbManualSelectorGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbManualSelectorGenerator;
 	hkbManualSelectorGeneratorTypeInfo_m_vtable = pResult;

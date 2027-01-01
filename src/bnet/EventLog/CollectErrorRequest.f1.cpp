@@ -3,10 +3,6 @@
 #include <type_traits>
 
 // @f4 0x14260b1f0
-extern const char str_error[];          // "error"
-extern const char str_product_id[];          // "product_id"
-extern const char str_application_json[];          // "application/json"
-extern const unsigned char str_empty[]; // request options handed to the HTTP request base // CollectErrorRequest vftable
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);        // deallocator
 
 void bnet_BaseHttpRequest_AddBNETKey(void* request);
@@ -152,17 +148,17 @@ public:
 CollectErrorRequest::CollectErrorRequest(GlobalInfo& globalInfo, unsigned __int64 productId,
                                          char* platform, char* error,
                                          Callback<bnet_std::void_t, HttpResponseInfo>& callback)
-    : HttpRequest(14, &globalInfo, str_empty, 1, &callback, false)
+    : HttpRequest(14, &globalInfo, "", 1, &callback, false)
 {
 
 
     bnet_BaseHttpRequest_AddBNETKey(this);
-    bnet_BaseHttpRequest_AddContentType(this, str_application_json);
+    bnet_BaseHttpRequest_AddContentType(this, "application/json");
 
     bnet_impl_JsonBuilder_ObjectBegin(&writer);
     if (productId)
-        bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(&writer, str_product_id, productId);
-    bnet_impl_JsonBuilder_AddKeyValue_char(&writer, str_error, error);
+        bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(&writer, "product_id", productId);
+    bnet_impl_JsonBuilder_AddKeyValue_char(&writer, "error", error);
     bnet_impl_JsonBuilder_ObjectEnd(&writer);
 
     requestBody.Set(_impl::bnet_EventLog_CollectErrorRequest_BuildUrl(

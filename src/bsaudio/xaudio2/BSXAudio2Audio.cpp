@@ -2134,9 +2134,6 @@ void BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_DestructItems()
 
 // @f4 0x141af3840  bsaudio/xaudio2/BSXAudio2Audio.cpp:659
 namespace ns_BSXAudio2Graph_GetDeviceInfo {
-extern const char str_empty[];
-extern const char str_Index_u_Name_ls_Channels_hu_ChannelMask[];
-extern const char str_Selected_device_u[];
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* output, const char* text, uint32_t flags);
 void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(void* output, const char* text);
@@ -2184,7 +2181,7 @@ struct BSXAudio2Graph
 
 void BSXAudio2Graph::GetDeviceInfo(void* arInfoString)
 {
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arInfoString, str_empty, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(arInfoString, "", 0);
 
     DeviceInfo testDetails;
     char clocalBufA[0x400];
@@ -2203,7 +2200,7 @@ void BSXAudio2Graph::GetDeviceInfo(void* arInfoString)
         if (selected == -1 && (testDetails.data.flagBits & 8))
             selected = (int)ui;
 
-        FormatTextBuffer(clocalBufA, 0x400, str_Index_u_Name_ls_Channels_hu_ChannelMask, ui, testDetails.data.name,
+        FormatTextBuffer(clocalBufA, 0x400, "Index %u: Name: %ls, Channels: %hu, ChannelMask: 0x%X, SampleRate: %u, BitRate: %hu, Role: 0x%X\n", ui, testDetails.data.name,
                          testDetails.data.unk206, testDetails.data.unk218, testDetails.data.unk208,
                          testDetails.data.unk212, testDetails.data.flags);
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(arInfoString, clocalBufA);
@@ -2212,7 +2209,7 @@ void BSXAudio2Graph::GetDeviceInfo(void* arInfoString)
     if (selected == -1)
         selected = 0;
 
-    FormatTextBuffer(clocalBufA, 0x400, str_Selected_device_u, selected);
+    FormatTextBuffer(clocalBufA, 0x400, "Selected device: %u", selected);
     BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(arInfoString, clocalBufA);
 }
 }   // namespace ns_BSXAudio2Graph_GetDeviceInfo

@@ -793,12 +793,11 @@ void NiQuaternionInterpolator_Update_bool(void)
 
 // @f4 0x142af1b60  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:21
 extern unsigned char NiQuaternionInterpolator_ms_RTTI[];  // NiKeyBasedInterpolator::ms_RTTI
-extern const char str_NiQuaternionInterpolator[];     // "NiQuaternionInterpolator"
 extern unsigned char NiKeyBasedInterpolator_ms_RTTI[];  // NiQuaternionInterpolator::ms_RTTI
 
 void *NiRTTI_ctor(void *thisPtr, const char *name, void *parentRTTI);
 
 void *init_NiQuaternionInterpolator_ms_RTTI(void)
 {
-    return NiRTTI_ctor(NiQuaternionInterpolator_ms_RTTI, str_NiQuaternionInterpolator, NiKeyBasedInterpolator_ms_RTTI);
+    return NiRTTI_ctor(NiQuaternionInterpolator_ms_RTTI, "NiQuaternionInterpolator", NiKeyBasedInterpolator_ms_RTTI);
 }

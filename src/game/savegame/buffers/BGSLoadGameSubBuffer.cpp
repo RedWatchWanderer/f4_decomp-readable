@@ -94,7 +94,6 @@ extern "C" void TESObjectREFR_LoadAnimation(void* self, void* buf);
 extern "C" void SaveGameWarning_char(const char* fmt, const char* name, uint32_t id);
 extern "C" void BGSLoadGameBuffer_dtor(void* self);
 extern "C" uint8_t BGSLoadFormBuffer_vftable[];
-extern "C" const char str_Form_s_08X_with_queued_havok_data_is_not[];
 
 struct BGSLoadFormBuffer {
     void* vtable;
@@ -115,7 +114,7 @@ extern "C" void BGSLoadGameSubBuffer_LoadAnimation(BGSLoadGameSubBuffer* self, T
     } else {
         uint32_t id = apForm->iFormID;
         const char* name = apForm->GetFormEditorID();
-        SaveGameWarning_char(str_Form_s_08X_with_queued_havok_data_is_not, name, id);
+        SaveGameWarning_char("Form '%s' %08X with queued havok data is not a reference", name, id);
     }
     BGSLoadGameBuffer_dtor(&lfb);
 }
@@ -124,7 +123,6 @@ extern "C" void BGSLoadGameSubBuffer_LoadAnimation(BGSLoadGameSubBuffer* self, T
 // @f4 0x140d07420  game/savegame/buffers/BGSLoadGameSubBuffer.cpp:79
 namespace ns_BGSLoadGameSubBuffer_LoadHavokData {
 extern uint8_t BGSLoadFormBuffer_vftable;
-extern const char str_Form_s_08X_with_queued_havok_data_is_not;
 
 struct LOADED_REF_DATA
 {
@@ -217,7 +215,7 @@ void BGSLoadGameSubBuffer::LoadHavokData(TESForm* apForm)
     {
         uint32_t formId = apForm->iFormID;
         const char* name = apForm->vptr->unk1d0(apForm);
-        SaveGameWarning_char(&str_Form_s_08X_with_queued_havok_data_is_not, name, formId);
+        SaveGameWarning_char("Form '%s' %08X with queued havok data is not a reference", name, formId);
     }
 
     BGSLoadGameBuffer_dtor(&lfb);
@@ -316,7 +314,6 @@ void BGSLoadGameSubBuffer_CopyBuffer(void* self, void* buffer);
 bool BGSSaveLoadManager_GetMinorVersion(void* mgr);
 void SaveGameWarning_char(void* log, const char* name, uint32_t id);
 extern void* pSaveLoadManager;
-extern char str_Form_s_08X_passed_to_BGSLoadGameSubBuffe;
 
 void BGSLoadGameSubBuffer::BGSLoadGameSubBuffer_SaveAnimation(TESForm* apForm)
 {
@@ -338,14 +335,13 @@ void BGSLoadGameSubBuffer::BGSLoadGameSubBuffer_SaveAnimation(TESForm* apForm)
     else
     {
         uint32_t id = apForm->iFormID;
-        SaveGameWarning_char(&str_Form_s_08X_passed_to_BGSLoadGameSubBuffe, apForm->GetFormEditorID(), id);
+        SaveGameWarning_char("Form '%s' %08X passed to BGSLoadGameSubBuffer::SaveAnimation() is not a reference", apForm->GetFormEditorID(), id);
     }
 }
 }   // namespace ns_BGSLoadGameSubBuffer_SaveAnimation
 
 // @f4 0x140d075d0  game/savegame/buffers/BGSLoadGameSubBuffer.cpp:148
 namespace ns_BGSLoadGameSubBuffer_SaveHavokData {
-extern unsigned char str_Form_s_08X_passed_to_BGSLoadGameSubBuffe_2[];
 extern unsigned char pSaveLoadManager[];
 void TESObjectREFR_SaveHavokData(__int64, __int64);
 void SaveGameWarning_char(__int64, __int64, int);
@@ -384,7 +380,7 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, __int64 apForm)
         BGSSaveGameBuffer_dtor((__int64)&saveFormBuffer);
     } else {
         value7 = *(int *)&((fields::TESForm *)apForm)->iFormID;
-        SaveGameWarning_char((__int64)str_Form_s_08X_passed_to_BGSLoadGameSubBuffe_2, (__int64)((TESForm *)apForm)->GetFormEditorID(), value7);
+        SaveGameWarning_char((__int64)"Form '%s' %08X passed to BGSLoadGameSubBuffer::SaveHavokData() is not a reference", (__int64)((TESForm *)apForm)->GetFormEditorID(), value7);
     }
 }
 }   // namespace ns_BGSLoadGameSubBuffer_SaveHavokData

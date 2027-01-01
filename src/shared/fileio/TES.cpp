@@ -3594,7 +3594,6 @@ struct NiPoint3
 };
 
 extern uint32_t BGSLocalizedString_QEmptyString_local_static_guard;
-extern char str_empty[];
 extern uint8_t BGSLocalizedString_QEmptyString_empty[];
 extern uintptr_t atexit_BGSLocalizedString_QEmptyString_empty;
 void BGSLocalizedString_ctor_char(void*, void*);
@@ -3616,7 +3615,7 @@ const void* TES::TES_GetMapNameForLocation(const NiPoint3& arWorldLoc, TESWorldS
         return TESWorldSpace_GetMapNameForLocation(space, arWorldLoc);
     if (!(BGSLocalizedString_QEmptyString_local_static_guard & 1)) {
         BGSLocalizedString_QEmptyString_local_static_guard |= 1;
-        BGSLocalizedString_ctor_char(BGSLocalizedString_QEmptyString_empty, str_empty);
+        BGSLocalizedString_ctor_char(BGSLocalizedString_QEmptyString_empty, "");
         atexit((void (*)())&atexit_BGSLocalizedString_QEmptyString_empty);
     }
     return BGSLocalizedString_QEmptyString_empty;
@@ -5418,8 +5417,6 @@ int BSsprintf(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
 extern ShadowSceneNode* BSShaderManager_St;     // BSShaderManager::St.pShadowSceneNode
 extern const NiRTTI BSMultiBoundAABB_ms_RTTI;         // BSMultiBoundAABB::ms_RTTI
-extern const char str_Room_p[];         // "Room : %p"
-extern const char str_RoomT_p[];         // "RoomT : %p"
 
 // src: PC_PDB_2019 0x1400fe870
 void TES::AddMultiBoundsToDebugLines(BSCullingProcess* apCullingProcess)
@@ -5452,12 +5449,12 @@ void TES::AddMultiBoundsToDebugLines(BSCullingProcess* apCullingProcess)
         BSMultiBoundRoom* pRoom = pPortalGraph->lMultiBoundRoomList[i];
         if (pRoom != nullptr)
         {
-            BSsprintf(pnodename, 0xFF, str_Room_p, pRoom);
+            BSsprintf(pnodename, 0xFF, "Room : %p", pRoom);
 
             BSMultiBoundShape* pShape = pRoom->spMultiBound->spShape;
             if (pShape != nullptr && pShape->IsKindOf(&BSMultiBoundAABB_ms_RTTI))
             {
-                BSsprintf(pnodename, 0xFF, str_RoomT_p, pRoom);
+                BSsprintf(pnodename, 0xFF, "RoomT : %p", pRoom);
                 for (NiTListItem<BSPortal*>* pPortalItem = pRoom->kPortalList.m_pkHead; pPortalItem != nullptr; pPortalItem = pPortalItem->m_pkNext)
                 {
                 }
@@ -6705,7 +6702,6 @@ struct TES
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern UnkLoadQueue* BSTSingletonSDMBase_pinstanceS_BGSAutoWater;
 extern uint8_t TESWaterSystem_bUseWater_uValue_str;
-extern const char str_empty[];
 
 TESObjectCELL* TESWorldSpace_LoadCell(TESWorldSpace* worldSpace, int32_t cellX, int32_t cellY);
 void* TESDataHandler_GetCellFromCellCoord(void* factory, int32_t cellX, int32_t cellY, void* worldSpace, bool create);
@@ -6772,7 +6768,7 @@ void TES::LoadGridCell(int32_t aiGridX, int32_t aiGridY, int32_t aiCellX, int32_
     int32_t cellGridY = TESObjectCELL_GetDataY(pcell);
     int32_t cellGridX = TESObjectCELL_GetDataX(pcell);
     char pmessage[260];
-    BSsprintf_char_uint64(pmessage, sizeof(pmessage), "Loading cell...%s (%i, %i) (%08X)", str_empty,
+    BSsprintf_char_uint64(pmessage, sizeof(pmessage), "Loading cell...%s (%i, %i) (%08X)", "",
                   cellGridX, cellGridY, formID);
     GridCellArray_Set_TESObjectCELL(pGridCellA, aiGridX, aiGridY, pcell);
     GridCellArray_AttachToWorld(pGridCellA, pObjRoot, aiGridX, aiGridY);

@@ -9814,22 +9814,20 @@ struct TextFieldEx : LabelStyleBase {
 
 extern void Scaleform_GFx_AS3_Class_ctor(TextFieldEx* self);
 extern char Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_vftable[];
-extern char str_fit[];
-extern char str_top[];
 
 TextFieldEx* Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_ctor(TextFieldEx* self)
 {
     Scaleform_GFx_AS3_Class_ctor(self);
     self->vtable = Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_vftable;
     self->vAlign0 = "none";
-    self->unitA0 = str_top;
+    self->unitA0 = "top";
     self->hAlign0 = "center";
     self->vAlign1 = "bottom";
     self->autoSize0 = "none";
     self->fitMode = "shrink";
-    self->handler = str_fit;
+    self->handler = "fit";
     self->autoSize1 = "none";
-    self->unitA1 = str_top;
+    self->unitA1 = "top";
     self->hAlign1 = "center";
     self->vAlign2 = "bottom";
     return self;
@@ -18575,10 +18573,6 @@ void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* handler, StringHolder* messag
 void Scaleform_GFx_ASStringNode_ReleaseNode(StringNode* node);
 void Scaleform_GFx_ASString_operator_assign_char(void* result, const char* name);
 
-extern const char str_top[];
-extern const char str_none[];
-extern const char str_center[];
-extern const char str_bottom[];
 
 void TextFieldEx::getVerticalAlign(void* result, TextField* textField)
 {
@@ -18596,16 +18590,16 @@ void TextFieldEx::getVerticalAlign(void* result, TextField* textField)
     switch ((textField->pDispObj->format->flags >> 2) & 3)
     {
     case 1:
-        Scaleform_GFx_ASString_operator_assign_char(result, str_top);
+        Scaleform_GFx_ASString_operator_assign_char(result, "top");
         break;
     case 2:
-        Scaleform_GFx_ASString_operator_assign_char(result, str_bottom);
+        Scaleform_GFx_ASString_operator_assign_char(result, "bottom");
         break;
     case 3:
-        Scaleform_GFx_ASString_operator_assign_char(result, str_center);
+        Scaleform_GFx_ASString_operator_assign_char(result, "center");
         break;
     default:
-        Scaleform_GFx_ASString_operator_assign_char(result, str_none);
+        Scaleform_GFx_ASString_operator_assign_char(result, "none");
         break;
     }
 }
@@ -18665,7 +18659,6 @@ void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* handler, StringHolder* messag
 void Scaleform_GFx_ASStringNode_ReleaseNode(StringNode* node);
 void Scaleform_GFx_ASString_operator_assign_char(void* result, const char* name);
 
-extern const char str_top[];
 
 void TextFieldEx::getVerticalAutoSize(void* result, TextField* textField)
 {
@@ -18689,7 +18682,7 @@ void TextFieldEx::getVerticalAutoSize(void* result, TextField* textField)
     switch ((format->flags >> 2) & 3)
     {
     case 1:
-        Scaleform_GFx_ASString_operator_assign_char(result, str_top);
+        Scaleform_GFx_ASString_operator_assign_char(result, "top");
         break;
     case 2:
         Scaleform_GFx_ASString_operator_assign_char(result, "bottom");

@@ -765,7 +765,6 @@ extern "C" void* GameScript_ObjectBindPolicy_PostBindObject(ObjectBindPolicy* se
 
 // @f4 0x14131d100  game/script/BGSGameScriptObjectBindPolicy.cpp:954
 namespace ns_GameScript_ObjectBindPolicy_ReadExtraInfo {
-extern const char str_Extra_bind_data_version_too_old_Must_be[];
 
 // BSScript::IObjectHandlePolicy  // src: PDB 1.10.155
 struct IObjectHandlePolicy
@@ -892,35 +891,35 @@ void GameScript_ObjectBindPolicy_ReadExtraInfo(ObjectBindPolicy *aThis, unsigned
             GameScript_ObjectBindPolicy_ReadAliases(aThis, akHandleReaderWriter, ausHandleVersion, akStorage);
         }
         else
-            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, str_Extra_bind_data_version_too_old_Must_be, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", 2);
     }
     else if (fragmentKind == 'O')
     {
         if (akStorage->Read(1, &version) == 0 && version >= 2)
             GameScript_ObjectBindPolicy_ReadTopicInfoFragmentExtraInfo(aThis, uiformID, version, akHandleReaderWriter, ausHandleVersion, akStorage);
         else
-            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, str_Extra_bind_data_version_too_old_Must_be, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", 2);
     }
     else if (fragmentKind == '~')
     {
         if (akStorage->Read(1, &version) == 0 && version >= 2)
             GameScript_ObjectBindPolicy_ReadSceneFragmentExtraInfo(aThis, uiformID, version, akHandleReaderWriter, ausHandleVersion, akStorage);
         else
-            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, str_Extra_bind_data_version_too_old_Must_be, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", 2);
     }
     else if (fragmentKind == 'R')
     {
         if (akStorage->Read(1, &version) == 0 && version >= 2)
             GameScript_ObjectBindPolicy_ReadPackageFragmentExtraInfo(aThis, uiformID, version, akHandleReaderWriter, ausHandleVersion, akStorage);
         else
-            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, str_Extra_bind_data_version_too_old_Must_be, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", 2);
     }
     else if (fragmentKind == '_')
     {
         if (akStorage->Read(1, &version) == 0 && version >= 2)
             GameScript_ObjectBindPolicy_ReadPerkFragmentExtraInfo(aThis, uiformID, version, akHandleReaderWriter, ausHandleVersion, akStorage);
         else
-            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, str_Extra_bind_data_version_too_old_Must_be, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", 2);
     }
     else if (fragmentKind == '7')
     {
@@ -1490,7 +1489,6 @@ void FormatScriptArrayCreationBindingError(ScriptDiagnosticContext* context, voi
 // @f4 0x141320710  game/script/BGSGameScriptObjectBindPolicy.cpp:333
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_172af002_operator_call {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
-extern const char str_s_s_on_script_s_attached_to_s_cannot_be[];
 
 class BSFixedString
 {
@@ -1615,7 +1613,7 @@ void Owner::BGSGameScriptObjectBindPolicy_lambda_172af002_operator_call(BSFixedS
     const char* b = BSFixedString_QString(entry->inner + 0x10);
     const char* c = BSFixedString_QString(name);
     char smsg[0x200];
-    FormatTextBuffer(smsg, 0x200, str_s_s_on_script_s_attached_to_s_cannot_be, *extra, c, b, a);
+    FormatTextBuffer(smsg, 0x200, "%s %s on script %s attached to %s cannot be bound because var type property values are unsupported in plugins", *extra, c, b, a);
     *arsError = smsg;
     BSFixedString_dtor(&sobjAttachedToString);
 }
@@ -1623,7 +1621,6 @@ void Owner::BGSGameScriptObjectBindPolicy_lambda_172af002_operator_call(BSFixedS
 
 // @f4 0x141320820  game/script/BGSGameScriptObjectBindPolicy.cpp:378
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_033381a3_operator_call {
-extern uint8_t str_s_s_on_script_s_attached_to_s_cannot_be_2[];
 void BSFixedString_ctor(uint64_t);
 uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1646,7 +1643,7 @@ void BGSGameScriptObjectBindPolicy_lambda_033381a3_operator_call(uint64_t *self,
   string2 = BSFixedString_QString((uint64_t)(auStackX_8));
   string3 = BSFixedString_QString((uint64_t)(*(int64_t *)(self[1] + 8) + 0x10));
   string4 = BSFixedString_QString((uint64_t)(self[3]));
-  BSsprintf_char_uint64((uint64_t)(smsg),(uint64_t)(0x200),(uint64_t)(str_s_s_on_script_s_attached_to_s_cannot_be_2),(uint64_t)(*(uint64_t *)self[2]),(uint64_t)(string4),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
+  BSsprintf_char_uint64((uint64_t)(smsg),(uint64_t)(0x200),(uint64_t)("%s %s on script %s attached to %s cannot be bound because an object of type %s could not be created"),(uint64_t)(*(uint64_t *)self[2]),(uint64_t)(string4),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
   BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(smsg));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   return;
@@ -1655,7 +1652,6 @@ void BGSGameScriptObjectBindPolicy_lambda_033381a3_operator_call(uint64_t *self,
 
 // @f4 0x141320940  game/script/BGSGameScriptObjectBindPolicy.cpp:395
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_d261d8e3_operator_call {
-extern uint8_t str_s_s_on_script_s_attached_to_s_cannot_be_3[];
 void BSFixedString_ctor(uint64_t);
 uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1681,7 +1677,7 @@ void BGSGameScriptObjectBindPolicy_lambda_d261d8e3_operator_call(uint64_t *self,
   string2 = BSFixedString_QString((uint64_t)(auStackX_8));
   string3 = BSFixedString_QString((uint64_t)(*(int64_t *)(self[2] + 8) + 0x10));
   string4 = BSFixedString_QString((uint64_t)(self[4]));
-  BSsprintf_char_uint64((uint64_t)(smsg),(uint64_t)(0x200),(uint64_t)(str_s_s_on_script_s_attached_to_s_cannot_be_3),(uint64_t)(*(uint64_t *)self[3]),(uint64_t)(string4),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
+  BSsprintf_char_uint64((uint64_t)(smsg),(uint64_t)(0x200),(uint64_t)("%s %s on script %s attached to %s cannot be bound because %s is not the right type"),(uint64_t)(*(uint64_t *)self[3]),(uint64_t)(string4),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
   BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(smsg));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   BSFixedString_dtor((uint64_t)(sobjToBindString));
@@ -7392,7 +7388,6 @@ public:
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;  // initialization guard bits
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char str_empty[];
 void atexit_BSFixedString_QEmptyString_empty_address();
 int atexit_atonexit(void (*function)());
 
@@ -7413,7 +7408,7 @@ BSFixedString* NamedEntry::GetName(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (name.data == BSFixedString_QEmptyString_empty.data)
@@ -7474,7 +7469,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_172af002_GetErrorMsg(Cached
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_83812416_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -7487,7 +7481,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_83812416_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -7501,7 +7495,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_83812416_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9ca7a24b_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -7514,7 +7507,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_9ca7a24b_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -7528,7 +7521,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_9ca7a24b_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ba40e40a_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -7541,7 +7533,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ba40e40a_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -7555,7 +7547,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ba40e40a_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cf21a741_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -7568,7 +7559,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_cf21a741_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -7618,7 +7609,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_d261d8e3_GetErrorMsg(Cached
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ed07b502_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -7631,7 +7621,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ed07b502_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -8900,7 +8890,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptObjectBindPolicy()
 
 // @f4 0x142ad34b0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptObjectBindPolicy {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptObjectBindPolicy[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -8908,7 +8897,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptObjectBindPolicy();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptObjectBindPolicy()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptObjectBindPolicy, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptObjectBindPolicy, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptObjectBindPolicy);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptObjectBindPolicy
@@ -8947,7 +8936,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptObjectBindPolicy()
 
 // @f4 0x142ad3540  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptObjectBindPolicy {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptObjectBindPolicy[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -8955,7 +8943,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptObjectB
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptObjectBindPolicy()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptObjectBindPolicy, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptObjectBindPolicy, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptObjectBindPolicy);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptObjectBindPolicy

@@ -155,12 +155,6 @@ struct StringBuilder;
 StringBuilder* hkOstream_operator_shl_char_2(StringBuilder* builder, const char* text);
 StringBuilder* hkOstream_operator_shl_int(StringBuilder* builder, uint32_t value);
 
-extern char str_empty_6[];
-extern char str_int[];
-extern char str_empty_4[];
-extern char str_empty_21[];
-extern char str_empty_44[];
-extern char str_empty_45[];
 
 struct Type {
     int32_t m_subType;
@@ -179,7 +173,7 @@ void hkTypeManager_Type_asText_2(Type* cur, StringBuilder* stream)
     do {
         switch (cur->m_subType) {
         case 0:
-            hkOstream_operator_shl_char_2(stream, str_empty_6);
+            hkOstream_operator_shl_char_2(stream, "!");
             break;
         case 1:
             hkOstream_operator_shl_char_2(stream, "void");
@@ -191,7 +185,7 @@ void hkTypeManager_Type_asText_2(Type* cur, StringBuilder* stream)
             hkOstream_operator_shl_char_2(stream, "real");
             break;
         case 4:
-            hkOstream_operator_shl_char_2(stream, str_int);
+            hkOstream_operator_shl_char_2(stream, "int");
             break;
         case 5:
             hkOstream_operator_shl_char_2(stream, "cstring");
@@ -207,13 +201,13 @@ void hkTypeManager_Type_asText_2(Type* cur, StringBuilder* stream)
             break;
         }
         case 7:
-            hkOstream_operator_shl_char_2(stream, str_empty_4);
+            hkOstream_operator_shl_char_2(stream, "*");
             break;
         case 8:
-            hkOstream_operator_shl_char_2(stream, str_empty_21);
+            hkOstream_operator_shl_char_2(stream, "[]");
             break;
         case 9:
-            hkOstream_operator_shl_char_2(hkOstream_operator_shl_int(hkOstream_operator_shl_char_2(stream, str_empty_44), cur->value), str_empty_45);
+            hkOstream_operator_shl_char_2(hkOstream_operator_shl_int(hkOstream_operator_shl_char_2(stream, "{"), cur->value), "}");
             break;
         }
         cur = cur->m_parent;
@@ -1224,18 +1218,6 @@ struct Type
 
 struct Builder;
 
-extern const char str_empty_6;
-extern const char str_v;
-extern const char str_b;
-extern const char str_r;
-extern const char str_i_2;
-extern const char str_s_6;
-extern const char str_C;
-extern const char str_empty_32;
-extern const char str_empty_4;
-extern const char str_empty_21;
-extern const char str_empty_44;
-extern const char str_empty_45;
 
 Builder* hkOstream_operator_shl_char_2(Builder* builder, const char* text);
 Builder* hkOstream_operator_shl_int(Builder* builder, uint32_t value);
@@ -1252,43 +1234,43 @@ void hkTypeManager_appendTypeExpression(Type* node, Builder* stream)
         switch (node->type)
         {
         case 0:
-            hkOstream_operator_shl_char_2(stream, &str_empty_6);
+            hkOstream_operator_shl_char_2(stream, "!");
             break;
         case 1:
-            hkOstream_operator_shl_char_2(stream, &str_v);
+            hkOstream_operator_shl_char_2(stream, "v");
             break;
         case 2:
-            hkOstream_operator_shl_char_2(stream, &str_b);
+            hkOstream_operator_shl_char_2(stream, "b");
             break;
         case 3:
-            hkOstream_operator_shl_char_2(stream, &str_r);
+            hkOstream_operator_shl_char_2(stream, "r");
             break;
         case 4:
-            hkOstream_operator_shl_char_2(stream, &str_i_2);
+            hkOstream_operator_shl_char_2(stream, "i");
             break;
         case 5:
-            hkOstream_operator_shl_char_2(stream, &str_s_6);
+            hkOstream_operator_shl_char_2(stream, "s");
             break;
         case 6:
         {
             const char* name = hkTypeManager_Type_getTypeName(node);
-            Builder* result = hkOstream_operator_shl_char_2(stream, &str_C);
+            Builder* result = hkOstream_operator_shl_char_2(stream, "C");
             result = hkOstream_operator_shl_char_2(result, name);
-            hkOstream_operator_shl_char_2(result, &str_empty_32);
+            hkOstream_operator_shl_char_2(result, ";");
             break;
         }
         case 7:
-            hkOstream_operator_shl_char_2(stream, &str_empty_4);
+            hkOstream_operator_shl_char_2(stream, "*");
             break;
         case 8:
-            hkOstream_operator_shl_char_2(stream, &str_empty_21);
+            hkOstream_operator_shl_char_2(stream, "[]");
             break;
         case 9:
         {
             uint32_t value = hkTypeManager_Type_getTupleSize((LocalNode*)node);
-            Builder* result = hkOstream_operator_shl_char_2(stream, &str_empty_44);
+            Builder* result = hkOstream_operator_shl_char_2(stream, "{");
             result = hkOstream_operator_shl_int(result, value);
-            hkOstream_operator_shl_char_2(result, &str_empty_45);
+            hkOstream_operator_shl_char_2(result, "}");
             break;
         }
         }

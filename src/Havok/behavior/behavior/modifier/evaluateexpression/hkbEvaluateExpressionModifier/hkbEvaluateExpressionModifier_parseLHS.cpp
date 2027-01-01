@@ -18,7 +18,6 @@ class hkbEvaluateExpressionModifier {
                        const hkbContext *,
                        const hkStringMap<int, hkContainerHeapAllocator> *);
 };
-extern const char str_empty_12[], str_assignmentStr_is_missing[];
 // src: PC_PDB_2019 0x141ed17c0
 bool hkbEvaluateExpressionModifier::parseLHS(
     hkStringBuf &expression, hkStringBuf &errorStr, int &assignmentEventIndex,
@@ -40,7 +39,7 @@ bool hkbEvaluateExpressionModifier::parseLHS(
       if (assignmentEventIndex == -1) {
         errorStr += "Invalid event name: ";
         errorStr += assignmentStr.cString();
-        errorStr += str_empty_12;
+        errorStr += "\n";
         ok = false;
       }
     }
@@ -57,12 +56,12 @@ bool hkbEvaluateExpressionModifier::parseLHS(
       else {
         errorStr += "Invalid variable name: ";
         errorStr += assignmentStr.cString();
-        errorStr += str_empty_12;
+        errorStr += "\n";
         ok = false;
       }
     }
   } else if (!context && !varNameToIdMap) {
-    errorStr += str_assignmentStr_is_missing;
+    errorStr += "assignmentStr = is missing\n";
     ok = false;
   }
   return ok;

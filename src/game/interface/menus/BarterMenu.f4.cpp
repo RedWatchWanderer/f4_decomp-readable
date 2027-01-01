@@ -1255,9 +1255,7 @@ public:
 // The message menu manager.  src: PC_PDB_2019 (MessageMenuManager* pinstanceS)
 extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 // The title of the box (empty).  src: reasoned
-extern const char str_empty[];
 // The confirm button.  src: reasoned ("$OK")
-extern const char str_OK[];
 
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {
@@ -1307,8 +1305,8 @@ void BarterMenu::ConfirmInvestment()
         if (caps) {
             char message[0x104];
             FormatTextBuffer(message, 0x104, sInvestConfirm.uValue.str, caps);
-            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create(str_empty, message, new nsBarterMenu::ConfirmInvestmentCallback(this, caps),
-                kWarning_Barter, str_OK, "$Cancel", 0, 0, false);
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", message, new nsBarterMenu::ConfirmInvestmentCallback(this, caps),
+                kWarning_Barter, "$OK", "$Cancel", 0, 0, false);
             SetMessageBoxMode(true);
         }
     }

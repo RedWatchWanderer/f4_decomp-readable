@@ -254,8 +254,6 @@ extern void (*hknpVehicleDefaultEngineTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hknpVehicleDefaultEngineTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpVehicleDefaultEngineTypeInfo_m_vtable;
 extern unsigned __int64 hknpVehicleDefaultEngineTypeInfo_m_size;
-extern char str_hknpVehicleDefaultEngine[];
-extern char str_hknpVehicleDefaultEngine_2[];
 void* getVtablehknpVehicleDefaultEngine();
 void finishLoadedObjecthknpVehicleDefaultEngine();
 void cleanupLoadedObjecthknpVehicleDefaultEngine();
@@ -263,8 +261,8 @@ void cleanupLoadedObjecthknpVehicleDefaultEngine();
 void init_hknpVehicleDefaultEngineTypeInfo()
 {
 	void* pResult = getVtablehknpVehicleDefaultEngine();
-	hknpVehicleDefaultEngineTypeInfo = str_hknpVehicleDefaultEngine;
-	hknpVehicleDefaultEngineTypeInfo_m_scopedName = str_hknpVehicleDefaultEngine_2;
+	hknpVehicleDefaultEngineTypeInfo = "hknpVehicleDefaultEngine";
+	hknpVehicleDefaultEngineTypeInfo_m_scopedName = "!hknpVehicleDefaultEngine";
 	hknpVehicleDefaultEngineTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpVehicleDefaultEngine;
 	hknpVehicleDefaultEngineTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpVehicleDefaultEngine;
 	hknpVehicleDefaultEngineTypeInfo_m_vtable = pResult;

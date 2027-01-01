@@ -1574,7 +1574,6 @@ public:
 };
 
 extern IOManager* pIOManager_2;
-extern const char str_esp[];
 extern const char* sLocalMasterPath_uValue_str;
 
 // Helper, WithOps and Ext suffixes, RefSlot names and obstacle functor names are ours.
@@ -1712,8 +1711,8 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
     tes->CancelMasterFileLoads();
     char szFileName[260];
     BSstrcpy(szFileName, sizeof(szFileName), apPluginName);
-    if (!strstr(szFileName, str_esp))
-        BSstrcat(szFileName, sizeof(szFileName), str_esp);
+    if (!strstr(szFileName, ".esp"))
+        BSstrcat(szFileName, sizeof(szFileName), ".esp");
 
     tes->ForEachLoadedCell(ObstacleRemover());
     NavMeshObstacleManager::QInstance()->ForceUpdateAllObstacles();

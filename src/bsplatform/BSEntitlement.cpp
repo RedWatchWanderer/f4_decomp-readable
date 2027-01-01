@@ -948,11 +948,10 @@ void std_vector_unsigned_int64_bnet_impl_StdAllocator_unsigned_int64_reserve(Vec
 // @f4 0x1425f89d0
 // src: reasoned name
 
-extern unsigned char str_bad_weak_ptr[];
 
 void* std_bad_weak_ptr_what()
 {
-    return str_bad_weak_ptr;
+    return "bad_weak_ptr";
 }
 
 // @f4 0x1425f89e0
@@ -1129,14 +1128,13 @@ public:
 };
 }
 
-extern const char str_empty;
 
 template <typename T, int Size, typename Policy>
 BSStringT<T, Size, Policy>::BSStringT()
 {
     m_data = 0;
     *(uint32_t*)&m_dataLen = 0;
-    Set(&str_empty, 0);
+    Set("", 0);
 }
 
 // src: PC_PDB_2019 0x1426066a0
@@ -1170,7 +1168,6 @@ struct Item {
     uint32_t mode;
 };
 
-extern const char str_empty[];
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* dst, const char* src, int flags);
 
@@ -1188,8 +1185,8 @@ void BSEntitlement::SetEntitlement(const Item* arItem)
 {
     *(uint64_t*)&a = 0;
     eStatus = 3;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(first, str_empty, 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(second, str_empty, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(first, "", 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(second, "", 0);
     a = arItem->a;
     b = arItem->b;
     switch (arItem->mode) {
@@ -1230,7 +1227,6 @@ public:
     char storage[16];
 };
 
-extern "C" char str_empty[];
 
 // The object holds two 32-bit descriptors at +0/+4, a tag at +8 and two
 // strings at +0x10/+0x20.
@@ -1250,8 +1246,8 @@ bool BSEntitlement::Clear()
     iEntitlementId = 0;
     iMappingId = 0;
     eStatus = 3;
-    first.Set(str_empty, 0);
-    return second.Set(str_empty, 0);
+    first.Set("", 0);
+    return second.Set("", 0);
 }
 }   // namespace ns_BSPlatform_BSEntitlement_Clear
 
@@ -3793,7 +3789,6 @@ tail:
 namespace ns_std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_reserve {
 uint64_t std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_Reallocate();
 
-extern unsigned char str_vector_T_too_long[];
 
 uint64_t std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_reserve(uint64_t arg1, uint64_t arg2)
 {
@@ -3801,7 +3796,7 @@ uint64_t std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_reserve(u
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
     if (!((value1 - value2) >= arg2)) {
         if (!(arg2 <= 0xffffffffffffffffULL)) {
-            std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(str_vector_T_too_long)));
+            std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("vector<T> too long")));
         }
         return std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_Reallocate();
     }
@@ -7571,7 +7566,6 @@ void VectorBuffer::std_vector_push_back_FixedString_32(const Elem_bnet_impl_deta
 // @f4 0x142632ee0
 uint64_t std_vector_Reallocate_FixedString_32();
 
-extern unsigned char str_vector_T_too_long[];
 
 uint64_t std_vector_reserve_FixedString(uint64_t arg1, uint64_t arg2)
 {
@@ -7579,7 +7573,7 @@ uint64_t std_vector_reserve_FixedString(uint64_t arg1, uint64_t arg2)
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
     if (!(static_cast<uint64_t>((static_cast<int64_t>((value1 - value2)) >> 6)) >= arg2)) {
         if (!(arg2 <= 0x3ffffffffffffffULL)) {
-            std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(str_vector_T_too_long)));
+            std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("vector<T> too long")));
         }
         return std_vector_Reallocate_FixedString_32();
     }
@@ -9730,8 +9724,6 @@ void __fastcall LocalFn(sha256_state* md) {
 // @f4 0x142641e00
 namespace ns_sha1_init {
 extern "C" void crypt_argchk(const char* msg, const char* file, int line);
-extern "C" const char str_src_hashes_sha1_c[];
-extern "C" const char str_md_NULL[];
 
 struct Sha1Ctx {
     uint64_t count;
@@ -9742,7 +9734,7 @@ struct Sha1Ctx {
 extern "C" void sha1_init(Sha1Ctx* md)
 {
     if (md == nullptr) {
-        crypt_argchk(str_md_NULL, str_src_hashes_sha1_c, 0xa7);
+        crypt_argchk("md != NULL", "src\\hashes\\sha1.c", 0xa7);
     }
     md->state[0] = 0x67452301U;
     md->state[1] = 0xefcdab89U;

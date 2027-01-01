@@ -114,7 +114,6 @@ struct BSTValueEventSink {
 class HUDRadiationMeter;
 void HUDComponentBase_SetDisplayWarningColor(HUDRadiationMeter*, bool);
 void BSGFxDisplayObject_SetText(DisplayTarget*, const char*);
-extern const char str_empty_11[], str_RadsNumber_tf[], str_RADS_tf[], str_RadsIcon_mc[], str_RADS[];
 
 class HUDRadiationMeter : public HUDMeterBase { // src: named vtables
 public:
@@ -135,16 +134,16 @@ private:
 
 HUDRadiationMeter::HUDRadiationMeter(const GFxValue& arFlashObject, void* apMemberName)
     : HUDMeterBase(arFlashObject, apMemberName),
-      radiationValue(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_RadsNumber_tf)),
-      radiationLabel(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_RADS_tf)),
-      radiationIcon(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_RadsIcon_mc)),
+      radiationValue(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "RadsNumber_tf")),
+      radiationLabel(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "RADS_tf")),
+      radiationIcon(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "RadsIcon_mc")),
       currentValue(0), displayState(0) {
     HUDComponentBase_SetDisplayWarningColor(this, true);
     children.Add(&radiationValue);
     children.Add(&radiationLabel);
     children.Add(&radiationIcon);
-    BSGFxDisplayObject_SetText(&radiationLabel, str_RADS);
-    BSGFxDisplayObject_SetText(&radiationValue, str_empty_11);
+    BSGFxDisplayObject_SetText(&radiationLabel, "$RADS");
+    BSGFxDisplayObject_SetText(&radiationValue, " ");
 }
 }   // namespace ns_HUDRadiationMeter_ctor
 

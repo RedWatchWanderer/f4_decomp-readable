@@ -2,15 +2,13 @@
 #include "f4_common.h"
 
 // @f4 0x141b61c30  bssystem/BSBTar.cpp:331
-extern const char str_empty[];
-extern const char str_s_11[];
 class FixedStringBuffer260 {
 public:
   char storage[260];
   char *text;
   unsigned length;
   FixedStringBuffer260() : text(0), length(0) {}
-  const char *c_str() const { return text ? text : str_empty; }
+  const char *c_str() const { return text ? text : ""; }
 };
 extern int FormatFixedString260(FixedStringBuffer260 *, const char *, ...);
 
@@ -91,7 +89,7 @@ BTar::Result BTar::Extract(const BSStorage &aSource, const char *apDestinationFo
       folderWithSlash = apDestinationFolder;
     else {
       FixedStringBuffer260 folderBuffer;
-      FormatFixedString260(&folderBuffer, str_s_11, apDestinationFolder);
+      FormatFixedString260(&folderBuffer, "%s/", apDestinationFolder);
       folderWithSlash = folderBuffer.c_str();
     }
   }

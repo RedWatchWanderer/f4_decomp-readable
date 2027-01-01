@@ -479,9 +479,6 @@ bool AddNamedEntry(void* registry, const char* const* name, NamedEntry* entry)
 
 // @f4 0x141b978c0  gamebryo/corelibs/nimain/NiObjectNET.cpp:177
 namespace ns_NiObjectNET_AddExtraData {
-extern const unsigned char str_empty[];
-extern const char str_ED_03u[];  // "ED%03u"
-extern const char str_ExtraData[];  // "ExtraData"
 
 // src: PDB 1.10.155
 const struct NiRTTI
@@ -545,14 +542,14 @@ bool NiObjectNET::AddExtraData(NiExtraData* pkExtra)
             unsigned __int16 usExtraDataSize = NiObjectNET_GetExtraDataSize(this);
             BSStaticStringT<256> tstring;
             char pcSuffix[6];
-            BSsprintf_char_uint64(pcSuffix, sizeof(pcSuffix), str_ED_03u, usExtraDataSize);
+            BSsprintf_char_uint64(pcSuffix, sizeof(pcSuffix), "ED%03u", usExtraDataSize);
 
-            const char* pcFound = strstr(pcRTTI, str_ExtraData);
+            const char* pcFound = strstr(pcRTTI, "ExtraData");
             unsigned int uiLength = (pcFound > pcRTTI) ? (unsigned int)(pcFound - pcRTTI) : 0;
             BSStringT_char_256_FixedLengthMemoryManagementPol_Set(&tstring, pcRTTI, uiLength);
             BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign(&tstring, pcSuffix);
 
-            const char* pcText = (tstring.pString != nullptr) ? tstring.pString : (const char*)str_empty;
+            const char* pcText = (tstring.pString != nullptr) ? tstring.pString : "";
             BSFixedString kName;
             void* pkName = BSFixedString_ctor_char(&kName, pcText);
             NiExtraData_SetName(pkExtra, pkName);

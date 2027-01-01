@@ -227,7 +227,6 @@ class PipboyPerksData {
 extern Actor* pPlayer_2;
 extern BSFixedString PipboyPerksData_PerkChainNameKeySC, PipboyPerksData_PerkChainRankKeySC, PipboyPerksData_PerkChainMaxRankKeySC, PipboyPerksData_PerkChainClipKeySC, PipboyPerksData_PerkChainSWFFileKeySC,
     PipboyPerksData_PerkChainPerksKeySC, PipboyPerksData_PerkChainListVisibilityKeySC, PipboyPerksData_PerkDescriptionKeySC;
-extern const char str_empty[];
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
 class ActorValueInfo;
 extern unsigned char Actor_GetPerkRank(Actor*, const BGSPerk*);
@@ -397,7 +396,7 @@ unsigned PerkVisitor::operator()(BGSPerk* apForm) const {
         PerkDescription description;
         TESDescription_GetDescription(&current->description, &description, 0);
         PipboyObject_CreateMember_BSStringT_char_1_DynamicMemoryManagementPol(&entry, PipboyPerksData_PerkDescriptionKeySC,
-                      PerkDescription(description.pString ? description.pString : str_empty));
+                      PerkDescription(description.pString ? description.pString : ""));
         appendPerk(data->PerksArray, &entry, false);
         if (current->pNextPerk)
             current = current->pNextPerk;

@@ -122,7 +122,6 @@ public:
   Stream *GetStream() { return pAltStream ? pAltStream : &ProcessInfo.stream; }
 };
 struct TagInfo;
-extern const char str_CSMTextSettings_id_d[], str_FlagType_s_GridFit_s[], str_Thinkness_f_Sharpnesss_f[];
 extern const char *gridfittypes[];
 
 // src: PC_PDB_2019 0x1422f7a60
@@ -135,10 +134,10 @@ void GFx_CSMTextSettings(LoadProcess *p, const TagInfo &tagInfo) {
   stream->ReadFloat(thickness);
   stream->ReadFloat(sharpness);
   if (stream->IsVerboseParse()) {
-    p->LogParse(str_CSMTextSettings_id_d, textId);
-    p->LogParse(str_FlagType_s_GridFit_s, useFlashType == 0 ? "System" : "Internal",
+    p->LogParse("CSMTextSettings, id = %d\n", textId);
+    p->LogParse("  FlagType = %s, GridFit = %s\n", useFlashType == 0 ? "System" : "Internal",
                 gridfittypes[gridFit]);
-    p->LogParse(str_Thinkness_f_Sharpnesss_f, thickness, sharpness);
+    p->LogParse("  Thinkness = %f, Sharpnesss = %f\n", thickness, sharpness);
   }
   ResourceHandle handle;
   if (p->pLoadData->GetResourceHandle(&handle, ResourceId(textId))) {

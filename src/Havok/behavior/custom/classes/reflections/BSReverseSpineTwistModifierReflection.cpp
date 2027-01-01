@@ -111,8 +111,6 @@ extern void (*BSReverseSpineTwistModifierTypeInfo_m_finishLoadedObjectFunction)(
 extern void (*BSReverseSpineTwistModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSReverseSpineTwistModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSReverseSpineTwistModifierTypeInfo_m_size;
-extern char str_BSReverseSpineTwistModifier[];
-extern char str_BSReverseSpineTwistModifier_2[];
 void* getVtableBSReverseSpineTwistModifier();
 void finishLoadedObjectBSReverseSpineTwistModifier();
 void cleanupLoadedObjectBSReverseSpineTwistModifier();
@@ -120,8 +118,8 @@ void cleanupLoadedObjectBSReverseSpineTwistModifier();
 void init_BSReverseSpineTwistModifierTypeInfo()
 {
 	void* pResult = getVtableBSReverseSpineTwistModifier();
-	BSReverseSpineTwistModifierTypeInfo = str_BSReverseSpineTwistModifier;
-	BSReverseSpineTwistModifierTypeInfo_m_scopedName = str_BSReverseSpineTwistModifier_2;
+	BSReverseSpineTwistModifierTypeInfo = "BSReverseSpineTwistModifier";
+	BSReverseSpineTwistModifierTypeInfo_m_scopedName = "!BSReverseSpineTwistModifier";
 	BSReverseSpineTwistModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSReverseSpineTwistModifier;
 	BSReverseSpineTwistModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSReverseSpineTwistModifier;
 	BSReverseSpineTwistModifierTypeInfo_m_vtable = pResult;

@@ -3014,8 +3014,6 @@ struct NiPointer {
     T* m_pObject; // 0x00
 };
 
-extern const char str_TritiumDot[];    // "TritiumDot"
-extern const char str_ScreenGlowEffect[];    // "ScreenGlowEffect"
 extern unsigned char NiBillboardNode_ms_RTTI[]; // NiBillboardNode::ms_RTTI
 
 extern const char* BSFixedString_QString(BSFixedString* apString);                      // BSFixedString::QString
@@ -3042,8 +3040,8 @@ __int64 __fastcall Inventory3DManager_lambda_c6c95ac0_operator_call(SceneGraphVi
             if (pRTTI == (const NiRTTI*)NiBillboardNode_ms_RTTI)
                 goto add_entry;
         }
-        if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apObject->m_kName), str_TritiumDot) == nullptr
-            && BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apObject->m_kName), str_ScreenGlowEffect) == nullptr)
+        if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apObject->m_kName), "TritiumDot") == nullptr
+            && BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apObject->m_kName), "ScreenGlowEffect") == nullptr)
             return BSVisit::Continue;
     }
 

@@ -374,7 +374,6 @@ float NiControllerSequence::GetTimeAt(const BSFixedString& kTextKey, float fCurr
 namespace ns_NiControllerSequence_PopulatePoseSequence {
 
 // the empty string literal "" the static below is built from (the terminator of another literal in the image)
-extern const char str_empty[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 void atexit_BSFixedString_QEmptyString_empty();
@@ -385,7 +384,7 @@ inline const BSFixedString& EmptyString()
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;

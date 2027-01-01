@@ -10,7 +10,6 @@ extern const char* bnet_ENDPOINT_14;
 extern const unsigned char bnet_AccountUnlinkingRequest_vftable[];
 // Releases a string's heap buffer.
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char str_application_json[];  // "application/json"
 
 struct GlobalInfo;
 
@@ -115,7 +114,7 @@ bnet::AccountUnlinkingRequest::AccountUnlinkingRequest(GlobalInfo& info, char* t
     m_vptr = bnet_AccountUnlinkingRequest_vftable;
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddContentType(this, str_application_json);
+    bnet_BaseHttpRequest_AddContentType(this, "application/json");
     bnet_BaseHttpRequest_AddUserToken_char(this, token, true);
     bnet_BaseHttpRequest_AddPlatform(this);
 }

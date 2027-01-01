@@ -246,7 +246,6 @@ extern TESObjectREFR* pPlayer_2;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern const char* sDefaultPlayerName_uValue_str;
 extern char str_empty[];
-extern char str_empty_38[];
 
 class BGSSaveLoadManager
 {
@@ -415,7 +414,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
             {
                 apSaveFileName[i] = ' ';
             }
-            else if (strchr(str_empty_38, apSaveFileName[i]) != 0)
+            else if (strchr(",\t\\/:*;=<>?|\"", apSaveFileName[i]) != 0)
             {
                 apSaveFileName[i] = apSaveFileName[i] == '"' ? '\'' : ' ';
             }

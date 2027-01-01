@@ -135,8 +135,6 @@ const void* bnet_TokenUpgradeRequest_GetAdditionalInfo(void* apArg1, int apArg2,
 }
 
 // @f4 0x1426c47c0
-extern const char str_otp[];
-extern const char str_empty[];
 
 const char* bnet_TokenUpgradeRequest_GetTokenTypeName(int32_t securityType)
 {
@@ -147,8 +145,8 @@ const char* bnet_TokenUpgradeRequest_GetTokenTypeName(int32_t securityType)
     case 2: return "security-questions";
     case 3: return "grace-period";
     case 4: return "legal-document";
-    case 5: return str_otp;
+    case 5: return "otp";
     case 6: return "undefined";
-    default: return str_empty;
+    default: return "";
     }
 }

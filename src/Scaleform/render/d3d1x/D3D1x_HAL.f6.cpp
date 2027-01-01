@@ -669,7 +669,6 @@ struct BlurFilterState {
     int BoxTCs, BaseTCs, TotalTCs, VertexAttrs;
     explicit BlurFilterState(int);
 };
-extern const char str_drawCachedFilter[];
 namespace BGSTextureUseDebug {
 void LogTextureUse(const char *, const Size<unsigned long> &);
 }
@@ -861,7 +860,7 @@ void ShaderHAL<D3D1x::ShaderManager, D3D1x::ShaderInterface>::drawCachedFilter(F
         temporaryTextures[0] = results[0];
         Size<unsigned long> size(temporaryTextures[0]->ViewRect.Width(),
                                  temporaryTextures[0]->ViewRect.Height());
-        BGSTextureUseDebug::LogTextureUse(str_drawCachedFilter, size);
+        BGSTextureUseDebug::LogTextureUse("drawCachedFilter", size);
         temporaryTextures[1].Pick(methods()->CreateTempRenderTarget(this, size, false));
         temporaryTextures[2] = results[1];
         methods()->PushRenderTarget(this, Rect<float>(float(size.Width), float(size.Height)),

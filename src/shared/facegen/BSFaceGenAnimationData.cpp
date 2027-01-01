@@ -664,22 +664,16 @@ struct BlinkStateOwner
     int32_t blinkState;
 };
 
-extern const char str_PreBlink[];
-extern const char str_BlinkDown[];
-extern const char str_BlinkUp[];
-extern const char str_NoBlink_LookingDown[];
-extern const char str_BlinkDead[];
-extern const char str_PreDead[];
 
 const char* BSFaceGenAnimationData_GetBlinkStateString(BlinkStateOwner* owner)
 {
     const char* pBlinkStateString[6];
-    pBlinkStateString[0] = str_PreBlink;
-    pBlinkStateString[1] = str_BlinkDown;
-    pBlinkStateString[2] = str_BlinkUp;
-    pBlinkStateString[3] = str_NoBlink_LookingDown;
-    pBlinkStateString[4] = str_BlinkDead;
-    pBlinkStateString[5] = str_PreDead;
+    pBlinkStateString[0] = "PreBlink";
+    pBlinkStateString[1] = "BlinkDown";
+    pBlinkStateString[2] = "BlinkUp";
+    pBlinkStateString[3] = "NoBlink_LookingDown";
+    pBlinkStateString[4] = "BlinkDead";
+    pBlinkStateString[5] = "PreDead";
     return pBlinkStateString[owner->blinkState];
 }
 

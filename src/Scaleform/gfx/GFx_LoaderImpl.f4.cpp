@@ -3939,8 +3939,6 @@ public:
 } // namespace Scaleform
 
 // Error messages: no reader for the file's format, and no image file handler registry installed.
-extern const char str_Can_t_load_image_s_appropriate_reader_is[];
-extern const char str_Image_file_handler_registry_is_not_insta[];
 
 namespace Scaleform {
 namespace GFx {
@@ -3962,14 +3960,14 @@ Render::ImageSource* LoaderImpl::LoadBuiltinImage(File* pfile, FileTypeConstants
         Render::ImageFileReader* preader = pregistry->GetReader(ff);
         if (!preader) {
             if (plog)
-                plog->LogError(str_Can_t_load_image_s_appropriate_reader_is, pfilePath);
+                plog->LogError("Can't load image %s - appropriate reader is not installed.", pfilePath);
         } else {
             Render::ImageCreateArgs args;
             args.pHeap = pimageHeap;
             pimageSource = preader->ReadImageSource(pfile, args);
         }
     } else if (plog) {
-        plog->LogError(str_Image_file_handler_registry_is_not_insta);
+        plog->LogError("Image file handler registry is not installed - can't load image data");
     }
     return pimageSource;
 }

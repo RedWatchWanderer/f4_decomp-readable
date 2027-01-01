@@ -361,13 +361,12 @@ struct IDebugText
 };
 
 
-extern char str_Navmesh_08x[];
 
 void ObstacleTaskNavMeshOperation_PrintDebugText(void*, int, IDebugText*);
 
 void ObstacleTaskData::PrintDebugText(int aLoc, IDebugText* apText)
 {
-    apText->PrintLine(aLoc, 1, str_Navmesh_08x, pInfo->NavMeshID);
+    apText->PrintLine(aLoc, 1, "Navmesh %08x:", pInfo->NavMeshID);
     unsigned int i = 0;
     if (i < Operations_iSize)
     {

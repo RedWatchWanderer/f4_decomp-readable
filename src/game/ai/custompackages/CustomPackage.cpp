@@ -162,7 +162,6 @@ struct VersionSink
     volatile unsigned int value;
 };
 
-extern unsigned char str_empty[];
 
 unsigned char TESForm_IsCreated(void*);
 void BGSPackageDataList_SaveGame(void*, void*, void*);
@@ -205,7 +204,7 @@ void CustomActorPackageData_SaveGame(char* thisPtr, BGSSaveFormBuffer* apSaveGam
     }
     else
     {
-        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, (const char*)str_empty, 0);
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, "", 0);
     }
 }
 }   // namespace ns_CustomActorPackageData_SaveGame
@@ -282,7 +281,6 @@ struct ActorPackageLoadFormBuffer
     TESPackage* pPackage;  // 0x08
 };
 
-extern const char str_Resetting_out_of_date_exec_state_data_fr[];
 
 void* LinkedNode_GetFinalValue(LinkedNode* node);
 void SaveGameWarning(const char* fmt, ...);
@@ -313,7 +311,7 @@ void CustomActorPackageData_InitLoadGame(CustomActorPackageData* self, ActorPack
             if (!((AcceptStateFn)value->vtable->fn[17])(value, self->execState))
             {
                 uint32_t formID = ppack->formID;
-                SaveGameWarning(str_Resetting_out_of_date_exec_state_data_fr,
+                SaveGameWarning("Resetting out-of-date exec state data from savegame for package '%s' (%08X).",
                                 ((GetFormNameFn)ppack->vtable->fn[58])(ppack), formID);
                 BGSProcedureTreeExecStateFactory::DestroySafe(self->execState);
                 self->execState = 0;

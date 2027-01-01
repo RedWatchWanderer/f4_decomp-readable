@@ -73,7 +73,6 @@ public:
 };
 
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-extern const char str_Cannot_SendStoryEvent_before_start_up_qu[];
 
 namespace BSScript
 {
@@ -235,7 +234,7 @@ bool latentMem_Keyword_SendStoryEventAndWait(BSScript::IVirtualMachine* apVM, un
 {
     if (!BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->IsActive())
     {
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_SendStoryEvent_before_start_up_qu), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot SendStoryEvent before start up quests have been initialized."), auiStackID, BSScript::Severity_Error);
         {
             BSScript::Variable kResult((BSScript::TypeInfo(BSScript::TypeInfo::kBool)));
             kResult.SetBool(false);

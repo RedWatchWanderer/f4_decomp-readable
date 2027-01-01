@@ -13,7 +13,6 @@ namespace ns_hknpNeighborWeldingModifier_postMeshCollideCallback {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *command;
@@ -288,7 +287,7 @@ void hknpNeighborWeldingModifier::postMeshCollideCallback(
         hknpWeldingUtil_neighborWeld(manifolds, extraDatas.begin(), sizeof(hknpManifold), numManifolds, cdBodyA, cdBodyB,
                       &leafShapeCollector, config, useMotionWelding ? &motionWeldConfig : 0);
     }
-    monitor.timer(str_Et);
+    monitor.timer("Et");
 }
 }   // namespace ns_hknpNeighborWeldingModifier_postMeshCollideCallback
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -298,8 +297,6 @@ void hknpNeighborWeldingModifier::postMeshCollideCallback(
 namespace ns_hknpMotionWeldingModifier_postMeshCollideCallback {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-extern "C" const char str_Et[];
-extern "C" const char str_TtMotionWelding[];
 extern "C" hkSimdFloat32 g_vectorfConstants_18_m128_f32_0;
 extern "C" hkVector4f g_vectorfConstants_33_m128_f32_0;
 extern "C" unsigned hkMonitorStream_m_instance;
@@ -483,7 +480,7 @@ void hknpMotionWeldingModifier::postMeshCollideCallback(const hknpSimulationThre
                                                         const hknpCdBodyBase& cdBodyB, hknpManifold* __restrict manifolds, int numManifolds)
 {
     hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
-    stream->add(str_TtMotionWelding);
+    stream->add("TtMotionWelding");
 
     hkSimdFloat32 accuracyA; accuracyA.setFromHalf(cdBodyA.m_quality->m_maxLinearAccelerationDistancePerStep);
     hkSimdFloat32 accuracyB; accuracyB.setFromHalf(cdBodyB.m_quality->m_maxLinearAccelerationDistancePerStep);
@@ -547,7 +544,7 @@ void hknpMotionWeldingModifier::postMeshCollideCallback(const hknpSimulationThre
         }
     }
 
-    stream->add(str_Et);
+    stream->add("Et");
 }
 }   // namespace ns_hknpMotionWeldingModifier_postMeshCollideCallback
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

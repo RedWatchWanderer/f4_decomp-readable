@@ -14,7 +14,6 @@
 
 // @f4 0x141f8ba60  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.cpp:20
 namespace ns_hknpFirstPersonGun_ctor {
-extern const char str_empty[];
 
 struct hkStringPtr {
     const char* string;
@@ -66,7 +65,7 @@ private:
 
 hknpFirstPersonGun::hknpFirstPersonGun() throw()
 {
-    hkStringPtr_ctor_char(&name, str_empty);
+    hkStringPtr_ctor_char(&name, "");
     type = 0x71;
     array.Init();
     extra = 0;

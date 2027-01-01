@@ -2291,14 +2291,13 @@ void hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(unsigned __int
 // @f4 0x1406357d0  shared/havok/HavokError.h:258
 uint64_t hkString_strRchr(uint64_t, int32_t);
 
-extern unsigned char str_empty_28[];
 
 void HavokError_hkGetFileBaseName(uint64_t self, uint64_t apPath)
 {
     uint64_t loopValue1 = apPath;
     uint64_t loopValue2 = static_cast<uint64_t>(0);
     for (;;) {
-        const int8_t value321 = *reinterpret_cast<const int8_t*>(loopValue2 + reinterpret_cast<uintptr_t>(str_empty_28));
+        const int8_t value321 = *reinterpret_cast<const int8_t*>(loopValue2 + reinterpret_cast<uintptr_t>("/\\"));
         const uint64_t callResult391 = hkString_strRchr(loopValue1, static_cast<int32_t>(value321));
         loopValue1 = callResult391;
         if (!(loopValue1 == 0)) {

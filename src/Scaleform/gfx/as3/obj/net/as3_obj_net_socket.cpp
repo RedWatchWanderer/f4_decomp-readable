@@ -3821,8 +3821,6 @@ extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ClassTraits::Traits
 extern "C" InstanceTraits::Traits* Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(InstanceTraits::Traits* traits, VM& vm, const ClassInfo& info);
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequestMethod_vftable[];
 extern const void* const Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_vftable[];
-extern const char str_GET[];
-extern const char str_PUT[];
 
 namespace InstanceTraits
 {
@@ -3901,11 +3899,11 @@ public:
     {
         VirtualTable = Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_vftable;
         methodDelete = "DELETE";
-        methodGet = str_GET;
+        methodGet = "GET";
         methodHead = "HEAD";
         methodOptions = "OPTIONS";
         methodPost = "POST";
-        methodPut = str_PUT;
+        methodPut = "PUT";
     }
 
 private:
@@ -11623,7 +11621,6 @@ struct URLLoader
 };
 
 extern void* Scaleform_GFx_AS3_Instances_fl_net_URLLoader_vftable;
-extern const char str_text[];
 
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(URLLoader* object);
 void Scaleform_GFx_ASString_operator_assign_char(RefCounted** slot, const char* name);
@@ -11645,7 +11642,7 @@ URLLoader* Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ctor(URLLoader* object)
     object->unk80 = ref;
     ++ref->unk18;
 
-    Scaleform_GFx_ASString_operator_assign_char(&object->unk80, str_text);
+    Scaleform_GFx_ASString_operator_assign_char(&object->unk80, "text");
     return object;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ctor
@@ -11672,7 +11669,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_net_URLLoaderDataFormat_ctor(URLLoaderDat
 
 // @f4 0x1421c3050  Scaleform/gfx/as3/obj/net/as3_obj_net_urlloaderdataformat.cpp:38
 namespace ns_Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_ctor {
-extern uint8_t str_text[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -11681,7 +11677,7 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_ctor(uint64_t *s
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_vftable);
   self[10] = (uint64_t)"binary";
-  self[0xb] = reinterpret_cast<uint64_t>(str_text);
+  self[0xb] = reinterpret_cast<uint64_t>("text");
   self[0xc] = (uint64_t)"variables";
   return self;
 }
@@ -11729,7 +11725,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequest_ctor(URLRequest* apArg1
 
 // @f4 0x1421c3100  Scaleform/gfx/as3/obj/net/as3_obj_net_urlrequest.cpp:94
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor {
-extern unsigned char str_GET[];
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_net_URLRequest_vftable[];
 __int64 Scaleform_GFx_AS3_VM_MakeArray(__int64, __int64);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits();
@@ -11746,7 +11741,7 @@ __int64 Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor(__int64 obj)
     *(int*)(obj + 0x48) = 0;
     *(__int64*)(obj + 0x50) = 0;
     __int64 value = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80) + 0x10) + 0x208);
-    __int64 ptr2 = Scaleform_GFx_ASStringManager_CreateStringNode_char(value, (__int64)str_GET);
+    __int64 ptr2 = Scaleform_GFx_ASStringManager_CreateStringNode_char(value, (__int64)"GET");
     __int64 value2 = (__int64)&value3;
     *(__int64*)(obj + 0x68) = ptr2;
     *(int*)(ptr2 + 0x18) += 1;
@@ -11888,10 +11883,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequestMethod_ctor(URLRequestMetho
 
 // @f4 0x1421c32c0  Scaleform/gfx/as3/obj/net/as3_obj_net_urlrequestmethod.cpp:41
 namespace ns_Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_ctor {
-extern uint8_t str_HEAD[];
-extern uint8_t str_GET[];
-extern uint8_t str_POST[];
-extern uint8_t str_PUT[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -11900,11 +11891,11 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_ctor(uint64_t *self
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_vftable);
   self[10] = (uint64_t)"DELETE";
-  self[0xb] = reinterpret_cast<uint64_t>(str_GET);
-  self[0xc] = reinterpret_cast<uint64_t>(str_HEAD);
+  self[0xb] = reinterpret_cast<uint64_t>("GET");
+  self[0xc] = reinterpret_cast<uint64_t>("HEAD");
   self[0xd] = (uint64_t)"OPTIONS";
-  self[0xe] = reinterpret_cast<uint64_t>(str_POST);
-  self[0xf] = reinterpret_cast<uint64_t>(str_PUT);
+  self[0xe] = reinterpret_cast<uint64_t>("POST");
+  self[0xf] = reinterpret_cast<uint64_t>("PUT");
   return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_ctor
@@ -18707,7 +18698,6 @@ struct ASString {
     ASString(Node* n) : pNode(n) { pNode->AddRef(); }
 };
 extern const void* const Scaleform_GFx_AS3_Instances_fl_net_URLLoader_vftable[];
-extern const char str_text[];
 uint8_t* Scaleform_GFx_AS3_Traits_Alloc(uint8_t*);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(void*, uint8_t*) throw();
 void Scaleform_GFx_ASString_operator_assign_char(ASString*, const char*) throw();
@@ -18737,7 +18727,7 @@ struct Obj : Mid {
     ASString dataFormat;
     Obj(uint8_t* t) : Mid(t), bytesLoaded(), bytesTotal(), data(),
         dataFormat(GetVM().GetStringManager().GetStringManager().GetEmptyStringNode()) {
-        Scaleform_GFx_ASString_operator_assign_char(&dataFormat, str_text);
+        Scaleform_GFx_ASString_operator_assign_char(&dataFormat, "text");
     }
 };
 
@@ -22799,7 +22789,6 @@ void URLRequest::requestHeadersGet(SPtr& result)
 
 // @f4 0x1421cad10  Scaleform/gfx/as3/obj/net/as3_obj_net_urlrequest.cpp:215
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_requestHeadersSet {
-extern unsigned char str_flash_net_URLRequestHeader[];
 unsigned char Scaleform_GFx_AS3_VM_IsOfType(__int64, __int64, __int64, __int64);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(__int64);
 __int64 Scaleform_GFx_AS3_Impl_SparseArray_At(__int64, __int64);
@@ -22823,7 +22812,7 @@ void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_requestHeadersSet(__int64 obj
                 value2 = *(__int64*)((char*)*(__int64*)(ptr + 0x80) + 0x1a0);
                 value3 = Scaleform_GFx_AS3_Impl_SparseArray_At(obj2 + 64, value);
                 value4 = *(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80);
-                if (Scaleform_GFx_AS3_VM_IsOfType(value4, value3, (__int64)str_flash_net_URLRequestHeader, value2) == 0) return;
+                if (Scaleform_GFx_AS3_VM_IsOfType(value4, value3, (__int64)"flash.net.URLRequestHeader", value2) == 0) return;
                 index = index + 1;
             } while ((unsigned __int64)index < (unsigned __int64)*(__int64*)(obj2 + 0x40));
         }

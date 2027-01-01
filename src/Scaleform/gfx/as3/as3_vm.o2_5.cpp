@@ -8862,7 +8862,6 @@ struct Owner_1420b73e0
     void* unk10;
 };
 
-extern char str_empty;
 
 ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_char(void* manager, const char* name);
 void Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString(void*,void*,uint32_t,RefCounted_1420b7370**);
@@ -8871,7 +8870,7 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted_1420b7370*);
 void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_char(Owner_1420b73e0* owner, void* arg, uint32_t kind, const char* name)
 {
     void* manager = *(void**)((uint8_t*)owner->unk10 + 0x208);
-    const char* resolvedName = name != 0 ? name : &str_empty;
+    const char* resolvedName = name != 0 ? name : "";
 
     ASStringNode* object = Scaleform_GFx_ASStringManager_CreateStringNode_char(manager, resolvedName);
     ASStringNode* handle = object;

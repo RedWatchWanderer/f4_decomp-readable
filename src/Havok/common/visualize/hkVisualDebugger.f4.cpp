@@ -162,7 +162,6 @@ public:
   virtual hkRefNew<hkStreamWriter> openWriter(const char *, int) = 0;
 };
 extern hkFileSystem *hkSingleton_hkFileSystem_s_instance;
-extern char str_empty_41[];
 class hkSocket;
 class hkStreamReader;
 class hkServerProcessHandler;
@@ -192,7 +191,7 @@ void hkVisualDebugger::capture(const char *captureFilename) {
       char reportBuf[512];
       hkErrStream ostr(reportBuf, sizeof(reportBuf));
       ostr << "Capturing simulation state to '" << captureFilename
-           << str_empty_41;
+           << "'";
       hkError::messageReport(-1, reportBuf, "hkVisualDebugger.cpp", 171);
     }
     createClient(0, 0, writer);
@@ -222,7 +221,6 @@ namespace ns_hkVisualDebugger_removeDefaultProcess {
 // src: PC_PDB_2019 0x1419c5990
 
 extern hkError*   hkSingleton_hkError_s_instance;
-extern const char str_cannot_not_be_removed_from_the_default_p[];
 
 class hkVisualDebugger {
 public:
@@ -244,7 +242,7 @@ void hkVisualDebugger::removeDefaultProcess(const char* processName)
     {
         char reportBuf[512];
         hkErrStream ostr(reportBuf, sizeof(reportBuf));
-        ostr << "The default Process'" << processName << str_cannot_not_be_removed_from_the_default_p;
+        ostr << "The default Process'" << processName << "', cannot not be removed from the default process list as it cannot be found!";
         hkError::messageReport(-1, reportBuf, "hkVisualDebugger.cpp", 0x196);
     }
     hkSingleton_hkError_s_instance->sectionEnd();

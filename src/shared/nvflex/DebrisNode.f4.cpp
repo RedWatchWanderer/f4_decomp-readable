@@ -42,7 +42,6 @@ struct DebrisInstanceManager
 };
 
 extern DebrisInstanceManager* BSTSingletonSDMBase_pinstanceS_NVFlex;
-extern char str_FLEX[];
 extern void* NVFlex_DebrisNode_vftable[];
 void BSNiNode_ctor();
 void NiObjectNET_SetName_2(DebrisNode*, const BSFixedString&);
@@ -57,7 +56,7 @@ DebrisNode* NVFlex_DebrisNode_ctor(DebrisNode* apThis)
 	{
 	_InterlockedIncrement(&v0->u8);
 	}
-	NiObjectNET_SetName_2(apThis, BSFixedString(str_FLEX));
+	NiObjectNET_SetName_2(apThis, BSFixedString("FLEX"));
 	return apThis;
 }
 }   // namespace ns_NVFlex_DebrisNode_ctor

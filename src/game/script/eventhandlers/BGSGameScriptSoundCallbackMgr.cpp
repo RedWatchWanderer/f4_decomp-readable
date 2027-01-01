@@ -1875,7 +1875,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptSoundCallbackMgr()
 
 // @f4 0x142ad46f0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSoundCallbackMgr {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptSoundCallbackMgr[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1883,7 +1882,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSoundCallbackMgr();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSoundCallbackMgr()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptSoundCallbackMgr, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptSoundCallbackMgr, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSoundCallbackMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSoundCallbackMgr
@@ -1921,7 +1920,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptSoundCallbackMgr()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptSoundCallbackMgr
 
 // @f4 0x142ad4780  bsscript/bsscriptconstants.h:43
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptSoundCallbackMgr[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1929,7 +1927,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSoundCa
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSoundCallbackMgr()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptSoundCallbackMgr, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptSoundCallbackMgr, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSoundCallbackMgr);
 }
 

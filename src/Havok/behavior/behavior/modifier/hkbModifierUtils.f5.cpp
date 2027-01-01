@@ -9,7 +9,6 @@
 
 // @f4 0x1418e0990  Havok/behavior/behavior/modifier/hkbModifierUtils.cpp:26
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
   struct TimerCommand {
     const char *m_command;
@@ -124,7 +123,7 @@ void hkbModifierUtils::modify(const hkbContext &context, hkbModifier &modifier,
     hkbModifier *modifierClone =
         static_cast<hkbModifier *>(context.root()->getNodeClone(&modifier));
     if (modifier.m_userData & 2) {
-      hkMonitorStream::getInstance().timer(str_Et);
+      hkMonitorStream::getInstance().timer("Et");
       return;
     }
     hkbVariableBindingSet *bindingSet = modifierClone->m_variableBindingSet;
@@ -155,8 +154,8 @@ void hkbModifierUtils::modify(const hkbContext &context, hkbModifier &modifier,
                                               *context.root(), true);
       }
     }
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
   } else {
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
   }
 }

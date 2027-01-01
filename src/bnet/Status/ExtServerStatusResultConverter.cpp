@@ -152,7 +152,6 @@ extern void* (*bnet_impl_Memory_s_allocator)(size_t uiSize);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* pBlock);
 
 // "platform.response" contains non-string value
-extern const char str_platform_response_contains_non_string_va[];
 
 namespace bnet
 {
@@ -382,7 +381,7 @@ bnet::Status::ExtServerStatusResultConverter::ConvertStatuses(const ElementNode*
         {
             arMessage.m_length = 0;
             arMessage.m_buffer[0] = 0;
-            bnet_impl_detail_FixedString_Append_char_512_0_uint64(&arMessage, str_platform_response_contains_non_string_va, bnet_impl_StringUtil_CodePointLength_char(str_platform_response_contains_non_string_va));
+            bnet_impl_detail_FixedString_Append_char_512_0_uint64(&arMessage, "\"platform.response\" contains non-string value", bnet_impl_StringUtil_CodePointLength_char("\"platform.response\" contains non-string value"));
             arError = (BNetError)0x2000000000006LL;
             return UniquePtr<ExtServerStatusResult>();
         }

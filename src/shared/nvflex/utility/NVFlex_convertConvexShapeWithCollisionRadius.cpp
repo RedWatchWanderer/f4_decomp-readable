@@ -137,7 +137,6 @@ static_assert(sizeof(NVFlex::CollisionObjectInfo)==28,"sizeof(NVFlex::CollisionO
 static_assert(sizeof(BSTArray<NiPoint4,NVFlex::PinnedArrayAllocator>)==24,"sizeof(BSTArray<NiPoint4,NVFlex::PinnedArrayAllocator>)==24");
 static_assert(sizeof(FlexCollisionGeometry)==16,"sizeof(FlexCollisionGeometry)==16");
 
-extern const char str_NVFlex_convertConvexShapeWithCollisionRa[];
 extern float fHk2BSScaleSC_utility;
 extern const __m128 hkVector4fComparison_maskToComparison_4_utility,hkVector4fComparison_maskToComparison_8_utility,hkVector4fComparison_maskToComparison_16_utility;
 extern const hkVector4f xmm_0000000000000000000000003f800000,xmm_3f0000003f0000003f0000003f000000,g_vectorfConstants_29_m128_f32_0,g_vectorfConstants_30_m128_f32_0,g_vectorfConstants_31_m128_f32_0;
@@ -177,7 +176,7 @@ void convertConvexShapeWithCollisionRadius(CollisionGeometryCache* cache,const h
     BSTArray<NiPoint4,PinnedArrayAllocator>& prevPositions,BSTArray<Quaternion,PinnedArrayAllocator>& prevRotations,
     BSTArray<int,PinnedArrayAllocator>& offsets,BSTArray<int,PinnedArrayAllocator>& flags)
 {
-    Timer<timer::CPU> t(str_NVFlex_convertConvexShapeWithCollisionRa);
+    Timer<timer::CPU> t("NVFlex::convertConvexShapeWithCollisionRadius");
 
     const float convexRadius=s.m_convexRadius;
     const int faces=s.getNumberOfFaces();

@@ -539,7 +539,6 @@ public:
   char GetPackType() const { return type; }
 };
 extern const char* PackageTypeNames[];
-extern char str_Package_s_08X_changed_type_from_s_to_s_s[];
 void SaveGameWarning_char(const char* fmt, ...);
 class ActorPackage;
 ActorPackageData* ActorPackageData_CreateActorPackageData(TESPackage* p);
@@ -557,7 +556,7 @@ void ActorPackage::ActorPackage_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuff
     pPackage->FinishLoadGame(apLoadGameBuffer);
   }
   if (pData && pPackage && pPackage->GetPackType() != pData->GetPackageType()) {
-    SaveGameWarning_char(str_Package_s_08X_changed_type_from_s_to_s_s, pPackage->GetFormEditorID(), pPackage->GetFormID(), PackageTypeNames[pData->GetPackageType()], PackageTypeNames[pPackage->GetPackType()]);
+    SaveGameWarning_char("Package '%s' (%08X) changed type from %s to %s, so the actor package data was replaced", pPackage->GetFormEditorID(), pPackage->GetFormID(), PackageTypeNames[pData->GetPackageType()], PackageTypeNames[pPackage->GetPackType()]);
     ActorPackage_SetPackageData(this, ActorPackageData_CreateActorPackageData(pPackage));
   }
 }

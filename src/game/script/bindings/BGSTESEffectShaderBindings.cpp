@@ -143,7 +143,6 @@ public:
 
 }
 
-extern const char str_Cannot_stop_an_effect_shader_on_a_None_o[];
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ProcessLists_FinishShaderEffect(void* a, void* b);
 void BSScript::Logger::GameScript_mem_EffectShader_Stop(uint32_t auiStackID, void* apSelf, void* arg1)
@@ -154,7 +153,7 @@ void BSScript::Logger::GameScript_mem_EffectShader_Stop(uint32_t auiStackID, voi
         return;
     }
     {
-    BSScript::Internal::CachedErrorMessageImpl<const char*> msg(str_Cannot_stop_an_effect_shader_on_a_None_o);
+    BSScript::Internal::CachedErrorMessageImpl<const char*> msg("Cannot stop an effect shader on a None object");
     Log(&msg, auiStackID, 2);
     BSFixedString_dtor(&msg.text);
     BSScript_ICachedErrorMessage_dtor(&msg);
@@ -805,7 +804,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESEffectShaderBindings()
 
 // @f4 0x142ada310  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESEffectShaderBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESEffectShaderBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -813,7 +811,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESEffectShaderBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESEffectShaderBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESEffectShaderBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESEffectShaderBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESEffectShaderBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESEffectShaderBindings
@@ -850,7 +848,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESEffectShaderBindings()
 
 // @f4 0x142ada3a0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -858,7 +855,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESEffectShaderBi
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings

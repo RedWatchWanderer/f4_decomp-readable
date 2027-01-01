@@ -758,7 +758,6 @@ void bnet_impl_FixedVector_ClearStaticBuffer_UgcComment(Array* array)
 namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_10 {
 extern "C" void std_vector_Reallocate_ElementNode(void* self, size_t count);
 extern "C" void std_vector_Reserve_ElementNode(void* self, size_t count);
-extern "C" const char str_vector_T_too_long[];
 extern "C" void (*imp_Xlength_error_std_YAXPEBD_Z)(const char*);
 
 // A vector that keeps up to ten elements inside the object.
@@ -773,7 +772,7 @@ struct SmallVector : std::vector<void*>
         {
             if (count > this->max_size())
             {
-                std::_Xlength_error(str_vector_T_too_long);
+                std::_Xlength_error("vector<T> too long");
             }
             else
             {
@@ -3058,7 +3057,6 @@ void Helper::EnsureVecCap(Vec* v, size_t n) {
 
 // @f4 0x1426b4420
 namespace ns_bnet_impl_FixedVector_reserve_ElementNode_20 {
-extern const char str_vector_T_too_long[];  // "vector<T> too long"
 
 namespace std
 {
@@ -3092,7 +3090,7 @@ unsigned __int64 bnet_impl_FixedVector_reserve_ElementNode_20(ElementVector* sel
         if (capacity < count)
         {
             if (count > 0x1FFFFFFFFFFFFFFFULL)
-                std::_Xlength_error(str_vector_T_too_long);
+                std::_Xlength_error("vector<T> too long");
             return std_vector_Reallocate_ElementNode(self, count);
         }
     }

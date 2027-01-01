@@ -8,7 +8,6 @@ namespace ns_bnet_CdpFileInfoRequest_ctor {
 struct CbBase;
 struct Container;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
-extern const char str_Authorization[];  // header name for the token value
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* apText);
 
@@ -150,7 +149,7 @@ CdpFileInfoRequest::CdpFileInfoRequest(const void* apContext, const void* apSess
     bnet_BaseHttpRequest_AddServiceToken(this, 5);
     FixedWString kValue("Token ");
     kValue.Append(FixedWString(bnet_User_GetCdpAccessToken(apSession).c_str()));
-    AppendKV(reinterpret_cast<Container*>(this), str_Authorization, &kValue);
+    AppendKV(reinterpret_cast<Container*>(this), L"Authorization", &kValue);
 }
 }
 }   // namespace ns_bnet_CdpFileInfoRequest_ctor
@@ -369,10 +368,6 @@ uint64_t HttpStatusToResult(int aiStatus, int aiError, int aiUnused);
 bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpFileInfoResult(Unknown_Callback** appCallback);
 
 // "depot_list", "storage_url" and their "not found" messages.
-extern const char str_depot_list[];
-extern const char str_depot_list_not_found_in_Json[];
-extern const char str_storage_url[];
-extern const char str_storage_url_not_found_in_Json[];
 
 // Parses a depot's file list; reports what is missing through its error hook.  src: f4decomp_symbols.json
 class FileListParser {
@@ -414,8 +409,8 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_CdpFileInfoRequest_ApplyRes
         return MakeResult(uiResult);
     }
     Unknown_Nodes kNodes;
-    if (apResp->bnet_HttpResponse_GetData()->GetElementNodeArray(str_depot_list, kNodes) != bnet::ElementNode::kOK) {
-        SetError(str_depot_list_not_found_in_Json);
+    if (apResp->bnet_HttpResponse_GetData()->GetElementNodeArray("depot_list", kNodes) != bnet::ElementNode::kOK) {
+        SetError("\"depot_list\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     if (kNodes.size() != 1) {
@@ -423,8 +418,8 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_CdpFileInfoRequest_ApplyRes
     }
     bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_bnet_CdpFileInfoResult<Object> spInfo(new (bnet_impl_Memory_s_allocator(sizeof(Object))) Object);
     bnet::StringRef kStorageUrl;
-    if (apResp->bnet_HttpResponse_GetData()->GetString(str_storage_url, &kStorageUrl) != bnet::ElementNode::kOK) {
-        SetError(str_storage_url_not_found_in_Json);
+    if (apResp->bnet_HttpResponse_GetData()->GetString("storage_url", &kStorageUrl) != bnet::ElementNode::kOK) {
+        SetError("\"storage_url\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     Object* pInfo = spInfo.m_pObject;
@@ -929,73 +924,60 @@ typedef bnet::_impl::FixedVector<const bnet::ElementNode*, 32, 1, bnet::_impl::S
 uint64_t bnet_CdpFileInfoRequest_ExtractChunkInfoFromChunkNode(FileListParser* apParser, const bnet::ElementNode* apNode, FileChunk* apChunk);
 
 // "file_id".
-extern const char str_file_id[];
 // file_id message.
-extern const char str_file_id_not_found_in_Json[];
 // "name".
-extern const char str_name[];
 // name message.
-extern const char str_name_not_found_in_Json[];
 // "sha".
-extern const char str_sha[];
 // sha message.
-extern const char str_sha_not_found_in_Json[];
 // "file_size".
-extern const char str_file_size[];
 // file_size message.
-extern const char str_file_size_not_found_in_Json[];
 // "chunk_count".
-extern const char str_chunk_count[];
 // chunk_count message.
-extern const char str_chunk_count_not_found_in_Json[];
 // negative chunk_count message.
-extern const char str_Negative_chunk_count_found_in_Json[];
 // "chunk_list".
-extern const char str_chunk_list[];
 // chunk_list message.
-extern const char str_chunk_list_not_found_in_Json[];
 
 // Parses one file element: id, name, hash, size and its chunk list.
 // src: reasoned from the code (bnet SDK depot file parser)
 uint64_t bnet_CdpFileInfoRequest_ExtractFileInfoFromFileNode(FileListParser* apParser, const bnet::ElementNode* apNode, FileInfo* apInfo)
 {
-    if (apNode->bnet_ElementNode_GetInteger(str_file_id, &apInfo->iFileId) != bnet::ElementNode::kOK) {
-        apParser->SetError(str_file_id_not_found_in_Json);
+    if (apNode->bnet_ElementNode_GetInteger("file_id", &apInfo->iFileId) != bnet::ElementNode::kOK) {
+        apParser->SetError("\"file_id\" not found in Json");
         return 0x0002000000000005ull;
     }
     bnet::StringRef kName;
-    if (apNode->GetString(str_name, &kName) != bnet::ElementNode::kOK) {
-        apParser->SetError(str_name_not_found_in_Json);
+    if (apNode->GetString("name", &kName) != bnet::ElementNode::kOK) {
+        apParser->SetError("\"name\" not found in Json");
         return 0x0002000000000005ull;
     }
     kName.bnet_JsonSubString_CopyTo_96_1(&apInfo->kName);
     bnet::StringRef kSha;
-    if (apNode->GetString(str_sha, &kSha) != bnet::ElementNode::kOK) {
-        apParser->SetError(str_sha_not_found_in_Json);
+    if (apNode->GetString("sha", &kSha) != bnet::ElementNode::kOK) {
+        apParser->SetError("\"sha\" not found in Json");
         return 0x0002000000000005ull;
     }
     kSha.bnet_JsonSubString_CopyTo_64_1(&apInfo->kSha);
     uint64_t uiFileSize = 0;
-    if (apNode->GetUnsignedLongLong(str_file_size, &uiFileSize) != bnet::ElementNode::kOK) {
-        apParser->SetError(str_file_size_not_found_in_Json);
+    if (apNode->GetUnsignedLongLong("file_size", &uiFileSize) != bnet::ElementNode::kOK) {
+        apParser->SetError("\"file_size\" not found in Json");
         return 0x0002000000000005ull;
     }
     apInfo->uiFileSize = uiFileSize;
     int iChunkCount = 0;
-    if (apNode->bnet_ElementNode_GetInteger(str_chunk_count, &iChunkCount) != bnet::ElementNode::kOK) {
-        apParser->SetError(str_chunk_count_not_found_in_Json);
+    if (apNode->bnet_ElementNode_GetInteger("chunk_count", &iChunkCount) != bnet::ElementNode::kOK) {
+        apParser->SetError("\"chunk_count\" not found in Json");
         return 0x0002000000000005ull;
     }
     if (iChunkCount < 0) {
-        apParser->SetError(str_Negative_chunk_count_found_in_Json);
+        apParser->SetError("Negative \"chunk_count\" found in Json");
         return 0x0002000000000006ull;
     }
     const size_t uiChunkCount = iChunkCount;
     FileChunkArray& rChunks = apInfo->kChunks;
     rChunks.resize(uiChunkCount);
     ElementNodeArray kNodes;
-    if (apNode->GetElementNodeArray(str_chunk_list, kNodes) != bnet::ElementNode::kOK) {
-        apParser->SetError(str_chunk_list_not_found_in_Json);
+    if (apNode->GetElementNodeArray("chunk_list", kNodes) != bnet::ElementNode::kOK) {
+        apParser->SetError("\"chunk_list\" not found in Json");
         return 0x0002000000000005ull;
     }
     if (kNodes.size() != uiChunkCount) {

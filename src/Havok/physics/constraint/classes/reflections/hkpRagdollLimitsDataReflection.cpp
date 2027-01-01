@@ -75,14 +75,13 @@ void* getVtablehkpRagdollLimitsData()
 
 // @f4 0x142b09260  Havok/physics/constraint/classes/reflections/hkpRagdollLimitsDataReflection.cpp:78
 extern char hkpRagdollLimitsDataAtomsClass[];
-extern char str_hkpRagdollLimitsDataAtoms[];
 extern char hkpRagdollLimitsDataAtomsEnums[];
 extern char hkpRagdollLimitsData_AtomsClass_Members[];
 void hkClass_ctor(void*, void*, unsigned int, unsigned int, unsigned __int64, unsigned int, void*, unsigned int, void*, unsigned int, unsigned __int64, unsigned __int64, unsigned int, unsigned int);
 
 void init_hkpRagdollLimitsDataAtomsClass()
 {
-	hkClass_ctor(hkpRagdollLimitsDataAtomsClass, str_hkpRagdollLimitsDataAtoms, 0, 0xd0, 0, 0, hkpRagdollLimitsDataAtomsEnums, 1, hkpRagdollLimitsData_AtomsClass_Members, 4, 0, 0, 0, 0);
+	hkClass_ctor(hkpRagdollLimitsDataAtomsClass, "hkpRagdollLimitsDataAtoms", 0, 0xd0, 0, 0, hkpRagdollLimitsDataAtomsEnums, 1, hkpRagdollLimitsData_AtomsClass_Members, 4, 0, 0, 0, 0);
 }
 
 // @f4 0x142b092d0  Havok/physics/constraint/classes/reflections/hkpRagdollLimitsDataReflection.cpp:132

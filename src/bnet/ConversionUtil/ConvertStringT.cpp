@@ -149,13 +149,12 @@ struct Type1_10
 	unsigned __int64 u0;
 };
 
-extern char str_s_s_not_found_in_JSON[];
 void bnet_impl_detail_FixedString_format_512_0(unsigned __int64, void*, unsigned __int64, unsigned __int64);
 
 void bnet_ConversionUtil_ConvertStringT_OnError(Object* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 u182 = apThis->u18;
-	bnet_impl_detail_FixedString_format_512_0(u182, str_s_s_not_found_in_JSON, apThis->u0, auiArg1);
+	bnet_impl_detail_FixedString_format_512_0(u182, "%s: \"%s\" not found in JSON", apThis->u0, auiArg1);
 	Type1_10* p102 = apThis->p10;
 	apThis->p10->u0 = 0x2000000000005;
 }
@@ -718,7 +717,6 @@ int bnet_ElementNode_GetString(ElementNode* node, const char* name, JsonSubStrin
 void bnet_JsonSubString_CopyTo_80_1(const JsonSubString& src, void* dest);
 void bnet_impl_detail_FixedString_format_512_0(FixedStringBuffer* message, const char* format, const char* readerName, const char* fieldName);
 
-extern const char str_s_s_not_found_in_JSON[];
 
 // src: reasoned
 struct JsonReader
@@ -741,7 +739,7 @@ bool bnet_ConversionUtil_ConvertStringT_Convert_80_0(JsonReader* self, const cha
         return true;
     }
 
-    bnet_impl_detail_FixedString_format_512_0(self->message, str_s_s_not_found_in_JSON, self->readerName, fieldName);
+    bnet_impl_detail_FixedString_format_512_0(self->message, "%s: \"%s\" not found in JSON", self->readerName, fieldName);
     *self->status = 0x2000000000005ULL;
     return false;
 }

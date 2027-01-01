@@ -1133,7 +1133,6 @@ bool GameScript_Internal_LOSDirectEventData_Load(LOSDirectEventData* object, voi
 
 // @f4 0x1413321b0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:297
 namespace ns_BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call {
-extern uint8_t str_Unknown_LOS_event_type_u[];
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
 
@@ -1142,7 +1141,7 @@ void BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call(uint64_t *self,u
 {
   uint8_t sbuffer [1024];
 
-  BSsprintf_char_uint64((uint64_t)(sbuffer),(uint64_t)(0x400),(uint64_t)(str_Unknown_LOS_event_type_u),(uint64_t)(*(uint8_t *)*self));
+  BSsprintf_char_uint64((uint64_t)(sbuffer),(uint64_t)(0x400),(uint64_t)("Unknown LOS event type %u"),(uint64_t)(*(uint8_t *)*self));
   BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(sbuffer));
   return;
 }
@@ -1150,7 +1149,6 @@ void BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call(uint64_t *self,u
 
 // @f4 0x141332210  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:367
 namespace ns_BGSGameScriptLOSEventHandler_lambda_89635543_operator_call {
-extern char str_Object_with_save_ID_0x_016I64X_is_missin_8[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
@@ -1159,7 +1157,7 @@ void BGSGameScriptLOSEventHandler_lambda_89635543_operator_call(void* apArg1, vo
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
     char sbuffer[1024];
-    FormatTextBuffer(sbuffer, sizeof(sbuffer), str_Object_with_save_ID_0x_016I64X_is_missin_8, v2);
+    FormatTextBuffer(sbuffer, sizeof(sbuffer), "Object with save ID 0x%016I64X is missing, discarding LOS event registration", v2);
     BSFixedString_operator_shl(arsError, sbuffer);
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_89635543_operator_call
@@ -1222,10 +1220,6 @@ struct MessageArgs
     MessageEntry* targetEntry;
 };
 
-extern const char str_empty[];
-extern const char str_gained[];  // "gained"
-extern const char str_lost[];  // "lost"
-extern const char str_s_s_registered_for_detection_LOS_s_betwe[];  // format string
 
 void BSScript_Object_CastToString(void* scriptObject, char* buffer, unsigned int size, bool flag);
 void BSFixedString_ctor(BSFixedString* self);
@@ -1257,11 +1251,11 @@ void FormatLOSDetectionMessage(MessageArgs* args, BSFixedString* arMessage)
     const char* targetText = BSFixedString_QString(&targetString);
     const char* viewerText = BSFixedString_QString(&viewerString);
 
-    const char* detection = args->targetEntry->detectionFlags == 0 ? str_gained : str_lost;
+    const char* detection = args->targetEntry->detectionFlags == 0 ? "gained" : "lost";
 
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_s_s_registered_for_detection_LOS_s_betwe, args->firstName, objectName, detection, viewerText, targetText);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%s%s registered for detection LOS %s between viewer %s and target %s", args->firstName, objectName, detection, viewerText, targetText);
 
-    const char* text = str_empty;
+    const char* text = "";
     if (buffer.pString != nullptr)
         text = buffer.pString;
     BSFixedString_operator_shl(arMessage, text);
@@ -1342,10 +1336,6 @@ struct LOSMessageLambda {
     void operator()(BSFixedString& arMessage) const throw();
 };
 
-extern const char str_s_s_registered_for_direct_LOS_s_between[];
-extern const char str_empty[];
-extern const char str_lost[];  // "lost"
-extern const char str_gained[];  // "gained"
 
 // src: PC_PDB_2019 0x141332450
 void LOSMessageLambda::operator()(BSFixedString& arMessage) const throw()
@@ -1357,11 +1347,11 @@ void LOSMessageLambda::operator()(BSFixedString& arMessage) const throw()
     vm->ConvertHandleToString(event->handleA, &viewerString);
     vm->ConvertHandleToString(event->handleB, &targetString);
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> buffer;
-    buffer.SPrintF(str_s_s_registered_for_direct_LOS_s_between, formatArg, objectName, event->lost == 0 ? str_gained : str_lost,
+    buffer.SPrintF("%s%s registered for direct LOS %s between viewer %s node \"%s\" and target %s node \"%s\"", formatArg, objectName, event->lost == 0 ? "gained" : "lost",
                  viewerString.QString(), event->targetString.QString(), targetString.QString(),
                  event->viewerString.QString());
     const char* result = buffer.heapData;
-    arMessage = result ? result : str_empty;
+    arMessage = result ? result : "";
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_148b56cf_operator_call
 
@@ -4004,7 +3994,6 @@ void CachedLambdaErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_1
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -4017,7 +4006,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -4051,7 +4040,6 @@ struct Object3
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern void* BSFixedString_QEmptyString_empty;
 void* BSsprintf_char_uint64(void*, int, const char*, int);
 void* BSFixedString_ctor_char(void*, void*);
@@ -4065,7 +4053,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_GetErrorMsg(Object
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     {
@@ -4085,7 +4073,6 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5ae089e4_GetErrorMs
 // src: PC_PDB_2019 0x1413359c0
 
 extern "C" int atexit(void (*)());
-extern "C" char str_empty[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty_address();
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
 
@@ -4119,7 +4106,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_5ae089e4_GetErrorMsg(Impl* 
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (self->m_msg.m_data == BSFixedString_QEmptyString_empty.m_data)
@@ -4150,9 +4137,7 @@ struct BSFixedString {
 extern "C" {
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern char atexit_BSFixedString_QEmptyString_empty_address;
-extern const char str_Object_with_save_ID_0x_016I64X_is_missin_8[];
 bool atexit_atonexit(const void* callback);
 }
 
@@ -4170,14 +4155,14 @@ BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_GetError
     uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     if (!(flags & 1)) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_QEmptyString_empty.BSFixedString_ctor_char(str_empty);
+        BSFixedString_QEmptyString_empty.BSFixedString_ctor_char("");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
 
     if (self->message.data == BSFixedString_QEmptyString_empty.data) {
         char text[0x400];
         uint64_t saveId = **self->saveIdPtr;
-        FormatTextBuffer(text, sizeof(text), str_Object_with_save_ID_0x_016I64X_is_missin_8, saveId);
+        FormatTextBuffer(text, sizeof(text), "Object with save ID 0x%016I64X is missing, discarding LOS event registration", saveId);
         self->message.BSFixedString_operator_shl(text);
     }
     return arMessage.BSFixedString_operator_assign(self->message);
@@ -5195,7 +5180,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptLOSEventHandler()
 
 // @f4 0x142ad3ac0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptLOSEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptLOSEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -5203,7 +5187,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptLOSEventHandler();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptLOSEventHandler()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptLOSEventHandler, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptLOSEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptLOSEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptLOSEventHandler
@@ -5272,7 +5256,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptLOSEventHandler()
 
 // @f4 0x142ad3bb0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptLOSEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptLOSEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -5280,7 +5263,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptLOSEven
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptLOSEventHandler()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptLOSEventHandler, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptLOSEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptLOSEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptLOSEventHandler

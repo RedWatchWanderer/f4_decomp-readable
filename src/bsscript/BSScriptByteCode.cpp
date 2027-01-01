@@ -99,7 +99,6 @@ struct Argument
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
 void BSFixedString_operator_assign(void*, void*);
@@ -113,7 +112,7 @@ void Argument::GetVarName(void* arsVar)
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
         BSFixedString_operator_assign(arsVar, BSFixedString_QEmptyString_empty);
@@ -130,7 +129,6 @@ extern "C" void atexit_atonexit(void* a);
 extern "C" void BSFixedString_operator_assign(void* a, void* b);
 extern "C" int BSFixedString_QEmptyString_local_static_guard;
 extern "C" char BSFixedString_QEmptyString_empty;
-extern "C" char str_empty;
 extern "C" char atexit_BSFixedString_QEmptyString_empty_address;
 
 extern "C" void BSScript_ByteCode_Argument_GetStringLiteral(void* self, void* arsString)
@@ -139,7 +137,7 @@ extern "C" void BSScript_ByteCode_Argument_GetStringLiteral(void* self, void* ar
         int flags = BSFixedString_QEmptyString_local_static_guard;
         if ((flags & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard = flags | 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
         BSFixedString_operator_assign(arsString, &BSFixedString_QEmptyString_empty);
@@ -161,7 +159,6 @@ struct Argument
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
 void BSFixedString_operator_assign(void*, void*);
@@ -175,7 +172,7 @@ void Argument::GetTypeName(void* arsTypeName)
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
         BSFixedString_operator_assign(arsTypeName, BSFixedString_QEmptyString_empty);
@@ -1281,7 +1278,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptByteCode()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptByteCode
 
 // @f4 0x142b49130  bsscript/bsscriptconstants.h:42
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptByteCode[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1289,7 +1285,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptByteCode, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptByteCode, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode);
 }
 
@@ -1327,7 +1323,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptByteCode()
 
 // @f4 0x142b491c0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptByteCode {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptByteCode[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1335,7 +1330,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptByteCode();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptByteCode()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptByteCode, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptByteCode, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptByteCode);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptByteCode

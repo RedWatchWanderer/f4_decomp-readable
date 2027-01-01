@@ -269,7 +269,6 @@ struct TargetMap {
 };
 extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern CombatPositionMap *BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
-extern const char str_empty[];
 extern void AITimeStamp_LoadGame(AITimeStamp*, BGSLoadGameBuffer*);
 extern void AITimer_LoadGame(AITimer*, BGSLoadGameBuffer*);
 struct BSMusicEvent {
@@ -335,7 +334,7 @@ void CombatManager::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
   if (fCombatMusicStartedTimeStamp.fTimeStamp != -FLT_MAX) {
     BGSMusicType *music = BGSAudio_QBattleMusic();
     BSIMusicType *type = music;
-    BSMusicEvent_ProcessEvent(BSMusicEvent(type, 0, str_empty));
+    BSMusicEvent_ProcessEvent(BSMusicEvent(type, 0, ""));
   }
 }
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

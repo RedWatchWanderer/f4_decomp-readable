@@ -10913,7 +10913,6 @@ struct lua_State {
 
 namespace hks {
 
-extern const char str_Type_check_failed[];
 extern "C" HashTable* hkbInternal_hks_StructInst_ensureBackTableForStringInsert(StructInst* self, lua_State* s, unsigned a, unsigned b, InternString* key);
 extern "C" HashTable* hkbInternal_hks_StructInst_ensureBackTableForInsert(StructInst* self, lua_State* s, unsigned a, unsigned b, const HksObject* key);
 extern "C" void hkbInternal_hks_HashTable_insertString(HashTable* table, lua_State* s, InternString* key, const HksObject* value);
@@ -10946,7 +10945,7 @@ void StructInst::insert(lua_State* s, const HksObject* key, const HksObject* val
         if (valueType != 0 && slot->m_type != 0) {
             if (valueType != slot->m_type
                 || (slot->m_type == 12 && ((ObjRef*)value->v.ptr)->m_header->m_protoIndex != slot->m_protoIndex))
-                hkbInternal_hks_StructUtil_throwTypeError_lua_State(s, slot, value, str_Type_check_failed);
+                hkbInternal_hks_StructUtil_throwTypeError_lua_State(s, slot, value, "Type check failed:");
         }
         unsigned int idx = slot->m_slotIndex;
         unsigned char* typeBase = (unsigned char*)this + (idx & 7);

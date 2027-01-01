@@ -4314,11 +4314,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
     void hasStreamingVideoGet() const;
 };
-extern const char str_The_method_class_Capabilities_hasStreami[];
 
 void Capabilities::hasStreamingVideoGet() const
 {
-    runtime->services->log->Output(2, str_The_method_class_Capabilities_hasStreami);
+    runtime->services->log->Output(2, "The method class_::Capabilities::hasStreamingVideoGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasStreamingVideoGet
 
@@ -4334,11 +4333,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
     void hasTLSGet() const;
 };
-extern const char str_The_method_class_Capabilities_hasTLSGet[];
 
 void Capabilities::hasTLSGet() const
 {
-    runtime->services->log->Output(2, str_The_method_class_Capabilities_hasTLSGet);
+    runtime->services->log->Output(2, "The method class_::Capabilities::hasTLSGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasTLSGet
 
@@ -4354,11 +4352,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
     void hasVideoEncoderGet() const;
 };
-extern const char str_The_method_class_Capabilities_hasVideoEn[];
 
 void Capabilities::hasVideoEncoderGet() const
 {
-    runtime->services->log->Output(2, str_The_method_class_Capabilities_hasVideoEn);
+    runtime->services->log->Output(2, "The method class_::Capabilities::hasVideoEncoderGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasVideoEncoderGet
 
@@ -4374,11 +4371,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct System { unsigned char unknown[0x28]; Runtime* runtime;
     void imeGet() const;
 };
-extern const char str_The_method_class_System_imeGet_is_not_im[];
 
 void System::imeGet() const
 {
-    runtime->services->log->Output(2, str_The_method_class_System_imeGet_is_not_im);
+    runtime->services->log->Output(2, "The method class_::System::imeGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_imeGet
 
@@ -4400,11 +4396,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
     void languageGet() const;
 };
-extern const char str_The_method_class_Capabilities_languageGe[];
 
 void Capabilities::languageGet() const
 {
-    runtime->services->log->Output(2, str_The_method_class_Capabilities_languageGe);
+    runtime->services->log->Output(2, "The method class_::Capabilities::languageGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_languageGet
 
@@ -4421,11 +4416,10 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_osGet {
 #define F4_ASSTRING_DECL
 namespace Scaleform { namespace GFx { class ASString { public: void operator=(const char*); }; }}
 #endif
-extern const char str_Windows[];
 
 void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_osGet(void*, Scaleform::GFx::ASString& result)
 {
-    result = str_Windows;
+    result = "Windows";
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_osGet
 #pragma pop_macro("F4_ASSTRING_DECL")
@@ -4537,11 +4531,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct System { unsigned char unknown[0x28]; Runtime* runtime;
     void pause() const;
 };
-extern const char str_The_method_class_System_pause_is_not_imp[];
 
 void System::pause() const
 {
-    runtime->services->log->Output(2, str_The_method_class_System_pause_is_not_imp);
+    runtime->services->log->Output(2, "The method class_::System::pause() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_pause
 
@@ -4557,11 +4550,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
     void pixelAspectRatioGet() const;
 };
-extern const char str_The_method_class_Capabilities_pixelAspec[];
 
 void Capabilities::pixelAspectRatioGet() const
 {
-    runtime->services->log->Output(2, str_The_method_class_Capabilities_pixelAspec);
+    runtime->services->log->Output(2, "The method class_::Capabilities::pixelAspectRatioGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_pixelAspectRatioGet
 
@@ -4620,11 +4612,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct System { unsigned char unknown[0x28]; Runtime* runtime;
     void resume() const;
 };
-extern const char str_The_method_class_System_resume_is_not_im[];
 
 void System::resume() const
 {
-    runtime->services->log->Output(2, str_The_method_class_System_resume_is_not_im);
+    runtime->services->log->Output(2, "The method class_::System::resume() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_resume
 
@@ -4640,11 +4631,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
     void screenColorGet() const;
 };
-extern const char str_The_method_class_Capabilities_screenColo[];
 
 void Capabilities::screenColorGet() const
 {
-    runtime->services->log->Output(2, str_The_method_class_Capabilities_screenColo);
+    runtime->services->log->Output(2, "The method class_::Capabilities::screenColorGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenColorGet
 
@@ -4660,11 +4650,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
     void screenDPIGet() const;
 };
-extern const char str_The_method_class_Capabilities_screenDPIG[];
 
 void Capabilities::screenDPIGet() const
 {
-    runtime->services->log->Output(2, str_The_method_class_Capabilities_screenDPIG);
+    runtime->services->log->Output(2, "The method class_::Capabilities::screenDPIGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenDPIGet
 
@@ -4680,11 +4669,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
     void screenResolutionXGet() const;
 };
-extern const char str_The_method_class_Capabilities_screenReso[];
 
 void Capabilities::screenResolutionXGet() const
 {
-    runtime->services->log->Output(2, str_The_method_class_Capabilities_screenReso);
+    runtime->services->log->Output(2, "The method class_::Capabilities::screenResolutionXGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenResolutionXGet
 
@@ -4700,11 +4688,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
     void screenResolutionYGet() const;
 };
-extern const char str_The_method_class_Capabilities_screenReso_2[];
 
 void Capabilities::screenResolutionYGet() const
 {
-    runtime->services->log->Output(2, str_The_method_class_Capabilities_screenReso_2);
+    runtime->services->log->Output(2, "The method class_::Capabilities::screenResolutionYGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenResolutionYGet
 
@@ -4720,11 +4707,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
     void serverStringGet() const;
 };
-extern const char str_The_method_class_Capabilities_serverStri[];
 
 void Capabilities::serverStringGet() const
 {
-    runtime->services->log->Output(2, str_The_method_class_Capabilities_serverStri);
+    runtime->services->log->Output(2, "The method class_::Capabilities::serverStringGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_serverStringGet
 
@@ -4740,11 +4726,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct System { unsigned char unknown[0x28]; Runtime* runtime;
     void setClipboard() const;
 };
-extern const char str_The_method_class_System_setClipboard_is[];
 
 void System::setClipboard() const
 {
-    runtime->services->log->Output(2, str_The_method_class_System_setClipboard_is);
+    runtime->services->log->Output(2, "The method class_::System::setClipboard() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_setClipboard
 
@@ -4760,11 +4745,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct IME { unsigned char unknown[0x28]; Runtime* runtime;
     void setCompositionString() const;
 };
-extern const char str_The_method_class_IME_setCompositionStrin[];
 
 void IME::setCompositionString() const
 {
-    runtime->services->log->Output(2, str_The_method_class_IME_setCompositionStrin);
+    runtime->services->log->Output(2, "The method class_::IME::setCompositionString() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_IME_setCompositionString
 
@@ -4819,11 +4803,10 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_versionGet {
 #define F4_ASSTRING_DECL
 namespace Scaleform { namespace GFx { class ASString { public: void operator=(const char*); }; }}
 #endif
-extern const char str_WIN_10_1_0_0[];
 
 void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_versionGet(void*, Scaleform::GFx::ASString& result)
 {
-    result = str_WIN_10_1_0_0;
+    result = "WIN 10,1,0,0";
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_versionGet
 #pragma pop_macro("F4_ASSTRING_DECL")

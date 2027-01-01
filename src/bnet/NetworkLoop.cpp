@@ -345,7 +345,6 @@ bool bnet_JobProcessorCollection_DoIsCompleted(Record* object) {
 namespace ns_bnet_NetworkLoop_DoPump {
 extern "C"
 {
-    extern const char str_empty[];
     size_t bnet_impl_StringUtil_CodePointLength_char(const char* apStr);
 }
 
@@ -567,7 +566,7 @@ void bnet::NetworkLoop::DoPump()
     {
         bnet_OnInternalError_operator_call(&m_statusSink, &rStatus);
         rStatus.m_code = 0;
-        rStatus.m_message.Assign(str_empty);
+        rStatus.m_message.Assign("");
     }
 
     if (IsRunning())

@@ -367,7 +367,6 @@ void hkUuid::setCombination(const hkUuid& srcUuid, const char* combineString)
 // @f4 0x141ef7400  Havok/common/base/types/uuid/hkUuid.cpp:301
 namespace ns_hkUuid_toString {
 // src: UUID format string referenced by toString.
-extern const char str_8x_4x_4x_2x_2x_2x_2x_2x_2x_2x_2x[];
 
 // src: PC_PDB_2019 0x141ef7400
 class hkUuid
@@ -389,7 +388,7 @@ const char* hkUuid::toString(hkStringBuf& sbuf) const
     // src: reasoned names for the word and byte views of the UUID.
     const uint16_t* words = reinterpret_cast<const uint16_t*>(uuid);
     const uint8_t* bytes = reinterpret_cast<const uint8_t*>(uuid);
-    sbuf.printf(str_8x_4x_4x_2x_2x_2x_2x_2x_2x_2x_2x, static_cast<hkUint32>(uuid[0]), words[2], words[3], bytes[8],
+    sbuf.printf("%.8x-%.4x-%.4x-%.2x%.2x-%.2x%.2x%.2x%.2x%.2x%.2x", static_cast<hkUint32>(uuid[0]), words[2], words[3], bytes[8],
                 bytes[9], bytes[10], bytes[11], bytes[12], bytes[13], bytes[14], bytes[15]);
     return sbuf.cString();
 }

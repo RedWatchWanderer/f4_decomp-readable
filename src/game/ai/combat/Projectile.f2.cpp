@@ -1380,7 +1380,6 @@ extern unsigned hPlayer_2;
 extern float fHitEffectThresholdSevere_uValue_str;
 extern float fHitEffectThresholdMod_uValue_str;
 extern int Main_iSceneIsComplex;
-extern const char str_empty[];
 
 class NiLight;
 class BGSExplosion;
@@ -1540,7 +1539,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
         fdecalSize = apImpactInstance->fDecalSize;
       NiPoint3 spawnNorm = bbackface ? -impactEffectVector : impactEffectVector;
       NVFlex_SpawnDebrisFromImpact(pParentCell,
-                    apCollidee ? apCollidee->GetBaseFullName() : str_empty,
+                    apCollidee ? apCollidee->GetBaseFullName() : "",
                     fforce, fdecalSize, pfilename, matName, arContactPoint,
                     spawnNorm);
     }

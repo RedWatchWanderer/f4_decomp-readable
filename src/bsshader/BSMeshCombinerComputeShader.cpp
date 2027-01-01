@@ -15,10 +15,6 @@ extern unsigned __int64 BSMeshCombinerComputeShader_pMeshCombinerCS;
 extern unsigned __int64 BSMeshCombinerComputeShader_pVertexBufferCopyCS;
 extern unsigned __int64 BSMeshCombinerComputeShader_pIndexBufferOffsetCS;
 extern unsigned __int64 BSMeshCombinerComputeShader_pMergeInstancedVertexBufferCopyCS;
-extern char str_MeshCombinerCompute[];
-extern char str_VertexBufferCopyCS[];
-extern char str_IndexBufferOffsetCS[];
-extern char str_MergeInstancedVertexBufferCopyCS[];
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSComputeShader_ctor(unsigned __int64, void*);
 void BSComputeShader_LoadTechniquesFromStream(unsigned __int64, unsigned __int64);
@@ -32,7 +28,7 @@ void BSMeshCombinerComputeShader_InitSDM(unsigned __int64 auiArg0)
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
 	if (r1)
 	{
-	unsigned __int64 r2 = BSComputeShader_ctor(r1, str_MeshCombinerCompute);
+	unsigned __int64 r2 = BSComputeShader_ctor(r1, "MeshCombinerCompute");
 	BSMeshCombinerComputeShader_pMeshCombinerCS = r2;
 	}
 	else
@@ -46,7 +42,7 @@ void BSMeshCombinerComputeShader_InitSDM(unsigned __int64 auiArg0)
 	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
 	if (r4)
 	{
-	unsigned __int64 r5 = BSComputeShader_ctor(r4, str_VertexBufferCopyCS);
+	unsigned __int64 r5 = BSComputeShader_ctor(r4, "VertexBufferCopyCS");
 	BSMeshCombinerComputeShader_pVertexBufferCopyCS = r5;
 	}
 	else
@@ -60,7 +56,7 @@ void BSMeshCombinerComputeShader_InitSDM(unsigned __int64 auiArg0)
 	unsigned __int64 r7 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
 	if (r7)
 	{
-	unsigned __int64 r8 = BSComputeShader_ctor(r7, str_IndexBufferOffsetCS);
+	unsigned __int64 r8 = BSComputeShader_ctor(r7, "IndexBufferOffsetCS");
 	BSMeshCombinerComputeShader_pIndexBufferOffsetCS = r8;
 	}
 	else
@@ -74,7 +70,7 @@ void BSMeshCombinerComputeShader_InitSDM(unsigned __int64 auiArg0)
 	unsigned __int64 r10 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
 	if (r10)
 	{
-	unsigned __int64 r11 = BSComputeShader_ctor(r10, str_MergeInstancedVertexBufferCopyCS);
+	unsigned __int64 r11 = BSComputeShader_ctor(r10, "MergeInstancedVertexBufferCopyCS");
 	BSMeshCombinerComputeShader_pMergeInstancedVertexBufferCopyCS = r11;
 	}
 	else
@@ -224,8 +220,6 @@ extern int BSMeshCombinerComputeShader_Threads2ExponentS;
 extern const char* Macros_BSMeshCombinerComputeShader_2;
 extern const char* Macros_1;
 extern const char* Macros_2;
-extern const char str_empty[];
-extern const char str_u[];
 extern char BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS[16];
 
 int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* fmt, ...); // src: symbol in executable
@@ -240,24 +234,24 @@ void BSMeshCombinerComputeShader_PrepareIndexBufferCopyMacros(unsigned int aTech
 {
     unsigned int idx = 1;
     apMacros[0].Name = "GROUP_DIM_X";
-    FormatTextBuffer(BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS, 10, str_u, 1u << BSMeshCombinerComputeShader_Threads2ExponentS);
+    FormatTextBuffer(BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS, 10, "%u", 1u << BSMeshCombinerComputeShader_Threads2ExponentS);
     apMacros[0].Definition = BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS;
     if (aTechnique & 1u)
     {
         apMacros[idx].Name = Macros_BSMeshCombinerComputeShader_2;
-        apMacros[idx].Definition = str_empty;
+        apMacros[idx].Definition = "";
         ++idx;
     }
     if (aTechnique & 2u)
     {
         apMacros[idx].Name = Macros_1;
-        apMacros[idx].Definition = str_empty;
+        apMacros[idx].Definition = "";
         ++idx;
     }
     if (aTechnique & 4u)
     {
         apMacros[idx].Name = Macros_2;
-        apMacros[idx].Definition = str_empty;
+        apMacros[idx].Definition = "";
         ++idx;
     }
     apMacros[idx].Name = nullptr;
@@ -269,8 +263,6 @@ namespace ns_BSMeshCombinerComputeShader_PrepareMergeInstancedVertexBufferCopyMa
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" uint32_t BSMeshCombinerComputeShader_Threads2ExponentS;
 extern "C" char BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS[];
-extern "C" const char str_u[];
-extern "C" const char str_empty[];
 
 struct Cls {
     const char* unk00;
@@ -287,14 +279,14 @@ extern "C" void BSMeshCombinerComputeShader_PrepareMergeInstancedVertexBufferCop
     uint32_t shift = BSMeshCombinerComputeShader_Threads2ExponentS;
     uint32_t value = 1U << shift;
     char* buffer = BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS;
-    BSsprintf_char_uint64(buffer, 0xa, str_u, value);
+    BSsprintf_char_uint64(buffer, 0xa, "%u", value);
     apMacros->unk08 = buffer;
     if (aTechnique != 0) {
         apMacros->unk10 = nullptr;
         apMacros->unk18 = nullptr;
     } else {
         apMacros->unk10 = "ADD_COLOR_ATTRIBUTE";
-        apMacros->unk18 = str_empty;
+        apMacros->unk18 = "";
     }
     apMacros->unk20 = 0;
     apMacros->unk28 = 0;

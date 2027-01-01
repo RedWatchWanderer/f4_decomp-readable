@@ -4959,7 +4959,6 @@ namespace ns_AutoRegisterCombatObject_CombatFlankingSearchData_ctor {
 // type with the combat object factory. The registration object becomes the
 // creator of its own type, keyed by the type's class type.  src: PDB 1.10.155
 
-extern const char str_CombatFlankingSearch[];    // "CombatFlankingSearch"
 extern const unsigned char AutoRegisterFactory_vftable_CombatFlankingSearchData[];  // vtable of the registration base class  src: PDB 1.10.155
 extern const unsigned char AutoRegisterCombatObject_CombatFlankingSearchData_vftable[];  // vtable of the registered creator  src: PDB 1.10.155
 extern unsigned int CombatFlankingSearchData_GetClassType_uiclassType;    // cached class type of CombatFlankingSearch  src: PDB 1.10.155
@@ -5017,7 +5016,7 @@ void* AutoRegisterCombatObject_CombatFlankingSearchData_ctor(void* self)
     if ((CombatFlankingSearchData_GetClassType_local_static_guard & 1) == 0)
     {
         CombatFlankingSearchData_GetClassType_local_static_guard |= 1;
-        classType = CombatObjectBase_GenerateClassType(str_CombatFlankingSearch);
+        classType = CombatObjectBase_GenerateClassType("CombatFlankingSearch");
         CombatFlankingSearchData_GetClassType_uiclassType = classType;
     }
     else

@@ -545,7 +545,6 @@ typedef BSTDerivedCreator<BGSProcedureSit, IProcedure>          ProcedureSitCrea
 
 extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
-extern "C" const char    str_Sit[];
 extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes;
 extern "C" uint64_t      autoRegBGSProcedureSit;
 extern "C" uint32_t      S14_BGSProcedureSleep;
@@ -569,7 +568,7 @@ public:
 
 void RegisterProcedureSitFactory() // src: RTTI
 {
-    BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes.Assign( str_Sit );
+    BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes.Assign( "Sit" );
 
     if ( ( S14_BGSProcedureSleep & 1 ) == 0 )
     {

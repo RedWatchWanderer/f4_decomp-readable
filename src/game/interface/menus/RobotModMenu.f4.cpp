@@ -1302,8 +1302,6 @@ protected:
 };
 
 // The name the slot list uses for its selection, and its update call.  src: reasoned
-extern const char str_selectedIndex[];
-extern const char str_RequestUpdate[];
 
 // Rebuilds the list of modification slots of the robot: the components of a misc item, or the mods of the robot's
 // part, keeping the selection on the chosen slot.
@@ -1322,11 +1320,11 @@ void RobotModMenu::UpdateModSlotList()
             FindWeaponMods(pobj, ModSlotList);
             Scaleform::GFx::Value currentSlotObjectIndex;
             Scaleform::GFx::Value weapIndex(uiSlotObjectIndex);
-            if (ModSlotList.GetMember(str_selectedIndex, &currentSlotObjectIndex) && currentSlotObjectIndex.IsInt() && currentSlotObjectIndex.GetInt() == -1) {
+            if (ModSlotList.GetMember("selectedIndex", &currentSlotObjectIndex) && currentSlotObjectIndex.IsInt() && currentSlotObjectIndex.GetInt() == -1) {
                 weapIndex = Scaleform::GFx::Value(0u);
-                ModSlotList.SetMember(str_selectedIndex, weapIndex);
+                ModSlotList.SetMember("selectedIndex", weapIndex);
             }
-            ModSlotList.Invoke(str_RequestUpdate, 0, &weapIndex, 1);
+            ModSlotList.Invoke("RequestUpdate", 0, &weapIndex, 1);
         }
         if (uiSlotObjectIndex > SlotObjects.size) {
             uiSlotObjectIndex = 0;
@@ -3313,8 +3311,6 @@ extern BSFixedStringCS PipboyInventoryData_ItemCardDamageKeySC;
 extern BSFixedStringCS PipboyInventoryData_ItemCardDefenseRatingKeySC;
 extern BSFixedStringCS PipboyInventoryData_ItemCardHealthKeySC;
 extern BSFixedStringCS PipboyInventoryData_DamageTypeKeySC;
-extern const char str_InfoObj[];
-extern const char str_RefreshItemCard[];
 
 const char* BSFixedString_QString(const BSFixedString*);
 void atexit_RobotModMenu_onUpdateItemCard_strCarryWeightCS();
@@ -3353,7 +3349,7 @@ void RobotModMenu::onUpdateItemCard()
         Value infoObj;
         Value entryVal;
         Value newEntryParam;
-        ItemInfoList.GetMember(str_InfoObj, &infoObj);
+        ItemInfoList.GetMember("InfoObj", &infoObj);
         if (infoObj.GetType() == Value::Array)
             infoObj.pObjectInterface->RemoveElements(infoObj.mValue.pData, 0, -1);
         else
@@ -3510,7 +3506,7 @@ void RobotModMenu::onUpdateItemCard()
                                  maxCarryWeight - comparisonMaxCarryWeight, maxCarryWeight, comparisonMaxCarryWeight);
         }
 
-        MenuObj.Invoke(str_RefreshItemCard);
+        MenuObj.Invoke("RefreshItemCard");
     }
 }
 }   // namespace ns_RobotModMenu_onUpdateItemCard
@@ -4533,7 +4529,6 @@ extern const char* sBuildBaseBot_uValue_str;
 extern const char* sCannotBuildBaseBot_uValue_str;
 extern const char* sFavoriteComponents_uValue_str;
 extern const char* sRequiredComponents_uValue_str;
-extern const char str_OK[];
 
 namespace UIUtils {
     void PlayMenuSound(const char* apSound);
@@ -4706,7 +4701,7 @@ void RobotModMenu::ShowBaseBotConfirm(bool ModBuildConfirm) {
         if (bRecipeOk) {
             UIUtils::PlayMenuSound("UIMenuCancel");
             void* pMem = MemoryManager::Instance().Allocate(0x20, 0, false);
-            ExamineConfirmMenu::InitData* pData = pMem ? new (pMem) ExamineConfirmMenu::InitData(sMustBuildBaseBot_uValue_str, str_OK, false) : 0;
+            ExamineConfirmMenu::InitData* pData = pMem ? new (pMem) ExamineConfirmMenu::InitData(sMustBuildBaseBot_uValue_str, "$OK", false) : 0;
             ShowConfirmMenu(pData, 0);
         } else {
             void* pCbMem = MemoryManager::Instance().Allocate(0x28, 0, false);
@@ -5074,8 +5069,6 @@ uint32_t BSFixedString_QLength(const TextBase_BSFixedString_dtor* text);
 const char* BSFixedString_QString(const TextBase_BSFixedString_dtor* text);
 bool RobotModMenu_ShouldShowModSlot_uchar(SlotOwner* owner, BGSKeyword* object, uint8_t group);
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
-extern "C" const char str_empty[];
-extern "C" const char str_empty_11[];
 
 inline const char* DisplayName(SlotItem* item)
 {
@@ -5117,7 +5110,7 @@ int RobotModMenu_lambda_b2d2a9ef_operator_call(SlotContext* ctx, SlotItem* item)
         GetPrefixForKeywordAndIndex(item->object, group, &text, true);
         char ptemp[0x104];
         memset(ptemp, 0, 0x104);
-        FormatTextBuffer(ptemp, 0x104, "%s%s%s", BSFixedString_QString(&text), BSFixedString_QLength(&text) == 0 ? str_empty : str_empty_11, DisplayName(item));
+        FormatTextBuffer(ptemp, 0x104, "%s%s%s", BSFixedString_QString(&text), BSFixedString_QLength(&text) == 0 ? "" : " ", DisplayName(item));
         obj.SetMember("filterFlag", RobotModMenu_ShouldShowModSlot_uchar(ctx->owner, item->object, group) ? 1 : 2);
         obj.SetMember("text", ptemp);
         ctx->list->PushBack(obj);
@@ -5152,8 +5145,6 @@ void        GetPrefixForKeywordAndIndex(void* owner, uint8_t filter, BSFixedStri
 bool        Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const GFxValue* val, bool isDisplayObject);
 void        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, GFxValue* val, void* data);
 bool        Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const GFxValue* val);
-extern const char str_empty[];
-extern const char str_empty_11[];
 
 struct GFxValue
 {
@@ -5326,11 +5317,11 @@ int PerkVisitor::RobotModMenu_lambda_3e9a314c_operator_call(Perk* arMod, uint8_t
                 bool empty = BSFixedString_QLength(&keyIdxPrefix) == 0;
                 const char* prefix = BSFixedString_QString(&keyIdxPrefix);
                 const char* rankText = BGSMod_Attachment_Mod_GetRankSuffix(acRank);
-                FormatTextBuffer(ptemp, 0x104, "%s%s%s %s", prefix, empty ? str_empty : str_empty_11, fullName->GetFullName(), rankText);
+                FormatTextBuffer(ptemp, 0x104, "%s%s%s %s", prefix, empty ? "" : " ", fullName->GetFullName(), rankText);
             } else {
                 bool empty = BSFixedString_QLength(&keyIdxPrefix) == 0;
                 const char* prefix = BSFixedString_QString(&keyIdxPrefix);
-                FormatTextBuffer(ptemp, 0x104, "%s%s%s", prefix, empty ? str_empty : str_empty_11, fullName->GetFullName());
+                FormatTextBuffer(ptemp, 0x104, "%s%s%s", prefix, empty ? "" : " ", fullName->GetFullName());
             }
 
             GFxValue str;

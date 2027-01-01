@@ -14,13 +14,12 @@ inline void operator delete(void*, void*) {}
 // Function-local static of QEmptyString bound by hand (guard, object, literal, atexit thunk).
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[1];
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 inline const BSFixedString& BSFixedString::QEmptyString()
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        ::new(&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        ::new(&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;

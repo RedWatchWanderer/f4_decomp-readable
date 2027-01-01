@@ -6159,7 +6159,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern const char* sMiscUnknownEffect_uValue_str;
 extern const char* sChemsWornOff_uValue_str;
-extern const char str_empty[];
 extern PlayerCharacter* pPlayer_2;
 
 class MagicItem;
@@ -6246,7 +6245,7 @@ int WornOffChemNotifier::operator()(MagicItem* apItem, bool* apOut) const
         FormatBSString(&message, sChemsWornOff_uValue_str, peffectName);
 
         char* pText = message.m_data;
-        SendHUDMessage::ShowHUDMessage(pText ? pText : str_empty, nullptr, true, true);
+        SendHUDMessage::ShowHUDMessage(pText ? pText : "", nullptr, true, true);
 
         *apOut = true;
 

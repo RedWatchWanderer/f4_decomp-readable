@@ -287,12 +287,6 @@ public:
     hkInt16 m_numMaxPartitions;
 };
 
-extern const char str_The_animation_has_not_been_loaded[];
-extern const char str_The_mode_is_invalid[];
-extern const char str_User_Partition_is_not_present_in_the_ani[];
-extern const char str_Animations_using_partitions_must_have_an[];
-extern const char str_Animation_has_invalid_partition_indices[];
-extern const char str_The_clip_is_cropped_to_a_duration_of_zer[];
 
 class hkbClipGenerator
 {
@@ -316,7 +310,7 @@ bool hkbClipGenerator::isValid(const hkbCharacter* character, hkStringPtr& error
 {
     if (m_animationControl == 0 && m_animationBindingIndex == -1)
     {
-        errorString = str_The_animation_has_not_been_loaded;
+        errorString = "The animation has not been loaded.";
         return false;
     }
 
@@ -339,7 +333,7 @@ bool hkbClipGenerator::isValid(const hkbCharacter* character, hkStringPtr& error
                             const long long bit = i;
                             if (!((m_partitionInfo.m_partitionMask[bit >> 5] >> ((int)bit & 31)) & 1))
                             {
-                                errorString = str_User_Partition_is_not_present_in_the_ani;
+                                errorString = "User Partition is not present in the animation";
                                 return false;
                             }
                         }
@@ -352,7 +346,7 @@ bool hkbClipGenerator::isValid(const hkbCharacter* character, hkStringPtr& error
                 {
                     if (i != binding->m_transformTrackToBoneIndices[i])
                     {
-                        errorString = str_Animations_using_partitions_must_have_an;
+                        errorString = "Animations using partitions must have an identity track to bone map";
                         return false;
                     }
                 }
@@ -361,7 +355,7 @@ bool hkbClipGenerator::isValid(const hkbCharacter* character, hkStringPtr& error
                 {
                     if (!hkaPartitionedAnimationUtility::hasValidPartitions(*binding, *character->m_setup->m_animationSkeleton))
                     {
-                        errorString = str_Animation_has_invalid_partition_indices;
+                        errorString = "Animation has invalid partition indices for assigned skeleton.";
                         return false;
                     }
                 }
@@ -369,7 +363,7 @@ bool hkbClipGenerator::isValid(const hkbCharacter* character, hkStringPtr& error
 
             if (!(binding->m_animation->m_duration - (m_cropStartAmountLocalTime + m_cropEndAmountLocalTime) > 0.0f))
             {
-                errorString = str_The_clip_is_cropped_to_a_duration_of_zer;
+                errorString = "The clip is cropped to a duration of zero.";
                 return false;
             }
         }
@@ -377,7 +371,7 @@ bool hkbClipGenerator::isValid(const hkbCharacter* character, hkStringPtr& error
     return true;
     }
 
-    errorString = str_The_mode_is_invalid;
+    errorString = "The mode is invalid.";
     return false;
 }
 }   // namespace ns_hkbClipGenerator_isValid

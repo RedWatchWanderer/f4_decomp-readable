@@ -206,8 +206,6 @@ struct TextureOwner : TexturePtr {
             m_pObject->DecRefCount();
     }
 };
-extern const char str_textures[]; // Texture prefix
-extern const char str_e_dd[]; // Environment map suffix
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
     unsigned previous;
@@ -256,7 +254,7 @@ ErrorCode Reload(const char *apNameText) {
         char buffer[260];
         const char *pName;
     } ctx;
-    ctx.pName = PrepareName(ctx.buffer, sizeof(ctx.buffer), apNameText, str_textures);
+    ctx.pName = PrepareName(ctx.buffer, sizeof(ctx.buffer), apNameText, "textures\\");
     BSTextureStreamer::Desc desc;
     ID id(ctx.pName);
     HandleType handle(0);
@@ -271,7 +269,7 @@ ErrorCode Reload(const char *apNameText) {
             if (ctx.pName && proot->DoCreateStream(ctx.pName, spstream, location, false, 0) == NotExist)
                 result = NotExist;
             else {
-                bool environment = strstr(ctx.pName, str_e_dd) != 0;
+                bool environment = strstr(ctx.pName, "_e.dd") != 0;
                 bool srgb = texture->m_bIsSRGB;
                 BSFixedString streamName;
                 if (!*apNameText && spstream.pPtr->DoGetName(streamName))

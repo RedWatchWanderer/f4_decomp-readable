@@ -13,7 +13,6 @@
 
 // @f4 0x1425f12a0
 namespace ns_bnet_Network_ctor {
-extern const char str_One_or_more_Network_thread_creation_fail[];
 extern "C" __declspec(dllimport) __int64 _Xtime_get_ticks();
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 extern const char *bnet_Network_MAX_PUMP_EXECUTION_TIME_MS_DYN_VAR_NAME;
@@ -238,7 +237,7 @@ struct bnet_Network_ThreadContainer_ctor_ {
         const ThreadRange view = {count, entries};
         const ThreadEntry *it = findError(view.begin(), view.end());
         if (it != view.end()) {
-            Error error = {it->error, str_One_or_more_Network_thread_creation_fail};
+            Error error = {it->error, "One or more Network thread creation failed"};
             Guard guard(&errorsLock);
             bnet_impl_FixedVector_push_back_BNetErrorResult(&errors, &error);
         }
@@ -474,7 +473,6 @@ void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int level, const char* message);
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char str_No_connection_provider_running_on_reques[];
 
 // src: reasoned identifier lookup with first-entry fallback.
 EntryPayload* EntryCatalog::bnet_Network_GetConnectionProvider(uint32_t identifier)
@@ -488,7 +486,7 @@ EntryPayload* EntryCatalog::bnet_Network_GetConnectionProvider(uint32_t identifi
     }
 
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0)
-        bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, str_No_connection_provider_running_on_reques);
+        bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "No connection provider running on requested thread found");
 
     LookupEntry* fallback = entries;
     return fallback ? reinterpret_cast<EntryPayload*>(&fallback->payload) : nullptr;

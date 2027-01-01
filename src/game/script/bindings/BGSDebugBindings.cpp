@@ -620,7 +620,6 @@ void GameScript_st_Debug_SetGodMode(void*, void*, void*, bool arg1)
 // @f4 0x1413b9b80  game/script/bindings/BGSDebugBindings.cpp:588
 namespace ns_GameScript_st_Debug_StartStackProfiling {
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern char str_Script_profiling_is_disabled_profiling_r;
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 void* GameVM_GetProfiler(void* object);
@@ -645,7 +644,7 @@ void GameScript_st_Debug_StartStackProfiling(void* apVM, uint32_t auiStackID, vo
         CachedErrorMessageImpl message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        message.lambda = &str_Script_profiling_is_disabled_profiling_r;
+        message.lambda = "Script profiling is disabled - profiling request ignored";
         BSFixedString_ctor(&message.cachedMessage);
 
         void** vmVtable = *(void***)apVM;
@@ -735,7 +734,6 @@ struct StartRootFunctor  // src: PDB 1.10.155
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_GameVM;
 extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Script_profiling_is_disabled_profiling_r[];
 extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_32cb6b89_vftable[];
 
 extern "C" {
@@ -810,7 +808,7 @@ void GameScript_st_Debug_StartStackRootProfiling(IVirtualMachine* apVM, unsigned
     {
         BSScript_ICachedErrorMessage_ctor(&disabledError);
         disabledError.vftable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        disabledText = str_Script_profiling_is_disabled_profiling_r;
+        disabledText = "Script profiling is disabled - profiling request ignored";
         disabledError.Message = disabledText;
         BSFixedString_ctor(&disabledError.sCachedValue);
         apVM->vftable->PostCachedErrorToLogger(apVM, &disabledError, auiStackID, ERR_WARNING);
@@ -840,7 +838,6 @@ struct LocalString
     const char* c_str() const { return text ? text : ""; }
 };
 
-extern const char str_Script_s_is_not_valid_ignoring_profiling[];
 
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(LocalString* string, const char* format, ...);
 const char* BSFixedString_QString(void* name);
@@ -848,15 +845,13 @@ const char* BSFixedString_QString(void* name);
 void BGSDebugBindings_lambda_68a6c319_operator_call(void** name, BSFixedString* arError)
 {
     LocalString buffer;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_Script_s_is_not_valid_ignoring_profiling, BSFixedString_QString(*name));
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Script %s is not valid - ignoring profiling request", BSFixedString_QString(*name));
     *arError = buffer.c_str();
 }
 }   // namespace ns_BGSDebugBindings_lambda_68a6c319_operator_call
 
 // @f4 0x1413b9e70  game/script/bindings/BGSDebugBindings.cpp:637
 namespace ns_BGSDebugBindings_lambda_32cb6b89_operator_call {
-extern char str_empty[];
-extern char str_Script_s_does_not_exist_ignoring_profili[];
 struct Buffer {
     char data[0x400];
     char* text;       // 400
@@ -872,15 +867,14 @@ void BGSDebugBindings_lambda_32cb6b89_operator_call(void** name, void* arError)
     Buffer buffer;
     buffer.text = 0;
     buffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_Script_s_does_not_exist_ignoring_profili, BSFixedString_QString(*name));
-    BSFixedString_operator_shl(arError, buffer.text ? buffer.text : str_empty);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Script %s does not exist - ignoring profiling request", BSFixedString_QString(*name));
+    BSFixedString_operator_shl(arError, buffer.text ? buffer.text : "");
 }
 }   // namespace ns_BGSDebugBindings_lambda_32cb6b89_operator_call
 
 // @f4 0x1413b9fa0  game/script/bindings/BGSDebugBindings.cpp:673
 namespace ns_GameScript_st_Debug_StopStackProfiling {
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern char str_Script_profiling_is_disabled_profiling_r;
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 void* GameVM_GetProfiler(void* object);
@@ -905,7 +899,7 @@ void GameScript_st_Debug_StopStackProfiling(void* apVM, uint32_t auiStackID, voi
         CachedErrorMessageImpl message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        message.lambda = &str_Script_profiling_is_disabled_profiling_r;
+        message.lambda = "Script profiling is disabled - profiling request ignored";
         BSFixedString_ctor(&message.cachedMessage);
 
         void** vmVtable = *(void***)apVM;
@@ -3418,18 +3412,16 @@ extern "C" __int64 atexit_atonexit(void (*func)(void));
 extern "C" void atexit_BSFixedString_QEmptyString_empty(void);
 
 // Globals (from DECLS.txt)
-extern const unsigned char str_empty[];
-extern const char str_Script_s_does_not_exist_ignoring_profili[];
 extern unsigned __int64 BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 
 // BSScript_Internal_CachedErrorMessageImpl_lambda_32cb6b89_GetErrorMsg: GetErrorMsg // src: PDB 1.10.155
 void BSScript_Internal_CachedErrorMessageImpl_lambda_32cb6b89_GetErrorMsg(CachedErrorMessageImpl_lambda_65ce* self, BSFixedString* arMessage) {
-    const char* pString = (char*)&str_empty;
+    const char* pString = "";
 
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1u;
-        BSFixedString_ctor_char((BSFixedString*)&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char((BSFixedString*)&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
 
@@ -3440,7 +3432,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_32cb6b89_GetErrorMsg(Cached
 
         BSStringPool::Entry* pTypeName = *self->Functor;
         BSStringPool::Entry* string = BSFixedString_QString(pTypeName);
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&v6, str_Script_s_does_not_exist_ignoring_profili, string);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&v6, "Script %s does not exist - ignoring profiling request", string);
 
         if (v6.pString != nullptr)
             pString = v6.pString;
@@ -3481,18 +3473,16 @@ extern "C" __int64 atexit_atonexit(void (*func)(void));
 extern "C" void atexit_BSFixedString_QEmptyString_empty(void);
 
 // Globals (from DECLS.txt)
-extern const unsigned char str_empty[];
-extern const char str_Script_s_is_not_valid_ignoring_profiling[];
 extern unsigned __int64 BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 
 // BSScript_Internal_CachedErrorMessageImpl_lambda_68a6c319_GetErrorMsg: GetErrorMsg // src: PDB 1.10.155
 void BSScript_Internal_CachedErrorMessageImpl_lambda_68a6c319_GetErrorMsg(CachedErrorMessageImpl_lambda_65ce* self, BSFixedString* arMessage) {
-    const char* pString = (char*)&str_empty;
+    const char* pString = "";
 
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1u;
-        BSFixedString_ctor_char((BSFixedString*)&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char((BSFixedString*)&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
 
@@ -3503,7 +3493,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_68a6c319_GetErrorMsg(Cached
 
         BSStringPool::Entry* pTypeName = *self->Functor;
         BSStringPool::Entry* string = BSFixedString_QString(pTypeName);
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&v6, str_Script_s_is_not_valid_ignoring_profiling, string);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&v6, "Script %s is not valid - ignoring profiling request", string);
 
         if (v6.pString != nullptr)
             pString = v6.pString;
@@ -4238,7 +4228,6 @@ struct Context {
 
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
-extern "C" const char str_empty[];
 extern "C" uint8_t atexit_BSFixedString_QEmptyString_empty_address;
 
 uint32_t BSScript_Stack_GetPageForFrame(void* manager, StackFrame* record);
@@ -4261,7 +4250,7 @@ uint32_t BSScript_NativeFunction2_MarshallAndDispatch_BGSDebugBindings(Context* 
         p1 = &BSFixedString_QEmptyString_empty;
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(p1, str_empty);
+            BSFixedString_ctor_char(p1, "");
             atexit_atonexit((uint8_t*)&atexit_BSFixedString_QEmptyString_empty_address);
         }
     }
@@ -4291,7 +4280,6 @@ extern void* BSScript_Variable_AsStringReference(void* argument);
 extern void** BSScript_Variable_AsObjectReference(void* argument);
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern void* BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 extern void BSFixedString_ctor_char(void* string, const char* text);
 extern void atexit_BSFixedString_QEmptyString_empty();
 extern int atexit_atonexit(void (*callback)());
@@ -4310,7 +4298,7 @@ bool InvokeNativeWithOptionalNameAndObject(void* self, void* arSelf, void* arVM,
         p1 = &BSFixedString_QEmptyString_empty;
         if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
     }
@@ -4361,7 +4349,6 @@ uint32_t BSScript_Stack_GetPageForFrame(void* parent, const StackFrame* frame);
 const Variable* BSScript_Stack_GetStackFrameVariable(void* parent, const StackFrame* frame, uint32_t idx, uint32_t baseIdx);
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty;
 extern void (*atexit_BSFixedString_QEmptyString_empty_address)();
 const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
@@ -4376,7 +4363,7 @@ static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty_address));
     }
     return &BSFixedString_QEmptyString_empty;
@@ -4710,7 +4697,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSDebugBindings()
 
 // @f4 0x142ad8990  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSDebugBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSDebugBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4718,7 +4704,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSDebugBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSDebugBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSDebugBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSDebugBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSDebugBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSDebugBindings
@@ -4757,7 +4743,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSDebugBindings()
 
 // @f4 0x142ad8a20  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSDebugBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSDebugBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4765,7 +4750,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSDebugBindings();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSDebugBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSDebugBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSDebugBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSDebugBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSDebugBindings

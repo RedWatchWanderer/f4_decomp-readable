@@ -45,7 +45,6 @@ float BSGFxObject_GetMemberFloat(BSGFxObject* object, const char* member);
 void BSGFxObject_SetMemberString(BSGFxObject* object, const char* member, const char* text);
 void* nsHUDModes_QEnemyHealthMeterModesA();
 
-extern const char str_empty_11[];
 
 struct ApplyColorUpdateEvent;
 
@@ -175,7 +174,7 @@ HUDEnemyHealthMeter::HUDEnemyHealthMeter(const BSGFxObject& arFlashObject, void*
     HUDComponentBase_DisableWidgetDisplay();
     BSGFxObject_SetMemberString(&displayText.value, "autoSize", "center");
     unk328 = 2;
-    HUDMeterBase_SetLabel(str_empty_11, 0);
+    HUDMeterBase_SetLabel(" ", 0);
     HUDMeterBase_SetBackgroundPercent(0.0f);
     shaderTargets.push_back(&legendaryIcon);
     shaderTargets.push_back(&skullIcon);
@@ -301,7 +300,6 @@ public:
 class HUDMeter : public HUDMeterBase {
 };
 
-extern const char str_x[];   // "x"
 extern const float fSpacingBetweenStarAndSkull_uValue_str;    // gap between the label and an icon
 
 class HUDEnemyHealthMeter : public HUDMeter {
@@ -338,14 +336,14 @@ void HUDEnemyHealthMeter::UpdateDisplayObject()
             LegendaryIcon_mc.object.SetMemberBool("visible", data.bLegendary);
             SkullIcon_mc.object.SetMemberBool("visible", data.bShowSkull);
             if (data.bLegendary || data.bShowSkull) {
-                const float labelX = displayObject.GetMemberFloat(str_x);
+                const float labelX = displayObject.GetMemberFloat("x");
                 float iconX = displayObject.GetMemberFloat("width") + labelX;
                 if (data.bLegendary) {
-                    LegendaryIcon_mc.object.SetMemberFloat(str_x, iconX);
+                    LegendaryIcon_mc.object.SetMemberFloat("x", iconX);
                     iconX += fSpacingBetweenStarAndSkull_uValue_str + LegendaryWidth;
                 }
                 if (data.bShowSkull) {
-                    SkullIcon_mc.object.SetMemberFloat(str_x, iconX);
+                    SkullIcon_mc.object.SetMemberFloat("x", iconX);
                 }
             }
         } else {

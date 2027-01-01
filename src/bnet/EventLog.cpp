@@ -61,7 +61,6 @@ __int64 bnet_EventLog_DoLogEvent(__int64 a0, __int64 a1, __int64 a2, __int64 a3,
 }   // namespace ns_bnet_EventLog_DoLogEvent
 
 // @f4 0x142607980
-extern const char str_empty[];
 
 const char* bnet_EventLog_EventTypeEnumToLoggingString(uint64_t index)
 {
@@ -78,7 +77,7 @@ const char* bnet_EventLog_EventTypeEnumToLoggingString(uint64_t index)
     case 4:
         return "game_heartbeat";
     default:
-        return str_empty;
+        return "";
     }
 }
 
@@ -312,20 +311,18 @@ struct Object
     void* data;
 };
 
-extern const char str_empty;
 
 Object bnet_EventLog_DoLogEvent_chrono(void* owner, void* arg1, void* arg2,
                                const char* name1, const char* name2, void* arg3);
 
 Object bnet_EventLog_LogDelayedGameStartEvent(void* arg1, void* arg2, void* arg3)
 {
-    return bnet_EventLog_DoLogEvent_chrono(0, arg1, arg2, &str_empty, &str_empty, arg3);
+    return bnet_EventLog_DoLogEvent_chrono(0, arg1, arg2, "", "", arg3);
 }
 }   // namespace ns_bnet_EventLog_LogDelayedGameStartEvent
 
 // @f4 0x142607b40
 namespace ns_bnet_EventLog_LogDelayedGameStopEvent {
-extern unsigned char str_empty[];
 
 void bnet_EventLog_DoLogEvent_chrono(__int64, __int64, __int64, __int64, __int64, __int64, __int64);
 
@@ -340,8 +337,8 @@ uint64_t bnet_EventLog_LogDelayedGameStopEvent(uint64_t a1, uint64_t a2, uint64_
     ZeroCell cell;
     (&cell.value)[0] = 0;
     bnet_EventLog_DoLogEvent_chrono((__int64)a1, 1, (__int64)a2, (__int64)a3,
-                  (__int64)(uint64_t)&str_empty,
-                  (__int64)(uint64_t)&str_empty, (__int64)a4);
+                  (__int64)(uint64_t)"",
+                  (__int64)(uint64_t)"", (__int64)a4);
     return a1;
 }
 }   // namespace ns_bnet_EventLog_LogDelayedGameStopEvent
@@ -368,7 +365,6 @@ __int64 bnet_EventLog_LogDelayedUserEvent_char(__int64 a0, __int64 a1, __int64 a
 
 // @f4 0x142607bf0
 namespace ns_bnet_EventLog_LogDelayedUserEvent {
-extern const char str_empty[];
 
 struct Source;
 void* bnet_User_GetId(Source* source);
@@ -394,14 +390,13 @@ struct Built {
 
 Built bnet_EventLog_LogDelayedUserEvent(Source* source, bool flag, Wrapped data, void* extra)
 {
-    Built built(flag ? 2 : 3, data, bnet_User_GetId(source), str_empty, extra);
+    Built built(flag ? 2 : 3, data, bnet_User_GetId(source), "", extra);
     return built;
 }
 }   // namespace ns_bnet_EventLog_LogDelayedUserEvent
 
 // @f4 0x142607c60
 namespace ns_bnet_EventLog_LogGameStartEvent {
-extern unsigned char str_empty[];
 
 uint64_t bnet_EventLog_DoLogEvent(uint64_t, uint32_t, int64_t, uint64_t, uint64_t, uint64_t) throw();
 
@@ -415,14 +410,13 @@ int64_t bnet_EventLog_LogGameStartEvent(uint64_t a1, uint64_t a2, int64_t a3)
 {
     ZeroCell cell;
     (&cell.value)[0] = 0;
-    bnet_EventLog_DoLogEvent(a1, 0, a2, (uint64_t)&str_empty, (uint64_t)&str_empty, a3);
+    bnet_EventLog_DoLogEvent(a1, 0, a2, (uint64_t)"", (uint64_t)"", a3);
     return a1;
 }
 }   // namespace ns_bnet_EventLog_LogGameStartEvent
 
 // @f4 0x142607ca0
 namespace ns_bnet_EventLog_LogGameStopEvent {
-extern unsigned char str_empty[];
 
 uint64_t bnet_EventLog_DoLogEvent(uint64_t, uint32_t, int64_t, uint64_t, uint64_t, uint64_t) throw();
 
@@ -436,14 +430,13 @@ int64_t bnet_EventLog_LogGameStopEvent(uint64_t a1, uint64_t a2, int64_t a3)
 {
     ZeroCell cell;
     (&cell.value)[0] = 0;
-    bnet_EventLog_DoLogEvent(a1, 1, a2, (uint64_t)&str_empty, (uint64_t)&str_empty, a3);
+    bnet_EventLog_DoLogEvent(a1, 1, a2, (uint64_t)"", (uint64_t)"", a3);
     return a1;
 }
 }   // namespace ns_bnet_EventLog_LogGameStopEvent
 
 // @f4 0x142607ce0
 namespace ns_bnet_EventLog_LogHeartbeat {
-extern unsigned char str_empty[];
 
 uint64_t bnet_EventLog_DoLogEvent(uint64_t, uint32_t, uint64_t, uint64_t, uint64_t, uint64_t) throw();
 
@@ -457,7 +450,7 @@ uint64_t bnet_EventLog_LogHeartbeat(uint64_t a1, uint64_t a2, uint64_t a3, uint6
 {
     ZeroCell cell;
     (&cell.value)[0] = 0;
-    bnet_EventLog_DoLogEvent(a1, 4, a2, a3, (uint64_t)&str_empty, a4);
+    bnet_EventLog_DoLogEvent(a1, 4, a2, a3, (uint64_t)"", a4);
     return a1;
 }
 }   // namespace ns_bnet_EventLog_LogHeartbeat
@@ -531,7 +524,6 @@ struct LogEntry {
     ~LogEntry();
 };
 
-extern const char str_empty[];
 
 extern void* bnet_User_GetId(void* context);
 extern LogEntry bnet_EventLog_DoLogEvent(
@@ -547,7 +539,7 @@ LogEntry bnet_EventLog_LogUserEvent(void* context, bool flag, void* data)
         flag ? 2ULL : 3ULL,
         0,
         bnet_User_GetId(context),
-        str_empty,
+        "",
         data);
 }
 }   // namespace ns_bnet_EventLog_LogUserEvent

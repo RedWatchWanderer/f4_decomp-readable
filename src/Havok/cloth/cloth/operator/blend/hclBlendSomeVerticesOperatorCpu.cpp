@@ -105,8 +105,6 @@ namespace ns_hclBlendSomeVerticesOperator_executeCpu {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 
 extern unsigned hkMonitorStream_m_instance;       // the TLS slot holding this thread's hkMonitorStream
-extern const char str_TtBlend_Some_Vertices[];   // "TtBlend Some Vertices"
-extern const char str_Et[];   // "Et"
 
 // --- Havok cloth types of the operator (layouts from the game's PDB, 1.10.155) ---
 
@@ -230,7 +228,7 @@ void hclBlendSomeVerticesOperator::executeCpu(hclBuffer const& meshA, hclBuffer 
         {
             hkMonitorStream::TimerCommand* command =
                 reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);
-            command->m_commandAndMonitor = str_TtBlend_Some_Vertices;
+            command->m_commandAndMonitor = "TtBlend Some Vertices";
             command->setTime();
             stream.m_end = reinterpret_cast<char*>(command + 1);
         }
@@ -488,7 +486,7 @@ void hclBlendSomeVerticesOperator::executeCpu(hclBuffer const& meshA, hclBuffer 
         {
             hkMonitorStream::TimerCommand* command =
                 reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);
-            command->m_commandAndMonitor = str_Et;
+            command->m_commandAndMonitor = "Et";
             command->setTime();
             stream.m_end = reinterpret_cast<char*>(command + 1);
         }

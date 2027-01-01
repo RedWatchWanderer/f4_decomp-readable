@@ -236,7 +236,6 @@ extern void Scaleform_GFx_AddSearchInfo_GFx_FontManager_3(void *, const char *, 
                           unsigned);
 extern void Scaleform_HashSetBase_Add_FontHandle(void *, const void *, const void *);
 extern void Scaleform_RefCountImpl_Release(void *);
-extern const char str_empty[], str_empty_72[], str_empty_42[];
 
 namespace Scaleform {
 class MemoryHeap {
@@ -328,7 +327,7 @@ FontManager::CreateFontHandleFromName(const char *pfontName,
   if (searchInfo) {
     indent = searchInfo->Indent;
     Scaleform_GFx_AddSearchInfo_GFx_FontManager_4(searchInfo, "Searching for font: \"", pfontName,
-                  str_empty_72, matchFontFlags, str_empty);
+                  "\" ", matchFontFlags, "");
   }
   FontResource *pfoundFont = 0;
   FontHandle *phandle =
@@ -338,7 +337,7 @@ FontManager::CreateFontHandleFromName(const char *pfontName,
     if (searchInfo) {
       ++searchInfo->Indent;
       Scaleform_GFx_AddSearchInfo_GFx_FontManager_4(searchInfo, "Searching for font: \"", pfontName,
-                    str_empty_72, plainFlags, str_empty);
+                    "\" ", plainFlags, "");
     }
     FontOwner owner(FindOrCreateHandle(pfontName, plainFlags, 0, searchInfo));
     FontHandle *plain = owner.ptr;
@@ -349,9 +348,9 @@ FontManager::CreateFontHandleFromName(const char *pfontName,
       if (!searchInfo)
         Scaleform_HashSetBase_Add_FontHandle(&CreatedFonts, &CreatedFonts, &key);
       else
-        Scaleform_GFx_AddSearchInfo_GFx_FontManager_3(searchInfo, "Font \"", pfontName, str_empty_72,
+        Scaleform_GFx_AddSearchInfo_GFx_FontManager_3(searchInfo, "Font \"", pfontName, "\" ",
                       matchFontFlags, " will be generated from \"", pfontName,
-                      str_empty_42, plainFlags);
+                      "\"", plainFlags);
     }
   }
   if (searchInfo)
@@ -365,7 +364,7 @@ FontManager::CreateFontHandleFromName(const char *pfontName,
       message.AppendString("Empty font: \"", -1);
       message.AppendString(pfontName, -1);
       message.AppendString("\" is created", -1);
-      AddSearchInfo(searchInfo, message.pData ? message.pData : str_empty);
+      AddSearchInfo(searchInfo, message.pData ? message.pData : "");
     }
     void *storage = Scaleform_Memory_pGlobalHeap->Alloc(sizeof(FontHandle));
     if (storage) {

@@ -146,12 +146,11 @@ struct HUDMeterBase
     void SetMeterPercent(float afArg1);
 };
 
-extern char str_Percent[];
 void BSGFxObject_SetMemberFloat(void*, void*, float);
 
 void HUDMeterBase::SetMeterPercent(float afPercent)
 {
-	BSGFxObject_SetMemberFloat(&k1b0, str_Percent, afPercent * 0.01f);
+	BSGFxObject_SetMemberFloat(&k1b0, "Percent", afPercent * 0.01f);
 }
 }   // namespace ns_HUDMeterBase_SetMeterPercent
 
@@ -183,7 +182,6 @@ struct Record {
     void* part;  // 1a8
 };
 
-extern char str_Flashing[];  // the setting used when enabling
 
 void BSGFxDisplayObject_GotoAndPlay(void* part, void* setting);  // enables
 void BSGFxDisplayObject_GotoAndStopI(void* part, uint32_t value);  // disables
@@ -192,7 +190,7 @@ void BSGFxDisplayObject_GotoAndStopI(void* part, uint32_t value);  // disables
 void HUDMeterBase_SetMeterFlashing(Record* record, bool enable)
 {
     if (enable) {
-        BSGFxDisplayObject_GotoAndPlay(&record->part, str_Flashing);
+        BSGFxDisplayObject_GotoAndPlay(&record->part, "Flashing");
     } else {
         BSGFxDisplayObject_GotoAndStopI(&record->part, 1);
     }

@@ -426,9 +426,6 @@ void BSStream_Save_NiBinaryStream(void)
 namespace ns_BSStream_RegisterLoadersINI {
 class CreatorMap;
 
-extern char str_empty_3[];
-extern char str_empty_11[];
-extern char str_empty[];
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -467,11 +464,11 @@ void BSStream_RegisterLoadersINI(const char* apINIFilePath)
     if (ilen < 4 || pini[ilen - 4] != '.')
     {
         if (pini[ilen - 1] != '\\')
-            strcat_s(pini, 0x104, str_empty_3);
+            strcat_s(pini, 0x104, "\\");
         strcat_s(pini, 0x104, "Loaders.ini");
     }
 
-    if (GetPrivateProfileStringA("Loaders", 0, str_empty_11, pbuffer, 0x400, pini) == 0)
+    if (GetPrivateProfileStringA("Loaders", 0, " ", pbuffer, 0x400, pini) == 0)
         return;
 
     const char* ptPtr = pbuffer;
@@ -480,7 +477,7 @@ void BSStream_RegisterLoadersINI(const char* apINIFilePath)
 
     do
     {
-        if (GetPrivateProfileStringA("Loaders", ptPtr, str_empty, ptoName, 0x80, pini) != 0)
+        if (GetPrivateProfileStringA("Loaders", ptPtr, "", ptoName, 0x80, pini) != 0)
         {
             LoaderRegistry* registry = (*reinterpret_cast<LoaderRegistry**>(&NiStream_ms_pkLoaders));
             uint32_t index = registry->KeyToHashIndex(ptoName);

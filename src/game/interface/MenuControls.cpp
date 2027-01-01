@@ -223,7 +223,6 @@ struct MenuOpenHandler {
 
 extern "C" int atexit(void(*)());
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
-extern unsigned char str_empty[];
 extern unsigned char IDEvent_vftable[];
 extern unsigned char ButtonEvent_vftable[];
 extern unsigned char BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer[];
@@ -321,7 +320,7 @@ __int64 MenuControls_ForcePauseGame(__int64 self)
             t8 = (unsigned char)((unsigned char)(v1036) & (unsigned char)1);
             if (t8 == (unsigned char)0) {
                 v1037 = (unsigned int)(v1036 | (unsigned int)1);
-                v1038 = (__int64)((__int64)str_empty);
+                v1038 = (__int64)((__int64)"");
                 v1039 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
                 *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1037);
                 BSFixedString_ctor_char((__int64)(v1039), (__int64)(v1038));
@@ -2564,8 +2563,6 @@ void GFxConvertHandler::HandleEvent(ThumbstickEvent const* apEvent)
 // @f4 0x1412ab8c0  game/interface/MenuControls.cpp:417
 namespace ns_PipboyHandler_IsValidPipboyOpenEvent {
 struct PipboyHandler;
-extern const char str_Pipboy[];     // "Pipboy"
-extern const char str_QuickStats[];     // "QuickStats"
 extern unsigned __int64 UserEvents_QPipboy_PipboyStr; // PipboyStr.pData
 extern unsigned UserEvents_QPipboy_local_static_guard;         // PipboyStr init guard
 extern unsigned __int64 UserEvents_QQuickStats_QuickStatsStr; // QuickStatsStr.pData
@@ -2593,7 +2590,7 @@ bool IsValidPipboyOpenEvent(PipboyHandler* thisPtr, const unsigned __int64* arEv
     if ((guard & 1) == 0)
     {
         UserEvents_QPipboy_local_static_guard = guard | 1;
-        BSFixedString_ctor_char(&UserEvents_QPipboy_PipboyStr, str_Pipboy);
+        BSFixedString_ctor_char(&UserEvents_QPipboy_PipboyStr, "Pipboy");
         atexit_atonexit(atexit_UserEvents_QPipboy_PipboyStr);
     }
     if (*arEventName != UserEvents_QPipboy_PipboyStr)
@@ -2602,7 +2599,7 @@ bool IsValidPipboyOpenEvent(PipboyHandler* thisPtr, const unsigned __int64* arEv
         if ((guard2 & 1) == 0)
         {
             UserEvents_QQuickStats_local_static_guard = guard2 | 1;
-            BSFixedString_ctor_char(&UserEvents_QQuickStats_QuickStatsStr, str_QuickStats);
+            BSFixedString_ctor_char(&UserEvents_QQuickStats_QuickStatsStr, "QuickStats");
             atexit_atonexit(atexit_UserEvents_QQuickStats_QuickStatsStr);
         }
         if (*arEventName != UserEvents_QQuickStats_QuickStatsStr)

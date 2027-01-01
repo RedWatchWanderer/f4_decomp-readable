@@ -90,14 +90,6 @@ typedef Scaleform::GFx::Value MovieValue;
 using Scaleform::GFx::Movie;
 
 static_assert(sizeof(MovieValue) == 32, "GFx value layout");
-extern const char str_ItemCardInfoList[]; // ItemCardInfoList
-extern const char str_showAsDescription[]; // showAsDescription
-extern const char str_u_u[]; // %u/%u
-extern const char str_components[]; // components
-extern const char str_precision[]; // precision
-extern const char str_empty_19[]; // -
-extern const char str_u[]; // %u
-extern const char str_empty[]; // empty string
 
 inline void Scaleform::GFx::Value::Release() {
     if (IsManaged()) {
@@ -392,7 +384,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
     MovieValue newEntryParam;
     MovieValue entryVal;
     BGSObjectInstance itemInstance(form, arItem.GetInstanceData(aItemStackID));
-    if ((itemCardArray.type & MovieValue::Mask)!=9) arMenuObj.Read(str_ItemCardInfoList,itemCardArray);
+    if ((itemCardArray.type & MovieValue::Mask)!=9) arMenuObj.Read("ItemCardInfoList",itemCardArray);
     if ((itemCardArray.type & MovieValue::Mask)==9) itemCardArray.ClearElements();
     else pmovie->CreateArray(&itemCardArray);
     if (form) {
@@ -441,7 +433,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                 if (health>=0) {
                     unsigned maximum=TESHealthForm_GetFormHealth(form,ExtraDataList_GetInstanceData(selected->extra));
                     char text[260]="\0";
-                    FormatTextBuffer(text,sizeof(text),str_u_u,static_cast<unsigned>(health),maximum);
+                    FormatTextBuffer(text,sizeof(text),"%u/%u",static_cast<unsigned>(health),maximum);
                     Text(entryVal,text);
                     IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardHealthKeySC,&entryVal,0,notCompared,notCompared);
                 }
@@ -480,27 +472,27 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                     BSString legendaryDesc;
                     TESDescription_GetDescription(&Field<char>(palchItem,0x30),&legendaryDesc,0);
                     FixedString pabbrev;
-                    IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,BSFixedStringCS_ctor_char(&pabbrev,legendaryDesc.pString ? legendaryDesc.pString : str_empty),&entryVal,0,notCompared,notCompared);
+                    IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,BSFixedStringCS_ctor_char(&pabbrev,legendaryDesc.pString ? legendaryDesc.pString : ""),&entryVal,0,notCompared,notCompared);
                     BSFixedStringCS_dtor(&pabbrev);
-                    newEntryParam.Set(str_showAsDescription, MovieValue(true));
+                    newEntryParam.Set("showAsDescription", MovieValue(true));
                 }
             }
             break;
         }
         case 0x23: {
             MovieValue componentArray;
-            if (arMenuObj.Read(str_components,componentArray)) componentArray.ClearElements();
+            if (arMenuObj.Read("components",componentArray)) componentArray.ClearElements();
             else pmovie->CreateArray(&componentArray);
             BSTArray<Component>* list=Field<BSTArray<Component>*>(form,0x158);
             ComponentContext effectItemLambda={&pmovie.value,&componentArray};
             if (list)
                 for (auto it=list->QBegin(),end=list->QEnd();it!=end;it++)
                     if (!InventoryUserUIInterface_lambda_ca715b8d_operator_call(&effectItemLambda,it->form,it->count)) break;
-            if (arMenuObj.objectInterface->HasMember(arMenuObj.data.object,str_components,arMenuObj.IsDisplay()))
-                arMenuObj.Set(str_components,componentArray);
+            if (arMenuObj.objectInterface->HasMember(arMenuObj.data.object,"components",arMenuObj.IsDisplay()))
+                arMenuObj.Set("components",componentArray);
             else {
                 IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,BSFixedStringCS_QEmptyString(),&entryVal,0,notCompared,notCompared);
-                newEntryParam.Set(str_components,componentArray);
+                newEntryParam.Set("components",componentArray);
             }
             break;
         }
@@ -537,9 +529,9 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             if (ammo) {
                 char text[260]="\0";
                 if (TESAmmo_GetReloadsWithAmmoRef(ammo) && Field<void*>(pPlayer_2,0xd80)) {
-                    FormatTextBuffer(text,sizeof(text),str_empty_19);
+                    FormatTextBuffer(text,sizeof(text),"-");
                 } else {
-                    FormatTextBuffer(text,sizeof(text),str_u,TESObjectREFR_GetInventoryObjectCount(pPlayer_2,ammo));
+                    FormatTextBuffer(text,sizeof(text),"%u",TESObjectREFR_GetInventoryObjectCount(pPlayer_2,ammo));
                 }
                 Text(entryVal,text);
                 FixedString name;
@@ -600,9 +592,9 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                         BSString legendaryDesc;
                         TESDescription_GetDescription(&Field<char>(palchItem,0x30),&legendaryDesc,0);
                         FixedString pabbrev;
-                        IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,BSFixedStringCS_ctor_char(&pabbrev,legendaryDesc.pString ? legendaryDesc.pString : str_empty),&entryVal,0,notCompared,notCompared);
+                        IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,BSFixedStringCS_ctor_char(&pabbrev,legendaryDesc.pString ? legendaryDesc.pString : ""),&entryVal,0,notCompared,notCompared);
                         BSFixedStringCS_dtor(&pabbrev);
-                        newEntryParam.Set(str_showAsDescription, MovieValue(true));
+                        newEntryParam.Set("showAsDescription", MovieValue(true));
                     }
                 }
             }
@@ -620,7 +612,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                 } else {
                     charge=0;
                 }
-                FormatTextBuffer(text,sizeof(text),str_u_u,static_cast<unsigned>(charge*PowerArmor_fNewBatteryCapacity_uValue_str),static_cast<unsigned>(PowerArmor_fNewBatteryCapacity_uValue_str));
+                FormatTextBuffer(text,sizeof(text),"%u/%u",static_cast<unsigned>(charge*PowerArmor_fNewBatteryCapacity_uValue_str),static_cast<unsigned>(PowerArmor_fNewBatteryCapacity_uValue_str));
                 Text(entryVal,text);
                 IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardChargeKeySC,&entryVal,0,notCompared,notCompared);
                 newEntryParam.Set(BSFixedString_QString(&PipboyInventoryData_DamageTypeKeySC), MovieValue(10u));
@@ -691,14 +683,14 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             float weightDiff=old-weight; // Q14: difference computed before the value is set
             Number(entryVal,weight);
             IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardWeightKeySC,&entryVal,weightDiff,old,weight);
-            newEntryParam.Set(str_precision, MovieValue(form->cFormType == 0x2c ? uAmmoWeightPrecision_uValue_str : 1u));
+            newEntryParam.Set("precision", MovieValue(form->cFormType == 0x2c ? uAmmoWeightPrecision_uValue_str : 1u));
             int price=arItem.GetInventoryValue(aItemStackID, false);
             float difference=pcompareItem ? static_cast<float>(price-pcompareItem->GetInventoryValue(compareStackID, false)) : 0;
             entryVal.Release(); entryVal.type=MovieValue::Int; entryVal.data.integer=price;
             IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardValueKeySC,&entryVal,difference,notCompared,notCompared);
         }
     }
-    if ((arMenuObj.type & MovieValue::Mask)!=9) arMenuObj.Set(str_ItemCardInfoList,itemCardArray);
+    if ((arMenuObj.type & MovieValue::Mask)!=9) arMenuObj.Set("ItemCardInfoList",itemCardArray);
 }
 }
 }   // namespace ns_InventoryUserUIUtils_PopulateItemCardInfo_Helper

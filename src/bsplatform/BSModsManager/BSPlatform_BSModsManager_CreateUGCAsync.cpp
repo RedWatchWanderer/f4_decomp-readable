@@ -9,7 +9,6 @@
 #include <functional>
 #include <new>
 
-extern const char str_vector_T_too_long[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 
 struct ContentString {
@@ -156,7 +155,6 @@ extern void bnet_impl_detail_FixedString_Append_128_uint64(void *, const char *,
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char *);
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern void bnet_Logger_Log_bnet_BdkMemoryLogT(int, const char *, ...);
 extern const char *BSPlatform_GetProductName();
 // The platform conversion takes and returns a 32-bit enum.
@@ -170,7 +168,7 @@ static __forceinline void assignProduct(bnet::EditString<128> &dest,
   dest.clear();
   if (!currency) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-      bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+      bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     return;
   }
   bnet_impl_detail_FixedString_Append_128_uint64(&dest, currency, bnet_impl_StringUtil_CodePointLength_char(currency));
@@ -180,7 +178,7 @@ __forceinline bnet::CategoryName::CategoryName(const char *text) {
   clear();
   if (!text) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-      bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+      bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
   } else
     bnet_impl_detail_FixedString_Append_64_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
 }
@@ -389,7 +387,7 @@ static __forceinline void grow(bnet::Platforms &p, size_t extra) {
   if (size_t(p.end - p.last) < extra) {
     const size_t limit = size_t(-1) / sizeof(int);
     if (limit - p.size() < extra)
-      std::_Xlength_error(str_vector_T_too_long);
+      std::_Xlength_error("vector<T> too long");
     const size_t required = p.size() + extra;
     size_t capacity = p.capacity();
     size_t target = capacity;

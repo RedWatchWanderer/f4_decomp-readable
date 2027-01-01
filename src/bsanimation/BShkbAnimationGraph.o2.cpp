@@ -6392,8 +6392,6 @@ namespace ns_GraphPhysicsStepListener_AfterWholePhysicsUpdate_FinishImpl {
 
 extern uint32_t hkMonitorStream_m_instance;
 extern void* (*imp_TlsGetValue)(uint32_t tlsIndex);
-extern uint8_t str_TtGraphPhysicsStepListener_AfterWholePhy_2;
-extern uint8_t str_Et;
 
 struct CharacterState
 {
@@ -6468,7 +6466,7 @@ struct GraphPhysicsStepListener
 void GraphPhysicsStepListener::AfterWholePhysicsUpdate_FinishImpl()
 {
     ThreadLog* log = static_cast<ThreadLog*>(imp_TlsGetValue(hkMonitorStream_m_instance));
-    PushProfileEntry(log, &str_TtGraphPhysicsStepListener_AfterWholePhy_2);
+    PushProfileEntry(log, "TtGraphPhysicsStepListener-AfterWholePhysicsUpdate_Finish");
 
     uint32_t pendingCount = GraphOverflowA_iSize;
 
@@ -6515,14 +6513,13 @@ void GraphPhysicsStepListener::AfterWholePhysicsUpdate_FinishImpl()
     if (DeferredMovesA_pBuffer != 0)
         DeferredMovesA_iSize = 0;
 
-    PushProfileEntry(log, &str_Et);
+    PushProfileEntry(log, "Et");
 }
 }   // namespace ns_GraphPhysicsStepListener_AfterWholePhysicsUpdate_FinishImpl
 
 // @f4 0x14163cb10  bsanimation/BShkbAnimationGraph.cpp:321
 namespace ns_GraphPhysicsStepListener_AfterWholePhysicsUpdate_GenerateGraphImpl {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
   struct TimerCommand {
     const char *name;
@@ -6545,7 +6542,6 @@ struct hkMonitorStream {
   }
 };
 
-extern const char str_TtGraphPhysicsStepListener_AfterWholePhy[];
 extern const hkVector4f g_vectorfConstants_32_m128_f32_0, g_vectorfConstants_3_m128_f32_0;
 class BShkbAnimationGraph {
 public:
@@ -6594,7 +6590,7 @@ public:
 void GraphPhysicsStepListener::AfterWholePhysicsUpdate_GenerateGraphImpl(
     int aiNumThreads, hkTaskGraph *apTaskGraphOut) {
   hkMonitorStream &stream = hkMonitorStream::getInstance();
-  stream.timer(str_TtGraphPhysicsStepListener_AfterWholePhy);
+  stream.timer("TtGraphPhysicsStepListener-AfterWholePhysicsUpdate_GenerateGraph");
   unsigned count = m_otherGraphs.size;
   BShkbAnimationGraph::DeferredMove identityMove;
   identityMove.translation.setZero();
@@ -6615,7 +6611,7 @@ void GraphPhysicsStepListener::AfterWholePhysicsUpdate_GenerateGraphImpl(
     info.m_task.setAndDontIncrementRefCount(task);
     info.m_multiplicity = 1;
   }
-  stream.timer(str_Et);
+  stream.timer("Et");
 }
 }   // namespace ns_GraphPhysicsStepListener_AfterWholePhysicsUpdate_GenerateGraphImpl
 

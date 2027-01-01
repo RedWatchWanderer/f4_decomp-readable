@@ -116,8 +116,6 @@ namespace hknpRagdollUtils {
 }   // namespace ns_hknpRagdollUtils_matchBoneToBody
 
 // @f4 0x1419c3570  Havok/animation/physicsbridge/ragdollutils/hknpRagdollUtils.cpp:256
-extern unsigned char str_RagdollUtils_hknpRagdollUtils_cpp[];
-extern unsigned char str_Some_bodies_have_duplicated_names[];
 int hkString_strCmp(__int64, __int64);
 void hkError_messageWarning(int, __int64, __int64, int);
 void hkErrStream_ctor(__int64, __int64, int);
@@ -177,8 +175,8 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
                         if (flag != 0) {
                             hkErrStream_ctor((__int64)&locals, (__int64)&locals.second, 512);
                             value8 = (int)index2;
-                            hkOstream_operator_shl_hkStringPtr(hkOstream_operator_shl_char_2((__int64)&locals, (__int64)str_Some_bodies_have_duplicated_names), ((value8 + (value8 << 1)) << 5) + *(__int64*)(ptr + 0x40) + 32);
-                            hkError_messageWarning((unsigned int)-1413834582, (__int64)&locals.second, (__int64)str_RagdollUtils_hknpRagdollUtils_cpp, 269);
+                            hkOstream_operator_shl_hkStringPtr(hkOstream_operator_shl_char_2((__int64)&locals, (__int64)"Some bodies have duplicated names : "), ((value8 + (value8 << 1)) << 5) + *(__int64*)(ptr + 0x40) + 32);
+                            hkError_messageWarning((unsigned int)-1413834582, (__int64)&locals.second, (__int64)"RagdollUtils\\hknpRagdollUtils.cpp", 269);
                             hkErrStream_dtor((__int64)&locals);
                             goto done;
                         }

@@ -10186,12 +10186,11 @@ bool BSStringT_260::operator==(const BSStringT_260& arString) const
 
 // @f4 0x140edcbe0  bscore/bsstring.h:569
 namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_operator_ne {
-extern const char str_empty[];
 template<class T,int Limit>class FixedLengthMemoryManagementPol {public:T pMemberString[Limit];};
 template<class T,int Limit,template<class,int>class Policy>class BSStringT:public Policy<T,Limit> {
 public:
  T* pString;unsigned short sLen,sMaxLen;
- const T* c_str()const{return pString?pString:str_empty;}
+ const T* c_str()const{return pString?pString:"";}
   static int CompareValues(const T* safe,const T* text,const T* current) {
   int result=0;if(text)result=_stricmp(safe,text);else result=current!=0;return result;
  }

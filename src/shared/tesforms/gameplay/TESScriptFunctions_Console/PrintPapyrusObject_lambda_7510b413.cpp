@@ -12,12 +12,6 @@
 #include <intrin.h>
 #include "shared/BSTArrayIteratorBase.h"
 
-extern const char str_s_2[];
-extern const char str_No_variables[];
-extern const char str_Variables[];
-extern const char str_No_auto_properties[];
-extern const char str_No_matching_auto_properties[];
-extern const char str_Script_state_s[];
 class ConsoleLog {
 public:
     void PrintLine(const char*, ...);
@@ -300,10 +294,10 @@ bool PrintPapyrusObject(BSScript::Object* apObj, const VMPtr& apVM,
                 printLocalHeader.object.printed = true;
                 TESScriptFunctions_Console_lambda_28a33824_operator_call(aPrintHeader.context);
             }
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_s_2, printLocalHeader.type.pPtr->sName.QString());
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s:", printLocalHeader.type.pPtr->sName.QString());
             GameScript_TimerEventHandler_ForEachTimer(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, *apObj, TimerCallback(std_Func_impl_vftable_lambda_8011a55e));
             GameScript_TimerEventHandler_ForEachGameTimeTimer(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, *apObj, TimerCallback(std_Func_impl_vftable_lambda_eea0087e));
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Script_state_s, apObj->sCurrentState.QString());
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("\tScript state = \"%s\"", apObj->sCurrentState.QString());
         }
         VariableNames svarNamesA;
         NameCollector collector = { svarNamesA };
@@ -364,15 +358,15 @@ bool PrintPapyrusObject(BSScript::Object* apObj, const VMPtr& apVM,
         }
         if (!bprintedProperties && blocalHeaderPrinted) {
             if (bfilteringForVariables)
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_No_matching_auto_properties);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("\tNo matching auto properties");
             else
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_No_auto_properties);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("\tNo auto properties");
         }
         bool bprintedVarHeader = false;
         VariableHeader printVarHeader = { bprintedVarHeader };
         if (!bfilteringForVariables) {
             bprintedVarHeader = true;
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Variables);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("\tVariables:");
         }
         bool bprintedVars = false;
         VariablePrinter printer = { bfilteringForVariables, asVarMatchPattern, printLocalHeader,
@@ -381,7 +375,7 @@ bool PrintPapyrusObject(BSScript::Object* apObj, const VMPtr& apVM,
             if (TESScriptFunctions_Console_lambda_b549ae88_operator_call(printer, name) != 1)
                 break;
         if (!bprintedVars && bprintedVarHeader)
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_No_variables);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("\t\tNo variables");
         found = bprintedVars || bprintedProperties;
     }
     return found;

@@ -425,7 +425,6 @@ public:
 
 extern unsigned int S3_HUDModes;   // $S3: the first-use flags of AllMode
 extern HUDModeType AllMode;    // AllMode, used when no mode is set; src: PC_PDB_2019 data names
-extern const char str_All[];   // "All"
 void __cdecl atexit_HUDMode_QAll_AllMode();        // destroys it at exit
 
 // The mode that applies when the mode stack is empty, made on first use.
@@ -434,7 +433,7 @@ inline const HUDModeType& GetAllMode()
     if (!(S3_HUDModes & 1))
     {
         S3_HUDModes |= 1;
-        new (&AllMode.kName) BSFixedString(str_All);
+        new (&AllMode.kName) BSFixedString("All");
         atexit(atexit_HUDMode_QAll_AllMode);
     }
     return AllMode;
@@ -546,7 +545,6 @@ public:
 
 int atexit_atonexit(void (*function)());   // atexit
 
-extern const char str_All[];       // the first name's text
 
 extern uint32_t S3_HUDModes;           // guard bits and objects of the static names
 extern BSFixedString AllMode;
@@ -587,7 +585,7 @@ void atexit_pActionPointsMeterModesA();                     // its destructor, r
 
 void init_pActionPointsMeterModesA()
 {
-    new (&pActionPointsMeterModesA[0]) BSFixedString(StaticName(S3_HUDModes, AllMode, str_All, atexit_HUDMode_QAll_AllMode));
+    new (&pActionPointsMeterModesA[0]) BSFixedString(StaticName(S3_HUDModes, AllMode, "All", atexit_HUDMode_QAll_AllMode));
     new (&pActionPointsMeterModesA[1]) BSFixedString(StaticName(S2_HUDModes, ActivateTypeModeMode, "ActivateTypeMode", atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode));
     new (&pActionPointsMeterModesA[2]) BSFixedString(StaticName(S10_HUDModes, DialogueModeMode, "DialogueMode", atexit_HUDMode_QDialogueMode_DialogueModeMode));
     new (&pActionPointsMeterModesA[3]) BSFixedString(StaticName(S31_HUDModes, VATSMode, "VATS", atexit_HUDMode_QVATS_VATSMode));

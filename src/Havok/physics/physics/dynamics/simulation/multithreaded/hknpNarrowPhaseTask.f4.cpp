@@ -13,7 +13,6 @@
 // @f4 0x1418f9e00  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:37
 namespace ns_hknpNarrowPhaseTask_init {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
-extern const char str_lt[];    // end-of-list timer command
 
 class hkMonitorStream
 {
@@ -834,7 +833,7 @@ void hknpNarrowPhaseTask::init(hknpSimulationContext& simulationContext, hknpSol
     if (timerStream.memoryAvailable())
     {
         hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(timerStream.getEnd());
-        h->m_commandAndMonitor = str_lt;
+        h->m_commandAndMonitor = "lt";
         h->setTime();
         timerStream.setEnd(reinterpret_cast<char*>(h + 1));
     }
@@ -846,8 +845,6 @@ void hknpNarrowPhaseTask::init(hknpSimulationContext& simulationContext, hknpSol
 namespace ns_hknpNarrowPhaseTask_process {
 extern unsigned long hkThreadNumber;   // hkThreadNumber thread-local slot
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
-extern const char str_Et[];    // timer end command
-extern const char str_lt[];    // timer end-of-list command
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 class hkMonitorStream
@@ -1501,8 +1498,8 @@ struct hknpWorkerTimers
     {
         if (m_threadIdx > 0)
         {
-            m_stream.timerCommand(str_Et);
-            m_stream.timerCommand(str_Et);
+            m_stream.timerCommand("Et");
+            m_stream.timerCommand("Et");
         }
     }
     hkMonitorStream& m_stream;
@@ -1568,7 +1565,7 @@ void hknpNarrowPhaseTask::process()
 
     HK_TIMER_CMD("StFinalizeWriters");
     writers.finalize();
-    HK_TIMER_CMD(str_lt);
+    HK_TIMER_CMD("lt");
 }
 }   // namespace ns_hknpNarrowPhaseTask_process
 #pragma pop_macro("HK_TIMER_CMD")

@@ -1995,7 +1995,6 @@ struct BSMusicEvent
     static void ProcessEvent(const BSMusicEvent& arEvent);
 };
 
-extern const char str_empty[];
 
 class TESAudio
 {
@@ -2039,7 +2038,7 @@ BSEventNotifyControl TESAudio::ScriptedMusicState::ProcessEvent(const TESLoadGam
     for (; it != last; ++it)
     {
         BGSMusicType* pType = *it;
-        BSMusicEvent ev(pType ? pType->musicEvent : 0, 0, str_empty);
+        BSMusicEvent ev(pType ? pType->musicEvent : 0, 0, "");
         BSMusicEvent::ProcessEvent(ev);
     }
     return kContinue;
@@ -2078,7 +2077,6 @@ struct BSMusicEvent
     const char* cName;
 };
 
-extern const char str_empty[];
 
 class BSTEventSink_TESLoadGameEvent
 {
@@ -2118,7 +2116,7 @@ public:
 void ScriptedMusicState::Add(BGSMusicType* apToAdd)
 {
     CurrentTypesA.push_back(apToAdd);
-    BSMusicEvent::ProcessEvent(BSMusicEvent(apToAdd, 0, str_empty));
+    BSMusicEvent::ProcessEvent(BSMusicEvent(apToAdd, 0, ""));
 }
 }
 }   // namespace ns_TESAudio_ScriptedMusicState_Add
@@ -2150,7 +2148,6 @@ struct BSMusicEvent {
     void* pDebugMessage;
 };
 
-extern "C" uint8_t str_empty;
 
 void EraseOrderedInlineRangeOfItemSize8(uint8_t* data, uint32_t index, uint32_t count);
 void BSMusicEvent_ProcessEvent(BSMusicEvent* holder);
@@ -2181,7 +2178,7 @@ void ScriptedMusicState::Remove(void* apToRemove)
     BSMusicEvent holder;
     holder.pMusicType = ref;
     holder.eMsgType = 1;
-    holder.pDebugMessage = &str_empty;
+    holder.pDebugMessage = "";
     BSMusicEvent_ProcessEvent(&holder);
 }
 }   // namespace ns_TESAudio_ScriptedMusicState_Remove
@@ -2341,7 +2338,6 @@ public:
     BSIMusicType* AsMusicType() { return reinterpret_cast<BSIMusicType*>(unk00 + 0x20); }
 };
 
-extern const char str_empty[];
 
 struct BSMusicEvent
 {
@@ -2352,7 +2348,7 @@ struct BSMusicEvent
         MUSIC_TYPE_REMOVE = 2
     };
 
-    BSMusicEvent(BSIMusicType* pType, MUSIC_MESSAGE_TYPE eType) : pMusicType(pType), eMsgType(eType), pName(str_empty) {}
+    BSMusicEvent(BSIMusicType* pType, MUSIC_MESSAGE_TYPE eType) : pMusicType(pType), eMsgType(eType), pName("") {}
 
     static void ProcessEvent(const BSMusicEvent& kEvent);
 

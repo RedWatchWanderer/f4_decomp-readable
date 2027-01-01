@@ -470,9 +470,6 @@ extern "C" {
 extern GlobalData* pSaveLoadGame;
 static inline void* get_manager() { return pSaveLoadGame->unk350; }
 
-extern const char str_Ref_08X_is_in_the_references_map_but_is[];
-extern const char str_Ref_08X_is_in_the_references_map_but_the[];
-extern const char str_CELLS_Could_not_find_cell_or_worldspace[];
 bool BGSSaveLoadChangesMap_GetChanges(void* manager, uint32_t id, Query* query);
 uint32_t BGSSaveLoadInitialData_GetInitialDataType_uint(uint32_t id, uint32_t mode, uint32_t detail);
 void SaveGameWarning_char(const char* message, uint32_t code, uint32_t detail);
@@ -499,12 +496,12 @@ void BGSSaveLoadReferencesMap::LoadChangedReference(uint32_t id, BGSReconstructF
     uint32_t kind = BGSSaveLoadInitialData_GetInitialDataType_uint(id, (uint32_t)(zero + 0x40), query.unk00);
 
     if ((uint32_t)(kind - 5) > 1) {
-        ((Reporter)SaveGameWarning_char)(str_Ref_08X_is_in_the_references_map_but_is, id);
+        ((Reporter)SaveGameWarning_char)("Ref %08X is in the references map but is neither a created reference or a moved reference", id);
         return;
     }
 
     if (query.unk08 == (void*)zero) {
-        ((Reporter)SaveGameWarning_char)(str_Ref_08X_is_in_the_references_map_but_the, id);
+        ((Reporter)SaveGameWarning_char)("Ref %08X is in the references map but there is no unloaded buffer for it in the changes map", id);
         return;
     }
 
@@ -528,7 +525,7 @@ void BGSSaveLoadReferencesMap::LoadChangedReference(uint32_t id, BGSReconstructF
         }
         BGSConstructFormsInAllFilesMap_AddReference_TESWorldSpace(target, pworld, result.unk0C, result.unk10, id, (uint32_t)zero);
     } else {
-        SaveGameWarning_char(str_CELLS_Could_not_find_cell_or_worldspace, result.errorCode, id);
+        SaveGameWarning_char("CELLS: Could not find cell or worldspace %08X for moved reference %08X", result.errorCode, id);
     }
 
     return;

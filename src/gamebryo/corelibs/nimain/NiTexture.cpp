@@ -190,7 +190,6 @@ public:
 };
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
-extern const char str_ddx[];   // "ddx"
 
 // src: PC_PDB_2019 0x141ba5050
 NiTexture* NiTexture::CreateStreaming(const void* apUserDataIn, void* apUserDataOut, const char* apFileName, bool abIsDDXHint, bool abIsSRGB, bool aAllowDegrade) throw()
@@ -215,7 +214,7 @@ NiTexture* NiTexture::CreateStreaming(const void* apUserDataIn, void* apUserData
             }
             c = *p;
         }
-        pTexture->m_bIsDDX = pExtension && !_stricmp(pExtension, str_ddx);
+        pTexture->m_bIsDDX = pExtension && !_stricmp(pExtension, "ddx");
         pTexture->m_kName = kFileName;
     } else if (abIsDDXHint) {
         pTexture->m_bIsDDX = abIsDDXHint;
@@ -525,7 +524,6 @@ void NiTexture_SetAllowDegrade(bool aAllowDegrade)
 
 // @f4 0x141ba55e0  gamebryo/corelibs/nimain/NiTexture.cpp:56
 namespace ns_IsNameDDX {
-extern unsigned char str_ddx[];
 extern int (*imp_stricmp)(const char*, const char*);
 
 bool IsNameDDX(const char* apName)
@@ -539,7 +537,7 @@ bool IsNameDDX(const char* apName)
             extension = apName;
         c = *apName;
     }
-    if (extension != nullptr && imp_stricmp(extension, (const char*)str_ddx) == 0)
+    if (extension != nullptr && imp_stricmp(extension, "ddx") == 0)
         return true;
     return false;
 }

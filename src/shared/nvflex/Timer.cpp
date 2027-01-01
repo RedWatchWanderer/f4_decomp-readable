@@ -1479,7 +1479,6 @@ __declspec(dllimport, noreturn) void __cdecl _Xlength_error(const char*);
 }
 
 // The STL's length-error text, addressed by its placeholder.  src: STRING
-extern "C" char str_vector_T_too_long[];
 
 // Makes room for the given number of extra elements, reallocating when the
 // vector has to grow.  src: reasoned STL member
@@ -1487,7 +1486,7 @@ void std_vector_char_std_allocator_char_Reserve_Timer(OctetVector* self, size_t 
 {
     if (self->unusedCapacity() < _Count) {
         if (self->maxSize() - self->size() < _Count)
-            std::_Xlength_error(str_vector_T_too_long);
+            std::_Xlength_error("vector<T> too long");
 
         return std_vector_char_std_allocator_char_Reallocate_Timer(self, self->growTo(self->size() + _Count));
     }
@@ -1880,7 +1879,6 @@ TreeIterator Tree::std_Tree_erase_Tmap_traits_char_double_Timer(TreeIterator _Fi
 // @f4 0x140273c50  VC/xtree:1323
 namespace ns_std_Tree_erase_Tmap_traits_char_double_Timer_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
-extern const char str_invalid_map_set_T_iterator[];
 extern int MemoryManager_Instance_uiinitFence;
 struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
 extern Allocator MemoryManager_Instance_cbuffer;
@@ -1951,7 +1949,7 @@ EraseTree::iterator EraseTree::std_Tree_erase_Tmap_traits_char_double_Timer_2(co
 {  // erase element at _Where
 
     if (_Isnil(_Where._Mynode()))
-        std::_Xout_of_range(str_invalid_map_set_T_iterator);
+        std::_Xout_of_range("invalid map/set<T> iterator");
     _Nodeptr _Erasednode = _Where._Mynode();  // node to erase
     _Where.Increment();                       // save successor iterator for return
 

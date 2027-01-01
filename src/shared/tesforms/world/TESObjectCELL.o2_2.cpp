@@ -352,7 +352,6 @@ struct hkMonitorStreamHolder
 };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 inline void hkTimerRecord(hkMonitorStreamHolder* stream, const char* label)
 {
     if (stream->m_cursor < stream->m_end)
@@ -375,7 +374,7 @@ void hknpShapeQueryInterface::queryPoint(hknpCollisionQueryContext * queryContex
     targetShapeInfo.m_shapeKeyPath_m_key = -1;
     targetShapeInfo.m_shapeToWorld = &targetShapeTransform;
     targetShape.queryPointImpl(queryContext, query, targetShapeFilterData, targetShapeInfo, collector);
-    hkTimerRecord(stream, str_Et);
+    hkTimerRecord(stream, "Et");
 }
 }   // namespace ns_hknpShapeQueryInterface_queryPoint_hkTransformf
 

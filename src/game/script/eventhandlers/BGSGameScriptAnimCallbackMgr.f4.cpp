@@ -802,7 +802,6 @@ private:
 };
 
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
-extern "C" const char str_Object_with_save_ID_0x_016I64X_is_missin[];
 int FormatTextBuffer(char* buffer, size_t capacity, const char* format, ...);
 
 namespace GameScript {
@@ -826,7 +825,7 @@ bool AnimationEventCallback::Load(const BSScript::IVMSaveLoadInterface& aSaveLoa
     if (readSucceeded && !aSaveLoadInterface.GetObjectBySaveHandle(id, pTargetObj)) {
         arValidObject = false;
         char errorBuffer[1024];
-        FormatTextBuffer(errorBuffer, sizeof(errorBuffer), str_Object_with_save_ID_0x_016I64X_is_missin, id);
+        FormatTextBuffer(errorBuffer, sizeof(errorBuffer), "Object with save ID 0x%016I64X is missing, discarding animation event registration", id);
         const GameVM::VMPtr vm = BSTSingletonSDMBase_pinstanceS_GameVM->GetVM();
         const BSScript::Internal::CachedErrorMessageImpl<char*> error(errorBuffer);
         vm->PostCachedErrorToLogger(error, BSScript::ErrorLogger::kError);

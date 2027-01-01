@@ -81,7 +81,6 @@ uint32_t GameScript_mem_ActorBase_GetDeadCount(void*, void*, void* apSelf)
 }
 
 // @f4 0x1413f4150  game/script/bindings/BGSTESNPCBindings.cpp:44
-extern uint8_t str_Cannot_GetUniqueActor_for_an_NPC_not_fla;
 uint32_t TESNPC_GetUniqueActor(void *object);
 void GameScript_LogFormError_TESForm(void *object, void *data, void *first, uint32_t second,
                    int mode);
@@ -93,7 +92,7 @@ uint32_t GameScript_mem_ActorBase_GetUniqueActor(void *first, uint32_t second, v
   if (enabled) {
     return TESNPC_GetUniqueActor(third);
   }
-  GameScript_LogFormError_TESForm(third, &str_Cannot_GetUniqueActor_for_an_NPC_not_fla, first, second, 2);
+  GameScript_LogFormError_TESForm(third, "Cannot GetUniqueActor for an NPC not flagged as Unique", first, second, 2);
   return 0;
 }
 
@@ -3247,7 +3246,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESNPCBindings()
 
 // @f4 0x142adb2b0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESNPCBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESNPCBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3255,7 +3253,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESNPCBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESNPCBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESNPCBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESNPCBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESNPCBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESNPCBindings
@@ -3294,7 +3292,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESNPCBindings()
 
 // @f4 0x142adb340  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESNPCBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESNPCBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3302,7 +3299,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESNPCBindings();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESNPCBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESNPCBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESNPCBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESNPCBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESNPCBindings

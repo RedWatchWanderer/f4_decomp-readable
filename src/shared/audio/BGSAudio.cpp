@@ -319,13 +319,12 @@ bool FindCachedEntry(KeyedEntrySource* arKeywordA, void** arpMapping)
 
 // @f4 0x14082f400  shared/audio/BGSAudio.cpp:480
 namespace ns_BGSAudio_GetSoundKeywordPriority {
-extern char str_empty[];
 
 
 int BGSAudio_GetSoundKeywordPriority(BGSKeyword* arSoundKeyword)
 {
     const char* name = arSoundKeyword->GetFormEditorID();
-    const char* pkeywordName = name ? name : str_empty;
+    const char* pkeywordName = name ? name : "";
 
     while (!isdigit((unsigned char)*pkeywordName) && *pkeywordName != '\0')
         ++pkeywordName;
@@ -478,7 +477,6 @@ extern "C" void BSAudioManager_GetSoundHandleByFile(void* apManager, BSSoundHand
 // BSSoundHandle::Play: starts playback of the handle. // src: PDB 1.10.155
 extern "C" void BSSoundHandle_Play(BSSoundHandle* apSound);
 
-extern const char str_sound[];  // "sound\\"
 
 // BGSAudio::PlayOneShot // src: PDB 1.10.155
 void BGSAudio_PlayOneShot_char(const char* apFilename, unsigned int aiOtherFlags)
@@ -495,7 +493,7 @@ void BGSAudio_PlayOneShot_char(const char* apFilename, unsigned int aiOtherFlags
         const char* pName;
     };
     SoundNameContext nameCtx;
-    const char* prepared = BSResource_PrepareName(nameCtx.cBuff, 260, apFilename, str_sound);
+    const char* prepared = BSResource_PrepareName(nameCtx.cBuff, 260, apFilename, "sound\\");
     nameCtx.pName = prepared;
 
     ID tmpID;
@@ -1478,7 +1476,6 @@ namespace ns_BGSAudio_lambda_6c017379_operator_call {
 // src: reasoned from PC_PDB_2019 0x140830340
 // <lambda_6c0173791519c260e48c027743c47461>::operator()(apKeyword), BGSAudio.cpp
 
-extern unsigned char str_empty;
 
 class BGSKeyword
 {
@@ -1552,7 +1549,7 @@ int Lambda::BGSAudio_lambda_6c017379_operator_call(const BGSKeyword* apKeyword) 
 {
     const char* pName = apKeyword->GetFormEditorID();
     const unsigned char* pDigit = reinterpret_cast<const unsigned char*>(
-        pName ? pName : reinterpret_cast<const char*>(&str_empty));
+        pName ? pName : "");
 
     while (!isdigit(*pDigit) && *pDigit)
         ++pDigit;
@@ -3523,7 +3520,6 @@ void Anonymous_namespace_LooseAudioRegistrarSDMBase::KillSDM()
 
 // @f4 0x140832060  shared/audio/BGSAudio.cpp:78
 namespace ns_LooseAudioRegistrar_ProcessEvent {
-extern const char str_q[];
 
 class BSFixedString {
 public:
@@ -3573,7 +3569,7 @@ BSEventNotifyControl LooseAudioRegistrar::ProcessEvent(
     if (_strnicmp(pext, ".wav", 4) == 0 ||
         _strnicmp(pext, ".xwm", 4) == 0 ||
         _strnicmp(pext, ".fuz", 4) == 0 ||
-        _strnicmp(pext, str_q, 2) == 0)
+        _strnicmp(pext, ".q", 2) == 0)
     {
         BSFixedString name(arEvent.pNameText);
         if (_strnicmp(area.dir, "data\\sound\\", 11) == 0) {
@@ -3770,7 +3766,6 @@ namespace ns_init_PlayerVoiceSoundCategory {
 struct DefaultObjectDefinition;
 
 extern DefaultObjectDefinition PlayerVoiceSoundCategory;
-extern const char str_The_SoundCategory_to_use_for_all_player[];
 extern void atexit_PlayerVoiceSoundCategory();
 
 void BGSDefaultObject_ctor(DefaultObjectDefinition* definition, const char* key,
@@ -3779,7 +3774,7 @@ int atexit_atonexit(void (*cleanup)());
 
 int init_PlayerVoiceSoundCategory()
 {
-    BGSDefaultObject_ctor(&PlayerVoiceSoundCategory, "PlayerVoiceSoundCategory_DO", 0x86, str_The_SoundCategory_to_use_for_all_player);
+    BGSDefaultObject_ctor(&PlayerVoiceSoundCategory, "PlayerVoiceSoundCategory_DO", 0x86, "The SoundCategory to use for all player voice sounds.");
     return atexit_atonexit(atexit_PlayerVoiceSoundCategory);
 }
 }   // namespace ns_init_PlayerVoiceSoundCategory

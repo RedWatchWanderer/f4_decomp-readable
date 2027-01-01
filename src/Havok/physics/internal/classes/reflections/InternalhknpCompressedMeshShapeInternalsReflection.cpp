@@ -1681,8 +1681,6 @@ extern void (*hknpCompressedMeshShapeDataTypeInfo_m_finishLoadedObjectFunction)(
 extern void (*hknpCompressedMeshShapeDataTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpCompressedMeshShapeDataTypeInfo_m_vtable;
 extern unsigned __int64 hknpCompressedMeshShapeDataTypeInfo_m_size;
-extern char str_hknpCompressedMeshShapeData[];
-extern char str_hknpCompressedMeshShapeData_2[];
 void* getVtablehknpCompressedMeshShapeData();
 void finishLoadedObjecthknpCompressedMeshShapeData();
 void cleanupLoadedObjecthknpCompressedMeshShapeData();
@@ -1690,8 +1688,8 @@ void cleanupLoadedObjecthknpCompressedMeshShapeData();
 void init_hknpCompressedMeshShapeDataTypeInfo()
 {
 	void* pResult = getVtablehknpCompressedMeshShapeData();
-	hknpCompressedMeshShapeDataTypeInfo = str_hknpCompressedMeshShapeData;
-	hknpCompressedMeshShapeDataTypeInfo_m_scopedName = str_hknpCompressedMeshShapeData_2;
+	hknpCompressedMeshShapeDataTypeInfo = "hknpCompressedMeshShapeData";
+	hknpCompressedMeshShapeDataTypeInfo_m_scopedName = "!hknpCompressedMeshShapeData";
 	hknpCompressedMeshShapeDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpCompressedMeshShapeData;
 	hknpCompressedMeshShapeDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpCompressedMeshShapeData;
 	hknpCompressedMeshShapeDataTypeInfo_m_vtable = pResult;

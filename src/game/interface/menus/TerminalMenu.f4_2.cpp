@@ -1086,7 +1086,6 @@ public:
 }  // namespace Scaleform
 
 // The name of the movie function ("PushResponseLog").  src: reasoned
-extern const char str_PushResponseLog[];
 
 // The terminal screen.  src: RTTI
 class TerminalMenu {
@@ -1104,7 +1103,7 @@ void TerminalMenu::PushResponseLog(const char* text, bool fromPlayer)
     Scaleform::GFx::Value args[2];
     args[0].SetString(text);
     args[1].SetBoolean(fromPlayer);
-    menuObj.Invoke(str_PushResponseLog, 0, args, 2);
+    menuObj.Invoke("PushResponseLog", 0, args, 2);
 }
 
 // @f4 0x140bca390  game/interface/menus/TerminalMenu.cpp:2439
@@ -1499,7 +1498,6 @@ public:
 };
 }
 
-extern const char str_empty[];
 
 namespace TerminalMenuUtils
 {
@@ -1511,7 +1509,7 @@ void TerminalMenuUtils::StripCarriageReturns(BSStringT<char, -1, DynamicMemoryMa
 {
     unsigned int length = arString.sLen == 0xFFFF ? (unsigned int)strlen(arString.pString) : arString.sLen;
     MemoryManager::AutoScrapBuffer buf((size_t)length + 1, 8);
-    const char* source = arString.pString ? arString.pString : str_empty;
+    const char* source = arString.pString ? arString.pString : "";
     char* dest = buf.pBuffer;
     if (source)
     {
@@ -3042,7 +3040,6 @@ protected:
 };
 
 // The shared empty string.
-extern const char str_empty[];
 
 class DynamicMemoryManagementPol {
 public:
@@ -3063,7 +3060,7 @@ public:
 
     bool Set(const CharT* text, uint64_t maxLength);
 
-    const CharT* c_str() const { return pString ? pString : str_empty; }
+    const CharT* c_str() const { return pString ? pString : ""; }
     uint32_t GetLength() const { return usLength == 0xFFFF ? static_cast<uint32_t>(strlen(pString)) : usLength; }
 
     CharT* pString;
@@ -3263,7 +3260,7 @@ BSContainer::ForEachResult TerminalMenuItemAdder::TerminalMenu_lambda_592d46bb_o
         }
         FormatBSString(&itemtext, "[%s]", itemtext.c_str());
         obj.SetMember("fullText", Scaleform::GFx::Value(itemtext.c_str()));
-        obj.SetMember("text", Scaleform::GFx::Value(str_empty));
+        obj.SetMember("text", Scaleform::GFx::Value(""));
         itemArray->PushBack(obj);
         menu->listItems.Add<const BGSTerminal::MenuItem&, const BGSTerminal*>(item, *terminal);
     }

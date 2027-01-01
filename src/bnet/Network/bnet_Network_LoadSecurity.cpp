@@ -13,7 +13,6 @@ void bnet_impl_Mutex_lock(void* mutex);
 void bnet_impl_Mutex_unlock(void* mutex);
 
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-extern char str_Secur32_dll_InitSecurityInterface_Functi[];
 
 namespace bnet { namespace _impl {
 
@@ -142,7 +141,7 @@ ModuleHandle SecurityContext::LoadSecurityModule()
 
     PSecurityFunctionTableA table = init();
     if (!table) {
-        ErrorInfo error(0x17000000000003, str_Secur32_dll_InitSecurityInterface_Functi);
+        ErrorInfo error(0x17000000000003, "Secur32.dll InitSecurityInterface Function Table not found");
         {
             MutexLock lock(errorMutex);
             bnet_impl_FixedVector_push_back_BNetErrorResult(errorLog, &error);

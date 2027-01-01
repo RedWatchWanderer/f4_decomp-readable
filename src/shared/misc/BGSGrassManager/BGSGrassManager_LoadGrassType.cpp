@@ -525,7 +525,6 @@ public:
 
 BSResource::ErrorCode BGSGrassManagerDemandGrassModel(const BSResource::ID& arID, ModelHandle& arHandle);
 extern unsigned int CellGrassDir_uiDir;
-extern "C" const char str_meshes[];
 
 struct GrassType
 {
@@ -706,7 +705,7 @@ BSInstanceTriShape* BGSGrassManager::LoadGrassType(GrassParam* apParam, int aiGr
     auiKey = cellGrassID;
 
     struct NameCtx { char acBuffer[260]; const char* pName; } nameCtx;
-    nameCtx.pName = BSResource::PrepareName(nameCtx.acBuffer, 260, apParam->pcGeomFilename, str_meshes);
+    nameCtx.pName = BSResource::PrepareName(nameCtx.acBuffer, 260, apParam->pcGeomFilename, "meshes\\");
     BSFixedString grassName(nameCtx.pName);
     aGrassName = grassName;
 

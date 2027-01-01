@@ -1031,7 +1031,6 @@ void CombatPositionTracker::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) throw(
 // @f4 0x1408c2210  game/ai/combat/CombatPositionMap.cpp:682
 namespace ns_CombatPositionTracker_GetObjectType {
 extern uint32_t CombatPositionTracker_GetClassType_local_static_guard;
-extern const char str_CombatPositionTracker[];
 extern uint32_t CombatPositionTracker_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -1039,7 +1038,7 @@ uint32_t CombatPositionTracker_GetObjectType()
 {
     if ((CombatPositionTracker_GetClassType_local_static_guard & 1) == 0) {
         CombatPositionTracker_GetClassType_local_static_guard |= 1;
-        CombatPositionTracker_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPositionTracker);
+        CombatPositionTracker_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPositionTracker");
     }
     return CombatPositionTracker_GetClassType_uiclassType;
 }
@@ -2421,7 +2420,6 @@ void Table::BSTScatterTableBase_GetAtImpl_CombatPositionMap(void* const& aKey, v
 // @f4 0x1408c3c60  game/ai/combat/CombatPositionMap.h:101
 namespace ns_CombatPositionTracker_GetClassType {
 extern uint32_t CombatPositionTracker_GetClassType_local_static_guard;
-extern const char str_CombatPositionTracker[];
 extern uint32_t CombatPositionTracker_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -2429,7 +2427,7 @@ uint32_t CombatPositionTracker_GetClassType()
 {
     if ((CombatPositionTracker_GetClassType_local_static_guard & 1) == 0) {
         CombatPositionTracker_GetClassType_local_static_guard |= 1;
-        CombatPositionTracker_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPositionTracker);
+        CombatPositionTracker_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPositionTracker");
     }
     return CombatPositionTracker_GetClassType_uiclassType;
 }

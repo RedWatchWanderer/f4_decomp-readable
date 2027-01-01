@@ -177,7 +177,6 @@ extern void BShkbUtils_ConvertAnimationAnnotations(const EventIdMap& arAnnotatio
                           hkbAnimationBindingWithTriggers& arBindingWithTriggers,
                           const char* apAnimationNameToWarnForC, const char* apBehaviorGraphToWarnForC);
 extern void atexit_anonymous_namespace_GetHandleAndNameAtIndex_nullHandle();
-extern const char str_empty[];
 extern __declspec(thread) unsigned etMemContextS;
 extern BSReadWriteLock LoadedIdleLock;
 extern BSTArray<LoadedIdleAnimData, BSTArrayHeapAllocator> LoadedHandleAndBindingA;
@@ -277,7 +276,7 @@ hkbAnimationBindingWithTriggers* AnimationFileManagerSingleton::GetBindingForDyn
                     spbindingWithTrigger.setAndDontIncrementRefCount(new hkbAnimationBindingWithTriggers());
                     spbindingWithTrigger->m_binding = pbinding;
                     hkbBehaviorGraph* behavior = graph->CharacterInstance.m_behaviorGraph;
-                    const char* graphName = behavior ? behavior->m_name.cString() : str_empty;
+                    const char* graphName = behavior ? behavior->m_name.cString() : "";
                     const char* filename = animationFilename.QString();
                     BShkbUtils_ConvertAnimationAnnotations(*graph->GetEventMap(), *spbindingWithTrigger, filename, graphName);
                 }

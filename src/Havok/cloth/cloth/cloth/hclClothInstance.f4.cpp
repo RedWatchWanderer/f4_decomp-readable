@@ -248,7 +248,6 @@ hkBool hclClothInstance::getAabb(hkAabb& aabbOut, int type) const {
 // @f4 0x141ddcbf0  Havok/cloth/cloth/cloth/hclClothInstance.cpp:251
 
 
-extern const char str_Invalid_runtime_buffer_doesn_t_match_exp[];
 extern "C" void hkError_messageWarning(unsigned int id, const char* message, const char* source, int line);
 
 struct ConstraintFields {
@@ -307,7 +306,7 @@ bool* hclClothInstance_checkInstanceValidity(ClothInstance* self, bool& valid)
             {
                 char buffer[0x200];
                 hkErrStream stream(buffer, 0x200);
-                stream << str_Invalid_runtime_buffer_doesn_t_match_exp;
+                stream << "Invalid runtime buffer - doesn't match expected layout.";
                 hkError_messageWarning(0xabbab123u, buffer, "Cloth\\hclClothInstance.cpp", 0x11a);
             }
             valid = false;

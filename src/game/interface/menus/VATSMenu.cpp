@@ -608,7 +608,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern Object* pPlayer_2;
 extern float fVATSCriticalChargeLimit_uValue_str;
-extern const char str_UIVATSNoTarget[];
 unsigned char VATSMenuPrivate_ProcessPotentialTargets();
 unsigned char VATSMenuPrivate_CanShowMenu();
 void* BSTArray_ForEach_lambda_518534b9(void*, void*);
@@ -668,7 +667,7 @@ void* VATSMenuPrivate_StaticUpdate()
             {
                 L_8c: ;
                 result8 = BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_Clear(VATSMenuPrivate_PotentialTargets, 1);
-                result9 = UIUtils_PlayMenuSound_char(str_UIVATSNoTarget);
+                result9 = UIUtils_PlayMenuSound_char("UIVATSNoTarget");
                 value13 = value;
             }
             value14 = value13;
@@ -2186,7 +2185,6 @@ struct PlayerObject {  // src: PDB 1.10.155
 
 
 extern "C" float fVATSCriticalChargeLimit_uValue_str;
-extern "C" const char str_DisableCriticalButton[];
 extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern "C" void* VATSCriticalButtonImageSpaceModifier_pForm;
 extern "C" PlayerObject* pPlayer_2;
@@ -2213,7 +2211,7 @@ extern "C" void VATSMenuPrivate_VatsMenuObj_ExecuteCritical(VatsMenuObj* thisPtr
         if (fVATSCriticalChargeLimit_uValue_str > pPlayer_2->fVATSCriticalCharge &&
             pPlayer_2->uiVATSCriticalCount == 0)
         {
-            BSGFxObject_Invoke(&thisPtr->gfObject, str_DisableCriticalButton, nullptr);
+            BSGFxObject_Invoke(&thisPtr->gfObject, "DisableCriticalButton", nullptr);
         }
     }
 }

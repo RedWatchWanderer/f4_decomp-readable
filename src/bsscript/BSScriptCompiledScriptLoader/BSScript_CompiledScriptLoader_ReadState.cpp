@@ -4,10 +4,6 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/ScrapHeap.h"
 
-extern const char str_Error_reading_state_name_from_store[]; // State name read failed.
-extern const char str_Error_reading_state_function_count_from[]; // Function count read failed.
-extern const char str_Error_reading_function_name_from_store[]; // Function name read failed.
-extern const char str_Static_functions_may_only_exist_in_the_e[51];
 extern const char BSScript_Internal_CachedErrorMessageImpl_lambda_6d40ed7e_vftable, BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_vftable;
 extern const BSFixedString sEmptyStateNameC_BSScriptCompiledScriptLoader; // Empty state name.
 extern const BSFixedString sEmptyStatePrintableNameC; // Display name for the empty state.
@@ -169,7 +165,7 @@ class CompiledScriptLoader {
     bool ReadNamedFunction(BSFixedString& sfuncName, UnlinkedTypes::Function*& pnewFunction) {
         const bool gotName = StringTable.ReadString(*pScriptStore, sfuncName);
         if (!gotName)
-            Report(str_Error_reading_function_name_from_store);
+            Report("Error reading function name from store.");
         return gotName && ReadFunctionData(sfuncName, pnewFunction) && pnewFunction != 0;
     }
     bool ReadState(BSFixedString& arsName, FunctionMap& arState, FunctionMap& arStaticFunctions);
@@ -186,7 +182,7 @@ bool CompiledScriptLoader::ReadState(BSFixedString& arsName, FunctionMap& arStat
                                      FunctionMap& arStaticFunctions) {
     bool ok = true;
     if (!StringTable.ReadString(*pScriptStore, arsName)) {
-        Report(str_Error_reading_state_name_from_store);
+        Report("Error reading state name from store.");
         ok = false;
     }
     arStaticFunctions.Clear();
@@ -199,7 +195,7 @@ bool CompiledScriptLoader::ReadState(BSFixedString& arsName, FunctionMap& arStat
     }
     unsigned short count = 0;
     if (ok && !pScriptStore->ReadValue(count)) {
-        Report(str_Error_reading_state_function_count_from);
+        Report("Error reading state function count from store.");
         ok = false;
     }
     BSFixedString sfuncName;
@@ -222,7 +218,7 @@ bool CompiledScriptLoader::ReadState(BSFixedString& arsName, FunctionMap& arStat
                 BSScript_ErrorLogger_PostCachedError_char(&logger, CapturedMessage<DuplicateStaticFunction>(message, &BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_vftable),
                               filename, ErrorLogger::ERR_ERROR);
             } else if (!emptyState && function->bStatic) {
-                BSScript_ErrorLogger_PostError_char_51(&rErrorHandler, str_Static_functions_may_only_exist_in_the_e, pScriptStore->GetName().QString(),
+                BSScript_ErrorLogger_PostError_char_51(&rErrorHandler, "Static functions may only exist in the empty state", pScriptStore->GetName().QString(),
                               ErrorLogger::ERR_ERROR);
             } else if (function->bStatic)
                 arStaticFunctions.SetAt(sfuncName, pnewFunction, previous);

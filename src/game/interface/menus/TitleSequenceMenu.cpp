@@ -47,7 +47,6 @@ protected:
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 void BSScaleformManager_LoadMovie(void* manager, MenuBase_GameMenuBase_ctor*, Movie**, const char*, const char*, int, float);
-extern const char str_empty[];
 
 class TitleSequenceMenu : public MenuBase_GameMenuBase_ctor {
 public:
@@ -58,7 +57,7 @@ public:
 
 TitleSequenceMenu::TitleSequenceMenu()
 {
-    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, "Titles", str_empty, 1, 0.0f);
+    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, "Titles", "", 1, 0.0f);
     field64 = 10;
 }
 

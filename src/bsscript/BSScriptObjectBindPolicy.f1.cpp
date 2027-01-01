@@ -1072,7 +1072,6 @@ namespace bnet
 // @f4 0x1426cc9f0
 namespace ns_bnet_Optional_int_1_Apply_lambda_a9c20a15_helper {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p); // bnet free
-extern char str_d; // format text
 
 // bnet fixed-capacity string layout
 struct Str
@@ -1097,7 +1096,7 @@ void bnet_Url_AppendQuery(void* obj, const char* name, const char* value);
 void bnet_Optional_int_1_Apply_lambda_a9c20a15_helper(void** self, unsigned int v)
 {
     Str s;
-    bnet_Url_AppendQuery(*self, "platformID", bnet_impl_detail_FixedString_format_16_1(&s, &str_d, v).c_str());
+    bnet_Url_AppendQuery(*self, "platformID", bnet_impl_detail_FixedString_format_16_1(&s, "%d", v).c_str());
 }
 }   // namespace ns_bnet_Optional_int_1_Apply_lambda_a9c20a15_helper
 
@@ -1148,8 +1147,6 @@ void bnet_Optional_int_1_Apply_lambda_afd6c5bb_helper(void** container, unsigned
 // @f4 0x1426ccb10
 namespace ns_bnet_Optional_int_1_Apply_lambda_bd2b3f64_helper {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern char str_d[];
-extern const char str_franchiseID[];
 
 struct Scratch
 {
@@ -1187,11 +1184,11 @@ void bnet_Url_AppendQuery(Sink* sink, const char* key, const char* value);
 void bnet_Optional_int_1_Apply_lambda_bd2b3f64_helper(Writer* writer, int id)
 {
     Scratch scratch;
-    Entry* entry = bnet_impl_detail_FixedString_format_16_1(&scratch, str_d, id);
+    Entry* entry = bnet_impl_detail_FixedString_format_16_1(&scratch, "%d", id);
     const char* value = entry->begin;
     if (entry->end == value)
         value = entry->inlineBuf;
-    bnet_Url_AppendQuery(writer->sink, str_franchiseID, value);
+    bnet_Url_AppendQuery(writer->sink, "franchiseID", value);
 }
 }   // namespace ns_bnet_Optional_int_1_Apply_lambda_bd2b3f64_helper
 

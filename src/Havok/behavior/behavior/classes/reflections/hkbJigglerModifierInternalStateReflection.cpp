@@ -187,8 +187,6 @@ extern void (*hkbJigglerModifierInternalStateTypeInfo_m_finishLoadedObjectFuncti
 extern void (*hkbJigglerModifierInternalStateTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbJigglerModifierInternalStateTypeInfo_m_vtable;
 extern unsigned __int64 hkbJigglerModifierInternalStateTypeInfo_m_size;
-extern char str_hkbJigglerModifierInternalState[];
-extern char str_hkbJigglerModifierInternalState_2[];
 void* getVtablehkbJigglerModifierInternalState();
 void finishLoadedObjecthkbJigglerModifierInternalState();
 void cleanupLoadedObjecthkbJigglerModifierInternalState();
@@ -196,8 +194,8 @@ void cleanupLoadedObjecthkbJigglerModifierInternalState();
 void init_hkbJigglerModifierInternalStateTypeInfo()
 {
 	void* pResult = getVtablehkbJigglerModifierInternalState();
-	hkbJigglerModifierInternalStateTypeInfo = str_hkbJigglerModifierInternalState;
-	hkbJigglerModifierInternalStateTypeInfo_m_scopedName = str_hkbJigglerModifierInternalState_2;
+	hkbJigglerModifierInternalStateTypeInfo = "hkbJigglerModifierInternalState";
+	hkbJigglerModifierInternalStateTypeInfo_m_scopedName = "!hkbJigglerModifierInternalState";
 	hkbJigglerModifierInternalStateTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbJigglerModifierInternalState;
 	hkbJigglerModifierInternalStateTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbJigglerModifierInternalState;
 	hkbJigglerModifierInternalStateTypeInfo_m_vtable = pResult;

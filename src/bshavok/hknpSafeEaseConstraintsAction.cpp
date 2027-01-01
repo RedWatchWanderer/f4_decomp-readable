@@ -39,7 +39,6 @@ struct hknpSafeEaseConstraintsAction
 	hknpBSWorld* pWorld;
 };
 
-extern char str_hknpSafeEaseConstraintsAction[];
 extern void* hknpSafeEaseConstraintsAction_vftable[];
 void hknpEaseConstraintsAction_ctor();
 void hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal();
@@ -50,7 +49,7 @@ hknpSafeEaseConstraintsAction* hknpSafeEaseConstraintsAction_ctor(hknpSafeEaseCo
 	hknpEaseConstraintsAction_ctor();
 	apThis->pWorld = apWorld;
 	apThis->pVtable = hknpSafeEaseConstraintsAction_vftable;
-	hkSignal2_subscribe_hknpSafeEaseConstraintsAction(&apWorld->m_signals_m_constraintDestroyed, apThis, hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal, str_hknpSafeEaseConstraintsAction);
+	hkSignal2_subscribe_hknpSafeEaseConstraintsAction(&apWorld->m_signals_m_constraintDestroyed, apThis, hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal, "hknpSafeEaseConstraintsAction");
 	return apThis;
 }
 }   // namespace ns_hknpSafeEaseConstraintsAction_ctor

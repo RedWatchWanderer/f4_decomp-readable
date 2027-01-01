@@ -82,8 +82,6 @@ extern void BSFixedString_operator_shl(BSFixedString* apThis, const char* apStri
 // BSFixedString::QString // src: PDB 1.10.155
 extern const char* BSFixedString_QString(BSFixedString* apThis);
 
-extern const char str_empty[];   // the empty string the message falls back to
-extern const char str_s_s_12[];   // "%s: %s."
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;        // the cached GameVM instance
 
 void BGSGameScriptUtils_lambda_d523c09a_operator_call(BSFixedString* arMessage, BSFixedString* apResult)
@@ -109,9 +107,9 @@ void BGSGameScriptUtils_lambda_d523c09a_operator_call(BSFixedString* arMessage, 
 
     StaticString520 messageBuffer;
     const char* pObjectName = BSFixedString_QString(&objectName);
-    BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF(&messageBuffer, str_s_s_12, pObjectName, errorBuffer);
+    BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF(&messageBuffer, "%s: %s.", pObjectName, errorBuffer);
 
-    BSFixedString_operator_shl(apResult, messageBuffer.pString ? messageBuffer.pString : str_empty);
+    BSFixedString_operator_shl(apResult, messageBuffer.pString ? messageBuffer.pString : "");
     messageBuffer.pString = 0;
     BSFixedString_dtor(&objectName);
 }

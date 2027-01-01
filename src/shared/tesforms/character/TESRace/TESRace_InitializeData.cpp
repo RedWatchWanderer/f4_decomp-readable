@@ -93,9 +93,8 @@ public:
   static BGSVoiceType *QDefaultVoiceType(SEX aeSex);
 };
 extern float fDefaultAngleTolerance_uValue_str, fDefaultHealth_uValue_str, fDefaultActionPoints_uValue_str, fDefaultMass_uValue_str;
-extern const char str_empty[];
 inline const BSFixedString &BSShaderDataEmptyPath() {
-  static BSFixedString empty(str_empty);
+  static BSFixedString empty("");
   return empty;
 }
 struct ActorValueArray

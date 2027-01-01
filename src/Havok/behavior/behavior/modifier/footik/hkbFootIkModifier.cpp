@@ -562,11 +562,6 @@ namespace ns_hkbFootIkModifier_isValid {
 // hkbFootIkModifier::isValid
 #define g_vectorfConstants g_vectorfConstants_2
 
-extern const char str_You_must_specify_unique_bone_indices_for[];
-extern const char str_The_maxKneeAngleDegrees_must_be_greater[];
-extern const char str_The_footPlantedAnkleHeightMS_must_be_bet[];
-extern const char str_The_footRaisedAnkleHeightMS_must_be_betw[];
-extern const char str_The_footPlantedAnkleHeightMS_cannot_be_g[];
 
 class hkbCharacter;
 
@@ -667,7 +662,7 @@ bool hkbFootIkModifier::isValid(const hkbCharacter* character, hkStringPtr& erro
 		{
 			if (leg.m_ankleIndex == leg.m_kneeIndex || leg.m_kneeIndex == leg.m_hipIndex || leg.m_hipIndex == leg.m_ankleIndex)
 			{
-				errorString = str_You_must_specify_unique_bone_indices_for;
+				errorString = "You must specify unique bone indices for the three bones.";
 				return false;
 			}
 		}
@@ -680,25 +675,25 @@ bool hkbFootIkModifier::isValid(const hkbCharacter* character, hkStringPtr& erro
 
 		if (leg.m_minKneeAngleDegrees >= leg.m_maxKneeAngleDegrees)
 		{
-			errorString = str_The_maxKneeAngleDegrees_must_be_greater;
+			errorString = "The maxKneeAngleDegrees must be greater than the minKneeAngleDegrees.";
 			return false;
 		}
 
 		if (!(leg.m_footPlantedAnkleHeightMS >= leg.m_minAnkleHeightMS) || leg.m_footPlantedAnkleHeightMS > leg.m_maxAnkleHeightMS)
 		{
-			errorString = str_The_footPlantedAnkleHeightMS_must_be_bet;
+			errorString = "The footPlantedAnkleHeightMS must be between minAnkleHeightMS and maxAnkleHeightMS.";
 			return false;
 		}
 
 		if (!(leg.m_footRaisedAnkleHeightMS >= leg.m_minAnkleHeightMS) || leg.m_footRaisedAnkleHeightMS > leg.m_maxAnkleHeightMS)
 		{
-			errorString = str_The_footRaisedAnkleHeightMS_must_be_betw;
+			errorString = "The footRaisedAnkleHeightMS must be between minAnkleHeightMS and maxAnkleHeightMS.";
 			return false;
 		}
 
 		if (leg.m_footPlantedAnkleHeightMS > leg.m_footRaisedAnkleHeightMS)
 		{
-			errorString = str_The_footPlantedAnkleHeightMS_cannot_be_g;
+			errorString = "The footPlantedAnkleHeightMS cannot be greater than the footRaisedAnkleHeightMS.";
 			return false;
 		}
 	}

@@ -128,15 +128,13 @@ struct LoadedPayloads : BSTSmallArrayHeapAllocatorCore {
     }
   }
 };
-extern const char str_Exit[];
-extern const char str_Enter[];
 extern BSFixedString StateEnterPayloadNameSC;
 extern unsigned S2_BShkbAnimationGraph;
 extern void atexit_BSAnimationGraphEventUtils_QStateEnterPayload_StateEnterPayloadNameSC();
 static __forceinline const BSFixedString &Enter() {
   if (!(S2_BShkbAnimationGraph & 1)) {
     S2_BShkbAnimationGraph |= 1;
-    new (&StateEnterPayloadNameSC) BSFixedString(str_Enter);
+    new (&StateEnterPayloadNameSC) BSFixedString("Enter");
     atexit(atexit_BSAnimationGraphEventUtils_QStateEnterPayload_StateEnterPayloadNameSC);
   }
   return StateEnterPayloadNameSC;
@@ -147,7 +145,7 @@ extern void atexit_BSAnimationGraphEventUtils_QStateExitPayload_StateExitPayload
 static __forceinline const BSFixedString &Exit() {
   if (!(S3_BShkbAnimationGraph & 1)) {
     S3_BShkbAnimationGraph |= 1;
-    new (&StateExitPayloadNameSC) BSFixedString(str_Exit);
+    new (&StateExitPayloadNameSC) BSFixedString("Exit");
     atexit(atexit_BSAnimationGraphEventUtils_QStateExitPayload_StateExitPayloadNameSC);
   }
   return StateExitPayloadNameSC;

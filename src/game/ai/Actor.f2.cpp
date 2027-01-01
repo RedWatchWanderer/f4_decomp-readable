@@ -3741,7 +3741,6 @@ extern Actor* TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter* pPlayer_2;
 extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 extern float appTimer_fDelta, fDialoguePaddedAudioSubtitlePercent_uValue_str, fAIPercentSpokenRunStartSceneEnd_uValue_str, fAIPercentSpokenRunEndResult_uValue_str, fAIPercentPCapSpokenRunEndResult_uValue_str, fAISpeechChallengeRewardDelay_uValue_str;
-extern const char str_empty[];
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern BSSoundHandle BSSoundHandle_NullHandle;
 
@@ -3799,7 +3798,7 @@ void Actor::UpdateVoiceTimer(bool abForce)
             float elapsed = appTimer_fDelta;
             process->SetTryTalkTimer(process->GetTryTalkTimer() - elapsed);
             if (!process->IsPlayingPCap() && process->GetPickNewIdle() && !bflavoreplaying && process->GetTryTalkTimer() <= 0) {
-                PlayTalkIdle(0,str_empty);
+                PlayTalkIdle(0,"");
                 process->SetTryTalkAmount(process->GetTryTalkAmount()+1);
             }
         }

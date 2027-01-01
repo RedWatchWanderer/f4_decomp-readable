@@ -356,9 +356,8 @@ extern PlayerCharacter *pPlayer_2;
 extern ActorHandle hPlayer_2;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_ViewCaster;
-extern char const str_empty[];
 inline const BSFixedString &BSShaderDataEmptyPath() {
-  static BSFixedString empty(str_empty);
+  static BSFixedString empty("");
   return empty;
 }
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -537,7 +536,6 @@ namespace ns_PlayerControls_ForceReleaseHeldStateHandlers {
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;   // the first-use flags of the empty string below
 extern BSFixedString BSFixedString_QEmptyString_empty;  // "empty"; src: PC_PDB_2019 data names
-extern const char str_empty[];   // ""
 void __cdecl atexit_BSFixedString_QEmptyString_empty();        // destroys it at exit
 
 // The shared empty string, made on first use.
@@ -546,7 +544,7 @@ inline const BSFixedString& QEmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -554,7 +552,6 @@ inline const BSFixedString& QEmptyString()
 
 extern unsigned int UserEvents_QForceRelease_local_static_guard;   // the first-use flags of the name below
 extern BSFixedString UserEvents_QForceRelease_ForceReleaseStr;  // ForceReleaseStr ("ForceRelease"); src: PC_PDB_2019 data names
-extern const char str_ForceRelease[];   // "ForceRelease"
 void __cdecl atexit_UserEvents_QForceRelease_ForceReleaseStr();        // destroys it at exit
 
 // src: modding community (InputEvent, IDEvent, ButtonEvent layouts)
@@ -659,7 +656,7 @@ void PlayerControls::ForceReleaseHeldStateHandlers()
     if (!(UserEvents_QForceRelease_local_static_guard & 1))
     {
         UserEvents_QForceRelease_local_static_guard |= 1;
-        new (&UserEvents_QForceRelease_ForceReleaseStr) BSFixedString(str_ForceRelease);
+        new (&UserEvents_QForceRelease_ForceReleaseStr) BSFixedString("ForceRelease");
         atexit(atexit_UserEvents_QForceRelease_ForceReleaseStr);
     }
     releaseEvent.strUserEvent = UserEvents_QForceRelease_ForceReleaseStr;
@@ -1984,7 +1981,6 @@ extern void* pPlayer_2;
 extern uint32_t BGSEquipIndex_DEFAULT;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern char atexit_BSFixedString_QEmptyString_empty;
 
 extern "C" {
@@ -2034,7 +2030,7 @@ void AttackBlockHandler_PerFrameUpdate(AttackBlockHandler* object)
             if ((flags & 1) == 0)
             {
                 BSFixedString_QEmptyString_local_static_guard = flags | 1;
-                BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+                BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
                 atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
             }
             BSFixedString_ctor_2(&attackEvent.name, &BSFixedString_QEmptyString_empty);

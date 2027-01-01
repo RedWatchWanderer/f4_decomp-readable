@@ -49,7 +49,6 @@ extern "C" void hknpContactSolverEvent_calculateContactPointPositions(const hknp
 extern "C" hkOstream* hkOstream_operator_shl_char_2(hkOstream* stream, const char* text);
 extern "C" hkOstream* hkOstream_operator_shl_uint(hkOstream* stream, unsigned int value);
 extern "C" hkOstream* hkOstream_operator_shl_hkVector4f(hkOstream* stream, const hkVector4f& value);
-extern "C" char str_empty_14;
 
 void hknpMotionWeldTOICommand::printCommand(hknpWorld* world, hkOstream& out) const
 {
@@ -62,7 +61,7 @@ void hknpMotionWeldTOICommand::printCommand(hknpWorld* world, hkOstream& out) co
     hkOstream* stream = &out;
     stream = hkOstream_operator_shl_char_2(stream, "hknpMotionWeldTOICommand bodyIds=");
     stream = hkOstream_operator_shl_uint(stream, id0);
-    stream = hkOstream_operator_shl_char_2(stream, &str_empty_14);
+    stream = hkOstream_operator_shl_char_2(stream, ",");
     stream = hkOstream_operator_shl_uint(stream, id1);
     stream = hkOstream_operator_shl_char_2(stream, " normal=");
     stream = hkOstream_operator_shl_hkVector4f(stream, manifold.m_normal);
@@ -378,8 +377,6 @@ void hknpCellIndexModifiedCommand_printCommand(int64_t self,uint64_t world,uint6
 
 // @f4 0x141773370  Havok/physics/physics/dynamics/world/commands/hknpInternalCommands.cpp:170
 class hknpWorld;
-extern char str_hknpValidateTriggerEventCommand_id_0[];
-extern char str_id_1[];
 
 struct hknpValidateTriggerEventCommand
 {
@@ -397,8 +394,8 @@ void hknpValidateTriggerEventCommand::printCommand(hknpWorld* unused, void* stre
 {
     uint32_t id1 = this->id1;
     uint32_t id0 = this->id0;
-    void* result = hkOstream_operator_shl_char_2(stream, str_hknpValidateTriggerEventCommand_id_0);
+    void* result = hkOstream_operator_shl_char_2(stream, "hknpValidateTriggerEventCommand id[0]=");
     result = hkOstream_operator_shl_uint(result, id0);
-    result = hkOstream_operator_shl_char_2(result, str_id_1);
+    result = hkOstream_operator_shl_char_2(result, " id[1]=");
     hkOstream_operator_shl_uint(result, id1);
 }

@@ -15,7 +15,6 @@ struct Logger {
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern char bnet_CountryStringToEnum_data[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -64,7 +63,7 @@ struct FixedString {
         m_heap.Clear();
         if (!s) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kFatal, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kFatal, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         } else {
             Append(s, bnet_impl_StringUtil_CodePointLength_char(s));
         }

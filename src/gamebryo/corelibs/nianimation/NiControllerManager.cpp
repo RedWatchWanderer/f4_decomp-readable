@@ -194,7 +194,6 @@ struct NiRefObject
 
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
 void* NiTimeController_CopyMembers(void*, void*, void*);
@@ -219,7 +218,7 @@ void NiControllerManager::CopyMembers(Object2* pkDest, void* kCloning)
                 if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
                 {
                     BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-                    BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+                    BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
                     atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
                 }
                 NiControllerManager_AddSequence(pkDest, result2, BSFixedString_QEmptyString_empty, 0);
@@ -323,7 +322,6 @@ struct NiControllerManager
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
 void* NiTimeController_LinkObject(void*, void*);
@@ -350,7 +348,7 @@ void NiControllerManager_LinkObject(NiControllerManager* apArg1, void* kStream)
             if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
             {
                 BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-                BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+                BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
                 atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
             }
             NiControllerManager_AddSequence(apArg1, pkSequence, BSFixedString_QEmptyString_empty, 0);
@@ -3697,7 +3695,6 @@ struct IntHolder {
 };
 
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
-extern unsigned char str_empty[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
@@ -3892,7 +3889,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
         t51 = (unsigned char)((unsigned char)(v1152) & (unsigned char)1);
         if (t51 == (unsigned char)0) {
             v1153 = (unsigned int)(v1152 | (unsigned int)1);
-            v1154 = (__int64)(const char*)str_empty;
+            v1154 = (__int64)"";
             v1155 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
             *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1153);
             BSFixedString_ctor_char((__int64)(v1155), (const char*)v1154);

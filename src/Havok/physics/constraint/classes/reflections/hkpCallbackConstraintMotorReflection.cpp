@@ -178,8 +178,6 @@ extern void (*hkpCallbackConstraintMotorTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hkpCallbackConstraintMotorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkpCallbackConstraintMotorTypeInfo_m_vtable;
 extern unsigned __int64 hkpCallbackConstraintMotorTypeInfo_m_size;
-extern char str_hkpCallbackConstraintMotor[];
-extern char str_hkpCallbackConstraintMotor_2[];
 void* getVtablehkpCallbackConstraintMotor();
 void finishLoadedObjecthkpCallbackConstraintMotor();
 void cleanupLoadedObjecthkpCallbackConstraintMotor();
@@ -187,8 +185,8 @@ void cleanupLoadedObjecthkpCallbackConstraintMotor();
 void init_hkpCallbackConstraintMotorTypeInfo()
 {
 	void* pResult = getVtablehkpCallbackConstraintMotor();
-	hkpCallbackConstraintMotorTypeInfo = str_hkpCallbackConstraintMotor;
-	hkpCallbackConstraintMotorTypeInfo_m_scopedName = str_hkpCallbackConstraintMotor_2;
+	hkpCallbackConstraintMotorTypeInfo = "hkpCallbackConstraintMotor";
+	hkpCallbackConstraintMotorTypeInfo_m_scopedName = "!hkpCallbackConstraintMotor";
 	hkpCallbackConstraintMotorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpCallbackConstraintMotor;
 	hkpCallbackConstraintMotorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpCallbackConstraintMotor;
 	hkpCallbackConstraintMotorTypeInfo_m_vtable = pResult;

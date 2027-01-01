@@ -539,7 +539,6 @@ protected:
 };
 
 
-extern const char str_Up[];
 
 namespace HUDCrosshair { namespace FXCrosshairBase {
 class FXCrosshairTicks : public BSGFxShaderFXTarget_ctor_Scaleform_Value_ { // src: named vtables
@@ -557,7 +556,7 @@ private:
 
 FXCrosshairTicks::FXCrosshairTicks(const GFxValue& arValue)
     : BSGFxShaderFXTarget_ctor_Scaleform_Value_(arValue),
-      up(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_Up)),
+      up(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Up")),
       down(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Down")),
       left(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Left")),
       right(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Right")) {

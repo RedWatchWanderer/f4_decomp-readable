@@ -170,7 +170,6 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The empty string in .rdata.
-extern const char str_empty;
 
 enum MEM_CONTEXT
 {
@@ -227,7 +226,7 @@ void BGSTextureSet::ClearData()
 		TexturesA[i].ClearDataComponent();
 	delete pDecalData;
 	iFlags = 0;
-	cMaterialName = &str_empty;
+	cMaterialName = "";
 }
 }   // namespace ns_BGSTextureSet_ClearData
 

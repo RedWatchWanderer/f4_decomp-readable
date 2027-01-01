@@ -420,8 +420,6 @@ namespace ns_bhkCharRigidBodyManager_BeforeWholePhysicsUpdate_GenerateGraphImpl 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned int hkMonitorStream_m_instance;  // TLS slot of the thread's monitor stream
-extern const char str_TtbhkCharRigidBodyManager_BeforeWholePhy[];  // "Tt..." timer name
-extern const char str_Et[];  // "Et" (end timer)
 
 struct hkMonitorStream
 {
@@ -474,10 +472,10 @@ public:
 void bhkCharRigidBodyManager::BeforeWholePhysicsUpdate_GenerateGraphImpl(int, hkTaskGraph*)
 {
     hkMonitorStream& stream = *(hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
-    stream.Marker(str_TtbhkCharRigidBodyManager_BeforeWholePhy);
+    stream.Marker("TtbhkCharRigidBodyManager-BeforeWholePhysicsUpdate");
     for (unsigned int i = 0; i < uiControllerCount; ++i)
         ppControllers[i]->BeforeWholePhysicsUpdate();
-    stream.Marker(str_Et);
+    stream.Marker("Et");
 }
 }   // namespace ns_bhkCharRigidBodyManager_BeforeWholePhysicsUpdate_GenerateGraphImpl
 
@@ -689,8 +687,6 @@ struct bhkCharRigidBodyManager {
 };
 
 extern uint32_t hkMonitorStream_m_instance;
-extern const char str_TtbhkCharRigidBodyManager_BetweenPhysics[];
-extern const char str_Et[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 void hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve_Finish(BodyList* list);
@@ -700,7 +696,7 @@ void bhkCharRigidBodyManager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSo
     {
         MonitorEvent* h = stream->head;
         if (h < stream->end) {
-            h->name = str_TtbhkCharRigidBodyManager_BetweenPhysics;
+            h->name = "TtbhkCharRigidBodyManager-BetweenPhysicsCollideAndSolve_Finish";
             uint32_t t = static_cast<uint32_t>(__rdtsc());
             h->timestamp = t;
             stream->head = h + 1;
@@ -715,7 +711,7 @@ void bhkCharRigidBodyManager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSo
         if (bodies.data[i].shape30 != 0)
             bodies.data[i].value40 = 0;
     }
-    stream->Record(str_Et);
+    stream->Record("Et");
 }
 }   // namespace ns_bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_FinishImpl
 
@@ -724,8 +720,6 @@ namespace ns_bhkCharRigidBodyManager_AfterWholePhysicsUpdate_GenerateGraphImpl {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_TtbhkCharRigidBodyManager_AfterWholePhys[];
-extern const char str_Et[];
 
 
 
@@ -793,7 +787,7 @@ void bhkCharRigidBodyManager_AfterWholePhysicsUpdate_GenerateGraphImpl(
     hkTaskGraph* taskGraph)
 {
     ProfileStack* stack = static_cast<ProfileStack*>(TlsGetValue(hkMonitorStream_m_instance));
-    stack->Push(str_TtbhkCharRigidBodyManager_AfterWholePhys);
+    stack->Push("TtbhkCharRigidBodyManager-AfterWholePhysicsUpdate");
 
     uint32_t threadNumber = hknpSimulationContext::getCurrentThreadNumber();
 
@@ -802,7 +796,7 @@ void bhkCharRigidBodyManager_AfterWholePhysicsUpdate_GenerateGraphImpl(
             &manager->graphArrays->data[threadNumber]);
     }
 
-    stack->Push(str_Et);
+    stack->Push("Et");
 }
 }   // namespace ns_bhkCharRigidBodyManager_AfterWholePhysicsUpdate_GenerateGraphImpl
 

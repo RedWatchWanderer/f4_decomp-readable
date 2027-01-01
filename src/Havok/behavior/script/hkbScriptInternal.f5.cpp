@@ -3254,8 +3254,6 @@ void HeapVisualizer::pre(HashTable* obj)
 
 // @f4 0x141a36490  Havok/script/vm/virtualmachine/visitors/HeapVisualizer.cpp:188
 namespace ns_hkbInternal_hks_HeapVisualizer_pre_HksClosure {
-extern const char str_upvalues_count_d[];   // the closure's upvalue-count line format
-extern const char str_object_2[];   // the object end line
 
 namespace hkbInternal
 {
@@ -3348,7 +3346,7 @@ private:
 void HeapVisualizer::pre(HksClosure* obj)
 {
     print_object_start(obj, "HksClosure");
-    write(str_upvalues_count_d, obj->m_method->m_numUpvals);
+    write("\t\t<upvalues count=\"%d\" />\n", obj->m_method->m_numUpvals);
     print_link(obj->m_method, "method");
     for (int i = 0; i < obj->m_method->m_numUpvals; ++i)
     {
@@ -3358,7 +3356,7 @@ void HeapVisualizer::pre(HksClosure* obj)
     }
     if (obj->m_env != m_root->globals.v.ptr)
         print_link(obj->m_env, "environment");
-    write(str_object_2);
+    write("\t</object>\n");
 }
 }
 }
@@ -3438,14 +3436,6 @@ bool updateIntegerCounts(const HksObject* key, int* slicedIntCount)
 // @f4 0x141a3a260  Havok/script/vm/virtualmachine/lib/lib-debug.cpp:733
 namespace ns_hkbInternal_hks_debug_inspect {
 
-extern const char str_d_2[];
-extern const char str_raw[];
-extern const char str_empty[];
-extern const char str_empty_11[];
-extern const char str_R_2[];
-extern const char str_d[];
-extern const char str_empty_7[];
-extern const char str_empty_12[];
 
 namespace hkbInternal
 {
@@ -3758,7 +3748,7 @@ namespace hkbInternal { namespace hks {
 			s->m_callStack.growApiStack(s, 50);
 		HksClosure* cl = s->m_apistack.base >= s->m_apistack.top ? 0 : (HksClosure*)hks_obj_topointer(s->m_apistack.base);
 		Method* m = cl->m_method;
-		const char* opts = hksi_luaL_optlstring(s, 2, str_d_2, 0);
+		const char* opts = hksi_luaL_optlstring(s, 2, "d", 0);
 		{
 			HksObject* t = s->m_apistack.top;
 			HksObject* newtop = s->m_apistack.base + 2;
@@ -3780,7 +3770,7 @@ namespace hkbInternal { namespace hks {
 				funcObj.v.closure = createHksClosure(s, m, s->m_global);
 				funcObj.t = 9;
 				pushobject(s, funcObj);
-				hksi_lua_setfield(s, 3, str_raw);
+				hksi_lua_setfield(s, 3, "raw");
 				break;
 			}
 			case 'l':
@@ -3821,7 +3811,7 @@ namespace hkbInternal { namespace hks {
 				if (opts[optIndex] == 'b')
 					hksi_lua_createtable(s, 0, 0);
 				else
-					hksi_lua_pushlstring(s, str_empty, 0);
+					hksi_lua_pushlstring(s, "", 0);
 				for (const hksInstruction* pc = m->instructions.data; (unsigned __int64)(pc - m->instructions.data) < m->instructions.size; ++pc)
 				{
 					size_t op = getOpcode(pc);
@@ -3830,18 +3820,18 @@ namespace hkbInternal { namespace hks {
 						pushstring(s, hkbInternal_hks_s_opcodeDesc[op & ~1].name);
 					else
 						pushstring(s, info->name);
-					hksi_lua_pushlstring(s, str_empty_11, 1);
+					hksi_lua_pushlstring(s, " ", 1);
 					unsigned __int64 sc = 2;
 					if (info->flag)
 					{
-						hksi_lua_pushlstring(s, str_R_2, 2);
+						hksi_lua_pushlstring(s, "R(", 2);
 						sc = 3;
 					}
-					hksi_lua_pushfstring(s, str_d, getArgA(pc));
+					hksi_lua_pushfstring(s, "%d", getArgA(pc));
 					++sc;
 					if (info->flag)
 					{
-						hksi_lua_pushlstring(s, str_empty_7, 1);
+						hksi_lua_pushlstring(s, ")", 1);
 						++sc;
 					}
 					if (info->opMode == 0)
@@ -3903,7 +3893,7 @@ namespace hkbInternal { namespace hks {
 					}
 					if (opts[optIndex] == 'd')
 					{
-						hksi_lua_pushlstring(s, str_empty_12, 1);
+						hksi_lua_pushlstring(s, "\n", 1);
 						++sc;
 					}
 					hksi_lua_concat(s, (int)sc);

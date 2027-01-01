@@ -14,8 +14,6 @@ namespace ns_hkbScriptGenerator_activate {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Ot[];
-extern const char str_Et[];
 
 extern "C" int callLua(uint64_t generatorState, void* data, unsigned int state,
                              const hkbContext& context, uint64_t a, uint64_t b, float c);
@@ -95,7 +93,7 @@ void hkbScriptGenerator::activate(const hkbContext& context)
 
     if (hkMonitorStream::getInstance().memoryAvailable())
     {
-        beginMonitor(str_Ot);
+        beginMonitor("Ot");
     }
 
     char* self = reinterpret_cast<char*>(this);
@@ -104,8 +102,8 @@ void hkbScriptGenerator::activate(const hkbContext& context)
     *reinterpret_cast<unsigned int*>(self + 0xb8) = callLua(
         state & ~1ui64, self + 0x90, value, context, 0ui64, 0ui64, 0.0f);
 
-    hkMonitorStream::getInstance().endTimer(str_Et);
-    hkMonitorStream::getInstance().endTimer(str_Et);
+    hkMonitorStream::getInstance().endTimer("Et");
+    hkMonitorStream::getInstance().endTimer("Et");
 }
 }   // namespace ns_hkbScriptGenerator_activate
 
@@ -113,7 +111,6 @@ void hkbScriptGenerator::activate(const hkbContext& context)
 namespace ns_hkbScriptGenerator_deactivate {
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
 public:
     struct Command { const char *m_command; };
@@ -137,7 +134,6 @@ public:
 };
 
 
-extern const char str_Ot[];
 class hkbLuaBase {
 public:
     class LuaOptions {
@@ -183,7 +179,7 @@ void hkbScriptGenerator::deactivate(const hkbContext &context) {
     hkMonitorStream &monitor = hkMonitorStream::getInstance();
     if (monitor.m_end < monitor.m_capacityMinus16) {
         hkMonitorStream::TimerBeginObjectNameCommand *cmd = reinterpret_cast<hkMonitorStream::TimerBeginObjectNameCommand *>(hkMonitorStream::getInstance().m_end.val());
-        cmd->m_command = str_Ot;
+        cmd->m_command = "Ot";
         cmd->m_objectName = m_name.cString();
         unsigned time = static_cast<unsigned>(__rdtsc());
         const unsigned long slot = hkMonitorStream_m_instance.m_slotID;
@@ -208,8 +204,8 @@ void hkbScriptGenerator::deactivate(const hkbContext &context) {
     options.m_script = m_onDeactivateScript.cString();
     options.m_refId = m_refOnDeactivate;
     m_refOnDeactivate = hkbLuaBase::unloadScript(&options);
-    hkMonitorStream::getInstance().timer(str_Et);
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
+    hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hkbScriptGenerator_deactivate
 
@@ -217,7 +213,6 @@ void hkbScriptGenerator::deactivate(const hkbContext &context) {
 namespace ns_hkbScriptGenerator_handleEvent {
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
 public:
     struct Command { const char *m_command; };
@@ -241,7 +236,6 @@ public:
 };
 
 
-extern const char str_Ot[];
 class hkbLuaBase {
 public:
     class LuaOptions {
@@ -287,7 +281,7 @@ void hkbScriptGenerator::handleEvent(const hkbContext &context, hkbEvent e) {
     hkMonitorStream &monitor = hkMonitorStream::getInstance();
     if (monitor.m_end < monitor.m_capacityMinus16) {
         hkMonitorStream::TimerBeginObjectNameCommand *cmd = reinterpret_cast<hkMonitorStream::TimerBeginObjectNameCommand *>(hkMonitorStream::getInstance().m_end.val());
-        cmd->m_command = str_Ot;
+        cmd->m_command = "Ot";
         cmd->m_objectName = m_name.cString();
         unsigned time = static_cast<unsigned>(__rdtsc());
         const unsigned long slot = hkMonitorStream_m_instance.m_slotID;
@@ -295,8 +289,8 @@ void hkbScriptGenerator::handleEvent(const hkbContext &context, hkbEvent e) {
         static_cast<hkMonitorStream *>(TlsGetValue(slot))->m_end = reinterpret_cast<char *>(cmd + 1);
     }
     m_refOnHandleEvent = callLua(m_name.cString(), m_onHandleEventScript, m_refOnHandleEvent, context, 0, &e, 0.0f);
-    hkMonitorStream::getInstance().timer(str_Et);
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
+    hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hkbScriptGenerator_handleEvent
 
@@ -444,7 +438,6 @@ void hkbScriptGenerator::generate(const hkbContext& context, const hkbGeneratorO
 namespace ns_hkbScriptGenerator_preUpdate {
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
 public:
     struct Command { const char *m_command; };
@@ -468,7 +461,6 @@ public:
 };
 
 
-extern const char str_Ot[];
 class hkbLuaBase {
 public:
     class LuaOptions {
@@ -514,7 +506,7 @@ void hkbScriptGenerator::preUpdate(const hkbContext &context, float timestep) {
     hkMonitorStream &monitor = hkMonitorStream::getInstance();
     if (monitor.m_end < monitor.m_capacityMinus16) {
         hkMonitorStream::TimerBeginObjectNameCommand *cmd = reinterpret_cast<hkMonitorStream::TimerBeginObjectNameCommand *>(hkMonitorStream::getInstance().m_end.val());
-        cmd->m_command = str_Ot;
+        cmd->m_command = "Ot";
         cmd->m_objectName = m_name.cString();
         unsigned time = static_cast<unsigned>(__rdtsc());
         const unsigned long slot = hkMonitorStream_m_instance.m_slotID;
@@ -523,8 +515,8 @@ void hkbScriptGenerator::preUpdate(const hkbContext &context, float timestep) {
     }
     m_timeStep = timestep;
     m_refOnPreUpdate = callLua(m_name.cString(), m_onPreUpdateScript, m_refOnPreUpdate, context, 0, 0, timestep);
-    hkMonitorStream::getInstance().timer(str_Et);
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
+    hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hkbScriptGenerator_preUpdate
 

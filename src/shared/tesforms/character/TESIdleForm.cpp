@@ -212,7 +212,6 @@ struct TESIdleForm
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
 void* BSFixedString_dtor(void*);
@@ -235,7 +234,7 @@ void TESIdleForm_InitializeData(TESIdleForm* apArg1)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&apArg1->m50, BSFixedString_QEmptyString_empty);
@@ -1689,7 +1688,6 @@ void TESIdleForm_DetachFromParent(A9820Object* object)
 
 // @f4 0x1405a9940  shared/tesforms/character/TESIdleForm.cpp:1079
 namespace ns_TESIdleForm_SetFormEditorID {
-extern char str_empty[];
 
 namespace MemoryManager {
 struct AutoScrapBuffer {
@@ -1724,7 +1722,7 @@ bool TESIdleForm::SetFormEditorID(const char* apEditorID)
 	BSStringT<char, -1, DynamicMemoryManagementPol>* editorID = &cFormEditorID;
 	const char* current = editorID->pString;
 	if (!current)
-		current = str_empty;
+		current = "";
 	if ((pbuffer && _stricmp(current, pbuffer) != 0) || (!pbuffer && editorID->pString)) {
 		editorID->Set(pbuffer, 0);
 		return true;
@@ -1980,7 +1978,6 @@ NiFormArray* TESIdleForm::CreateChildArray()
 
 // @f4 0x1405a9db0  shared/tesforms/character/TESIdleForm.h:219
 namespace ns_TESIdleForm_GetFormEditorID {
-extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x60, or "" when there is none.
 struct TESIdleForm
@@ -1993,7 +1990,7 @@ struct TESIdleForm
 
 const char* TESIdleForm::TESIdleForm_GetFormEditorID() const
 {
-    return (uintptr_t)cFormEditorID_pString >= 1 ? cFormEditorID_pString : str_empty;
+    return (uintptr_t)cFormEditorID_pString >= 1 ? cFormEditorID_pString : "";
 }
 }   // namespace ns_TESIdleForm_GetFormEditorID
 

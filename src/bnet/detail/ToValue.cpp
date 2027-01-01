@@ -127,7 +127,6 @@ void* bnet_impl_detail_ToValue_ctor_int(Obj* self, uint32_t arg)
 
 // @f4 0x142674d90
 namespace ns_bnet_impl_detail_ToValue_ctor_uint {
-extern const char str_u[];
 void bnet_impl_detail_FixedString_format_1800_0(void* self, const char* text, int count);
 
 // Owns the text; its constructor leaves an empty string behind.
@@ -156,13 +155,12 @@ struct Obj : Buffer
 
 Obj::Obj(int count)
 {
-    bnet_impl_detail_FixedString_format_1800_0(this, str_u, count);
+    bnet_impl_detail_FixedString_format_1800_0(this, "%u", count);
 }
 }   // namespace ns_bnet_impl_detail_ToValue_ctor_uint
 
 // @f4 0x142674de0
 namespace ns_bnet_impl_detail_ToValue_ctor_long {
-extern const char str_ld[];
 void bnet_impl_detail_FixedString_format_1800_0(void* self, const char* text, int count);
 
 // Owns the text; its constructor leaves an empty string behind.
@@ -191,13 +189,12 @@ struct Obj : Buffer
 
 Obj::Obj(int count)
 {
-    bnet_impl_detail_FixedString_format_1800_0(this, str_ld, count);
+    bnet_impl_detail_FixedString_format_1800_0(this, "%ld", count);
 }
 }   // namespace ns_bnet_impl_detail_ToValue_ctor_long
 
 // @f4 0x142674e30
 namespace ns_bnet_impl_detail_ToValue_ctor_ulong {
-extern const char str_lu[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct Range
@@ -233,13 +230,12 @@ public:
 
 Buffer_bnet_impl_detail_ToValue_ctor_ulong::Buffer_bnet_impl_detail_ToValue_ctor_ulong(int n)
 {
-    bnet_impl_detail_FixedString_format_1800_0(str_lu, n);
+    bnet_impl_detail_FixedString_format_1800_0("%lu", n);
 }
 }   // namespace ns_bnet_impl_detail_ToValue_ctor_ulong
 
 // @f4 0x142674e80
 namespace ns_bnet_impl_detail_ToValue_ctor_float {
-extern const char str_f[];
 void bnet_impl_detail_FixedString_format_1800_0(void* object, const char* format, ...);
 
 struct ZeroPointer {
@@ -267,7 +263,7 @@ public:
 
 // src: reasoned name, string constructor formatting a float via variadic bnet_impl_detail_FixedString_format_1800_0
 FloatString::FloatString(float value) {
-    bnet_impl_detail_FixedString_format_1800_0(this, str_f, value);
+    bnet_impl_detail_FixedString_format_1800_0(this, "%f", value);
 }
 }   // namespace ns_bnet_impl_detail_ToValue_ctor_float
 

@@ -771,9 +771,6 @@ class NiCamera;
 class NiAVObject;
 class NiNode;
 
-extern const char str_RegisterComponents[]; // "RegisterComponents"
-extern const char str_Interface_GunModMenu_ModMenuRenderMesh_n[]; // "Interface/GunModMenu/ModMenuRenderMesh.nif"
-extern const char str_ModMenuRenderMesh_0[]; // "ModMenuRenderMesh:0"
 extern float fExamine3DScreenPositionX_uValue_str;        // fExamine3DScreenPositionX.uValue.i
 extern float fExamine3DScreenPositionY_uValue_str;        // fExamine3DScreenPositionY.uValue.i
 extern float fWorkbenchItemScreenScale_uValue_str;        // fWorkbenchItemScreenScale.uValue.f
@@ -969,7 +966,7 @@ void WorkbenchMenuBase::UpdateMenu()
 		initLocals.dbArgs.flags = (initLocals.dbArgs.flags & 0xC0) | 0x3D;
 
 		spgeom.m_pObject = 0;
-		BSModelDB_Demand(str_Interface_GunModMenu_ModMenuRenderMesh_n, &spgeom, &initLocals.dbArgs);
+		BSModelDB_Demand("Interface/GunModMenu/ModMenuRenderMesh.nif", &spgeom, &initLocals.dbArgs);
 
 		NiNode* clonedNode;
 		if (spgeom.m_pObject != 0)
@@ -1001,7 +998,7 @@ void WorkbenchMenuBase::UpdateMenu()
 		Interface3D_Renderer_MainScreen_SetScreenAttached3D(renderer, this->spdbItem3DGeometry.m_pObject);
 		Interface3D_Renderer_MainScreen_RegisterGeometryRequiringFullViewport(renderer, this->spdbItem3DGeometry.m_pObject);
 		Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, ::Interface3D::OM_FULL_FRAME);
-		Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, ::Interface3D::SM_SCREEN_ATTACHED, str_ModMenuRenderMesh_0, 0);
+		Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, ::Interface3D::SM_SCREEN_ATTACHED, "ModMenuRenderMesh:0", 0);
 
 		unsigned int postEffect = 0;
 		renderer->bUseFullPremultAlpha = true;
@@ -1036,7 +1033,7 @@ void WorkbenchMenuBase::UpdateMenu()
 		initLocals.itemLoc.z = 1.0f / fWorkbenchItemScreenScale_uValue_str;
 		Inventory3DManager_SetModelScreenPosition(&this->_3DModelManager, &initLocals.itemLoc, true);
 
-		Scaleform_GFx_Value_ObjectInterface_Invoke(this->pObjectInterface, this->pStringManaged, 0, str_RegisterComponents, 0, 0i64, (this->Type & 0x8Fu) == 10);
+		Scaleform_GFx_Value_ObjectInterface_Invoke(this->pObjectInterface, this->pStringManaged, 0, "RegisterComponents", 0, 0i64, (this->Type & 0x8Fu) == 10);
 
 		IMenu_SetMenuCanBeVisible(this, true);
 		if (IMenu_IsMenuDisplayEnabled(this))

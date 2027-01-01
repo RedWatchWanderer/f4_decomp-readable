@@ -361,8 +361,6 @@ struct hkTypeInfo
 };
 
 extern hkTypeInfo hknpVehicleDefaultBrakeTypeInfo;
-extern const char str_hknpVehicleDefaultBrake[];  // "hknpVehicleDefaultBrake"
-extern const char str_hknpVehicleDefaultBrake_2[];  // "!hknpVehicleDefaultBrake"
 
 void** getVtablehknpVehicleDefaultBrake();          // getVtablehknpVehicleDefaultBrake
 void finishLoadedObjecthknpVehicleDefaultBrake(void*, int);  // finishLoadedObjecthknpVehicleDefaultBrake
@@ -372,9 +370,9 @@ void cleanupLoadedObjecthknpVehicleDefaultBrake(void*);       // cleanupLoadedOb
 void init_hknpVehicleDefaultBrakeTypeInfo()
 {
     void** vtable = getVtablehknpVehicleDefaultBrake();
-    hknpVehicleDefaultBrakeTypeInfo.m_typeName = str_hknpVehicleDefaultBrake;
+    hknpVehicleDefaultBrakeTypeInfo.m_typeName = "hknpVehicleDefaultBrake";
     hknpVehicleDefaultBrakeTypeInfo.m_size = 40;  // sizeof(hknpVehicleDefaultBrake)
-    hknpVehicleDefaultBrakeTypeInfo.m_scopedName = str_hknpVehicleDefaultBrake_2;
+    hknpVehicleDefaultBrakeTypeInfo.m_scopedName = "!hknpVehicleDefaultBrake";
     hknpVehicleDefaultBrakeTypeInfo.m_finishLoadedObjectFunction = finishLoadedObjecthknpVehicleDefaultBrake;
     hknpVehicleDefaultBrakeTypeInfo.m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpVehicleDefaultBrake;
     hknpVehicleDefaultBrakeTypeInfo.m_vtable = vtable;

@@ -477,8 +477,6 @@ void hkbProjectAssetManager::getFullNormalizedPath(const char* rootPath, const c
 
 // @f4 0x1419928c0  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:1157
 namespace ns_hkbProjectAssetManager_isPathAbsolute {
-extern const char str_empty_54[];
-extern const char str_empty_43[];
 extern hkContainerHeapAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
 class hkStringBuf;
@@ -509,7 +507,7 @@ bool hkbProjectAssetManager_isPathAbsolute(const char *filePath) {
     result = false;
   } else {
     result = fileBuf.cString()[1] == 0x3a;
-    bool rooted = fileBuf.startsWith(str_empty_54) || fileBuf.startsWith(str_empty_43);
+    bool rooted = fileBuf.startsWith("//") || fileBuf.startsWith("\\\\");
     if (result || rooted) result = true;
   }
   return result;

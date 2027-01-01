@@ -2802,7 +2802,6 @@ template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BST
     }
 };
 
-extern const char str_empty[];
 template <class Char, int N, class Policy> class BSStringT {
   public:
     Char buffer[N];
@@ -2834,7 +2833,7 @@ template <class Char, int N, class Policy> class BSStringT {
         }
     }
     ~BSStringT() { pString = 0; }
-    const char *c_str() const { return pString ? pString : str_empty; }
+    const char *c_str() const { return pString ? pString : ""; }
     unsigned Length() const { return sLen == 65535 ? static_cast<unsigned>(strlen(pString)) : sLen; }
     bool Set(const Char *apString, size_t auiMaxLen = 0);
     BSStringT &operator+=(const Char *apString);

@@ -381,7 +381,6 @@ struct Unknown_Context {
 };
 
 // "%s: \"%s\" not found in JSON".
-extern const char str_s_s_not_found_in_JSON[];
 
 // Formats into the error text.
 void bnet_impl_detail_FixedString_format_512_0(Unknown_ErrorText* apText, const char* apFormat, ...);
@@ -398,15 +397,12 @@ bool bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements_Mapping_bool(c
     bnet::VCCS::Wallet::EntitlementMappingArray& arItems, bool abOptional);
 
 // "VCCS::Wallet::ConvertPurchaseResult", "mtx_transaction_id", "entitlement_mappings".
-extern const char str_VCCS_Wallet_ConvertPurchaseResult[];
-extern const char str_mtx_transaction_id[];
-extern const char str_entitlement_mappings[];
 
 // Reads the transaction id into the result.
 inline bool ReadTransactionId(const bnet::ElementNode* apRoot, bnet::VCCS::Wallet::PurchaseResult* apResult)
 {
     bnet::StringRef kTransactionId;
-    if (apRoot->bnet_ElementNode_GetString(str_mtx_transaction_id, &kTransactionId) != bnet::ElementNode::kOK) {
+    if (apRoot->bnet_ElementNode_GetString("mtx_transaction_id", &kTransactionId) != bnet::ElementNode::kOK) {
         return false;
     }
     kTransactionId.bnet_JsonSubString_CopyTo_37_1(&apResult->kTransactionId);
@@ -418,15 +414,15 @@ inline bool ReadTransactionId(const bnet::ElementNode* apRoot, bnet::VCCS::Walle
 void bnet_VCCS_Wallet_Converter_ConvertPurchaseResult(const bnet::ElementNode* apRoot, bnet::VCCS::Wallet::PurchaseResult* apResult,
     bnet::BNetError* apError, Unknown_ErrorText* apErrorText)
 {
-    Unknown_Context kContext = { str_VCCS_Wallet_ConvertPurchaseResult, apRoot, apError, apErrorText };
+    Unknown_Context kContext = { "VCCS::Wallet::ConvertPurchaseResult", apRoot, apError, apErrorText };
     if (ReadTransactionId(apRoot, apResult)) {
         apResult->spMappings = bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_Mapping<bnet::VCCS::Wallet::EntitlementMappingArray>(
             new (bnet::_impl::bnet_impl_Memory_s_allocator(sizeof(bnet::VCCS::Wallet::EntitlementMappingArray))) bnet::VCCS::Wallet::EntitlementMappingArray);
-        if (bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements_Mapping_bool(kContext, str_entitlement_mappings, bnet_Entitlements_Converter_ConvertMapping, *apResult->spMappings, false)) {
+        if (bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements_Mapping_bool(kContext, "entitlement_mappings", bnet_Entitlements_Converter_ConvertMapping, *apResult->spMappings, false)) {
             *apError = bnet::BNET_OK;
         }
     } else {
-        bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, str_VCCS_Wallet_ConvertPurchaseResult, str_mtx_transaction_id);
+        bnet_impl_detail_FixedString_format_512_0(apErrorText, "%s: \"%s\" not found in JSON", "VCCS::Wallet::ConvertPurchaseResult", "mtx_transaction_id");
         *apError = static_cast<bnet::BNetError>(0x0002000000000005ull);
     }
 }

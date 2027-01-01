@@ -17,10 +17,6 @@ public:
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
-extern "C" char str_empty[];
-extern "C" char str_empty_34[];
-extern "C" char str_empty_11[];
-extern "C" char str_empty_35[];
 extern "C" const char* sModdedString_uValue_str;
 extern "C" const char* sSurvivalString_uValue_str;
 extern "C" unsigned int ModdedSaveFlag;
@@ -32,7 +28,7 @@ void TranslatePlayerIDToPlayerNameSuffix(unsigned __int64 aPlayerID, BSFixedStri
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 
@@ -44,7 +40,7 @@ void TranslatePlayerIDToPlayerNameSuffix(unsigned __int64 aPlayerID, BSFixedStri
 
     char ptemp[0x104];
     memset(ptemp, 0, 0x104);
-    strcat_s(ptemp, 0x104, str_empty_34);
+    strcat_s(ptemp, 0x104, " [");
 
     bool hasFirst = false;
     if (highFlags & ModdedSaveFlag)
@@ -56,11 +52,11 @@ void TranslatePlayerIDToPlayerNameSuffix(unsigned __int64 aPlayerID, BSFixedStri
     if (highFlags & SurvivalSaveFlag)
     {
         if (hasFirst)
-            strcat_s(ptemp, 0x104, str_empty_11);
+            strcat_s(ptemp, 0x104, " ");
         strcat_s(ptemp, 0x104, sSurvivalString_uValue_str);
     }
 
-    strcat_s(ptemp, 0x104, str_empty_35);
+    strcat_s(ptemp, 0x104, "]");
     arNameSuffix = ptemp;
 }
 } // namespace

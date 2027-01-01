@@ -1306,9 +1306,6 @@ struct Object
 	unsigned char u190;
 };
 
-extern char str_BSCompanionService_Service[];
-extern char str_BSCompanionService_Receive[];
-extern char str_BSCompanionService_Send[];
 void BSCompanionService_PipboyCompanionService_ServiceThreadFunc();
 void BSCompanionThread_Start(void*, void*, Object*, void*);
 void BSCompanionService_PipboyCompanionService_ReceiveThreadFunc();
@@ -1318,9 +1315,9 @@ void BSCompanionService_PipboyCompanionService_Initialize(Object* apThis)
 {
 	apThis->ua8 = 1;
 	apThis->u190 = 0;
-	BSCompanionThread_Start(&apThis->k48, BSCompanionService_PipboyCompanionService_ServiceThreadFunc, apThis, str_BSCompanionService_Service);
-	BSCompanionThread_Start(&apThis->kb0, BSCompanionService_PipboyCompanionService_ReceiveThreadFunc, apThis, str_BSCompanionService_Receive);
-	BSCompanionThread_Start(&apThis->k120, BSCompanionService_PipboyCompanionService_SendThreadFunc, apThis, str_BSCompanionService_Send);
+	BSCompanionThread_Start(&apThis->k48, BSCompanionService_PipboyCompanionService_ServiceThreadFunc, apThis, "BSCompanionService::Service");
+	BSCompanionThread_Start(&apThis->kb0, BSCompanionService_PipboyCompanionService_ReceiveThreadFunc, apThis, "BSCompanionService::Receive");
+	BSCompanionThread_Start(&apThis->k120, BSCompanionService_PipboyCompanionService_SendThreadFunc, apThis, "BSCompanionService::Send");
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_Initialize
 

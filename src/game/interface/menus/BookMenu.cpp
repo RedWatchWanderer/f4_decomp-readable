@@ -726,10 +726,6 @@ extern PlayerCharacter* pPlayer_2; // src: reasoned player singleton
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
-extern const char str_PrevPage[]; // "PrevPage"
-extern const char str_NextPage[]; // "NextPage"
-extern const char str_Cancel[]; // "Cancel"
-extern const char str_Accept[]; // "Accept"
 
 extern BSFixedString UserEvents_QPrevPage_PrevPageStr;
 extern unsigned int UserEvents_QPrevPage_local_static_guard;
@@ -751,7 +747,7 @@ inline const BSFixedString& QPrevPage()
     const unsigned int initialized = UserEvents_QPrevPage_local_static_guard;
     if ((initialized & 1) == 0) {
         UserEvents_QPrevPage_local_static_guard = initialized | 1;
-        BSFixedString_ctor_char(&UserEvents_QPrevPage_PrevPageStr, str_PrevPage);
+        BSFixedString_ctor_char(&UserEvents_QPrevPage_PrevPageStr, "PrevPage");
         atexit(atexit_UserEvents_QPrevPage_PrevPageStr);
     }
     return UserEvents_QPrevPage_PrevPageStr;
@@ -762,7 +758,7 @@ inline const BSFixedString& QNextPage()
     const unsigned int initialized = UserEvents_QNextPage_local_static_guard;
     if ((initialized & 1) == 0) {
         UserEvents_QNextPage_local_static_guard = initialized | 1;
-        BSFixedString_ctor_char(&UserEvents_QNextPage_NextPageStr, str_NextPage);
+        BSFixedString_ctor_char(&UserEvents_QNextPage_NextPageStr, "NextPage");
         atexit(atexit_UserEvents_QNextPage_NextPageStr);
     }
     return UserEvents_QNextPage_NextPageStr;
@@ -773,7 +769,7 @@ inline const BSFixedString& QCancel()
     const unsigned int initialized = UserEvents_QCancel_local_static_guard;
     if ((initialized & 1) == 0) {
         UserEvents_QCancel_local_static_guard = initialized | 1;
-        BSFixedString_ctor_char(&UserEvents_QCancel_CancelStr, str_Cancel);
+        BSFixedString_ctor_char(&UserEvents_QCancel_CancelStr, "Cancel");
         atexit(atexit_UserEvents_QCancel_CancelStr);
     }
     return UserEvents_QCancel_CancelStr;
@@ -784,7 +780,7 @@ inline const BSFixedString& QAccept()
     const unsigned int initialized = UserEvents_QAccept_local_static_guard;
     if ((initialized & 1) == 0) {
         UserEvents_QAccept_local_static_guard = initialized | 1;
-        BSFixedString_ctor_char(&UserEvents_QAccept_AcceptStr, str_Accept);
+        BSFixedString_ctor_char(&UserEvents_QAccept_AcceptStr, "Accept");
         atexit(atexit_UserEvents_QAccept_AcceptStr);
     }
     return UserEvents_QAccept_AcceptStr;

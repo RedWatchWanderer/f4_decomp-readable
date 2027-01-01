@@ -193,18 +193,15 @@ struct Parser {
 int bnet_ElementNode_GetInteger(void* node, const char* key, int* out);
 void* bnet_impl_StringUtil_CodePointLength_char(void* p);
 void bnet_impl_detail_FixedString_Append_char_512_0_uint64(void* err, void* msg, void* extra);
-extern const char str_state[];
-extern char str_Content_converter_state_not_found_on_a_p;
-extern char str_Content_converter_state_contained_an_inv;
 
 int Parser::bnet_ElementNode_GetInteger_caller()
 {
     int state;
-    if (bnet_ElementNode_GetInteger(node, str_state, &state) != 0) {
+    if (bnet_ElementNode_GetInteger(node, "state", &state) != 0) {
         Err* e = err;
         e->code = 0;
         e->flag = 0;
-        bnet_impl_detail_FixedString_Append_char_512_0_uint64(e, &str_Content_converter_state_not_found_on_a_p, bnet_impl_StringUtil_CodePointLength_char(&str_Content_converter_state_not_found_on_a_p));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(e, "Content converter: \"state\" not found on a platform in platform_data", bnet_impl_StringUtil_CodePointLength_char("Content converter: \"state\" not found on a platform in platform_data"));
         return 2;
     }
     switch (state) {
@@ -214,7 +211,7 @@ int Parser::bnet_ElementNode_GetInteger_caller()
         Err* e = err;
         e->code = 0;
         e->flag = 0;
-        bnet_impl_detail_FixedString_Append_char_512_0_uint64(e, &str_Content_converter_state_contained_an_inv, bnet_impl_StringUtil_CodePointLength_char(&str_Content_converter_state_contained_an_inv));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(e, "Content converter: \"state\" contained an invalid value", bnet_impl_StringUtil_CodePointLength_char("Content converter: \"state\" contained an invalid value"));
         return 2;
     }
 }
@@ -2627,12 +2624,11 @@ void std_vector_reserve_UgcReleaseNote(Vector* vector, size_t count)
 
 // @f4 0x1426b57b0
 namespace ns_crypt_argchk {
-extern char str_LTC_ARGCHK_s_failure_on_line_d_of_file_s[];
 
 // Prints the message (format at 0x14306e800) to stderr.
 void crypt_argchk(const char* file, const char* text, int line)
 {
-    fprintf(stderr, str_LTC_ARGCHK_s_failure_on_line_d_of_file_s, file, line, text);
+    fprintf(stderr, "LTC_ARGCHK '%s' failure on line %d of file %s\n", file, line, text);
 }
 }   // namespace ns_crypt_argchk
 
@@ -2999,7 +2995,6 @@ struct Unknown_Flag {
 };
 
 // "both flags set" message.
-extern const char str_ConvertItem_s_and_s_both_true_conflictin[];
 
 // Formats into the error text.
 void bnet_impl_detail_FixedString_format_512_0(bnet::ErrorText* apText, const char* apFormat, ...);
@@ -3030,7 +3025,7 @@ bnet::Optional<int, 1> Unknown_ConvertValidity::bnet_Entitlements_Converter_Conv
     if (bNotYetValid) {
         if (bExpired) {
             *pError = 0x0002000000000006ull;
-            bnet_impl_detail_FixedString_format_512_0(pErrorText, str_ConvertItem_s_and_s_both_true_conflictin, bNotYetValid, apExpired);
+            bnet_impl_detail_FixedString_format_512_0(pErrorText, "\"ConvertItem\": \"%s\" and \"%s\" both true: conflicting state", bNotYetValid, apExpired);
             return bnet::Optional<int, 1>();
         }
         return 1;
@@ -3446,9 +3441,6 @@ struct hmac_state {
 
 extern "C" {
 extern hash_descriptor hash_descriptor_2[];
-extern const char str_out_NULL[];   // "out != NULL"
-extern const char str_hmac_NULL[];   // "hmac != NULL"
-extern const char str_src_mac_hmac_hmac_done_c[];   // name of the file the assertions live in
 
 void crypt_argchk(const char *msg, const char *file, int line);   // crypt_argchk
 int hash_is_valid(int hash);                                       // hash_is_valid
@@ -3465,9 +3457,9 @@ int hmac_done(hmac_state *hmac, unsigned char *out, unsigned long *outlen)
     int err;
 
     if (hmac == NULL)
-        crypt_argchk(str_hmac_NULL, str_src_mac_hmac_hmac_done_c, 35);
+        crypt_argchk("hmac != NULL", "src\\mac\\hmac\\hmac_done.c", 35);
     if (out == NULL)
-        crypt_argchk(str_out_NULL, str_src_mac_hmac_hmac_done_c, 36);
+        crypt_argchk("out != NULL", "src\\mac\\hmac\\hmac_done.c", 36);
 
     hash = hmac->hash;
     if ((err = hash_is_valid(hash)) != CRYPT_OK)
@@ -5656,15 +5648,13 @@ struct CipherEntry
 };
 
 extern CipherEntry cipher_descriptor[];
-extern char str_src_misc_crypt_crypt_find_cipher_c[];
-extern char str_name_NULL[];
 
 void crypt_argchk(const char*, const char*, int);
 
 int find_cipher(const char* name)
 {
     if (name == 0)
-        crypt_argchk(str_name_NULL, str_src_misc_crypt_crypt_find_cipher_c, 26);
+        crypt_argchk("name != NULL", "src\\misc\\crypt\\crypt_find_cipher.c", 26);
 
     int i = 0;
     CipherEntry* entry = cipher_descriptor;
@@ -5724,9 +5714,6 @@ typedef unsigned long ulong32;
 
 extern "C" void crypt_argchk(const char* v, const char* s, int d);
 
-extern const char str_key_NULL[];
-extern const char str_src_ciphers_aes_aes_c[];
-extern const char str_skey_NULL[];
 
 extern const ulong32 rijndael_setup_data[256];
 extern const ulong32 rijndael_setup_data_2[256];
@@ -5781,8 +5768,8 @@ int rijndael_setup(const unsigned char* key, int keylen, int num_rounds, symmetr
     ulong32 temp, *rk;
     ulong32 *rrk;
 
-    if (!(key != 0)) crypt_argchk(str_key_NULL, str_src_ciphers_aes_aes_c, 129);
-    if (!(skey != 0)) crypt_argchk(str_skey_NULL, str_src_ciphers_aes_aes_c, 130);
+    if (!(key != 0)) crypt_argchk("key != NULL", "src\\ciphers\\aes\\aes.c", 129);
+    if (!(skey != 0)) crypt_argchk("skey != NULL", "src\\ciphers\\aes\\aes.c", 130);
 
     if (keylen != 16 && keylen != 24 && keylen != 32) {
         return CRYPT_INVALID_KEYSIZE;
@@ -7991,7 +7978,6 @@ public:
 }
 
 
-extern char str_empty[];
 char* jReadParam_char_jReadElement(char* text, char* query, jReadElement* result, int* queryParams, bnet::ElementNode* node);
 char* jReadFindTok(char* text, int* token);
 void std_Sort_bnet_ElementNode_int64_lessThanKey(bnet::ElementNode* first, bnet::ElementNode* last, ptrdiff_t count, int less);
@@ -8013,14 +7999,14 @@ char* jReadCountArray(char* pJson, jReadElement* pResult, bnet::ElementNode* nod
     while (1) {
         if (node) {
             bnet::ElementNode* child = &node->children[index];
-            pJson = jReadParam_char_jReadElement(pJson + 1, str_empty, &jElement, NULL, child);
+            pJson = jReadParam_char_jReadElement(pJson + 1, "", &jElement, NULL, child);
             if (child) {
                 bnet::ElementNode* first = child->children.begin();
                 bnet::ElementNode* last = child->children.end();
                 std_Sort_bnet_ElementNode_int64_lessThanKey(first, last, last - first, 0);
             }
         } else {
-            pJson = jReadParam_char_jReadElement(pJson + 1, str_empty, &jElement, NULL, NULL);
+            pJson = jReadParam_char_jReadElement(pJson + 1, "", &jElement, NULL, NULL);
         }
         if (pResult->error != 0)
             break;
@@ -8099,7 +8085,6 @@ inline void JsonNode::sortChildren() {
 extern const char *jReadFindTok(const char *, JsonType &);
 extern const char *jReadParam_char_jReadElement(const char *, const char *path, JsonToken &,
                                  unsigned pathLength, JsonNode *);
-extern const char str_empty[];
 
 static inline const char *skipSpace(const char *cursor) {
   while (*cursor && *cursor <= ' ')
@@ -8166,7 +8151,7 @@ const char *jReadCountObject(const char *cursor, JsonToken &token,
       }
       if (node) {
         JsonNode *member = &node->children[index];
-        cursor = jReadParam_char_jReadElement(cursor + 1, str_empty, value, 0, member);
+        cursor = jReadParam_char_jReadElement(cursor + 1, "", value, 0, member);
         if (member)
           member->sortChildren();
         if (value.type != Object && value.type != Array) {
@@ -8174,7 +8159,7 @@ const char *jReadCountObject(const char *cursor, JsonToken &token,
           node->children[index].text.set(value.start, value.length);
         }
       } else {
-        cursor = jReadParam_char_jReadElement(cursor + 1, str_empty, value, 0, 0);
+        cursor = jReadParam_char_jReadElement(cursor + 1, "", value, 0, 0);
       }
       if (token.error != NoError)
         break;
@@ -8375,7 +8360,6 @@ namespace bnet {
 struct lessThanKey {
 };
 
-extern char str_empty[];   // ""
 
 char* jReadCountObject(char* pJson, jReadElement* pResult, int keyIndex, bnet::ElementNode* apNode);                // jReadCountObject
 inline char* jReadCountArray(char* pJson, jReadElement* pResult, bnet::ElementNode* apNode);
@@ -8527,7 +8511,7 @@ char* jReadParam(char* pJson, char* pQuery, jReadElement* pResult, int* queryPar
                 return jReadParam(++pJson, pQuery, pResult, queryParams, apNode);
             }
             // no key match... skip this value
-            pJson = jRead(++pJson, str_empty, pResult, apNode);
+            pJson = jRead(++pJson, "", pResult, apNode);
             pJson = jReadFindTok(pJson, &jTok);
             if (jTok == JREAD_EOBJECT) {
                 pResult->error = 5;   // Object key not found
@@ -8565,7 +8549,7 @@ char* jReadParam(char* pJson, char* pQuery, jReadElement* pResult, int* queryPar
             if (count == index)
                 return jReadParam(++pJson, pQuery, pResult, queryParams, apNode);   // return value at index
             // not this index... skip this value
-            pJson = jRead(++pJson, str_empty, &jElement, apNode);
+            pJson = jRead(++pJson, "", &jElement, apNode);
             if (pResult->error)
                 break;
             count++;
@@ -8681,9 +8665,9 @@ inline char* jReadCountArray(char* pJson, jReadElement* pResult, bnet::ElementNo
 
     while (1) {
         if (apNode)
-            pJson = jRead(++pJson, str_empty, &jElement, &apNode->kChildren.pData[i]);   // array value
+            pJson = jRead(++pJson, "", &jElement, &apNode->kChildren.pData[i]);   // array value
         else
-            pJson = jRead(++pJson, str_empty, &jElement, NULL);
+            pJson = jRead(++pJson, "", &jElement, NULL);
         if (pResult->error)
             break;
         pJson = jReadFindTok(pJson, &jTok);   // , or ]
@@ -8952,10 +8936,6 @@ typedef struct HashDescriptor {
 extern "C" HashDescriptor hash_descriptor_2[];
 extern "C" void crypt_argchk(const char*, const char*, int);
 extern "C" int hash_is_valid(int);
-extern "C" char str_in_NULL[];
-extern "C" char str_out_NULL[];
-extern "C" char str_outlen_NULL[];
-extern "C" char str_src_hashes_helper_hash_memory_c[];
 extern "C" void* const imp_malloc;
 extern "C" void* const imp_free;
 
@@ -8967,13 +8947,13 @@ extern "C" int hash_memory(int hash, const unsigned char* in,
     int err;
 
     if (in == NULL) {
-        crypt_argchk(str_in_NULL, str_src_hashes_helper_hash_memory_c, 0x21);
+        crypt_argchk("in != NULL", "src\\hashes\\helper\\hash_memory.c", 0x21);
     }
     if (out == NULL) {
-        crypt_argchk(str_out_NULL, str_src_hashes_helper_hash_memory_c, 0x22);
+        crypt_argchk("out != NULL", "src\\hashes\\helper\\hash_memory.c", 0x22);
     }
     if (outlen == NULL) {
-        crypt_argchk(str_outlen_NULL, str_src_hashes_helper_hash_memory_c, 0x23);
+        crypt_argchk("outlen != NULL", "src\\hashes\\helper\\hash_memory.c", 0x23);
     }
 
     if ((err = hash_is_valid(hash)) != 0) {
@@ -9537,7 +9517,6 @@ struct Record
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern FixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 const char* BSFixedString_QString(const FixedString* string);
@@ -9569,7 +9548,7 @@ uint32_t BSScript_ObjectBindPolicy_GetBoundInfoSaveSize(const Record* record)
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return static_cast<uint32_t>(strlen(BSFixedString_QString(&BSFixedString_QEmptyString_empty))) + 2;
@@ -9600,7 +9579,6 @@ public:
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern "C" int __cdecl atexit(void(__cdecl*)(void));
 void __cdecl atexit_BSFixedString_QEmptyString_empty();
 
@@ -9668,7 +9646,7 @@ bool ObjectBindPolicy::WriteBoundInfo(BSStorage& arkStorage, const IHandleReader
     }
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return WriteString(arkStorage, BSFixedString_QEmptyString_empty);

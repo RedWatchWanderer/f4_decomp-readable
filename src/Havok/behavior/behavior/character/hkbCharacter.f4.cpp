@@ -515,8 +515,6 @@ hkbCharacter::~hkbCharacter()
 namespace ns_hkbCharacter_getNearbyRigidBodies {
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream_m_instance;
-extern const char str_Et[];
-extern const char str_Can_t_get_nearby_bodies_without_a_spatia[];
 class hkMonitorStream {
 public:
     struct Command { const char *m_command; };
@@ -584,12 +582,12 @@ void hkbCharacter::getNearbyRigidBodies(const hkVector4f &sensorPosWS, float max
         query->getNearbyRigidBodies(sensorPosWS, maxDistance, collisionFilterInfo, rigidBodies);
         query->unlock();
         filterRigidBodyResults(physicsInterface, rigidBodies, excludeThisCharacter, inCharactersOnly);
-        hkMonitorStream::getInstance().timer(str_Et);
+        hkMonitorStream::getInstance().timer("Et");
         return;
     }
     char assertBuf[512];
     hkErrStream ostr(assertBuf, sizeof(assertBuf));
-    ostr << str_Can_t_get_nearby_bodies_without_a_spatia;
+    ostr << "Can't get nearby bodies without a spatial query interface.";
     hkError_messageWarning(0xabbabf12, assertBuf, "Character\\hkbCharacter.cpp", 102);
 }
 }   // namespace ns_hkbCharacter_getNearbyRigidBodies

@@ -541,7 +541,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern unsigned long hkMonitorStream_m_instance;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);
-extern const char str_Et[];
 
 struct hkl_TimerCommand
 {
@@ -566,7 +565,7 @@ struct hkl_TimeFunctionHelper
         if (stream.m_end < stream.m_capacityMinus16)
         {
             hkl_TimerCommand* __restrict h = (hkl_TimerCommand*)stream.m_end;
-            h->m_commandAndMonitor = str_Et;
+            h->m_commandAndMonitor = "Et";
             h->m_time0 = (unsigned int)__rdtsc();
             stream.m_end = (char*)(h + 1);
         }

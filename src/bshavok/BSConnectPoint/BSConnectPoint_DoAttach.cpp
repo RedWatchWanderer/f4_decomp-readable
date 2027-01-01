@@ -189,14 +189,13 @@ struct FixedStringBuffer
 // The append calls pass the fixed storage and return it by reference.
 extern FixedStringBuffer& BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign(FixedStringBuffer*, const char*);
 extern BSFixedString BSConnectPoint_Parents_TagS;
-extern const char str_empty[], str_P[], str_empty_5[];
 __forceinline void FixedStringBuffer::Append(const char* text)
 {
     BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign(this, text);
 }
 __forceinline const char* FixedStringBuffer::GetString() const
 {
-    return data ? data : str_empty;
+    return data ? data : "";
 }
 extern int BSConnectPoint_lambda_45517b40_operator_call(SearchChild*, const BSFixedString&);
 extern NiNode* FindRoot(NiAVObject*);
@@ -237,10 +236,10 @@ bool DoAttach(const ConnectData& arData, const Children& arChildren)
                 ConnectPointName targetName(parent->Name);
                 targetName.SetSuffix(suffix);
                 FixedStringBuffer targetNameText;
-                targetNameText.Append(str_P);
+                targetNameText.Append("P-");
                 targetNameText.Append(targetName.GetName());
                 targetNameText.Append("Target");
-                targetNameText.Append(str_empty_5);
+                targetNameText.Append("|");
                 targetNameText.Append(targetName.GetSuffix());
                 BSFixedString targetNameFS(targetNameText.GetString());
                 Parents* parents = pparents;

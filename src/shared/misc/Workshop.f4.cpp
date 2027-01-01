@@ -2149,7 +2149,6 @@ extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Workshop_h
 extern SettingT<GameSettingCollection> Workshop_sWorkshopStoreItemPrompt;
 extern SettingT<GameSettingCollection> Workshop_sWorkshopWire;
 // The empty title.
-extern const char str_empty[];
 
 // Asks the player whether to store the item being placed.
 // src: PC_PDB_2019 0x1401f53c0
@@ -2161,7 +2160,7 @@ void Workshop::RequestStorePlacementItem(const ContextData& arContext)
         char cmessage[256];
         BSsprintf(cmessage, sizeof(cmessage), Workshop_sWorkshopStoreItemPrompt.uValue.str,
                   spitem->IsSpline() ? Workshop_sWorkshopWire.uValue.str : spitem->GetDisplayFullName());
-        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage(str_empty, cmessage, new RequestStoreCallback(*spitem, arContext),
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage("", cmessage, new RequestStoreCallback(*spitem, arContext),
                                           WARNING_TYPE_26, false, false);
     }
 }

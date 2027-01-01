@@ -127,7 +127,6 @@ uint64_t BSBound_SaveBinary(uint64_t self, uint64_t arStream)
 namespace ns_BSBound_CreateObject {
 extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* MemoryManager_Allocate(void*, int, int, int);
@@ -158,7 +157,7 @@ void* BSBound_CreateObject()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     NiExtraData_SetName(value5, BSFixedString_QEmptyString_empty);

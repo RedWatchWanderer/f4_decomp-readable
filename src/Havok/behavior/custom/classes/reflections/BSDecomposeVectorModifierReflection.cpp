@@ -70,8 +70,6 @@ extern void (*BSDecomposeVectorModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSDecomposeVectorModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSDecomposeVectorModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSDecomposeVectorModifierTypeInfo_m_size;
-extern char str_BSDecomposeVectorModifier[];
-extern char str_BSDecomposeVectorModifier_2[];
 void* getVtableBSDecomposeVectorModifier();
 void finishLoadedObjectBSDecomposeVectorModifier();
 void cleanupLoadedObjectBSDecomposeVectorModifier();
@@ -79,8 +77,8 @@ void cleanupLoadedObjectBSDecomposeVectorModifier();
 void init_BSDecomposeVectorModifierTypeInfo()
 {
 	void* pResult = getVtableBSDecomposeVectorModifier();
-	BSDecomposeVectorModifierTypeInfo = str_BSDecomposeVectorModifier;
-	BSDecomposeVectorModifierTypeInfo_m_scopedName = str_BSDecomposeVectorModifier_2;
+	BSDecomposeVectorModifierTypeInfo = "BSDecomposeVectorModifier";
+	BSDecomposeVectorModifierTypeInfo_m_scopedName = "!BSDecomposeVectorModifier";
 	BSDecomposeVectorModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSDecomposeVectorModifier;
 	BSDecomposeVectorModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSDecomposeVectorModifier;
 	BSDecomposeVectorModifierTypeInfo_m_vtable = pResult;

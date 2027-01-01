@@ -1014,7 +1014,6 @@ LocalHUDRadiationMeter::~LocalHUDRadiationMeter() // src: PC_PDB_2019 0x140aa885
 
 // @f4 0x140aa8940  bscore/bsstring.h:972
 namespace ns_BSStaticStringT_16_operator_assign {
-extern const char str_empty[];  // the empty text
 
 void BSStringT_char_16_FixedLengthMemoryManagementPol_Set(void* object, const char* text, uint32_t flags);  // sets the text
 
@@ -1029,7 +1028,7 @@ struct TextSource940 {
 void* BSStaticStringT_16_operator_assign(void* object, const TextSource940* arString)
 {
     const char* text = arString->text;
-    const char* used = str_empty;
+    const char* used = "";
     if (text) {
         used = text;
     }
@@ -1044,7 +1043,6 @@ namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_operator_eq {
 // BSStringT<char,16,FixedLengthMemoryManagementPol>::operator==
 
 
-extern const char str_empty;
 
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
 
@@ -1061,8 +1059,8 @@ public:
 };
 
 bool BSStringT<char, 16, FixedLengthMemoryManagementPol>::operator==(BSStringT const& arString) const {
-    const char* rhs = arString.pString ? arString.pString : &str_empty;
-    const char* lhs = pString ? pString : &str_empty;
+    const char* rhs = arString.pString ? arString.pString : "";
+    const char* lhs = pString ? pString : "";
     int result;
     if (rhs)
         result = _stricmp(lhs, rhs);

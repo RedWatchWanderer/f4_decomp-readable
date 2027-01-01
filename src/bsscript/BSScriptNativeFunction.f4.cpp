@@ -32,7 +32,6 @@ extern "C" BSScript::VDescEntry_ BSScript_Internal_VDescTable_QEmpty_instance;
 extern "C" void __cdecl atexit_BSScript_Internal_VDescTable_QEmpty_instance(void);
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
-extern "C" const char str_empty[];
 extern "C" void __cdecl atexit_BSFixedString_QEmptyString_empty(void);
 
 namespace BSScript {
@@ -91,7 +90,7 @@ bool NativeFunctionBase::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedS
         if (!(BSFixedString_QEmptyString_local_static_guard & 1))
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+            new (&BSFixedString_QEmptyString_empty) BSFixedString("");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         arsVariableName = BSFixedString_QEmptyString_empty;
@@ -122,10 +121,6 @@ void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* items, Cache
 
 // The vtable of the cached error message that wraps a text buffer.
 extern const char BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
-extern const char str_Latent_function_s_did_not_successfully_s[];
-extern const char str_Unable_to_call_s_no_native_object_bound[];
-extern const char str_Cannot_call_native_function_s_because_th[];
-extern const char str_Cannot_call_native_function_s_because_th_2[];
 
 // The memory context the current thread allocates under.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -428,9 +423,9 @@ IFunction::CallResult NativeFunctionBase::Call(const BSTSmartPointer<Stack, BSTS
                 if (bstarted) {
                     bstarted = kretVal.IsTrue();
                     if (!bstarted)
-                        BSsprintf_char_uint64(serrorStr, 1024, str_Latent_function_s_did_not_successfully_s, BSFixedString_QString(&sName));
+                        BSsprintf_char_uint64(serrorStr, 1024, "Latent function %s did not successfully start - aborting call", BSFixedString_QString(&sName));
                 } else {
-                    BSsprintf_char_uint64(serrorStr, 1024, str_Unable_to_call_s_no_native_object_bound, BSFixedString_QString(&sName));
+                    BSsprintf_char_uint64(serrorStr, 1024, "Unable to call %s - no native object bound to the script object, or object is of incorrect type", BSFixedString_QString(&sName));
                 }
                 if (!bstarted) {
                     LogError(apStack, arkErrorLogger, serrorStr, serrorText, 2);
@@ -440,15 +435,15 @@ IFunction::CallResult NativeFunctionBase::Call(const BSTSmartPointer<Stack, BSTS
                 eresult = kCallDone;
                 apStack->kReturnValue = kretVal;
             } else {
-                BSsprintf_char_uint64(serrorStr, 1024, str_Unable_to_call_s_no_native_object_bound, BSFixedString_QString(&sName));
+                BSsprintf_char_uint64(serrorStr, 1024, "Unable to call %s - no native object bound to the script object, or object is of incorrect type", BSFixedString_QString(&sName));
                 LogError(apStack, arkErrorLogger, serrorStr, serrorText, 2);
             }
         } else {
-            BSsprintf_char_uint64(serrorStr, 1024, str_Cannot_call_native_function_s_because_th, BSFixedString_QString(&sName));
+            BSsprintf_char_uint64(serrorStr, 1024, "Cannot call native function %s because the binding is nullptr", BSFixedString_QString(&sName));
             LogError(apStack, arkErrorLogger, serrorStr, serrorText, 2);
         }
     } else {
-        BSsprintf_char_uint64(serrorStr, 1024, str_Cannot_call_native_function_s_because_th_2, BSFixedString_QString(&sName));
+        BSsprintf_char_uint64(serrorStr, 1024, "Cannot call native function %s because the stack is nullptr", BSFixedString_QString(&sName));
         LogError(apStack, arkErrorLogger, serrorStr, serrorText, 2);
     }
     return eresult;

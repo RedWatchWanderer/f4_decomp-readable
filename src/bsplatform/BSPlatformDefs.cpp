@@ -25,9 +25,8 @@ void* BSPlatform_Xbox_QProductIdW()
 // @f4 0x14256bd30  bsplatform/BSPlatformDefs.cpp:51
 // src: reasoned name
 
-extern unsigned char str_CREATIONCLUB[];
 
 void* BSPlatform_PS4_QCreationClubStoreCategory()
 {
-    return str_CREATIONCLUB;
+    return "CREATIONCLUB";
 }

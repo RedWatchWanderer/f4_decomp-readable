@@ -2767,8 +2767,7 @@ void hksi_lua_pushlstring(lua_State*, const char*, size_t);
 const void* hksi_lua_topointer(lua_State*, int);
 namespace hks
 {
-extern const char str_binary_string[], HKS_DUMP_SIGNATURE[], str_Attempting_to_load_non_ref_bytecode_in_B[], str_Attempting_to_load_ref_bytecode_in_non_r[], str_Attempting_to_load_inplace_bytecode_dump[],
-    str_Attempt_to_load_code_that_uses_Structure[];
+extern const char HKS_DUMP_SIGNATURE[];
 void pushCompatibilityErrorString(lua_State*, char);
 enum AllocTypes
 {
@@ -2854,7 +2853,7 @@ int BytecodeReader::readBytecode(const char* chunkName)
 {
     hksi_lua_createtable(m_state, 0, 0);
     m_storagePlace = int(m_state->m_apistack.top - m_state->m_apistack.base);
-    m_name = chunkName == HKS_DUMP_SIGNATURE ? str_binary_string : chunkName;
+    m_name = chunkName == HKS_DUMP_SIGNATURE ? "binary string" : chunkName;
     BytecodeHeader headerBuffer;
     int ok = m_reader.readBytes<1>(reinterpret_cast<char*>(&headerBuffer), sizeof(headerBuffer));
     if (ok)
@@ -2877,7 +2876,7 @@ int BytecodeReader::readBytecode(const char* chunkName)
             {
                 if (headerBuffer.shared != 1)
                 {
-                    hksi_lua_pushlstring(m_state, str_Attempting_to_load_non_ref_bytecode_in_B, 64);
+                    hksi_lua_pushlstring(m_state, "Attempting to load non-ref bytecode in BYTECODE_REFERENCED mode.", 64);
                     return 0;
                 }
             }
@@ -2885,12 +2884,12 @@ int BytecodeReader::readBytecode(const char* chunkName)
             {
                 if (headerBuffer.shared)
                 {
-                    hksi_lua_pushlstring(m_state, str_Attempting_to_load_ref_bytecode_in_non_r, 55);
+                    hksi_lua_pushlstring(m_state, "Attempting to load ref bytecode in non-referenced mode.", 55);
                     return 0;
                 }
                 if (m_settings->sharingMode == 1 && m_reader.swapEndian)
                 {
-                    hksi_lua_pushlstring(m_state, str_Attempting_to_load_inplace_bytecode_dump, 64);
+                    hksi_lua_pushlstring(m_state, "Attempting to load inplace bytecode dumped with wrong endianess.", 64);
                     return 0;
                 }
             }
@@ -2927,7 +2926,7 @@ int BytecodeReader::readBytecode(const char* chunkName)
                 ok = ok && updateStructBytecodes(m_function);
             else
             {
-                hksi_lua_pushlstring(m_state, str_Attempt_to_load_code_that_uses_Structure, 83);
+                hksi_lua_pushlstring(m_state, "Attempt to load code that uses Structures in shared bytecode mode is not supported.", 83);
                 return 0;
             }
         }
@@ -3147,7 +3146,6 @@ void BytecodeReader::signalError(void* msg)
 
 // @f4 0x141a1a6c0  Havok/script/vm/virtualmachine/compiler/BytecodeReader.cpp:336
 namespace ns_hkbInternal_hks_BytecodeReader_readConstants {
-extern const char str_lightuserdata_constant_without_lightuser[];
 extern int hkbInternal_hks_BytecodeReader_Reader_readInt(void *, unsigned &);
 namespace hkbInternal {
 struct lua_State;
@@ -3251,7 +3249,7 @@ int BytecodeReader::readConstants(Method *fun) {
           t.type = 2;
           t.value.userdata = uData;
         } else
-          signalError(str_lightuserdata_constant_without_lightuser);
+          signalError("lightuserdata constant without lightuserdata int literals enabled");
         break;
       }
       case 3: {
@@ -3426,7 +3424,6 @@ int BytecodeReader::readDebug(Method::DebugInfo **debug,
 // @f4 0x141a1ab80  Havok/script/vm/virtualmachine/compiler/BytecodeReader.cpp:835
 namespace ns_hkbInternal_hks_BytecodeReader_updateStructBytecodes {
 namespace hkbInternal {
-extern const char str_Malformed_bytecode_stream[];
 struct lua_State;
 struct HksCompilerSettings;
 const void *hksi_lua_topointer(lua_State *, int);
@@ -3486,7 +3483,7 @@ int BytecodeReader::updateStructBytecodes(Method *fun) {
       if (pc + 1 < fun->instructions.data + fun->instructions.size) {
         payload = pc + 1;
       } else {
-        hksi_lua_pushlstring(m_state, str_Malformed_bytecode_stream, 25);
+        hksi_lua_pushlstring(m_state, "Malformed bytecode stream", 25);
         success = 0;
         payload = 0;
       }
@@ -3505,7 +3502,7 @@ int BytecodeReader::updateStructBytecodes(Method *fun) {
       if (pc + 1 < fun->instructions.data + fun->instructions.size) {
         payload = pc + 1;
       } else {
-        hksi_lua_pushlstring(m_state, str_Malformed_bytecode_stream, 25);
+        hksi_lua_pushlstring(m_state, "Malformed bytecode stream", 25);
         success = 0;
         payload = 0;
       }
@@ -3548,7 +3545,6 @@ namespace hkbInternal
 		union { void* ptr; unsigned __int64 native; } v;
 	};
 
-	extern const char str_Malformed_opcode_stream_not_all_referenc[];  // error message
 
 	namespace hks
 	{
@@ -3573,7 +3569,7 @@ namespace hkbInternal
 			key.t = 2;
 			HksObject value = protoData->getValue(&key);
 			if ((value.t & 0xF) != 2) {
-				signalError(str_Malformed_opcode_stream_not_all_referenc);
+				signalError("Malformed opcode stream: not all referenced prototypes serialized.");
 				return 0;
 			}
 			newId = static_cast<unsigned short>(value.v.native);
@@ -3668,7 +3664,6 @@ public:
 
 }}
 
-extern const char str_bad_size[];
 
 // src: PC_PDB_2019 0x141a1ae60
 int hkbInternal::hks::BytecodeReader::Reader::readVars(char* destination, unsigned __int64 byteCount, unsigned __int64 varSize)
@@ -3734,7 +3729,7 @@ int hkbInternal::hks::BytecodeReader::Reader::readVars(char* destination, unsign
                 result = 1;
                 break;
             default:
-                signalError(str_bad_size);
+                signalError("bad size");
                 result = 0;
                 break;
             }
@@ -5410,7 +5405,6 @@ uint32_t hkbInternal_hks_HashTable_computeNewArraySize(uint32_t unused, const ui
 
 // @f4 0x141a1f340  Havok/script/vm/virtualmachine/compiler/CompilerLexer.cpp:385
 namespace ns_hkbInternal_hks_CompilerLexer_advanceAndSave {
-extern char str_lexical_element_too_long[];
 
 struct ErrorInfo
 {
@@ -5460,7 +5454,7 @@ bool CompilerLexer::advanceAndSave()
     {
         ErrorInfo info;
         info.status = status;
-        unk88->signalError(str_lexical_element_too_long, &info);
+        unk88->signalError("lexical element too long", &info);
     }
     return flag;
 }
@@ -7083,7 +7077,6 @@ class CompilerLexer { public: void readToken(); unsigned int getLineNumber() con
 }
 extern "C" void hkbInternal_hks_CompilerLexer_readToken(hkbInternal::hks::CompilerLexer* lexer);
 extern "C" hkbInternal::hks::Token* hkbInternal_hks_CompilerLexer_getCurrentToken(hkbInternal::hks::CompilerLexer* lexer);
-extern "C" const char str_or_expected[];
 extern "C" void hkbInternal_hks_Parser_signalError(void*, const char*);
 extern "C" void hkbInternal_hks_Parser_parseForList(void*, void*, void*);
 extern "C" void hkbInternal_hks_Parser_parseForNumeric(void*, void*, void*, unsigned int);
@@ -7179,7 +7172,7 @@ void Parser::parseFor(unsigned int firstLine)
     case 0x40000b:
         break;
     default:
-        hkbInternal_hks_Parser_signalError(this, str_or_expected);
+        hkbInternal_hks_Parser_signalError(this, "\"=\" or \",\" expected");
         goto done;
     }
     hkbInternal_hks_Parser_parseForList(this, it, ty);
@@ -10654,7 +10647,6 @@ void Parser::checkCurrentToken(int expected)
 
 // @f4 0x141a22070  Havok/script/vm/virtualmachine/compiler/compilerparser.cpp:88
 namespace ns_hkbInternal_hks_Parser_checkExectedClosing {
-extern const char str_s_expected_to_close_s_at_line_i[]; // src: STRING "%s expected (to close %s at line %i)"
 
 namespace hkbInternal
 {
@@ -10745,7 +10737,7 @@ void hkbInternal::hks::Parser::checkExectedClosing(
         CompilerToken(openToken).toString(openTokenStr, sizeof openTokenStr);
         CompilerToken(expectedClose).toString(closeTokenStr, sizeof closeTokenStr);
         hkss_stringPrint(errorMessage, sizeof errorMessage,
-            str_s_expected_to_close_s_at_line_i, closeTokenStr, openTokenStr, static_cast<int>(lineStarted));
+            "%s expected (to close %s at line %i)", closeTokenStr, openTokenStr, static_cast<int>(lineStarted));
         parser->signalError(errorMessage);
         return;
     }

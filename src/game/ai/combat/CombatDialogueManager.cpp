@@ -1238,7 +1238,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDialogueManager(
 
 // @f4 0x142ab8470  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueAllyKilledTimerKey {
-extern char str_DialogueAllyKilledTimer;
 
 extern KeyObject CombatDialogueAllyKilledTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1252,7 +1251,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatDialogueAllyKilledTimerKey() {
-    CombatBlackboardMemberBase_ctor(&CombatDialogueAllyKilledTimerKey, &str_DialogueAllyKilledTimer);
+    CombatBlackboardMemberBase_ctor(&CombatDialogueAllyKilledTimerKey, "DialogueAllyKilledTimer");
     CombatDialogueAllyKilledTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -1265,7 +1264,6 @@ int init_CombatDialogueAllyKilledTimerKey() {
 
 // @f4 0x142ab84f0  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueAttackTimerKey {
-extern char str_DialogueAttackTimer;
 
 extern KeyObject CombatDialogueAttackTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1279,7 +1277,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatDialogueAttackTimerKey() {
-    CombatBlackboardMemberBase_ctor(&CombatDialogueAttackTimerKey, &str_DialogueAttackTimer);
+    CombatBlackboardMemberBase_ctor(&CombatDialogueAttackTimerKey, "DialogueAttackTimer");
     CombatDialogueAttackTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -1292,7 +1290,6 @@ int init_CombatDialogueAttackTimerKey() {
 
 // @f4 0x142ab8570  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueAvoidThreatTimerKey {
-extern char str_DialogueAvoidThreatTimer;
 
 extern KeyObject CombatDialogueAvoidThreatTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1306,7 +1303,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatDialogueAvoidThreatTimerKey() {
-    CombatBlackboardMemberBase_ctor(&CombatDialogueAvoidThreatTimerKey, &str_DialogueAvoidThreatTimer);
+    CombatBlackboardMemberBase_ctor(&CombatDialogueAvoidThreatTimerKey, "DialogueAvoidThreatTimer");
     CombatDialogueAvoidThreatTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -1319,7 +1316,6 @@ int init_CombatDialogueAvoidThreatTimerKey() {
 
 // @f4 0x142ab85f0  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueBleedoutTimerKey {
-extern char str_DialogueBleedoutTimer;
 
 extern KeyObject CombatDialogueBleedoutTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1333,7 +1329,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatDialogueBleedoutTimerKey() {
-    CombatBlackboardMemberBase_ctor(&CombatDialogueBleedoutTimerKey, &str_DialogueBleedoutTimer);
+    CombatBlackboardMemberBase_ctor(&CombatDialogueBleedoutTimerKey, "DialogueBleedoutTimer");
     CombatDialogueBleedoutTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -1346,7 +1342,6 @@ int init_CombatDialogueBleedoutTimerKey() {
 
 // @f4 0x142ab8670  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueFleeTimerKey {
-extern char str_DialogueFleeTimer;
 
 extern KeyObject CombatDialogueFleeTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1360,7 +1355,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatDialogueFleeTimerKey() {
-    CombatBlackboardMemberBase_ctor(&CombatDialogueFleeTimerKey, &str_DialogueFleeTimer);
+    CombatBlackboardMemberBase_ctor(&CombatDialogueFleeTimerKey, "DialogueFleeTimer");
     CombatDialogueFleeTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -1373,7 +1368,6 @@ int init_CombatDialogueFleeTimerKey() {
 
 // @f4 0x142ab86f0  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueOrderTimerKey {
-extern char str_DialogueOrderTimer;
 
 extern KeyObject CombatDialogueOrderTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1387,7 +1381,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatDialogueOrderTimerKey() {
-    CombatBlackboardMemberBase_ctor(&CombatDialogueOrderTimerKey, &str_DialogueOrderTimer);
+    CombatBlackboardMemberBase_ctor(&CombatDialogueOrderTimerKey, "DialogueOrderTimer");
     CombatDialogueOrderTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -1400,7 +1394,6 @@ int init_CombatDialogueOrderTimerKey() {
 
 // @f4 0x142ab8770  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueProvideSupportTimerKey {
-extern char str_DialogueProvideSupportTimer;
 
 extern KeyObject CombatDialogueProvideSupportTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1414,7 +1407,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatDialogueProvideSupportTimerKey() {
-    CombatBlackboardMemberBase_ctor(&CombatDialogueProvideSupportTimerKey, &str_DialogueProvideSupportTimer);
+    CombatBlackboardMemberBase_ctor(&CombatDialogueProvideSupportTimerKey, "DialogueProvideSupportTimer");
     CombatDialogueProvideSupportTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -1462,7 +1455,6 @@ int InitDialogueRequestSupportTimerKey()
 
 // @f4 0x142ab8870  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueTauntTimerKey {
-extern char str_DialogueTauntTimer;
 
 extern KeyObject CombatDialogueTauntTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1476,7 +1468,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatDialogueTauntTimerKey() {
-    CombatBlackboardMemberBase_ctor(&CombatDialogueTauntTimerKey, &str_DialogueTauntTimer);
+    CombatBlackboardMemberBase_ctor(&CombatDialogueTauntTimerKey, "DialogueTauntTimer");
     CombatDialogueTauntTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -1512,7 +1504,6 @@ void init_DEG_1_CombatDialogueManager()
 
 // @f4 0x142ab8930  game/ai/combat/CombatDialogueManager.cpp:96
 namespace ns_init_DetectionDialogueEndTimerKey {
-extern char str_DetectionDialogueEndTimer;
 
 extern KeyObject DetectionDialogueEndTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1526,7 +1517,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_DetectionDialogueEndTimerKey() {
-    CombatBlackboardMemberBase_ctor(&DetectionDialogueEndTimerKey, &str_DetectionDialogueEndTimer);
+    CombatBlackboardMemberBase_ctor(&DetectionDialogueEndTimerKey, "DetectionDialogueEndTimer");
     DetectionDialogueEndTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -1539,7 +1530,6 @@ int init_DetectionDialogueEndTimerKey() {
 
 // @f4 0x142ab89b0  game/ai/combat/CombatDialogueManager.cpp:96
 namespace ns_init_DetectionDialogueIdleTimerKey {
-extern char str_DialogueDetectionIdleTimer;
 
 extern KeyObject DetectionDialogueIdleTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1553,7 +1543,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_DetectionDialogueIdleTimerKey() {
-    CombatBlackboardMemberBase_ctor(&DetectionDialogueIdleTimerKey, &str_DialogueDetectionIdleTimer);
+    CombatBlackboardMemberBase_ctor(&DetectionDialogueIdleTimerKey, "DialogueDetectionIdleTimer");
     DetectionDialogueIdleTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -1566,7 +1556,6 @@ int init_DetectionDialogueIdleTimerKey() {
 
 // @f4 0x142ab8a30  game/ai/combat/CombatDialogueManager.cpp:96
 namespace ns_init_DetectionDialogueStartTimerKey {
-extern char str_DialogueDetectionStartTimer;
 
 extern KeyObject DetectionDialogueStartTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1580,7 +1569,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_DetectionDialogueStartTimerKey() {
-    CombatBlackboardMemberBase_ctor(&DetectionDialogueStartTimerKey, &str_DialogueDetectionStartTimer);
+    CombatBlackboardMemberBase_ctor(&DetectionDialogueStartTimerKey, "DialogueDetectionStartTimer");
     DetectionDialogueStartTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -1593,7 +1582,6 @@ int init_DetectionDialogueStartTimerKey() {
 
 // @f4 0x142ab8ab0  game/ai/combat/CombatDialogueManager.cpp:96
 namespace ns_init_DetectionDialogueTransitionTimerKey {
-extern char str_DialogueDetectionTransitionTimer;
 
 extern KeyObject DetectionDialogueTransitionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1607,7 +1595,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_DetectionDialogueTransitionTimerKey() {
-    CombatBlackboardMemberBase_ctor(&DetectionDialogueTransitionTimerKey, &str_DialogueDetectionTransitionTimer);
+    CombatBlackboardMemberBase_ctor(&DetectionDialogueTransitionTimerKey, "DialogueDetectionTransitionTimer");
     DetectionDialogueTransitionTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;

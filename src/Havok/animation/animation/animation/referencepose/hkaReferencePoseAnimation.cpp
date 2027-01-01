@@ -219,7 +219,6 @@ namespace ns_hkaReferencePoseAnimation_samplePartialWithDataChunks {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 struct hkaAnimation
 {
@@ -326,7 +325,7 @@ void hkaReferencePoseAnimation::samplePartialWithDataChunks(
     if (end2 < stream->m_capacityMinus16)
     {
         hkMonitorStreamTimerCommand* timer = reinterpret_cast<hkMonitorStreamTimerCommand*>(end2);
-        timer->m_commandAndMonitor = str_Et;
+        timer->m_commandAndMonitor = "Et";
         timer->m_time0 = static_cast<uint32_t>(__rdtsc());
         stream->m_end = reinterpret_cast<char*>(timer + 1);
     }

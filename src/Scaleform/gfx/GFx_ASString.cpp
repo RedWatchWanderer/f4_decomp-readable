@@ -3488,7 +3488,6 @@ void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 void Scaleform_String_operator_assign_char(void* string, const char* text);
 
-extern const char str_empty;
 
 struct ASStringManager
 {
@@ -3506,7 +3505,7 @@ void ASStringManager::SetLeakReportLog(void* plog, const char* pfilename)
     if (this->object != 0)
         Scaleform_RefCountImpl_Release(this->object);
 
-    const char* source = pfilename != 0 ? pfilename : &str_empty;
+    const char* source = pfilename != 0 ? pfilename : "";
     this->object = plog;
     Scaleform_String_operator_assign_char(this->text, source);
 }

@@ -9,7 +9,6 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
-extern const char str_sound[];
 #include "Setting.h"
 extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
 #include "BSFixedString.h"
@@ -313,7 +312,7 @@ struct VoiceFile {
   char path[260];
   const char *name;
   explicit VoiceFile(const char *voice)
-      : id(name = BSResource_PrepareName(path, sizeof(path), voice, str_sound)) {}
+      : id(name = BSResource_PrepareName(path, sizeof(path), voice, "sound\\")) {}
 };
 // src: PC_PDB_2019 0x1403ee470
 bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,

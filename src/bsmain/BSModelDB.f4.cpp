@@ -579,7 +579,6 @@ extern ErrorCode BSResource_EntryDBBaseUtil_RequestEntryAction(const EntryDBBase
                                RequestAction &, unsigned);
 extern ErrorCode BSResource_EntryDBBase_QueueToStreamer_BSModelDB(EntryDBBase *, const char *, EntryBase *,
                                unsigned, const DBTraits::ArgsType &);
-extern const char str_meshes[];
 extern const char *BSResource_PrepareName(char *, unsigned, const char *, const char *);
 // The busy path passes the embedded handle array and a movable entry.
 extern unsigned BSTArray_Add_BSModelDB_48(HandleArray *, HandleEntry &&);
@@ -648,7 +647,7 @@ ErrorCode QueuedHandles::AddRequest(const char *apNameText,
       const char *name;
     } ctx;
     ctx.name = BSResource_PrepareName(ctx.buffer, sizeof(ctx.buffer), apNameText,
-                             str_meshes);
+                             "meshes\\");
     ID id(ctx.name);
     Handle h;
     result = request(&BSTSingletonSDMBase_pinstanceS_BSModelDB->base, id, arArgs, h, priority);

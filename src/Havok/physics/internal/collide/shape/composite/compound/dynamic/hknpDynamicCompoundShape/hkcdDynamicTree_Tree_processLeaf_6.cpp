@@ -8,7 +8,6 @@
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -575,7 +574,7 @@ void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::processLeaf<hkcdT
         hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
         timerMark(ms, "TtprocessLeaf");
         const bool keepGoing = processRayCastLeafKeepGoing<false>(rc, leaf);
-        timerMark(ms, str_Et);
+        timerMark(ms, "Et");
         wrapper.m_keepGoing = selectKeepGoing(keepGoing, hkFalse32);
     }
 }

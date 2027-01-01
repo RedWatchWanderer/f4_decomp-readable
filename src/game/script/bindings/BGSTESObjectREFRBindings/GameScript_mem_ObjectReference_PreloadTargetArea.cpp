@@ -146,7 +146,6 @@ void LogFormError(const TESForm* form, const char* message, BSScript::IVirtualMa
 }
 
 extern TES* tes_2;
-extern const char str_PreloadTargetArea_called_for_exterior_wh[];
 
 static int CellCoord(float value)
 {
@@ -193,7 +192,7 @@ void mem_ObjectReference_PreloadTargetArea(BSScript::IVirtualMachine* apVM, unsi
             GameScript::LogFormError((const TESForm*)apSelf, "Could not find a valid worldspace to preload.", apVM, auiStackID, BSScript::ErrorLogger::kError);
         }
     } else {
-        BSScript::Internal::CachedErrorMessageImpl<const char*> error(str_PreloadTargetArea_called_for_exterior_wh);
+        BSScript::Internal::CachedErrorMessageImpl<const char*> error("PreloadTargetArea called for exterior while player is not in an interior");
         apVM->PostCachedErrorToLogger(error, auiStackID, BSScript::ErrorLogger::kError);
     }
 }

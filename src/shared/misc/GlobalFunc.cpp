@@ -189,8 +189,6 @@ struct NiNodeVTable {
 
 extern "C" const char* BSFixedString_QString(BSFixedString* self);  // BSFixedString::QString  src: PDB 1.10.155
 
-extern "C" const char str_Scb[];  // "Scb"
-extern "C" const char str_FadeNode[];  // "FadeNode "
 
 extern "C" char RemoveScabbard(NiNode* apNode)
 {
@@ -208,12 +206,12 @@ extern "C" char RemoveScabbard(NiNode* apNode)
             if (pname == nullptr)
                 continue;
 
-            if (_stricmp(pname, str_Scb) == 0)
+            if (_stricmp(pname, "Scb") == 0)
             {
                 ((NiNodeVTable*)node->vtable)->DetachChildAt_2(node, n);
                 return true;
             }
-            if (_strnicmp(pname, str_FadeNode, 9) == 0)
+            if (_strnicmp(pname, "FadeNode ", 9) == 0)
             {
                 node = ((NiObjectVTable*)child->vtable)->IsNode_2(child);
                 if (node != nullptr)
@@ -3386,7 +3384,6 @@ public:
 
 extern unsigned char bLoadMarkers_uValue_str;
 extern unsigned char bShowMarkersGame_uValue_str;
-extern char str_EditorMarker[];
 unsigned __int64 BSFixedString_QString(void*);
 unsigned __int64 BSstristr_BGSModelMaterialSwap(unsigned __int64, void*);
 
@@ -3398,7 +3395,7 @@ unsigned int EditorMarkerRemover_operator_call(void*, NiAVObject* apObject)
 	if (k102)
 	{
 	unsigned __int64 k103 = BSFixedString_QString(&apObject->m_kName);
-	unsigned __int64 bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap(k103, str_EditorMarker);
+	unsigned __int64 bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap(k103, "EditorMarker");
 	if (bGSModelMaterialSwap)
 	{
 	if (bLoadMarkers_uValue_str)
@@ -5674,7 +5671,6 @@ namespace ns_init_FixedStrings_strInitialStumbleDirection {
 // FixedStrings::`dynamic initializer for 'strInitialStumbleDirection''
 // src: PDB 1.10.155
 
-extern const char str_fStumbleDir[];     // "fStumbleDir"
 extern unsigned char FixedStrings_strInitialStumbleDirection[];  // FixedStrings::strInitialStumbleDirection
 
 void BSFixedString_ctor_char(void* fixedString, const char* text);  // BSFixedString::BSFixedString
@@ -5683,7 +5679,7 @@ int atexit_atonexit(void (*func)());                        // atexit
 
 void init_FixedStrings_strInitialStumbleDirection()
 {
-    BSFixedString_ctor_char(FixedStrings_strInitialStumbleDirection, str_fStumbleDir);
+    BSFixedString_ctor_char(FixedStrings_strInitialStumbleDirection, "fStumbleDir");
     atexit_atonexit(atexit_FixedStrings_strInitialStumbleDirection);
 }
 }   // namespace ns_init_FixedStrings_strInitialStumbleDirection

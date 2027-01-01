@@ -76,7 +76,6 @@ namespace ns_hclCompressibleLinkConstraintSetMx_apply {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 
 class hkSimdFloat32 {
@@ -158,7 +157,7 @@ void hclCompressibleLinkConstraintSetMx::apply(
 
         if (stream.m_end < stream.m_capacityMinus16) {
             hkMonitorStream::TimerCommand* cmd = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);
-            cmd->m_commandAndMonitor = str_Et;
+            cmd->m_commandAndMonitor = "Et";
             cmd->m_time0 = static_cast<uint32_t>(__rdtsc());
             stream.m_end = reinterpret_cast<char*>(cmd + 1);
         }

@@ -200,12 +200,11 @@ struct SleepEventHandler
     void LoadGame(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3);
 };
 
-extern char str_sleep[];
 void GameScript_Internal_BroadcastEventManager_LoadGame(void*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
 void SleepEventHandler::LoadGame(unsigned __int64 aSaveLoadInterface, unsigned __int64 aStorage, unsigned __int64 arDataValid)
 {
-	GameScript_Internal_BroadcastEventManager_LoadGame(&k20, aSaveLoadInterface, aStorage, arDataValid, str_sleep, spVM);
+	GameScript_Internal_BroadcastEventManager_LoadGame(&k20, aSaveLoadInterface, aStorage, arDataValid, "sleep", spVM);
 }
 }   // namespace ns_GameScript_SleepEventHandler_LoadGame
 
@@ -249,9 +248,6 @@ void SleepEventHandler::UnregisterObjForEvents()
 
 // @f4 0x141353f60  game/script/eventhandlers/BGSGameScriptSleepEventHandler.cpp:143
 namespace ns_GameScript_SleepEventHandler_DumpEventInformationToLog {
-extern "C" const char str_s_7[];
-extern "C" const char str_empty[];
-extern "C" const char str_sleep[];
 extern "C" const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_4edbfa5e_vftable[];
 
 struct BSFixedString
@@ -314,7 +310,7 @@ void SleepEventHandler::DumpEventInformationToLog(void* apLinePrefix, uint64_t a
     Local indentedPrefix;
     indentedPrefix.message = 0;
     indentedPrefix.unk48 = 0;
-    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&indentedPrefix, str_s_7, apLinePrefix, aScriptName);
+    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&indentedPrefix, "%s\t", apLinePrefix, aScriptName);
 
     CachedError cached;
     void* contextCopy = apLinePrefix;
@@ -329,8 +325,8 @@ void SleepEventHandler::DumpEventInformationToLog(void* apLinePrefix, uint64_t a
     str->~BSFixedString();
     BSScript_ICachedErrorMessage_dtor(&cached);
 
-    const char* message = indentedPrefix.message != 0 ? indentedPrefix.message : str_empty;
-    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(&EventManager, message, str_sleep, aObject, aScriptName, arLogger);
+    const char* message = indentedPrefix.message != 0 ? indentedPrefix.message : "";
+    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(&EventManager, message, "sleep", aObject, aScriptName, arLogger);
 }
 }   // namespace ns_GameScript_SleepEventHandler_DumpEventInformationToLog
 
@@ -1146,8 +1142,6 @@ struct BSFixedString {
 extern "C" {
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
     extern BSFixedString BSFixedString_QEmptyString_empty;
-    extern const char str_empty[];
-    extern const char str_sSleep_Events[];
     void atexit_BSFixedString_QEmptyString_empty();
     int atexit(void (*fn)());
     BSFixedString* BSFixedString_ctor_char(BSFixedString* self, const char* s);
@@ -1161,7 +1155,7 @@ struct BSStringT {
     const char* pData;
     uint32_t size;
     BSStringT() : pData(0), size(0) {}
-    const char* CStr() const { return pData ? pData : str_empty; }
+    const char* CStr() const { return pData ? pData : ""; }
 };
 
 struct CachedErrorMessageImpl {
@@ -1177,14 +1171,14 @@ struct CachedErrorMessageImpl {
 void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cachedMsg == BSFixedString_QEmptyString_empty) {
         const char* s = *pStr;
         {
             BSStringT b;
-            BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_sSleep_Events, s);
+            BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, "%sSleep Events:", s);
             const char* c = b.CStr();
             BSFixedString_operator_shl(const_cast<BSFixedString*>(&cachedMsg), c);
         }
@@ -1740,7 +1734,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptSleepEventHandler()
 
 // @f4 0x142ad4540  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSleepEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptSleepEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1748,7 +1741,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSleepEventHandler()
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSleepEventHandler()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptSleepEventHandler, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptSleepEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSleepEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSleepEventHandler
@@ -1819,7 +1812,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptSleepEventHandler()
 
 // @f4 0x142ad4630  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSleepEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptSleepEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1827,7 +1819,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSleepEv
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSleepEventHandler()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptSleepEventHandler, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptSleepEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSleepEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSleepEventHandler

@@ -10,7 +10,6 @@ namespace ns_bnet_NetworkLoop_DoStart {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern void bnet_Logger_Log_bnet_BdkMemoryLogT(int, const char *, ...);
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char *);
 extern size_t bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t *);
@@ -65,7 +64,7 @@ __forceinline void StatusMessage::assign(const char *text) {
   buffer[0] = 0;
   if (!text) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-      bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+      bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     return;
   }
   bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));

@@ -10200,14 +10200,13 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_GetClassType()
 // @f4 0x14115a7a0  game/ai/combat/CombatBehaviorFlight.cpp:160
 namespace ns_DiveBombPathController_GetClassType {
 extern uint32_t DiveBombPathController_GetClassType_local_static_guard, DiveBombPathController_GetClassType_uiclassType;
-extern const char str_DiveBombPathController[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string DiveBombPathController; caches the registered type ID.
 uint32_t DiveBombPathController_GetClassType() {
     if (!(DiveBombPathController_GetClassType_local_static_guard & 1)) {
         DiveBombPathController_GetClassType_local_static_guard |= 1;
-        return DiveBombPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_DiveBombPathController);
+        return DiveBombPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("DiveBombPathController");
     }
     return DiveBombPathController_GetClassType_uiclassType;
 }
@@ -10216,14 +10215,13 @@ uint32_t DiveBombPathController_GetClassType() {
 // @f4 0x14115a7e0  game/ai/combat/CombatBehaviorFlight.cpp:159
 namespace ns_DiveBombPathController_GetObjectType {
 extern uint32_t DiveBombPathController_GetClassType_local_static_guard, DiveBombPathController_GetClassType_uiclassType;
-extern const char str_DiveBombPathController[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string DiveBombPathController; caches the registered type ID.
 uint32_t DiveBombPathController_GetObjectType() {
     if (!(DiveBombPathController_GetClassType_local_static_guard & 1)) {
         DiveBombPathController_GetClassType_local_static_guard |= 1;
-        return DiveBombPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_DiveBombPathController);
+        return DiveBombPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("DiveBombPathController");
     }
     return DiveBombPathController_GetClassType_uiclassType;
 }

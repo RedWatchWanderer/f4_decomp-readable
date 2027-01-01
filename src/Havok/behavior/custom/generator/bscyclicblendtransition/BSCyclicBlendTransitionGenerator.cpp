@@ -398,10 +398,6 @@ public:
     virtual bool isValid(const hkbCharacter*, hkStringPtr& arErrorString) const;
 };
 
-extern const char str_Please_set_a_positive_number_for_the_dur[];
-extern const char str_Please_specify_a_cross_blend_or_freeze_e[];
-extern const char str_Attached_blender_generator_is_not_a_cycl[];
-extern const char str_This_modifier_requires_at_least_some_ble[];
 
 // src: PC_PDB_2019 0x141f644f0
 bool BSCyclicBlendTransitionGenerator::isValid(const hkbCharacter*, hkStringPtr& arErrorString) const
@@ -412,13 +408,13 @@ bool BSCyclicBlendTransitionGenerator::isValid(const hkbCharacter*, hkStringPtr&
     } else if (m_pBlenderGenerator->m_type != 3) {
         arErrorString = "Attached a non blender generator.";
     } else if (!(m_fTransitionDuration > 0.0f)) {
-        arErrorString = str_Please_set_a_positive_number_for_the_dur;
+        arErrorString = "Please set a positive number for the duration of the blend.";
     } else if (m_EventToCrossBlend.m_id == -1 || m_EventToFreezeBlendValue.m_id == -1) {
-        arErrorString = str_Please_specify_a_cross_blend_or_freeze_e;
+        arErrorString = "Please specify a cross blend or freeze event ID.";
     } else if (!(static_cast<hkbBlenderGenerator*>(m_pBlenderGenerator)->m_flags & 0x10)) {
-        arErrorString = str_Attached_blender_generator_is_not_a_cycl;
+        arErrorString = "Attached blender generator is not a cyclic parametric blend.";
     } else if (!(m_fTransitionDuration > 1.192092896e-07f)) {
-        arErrorString = str_This_modifier_requires_at_least_some_ble;
+        arErrorString = "This modifier requires at least some blend duration.";
     } else {
         bValid = true;
     }

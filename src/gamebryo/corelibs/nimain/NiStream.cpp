@@ -291,7 +291,6 @@ extern "C" __declspec(dllimport) char* strtok_s(char* str, const char* delim, ch
 extern "C" __declspec(dllimport) int atoi(const char* str);
 }
 
-extern "C" const char str_empty_2[];
 
 // Parses a dotted string such as "1.2.3.4" into one 32-bit value, first part in the top byte.
 unsigned int NiStream_GetVersionFromString(const char* pcVersionString)
@@ -301,11 +300,11 @@ unsigned int NiStream_GetVersionFromString(const char* pcVersionString)
     crt::strcpy_s(acVS, 16, pcVersionString);
     int iShift = 0x18;
     unsigned int uiVersion = 0;
-    char* pcD = crt::strtok_s(acVS, str_empty_2, &pcContext);
+    char* pcD = crt::strtok_s(acVS, ".", &pcContext);
     while (pcD) {
         uiVersion |= crt::atoi(pcD) << iShift;
         iShift -= 8;
-        pcD = crt::strtok_s(0, str_empty_2, &pcContext);
+        pcD = crt::strtok_s(0, ".", &pcContext);
     }
     return uiVersion;
 }
@@ -1332,7 +1331,6 @@ struct NiBinaryStream {
 };
 
 void NiBinaryStream_PutS(NiBinaryStream* output, const char* text);
-extern const char str_Gamebryo_File_Format_Version_20_2_0_7[];
 extern uint32_t NiStream_ms_uiNifMaxVersion;
 extern uint32_t NiStream_ms_uiNifMaxUserDefinedVersion;
 extern const uint32_t BSStreamHeader_uiCurrVersion;
@@ -1361,7 +1359,7 @@ public:
 void NiStream::SaveHeader()
 {
     uint8_t m_bSaveLittleEndian = 1;
-    NiBinaryStream_PutS(output, str_Gamebryo_File_Format_Version_20_2_0_7);
+    NiBinaryStream_PutS(output, "Gamebryo File Format, Version 20.2.0.7\n");
     output->Write(NiStream_ms_uiNifMaxVersion);
     output->Write(m_bSaveLittleEndian);
     output->Write(NiStream_ms_uiNifMaxUserDefinedVersion);

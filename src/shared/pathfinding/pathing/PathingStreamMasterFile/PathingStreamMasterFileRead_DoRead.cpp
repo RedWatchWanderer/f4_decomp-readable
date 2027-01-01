@@ -34,7 +34,6 @@ extern "C" {
     void atexit_atonexit(void*);
     extern BSFixedString BSFixedString_QEmptyString_empty;
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-    extern const char str_empty[];
     extern uint8_t atexit_BSFixedString_QEmptyString_empty;
 }
 
@@ -61,7 +60,7 @@ bool PathingStreamMasterFileRead::DoRead(BSFixedString& arRetText)
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&arRetText, BSFixedString_QEmptyString_empty);

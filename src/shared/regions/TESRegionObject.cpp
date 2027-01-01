@@ -557,7 +557,6 @@ public:
     bool Set(const CharT* str, size_t maxLen);
 };
 
-extern const char str_empty[];
 
 bool TESRegionObject_GetTextForWaterState(int mode, BSStringT<char, -1, DynamicMemoryManagementPol>& out) {
     switch (mode) {
@@ -578,7 +577,7 @@ bool TESRegionObject_GetTextForWaterState(int mode, BSStringT<char, -1, DynamicM
     case 7:
         return out.Set("Either - At Most Below", 0);
     default:
-        return out.Set(str_empty, 0);
+        return out.Set("", 0);
     }
 }
 

@@ -777,7 +777,6 @@ namespace ns_BGSTerminal_Activate {
 class TESBoundObject;
 // src: BGSTerminal virtual slot 64 (Activate).
 
-extern "C" const char str_empty[];
 
 class FixedStringBuffer260
 {
@@ -787,7 +786,7 @@ public:
     uint32_t length;
 
     FixedStringBuffer260() : text(0), length(0) {}
-    const char* c_str() const { return text ? text : str_empty; }
+    const char* c_str() const { return text ? text : ""; }
 };
 
 int FormatFixedString260(FixedStringBuffer260* out, const char* format, ...);

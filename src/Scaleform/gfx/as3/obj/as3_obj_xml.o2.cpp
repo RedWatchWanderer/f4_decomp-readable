@@ -20715,8 +20715,6 @@ String* Scaleform_String_ctor_uint64(String* result, const void* data, uint32_t 
 String* Scaleform_String_ctor_char_SF_String_2(String* result, const void* tag);
 void Scaleform_String_operator_add_SF_String(String* first, String* result, String* second);
 
-extern uint8_t str_empty_71;
-extern uint8_t str_empty_61;
 
 struct Namespace {
     uint8_t unk00[0x38];
@@ -20741,7 +20739,7 @@ void QName::AS3toString(ASStringNode** result)
         String holder58;
         String* h58 = Scaleform_String_ctor_uint64(&holder58, baseData, baseFlag);
         String holder50;
-        String* h50 = Scaleform_String_ctor_char_SF_String_2(&holder50, &str_empty_71);
+        String* h50 = Scaleform_String_ctor_char_SF_String_2(&holder50, "*::");
         String holder40;
         Scaleform_String_operator_add_SF_String(h50, &holder40, h58);
 
@@ -20773,7 +20771,7 @@ void QName::AS3toString(ASStringNode** result)
     ++selected->refCount;
     ReleaseValue(*result);
     *result = selected;
-    Scaleform_GFx_ASString_Append_char(result, &str_empty_61, 2);
+    Scaleform_GFx_ASString_Append_char(result, "::", 2);
     Scaleform_GFx_ASString_Append(result, (const ASStringNode *)(&this->base));
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_QName_AS3toString
@@ -20869,7 +20867,6 @@ public:
     void AS3toString(RefObject** outSlot);
 };
 
-extern char str_empty[];
 
 void Scaleform_StringBuffer_ctor_SF_String_2(StringBuffer* data, void* source);
 void Scaleform_StringBuffer_dtor(StringBuffer* data);
@@ -20891,7 +20888,7 @@ void XML::AS3toString(RefObject** outSlot)
     Scaleform_StringBuffer_ctor_SF_String_2(&buf, sub->unk30);
     unkc0(&buf, 0);
 
-    char* name = buf.first ? buf.first : str_empty;
+    char* name = buf.first ? buf.first : "";
     void* tag = buf.second;
     void* factory = sub->unk10->unk208;
 

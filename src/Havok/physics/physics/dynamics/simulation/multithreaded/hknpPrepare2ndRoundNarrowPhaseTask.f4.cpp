@@ -18,8 +18,6 @@
 namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_process {
 extern unsigned long hkThreadNumber;   // hkThreadNumber thread-local slot
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
-extern const char str_Et[];    // timer end command
-extern const char str_lt[];    // timer end-of-list command
 
 class hkMonitorStream
 {
@@ -392,8 +390,8 @@ struct hknpWorkerTimers
     {
         if (m_threadIdx > 0)
         {
-            m_stream.timerCommand(str_Et);
-            m_stream.timerCommand(str_Et);
+            m_stream.timerCommand("Et");
+            m_stream.timerCommand("Et");
         }
     }
     hkMonitorStream& m_stream;
@@ -449,7 +447,7 @@ void hknpPrepare2ndRoundNarrowPhaseTask::process()
         deactivationMgr->activateMarkedIslands(false);
         deactivationMgr->moveActivatedCaches(*threadContext, &cdCacheMgr->m_newCacheStream, &cdCacheMgr->m_newChildCacheStream,
             &m_newBodyPairsStream, &cacheRanges);
-        HK_TIMER_CMD(str_Et);
+        HK_TIMER_CMD("Et");
 
         range.setEndPoint(&threadContext->m_commandWriter->m_writer);
         m_commandRange = range;
@@ -463,7 +461,7 @@ void hknpPrepare2ndRoundNarrowPhaseTask::process()
             m_constraintStates->sortReactivated(world, constraints, world->m_deactivationManager->m_islandsMarkedForActivation);
             m_reactivatedConstraintGroups->init(world, *m_constraintStates, m_constraintStates->m_firstReactivated,
                 m_constraintStates->getLastReactivated(), constraints);
-            HK_TIMER_CMD(str_Et);
+            HK_TIMER_CMD("Et");
         }
         world->m_deactivationManager->m_islandsMarkedForActivation.clear();
     }
@@ -476,7 +474,7 @@ void hknpPrepare2ndRoundNarrowPhaseTask::process()
         hknpCollisionCacheManager::filterBodyPairs(world, cdCacheMgr->m_forcedNewBodyPairs);
         hknpCollisionCacheManager::appendBodyPairsToStream(threadContext->m_tempAllocator, cdCacheMgr->m_forcedNewBodyPairs, &m_newBodyPairsStream);
         cdCacheMgr->m_forcedNewBodyPairs.clear();
-        HK_TIMER_CMD(str_Et);
+        HK_TIMER_CMD("Et");
     }
 
     const int numNewPairs = m_newBodyPairsStream.getTotalNumElems();
@@ -496,7 +494,7 @@ void hknpPrepare2ndRoundNarrowPhaseTask::process()
         hkBlockStreamBase::Range newBodyPairsRange;
         newBodyPairsRange.setEntireStream(&m_newBodyPairsStream);
         cdCacheMgr->dispatchBodyPairs(world, threadContext->m_heapAllocator, newBodyPairsRange, &cacheRanges);
-        HK_TIMER_CMD(str_Et);
+        HK_TIMER_CMD("Et");
     }
 
     m_newBodyPairsStream.clear(threadContext->m_tempAllocator);
@@ -521,7 +519,7 @@ void hknpPrepare2ndRoundNarrowPhaseTask::process()
         cdCacheMgr->m_newUserChildCacheStream.reset(threadContext->m_heapAllocator);
     }
 
-    HK_TIMER_CMD(str_lt);
+    HK_TIMER_CMD("lt");
 }
 }   // namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_process
 #pragma pop_macro("HK_TIMER_CMD")

@@ -694,7 +694,7 @@ extern "C" {
     extern const unsigned char BGSActionData_vftable[], TESActionData_vftable[];
     extern const float real_3a83126f, real_3f000000;
     extern const float NiPoint3_INFINITY_POINT3, NiPoint3_INFINITY_POINT3_y, NiPoint3_INFINITY_POINT3_z;
-    extern const char str_UIVATSCameraIn[], str_MUSMysteriousStrangerA[], str_UIPerkMenuMysteriousStranger[], str_Components_VaultBoys_Perks_PerkClip_4c92[];
+    extern const char str_UIVATSCameraIn[];
     extern Actor* pPlayer_2;
     extern BSTimer appTimer;
     extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -954,10 +954,10 @@ void VATS::Update() {
                     vats->commands.Add(command);
                     if (VATSMysteriousStrangerSoundCategorySnapshot_pForm)
                         TESAudio_PushCategorySnapshot(VATSMysteriousStrangerSoundCategorySnapshot_pForm, 2.0f);
-                    UIUtils_PlayMenuSound_char(str_MUSMysteriousStrangerA);
-                    const BGSSoundDescriptorForm* sound = BGSAudio_GetSoundDescriptor_char(str_UIPerkMenuMysteriousStranger);
+                    UIUtils_PlayMenuSound_char("MUSMysteriousStrangerA");
+                    const BGSSoundDescriptorForm* sound = BGSAudio_GetSoundDescriptor_char("UIPerkMenuMysteriousStranger");
                     FixedString perkMovie;
-                    SendHUDMessage_ShowPerkVaultBoyOnHUD(BSFixedString_ctor_char(&perkMovie, str_Components_VaultBoys_Perks_PerkClip_4c92), sound);
+                    SendHUDMessage_ShowPerkVaultBoyOnHUD(BSFixedString_ctor_char(&perkMovie, "Components/VaultBoys/Perks/PerkClip_4c929.swf"), sound);
                     BSFixedString_dtor(&perkMovie);
                     float ffillCriticalCharge = 0.0f;
                     BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::SET_VATS_CRIT_FILL_ON_STRANGER, pPlayer_2, &ffillCriticalCharge);

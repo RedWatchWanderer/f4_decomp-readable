@@ -211,7 +211,6 @@ extern FixedText PipboySpecialData_SpecialNameKeySC;
 extern FixedText PipboySpecialData_SpecialValueKeySC;
 extern FixedText PipboySpecialData_SpecialModifierKeySC;
 extern FixedText PipboySpecialData_SpecialDescriptionKeySC;
-extern const char str_empty[];
 extern char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -233,7 +232,7 @@ struct TextBuffer
     uint16_t length;             // 08
     uint16_t capacity;           // 0A
 
-    const char* c_str() const { return data ? data : str_empty; }
+    const char* c_str() const { return data ? data : ""; }
 };
 
 struct OwnedText
@@ -257,7 +256,7 @@ struct OwnedText
             HeapFree(data);
     }
 
-    const char* c_str() const { return data ? data : str_empty; }
+    const char* c_str() const { return data ? data : ""; }
 };
 
 struct TextBase_BSFixedStringCS_dtor : FixedText

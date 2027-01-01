@@ -1942,8 +1942,6 @@ namespace ns_hkgpConvexHull_absoluteScale {
 #undef g_vectorfConstants
 #undef g_intVectorConstants
 
-extern "C" const char str_No_index_available[];
-extern "C" const char str_hkgpConvexHull_buildIndices_need_to_be_c[];
 extern "C" const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/hkBaseTypes.h
@@ -2272,7 +2270,7 @@ public:
         {
             char assertBuf[512];
             hkErrStream ostr(assertBuf, sizeof(assertBuf));
-            ostr << str_No_index_available << m_uid << str_hkgpConvexHull_buildIndices_need_to_be_c;
+            ostr << "No index available (" << m_uid << ") hkgpConvexHull::buildIndices need to be called before this operation.";
             if (hkError::messageError(0x79f9d886, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 358))
                 __debugbreak();
         }
@@ -2920,7 +2918,6 @@ namespace ns_hkgpConvexHullImpl_splitByPlane_hkgpConvexHullImpl_PositionAsSource
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define g_vectorfConstants g_vectorfConstants_2
 
-extern const char str_Current_dimension_not_implemented_for_th[];
 extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 
 class hkgpConvexHullImpl;
@@ -3152,7 +3149,7 @@ hkgpConvexHull::Side hkgpConvexHullImpl::splitByPlane<hkgpConvexHullImpl::Positi
     default: {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << str_Current_dimension_not_implemented_for_th;
+        ostr << "Current dimension not implemented for that operation";
         if (hkError::messageError(0x3a86e3ef, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 2426))
             __debugbreak();
         return hkgpConvexHull::INVALID;
@@ -3169,7 +3166,6 @@ namespace ns_hkgpConvexHullImpl_decimateVertices {
 // F4Decomp nm_cc60df91a5b24dd39f02, rechecked on 2026-12-12.2.
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-extern const char str_The_number_of_vertices_requested[], str_is_less_than_4[], str_is_less_than_3[];
 extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[]; // source file name used by the warnings
 int __cdecl hkError_messageWarning(int id, const char *description, const char *file, int line);
 
@@ -3546,7 +3542,7 @@ __forceinline void hkgpConvexHullImpl::decimate3D(int &numVerticesToKeep, bool c
         {
             char assertBuf[512];
             hkErrStream ostr(assertBuf, sizeof(assertBuf));
-            ostr << str_The_number_of_vertices_requested << numVerticesToKeep << str_is_less_than_4;
+            ostr << "The number of vertices requested(" << numVerticesToKeep << ") is less than 4.";
             hkError_messageWarning(0xc25bdde6, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x659);
         }
         numVerticesToKeep = 4;
@@ -3675,7 +3671,7 @@ __forceinline void hkgpConvexHullImpl::decimate2D(int &numVerticesToKeep, bool c
         {
             char assertBuf[512];
             hkErrStream ostr(assertBuf, sizeof(assertBuf));
-            ostr << str_The_number_of_vertices_requested << numVerticesToKeep << str_is_less_than_3;
+            ostr << "The number of vertices requested(" << numVerticesToKeep << ") is less than 3.";
             hkError_messageWarning(0xc25bdde7, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x6ab);
         }
         numVerticesToKeep = 3;
@@ -3810,7 +3806,7 @@ bool hkgpConvexHullImpl::decimateVertices(int numVerticesToKeep, bool containmen
 namespace ns_hkgpConvexHullImpl_simplify {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-extern const char str_No_index_available[], str_hkgpConvexHull_buildIndices_need_to_be_c[], str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
+extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 class hkFourTransposedPointsf;
 
 class hkgpConvexHull {
@@ -3953,7 +3949,7 @@ hkResult hkgpConvexHullImpl::simplify(const hkgpConvexHull::SimplifyConfig& conf
             if (!m_hasIndexing) {
                 char buffer[512];
                 hkErrStream stream(buffer, sizeof(buffer));
-                stream << str_No_index_available << m_uid << str_hkgpConvexHull_buildIndices_need_to_be_c;
+                stream << "No index available (" << m_uid << ") hkgpConvexHull::buildIndices need to be called before this operation.";
                 if (hkError::messageError(0x79f9d886, buffer, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 358))
                     __debugbreak();
             }

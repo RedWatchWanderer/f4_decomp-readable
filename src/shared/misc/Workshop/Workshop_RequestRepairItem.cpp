@@ -52,8 +52,6 @@ class Actor;
 class TESBoundObject;
 class IMessageBoxCallback;
 
-extern const char str_empty[];
-extern const char str_s_u[];
 extern const char* Workshop_sWorkshopRepairItemPrompt_uValue_str;
 extern const char* Workshop_sWorkshopCannotRepairItemPrompt_uValue_str;
 extern float Workshop_fWorkshopRepairComponentMult_uValue_str;
@@ -276,7 +274,7 @@ struct RepairCostFunctor {
                 uiCount = static_cast<unsigned int>(fCount);
             }
             char cbuffer[256];
-            FormatTextBuffer(cbuffer, 256, str_s_u, TESFullName::GetFullName(apForm), uiCount);
+            FormatTextBuffer(cbuffer, 256, "\n%s (%u)", TESFullName::GetFullName(apForm), uiCount);
             strcat_s(cmessage, 1024, cbuffer);
         }
         return 1;
@@ -342,7 +340,7 @@ bool Workshop::RequestRepairItem(const ContextData& arContext) {
                 RepairCostFunctor kCost = {freeBuild, cmessage};
                 pRecipe->ForEachComponent(kCost);
                 IMessageBoxCallback* pCallback = new RequestRepairCallback(*pRef, pRecipe);
-                BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage(str_empty, cmessage, pCallback, WARNING_TYPES_DEFAULT, false, false);
+                BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage("", cmessage, pCallback, WARNING_TYPES_DEFAULT, false, false);
             } else {
                 char cmessage[1024];
                 const char* pFormat = Workshop_sWorkshopCannotRepairItemPrompt_uValue_str;
@@ -350,7 +348,7 @@ bool Workshop::RequestRepairItem(const ContextData& arContext) {
                 RepairMessageFunctor kFunctor = {spworkshopsharedcont, cmessage};
                 RepairMessageCall kCall = {kFunctor};
                 pRecipe->ForEachComponent(kCall);
-                BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage(str_empty, cmessage, 0, WARNING_TYPES_DEFAULT, false);
+                BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage("", cmessage, 0, WARNING_TYPES_DEFAULT, false);
             }
             CancelActiveEdit(arContext);
             bResult = true;

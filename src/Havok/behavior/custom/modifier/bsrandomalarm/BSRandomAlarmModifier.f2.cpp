@@ -14,10 +14,6 @@ struct Object
 	unsigned int u60;
 };
 
-extern char str_m_alarmTimeSecondsMin_must_be_greater_th[];
-extern char str_m_alarmTimeSecondsMax_must_be_greater_th[];
-extern char str_m_alarmTimeSecondsMin_must_be_less_than[];
-extern char str_Event_to_send_must_be_valid[];
 void hkStringPtr_operator_assign_char(unsigned __int64, void*, float);
 
 unsigned char BSRandomAlarmModifier_isValid(Object* apThis, void*, unsigned __int64 arErrorString)
@@ -25,23 +21,23 @@ unsigned char BSRandomAlarmModifier_isValid(Object* apThis, void*, unsigned __in
 	float f582 = apThis->f58;
 	if (f582 < 0.0f)
 	{
-	hkStringPtr_operator_assign_char(arErrorString, str_m_alarmTimeSecondsMin_must_be_greater_th, 0.0f);
+	hkStringPtr_operator_assign_char(arErrorString, "m_alarmTimeSecondsMin must be greater than or equal to zero.", 0.0f);
 	return 0;
 	}
 	float f5c2 = apThis->f5c;
 	if (f5c2 < 0.0f)
 	{
-	hkStringPtr_operator_assign_char(arErrorString, str_m_alarmTimeSecondsMax_must_be_greater_th, 0.0f);
+	hkStringPtr_operator_assign_char(arErrorString, "m_alarmTimeSecondsMax must be greater than or equal to zero.", 0.0f);
 	return 0;
 	}
 	if (f582 > f5c2)
 	{
-	hkStringPtr_operator_assign_char(arErrorString, str_m_alarmTimeSecondsMin_must_be_less_than, 0.0f);
+	hkStringPtr_operator_assign_char(arErrorString, "m_alarmTimeSecondsMin must be less than or equal to m_alarmTimeSecondsMax.", 0.0f);
 	return 0;
 	}
 	if (apThis->u60 == 0xffffffff)
 	{
-	hkStringPtr_operator_assign_char(arErrorString, str_Event_to_send_must_be_valid, 0.0f);
+	hkStringPtr_operator_assign_char(arErrorString, "Event to send must be valid.", 0.0f);
 	return 0;
 	}
 	return 1;

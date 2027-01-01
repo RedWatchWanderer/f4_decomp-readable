@@ -8,7 +8,6 @@
 #include "havok_base.h"
 #include "types/hkLocalFrame.h"
 
-extern const char str_TtHandIkModifier[];
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
 // The SDK's hkMonitorStream (Common/Base/Monitor/hkMonitorStream.h) and its HK_TIMER_BEGIN / HK_TIMER_END
@@ -286,7 +285,7 @@ extern hkArray<hkQsTransformf>& hkaPose_accessSyncedPoseLocalSpace(hkaPose *self
 
 // src: PC_PDB_2019 0x141ee25e0
 void hkbHandIkModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut) {
-    HK_TIMER_BEGIN(str_TtHandIkModifier);
+    HK_TIMER_BEGIN("TtHandIkModifier");
     const int numPoseLocal = inOut.getNumPoseLocal();
     if (numPoseLocal == 0) {
         HK_TIMER_END();

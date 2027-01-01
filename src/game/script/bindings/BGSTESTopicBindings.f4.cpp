@@ -20,7 +20,6 @@ struct ScopedMemoryContext
 };
 
 class TESTopic;
-extern const char str_Add[];
 
 
 namespace BSScript
@@ -113,7 +112,7 @@ void BindTESTopicToScript(IVirtualMachine** apVM)
     void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x58, 0, false);
     BSScript::NativeFunction0<TESTopic, void>* fn;
     if (memory)
-        fn = new (memory) BSScript::NativeFunction0<TESTopic, void>(str_Add, "Topic", GameScript_mem_Topic_Add);
+        fn = new (memory) BSScript::NativeFunction0<TESTopic, void>("Add", "Topic", GameScript_mem_Topic_Add);
     else
         fn = 0;
     (*apVM)->BindNativeMethod(fn);

@@ -28,8 +28,6 @@ void BSFixedString_dtor(BSFixedString* apString);
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_vftable[];
-extern const char str_Papyrus_attempted_to_load_a_save_flagged[];
-extern const char str_Forcing_return_for_this_stack_due_to_fai[];
 
 struct ICachedErrorMessage {
     const void* const* pVTable;
@@ -288,13 +286,13 @@ bool GameVM::LoadGameImpl(const BSStorage& aStorage, bool& arbFatalLoad)
                 && GameScript_SoundCallbackMgr_LoadGame(BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr, aStorage);
         }
     } else {
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage(str_Papyrus_attempted_to_load_a_save_flagged), ErrorLogger::kError);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage("Papyrus attempted to load a save flagged as invalid. Load ignored."), ErrorLogger::kError);
     }
     arbFatalLoad = !bloaded || bdataMissing;
     Variable noneVal;
     for (uint32_t uiStackID : forceReturnLatents) {
         IVirtualMachine* pVM = pImpl;
-        pVM->PostCachedErrorToLogger(CachedStringErrorMessage(str_Forcing_return_for_this_stack_due_to_fai), uiStackID, ErrorLogger::kError);
+        pVM->PostCachedErrorToLogger(CachedStringErrorMessage("Forcing return for this stack due to failed savegame load for latent function call"), uiStackID, ErrorLogger::kError);
         pImpl->ReturnFromLatent(uiStackID, noneVal);
     }
     return bloaded && bdataValid;

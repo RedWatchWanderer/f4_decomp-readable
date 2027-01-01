@@ -1240,7 +1240,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSIngredientItemBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSIngredientItemBindings
 
 // @f4 0x142ad90b0  bsscript/bsscriptconstants.h:42
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSIngredientItemBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1248,7 +1247,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSIngredientItemBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSIngredientItemBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSIngredientItemBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSIngredientItemBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSIngredientItemBindings);
 }
 
@@ -1286,7 +1285,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSIngredientItemBindings()
 
 // @f4 0x142ad9140  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSIngredientItemBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSIngredientItemBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1294,7 +1292,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSIngredientItemBin
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSIngredientItemBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSIngredientItemBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSIngredientItemBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSIngredientItemBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSIngredientItemBindings

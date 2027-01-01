@@ -293,7 +293,6 @@ namespace ns_TESResponse_ctor {
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 void BSFixedString_ctor_char(BSFixedString* self, const char* text);
 const char* BSFixedString_QString(const BSFixedString* self);
@@ -325,7 +324,7 @@ TESResponse::TESResponse()
     if (!(initialized & 1))
     {
         BSFixedString_QEmptyString_local_static_guard = initialized | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedStringCS_ctor_char(&responseText, BSFixedString_QString(&BSFixedString_QEmptyString_empty));
@@ -2636,9 +2635,6 @@ bool BuildVoiceFilePath(const void* owner, char* apDest, const char* apDirPath, 
 
 // @f4 0x140613bb0  shared/tesforms/character/TESResponse.cpp:590
 namespace ns_ResponseWarn {
-extern const char str_empty[];
-extern const char str_TopicInfo_08X_s_in_Quest_s_08x_Topic_s_0[];  // "TopicInfo %08X \"%s\" in Quest %s (%08x) Topic %s (%08x)"
-extern const char str_TopicInfo_08X_s_in_UNKNOWN_quest_or_topi[];  // "TopicInfo %08X \"%s\" in UNKNOWN quest or topic"
 extern unsigned char TESForm_RTTI_Type_Descriptor[];  // TESForm RTTI descriptor
 extern unsigned char TESTopicInfo_RTTI_Type_Descriptor[];  // TESTopicInfo RTTI descriptor
 extern unsigned char MemoryManager_Instance_cbuffer[];  // MemoryManager instance buffer
@@ -2693,7 +2689,7 @@ void ResponseWarn(const char* apTypeText, TESForm* apOwner, unsigned int auiID)
     infotext.uiLen = 0;
     TESTopicInfo_GetInfoDisplayText(pInfo, &infotext, true);
 
-    const char* pString = str_empty;
+    const char* pString = "";
     if (pOwnerQuest != nullptr)
     {
         unsigned int questFormID = pOwnerQuest->iFormID;
@@ -2703,14 +2699,14 @@ void ResponseWarn(const char* apTypeText, TESForm* apOwner, unsigned int auiID)
         unsigned int iFormID = pInfo->iFormID;
         const char* topicEditorID = GetEditorID((TESForm*)pParentTopic);
         const char* questEditorID = GetEditorID(pOwnerQuest);
-        BSsprintf_char_uint64(formstring, 0x104, str_TopicInfo_08X_s_in_Quest_s_08x_Topic_s_0, iFormID, pString, questEditorID,
+        BSsprintf_char_uint64(formstring, 0x104, "TopicInfo %08X \"%s\" in Quest %s (%08x) Topic %s (%08x)", iFormID, pString, questEditorID,
                       questFormID, topicEditorID, topicFormID);
     }
     else
     {
         if (infotext.pString != nullptr)
             pString = infotext.pString;
-        BSsprintf_char_uint64(formstring, 0x104, str_TopicInfo_08X_s_in_UNKNOWN_quest_or_topi, pInfo->iFormID, pString);
+        BSsprintf_char_uint64(formstring, 0x104, "TopicInfo %08X \"%s\" in UNKNOWN quest or topic", pInfo->iFormID, pString);
     }
 
     char* allocated = infotext.pString;
@@ -4089,7 +4085,6 @@ void BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTableKernel(Scatte
 // @f4 0x140615a50  shared/misc/BGSLocalizedString.h:163
 namespace ns_BGSLocalizedStringIL_ctor {
 class BGSLocalizedStringIL;
-extern const char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
@@ -4103,7 +4098,7 @@ void* BGSLocalizedStringIL_ctor(BGSLocalizedStringIL* object)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedStringCS_ctor_char(object, BSFixedString_QString(BSFixedString_QEmptyString_empty));

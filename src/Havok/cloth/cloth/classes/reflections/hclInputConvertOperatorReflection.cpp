@@ -129,8 +129,6 @@ extern void (*hclInputConvertOperatorTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hclInputConvertOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclInputConvertOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclInputConvertOperatorTypeInfo_m_size;
-extern char str_hclInputConvertOperator[];
-extern char str_hclInputConvertOperator_2[];
 void* getVtablehclInputConvertOperator();
 void finishLoadedObjecthclInputConvertOperator();
 void cleanupLoadedObjecthclInputConvertOperator();
@@ -138,8 +136,8 @@ void cleanupLoadedObjecthclInputConvertOperator();
 void init_hclInputConvertOperatorTypeInfo()
 {
 	void* pResult = getVtablehclInputConvertOperator();
-	hclInputConvertOperatorTypeInfo = str_hclInputConvertOperator;
-	hclInputConvertOperatorTypeInfo_m_scopedName = str_hclInputConvertOperator_2;
+	hclInputConvertOperatorTypeInfo = "hclInputConvertOperator";
+	hclInputConvertOperatorTypeInfo_m_scopedName = "!hclInputConvertOperator";
 	hclInputConvertOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclInputConvertOperator;
 	hclInputConvertOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclInputConvertOperator;
 	hclInputConvertOperatorTypeInfo_m_vtable = pResult;

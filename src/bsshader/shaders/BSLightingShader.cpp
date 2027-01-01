@@ -33,7 +33,6 @@
 
 // @f4 0x14289ccf0  bsshader/shaders/BSLightingShader.cpp:135
 namespace ns_BSLightingShader_ctor {
-extern unsigned char str_Lighting[];
 extern unsigned char BSLightingShader_vftable_NiRefObject[];
 extern unsigned char BSLightingShader_vftable_BSReloadShaderI[];
 extern unsigned char BSTScatterTableKernel_deadbeef[];
@@ -52,7 +51,7 @@ __int64 BSLightingShader_ctor(__int64 obj)
     __int64 ptr;
     unsigned int count2;
     __int64 cursor;
-    BSShader_ctor(obj, (__int64)str_Lighting);
+    BSShader_ctor(obj, (__int64)"Lighting");
     value = 1;
     *(__int64*)obj = (__int64)BSLightingShader_vftable_NiRefObject;
     count = 31;

@@ -1442,7 +1442,6 @@ extern void BSTArray_DestructItems_PartInfo(PartArray *, unsigned, unsigned);
 // The array receives a null part and a copy of the scene pointer by value.
 extern unsigned BSTArray_Add_PartInfo_896(PartArray *, decltype(nullptr), NiPointer<NiAVObject>);
 extern float fVATSPartChanceUpdateSec_uValue_str;
-extern const char str_PartInfos[];
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
@@ -1468,7 +1467,7 @@ bool VATSMenuPrivate_VatsMenuObj_GetCurrentTarget(VATSMenuPrivate::VatsMenuObj *
 void VatsMenuObj::CollectTargetableParts() {
   MemoryContext context;
   Scaleform::GFx::Value gfxpartInfosA;
-  BSGFxObject_GetMember_Scaleform(reinterpret_cast<BSGFxObject *>(displayObject), str_PartInfos, &gfxpartInfosA);
+  BSGFxObject_GetMember_Scaleform(reinterpret_cast<BSGFxObject *>(displayObject), "PartInfos", &gfxpartInfosA);
   gfxpartInfosA.pObjectInterface->RemoveElements(gfxpartInfosA.pData, 0, -1);
   if (FXPartsA.QBuffer()) {
     unsigned count = FXPartsA.size;

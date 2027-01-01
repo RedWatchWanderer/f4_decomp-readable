@@ -213,8 +213,6 @@ extern void (*hclUpdateSomeVertexFramesOperatorTypeInfo_m_finishLoadedObjectFunc
 extern void (*hclUpdateSomeVertexFramesOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclUpdateSomeVertexFramesOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclUpdateSomeVertexFramesOperatorTypeInfo_m_size;
-extern char str_hclUpdateSomeVertexFramesOperator[];
-extern char str_hclUpdateSomeVertexFramesOperator_2[];
 void* getVtablehclUpdateSomeVertexFramesOperator();
 void finishLoadedObjecthclUpdateSomeVertexFramesOperator();
 void cleanupLoadedObjecthclUpdateSomeVertexFramesOperator();
@@ -222,8 +220,8 @@ void cleanupLoadedObjecthclUpdateSomeVertexFramesOperator();
 void init_hclUpdateSomeVertexFramesOperatorTypeInfo()
 {
 	void* pResult = getVtablehclUpdateSomeVertexFramesOperator();
-	hclUpdateSomeVertexFramesOperatorTypeInfo = str_hclUpdateSomeVertexFramesOperator;
-	hclUpdateSomeVertexFramesOperatorTypeInfo_m_scopedName = str_hclUpdateSomeVertexFramesOperator_2;
+	hclUpdateSomeVertexFramesOperatorTypeInfo = "hclUpdateSomeVertexFramesOperator";
+	hclUpdateSomeVertexFramesOperatorTypeInfo_m_scopedName = "!hclUpdateSomeVertexFramesOperator";
 	hclUpdateSomeVertexFramesOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclUpdateSomeVertexFramesOperator;
 	hclUpdateSomeVertexFramesOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclUpdateSomeVertexFramesOperator;
 	hclUpdateSomeVertexFramesOperatorTypeInfo_m_vtable = pResult;

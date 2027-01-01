@@ -168,7 +168,6 @@ extern "C" void hkSemaphore_acquire_hkWin32Semaphore_2(hkSemaphore * semaphore);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
 extern unsigned long hkThreadNumber;
-extern const char str_Et[];
 
 struct hkl_TimerCommand
 {
@@ -315,7 +314,7 @@ hkJobQueue::JobStatus hkJobQueue::findJobInternal(int queueIndexOfNewJob, hkJobQ
             if (mStream.m_end < mStream.m_capacityMinus16)
             {
                 hkl_TimerCommand* __restrict h = (hkl_TimerCommand*)mStream.m_end;
-                h->m_commandAndMonitor = str_Et;
+                h->m_commandAndMonitor = "Et";
                 h->m_time0 = (unsigned int)__rdtsc();
                 mStream.m_end = (char*)(h + 1);
             }

@@ -125,7 +125,6 @@ public:
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // the dump format
-extern const char str_s_7[];
 
 // vftable of the CachedErrorMessageImpl holding the header lambda
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_be00e65b_vftable[];
@@ -222,7 +221,7 @@ namespace GameScript
 void GameScript::TimerEventHandler::DumpEventInformationToLog(const char* apLinePrefix, uint64_t aObject, const BSFixedString& aScriptName, BSScript::ErrorLogger& arLogger) const throw()
 {
     DumpString indentedPrefix;
-    indentedPrefix.SPrintF(str_s_7, apLinePrefix);
+    indentedPrefix.SPrintF("%s\t", apLinePrefix);
     arLogger.PostError(BSScript::Internal::DumpHeaderMessage(DumpHeaderLambda(apLinePrefix)), BSScript::ErrorLogger::kInfo);
     uint32_t uiTime = BSTSingletonSDMBase_pinstanceS_GameVM->GetCurrentVMTime();
     uint32_t uiGameTime = BSTSingletonSDMBase_pinstanceS_GameVM->GetCurrentVMGameTime();

@@ -312,8 +312,6 @@ void hkaSkeletonMapper::initializeBindingMaps( const hkaAnimationBinding* bindin
 namespace ns_hkaSkeletonMapper_checkMapping {
 extern "C" {
     void hkError_messageWarning(int id, const char* msg, const char* file, int line);
-    extern const char str_empty_58[];
-    extern const char str_None_of_the_bones_in_skeleton_have_trans[];
 }
 
 struct hkaBone {
@@ -354,7 +352,7 @@ void hkaSkeletonMapperData::checkMapping() const {
                 if (err > tol) {
                     char assertBuf[512];
                     hkErrStream ostr(assertBuf, 512);
-                    ostr << "Bones A:" << boneA.m_name << " and B:" << boneB.m_name << " are not fully aligned (error :" << err << str_empty_58;
+                    ostr << "Bones A:" << boneA.m_name << " and B:" << boneB.m_name << " are not fully aligned (error :" << err << ").";
                     hkError_messageWarning(0xabbaefbf, assertBuf, "Mapper\\hkaSkeletonMapper.cpp", 0x3a0);
                 }
             }
@@ -368,7 +366,7 @@ void hkaSkeletonMapperData::checkMapping() const {
         }
         char assertBuf[512];
         hkErrStream ostr(assertBuf, 512);
-        ostr << str_None_of_the_bones_in_skeleton_have_trans;
+        ostr << "None of the bones in skeleton have translations locked - did you forget to lock translations ?.";
         hkError_messageWarning(0xabba77a5, assertBuf, "Mapper\\hkaSkeletonMapper.cpp", 0x3b7);
     }
 }

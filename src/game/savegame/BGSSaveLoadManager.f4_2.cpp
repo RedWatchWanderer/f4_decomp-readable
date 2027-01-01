@@ -82,10 +82,6 @@ extern bool bDisplayMissingContentDialogue_uValue_str;
 extern char BSUtilities_pPersonalPath[];
 extern const char *sLocalSavePath_uValue_str;
 extern const char *sSaveGameContentIsMissing_uValue_str;
-extern const char str_empty[];
-extern const char str_empty_12[];
-extern const char str_empty_37[];
-extern const char str_empty_36[];
 extern const void *LoadGameMissingContentCallBack_vftable[];
 
 class MemoryManager {
@@ -150,7 +146,7 @@ struct SavefileMetadata {
     if (!id) {
       id = 0;
       if (fileID[0]) {
-        const char *p = strpbrk(fileID, str_empty_36);
+        const char *p = strpbrk(fileID, "-_");
         if (p)
           id = TranslateFileIDToPlayerID_char(p + 1);
       }
@@ -285,7 +281,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
     iLoadGameMissingContentDeviceID = aiDeviceID;
     uiLoadGameMissingContentOutputStats = auiOutputStats;
     LoadGameMissingContentType = 0x8000;
-    MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$LoadVanillaSaveWithMods",
+    MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", "$LoadVanillaSaveWithMods",
                   reinterpret_cast<IMessageBoxCallback *>(new LoadGameMissingContentCallBack), WARN_SAVELOAD, false, false);
   } else {
     pfile = pSaveLoadFile;
@@ -331,25 +327,25 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
           LoadGameMissingContentType = 0x100;
           BSString msgText(sSaveGameContentIsMissing_uValue_str);
           if (missingfilesA.size() != 0) {
-            msgText += str_empty_12;
+            msgText += "\n";
             int remaining = 10;
             BSScrapStringArray::iterator it = missingfilesA.begin();
             BSScrapStringArray::iterator end = missingfilesA.end();
             for (; it != end; ++it) {
-              msgText += str_empty_12;
+              msgText += "\n";
               const char *pdisplayname = BSGameDataSystemUtility_GetDLCTitleForDLCMasterFile(BSFixedString_QString(it.item));
               if (!pdisplayname)
                 pdisplayname = BSFixedString_QString(it.item);
               msgText += pdisplayname;
               if (--remaining == 0) {
-                msgText += str_empty_37;
+                msgText += "\n...";
                 break;
               }
             }
           }
           LoadGameMissingContentCallBack *pcallback = new LoadGameMissingContentCallBack;
           char *ptext = msgText.pString;
-          MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, ptext ? ptext : str_empty,
+          MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", ptext ? ptext : "",
                         reinterpret_cast<IMessageBoxCallback *>(pcallback), WARN_SAVELOAD, false, false);
           if (ptext)
             MemoryManager_Deallocate(MemoryManager::GetSingleton(), ptext, false);

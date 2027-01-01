@@ -1228,7 +1228,6 @@ void CompilerReader::advance()
 namespace ns_hkbInternal_hks_CompilerToken_toString {
 // src: PC_PDB_2019 0x141a1e8d0
 extern const char* hkbInternal_hks_CompilerLexer_c_tokenNames[]; // token names, indexed from 0x400001
-extern char str_c; // printable character format
 
 namespace hkbInternal {
 
@@ -1254,7 +1253,7 @@ void CompilerToken::toString(char* outBuffer, unsigned __int64 outBufferLen) con
         if (iscntrl(c))
             hkss_stringPrint(outBuffer, outBufferLen, "char(%u)", m_type);
         else
-            hkss_stringPrint(outBuffer, outBufferLen, &str_c, (char)c);
+            hkss_stringPrint(outBuffer, outBufferLen, "%c", (char)c);
     }
     else
     {
@@ -1678,7 +1677,6 @@ extern "C" __declspec(dllimport) int isalpha(int c);
 extern "C" __declspec(dllimport) int isdigit(int c);
 extern "C" __declspec(dllimport) int isalnum(int c);
 
-extern char str_Multi_byte_characters_are_only_supported;
 
 struct HksCharacterBuffer
 {
@@ -1758,7 +1756,7 @@ CompilerToken CompilerLexer::hkbInternal_hks_CompilerLexer_getToken()
         }
         c = this->m_reader.hkbInternal_hks_CompilerReader_getNext();
         if (hkbInternal_hks_HighBitIsSet(c) && this->m_textMode == 1)
-            this->hkbInternal_hks_CompilerLexer_signalError(&str_Multi_byte_characters_are_only_supported);
+            this->hkbInternal_hks_CompilerLexer_signalError("Multi-byte characters are only supported in strings and comments");
 
         switch (c)
         {

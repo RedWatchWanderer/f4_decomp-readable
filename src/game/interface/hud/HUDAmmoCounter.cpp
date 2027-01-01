@@ -128,14 +128,13 @@ protected:
 };
 extern void HUDComponentBase_DisableWidgetDisplay(HUDComponentBase *);
 extern SettingT<INISettingCollection> uAmmoCounterFadeTimeMS;
-extern const char str_empty[];
 
 struct FixedText {
   char buffer[64];
   char *data;
   unsigned short length, capacity;
   FixedText() : data(0), length(0), capacity(0) {}
-  const char *c_str() const { return data ? data : str_empty; }
+  const char *c_str() const { return data ? data : ""; }
 };
 extern int BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(FixedText *, const char *, ...);
 
@@ -471,11 +470,9 @@ struct LocalString {
     uint32_t length;
 };
 
-extern const char str_u[];
-extern const char str_empty[];
 
 inline const char* LocalString::c_str() const {
-    return data ? data : str_empty;
+    return data ? data : "";
 }
 extern uint32_t uAmmoCounterFadeTimeMS_uValue_str;
 void BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(LocalString* string, const char* format, uint32_t value);
@@ -502,7 +499,7 @@ struct HUDExplosiveAmmoCounter {
 void HUDExplosiveAmmoCounter::HUDExplosiveAmmoCounter_UpdateDisplayObject() {
     if (ShowCount) {
         LocalString availableText;
-        BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&availableText, str_u, ExplosiveCount > 99 ? 99 : ExplosiveCount);
+        BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&availableText, "%u", ExplosiveCount > 99 ? 99 : ExplosiveCount);
         BSGFxDisplayObject_SetText(reinterpret_cast<LabelText*>(label), availableText.c_str());
         BSGFxDisplayObject_GotoAndStopI(reinterpret_cast<Counter*>(counter), ExplosiveType);
         HUDComponentBase_EnableWidgetDisplayMS(uAmmoCounterFadeTimeMS_uValue_str);

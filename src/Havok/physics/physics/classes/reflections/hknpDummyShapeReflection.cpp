@@ -68,8 +68,6 @@ struct ClassInfo {
 };
 
 extern "C" ClassInfo hknpDummyShapeTypeInfo;
-extern "C" char str_hknpDummyShape[];  // "hknpDummyShape"
-extern "C" char str_hknpDummyShape_2[];  // "!hknpDummyShape"
 extern "C" void* finishLoadedObjecthknpDummyShape;
 extern "C" void* cleanupLoadedObjecthknpDummyShape;
 extern "C" void* getVtablehknpDummyShape();
@@ -79,8 +77,8 @@ void RegisterDummyShape()
 {
     void* type = getVtablehknpDummyShape();
     hknpDummyShapeTypeInfo.size = 0x60;
-    hknpDummyShapeTypeInfo.name = str_hknpDummyShape;
-    hknpDummyShapeTypeInfo.typeName = str_hknpDummyShape_2;
+    hknpDummyShapeTypeInfo.name = "hknpDummyShape";
+    hknpDummyShapeTypeInfo.typeName = "!hknpDummyShape";
     hknpDummyShapeTypeInfo.destroy = &finishLoadedObjecthknpDummyShape;
     hknpDummyShapeTypeInfo.create = &cleanupLoadedObjecthknpDummyShape;
     hknpDummyShapeTypeInfo.type = type;

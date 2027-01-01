@@ -453,7 +453,6 @@ void StripWhiteSpace(char *s)
 
 // @f4 0x14025fa40  shared/nvflex/Debris.cpp:383
 namespace ns_NVFlex_LoadDebrisPrefs {
-extern const char str_r[], str_s_s_f_f_f_f_f_f[];
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
 struct HeapFunctor { const void *const *vtable; BSTArrayHeapAllocator *allocator; };
 
@@ -501,7 +500,7 @@ DebrisType StringToDebrisType(const char *material);
 
 // src: PC_PDB_2019 0x14025fa40
 void LoadDebrisPrefs() {
-  FILE *file = fopen("nvdebris.txt", str_r);
+  FILE *file = fopen("nvdebris.txt", "r");
   if (!file) return;
   while (!feof(file)) {
     char buf[2048], material[256], nif[256];
@@ -524,7 +523,7 @@ void LoadDebrisPrefs() {
     *out = 0;
     if (!buf[0] || buf[0] == '#') continue;
     float scale, frequency, normalVelocity = 50.0f, randomVelocity = 1.0f, particleSpacingScale = 1.0f, lifetime = FLT_MAX;
-    if (sscanf(buf, str_s_s_f_f_f_f_f_f, material, nif, &scale, &frequency, &normalVelocity, &randomVelocity, &particleSpacingScale, &lifetime) <= 0) continue;
+    if (sscanf(buf, "%s %s %f %f %f %f %f %f\n", material, nif, &scale, &frequency, &normalVelocity, &randomVelocity, &particleSpacingScale, &lifetime) <= 0) continue;
     DebrisType type = StringToDebrisType(material);
     if (type != UnknownDebris) {
       DebrisTemplate *debris = LoadDebris(nif, scale, particleSpacingScale);

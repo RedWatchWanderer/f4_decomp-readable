@@ -202,7 +202,6 @@ public:
     ENUM_FORM_ID eType;       // 20
 };
 
-extern char str_empty_11[];    // str_empty_11
 
 struct HasKeywordFunctor
 {
@@ -307,7 +306,7 @@ BSContainer::ForEachResult lambda_95f940ff4680e8a1e5c3d56585f46a6c::operator()(c
         if (bok)
         {
             if (arOut.sLen != 0)
-                arOut += str_empty_11;
+                arOut += " ";
             arOut += ptext;
             bvalidName = true;
         }

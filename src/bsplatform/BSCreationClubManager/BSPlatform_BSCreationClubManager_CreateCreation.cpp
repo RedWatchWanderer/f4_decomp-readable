@@ -21,7 +21,6 @@ public:
 };
 
 // the empty string
-extern const char str_empty[];
 
 namespace BSPlatform
 {
@@ -172,7 +171,7 @@ namespace BSPlatform
 BSPlatform::BNetResult BSPlatform::BSCreationClubManager::CreateCreation(const BSPlatform::BSCreation& arCreation, BSStringT<char, -1, DynamicMemoryManagementPol>& arContentIdOut)
 {
     BNetResult eresult = static_cast<BNetResult>(4);
-    arContentIdOut.Set(str_empty);
+    arContentIdOut.Set("");
     if (pParent && pParent->bFlag0A && pAccountManager && pAccountManager->IsLoggedIn(true))
     {
         const uint64_t uirequestId = CreateCreationAsync(arCreation, CreateCreationLambda(eresult, arContentIdOut));

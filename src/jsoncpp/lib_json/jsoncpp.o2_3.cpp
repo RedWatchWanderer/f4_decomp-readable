@@ -868,9 +868,6 @@ namespace Json
 
 // @f4 0x14149f740  jsoncpp/src/lib_json/jsoncpp.cpp:2597
 namespace ns_Json_Value_CommentInfo_setComment {
-extern const wchar_t str_src_lib_json_jsoncpp_cpp[];
-extern const wchar_t str_text_0[];
-extern const wchar_t str_false_oss_str_c_str[];
 char* Json_duplicateStringValue(const char*, size_t);
 namespace Json {
 class Value {
@@ -887,11 +884,11 @@ void Value::CommentInfo::setComment(const char* text, size_t len) {
         comment_ = 0;
     }
     if (!text)
-        _wassert(str_text_0, str_src_lib_json_jsoncpp_cpp, 2602);
+        _wassert(L"text != 0", L"src\\lib_json\\jsoncpp.cpp", 2602);
     if (!(text[0] == '\0' || text[0] == '/')) {
         std::ostringstream oss;
         oss << "in Json::Value::setComment(): Comments must start with /";
-        _wassert(str_false_oss_str_c_str, str_src_lib_json_jsoncpp_cpp, 2605);
+        _wassert(L"false && oss.str().c_str()", L"src\\lib_json\\jsoncpp.cpp", 2605);
         abort();
     }
     comment_ = Json_duplicateStringValue(text, len);
@@ -1006,7 +1003,6 @@ namespace ns_Json_Value_size {
 // src: PC_PDB_2019 0x14149fe80
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::size)
 
-extern wchar_t str_src_lib_json_jsoncpp_cpp[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -1038,7 +1034,6 @@ private:
   unsigned long long start_;
   unsigned long long limit_;
 };
-extern wchar_t str_false_2[];
 unsigned int Value::size() const {
   switch (type_) {
   case nullValue:
@@ -1058,7 +1053,7 @@ unsigned int Value::size() const {
   case objectValue:
     return unsigned int(value_.map_->size());
   }
-  if (!(false)) imp_wassert(str_false_2, str_src_lib_json_jsoncpp_cpp, 3259);
+  if (!(false)) imp_wassert(L"false", L"src\\lib_json\\jsoncpp.cpp", 3259);
   return 0;
 }
 }

@@ -20,8 +20,6 @@ extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkg
 
 
 extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
-extern const char str_No_mass_properties_available[];
-extern const char str_hkgpConvexHull_buildMassProperties_need[];
 
 struct hkgpConvexHullImpl
 {
@@ -47,7 +45,7 @@ hkVector4f hkgpConvexHull::getMajorPlane() const
     if (!data->m_hasMassProperties) {
         hkErrStream* const stream = reinterpret_cast<hkErrStream*>(inertia.phase);
         new (stream) hkErrStream(inertia.message, sizeof(inertia.message));
-        *stream << str_No_mass_properties_available << data->m_uid << str_hkgpConvexHull_buildMassProperties_need;
+        *stream << "No mass properties available (" << data->m_uid << ") hkgpConvexHull::buildMassProperties need to be called before this operation.";
         if (hkError::messageError(0x79f9d887, inertia.message, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 366)) {
             __debugbreak();
         }

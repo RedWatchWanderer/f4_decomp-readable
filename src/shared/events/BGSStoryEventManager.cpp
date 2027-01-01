@@ -63,7 +63,6 @@ BGSRegisteredStoryEvent* BGSRegisteredStoryEvent_ctor(BGSRegisteredStoryEvent* s
 
 // @f4 0x1407ecf50  shared/events/BGSStoryEventManager.cpp:43
 namespace ns_BGSRegisteredStoryEvent_QName {
-extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x10, or "".
 struct BGSRegisteredStoryEvent
@@ -76,7 +75,7 @@ struct BGSRegisteredStoryEvent
 
 const char* BGSRegisteredStoryEvent::BGSRegisteredStoryEvent_QName() const
 {
-    return Name_pString ? Name_pString : str_empty;
+    return Name_pString ? Name_pString : "";
 }
 }   // namespace ns_BGSRegisteredStoryEvent_QName
 
@@ -132,7 +131,6 @@ namespace ns_BGSStoryEventManager_RegisterEvent {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 // src: reasoned name for the empty name fallback.
-extern "C" const char str_empty[];
 
 namespace BSCRC32 {
     // src: PC_PDB_2019 0x141b107a0
@@ -303,7 +301,7 @@ unsigned int BGSStoryEventManager::RegisterEvent(const char* apName, const char*
 
     if (entry) {
         entry->eventID = event.eventID;
-        const char* name = nameBuffer ? nameBuffer : str_empty;
+        const char* name = nameBuffer ? nameBuffer : "";
         entry->memberArray = event.memberArray;
         entry->eventName.Initialize(name);
         entry->immediate = event.immediate;
@@ -557,7 +555,6 @@ void* BGSStoryEventManager_GetEventMemberArray_Array::BGSStoryEventManager_GetEv
 }
 
 // @f4 0x1407ed570  shared/events/BGSStoryEventManager.cpp:296
-extern const char str_empty_14[];
 
 struct Parts
 {
@@ -576,7 +573,7 @@ void BGSStoryEventManager_BuildDisplayStringForEvent(void* self, char* apBuffer,
         if (parts.text[I][0])
         {
             if (I)
-                strcat_s(apBuffer, auiBufSize, str_empty_14);
+                strcat_s(apBuffer, auiBufSize, ",");
             strcat_s(apBuffer, auiBufSize, parts.text[I]);
         }
     }
@@ -971,14 +968,13 @@ void BSTArray_ConstructItems_BGSStoryEventManager(TableHeader* table, uint32_t f
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
-extern unsigned char str_empty[];
 
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager(uint64_t self, uint64_t arString)
 {
     *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arString);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(str_empty), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(""), 0);
     return self;
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager
@@ -1020,7 +1016,6 @@ void BSTArrayHeapAllocator_ctor(void* allocator);
 
 
 // The empty string.  src: reasoned (.rdata)
-extern const char str_empty[];
 
 // A string that owns its characters.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSStringT {
@@ -1033,7 +1028,7 @@ public:
         return *this;
     }
 
-    const char* c_str() const { return data ? data : str_empty; }
+    const char* c_str() const { return data ? data : ""; }
 
     // BSStringT<char,-1,DynamicMemoryManagementPol>::Set  // src: modding community (Buffout 4 PDB)
     void BSStringT_char_1_DynamicMemoryManagementPol_Set(const char* text, uint64_t length);

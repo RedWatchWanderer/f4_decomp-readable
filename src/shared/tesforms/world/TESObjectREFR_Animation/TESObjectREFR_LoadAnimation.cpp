@@ -19,7 +19,6 @@
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
-extern const char str_empty[];
 
 class MemoryManager {
 public:
@@ -71,7 +70,7 @@ public:
     bool Set(const T* apString, size_t auiMaxLength);
 
     uint32_t GetLength() const { return sLen == 0xFFFF ? (uint32_t)strlen(pString) : sLen; }
-    const T* c_str() const { return pString ? pString : str_empty; }
+    const T* c_str() const { return pString ? pString : ""; }
 
     T aBuffer[N];
     T* pString;

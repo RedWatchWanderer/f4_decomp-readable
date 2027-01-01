@@ -811,7 +811,6 @@ extern int bnet_Logger_s_maxDetail;
 void bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(int level, const wchar_t* format, ...);
 
 // L"Reading file: %ls"
-extern const wchar_t str_Reading_file_ls[];
 
 // Wide-character buffer with its storage range.
 struct WideBuffer
@@ -986,7 +985,7 @@ void HttpFileRequest::bnet_FileDownloader_Read()
         return;
     }
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 2 && bnet_Logger_s_maxDetail >= 1)
-        bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(2, str_Reading_file_ls, GetPath());
+        bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(2, L"Reading file: %ls", GetPath());
     if (!WinHttpQueryDataAvailable(request, 0))
         SetError(GetLastError());
 }

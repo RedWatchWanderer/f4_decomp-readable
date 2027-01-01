@@ -333,16 +333,14 @@ void NiLightColorController_dtor(NiLightColorController* apThis)
 }   // namespace ns_NiLightColorController_dtor
 
 // @f4 0x141c3c610  gamebryo/corelibs/nianimation/NiLightColorController.cpp:120
-extern unsigned char str_Ambient[];
-extern unsigned char str_Diffuse[];
 
 uint64_t NiLightColorController_GetCtlrID(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x50);
     if ((value1 & 1) != 0) {
-        return reinterpret_cast<uintptr_t>(str_Ambient);
+        return reinterpret_cast<uintptr_t>("Ambient");
     }
-    return reinterpret_cast<uintptr_t>(str_Diffuse);
+    return reinterpret_cast<uintptr_t>("Diffuse");
 }
 
 // @f4 0x141c3c630  gamebryo/corelibs/nianimation/NiLightColorController.cpp:38

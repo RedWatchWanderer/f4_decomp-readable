@@ -504,8 +504,6 @@ const char* nameFromType(Node* node);
 void hkOstream_printf(void* buffer, const char* format, ...);
 void Context_writeValue_hkDataArray_Value(Context* context, ItemRef* item, void* buffer);
 
-extern const char str_s_8[];
-extern const char str_empty_11[];
 
 void Context_writeArray(Context* context, Wrapper* wrapper, void* buffer)
 {
@@ -521,7 +519,7 @@ void Context_writeArray(Context* context, Wrapper* wrapper, void* buffer)
     {
         if (--countdown == 0)
         {
-            hkOstream_printf(buffer, str_s_8, context->unk00);
+            hkOstream_printf(buffer, "\n%s", context->unk00);
             countdown = interval;
         }
         if (name)
@@ -542,7 +540,7 @@ void Context_writeArray(Context* context, Wrapper* wrapper, void* buffer)
         {
             ItemRef item = { wrapper->container, static_cast<uint32_t>(index) };
             Context_writeValue_hkDataArray_Value(context, &item, buffer);
-            hkOstream_printf(buffer, str_empty_11);
+            hkOstream_printf(buffer, " ");
         }
     }
 }

@@ -194,7 +194,6 @@ struct InheritVelocityModifier;
 
 extern "C" {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty;
 extern char atexit_BSFixedString_QEmptyString_empty;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -236,7 +235,7 @@ InheritVelocityModifier* BSPSysInheritVelocityModifier_ctor(InheritVelocityModif
     uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     if ((flags & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
     NiPSysModifier_ctor_BSFixedString(self, &BSFixedString_QEmptyString_empty, 1000);

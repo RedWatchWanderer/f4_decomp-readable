@@ -1484,7 +1484,6 @@ namespace ns_AttachModAndIndex {
 // addr: 0x14003dde0
 // src: reasoned
 
-extern const char str_u[];
 extern int FormatTextBuffer(char* dest, uint64_t cap, const char* fmt, ...);
 extern uint32_t BGSMod_Attachment_Mod_Attach3D_LoadData(void* owner, void* arg, const char* text);
 
@@ -1495,7 +1494,7 @@ uint32_t AttachModAndIndex(void* apMod, uint8_t aucIndex, void* arData)
         const char* psuffix = 0;
         if (aucIndex) {
             char suffixA[8];
-            FormatTextBuffer(suffixA, ret + 8, str_u, static_cast<uint32_t>(aucIndex));
+            FormatTextBuffer(suffixA, ret + 8, "%u", static_cast<uint32_t>(aucIndex));
             psuffix = suffixA;
         }
         ret = BGSMod_Attachment_Mod_Attach3D_LoadData(apMod, arData, psuffix);
@@ -1703,7 +1702,6 @@ int BGSObjectInstanceExtra_lambda_cc48fccd_operator_call(void*** pp, void* apMod
 // @f4 0x14003e170  shared/extradata/BGSObjectInstanceExtra.cpp:434
 namespace ns_BGSObjectInstanceExtra_lambda_66d0205d_operator_call {
 int FormatTextBuffer(char* buf, uint64_t size, const char* fmt, ...);
-extern char str_u[];
 extern "C" int BGSMod_Attachment_Mod_Attach3D_LoadData(void* p, void* q, char* text);
 
 struct Self { int* counter; void* field8; };
@@ -1720,7 +1718,7 @@ int BGSObjectInstanceExtra_lambda_66d0205d_operator_call(Self* self, void* arMod
         char* text = 0;
         if (flag)
         {
-            FormatTextBuffer(buf, 8, str_u, flag);
+            FormatTextBuffer(buf, 8, "%u", flag);
             text = buf;
         }
         loadData = BGSMod_Attachment_Mod_Attach3D_LoadData(arMod, f8, text);
@@ -5908,7 +5906,6 @@ struct TableOwner {
     RecordTable* table;
 };
 
-extern "C" char str_u[];
 void* TESForm_GetFormByNumericID(uint32_t);
 extern "C" int BGSMod_Attachment_Mod_Attach3D_LoadData(FormRecord* record, void* value, void* text);
 
@@ -5967,7 +5964,7 @@ processEntries:
         if (textIndex != 0)
         {
             char buffer[8];
-            FormatTextBuffer(buffer, 8, str_u, textIndex);
+            FormatTextBuffer(buffer, 8, "%u", textIndex);
             text = buffer;
         }
         int result = BGSMod_Attachment_Mod_Attach3D_LoadData(record, value, text);

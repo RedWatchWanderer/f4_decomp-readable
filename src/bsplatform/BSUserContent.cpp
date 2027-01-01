@@ -106,15 +106,14 @@ void ReleaseNote::SetReleaseNote(const UgcReleaseNote* arReleaseNote)
 namespace ns_BSPlatform_BSUserContent_ReleaseNote_Clear {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
-extern unsigned char str_empty[];
 
 uint64_t BSPlatform_BSUserContent_ReleaseNote_Clear(uint64_t self)
 {
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, reinterpret_cast<uintptr_t>(str_empty), 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x10, reinterpret_cast<uintptr_t>(str_empty), 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x20, reinterpret_cast<uintptr_t>(str_empty), 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x30, reinterpret_cast<uintptr_t>(str_empty), 0);
-    const uint64_t callResult5 = BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x40, reinterpret_cast<uintptr_t>(str_empty), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, reinterpret_cast<uintptr_t>(""), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x10, reinterpret_cast<uintptr_t>(""), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x20, reinterpret_cast<uintptr_t>(""), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x30, reinterpret_cast<uintptr_t>(""), 0);
+    const uint64_t callResult5 = BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x40, reinterpret_cast<uintptr_t>(""), 0);
     *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
     return callResult5;
 }
@@ -125,7 +124,6 @@ namespace ns_BSPlatform_BSUserContent_ctor_bnet {
 struct Content;
 struct BSPlatform_BSUserContent_ctor_bnet;
 
-extern const char str_empty[];
 
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, const char*, uint64_t);
 void BSTArrayHeapAllocator_ctor(void*);
@@ -139,7 +137,7 @@ struct Text
 
     Text() : data(0), sizeInfo(0)
     {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(this, str_empty, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(this, "", 0);
     }
 
     ~Text();
@@ -154,7 +152,7 @@ struct Detail
 
     Detail() : data(0), sizeInfo(0)
     {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(this, str_empty, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(this, "", 0);
         value = 0;
     }
 
@@ -285,7 +283,6 @@ bool BSPlatform_BSUserContent_IsDownloadable(ContentInfo* info)
 namespace ns_BSPlatform_BSUserContent_SetContentIdString {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, uint32_t flags);
 extern "C" void* imp_strtoi64;
-extern "C" char str_empty;
 
 struct BSUserContent {
     uint8_t unk00[0x48];
@@ -302,7 +299,7 @@ extern "C" void BSPlatform_BSUserContent_SetContentIdString(BSUserContent* self,
             reinterpret_cast<StrToI64Fn>(imp_strtoi64)(apContentId, nullptr, 10));
         return;
     }
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk48, &str_empty, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk48, "", 0);
     self->unk58 = 0;
 }
 }   // namespace ns_BSPlatform_BSUserContent_SetContentIdString
@@ -477,7 +474,6 @@ void BSPlatform_BSUserContent_ClearPlatforms(char* object)
 
 // @f4 0x14256d400  bsplatform/BSUserContent.cpp:286
 namespace ns_BSPlatform_BSUserContent_AddCategory {
-extern const char str_empty[];      // empty string
 
 struct Entry
 {
@@ -1065,7 +1061,6 @@ void BSPlatform_BSUserContent_ClearRequiredDLC(char* object)
 
 // @f4 0x14256d9c0  bsplatform/BSUserContent.cpp:129
 namespace ns_BSPlatform_BSUserContent_GetDetailedImageURL {
-extern const char str_empty[];  // an empty string
 
 struct Entry {
     const char* name;
@@ -1077,7 +1072,7 @@ struct Entry {
 // index past the count at +0xD8.
 const char* BSPlatform_BSUserContent_GetDetailedImageURL(char* object, uint32_t auiImage)
 {
-    const char* name = str_empty;
+    const char* name = "";
     if (auiImage < *reinterpret_cast<uint32_t*>(object + 0xD8)) {
         const char* entry = (*reinterpret_cast<Entry**>(object + 0xC8))[auiImage].name;
         if (entry) {
@@ -1185,7 +1180,6 @@ const char* NamedTable::BSPlatform_BSUserContent_GetReleaseNoteDescription(uint3
 
 // @f4 0x14256da60  bsplatform/BSUserContent.cpp:180
 namespace ns_BSPlatform_BSUserContent_GetReleaseNoteVersion {
-extern const char str_empty[];  // an empty string
 
 struct Entry {
     void* key;
@@ -1198,7 +1192,7 @@ struct Entry {
 // name or an index past the count at +0x150.
 const char* BSPlatform_BSUserContent_GetReleaseNoteVersion(char* object, uint32_t auiReleaseNote)
 {
-    const char* name = str_empty;
+    const char* name = "";
     if (auiReleaseNote < *reinterpret_cast<uint32_t*>(object + 0x150)) {
         const char* entry = (*reinterpret_cast<Entry**>(object + 0x140))[auiReleaseNote].name;
         if (entry) {
@@ -1211,7 +1205,6 @@ const char* BSPlatform_BSUserContent_GetReleaseNoteVersion(char* object, uint32_
 
 // @f4 0x14256da90  bsplatform/BSUserContent.cpp:197
 namespace ns_BSPlatform_BSUserContent_GetReleaseNotePublishedDate {
-extern const char str_empty[];  // an empty string
 
 struct Entry {
     void* key;
@@ -1226,7 +1219,7 @@ struct Entry {
 // label or an index past the count at +0x150.
 const char* BSPlatform_BSUserContent_GetReleaseNotePublishedDate(char* object, uint32_t auiReleaseNote)
 {
-    const char* label = str_empty;
+    const char* label = "";
     if (auiReleaseNote < *reinterpret_cast<uint32_t*>(object + 0x150)) {
         const char* entry = (*reinterpret_cast<Entry**>(object + 0x140))[auiReleaseNote].label;
         if (entry) {
@@ -1239,7 +1232,6 @@ const char* BSPlatform_BSUserContent_GetReleaseNotePublishedDate(char* object, u
 
 // @f4 0x14256dac0  bsplatform/BSUserContent.cpp:214
 namespace ns_BSPlatform_BSUserContent_GetReleaseNoteUpdatedDate {
-extern const char str_empty[];  // an empty string
 
 struct Entry {
     void* key;
@@ -1256,7 +1248,7 @@ struct Entry {
 // or an index past the count at +0x150.
 const char* BSPlatform_BSUserContent_GetReleaseNoteUpdatedDate(char* object, uint32_t auiReleaseNote)
 {
-    const char* text = str_empty;
+    const char* text = "";
     if (auiReleaseNote < *reinterpret_cast<uint32_t*>(object + 0x150)) {
         const char* entry = (*reinterpret_cast<Entry**>(object + 0x140))[auiReleaseNote].text;
         if (entry) {
@@ -1272,7 +1264,6 @@ const char* BSPlatform_BSUserContent_GetReleaseNoteUpdatedDate(char* object, uin
 namespace ns_BSPlatform_BSUserContent_SetContent {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern const char str_empty[];
 template<class Char, int Max, class Policy> class BSStringT {
 public:
     Char* pString;
@@ -1420,11 +1411,11 @@ public:
         BSString sDescription, sVersionName, sPublished, sUpdated, sId;
         int iVersion;
         ReleaseNote() {
-            sDescription.Set(str_empty);
-            sVersionName.Set(str_empty);
-            sPublished.Set(str_empty);
-            sUpdated.Set(str_empty);
-            sId.Set(str_empty);
+            sDescription.Set("");
+            sVersionName.Set("");
+            sPublished.Set("");
+            sUpdated.Set("");
+            sId.Set("");
             iVersion = 0;
         }
     };
@@ -1463,7 +1454,7 @@ void BSUserContent::SetContent(const bnet::UgcContent& arContent) {
     sAuthorName.Set(arContent.m_username.c_str());
     sAuthorId.Set(arContent.m_authorId.c_str());
     sContentId.Set(arContent.m_contentId.c_str());
-    iContentId = int(_strtoi64(sContentId.pString ? sContentId.pString : str_empty, 0, 10));
+    iContentId = int(_strtoi64(sContentId.pString ? sContentId.pString : "", 0, 10));
     iEntitlementId = arContent.m_entitlementId;
     bIsPublished = arContent.m_isPublished;
     bIsPublic = arContent.m_isPublic;
@@ -1550,7 +1541,6 @@ extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void *, const char *
 extern void operator_delete_array(void *) throw();
 extern void BSPlatform_BSUserContent_ClearCategories(void *);
 extern void BSPlatform_BSUserContent_ClearRequiredMods(void *);
-extern const char str_empty[];
 
 template <class Char, int MaxLength> class DynamicMemoryManagementPol {};
 template <class Char, int MaxLength, template <class, int> class Policy>
@@ -1558,7 +1548,7 @@ class BSStringT : public Policy<Char, MaxLength> {
 public:
   char *pString;
   unsigned short sLen, sMaxLen;
-  void clear() { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, str_empty, 0); }
+  void clear() { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, "", 0); }
   ~BSStringT() {
     if (pString) {
       operator_delete_array(pString);
@@ -1691,7 +1681,6 @@ void BSUserContent::Clear() {
 
 // @f4 0x14256e550  bsplatform/BSUserContent.cpp:629
 namespace ns_BSPlatform_BSUserContent_operator_assign {
-extern unsigned char str_empty[];
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, const void*, uint64_t);
 bool BSTArray_CopyTo_BNetImage(const void*, void*);
 bool BSTArray_CopyTo_BNetPlatform(const void*, void*);
@@ -1707,7 +1696,7 @@ struct BSString
 
     const char* c_str() const
     {
-        return data ? data : (const char*)str_empty;
+        return data ? data : "";
     }
 
     BSString& operator=(const BSString& rhs)
@@ -1805,12 +1794,6 @@ BSUserContent& BSUserContent::BSPlatform_BSUserContent_operator_assign(const BSU
 // @f4 0x14256e790  bsplatform/BSUserContent.cpp:715
 __declspec(dllimport) int __cdecl _stricmp(const char *s1, const char *s2);
 
-extern const char str_automatron[];  // "automatron"
-extern const char str_wasteland_workshop[];  // "wasteland_workshop"
-extern const char str_far_harbor[];  // "far_harbor"
-extern const char str_contraptions[];  // "contraptions"
-extern const char str_vault_tec[];  // "vault-tec"
-extern const char str_nuka_world[];  // "nuka-world"
 
 struct BSUserContent;  // src: PDB 1.10.155
 
@@ -1819,17 +1802,17 @@ unsigned int __fastcall BSPlatform_BSUserContent_ConvertDLC(BSUserContent *restr
     unsigned int eresult = 0;
     if (apDLC != nullptr && *apDLC != 0)
     {
-        if (_stricmp(apDLC, str_automatron) == 0)
+        if (_stricmp(apDLC, "automatron") == 0)
             return 1;
-        if (_stricmp(apDLC, str_wasteland_workshop) == 0)
+        if (_stricmp(apDLC, "wasteland_workshop") == 0)
             return 2;
-        if (_stricmp(apDLC, str_far_harbor) == 0)
+        if (_stricmp(apDLC, "far_harbor") == 0)
             return 3;
-        if (_stricmp(apDLC, str_contraptions) == 0)
+        if (_stricmp(apDLC, "contraptions") == 0)
             return 4;
-        if (_stricmp(apDLC, str_vault_tec) == 0)
+        if (_stricmp(apDLC, "vault-tec") == 0)
             return 5;
-        if (_stricmp(apDLC, str_nuka_world) == 0)
+        if (_stricmp(apDLC, "nuka-world") == 0)
             eresult = 6;
     }
     return eresult;
@@ -1837,7 +1820,6 @@ unsigned int __fastcall BSPlatform_BSUserContent_ConvertDLC(BSUserContent *restr
 
 // @f4 0x14256ec00  bsplatform/BSUserContent.cpp:817
 namespace ns_BSPlatform_BSCreation_GetDetailedImageURL {
-extern const char str_empty[];  // an empty string
 
 struct Entry {
     const char* name;
@@ -1849,7 +1831,7 @@ struct Entry {
 // index past the count at +0x70.
 const char* BSPlatform_BSCreation_GetDetailedImageURL(char* object, uint32_t auiImage)
 {
-    const char* name = str_empty;
+    const char* name = "";
     if (auiImage < *reinterpret_cast<uint32_t*>(object + 0x70)) {
         const char* entry = (*reinterpret_cast<Entry**>(object + 0x60))[auiImage].name;
         if (entry) {
@@ -1880,7 +1862,6 @@ void* BSPlatform_BSCreation_GetDetailedImageSize(char* object, uint32_t auiImage
 
 // @f4 0x14256ec50  bsplatform/BSUserContent.cpp:850
 namespace ns_BSPlatform_BSCreation_AddCategory {
-extern const char str_empty[];      // empty string
 
 struct Entry
 {
@@ -2119,7 +2100,6 @@ bool BSPlatform_BSCreation_IsDownloadable(Unknown* object)
 namespace ns_BSPlatform_BSCreation_SetCreation {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern const char str_empty[];
 template <class Char, int Max, class Policy> class BSStringT {
 public:
   Char *pString;
@@ -2272,7 +2252,7 @@ void BSCreation::SetCreation(const bnet::UgcContent &arContent) {
   sTitle.Set(arContent.m_name.c_str());
   sDescription.Set(arContent.m_description.c_str());
   sAuthorName.Set(arContent.m_username.c_str());
-  sAuthorEmail.Set(str_empty);
+  sAuthorEmail.Set("");
   if (arContent.m_urlPreview.m_length) {
     PreviewImage.sImageURL.Set(arContent.m_urlPreview.c_str());
     PreviewImage.uiImageSize = arContent.m_previewSize;
@@ -2288,7 +2268,7 @@ void BSCreation::SetCreation(const bnet::UgcContent &arContent) {
     sContentId.Set(id);
     iContentId = int(_strtoi64(id, 0, 10));
   } else {
-    sContentId.Set(str_empty);
+    sContentId.Set("");
     iContentId = 0;
   }
   iEntitlementId = entitlementId;
@@ -2331,7 +2311,6 @@ void BSCreation::SetCreation(const bnet::UgcContent &arContent) {
 namespace ns_BSPlatform_BSCreation_Clear {
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void *, const char *, size_t);
 extern void operator_delete_array(void *) throw();
-extern const char str_empty[];
 
 template <class Char, int MaxLength> class DynamicMemoryManagementPol {};
 template <class Char, int MaxLength, template <class, int> class Policy>
@@ -2339,7 +2318,7 @@ class BSStringT : public Policy<Char, MaxLength> {
 public:
   char *pString;
   unsigned short sLen, sMaxLen;
-  void clear() { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, str_empty, 0); }
+  void clear() { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, "", 0); }
   ~BSStringT() {
     if (pString) {
       operator_delete_array(pString);
@@ -2570,7 +2549,6 @@ namespace BSPlatform
 
 // @f4 0x14256f6c0  bsplatform/BSUserContent.cpp:1128
 namespace ns_BSPlatform_BSSearchParams_AddCategory {
-extern const char str_empty[];      // empty string
 
 struct Entry
 {
@@ -2703,15 +2681,14 @@ void BSSearchParams::ClearCategories()
 namespace ns_BSPlatform_BSSearchParams_Clear {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* name, uint32_t flags);
 extern "C" void BSPlatform_BSSearchParams_ClearCategories(void* self);
-extern "C" const char str_empty;
 
 extern "C" void BSPlatform_BSSearchParams_Clear(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     *reinterpret_cast<uint64_t*>(p) = 0;
     *reinterpret_cast<uint32_t*>(p + 8) = 0;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(p + 0x10, &str_empty, 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(p + 0x20, &str_empty, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(p + 0x10, "", 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(p + 0x20, "", 0);
     BSPlatform_BSSearchParams_ClearCategories(p);
 }
 }   // namespace ns_BSPlatform_BSSearchParams_Clear
@@ -3448,12 +3425,11 @@ void BSTArrayHeapAllocator_ctor(void* allocator);
 
 
 // The empty string.  src: reasoned (.rdata)
-extern const char str_empty[];
 
 // A string that owns its characters.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSStringT {
 public:
-    BSStringT() : data(0), length(0), capacity(0) { BSStringT_char_1_DynamicMemoryManagementPol_Set(str_empty, 0); }
+    BSStringT() : data(0), length(0), capacity(0) { BSStringT_char_1_DynamicMemoryManagementPol_Set("", 0); }
 
     // BSStringT<char,-1,DynamicMemoryManagementPol>::Set  // src: modding community (Buffout 4 PDB)
     void BSStringT_char_1_DynamicMemoryManagementPol_Set(const char* text, uint64_t length);
@@ -3522,7 +3498,6 @@ ReleaseNote::ReleaseNote(const bnet::UgcReleaseNote& arReleaseNote) {
 // @f4 0x1425703a0
 namespace ns_BSPlatform_BNetImage_operator_assign {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, void* str, uint32_t flags);
-extern "C" char str_empty;
 
 struct Cls {
     void* unk00;
@@ -3533,7 +3508,7 @@ struct Cls {
 extern "C" Cls* BSPlatform_BNetImage_operator_assign(Cls* self, Cls* src)
 {
     void* str = src->unk00;
-    void* p = str != nullptr ? str : &str_empty;
+    void* p = str != nullptr ? str : "";
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self, p, 0);
     self->unk10 = src->unk10;
     return self;
@@ -3543,20 +3518,19 @@ extern "C" Cls* BSPlatform_BNetImage_operator_assign(Cls* self, Cls* src)
 // @f4 0x1425703e0
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
-extern unsigned char str_empty[];
 
 uint64_t BSPlatform_BSUserContent_ReleaseNote_operator_assign(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x10, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(str_empty), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x10, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x20, (value5 != 0) ? value5 : reinterpret_cast<uintptr_t>(str_empty), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x20, (value5 != 0) ? value5 : reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x30, (value7 != 0) ? value7 : reinterpret_cast<uintptr_t>(str_empty), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x30, (value7 != 0) ? value7 : reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg2 + 0x40);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x40, (value9 != 0) ? value9 : reinterpret_cast<uintptr_t>(str_empty), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x40, (value9 != 0) ? value9 : reinterpret_cast<uintptr_t>(""), 0);
     const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg2 + 0x50);
     *reinterpret_cast<uint32_t*>(arg1 + 0x50) = value11;
     return arg1;
@@ -3683,12 +3657,11 @@ struct BNetImage
     void Clear();
 };
 
-extern char str_empty[];
 unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(BNetImage*, void*, unsigned int);
 
 void BNetImage::Clear()
 {
-	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(this, str_empty, 0);
+	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(this, "", 0);
 	unsigned __int64 v0 = set;
 	u10 = 0;
 }
@@ -3961,8 +3934,6 @@ bnet::VCCS::Currency::Info const* bnet::VCCS::Price::GetCurrencyInfo() const
 namespace ns_bnet_detail_Optional_bnet_VCCS_Currency_Info_GetData {
 extern "C" bool bnet_impl_OnAssertFail(const char* a, const char* b, void* c, uint32_t d);
 extern "C" char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
-extern "C" char str_Optional_did_not_have_valid_data_check_H;
-extern "C" char str_Optional_did_not_have_valid_data_fix_the;
 
 struct Cls {
     uint8_t unk00[0xd8];
@@ -3972,12 +3943,12 @@ struct Cls {
 extern "C" Cls* bnet_detail_Optional_bnet_VCCS_Currency_Info_GetData(Cls* self)
 {
     if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", &str_Optional_did_not_have_valid_data_check_H, &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0xc0)) {
+        if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, check HasData()", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0xc0)) {
             __debugbreak();
         }
     }
     if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", &str_Optional_did_not_have_valid_data_fix_the, &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
+        if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
             __debugbreak();
         }
     }
@@ -4185,7 +4156,6 @@ const Price* GetPrice(const ArrayView<Price>& priceArray, const char* externalCu
 namespace ns_bnet_detail_Optional_bnet_VCCS_Currency_Info_GetRefData_BSUserContent {
 extern "C" bool bnet_impl_OnAssertFail(const char* a, const char* b, void* c, uint32_t d);
 extern "C" char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
-extern "C" char str_Optional_did_not_have_valid_data_fix_the;
 
 struct Cls {
     uint8_t unk00[0xD8];
@@ -4195,7 +4165,7 @@ struct Cls {
 extern "C" Cls* bnet_detail_Optional_bnet_VCCS_Currency_Info_GetRefData_BSUserContent(Cls* self)
 {
     if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", &str_Optional_did_not_have_valid_data_fix_the, &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
+        if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
             __debugbreak();
         }
     }

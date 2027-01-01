@@ -217,7 +217,6 @@ struct WmiQuery
 
 extern const GUID CLSID_WbemLocator;
 extern const GUID IID_IWbemLocator;
-extern const wchar_t str_ROOT_CIMV2[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* memory);
 
 wchar_t* bnet_Fingerprint_allocateBSTR(WmiQuery* query, const wchar_t* text);
@@ -227,7 +226,7 @@ unsigned char bnet_Fingerprint_connectWMI(WmiQuery* query)
     if (CoCreateInstance(CLSID_WbemLocator, 0, 1, IID_IWbemLocator, (void**)&query->locator) < 0 || !query->locator)
         return false;
 
-    wchar_t* path = bnet_Fingerprint_allocateBSTR(query, str_ROOT_CIMV2);
+    wchar_t* path = bnet_Fingerprint_allocateBSTR(query, L"ROOT\\CIMV2");
     long result = query->locator->ConnectServer(path, 0, 0, 0, 0, 0, 0, &query->services);
     bnet_impl_detail_ToValue_ctor_helper_address(path - 2);
     if (result < 0 || !query->services)
@@ -371,29 +370,6 @@ namespace bnet
 
 // @f4 0x142649420
 namespace ns_bnet_Fingerprint_queryWMIValues {
-extern uint8_t str_Win32_Processor;
-extern uint8_t str_UniqueID;
-extern uint8_t str_ProcessorID;
-extern uint8_t str_Name_2;
-extern uint8_t str_Manufacturer;
-extern uint8_t str_MaxClockSpeed;
-extern uint8_t str_Win32_BIOS;
-extern uint8_t str_SMBIOSBIOSVersion;
-extern uint8_t str_IdentificationCode;
-extern uint8_t str_SerialNumber;
-extern uint8_t str_ReleaseDate;
-extern uint8_t str_Version;
-extern uint8_t str_Win32_DiskDrive;
-extern uint8_t str_Model;
-extern uint8_t str_Signature;
-extern uint8_t str_TotalHeads;
-extern uint8_t str_Win32_BaseBoard;
-extern uint8_t str_Win32_VideoController;
-extern uint8_t str_VideoProcessor;
-extern uint8_t str_AdapterDACType;
-extern uint8_t str_Caption;
-extern uint8_t str_AdapterRAM;
-extern uint8_t str_AdapterCompatibility;
 
 bool bnet_Fingerprint_handleWMIQueryResult(void* object, void* first, void* second);
 
@@ -406,31 +382,31 @@ struct Object
 bool bnet_Fingerprint_queryWMIValues(void* object)
 {
     Object entries[25] = {
-        { &str_Win32_Processor, &str_UniqueID },
-        { &str_Win32_Processor, &str_ProcessorID },
-        { &str_Win32_Processor, &str_Name_2 },
-        { &str_Win32_Processor, &str_Manufacturer },
-        { &str_Win32_Processor, &str_MaxClockSpeed },
-        { &str_Win32_BIOS, &str_Manufacturer },
-        { &str_Win32_BIOS, &str_SMBIOSBIOSVersion },
-        { &str_Win32_BIOS, &str_IdentificationCode },
-        { &str_Win32_BIOS, &str_SerialNumber },
-        { &str_Win32_BIOS, &str_ReleaseDate },
-        { &str_Win32_BIOS, &str_Version },
-        { &str_Win32_DiskDrive, &str_Model },
-        { &str_Win32_DiskDrive, &str_Manufacturer },
-        { &str_Win32_DiskDrive, &str_Signature },
-        { &str_Win32_DiskDrive, &str_TotalHeads },
-        { &str_Win32_BaseBoard, &str_Model },
-        { &str_Win32_BaseBoard, &str_Manufacturer },
-        { &str_Win32_BaseBoard, &str_Name_2 },
-        { &str_Win32_BaseBoard, &str_SerialNumber },
-        { &str_Win32_VideoController, &str_VideoProcessor },
-        { &str_Win32_VideoController, &str_Name_2 },
-        { &str_Win32_VideoController, &str_AdapterDACType },
-        { &str_Win32_VideoController, &str_Caption },
-        { &str_Win32_VideoController, &str_AdapterRAM },
-        { &str_Win32_VideoController, &str_AdapterCompatibility },
+        { L"Win32_Processor", L"UniqueID" },
+        { L"Win32_Processor", L"ProcessorID" },
+        { L"Win32_Processor", L"Name" },
+        { L"Win32_Processor", L"Manufacturer" },
+        { L"Win32_Processor", L"MaxClockSpeed" },
+        { L"Win32_BIOS", L"Manufacturer" },
+        { L"Win32_BIOS", L"SMBIOSBIOSVersion" },
+        { L"Win32_BIOS", L"IdentificationCode" },
+        { L"Win32_BIOS", L"SerialNumber" },
+        { L"Win32_BIOS", L"ReleaseDate" },
+        { L"Win32_BIOS", L"Version" },
+        { L"Win32_DiskDrive", L"Model" },
+        { L"Win32_DiskDrive", L"Manufacturer" },
+        { L"Win32_DiskDrive", L"Signature" },
+        { L"Win32_DiskDrive", L"TotalHeads" },
+        { L"Win32_BaseBoard", L"Model" },
+        { L"Win32_BaseBoard", L"Manufacturer" },
+        { L"Win32_BaseBoard", L"Name" },
+        { L"Win32_BaseBoard", L"SerialNumber" },
+        { L"Win32_VideoController", L"VideoProcessor" },
+        { L"Win32_VideoController", L"Name" },
+        { L"Win32_VideoController", L"AdapterDACType" },
+        { L"Win32_VideoController", L"Caption" },
+        { L"Win32_VideoController", L"AdapterRAM" },
+        { L"Win32_VideoController", L"AdapterCompatibility" },
     };
 
     for (uint32_t i = 0; i < 25; ++i)

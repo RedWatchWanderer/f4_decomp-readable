@@ -237,8 +237,6 @@ extern void (*hkMultipleVertexBufferTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkMultipleVertexBufferTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkMultipleVertexBufferTypeInfo_m_vtable;
 extern unsigned __int64 hkMultipleVertexBufferTypeInfo_m_size;
-extern char str_hkMultipleVertexBuffer[];
-extern char str_hkMultipleVertexBuffer_2[];
 void* getVtablehkMultipleVertexBuffer();
 void finishLoadedObjecthkMultipleVertexBuffer();
 void cleanupLoadedObjecthkMultipleVertexBuffer();
@@ -246,8 +244,8 @@ void cleanupLoadedObjecthkMultipleVertexBuffer();
 void init_hkMultipleVertexBufferTypeInfo()
 {
 	void* pResult = getVtablehkMultipleVertexBuffer();
-	hkMultipleVertexBufferTypeInfo = str_hkMultipleVertexBuffer;
-	hkMultipleVertexBufferTypeInfo_m_scopedName = str_hkMultipleVertexBuffer_2;
+	hkMultipleVertexBufferTypeInfo = "hkMultipleVertexBuffer";
+	hkMultipleVertexBufferTypeInfo_m_scopedName = "!hkMultipleVertexBuffer";
 	hkMultipleVertexBufferTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkMultipleVertexBuffer;
 	hkMultipleVertexBufferTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkMultipleVertexBuffer;
 	hkMultipleVertexBufferTypeInfo_m_vtable = pResult;

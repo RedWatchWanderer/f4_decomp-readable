@@ -818,7 +818,6 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(__int64 obj, __int
 
 // @f4 0x14147bcc0  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:229
 namespace ns_BGSGameScriptDistanceEventHandler_lambda_7bc3597f_operator_call {
-extern char str_Object_with_save_ID_0x_016I64X_is_missin_12[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
@@ -827,7 +826,7 @@ void BGSGameScriptDistanceEventHandler_lambda_7bc3597f_operator_call(void* apArg
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
     char sbuffer[1024];
-    FormatTextBuffer(sbuffer, sizeof(sbuffer), str_Object_with_save_ID_0x_016I64X_is_missin_12, v2);
+    FormatTextBuffer(sbuffer, sizeof(sbuffer), "Object with save ID 0x%016I64X is missing, discarding distance event registration", v2);
     BSFixedString_operator_shl(arsError, sbuffer);
 }
 }   // namespace ns_BGSGameScriptDistanceEventHandler_lambda_7bc3597f_operator_call
@@ -3359,7 +3358,6 @@ void BSTArray_DestructItems_DistanceEventData(RefArray* array, uint32_t aiStartI
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_403c2f17_GetErrorMsg {
 extern uint64_t BSFixedString_QEmptyString_empty;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty;
 extern char atexit_BSFixedString_QEmptyString_empty_address;
 
 void BSFixedString_ctor_char(void*, void*);
@@ -3391,7 +3389,7 @@ void Impl::BSScript_Internal_CachedErrorMessageImpl_lambda_403c2f17_GetErrorMsg(
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
@@ -3408,7 +3406,6 @@ void Impl::BSScript_Internal_CachedErrorMessageImpl_lambda_403c2f17_GetErrorMsg(
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -3421,7 +3418,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -3441,8 +3438,6 @@ struct BSFixedString {
 extern "C" {
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
     extern BSFixedString BSFixedString_QEmptyString_empty;
-    extern const char str_empty[];
-    extern const char str_sDistance_Events[];
     void atexit_BSFixedString_QEmptyString_empty();
     int atexit(void (*fn)());
     BSFixedString* BSFixedString_ctor_char(BSFixedString* self, const char* s);
@@ -3456,7 +3451,7 @@ struct BSStringT {
     const char* pData;
     uint32_t size;
     BSStringT() : pData(0), size(0) {}
-    const char* CStr() const { return pData ? pData : str_empty; }
+    const char* CStr() const { return pData ? pData : ""; }
 };
 
 struct CachedErrorMessageImpl {
@@ -3472,14 +3467,14 @@ struct CachedErrorMessageImpl {
 void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cachedMsg == BSFixedString_QEmptyString_empty) {
         const char* s = *pStr;
         {
             BSStringT b;
-            BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_sDistance_Events, s);
+            BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, "%sDistance Events:", s);
             const char* c = b.CStr();
             BSFixedString_operator_shl(const_cast<BSFixedString*>(&cachedMsg), c);
         }
@@ -4333,7 +4328,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDistanceEventHandler(
 
 // @f4 0x142adf000  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDistanceEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptDistanceEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4341,7 +4335,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDistanceEventHandle
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDistanceEventHandler()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptDistanceEventHandler, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptDistanceEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDistanceEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDistanceEventHandler
@@ -4412,7 +4406,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptDistanceEventHandler()
 
 // @f4 0x142adf0f0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDistanceEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptDistanceEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4420,7 +4413,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDistanc
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDistanceEventHandler()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptDistanceEventHandler, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptDistanceEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDistanceEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDistanceEventHandler

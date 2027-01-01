@@ -11,7 +11,6 @@
 namespace ns_hkpConstraintDataUtils_convertToPowered {
 
 
-extern const char str_Cannot_convert_constraint_data_to_a_powe[];
 void hkError_messageWarning(int id, const char* description, const char* file, int line);
 
 
@@ -74,7 +73,7 @@ void hkpConstraintDataUtils::convertToPowered(hkpConstraintData* data, hkpConstr
     {
         char assertBuf[0x200];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << str_Cannot_convert_constraint_data_to_a_powe;
+        ostr << "Cannot convert constraint data to a powered constraint.";
         hkError_messageWarning(0xabba1b34, assertBuf, "Data\\hkpConstraintDataUtils.cpp", 0x42);
         return;
     }
@@ -144,7 +143,6 @@ public:
 };
 extern void hkReferencedObject_addReference(const hkReferencedObject *);
 extern int hkError_messageWarning(int,const char*,const char*,int);
-extern const char str_Unsupported_constraint_type_Cannot_gener[];
 namespace hkpConstraintDataUtils {
 // src: PC_PDB_2019 0x1417bf8c0
 hkpConstraintData *createLimited(const hkpConstraintData *data) {
@@ -178,7 +176,7 @@ hkpConstraintData *createLimited(const hkpConstraintData *data) {
   default: {
     char assertBuf[512];
     hkErrStream ostr(assertBuf,sizeof(assertBuf));
-    ostr << str_Unsupported_constraint_type_Cannot_gener;
+    ostr << "Unsupported constraint type. Cannot generate limits constraints.";
     hkError_messageWarning(0xabbad7da,assertBuf,"Data\\hkpConstraintDataUtils.cpp",123);
     return 0;
   }
@@ -198,9 +196,7 @@ namespace ns_hkpConstraintDataUtils_getConstraintPivots {
 int hkError_messageWarning(int id, const char* description, const char* file, int line);
 
 // a .rdata string with no name in the shared map
-extern const char str_Unsupported_type_of_constraint_in_getCon[];
 // a .rdata string with no name in the shared map
-extern const char str_Data_hkpConstraintDataUtils_cpp[];
 
 // src: PDB 1.10.155 (class, nested structs, enum, members, methods, parameter names, layouts, virtual slots)
 class hkpSolverResults;
@@ -476,8 +472,8 @@ hkResult hkpConstraintDataUtils::getConstraintPivots(const hkpConstraintData* da
             {
                 char assertBuf[512];
                 hkErrStream ostr(assertBuf, sizeof(assertBuf));
-                ostr << str_Unsupported_type_of_constraint_in_getCon;
-                hkError_messageWarning(0xabbabf3b, assertBuf, str_Data_hkpConstraintDataUtils_cpp, 185);
+                ostr << "Unsupported type of constraint in getConstraintPivots";
+                hkError_messageWarning(0xabbabf3b, assertBuf, "Data\\hkpConstraintDataUtils.cpp", 185);
             }
             pivotInAOut.setZero();
             pivotInBOut.setZero();

@@ -2483,7 +2483,6 @@ public:
 
 }
 
-extern const char str_invalid_block_0x_p_prev_0x_p[];
 
 int BSprintf(const char* format, ...);
 
@@ -2531,7 +2530,7 @@ void CompactingStore::Store::ValidateBlocks() const
         }
 
         if (!valid)
-            BSprintf(str_invalid_block_0x_p_prev_0x_p, current, previous);
+            BSprintf("invalid block 0x%p, prev = 0x%p\n", current, previous);
 
         size &= alignMask;
         previous = current;

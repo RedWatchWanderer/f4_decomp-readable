@@ -12,7 +12,6 @@ typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
 void bnet_Url_AppendPath(Url* url, const char* segment);
-extern const char str_fingerprints[];
 
 class bnet_Url_dtor
 {
@@ -42,7 +41,7 @@ Url bnet::AccountUtil::GenerateAddFingerprintUrl(const char* basePath, const cha
 {
     Url url(basePath);
     bnet_Url_AppendPath(&url, account);
-    bnet_Url_AppendPath(&url, str_fingerprints);
+    bnet_Url_AppendPath(&url, "fingerprints");
     return url;
 }
 }   // namespace ns_bnet_AccountUtil_GenerateAddFingerprintUrl
@@ -207,9 +206,6 @@ namespace ns_bnet_AccountUtil_GenerateUnlinkAccountUrl {
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
-extern const char str_empty[];
-extern const char str_ps4[];
-extern const char str_xb1[];
 
 void bnet_Url_ctor_char(Url* url, const char* text);
 void bnet_Url_AppendPath(Url* url, const char* segment);
@@ -252,11 +248,11 @@ Url bnet::AccountUtil::GenerateUnlinkAccountUrl(const char* basePath, const Auth
     const char* name;
     switch (scheme)
     {
-    case AuthScheme_0: name = str_xb1; break;
-    case AuthScheme_1: name = str_ps4; break;
+    case AuthScheme_0: name = "xb1"; break;
+    case AuthScheme_1: name = "ps4"; break;
     case AuthScheme_Steam: name = "steam"; break;
     case AuthScheme_Google: name = "google"; break;
-    default: name = str_empty; break;
+    default: name = ""; break;
     }
     bnet_Url_AppendPath(&url, name);
     return url;

@@ -1083,7 +1083,6 @@ int init_BSScript_Constants_sBaseObjectNameC_TESParameters()
 
 // @f4 0x142a63ab0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESParameters {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_TESParameters[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1091,7 +1090,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_TESParameters();
 
 void init_BSScript_Constants_sEmptyStateNameC_TESParameters()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_TESParameters, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_TESParameters, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_TESParameters);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESParameters
@@ -1128,7 +1127,6 @@ int init_BSScript_Constants_sStateVarNameC_TESParameters()
 
 // @f4 0x142a63b40  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_TESParameters[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1136,7 +1134,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESParameters, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESParameters, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters

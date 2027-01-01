@@ -24,7 +24,6 @@
 namespace ns_std_vector_char_bnet_impl_StdAllocator_char_reserve {
 uint64_t std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager();
 
-extern unsigned char str_vector_T_too_long[];
 
 uint64_t std_vector_char_bnet_impl_StdAllocator_char_reserve(uint64_t arg1, uint64_t arg2)
 {
@@ -32,7 +31,7 @@ uint64_t std_vector_char_bnet_impl_StdAllocator_char_reserve(uint64_t arg1, uint
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
     if (!((value1 - value2) >= arg2)) {
         if (!(arg2 <= 0xffffffffffffffffULL)) {
-            std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(str_vector_T_too_long)));
+            std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("vector<T> too long")));
         }
         return std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager();
     }
@@ -1678,7 +1677,6 @@ extern "C" void std_vector_push_back_Job(Container* self, uint64_t param)
 namespace ns_std_vector_reserve_UniquePtr {
 uint64_t std_vector_Reallocate_Job();
 
-extern unsigned char str_vector_T_too_long[];
 
 uint64_t std_vector_reserve_UniquePtr(uint64_t arg1, uint64_t arg2)
 {
@@ -1686,7 +1684,7 @@ uint64_t std_vector_reserve_UniquePtr(uint64_t arg1, uint64_t arg2)
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
     if (!(static_cast<uint64_t>((static_cast<int64_t>((value1 - value2)) >> 4)) >= arg2)) {
         if (!(arg2 <= 0xfffffffffffffffULL)) {
-            std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(str_vector_T_too_long)));
+            std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("vector<T> too long")));
         }
         return std_vector_Reallocate_Job();
     }

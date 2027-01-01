@@ -185,8 +185,6 @@ struct TypeRecord
 };
 
 extern TypeRecord hknpShapeMassPropertiesTypeInfo;
-extern char str_hknpShapeMassProperties;
-extern char str_hknpShapeMassProperties_2;
 extern char finishLoadedObjecthknpShapeMassProperties;
 extern char cleanupLoadedObjecthknpShapeMassProperties;
 extern void* getVtablehknpShapeMassProperties();
@@ -196,8 +194,8 @@ void init_hknpShapeMassPropertiesTypeInfo()
 {
     void* parent = getVtablehknpShapeMassProperties();
     hknpShapeMassPropertiesTypeInfo.size = 0x30;
-    hknpShapeMassPropertiesTypeInfo.name = &str_hknpShapeMassProperties;
-    hknpShapeMassPropertiesTypeInfo.otherName = &str_hknpShapeMassProperties_2;
+    hknpShapeMassPropertiesTypeInfo.name = "hknpShapeMassProperties";
+    hknpShapeMassPropertiesTypeInfo.otherName = "!hknpShapeMassProperties";
     hknpShapeMassPropertiesTypeInfo.first = &finishLoadedObjecthknpShapeMassProperties;
     hknpShapeMassPropertiesTypeInfo.second = &cleanupLoadedObjecthknpShapeMassProperties;
     hknpShapeMassPropertiesTypeInfo.parent = parent;

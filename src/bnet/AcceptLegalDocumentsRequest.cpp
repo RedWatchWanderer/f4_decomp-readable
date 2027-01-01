@@ -232,17 +232,15 @@ struct AcceptLegalDocRequest {
   const LegalDocResponse *response;
 };
 
-extern const char str_Possible_causes_Missing_request_paramete[];
-extern const char str_Possible_causes_Account_is_disabled_Pass[];
 extern const char *bnet_BaseHttpRequest_GetAdditionalInfo(const AcceptLegalDocRequest *, int, int);
 
 static const char *GetStatusInfo(int statusCode)
 {
   switch (statusCode) {
   case 400:
-    return str_Possible_causes_Missing_request_paramete;
+    return "Possible causes:\n    -  Missing request parameters\n";
   case 401:
-    return str_Possible_causes_Account_is_disabled_Pass;
+    return "Possible causes:\n    - Account is disabled\n    - Password is incorrect\n    - No account matching username\n    - Multiple accounts matching username\n";
   default:
     return 0;
   }

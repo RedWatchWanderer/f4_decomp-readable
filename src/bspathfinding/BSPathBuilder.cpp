@@ -434,7 +434,6 @@ public:
 IPathBuilderTracker& BSPathingRequest_GetPathBuilderTracker(BSPathingRequest*) throw();
 IPathBuilderTracker& BSTSingletonImplicit_NullPathBuilderTracker_QInstance() throw();
 void IPathBuilderTracker_Message(IPathBuilderTracker*, const char*, ...) throw();
-extern const char str_Update_Path_starting_at_virtual_node_u_t[];
 void BSTArray_BSPathingNode_BSTArrayHeapAllocator_Remove(void* self, unsigned aiIndex, unsigned aiHowMany) throw();
 
 namespace BSPathing {
@@ -459,7 +458,7 @@ public:
 // src: PC_PDB_2019 0x142520c00
 BSPathing::UPDATE_DETAILED_PATH_RESULT BSPathBuilder::UpdateDetailedPath(unsigned aiCurrentVirtualNodeIndex, const NiPoint3& aCurrentActorLocation) {
     unsigned numNodes = spSolution->VirtualPathingNodes.count.size;
-    IPathBuilderTracker_Message(&GetLog(), str_Update_Path_starting_at_virtual_node_u_t, aiCurrentVirtualNodeIndex, numNodes - 1);
+    IPathBuilderTracker_Message(&GetLog(), "Update Path starting at virtual node %u (total node count %u)", aiCurrentVirtualNodeIndex, numNodes - 1);
     int inewFirstLoadedNodeIndex = -1;
     int inewLastLoadedNodeIndex = -1;
     if (!FindLoadedNodeIndices(aiCurrentVirtualNodeIndex, inewFirstLoadedNodeIndex, inewLastLoadedNodeIndex)) {
@@ -925,7 +924,6 @@ unsigned BSPathingSolution_GetVirtualPathingNodeIndex(BSPathingSolution*, const 
 class BSPathBuilder;
 bool BSPathBuilder_FindEntryPoint(BSPathBuilder*, BSVirtualPathingNode*, BSVirtualPathingNode*, BSPathingLocation*);
 bool BSPathBuilder_FindClosestOpenEdge(BSPathBuilder*, BSVirtualPathingNode*, BSVirtualPathingNode*, BSPathingLocation*, bool);
-extern const char str_VirtualNode_u_has_no_location_Attempting[], str_VirtualNode_u_has_no_location_Attempting_2[], str_VirtualNode_u_has_actual_location_data_F[];
 
 class BSPathBuilder : public IPathBuilder {
     BSPathingLocation StartLocation;
@@ -942,7 +940,7 @@ class BSPathBuilder : public IPathBuilder {
 bool BSPathBuilder::GetStartLocation(BSVirtualPathingNode* apPrevNode, BSVirtualPathingNode* apCurrentNode, BSPathingLocation* apRetPathingLocation) {
     if (apPrevNode) {
         if (apPrevNode->Location.uiClientData & 1) {
-            IPathBuilderTracker_Message(GetLog(), str_VirtualNode_u_has_no_location_Attempting, spSolution->FindNodeIndex(apPrevNode),
+            IPathBuilderTracker_Message(GetLog(), "VirtualNode %u has no location, Attempting to Find an entry point from Virtual Node %u into the NavMesh of Virtual Node %u", spSolution->FindNodeIndex(apPrevNode),
                           spSolution->FindNodeIndex(apCurrentNode), spSolution->FindNodeIndex(apPrevNode));
             if (BSPathBuilder_FindEntryPoint(this, apPrevNode, apCurrentNode, apRetPathingLocation))
                 goto found;
@@ -952,7 +950,7 @@ bool BSPathBuilder::GetStartLocation(BSVirtualPathingNode* apPrevNode, BSVirtual
         {
             BSPathingSolution* solution = spSolution;
             MovementLog* log = GetLog();
-            IPathBuilderTracker_Message(log, str_VirtualNode_u_has_no_location_Attempting_2, BSPathingSolution_GetVirtualPathingNodeIndex(solution, apCurrentNode), BSPathingSolution_GetVirtualPathingNodeIndex(solution, apPrevNode));
+            IPathBuilderTracker_Message(log, "VirtualNode %u has no location, Attempting to use the location of VirtualNode %u to find closest open edge", BSPathingSolution_GetVirtualPathingNodeIndex(solution, apCurrentNode), BSPathingSolution_GetVirtualPathingNodeIndex(solution, apPrevNode));
             if (!BSPathBuilder_FindClosestOpenEdge(this, apCurrentNode, apPrevNode, apRetPathingLocation, true))
                 goto tryCurrent;
         }
@@ -961,7 +959,7 @@ bool BSPathBuilder::GetStartLocation(BSVirtualPathingNode* apPrevNode, BSVirtual
     }
 tryCurrent:
     if (apCurrentNode->Location.uiClientData & 2) {
-        IPathBuilderTracker_Message(GetLog(), str_VirtualNode_u_has_actual_location_data_F, spSolution->FindNodeIndex(apCurrentNode));
+        IPathBuilderTracker_Message(GetLog(), "VirtualNode %u has actual location data, Finding closest open edge", spSolution->FindNodeIndex(apCurrentNode));
         return BSPathBuilder_FindClosestOpenEdge(this, apCurrentNode, apCurrentNode, apRetPathingLocation, true);
     }
     return false;

@@ -1785,7 +1785,6 @@ bool IsWorkshopActi(const TESObjectREFR&);
 BGSKeyword* GetWorkshopLinkedRefKeyword();
 }
 
-extern const char str_Only_Workshop_references_can_contain_Wor_2[];
 
 namespace GameScript {
 namespace {
@@ -1818,7 +1817,7 @@ BSScript::ArrayWrapper<TESObjectREFR*> mem_ObjectReference_GetWorkshopResourceOb
         ExtraDataList_ForEachLinkedRefChild_GetWorkshopResourceObjectsLinkedRefChildVisitor(extraList, visitor, Workshop::GetWorkshopLinkedRefKeyword());
         result.ReplaceArray(temparray, *apVM);
     } else {
-        BSScript::Internal::CachedErrorMessageImpl<const char*> message(str_Only_Workshop_references_can_contain_Wor_2);
+        BSScript::Internal::CachedErrorMessageImpl<const char*> message("Only Workshop references can contain Workshop Resource Objects");
         apVM->PostCachedErrorToLogger(message, auiStackID, BSScript::ErrorLogger::kWarning);
     }
     return result;

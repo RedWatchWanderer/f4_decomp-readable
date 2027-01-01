@@ -419,7 +419,6 @@ extern "C" {
 extern char BSFixedString_QEmptyString_empty[];   // BSFixedString empty (function-local static storage)
 extern char BSFixedString_QEmptyString_local_static_guard[];   // its guard word
 extern char atexit_BSFixedString_QEmptyString_empty[];   // its atexit destructor
-extern char str_empty[];   // ""
 }
 
 typedef void (__cdecl* atexit_fn)(void);
@@ -447,7 +446,7 @@ void Mod::ClearData()
         if ((*pGuard & 1) == 0)
         {
             *pGuard |= 1;
-            ::new (BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+            ::new (BSFixedString_QEmptyString_empty) BSFixedString("");
             atexit((atexit_fn)(void*)atexit_BSFixedString_QEmptyString_empty);
         }
         Data = *(BSFixedString const*)BSFixedString_QEmptyString_empty;

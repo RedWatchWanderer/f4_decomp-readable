@@ -191,7 +191,6 @@ void bnet_InternalBNet_AddUser_Owner::bnet_InternalBNet_AddUser(void* key)
 }
 
 // @f4 0x1425faa90
-extern char str_empty;
 
 struct StreamCursor
 {
@@ -231,7 +230,7 @@ void bnet_InternalBNet_ClearUserBUID(StreamHolder* holder)
     *flag = 0;
     cursor->unk08 = cursor->unk00;
 
-    char* name = &str_empty;
+    char* name = "";
     uint64_t hash = bnet_impl_StringUtil_CodePointLength_char(name);
     bnet_impl_detail_FixedString_Append_40_uint64(cursor, name, hash);
 }

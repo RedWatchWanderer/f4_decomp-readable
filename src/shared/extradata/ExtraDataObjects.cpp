@@ -10107,7 +10107,6 @@ extern "C" void __fastcall BSFixedStringCS_operator_shl(BSFixedStringCS* dest, c
 extern "C" void __fastcall MemoryManager_UpdateInitState(void* a, void* b);  // MemoryManager::UpdateInitState
 extern "C" void __fastcall MemoryManager_Deallocate(void* a, void* b, int c);  // MemoryManager::Deallocate
 
-extern "C" const char str_empty[];
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -10123,7 +10122,7 @@ const BSFixedStringCS* __fastcall ExtraTextDisplayData_GetDisplayName(ExtraTextD
         displayname.sLen = 0;
         displayname.sMaxLen = 0;
         ExtraTextDisplayData_BuildDisplayName(thisPtr, &displayname, apBaseObject);
-        const char* pString = str_empty;
+        const char* pString = "";
         if (displayname.pString != nullptr) {
             pString = displayname.pString;
         }
@@ -10144,7 +10143,6 @@ const BSFixedStringCS* __fastcall ExtraTextDisplayData_GetDisplayName(ExtraTextD
 extern "C" {
 extern uint64_t BSFixedStringCS_QEmptyString_empty;
 extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
-extern const char str_empty[];
 void atexit_BSFixedStringCS_QEmptyString_empty();
 
 void BSFixedStringCS_ctor_char(uint64_t* string, const char* text);
@@ -10157,7 +10155,7 @@ void AssignStaticFixedString(void* object)
 {
     if ((BSFixedStringCS_QEmptyString_local_static_guard & 1u) == 0) {
         BSFixedStringCS_QEmptyString_local_static_guard |= 1u;
-        BSFixedStringCS_ctor_char(&BSFixedStringCS_QEmptyString_empty, str_empty);
+        BSFixedStringCS_ctor_char(&BSFixedStringCS_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }
 

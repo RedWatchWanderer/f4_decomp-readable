@@ -339,12 +339,11 @@ private:
     static int hklua_hkbLoadAnimationAssets(hkbInternal::lua_State* L);
 };
 
-extern const char str_You_cannot_load_animations_from_an_onGen[];
 
 // src: PC_PDB_2019 0x1419f9f30
 int hkbLuaBase::hklua_hkbLoadAnimationAssets(hkbInternal::lua_State* L)
 {
-    hklua_error(L, !isGenerating(getOptions(L)), str_You_cannot_load_animations_from_an_onGen);
+    hklua_error(L, !isGenerating(getOptions(L)), "You cannot load animations from an onGenerate callback.");
 
     int numArgs = hkbInternal::lua_gettop(L);
     hkLocalArray<const char*> assetsToLoad(numArgs == 0 ? 1 : numArgs);
@@ -426,12 +425,11 @@ private:
     static int hklua_hkbUnloadAnimationAssets(hkbInternal::lua_State* L);
 };
 
-extern const char str_You_cannot_unload_animations_from_an_onG[];
 
 // src: PC_PDB_2019 0x1419fa140
 int hkbLuaBase::hklua_hkbUnloadAnimationAssets(hkbInternal::lua_State* L)
 {
-    hklua_error(L, !isGenerating(getOptions(L)), str_You_cannot_unload_animations_from_an_onG);
+    hklua_error(L, !isGenerating(getOptions(L)), "You cannot unload animations from an onGenerate callback.");
 
     int numArgs = hkbInternal::lua_gettop(L);
     hkLocalArray<const char*> assetsToUnload(numArgs == 0 ? 1 : numArgs);
@@ -518,7 +516,6 @@ struct hkbDockingDriver {
     hkbDockingTarget* m_dockingTarget;
 };
 
-extern const char str_Cannot_set_the_docking_target_of_a_chara[];
 
 extern hkVector4f* hkbLuaBase_hkVector4_check(hkbInternal::lua_State* L, int index);
 extern hkQuaternionf* hkbLuaBase_hkQuaternion_check(hkbInternal::lua_State* L, int index);
@@ -549,7 +546,7 @@ int hkbLuaBase_hklua_hkbAssignLineDockingTarget(hkbInternal::lua_State* L)
     const void* options = hkbLuaBase_getOptions(L);
     const void* behavior = hkbLuaBase_accessContext(L, options);
     const hkbCharacter* character = hkbLuaBase_accessCharacter_hkbContext(L, behavior);
-    hkbLuaBase_hklua_error(L, character->m_dockingDriver.m_pntr != nullptr, str_Cannot_set_the_docking_target_of_a_chara);
+    hkbLuaBase_hklua_error(L, character->m_dockingDriver.m_pntr != nullptr, "Cannot set the docking target of a character that doesn't support a character controller.");
 
     hkbDockingDriver* driver = character->m_dockingDriver.m_pntr;
     target->addReference();
@@ -610,7 +607,6 @@ private:
 
 const hkbContext* hkbLuaBase_accessContext(hkbInternal::lua_State* L, const hkbLuaBase::LuaOptions* options);
 
-extern const char str_Cannot_set_the_docking_target_of_a_chara[];
 
 // src: PC_PDB_2019 0x1419fa4f0
 int hkbLuaBase::hklua_hkbAssignPlaneDockingTarget(hkbInternal::lua_State* L)
@@ -618,7 +614,7 @@ int hkbLuaBase::hklua_hkbAssignPlaneDockingTarget(hkbInternal::lua_State* L)
     hkVector4f& plane = hkVector4_check(L, 1);
     hkbPlaneDockingTarget* target = new hkbPlaneDockingTarget(plane);
     const hkbCharacter* character = accessCharacter(L, hkbLuaBase_accessContext(L, getOptions(L)));
-    hklua_error(L, character->m_dockingDriver != 0, str_Cannot_set_the_docking_target_of_a_chara);
+    hklua_error(L, character->m_dockingDriver != 0, "Cannot set the docking target of a character that doesn't support a character controller.");
     hkbDockingDriver* driver = character->m_dockingDriver;
     driver->m_dockingTarget = target;
     target->removeReference();
@@ -628,9 +624,6 @@ int hkbLuaBase::hklua_hkbAssignPlaneDockingTarget(hkbInternal::lua_State* L)
 
 // @f4 0x1419fa740  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:404
 namespace ns_hkbLuaBase_loadFile {
-extern char str_Script_could_not_be_compiled[];
-extern char str_empty_62[];
-extern char str_Script_could_not_be_executed[];
 
 struct LuaOptions
 {
@@ -676,9 +669,9 @@ int hkbLuaBase_loadFile(void* vL, const LuaOptions* options, const char* filenam
         Ostream ostr;
         char assertBuf[0x200];
         hkErrStream_ctor(&ostr, assertBuf, 0x200);
-        void* os = hkOstream_operator_shl_char_2(&ostr, str_Script_could_not_be_compiled);
+        void* os = hkOstream_operator_shl_char_2(&ostr, "Script could not be compiled: \n\t");
         os = hkOstream_operator_shl_hkStringBuf(os, &finalPath);
-        os = hkOstream_operator_shl_char_2(os, str_empty_62);
+        os = hkOstream_operator_shl_char_2(os, ":\n\t\t");
         hkOstream_operator_shl_char_2(os, errString);
         hkError_messageWarning(0xabbafe79, (uint64_t)assertBuf, (uint64_t)"Generator\\Script\\Lua\\hkbLuaBase.cpp", 426);
         hkErrStream_dtor(&ostr);
@@ -692,9 +685,9 @@ int hkbLuaBase_loadFile(void* vL, const LuaOptions* options, const char* filenam
             Ostream ostr;
             char assertBuf[0x200];
             hkErrStream_ctor(&ostr, assertBuf, 0x200);
-            void* os = hkOstream_operator_shl_char_2(&ostr, str_Script_could_not_be_executed);
+            void* os = hkOstream_operator_shl_char_2(&ostr, "Script could not be executed: \n\t");
             os = hkOstream_operator_shl_hkStringBuf(os, &finalPath);
-            os = hkOstream_operator_shl_char_2(os, str_empty_62);
+            os = hkOstream_operator_shl_char_2(os, ":\n\t\t");
             hkOstream_operator_shl_char_2(os, errString);
             hkError_messageWarning(0xabbafe79, (uint64_t)assertBuf, (uint64_t)"Generator\\Script\\Lua\\hkbLuaBase.cpp", 434);
             hkErrStream_dtor(&ostr);
@@ -837,15 +830,10 @@ int hkStringBuf_compareToIgnoreCase(const hkStringBuf* buffer, const char* other
 int hkError_messageWarning(int id, const char* description, const char* file, int line);
 
 // a .rdata string with no name in the shared map
-extern const char str_havok_lua_path[];
 // a .rdata string with no name in the shared map
-extern const char str_nil[];
 // a .rdata string with no name in the shared map
-extern const char str_Script_could_not_be_compiled[];
 // a .rdata string with no name in the shared map
-extern const char str_empty_62[];
 // a .rdata string with no name in the shared map
-extern const char str_Generator_Script_Lua_hkbLuaBase_cpp[];
 
 
 // src: PDB 1.10.155 (class and the static member)
@@ -866,10 +854,10 @@ int hkbLuaBase::hklua_dofile(hkbInternal::lua_State* L)
         lua_settop(L, 0);
     }
 
-    lua_getglobal(L, str_havok_lua_path);
+    lua_getglobal(L, "havok_lua_path");
     hkStringBuf rootPath(luaL_checklstring(L, 1, 0));
     hkStringBuf finalPath(scriptPath);
-    if (hkStringBuf_compareToIgnoreCase(&rootPath, str_nil) != 0)
+    if (hkStringBuf_compareToIgnoreCase(&rootPath, "nil") != 0)
     {
         hkbProjectAssetManager::getFullNormalizedPath(rootPath.cString(), scriptPath.cString(), finalPath);
     }
@@ -884,8 +872,8 @@ int hkbLuaBase::hklua_dofile(hkbInternal::lua_State* L)
     {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, 512);
-        ostr << str_Script_could_not_be_compiled << finalPath << str_empty_62 << errorText;
-        hkError_messageWarning(0xabbafe79, assertBuf, str_Generator_Script_Lua_hkbLuaBase_cpp, 354);
+        ostr << "Script could not be compiled: \n\t" << finalPath << ":\n\t\t" << errorText;
+        hkError_messageWarning(0xabbafe79, assertBuf, "Generator\\Script\\Lua\\hkbLuaBase.cpp", 354);
     }
     lua_pop(L, 1);
 

@@ -45,7 +45,6 @@ bnet::ServerInfo::ServerInfo(const char* apHost, uint16_t ausPort)
 
 // @f4 0x1425ad3c0
 namespace ns_bnet_ServerInfo_ctor_Gateway {
-extern const char str_empty[];
 
 namespace bnet {
     // src: PDB 1.10.155
@@ -104,7 +103,7 @@ namespace bnet {
         const unsigned short port = 443;
         bnet_ServerInfo_SetAllServers(this, bnet_Gateway_Url(&gateway), port);
         const char* url = bnet_Gateway_NotificationUrl(&gateway);
-        SetServer(8, url, str_empty, port, Optional<Protocol, 0>(), true);
+        SetServer(8, url, "", port, Optional<Protocol, 0>(), true);
         bnet_ServerInfo_SetAllRootPaths(this, true);
     }
 }
@@ -172,7 +171,6 @@ void bnet_ServerInfo_SetAllServers(Object* apArg1, void* apArg2, unsigned short 
 
 // @f4 0x1425ad840
 namespace ns_bnet_ServerInfo_SetServer {
-extern const char str_empty[];
 
 // An output record whose flag starts false.
 struct Result
@@ -188,14 +186,13 @@ void bnet_ServerInfo_SetServer(void* a, void* b, void* c, uint16_t d)
 {
     Result result;
     result.flag = false;
-    bnet_ServerInfo_SetServer_Optional(a, b, c, str_empty, d, &result, true);
+    bnet_ServerInfo_SetServer_Optional(a, b, c, "", d, &result, true);
 }
 }   // namespace ns_bnet_ServerInfo_SetServer
 
 // @f4 0x1425ad870
 uint64_t bnet_ServerInfo_SetServer_Optional(uint64_t, uint64_t, uint64_t, uint64_t, uint16_t, uint64_t, uint8_t);
 
-extern unsigned char str_empty[];
 
 uint64_t bnet_ServerInfo_SetServer_Protocol(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
 {
@@ -206,6 +203,6 @@ uint64_t bnet_ServerInfo_SetServer_Protocol(uint64_t arg1, uint64_t arg2, uint64
     LocalHelperState1 localState1;
     localState1.value2 = 1;
     localState1.value1 = static_cast<uint32_t>(arg5);
-    const uint64_t callResult1 = bnet_ServerInfo_SetServer_Optional(arg1, arg2, arg3, reinterpret_cast<uintptr_t>(str_empty), static_cast<uint16_t>(arg4), reinterpret_cast<uintptr_t>(&localState1), 1);
+    const uint64_t callResult1 = bnet_ServerInfo_SetServer_Optional(arg1, arg2, arg3, reinterpret_cast<uintptr_t>(""), static_cast<uint16_t>(arg4), reinterpret_cast<uintptr_t>(&localState1), 1);
     return callResult1;
 }

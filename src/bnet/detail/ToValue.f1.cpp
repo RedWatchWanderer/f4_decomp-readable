@@ -74,7 +74,6 @@ DynamicTextBuffer::DynamicTextBuffer(int value)
 
 // @f4 0x142674f30
 namespace ns_bnet_impl_detail_ToValue_ctor_char {
-extern const char str_empty_42[];
 extern void (__cdecl* bnet_impl_detail_ToValue_ctor_helper)(void* pBlock);   // allocator's deallocate entry
 
 unsigned __int64 bnet_impl_StringUtil_CodePointLength_char(const char*);
@@ -150,9 +149,9 @@ bnet::_impl::_detail::ToValue::ToValue(char* text)
     char* end = tmp.m_dynamicBuffer._Myend;
     unsigned __int64 length = tmp.m_length;
 
-    bnet_impl_detail_FixedString_Append_1800_0_uint64(this, str_empty_42, bnet_impl_StringUtil_CodePointLength_char(str_empty_42));
+    bnet_impl_detail_FixedString_Append_1800_0_uint64(this, "\"", bnet_impl_StringUtil_CodePointLength_char("\""));
     bnet_impl_detail_FixedString_Append_1800_0_uint64(this, end - data ? data : tmp.m_buffer, length);
-    bnet_impl_detail_FixedString_Append_1800_0_uint64(this, str_empty_42, bnet_impl_StringUtil_CodePointLength_char(str_empty_42));
+    bnet_impl_detail_FixedString_Append_1800_0_uint64(this, "\"", bnet_impl_StringUtil_CodePointLength_char("\""));
 }
 }   // namespace ns_bnet_impl_detail_ToValue_ctor_char
 

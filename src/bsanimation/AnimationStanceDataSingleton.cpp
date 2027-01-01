@@ -116,7 +116,6 @@ struct FixedStringBuffer260 {
     uint32_t m_o114;
 };
 
-extern char str_empty;
 extern uint8_t AnimationStanceDBDataNameSC;
 extern int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(FixedStringBuffer260*, const char*, ...);
 extern void FilePathUtilities_Join(const char*, const char*, FixedStringBuffer260*);
@@ -132,9 +131,9 @@ void* AnimationStanceDataSingleton_QueueStanceDataForSubgraph(uint64_t* arIdenti
     filePath.m_o110 = 0;
 
     BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&identifierFilename, "%llu.txt", *arIdentifierC);
-    const char* s1 = identifierFilename.m_o108 ? identifierFilename.m_o108 : &str_empty;
+    const char* s1 = identifierFilename.m_o108 ? identifierFilename.m_o108 : "";
     FilePathUtilities_Join("Meshes\\AnimTextData\\AnimationStanceData", s1, &filePath);
-    const char* s2 = filePath.m_o108 ? filePath.m_o108 : &str_empty;
+    const char* s2 = filePath.m_o108 ? filePath.m_o108 : "";
     return BShkbHkxDB_QueuedHandles_AddRequest(arQueuedHandles, s2, 0, &AnimationStanceDBDataNameSC);
 }
 }   // namespace ns_AnimationStanceDataSingleton_QueueStanceDataForSubgraph
@@ -1988,7 +1987,6 @@ namespace FilePathUtilities {
 
 extern "C" {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton;
-extern const char str_empty[];
 extern unsigned __int64 (*imp_strtoui64)(const char* apString, char** appEnd, int aiRadix);
 }
 
@@ -2092,10 +2090,10 @@ bool AnimationStanceDataSingletonDBData::LoadImpl(const char* apAssetName, BSTSm
 
 			FilePathUtilities::SplitPath(apAssetName, unusedPath, identifier);
 
-			const char* pIdentifier = identifier.pString != nullptr ? identifier.pString : str_empty;
+			const char* pIdentifier = identifier.pString != nullptr ? identifier.pString : "";
 			FilePathUtilities::SplitExt(pIdentifier, identifier, unusedExt);
 
-			const char* pNumber = identifier.pString != nullptr ? identifier.pString : str_empty;
+			const char* pNumber = identifier.pString != nullptr ? identifier.pString : "";
 			unsigned __int64 uiIdentifier = imp_strtoui64(pNumber, nullptr, 10);
 
 			this->IdentifierForData = SubgraphIdentifier(uiIdentifier);

@@ -47,8 +47,6 @@ private:
     hknpConstraintId m_peakConstraintId;
 };
 
-extern const char str_Constraint_buffer_is_full[];
-extern const char str_Dynamics_Constraint_hknpConstraintManage[];
 
 void hkString_memSet(void* destination, int value, int size);
 
@@ -69,8 +67,8 @@ hknpConstraintId hknpConstraintManager::allocateConstraint()
     {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << str_Constraint_buffer_is_full;
-        if (hkError::messageError(0x606609a5, assertBuf, str_Dynamics_Constraint_hknpConstraintManage, 230))
+        ostr << "Constraint buffer is full.";
+        if (hkError::messageError(0x606609a5, assertBuf, "Dynamics\\Constraint\\hknpConstraintManager.cpp", 230))
         {
             __debugbreak();
         }

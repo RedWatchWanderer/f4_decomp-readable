@@ -215,7 +215,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 // @f4 0x14179f9d0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:2110
 namespace ns_ClosestPointVisitor_visit {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[], str_TtGetClosestPoints[];
 struct hkMonitorStream {
     struct Command {
         const char *m_commandAndMonitor;
@@ -383,7 +382,7 @@ public:
         const hknpShapeQueryInfo& queryShapeInfo, const hknpShape& targetShape, const hknpQueryFilterData& targetShapeFilterData,
         const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) {
         hkMonitorStream& monitor = hkMonitorStream::getInstance();
-        monitor.timer(str_TtGetClosestPoints);
+        monitor.timer("TtGetClosestPoints");
         hknpShapeQueryInfo queryInfo(queryShapeInfo);
         queryInfo.m_shapeConvexRadius = query.m_shape->m_convexRadius;
         hknpShapeQueryInfo targetInfo(targetShapeInfo);
@@ -394,7 +393,7 @@ public:
         collector->m_earlyOutThreshold.setMin(collector->m_earlyOutThreshold, maxDist);
         context->m_dispatcher->getClosestPoints(context, query, queryInfo, &targetShape,
             targetShapeFilterData, targetInfo, queryToTarget, false, collector);
-        monitor.timer(str_Et);
+        monitor.timer("Et");
     }
 };
 
@@ -467,7 +466,6 @@ namespace ns_PointQueryVisitor_visit {
 #define g_vectorfConstants g_vectorfConstants_2
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -621,7 +619,7 @@ static __forceinline void queryPoint(const hknpShape &shape, hknpCollisionQueryC
                                           hkSimdFloat32::fromFloat(query.m_maxDistance));
     targetShape->vtable->queryPoint(targetShape, &m_queryContext, query, targetShapeFilterData,
                                     info, collector);
-    monitor.timer(str_Et);
+    monitor.timer("Et");
 }
 class PointQueryVisitor {
     hkSimdFloat32 m_maxDistSquared;

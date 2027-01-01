@@ -8,7 +8,6 @@
 #include "hkbContext.h"
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
   struct TimerCommand {
     const char *name;
@@ -168,5 +167,5 @@ void hkbPinBonesGenerator::generate(const hkbContext &context, const hkbGenerato
     }
   }
 
-  stream.timer(str_Et);
+  stream.timer("Et");
 }

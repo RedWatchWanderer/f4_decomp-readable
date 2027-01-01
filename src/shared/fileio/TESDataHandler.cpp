@@ -1204,7 +1204,6 @@ void TESDataHandler_GetCellFromWorldCoord(Obj* self, float afX, float afY, uint6
 
 // @f4 0x140113480  shared/fileio/TESDataHandler.cpp:2282
 namespace ns_TESDataHandler_GetCellFromCellCoord {
-extern uint8_t str_empty[];
 extern __declspec(thread) char TESDataHandler_bSaveLoad;
 uint64_t TESWorldSpace_GetCellFromKey(uint64_t, uint32_t);
 uint64_t TESDataHandler_NewCell(uint64_t, uint64_t, uint32_t, uint32_t, uint64_t);
@@ -1219,7 +1218,7 @@ int64_t TESDataHandler_GetCellFromCellCoord(uint64_t self,int aiX,int aiY,int64_
       return value1;
     }
     if ((TESDataHandler_bSaveLoad == '\0') && (abCreateCell != '\0')) {
-      value1 = TESDataHandler_NewCell((uint64_t)(self),(uint64_t)(str_empty),(uint32_t)(aiX),(uint32_t)(aiY),(uint64_t)(apWorldSpace));
+      value1 = TESDataHandler_NewCell((uint64_t)(self),(uint64_t)(""),(uint32_t)(aiX),(uint32_t)(aiY),(uint64_t)(apWorldSpace));
       return value1;
     }
   }
@@ -1614,7 +1613,6 @@ public:
 };
 
 
-extern const char str_empty[];                 // empty string
 extern TESBoundObject* pDoorMarker;              // a base object (meaning unknown)
 extern TESBoundObject* pTravelMarker;              // a base object (meaning unknown)
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;      // thread flag at TLS offset 0x6f9 (meaning unknown)
@@ -1633,7 +1631,7 @@ public:
             if (pFound)
                 pCell = pFound;
             else if (!TESDataHandler_bSaveLoad && abCreate)
-                pCell = NewCell(str_empty, aiX, aiY, apWorldSpace);
+                pCell = NewCell("", aiX, aiY, apWorldSpace);
         }
         return pCell;
     }
@@ -3142,14 +3140,13 @@ void TESDataHandler::RegisterSingleArchive(const FixedString& aFileName)
 
 // @f4 0x14011ab70  shared/fileio/TESDataHandler.cpp:11473
 namespace ns_TESDataHandler_GetModFileSize {
-extern const char str_empty[];
 class FixedStringBuffer260 {
 public:
     char storage[260];
     char *text;
     unsigned length;
     FixedStringBuffer260() : text(0), length(0) {}
-    const char *c_str() const { return text ? text : str_empty; }
+    const char *c_str() const { return text ? text : ""; }
 };
 extern int FormatFixedString260(FixedStringBuffer260 *, const char *, ...);
 extern void FilePathUtilities_SplitExt(const char *, FixedStringBuffer260 *, FixedStringBuffer260 *);
@@ -5084,7 +5081,6 @@ void BGSBodyPartData_ForEachPart_lambda_79303b83(BGSBodyPartData* bodyPartData, 
 int TESContainer_GetObjectCount(TESContainer* container, const TESObjectWEAP* weapon);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
-extern const char str_u_2[];
 
 int TESDataHandler_lambda_f8d35099_operator_call(OuterClosure* self, ModEntry* arMod)
 {
@@ -5103,7 +5099,7 @@ int TESDataHandler_lambda_f8d35099_operator_call(OuterClosure* self, ModEntry* a
             BGSBodyPartData* bodyPartData = TESRace_GetBodyPartData((*self->ppNpc)->race);
             if (bodyPartData) {
                 char psearch[10];
-                FormatTextBuffer(psearch, 10, str_u_2, arMod->slot);
+                FormatTextBuffer(psearch, 10, "|%u", arMod->slot);
                 int eresult = BSContainer::Continue;
                 PartClosure functor;
                 functor.psearch = psearch;

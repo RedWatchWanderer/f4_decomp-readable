@@ -2142,14 +2142,13 @@ void CombatDisableActionController_LoadGame(CombatDisableActionController* apThi
 // @f4 0x14116fb30  game/ai/combat/CombatBehaviorMisc.cpp:37
 namespace ns_CombatDisableActionController_GetObjectType {
 extern uint32_t CombatDisableActionController_GetClassType_local_static_guard, CombatDisableActionController_GetClassType_uiclassType;
-extern const char str_CombatDisableActionController[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatDisableActionController; caches the registered type ID.
 uint32_t CombatDisableActionController_GetObjectType() {
     if (!(CombatDisableActionController_GetClassType_local_static_guard & 1)) {
         CombatDisableActionController_GetClassType_local_static_guard |= 1;
-        return CombatDisableActionController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatDisableActionController);
+        return CombatDisableActionController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatDisableActionController");
     }
     return CombatDisableActionController_GetClassType_uiclassType;
 }
@@ -4588,7 +4587,6 @@ BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallA
 namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
 extern void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* string, int unk1, int unk2);
 // "CombatPathBuilderStandard"
-extern const char str_CombatPathBuilderStandard[];
 extern uint32_t CombatPathBuilderStandard_GetClassType_local_static_guard;
 extern uint32_t CombatPathBuilderStandard_GetClassType_uiclassType;
 extern uint32_t CombatPathBuilderOpen_GetClassType_local_static_guard;
@@ -4611,7 +4609,7 @@ __forceinline uint32_t GetStandardBuilderTypeId()
     if (!(CombatPathBuilderStandard_GetClassType_local_static_guard & 1)) {
         CombatPathBuilderStandard_GetClassType_local_static_guard |= 1;
         uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, str_CombatPathBuilderStandard, BSCRC32::FORCE_CASE_NONE, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathBuilderStandard", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderStandard_GetClassType_uiclassType = hash;
     }
     return CombatPathBuilderStandard_GetClassType_uiclassType;
@@ -4698,7 +4696,6 @@ unsigned int GetBuilderType<const ReturnToCombatAreaRequest>(const ReturnToComba
 namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFindValidLocation {
 extern "C" uint32_t CombatPathBuilderOpen_GetClassType_uiclassType;  // the resolved id
 extern "C" uint32_t CombatPathBuilderOpen_GetClassType_local_static_guard;  // bit 0: the id has been resolved
-extern "C" char str_CombatPathBuilderOpen[];    // "CombatPathBuilderOpen"
 extern "C" void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, int32_t mode, int32_t flags);
 
 // Resolves the CombatPathBuilderOpen name to its id once and returns it.
@@ -4708,7 +4705,7 @@ uint32_t CombatPathBuilderOpenID()
     if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
         CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
         uint32_t id;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&id, str_CombatPathBuilderOpen, BSCRC32::FORCE_CASE_NONE, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&id, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathBuilderOpen_GetClassType_uiclassType = id;
     }
     return CombatPathBuilderOpen_GetClassType_uiclassType;

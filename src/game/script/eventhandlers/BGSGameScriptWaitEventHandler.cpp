@@ -254,12 +254,11 @@ struct WaitEventHandler
     void LoadGame(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3);
 };
 
-extern char str_wait[];
 void GameScript_Internal_BroadcastEventManager_LoadGame(void*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
 void WaitEventHandler::LoadGame(unsigned __int64 aSaveLoadInterface, unsigned __int64 aStorage, unsigned __int64 arDataValid)
 {
-	GameScript_Internal_BroadcastEventManager_LoadGame(&k20, aSaveLoadInterface, aStorage, arDataValid, str_wait, spVM);
+	GameScript_Internal_BroadcastEventManager_LoadGame(&k20, aSaveLoadInterface, aStorage, arDataValid, "wait", spVM);
 }
 }   // namespace ns_GameScript_WaitEventHandler_LoadGame
 
@@ -305,7 +304,6 @@ void WaitEventHandler::UnregisterObjForEvents()
 namespace ns_GameScript_WaitEventHandler_DumpEventInformationToLog {
 // src: PC_PDB_2019 0x14147fc40 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t str_empty[];
 extern uint8_t str_s_7[];
 extern uint8_t str_wait[];
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_vftable[];
@@ -334,7 +332,7 @@ void GameScript_WaitEventHandler_DumpEventInformationToLog(uint8_t* self, uint8_
     BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, ((uint8_t*)l78), 0);
     BSFixedString_dtor(((uint8_t*)l68));
     BSScript_ICachedErrorMessage_dtor(((uint8_t*)l78));
-    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog((self + 0x20), (uint8_t*)((*(uint64_t*)((uint8_t*)indentedPrefix + 0x40) != (uint64_t)0) ? *(uint64_t*)((uint8_t*)indentedPrefix + 0x40) : (uint64_t)str_empty), str_wait, aObject, aScriptName, arLogger);
+    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog((self + 0x20), (uint8_t*)((*(uint64_t*)((uint8_t*)indentedPrefix + 0x40) != (uint64_t)0) ? *(uint64_t*)((uint8_t*)indentedPrefix + 0x40) : (uint64_t)""), str_wait, aObject, aScriptName, arLogger);
 }
 }   // namespace ns_GameScript_WaitEventHandler_DumpEventInformationToLog
 
@@ -1285,7 +1283,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptWaitEventHandler()
 
 // @f4 0x142adf2d0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptWaitEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptWaitEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1293,7 +1290,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptWaitEventHandler();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptWaitEventHandler()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptWaitEventHandler, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptWaitEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptWaitEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptWaitEventHandler
@@ -1366,7 +1363,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptWaitEventHandler()
 
 // @f4 0x142adf3c0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptWaitEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptWaitEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1374,7 +1370,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptWaitEve
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptWaitEventHandler()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptWaitEventHandler, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptWaitEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptWaitEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptWaitEventHandler

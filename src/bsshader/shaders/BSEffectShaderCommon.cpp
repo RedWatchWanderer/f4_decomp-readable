@@ -194,7 +194,6 @@ uint32_t BSEffectShaderPixelConstants_GetSize(uint32_t auiIndex)
 }
 
 // @f4 0x1428df510  bsshader/shaders/BSEffectShaderCommon.cpp:194
-extern const char str_Add_your_constant_to_BSXShaderSamplers_G[];
 
 const char* BSEffectShaderSamplers_GetString(uint32_t auiIndex)
 {
@@ -209,7 +208,7 @@ const char* BSEffectShaderSamplers_GetString(uint32_t auiIndex)
     case 6: return "PipboyScreenSampler";
     case 7: return "EnvmapMaskSampler";
     case 8: return "OcclusionSampler";
-    default: return str_Add_your_constant_to_BSXShaderSamplers_G;
+    default: return "Add-your-constant-to-BSXShaderSamplers::GetString()";
     }
 }
 

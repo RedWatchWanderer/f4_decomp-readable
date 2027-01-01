@@ -246,7 +246,6 @@ struct hkMonitorStreamData
 };
 
 extern hkThreadLocalData<hkMonitorStreamData*> hkMonitorStream_m_instance; // the calling thread's monitor stream
-extern const char str_Et[];                             // the timer end command
 
 class hclSimClothData;
 
@@ -280,7 +279,7 @@ void hclSimClothInstance::updateParticlesAabb()
     }
     m_particlesAabb = aabb;
 
-    rStream.mark(str_Et);
+    rStream.mark("Et");
 }
 }   // namespace ns_hclSimClothInstance_updateParticlesAabb
 

@@ -960,7 +960,6 @@ void std_swap_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(String& f
 
 // @f4 0x14263d430
 namespace ns_bnet_BuildUrl_helper {
-extern const char str_u[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
 
 struct EntryRecord {
@@ -1051,7 +1050,7 @@ JsonWriter EntryList::bnet_BuildUrl_helper() const
     EntryRecord* finish = current + count;
     for (; current != finish; ++current) {
         DynFixedString<0x20> formatted;
-        DynFixedString<0x20>* result = bnet_impl_detail_FixedString_format_32_1(&formatted, str_u, current->value);
+        DynFixedString<0x20>* result = bnet_impl_detail_FixedString_format_32_1(&formatted, "%u", current->value);
         bnet_QueryArray_Push_bool(&writer, result->CStr(), false);
     }
 
@@ -1680,7 +1679,6 @@ struct Context
     Manager* manager;
 };
 
-extern "C" const char str_Session_was_expired_before_it_could_refr[];
 
 extern "C" uint64_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
 extern "C" void bnet_OnInternalError_operator_call(Reporter* reporter, Report* report);
@@ -1698,8 +1696,8 @@ void bnet_impl_StringUtil_CodePointLength_caller(Context* context, int64_t thres
         report->unk10 = 0;
         report->unk18 = 0;
 
-        uint64_t result = bnet_impl_StringUtil_CodePointLength_char(str_Session_was_expired_before_it_could_refr);
-        bnet_impl_detail_FixedString_Append_char_256_0_uint64((uint8_t*)report + 8, str_Session_was_expired_before_it_could_refr, result);
+        uint64_t result = bnet_impl_StringUtil_CodePointLength_char("Session was expired before it could refresh");
+        bnet_impl_detail_FixedString_Append_char_256_0_uint64((uint8_t*)report + 8, "Session was expired before it could refresh", result);
         bnet_OnInternalError_operator_call((Reporter*)((uint8_t*)context->manager + 0x1a8), report);
         context->flags->expired = 1;
     }

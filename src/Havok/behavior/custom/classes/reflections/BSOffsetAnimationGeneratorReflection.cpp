@@ -72,8 +72,6 @@ extern void (*BSOffsetAnimationGeneratorTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*BSOffsetAnimationGeneratorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSOffsetAnimationGeneratorTypeInfo_m_vtable;
 extern unsigned __int64 BSOffsetAnimationGeneratorTypeInfo_m_size;
-extern char str_BSOffsetAnimationGenerator[];
-extern char str_BSOffsetAnimationGenerator_2[];
 void* getVtableBSOffsetAnimationGenerator();
 void finishLoadedObjectBSOffsetAnimationGenerator();
 void cleanupLoadedObjectBSOffsetAnimationGenerator();
@@ -81,8 +79,8 @@ void cleanupLoadedObjectBSOffsetAnimationGenerator();
 void init_BSOffsetAnimationGeneratorTypeInfo()
 {
 	void* pResult = getVtableBSOffsetAnimationGenerator();
-	BSOffsetAnimationGeneratorTypeInfo = str_BSOffsetAnimationGenerator;
-	BSOffsetAnimationGeneratorTypeInfo_m_scopedName = str_BSOffsetAnimationGenerator_2;
+	BSOffsetAnimationGeneratorTypeInfo = "BSOffsetAnimationGenerator";
+	BSOffsetAnimationGeneratorTypeInfo_m_scopedName = "!BSOffsetAnimationGenerator";
 	BSOffsetAnimationGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSOffsetAnimationGenerator;
 	BSOffsetAnimationGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSOffsetAnimationGenerator;
 	BSOffsetAnimationGeneratorTypeInfo_m_vtable = pResult;

@@ -368,8 +368,6 @@ namespace ns_hclUpdateAllVertexFramesOperator_execute_T_FloatVertexFrameUpdateIn
 // src: PC_PDB_2019 0x141e2a680
 
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern const char str_TtUpdate_All_Vertex_Frames_T[];   // "TtUpdate All Vertex Frames (T)"
-extern const char str_Et[];   // "Et"
 
 class hkMonitorStream
 {
@@ -563,7 +561,7 @@ void hclUpdateAllVertexFramesOperator::_execute_T(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_TtUpdate_All_Vertex_Frames_T;
+			h->m_commandAndMonitor = "TtUpdate All Vertex Frames (T)";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -701,7 +699,7 @@ void hclUpdateAllVertexFramesOperator::_execute_T(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_Et;
+			h->m_commandAndMonitor = "Et";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -716,8 +714,6 @@ namespace ns_hclUpdateAllVertexFramesOperator_execute_T_SimdVertexFrameUpdateInp
 // src: PC_PDB_2019 0x141e2ae20
 
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern const char str_TtUpdate_All_Vertex_Frames_T[];   // "TtUpdate All Vertex Frames (T)"
-extern const char str_Et[];   // "Et"
 
 class hkMonitorStream
 {
@@ -912,7 +908,7 @@ void hclUpdateAllVertexFramesOperator::_execute_T(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_TtUpdate_All_Vertex_Frames_T;
+			h->m_commandAndMonitor = "TtUpdate All Vertex Frames (T)";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -1050,7 +1046,7 @@ void hclUpdateAllVertexFramesOperator::_execute_T(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_Et;
+			h->m_commandAndMonitor = "Et";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -1065,8 +1061,6 @@ namespace ns_hclUpdateAllVertexFramesOperator_execute_T_SimdVertexFrameUpdateOut
 // src: PC_PDB_2019 0x141e2b600
 
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern const char str_TtUpdate_All_Vertex_Frames_T[];   // "TtUpdate All Vertex Frames (T)"
-extern const char str_Et[];   // "Et"
 
 class hkMonitorStream
 {
@@ -1260,7 +1254,7 @@ void hclUpdateAllVertexFramesOperator::_execute_T(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_TtUpdate_All_Vertex_Frames_T;
+			h->m_commandAndMonitor = "TtUpdate All Vertex Frames (T)";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -1398,7 +1392,7 @@ void hclUpdateAllVertexFramesOperator::_execute_T(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_Et;
+			h->m_commandAndMonitor = "Et";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -1413,8 +1407,6 @@ namespace ns_hclUpdateAllVertexFramesOperator_execute_T_SimdVertexFrameUpdateInp
 // src: PC_PDB_2019 0x141e2bd60
 
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern const char str_TtUpdate_All_Vertex_Frames_T[];   // "TtUpdate All Vertex Frames (T)"
-extern const char str_Et[];   // "Et"
 
 class hkMonitorStream
 {
@@ -1609,7 +1601,7 @@ void hclUpdateAllVertexFramesOperator::_execute_T(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_TtUpdate_All_Vertex_Frames_T;
+			h->m_commandAndMonitor = "TtUpdate All Vertex Frames (T)";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -1747,7 +1739,7 @@ void hclUpdateAllVertexFramesOperator::_execute_T(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_Et;
+			h->m_commandAndMonitor = "Et";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -1762,8 +1754,6 @@ namespace ns_hclUpdateAllVertexFramesOperator_execute_TB_FloatVertexFrameUpdateI
 // src: PC_PDB_2019 0x141e2c540
 
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern const char str_TtUpdate_All_Vertex_Frames_TB[];   // "TtUpdate All Vertex Frames (TB)"
-extern const char str_Et[];   // "Et"
 
 class hkMonitorStream
 {
@@ -1923,7 +1913,7 @@ void hclUpdateAllVertexFramesOperator::_execute_TB(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_TtUpdate_All_Vertex_Frames_TB;
+			h->m_commandAndMonitor = "TtUpdate All Vertex Frames (TB)";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -2097,7 +2087,7 @@ void hclUpdateAllVertexFramesOperator::_execute_TB(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_Et;
+			h->m_commandAndMonitor = "Et";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -2112,8 +2102,6 @@ namespace ns_hclUpdateAllVertexFramesOperator_execute_TB_SimdVertexFrameUpdateIn
 // src: PC_PDB_2019 0x141e2cee0
 
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern const char str_TtUpdate_All_Vertex_Frames_TB[];   // "TtUpdate All Vertex Frames (TB)"
-extern const char str_Et[];   // "Et"
 
 class hkMonitorStream
 {
@@ -2273,7 +2261,7 @@ void hclUpdateAllVertexFramesOperator::_execute_TB(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_TtUpdate_All_Vertex_Frames_TB;
+			h->m_commandAndMonitor = "TtUpdate All Vertex Frames (TB)";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -2452,7 +2440,7 @@ void hclUpdateAllVertexFramesOperator::_execute_TB(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_Et;
+			h->m_commandAndMonitor = "Et";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -2467,8 +2455,6 @@ namespace ns_hclUpdateAllVertexFramesOperator_execute_TB_SimdVertexFrameUpdateIn
 // src: PC_PDB_2019 0x141e2d8f0
 
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern const char str_TtUpdate_All_Vertex_Frames_TB[];   // "TtUpdate All Vertex Frames (TB)"
-extern const char str_Et[];   // "Et"
 
 class hkMonitorStream
 {
@@ -2628,7 +2614,7 @@ void hclUpdateAllVertexFramesOperator::_execute_TB(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_TtUpdate_All_Vertex_Frames_TB;
+			h->m_commandAndMonitor = "TtUpdate All Vertex Frames (TB)";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -2806,7 +2792,7 @@ void hclUpdateAllVertexFramesOperator::_execute_TB(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_Et;
+			h->m_commandAndMonitor = "Et";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -2821,8 +2807,6 @@ namespace ns_hclUpdateAllVertexFramesOperator_execute_TB_SimdVertexFrameUpdateIn
 // src: PC_PDB_2019 0x141e2e2a0
 
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern const char str_TtUpdate_All_Vertex_Frames_TB[];   // "TtUpdate All Vertex Frames (TB)"
-extern const char str_Et[];   // "Et"
 
 class hkMonitorStream
 {
@@ -2982,7 +2966,7 @@ void hclUpdateAllVertexFramesOperator::_execute_TB(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_TtUpdate_All_Vertex_Frames_TB;
+			h->m_commandAndMonitor = "TtUpdate All Vertex Frames (TB)";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -3161,7 +3145,7 @@ void hclUpdateAllVertexFramesOperator::_execute_TB(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_Et;
+			h->m_commandAndMonitor = "Et";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -3176,8 +3160,6 @@ namespace ns_hclUpdateAllVertexFramesOperator_execute_TB_FloatVertexFrameUpdateI
 // src: PC_PDB_2019 0x141e2ecb0
 
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern const char str_TtUpdate_All_Vertex_Frames_TB[];   // "TtUpdate All Vertex Frames (TB)"
-extern const char str_Et[];   // "Et"
 
 class hkMonitorStream
 {
@@ -3337,7 +3319,7 @@ void hclUpdateAllVertexFramesOperator::_execute_TB(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_TtUpdate_All_Vertex_Frames_TB;
+			h->m_commandAndMonitor = "TtUpdate All Vertex Frames (TB)";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -3515,7 +3497,7 @@ void hclUpdateAllVertexFramesOperator::_execute_TB(hclBuffer& meshInOut) const
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_Et;
+			h->m_commandAndMonitor = "Et";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}

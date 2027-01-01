@@ -136,8 +136,6 @@ void hclMoveParticlesOperator_executeCpu(void* first, void* second, const char* 
 namespace ns_hclMoveParticlesOperator_execute_float {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long tlsIndex);
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern "C" const char str_Et[];
-extern "C" const char str_TtMove_Some_Particles[];
 
 class hkMonitorStream
 {
@@ -225,7 +223,7 @@ void hclMoveParticlesOperator::_execute_float(hclSimClothInstance* simClothInsta
     hkMonitorStream::TimerEntry* cursor = monitor->uiUnknown08;
     if (cursor < monitor->uiUnknown18)
     {
-        cursor->uiUnknown00 = str_TtMove_Some_Particles;
+        cursor->uiUnknown00 = "TtMove Some Particles";
         cursor->uiUnknown08 = static_cast<hkUint32>(__rdtsc());
         monitor->uiUnknown08 = cursor + 1;
     }
@@ -266,7 +264,7 @@ void hclMoveParticlesOperator::_execute_float(hclSimClothInstance* simClothInsta
     cursor = monitor->uiUnknown08;
     if (cursor < monitor->uiUnknown18)
     {
-        cursor->uiUnknown00 = str_Et;
+        cursor->uiUnknown00 = "Et";
         cursor->uiUnknown08 = static_cast<hkUint32>(__rdtsc());
         monitor->uiUnknown08 = cursor + 1;
     }

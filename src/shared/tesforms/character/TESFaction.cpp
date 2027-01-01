@@ -838,12 +838,11 @@ public:
 
 extern "C" uint32_t BGSLocalizedString_QLength(const BGSLocalizedString* str);
 extern "C" const char* BGSLocalizedString_QString(const BGSLocalizedString* str);
-extern const char str_DUMMY[];
 
 // src: PC_PDB_2019 0x1405a5370
 char const* TESFaction::GetRankName(SEX aiSex, RANK_DATA* apRankData) const
 {
-    const char* pName = str_DUMMY;
+    const char* pName = "DUMMY";
     if (apRankData)
     {
         switch (aiSex)
@@ -857,7 +856,7 @@ char const* TESFaction::GetRankName(SEX aiSex, RANK_DATA* apRankData) const
         }
         return pName;
     }
-    return str_DUMMY;
+    return "DUMMY";
 }
 }   // namespace ns_TESFaction_GetRankName
 

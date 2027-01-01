@@ -165,8 +165,6 @@ extern void (*hclSimpleWindActionTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hclSimpleWindActionTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclSimpleWindActionTypeInfo_m_vtable;
 extern unsigned __int64 hclSimpleWindActionTypeInfo_m_size;
-extern char str_hclSimpleWindAction[];
-extern char str_hclSimpleWindAction_2[];
 void* getVtablehclSimpleWindAction();
 void finishLoadedObjecthclSimpleWindAction();
 void cleanupLoadedObjecthclSimpleWindAction();
@@ -174,8 +172,8 @@ void cleanupLoadedObjecthclSimpleWindAction();
 void init_hclSimpleWindActionTypeInfo()
 {
 	void* pResult = getVtablehclSimpleWindAction();
-	hclSimpleWindActionTypeInfo = str_hclSimpleWindAction;
-	hclSimpleWindActionTypeInfo_m_scopedName = str_hclSimpleWindAction_2;
+	hclSimpleWindActionTypeInfo = "hclSimpleWindAction";
+	hclSimpleWindActionTypeInfo_m_scopedName = "!hclSimpleWindAction";
 	hclSimpleWindActionTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclSimpleWindAction;
 	hclSimpleWindActionTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclSimpleWindAction;
 	hclSimpleWindActionTypeInfo_m_vtable = pResult;

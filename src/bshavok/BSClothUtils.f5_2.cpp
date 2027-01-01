@@ -68,7 +68,6 @@ public:
     bool operator!=(const T* apObject) const { return this->m_pObject != apObject; }
 };
 
-extern const char str_Et[];   // timer end command
 
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
 
@@ -121,7 +120,7 @@ public:
     {
         if (TimerFits(m_stream))
         {
-            AddTimerCommand(m_stream, str_Et);
+            AddTimerCommand(m_stream, "Et");
         }
     }
 

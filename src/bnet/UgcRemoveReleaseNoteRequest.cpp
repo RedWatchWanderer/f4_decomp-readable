@@ -6,9 +6,6 @@
 #include "shared/Input.h"
 
 // @f4 0x14263f840
-extern unsigned char str_application_json[];
-extern unsigned char str_content_id[];
-extern unsigned char str_note_id[];
 extern unsigned char str_ugc_content_remove_release_note[];
 extern unsigned char bnet_UgcRemoveReleaseNoteRequest_vftable[];
 void bnet_impl_JsonBuilder_AddKeyValue_char(__int64, __int64, __int64);
@@ -34,11 +31,11 @@ LocalC::LocalC(__int64 value, __int64 arg2, __int64 value2, __int64 value3, __in
     *(__int64*)self = (__int64)bnet_UgcRemoveReleaseNoteRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey(self);
     bnet_BaseHttpRequest_AddFingerprint(self);
-    bnet_BaseHttpRequest_AddContentType(self, (__int64)str_application_json);
+    bnet_BaseHttpRequest_AddContentType(self, (__int64)"application/json");
     bnet_BaseHttpRequest_AddUserToken_User_bool(self, value, 1);
     bnet_impl_JsonBuilder_ObjectBegin(self + 136664);
-    bnet_impl_JsonBuilder_AddKeyValue_char(self + 136664, (__int64)str_content_id, value2);
-    bnet_impl_JsonBuilder_AddKeyValue_int(self + 136664, (__int64)str_note_id, (unsigned int)bnet_ConversionUtil_ToInt(value3));
+    bnet_impl_JsonBuilder_AddKeyValue_char(self + 136664, (__int64)"content_id", value2);
+    bnet_impl_JsonBuilder_AddKeyValue_int(self + 136664, (__int64)"note_id", (unsigned int)bnet_ConversionUtil_ToInt(value3));
     bnet_impl_JsonBuilder_ObjectEnd(self + 136664);
 }
 

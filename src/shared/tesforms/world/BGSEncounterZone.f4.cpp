@@ -34,7 +34,6 @@ struct ENCOUNTER_ZONE_DATA {
 };
 
 
-extern const char str_NoZoneZone[];
 class BGSEncounterZone : public TESForm {
 public:
     static void CreateNoZone();
@@ -62,7 +61,7 @@ void BGSEncounterZone::CreateNoZone()
     if (!BGSEncounterZone_pNoZone) {
         BGSEncounterZone_pNoZone = new BGSEncounterZone;
         BGSEncounterZone_pNoZone->Methods()->SetFormID(BGSEncounterZone_pNoZone, 0x1e, true);
-        BGSEncounterZone_pNoZone->Methods()->SetFormEditorID(BGSEncounterZone_pNoZone, str_NoZoneZone);
+        BGSEncounterZone_pNoZone->Methods()->SetFormEditorID(BGSEncounterZone_pNoZone, "NoZoneZone");
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->AddFormToDataHandler(BGSEncounterZone_pNoZone);
     }
 }

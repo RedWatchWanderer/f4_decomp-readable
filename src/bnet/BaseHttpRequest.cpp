@@ -1085,7 +1085,6 @@ void Platform::bnet_BaseHttpRequest_AddStandardPlatform()
 // @f4 0x14267eb60
 namespace ns_bnet_BaseHttpRequest_AddUserToken_InternalUser {
 extern const char* bnet_BEAM_TOKEN_HEADER;
-extern const char str_Access_token_or_Session_token_required_N[];
 
 // Dynamic heap buffer backing a bnet FixedString when capacity is non-zero.
 struct FixedStringHeap
@@ -1158,7 +1157,7 @@ void bnet_BaseHttpRequest_AddUserToken_InternalUser(ResponseWriter* writer, cons
     }
 
     writer->WriteRawTag(0x1000000000001ull);
-    writer->WriteString(str_Access_token_or_Session_token_required_N);
+    writer->WriteString("Access token or Session token required. Need Beam or Session authentication");
 }
 }   // namespace ns_bnet_BaseHttpRequest_AddUserToken_InternalUser
 
@@ -1222,7 +1221,6 @@ struct TextOutput
 
 extern const TextLabel bnet_SESSION_TOKEN_HEADER;
 extern const TextLabel bnet_BEAM_TOKEN_HEADER;
-extern const char str_Access_token_or_Session_token_required_N[];
 TextBuffer* bnet_User_GetSessionToken(TextSource* source);
 PrimaryText* bnet_User_GetAccessToken(TextSource* source);
 void bnet_BaseHttpRequest_AddHeader_wchar_t_char_2(TextOutput* output, const TextLabel* label, const char* const& text);
@@ -1243,7 +1241,7 @@ void bnet_BaseHttpRequest_AddUserToken_User(TextOutput* output, TextSource* sour
     {
         const uint64_t textFormat = (uint64_t(1) << 48) | 1;
         output->SetFormat(textFormat);
-        return output->Write(str_Access_token_or_Session_token_required_N);
+        return output->Write("Access token or Session token required. Need Beam or Session authentication");
     }
 }
 }   // namespace ns_bnet_BaseHttpRequest_AddUserToken_User
@@ -1297,8 +1295,6 @@ struct AuthenticationRequest
 
 extern const char* const bnet_SESSION_TOKEN_HEADER;
 extern const char* const bnet_BEAM_TOKEN_HEADER;
-extern const char str_Access_token_required_Need_Beam_authenti[]; // src: string "Access token required. Need Beam authentication"
-extern const char str_Access_token_or_Session_token_required_N[];
 
 const AuthenticationToken* bnet_User_GetAccessToken(AuthenticationContext* context);
 const AuthenticationToken* bnet_User_GetSessionToken(AuthenticationContext* context);
@@ -1317,7 +1313,7 @@ void AuthenticationRequest::bnet_BaseHttpRequest_AddUserToken_User_bool(Authenti
             goto useBeamToken;
         }
         SetErrorCode(authenticationRequired);
-        errorMessage = str_Access_token_required_Need_Beam_authenti;
+        errorMessage = "Access token required. Need Beam authentication";
         goto reportError;
     }
 
@@ -1337,7 +1333,7 @@ void AuthenticationRequest::bnet_BaseHttpRequest_AddUserToken_User_bool(Authenti
     }
 
     SetErrorCode(authenticationRequired);
-    errorMessage = str_Access_token_or_Session_token_required_N;
+    errorMessage = "Access token or Session token required. Need Beam or Session authentication";
 reportError:
     SetErrorMessage(errorMessage);
 }
@@ -1389,13 +1385,6 @@ namespace ns_bnet_BaseHttpRequest_AddVCCSPlatform {
 
 extern "C" int bnet_GetCurrentPlatform();
 extern "C" void bnet_BaseHttpRequest_AddHeader_wchar_t_char_2(void* self, const char* platformTag, const char** nameOut);
-extern "C" const char str_BNET[];
-extern "C" const char str_NINTENDONETWORK[];
-extern "C" const char str_ANDROID[];
-extern "C" const char str_XB1[];
-extern "C" const char str_PS4[];
-extern "C" const char str_IOS[];
-extern "C" const char str_STEAM_2[];
 extern "C" const char bnet_PLATFORM_HEADER[];
 
 class BaseHttpRequest
@@ -1412,17 +1401,17 @@ void BaseHttpRequest::AddVCCSPlatform()
     {
         switch (platform)
         {
-        case 0:  name = str_ANDROID; break;
-        case 1:  name = str_XB1; break;
-        case 2:  name = str_PS4; break;
-        case 4:  name = str_IOS; break;
-        case 7:  name = str_NINTENDONETWORK; break;
-        default: name = str_BNET; break;
+        case 0:  name = "ANDROID"; break;
+        case 1:  name = "XB1"; break;
+        case 2:  name = "PS4"; break;
+        case 4:  name = "IOS"; break;
+        case 7:  name = "NINTENDONETWORK"; break;
+        default: name = "BNET"; break;
         }
     }
     else
     {
-        name = str_STEAM_2;
+        name = "STEAM";
     }
     bnet_BaseHttpRequest_AddHeader_wchar_t_char_2(this, bnet_PLATFORM_HEADER, &name);
 }

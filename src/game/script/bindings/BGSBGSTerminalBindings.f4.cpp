@@ -19,8 +19,6 @@ struct ScopedMemoryContext
 };
 
 class BGSTerminal;
-extern const char str_ShowOnPipboy[];
-extern const char str_Terminal[];
 
 namespace BSScript
 {
@@ -112,7 +110,7 @@ void GameScript_BindBGSTerminalToScript(IVirtualMachine** apVM)
     void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x58, 0, false);
     BSScript::NativeFunction0<BGSTerminal, void>* fn;
     if (memory)
-        fn = new (memory) BSScript::NativeFunction0<BGSTerminal, void>(str_ShowOnPipboy, str_Terminal, GameScript_mem_Terminal_ShowOnPipboy);
+        fn = new (memory) BSScript::NativeFunction0<BGSTerminal, void>("ShowOnPipboy", "Terminal", GameScript_mem_Terminal_ShowOnPipboy);
     else
         fn = 0;
     (*apVM)->BindNativeMethod(fn);

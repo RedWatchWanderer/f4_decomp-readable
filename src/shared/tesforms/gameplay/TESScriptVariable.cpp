@@ -52,7 +52,6 @@ struct Src {
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(DestString* str, const char* text, unsigned int length);
 
-extern const char str_empty;
 
 // Initializes a destination record from a source record and its text.
 Dest* ScriptVariable_ctor_TESScriptVariable_2(Dest* dest, const Src* apCopy) {
@@ -65,7 +64,7 @@ Dest* ScriptVariable_ctor_TESScriptVariable_2(Dest* dest, const Src* apCopy) {
     dest->a = apCopy->a;
     dest->b = apCopy->b;
     dest->c = apCopy->c;
-    const char* name = apCopy->text ? apCopy->text : &str_empty;
+    const char* name = apCopy->text ? apCopy->text : "";
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&dest->text, name, 0);
     return dest;
 }

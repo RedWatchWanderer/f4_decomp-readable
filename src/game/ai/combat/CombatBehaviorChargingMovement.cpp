@@ -6850,7 +6850,6 @@ void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, boo
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
-extern const char str_ValueNode_s[];     // "ValueNode - %s"
 
 // A temporary BSFixedString; the destructor is FUN_141b41e60.
 class BSFixedString_dtor_;
@@ -6951,7 +6950,7 @@ NodeEntry_CombatBehaviorTree_AddNode CombatBehaviorTree_AddValueNodeT_float_Comb
         apNode->Name = *BSFixedString_ctor_char(&tmp, apName);
     }
     char pname[0x104];
-    FormatTextBuffer(pname, sizeof(pname), str_ValueNode_s, apName);
+    FormatTextBuffer(pname, sizeof(pname), "ValueNode - %s", apName);
     return NodeEntry_CombatBehaviorTree_AddNode(pname, node);
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_float_CombatBehaviorFunc1

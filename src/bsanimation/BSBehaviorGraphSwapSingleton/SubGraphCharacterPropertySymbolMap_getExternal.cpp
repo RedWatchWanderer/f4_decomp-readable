@@ -17,7 +17,6 @@ public:
 
 bool operator==(const BSFixedString& arLHS, const char* apRHS);
 
-extern const char str_empty[];   // ""
 
 
 // src: Havok (hkArray<hkStringPtr>, reduced)
@@ -97,7 +96,7 @@ namespace
         if (pSubSetup && pSubSetup->m_stringData && iID < pSubSetup->m_stringData->m_characterPropertyNames.getSize())
             pName = pSubSetup->m_stringData->m_characterPropertyNames[iID].cString();
         else
-            pName = str_empty;
+            pName = "";
         BSFixedString characterPropertyName(pName);
 
         hkbCharacter* pParent = pParentGraph->pCharacter;

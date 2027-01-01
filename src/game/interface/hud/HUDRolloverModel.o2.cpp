@@ -249,7 +249,6 @@ struct StackObj20
 };
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char str_empty[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, void*, int);
 extern "C" Object2* BSTCachedCalculation_lambda_2b8d0fee_operator_call(void*);
@@ -266,7 +265,7 @@ Object* BSTCachedCalculation_lambda_98a736ae_operator_call(Object* apArg1)
         tmp.m8 = 0;
         tmp.ma = 0;
         void* value = result->m0;
-        void* name = str_empty;
+        void* name = "";
         if (value != 0)
         {
             name = value;

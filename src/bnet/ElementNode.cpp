@@ -1147,7 +1147,6 @@ struct StackObj20
     void* m8; // +0x8
 };
 
-extern const char str_true[];
 
 extern "C" void* bnet_impl_StringUtil_CodePointLength_char(const char*);
 extern "C" int bnet_impl_StringUtil_Compare_char_uint64(void*, const char*, void*);
@@ -1161,7 +1160,7 @@ int bnet_ElementNode_GetBool(void* apArg1, void* apArg2, Object* apArg3)
     int result = bnet_ElementNode_GetNodeValue(apArg1, apArg2, &tmp, 5);
     if (result == 0)
     {
-        apArg3->m0 = (tmp.m8 == bnet_impl_StringUtil_CodePointLength_char(str_true) && bnet_impl_StringUtil_Compare_char_uint64(tmp.m0, str_true, tmp.m8) == 0) ? 1 : 0;
+        apArg3->m0 = (tmp.m8 == bnet_impl_StringUtil_CodePointLength_char("true") && bnet_impl_StringUtil_Compare_char_uint64(tmp.m0, "true", tmp.m8) == 0) ? 1 : 0;
     }
     return result;
 }

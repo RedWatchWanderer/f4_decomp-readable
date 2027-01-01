@@ -1631,7 +1631,6 @@ namespace ns_init_hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32Clas
 // checker binds only placeholders.
 
 extern unsigned char hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32Class[];
-extern const char str_hkcdDynamicTreeDefaultDynamicStoragehkcd[];
 extern unsigned char hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class[];
 
 void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
@@ -1641,7 +1640,7 @@ void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize
 
 void init_hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32Class()
 {
-    hkClass_ctor(hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32Class, str_hkcdDynamicTreeDefaultDynamicStoragehkcd, hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class, 0x18,
+    hkClass_ctor(hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32Class, "hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32", hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class, 0x18,
                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32Class
@@ -1689,7 +1688,6 @@ namespace ns_init_hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetric
 // checker binds only placeholders.
 
 extern unsigned char hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32_typenameClass_M[];
-extern unsigned char str_hkcdDynamicTreeDynamicStorage0hkcdDynami[];
 extern unsigned char hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class[];
 extern unsigned char hkcdDynamicTreeAnisotropicMetricClass[];
 
@@ -1700,7 +1698,7 @@ void hkClass_ctor(void* registry, void* name, void* typeInfo, int typeSize,
 
 void init_hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class()
 {
-    hkClass_ctor(hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class, str_hkcdDynamicTreeDynamicStorage0hkcdDynami, hkcdDynamicTreeAnisotropicMetricClass, 24,
+    hkClass_ctor(hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class, "hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32", hkcdDynamicTreeAnisotropicMetricClass, 24,
                   0, 0, 0, 0, hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32_typenameClass_M, 2, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class

@@ -1511,7 +1511,6 @@ void NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(N
 void NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(NiPointer<nsInventory3DManager::NewInventoryMenuItemMaterialSwapMaterialLoadTask>* apPointer, nsInventory3DManager::NewInventoryMenuItemMaterialSwapMaterialLoadTask* apObject);
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84(BSExtraData* apExtra, ModIndexFunctor* const& arFunctor);
 
-extern char str_s[];
 
 // src: PC_PDB_2019 0x14128db30
 void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
@@ -1560,7 +1559,7 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
             {
                 TESBoundObjectWithModel* pModelBound = static_cast<TESBoundObjectWithModel*>(pOrigBound);
                 char cmodelName[260];
-                BSsprintf(cmodelName, sizeof(cmodelName), str_s, pModelBound->model.GetModel());
+                BSsprintf(cmodelName, sizeof(cmodelName), "%s", pModelBound->model.GetModel());
                 char* pFound = BSstristr(cmodelName, ".nif");
                 if (pFound)
                 {

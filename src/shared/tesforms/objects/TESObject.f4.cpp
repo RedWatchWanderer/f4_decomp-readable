@@ -293,7 +293,6 @@ namespace BSModelDB
     BSResource::ErrorCode Demand(const char* apName, NiPointer<NiNode>& arspModel, const DBTraits::ArgsType& arArgs);
 }
 
-extern const char str_Meshes[8];
 
 
 class TESBoundObject
@@ -368,7 +367,7 @@ void TESBoundObject::Clone3DMarker(TESObjectREFR*, NiPointer<NiAVObject>& arps3d
     arps3d = 0;
     NiPointer<NiNode> spmodel = 0;
     char pmessage[0x104];
-    strcpy_s(pmessage, 0x104, str_Meshes);
+    strcpy_s(pmessage, 0x104, "Meshes\\");
     strcat_s(pmessage, 0x104, apMarkerFileName);
     BSModelDB::Demand(pmessage, spmodel, BSModelDB::DBTraits::ArgsType());
     if (spmodel)

@@ -5,12 +5,6 @@
 extern "C" __declspec(dllimport) unsigned int __stdcall SetErrorMode(unsigned int uMode);
 
 // open-mode strings
-extern const char str_rb[]; // "rb"
-extern const char str_wb[]; // "wb"
-extern const char str_w_b[]; // "w+b"
-extern const char str_a_b[]; // "a+b"
-extern const char str_ab[]; // "ab"
-extern const char str_r_b[]; // "r+b"
 
 namespace Scaleform
 {
@@ -152,23 +146,23 @@ namespace Scaleform
     // src: PC_PDB_2019 0x14241caa0
     void FILEFile::init()
     {
-        const char* omode = str_rb;
+        const char* omode = "rb";
         if (OpenFlags & Open_Truncate)
         {
             if (OpenFlags & Open_Read)
-                omode = str_w_b;
+                omode = "w+b";
             else
-                omode = str_wb;
+                omode = "wb";
         }
         else if (OpenFlags & Open_Create)
         {
             if (OpenFlags & Open_Read)
-                omode = str_a_b;
+                omode = "a+b";
             else
-                omode = str_ab;
+                omode = "ab";
         }
         else if (OpenFlags & Open_Write)
-            omode = str_r_b;
+            omode = "r+b";
 
         SysErrorModeDisabler disabler(FileName.ToCStr());
 

@@ -854,7 +854,6 @@ public:
   hkBool m_visible;
   float m_elapsedSimulationTime;
 };
-extern const char str_Invalid_node_ID_Did_you_make_sure_to_cal[];
 extern void hkMapBase_clear_uint64(void *);
 class hkbBehaviorClient;
 class hkbBehaviorClientListener {
@@ -910,7 +909,7 @@ void hkbBehaviorClient::handleBehaviorInfo(const hkbBehaviorInfo &info) {
         if (info.m_idToNamePairs[j].m_id <= 0) {
           char assertBuf[512];
           hkErrStream ostr(assertBuf, sizeof(assertBuf));
-          ostr << str_Invalid_node_ID_Did_you_make_sure_to_cal;
+          ostr << "Invalid node ID.  Did you make sure to call hkbBehaviorGraph::computeUniqueIds() at runtime?";
           hkError_messageWarning(0x4fda0115, assertBuf,
                         "VisualDebugger\\Client\\hkbBehaviorClient.cpp", 740);
           return;

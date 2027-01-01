@@ -11427,11 +11427,10 @@ void PointerQueueEB30::BSTObjectArena_ClearFront_QueuedFile(bool abFreeMemory)
 namespace ns_CleanupQueue_GetName_Actor3DQueuePolicy {
 // src: reasoned name
 
-extern unsigned char str_DeferredDeleter_Actor3D[];
 
 void* CleanupQueue_GetName_Actor3DQueuePolicy()
 {
-    return str_DeferredDeleter_Actor3D;
+    return "DeferredDeleter:Actor3D";
 }
 }   // namespace ns_CleanupQueue_GetName_Actor3DQueuePolicy
 
@@ -11439,33 +11438,30 @@ void* CleanupQueue_GetName_Actor3DQueuePolicy()
 namespace ns_CleanupQueue_GetName_AnimationQueuePolicy {
 // src: reasoned name
 
-extern unsigned char str_DeferredDeleter_Anim[];
 
 void* CleanupQueue_GetName_AnimationQueuePolicy()
 {
-    return str_DeferredDeleter_Anim;
+    return "DeferredDeleter:Anim";
 }
 }   // namespace ns_CleanupQueue_GetName_AnimationQueuePolicy
 
 // @f4 0x140d2eec0  bssystem/IDeferredDeleter.h:579
 // src: reasoned name
 
-extern unsigned char str_DeferredDeleter_BaseObject[];
 
 void* CleanupQueue_GetName_BaseObjectQueuePolicy()
 {
-    return str_DeferredDeleter_BaseObject;
+    return "DeferredDeleter:BaseObject";
 }
 
 // @f4 0x140d2eed0  bssystem/IDeferredDeleter.h:579
 namespace ns_CleanupQueue_GetName_BipedAnimQueuePolicy {
 // src: reasoned name
 
-extern unsigned char str_DeferredDeleter_Biped[];
 
 void* CleanupQueue_GetName_BipedAnimQueuePolicy()
 {
-    return str_DeferredDeleter_Biped;
+    return "DeferredDeleter:Biped";
 }
 }   // namespace ns_CleanupQueue_GetName_BipedAnimQueuePolicy
 
@@ -11473,33 +11469,30 @@ void* CleanupQueue_GetName_BipedAnimQueuePolicy()
 namespace ns_CleanupQueue_GetName_CloneReserverQueuePolicy {
 // src: reasoned name
 
-extern unsigned char str_DeferredDeleter_CloneReserver[];
 
 void* CleanupQueue_GetName_CloneReserverQueuePolicy()
 {
-    return str_DeferredDeleter_CloneReserver;
+    return "DeferredDeleter:CloneReserver";
 }
 }   // namespace ns_CleanupQueue_GetName_CloneReserverQueuePolicy
 
 // @f4 0x140d2eef0  bssystem/IDeferredDeleter.h:579
 // src: reasoned name
 
-extern unsigned char str_DeferredDeleter_MovieResource[];
 
 void* CleanupQueue_GetName_MovieResourceQueuePolicy()
 {
-    return str_DeferredDeleter_MovieResource;
+    return "DeferredDeleter:MovieResource";
 }
 
 // @f4 0x140d2ef00  bssystem/IDeferredDeleter.h:579
 namespace ns_CleanupQueue_GetName_MuzzleFlashQueuePolicy {
 // src: reasoned name
 
-extern unsigned char str_DeferredDeleter_MuzzleFlash[];
 
 void* CleanupQueue_GetName_MuzzleFlashQueuePolicy()
 {
-    return str_DeferredDeleter_MuzzleFlash;
+    return "DeferredDeleter:MuzzleFlash";
 }
 }   // namespace ns_CleanupQueue_GetName_MuzzleFlashQueuePolicy
 
@@ -11507,11 +11500,10 @@ void* CleanupQueue_GetName_MuzzleFlashQueuePolicy()
 namespace ns_CleanupQueue_GetName_QueuedFileQueuePolicy {
 // src: reasoned name
 
-extern unsigned char str_DeferredDeleter_QueuedFile[];
 
 void* CleanupQueue_GetName_QueuedFileQueuePolicy()
 {
-    return str_DeferredDeleter_QueuedFile;
+    return "DeferredDeleter:QueuedFile";
 }
 }   // namespace ns_CleanupQueue_GetName_QueuedFileQueuePolicy
 
@@ -11519,11 +11511,10 @@ void* CleanupQueue_GetName_QueuedFileQueuePolicy()
 namespace ns_CleanupQueue_GetName_ReferenceQueuePolicy {
 // src: reasoned name
 
-extern unsigned char str_DeferredDeleter_Object[];
 
 void* CleanupQueue_GetName_ReferenceQueuePolicy()
 {
-    return str_DeferredDeleter_Object;
+    return "DeferredDeleter:Object";
 }
 }   // namespace ns_CleanupQueue_GetName_ReferenceQueuePolicy
 
@@ -11531,11 +11522,10 @@ void* CleanupQueue_GetName_ReferenceQueuePolicy()
 namespace ns_CleanupQueue_GetName_TempEffectQueuePolicy {
 // src: reasoned name
 
-extern unsigned char str_DeferredDeleter_TempEffect[];
 
 void* CleanupQueue_GetName_TempEffectQueuePolicy()
 {
-    return str_DeferredDeleter_TempEffect;
+    return "DeferredDeleter:TempEffect";
 }
 }   // namespace ns_CleanupQueue_GetName_TempEffectQueuePolicy
 

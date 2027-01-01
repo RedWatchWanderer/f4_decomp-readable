@@ -100,7 +100,6 @@ struct z_stream {
 int32_t inflateInit_2(z_stream* stream, const char* version, int32_t streamSize);
 
 // The zlib version string the stream is checked against ("1.2.7").
-extern const char str_1_2_7[];
 
 void* Scaleform_GFx_ZLibAllocFunc(void* opaque, uint32_t items, uint32_t size);
 void Scaleform_GFx_ZLibFreeFunc(void* opaque, void* address);
@@ -175,7 +174,7 @@ InflateReader::InflateReader(File* pin) {
     zs->data_type = 0;
     zs->adler = 0;
     zs->reserved = 0;
-    if (inflateInit_2(zs, str_1_2_7, sizeof(z_stream)) != 0) {
+    if (inflateInit_2(zs, "1.2.7", sizeof(z_stream)) != 0) {
         failed = 1;
     } else {
         range.offset = 0;

@@ -231,8 +231,6 @@ extern void (*hclSimpleMeshBoneDeformOperatorTypeInfo_m_finishLoadedObjectFuncti
 extern void (*hclSimpleMeshBoneDeformOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclSimpleMeshBoneDeformOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclSimpleMeshBoneDeformOperatorTypeInfo_m_size;
-extern char str_hclSimpleMeshBoneDeformOperator[];
-extern char str_hclSimpleMeshBoneDeformOperator_2[];
 void* getVtablehclSimpleMeshBoneDeformOperator();
 void finishLoadedObjecthclSimpleMeshBoneDeformOperator();
 void cleanupLoadedObjecthclSimpleMeshBoneDeformOperator();
@@ -240,8 +238,8 @@ void cleanupLoadedObjecthclSimpleMeshBoneDeformOperator();
 void init_hclSimpleMeshBoneDeformOperatorTypeInfo()
 {
 	void* pResult = getVtablehclSimpleMeshBoneDeformOperator();
-	hclSimpleMeshBoneDeformOperatorTypeInfo = str_hclSimpleMeshBoneDeformOperator;
-	hclSimpleMeshBoneDeformOperatorTypeInfo_m_scopedName = str_hclSimpleMeshBoneDeformOperator_2;
+	hclSimpleMeshBoneDeformOperatorTypeInfo = "hclSimpleMeshBoneDeformOperator";
+	hclSimpleMeshBoneDeformOperatorTypeInfo_m_scopedName = "!hclSimpleMeshBoneDeformOperator";
 	hclSimpleMeshBoneDeformOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclSimpleMeshBoneDeformOperator;
 	hclSimpleMeshBoneDeformOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclSimpleMeshBoneDeformOperator;
 	hclSimpleMeshBoneDeformOperatorTypeInfo_m_vtable = pResult;

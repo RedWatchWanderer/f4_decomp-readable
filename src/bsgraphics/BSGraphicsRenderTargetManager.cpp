@@ -213,7 +213,6 @@ struct lambda_c100f46497076713d9a37b42411e493b
 
 // src: reasoned names (file statics at these addresses; not in the shared map)
 extern bool bForceAllRenderTarget_uValue_str;                                    // forces every target to be created at once
-extern const wchar_t str_Render_target[];                         // the name handed to the renderer
 extern BSGraphics::Renderer BSGraphics_gRenderer;                    // the renderer
 extern BSGraphics::RenderTargetManager::TargetHandle* RenderTargetReservationA[100];
 extern BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::RenderTargetProperties>* RenderTargetA[100];
@@ -254,7 +253,7 @@ void BSGraphics::RenderTargetManager::CreateRenderTarget(int aIndex, const Rende
         }
         break;
     case TARGET_PERSISTENCY_ALWAYS:
-        RenderTargetIdA[aIndex] = BSGraphics_gRenderer.CreateRenderTarget(aIndex, str_Render_target, pRenderTargetDataA[aIndex]);
+        RenderTargetIdA[aIndex] = BSGraphics_gRenderer.CreateRenderTarget(aIndex, L"Render target", pRenderTargetDataA[aIndex]);
         RenderTargetReservationA[aIndex] = reinterpret_cast<TargetHandle*>(-1);
         break;
     case TARGET_PERSISTENCY_NONE:
@@ -272,7 +271,6 @@ namespace ns_BSGraphics_RenderTargetManager_CreateDepthStencilTarget {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 extern bool bForceAllRenderTarget_uValue_str;
-extern const wchar_t str_Depth_stencil_target[];
 
 namespace BSGraphics
 {
@@ -405,7 +403,7 @@ void BSGraphics::RenderTargetManager::CreateDepthStencilTarget(
     }
     case TARGET_PERSISTENCY_PERSISTENT:
         uiDepthStencilTargetIDs[aIndex] = BSGraphics_gRenderer.CreateDepthStencilTarget(
-            aIndex, str_Depth_stencil_target, kDepthStencilTargetProperties[aIndex]);
+            aIndex, L"Depth/stencil target", kDepthStencilTargetProperties[aIndex]);
         DepthStencilTargetReservationA[aIndex] = static_cast<unsigned long long>(-1);
         break;
     case TARGET_PERSISTENCY_NONE:
@@ -8749,37 +8747,34 @@ void RenderTargetManager::InitializeTargets()
 // @f4 0x141d33280  bsgraphics/BSGraphicsRenderTargetManager.cpp:1251
 namespace ns_BSGraphics_RenderTargetManager_CreateTarget_RenderTargetProperties {
 extern char BSGraphics_gRenderer;
-extern char str_Shared_target;
 
 void BSGraphics_Renderer_CreateRenderTarget(void* table, int index, void* key, void* arg);
 
 void BSGraphics_RenderTargetManager_CreateTarget_RenderTargetProperties(void* unused, void* arProps)
 {
-    BSGraphics_Renderer_CreateRenderTarget(&BSGraphics_gRenderer, -1, &str_Shared_target, arProps);
+    BSGraphics_Renderer_CreateRenderTarget(&BSGraphics_gRenderer, -1, L"Shared target", arProps);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_CreateTarget_RenderTargetProperties
 
 // @f4 0x141d332a0  bsgraphics/BSGraphicsRenderTargetManager.cpp:1259
 namespace ns_BSGraphics_RenderTargetManager_CreateTarget_DepthStencilTargetProperties {
 extern char BSGraphics_gRenderer[];
-extern char str_Shared_target[];
 void BSGraphics_Renderer_CreateDepthStencilTarget(void*, unsigned int, void*, unsigned __int64);
 
 void BSGraphics_RenderTargetManager_CreateTarget_DepthStencilTargetProperties(void*, unsigned __int64 arProps)
 {
-	BSGraphics_Renderer_CreateDepthStencilTarget(BSGraphics_gRenderer, (unsigned int)arProps | 0xffffffff, str_Shared_target, arProps);
+	BSGraphics_Renderer_CreateDepthStencilTarget(BSGraphics_gRenderer, (unsigned int)arProps | 0xffffffff, L"Shared target", arProps);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_CreateTarget_DepthStencilTargetProperties
 
 // @f4 0x141d332c0  bsgraphics/BSGraphicsRenderTargetManager.cpp:1267
 namespace ns_BSGraphics_RenderTargetManager_CreateTarget_CubeMapRenderTargetProperties {
 extern char BSGraphics_gRenderer[];
-extern char str_Shared_target[];
 void BSGraphics_Renderer_CreateCubeMapRenderTarget(void*, unsigned int, void*, unsigned __int64);
 
 void BSGraphics_RenderTargetManager_CreateTarget_CubeMapRenderTargetProperties(void*, unsigned __int64 arProps)
 {
-	BSGraphics_Renderer_CreateCubeMapRenderTarget(BSGraphics_gRenderer, (unsigned int)arProps | 0xffffffff, str_Shared_target, arProps);
+	BSGraphics_Renderer_CreateCubeMapRenderTarget(BSGraphics_gRenderer, (unsigned int)arProps | 0xffffffff, L"Shared target", arProps);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_CreateTarget_CubeMapRenderTargetProperties
 
@@ -9207,7 +9202,6 @@ namespace BSGraphics
 }
 
 extern BSGraphics::Renderer BSGraphics_gRenderer;
-extern const wchar_t str_Shared_target[];
 
 // src: PC_PDB_2019 0x141d33550
 template <class T>
@@ -9219,7 +9213,7 @@ void BSGraphics::RenderTargetManager::AcquireTarget(int aTarget, Persistency aPe
     {
         if (aPersistency.eType == 2)
         {
-            arId = BSGraphics_gRenderer.CreateCubeMapRenderTarget(-1, str_Shared_target, arProperties);
+            arId = BSGraphics_gRenderer.CreateCubeMapRenderTarget(-1, L"Shared target", arProperties);
         }
         else if (!apReservationA || !apReservationA->TryReserve(aTarget, arId, apReservationA))
         {
@@ -9236,7 +9230,7 @@ void BSGraphics::RenderTargetManager::AcquireTarget(int aTarget, Persistency aPe
             {
                 TargetHandle* pNew = new TargetHandle;
                 TargetHandle* handle = pNew;
-                pNew->uiID = BSGraphics_gRenderer.CreateCubeMapRenderTarget(-1, str_Shared_target, arProperties);
+                pNew->uiID = BSGraphics_gRenderer.CreateCubeMapRenderTarget(-1, L"Shared target", arProperties);
                 pNew->TryReserve(aTarget, arId, apReservationA);
                 apTargetHandle->HandleList.AddBack(handle);
             }

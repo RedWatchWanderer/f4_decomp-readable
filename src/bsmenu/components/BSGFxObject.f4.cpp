@@ -921,7 +921,6 @@ public:
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 
 // The format of an element's name ("%u").  src: reasoned
-extern const char str_u[];
 
 // An element of the object: from the array, or else the member named by the index.
 Scaleform::GFx::Value BSGFxObject::GetElement(uint32_t index)
@@ -931,7 +930,7 @@ Scaleform::GFx::Value BSGFxObject::GetElement(uint32_t index)
         Value::GetElement(index, &result);
     } else {
         char name[11];
-        FormatTextBuffer(name, sizeof(name), str_u, index);
+        FormatTextBuffer(name, sizeof(name), "%u", index);
         GetMember(name, &result);
     }
     return result;

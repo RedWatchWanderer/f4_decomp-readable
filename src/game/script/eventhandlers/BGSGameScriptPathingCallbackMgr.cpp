@@ -2038,7 +2038,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptPathingCallbackMgr()
 
 // @f4 0x142ad3f60  bsscript/bsscriptconstants.h:42
 extern BSFixedString sEmptyStateNameC_BGSGameScriptPathingCallbackMgr;
-extern const char str_empty[];  // ""
 
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
 int atexit_atonexit(void (*function)());
@@ -2047,7 +2046,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr(
 // Dynamic initializer: sets the global string to the empty string and registers its release at exit.
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr()
 {
-    BSFixedString_ctor_char(&sEmptyStateNameC_BGSGameScriptPathingCallbackMgr, str_empty);
+    BSFixedString_ctor_char(&sEmptyStateNameC_BGSGameScriptPathingCallbackMgr, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr);
 }
 
@@ -2083,7 +2082,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptPathingCallbackMgr()
 
 // @f4 0x142ad3ff0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2091,7 +2089,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathing
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr

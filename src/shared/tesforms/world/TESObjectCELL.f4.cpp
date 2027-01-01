@@ -6472,7 +6472,6 @@ void TESObjectCELL::RenderTestCell(TESObjectCELL* apCell, RENDER_TEST_DATA* apTe
 
 // @f4 0x1403bf7f0  shared/tesforms/world/TESObjectCELL.cpp:13116
 namespace ns_TESObjectCELL_LoadRenderFailureData {
-extern const char str_X_f_f_f_f_f_f_I64u_u_u_u_u[];
 class BSFile {
 public:
   struct Methods {
@@ -6543,7 +6542,7 @@ void TESObjectCELL::LoadRenderFailureData(
           new (AllocateRecord(sizeof(RENDER_FAILURE_DATA))) RENDER_FAILURE_DATA;
       unsigned icellID = 0;
       float fz = 0, fy = 0, fx = 0;
-      sscanf_s(line, str_X_f_f_f_f_f_f_I64u_u_u_u_u, &icellID, &record->x, &record->y,
+      sscanf_s(line, "(%X)\t(%f, %f, %f)\t(%f, %f, %f)\t%I64u\t%u\t%u\t%u\t%u\r", &icellID, &record->x, &record->y,
                &record->z, &fx, &fy, &fz, &record->resourceSize, &record->draws,
                &record->triangles, &record->lights, &record->shadows);
       TESObjectCELL *cell =
@@ -7542,7 +7541,6 @@ extern __m128 xmm_3f8000003f8000003f8000003f800000;
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 extern __m128 DirectX_g_XMMask3;
 extern __m128i DirectX_g_XMIdentityR3;
-extern const char str_Et[];
 
 class NiNode;
 class NiAVObject;
@@ -8076,7 +8074,7 @@ __forceinline void queryPoint(hknpCollisionQueryContext* apContext, const hknpPo
     hknpShapeQueryInfo targetShapeInfo;
     targetShapeInfo.m_shapeToWorld = &arTargetShapeTransform;
     arTargetShape.queryPointImpl(apContext, arQuery, targetShapeFilterData, targetShapeInfo, apCollector);
-    pStream->timerBegin(str_Et);
+    pStream->timerBegin("Et");
 }
 
 struct LOADED_CELL_DATA {
@@ -12132,7 +12130,6 @@ extern unsigned BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiPointer_BS
 extern BSFixedString BSPackedCombinedGeomDataExtra_TagS;
 extern const float real_45000000;
 extern unsigned uGridsToLoad_uValue_str;
-extern const char str_08X_08X_OC_u[sizeof("%08X_%08X_OC_%u")];
 
 namespace BSContainer {
 enum ForEachResult : int { kStop, kContinue };
@@ -12169,7 +12166,7 @@ __forceinline BSContainer::ForEachResult CreateFadeNode::operator()(NiAVObject *
     }
     char name[0x104];
     unsigned counter = (*pCounter)++;
-    BSsprintf_char_uint64(name, sizeof(name), str_08X_08X_OC_u, (*ppCell)->iFormID & 0xffffff, *pUnique, counter);
+    BSsprintf_char_uint64(name, sizeof(name), "%08X_%08X_OC_%u", (*ppCell)->iFormID & 0xffffff, *pUnique, counter);
     NiObjectNET_SetName_2(pFade, BSFixedString(name));
     pFade->AttachChild(child, true);
     if (IsFlagSet(*ppSource))

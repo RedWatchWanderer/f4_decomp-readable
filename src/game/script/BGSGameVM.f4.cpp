@@ -2494,7 +2494,6 @@ public:
 };
 
 extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
-extern const char str_empty[];
 extern SettingT<GameSettingCollection> sSaveGameCorruptMenuMessage;
 
 class GameVM {
@@ -2547,7 +2546,7 @@ void GameVM::LoadGame(const BSStorage& aStorage) {
                 kLogger.PostError("Errors occurred while loading the Papyrus save game data", BSScript::ErrorLogger::kFatal);
             }
             if (bfatalLoad) {
-                BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage(str_empty, sSaveGameCorruptMenuMessage.uValue.str, new ExitToMainMenuCallback,
+                BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage("", sSaveGameCorruptMenuMessage.uValue.str, new ExitToMainMenuCallback,
                                                WARNING_SAVE_LOAD, false);
             }
         }
@@ -2702,7 +2701,6 @@ void GameVM::GameVM_Revert()
 namespace ns_GameVM_DumpRunningStacksToLog {
 // src: reasoned timer factors and timeout diagnostic referenced by the stack dump.
 extern const float BSPrecisionTimer_fFrequencyMS;
-extern const char str_error_VM_timed_out_while_waiting_to_free[];
 
 // src: PC_PDB_2019 0x141b158f0
 class BSPrecisionTimer {
@@ -2895,7 +2893,7 @@ void GameVM::DumpRunningStacksToLog() {
         Update(0.0f);
         pImpl->UpdateTasklets(0.0f);
         if (BSPrecisionTimer::GetTimer() - startTime > timeout) {
-            kLogger.PostError(str_error_VM_timed_out_while_waiting_to_free, BSScript::ErrorLogger::kError);
+            kLogger.PostError("error: VM timed out while waiting to freeze! Stacks will not be dumped.", BSScript::ErrorLogger::kError);
             timedOut = true;
         }
     }
@@ -2949,11 +2947,6 @@ const char* BSFixedString_QString(const BSFixedString* apString);
 int BSsprintf_char_uint64(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char str_Starting_script_reload[];
-extern const char str_Reloaded_s[];
-extern const char str_Failed_to_reload_s[];
-extern const char str_Script_reload_FAILED[];
-extern const char str_Script_reload_SUCCESS[];
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable_2[];
 
 struct ICachedErrorMessage {
@@ -3170,7 +3163,7 @@ void GameVM::ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHas
 {
     MemoryContextScope scope(0x12);
     bool bsuccess = false;
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage(str_Starting_script_reload), Logger::kInfo);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage("Starting script reload..."), Logger::kInfo);
     uint32_t uiSucceeded = 0;
     uint32_t uiFailed = 0;
     BSStorage* pStorage = 0;
@@ -3198,12 +3191,12 @@ void GameVM::ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHas
             IVirtualMachine* pTypeVM = pImpl;
             const char* pName = BSFixedString_QString(&rname);
             if (pTypeVM->ReloadType(pName)) {
-                BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), str_Reloaded_s, BSFixedString_QString(&rname));
+                BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "Reloaded %s", BSFixedString_QString(&rname));
                 IVirtualMachine* pVM = pImpl;
                 pVM->PostCachedErrorToLogger(CachedBufferErrorMessage(sbuffer), Logger::kInfo);
                 ++uiSucceeded;
             } else {
-                BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), str_Failed_to_reload_s, BSFixedString_QString(&rname));
+                BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "Failed to reload %s", BSFixedString_QString(&rname));
                 IVirtualMachine* pVM = pImpl;
                 pVM->PostCachedErrorToLogger(CachedBufferErrorMessage(sbuffer), Logger::kError);
                 ++uiFailed;
@@ -3221,9 +3214,9 @@ void GameVM::ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHas
         GameVM_EndSaveLoad(this);
     delete pStorage;
     if (!bsuccess)
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage(str_Script_reload_FAILED), Logger::kError);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage("Script reload FAILED"), Logger::kError);
     else
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage(str_Script_reload_SUCCESS), Logger::kInfo);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage("Script reload SUCCESS"), Logger::kInfo);
 
     if (apuiScriptsSucceeded)
         *apuiScriptsSucceeded = uiSucceeded;
@@ -3718,7 +3711,6 @@ extern void** AssignStringHandle(void**, const char*);
 
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 extern unsigned BSFixedStringCS_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern void atexit_BSFixedStringCS_QEmptyString_empty();
 
 class GameVM {
@@ -3762,7 +3754,7 @@ bool GameVM::LoadUserLogs(const BSStorage& akStorage, bool* arbDataValid)
                 } else {
                     if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {
                         BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-                        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
+                        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS("");
                         atexit(atexit_BSFixedStringCS_QEmptyString_empty);
                     }
                     cs = BSFixedStringCS_QEmptyString_empty;

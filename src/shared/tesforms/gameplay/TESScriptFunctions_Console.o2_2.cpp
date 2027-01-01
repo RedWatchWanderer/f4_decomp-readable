@@ -2214,7 +2214,6 @@ int TESForm::FormSortFunc::operator()(const TESForm* ap1, const TESForm* ap2) co
 
 // @f4 0x14054bca0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:9065
 namespace ns_OutputFaceGenModelsToFile_operator_call {
-extern const char str_3u_s[];
 
 
 struct ModelDetail
@@ -2273,7 +2272,7 @@ BSContainer::ForEachResult anonymous_namespace::OutputFaceGenModelsToFile::opera
         if (aspEntry.m_pObject)
         {
             const char* name = aName.QString();
-            FormatTextBuffer(buffer, sizeof(buffer), str_3u_s, aspEntry.m_pObject->detail->count - 1, name);
+            FormatTextBuffer(buffer, sizeof(buffer), "\t%3u\t%s\r\n", aspEntry.m_pObject->detail->count - 1, name);
             pStream->PutS(buffer);
         }
         eResult = BSContainer::kContinue;
@@ -2351,8 +2350,6 @@ public:
     static ConsoleLog* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_ConsoleLog; }
 };
 
-extern const char str_Current_quest_s[];     // the quest line format (takes the editor ID)
-extern const char str_u_current_targets[];     // the target count line format
 
 // src: PC_PDB_2019 (TESQuest : BGSStoryManagerTreeForm : TESForm; only the form's virtuals are used here)
 class TESQuest : public TESForm
@@ -2424,8 +2421,8 @@ BSContainer::ForEachResult ShowQuestTargetsFunctor::operator()(TESQuest* const& 
 {
     if (arpTargetList)
     {
-        ConsoleLog::GetSingleton()->PrintLine(str_Current_quest_s, arQuest->GetFormEditorID());
-        ConsoleLog::GetSingleton()->PrintLine(str_u_current_targets, arpTargetList->size);
+        ConsoleLog::GetSingleton()->PrintLine("Current quest: %s", arQuest->GetFormEditorID());
+        ConsoleLog::GetSingleton()->PrintLine("%u current targets", arpTargetList->size);
         int iTargetCount = 1;
         QuestTargetArray::iterator it = arpTargetList->begin();
         QuestTargetArray::iterator itEnd = arpTargetList->end();
@@ -7450,23 +7447,21 @@ unsigned __int64 ObjectTypeInfo::QStaticFunctions()
 
 // @f4 0x140550060  bscore/bsstring.h:698
 namespace ns_BSStringT_char_512_FixedLengthMemoryManagementPol_QString {
-extern unsigned char str_empty[];
 
 uint64_t BSStringT_char_512_FixedLengthMemoryManagementPol_QString(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x200);
-    return (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty);
+    return (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>("");
 }
 }   // namespace ns_BSStringT_char_512_FixedLengthMemoryManagementPol_QString
 
 // @f4 0x140550080  bscore/bsstring.h:698
 namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_QString {
-extern unsigned char str_empty[];
 
 uint64_t BSStringT_char_1024_FixedLengthMemoryManagementPol_QString(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x400);
-    return (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty);
+    return (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>("");
 }
 }   // namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_QString
 

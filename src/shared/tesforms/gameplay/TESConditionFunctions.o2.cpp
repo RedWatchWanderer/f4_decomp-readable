@@ -5638,7 +5638,6 @@ void init_BSScript_Constants_sBaseObjectNameC_TESConditionFunctions()
 
 // @f4 0x1429d1110  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESConditionFunctions {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_TESConditionFunctions[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -5646,7 +5645,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_TESConditionFunctions();
 
 void init_BSScript_Constants_sEmptyStateNameC_TESConditionFunctions()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_TESConditionFunctions, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_TESConditionFunctions, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_TESConditionFunctions);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESConditionFunctions
@@ -5685,7 +5684,6 @@ void init_BSScript_Constants_sStateVarNameC_TESConditionFunctions()
 
 // @f4 0x1429d11a0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESConditionFunctions {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_TESConditionFunctions[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -5693,7 +5691,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESConditionFunction
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESConditionFunctions()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESConditionFunctions, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESConditionFunctions, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESConditionFunctions);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESConditionFunctions

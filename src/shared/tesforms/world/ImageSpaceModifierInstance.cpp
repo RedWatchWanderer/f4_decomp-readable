@@ -1189,7 +1189,6 @@ ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF::Trigger(NiAVObject
 
 // @f4 0x140397b00  shared/tesforms/world/ImageSpaceModifierInstance.cpp:603
 namespace ns_ImageSpaceModifierInstanceRB_PrintInfo {
-extern "C" const char str_RB_Rampup_f_Start_f_Rampdown_f_DownStart[];
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 struct ImageSpaceModifierInstanceRB {
@@ -1204,7 +1203,7 @@ struct ImageSpaceModifierInstanceRB {
 
 int ImageSpaceModifierInstanceRB_PrintInfo(ImageSpaceModifierInstanceRB* info, char* apBuffer)
 {
-    return FormatTextBuffer(apBuffer, 0x800, str_RB_Rampup_f_Start_f_Rampdown_f_DownStart, info->x4c, info->x50, info->x54, info->x58, info->fStrength);
+    return FormatTextBuffer(apBuffer, 0x800, "  RB  Rampup: %f  Start: %f  Rampdown: %f  DownStart: %f  Str: %f", info->x4c, info->x50, info->x54, info->x58, info->fStrength);
 }
 }   // namespace ns_ImageSpaceModifierInstanceRB_PrintInfo
 

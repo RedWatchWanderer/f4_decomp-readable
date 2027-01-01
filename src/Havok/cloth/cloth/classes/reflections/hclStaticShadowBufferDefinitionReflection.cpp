@@ -183,8 +183,6 @@ extern void (*hclStaticShadowBufferDefinitionTypeInfo_m_finishLoadedObjectFuncti
 extern void (*hclStaticShadowBufferDefinitionTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclStaticShadowBufferDefinitionTypeInfo_m_vtable;
 extern unsigned __int64 hclStaticShadowBufferDefinitionTypeInfo_m_size;
-extern char str_hclStaticShadowBufferDefinition[];
-extern char str_hclStaticShadowBufferDefinition_2[];
 void* getVtablehclStaticShadowBufferDefinition();
 void finishLoadedObjecthclStaticShadowBufferDefinition();
 void cleanupLoadedObjecthclStaticShadowBufferDefinition();
@@ -192,8 +190,8 @@ void cleanupLoadedObjecthclStaticShadowBufferDefinition();
 void init_hclStaticShadowBufferDefinitionTypeInfo()
 {
 	void* pResult = getVtablehclStaticShadowBufferDefinition();
-	hclStaticShadowBufferDefinitionTypeInfo = str_hclStaticShadowBufferDefinition;
-	hclStaticShadowBufferDefinitionTypeInfo_m_scopedName = str_hclStaticShadowBufferDefinition_2;
+	hclStaticShadowBufferDefinitionTypeInfo = "hclStaticShadowBufferDefinition";
+	hclStaticShadowBufferDefinitionTypeInfo_m_scopedName = "!hclStaticShadowBufferDefinition";
 	hclStaticShadowBufferDefinitionTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclStaticShadowBufferDefinition;
 	hclStaticShadowBufferDefinitionTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclStaticShadowBufferDefinition;
 	hclStaticShadowBufferDefinitionTypeInfo_m_vtable = pResult;

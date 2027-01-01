@@ -1960,8 +1960,6 @@ namespace ns_BSScriptInternalCodeTasklet_lambda_1f3d803f_operator_call {
 // <lambda_1f3d803f88c5774e6695dfbb76152abf>::operator()
 // Source: BSScript/BSScriptInternalCodeTasklet.cpp  // src: PC_PDB_2019 0x14277a520
 
-extern const unsigned char str_empty[];
-extern const char str_Unimplemented_opcode_d_aborting_function[];  // "Unimplemented opcode %d - aborting function"  // src: STRING
 
 // Fixed-capacity string: the character buffer is followed by the pointer to
 // the text actually in use and its length.  // src: PDB 1.10.155
@@ -1998,10 +1996,10 @@ void BSScriptInternalCodeTasklet_lambda_1f3d803f_operator_call(OpcodeError* a_ca
 
     serrorBuffer.pString = nullptr;
     serrorBuffer.sLen = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&serrorBuffer, str_Unimplemented_opcode_d_aborting_function, *a_captures->pOpcode);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&serrorBuffer, "Unimplemented opcode %d - aborting function", *a_captures->pOpcode);
 
     const char* pString = serrorBuffer.pString;
-    const char* errorText = (pString != nullptr) ? pString : (const char*)str_empty;
+    const char* errorText = (pString != nullptr) ? pString : "";
     BSScript_FormatError_Stack(a_captures->context->stack, errorText, 2 /* ERR_ERROR */, serrorWithStack, 0x400);
     BSFixedString_operator_shl(arsError, serrorWithStack);
 }
@@ -2424,7 +2422,6 @@ struct ArraySizeError {
     int arraySize;             // +0x08
 };
 
-extern const char str_Array_size_of_d_must_be_greater_then_or[]; // "Array size of %d must be greater then or equal to 0"  // src: STRING
 
 void BSsprintf_char_uint64(char* buf, uint32_t bufSize, const char* fmt, ...);   // BSsprintf
 void BSFixedString_operator_shl(void* outString, const char* text);                   // BSFixedString::operator<<
@@ -2435,7 +2432,7 @@ void BSScriptInternalCodeTasklet_lambda_3b3fc679_operator_call(ArraySizeError* a
     char serror[1024];
     char serrorWithStack[1024];
 
-    BSsprintf_char_uint64(serror, 0x400, str_Array_size_of_d_must_be_greater_then_or, a_args->arraySize);
+    BSsprintf_char_uint64(serror, 0x400, "Array size of %d must be greater then or equal to 0", a_args->arraySize);
     BSScript_FormatError_Stack(a_args->context->stack, serror, 2 /* ERR_ERROR */, serrorWithStack, 0x400);
     BSFixedString_operator_shl(arsError, serrorWithStack);
 }
@@ -2443,7 +2440,6 @@ void BSScriptInternalCodeTasklet_lambda_3b3fc679_operator_call(ArraySizeError* a
 
 // @f4 0x14277ae60  bsscript/BSScriptInternalCodeTasklet.cpp:1776
 namespace ns_BSScriptInternalCodeTasklet_lambda_38168a79_operator_call {
-extern const char str_Array_size_of_d_is_too_large_must_be_u_o[];  // "Array size of %d is too large, must be %u or smaller"
 
 extern int FormatTextBuffer(char* buf, unsigned __int64 size, const char* fmt, ...);
 extern void BSScript_FormatError_Stack(void* stack, const char* msg, int severity, char* outBuf, unsigned int bufSize);
@@ -2458,7 +2454,7 @@ void BSScriptInternalCodeTasklet_lambda_38168a79_operator_call(void* self, BSFix
     char serror[1024];
     char serrorWithStack[1024];
 
-    FormatTextBuffer(serror, 0x400, str_Array_size_of_d_is_too_large_must_be_u_o, *(int*)((char*)self + 8), 128);
+    FormatTextBuffer(serror, 0x400, "Array size of %d is too large, must be %u or smaller", *(int*)((char*)self + 8), 128);
     BSScript_FormatError_Stack(*(void**)((char*)*(void**)self + 16), serror, 2, serrorWithStack, 0x400);
     *arsError = serrorWithStack;
 }
@@ -2904,7 +2900,6 @@ extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" void BSScript_FormatError_Stack(void* self, const char* text, int mode, void* out, int size);
 extern "C" void* BSFixedString_operator_shl(void* self, const char* text);
-extern "C" const char str_Struct_does_not_have_a_variable_with_the;
 
 struct BSScriptInternalCodeTasklet_lambda_231cc2d7_operator_call_Struct {
     void* unk00;
@@ -2917,7 +2912,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_231cc2d7_operator_call(BSScri
     char serrorWithStack[0x400];
 
     void* text = BSFixedString_QString(reinterpret_cast<uint8_t*>(self) + 8);
-    BSsprintf_char_uint64(serror, 0x400, &str_Struct_does_not_have_a_variable_with_the, text);
+    BSsprintf_char_uint64(serror, 0x400, "Struct does not have a variable with the name %s and so it cannot be searched for", text);
 
     void* obj = *reinterpret_cast<void**>(self);
     void* vtableObj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x10);
@@ -3223,7 +3218,6 @@ namespace ns_BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call {
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" void BSScript_FormatError_Stack(void* self, const char* src, int mode, char* out, int outSize);
 extern "C" void BSFixedString_operator_shl(void* self, const char* str);
-extern "C" const char str_Cannot_insert_new_item_into_index_u_as_i[];
 
 struct BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call_Struct {
     uint32_t* unk00;
@@ -3245,7 +3239,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call(BSScri
     uint32_t value = *p0;
 
     char serror[0x400];
-    BSsprintf_char_uint64(serror, 0x400, str_Cannot_insert_new_item_into_index_u_as_i, value, count);
+    BSsprintf_char_uint64(serror, 0x400, "Cannot insert new item into index %u, as it is out of range (0-%u)", value, count);
 
     uint64_t* p10 = reinterpret_cast<uint64_t*>(self->unk10);
     void* obj = reinterpret_cast<void*>(p10[2]);
@@ -3358,7 +3352,6 @@ namespace ns_BSScriptInternalCodeTasklet_lambda_aa90b4a2_operator_call {
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" void BSScript_FormatError_Stack(void* self, const char* src, int mode, char* out, int outSize);
 extern "C" void BSFixedString_operator_shl(void* self, const char* str);
-extern "C" const char str_Cannot_remove_item_from_index_u_as_it_is[];
 
 struct BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call_Struct {
     uint32_t* unk00;
@@ -3380,7 +3373,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_aa90b4a2_operator_call(BSScri
     uint32_t value = *p0;
 
     char serror[0x400];
-    BSsprintf_char_uint64(serror, 0x400, str_Cannot_remove_item_from_index_u_as_it_is, value, count);
+    BSsprintf_char_uint64(serror, 0x400, "Cannot remove item from index %u, as it is out of range (0-%u)", value, count);
 
     uint64_t* p10 = reinterpret_cast<uint64_t*>(self->unk10);
     void* obj = reinterpret_cast<void*>(p10[2]);
@@ -3702,7 +3695,6 @@ extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" void BSScript_FormatError_Stack(void* self, const char* text, int mode, void* out, int size);
 extern "C" void* BSFixedString_operator_shl(void* self, const char* text);
-extern "C" const char str_Mismatched_types_assigning_to_variable_n;
 
 struct BSScriptInternalCodeTasklet_lambda_231cc2d7_operator_call_Struct {
     void* unk00;
@@ -3715,7 +3707,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_b27aa35e_operator_call(BSScri
     char serrorWithStack[0x400];
 
     void* text = BSFixedString_QString(reinterpret_cast<uint8_t*>(self) + 8);
-    BSsprintf_char_uint64(serror, 0x400, &str_Mismatched_types_assigning_to_variable_n, text);
+    BSsprintf_char_uint64(serror, 0x400, "Mismatched types assigning to variable named \"%s\"", text);
 
     void* obj = *reinterpret_cast<void**>(self);
     void* vtableObj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x10);
@@ -3746,7 +3738,6 @@ extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" void BSScript_FormatError_Stack(void* self, void* a, uint32_t b, void* c, uint32_t d);
 extern "C" void* BSFixedString_operator_shl(void* self, const char* str);
-extern "C" char str_Mismatched_types_assigning_to_variable_n_2;
 
 struct Cls {
     void* vtable;
@@ -3756,7 +3747,7 @@ extern "C" void* BSScriptInternalCodeTasklet_lambda_be5583c8_operator_call(Cls* 
 {
     void* rax = BSFixedString_QString(reinterpret_cast<uint8_t*>(self) + 8);
     char swarning[0x400];
-    BSsprintf_char_uint64(swarning, 0x400, &str_Mismatched_types_assigning_to_variable_n_2, rax);
+    BSsprintf_char_uint64(swarning, 0x400, "Mismatched types assigning to variable named \"%s\" - assigning None", rax);
     void* vtable = self->vtable;
     void* fn = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x10);
     char swarningWithStack[0x400];
@@ -3840,7 +3831,6 @@ Object* Object::BSScriptInternalCodeTasklet_lambda_dc3cd416_ctor(void* _This, vo
 
 // @f4 0x14277c6a0  bsscript/BSScriptInternalCodeTasklet.cpp:3256
 namespace ns_BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call {
-extern uint8_t str_Cannot_cast_from_s_to_s[];
 
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_ctor(uint64_t);
@@ -3865,7 +3855,7 @@ void BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call(int64_t *self, ui
     BSScript_TypeAsString((uint64_t)(self + 3), (uint64_t)(value3));
     string = BSFixedString_QString((uint64_t)(value3));
     string2 = BSFixedString_QString((uint64_t)(ssourceType));
-    BSsprintf_char_uint64((uint64_t)(serror), (uint64_t)(0x400), (uint64_t)(str_Cannot_cast_from_s_to_s), (uint64_t)(string2), (uint64_t)(string));
+    BSsprintf_char_uint64((uint64_t)(serror), (uint64_t)(0x400), (uint64_t)("Cannot cast from %s to %s"), (uint64_t)(string2), (uint64_t)(string));
     BSScript_FormatError_Stack((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(serror), (uint64_t)(2), (uint64_t)(serrorWithStack), (uint32_t)(0x400));
     BSFixedString_operator_shl((uint64_t)(arsError), (uint64_t)(serrorWithStack));
     BSFixedString_dtor((uint64_t)(value3));
@@ -3919,7 +3909,6 @@ const char* BSFixedString_QString(void* text);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 void BSScript_FormatError_Stack(void* handler, const char* text, int mode, char* output, uint32_t outputSize);
 
-extern const char str_Struct_type_s_does_not_contain_a_variabl[];
 
 // Builds a formatted description from the object and owner names, passes it through the handler and stores the result.
 void BSScriptInternalCodeTasklet_lambda_df72233b_operator_call_Owner::BSScriptInternalCodeTasklet_lambda_df72233b_operator_call(BSFixedString* arsError)
@@ -3928,7 +3917,7 @@ void BSScriptInternalCodeTasklet_lambda_df72233b_operator_call_Owner::BSScriptIn
     char serrorWithStack[0x400];
     const char* objectName = BSFixedString_QString(object);
     const char* ownerName = BSFixedString_QString((char*)*name + 0x10);
-    FormatTextBuffer(serrorText, sizeof(serrorText), str_Struct_type_s_does_not_contain_a_variabl, ownerName, objectName);
+    FormatTextBuffer(serrorText, sizeof(serrorText), "Struct type %s does not contain a variable named %s", ownerName, objectName);
     BSScript_FormatError_Stack(sink->handler, serrorText, 2, serrorWithStack, sizeof(serrorWithStack));
     *arsError = serrorWithStack;
 }
@@ -3957,7 +3946,6 @@ namespace ns_BSScriptInternalCodeTasklet_lambda_59e0bd90_operator_call {
 // "array start index out of range" error with the current stack trace and appends
 // it to the cached message string.  // src: PDB 1.10.155
 
-extern const char str_Array_start_index_d_is_out_of_range_d_u[];  // "Array start index %d is out of range (%d-%u)"  // src: STRING
 
 // The dynamic array of script variables at the tail of BSScript::Array.
 // src: PDB 1.10.155
@@ -4014,7 +4002,7 @@ void BSScriptInternalCodeTasklet_lambda_59e0bd90_operator_call(FindArrayElementE
     char error[1024];
     char errorWithStack[1024];
 
-    BSsprintf_char_uint64(error, 0x400, str_Array_start_index_d_is_out_of_range_d_u,
+    BSsprintf_char_uint64(error, 0x400, "Array start index %d is out of range (%d-%u)",
         *a_captures->aStartIndex,
         *a_captures->aReverseFind ? -1 : 0,
         a_captures->aspArray->pPtr->elements.size - 1);
@@ -12847,7 +12835,6 @@ extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -12863,7 +12850,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (message == BSFixedString_QEmptyString_empty) {
@@ -12900,7 +12887,6 @@ extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -12916,7 +12902,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
@@ -13008,7 +12994,6 @@ extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -13024,7 +13009,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
@@ -13056,8 +13041,6 @@ struct MessageObject {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty;
-extern char str_Cannot_get_the_length_of_of_a_non_array;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*function)());
@@ -13070,12 +13053,12 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_0d75bd85_GetErrorMs
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, &str_Cannot_get_the_length_of_of_a_non_array, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot get the length of of a non-array variable", 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);
@@ -13102,8 +13085,6 @@ struct MessageObject {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty;
-extern char str_Type_of_variable_to_find_doesn_t_match_s;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*function)());
@@ -13116,12 +13097,12 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_GetErrorMs
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, &str_Type_of_variable_to_find_doesn_t_match_s, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Type of variable to find doesn't match struct variable type", 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);
@@ -13132,7 +13113,6 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_GetErrorMs
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1f3d803f_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -13145,7 +13125,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_1f3d803f_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -13180,7 +13160,6 @@ extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -13196,7 +13175,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
@@ -13228,8 +13207,6 @@ struct MessageObject {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty;
-extern char str_Cannot_remove_values_from_an_array_with_2;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*function)());
@@ -13242,12 +13219,12 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_20df7b2a_GetErrorMs
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, &str_Cannot_remove_values_from_an_array_with_2, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot remove values from an array with a negative or zero count", 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);

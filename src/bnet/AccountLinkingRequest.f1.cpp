@@ -269,10 +269,6 @@ uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 Unknown_Result bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_AccountLinkingResult(Unknown_Callback** appCallback);
 
 // "access_token", "message" and their "not found" messages.
-extern const char str_access_token[];
-extern const char str_access_token_not_found_in_Json[];
-extern const char str_message[];
-extern const char str_message_not_found_in_Json[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -305,13 +301,13 @@ Unknown_Result ReqHandler::bnet_AccountLinkingRequest_ApplyResponse(HttpResp* ap
         return MakeResult(uiResult);
     }
     bnet::StringRef kAccessToken;
-    if (apResp->bnet_HttpResponse_GetData()->GetString(str_access_token, &kAccessToken) != bnet::ElementNode::kOK) {
-        SetError(str_access_token_not_found_in_Json);
+    if (apResp->bnet_HttpResponse_GetData()->GetString("access_token", &kAccessToken) != bnet::ElementNode::kOK) {
+        SetError("\"access_token\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     bnet::StringRef kMessage;
-    if (apResp->bnet_HttpResponse_GetData()->GetString(str_message, &kMessage) != bnet::ElementNode::kOK) {
-        SetError(str_message_not_found_in_Json);
+    if (apResp->bnet_HttpResponse_GetData()->GetString("message", &kMessage) != bnet::ElementNode::kOK) {
+        SetError("\"message\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     Unknown_Token kToken(kAccessToken.bnet_JsonSubString_str_1100_1(), apResp->bnet_HttpResponse_GetCode());

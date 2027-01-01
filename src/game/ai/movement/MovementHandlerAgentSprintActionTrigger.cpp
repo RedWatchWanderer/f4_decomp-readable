@@ -230,7 +230,6 @@ struct MovementHandlerAgentSprintActionTrigger
 
 extern char IMovementSetSprinting_QClassType_typeString[];
 extern uint32_t IMovementSetSprinting_QClassType_local_static_guard;
-extern char str_IMovementSetSprinting[];
 extern void atexit_IMovementSetSprinting_QClassType_typeString_address();
 
 void BSFixedString_ctor_char(BSFixedString* apString, const char* apText);
@@ -245,7 +244,7 @@ void MovementHandlerAgentSprintActionTrigger_RegisterWithController(MovementHand
     if ((flags & 1) == 0)
     {
         IMovementSetSprinting_QClassType_local_static_guard = flags | 1;
-        BSFixedString_ctor_char((BSFixedString*)IMovementSetSprinting_QClassType_typeString, str_IMovementSetSprinting);
+        BSFixedString_ctor_char((BSFixedString*)IMovementSetSprinting_QClassType_typeString, "IMovementSetSprinting");
         atexit_atonexit(atexit_IMovementSetSprinting_QClassType_typeString_address);
     }
     self->pRegisterInterface->RegisterInterface((BSFixedString*)IMovementSetSprinting_QClassType_typeString, outParam);

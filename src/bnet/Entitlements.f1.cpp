@@ -13,7 +13,6 @@ typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
 void bnet_Url_AppendPath(Url* url, const char* segment);
-extern const char str_d[];
 
 class bnet_Url_dtor
 {
@@ -65,7 +64,7 @@ namespace ProductEntitlementsFile
 Url BuildUrl(int productId)
 {
     Url url("/entitlements/products/");
-    bnet_Url_AppendPath(&url, NumberText().bnet_impl_detail_FixedString_format_32_1(str_d, productId).Data());
+    bnet_Url_AppendPath(&url, NumberText().bnet_impl_detail_FixedString_format_32_1("%d", productId).Data());
     bnet_Url_AppendPath(&url, "entitlements");
     return url;
 }
@@ -82,7 +81,6 @@ typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
 void bnet_Url_AppendPath(Url* url, const char* segment);
-extern const char str_d[];
 
 class bnet_Url_dtor
 {
@@ -134,7 +132,7 @@ namespace ConsumeMappingFile
 Url BuildUrl(int mappingId)
 {
     Url url("/entitlements/entitlement-mappings");
-    bnet_Url_AppendPath(&url, NumberText().bnet_impl_detail_FixedString_format_32_1(str_d, mappingId).Data());
+    bnet_Url_AppendPath(&url, NumberText().bnet_impl_detail_FixedString_format_32_1("%d", mappingId).Data());
     bnet_Url_AppendPath(&url, "consume");
     return url;
 }

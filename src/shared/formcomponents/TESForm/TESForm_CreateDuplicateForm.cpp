@@ -287,7 +287,6 @@ class BSTHashMap : public Table<Key, Value>
 
 
 // the empty string
-extern const char str_empty[];
 
 // A heap string.
 template <class T, int N, class Policy>
@@ -297,7 +296,7 @@ public:
     BSStringT() : pString(0), usLength(0), usMaxLength(0) {}
 
     bool Set(const T* apString, unsigned __int64 auiLength = 0);
-    const T* c_str() const { return pString ? pString : str_empty; }
+    const T* c_str() const { return pString ? pString : ""; }
 
     T* pString;                     // 00
     unsigned short usLength;        // 08
@@ -320,12 +319,12 @@ TESForm* TESForm::CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm*
     {
         {
             BSString tempstr;
-            tempstr.Set(str_empty);
-            SetFormEditorID(str_empty);
+            tempstr.Set("");
+            SetFormEditorID("");
             pdupform->Copy(this);
             pdupform->iFormFlags &= ~1u;
             char* pEditorID = tempstr.pString;
-            SetFormEditorID(pEditorID ? pEditorID : str_empty);
+            SetFormEditorID(pEditorID ? pEditorID : "");
             if (pEditorID)
                 MemoryManager::Instance().Deallocate(pEditorID, false);
         }

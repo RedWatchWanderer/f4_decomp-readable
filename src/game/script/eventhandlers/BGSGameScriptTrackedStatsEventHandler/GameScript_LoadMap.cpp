@@ -46,13 +46,12 @@ public:
 extern unsigned BSFixedStringCS_QEmptyString_local_static_guard;
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 extern void atexit_BSFixedStringCS_QEmptyString_empty();
-extern const char str_empty[];
 
 __forceinline const BSFixedStringCS& BSFixedStringCS::QEmptyString()
 {
     if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {
         BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
+        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS("");
         atexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }
     return BSFixedStringCS_QEmptyString_empty;

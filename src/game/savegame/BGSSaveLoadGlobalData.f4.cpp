@@ -40,7 +40,6 @@ public:
 
 extern "C" BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern "C" GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
-extern "C" const char str_Unknown_global_data_type_u_in_LoadGlobal[];
 void SaveGameWarning(const char* format, ...);
 
 class BGSSaveLoadGlobalData {
@@ -61,7 +60,7 @@ bool BGSSaveLoadGlobalData::LoadGlobalData(uint32_t auiGlobalDataType, BGSSaveLo
         loaded = true;
         break;
     default:
-        SaveGameWarning(str_Unknown_global_data_type_u_in_LoadGlobal, auiGlobalDataType);
+        SaveGameWarning("Unknown global data type %u in LoadGlobalData()", auiGlobalDataType);
         break;
     }
     return loaded;

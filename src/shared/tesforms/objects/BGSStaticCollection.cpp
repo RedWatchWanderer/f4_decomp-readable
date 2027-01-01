@@ -1213,7 +1213,6 @@ void BGSStaticCollection_ForEach(BGSStaticCollection* owner, EntryVisitor* aFunc
 // @f4 0x1402fdee0  shared/tesforms/objects/BGSStaticCollection.cpp:327
 namespace ns_BGSStaticCollection_GenerateNIFID {
 typedef __int64 (*Callback)(__int64);
-extern unsigned char str_Meshes_UCNL_s[];
 void BSsprintf_char_uint64(__int64, int, __int64, __int64);
 __int64 BSResource_ID_ctor_char_BSResourceID(__int64, __int64);
 void BSModelDB_NameContext_ctor(__int64, __int64);
@@ -1273,7 +1272,7 @@ void BGSStaticCollection_GenerateNIFID(__int64 obj, __int64 arOutID, bool abMerg
         BSModelDB_NameContext_dtor((__int64)&locals.third);
         return;
     }
-    BSsprintf_char_uint64((__int64)&locals.third, 260, (__int64)str_Meshes_UCNL_s, ((Callback)*(__int64*)(ptr + 0x38))(value));
+    BSsprintf_char_uint64((__int64)&locals.third, 260, (__int64)"Meshes\\UCNL\\%s", ((Callback)*(__int64*)(ptr + 0x38))(value));
     __int64 ptr3 = BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)&locals.third);
     *(int*)(arOutID + 8) = (unsigned int)*(int*)(ptr3 + 8);
     __int64 value3 = ((__int64)(unsigned int)*(int*)(ptr3 + 4) << 32) | (unsigned int)*(int*)ptr3;

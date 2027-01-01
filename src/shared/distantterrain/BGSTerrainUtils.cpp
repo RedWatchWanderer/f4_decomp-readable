@@ -46,21 +46,19 @@ int FormatTerrainNormalMapPath(char* apBuf, uint32_t auiBufLen, const char* apWo
 // @f4 0x1407caba0  shared/distantterrain/BGSTerrainUtils.cpp:162
 // src: reasoned name
 
-extern unsigned char str_Textures_Terrain_Noise_dds[];
 
 void* BGSTerrainUtils_GetLandNoiseTextureFileName()
 {
-    return str_Textures_Terrain_Noise_dds;
+    return "Textures\\Terrain\\Noise.dds";
 }
 
 // @f4 0x1407cabb0  shared/distantterrain/BGSTerrainUtils.cpp:168
 // src: reasoned name
 
-extern unsigned char str_Textures_Terrain_DetailNormals_dds[];
 
 void* BGSTerrainUtils_GetLandDetailNormalTextureFileName()
 {
-    return str_Textures_Terrain_DetailNormals_dds;
+    return "Textures\\Terrain\\DetailNormals.dds";
 }
 
 // @f4 0x1407cabc0  shared/distantterrain/BGSTerrainUtils.cpp:332
@@ -83,11 +81,10 @@ uint32_t BGSTerrainUtils_QObjectDetailLevelForDimension(uint64_t auiDimension)
 
 int FormatTextBuffer(char* buffer, uint64_t bufferSize, const char* format, ...);
 
-extern const char str_Data_Meshes_Terrain_s_Local_s_i_i_BLT[];
 
 void BGSTerrainUtils::BuildLocalTerrainMeshFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellX, int16_t asCellY)
 {
-    FormatTextBuffer(apBuf, auiBufLen, str_Data_Meshes_Terrain_s_Local_s_i_i_BLT, apWorldName, apWorldName, asCellX, asCellY);
+    FormatTextBuffer(apBuf, auiBufLen, "Data\\Meshes\\Terrain\\%s\\Local\\%s.%i.%i.BLT", apWorldName, apWorldName, asCellX, asCellY);
 }
 
 
@@ -204,11 +201,10 @@ int BGSTerrainUtils_BuildObjectSpecSourceTextureAtlasFileName(char* apBuf, unsig
 // @f4 0x1407caec0  shared/distantterrain/BGSTerrainUtils.cpp:327
 int FormatTextBuffer(char* buffer, uint64_t bufferSize, const char* format, ...);
 
-extern const char str_Data_Vis_s_s_i_i_VIS[];
 
 void BGSTerrainUtils_BuildVisDataFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t ausCellX, int16_t ausCellY)
 {
-    FormatTextBuffer(apBuf, auiBufLen, str_Data_Vis_s_s_i_i_VIS, apWorldName, apWorldName, ausCellX, ausCellY);
+    FormatTextBuffer(apBuf, auiBufLen, "Data\\Vis\\%s\\%s.%i.%i.VIS", apWorldName, apWorldName, ausCellX, ausCellY);
 }
 
 // @f4 0x1407cb050  bsmain/BSQueuedResourceCollection.h:216

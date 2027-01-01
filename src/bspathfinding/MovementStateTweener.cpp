@@ -193,7 +193,6 @@ struct MovementStateTweener
 
 extern Object typeString_MovementStateTweener;
 extern uint32_t S4_MovementStateTweener;
-extern char str_Untweened_Movement_State[];
 extern uint8_t atexit_MovementStateTweener_QClassAgentType_typeString_address;
 
 void BSFixedString_ctor_char(Object* self, const char* text);
@@ -207,7 +206,7 @@ void MovementStateFollowPath_RegisterWithController(MovementStateTweener* __rest
     if ((flags & 1) == 0)
     {
         S4_MovementStateTweener = flags | 1;
-        BSFixedString_ctor_char(&typeString_MovementStateTweener, str_Untweened_Movement_State);
+        BSFixedString_ctor_char(&typeString_MovementStateTweener, "Untweened Movement State");
         atexit_atonexit(&atexit_MovementStateTweener_QClassAgentType_typeString_address);
     }
     arRegisterInterface.RegisterInterface(&typeString_MovementStateTweener, outParam);

@@ -794,12 +794,11 @@ void BGSDefaultObject_ctor(void* object, const char* name, uint8_t count, void* 
 int atexit_atonexit(void* destructor);
 
 extern unsigned char PowerArmor_BatteryDamageRateValueDO_SC[];
-extern unsigned char str_Rate_at_which_the_power_armor_battery_ta[];
 extern unsigned char atexit_PowerArmor_BatteryDamageRateValueDO_SC[];
 
 void init_PowerArmor_BatteryDamageRateValueDO_SC()
 {
-    BGSDefaultObject_ctor(PowerArmor_BatteryDamageRateValueDO_SC, "PowerArmorBatteryDamageRateValue_DO", 0x62, str_Rate_at_which_the_power_armor_battery_ta);
+    BGSDefaultObject_ctor(PowerArmor_BatteryDamageRateValueDO_SC, "PowerArmorBatteryDamageRateValue_DO", 0x62, "Rate at which the power armor battery takes damage");
     atexit_atonexit(atexit_PowerArmor_BatteryDamageRateValueDO_SC);
 }
 }   // namespace ns_init_PowerArmor_BatteryDamageRateValueDO_SC

@@ -575,13 +575,12 @@ namespace ns_BSFaceGenModelExtraData_InitSDM {
 extern "C" void* BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSFixedString_operator_assign_2(void* self, void* str);
-extern "C" char str_FMD;
 extern "C" char BSFaceGenModelExtraData_sTag;
 
 extern "C" void BSFaceGenModelExtraData_InitSDM()
 {
     char buffer[8];
-    void* str = BSFixedString_ctor_char(buffer, &str_FMD);
+    void* str = BSFixedString_ctor_char(buffer, "FMD");
     BSFixedString_operator_assign_2(&BSFaceGenModelExtraData_sTag, str);
     BSFixedString_dtor(buffer);
 }

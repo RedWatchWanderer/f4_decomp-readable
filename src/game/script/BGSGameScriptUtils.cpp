@@ -1557,7 +1557,6 @@ namespace ns_BGSGameScriptUtils_lambda_3f05b228_operator_call {
 // Describes a tracked quest for the debug display: formats "Quest <name> (<form id>) being tracked..." into a
 // 1 KB stack string (BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF) and stores it in the given BSFixedString. Real names unknown.
 
-extern const char str_empty[];   // ""
 
 // src: symbol map (BSFixedString assignment from a C string is bound)
 class BSFixedString
@@ -1573,7 +1572,7 @@ struct DebugString
 {
     DebugString() : text(0), length(0) {}
     void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...);   // printf into the buffer
-    const char* c_str() const { return text ? text : str_empty; }
+    const char* c_str() const { return text ? text : ""; }
 
     char buffer[0x400];   // 000
     char* text;           // 400
@@ -1666,8 +1665,6 @@ void QuestTracker::Describe(BSFixedString& arError)
 
 // @f4 0x14135c440  game/script/BGSGameScriptUtils.cpp:1116
 namespace ns_BGSGameScriptUtils_lambda_336031de_operator_call {
-extern const char str_empty[]; // ""
-extern const char str_Form_s_08X_is_not_a_quest_and_cannot_be[]; // the "%s (%08X)"-style form format
 
 class BSFixedString
 {
@@ -1758,7 +1755,7 @@ void BGSGameScriptUtils_lambda_336031de_operator_call(const FormError& arError, 
 	BSStringT<char, 1024, FixedLengthMemoryManagementPol> buffer;
 	TESForm* pForm = arError.pForm;
 	const unsigned int uiFormID = pForm->uiFormID;
-	buffer.SPrintF(str_Form_s_08X_is_not_a_quest_and_cannot_be, pForm->GetFormEditorID(), uiFormID);
+	buffer.SPrintF("Form %s (%08X) is not a quest and cannot be tracked", pForm->GetFormEditorID(), uiFormID);
 	arText = buffer.c_str();
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_336031de_operator_call
@@ -1775,9 +1772,7 @@ struct TextBuffer {
 };
 
 // src: string "Cannot convert ..."
-extern const char str_Cannot_convert_s_to_a_form_for_quest_tra[];
 // The empty string.  src: reasoned name
-extern const char str_empty[];
 
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(TextBuffer* buffer, const char* format, const char* value);
 void BSFixedString_operator_shl(Name* name, const char* text);
@@ -1788,8 +1783,8 @@ void BGSGameScriptUtils_lambda_b3124df4_operator_call(const char* const* value, 
     TextBuffer buffer;
     buffer.text = 0;
     buffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_Cannot_convert_s_to_a_form_for_quest_tra, *value);
-    BSFixedString_operator_shl(arError, buffer.text ? buffer.text : str_empty);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Cannot convert \"%s\" to a form for quest tracking - no quest will be tracked", *value);
+    BSFixedString_operator_shl(arError, buffer.text ? buffer.text : "");
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_b3124df4_operator_call
 
@@ -2335,7 +2330,6 @@ namespace ns_BGSGameScriptUtils_lambda_7294799d_operator_call {
 
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
-    extern char str_empty[];
     void BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF(void*, const char*, const char*, const char*);
     void BSFixedString_ctor(void*);
     void BSFixedString_dtor(void*);
@@ -2404,7 +2398,7 @@ void BGSGameScriptUtils_lambda_7294799d_operator_call(Captures* self, BSFixedStr
     const char* messageText = BSFixedString_QString(&messageBuffer);
     BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF(&errorBuffer, "%s: %s.", messageText, objectName);
 
-    const char* text = errorBuffer.ptr ? errorBuffer.ptr : str_empty;
+    const char* text = errorBuffer.ptr ? errorBuffer.ptr : "";
     BSFixedString_operator_shl(&arMessage, text);
 
     errorBuffer.ptr = 0;
@@ -10873,7 +10867,6 @@ void* BSScript_TypeTraits_BGSKeyword_CreateVarFromValue(void* apThis)
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -10886,7 +10879,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -10900,7 +10893,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -10913,7 +10905,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -10927,7 +10919,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -10940,7 +10931,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -10954,7 +10945,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -10967,7 +10957,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -11051,7 +11041,6 @@ void CachedQuestTrackingErrorMessage::GetErrorMsg(BSFixedString& arMessage) cons
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -11064,7 +11053,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -11078,7 +11067,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d889a3e5_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -11091,7 +11079,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_d889a3e5_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {

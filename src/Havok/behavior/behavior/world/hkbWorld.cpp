@@ -294,8 +294,6 @@ void* Obj::hkbWorld_getListeners()
 // @f4 0x1418c21d0  Havok/behavior/behavior/world/hkbWorld.cpp:396
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-extern const char str_Et[];  // "Et"
-extern const char str_TthkbWorld_step[];  // "TthkbWorld::step"
 extern unsigned hkMonitorStream_m_instance;
 
 struct hkJobQueue;
@@ -317,7 +315,7 @@ void hkbWorld::step(float deltaTime, hkJobQueue* jobQueue, hkThreadPool* threadP
     unsigned __int64* cur = (unsigned __int64*)pValue[1];
     if ((unsigned __int64)cur < pValue[3])
     {
-        *cur = (unsigned __int64)str_TthkbWorld_step;
+        *cur = (unsigned __int64)"TthkbWorld::step";
         unsigned __int64 cycle = __rdtsc();
         unsigned __int64* next = cur + 2;
         *((unsigned int*)next - 2) = (unsigned int)cycle;
@@ -333,7 +331,7 @@ void hkbWorld::step(float deltaTime, hkJobQueue* jobQueue, hkThreadPool* threadP
     cur = (unsigned __int64*)pValue[1];
     if ((unsigned __int64)cur < pValue[3])
     {
-        *cur = (unsigned __int64)str_Et;
+        *cur = (unsigned __int64)"Et";
         unsigned __int64 cycle = __rdtsc();
         unsigned __int64* next = cur + 2;
         *((unsigned int*)next - 2) = (unsigned int)cycle;
@@ -344,7 +342,6 @@ void hkbWorld::step(float deltaTime, hkJobQueue* jobQueue, hkThreadPool* threadP
 // @f4 0x1418c22b0  Havok/behavior/behavior/world/hkbWorld.cpp:413
 namespace ns_hkbWorld_stepSingleThreaded {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -467,14 +464,14 @@ void hkbWorld::stepSingleThreaded(hkReal deltaTime) {
             m_simulationState = 1;
         if (m_physicsInterface)
             m_physicsInterface->endFrame();
-        hkMonitorStream::getInstance().timer(str_Et);
+        hkMonitorStream::getInstance().timer("Et");
     }
     hkMonitorStream::getInstance().timer("TtpostGenCb");
     for (int i = 0; i < m_listeners.getSize(); i++) {
         for (int j = 0; j < m_characters.getSize(); j++)
             m_listeners[i]->postGenerateCallback(m_characters[j], deltaTime);
     }
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hkbWorld_stepSingleThreaded
 
@@ -521,12 +518,6 @@ struct hkThreadPool
 };
 
 extern int hkMonitorStream_m_instance;
-extern unsigned char str_lt[];
-extern unsigned char str_LthkbWorld_stepMultithreaded[];
-extern unsigned char str_Stbegin[];
-extern unsigned char str_Ststage1[];
-extern unsigned char str_Ststage2[];
-extern unsigned char str_Ststage3[];
 extern void* imp_TlsGetValue[];
 
 void hkbWorld_beginStepMultithreaded(hkbWorld*, float);
@@ -546,8 +537,8 @@ void hkbWorld::stepMultithreaded(float deltaTime, void* jobQueue, hkThreadPool& 
     if (tls->m8 < tls->m18)
     {
         entry = tls->m8;
-        entry->m0 = str_LthkbWorld_stepMultithreaded;
-        entry->m10 = str_Stbegin;
+        entry->m0 = "LthkbWorld::stepMultithreaded";
+        entry->m10 = "Stbegin";
         stamp = __rdtsc();
         entry->m8 = (int)stamp;
         tls->m8 = (Object3*)((uint8_t*)entry + 0x18);
@@ -559,7 +550,7 @@ void hkbWorld::stepMultithreaded(float deltaTime, void* jobQueue, hkThreadPool& 
     if (tls->m8 < tls->m18)
     {
         entry = tls->m8;
-        entry->m0 = str_Ststage1;
+        entry->m0 = "Ststage1";
         stamp = __rdtsc();
         entry->m8 = (int)stamp;
         tls->m8 = (Object3*)((uint8_t*)entry + 0x10);
@@ -569,8 +560,8 @@ void hkbWorld::stepMultithreaded(float deltaTime, void* jobQueue, hkThreadPool& 
     more = hkbWorld_getMoreJobsMultithreaded(this, jobQueue);
     if (more != 0)
     {
-        void* stage2 = str_Ststage2;
-        void* stage3 = str_Ststage3;
+        void* stage2 = "Ststage2";
+        void* stage3 = "Ststage3";
         do
         {
             threadPool.processJobQueue(jobQueue, 15);
@@ -609,7 +600,7 @@ void hkbWorld::stepMultithreaded(float deltaTime, void* jobQueue, hkThreadPool& 
     if (tls->m8 < tls->m18)
     {
         entry = tls->m8;
-        entry->m0 = str_lt;
+        entry->m0 = "lt";
         stamp = __rdtsc();
         entry->m8 = (int)stamp;
         tls->m8 = (Object3*)((uint8_t*)entry + 0x10);
@@ -648,7 +639,6 @@ void hkbWorld::beginStepMultithreaded(float deltaTime)
 // @f4 0x1418c2790  Havok/behavior/behavior/world/hkbWorld.cpp:535
 namespace ns_hkbWorld_getMoreJobsMultithreaded {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
   struct TimerCommand {
     const char *m_command;
@@ -810,7 +800,7 @@ bool hkbWorld::getMoreJobsMultithreaded(hkJobQueue &jobQueue) {
     for (int i = 0; i < m_listeners.getSize(); ++i)
       for (int j = 0; j < m_characters.getSize(); ++j)
         m_listeners[i]->postGenerateCallback(m_characters[j], deltaTime);
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
     m_multithreadingStage = 0;
     return false;
   }

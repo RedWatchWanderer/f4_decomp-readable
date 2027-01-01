@@ -85,7 +85,6 @@ public:
     hkBool m_isBufferAllocatedOnTheHeap;
 };
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 enum hkbNodeType { NODE_MODIFIER = 6, NODE_SCRIPT = 9 };
 class hkbCpuUtils {
 public:
@@ -124,7 +123,7 @@ bool hkbCpuUtils::canGenerateOnSpu(hkbGenerator* gen, hkbNodeType gt, hkbBehavio
             if (stream.m_end < stream.m_capacityMinus16)
             {
                 hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);
-                h->m_commandAndMonitor = str_Et;
+                h->m_commandAndMonitor = "Et";
                 h->m_time0 = hkUint32(__rdtsc());
                 stream.m_end = reinterpret_cast<char*>(h + 1);
             }

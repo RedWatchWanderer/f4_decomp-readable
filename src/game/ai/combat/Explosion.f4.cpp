@@ -2950,7 +2950,6 @@ extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern TESObjectREFR *pPlayer_2;
 extern BGSSaveLoadManager *pSaveLoadGame;
 extern Setting fExplosionImageSpaceSwapPower, fCameraShakeExplosionDistMult, fExplosionSplashRadius, sExplosionSplashParticles, fExplosionForceClutterUpBias;
-extern const char str_Hit[];
 extern bool TESWaterSystem_bReflectExplosions_uValue_str;
 extern BSTArrayBase TESWaterReflections_ExplosionsList;
 
@@ -3029,7 +3028,7 @@ bool Explosion::CheckInit3D() {
                     }
                 }
             }
-            fBuildTime = FindTimeForNoteKey(pav, "SpecialIdle_AreaEffect", str_Hit);
+            fBuildTime = FindTimeForNoteKey(pav, "SpecialIdle_AreaEffect", "Hit");
             if (!pSaveLoadGame->GetFlag(1)) {
                 ActorCause *pcause = GetActorCause();
                 ActorSmartPointer spactorCause(pcause ? pcause->GetActor() : ActorHandle());

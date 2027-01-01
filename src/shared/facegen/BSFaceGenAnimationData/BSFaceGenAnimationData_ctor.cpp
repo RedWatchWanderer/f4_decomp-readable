@@ -5,13 +5,11 @@
 // at 0x1459de7f8, its exit-time destructor 0x142bb6e90), built here or by 0x140668690, whichever runs first.
 extern unsigned int S2_BSFaceGenAnimationData;
 extern BSFixedString tag_BSFaceGenAnimationData;
-extern const char str_FAD[];   // "FAD"
 void atexit_BSFaceGenAnimationData_Tag_tag();
 // An empty BSFixedString kept the same way (0x1458d4170, once flag 0x1458d4178, exit-time destructor 0x142b57d10), shared
 // with other units.
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];   // the empty string
 void atexit_BSFixedString_QEmptyString_empty();
 extern const void* BSFaceGenAnimationData_vftable[];   // the vftable, ??_7BSFaceGenAnimationData@@6B@
 extern const char* sNeutralEmotionalState_uValue_str;   // the default expression: a game setting's string value (its name is not in the symbol map)
@@ -39,7 +37,7 @@ BSFaceGenAnimationData::BSFaceGenAnimationData()
 {
     if (!(S2_BSFaceGenAnimationData & 1)) {
         S2_BSFaceGenAnimationData |= 1;
-        BSFixedString_ctor_char(&tag_BSFaceGenAnimationData, str_FAD);
+        BSFixedString_ctor_char(&tag_BSFaceGenAnimationData, "FAD");
         atexit(atexit_BSFaceGenAnimationData_Tag_tag);
     }
     NiExtraData_ctor_BSFixedString(this, tag_BSFaceGenAnimationData);
@@ -76,7 +74,7 @@ BSFaceGenAnimationData::BSFaceGenAnimationData()
     if (FaceEmotionalIdles::TransitionToState(sExpression, EmotionalIdleHandle, fDefaultEmotionTransitionTime_uValue_str) != 0) {
         if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         BSFixedString_operator_assign(&sExpression, &BSFixedString_QEmptyString_empty);

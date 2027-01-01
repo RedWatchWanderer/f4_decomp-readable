@@ -9,7 +9,6 @@
 
 // @f4 0x142973890  gamebryo/corelibs/nimain/NiString.cpp:763
 namespace ns_NiString_ToFloat {
-extern const char str_0_4[];
 
 class NiString {
 public:
@@ -41,7 +40,7 @@ bool NiString::ToFloat(float& f)
 
     f = (float)atof(pcString);
     if (f == 0.0f) {
-        if (FindOneOf(str_0_4) == INVALID_INDEX)
+        if (FindOneOf("-0") == INVALID_INDEX)
             return false;
     }
     return true;
@@ -60,7 +59,6 @@ extern char *NiString_AllocateAndCopy(const char *) throw();
 extern char *NiString_AllocateAndCopyHandle(const char *);
 extern void NiFree_NiMemoryDefines(void *) throw();
 
-extern const char str_empty_79[6]; // Space, tab, parentheses and comma.
 class NiString {
   char *handle;
   StringHeader *header() const {
@@ -112,8 +110,8 @@ public:
 
 // src: NiString conversion family and three consecutive coordinate outputs
 bool NiString::ToPoint3(NiPoint3 &point) {
-  char acSeps[sizeof(str_empty_79)];
-  memcpy(acSeps, str_empty_79, sizeof(acSeps));
+  char acSeps[sizeof(" \t(,)")];
+  memcpy(acSeps, " \t(,)", sizeof(acSeps));
   char *buffer = NiString_AllocateAndCopyHandle(handle);
   char *pcContext;
   NiString kString(strtok_s(buffer, acSeps, &pcContext));
@@ -148,7 +146,6 @@ extern char *NiString_AllocateAndCopy(const char *) throw();
 extern char *NiString_AllocateAndCopyHandle(const char *);
 extern void NiFree_NiMemoryDefines(void *) throw();
 
-extern const char str_empty_79[6]; // Space, tab, parentheses and comma.
 
 class NiString {
   char *handle;
@@ -217,8 +214,8 @@ public:
 
 // src: NiString conversion family and the RGB token
 bool NiString::ToRGB(NiColor &kColor) {
-  char acSeps[sizeof(str_empty_79)];
-  memcpy(acSeps, str_empty_79, sizeof(acSeps));
+  char acSeps[sizeof(" \t(,)")];
+  memcpy(acSeps, " \t(,)", sizeof(acSeps));
   char *buffer = NiString_AllocateAndCopyHandle(handle);
   char *pcContext;
   NiString kColorString(strtok_s(buffer, acSeps, &pcContext));
@@ -262,7 +259,6 @@ extern char *NiString_AllocateAndCopy(const char *) throw();
 extern char *NiString_AllocateAndCopyHandle(const char *);
 extern void NiFree_NiMemoryDefines(void *) throw();
 
-extern const char str_empty_79[6]; // Space, tab, parentheses and comma.
 
 class NiString {
   char *handle;
@@ -331,8 +327,8 @@ public:
 
 // src: twin of NiString::ToRGB (0x142973c40), "#RGBA" token
 bool NiString::ToRGBA(NiColorA &kColor) {
-  char acSeps[sizeof(str_empty_79)];
-  memcpy(acSeps, str_empty_79, sizeof(acSeps));
+  char acSeps[sizeof(" \t(,)")];
+  memcpy(acSeps, " \t(,)", sizeof(acSeps));
   char *buffer = NiString_AllocateAndCopyHandle(handle);
   char *pcContext;
   NiString kColorString(strtok_s(buffer, acSeps, &pcContext));

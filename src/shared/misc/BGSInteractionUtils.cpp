@@ -971,7 +971,6 @@ namespace ns_CreateInteractionDataForIdles {
 // src: PDB 1.10.155 (stand-in types and their members)
 
 // The empty string the string helpers fall back to.
-extern const char str_empty[];
 
 // src: PDB 1.10.155 - the animation event name of an idle form, at 0x50.
 struct TESIdleForm
@@ -1026,7 +1025,7 @@ struct __declspec(align(16)) BSStaticStringT_260
         sMaxLen = 0;
     }
     void Set(const char* apText, unsigned __int64 auiMaxLen) { BSStringT_char_260_FixedLengthMemoryManagementPol_Set(this, apText, auiMaxLen); }
-    const char* QString() const { return pString ? pString : str_empty; }
+    const char* QString() const { return pString ? pString : ""; }
 };
 
 // src: PC_PDB_2019 0x141b41ca0 - BSFixedString::BSFixedString

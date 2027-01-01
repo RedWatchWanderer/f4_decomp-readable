@@ -1194,9 +1194,6 @@ namespace Scaleform
 namespace ns_Scaleform_GFx_GFxPlaceObjectUnpacked_AddToTimelineSnapshot {
 // src: PC_PDB_2019 0x142314ce0
 
-extern "C" {
-extern char str_empty_12[];
-}
 
 namespace Scaleform {
 namespace GFx {
@@ -1265,7 +1262,7 @@ public:
 
 void GFxPlaceObjectUnpacked::AddToTimelineSnapshot(TimelineSnapshot* psnapshot, unsigned int frame)
 {
-    tag7(&str_empty_12);
+    tag7("\n");
 
     const __int32 key = Pos.key;
     __int64 count = psnapshot->sortedCount;
@@ -1649,7 +1646,6 @@ namespace ns_Scaleform_GFx_PlaceObject3Tag_AddToTimelineSnapshot {
 // src: PC_PDB_2019 0x1423150b0
 // Note: SourceTags::Assign/Union use __forceinline, which is what the library's SF_INLINE expands to on MSVC (Kernel/SF_Types.h:388).
 
-extern "C" const char str_empty_12[];
 
 namespace Scaleform {
 
@@ -1916,7 +1912,7 @@ inline GFxPlaceObjectBase::PlaceActionType PlaceObject3Tag::GetPlaceType() const
 
 void PlaceObject3Tag::AddToTimelineSnapshot(TimelineSnapshot* psnapshot, unsigned frame)
 {
-    Trace(str_empty_12);
+    Trace("\n");
     UInt16 depth = GetDepth();
     UInt8 placeType = (UInt8)GetPlaceType();
     TimelineSnapshot::SnapshotElement* pse = psnapshot->FindDepth(depth);
@@ -4708,7 +4704,6 @@ uint64_t Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(uint64_t self, uint64_t
 
 // @f4 0x142317610  Scaleform/gfx/GFx_SpriteDef.h:138
 namespace ns_Scaleform_GFx_SpriteDef_SetLoadingPlaylistFrame {
-extern const char str_Invalid_SWF_file_failed_to_load_sprite_s[];
 
 namespace Scaleform {
 
@@ -4794,7 +4789,7 @@ void SpriteDef::SetLoadingPlaylistFrame(const TimelineDef::Frame& frame, LogStat
         if (plog && plog->GetLog())
         {
             uint64_t count = PlaylistSize;
-            plog->GetLog()->LogError(str_Invalid_SWF_file_failed_to_load_sprite_s, LoadingFrame + 1, (unsigned int)count);
+            plog->GetLog()->LogError("Invalid SWF file: failed to load sprite's frame #%d since total frames counter is %d", LoadingFrame + 1, (unsigned int)count);
         }
         return;
     }

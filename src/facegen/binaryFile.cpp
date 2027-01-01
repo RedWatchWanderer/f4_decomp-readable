@@ -311,7 +311,6 @@ bool FutBinaryFileC::seek(long offsetFromBeginning)
 }   // namespace ns_FutBinaryFileC_seek
 
 // @f4 0x14292ec30  facegen/binaryFile.cpp:365
-extern char str_empty[];
 struct Object {
     char pad00[8];
     char name[0x40];  // 08
@@ -325,7 +324,7 @@ void FutBinaryFileC_close(Object* object)
     if (object->file) {
         fclose(object->file);
     }
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(object->name, str_empty, 0);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(object->name, "", 0);
     object->file = 0;
 }
 

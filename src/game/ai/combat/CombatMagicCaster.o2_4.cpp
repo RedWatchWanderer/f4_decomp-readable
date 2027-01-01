@@ -6519,9 +6519,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
 namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterWard {
 extern unsigned int CombatObjectBase_GenerateClassType(const char* aClassName);  // CombatObjectBase::GenerateClassType  // src: PDB 1.10.155
 
-extern const char str_CombatInventoryItemScroll[];  // "CombatInventoryItemScroll"
-extern const char str_CombatMagicCasterWard[];  // "CombatMagicCasterWard"
-extern const char str_CombatInventoryItemMagicT[];  // "CombatInventoryItemMagicT"
 extern unsigned CombatInventoryItemScroll_GetClassType_uiclassType;
 extern unsigned CombatInventoryItemScroll_GetClassType_local_static_guard;
 extern unsigned CombatMagicCasterWard_GetClassType_uiclassType;
@@ -6540,7 +6537,7 @@ unsigned int CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Co
         if ((CombatInventoryItemScroll_GetClassType_local_static_guard & 1u) == 0)
         {
             CombatInventoryItemScroll_GetClassType_local_static_guard |= 1u;
-            itemType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemScroll);
+            itemType = CombatObjectBase_GenerateClassType("CombatInventoryItemScroll");
             CombatInventoryItemScroll_GetClassType_uiclassType = itemType;
         }
         else
@@ -6552,7 +6549,7 @@ unsigned int CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Co
         if ((CombatMagicCasterWard_GetClassType_local_static_guard & 1u) == 0)
         {
             CombatMagicCasterWard_GetClassType_local_static_guard |= 1u;
-            casterType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterWard);
+            casterType = CombatObjectBase_GenerateClassType("CombatMagicCasterWard");
             CombatMagicCasterWard_GetClassType_uiclassType = casterType;
         }
         else
@@ -6560,7 +6557,7 @@ unsigned int CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Co
             casterType = CombatMagicCasterWard_GetClassType_uiclassType;
         }
 
-        unsigned int result = CombatObjectBase_GenerateClassType(str_CombatInventoryItemMagicT) ^ casterType ^ itemType;
+        unsigned int result = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ casterType ^ itemType;
         CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterWard = result;
         return result;
     }
@@ -7063,14 +7060,13 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
 // @f4 0x141082c10  game/ai/combat/CombatInventoryItem.h:380
 namespace ns_CombatInventoryItemMagic_GetClassType {
 extern uint32_t CombatInventoryItemMagic_GetClassType_local_static_guard, CombatInventoryItemMagic_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemMagic[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemMagic; caches the registered type ID.
 uint32_t CombatInventoryItemMagic_GetClassType() {
     if (!(CombatInventoryItemMagic_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemMagic_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemMagic_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemMagic);
+        return CombatInventoryItemMagic_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemMagic");
     }
     return CombatInventoryItemMagic_GetClassType_uiclassType;
 }
@@ -7079,14 +7075,13 @@ uint32_t CombatInventoryItemMagic_GetClassType() {
 // @f4 0x141082c50  game/ai/combat/CombatInventoryItem.h:418
 namespace ns_CombatInventoryItemPotion_GetClassType {
 extern uint32_t CombatInventoryItemPotion_GetClassType_local_static_guard, CombatInventoryItemPotion_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemPotion[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemPotion; caches the registered type ID.
 uint32_t CombatInventoryItemPotion_GetClassType() {
     if (!(CombatInventoryItemPotion_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemPotion_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemPotion_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemPotion);
+        return CombatInventoryItemPotion_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemPotion");
     }
     return CombatInventoryItemPotion_GetClassType_uiclassType;
 }
@@ -7095,14 +7090,13 @@ uint32_t CombatInventoryItemPotion_GetClassType() {
 // @f4 0x141082c90  game/ai/combat/CombatInventoryItem.h:430
 namespace ns_CombatInventoryItemScroll_GetClassType {
 extern uint32_t CombatInventoryItemScroll_GetClassType_local_static_guard, CombatInventoryItemScroll_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemScroll[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemScroll; caches the registered type ID.
 uint32_t CombatInventoryItemScroll_GetClassType() {
     if (!(CombatInventoryItemScroll_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemScroll_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemScroll_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemScroll);
+        return CombatInventoryItemScroll_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemScroll");
     }
     return CombatInventoryItemScroll_GetClassType_uiclassType;
 }
@@ -7111,14 +7105,13 @@ uint32_t CombatInventoryItemScroll_GetClassType() {
 // @f4 0x141082cd0  game/ai/combat/CombatInventoryItem.h:403
 namespace ns_CombatInventoryItemStaff_GetClassType {
 extern uint32_t CombatInventoryItemStaff_GetClassType_local_static_guard, CombatInventoryItemStaff_GetClassType_uiclassType;
-extern const char str_CombatInventoryItemStaff[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemStaff; caches the registered type ID.
 uint32_t CombatInventoryItemStaff_GetClassType() {
     if (!(CombatInventoryItemStaff_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemStaff_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemStaff_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemStaff);
+        return CombatInventoryItemStaff_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatInventoryItemStaff");
     }
     return CombatInventoryItemStaff_GetClassType_uiclassType;
 }
@@ -7127,14 +7120,13 @@ uint32_t CombatInventoryItemStaff_GetClassType() {
 // @f4 0x141082d10  game/ai/combat/CombatMagicCaster.h:397
 namespace ns_CombatMagicCasterArmor_GetClassType {
 extern uint32_t CombatMagicCasterArmor_GetClassType_local_static_guard, CombatMagicCasterArmor_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterArmor[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterArmor; caches the registered type ID.
 uint32_t CombatMagicCasterArmor_GetClassType() {
     if (!(CombatMagicCasterArmor_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterArmor_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterArmor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterArmor);
+        return CombatMagicCasterArmor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterArmor");
     }
     return CombatMagicCasterArmor_GetClassType_uiclassType;
 }
@@ -7142,14 +7134,13 @@ uint32_t CombatMagicCasterArmor_GetClassType() {
 
 // @f4 0x141082d50  game/ai/combat/CombatMagicCaster.h:379
 extern uint32_t CombatMagicCasterBoundItem_GetClassType_local_static_guard, CombatMagicCasterBoundItem_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterBoundItem[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterBoundItem; caches the registered type ID.
 uint32_t CombatMagicCasterBoundItem_GetClassType() {
     if (!(CombatMagicCasterBoundItem_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterBoundItem_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterBoundItem_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterBoundItem);
+        return CombatMagicCasterBoundItem_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterBoundItem");
     }
     return CombatMagicCasterBoundItem_GetClassType_uiclassType;
 }
@@ -7157,14 +7148,13 @@ uint32_t CombatMagicCasterBoundItem_GetClassType() {
 // @f4 0x141082d90  game/ai/combat/CombatMagicCaster.h:362
 namespace ns_CombatMagicCasterChameleon_GetClassType {
 extern uint32_t CombatMagicCasterChameleon_GetClassType_local_static_guard, CombatMagicCasterChameleon_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterChameleon[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterChameleon; caches the registered type ID.
 uint32_t CombatMagicCasterChameleon_GetClassType() {
     if (!(CombatMagicCasterChameleon_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterChameleon_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterChameleon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterChameleon);
+        return CombatMagicCasterChameleon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterChameleon");
     }
     return CombatMagicCasterChameleon_GetClassType_uiclassType;
 }
@@ -7173,14 +7163,13 @@ uint32_t CombatMagicCasterChameleon_GetClassType() {
 // @f4 0x141082dd0  game/ai/combat/CombatMagicCaster.h:310
 namespace ns_CombatMagicCasterCloak_GetClassType {
 extern uint32_t CombatMagicCasterCloak_GetClassType_local_static_guard, CombatMagicCasterCloak_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterCloak[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterCloak; caches the registered type ID.
 uint32_t CombatMagicCasterCloak_GetClassType() {
     if (!(CombatMagicCasterCloak_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterCloak_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterCloak_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterCloak);
+        return CombatMagicCasterCloak_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterCloak");
     }
     return CombatMagicCasterCloak_GetClassType_uiclassType;
 }
@@ -7189,14 +7178,13 @@ uint32_t CombatMagicCasterCloak_GetClassType() {
 // @f4 0x141082e10  game/ai/combat/CombatMagicCaster.h:292
 namespace ns_CombatMagicCasterDisarm_GetClassType {
 extern uint32_t CombatMagicCasterDisarm_GetClassType_local_static_guard, CombatMagicCasterDisarm_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterDisarm[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterDisarm; caches the registered type ID.
 uint32_t CombatMagicCasterDisarm_GetClassType() {
     if (!(CombatMagicCasterDisarm_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterDisarm_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterDisarm_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterDisarm);
+        return CombatMagicCasterDisarm_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterDisarm");
     }
     return CombatMagicCasterDisarm_GetClassType_uiclassType;
 }
@@ -7205,14 +7193,13 @@ uint32_t CombatMagicCasterDisarm_GetClassType() {
 // @f4 0x141082e50  game/ai/combat/CombatMagicCaster.h:345
 namespace ns_CombatMagicCasterInvisibility_GetClassType {
 extern uint32_t CombatMagicCasterInvisibility_GetClassType_local_static_guard, CombatMagicCasterInvisibility_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterInvisibility[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterInvisibility; caches the registered type ID.
 uint32_t CombatMagicCasterInvisibility_GetClassType() {
     if (!(CombatMagicCasterInvisibility_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterInvisibility_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterInvisibility_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterInvisibility);
+        return CombatMagicCasterInvisibility_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterInvisibility");
     }
     return CombatMagicCasterInvisibility_GetClassType_uiclassType;
 }
@@ -7221,14 +7208,13 @@ uint32_t CombatMagicCasterInvisibility_GetClassType() {
 // @f4 0x141082e90  game/ai/combat/CombatMagicCaster.h:328
 namespace ns_CombatMagicCasterLight_GetClassType {
 extern uint32_t CombatMagicCasterLight_GetClassType_local_static_guard, CombatMagicCasterLight_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterLight[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterLight; caches the registered type ID.
 uint32_t CombatMagicCasterLight_GetClassType() {
     if (!(CombatMagicCasterLight_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterLight_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterLight_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterLight);
+        return CombatMagicCasterLight_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterLight");
     }
     return CombatMagicCasterLight_GetClassType_uiclassType;
 }
@@ -7237,14 +7223,13 @@ uint32_t CombatMagicCasterLight_GetClassType() {
 // @f4 0x141082ed0  game/ai/combat/CombatMagicCaster.h:172
 namespace ns_CombatMagicCasterOffensive_GetClassType {
 extern uint32_t CombatMagicCasterOffensive_GetClassType_local_static_guard, CombatMagicCasterOffensive_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterOffensive[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterOffensive; caches the registered type ID.
 uint32_t CombatMagicCasterOffensive_GetClassType() {
     if (!(CombatMagicCasterOffensive_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterOffensive_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterOffensive_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterOffensive);
+        return CombatMagicCasterOffensive_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterOffensive");
     }
     return CombatMagicCasterOffensive_GetClassType_uiclassType;
 }
@@ -7253,14 +7238,13 @@ uint32_t CombatMagicCasterOffensive_GetClassType() {
 // @f4 0x141082f10  game/ai/combat/CombatMagicCaster.h:470
 namespace ns_CombatMagicCasterParalyze_GetClassType {
 extern uint32_t CombatMagicCasterParalyze_GetClassType_local_static_guard, CombatMagicCasterParalyze_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterParalyze[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterParalyze; caches the registered type ID.
 uint32_t CombatMagicCasterParalyze_GetClassType() {
     if (!(CombatMagicCasterParalyze_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterParalyze_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterParalyze_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterParalyze);
+        return CombatMagicCasterParalyze_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterParalyze");
     }
     return CombatMagicCasterParalyze_GetClassType_uiclassType;
 }
@@ -7268,14 +7252,13 @@ uint32_t CombatMagicCasterParalyze_GetClassType() {
 
 // @f4 0x141082f50  game/ai/combat/CombatMagicCaster.h:444
 extern uint32_t CombatMagicCasterReanimate_GetClassType_local_static_guard, CombatMagicCasterReanimate_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterReanimate[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterReanimate; caches the registered type ID.
 uint32_t CombatMagicCasterReanimate_GetClassType() {
     if (!(CombatMagicCasterReanimate_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterReanimate_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterReanimate_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterReanimate);
+        return CombatMagicCasterReanimate_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterReanimate");
     }
     return CombatMagicCasterReanimate_GetClassType_uiclassType;
 }
@@ -7283,14 +7266,13 @@ uint32_t CombatMagicCasterReanimate_GetClassType() {
 // @f4 0x141082f90  game/ai/combat/CombatMagicCaster.h:228
 namespace ns_CombatMagicCasterRestore_GetClassType {
 extern uint32_t CombatMagicCasterRestore_GetClassType_local_static_guard, CombatMagicCasterRestore_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterRestore[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterRestore; caches the registered type ID.
 uint32_t CombatMagicCasterRestore_GetClassType() {
     if (!(CombatMagicCasterRestore_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterRestore_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterRestore_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterRestore);
+        return CombatMagicCasterRestore_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterRestore");
     }
     return CombatMagicCasterRestore_GetClassType_uiclassType;
 }
@@ -7299,14 +7281,13 @@ uint32_t CombatMagicCasterRestore_GetClassType() {
 // @f4 0x141082fd0  game/ai/combat/CombatMagicCaster.h:490
 namespace ns_CombatMagicCasterScript_GetClassType {
 extern uint32_t CombatMagicCasterScript_GetClassType_local_static_guard, CombatMagicCasterScript_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterScript[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterScript; caches the registered type ID.
 uint32_t CombatMagicCasterScript_GetClassType() {
     if (!(CombatMagicCasterScript_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterScript_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterScript_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterScript);
+        return CombatMagicCasterScript_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterScript");
     }
     return CombatMagicCasterScript_GetClassType_uiclassType;
 }
@@ -7315,14 +7296,13 @@ uint32_t CombatMagicCasterScript_GetClassType() {
 // @f4 0x141083010  game/ai/combat/CombatMagicCaster.h:273
 namespace ns_CombatMagicCasterStagger_GetClassType {
 extern uint32_t CombatMagicCasterStagger_GetClassType_local_static_guard, CombatMagicCasterStagger_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterStagger[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterStagger; caches the registered type ID.
 uint32_t CombatMagicCasterStagger_GetClassType() {
     if (!(CombatMagicCasterStagger_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterStagger_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterStagger_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterStagger);
+        return CombatMagicCasterStagger_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterStagger");
     }
     return CombatMagicCasterStagger_GetClassType_uiclassType;
 }
@@ -7331,14 +7311,13 @@ uint32_t CombatMagicCasterStagger_GetClassType() {
 // @f4 0x141083050  game/ai/combat/CombatMagicCaster.h:253
 namespace ns_CombatMagicCasterSummon_GetClassType {
 extern uint32_t CombatMagicCasterSummon_GetClassType_local_static_guard, CombatMagicCasterSummon_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterSummon[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterSummon; caches the registered type ID.
 uint32_t CombatMagicCasterSummon_GetClassType() {
     if (!(CombatMagicCasterSummon_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterSummon_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterSummon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterSummon);
+        return CombatMagicCasterSummon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterSummon");
     }
     return CombatMagicCasterSummon_GetClassType_uiclassType;
 }
@@ -7347,14 +7326,13 @@ uint32_t CombatMagicCasterSummon_GetClassType() {
 // @f4 0x141083090  game/ai/combat/CombatMagicCaster.h:414
 namespace ns_CombatMagicCasterTargetEffect_GetClassType {
 extern uint32_t CombatMagicCasterTargetEffect_GetClassType_local_static_guard, CombatMagicCasterTargetEffect_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterTargetEffect[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterTargetEffect; caches the registered type ID.
 uint32_t CombatMagicCasterTargetEffect_GetClassType() {
     if (!(CombatMagicCasterTargetEffect_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterTargetEffect_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterTargetEffect_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterTargetEffect);
+        return CombatMagicCasterTargetEffect_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterTargetEffect");
     }
     return CombatMagicCasterTargetEffect_GetClassType_uiclassType;
 }

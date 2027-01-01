@@ -815,14 +815,6 @@ struct InventoryItemDisplayData
     void PopulateFlashObject();
 };
 
-extern char str_text[];
-extern char str_count[];
-extern char str_equipState[];
-extern char str_filterFlag[];
-extern char str_favorite[];
-extern char str_isLegendary[];
-extern char str_taggedForSearch[];
-extern char str_isBetterThanEquippedItem[];
 void BSGFxObject_ctor_Scaleform_Value(void*);
 unsigned __int64 BSFixedStringCS_QString(InventoryItemDisplayData*);
 void BSGFxObject_SetMemberString(void*, void*, unsigned __int64);
@@ -837,14 +829,14 @@ void InventoryItemDisplayData::PopulateFlashObject()
 	Localm48 objectInterface;
 	BSGFxObject_ctor_Scaleform_Value(&objectInterface);
 	unsigned __int64 string = BSFixedStringCS_QString(this);
-	BSGFxObject_SetMemberString(&objectInterface, str_text, string);
-	BSGFxObject_SetMemberUInt(&objectInterface, str_count, ItemCount);
-	BSGFxObject_SetMemberUInt(&objectInterface, str_equipState, EquipState);
-	BSGFxObject_SetMemberInt(&objectInterface, str_filterFlag, FilterFlag);
-	BSGFxObject_SetMemberBool(&objectInterface, str_favorite, IsFavorite);
-	BSGFxObject_SetMemberBool(&objectInterface, str_isLegendary, IsLegendary);
-	BSGFxObject_SetMemberBool(&objectInterface, str_taggedForSearch, IsTaggedForSearch);
-	BSGFxObject_SetMemberBool(&objectInterface, str_isBetterThanEquippedItem, IsBetterThanEquippedItem);
+	BSGFxObject_SetMemberString(&objectInterface, "text", string);
+	BSGFxObject_SetMemberUInt(&objectInterface, "count", ItemCount);
+	BSGFxObject_SetMemberUInt(&objectInterface, "equipState", EquipState);
+	BSGFxObject_SetMemberInt(&objectInterface, "filterFlag", FilterFlag);
+	BSGFxObject_SetMemberBool(&objectInterface, "favorite", IsFavorite);
+	BSGFxObject_SetMemberBool(&objectInterface, "isLegendary", IsLegendary);
+	BSGFxObject_SetMemberBool(&objectInterface, "taggedForSearch", IsTaggedForSearch);
+	BSGFxObject_SetMemberBool(&objectInterface, "isBetterThanEquippedItem", IsBetterThanEquippedItem);
 	BSTArray_dtor_BSGFxFunctionBase(&objectInterface.k20);
 	if (((unsigned char)(objectInterface.u8 >> 6) & 1))
 	{
@@ -3458,7 +3450,6 @@ struct EffectItem
 
 
 extern void* pPlayer_2;
-extern char str_empty[];
 extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
 extern FixedString BSFixedStringCS_QEmptyString_empty;
 extern uint8_t atexit_BSFixedStringCS_QEmptyString_empty;
@@ -3562,7 +3553,7 @@ int InventoryUserUIInterface_lambda_594ce6ab_operator_call(Context* context, Eff
         showAsPercent = false;
 
     PipboyInventoryData_GetAbbrev(apItem, abbrev);
-    const char* fallback = str_empty;
+    const char* fallback = "";
     if (abbrev.length != 0)
         ReplaceString(&entryText, abbrev.data != 0 ? abbrev.data : fallback);
 

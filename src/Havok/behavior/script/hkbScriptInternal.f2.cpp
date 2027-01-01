@@ -58,7 +58,6 @@ int hks_obj_lessthan(lua_State* s, const HksObject* a, const HksObject* b);
 
 }  // namespace hkbInternal
 
-extern const unsigned char str_empty_9[];
 
 // src: PC_PDB_2019 0x141a0b080
 // Orders two script values: numbers and strings directly, everything else
@@ -81,7 +80,7 @@ int hkbInternal::hks_obj_lessthan(hkbInternal::lua_State* s, const hkbInternal::
 
 	HksObject relHandler;
 	__declspec(align(16)) HksObject func;
-	memcpy(&func, hkbInternal_hks_getrelhandler(&relHandler, s, a, b, M_LT, (const char*)str_empty_9), sizeof(func));
+	memcpy(&func, hkbInternal_hks_getrelhandler(&relHandler, s, a, b, M_LT, "<"), sizeof(func));
 	HksObject value = hkbInternal_hks_call_meta_two(s, &func, a, b);
 	return (value.t & 0xF) != 0 && ((value.t & 0xF) != 1 || value.v.native != 0);
 }
@@ -1183,7 +1182,6 @@ int CodeGenerator::constantFold(Opcode op, ExpDescription& e1, ExpDescription& e
 // @f4 0x141a2b480  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:2229
 namespace ns_hkbInternal_hks_CodeGenerator_setJumpTarget {
 // src: PC_PDB_2019 0x141a2b480
-extern const char str_Control_structure_contains_too_many_inst[];
 namespace hkbInternal {
 namespace hks {
 class CodeGenerator {
@@ -1198,7 +1196,7 @@ void CodeGenerator::setJumpTarget(unsigned int pc, int destination)
   unsigned int& inst = getTopFunInst(pc);
   int offset = destination - pc - 1;
   if (std::fabs((float)offset) > 65535.0f)
-    signalError(str_Control_structure_contains_too_many_inst);
+    signalError("Control structure contains too many instructions.");
   inst = (inst & 0xfe0000ff) | ((unsigned int)(((unsigned long long)(unsigned int)(offset + 0xffff) << 8)) & 0x1ffff00);
 }
 }

@@ -126,7 +126,6 @@ public:
 };
 
 // The empty string.
-extern const char str_empty[];
 
 // A string on the heap.  src: PC_PDB_2019 BSStringT (layout), f4decomp_symbols.json (Set)
 template <class T, int N, class Pol>
@@ -143,7 +142,7 @@ public:
 
     bool Set(const T* apString, size_t auiLength);
 
-    const T* c_str() const { return pString ? pString : str_empty; }
+    const T* c_str() const { return pString ? pString : ""; }
     int Compare(const T* apString) const
     {
         const T* pText = c_str();
@@ -339,7 +338,6 @@ void MessageMenuManager::Create(const char* apHeaderText, const char* apBodyText
 namespace ns_MessageMenuManager_Create_VariableButtons {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
-extern const char str_empty[];
 template <class T, int MaxLen, template <class, int> class Policy> class BSStringT;
 template <class T, int MaxLen> class DynamicMemoryManagementPol;
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
@@ -370,7 +368,7 @@ class BSStringT : public Policy<T, MaxLen> {
         if (pString && n < Length())
             pString[n] = ch;
     }
-    static const T *EmptyString() { return str_empty; }
+    static const T *EmptyString() { return ""; }
     const T *c_str() const { return QData() ? QData() : EmptyString(); }
 };
 

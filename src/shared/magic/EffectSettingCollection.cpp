@@ -533,8 +533,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void *pUsageMonitorEffectSetting;
-extern const char str_UMON[];   // "UMON"
-extern const char str_Usage_Monitor_Effect[];   // "Usage Monitor Effect"
 
 void *TESForm_GetFormByNumericID(uint32_t formId);
 void MemoryManager_UpdateInitState(void *lock, void *state);
@@ -560,9 +558,9 @@ void EffectSettingCollection_CreateDefaultEffects(void)
     else
         effect = 0;
     reinterpret_cast<TESForm*>(effect)->SetFormID(0x14b, true);
-    reinterpret_cast<TESForm*>(effect)->SetFormEditorID(str_UMON);
+    reinterpret_cast<TESForm*>(effect)->SetFormEditorID("UMON");
     effect->unk70 = 2;
-    EffectSetting_SetEffectName(effect, str_Usage_Monitor_Effect);
+    EffectSetting_SetEffectName(effect, "Usage Monitor Effect");
     effect->unk74 = 0;
     effect->unkD8 = 0;
     effect->unkF8 = 0;

@@ -1334,7 +1334,6 @@ void CombatCluster_LoadGame(CombatCluster* cluster, CombatClusterLoadBuffer* apL
 // @f4 0x141025620  game/ai/combat/CombatGroup.cpp:616
 namespace ns_CombatCluster_GetObjectType {
 extern uint32_t CombatCluster_GetClassType_local_static_guard;
-extern const char str_CombatCluster[];
 extern uint32_t CombatCluster_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -1342,7 +1341,7 @@ uint32_t CombatCluster_GetObjectType()
 {
     if ((CombatCluster_GetClassType_local_static_guard & 1) == 0) {
         CombatCluster_GetClassType_local_static_guard |= 1;
-        CombatCluster_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatCluster);
+        CombatCluster_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatCluster");
     }
     return CombatCluster_GetClassType_uiclassType;
 }

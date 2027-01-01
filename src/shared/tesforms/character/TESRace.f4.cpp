@@ -1060,7 +1060,6 @@ const char* GetBodyMorphName(int aiRegion);
 
 extern "C" {
 extern const char* sexName[];
-extern const char str_Meshes_Actors_Character_CharacterAssets[], str_Name[], str_Scale[], str_y[], str_z[];
 extern unsigned BSTScatterTableKernel_deadbeef_BoneBaseScales, BSTScatterTableKernel_deadbeef_BONE_MODIFIER_MIN_MAX;
 void BSTScatterTableBase_Rehash_BoneBaseScales(void* apTable);
 }
@@ -1281,7 +1280,7 @@ public:
 
     void GetBodyMorphBoneBaseScalesFilename(SEX aeSex, int aeComponent, char* apBuffer, size_t auiBufferSize) const
     {
-        FormatTextBuffer(apBuffer, auiBufferSize, str_Meshes_Actors_Character_CharacterAssets, GetFormEditorID(), sexName[aeSex], GetBodyMorphName(aeComponent));
+        FormatTextBuffer(apBuffer, auiBufferSize, "Meshes\\Actors\\Character\\CharacterAssets\\%sBoneScales%s%s.txt", GetFormEditorID(), sexName[aeSex], GetBodyMorphName(aeComponent));
     }
     bool ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound);
 
@@ -1315,17 +1314,17 @@ bool TESRace::ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound)
             }
             for (unsigned bone = 0; bone < kdata.size(); ++bone) {
                 const Json::Value& kentry = kdata[bone];
-                BSFixedString cbone(kentry[str_Name].asCString());
+                BSFixedString cbone(kentry["Name"].asCString());
                 BoneBaseScales* pScales;
                 if (!pBodyMorphData[aeSex]->BoneBaseScalesMap.GetAt(cbone, pScales)) {
 
                     pScales = static_cast<BoneBaseScales*>(MemoryManager::GetSingleton().Allocate(sizeof(BoneBaseScales), 0, false));
                     pBodyMorphData[aeSex]->BoneBaseScalesMap.SetAt(cbone, pScales);
                 }
-                const Json::Value& kscale = kentry[str_Scale];
+                const Json::Value& kscale = kentry["Scale"];
                 pScales->Scales[region].x = 1.0f;
-                pScales->Scales[region].y = kscale[str_y].asFloat();
-                pScales->Scales[region].z = kscale[str_z].asFloat();
+                pScales->Scales[region].y = kscale["y"].asFloat();
+                pScales->Scales[region].z = kscale["z"].asFloat();
             }
             bImported = true;
         } else {

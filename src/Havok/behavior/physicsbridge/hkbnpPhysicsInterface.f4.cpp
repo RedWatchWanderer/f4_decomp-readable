@@ -741,7 +741,6 @@ namespace ns_hkbnpPhysicsInterface_getNearbyRigidBodies {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
   struct TimerCommand {
     const char *name;
@@ -946,7 +945,7 @@ void hkbnpPhysicsInterface::getNearbyRigidBodies(
              .m_triggerType)
       rbsOut.pushBack(createHandle(body.m_id));
   }
-  hkMonitorStream::getInstance().timer(str_Et);
+  hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hkbnpPhysicsInterface_getNearbyRigidBodies
 #pragma pop_macro("g_vectorfConstants")

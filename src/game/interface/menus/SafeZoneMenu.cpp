@@ -13,7 +13,6 @@ extern "C" void BSScaleformManager_LoadMovie(void* a, void* b, void* c, const ch
 extern "C" void* SafeZoneMenu_vftable_SWFToCodeFunctionHandler;
 extern "C" void* SafeZoneMenu_vftable_BSInputEventUser;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
-extern "C" char str_empty;
 
 struct SafeZoneMenu {
     void* vtable;
@@ -29,7 +28,7 @@ extern "C" SafeZoneMenu* SafeZoneMenu_ctor(SafeZoneMenu* self)
     GameMenuBase_ctor(self);
     self->vtable = &SafeZoneMenu_vftable_SWFToCodeFunctionHandler;
     self->vtable10 = &SafeZoneMenu_vftable_BSInputEventUser;
-    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, self, &self->unk40, "SafeZone", &str_empty, 1, 0.0f);
+    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, self, &self->unk40, "SafeZone", "", 1, 0.0f);
     self->ucDepthPriority = 0x12;
     return self;
 }

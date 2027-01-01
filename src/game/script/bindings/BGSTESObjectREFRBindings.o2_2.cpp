@@ -4963,7 +4963,6 @@ struct Object3
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern void* BSFixedString_QEmptyString_empty;
 void* BSsprintf_char_uint64(void*, int, const char*, int, int);
 void* BSFixedString_ctor_char(void*, void*);
@@ -4977,7 +4976,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_9b68ddba_GetErrorMsg(Object
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     {
@@ -11992,7 +11991,6 @@ void* __fastcall BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBinding
 bool __fastcall BSScript_NativeFunction2_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESForm(Variable* self, void* callback, const BSFixedString* a0, void* a1, void* vm, uint32_t stackId, Variable* outResult);
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty;
 extern void (*atexit_BSFixedString_QEmptyString_empty)();
 }
 
@@ -12013,7 +12011,7 @@ bool NativeFunction::MarshallAndDispatch(
     } else {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty));
         }
         p1 = &BSFixedString_QEmptyString_empty;
@@ -13407,7 +13405,6 @@ struct Item
 
 extern "C" uint8_t BSFixedString_QEmptyString_empty;
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern "C" char str_empty;
 extern "C" uint8_t atexit_BSFixedString_QEmptyString_empty_address;
 
 uint32_t BSScript_Stack_GetPageForFrame(void* table, StackFrame* context);
@@ -13435,7 +13432,7 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_int(Source* 
         if ((initFlags & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = initFlags | 1;
-            BSFixedString_ctor_char(p1, &str_empty);
+            BSFixedString_ctor_char(p1, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
     }
@@ -13478,7 +13475,6 @@ struct ValueEntry
 
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern "C" const char str_empty[];
 extern "C" void* atexit_BSFixedString_QEmptyString_empty_address;
 
 extern "C" uint32_t BSScript_Stack_GetPageForFrame(void* reader, StackFrame* record);
@@ -13505,7 +13501,7 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_float(Source
         if ((guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = guard | 1;
-            BSFixedString_ctor_char(p1, str_empty);
+            BSFixedString_ctor_char(p1, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
     }
@@ -13546,7 +13542,6 @@ struct Source {
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern char atexit_BSFixedString_QEmptyString_empty_address;
 
 void BSFixedString_ctor_char(BSFixedString* self, const char* text);
@@ -13572,7 +13567,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_BSFixedString_bo
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
     }
@@ -15120,7 +15115,6 @@ uint32_t BSScript_Stack_GetPageForFrame(void* parent, const StackFrame* frame);
 const Variable* BSScript_Stack_GetStackFrameVariable(void* parent, const StackFrame* frame, uint32_t idx, uint32_t baseIdx);
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty;
 extern void (*atexit_BSFixedString_QEmptyString_empty)();
 const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
@@ -15135,7 +15129,7 @@ static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty));
     }
     return &BSFixedString_QEmptyString_empty;
@@ -15279,7 +15273,6 @@ void* __fastcall BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Var
 bool __fastcall BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings(Variable* self, void* callback, const BSFixedString* a0, void* a1, const BSFixedString* a2, void* vm, uint32_t stackId, Variable* outResult);
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty;
 extern void (*atexit_BSFixedString_QEmptyString_empty)();
 }
 
@@ -15300,7 +15293,7 @@ bool NativeFunction::MarshallAndDispatch(
     } else {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty));
         }
         a0 = &BSFixedString_QEmptyString_empty;
@@ -15319,7 +15312,7 @@ bool NativeFunction::MarshallAndDispatch(
     } else {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty));
         }
         p3 = &BSFixedString_QEmptyString_empty;
@@ -15335,7 +15328,6 @@ struct Item;
 struct Object;
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern char atexit_BSFixedString_QEmptyString_empty;
 
 
@@ -15394,7 +15386,7 @@ void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(Source* source, 
         p1 = reinterpret_cast<BSFixedString*>(&BSFixedString_QEmptyString_empty);
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(reinterpret_cast<Object*>(p1), str_empty);
+            BSFixedString_ctor_char(reinterpret_cast<Object*>(p1), "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
     }
@@ -15458,7 +15450,6 @@ uint32_t BSScript_Stack_GetPageForFrame(void* parent, const StackFrame* frame);
 const Variable* BSScript_Stack_GetStackFrameVariable(void* parent, const StackFrame* frame, uint32_t idx, uint32_t baseIdx);
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty;
 extern void (*atexit_BSFixedString_QEmptyString_empty)();
 const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
@@ -15473,7 +15464,7 @@ static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty));
     }
     return &BSFixedString_QEmptyString_empty;
@@ -17254,7 +17245,6 @@ uint32_t BSScript_Stack_GetPageForFrame(void* parent, const StackFrame* frame);
 const Variable* BSScript_Stack_GetStackFrameVariable(void* parent, const StackFrame* frame, uint32_t idx, uint32_t baseIdx);
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty;
 extern void (*atexit_BSFixedString_QEmptyString_empty)();
 const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
@@ -17269,7 +17259,7 @@ static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty));
     }
     return &BSFixedString_QEmptyString_empty;
@@ -17347,7 +17337,6 @@ void* __fastcall BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBinding
 bool __fastcall BSScript_NativeFunction7_StubHandler_CallStub(Variable* self, void* callback, const BSFixedString* a0, void* a1, uint32_t a2, bool a3, bool a4, bool a5, bool a6, void* vm, uint32_t stackId, Variable* outResult);
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty;
 extern void (*atexit_BSFixedString_QEmptyString_empty_address)();
 }
 
@@ -17383,7 +17372,7 @@ bool NativeFunction::MarshallAndDispatch(
     } else {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty_address));
         }
         p1 = &BSFixedString_QEmptyString_empty;

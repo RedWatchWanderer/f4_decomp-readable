@@ -7,8 +7,6 @@
 // src: RTTI 0x1426da2a0
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char str_Expiration_point_was_set_before_the_refr[];
-extern const char str_platform_response_external_account_not_f[];
 
 namespace bnet {
 
@@ -277,7 +275,7 @@ bnet::RequestResult bnet::SessionRefreshRequest::OnResponse(bnet::HttpResponse* 
             return report(0x2000000000005ull);
 
         if (expire < refresh) {
-            log(str_Expiration_point_was_set_before_the_refr);
+            log("Expiration point was set before the refresh point");
             return report(0x2000000000006ull);
         }
     }
@@ -292,7 +290,7 @@ bnet::RequestResult bnet::SessionRefreshRequest::OnResponse(bnet::HttpResponse* 
 
     void* external;
     if (bnet_ElementNode_GetNode(platform, "external_account", &external)) {
-        log(str_platform_response_external_account_not_f);
+        log("\"platform.response.external_account\" not found in Json");
         return report(0x2000000000005ull);
     }
 

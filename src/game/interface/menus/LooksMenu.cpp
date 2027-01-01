@@ -245,7 +245,6 @@ extern float fLooksMenuDirectionRepeatRateLong_uValue_str;
 extern float fLooksMenuDirectionRepeatRateShort_uValue_str;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern uint8_t atexit_BSFixedString_QEmptyString_empty;
 
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -265,7 +264,7 @@ LooksInputRepeatHandler* LooksInputRepeatHandler_ctor(LooksInputRepeatHandler* h
         handler->counts[i] = 0;
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
         handler->names[i] = &BSFixedString_QEmptyString_empty;
@@ -486,7 +485,6 @@ extern BSFixedString UserEvents_QLShoulder_LShoulderStr;
 extern void atexit_UserEvents_QLShoulder_LShoulderStr();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
 
 class BSInputEventUser
@@ -528,7 +526,7 @@ void LooksInputRepeatHandler::SetBumpersRepeat(bool abVal)
         name = &BSFixedString_QEmptyString_empty;
         if (!(guard & 1)) {
             BSFixedString_QEmptyString_local_static_guard = guard | 1;
-            BSFixedString_ctor_char(name, str_empty);
+            BSFixedString_ctor_char(name, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
         pLastEventA[1] = name;
@@ -2201,7 +2199,6 @@ struct IDEvent
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char IDEvent_vftable[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
@@ -2221,7 +2218,7 @@ IDEvent* IDEvent_ctor(IDEvent* apArg1)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_ctor_2(&apArg1->m28, BSFixedString_QEmptyString_empty);
@@ -3413,7 +3410,6 @@ extern "C" void* IDEvent_QUserEvent(TargetStruct* self) {
 // @f4 0x140b45650  bsdevices/BSInputEvent.h:80
 namespace ns_InputEvent_QUserEvent {
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3424,7 +3420,7 @@ void* InputEvent_QUserEvent()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -4231,7 +4227,6 @@ int init_BSScript_Constants_sStateVarNameC_LooksMenu()
 
 // @f4 0x142a857a0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_LooksMenu[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4239,7 +4234,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_LooksMenu, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_LooksMenu, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu

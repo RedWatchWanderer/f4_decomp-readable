@@ -53,7 +53,6 @@ bool bhkTelekinesisListener_lambda_4b841932_operator_call(void* context, Managed
 // @f4 0x140c56b60  game/magic/bhkTelekinesisListener.cpp:30
 namespace ns_bhkTelekinesisListener_SubscribeForContacts {
 extern unsigned char bhkTelekinesisListener_onContactImpulseEvent_address[];
-extern unsigned char str_bhkTelekinesisListener[];
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
 void hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(__int64, __int64, __int64);
 __int64 hknpWorld_getEventSignal_hknpBodyId(__int64, int, int);
@@ -82,7 +81,7 @@ void bhkTelekinesisListener_SubscribeForContacts(__int64 apColObj)
             value4 = 0;
             value5 = (unsigned int)value4 + 2;
         }
-        hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(hknpWorld_getEventSignal_hknpBodyId(value3, hknpEventType::CONTACT_IMPULSE, (unsigned int)*(int*)bhkNPCollisionObject_GetBodyId(apColObj, (__int64)&value7)), (__int64)bhkTelekinesisListener_onContactImpulseEvent_address, (__int64)str_bhkTelekinesisListener);
+        hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(hknpWorld_getEventSignal_hknpBodyId(value3, hknpEventType::CONTACT_IMPULSE, (unsigned int)*(int*)bhkNPCollisionObject_GetBodyId(apColObj, (__int64)&value7)), (__int64)bhkTelekinesisListener_onContactImpulseEvent_address, (__int64)"bhkTelekinesisListener");
         if (value4 != 0) {
             value6 = value4;
             if (value5 == 0) {

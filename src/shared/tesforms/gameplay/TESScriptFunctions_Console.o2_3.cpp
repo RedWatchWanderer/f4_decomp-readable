@@ -2712,7 +2712,6 @@ namespace ns_std_Func_impl_Do_call_lambda_13e98d26 {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tGame-time timer %u expires in %.2f hours"
-extern const char str_Game_time_timer_u_expires_in_2f_hours[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -2720,7 +2719,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_13e98d26
@@ -2739,7 +2738,6 @@ void std_Func_impl_Do_call_lambda_2d6b8ee0(void* rcx, void* rdx)
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tReal-time timer %u expires in %.2f seconds"
-extern const char str_Real_time_timer_u_expires_in_2f_seconds[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -2747,7 +2745,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& timerID, const float& remaining)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, timerID, remaining);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", timerID, remaining);
     return 1;
 }
 
@@ -2756,7 +2754,6 @@ namespace ns_std_Func_impl_Do_call_lambda_48efb91e {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tGame-time timer %u expires in %.2f hours"
-extern const char str_Game_time_timer_u_expires_in_2f_hours[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -2764,7 +2761,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_48efb91e
@@ -2797,7 +2794,6 @@ struct Renderer
     BSFixedString strName;
 };
 
-extern char str_empty[];
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 void ConsoleLog_PrintLine(void* logger, const char* format, const char* name, const char* status);
@@ -2808,7 +2804,7 @@ void std_Func_impl_Do_call_Interface3D(void* context, Renderer* const& _V0)
     BSFixedString* sub = &node->strName;
     uint8_t enabled = node->bEnabled;
     const char* name = sub->BSFixedString_QString();
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "   %s %s", name, enabled ? ": ENABLED" : str_empty);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "   %s %s", name, enabled ? ": ENABLED" : "");
 }
 }   // namespace ns_std_Func_impl_Do_call_Interface3D
 
@@ -2817,7 +2813,6 @@ namespace ns_std_Func_impl_Do_call_lambda_8011a55e {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tReal-time timer %u expires in %.2f seconds"
-extern const char str_Real_time_timer_u_expires_in_2f_seconds[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -2825,7 +2820,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_8011a55e
@@ -2835,7 +2830,6 @@ namespace ns_std_Func_impl_Do_call_lambda_80b87164 {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tReal-time timer %u expires in %.2f seconds"
-extern const char str_Real_time_timer_u_expires_in_2f_seconds[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -2843,7 +2837,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_80b87164
@@ -2871,7 +2865,6 @@ namespace ns_std_Func_impl_Do_call_lambda_9ef11ac1 {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tGame-time timer %u expires in %.2f hours"
-extern const char str_Game_time_timer_u_expires_in_2f_hours[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -2879,7 +2872,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_9ef11ac1
@@ -2889,7 +2882,6 @@ namespace ns_std_Func_impl_Do_call_lambda_a268fc89 {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tReal-time timer %u expires in %.2f seconds"
-extern const char str_Real_time_timer_u_expires_in_2f_seconds[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -2897,7 +2889,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_a268fc89
@@ -2907,7 +2899,6 @@ namespace ns_std_Func_impl_Do_call_lambda_b0b33eca {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tReal-time timer %u expires in %.2f seconds"
-extern const char str_Real_time_timer_u_expires_in_2f_seconds[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -2915,7 +2906,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_b0b33eca
@@ -2958,7 +2949,6 @@ namespace ns_std_Func_impl_Do_call_lambda_beab7441 {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tGame-time timer %u expires in %.2f hours"
-extern const char str_Game_time_timer_u_expires_in_2f_hours[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -2966,7 +2956,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_beab7441
@@ -3008,7 +2998,6 @@ namespace ns_std_Func_impl_Do_call_lambda_eea0087e {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tGame-time timer %u expires in %.2f hours"
-extern const char str_Game_time_timer_u_expires_in_2f_hours[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -3016,7 +3005,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_eea0087e
@@ -7319,7 +7308,6 @@ void init_BSScript_Constants_sBaseObjectNameC_TESScriptFunctions_Console()
 
 // @f4 0x1429d2230  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESScriptFunctions_Console {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_TESScriptFunctions_Console[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -7327,7 +7315,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_TESScriptFunctions_Console();
 
 void init_BSScript_Constants_sEmptyStateNameC_TESScriptFunctions_Console()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_TESScriptFunctions_Console, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_TESScriptFunctions_Console, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_TESScriptFunctions_Console);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESScriptFunctions_Console
@@ -7365,7 +7353,6 @@ void init_BSScript_Constants_sStateVarNameC_TESScriptFunctions_Console()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_TESScriptFunctions_Console
 
 // @f4 0x1429d22c0  bsscript/bsscriptconstants.h:43
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_TESScriptFunctions_Console[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -7373,7 +7360,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions_C
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions_Console()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESScriptFunctions_Console, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESScriptFunctions_Console, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions_Console);
 }
 

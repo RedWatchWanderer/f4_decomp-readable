@@ -195,7 +195,6 @@ bool hkbCharacter::isLuaDebuggerConnected() const
 }   // namespace ns_hkbCharacter_isLuaDebuggerConnected
 
 // @f4 0x14198cd20  Havok/behavior/internal/hkbCharacterInternal.cpp:291
-extern uint8_t str_empty[];
 extern void hkStringPtr_ctor(uint64_t);
 extern void hkStringPtr_ctor_char(uint64_t, uint64_t);
 extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
@@ -217,7 +216,7 @@ uint64_t hkbCharacter_getFilenameFromFunction(int64_t argument1,uint64_t argumen
     }
     hkStringPtr_dtor((uint64_t)(buffer18));
   }
-  hkStringPtr_ctor_char((uint64_t)(argument2), (uint64_t)(str_empty));
+  hkStringPtr_ctor_char((uint64_t)(argument2), (uint64_t)(""));
   return argument2;
 }
 

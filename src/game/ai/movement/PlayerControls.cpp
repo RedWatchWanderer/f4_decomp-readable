@@ -342,7 +342,6 @@ extern void* pPlayer_2;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 extern char atexit_BSFixedString_QEmptyString_empty[];
 extern void* IDEvent_vftable[];
 extern void* ButtonEvent_vftable[];
@@ -384,7 +383,7 @@ int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
         if (!(state & 1))
         {
             BSFixedString_QEmptyString_local_static_guard = state | 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
 
@@ -5860,7 +5859,6 @@ extern "C" void atexit_atonexit(void* self);
 extern "C" uint32_t UserEvents_QAutoMove_local_static_guard;
 extern "C" uint64_t UserEvents_QAutoMove_AutoMoveStr;
 extern "C" uint8_t atexit_UserEvents_QAutoMove_AutoMoveStr;
-extern "C" const char str_AutoMove[];
 
 struct InputEvent {
     virtual void unk00();
@@ -5872,7 +5870,7 @@ extern "C" bool AutoMoveHandler_ShouldHandleEvent(AutoMoveHandler* param_rcx, In
 {
     if ((UserEvents_QAutoMove_local_static_guard & 1) == 0) {
         UserEvents_QAutoMove_local_static_guard |= 1;
-        BSFixedString_ctor_char(&UserEvents_QAutoMove_AutoMoveStr, str_AutoMove);
+        BSFixedString_ctor_char(&UserEvents_QAutoMove_AutoMoveStr, "AutoMove");
         atexit_atonexit(&atexit_UserEvents_QAutoMove_AutoMoveStr);
     }
     uint64_t* result = apEvent->QUserEvent();
@@ -6707,7 +6705,6 @@ bool RunHandler::ShouldHandleEvent(const InputEvent* apEvent)
 // @f4 0x140f4cb30  game/ai/movement/PlayerControls.cpp:2213
 namespace ns_SneakHandler_ShouldHandleEvent {
 struct SneakHandler;
-extern const char str_Sneak[];        // "Sneak"
 extern unsigned __int64 UserEvents_QSneak_SneakStr;    // the SneakStr handle
 extern unsigned UserEvents_QSneak_local_static_guard;            // its one-time-initialization guard
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PlayerCamera;    // PlayerCamera singleton storage
@@ -6737,7 +6734,7 @@ bool SneakHandler_ShouldHandleEvent(SneakHandler* self, InputEvent* apEvent)
 	if ((UserEvents_QSneak_local_static_guard & 1) == 0)
 	{
 		UserEvents_QSneak_local_static_guard |= 1;
-		BSFixedString_ctor_char((__int64)&UserEvents_QSneak_SneakStr, (__int64)str_Sneak);
+		BSFixedString_ctor_char((__int64)&UserEvents_QSneak_SneakStr, (__int64)"Sneak");
 		atexit_atonexit((__int64)&atexit_UserEvents_QSneak_SneakStr);
 	}
 	return apEvent->QUserEvent()->pData == (const char*)UserEvents_QSneak_SneakStr
@@ -6761,7 +6758,6 @@ struct TogglePOVHandler
   bool ShouldHandleEvent(InputEvent *apEvent);  // src: PDB 1.10.155
 };
 
-extern const char str_TogglePOV[];
 extern unsigned __int64 UserEvents_QTogglePOV_TogglePOVStr;
 extern unsigned int UserEvents_QTogglePOV_local_static_guard;
 
@@ -6775,7 +6771,7 @@ bool TogglePOVHandler::ShouldHandleEvent(InputEvent *apEvent)
   if ((guard & 1) == 0)
   {
     UserEvents_QTogglePOV_local_static_guard = guard | 1;
-    BSFixedString_ctor_char((void *)&UserEvents_QTogglePOV_TogglePOVStr, str_TogglePOV);
+    BSFixedString_ctor_char((void *)&UserEvents_QTogglePOV_TogglePOVStr, "TogglePOV");
     atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
   }
   void **vtable = *(void ***)apEvent;

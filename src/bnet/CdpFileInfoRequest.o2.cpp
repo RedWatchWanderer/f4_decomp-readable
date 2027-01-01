@@ -40,12 +40,6 @@ HttpRequest::~HttpRequest() {
 extern "C" int bnet_ElementNode_GetString(void* json, const char* key, void* out);
 extern "C" void bnet_JsonSubString_CopyTo_64_1(void* out, void* src);
 extern "C" int bnet_ElementNode_GetInteger(void* json, const char* key, void* out);
-extern "C" const char str_sha[];
-extern "C" const char str_sha_not_found_in_Json[];
-extern "C" const char str_chunk_size[];
-extern "C" const char str_chunk_size_not_found_in_Json[];
-extern "C" const char str_Negative_chunk_size_found_in_Json[];
-extern "C" const char str_index[];
 
 struct Cls {
     virtual void Unk00();
@@ -67,24 +61,24 @@ extern "C" uint64_t bnet_CdpFileInfoRequest_ExtractChunkInfoFromChunkNode(Cls* s
     uint64_t buf[2];
     buf[0] = 0;
     buf[1] = 0;
-    if (bnet_ElementNode_GetString(json, str_sha, buf) != 0) {
-        self->Unk30(str_sha_not_found_in_Json);
+    if (bnet_ElementNode_GetString(json, "sha", buf) != 0) {
+        self->Unk30("\"sha\" not found in Json");
         return 0x2000000000005ULL;
     }
     bnet_JsonSubString_CopyTo_64_1(buf, reinterpret_cast<uint8_t*>(out) + 0x10);
     int chunkSize;
-    if (bnet_ElementNode_GetInteger(json, str_chunk_size, &chunkSize) != 0) {
-        self->Unk30(str_chunk_size_not_found_in_Json);
+    if (bnet_ElementNode_GetInteger(json, "chunk_size", &chunkSize) != 0) {
+        self->Unk30("\"chunk_size\" not found in Json");
         return 0x2000000000005ULL;
     }
     int cs = chunkSize;
     if (cs < 0) {
-        self->Unk30(str_Negative_chunk_size_found_in_Json);
+        self->Unk30("Negative \"chunk_size\" found in Json");
         return 0x2000000000006ULL;
     }
     out->unk00 = static_cast<uint64_t>(cs);
     int index;
-    if (bnet_ElementNode_GetInteger(json, str_index, &index) != 0) {
+    if (bnet_ElementNode_GetInteger(json, "index", &index) != 0) {
         self->Unk30("\"index\" not found in Json");
         return 0x2000000000005ULL;
     }

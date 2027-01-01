@@ -385,7 +385,6 @@ void* SlowTimeEffect_GetNoRecastString()
 namespace ns_SlowTimeEffect_Start {
 extern "C" float fVATSPlayerMagicTimeSlowdownMult_uValue_str;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
-extern "C" const char str_MAGShoutSlowTimeActiveLP[];
 
 struct TBO_InstanceData
 {
@@ -452,7 +451,7 @@ void SlowTimeEffect_Start(SlowTimeEffect* state)
     VATS_SetMagicTimeSlowdown(global, adjustment, scale);
 
     void* result = BSAudioManager_QInstance();
-    BSAudioManager_GetSoundHandleByName(result, state->effect, str_MAGShoutSlowTimeActiveLP, 0.0f, 0x802, 0);
+    BSAudioManager_GetSoundHandleByName(result, state->effect, "MAGShoutSlowTimeActiveLP", 0.0f, 0x802, 0);
 
     BSSoundHandle_Play(state->effect);
     ScriptEffect_Start(state);

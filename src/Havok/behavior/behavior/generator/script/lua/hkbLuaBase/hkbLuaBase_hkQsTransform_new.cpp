@@ -18,7 +18,6 @@ extern void hkQuaternionf_setAxisAngle_float(hkQuaternionf *self, class hkVector
 extern bool hkbLuaBase_hkReal_isType(void *L, int i);
 extern int hkbInternal_luaL_error(void *s, char const *fmt, ...);
 extern const hkQsTransformf hkQsTransformf_identityStorage_2;
-extern const char str_hkQsTranform_can_only_be_initialized_fro[];
 namespace hkbInternal {
 struct lua_State;
 }
@@ -41,7 +40,7 @@ int hkbLuaBase::hkQsTransform_new(hkbInternal::lua_State *L) {
       hkQsTransformf &t = hkbLuaBase_hkQsTransform_push(L, hkQsTransformf_identityStorage_2);
       t.m_rotation = hkbLuaBase_hkQuaternion_check(L, 1);
     } else
-      hkbInternal_luaL_error(L, str_hkQsTranform_can_only_be_initialized_fro);
+      hkbInternal_luaL_error(L, "hkQsTranform can only be initialized from: nothing (identity), another hkQsTransform or single vector translation or single quaternion rotation, an axis-angle rotation, three scalar translation values, translation & rotation & scale, translation & axis & angle, or four rotation values.");
   } else if (argc == 2) {
     if (hkbInternal_lua_isnumber(L, 2)) {
       hkVector4f axis = hkbLuaBase_hkVector4_check(L, 1);
@@ -55,7 +54,7 @@ int hkbLuaBase::hkQsTransform_new(hkbInternal::lua_State *L) {
       t.m_translation = pos;
       t.m_rotation = rot;
     } else
-      hkbInternal_luaL_error(L, str_hkQsTranform_can_only_be_initialized_fro);
+      hkbInternal_luaL_error(L, "hkQsTranform can only be initialized from: nothing (identity), another hkQsTransform or single vector translation or single quaternion rotation, an axis-angle rotation, three scalar translation values, translation & rotation & scale, translation & axis & angle, or four rotation values.");
   } else if (argc == 3) {
     if (hkbInternal_lua_isnumber(L, 1)) {
       float z = hkbLuaBase_hkReal_check(L, 3);
@@ -80,13 +79,13 @@ int hkbLuaBase::hkQsTransform_new(hkbInternal::lua_State *L) {
       t.m_rotation = rot;
       t.m_scale = scale;
     } else
-      hkbInternal_luaL_error(L, str_hkQsTranform_can_only_be_initialized_fro);
+      hkbInternal_luaL_error(L, "hkQsTranform can only be initialized from: nothing (identity), another hkQsTransform or single vector translation or single quaternion rotation, an axis-angle rotation, three scalar translation values, translation & rotation & scale, translation & axis & angle, or four rotation values.");
   } else if (argc == 4) {
     hkQuaternionf rot;
     rot.m_vec.set(hkbLuaBase_hkReal_check(L, 1), hkbLuaBase_hkReal_check(L, 2), hkbLuaBase_hkReal_check(L, 3),
                   hkbLuaBase_hkReal_check(L, 4));
     hkbLuaBase_hkQsTransform_push(L, hkQsTransformf_identityStorage_2).m_rotation = rot;
   } else
-    hkbInternal_luaL_error(L, str_hkQsTranform_can_only_be_initialized_fro);
+    hkbInternal_luaL_error(L, "hkQsTranform can only be initialized from: nothing (identity), another hkQsTransform or single vector translation or single quaternion rotation, an axis-angle rotation, three scalar translation values, translation & rotation & scale, translation & axis & angle, or four rotation values.");
   return 1;
 }

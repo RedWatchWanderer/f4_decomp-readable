@@ -213,7 +213,6 @@ struct StackObj38
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 unsigned char AnimationEventLookupSingleton_GetClipGeneratorForEvent(void*, void*, void*);
@@ -245,7 +244,7 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-            result3 = BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+            result3 = BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             result4 = atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
         tmp2.m0 = 0;
@@ -1982,7 +1981,6 @@ void AnimationSystemUtils_ClearPreloadedAnimationData()
 namespace ns_AnimationSystemUtils_IsFileInHkxDB {
 // src: PC_PDB_2019 0x140803620 (AnimationSystemUtils::IsFileInHkxDB, Shared/Animation/AnimationSystemUtils.cpp)
 
-extern const char str_empty[];  // ""
 
 // src: PC_PDB_2019 (FixedLengthMemoryManagementPol<T, N>: the characters live inside the string)
 template <class T, int N>
@@ -2002,7 +2000,7 @@ public:
     bool Set(const char* apString, uint64_t auiMaxLen = 0);
     BSStringT& operator+=(const char* apString);
 
-    const T* c_str() const { return pString ? pString : str_empty; }
+    const T* c_str() const { return pString ? pString : ""; }
 
     T* pString;        // 108
     uint16_t sLen;     // 110

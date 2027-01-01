@@ -3303,7 +3303,6 @@ void InitializeMovementFixedString()
 
 // @f4 0x142abec70  game/ai/combat/CombatBehaviorMovementTree.cpp:31
 namespace ns_init_CombatOffNavmeshTimeStampKey {
-extern char str_CombatOffNavmeshTimeStamp;
 
 extern KeyObject CombatOffNavmeshTimeStampKey;
 extern char CombatBlackboardKey_AITimeStamp_vftable;
@@ -3317,7 +3316,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatOffNavmeshTimeStampKey() {
-    CombatBlackboardMemberBase_ctor(&CombatOffNavmeshTimeStampKey, &str_CombatOffNavmeshTimeStamp);
+    CombatBlackboardMemberBase_ctor(&CombatOffNavmeshTimeStampKey, "CombatOffNavmeshTimeStamp");
     CombatOffNavmeshTimeStampKey.vtable = &CombatBlackboardKey_AITimeStamp_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;

@@ -4490,8 +4490,6 @@ void hknpWorld::commitAddBodies()
 // @f4 0x1414be4e0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:1614
 namespace ns_hknpWorld_removeBodies {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
-extern const char str_TtFireBodyRemoved;      // game's "TtFireBodyRemoved" monitor string (.rdata)
-extern const char str_Et;      // game's trailing monitor payload object (.rdata)
 
 
 struct hknpBodyId
@@ -4692,7 +4690,7 @@ void hknpWorld::removeBodies(const hknpBodyId* bodyIds, int numBodies, hknpActiv
             if (stream.m_end < stream.m_capacityMinus16)
             {
                 hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);
-                h->m_commandAndMonitor = &str_TtFireBodyRemoved;
+                h->m_commandAndMonitor = "TtFireBodyRemoved";
                 h->m_time0 = hkUint32(__rdtsc());
                 stream.m_end = reinterpret_cast<char*>(h + 1);
             }
@@ -4728,7 +4726,7 @@ void hknpWorld::removeBodies(const hknpBodyId* bodyIds, int numBodies, hknpActiv
             if (stream.m_end < stream.m_capacityMinus16)
             {
                 hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);
-                h->m_commandAndMonitor = &str_Et;
+                h->m_commandAndMonitor = "Et";
                 h->m_time0 = hkUint32(__rdtsc());
                 stream.m_end = reinterpret_cast<char*>(h + 1);
             }
@@ -4779,8 +4777,6 @@ namespace ns_hknpWorld_destroyBodies {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-extern const char str_Et[];   // "Et"
-extern const char str_TtFireBodyDestroyed[];   // "TtFireBodyDestroyed"
 extern unsigned char hknpBody_s_isShapeReferenceCountingEnabled;  // hknpBody::s_isShapeReferenceCountingEnabled
 extern unsigned hkMonitorStream_m_instance;       // hkMonitorStream__m_instance.m_slotID
 
@@ -4907,7 +4903,7 @@ class hkSignal2
 			if (mStream.getEnd() < mStream.getCapacityMinus16())
 			{
 				hkMonitorStream::TimerCommand* command = (hkMonitorStream::TimerCommand*)mStream.getEnd();
-				command->m_commandAndMonitor = str_TtFireBodyDestroyed;
+				command->m_commandAndMonitor = "TtFireBodyDestroyed";
 				command->m_time0 = (unsigned int)__rdtsc();
 				mStream.setEnd((char*)&command[1]);
 			}
@@ -4950,7 +4946,7 @@ class hkSignal2
 			if (mStream.getEnd() < mStream.getCapacityMinus16())
 			{
 				hkMonitorStream::TimerCommand* endCommand = (hkMonitorStream::TimerCommand*)mStream.getEnd();
-				endCommand->m_commandAndMonitor = str_Et;
+				endCommand->m_commandAndMonitor = "Et";
 				endCommand->m_time0 = (unsigned int)__rdtsc();
 				mStream.setEnd((char*)&endCommand[1]);
 			}
@@ -8549,7 +8545,6 @@ class hknpBodyManager {
 };
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[], str_lt[];
 class hkMonitorStream {
   public:
     struct TimerCommand {
@@ -8711,13 +8706,13 @@ void hknpWorldEx::preCollide(const hknpStepInput &stepInput) {
         m_dirtyMaterials.clearAll();
         m_dirtyQualities.clearAll();
         limit = monitor.m_capacityMinus16.val();
-        monitor.timer(limit, str_Et);
+        monitor.timer(limit, "Et");
     }
     if (m_shapeManager.m_anyShapeMutated) {
         monitor.timer(limit, "TtUpdateCachesOfMutatedShapes");
         m_shapeManager.processMutatedShapes(this);
         limit = monitor.m_capacityMinus16.val();
-        monitor.timer(limit, str_Et);
+        monitor.timer(limit, "Et");
     }
     if (changes.getSize()) {
         monitor.timer(limit, "TtRebuildMotionMassProperties");
@@ -8732,7 +8727,7 @@ void hknpWorldEx::preCollide(const hknpStepInput &stepInput) {
             }
         }
         limit = monitor.m_capacityMinus16.val();
-        monitor.timer(limit, str_Et);
+        monitor.timer(limit, "Et");
     }
     m_bodyManager.freeDestroyedBodyIds();
     m_motionManager.deleteMarkedMotions();
@@ -8754,7 +8749,7 @@ void hknpWorldEx::preCollide(const hknpStepInput &stepInput) {
     m_simulationContext->init(this, stepInput, m_stepLocalStreamAllocator);
     m_deactivationManager->activateMarkedIslands(true);
     m_simulationStage = COLLIDE;
-    monitor.timer(monitor.m_capacityMinus16.val(), str_lt);
+    monitor.timer(monitor.m_capacityMinus16.val(), "lt");
 }
 }   // namespace ns_hknpWorldEx_preCollide
 

@@ -8,12 +8,10 @@
 #include <thread>
 
 // @f4 0x1425f9730
-extern const char str_empty[];               // empty string
 extern const unsigned char bnet_UserProcessorCollection_vftable_Job[];      // UserProcessorCollection vftable (Job)
 extern const unsigned char bnet_UserProcessorCollection_vftable_IJobCollection[];      // UserProcessorCollection vftable (IJobCollection)
 extern const unsigned char bnet_JobProcessorCollection_vftable_Job[];      // JobProcessorCollection vftable (Job)
 extern const unsigned char bnet_JobProcessorCollection_vftable_IJobCollection[];      // JobProcessorCollection vftable (IJobCollection)
-extern const char str_User_Processor_thread_creation_failed[];               // "User Processor thread creation failed"
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned __int64); // operator new
 
 void bnet_impl_detail_FixedString_Append_char_256_0_uint64(void* string, const char* text, unsigned __int64 length);
@@ -447,7 +445,7 @@ InternalBNet::InternalBNet(ProductData* product, int language, ServerInfoData* s
     , m_product(product)
     , m_language(language)
     , m_jobThreadCount(option->m_jobThreadCount)
-    , m_processorName(option->m_consoleLogLength > 0 ? option->m_consoleLog : str_empty)
+    , m_processorName(option->m_consoleLogLength > 0 ? option->m_consoleLog : "")
     , m_hostName(product->m_nameString.m_buffer)
     , m_fingerprint()
     , m_buildNumber(0)
@@ -467,9 +465,9 @@ InternalBNet::InternalBNet(ProductData* product, int language, ServerInfoData* s
         result.m_message.m_length = 0;
         result.m_message.m_buffer[0] = 0;
 
-        unsigned __int64 length = bnet_impl_StringUtil_CodePointLength_char(str_User_Processor_thread_creation_failed);
+        unsigned __int64 length = bnet_impl_StringUtil_CodePointLength_char("User Processor thread creation failed");
 
-        bnet_impl_detail_FixedString_Append_char_256_0_uint64(&result.m_message, str_User_Processor_thread_creation_failed, length);
+        bnet_impl_detail_FixedString_Append_char_256_0_uint64(&result.m_message, "User Processor thread creation failed", length);
         bnet_Network_PushInternalError(this, &result);
     }
 }

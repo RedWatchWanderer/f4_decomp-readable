@@ -80,8 +80,6 @@ extern void (*BSRagdollContactListenerModifierTypeInfo_m_finishLoadedObjectFunct
 extern void (*BSRagdollContactListenerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSRagdollContactListenerModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSRagdollContactListenerModifierTypeInfo_m_size;
-extern char str_BSRagdollContactListenerModifier[];
-extern char str_BSRagdollContactListenerModifier_2[];
 void* getVtableBSRagdollContactListenerModifier();
 void finishLoadedObjectBSRagdollContactListenerModifier();
 void cleanupLoadedObjectBSRagdollContactListenerModifier();
@@ -89,8 +87,8 @@ void cleanupLoadedObjectBSRagdollContactListenerModifier();
 void init_BSRagdollContactListenerModifierTypeInfo()
 {
 	void* pResult = getVtableBSRagdollContactListenerModifier();
-	BSRagdollContactListenerModifierTypeInfo = str_BSRagdollContactListenerModifier;
-	BSRagdollContactListenerModifierTypeInfo_m_scopedName = str_BSRagdollContactListenerModifier_2;
+	BSRagdollContactListenerModifierTypeInfo = "BSRagdollContactListenerModifier";
+	BSRagdollContactListenerModifierTypeInfo_m_scopedName = "!BSRagdollContactListenerModifier";
 	BSRagdollContactListenerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSRagdollContactListenerModifier;
 	BSRagdollContactListenerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSRagdollContactListenerModifier;
 	BSRagdollContactListenerModifierTypeInfo_m_vtable = pResult;

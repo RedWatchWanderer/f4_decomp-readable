@@ -34,7 +34,6 @@ struct BSMemoryContextScope {
   unsigned uiPrevious;
 };
 
-extern const char str_empty[];
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern ControlMap *BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -42,7 +41,7 @@ extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager
 
 class BSStringT {
 public:
-  const char *c_str() const { return pString ? pString : str_empty; }
+  const char *c_str() const { return pString ? pString : ""; }
   char *pString;
   unsigned short sLen, sMaxLen;
 };

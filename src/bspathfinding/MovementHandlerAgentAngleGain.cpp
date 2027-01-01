@@ -508,7 +508,6 @@ extern "C" unsigned int S4_MovementHandlerAgentAngleGain;
 extern "C" void* autoRegisterMovementHandlerAgentAngleGain;
 extern "C" char AutoRegisterFactory_vftable_MovementHandlerAgentAngleGain;
 extern "C" char AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleGain_vftable;
-extern "C" char str_Angle_Gain;
 extern "C" char atexit_MovementHandlerAgentAngleGain_QClassAgentType_typeString;
 extern "C" char atexit_autoRegisterMovementHandlerAgentAngleGain;
 extern "C" void BSFixedString_ctor_char(void* str, const char* text);
@@ -525,7 +524,7 @@ void init_autoRegisterMovementHandlerAgentAngleGain()
 	if ((guard & 1) == 0)
 	{
 		S4_MovementHandlerAgentAngleGain = guard | 1;
-		BSFixedString_ctor_char(&typeString_MovementHandlerAgentAngleGain, &str_Angle_Gain);
+		BSFixedString_ctor_char(&typeString_MovementHandlerAgentAngleGain, "Angle Gain");
 		atexit_atonexit((void (*)())&atexit_MovementHandlerAgentAngleGain_QClassAgentType_typeString);
 	}
 

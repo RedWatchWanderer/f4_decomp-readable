@@ -366,7 +366,6 @@ namespace ns_hkStackTracer_CallTree_dumpTrace {
 struct hkOstream;
 
 extern "C" {
-extern const char str_No_stack_trace[];
 int hkStackTracer_CallTree_getCallStack(const void*, int, uint64_t*, int);
 void hkStackTracer_dumpStackTrace(const void*, const uint64_t*, int, void (__cdecl*)(const char*, void*), void*);
 void __cdecl dumpStackTrace_hkStackTracer(const char*, void*);
@@ -392,7 +391,7 @@ void hkStackTracer::CallTree::dumpTrace(int id, hkOstream& stream) const
     }
     else
     {
-        hkOstream_operator_shl_char_2(&stream, str_No_stack_trace);
+        hkOstream_operator_shl_char_2(&stream, "No stack trace\n");
     }
 }
 }   // namespace ns_hkStackTracer_CallTree_dumpTrace

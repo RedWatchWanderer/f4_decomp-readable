@@ -27,10 +27,8 @@
 namespace ns_BSPlatform_BSBethesdaPlatform_Initialize {
 // ---- globals of the unit -------------------------------------------------
 extern bool bEnableBNetPlatform_uValue_str;                 // bEnableBNetPlatform
-extern const char str_FALLOUT4[];         // "FALLOUT4"
 extern const char* sLanguage_uValue_str;          // sLanguage.uValue.str
 extern const char* sBNetEnvironment_uValue_str;          // sBNetEnvironment.uValue.str
-extern const char str_empty[];         // empty text used as the default value
 extern unsigned int uBdkJobThreadCount;         // uBdkJobThreadCount
 
 // ---- helpers of the platform --------------------------------------------
@@ -199,7 +197,7 @@ struct BSString {
     const char* pString;
     void* pAllocationInfo;
 
-    const char* c_str() const { return pString != 0 ? pString : str_empty; }
+    const char* c_str() const { return pString != 0 ? pString : ""; }
 };
 
 class BSBethesdaPlatform {
@@ -239,19 +237,19 @@ void BSPlatform::BSBethesdaPlatform::Initialize(bool abEditor, int aiIssuerId)
 
         BSPlatform_BSBNetEnvironment_SetEnvironment(&this->Environment, sBNetEnvironment_uValue_str, true, this->bEditor, aiIssuerId);
 
-        const char* pString = this->Environment.sBeamKey != 0 ? this->Environment.sBeamKey : str_empty;
+        const char* pString = this->Environment.sBeamKey != 0 ? this->Environment.sBeamKey : "";
 
         bnetProduct.m_beamKey.Clear();
         bnet_impl_detail_FixedString_Append_char_256_0_1(&bnetProduct.m_beamKey, pString);
 
         bnetProduct.m_webPurifyKey.Clear();
-        bnet_impl_detail_FixedString_Append_33_0_uint64(&bnetProduct.m_webPurifyKey, str_empty, bnet_impl_StringUtil_CodePointLength_char(str_empty));
+        bnet_impl_detail_FixedString_Append_33_0_uint64(&bnetProduct.m_webPurifyKey, "", bnet_impl_StringUtil_CodePointLength_char(""));
 
         bnetProduct.m_oauthClientId.Clear();
         bnetProduct.m_applicationId.Clear();
         bnetProduct.m_notificationsProductId.Clear();
         bnetProduct.m_gspApiKey.Clear();
-        bnet_impl_detail_FixedString_Append_33_0_uint64(&bnetProduct.m_gspApiKey, str_empty, bnet_impl_StringUtil_CodePointLength_char(str_empty));
+        bnet_impl_detail_FixedString_Append_33_0_uint64(&bnetProduct.m_gspApiKey, "", bnet_impl_StringUtil_CodePointLength_char(""));
 
         bnetProduct.m_bnetKey.Clear();
         bnetProduct.m_shouldUseBeamAuth = true;
@@ -260,17 +258,17 @@ void BSPlatform::BSBethesdaPlatform::Initialize(bool abEditor, int aiIssuerId)
         bnetProduct.m_BILoggingPlatform = 0;
         bnetProduct.m_automatedMetricsLogging = true;
 
-        bnet_impl_StringUtil_SafeCopy_char(str_empty, bnetProduct.m_name, 0x80);
-        bnet_impl_StringUtil_SafeCopy_char(str_empty, bnetProduct.m_version, 0x20);
-        bnet_impl_StringUtil_SafeCopy_char(str_FALLOUT4, bnetProduct.m_name, 0x80);
+        bnet_impl_StringUtil_SafeCopy_char("", bnetProduct.m_name, 0x80);
+        bnet_impl_StringUtil_SafeCopy_char("", bnetProduct.m_version, 0x20);
+        bnet_impl_StringUtil_SafeCopy_char("FALLOUT4", bnetProduct.m_name, 0x80);
 
         bnetProduct.m_shouldUseBeamAuth = true;
 
-        const char* pOAuthId = this->Environment.sOAuthId != 0 ? this->Environment.sOAuthId : str_empty;
+        const char* pOAuthId = this->Environment.sOAuthId != 0 ? this->Environment.sOAuthId : "";
         bnetProduct.m_oauthClientId.Clear();
         bnet_impl_detail_FixedString_Append_char_256_0_1(&bnetProduct.m_oauthClientId, pOAuthId);
 
-        const char* pLoggingKey = this->Environment.sLoggingKey != 0 ? this->Environment.sLoggingKey : str_empty;
+        const char* pLoggingKey = this->Environment.sLoggingKey != 0 ? this->Environment.sLoggingKey : "";
         bnetProduct.m_loggingSecretKey.Clear();
         bnet_impl_detail_FixedString_Append_char_129_0(&bnetProduct.m_loggingSecretKey, pLoggingKey);
 
@@ -724,7 +722,6 @@ extern "C" int32_t BSPlatform_BSBethesdaPlatform_Logout(BSBethesdaPlatform* self
 
 // @f4 0x142572e00  bsplatform/BSBethesdaPlatform.cpp:575
 namespace ns_BSPlatform_BSBethesdaPlatform_GetDefaultNewsOptIn {
-extern const char str_empty;
 extern const char* bnet_CountryEnumToString(uint32_t id);
 
 struct BSBethesdaPlatform
@@ -737,7 +734,7 @@ struct BSBethesdaPlatform
 
 static inline const char* nameOf(BSBethesdaPlatform* form)
 {
-    return form->name != 0 ? form->name : &str_empty;
+    return form->name != 0 ? form->name : "";
 }
 
 bool BSBethesdaPlatform::GetDefaultNewsOptIn()
@@ -3321,7 +3318,6 @@ uint64_t Platform::GetExternalServerStatusAsync(Fn_t aCallback) {
 // @f4 0x142576a50  bsplatform/BSBethesdaPlatform.cpp:3648
 namespace ns_BSPlatform_BSBethesdaPlatform_CancelRequest {
 extern "C" {
-    extern char str_User_Cancelled[];
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
     __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 }
@@ -3354,7 +3350,7 @@ struct BSBethesdaPlatform {
 
 void BSBethesdaPlatform::CancelRequest(uint64_t auiRequestId) {
     if (bInitialized) {
-        BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetResult(auiRequestId, BSPlatform::BNET_CANCELLED, str_User_Cancelled);
+        BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetResult(auiRequestId, BSPlatform::BNET_CANCELLED, "User Cancelled");
         CSLock lock(csBuf);
         std::map<uint64_t, uint8_t*>::iterator it = reqMap.find(auiRequestId);
         if (it != reqMap.end() && it->second) {
@@ -3439,20 +3435,18 @@ bool BSPlatform::BSBethesdaPlatform::DeleteRequest(unsigned __int64 auiRequestId
 
 // @f4 0x142576c10  bsplatform/BSBethesdaPlatform.cpp:3782
 namespace ns_BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn {
-extern uint8_t str_BSPlatform_BSBethesdaPlatform_HandleFirs;
 void* BSPlatform_LogLocalOnlyMessage(void*);
 
 void* BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn(void) {
-    return BSPlatform_LogLocalOnlyMessage(&str_BSPlatform_BSBethesdaPlatform_HandleFirs);
+    return BSPlatform_LogLocalOnlyMessage("BSPlatform: BSBethesdaPlatform::HandleFirstPartyUserSignedIn() called");
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn
 
 // @f4 0x142576c30  bsplatform/BSBethesdaPlatform.cpp:3794
-extern uint8_t str_BSPlatform_BSBethesdaPlatform_HandleFirs_2;
 void* BSPlatform_LogLocalOnlyMessage(void*);
 
 void* BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedOut(void) {
-    return BSPlatform_LogLocalOnlyMessage(&str_BSPlatform_BSBethesdaPlatform_HandleFirs_2);
+    return BSPlatform_LogLocalOnlyMessage("BSPlatform: BSBethesdaPlatform::HandleFirstPartyUserSignedOut() called");
 }
 
 // @f4 0x142576c50  bsplatform/BSBethesdaPlatform.cpp:3812
@@ -3604,14 +3598,13 @@ struct BSBethesdaPlatform {
     void SetCountryCode(const char* suppliedName);
 };
 
-extern const char str_empty[];
 
 char* bnet_CountryEnumToString(uint32_t id);
 
 void BSBethesdaPlatform::SetCountryCode(const char* apCountryCode)
 {
     FixedString* name = &this->name;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(name, str_empty, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(name, "", 0);
 
     if (apCountryCode != 0 && *apCountryCode != 0) {
         name->SetUppercase(apCountryCode);
@@ -3663,7 +3656,6 @@ namespace BSPlatform
 int32_t bnet_LanguageStringToEnum(const char* a_language);  // language id
 const char* bnet_LanguageEnumToString(int32_t a_id);  // language code
 
-extern const char str_empty[];  // ""
 
 class BSBethesdaPlatform
 {
@@ -3676,7 +3668,7 @@ public:
 
 void BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_SetLanguageCode(const char* apLanguage)
 {
-	language.Set(str_empty, 0);
+	language.Set("", 0);
 	if (apLanguage && *apLanguage)
 		language.Set(bnet_LanguageEnumToString(bnet_LanguageStringToEnum(BSPlatform::GetBDKLanguageFromBGSLanguage(apLanguage))), 0);
 	if (language.length == 0)

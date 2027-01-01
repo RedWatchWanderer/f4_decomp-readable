@@ -12,8 +12,6 @@ extern uint8_t CryptLibrary_CryptLibrary_sInitialized;
 extern uint64_t CryptLibrary_CryptLibrary_sAllocator;
 extern uint64_t CryptLibrary_Hasher_256_dtor_data;
 extern uint32_t CryptLibrary_Compressor_sConfig;
-extern char str_src_CryptLibrary_cpp[];
-extern char str_sInitialized_CryptLibrary_a[];
 
 struct GlobalPair {
     uint64_t first;
@@ -24,7 +22,7 @@ void CryptLibrary_CryptLibrary_Initialize(GlobalPair* pair, const uint32_t* valu
 {
     if (CryptLibrary_CryptLibrary_sInitialized)
     {
-        _wassert((const wchar_t*)str_sInitialized_CryptLibrary_a, (const wchar_t*)str_src_CryptLibrary_cpp, 15);
+        _wassert(L"!sInitialized && \"CryptLibrary already initilized\"", L"src\\CryptLibrary.cpp", 15);
     }
     CryptLibrary_CryptLibrary_sInitialized = 1;
     CryptLibrary_CryptLibrary_sAllocator = pair->first;

@@ -233,13 +233,6 @@ Umbra::QueryContext::QueryContext(QueryState* pState, uint32_t uiFlags) :
 
 // @f4 0x142902c00
 namespace ns_Umbra_QueryContext_dtor {
-extern const char str_TILES_VISITED[];
-extern const char str_PORTALS_PROCESSED[];
-extern const char str_EXT_PORTALS_PROCESSED[];
-extern const char str_CELLS_PROCESSED[];
-extern const char str_CELL_REVISITS[];
-extern const char str_CELL_SORT_FAILURES[];
-extern const char str_OBJECTS_STATICALLY_CULLED[];
 
 namespace Umbra
 {
@@ -349,19 +342,19 @@ QueryContext::~QueryContext()
     if (m_state->stats != NULL && (m_flags & 0x400) != 0)
     {
         if (m_stats[0] >= 0)
-            m_state->stats->report(str_TILES_VISITED, m_stats[0]);
+            m_state->stats->report("TILES_VISITED", m_stats[0]);
         if (m_stats[1] >= 0)
-            m_state->stats->report(str_PORTALS_PROCESSED, m_stats[1]);
+            m_state->stats->report("PORTALS_PROCESSED", m_stats[1]);
         if (m_stats[2] >= 0)
-            m_state->stats->report(str_EXT_PORTALS_PROCESSED, m_stats[2]);
+            m_state->stats->report("EXT_PORTALS_PROCESSED", m_stats[2]);
         if (m_stats[3] >= 0)
-            m_state->stats->report(str_CELLS_PROCESSED, m_stats[3]);
+            m_state->stats->report("CELLS_PROCESSED", m_stats[3]);
         if (m_stats[6] >= 0)
-            m_state->stats->report(str_CELL_REVISITS, m_stats[6]);
+            m_state->stats->report("CELL_REVISITS", m_stats[6]);
         if (m_stats[4] >= 0)
-            m_state->stats->report(str_CELL_SORT_FAILURES, m_stats[4]);
+            m_state->stats->report("CELL_SORT_FAILURES", m_stats[4]);
         if (m_stats[11] >= 0)
-            m_state->stats->report(str_OBJECTS_STATICALLY_CULLED, m_stats[11]);
+            m_state->stats->report("OBJECTS_STATICALLY_CULLED", m_stats[11]);
     }
 
     deleteArray(m_allocator, m_stats);

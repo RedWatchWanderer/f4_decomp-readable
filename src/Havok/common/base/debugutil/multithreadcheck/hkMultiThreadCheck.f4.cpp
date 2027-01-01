@@ -217,7 +217,6 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;   // hkContainerTempAllocator::s_alloc
-extern const char str_empty_3[];   // path separator string
 void _printStackTrace(const char* text, void* context);
 
 // src: PC_PDB_2019 0x14175b3b0
@@ -225,7 +224,7 @@ void _printStackTrace(const char* text, void* context) {
     hkStringBuf& out = *static_cast<hkStringBuf*>(context);
     hkStringBuf tempBuf(text);
     if (tempBuf.indexOf("Cannot find symbol") == -1) {
-        int i = tempBuf.lastIndexOf(str_empty_3);
+        int i = tempBuf.lastIndexOf("\\");
         if (i != -1)
             tempBuf.chompStart(i + 1);
         out += tempBuf.cString();

@@ -17077,7 +17077,6 @@ namespace ns_Scaleform_GFx_AS3_InstanceTraits_Activation_ctor_VMAbcFile {
 // The vtable of Scaleform::GFx::AS3::InstanceTraits::Activation.
 extern const void* Scaleform_GFx_AS3_InstanceTraits_Activation_vftable[];
 // "activation@"
-extern const char str_activation[];
 
 namespace Scaleform {
 
@@ -17205,7 +17204,7 @@ public:
 };
 
 Activation::Activation(VMAbcFile& file, VM& vm, const Abc::MethodBodyInfo& mbi)
-    : RTraits(vm, vm.GetStringManager().CreateConstString(str_activation, 11), Pickable<Instances::fl::Namespace>(vm.GetPublicNamespace()), 0, true, true)
+    : RTraits(vm, vm.GetStringManager().CreateConstString("activation@", 11), Pickable<Instances::fl::Namespace>(vm.GetPublicNamespace()), 0, true, true)
 {
     *reinterpret_cast<const void**>(this) = Scaleform_GFx_AS3_InstanceTraits_Activation_vftable;
     TraitsType = 15;
@@ -47982,11 +47981,10 @@ inline bool XMLList::HasSimpleContent() const
 }
 }
 
-extern const char str_empty[];
 
 inline const char* StringBuffer::ToCStr() const
 {
-    return pData ? pData : str_empty;
+    return pData ? pData : "";
 }
 
 }
@@ -81896,7 +81894,6 @@ namespace Scaleform
 
 // @f4 0x142193280  Scaleform/gfx/as3/obj/as3_obj_namespace.cpp:352
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Namespace_GetNextPropertyName {
-extern const char str_uri[];
 
 namespace Scaleform
 {
@@ -82008,7 +82005,7 @@ void Namespace::GetNextPropertyName(Value& name, GlobalSlotIndex ind) const
     switch (ind.Index)
     {
     case 1:
-        name.Assign(ASString(vm.GetStringManager().CreateConstStringNode(str_uri, 3, 0)));
+        name.Assign(ASString(vm.GetStringManager().CreateConstStringNode("uri", 3, 0)));
         break;
     case 2:
         name.Assign(ASString(vm.GetStringManager().CreateConstStringNode("prefix", 6, 0)));
@@ -104847,8 +104844,6 @@ namespace Scaleform {
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Scaleform::Memory::pGlobalHeap
-extern const char str_0x[];             // "0x"
-extern const char str_0X[];             // "0X"
 
 namespace Scaleform {
     // src: PC_PDB_2019 (class and constructor names)
@@ -104935,7 +104930,7 @@ void Scaleform::GFx::AS3::Instances::fl::GlobalObjectCPP::parseFloat(double& res
 
     // Hexadecimal is not a float.
     const char* pNumber = pStr + offset;
-    if (strncmp_2(pNumber, str_0x, 2) == 0 || strncmp_2(pNumber, str_0X, 2) == 0) {
+    if (strncmp_2(pNumber, "0x", 2) == 0 || strncmp_2(pNumber, "0X", 2) == 0) {
         result = 0.0;
         return;
     }

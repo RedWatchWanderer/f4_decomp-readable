@@ -10665,7 +10665,6 @@ extern "C" void BSFixedString_ctor_char(void* self, void* name);
 extern "C" void atexit_atonexit(void* self);
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" char BSFixedString_QEmptyString_empty;
-extern "C" char str_empty;
 extern "C" char atexit_BSFixedString_QEmptyString_empty;
 
 extern "C" void* AIProcess_GetCurrentEmotionalExpression()
@@ -10677,7 +10676,7 @@ extern "C" void* AIProcess_GetCurrentEmotionalExpression()
     uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     if ((flags & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
     return &BSFixedString_QEmptyString_empty;

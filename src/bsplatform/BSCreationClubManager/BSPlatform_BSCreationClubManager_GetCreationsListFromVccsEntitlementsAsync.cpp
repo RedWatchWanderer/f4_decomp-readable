@@ -224,7 +224,6 @@ struct IdSpan {
 };
 extern Operation bnet_Ugc_ListContentByVccsEntitlementIds(const IdSpan &, const ContentFilter &,
                                const CreationCallback &);
-extern const char str_bnet_Ugc_ListContentByVccsEntitlementIds[];
 struct EntitlementIterator {
   const unsigned *current;
   const unsigned &operator*() const { return *current; }
@@ -310,7 +309,7 @@ uint64_t BSCreationClubManager::GetCreationsListFromVccsEntitlementsAsync(
       typedef BSAsyncRequest<Completion> Request;
       Request *request = new Request(asyncProxy, std::move(aCallback));
       BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uirequestId, request);
-      BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Ugc_ListContentByVccsEntitlementIds);
+      BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, "bnet::Ugc::ListContentByVccsEntitlementIds");
     }
   }
   return uirequestId;

@@ -603,7 +603,6 @@ extern const char *sModMenuNoWeaponsToMod_uValue_str;
 extern const char *sModMenuNoArmorToMod_uValue_str;
 extern const char *sModMenuNoPowerArmorToMod_uValue_str;
 extern const char *sServeSentenceQuestion_uValue_str;
-extern const char str_empty[];
 extern const void *const ServeJailTimeCallback_vftable[];
 
 extern "C" BGSKeyword *PowerArmor_GetFurnitureKeyword();
@@ -779,7 +778,7 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
                     if (pPlayer_2->uiJailSentence > 0 && (pPlayer_2->ucPlayerFlags & 0x80u) == 0)
                     {
                         ServeJailTimeCallback *pCallback = new ServeJailTimeCallback;
-                        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage(str_empty, sServeSentenceQuestion_uValue_str,
+                        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage("", sServeSentenceQuestion_uValue_str,
                                                           reinterpret_cast<IMessageBoxCallback *>(pCallback),
                                                           kWarningServeJailTime, false, false);
                     }

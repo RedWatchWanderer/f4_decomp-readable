@@ -25,10 +25,9 @@ namespace ns_PipboyManager_OnPipboyClosed {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
 // src: PDB 1.10.155 (BSShaderDataEmptyPath)
-extern const char str_empty[]; // shared empty string
 inline const BSFixedString& BSShaderDataEmptyPath()
 {
-    static BSFixedString empty(str_empty);
+    static BSFixedString empty("");
     return empty;
 }
 

@@ -213,12 +213,11 @@ void BSTArrayHeapAllocator_ctor(void* allocator);
 
 
 // The empty string.  src: reasoned (.rdata)
-extern const char str_empty[];
 
 // A string that owns its characters.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSStringT {
 public:
-    BSStringT() : data(0), length(0), capacity(0) { Set(str_empty, 0); }
+    BSStringT() : data(0), length(0), capacity(0) { Set("", 0); }
 
     // BSStringT<char,-1,DynamicMemoryManagementPol>::Set  // src: modding community (Buffout 4 PDB)
     void Set(const char* text, uint64_t length);
@@ -254,7 +253,6 @@ ButtonInfo::ButtonInfo(BUTTON_INDEX index) : activation(0), index(index), enable
 
 // @f4 0x140b7b600  game/interface/menus/MultiActivateMenu.cpp:66
 namespace ns_MultiActivateManager_ButtonInfo_operator_eq {
-extern const char str_empty[];
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 
 struct MultiActivateManager {
@@ -276,12 +274,12 @@ bool MultiActivateManager::ButtonInfo::operator==(ButtonInfo const& aOther) cons
     if (eButtonIndex == aOther.eButtonIndex)
     {
         const char* otherText = aOther.TextStr_ptr;
-        const char* emptyText = str_empty;
+        const char* emptyText = "";
         if (otherText)
             emptyText = otherText;
 
         const char* thisText = TextStr_ptr;
-        const char* cmpText = str_empty;
+        const char* cmpText = "";
         if (thisText)
             cmpText = thisText;
 
@@ -2027,7 +2025,6 @@ namespace ns_BSTArray_ConstructDefaultItems_MultiActivateManager {
 // src: reasoned name (BSTSmallArray construct-range shape): default-constructs count 32-byte records starting at
 // index: an empty string (data/size cleared, then set to ""), no pointer, value 4, flag set.
 
-extern const char str_empty[];   // ""
 
 struct BSString;
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSString* string, const char* text, uint32_t length) throw();   // Set
@@ -2035,7 +2032,7 @@ void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSString* string, const cha
 // src: reasoned name (BSStringT-style: data pointer, size)
 struct BSString
 {
-    BSString() : data(0), size(0) { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, str_empty, 0); }
+    BSString() : data(0), size(0) { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, "", 0); }
 
     char* data;       // 00
     uint32_t size;    // 08

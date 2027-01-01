@@ -7,9 +7,7 @@
 #include "shared/Input.h"
 
 // @f4 0x1426974e0
-extern unsigned char str_application_json[];
 extern unsigned char bnet_UgcCancelUploadRequest_vftable[];
-extern unsigned char str_upload_id[];
 extern unsigned char bnet_UgcCancelUploadRequest_ENDPOINT[];
 void bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(__int64, __int64, __int64);
 void bnet_HttpRequest_ctor_bnet_std(__int64, int, __int64, __int64, int, __int64, unsigned char);
@@ -33,9 +31,9 @@ LocalC::LocalC(__int64 value, __int64 arg2, __int64 value2, __int64 arg4)
     bnet_BaseHttpRequest_AddBNETKey(self);
     bnet_BaseHttpRequest_AddFingerprint(self);
     bnet_BaseHttpRequest_AddUserToken_InternalUser(self, value);
-    bnet_BaseHttpRequest_AddContentType(self, (__int64)str_application_json);
+    bnet_BaseHttpRequest_AddContentType(self, (__int64)"application/json");
     bnet_impl_JsonBuilder_ObjectBegin(self + 136664);
-    bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(self + 136664, (__int64)str_upload_id, value2);
+    bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(self + 136664, (__int64)"upload_id", value2);
     bnet_impl_JsonBuilder_ObjectEnd(self + 136664);
 }
 

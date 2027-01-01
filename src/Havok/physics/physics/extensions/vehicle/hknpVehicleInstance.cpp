@@ -713,8 +713,6 @@ void hknpVehicleInstance::updateBeforeCollisionDetection()
 // @f4 0x141f97f70  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:973
 namespace ns_hknpVehicleInstance_applyForcesFromStep {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_TtApplyVehicleForces[]; // Timer start: ApplyVehicleForces.
-extern const char str_Et[]; // Timer end.
 
 class hkMonitorStream {
 public:
@@ -841,12 +839,12 @@ private:
 // src: PC_PDB_2019 0x141f97f70
 void hknpVehicleInstance::applyForcesFromStep(StepResults& vehicleResults)
 {
-    hkMonitorStream::getInstance().addTimerCommand(str_TtApplyVehicleForces);
+    hkMonitorStream::getInstance().addTimerCommand("TtApplyVehicleForces");
     const hknpBody& chassisBody = m_world->getBody(m_chassisBodyId);
     hknpMotion& chassisMotion = m_world->accessMotion(chassisBody.m_motionId);
     chassisMotion.setAngularVelocity(vehicleResults.m_chassisAngularVel);
     chassisMotion.m_linearVelocity = vehicleResults.m_chassisLinearVel;
-    hkMonitorStream::getInstance().addTimerCommand(str_Et);
+    hkMonitorStream::getInstance().addTimerCommand("Et");
 }
 }   // namespace ns_hknpVehicleInstance_applyForcesFromStep
 

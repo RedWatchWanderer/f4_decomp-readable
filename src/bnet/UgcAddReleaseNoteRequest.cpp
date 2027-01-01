@@ -28,10 +28,6 @@ void bnet_impl_JsonBuilder_ObjectEnd(void* json);
 
 extern void* bnet_UgcAddReleaseNoteRequest_vftable[];              // the request object's vftable
 extern const char str_ugc_content_add_release_note[];         // "/ugc-content/add-release-note"
-extern const char str_application_json[];         // "application/json"
-extern const char str_content_id[];         // "content_id"
-extern const char str_note[];         // "note"
-extern const char str_platform[];         // "platform"
 
 class _bnet_HttpRequest_ctor_UgcReleaseNote
 {
@@ -64,12 +60,12 @@ bnet::UgcAddReleaseNoteRequest::UgcAddReleaseNoteRequest(const void* session, vo
     m_vftable = bnet_UgcAddReleaseNoteRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddContentType(this, str_application_json);
+    bnet_BaseHttpRequest_AddContentType(this, "application/json");
     bnet_BaseHttpRequest_AddUserToken_User_bool(this, session, true);
     bnet_impl_JsonBuilder_ObjectBegin(m_jsonWriter);
-    bnet_impl_JsonBuilder_AddKeyValue_char(m_jsonWriter, str_content_id, contentId);
-    bnet_impl_JsonBuilder_AddKeyValue_char(m_jsonWriter, str_note, note);
-    bnet_impl_JsonBuilder_AddKeyValue_char(m_jsonWriter, str_platform, bnet::PlatformEnumToString(platform));
+    bnet_impl_JsonBuilder_AddKeyValue_char(m_jsonWriter, "content_id", contentId);
+    bnet_impl_JsonBuilder_AddKeyValue_char(m_jsonWriter, "note", note);
+    bnet_impl_JsonBuilder_AddKeyValue_char(m_jsonWriter, "platform", bnet::PlatformEnumToString(platform));
     bnet_impl_JsonBuilder_ObjectEnd(m_jsonWriter);
 }
 

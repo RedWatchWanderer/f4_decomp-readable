@@ -5566,7 +5566,6 @@ int hkbRagdollInterface::getNumBones()
 
 // @f4 0x14164a500  bsanimation/BShkbAnimationGraph.cpp:270
 extern uint32_t hkMonitorStream_m_instance;
-extern char str_Et[];
 
 void BShkbAnimationGraph_AfterWholePhysicsUpdate(void* first, void* buffer, void* second);
 
@@ -5615,7 +5614,7 @@ void hkBSFinishGraphPhysicsUpdateTask_process(Context* context)
     BShkbAnimationGraph_AfterWholePhysicsUpdate(context->unk10, pmem, context->unk18);
 
     data = (ProfileData*)TlsGetValue(hkMonitorStream_m_instance);
-    PushEvent(data, str_Et);
+    PushEvent(data, "Et");
 }
 
 // @f4 0x14164a5c0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.h:613

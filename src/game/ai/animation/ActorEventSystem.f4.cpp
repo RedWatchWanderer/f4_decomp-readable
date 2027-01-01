@@ -20,7 +20,6 @@ class DoNothingUnhandledPolicy
 {
 };
 
-extern const char str_empty[];   // str_empty
 
 bool operator==(const BSFixedString& string, const char* text);
 
@@ -38,7 +37,7 @@ public:
     BSStringT(const char* text) : pString(0), sLen(0), sMaxLen(0) { Set(text, 0); }
     bool Set(const char* text, unsigned __int64 length);
     BSStringT& operator+=(const char* text);
-    operator const char*() const { return pString ? pString : str_empty; }
+    operator const char*() const { return pString ? pString : ""; }
 
     char* pString;              // 0x108
     unsigned short sLen;        // 0x110
@@ -350,10 +349,6 @@ public:
 
 typedef BSTHashMap<BSFixedString, HandlerFunctorPointer, BSTDefaultScatterTable> HandlerMap;
 
-extern const char str_empty_40[];   // str_empty_40
-extern const char str_empty_12[];   // str_empty_12
-extern const char str_BackupResponse[];   // str_BackupResponse
-extern const char str_txt[];   // str_txt
 
 struct ResponseRefCount
 {
@@ -460,8 +455,8 @@ bool LoadResponseDefinition<ActorAnimationResponseDictionaryLookup>(const BSFixe
 {
     BSStaticStringT<260> smyPath(ResponseDefinitionRootDirSC.QString());
     const char* pIdentifier = arsIdentifier.QString();
-    FilePathUtilities::Join(smyPath.pString ? smyPath.pString : str_empty, pIdentifier, smyPath);
-    smyPath += str_txt;
+    FilePathUtilities::Join(smyPath.pString ? smyPath.pString : "", pIdentifier, smyPath);
+    smyPath += ".txt";
 
     bool bResult = false;
     BSTSmartPointer<BSResource::Stream> spstream;
@@ -486,13 +481,13 @@ bool LoadResponseDefinition<ActorAnimationResponseDictionaryLookup>(const BSFixe
                 iLen = static_cast<int>(strlen(cmyBufferA));
                 if (iLen != 0 && cmyBufferA[0] != '\r')
                 {
-                    char* pKeyToken = strtok_s(cmyBufferA, str_empty_40, &pcontext);
+                    char* pKeyToken = strtok_s(cmyBufferA, " : ", &pcontext);
                     if (pKeyToken != 0)
                     {
-                        char* pValueToken = strtok_s(0, str_empty_12, &pcontext);
+                        char* pValueToken = strtok_s(0, "\n", &pcontext);
                         BSFixedString skey(pKeyToken);
                         BSFixedString svalue(BSStringUtilities::Rstrip(pValueToken + 2));
-                        if (skey == str_BackupResponse)
+                        if (skey == "BackupResponse")
                         {
                             arFunctor(svalue, spbackupResponse);
                         }
@@ -574,7 +569,6 @@ class DoNothingUnhandledPolicy
 {
 };
 
-extern const char str_empty[];   // str_empty
 
 bool operator==(const BSFixedString& string, const char* text);
 
@@ -592,7 +586,7 @@ public:
     BSStringT(const char* text) : pString(0), sLen(0), sMaxLen(0) { Set(text, 0); }
     bool Set(const char* text, unsigned __int64 length);
     BSStringT& operator+=(const char* text);
-    operator const char*() const { return pString ? pString : str_empty; }
+    operator const char*() const { return pString ? pString : ""; }
 
     char* pString;              // 0x108
     unsigned short sLen;        // 0x110
@@ -916,10 +910,6 @@ public:
 
 typedef BSTHashMap<BSFixedString, HandlerFunctorPointer, BSTDefaultScatterTable> HandlerMap;
 
-extern const char str_empty_40[];   // str_empty_40
-extern const char str_empty_12[];   // str_empty_12
-extern const char str_BackupResponse[];   // str_BackupResponse
-extern const char str_txt[];   // str_txt
 
 struct ResponseRefCount
 {
@@ -1078,8 +1068,8 @@ bool LoadResponseDefinition<MapResponseLookup>(const BSFixedString& arsIdentifie
 {
     BSStaticStringT<260> smyPath(ResponseDefinitionRootDirSC.QString());
     const char* pIdentifier = arsIdentifier.QString();
-    FilePathUtilities::Join(smyPath.pString ? smyPath.pString : str_empty, pIdentifier, smyPath);
-    smyPath += str_txt;
+    FilePathUtilities::Join(smyPath.pString ? smyPath.pString : "", pIdentifier, smyPath);
+    smyPath += ".txt";
 
     bool bResult = false;
     BSTSmartPointer<BSResource::Stream> spstream;
@@ -1104,13 +1094,13 @@ bool LoadResponseDefinition<MapResponseLookup>(const BSFixedString& arsIdentifie
                 iLen = static_cast<int>(strlen(cmyBufferA));
                 if (iLen != 0 && cmyBufferA[0] != '\r')
                 {
-                    char* pKeyToken = strtok_s(cmyBufferA, str_empty_40, &pcontext);
+                    char* pKeyToken = strtok_s(cmyBufferA, " : ", &pcontext);
                     if (pKeyToken != 0)
                     {
-                        char* pValueToken = strtok_s(0, str_empty_12, &pcontext);
+                        char* pValueToken = strtok_s(0, "\n", &pcontext);
                         BSFixedString skey(pKeyToken);
                         BSFixedString svalue(BSStringUtilities::Rstrip(pValueToken + 2));
-                        if (skey == str_BackupResponse)
+                        if (skey == "BackupResponse")
                         {
                             arFunctor(svalue, spbackupResponse);
                         }

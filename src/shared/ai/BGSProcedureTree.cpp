@@ -1829,7 +1829,6 @@ public:
     virtual uint64_t SaveGame(uint64_t, uint64_t) = 0;
 };
 
-extern unsigned char str_empty[];
 
 uint64_t BGSProcedureTreeOneChildExecState_SaveGame(uint64_t self, uint64_t apSaveGameBuffer, uint64_t apCustomData)
 {
@@ -1843,7 +1842,7 @@ uint64_t BGSProcedureTreeOneChildExecState_SaveGame(uint64_t self, uint64_t apSa
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
         return reinterpret_cast<DispatchInterface_59*>(value6)->SaveGame(apSaveGameBuffer, apCustomData);
     }
-    return BGSSaveGameBuffer_SaveString(apSaveGameBuffer, reinterpret_cast<uintptr_t>(str_empty), 0);
+    return BGSSaveGameBuffer_SaveString(apSaveGameBuffer, reinterpret_cast<uintptr_t>(""), 0);
 }
 }   // namespace ns_BGSProcedureTreeOneChildExecState_SaveGame
 
@@ -3144,7 +3143,6 @@ bool BGSProcedureTreeSimultaneous::GetCanSucceed()
 
 // @f4 0x1407075a0  shared/ai/BGSProcedureTree.cpp:1288
 namespace ns_BGSProcedureTreeSimultaneousExecState_ChildInfo_SaveGame {
-extern const char str_empty[];
 
 struct BGSSaveFormBuffer {
     uint8_t unk00[8];
@@ -3196,7 +3194,7 @@ void ChildInfo::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackage
     }
     else
     {
-        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, str_empty, 0);
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, "", 0);
     }
 }
 }   // namespace ns_BGSProcedureTreeSimultaneousExecState_ChildInfo_SaveGame

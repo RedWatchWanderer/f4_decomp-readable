@@ -3091,8 +3091,6 @@ namespace ns_Json_Value_getMemberNames {
 // src: PC_PDB_2019 0x141496c40
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::getMemberNames)
 
-extern wchar_t str_src_lib_json_jsoncpp_cpp[];
-extern wchar_t str_false_oss_str_c_str[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -3139,7 +3137,7 @@ Value::Members Value::getMemberNames() const {
   if (!(type_ == nullValue || type_ == objectValue)) {
     std::ostringstream oss;
     oss << "in Json::Value::getMemberNames(), value must be objectValue";
-    imp_wassert(str_false_oss_str_c_str, str_src_lib_json_jsoncpp_cpp, 3560);
+    imp_wassert(L"false && oss.str().c_str()", L"src\\lib_json\\jsoncpp.cpp", 3560);
     abort();
   }
   if (type_ == nullValue)
@@ -5903,8 +5901,6 @@ std::string valueToQuotedStringN(const char* value, unsigned length) {
 
 // @f4 0x1414a2470  jsoncpp/src/lib_json/jsoncpp.cpp:4044
 namespace ns_Json_valueToString_double {
-extern const char str_src_lib_json_jsoncpp_cpp[];
-extern const char str_len_0[];
 extern "C" __declspec(dllimport) void __cdecl _wassert(const wchar_t* msg, const wchar_t* file, unsigned line);
 
 namespace Json {
@@ -5925,7 +5921,7 @@ std::string valueToString(double value)
     char buffer[32];
     int len = sprintf_s(buffer, sizeof(buffer), "%.17g", value);
     if (len < 0)
-        _wassert((const wchar_t*)str_len_0, (const wchar_t*)str_src_lib_json_jsoncpp_cpp, 0xfec);
+        _wassert(L"len >= 0", L"src\\lib_json\\jsoncpp.cpp", 0xfec);
     fixNumericLocale(buffer, buffer + len);
     return buffer;
 }
@@ -5935,8 +5931,6 @@ std::string valueToString(double value)
 
 // @f4 0x1414a2560  jsoncpp/src/lib_json/jsoncpp.cpp:4011
 namespace ns_Json_valueToString_int64 {
-extern wchar_t str_src_lib_json_jsoncpp_cpp[];
-extern wchar_t str_current_buffer[];
 extern "C" __declspec(dllimport) void __cdecl _wassert(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -5958,7 +5952,7 @@ std::string valueToString(__int64 value)
     if (negative)
         *--current = '-';
     if (current < buffer)
-        _wassert(str_current_buffer, str_src_lib_json_jsoncpp_cpp, 0xfb4);
+        _wassert(L"current >= buffer", L"src\\lib_json\\jsoncpp.cpp", 0xfb4);
     return std::string(current);
 }
 } // namespace Json
@@ -5966,8 +5960,6 @@ std::string valueToString(__int64 value)
 
 // @f4 0x1414a2a80  jsoncpp/src/lib_json/jsoncpp.cpp:4857
 namespace ns_Json_BuiltStyledStreamWriter_writeArrayValue {
-extern const wchar_t str_childValues_size_size[];
-extern const wchar_t str_src_lib_json_jsoncpp_cpp[];
 
 namespace Json
 {
@@ -6100,7 +6092,7 @@ void BuiltStyledStreamWriter::writeArrayValue(const Value& value)
         else
         {
             if (childValues_.size() != size)
-                _wassert(str_childValues_size_size, str_src_lib_json_jsoncpp_cpp, 4890);
+                _wassert(L"childValues_.size() == size", L"src\\lib_json\\jsoncpp.cpp", 4890);
             *sout_ << "[";
             if (!indentation_.empty())
                 *sout_ << " ";
@@ -6124,8 +6116,6 @@ namespace ns_Json_StyledStreamWriter_writeArrayValue {
 // src: PC_PDB_2019 0x1414a2e10
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledStreamWriter::writeArrayValue)
 
-extern wchar_t str_src_lib_json_jsoncpp_cpp[];
-extern wchar_t str_childValues_size_size[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -6203,7 +6193,7 @@ void StyledStreamWriter::writeArrayValue(const Value& value) {
       unindent();
       writeWithIndent("]");
     } else {
-      if (!(childValues_.size() == size)) imp_wassert(str_childValues_size_size, str_src_lib_json_jsoncpp_cpp, 4616);
+      if (!(childValues_.size() == size)) imp_wassert(L"childValues_.size() == size", L"src\\lib_json\\jsoncpp.cpp", 4616);
       *document_ << "[ ";
       for (unsigned index = 0; index < size; ++index) {
         if (index > 0)
@@ -6223,8 +6213,6 @@ namespace ns_Json_StyledWriter_writeArrayValue {
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp, StyledWriter::writeArrayValue (MIT licence, (c) 2007-2010 Baptiste Lepilleur)
 
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
-extern const wchar_t str_childValues_size_size[];
-extern const wchar_t str_src_lib_json_jsoncpp_cpp[];
 
 namespace Json {
 enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
@@ -6305,7 +6293,7 @@ void StyledWriter::writeArrayValue(const Value& value) {
       unindent();
       writeWithIndent("]");
     } else {
-      if (!(childValues_.size() == size)) imp_wassert(str_childValues_size_size, str_src_lib_json_jsoncpp_cpp, 4403);
+      if (!(childValues_.size() == size)) imp_wassert(L"childValues_.size() == size", L"src\\lib_json\\jsoncpp.cpp", 4403);
       document_ += "[ ";
       for (unsigned index = 0; index < size; ++index) {
         if (index > 0)

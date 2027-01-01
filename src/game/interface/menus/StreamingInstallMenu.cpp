@@ -396,8 +396,6 @@ extern uint16_t StreamingInstallMenu_VideoToPlay_sLen;
 extern BString StreamingInstallMenu_VideoToPlaySuffixToTry;
 extern const char* sLanguage_uValue_str;
 extern const char* BSSysInfoSystemUtility_LanguageStringsA[];
-extern char str_empty_15;
-extern char str_empty;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 struct GameMenuBase {
@@ -484,16 +482,16 @@ void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float afTimeD
             BSSystemUtility_QInstance();
             BSSysInfoSystemUtility_QInstance();
             int language = BSSysInfoSystemUtility_GetLanguage(sLanguage_uValue_str);
-            BSStringT_char_1_DynamicMemoryManagementPol_Set(&StreamingInstallMenu_VideoToPlaySuffixToTry, &str_empty_15, 0);
+            BSStringT_char_1_DynamicMemoryManagementPol_Set(&StreamingInstallMenu_VideoToPlaySuffixToTry, "_", 0);
             BSSystemUtility_QInstance();
             BSSysInfoSystemUtility_QInstance();
             BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&StreamingInstallMenu_VideoToPlaySuffixToTry, BSSysInfoSystemUtility_LanguageStringsA[language]);
 
             MessageData options;
             PlaybackSettings* result = Movie_PlaybackSettings_Create(&options,
-                StreamingInstallMenu_VideoToPlay.data ? StreamingInstallMenu_VideoToPlay.data : &str_empty,
+                StreamingInstallMenu_VideoToPlay.data ? StreamingInstallMenu_VideoToPlay.data : "",
                 0x30,
-                StreamingInstallMenu_VideoToPlaySuffixToTry.data ? StreamingInstallMenu_VideoToPlaySuffixToTry.data : &str_empty,
+                StreamingInstallMenu_VideoToPlaySuffixToTry.data ? StreamingInstallMenu_VideoToPlaySuffixToTry.data : "",
                 1);
 
             PlaybackSettings messageResult = *result;
@@ -611,7 +609,6 @@ struct StreamingInstallMenu {
 };
 
 extern void* sStreamInstallVideoPlayList_uValue_str;
-extern const char str_empty_32[];
 void BSStringUtilities_SplitString_StreamingInstallMenu(void*, const char*, SlotArray*, void*);
 
 void StreamingInstallMenu::StreamingInstallMenu_InitializeMovieSources()
@@ -636,7 +633,7 @@ void StreamingInstallMenu::StreamingInstallMenu_InitializeMovieSources()
         }
         arr->size = 0;
     }
-    BSStringUtilities_SplitString_StreamingInstallMenu(sStreamInstallVideoPlayList_uValue_str, str_empty_32, arr, 0);
+    BSStringUtilities_SplitString_StreamingInstallMenu(sStreamInstallVideoPlayList_uValue_str, ";", arr, 0);
 }
 }   // namespace ns_StreamingInstallMenu_InitializeMovieSources
 
@@ -943,7 +940,6 @@ void InitializeMsgFinishedPreLoadingVideoFixedString()
 
 // @f4 0x142a8bee0  game/interface/menus/StreamingInstallMenu.cpp:65
 namespace ns_init_StreamingInstallMenu_VideoToPlay {
-extern unsigned char str_empty[];
 extern unsigned char StreamingInstallMenu_VideoToPlay[];
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, void*, int);
 void atexit_atonexit(void (*)());
@@ -951,14 +947,13 @@ void atexit_StreamingInstallMenu_VideoToPlay();
 
 void init_StreamingInstallMenu_VideoToPlay()
 {
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(StreamingInstallMenu_VideoToPlay, str_empty, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(StreamingInstallMenu_VideoToPlay, "", 0);
     atexit_atonexit(atexit_StreamingInstallMenu_VideoToPlay);
 }
 }   // namespace ns_init_StreamingInstallMenu_VideoToPlay
 
 // @f4 0x142a8bf10  game/interface/menus/StreamingInstallMenu.cpp:66
 namespace ns_init_StreamingInstallMenu_VideoToPlaySuffixToTry {
-extern unsigned char str_empty[];
 extern unsigned char StreamingInstallMenu_VideoToPlaySuffixToTry[];
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, void*, int);
 void atexit_atonexit(void (*)());
@@ -966,7 +961,7 @@ void atexit_StreamingInstallMenu_VideoToPlaySuffixToTry();
 
 void init_StreamingInstallMenu_VideoToPlaySuffixToTry()
 {
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(StreamingInstallMenu_VideoToPlaySuffixToTry, str_empty, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(StreamingInstallMenu_VideoToPlaySuffixToTry, "", 0);
     atexit_atonexit(atexit_StreamingInstallMenu_VideoToPlaySuffixToTry);
 }
 }   // namespace ns_init_StreamingInstallMenu_VideoToPlaySuffixToTry

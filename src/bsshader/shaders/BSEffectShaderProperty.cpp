@@ -148,7 +148,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty;
 extern uint64_t atexit_BSFixedString_QEmptyString_empty;
 
 Object* MemoryManager_GetThreadScrapHeap(uint64_t* manager);
@@ -169,7 +168,7 @@ static inline void EnsureEmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 }

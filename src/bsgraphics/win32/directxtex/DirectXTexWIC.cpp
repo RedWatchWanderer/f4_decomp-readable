@@ -1718,7 +1718,6 @@ long DirectX_EncodeImage(const DirectX::Image& image, unsigned long flags, IWICB
 namespace ns_DirectX_EncodeSingleFrame {
 struct IStream;
 extern uint64_t GUID_ContainerFormatBmp_2;
-extern uint8_t str_EnableV5Header32bppBGRA;
 
 struct WicObject
 {
@@ -1820,7 +1819,7 @@ int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64
         option.unk00 = 0;
         memset((char*)&option + 8, 0, 32);
         ValueBlock varValue;
-        option.unk10 = (uint64_t)&str_EnableV5Header32bppBGRA;
+        option.unk10 = (uint64_t)L"EnableV5Header32bppBGRA";
         varValue.unk00 = 11;
         varValue.unk08 = -1;
         hr = props.object->Write(1, &option, &varValue);

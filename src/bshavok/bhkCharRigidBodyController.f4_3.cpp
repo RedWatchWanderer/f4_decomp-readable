@@ -23,7 +23,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
    // the float comparison mask table
 
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream's thread-local slot
-extern const char str_Et[];    // the timer end command
 extern int bhkWorld_uiNumPhysicsStepsS;
 extern const float fHk2BSScaleSC_bhkCharRigidBodyController;       // fHk2BSScaleSC
 
@@ -251,7 +250,7 @@ void bhkCharRigidBodyController::AfterWholePhysicsUpdate(BSTArray<NiPointer<bhkN
     if (stream.m_end < stream.m_capacityMinus16)
     {
         hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);
-        h->m_commandAndMonitor = str_Et;
+        h->m_commandAndMonitor = "Et";
         h->m_time0 = hkUint32(__rdtsc());
         stream.m_end = reinterpret_cast<char*>(h + 1);
     }

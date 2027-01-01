@@ -9,7 +9,6 @@
 #include "types/hkTaskQueue.h"
 #include "types/hkThreadPool.h"
 
-extern const char str_HavokJobs[];  // "HavokJobs"
 namespace BSStringPool { class Entry; }
 class BSFixedString {
 public:
@@ -98,7 +97,7 @@ void bhkMultithreadedSystem::InitMTSystem(unsigned const& arIdToAcquireFor, bool
 {
     AutoMemContext context(static_cast<MEM_CONTEXT>(50), false, 0, 0);
     uiMTResourceOwner = arIdToAcquireFor;
-    pJobList = new BSJobs::JobList(BSFixedString(str_HavokJobs), 1, 6, 3, 1, false, &JobsComplete, false);
+    pJobList = new BSJobs::JobList(BSFixedString("HavokJobs"), 1, 6, 3, 1, false, &JobsComplete, false);
 
     bhkThreadPool* pool = new bhkThreadPool(pJobList, &JobsComplete);
     if (pool) {

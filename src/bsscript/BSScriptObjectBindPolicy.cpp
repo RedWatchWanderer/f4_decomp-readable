@@ -1323,7 +1323,6 @@ struct ElementAlloc
 
 extern unsigned __int64 bnet_impl_Memory_s_allocator;
 extern unsigned __int64 bnet_impl_detail_ToValue_ctor_helper;
-extern const char str_vector_T_too_long[];
 
 struct Element64Vector;
 
@@ -1409,7 +1408,7 @@ void Element64Vector::std_vector_Insert_32_0(ConstIterator where, char** from, c
     if (unused() < count)
     {
         if (maxSize() - size() < count)
-            std::_Xlength_error(str_vector_T_too_long);
+            std::_Xlength_error("vector<T> too long");
 
         unsigned __int64 newCapacity = growTo(size() + count);
         Element64* newvec = allocate(newCapacity);
@@ -1640,7 +1639,6 @@ struct LoggerState
 };
 
 extern void* bnet_Logger_s_logFct;
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern LoggerState bnet_Logger_s_minSeverity;
 unsigned long long bnet_impl_StringUtil_CodePointLength_char(const char* a_text);
 extern "C" void std_Wrap_alloc_destroy_32_0(void* alloc, void* elem);
@@ -1664,7 +1662,7 @@ struct DynFixedString
         vec.clear();
         if (a_text == 0) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity.unk00 <= 4 && bnet_Logger_s_minSeverity.unk04 >= 0)
-                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kSeverityError, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kSeverityError, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         } else {
             Append(a_text, bnet_impl_StringUtil_CodePointLength_char(a_text));
         }
@@ -4638,7 +4636,6 @@ struct AssociatedMediaVector {
 	bool std_vector_Buy_AssociatedMedia(unsigned __int64 _Capacity);
 };
 
-extern const char str_vector_T_too_long[];	// "vector<T> too long"
 extern unsigned __int64 bnet_impl_Memory_s_allocator;	// bnet allocator hook, called with the byte count
 
 typedef void* (*AllocateFn)(unsigned __int64);
@@ -4652,7 +4649,7 @@ bool AssociatedMediaVector::std_vector_Buy_AssociatedMedia(unsigned __int64 _Cap
 	if (_Capacity == 0)
 		return (false);
 	else if (((unsigned __int64)-1) / sizeof(AssociatedMedia) < _Capacity)
-		std::_Xlength_error(str_vector_T_too_long);
+		std::_Xlength_error("vector<T> too long");
 	else
 	{	// nonempty array, allocate storage
 		this->_Myfirst = (pointer)((AllocateFn)bnet_impl_Memory_s_allocator)(_Capacity * sizeof(AssociatedMedia));
@@ -4667,7 +4664,6 @@ bool AssociatedMediaVector::std_vector_Buy_AssociatedMedia(unsigned __int64 _Cap
 namespace ns_std_vector_Buy_Catalog {
 extern uint64_t (*bnet_impl_Memory_s_allocator)(uint64_t);
 
-extern unsigned char str_vector_T_too_long[];
 
 bool std_vector_Buy_Catalog(uint64_t arg1, uint64_t arg2)
 {
@@ -4676,7 +4672,7 @@ bool std_vector_Buy_Catalog(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
     if (!(arg2 == 0)) {
         if (!(arg2 <= 0xa0a0a0a0a0a0a0ULL)) {
-            std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(str_vector_T_too_long)));
+            std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("vector<T> too long")));
         }
         const uint64_t callResult1 = bnet_impl_Memory_s_allocator((arg2 * 0x198));
         *reinterpret_cast<uint64_t*>(arg1) = callResult1;
@@ -4731,7 +4727,6 @@ bool ElementVector::std_vector_Buy_Fulfillment(size_t count)
 namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Buy {
 extern "C" void* imp_Xlength_error_std_YAXPEBD_Z;
 extern "C" void* bnet_impl_Memory_s_allocator;
-extern "C" char str_vector_T_too_long[];
 
 struct Vec {
     void* begin;
@@ -4748,7 +4743,7 @@ extern "C" bool std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Pric
         return false;
     }
     if (count > 0x243f6f0243f6f0ULL) {
-        reinterpret_cast<void(*)(const char*)>(imp_Xlength_error_std_YAXPEBD_Z)(str_vector_T_too_long);
+        reinterpret_cast<void(*)(const char*)>(imp_Xlength_error_std_YAXPEBD_Z)("vector<T> too long");
         __debugbreak();
     }
     uint64_t bytes = count * 0x710;
@@ -6639,7 +6634,6 @@ public:
 extern void* bnet_Logger_s_logFct;          // the log sink, when one is set
 extern int bnet_Logger_s_minSeverity;            // the most severe level that is logged
 extern int bnet_Logger_s_maxDetail;            // the logging threshold
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];   // the library's log category
 
 namespace bnet {
 namespace _impl {
@@ -9241,7 +9235,6 @@ public:
 extern void* bnet_Logger_s_logFct;          // the log sink, when one is set
 extern int bnet_Logger_s_minSeverity;            // the most severe level that is logged
 extern int bnet_Logger_s_maxDetail;            // the logging threshold
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];   // the library's log category
 
 namespace bnet {
 namespace _impl {

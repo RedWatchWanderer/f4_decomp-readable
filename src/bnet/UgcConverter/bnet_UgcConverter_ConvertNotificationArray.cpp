@@ -289,7 +289,6 @@ void bnet_UgcConverter_ConvertNotification(const bnet::ElementNode* apNode, bnet
     bnet::_impl::TextBuffer<0x200>& arErrorText);
 
 // "missing notification array" message.
-extern const char str_Content_notification_array_converter_not[];
 
 // Parses the "notification" array of a reply into notifications; stops at the first element that fails.
 // src: reasoned from the code (bnet SDK UGC notification reply parser)
@@ -299,7 +298,7 @@ void bnet_UgcConverter_ConvertNotificationArray(const bnet::ElementNode& arRoot,
     arError = 0x0002000000000005ull;
     ElementNodeArray kNodes;
     if (arRoot.GetElementNodeArray("notification", kNodes) != bnet::ElementNode::kOK) {
-        arErrorText = str_Content_notification_array_converter_not;
+        arErrorText = "Content notification array converter: \"notification\" not found in Json";
         return;
     }
     arError = 0;

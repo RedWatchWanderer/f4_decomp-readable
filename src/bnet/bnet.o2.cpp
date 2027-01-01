@@ -46,7 +46,6 @@ uint64_t bnet_Logger_Log_bnet_BdkAssertLogT(uint32_t, uint64_t, uint64_t, uint64
 extern uint64_t bnet_Logger_s_logFct;
 extern uint32_t bnet_Logger_s_minSeverity;
 extern uint32_t bnet_Logger_s_maxDetail;
-extern unsigned char str_s_line_d_s_s[];
 
 uint8_t bnet_DefaultAssertHandler(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
@@ -62,7 +61,7 @@ uint8_t bnet_DefaultAssertHandler(uint64_t arg1, uint64_t arg2, uint64_t arg3, u
     if (static_cast<int32_t>(value3) < static_cast<int32_t>(0)) {
         return 0;
     }
-    bnet_Logger_Log_bnet_BdkAssertLogT(6, reinterpret_cast<uintptr_t>(str_s_line_d_s_s), arg3, arg4, arg1, arg2);
+    bnet_Logger_Log_bnet_BdkAssertLogT(6, reinterpret_cast<uintptr_t>("(%s, line %d ) %s : %s"), arg3, arg4, arg1, arg2);
     return 0;
 }
 }   // namespace ns_bnet_DefaultAssertHandler
@@ -461,7 +460,6 @@ extern "C" const char str_Portuguese_Brazil[];
 extern "C" const char str_Russian[];
 extern "C" const char str_Spanish[];
 extern "C" const char str_Turkish[];
-extern "C" const char str_empty[];
 
 extern "C" const char* bnet_LanguageEnumToPrettyString(int32_t index)
 {
@@ -481,7 +479,7 @@ extern "C" const char* bnet_LanguageEnumToPrettyString(int32_t index)
     case 12: return str_Russian;
     case 13: return str_Spanish;
     case 14: return str_Turkish;
-    default: return str_empty;
+    default: return "";
     }
 }
 }   // namespace ns_bnet_LanguageEnumToPrettyString
@@ -499,7 +497,6 @@ extern const char bnet_LanguageEnumToString_data_8[];
 extern const char bnet_LanguageEnumToString_data_9[];
 extern const char bnet_LanguageEnumToString_data_10[];
 extern const char bnet_LanguageEnumToString_data_11[];
-extern const char str_empty[];
 
 const char* bnet_LanguageEnumToString(int language)
 {
@@ -519,7 +516,7 @@ const char* bnet_LanguageEnumToString(int language)
     case 12: return bnet_LanguageEnumToString_data_9;
     case 13: return bnet_LanguageEnumToString_data_10;
     case 14: return bnet_LanguageEnumToString_data_11;
-    default: return str_empty;
+    default: return "";
     }
 }
 }   // namespace ns_bnet_LanguageEnumToString
@@ -3980,47 +3977,35 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x142634440
 namespace ns_bnet_PlatformStringToEnum {
 extern int __fastcall bnet_impl_StringUtil_AsciiCaseCompare(const char* s1, const char* s2);
-extern const char str_WINDOWS[];
-extern const char str_LINUX[];
-extern const char str_BNET[];
-extern const char str_NINTENDONETWORK[];
-extern const char str_ANDROID[];
-extern const char str_XB1[];
-extern const char str_PS4[];
-extern const char str_GOOGLEPLAY[];
-extern const char str_XBOXLIVE[];
-extern const char str_PLAYSTATIONNETWORK[];
-extern const char str_APPLEGAMECENTER[];
-extern const char str_IOS[];
 
 int64_t __fastcall bnet_PlatformStringToEnum(char* platformString)  // src: PDB 1.10.155 (bnet::PlatformStringToEnum)
 {
 
-    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_GOOGLEPLAY) == 0)  // "GOOGLEPLAY"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, "GOOGLEPLAY") == 0)  // "GOOGLEPLAY"
         return 0;
-    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_XBOXLIVE) == 0)  // "XBOXLIVE"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, "XBOXLIVE") == 0)  // "XBOXLIVE"
         return 1;
-    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_PLAYSTATIONNETWORK) == 0)  // "PLAYSTATIONNETWORK"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, "PLAYSTATIONNETWORK") == 0)  // "PLAYSTATIONNETWORK"
         return 2;
-    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_WINDOWS) == 0)  // "WINDOWS"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, "WINDOWS") == 0)  // "WINDOWS"
         return 3;
-    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_APPLEGAMECENTER) == 0)  // "APPLEGAMECENTER"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, "APPLEGAMECENTER") == 0)  // "APPLEGAMECENTER"
         return 4;
-    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_LINUX) == 0)  // "LINUX"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, "LINUX") == 0)  // "LINUX"
         return 5;
-    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_BNET) == 0)  // "BNET"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, "BNET") == 0)  // "BNET"
         return 6;
-    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_NINTENDONETWORK) == 0)  // "NINTENDONETWORK"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, "NINTENDONETWORK") == 0)  // "NINTENDONETWORK"
         return 7;
-    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_ANDROID) == 0)  // "ANDROID"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, "ANDROID") == 0)  // "ANDROID"
         return 0;
-    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_XB1) == 0)  // "XB1"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, "XB1") == 0)  // "XB1"
         return 1;
-    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_PS4) == 0)  // "PS4"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, "PS4") == 0)  // "PS4"
         return 2;
-    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_WINDOWS) == 0)  // "WINDOWS"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, "WINDOWS") == 0)  // "WINDOWS"
         return 3;
-    int result = bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_IOS) == 0 ? 4 : 8;  // "IOS"
+    int result = bnet_impl_StringUtil_AsciiCaseCompare(platformString, "IOS") == 0 ? 4 : 8;  // "IOS"
     return result;
 }
 }   // namespace ns_bnet_PlatformStringToEnum
@@ -4655,8 +4640,6 @@ typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
 void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
-extern const char str_product[];
-extern const char str_platform[];
 
 class bnet_Url_dtor
 {
@@ -4694,8 +4677,8 @@ namespace ProductPlatformFile
 Url BuildUrl(const GlobalInfo& info, const char* basePath, Platform platform)
 {
     Url url(basePath);
-    bnet_Url_AppendQuery(&url, str_product, bnet_GlobalInfo_GetProduct(info));
-    bnet_Url_AppendQuery(&url, str_platform, PlatformEnumToString(platform));
+    bnet_Url_AppendQuery(&url, "product", bnet_GlobalInfo_GetProduct(info));
+    bnet_Url_AppendQuery(&url, "platform", PlatformEnumToString(platform));
     return url;
 }
 }
@@ -7802,24 +7785,21 @@ Url BuildUrl(AuthScheme scheme)
 
 // @f4 0x1426667a0
 namespace ns_bnet_ToString_AuthScheme {
-extern char str_empty;
-extern char str_ps4;
-extern char str_xb1;
 
 const char *bnet_ToString_AuthScheme(int kind)
 {
     switch (kind)
     {
     case 0:
-        return &str_xb1;
+        return "xb1";
     case 1:
-        return &str_ps4;
+        return "ps4";
     case 2:
         return "steam";
     case 3:
         return "google";
     default:
-        return &str_empty;
+        return "";
     }
 }
 }   // namespace ns_bnet_ToString_AuthScheme

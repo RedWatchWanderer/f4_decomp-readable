@@ -1245,8 +1245,6 @@ BSContainer::ForEachResult MovementControllerAI_Activate_MovementControllerAI_Ac
 BSContainer::ForEachResult MovementControllerAI_SetActive(MovementControllerAI::ActiveArbiterSmartPtr& arbiter); // MovementControllerAI::SetActive<MovementControllerAI::ActiveArbiterSmartPtr> (src: PDB 1.10.155)
 BSContainer::ForEachResult MovementControllerAI_SetActive_MovementControllerAI_ActiveAgentSmartPtr(MovementControllerAI::ActiveAgentSmartPtr& agent); // MovementControllerAI::SetActive<MovementControllerAI::ActiveAgentSmartPtr> (src: PDB 1.10.155)
 
-extern char str_empty_25[];
-extern char str_empty_12[];
 
 // src: PC_PDB_2019 0x1424ed550
 bool MovementControllerAI::ActivateSet(const MovementControllerActiveSetDescription& arSetDescription)
@@ -1405,30 +1403,30 @@ bool MovementControllerAI::ActivateSet(const MovementControllerActiveSetDescript
         loadedList[0] = '\0';
         for (i = 0; i < spArbitersA.QSize(); ++i)
         {
-            strcat_s(loadedList, sizeof(loadedList), str_empty_25);
+            strcat_s(loadedList, sizeof(loadedList), "\t");
             strcat_s(loadedList, sizeof(loadedList), spArbitersA[i]->GetArbiterType().QString());
-            strcat_s(loadedList, sizeof(loadedList), str_empty_12);
+            strcat_s(loadedList, sizeof(loadedList), "\n");
         }
         for (i = 0; i < spAgentsA.QSize(); ++i)
         {
-            strcat_s(loadedList, sizeof(loadedList), str_empty_25);
+            strcat_s(loadedList, sizeof(loadedList), "\t");
             strcat_s(loadedList, sizeof(loadedList), spAgentsA[i]->GetAgentType().QString());
-            strcat_s(loadedList, sizeof(loadedList), str_empty_12);
+            strcat_s(loadedList, sizeof(loadedList), "\n");
         }
 
         char setDescriptionList[260];
         setDescriptionList[0] = '\0';
         for (i = 0; i < arSetDescription.Arbiters.QSize(); ++i)
         {
-            strcat_s(setDescriptionList, sizeof(setDescriptionList), str_empty_25);
+            strcat_s(setDescriptionList, sizeof(setDescriptionList), "\t");
             strcat_s(setDescriptionList, sizeof(setDescriptionList), arSetDescription.Arbiters[i].name.QString());
-            strcat_s(setDescriptionList, sizeof(setDescriptionList), str_empty_12);
+            strcat_s(setDescriptionList, sizeof(setDescriptionList), "\n");
         }
         for (i = 0; i < arSetDescription.Agents.QSize(); ++i)
         {
-            strcat_s(setDescriptionList, sizeof(setDescriptionList), str_empty_25);
+            strcat_s(setDescriptionList, sizeof(setDescriptionList), "\t");
             strcat_s(setDescriptionList, sizeof(setDescriptionList), arSetDescription.Agents[i].name.QString());
-            strcat_s(setDescriptionList, sizeof(setDescriptionList), str_empty_12);
+            strcat_s(setDescriptionList, sizeof(setDescriptionList), "\n");
         }
     }
     return result;

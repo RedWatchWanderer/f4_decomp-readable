@@ -883,9 +883,6 @@ private:
     NiPointer<NiNode> m_spNode;
 };
 
-extern const char str_ToggleRefID[];  // ToggleRefID extra-data name.
-extern const char str_LOD_toggle_parent_x_is_invalid_Regenerat[];  // Invalid toggle parent diagnostic.
-extern const char str_LOD_toggle_parent_x_could_not_be_found_R[];  // Missing toggle parent diagnostic.
 
 // src: PC_PDB_2019 0x1407a7e20
 void BGSDistantObjectBlock::UpdateToggles()
@@ -902,7 +899,7 @@ void BGSDistantObjectBlock::UpdateToggles()
             } else {
                 mesh = 0;
             }
-            NiExtraData* extra = mesh->GetExtraData(BSFixedString(str_ToggleRefID));
+            NiExtraData* extra = mesh->GetExtraData(BSFixedString("ToggleRefID"));
             if (extra) {
                 const unsigned int formID = static_cast<NiIntegerExtraData*>(extra)->GetValue();
                 TESForm* pform = TESForm::GetFormByNumericID(formID);
@@ -911,10 +908,10 @@ void BGSDistantObjectBlock::UpdateToggles()
                         const bool disabled = pform->IsDisabled();
                         mesh->SetAppCulled(disabled);
                     } else {
-                        BSCoreMessage::Assert(str_LOD_toggle_parent_x_is_invalid_Regenerat, formID);
+                        BSCoreMessage::Assert("LOD toggle parent %x is invalid. Regenerate object LOD.", formID);
                     }
                 } else {
-                    BSCoreMessage::Assert(str_LOD_toggle_parent_x_could_not_be_found_R, formID);
+                    BSCoreMessage::Assert("LOD toggle parent %x could not be found. Regenerate object LOD.", formID);
                 }
             }
             root = m_spNode.get();

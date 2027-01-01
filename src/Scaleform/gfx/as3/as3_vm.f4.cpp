@@ -6720,7 +6720,6 @@ class VMAbcFile;
 struct ClassInfo;
 extern const ClassInfo Scaleform_GFx_AS3_fl_FunctionCICpp;
 extern const void *Scaleform_GFx_AS3_VM_vftable[];
-extern const char str_empty[];
 extern bool Scaleform_GFx_AS3_VMAppDomain_Enabled;
 extern const char *Scaleform_GFx_AS3_NS_AS3, *Scaleform_GFx_AS3_NS_Vector, *Scaleform_GFx_AS3_NS_flash_proxy, *Scaleform_GFx_AS3_NS_XML;
 
@@ -7144,7 +7143,7 @@ VM::VM(FlashUI &_ui, StringManager &sm, ASRefCountCollector &gc)
       CallStack(CallFrame(MHeap)), SystemDomain(new (MHeap) VMAppDomain(*this)),
       CurrentDomain(Scaleform_GFx_AS3_VMAppDomain_Enabled ? SPtr<VMAppDomain>(new (MHeap) VMAppDomain(*this, SystemDomain.pObject))
                                   : SPtr<VMAppDomain>(SystemDomain)),
-      PublicNamespace(new (MHeap) Instances::fl::Namespace(*this, Abc::NS_Public, str_empty)),
+      PublicNamespace(new (MHeap) Instances::fl::Namespace(*this, Abc::NS_Public, "")),
       AS3Namespace(new (MHeap) Instances::fl::Namespace(*this, Abc::NS_Public, Scaleform_GFx_AS3_NS_AS3)),
       VectorNamespace(new (MHeap) Instances::fl::Namespace(*this, Abc::NS_Public, Scaleform_GFx_AS3_NS_Vector)),
       ProxyNamespace(new (MHeap) Instances::fl::Namespace(*this, Abc::NS_Public, Scaleform_GFx_AS3_NS_flash_proxy)),
@@ -30363,7 +30362,6 @@ struct MemoryHeap {
   void Free(void *p) { ops->Free(this, p); }
 };
 extern MemoryHeap *Scaleform_Memory_pGlobalHeap;
-extern const char str_Exception_in_CreateObject_s[];
 extern bool Scaleform_GFx_AS3_VMAppDomain_Enabled;
 namespace Scaleform {
 namespace GFx {
@@ -30528,7 +30526,7 @@ void MovieRoot::CreateObject(GFx::Value *pvalue, const char *className,
     if (execute)
       Scaleform_GFx_AS3_VM_ExecuteCode(vm, 1);
   } else {
-    printf(str_Exception_in_CreateObject_s, className);
+    printf("Exception in CreateObject(\"%s\"):\n\t", className);
     VM *machine = vm;
     machine->exception = false;
     Value &error = machine->error;
@@ -42953,7 +42951,6 @@ class MemoryHeap;
 
 extern "C" {
     extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-    extern const char str_empty[];
 }
 
 class StringBuffer {
@@ -42961,7 +42958,7 @@ public:
     StringBuffer(MemoryHeap* pheap) throw();
     ~StringBuffer() throw();
 
-    const char* ToCStr() const { return pData ? pData : str_empty; }
+    const char* ToCStr() const { return pData ? pData : ""; }
     size_t GetSize() const { return Size; }
 
     char* pData;
@@ -64484,7 +64481,6 @@ void Value::Assign(const ASString& v)
 
 // @f4 0x1420a18d0  Scaleform/gfx/as3/as3_avmdisplayobj.cpp:515
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath {
-extern const char str_empty_2[];      // "."
 
 namespace Scaleform {
 
@@ -64559,7 +64555,7 @@ const char* AvmDisplayObj::GetAbsolutePath(String* ppath) const
     if (parent)
     {
         parent->GetAbsolutePath(ppath);
-        ppath->AppendString(str_empty_2);
+        ppath->AppendString(".");
         ASString name = pDispObj->GetName();
         ppath->AppendString(name.ToCStr());
     }
@@ -90871,9 +90867,6 @@ public:
     size_t Size;
 };
 // the argument parser's messages
-extern const char str_ParseArguments_s_s_invalid_format_h_c[];
-extern const char str_ParseArguments_s_s_invalid_format_l_c[];
-extern const char str_ParseArguments_s_s_invalid_format_c[];
 namespace GFx
 {
 class ASStringManager;
@@ -92420,7 +92413,7 @@ void MovieRoot::ParseValueArguments(Array<Value, 2, ArrayDefaultPolicy>& arr, co
                     else
                     {
                         if (plog)
-                            plog->LogScriptError(str_ParseArguments_s_s_invalid_format_h_c, pmethodName, pargFmt, c);
+                            plog->LogScriptError("ParseArguments('%s','%s') - invalid format '%%h%c'", pmethodName, pargFmt, c);
                     }
                 }
                 else if (c == 's')
@@ -92437,13 +92430,13 @@ void MovieRoot::ParseValueArguments(Array<Value, 2, ArrayDefaultPolicy>& arr, co
                     else
                     {
                         if (plog)
-                            plog->LogScriptError(str_ParseArguments_s_s_invalid_format_l_c, pmethodName, pargFmt, c);
+                            plog->LogScriptError("ParseArguments('%s','%s') - invalid format '%%l%c'", pmethodName, pargFmt, c);
                     }
                 }
                 else
                 {
                     if (plog)
-                        plog->LogScriptError(str_ParseArguments_s_s_invalid_format_c, pmethodName, pargFmt, c);
+                        plog->LogScriptError("ParseArguments('%s','%s') - invalid format '%%%c'", pmethodName, pargFmt, c);
                 }
             }
             else
@@ -156116,8 +156109,6 @@ struct StringData {
 
 class StringHeap;
 extern StringHeap* Scaleform_Memory_pGlobalHeap;
-extern const char str_empty_35[];
-extern const char str_class[];
 
 template<class T, class U>
 T& FieldAt(U* object, size_t offset) {
@@ -156175,8 +156166,8 @@ void Class::toString(ASString& result) {
     {
         const char* data = name.Node->Data;
         unsigned size = name.Node->Size;
-        String prefix = String(str_class) + String(data, size);
-        result = MakeString(prefix + str_empty_35);
+        String prefix = String("[class ") + String(data, size);
+        result = MakeString(prefix + "]");
     }
     nameStorage->~ASString();
 }

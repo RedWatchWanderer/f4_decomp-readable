@@ -1913,7 +1913,6 @@ public:
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern unsigned char str_empty[];
 
 uint64_t nsWS_Caravan_MessageData_Clear(uint64_t self)
 {
@@ -1922,7 +1921,7 @@ uint64_t nsWS_Caravan_MessageData_Clear(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
-    const uint64_t callResult1 = BSStringT_char_1_DynamicMemoryManagementPol_Set((self + 0x50), reinterpret_cast<uintptr_t>(str_empty), 0);
+    const uint64_t callResult1 = BSStringT_char_1_DynamicMemoryManagementPol_Set((self + 0x50), reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (value7 == 0) {
         *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
@@ -1949,7 +1948,6 @@ uint64_t nsWS_Caravan_MessageData_Clear(uint64_t self)
 // @f4 0x140c03ea0  game/interface/menus/Workshop_CaravanMenu.h:57
 namespace ns_nsWS_Caravan_MessageData_CopyData {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, void* str, uint32_t flags);
-extern "C" uint8_t str_empty[];
 
 struct MessageData {
     uint8_t unk00[0x18];
@@ -1974,7 +1972,7 @@ extern "C" void nsWS_Caravan_MessageData_CopyData(MessageData* self, MessageData
     *reinterpret_cast<void**>(dst - 0x28) = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apOtherData) + 0x28);
     *reinterpret_cast<void**>(dst - 0x20) = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apOtherData) + 0x30);
     void* rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apOtherData) + 0x50);
-    void* rdx = str_empty;
+    void* rdx = "";
     if (rax != nullptr) {
         rdx = rax;
     }
@@ -2283,7 +2281,6 @@ int init_BSScript_Constants_sBaseObjectNameC_Workshop_CaravanMenu()
 
 // @f4 0x142a8e7c0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_Workshop_CaravanMenu {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_Workshop_CaravanMenu[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2291,7 +2288,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_Workshop_CaravanMenu();
 
 void init_BSScript_Constants_sEmptyStateNameC_Workshop_CaravanMenu()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_Workshop_CaravanMenu, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_Workshop_CaravanMenu, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_Workshop_CaravanMenu);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_Workshop_CaravanMenu
@@ -2330,7 +2327,6 @@ int init_BSScript_Constants_sStateVarNameC_Workshop_CaravanMenu()
 
 // @f4 0x142a8e850  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_Workshop_CaravanMenu {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_Workshop_CaravanMenu[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2338,7 +2334,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_Workshop_CaravanMenu
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_Workshop_CaravanMenu()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_Workshop_CaravanMenu, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_Workshop_CaravanMenu, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_Workshop_CaravanMenu);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_Workshop_CaravanMenu

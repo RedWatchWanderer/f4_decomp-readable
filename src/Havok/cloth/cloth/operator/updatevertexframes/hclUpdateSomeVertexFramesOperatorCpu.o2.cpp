@@ -8,7 +8,6 @@
 // @f4 0x141e32530  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:461
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct Command {
         const char *m_commandAndMonitor;
@@ -169,7 +168,7 @@ void hclUpdateSomeVertexFramesOperator::_execute_T(hclBuffer &meshInOut) const {
         tangent.addMul(edge, cosine);
         Tangent::write(tangentsPlug, vertex, tangent);
     }
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 }
 template void
 hclUpdateSomeVertexFramesOperator::_execute_T<SimdVertexFrameUpdateInput, SimdVertexFrameUpdateInput,
@@ -179,7 +178,6 @@ hclUpdateSomeVertexFramesOperator::_execute_T<SimdVertexFrameUpdateInput, SimdVe
 // @f4 0x141e32cc0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:461
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateOutput {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct Command {
         const char *m_commandAndMonitor;
@@ -359,7 +357,7 @@ void hclUpdateSomeVertexFramesOperator::_execute_T(hclBuffer &meshInOut) const {
         tangent.addMul(edge, cosine);
         Tangent::write(tangentsPlug, vertex, tangent);
     }
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 }
 template void
 hclUpdateSomeVertexFramesOperator::_execute_T<SimdVertexFrameUpdateInput, SimdVertexFrameUpdateInput,
@@ -369,7 +367,6 @@ hclUpdateSomeVertexFramesOperator::_execute_T<SimdVertexFrameUpdateInput, SimdVe
 // @f4 0x141e34e50  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:600
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_SimdVertexFrameUpdateOutput {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct Command {
         const char *m_commandAndMonitor;
@@ -558,7 +555,7 @@ void hclUpdateSomeVertexFramesOperator::_execute_TB(hclBuffer &meshInOut) const 
         biTangent.mul(hkSimdFloat32::convert(_mm_set1_ps(m_biTangentFlip.begin()[start])));
         BiTangent::write(biTangentsPlug, vertex, biTangent);
     }
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 }
 template void
 hclUpdateSomeVertexFramesOperator::_execute_TB<SimdVertexFrameUpdateInput, SimdVertexFrameUpdateInput,

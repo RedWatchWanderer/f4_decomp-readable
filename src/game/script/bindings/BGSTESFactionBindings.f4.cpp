@@ -75,7 +75,6 @@ public:
     BSPointerHandle<Actor> GetActorRefInHigh(TESFaction* apFaction, bool abFlag1, bool abFlag2);
 };
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists; // ProcessLists::pinstanceS
-extern const char str_No_nearby_NPC_found_to_sound_alarm_alarm[];  // the "no actor" error message
 
 namespace BSScript {
 
@@ -135,7 +134,7 @@ void mem_Faction_SendAssaultAlarm(BSScript::IVirtualMachine* apVM, unsigned int 
     }
     else
     {
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_No_nearby_NPC_found_to_sound_alarm_alarm), auiStackID, BSScript::ErrorLogger::kWarning);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("No nearby NPC found to sound alarm, alarm aborted."), auiStackID, BSScript::ErrorLogger::kWarning);
     }
 }
 } }

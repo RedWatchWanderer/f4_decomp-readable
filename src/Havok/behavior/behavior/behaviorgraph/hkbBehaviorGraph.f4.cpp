@@ -492,8 +492,6 @@ hkbBehaviorGraph::hkbBehaviorGraph(const hkbBehaviorGraph& that) :
 #pragma push_macro("TIMER_LIST")
 namespace ns_hkbBehaviorGraph_update {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
-extern const char str_lt[];
 class hkMonitorStream {
 public:
   struct TimerCommand {
@@ -730,11 +728,11 @@ void hkbBehaviorGraph::update(const hkbContext &context, hkReal timestep) {
             node->copyVariablesToMembers(syncVariableSetup, *this, true);
           }
         }
-        TIMER_INTERN(str_lt)
+        TIMER_INTERN("lt")
       } else {
         TIMER_INTERN("TthkbModifierUtils::update")
         hkbModifierUtils::update(context, *static_cast<hkbModifier *>(node), nodeTimestep, syncVariableSetup);
-        TIMER_INTERN(str_Et)
+        TIMER_INTERN("Et")
       }
     }
     context.m_eventQueue = oldEventQueue;
@@ -748,7 +746,7 @@ void hkbBehaviorGraph::update(const hkbContext &context, hkReal timestep) {
   }
   TIMER_INTERN("StupdateSyncOnActiveNodes2")
   updateSyncOnActiveNodes(context);
-  TIMER_INTERN(str_lt)
+  TIMER_INTERN("lt")
   }
   hkDeallocateStack(nodeTimesteps, numActiveNodes);
 }
@@ -1293,9 +1291,6 @@ hkbBehaviorGraph* hkbBehaviorGraph::cloneDeep(
 // @f4 0x14173c880  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:2609
 namespace ns_hkbBehaviorGraph_generate_bool {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_StgenerateInternal[];
-extern const char str_StpostGenerate[];
-extern const char str_lt[];
 
 class hkMonitorStream
 {
@@ -1402,11 +1397,11 @@ void hkbBehaviorGraph::generate(const hkbContext& context, hkbGeneratorOutput& o
     data.m_generateOnCpu = true;
     data.m_expandPartialPose = setCharacterPose;
     preGenerate(data, doUpdateActiveNodesFirst, true);
-    hkMonitorStream::getInstance().addTimerCommand(str_StgenerateInternal);
+    hkMonitorStream::getInstance().addTimerCommand("StgenerateInternal");
     generateInternal(data);
-    hkMonitorStream::getInstance().addTimerCommand(str_StpostGenerate);
+    hkMonitorStream::getInstance().addTimerCommand("StpostGenerate");
     postGenerate(data);
-    hkMonitorStream::getInstance().addTimerCommand(str_lt);
+    hkMonitorStream::getInstance().addTimerCommand("lt");
 }
 }   // namespace ns_hkbBehaviorGraph_generate_bool
 
@@ -2951,7 +2946,6 @@ void hkbBehaviorGraph::discardUnusedStateListenerClones() {
 // @f4 0x141741c70  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:2224
 namespace ns_hkbBehaviorGraph_updateSyncOnActiveNodes {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -3099,7 +3093,7 @@ void hkbBehaviorGraph::updateSyncOnActiveNodes(const hkbContext &context) {
         }
     }
     context.m_behavior = 0;
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hkbBehaviorGraph_updateSyncOnActiveNodes
 

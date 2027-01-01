@@ -402,7 +402,6 @@ HksObject hks_obj_newlstringhashed(lua_State* L, const char* str, size_t len, ui
 void hks_traceback(lua_State* L, lua_State* L1, int msg, int level);
 void lua_concat(lua_State* L, int n);
 
-extern const char str_empty_12[];
 
 // src: PC_PDB_2019 0x141a39dd0
 int debug_traceback(lua_State* s)
@@ -438,7 +437,7 @@ int debug_traceback(lua_State* s)
             top++;
         }
         s->top = end;
-        HksObject str = hks_obj_newlstringhashed(s, str_empty_12, 1, 0x6b36abba);
+        HksObject str = hks_obj_newlstringhashed(s, "\n", 1, 0x6b36abba);
         HksObject* slot = s->top;
         *slot = str;
         s->top = slot + 1;
@@ -496,8 +495,6 @@ struct Object5
     uint64_t m0;
 };
 
-extern char str_empty_41[];
-extern char str_nil[];
 
 extern "C" void hkbInternal_hksi_lua_pushlstring(void*, const char*, uint64_t);
 extern "C" void hkbInternal_hks_obj_tolstring(void*, void*, uint64_t*);
@@ -508,7 +505,7 @@ void hkbInternal_hks_inspectPrintConstant(lua_State* s, Object* k, unsigned __in
     uint32_t type = *(uint32_t*)k & 0xf;
     if (type == 0)
     {
-        hkbInternal_hksi_lua_pushlstring(s, str_nil, 3);
+        hkbInternal_hksi_lua_pushlstring(s, "nil", 3);
         ++sc;
         return;
     }
@@ -536,7 +533,7 @@ void hkbInternal_hks_inspectPrintConstant(lua_State* s, Object* k, unsigned __in
             ++sc;
             return;
         }
-        hkbInternal_hksi_lua_pushlstring(s, str_empty_41, 1);
+        hkbInternal_hksi_lua_pushlstring(s, "'", 1);
         ++sc;
         hkbInternal_hksi_lua_pushlstring(s, (char*)k->m8 + 0x14, 8);
         ++sc;
@@ -605,9 +602,6 @@ struct HkStack { uint8_t pad[0x30]; HkValue* values; };
 }
 }
 
-extern char str_empty_24[];
-extern char str_K_d[];
-extern char str_R_d[];
 
 void hkbInternal_hks_inspectPrintConstant(hkbInternal::lua_State* s, hkbInternal::hks::HkValue value, size_t* sc);
 
@@ -616,19 +610,19 @@ namespace hkbInternal { namespace hks {
 // src: PC_PDB_2019 0x141a3a1b0
 void inspectPrintRK(lua_State* s, HkStack* m, uint32_t val, unsigned __int64& sc)
 {
-    hksi_lua_pushlstring(s, str_empty_24, 2);
+    hksi_lua_pushlstring(s, ", ", 2);
     ++sc;
 
     if (val >= 0x100)
     {
-        hksi_lua_pushfstring(s, str_K_d, (uint8_t)val);
+        hksi_lua_pushfstring(s, "K(%d)#", (uint8_t)val);
         ++sc;
 
         hkbInternal_hks_inspectPrintConstant(s, m->values[(uint8_t)val], &sc);
     }
     else
     {
-        hksi_lua_pushfstring(s, str_R_d, val);
+        hksi_lua_pushfstring(s, "R(%d)", val);
         ++sc;
     }
 }
@@ -659,7 +653,6 @@ struct HksGlobal
 
 extern unsigned char s_options[];
 extern unsigned char s_actions[];
-extern unsigned char str_Attempt_to_change_bytecode_sharing_setti[];
 int hkbInternal_luaL_checkoption(void*, int, int, void*);
 int hkbInternal_luaL_error(void*, const char*, ...);
 
@@ -691,7 +684,7 @@ int hkbInternal_hks_compiler_settings(lua_State* s)
         }
         return 0;
     }
-    return hkbInternal_luaL_error(s, (const char*)str_Attempt_to_change_bytecode_sharing_setti);
+    return hkbInternal_luaL_error(s, "Attempt to change bytecode sharing settings but bytecode sharing is not enabled in this build");
 }
 }   // namespace ns_hkbInternal_hks_compiler_settings
 
@@ -782,8 +775,6 @@ namespace hkbInternal
 
 extern const char* const hkbInternal_hks_hksGcWeightNames[];   // the weight names
 extern const int hkbInternal_hks_hksGcWeightMembers[];           // each weight's byte offset in HksGcWeights
-extern const char str_Empty_table_provided_to_setgcweights[];          // "Empty table provided to setgcweights"
-extern const char str_The_provided_weight_for_s_is_not_a_posit[];          // the bad-weight error format
 
 // src: PC_PDB_2019 0x141a3aa40
 int hkbInternal_hks_set_garbage_collector_weights(hkbInternal::lua_State* s)   // setgcweights
@@ -794,12 +785,12 @@ int hkbInternal_hks_set_garbage_collector_weights(hkbInternal::lua_State* s)   /
     weights.initialize();
     hksi_lua_pushnil(s);   // first key
     if (!hksi_lua_next(s, -2))
-        luaL_error(s, str_Empty_table_provided_to_setgcweights);
+        luaL_error(s, "Empty table provided to setgcweights");
     do
     {
         int opt = luaL_checkoption(s, -2, 0, hkbInternal_hks_hksGcWeightNames);
         if (!hksi_lua_isnumber(s, -1) || !(hksi_lua_tonumber(s, -1) >= 0.0f))
-            luaL_error(s, str_The_provided_weight_for_s_is_not_a_posit, hkbInternal_hks_hksGcWeightNames[opt]);
+            luaL_error(s, "The provided weight for %s is not a positive number", hkbInternal_hks_hksGcWeightNames[opt]);
         *(int*)((char*)&weights + hkbInternal_hks_hksGcWeightMembers[opt]) = hksi_lua_tointeger(s, -1);
         s->m_top -= 1;   // remove value; keep key for next iteration
     } while (hksi_lua_next(s, -2));
@@ -871,7 +862,6 @@ namespace ns_hkbInternal_hks_pushstrerror {
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) int __cdecl strerror_s(char*, size_t, int);
 
-extern const char str_s_s_4[];
 
 const char* hkbInternal_lua_pushfstring(void* state, const char* format, ...);
 void hkbInternal_hksi_lua_pushlstring(void* state, const char* value, size_t length);
@@ -895,7 +885,7 @@ void hkbInternal__hks__pushstrerror(lua_State* s, const char* filename)
     strerror_s(message, 0x50, err);
 
     if (filename)
-        hkbInternal_lua_pushfstring(s, str_s_s_4, filename, message);
+        hkbInternal_lua_pushfstring(s, "%s: %s", filename, message);
     else
         hkbInternal_hksi_lua_pushlstring(s, message, strlen(message));
 
@@ -1721,7 +1711,6 @@ extern "C" int hkbInternal_luaL_error(lua_State* s, const char* message, ...);
 extern "C" void* hkbInternal_hks_getDefaultFile(lua_State* s, int index);
 extern "C" int hkbInternal_hks_io_read_file(lua_State* s);
 
-extern const char str_wrong_1_argument_l_a_n_number[];
 
 namespace hkbInternal
 {
@@ -1753,7 +1742,7 @@ int io_read(lua_State* s)
     {
         int type = (int)(bottom->type & 0xf);
         if (type == 7 || type == 2)
-            return hkbInternal_luaL_error(s, str_wrong_1_argument_l_a_n_number);
+            return hkbInternal_luaL_error(s, "wrong #1 argument (\"*l\", \"*a\", \"*n\", number");
     }
 
     hkbInternal_hks_getDefaultFile(s, 1);
@@ -1966,8 +1955,6 @@ int io_lines(lua_State* s);
 }
 
 extern "C" {
-extern const char str_r[];
-extern const char str_io_lines_iterator[];
 hkbInternal::lua_Alloc hkbInternal_lua_getallocf(hkbInternal::lua_State* s, void** ud);
 int hkbInternal_luaL_error(hkbInternal::lua_State* s, const char* fmt);
 void hkbInternal_hks_pushstrerror(hkbInternal::lua_State* s, const char* filename);
@@ -1983,7 +1970,7 @@ int hkbInternal::hks::io_lines(lua_State* s) {
             void* allocatorUD;
             lua_Alloc alloc = hkbInternal_lua_getallocf(s, &allocatorUD);
             filename = luaL_checklstring(s, 1, 0);
-            f = hksf_fopen(filename, str_r, alloc, allocatorUD);
+            f = hksf_fopen(filename, "r", alloc, allocatorUD);
         }
         if (!f) {
             hkbInternal_hks_pushstrerror(s, filename);
@@ -2010,7 +1997,7 @@ int hkbInternal::hks::io_lines(lua_State* s) {
         top->t = 3;
         s->top = top + 1;
     }
-    hks_pushcclosure(s, io_lines_iterator, 2, str_io_lines_iterator, 1, 0);
+    hks_pushcclosure(s, io_lines_iterator, 2, "io_lines_iterator", 1, 0);
     return 1;
 }
 }   // namespace ns_hkbInternal_hks_io_lines
@@ -2473,7 +2460,6 @@ void hkbInternal_hks_pushstrerror(hkbInternal::lua_State* L, bool value);
 int hkbInternal_hksf_ftell(hkbInternal::HksFile* f);
 
 extern const char s_io_seek_file_whencelist[];
-extern const char str_cur[];
 extern const int s_io_seek_file_mode[];
 
 // src: PC_PDB_2019 0x141a3bfe0
@@ -2481,7 +2467,7 @@ int hkbInternal_hks_io_seek_file(hkbInternal::lua_State* s)
 {
     hkbInternal::HksFile** ud = (hkbInternal::HksFile**)hkbInternal::luaL_checkudata(s, 1, "FILE*");
     hkbInternal::HksFile* file = ud[0];
-    int opt = luaL_checkoption(s, 2, str_cur, (const char* const*)s_io_seek_file_whencelist);
+    int opt = luaL_checkoption(s, 2, "cur", (const char* const*)s_io_seek_file_whencelist);
     int offset = hkbInternal::luaL_optinteger(s, 3, 0);
 
     if (!file) {
@@ -2672,7 +2658,6 @@ namespace hkbInternal
     HksFile* hksf_popen(const char* name, const char* mode, lua_Alloc alloc, void* ud);
 }
 
-extern const char str_r[];
 hkbInternal::lua_Alloc hkbInternal_lua_getallocf(hkbInternal::lua_State* L, void** ud);
 void hkbInternal_hks_pushstrerror(hkbInternal::lua_State* L, const char* name);
 void hkbInternal_hks_createFileHandle(hkbInternal::lua_State* L, hkbInternal::HksFile* file, int isPipe);
@@ -2685,7 +2670,7 @@ namespace hkbInternal
         int io_popen(lua_State* s)
         {
             const char* name = luaL_checklstring(s, 1, 0);
-            const char* mode = luaL_optlstring(s, 2, str_r, 0);
+            const char* mode = luaL_optlstring(s, 2, "r", 0);
             void* allocatorUD;
             lua_Alloc alloc = hkbInternal_lua_getallocf(s, &allocatorUD);
             HksFile* file = hksf_popen(name, mode, alloc, allocatorUD);
@@ -4459,7 +4444,6 @@ const char* hkbInternal_hks_getPathString(lua_State* s, const char* pathType)
 }   // namespace ns_hkbInternal_hks_getPathString
 
 // @f4 0x141a3dab0  Havok/script/vm/virtualmachine/lib/lib-package.cpp:39
-extern char str_r;
 
 void* hkbInternal_lua_getallocf(void* context, void** outValue);
 void* hkbInternal_hksf_fopen(void* owner, void* registry, void* value, void* local);
@@ -4469,7 +4453,7 @@ int hkbInternal_hks_fileExist(void* context, void* owner)
 {
     void* local;
     void* value = hkbInternal_lua_getallocf(context, &local);
-    void* object = hkbInternal_hksf_fopen(owner, &str_r, value, local);
+    void* object = hkbInternal_hksf_fopen(owner, "r", value, local);
     if (object != 0) {
         hkbInternal_hksf_fclose(object, true);
         return 1;
@@ -4685,7 +4669,6 @@ namespace hkbInternal
 
 namespace hks
 {
-    extern const char str_path[];   // "path"
 
     // Static helpers of this unit (hks::getPathString, hks::fileExist, hks::getNextFile).
     const char* hkbInternal_hks_getPathString(lua_State* s, const char* fieldName);
@@ -4698,7 +4681,7 @@ namespace hks
         char pname[256];
         char filename[256];
         const char* name = luaL_checklstring(s, 1, 0);
-        const char* path = hkbInternal_hks_getPathString(s, str_path);
+        const char* path = hkbInternal_hks_getPathString(s, "path");
         memcpy(pname, name, strlen(name) + 1);
         replace_with_slash(pname, '.', '\\');
         for (__int64 pos = getNextFile(path, filename, pname, 0); pos != -1; pos = getNextFile(path, filename, pname, pos))
@@ -4722,8 +4705,6 @@ namespace hks
 // @f4 0x141a3e020  Havok/script/vm/virtualmachine/lib/lib-package.cpp:211
 namespace ns_hkbInternal_hks_createFunctionName {
 extern char* (__cdecl* imp_strchr)(const char* s, int c);
-extern const char str_luaopen[];
-extern const char str_s_s[];
 
 int hkbInternal_hkss_stringPrint(void* buf, int size, const char* fmt, const char* prefix, const char* name);
 void hkbInternal_replace_with_slash(void* buf, char from, char to);
@@ -4735,7 +4716,7 @@ void hkbInternal_hks_createFunctionName(void* fname, const char* name)
     if (dot != 0)
         base = dot + 1;
 
-    hkbInternal_hkss_stringPrint(fname, 0x100, str_s_s, str_luaopen, base);
+    hkbInternal_hkss_stringPrint(fname, 0x100, "%s%s", "luaopen_", base);
     hkbInternal_replace_with_slash(fname, '.', '_');
 }
 }   // namespace ns_hkbInternal_hks_createFunctionName
@@ -5061,7 +5042,6 @@ struct lua_State {
     HksObject* base;
 };
 
-extern const char str_f_2[];
 
 int hkbInternal_lua_getstack(lua_State* context, int mode, void* scratch);
 int hkbInternal_lua_getinfo(lua_State* context, const char* name, void* scratch);
@@ -5085,7 +5065,7 @@ void hkbInternal_hks_package_module_setfenv(lua_State* s)
 callPath:
     if (!hkbInternal_lua_getstack(s, 1, ar))
         goto errorPath;
-    if (hkbInternal_lua_getinfo(s, str_f_2, ar))
+    if (hkbInternal_lua_getinfo(s, "f", ar))
         goto successPath;
 
 errorPath:
@@ -5110,7 +5090,6 @@ successPath:
 
 // @f4 0x141a3e800  Havok/script/vm/virtualmachine/lib/lib-package.cpp:371
 namespace ns_hkbInternal_hks_package_module {
-extern char str_M_3[];
 
 namespace hkbInternal
 {
@@ -5242,7 +5221,7 @@ int package_module(lua_State* s)
         pushObject(s, s->m_apistack.base[0]);
         hksi_lua_setfield(s, -2, "_NAME");
         pushIndex(s, -1);
-        hksi_lua_setfield(s, -2, str_M_3);
+        hksi_lua_setfield(s, -2, "_M");
         const char* dot = strrchr(name, '.');
         if (dot == 0)
             dot = name;
@@ -5293,7 +5272,6 @@ int package_loadlib(lua_State* s) {
 }   // namespace ns_hkbInternal_hks_package_loadlib
 
 // @f4 0x141a3eb90  Havok/script/vm/virtualmachine/lib/lib-package.cpp:457
-extern unsigned char str_index_2[];
 void hkbInternal_lua_createtable(__int64, int, int);
 int hkbInternal_hks_obj_getmetatable(__int64, __int64, __int64);
 void hkbInternal_hks_obj_setmetatable(__int64, __int64, __int64);
@@ -5339,7 +5317,7 @@ int hkbInternal_hks_package_seeall(__int64 obj)
     value7 = -2;
     *(__int64*)(ptr2 + 8) = value6;
     *(__int64*)(obj + 0x48) = ptr2 + 16;
-    hkbInternal_hksi_lua_setfield(obj, value7, (__int64)str_index_2);
+    hkbInternal_hksi_lua_setfield(obj, value7, (__int64)"__index");
     return 0;
 }
 
@@ -6019,9 +5997,6 @@ void hkbInternal_luaL_pushresult(luaL_Buffer* buffer);                  // luaL_
 void hksi_lua_pushvalue(lua_State* s, int index);
 int hkss_stringPrint(char* destination, size_t destinationSize, const char* format, ...);
 
-extern const char str_empty_3[];   // "\\"
-extern const char str_000[];   // the escaped form of an embedded zero
-extern const char str_string_format_unknown_format[];   // invalid conversion message
 
 namespace hks {
 
@@ -6083,11 +6058,11 @@ int string_format(lua_State* s)
             for (; k < tlen; ++k) {
                 char c = str[k];
                 if (c == '\n' || c == '"' || c == '\\') {
-                    luaL_addstring(&b, str_empty_3);
+                    luaL_addstring(&b, "\\");
                     luaL_addchar(&b, c);
                 } else if (c == '\0') {
-                    luaL_addstring(&b, str_empty_3);
-                    luaL_addstring(&b, str_000);
+                    luaL_addstring(&b, "\\");
+                    luaL_addstring(&b, "000");
                 } else {
                     luaL_addchar(&b, c);
                 }
@@ -6138,7 +6113,7 @@ int string_format(lua_State* s)
             }
                 break;
             default:
-                return luaL_error(s, str_string_format_unknown_format);
+                return luaL_error(s, "string format: unknown format\n");
             }
             ++arg;
             i = e_index;
@@ -7438,7 +7413,6 @@ struct LocalLocal {
 };
 
 extern char hkbInternal_hks_dump_writer_address[];
-extern const char str_unable_to_dump_the_function_given[];
 void hkbInternal_luaL_checktype(LocalOwner*,int,int);
 void hkbInternal_luaL_buffinit(Owner*,Local*);
 int hkbInternal_lua_dump(lua_State* ctx, const void* callback, LocalLocal* local);
@@ -7462,7 +7436,7 @@ int hkbInternal_hks_string_dump(lua_State* s)
     LocalLocal b;
     hkbInternal_luaL_buffinit((Owner*)s, (Local*)&b);
     if (hkbInternal_lua_dump(s, hkbInternal_hks_dump_writer_address, &b))
-        return hkbInternal_luaL_error(s, str_unable_to_dump_the_function_given);
+        return hkbInternal_luaL_error(s, "unable to dump the function given");
     hkbInternal_luaL_pushresult((Local*)&b);
     return 1;
 }
@@ -8712,7 +8686,6 @@ namespace hkbInternal
     }
 }
 
-extern const char str_function_expected[];   // "function expected"
 
 // src: PC_PDB_2019 0x141a42890
 int hkbInternal_hks_table_sort(hkbInternal::lua_State* s)   // sort
@@ -8725,7 +8698,7 @@ int hkbInternal_hks_table_sort(hkbInternal::lua_State* s)   // sort
     hksi_lua_settop(s, 2);   // make sure there is two arguments
     const HksObject* f = s->m_base + 1;
     if (!(f < s->m_top && (f->t & 0xf) == LUA_TNIL))   // is there a 2nd argument?
-        luaL_argcheck(s, hksi_lua_type(s, 2) == LUA_TFUNCTION, 2, str_function_expected);
+        luaL_argcheck(s, hksi_lua_type(s, 2) == LUA_TFUNCTION, 2, "function expected");
     hks::quicksort(s, 1, (int)n, hksi_lua_isnil(s, 2));
     return 0;
 }
@@ -9124,11 +9097,6 @@ using namespace hkbInternal;
 int hkbInternal_lua_getstack(lua_State* s, int level, lua_Debug* ar);
 int hkbInternal_lua_getinfo(lua_State* s, const char* what, lua_Debug* ar);
 
-extern const char str_Havok_Script_Panic_Main_State_s_State_na[];
-extern const char str_Unprotected_error_s[];
-extern const char str_Full_Traceback[];
-extern const char str_Function_s_s_Line_d[];
-extern const char str_Local_2d_s_s[];
 
 namespace
 {
@@ -9147,9 +9115,9 @@ int hkbInternal::hksDefaultPanic(lua_State* s)
     const char* message = ToString(s, -1);
     PrintFunction print = s->globalState->debugPrint;
     lua_State* mainThread = s->globalState->mainThread;
-    print(s, str_Havok_Script_Panic_Main_State_s_State_na, hks_getname(mainThread), hks_getname(mainThread));
-    print(s, str_Unprotected_error_s, message);
-    print(s, str_Full_Traceback);
+    print(s, "Havok Script Panic - Main State: %s - State name: %s\n\n", hks_getname(mainThread), hks_getname(mainThread));
+    print(s, "Unprotected error (%s)\n\n", message);
+    print(s, "Full Traceback:\n\n");
 
     lua_Debug record;
     for (int level = 1; hkbInternal_lua_getstack(s, level, &record); ++level)
@@ -9157,14 +9125,14 @@ int hkbInternal::hksDefaultPanic(lua_State* s)
         if (!record.name)
             record.name = "?";
         hkbInternal_lua_getinfo(s, "Snlu", &record);
-        print(s, str_Function_s_s_Line_d, record.name, record.short_src, record.currentline);
+        print(s, "Function %s() %s Line %d\n", record.name, record.short_src, record.currentline);
 
         int index = 1;
         const char* localName = lua_getlocal(s, &record, index);
         while (localName)
         {
             hksL_tostring(s, -1);
-            print(s, str_Local_2d_s_s, index, localName, ToString(s, -1));
+            print(s, "    Local %2d: %s = %s\n", index, localName, ToString(s, -1));
             --s->top;
             ++index;
             localName = lua_getlocal(s, &record, index);
@@ -25788,7 +25756,6 @@ struct Local {
     void* result;
 };
 
-extern uint8_t str_Cannot_set_value_for_a_numeric_key_d_on;
 
 void hkbInternal_hksi_luaL_error(lua_State* arg2, void* data, uint32_t arg5, void* inner);
 void* hkbInternal_hks_HashTable_Create(lua_State* arg2, uint32_t arg3, uint32_t arg4);
@@ -25800,7 +25767,7 @@ void* hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(Context* context,
     if (result == 0) {
         Sub* sub = context->sub;
         if (sub->unk0c == 0)
-            hkbInternal_hksi_luaL_error(s, &str_Cannot_set_value_for_a_numeric_key_d_on, index, &sub->inner->unk14);
+            hkbInternal_hksi_luaL_error(s, "Cannot set value for a numeric key %d on instances of '%s' as it doesn't allow a backing table.", index, &sub->inner->unk14);
 
         result = hkbInternal_hks_HashTable_Create(s, arraySize, hashSize);
 
@@ -25819,7 +25786,6 @@ void* hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(Context* context,
 }   // namespace ns_hkbInternal_hks_StructInst_ensureBackTableForArrayInsert
 
 // @f4 0x141a4e9f0  Havok/script/vm/virtualmachine/hksstruct.inl:228
-extern unsigned char str_Cannot_set_key_of_type_s_on_instances_of[];
 extern unsigned char hkbInternal_hks_s_compilerTypeName_2[];
 void hkbInternal_hks_GarbageCollector_writeBarrier(__int64, __int64, __int64);
 void hkbInternal_hksi_luaL_error(__int64, __int64, __int64, __int64);
@@ -25840,7 +25806,7 @@ __int64 hkbInternal_hks_StructInst_ensureBackTableForInsert(__int64 obj, __int64
     if (result == 0) {
         ptr = *(__int64*)(obj + 0x18);
         if (*(int*)(ptr + 0xc) == (int)(unsigned int)result) {
-            hkbInternal_hksi_luaL_error(obj2, (__int64)str_Cannot_set_key_of_type_s_on_instances_of, *(__int64*)((char*)(__int64)hkbInternal_hks_s_compilerTypeName_2 + (__int64)((unsigned int)*(int*)obj3 & 15) * 8), *(__int64*)(ptr + 0x18) + 20);
+            hkbInternal_hksi_luaL_error(obj2, (__int64)"Cannot set key of type %s on instances of structure '%s' as it does not allow a backing table.", *(__int64*)((char*)(__int64)hkbInternal_hks_s_compilerTypeName_2 + (__int64)((unsigned int)*(int*)obj3 & 15) * 8), *(__int64*)(ptr + 0x18) + 20);
         }
         result = hkbInternal_hks_HashTable_Create(obj2, (unsigned int)value, (unsigned int)value2);
         locals.first = 5;
@@ -25859,7 +25825,6 @@ __int64 hkbInternal_hks_StructInst_ensureBackTableForInsert(__int64 obj, __int64
 
 // @f4 0x141a4eab0  Havok/script/vm/virtualmachine/hksstruct.inl:242
 namespace ns_hkbInternal_hks_StructInst_ensureBackTableForNumberInsert {
-extern const char str_Cannot_set_value_for_a_numeric_key_0_8g[];
 
 namespace hkbInternal {
 
@@ -25939,7 +25904,7 @@ HashTable* StructInst::ensureBackTableForNumberInsert(lua_State* s, unsigned int
 
     if (result == nullptr) {
         if (m_def->m_flags == 0) {
-            hksi_luaL_error(state, str_Cannot_set_value_for_a_numeric_key_0_8g, (double)key, m_def->m_name->m_data);
+            hksi_luaL_error(state, "Cannot set value for a numeric key %0.8g on instances of '%s' as it doesn't allow a backing table.", (double)key, m_def->m_name->m_data);
         }
         HashTable* t = HashTable::Create(state, tableArraySize, tableHashSize);
         HksObject tk;
@@ -25961,7 +25926,6 @@ HashTable* StructInst::ensureBackTableForNumberInsert(lua_State* s, unsigned int
 
 // @f4 0x141a4eb60  Havok/script/vm/virtualmachine/hksstruct.inl:215
 namespace ns_hkbInternal_hks_StructInst_ensureBackTableForStringInsert {
-extern unsigned char str_Key_s_is_not_defined_on_instances_of_str[];
 void hkbInternal_hks_GarbageCollector_writeBarrier(__int64, __int64, __int64);
 void hkbInternal_hksi_luaL_error(__int64, __int64, __int64, __int64);
 __int64 hkbInternal_hks_HashTable_Create(__int64, int, int);
@@ -25981,7 +25945,7 @@ __int64 hkbInternal_hks_StructInst_ensureBackTableForStringInsert(__int64 obj, _
     if (result == 0) {
         ptr = *(__int64*)(obj + 0x18);
         if (*(int*)(ptr + 0xc) == (int)(unsigned int)result) {
-            hkbInternal_hksi_luaL_error(s, (__int64)str_Key_s_is_not_defined_on_instances_of_str, key + 20, *(__int64*)(ptr + 0x18) + 20);
+            hkbInternal_hksi_luaL_error(s, (__int64)"Key '%s' is not defined on instances of structure '%s'.", key + 20, *(__int64*)(ptr + 0x18) + 20);
         }
         result = hkbInternal_hks_HashTable_Create(s, (unsigned int)arraySize, (unsigned int)hashSize);
         tk.first = 5;

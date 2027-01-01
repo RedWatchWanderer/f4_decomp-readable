@@ -5,8 +5,6 @@
 // src: symbol map
 
 extern const uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern const char str_Using_navmeshes_to_build_detailed_path_b[];
-extern const char str_Using_dummy_nodes_to_build_detailed_path[];
 
 struct BSScrapArrayAllocator {
     ScrapHeap* pScrapHeap;
@@ -106,7 +104,7 @@ bool BSPathBuilder::BuildDetailedPathForLoadedVirtualNodes()
         navMeshPath:
             {
                 IPathBuilderTracker* tracker = GetTracker(this);
-                IPathBuilderTracker_Message(tracker, str_Using_navmeshes_to_build_detailed_path_b, segment->start, segment->end);
+                IPathBuilderTracker_Message(tracker, "Using navmeshes to build detailed path between virtual nodes %d through %d", segment->start, segment->end);
                 if (BSPathBuilder_BuildNavMeshPathForVirtualNodes(this, segment->start, segment->end))
                     continue;
                 if (!detailed)
@@ -115,7 +113,7 @@ bool BSPathBuilder::BuildDetailedPathForLoadedVirtualNodes()
         straightPath:
             {
                 IPathBuilderTracker* tracker = GetTracker(this);
-                IPathBuilderTracker_Warning(tracker, str_Using_dummy_nodes_to_build_detailed_path, segment->start, segment->end);
+                IPathBuilderTracker_Warning(tracker, "Using dummy nodes to build detailed path between virtual nodes %d through %d", segment->start, segment->end);
                 if (!BSPathBuilder_BuildStraightPathForVirtualNodes(this, segment->start, segment->end))
                     goto failure;
             }

@@ -80,8 +80,6 @@ extern void (*BSSpeedSamplerModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSSpeedSamplerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSSpeedSamplerModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSSpeedSamplerModifierTypeInfo_m_size;
-extern char str_BSSpeedSamplerModifier[];
-extern char str_BSSpeedSamplerModifier_2[];
 void* getVtableBSSpeedSamplerModifier();
 void finishLoadedObjectBSSpeedSamplerModifier();
 void cleanupLoadedObjectBSSpeedSamplerModifier();
@@ -89,8 +87,8 @@ void cleanupLoadedObjectBSSpeedSamplerModifier();
 void init_BSSpeedSamplerModifierTypeInfo()
 {
 	void* pResult = getVtableBSSpeedSamplerModifier();
-	BSSpeedSamplerModifierTypeInfo = str_BSSpeedSamplerModifier;
-	BSSpeedSamplerModifierTypeInfo_m_scopedName = str_BSSpeedSamplerModifier_2;
+	BSSpeedSamplerModifierTypeInfo = "BSSpeedSamplerModifier";
+	BSSpeedSamplerModifierTypeInfo_m_scopedName = "!BSSpeedSamplerModifier";
 	BSSpeedSamplerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSSpeedSamplerModifier;
 	BSSpeedSamplerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSSpeedSamplerModifier;
 	BSSpeedSamplerModifierTypeInfo_m_vtable = pResult;

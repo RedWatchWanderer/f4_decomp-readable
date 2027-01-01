@@ -532,10 +532,6 @@ extern int hkMapBase_getWithDefault_uint64(void* list, void* object, int64_t ind
 extern void hkMapBase_insert_uint64(void* list, void* key, void* value, int64_t param);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void* table, const char* name, void* object);
 
-extern const char str_hkClass;
-extern const char str_Conflicting_metadata_found_for_class;
-extern const char str_Perhaps_you_have_called_setContents_on_d;
-extern const char str_Packfile_hkPackfileWriter_cpp;
 extern const char hkContainerHeapAllocator_s_alloc;
 
 struct hkPackfileWriter
@@ -556,7 +552,7 @@ struct Message
 
 int hkPackfileWriter::notDuplicateMetaData(void* pointer, void* klass)
 {
-    if (!hkString_strCmp(hkClass_getName(klass), &str_hkClass))
+    if (!hkString_strCmp(hkClass_getName(klass), "hkClass"))
     {
         void* found = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m_knownClasses_m_map_m_elem, hkClass_getName(pointer), 0);
         if (found != 0)
@@ -569,10 +565,10 @@ int hkPackfileWriter::notDuplicateMetaData(void* pointer, void* klass)
                 char assertBuf[0x200];
                 hkErrStream_ctor(&ostr, assertBuf, 0x200);
                 const char* name = hkClass_getName(pointer);
-                void* msg = hkOstream_operator_shl_char_2(&ostr, &str_Conflicting_metadata_found_for_class);
+                void* msg = hkOstream_operator_shl_char_2(&ostr, "Conflicting metadata found for class ");
                 msg = hkOstream_operator_shl_char_2(msg, name);
-                hkOstream_operator_shl_char_2(msg, &str_Perhaps_you_have_called_setContents_on_d);
-                if (hkError_messageError(0x2518721c, assertBuf, &str_Packfile_hkPackfileWriter_cpp, 0xb8) != 0)
+                hkOstream_operator_shl_char_2(msg, ". Perhaps you have called setContents on data which has not been updated to the current version.");
+                if (hkError_messageError(0x2518721c, assertBuf, "Packfile\\hkPackfileWriter.cpp", 0xb8) != 0)
                     __debugbreak();
                 hkErrStream_dtor(&ostr);
             }

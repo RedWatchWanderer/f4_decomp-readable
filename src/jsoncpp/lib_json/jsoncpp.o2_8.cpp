@@ -92,7 +92,6 @@ TreeIterator Tree::std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(TreeIter
 // @f4 0x1414955a0  VC/xtree:1323
 namespace ns_std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
-extern const char str_invalid_map_set_T_iterator[];
 void operator_delete_BGSAIWorldLocation(void*);
 struct SmallString{union{char buffer[16];char* pointer;};size_t size,capacity;~SmallString(){if(capacity>=16)operator_delete_BGSAIWorldLocation(pointer);capacity=15;size=0;buffer[0]=0;}};
 struct EraseNode{EraseNode* _Left;EraseNode* _Parent;EraseNode* _Right;char _Color;char _Isnil;SmallString value;};
@@ -162,7 +161,7 @@ EraseTree::iterator EraseTree::std_Tree_erase_Tset_traits_basic_string_char_json
 {  // erase element at _Where
 
     if (_Isnil(_Where._Mynode()))
-        std::_Xout_of_range(str_invalid_map_set_T_iterator);
+        std::_Xout_of_range("invalid map/set<T> iterator");
     _Nodeptr _Erasednode = _Where._Mynode();  // node to erase
     _Where.Increment();                       // save successor iterator for return
 

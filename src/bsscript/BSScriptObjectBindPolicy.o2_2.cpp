@@ -2464,7 +2464,6 @@ void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_123()
 // @f4 0x142b45a60
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_assign_caller {
 
-extern const char str_empty[];
 
 struct String;
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(String*, const char*, uint64_t);
@@ -2510,7 +2509,7 @@ struct String
 
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_caller()
 {
-    String text(str_empty, 0);
+    String text("", 0);
     std::_Random_device();
 }
 
@@ -5007,7 +5006,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptObjectBindPolicy()
 
 // @f4 0x142b474d0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptObjectBindPolicy {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptObjectBindPolicy[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -5015,7 +5013,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptObjectBindPolicy();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptObjectBindPolicy()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptObjectBindPolicy, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptObjectBindPolicy, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptObjectBindPolicy);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptObjectBindPolicy
@@ -5054,7 +5052,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptObjectBindPolicy()
 
 // @f4 0x142b47560  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectBindPolicy {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptObjectBindPolicy[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -5062,7 +5059,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectBindPo
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectBindPolicy()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptObjectBindPolicy, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptObjectBindPolicy, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectBindPolicy);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectBindPolicy

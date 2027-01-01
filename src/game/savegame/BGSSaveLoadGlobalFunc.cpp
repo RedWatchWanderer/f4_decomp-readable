@@ -9,8 +9,6 @@
 // @f4 0x140ce8940  game/savegame/BGSSaveLoadGlobalFunc.cpp:19
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(void* self, const char* str);
 extern "C" const char* BSFixedString_QString(void* self);
-extern "C" const char str_empty_33;
-extern "C" const char str_empty_12;
 
 struct Cls {
     void* data;
@@ -35,10 +33,10 @@ extern "C" Cls* ListChildren(Cls* self, void* arg)
         do {
             void* item = src->items[i];
             if (item != nullptr) {
-                BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(self, &str_empty_33);
+                BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(self, "- ");
                 const char* s = BSFixedString_QString(reinterpret_cast<uint8_t*>(item) + 0x10);
                 BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(self, s);
-                BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(self, &str_empty_12);
+                BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(self, "\n");
             }
             ++i;
         } while (i < src->count);

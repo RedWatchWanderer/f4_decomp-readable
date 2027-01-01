@@ -801,7 +801,6 @@ const NiRTTI* NiUVData::GetRTTI() const
 
 // @f4 0x142af1d30  gamebryo/corelibs/nianimation/NiUVData.cpp:20
 extern unsigned char NiObject_ms_RTTI[];  // NiObject::ms_RTTI  // src: PDB 1.10.155
-extern const char str_NiUVData[];     // "NiUVData"
 extern unsigned char NiUVData_ms_RTTI[];  // NiUVData::ms_RTTI  // src: PDB 1.10.155
 
 // NiRTTI::NiRTTI: builds a class RTTI record in rtti from its name and base class RTTI.
@@ -811,5 +810,5 @@ extern void NiRTTI_ctor(unsigned char* rtti, const char* name, const unsigned ch
 // src: PDB 1.10.155
 void init_NiUVData_ms_RTTI()
 {
-    NiRTTI_ctor(NiUVData_ms_RTTI, str_NiUVData, NiObject_ms_RTTI);
+    NiRTTI_ctor(NiUVData_ms_RTTI, "NiUVData", NiObject_ms_RTTI);
 }

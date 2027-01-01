@@ -36,12 +36,6 @@ extern PlayerCharacter* pPlayer_2;
 extern float fHk2BSScaleSC_utility;
 extern float fBS2HkScaleSC_utility;
 extern bool bhkNPCollisionObjectBase_bAlwaysReportTransform;
-extern const char str_tri_d_conv_d_caps_d_poly_d_scal_d_sphe_d[];
-extern const char str_empty_17[];
-extern const char str_empty_18[];
-extern const char str_s_3[];
-extern const char str_u_3[];
-extern const char str_empty_12[];
 
 typedef hkUint32 hknpShapeKey;
 
@@ -464,7 +458,7 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
                 }
             }
         }
-        printf(str_tri_d_conv_d_caps_d_poly_d_scal_d_sphe_d, static_cast<const hknpCompressedMeshShape*>(shape)->m_numTriangles, numConvex, numCapsule,
+        printf("#tri %d, #conv %d, #caps %d, #poly %d, #scal %d, #sphe %d, #othe %d, ", static_cast<const hknpCompressedMeshShape*>(shape)->m_numTriangles, numConvex, numCapsule,
                numPolytope, numScaled, nsphe, numOther);
     }
 
@@ -527,7 +521,7 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
         if (b.m_flags.anyIsSet(hknpBody::USER_FLAG_4)) printf("USER_FLAG_4 ");
         if (b.m_flags.anyIsSet(hknpBody::USER_FLAG_5)) printf("USER_FLAG_5 ");
         if (b.m_flags.anyIsSet(hknpBody::USER_FLAG_6)) printf("USER_FLAG_6 ");
-        printf(str_empty_17);
+        printf("}, ");
     }
 
     CFilter f;
@@ -537,13 +531,13 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
         if (f.GetNoCollision()) printf("NOCOLFLAG ");
         if (f.GetMoppScaled()) printf("MOPPSCALEDFLAG ");
         if (f.layer == 30 && f.bipedPart == 31) printf("CC_BUMPER ");
-        printf(str_empty_18);
+        printf("], ");
         printf("biped part[ ");
-        printf(str_s_3, NVFlex_printBipedPart(f.bipedPart));
-        printf(str_empty_18);
+        printf("%s ", NVFlex_printBipedPart(f.bipedPart));
+        printf("], ");
         printf("group[ ");
-        printf(str_u_3, f.group);
-        printf(str_empty_18);
+        printf("%u ", f.group);
+        printf("], ");
     }
 
     if (prtLayer) {
@@ -596,7 +590,7 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
         if (f.GetLayer() == 45) printf("L_SPELLEXPLOSION ");
         if (f.GetLayer() == 46) printf("L_DROPPINGPICK ");
         if (f.GetLayer() == 47) printf("NUMFILTERLAYERS ");
-        printf(str_empty_18);
+        printf("], ");
     }
 
     bhkNPCollisionObject* p = bhkNPCollisionObject::Getbhk(b);
@@ -617,9 +611,9 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
         if (p->GetFlagBit(7)) printf("SyncOnUpdate ");
         if (p->GetFlagBit(11)) printf("DismemberedLimb ");
         if (p->GetFlagBit(10)) printf("AnimTargeted ");
-        printf(str_empty_17);
+        printf("}, ");
     }
-    printf(str_empty_12);
+    printf("\n");
 }
 }   // namespace ns_NVFlex_printHknpBodyInfo
 #pragma pop_macro("HK_MASKTOCMP_F")

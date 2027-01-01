@@ -220,8 +220,6 @@ struct Object3
     void* m8;
 };
 
-extern unsigned char str_platform_message[];
-extern unsigned char str_message[];
 void bnet_DataMap_Initialize(void*);
 int bnet_ElementNode_GetString(void*, const char*, void*);
 
@@ -246,7 +244,7 @@ Object2* Object::bnet_HttpResponse_GetErrorMessage(Object2* apData)
     void* value5 = (uint8_t*)this + 0x1de0;
 
     bnet_DataMap_Initialize(value4);
-    int result2 = bnet_ElementNode_GetString(value5, (const char*)str_platform_message, &value3);
+    int result2 = bnet_ElementNode_GetString(value5, "platform.message", &value3);
     if (result2 == 0)
     {
         (&result->m0)[0] = value3.m0;
@@ -255,7 +253,7 @@ Object2* Object::bnet_HttpResponse_GetErrorMessage(Object2* apData)
     }
 
     bnet_DataMap_Initialize(value4);
-    int result3 = bnet_ElementNode_GetString(value5, (const char*)str_message, &value3);
+    int result3 = bnet_ElementNode_GetString(value5, "message", &value3);
     if (0 == result3)
     {
         result->m0 = (&value3.m0)[0];

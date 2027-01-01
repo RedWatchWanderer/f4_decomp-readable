@@ -183,7 +183,6 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const BSBehaviorGraphExtraData_vftable[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern FixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*cleanup)());
@@ -213,7 +212,7 @@ BehaviorGraphExtraData* BSBehaviorGraphExtraData_CreateObject()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     NiExtraData_SetName(data, BSFixedString_QEmptyString_empty);

@@ -806,7 +806,6 @@ bnet::JsonError GetJsonElementValue(
 
 // @f4 0x14269ff50
 namespace ns_bnet_ElementNode_GetSizeType {
-extern char str_Iu[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p);
 
 namespace std
@@ -888,7 +887,7 @@ int bnet_ElementNode_GetSizeType(const void* apObject, const char* apKey, unsign
     {
         if (kView.Contains('.') || kView.Contains('-'))
             return 22;
-        sscanf_s(kView.bnet_BasicSubString_str_32().c_str(), str_Iu, apValue);
+        sscanf_s(kView.bnet_BasicSubString_str_32().c_str(), "%Iu", apValue);
     }
     return iResult;
 }

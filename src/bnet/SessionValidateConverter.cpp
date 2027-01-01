@@ -256,24 +256,6 @@ int bnet_SessionType_AccountScopeStringToEnum(const char* apScope);
 int bnet_LanguageStringToEnum(const char* apLanguage);
 
 // The field names, the caller's name, the "not found" formats.
-extern const char str_ConvertValidateSession[];
-extern const char str_application_id[];
-extern const char str_external_account_id[];
-extern const char str_external_account[];
-extern const char str_external_platform[];
-extern const char str_external_secondary_id[];
-extern const char str_external_username[];
-extern const char str_lang[];
-extern const char str_master_account_id[];
-extern const char str_scope[];
-extern const char str_time_to_expire[];
-extern const char str_time_to_refresh[];
-extern const char str_username[];
-extern const char str_s_s_not_found_in_JSON[];
-extern const char str_external_account_not_found_in_Json[];
-extern const char str_id[];
-extern const char str_exp[];
-extern const char str_Expiration_point_was_set_before_the_refr[];
 
 // Reads a validated session: token, names, scope, language, the external account and the times.
 // src: reasoned from the code (bnet SDK ConvertValidateSession, named by its own error text)
@@ -282,44 +264,44 @@ void bnet_SessionValidateConverter_CreateValidateSessionData(const bnet::Element
 {
     {
         bnet::StringRef kValue;
-        if (apNode->GetString(str_id, &kValue) == bnet::ElementNode::kOK) {
+        if (apNode->GetString("id", &kValue) == bnet::ElementNode::kOK) {
             kValue.bnet_JsonSubString_CopyTo_40_1(&apSession->kToken);
             kValue.clear();
-            if (apNode->GetString(str_username, &kValue) == bnet::ElementNode::kOK) {
+            if (apNode->GetString("username", &kValue) == bnet::ElementNode::kOK) {
                 kValue.bnet_JsonSubString_CopyTo_64_1(&apSession->kUsername);
                 kValue.clear();
-                if (apNode->GetString(str_application_id, &kValue) == bnet::ElementNode::kOK) {
+                if (apNode->GetString("application_id", &kValue) == bnet::ElementNode::kOK) {
                     kValue.bnet_JsonSubString_CopyTo_64_1(&apSession->kApplicationId);
                 } else {
-                    bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, str_ConvertValidateSession, str_application_id);
+                    bnet_impl_detail_FixedString_format_512_0(apErrorText, "%s: \"%s\" not found in JSON", "ConvertValidateSession", "application_id");
                     *apError = 0x0002000000000005ull;
                     return;
                 }
             } else {
-                bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, str_ConvertValidateSession, str_username);
+                bnet_impl_detail_FixedString_format_512_0(apErrorText, "%s: \"%s\" not found in JSON", "ConvertValidateSession", "username");
                 *apError = 0x0002000000000005ull;
                 return;
             }
         } else {
-            bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, str_ConvertValidateSession, str_id);
+            bnet_impl_detail_FixedString_format_512_0(apErrorText, "%s: \"%s\" not found in JSON", "ConvertValidateSession", "id");
             *apError = 0x0002000000000005ull;
             return;
         }
         kValue.clear();
-        if (apNode->GetString(str_master_account_id, &kValue) == bnet::ElementNode::kOK) {
+        if (apNode->GetString("master_account_id", &kValue) == bnet::ElementNode::kOK) {
             kValue.bnet_JsonSubString_CopyTo_40_1(&apSession->kMasterAccountId);
         } else {
-            bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, str_ConvertValidateSession, str_master_account_id);
+            bnet_impl_detail_FixedString_format_512_0(apErrorText, "%s: \"%s\" not found in JSON", "ConvertValidateSession", "master_account_id");
             *apError = 0x0002000000000005ull;
         }
         {
             bnet::_impl::ShortString kScope;
             kValue.clear();
-            if (apNode->GetString(str_scope, &kValue) == bnet::ElementNode::kOK) {
+            if (apNode->GetString("scope", &kValue) == bnet::ElementNode::kOK) {
                 UnescapeInto(kValue, kScope);
                 apSession->iScope = bnet_SessionType_AccountScopeStringToEnum(kScope.c_str());
             } else {
-                bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, str_ConvertValidateSession, str_scope);
+                bnet_impl_detail_FixedString_format_512_0(apErrorText, "%s: \"%s\" not found in JSON", "ConvertValidateSession", "scope");
                 *apError = 0x0002000000000005ull;
                 return;
             }
@@ -327,10 +309,10 @@ void bnet_SessionValidateConverter_CreateValidateSessionData(const bnet::Element
         {
             bnet::_impl::ShortString kLanguage;
             kValue.clear();
-            if (apNode->GetString(str_lang, &kValue) == bnet::ElementNode::kOK) {
+            if (apNode->GetString("lang", &kValue) == bnet::ElementNode::kOK) {
                 UnescapeInto(kValue, kLanguage);
             } else {
-                bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, str_ConvertValidateSession, str_lang);
+                bnet_impl_detail_FixedString_format_512_0(apErrorText, "%s: \"%s\" not found in JSON", "ConvertValidateSession", "lang");
                 *apError = 0x0002000000000005ull;
             }
             apSession->iLanguage = bnet_LanguageStringToEnum(kLanguage.c_str());
@@ -338,34 +320,34 @@ void bnet_SessionValidateConverter_CreateValidateSessionData(const bnet::Element
     }
     {
         const bnet::ElementNode* pExternal;
-        if (apNode->GetNode(str_external_account, &pExternal) != bnet::ElementNode::kOK) {
+        if (apNode->GetNode("external_account", &pExternal) != bnet::ElementNode::kOK) {
             *apError = 0x0002000000000005ull;
-            *apErrorText = str_external_account_not_found_in_Json;
+            *apErrorText = "\"external_account\" not found in Json";
         }
         bnet::StringRef kUsername;
-        pExternal->GetString(str_external_username, &kUsername);
+        pExternal->GetString("external_username", &kUsername);
         bnet::StringRef kPlatform;
-        pExternal->GetString(str_external_platform, &kPlatform);
+        pExternal->GetString("external_platform", &kPlatform);
         bnet::StringRef kAccountId;
-        pExternal->GetString(str_external_account_id, &kAccountId);
+        pExternal->GetString("external_account_id", &kAccountId);
         bnet::StringRef kSecondaryId;
-        pExternal->GetString(str_external_secondary_id, &kSecondaryId);
+        pExternal->GetString("external_secondary_id", &kSecondaryId);
         Unknown_ExternalAccount kAccount = Unknown_ExternalAccount::bnet_SessionExternalAccountInfo_ctor_FixedString(
             kUsername.bnet_JsonSubString_str_64_1(), kPlatform.bnet_JsonSubString_str_32_1(), kAccountId.bnet_JsonSubString_str_40_1(), kSecondaryId.bnet_JsonSubString_str_40_1());
         apSession->kExternal.bnet_SessionExternalAccountInfo_operator_assign(kAccount);
         {
             Unknown_ConvertTime kConvertTime = { apNode, apErrorText };
-            int64_t iExpire = GetTicks(kConvertTime, str_time_to_expire);
+            int64_t iExpire = GetTicks(kConvertTime, "time_to_expire");
             if (iExpire == 0) {
                 *apError = 0x0002000000000005ull;
-            } else if (GetTicks(kConvertTime, str_exp) == 0) {
+            } else if (GetTicks(kConvertTime, "exp") == 0) {
                 *apError = 0x0002000000000005ull;
             } else {
-                int64_t iRefresh = GetTicks(kConvertTime, str_time_to_refresh);
+                int64_t iRefresh = GetTicks(kConvertTime, "time_to_refresh");
                 if (iRefresh == 0) {
                     *apError = 0x0002000000000005ull;
                 } else if (iExpire < iRefresh) {
-                    *apErrorText = str_Expiration_point_was_set_before_the_refr;
+                    *apErrorText = "Expiration point was set before the refresh point";
                     *apError = 0x0002000000000006ull;
                 } else {
                     *apError = 0;

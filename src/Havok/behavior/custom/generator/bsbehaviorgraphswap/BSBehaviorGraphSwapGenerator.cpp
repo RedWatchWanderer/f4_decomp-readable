@@ -271,8 +271,6 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
 // @f4 0x1418a49f0  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:112
 extern "C" {
 extern uint32_t hkMonitorStream_m_instance;
-extern char str_TtBSBehaviorGraphSwapGenerator_generate[];
-extern char str_Et[];
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* existing, void* slot);
@@ -351,7 +349,7 @@ struct GraphState
 
 void BSBehaviorGraphSwapGenerator_generate(Generator* generator, void* unused, void** sourceSlot, GraphState** graphSlot)
 {
-    profilePush(str_TtBSBehaviorGraphSwapGenerator_generate);
+    profilePush("TtBSBehaviorGraphSwapGenerator::generate");
 
     if (generator->unk90 != 0)
     {
@@ -377,7 +375,7 @@ void BSBehaviorGraphSwapGenerator_generate(Generator* generator, void* unused, v
         }
     }
 
-    profilePush(str_Et);
+    profilePush("Et");
 }
 
 // @f4 0x1418a4b30  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:138

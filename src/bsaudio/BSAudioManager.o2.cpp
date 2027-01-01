@@ -2014,10 +2014,7 @@ struct Object2
 
 extern Object2 BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty[];
 extern uint64_t atexit_BSFixedString_QEmptyString_empty;
-extern char str_UNKNOWN[];
-extern char str_AudioLoadTask_s[];
 
 void BSFixedString_ctor_char(void* object, const char* text);
 void atexit_atonexit(void* arg);
@@ -2032,16 +2029,16 @@ bool AudioLoadTask::GetDescription(char* apDescription, uint32_t aiSize)
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
         name = BSFixedString_QString(&BSFixedString_QEmptyString_empty);
     }
     else
     {
-        name = str_UNKNOWN;
+        name = "UNKNOWN";
     }
-    FormatTextBuffer(apDescription, aiSize, str_AudioLoadTask_s, name);
+    FormatTextBuffer(apDescription, aiSize, "AudioLoadTask '%s'", name);
     return false;
 }
 }   // namespace ns_AudioLoadTask_GetDescription
@@ -3635,7 +3632,6 @@ void Unknown::BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_Notify(const U
 // @f4 0x141ae5c60  bsaudio/BSGameSound.h:144
 namespace ns_BSGameSound_QDebugIdentifier {
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3646,7 +3642,7 @@ void* BSGameSound_QDebugIdentifier()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;

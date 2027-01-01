@@ -14,9 +14,7 @@ void AppendKV(Container* apContainer, const void* apKey, const void* apValue);
 extern const void* bnet_UgcChunkUploadRequest_ENDPOINT;
 extern const char str_X_Ugc_Content_Id[];
 extern const char str_d_3[];
-extern const char str_X_Ugc_Part_Num[];
 extern const char str_llu[];
-extern const char str_X_Upload_Id[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
 
 namespace bnet
@@ -115,9 +113,9 @@ bnet::UgcChunkUploadRequest::UgcChunkUploadRequest(const void* apBody, const voi
 
     StackString uploadId;
     bnet_impl_detail_FixedString_format_wchar_t_4048(&uploadId, str_d_3, auiUploadId);
-    LocalAppendKV(reinterpret_cast<LocalContainer*>(this), str_X_Ugc_Part_Num, &uploadId);
+    LocalAppendKV(reinterpret_cast<LocalContainer*>(this), L"X-Ugc-Part-Num", &uploadId);
 
     StackString chunkIndex;
     bnet_impl_detail_FixedString_format_wchar_t_4048(&chunkIndex, str_llu, auiChunkIndex);
-    AppendKV(reinterpret_cast<Container*>(this), str_X_Upload_Id, &chunkIndex);
+    AppendKV(reinterpret_cast<Container*>(this), L"X-Upload-Id", &chunkIndex);
 }

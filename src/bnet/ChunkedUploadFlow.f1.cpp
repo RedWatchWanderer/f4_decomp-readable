@@ -816,7 +816,6 @@ unsigned long long ChunkedUploadFlow::InternalUploadNextChunk() {
 
 // @f4 0x142617be0
 namespace ns_bnet_ChunkedUploadFlow_OnChunkUploaded {
-extern const char str_08x_08x_08x_08x_08x_08x_08x_08x[];
 extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 namespace bnet_std {
@@ -1106,7 +1105,7 @@ void ChunkedUploadFlow::OnChunkUploaded(unsigned __int64,
   unsigned words[8];
   Sha256_Final(&hash, words);
   DigestText digest;
-  bnet_impl_detail_FixedString_format_65_1(&digest, str_08x_08x_08x_08x_08x_08x_08x_08x, words[7], words[6], words[5], words[4],
+  bnet_impl_detail_FixedString_format_65_1(&digest, "%08x%08x%08x%08x%08x%08x%08x%08x", words[7], words[6], words[5], words[4],
                 words[3], words[2], words[1], words[0]);
   char *hex = digest.data();
   size_t count = digest.length / 2;

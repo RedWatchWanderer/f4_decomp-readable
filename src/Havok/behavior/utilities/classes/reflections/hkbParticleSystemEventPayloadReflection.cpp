@@ -188,8 +188,6 @@ extern void (*hkbParticleSystemEventPayloadTypeInfo_m_finishLoadedObjectFunction
 extern void (*hkbParticleSystemEventPayloadTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbParticleSystemEventPayloadTypeInfo_m_vtable;
 extern unsigned __int64 hkbParticleSystemEventPayloadTypeInfo_m_size;
-extern char str_hkbParticleSystemEventPayload[];
-extern char str_hkbParticleSystemEventPayload_2[];
 void* getVtablehkbParticleSystemEventPayload();
 void finishLoadedObjecthkbParticleSystemEventPayload();
 void cleanupLoadedObjecthkbParticleSystemEventPayload();
@@ -197,8 +195,8 @@ void cleanupLoadedObjecthkbParticleSystemEventPayload();
 void init_hkbParticleSystemEventPayloadTypeInfo()
 {
 	void* pResult = getVtablehkbParticleSystemEventPayload();
-	hkbParticleSystemEventPayloadTypeInfo = str_hkbParticleSystemEventPayload;
-	hkbParticleSystemEventPayloadTypeInfo_m_scopedName = str_hkbParticleSystemEventPayload_2;
+	hkbParticleSystemEventPayloadTypeInfo = "hkbParticleSystemEventPayload";
+	hkbParticleSystemEventPayloadTypeInfo_m_scopedName = "!hkbParticleSystemEventPayload";
 	hkbParticleSystemEventPayloadTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbParticleSystemEventPayload;
 	hkbParticleSystemEventPayloadTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbParticleSystemEventPayload;
 	hkbParticleSystemEventPayloadTypeInfo_m_vtable = pResult;

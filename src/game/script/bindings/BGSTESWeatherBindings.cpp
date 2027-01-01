@@ -2249,7 +2249,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESWeatherBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESWeatherBindings
 
 // @f4 0x142add390  bsscript/bsscriptconstants.h:42
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESWeatherBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2257,7 +2256,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWeatherBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESWeatherBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESWeatherBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESWeatherBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWeatherBindings);
 }
 
@@ -2300,13 +2299,12 @@ extern "C" int atexit_atonexit(void (__cdecl* function)());
 extern "C" void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWeatherBindings();
 
 extern char sUngroupedPropertyGroupNameC_BGSTESWeatherBindings;
-extern const char str_empty[];
 
 // Initializes the global fixed string at sUngroupedPropertyGroupNameC_BGSTESWeatherBindings from an empty literal and
 // registers the object's destructor to run at shutdown.
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWeatherBindings()
 {
-    BSFixedString_ctor_char(&sUngroupedPropertyGroupNameC_BGSTESWeatherBindings, str_empty);
+    BSFixedString_ctor_char(&sUngroupedPropertyGroupNameC_BGSTESWeatherBindings, "");
     atexit_atonexit(&atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWeatherBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWeatherBindings

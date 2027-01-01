@@ -1288,7 +1288,6 @@ bool CombatEventHandler::ValidRadiationDamageTarget(uint64_t ahTarget)
 
 // @f4 0x1412ec210  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:2098
 namespace ns_GameScript_CombatEventHandler_DumpEventInformationToLog {
-extern unsigned char str_s_7[];
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_58947988_vftable[];
 void BSSpinLock_Lock(__int64, int);
 void BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(__int64, __int64, __int64);
@@ -1357,7 +1356,7 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
     item172 = (__int64)&locals.item17;
     locals.item25 = 0;
     locals.item26 = (unsigned int)0;
-    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(item172, (__int64)str_s_7, apLinePrefix);
+    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(item172, (__int64)"%s\t", apLinePrefix);
     value5 = apLinePrefix;
     value6 = (__int64)(&((BSScript::IVirtualMachine *)aVM)->GetErrorLogger());
     value7 = (__int64)&locals;
@@ -4024,7 +4023,6 @@ extern "C" uint64_t BSScript_Object_GetHandle(uint64_t handle);
 extern "C" int BSFixedString_QLength(void* obj);
 extern "C" bool BSScript_IsTypeOrParentType(void* obj, uint64_t handle);
 extern "C" void GameScript_OutputEventRegistrationToLog(void* self, const char* name, void* r8, void* r9, uint64_t stackArg);
-extern "C" const char str_hit[];
 
 struct BGSGameScriptCombatEventHandler_lambda_e7abf569_operator_call_Struct {
     void* unk00;
@@ -4040,7 +4038,7 @@ extern "C" int BGSGameScriptCombatEventHandler_lambda_e7abf569_operator_call(BGS
     if (handle != 0) {
         if (BSScript_Object_GetHandle(handle) == self->unk10) {
             if (BSFixedString_QLength(self->unk18) == 0 || BSScript_IsTypeOrParentType(self->unk18, *aspRegisteredObj)) {
-                GameScript_OutputEventRegistrationToLog(self->unk00, str_hit, self->unk08, aspRegisteredObj, self->unk20);
+                GameScript_OutputEventRegistrationToLog(self->unk00, "hit", self->unk08, aspRegisteredObj, self->unk20);
             }
         }
     }
@@ -4584,8 +4582,6 @@ struct NameBuffer {
 
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(void* out, const char* name, void* arg);
 BSFixedString& BSFixedString_operator_shl(BSFixedString* self, const char* rhs);
-extern char str_Object_with_save_ID_0x_016I64X_is_missin_4;
-extern char str_empty;
 
 BSFixedString& BGSGameScriptCombatEventHandler_lambda_06ae5809_operator_call(RefHandle* handle, BSFixedString* arsError)
 {
@@ -4595,9 +4591,9 @@ BSFixedString& BGSGameScriptCombatEventHandler_lambda_06ae5809_operator_call(Ref
 
     RefObject* object = handle->object;
     void* inner = object->vtable;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, &str_Object_with_save_ID_0x_016I64X_is_missin_4, inner);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, "Object with save ID 0x%016I64X is missing, discarding magic effect apply registrations", inner);
 
-    const char* str = &str_empty;
+    const char* str = "";
     if (sbuffer.name != 0)
         str = sbuffer.name;
     return BSFixedString_operator_shl(arsError, str);
@@ -4610,7 +4606,6 @@ extern "C" void* BSScript_Object_GetHandle(void* self);
 extern "C" int BSFixedString_QLength(void* self);
 extern "C" bool BSScript_IsTypeOrParentType(void* self, void* arg);
 extern "C" void GameScript_OutputEventRegistrationToLog(void* a, const char* name, void* c, void* d, void* e);
-extern "C" char str_magic_effect_apply[];
 
 struct Cls {
     void* unk00;
@@ -4627,7 +4622,7 @@ extern "C" int BGSGameScriptCombatEventHandler_lambda_0468405c_operator_call(Cls
         void* r = BSScript_Object_GetHandle(p);
         if (r == self->unk10) {
             if (!BSFixedString_QLength(self->unk18) || BSScript_IsTypeOrParentType(self->unk18, *aspRegisteredObj)) {
-                GameScript_OutputEventRegistrationToLog(self->unk00, str_magic_effect_apply, self->unk08, aspRegisteredObj, self->unk20);
+                GameScript_OutputEventRegistrationToLog(self->unk00, "magic effect apply", self->unk08, aspRegisteredObj, self->unk20);
             }
         }
     }
@@ -5277,8 +5272,6 @@ bool BGSGameScriptCombatEventHandler_lambda_85f69012_operator_call(Context* self
 
 // @f4 0x1412f04e0  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:1436
 extern "C" {
-    extern const char str_Object_with_save_ID_0x_016I64X_is_missin_5[];
-    extern const char str_empty[];
     void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(void* buf, const char* fmt, void* arg);
     void BSFixedString_operator_shl(void* dst, const char* s);
 }
@@ -5288,14 +5281,14 @@ struct FmtBuf {
     const char* ptr;
     uint32_t f408;
     FmtBuf() : ptr(0), f408(0) {}
-    const char* CStr() const { return ptr ? ptr : str_empty; }
+    const char* CStr() const { return ptr ? ptr : ""; }
 };
 
 // Formats the object tag string into a stack buffer and assigns the destination string.
 // src: reasoned name
 void FormatLabel(void*** a, void* dst) {
     FmtBuf b;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_Object_with_save_ID_0x_016I64X_is_missin_5, **a);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, "Object with save ID 0x%016I64X is missing, discarding radiation damage registrations", **a);
     BSFixedString_operator_shl(dst, b.CStr());
 }
 
@@ -5306,7 +5299,6 @@ uint64_t BSFixedString_QLength(uint64_t);
 uint64_t GameScript_OutputEventRegistrationToLog(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_IsTypeOrParentType(uint64_t, uint64_t);
 
-extern unsigned char str_radiation[];
 
 uint32_t BGSGameScriptCombatEventHandler_lambda_469a9070_operator_call(uint64_t self, uint64_t aspRegisteredObj)
 {
@@ -5325,7 +5317,7 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_469a9070_operator_call(uint64_t 
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x20);
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t callResult3 = GameScript_OutputEventRegistrationToLog(value8, reinterpret_cast<uintptr_t>(str_radiation), value7, aspRegisteredObj, value6);
+        const uint64_t callResult3 = GameScript_OutputEventRegistrationToLog(value8, reinterpret_cast<uintptr_t>("radiation"), value7, aspRegisteredObj, value6);
         return BSContainer::Continue;
     }
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(aspRegisteredObj);
@@ -5337,7 +5329,7 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_469a9070_operator_call(uint64_t 
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self);
-    GameScript_OutputEventRegistrationToLog(value11, reinterpret_cast<uintptr_t>(str_radiation), value10, aspRegisteredObj, value9);
+    GameScript_OutputEventRegistrationToLog(value11, reinterpret_cast<uintptr_t>("radiation"), value10, aspRegisteredObj, value9);
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_469a9070_operator_call
@@ -5651,7 +5643,6 @@ struct NamedObject
 
 extern "C" void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FixedString* apString, const char* apFormat, ...);
 extern "C" BSFixedString* BSFixedString_operator_shl(BSFixedString* apDest, const char* apString);
-extern "C" char str_empty[];
 
 // Formats "<name>Combat Events:" into the fixed buffer and assigns it to the
 // destination string.  src: reasoned name
@@ -5666,7 +5657,7 @@ BSFixedString* GetCombatEvents(NamedObject* self, BSFixedString* arMessage)
 
     const char* pText = buffer.m_pData;
     if (!pText)
-        pText = str_empty;
+        pText = "";
 
     return BSFixedString_operator_shl(arMessage, pText);
 }
@@ -5675,7 +5666,6 @@ BSFixedString* GetCombatEvents(NamedObject* self, BSFixedString* arMessage)
 // @f4 0x1412f0dd0  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:2113
 namespace ns_BGSGameScriptCombatEventHandler_lambda_3647a27c_operator_call {
 void BSTScatterTableBase_ForEachImpl_lambda_e7abf569(char*, void*, char*, char*);
-extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSGameScriptCombatEventHandler_lambda_3647a27c_operator_call(char* self, char* aHitTarget, char* aspList)
@@ -5693,7 +5683,7 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_3647a27c_operator_call(char* sel
         char* value2 = *reinterpret_cast<char**>(self);
         out1.f8 = aHitTarget;
         char* value3 = *reinterpret_cast<char**>((value2 + 0x40));
-        char* value4 = value3 != 0 ? value3 : str_empty;
+        char* value4 = value3 != 0 ? value3 : "";
         out1.f0 = value4;
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
         out1.f10 = value5;
@@ -5710,7 +5700,6 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_3647a27c_operator_call(char* sel
 // @f4 0x1412f0e70  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:2125
 namespace ns_BGSGameScriptCombatEventHandler_lambda_4c76fae2_operator_call {
 void BSTScatterTableBase_ForEachImpl_lambda_0468405c(char*, void*, char*, char*);
-extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSGameScriptCombatEventHandler_lambda_4c76fae2_operator_call(char* self, char* aEffectTarget, char* aspList)
@@ -5728,7 +5717,7 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_4c76fae2_operator_call(char* sel
         char* value2 = *reinterpret_cast<char**>(self);
         out1.f8 = aEffectTarget;
         char* value3 = *reinterpret_cast<char**>((value2 + 0x40));
-        char* value4 = value3 != 0 ? value3 : str_empty;
+        char* value4 = value3 != 0 ? value3 : "";
         out1.f0 = value4;
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
         out1.f10 = value5;
@@ -5783,7 +5772,6 @@ struct StackObj20
     void* m20; // +0x20
 };
 
-extern unsigned char str_empty[];
 void BSTScatterTableBase_ForEachImpl_lambda_469a9070(void*, void*, void*, void*);
 
 int BGSGameScriptCombatEventHandler_lambda_37f4ed17_operator_call(Object2* apArg1, void* aDamageTarget, Object* aspList)
@@ -5796,7 +5784,7 @@ int BGSGameScriptCombatEventHandler_lambda_37f4ed17_operator_call(Object2* apArg
         Object3* value2 = apArg1->m0;
         tmp.m8 = aDamageTarget;
         void* value3 = value2->m40;
-        tmp.m0 = (value2->m40 != 0 ? (void*)(value2->m40) : (void*)(str_empty));
+        tmp.m0 = (value2->m40 != 0 ? (void*)(value2->m40) : (void*)(""));
         tmp.m10 = apArg1->m8;
         tmp.m18 = apArg1->m10;
         tmp.m20 = apArg1->m18;
@@ -9750,7 +9738,6 @@ template <class K, class V, class S>
 struct BSTScatterTableEntry { K key; V value; BSTScatterTableEntry* next; };
 
 extern "C" {
-    extern char str_magic_effect_apply[];
     extern void* const BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable[];
     uint64_t BSScript_Object_GetHandle(void* obj);
     uint32_t BSFixedString_QLength(void* str);
@@ -9833,7 +9820,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_0468405c(TableLocal const* tbl, Func
                 if (p->key.ptr != 0 && BSScript_Object_GetHandle(p->key.ptr) == aFunctor.handle) {
                     if (BSFixedString_QLength(aFunctor.name) == 0 || BSScript_IsTypeOrParentType(aFunctor.name, p->key.ptr)) {
                         CombineLocal blk;
-                        blk.global = str_magic_effect_apply;
+                        blk.global = "magic effect apply";
                         blk.f00 = aFunctor.f00;
                         blk.entry = p;
                         blk.f08 = aFunctor.f08;
@@ -9910,9 +9897,6 @@ void BSTScatterTableBase_ForEachImpl_lambda_1de7aca9(Table* table, void* aFuncto
 
 // @f4 0x1412f74b0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_3647a27c {
-extern "C" {
-extern const unsigned char str_empty[];
-}
 
 struct AnimCallbackEntry;
 struct OuterFunctor;
@@ -10024,7 +10008,6 @@ void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_3647a27c(const OuterFu
 
 // @f4 0x1412f7590  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_37f4ed17 {
-extern "C" const char str_empty[];   // ""
 
 namespace GameScript
 {
@@ -10162,7 +10145,6 @@ void BSTScatterTableBase_ForEachImpl_lambda_37f4ed17(const RadiationRegistration
 
 // @f4 0x1412f7680  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4c76fae2 {
-extern "C" const char str_empty[];   // ""
 
 namespace GameScript
 {
@@ -11257,7 +11239,6 @@ template <class K, class V, class S>
 struct BSTScatterTableEntry { K key; V value; BSTScatterTableEntry* next; };
 
 extern "C" {
-    extern char str_hit[];
     extern void* const BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable[];
     uint64_t BSScript_Object_GetHandle(void* obj);
     uint32_t BSFixedString_QLength(void* str);
@@ -11340,7 +11321,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_e7abf569(TableLocal const* tbl, Func
                 if (p->key.ptr != 0 && BSScript_Object_GetHandle(p->key.ptr) == aFunctor.handle) {
                     if (BSFixedString_QLength(aFunctor.name) == 0 || BSScript_IsTypeOrParentType(aFunctor.name, p->key.ptr)) {
                         CombineLocal blk;
-                        blk.global = str_hit;
+                        blk.global = "hit";
                         blk.f00 = aFunctor.f00;
                         blk.entry = p;
                         blk.f08 = aFunctor.f08;
@@ -11445,7 +11426,6 @@ extern "C" {
 }
 
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable[];
-extern const char str_radiation[];
 
 namespace BSScript {
     class ErrorLogger {
@@ -11561,7 +11541,7 @@ void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_469a9070(const ConstSh
             if (BSFixedString_QLength(pCtx->pTypeName) == 0 || BSScript_IsTypeOrParentType(pCtx->pTypeName, it.pCur->pObject))
             {
                 void* pArg00 = pCtx->pArg00;
-                const char* pEventName = str_radiation;
+                const char* pEventName = "radiation";
                 void* pArg08 = pCtx->pArg08;
                 const ScatterEntry* pEntry = it.pCur;
                 IVirtualMachine* pHolder = pCtx->pLoggerHolder;
@@ -19478,8 +19458,6 @@ struct FormattedMessageBuffer {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char str_empty[];
-extern char str_Object_with_save_ID_0x_016I64X_is_missin_4[];
 
 void BSFixedString_ctor_char(BSFixedString* message, const char* text);
 void BSFixedString_operator_shl(BSFixedString* message, const char* text);
@@ -19490,7 +19468,7 @@ void* BSFixedString_operator_assign(void* name, BSFixedString* message);
 
 // Virtual slot 1: formats the message once and binds it when the name is still the default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
-    const char* text = str_empty;
+    const char* text = "";
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
         guard |= 1;
@@ -19502,7 +19480,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_GetErrorMsg(Cache
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_Object_with_save_ID_0x_016I64X_is_missin_4, **self->field_08);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Object with save ID 0x%016I64X is missing, discarding magic effect apply registrations", **self->field_08);
         if (buffer.formatted != 0) {
             text = buffer.formatted;
         }
@@ -19533,8 +19511,6 @@ struct FormattedMessageBuffer {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char str_empty[];
-extern char str_Object_with_save_ID_0x_016I64X_is_missin_3[];
 
 void BSFixedString_ctor_char(BSFixedString* message, const char* text);
 void BSFixedString_operator_shl(BSFixedString* message, const char* text);
@@ -19545,7 +19521,7 @@ void* BSFixedString_operator_assign(void* name, BSFixedString* message);
 
 // Virtual slot 1: formats the message once and binds it when the name is still the default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
-    const char* text = str_empty;
+    const char* text = "";
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
         guard |= 1;
@@ -19557,7 +19533,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_GetErrorMsg(Cache
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_Object_with_save_ID_0x_016I64X_is_missin_3, **self->field_08);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Object with save ID 0x%016I64X is missing, discarding hit registrations", **self->field_08);
         if (buffer.formatted != 0) {
             text = buffer.formatted;
         }
@@ -19571,7 +19547,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_GetErrorMsg(Cache
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -19584,7 +19559,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -19698,9 +19673,7 @@ struct FormatBuffer {
 extern "C" {
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
     extern BSFixedString BSFixedString_QEmptyString_empty;
-    extern const char str_empty[];
     __declspec(nothrow) void atexit_BSFixedString_QEmptyString_empty_address();
-    extern const char str_Object_with_save_ID_0x_016I64X_is_missin_5[];
     __declspec(nothrow) void atexit_atonexit(void (*fn)());
     __declspec(nothrow) void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* buffer, const char* format, uint64_t arg);
     __declspec(nothrow) BSFixedString& BSFixedString_operator_assign(BSFixedString& dst, const BSFixedString& src);
@@ -19708,7 +19681,7 @@ extern "C" {
 
 __declspec(nothrow) BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_GetErrorMsg(CachedErrorMessageImpl* self, BSFixedString& arMessage)
 {
-    const char* fallback = str_empty;
+    const char* fallback = "";
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if (!(guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard = guard | 1;
@@ -19717,7 +19690,7 @@ __declspec(nothrow) BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lamb
     }
     if (self->message.value == BSFixedString_QEmptyString_empty.value) {
         FormatBuffer buf;
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buf, str_Object_with_save_ID_0x_016I64X_is_missin_5, (uint64_t)self->callback->vtbl->first);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buf, "Object with save ID 0x%016I64X is missing, discarding radiation damage registrations", (uint64_t)self->callback->vtbl->first);
         self->message = buf.result ? buf.result : fallback;
     }
     return BSFixedString_operator_assign(arMessage, self->message);

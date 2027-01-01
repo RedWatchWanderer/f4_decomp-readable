@@ -124,7 +124,6 @@ public:
 extern __declspec(thread) unsigned int etMemContextS;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 
 // src: PC_PDB_2019 0x14015fda0
 void TESModel::InitializeDataComponent()
@@ -136,7 +135,7 @@ void TESModel::InitializeDataComponent()
     if (!(flags & 1))
     {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
 
@@ -413,7 +412,6 @@ struct TESForm {
 };
 
 
-extern uint8_t str_empty;
 extern uint8_t TESModel_RTTI_Type_Descriptor[];
 extern uint8_t TESForm_RTTI_Type_Descriptor[];
 extern uint8_t TESObjectREFR_RTTI_Type_Descriptor[];
@@ -436,12 +434,12 @@ const char* TESModel_GetModel_TESForm(TESForm* apObj)
                 {
                     return TESNPC_GetModel(apObj, 0);
                 }
-                return reinterpret_cast<const char*>(&str_empty);
+                return "";
             }
         }
         return target->GetName();
     }
-    return reinterpret_cast<const char*>(&str_empty);
+    return "";
 }
 }   // namespace ns_TESModel_GetModel_TESForm
 

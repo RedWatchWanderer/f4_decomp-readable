@@ -1033,9 +1033,6 @@ bool Node::checkForNonManifoldGeometry()
 }   // namespace ns_hkGeometryUtils_Node_checkForNonManifoldGeometry
 
 // @f4 0x1418351b0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:250
-extern uint8_t str_empty_2[];
-extern uint8_t str_empty_14[];
-extern uint8_t str_and[];
 extern void hkError_messageWarning(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkErrStream_ctor(uint64_t, uint64_t, uint64_t);
 extern void hkErrStream_dtor(uint64_t);
@@ -1056,13 +1053,13 @@ void hkGeometryUtils_Node_warnAboutInconsistentWinding(uint32_t *self,int e)
     value1 = *(uint32_t **)(value3 + 6);
     value2 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("Edge ("));
     value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(*value3));
-    value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(str_empty_14));
+    value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(","));
     value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(*self));
     value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(") has inconsistent winding in triangles "));
     value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(*value1));
-    value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(str_and));
+    value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)("and"));
     value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1[1]));
-    hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(str_empty_2));
+    hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)("."));
     hkError_messageWarning((uint64_t)(0xabba1daf), (uint64_t)(buffer208), (uint64_t)("Misc\\hkGeometryUtils.cpp"), (uint64_t)(0xfe));
     hkErrStream_dtor((uint64_t)(buffer228));
   }

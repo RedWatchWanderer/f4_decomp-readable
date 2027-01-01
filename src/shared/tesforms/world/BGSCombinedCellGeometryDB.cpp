@@ -6175,7 +6175,6 @@ PsgBatchIter::PsgBatchIter(const Pair* aCellKey, void* apTr, void* apCursor)
 // @f4 0x140364580  bsmain/BSTextureDB.h:47
 namespace ns_BSTextureDB_TextureIDs_ctor {
 extern "C" void BSResource_ID_ctor_char_BSResourceID(void* self, const char* str);
-extern "C" char str_empty;
 
 struct TextureIDs {
     uint8_t unk00[0xc];
@@ -6189,7 +6188,7 @@ extern "C" TextureIDs* BSTextureDB_TextureIDs_ctor(TextureIDs* self)
     BSResource_ID_ctor_char_BSResourceID(self, ".dds");
     BSResource_ID_ctor_char_BSResourceID(self->unk0c, ".ddx");
     BSResource_ID_ctor_char_BSResourceID(self->unk18, ".btx");
-    BSResource_ID_ctor_char_BSResourceID(self->unk24, &str_empty);
+    BSResource_ID_ctor_char_BSResourceID(self->unk24, "");
     return self;
 }
 }   // namespace ns_BSTextureDB_TextureIDs_ctor
@@ -13591,7 +13590,6 @@ struct TESDataHandler
 };
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern const char str_empty_3[]; // path separator
 
 int BSsprintf_char_uint64(char* buffer, size_t bufferSize, const char* format, ...);
 
@@ -13755,7 +13753,7 @@ void PrecombinedCell::BGSCombinedCellGeometryDB_LoadTask_DoRequestHandles()
         TESFile* file = dataHandler->GetFile(formID);
         if (file)
         {
-            strcat_s(ppath, sizeof(ppath), str_empty_3);
+            strcat_s(ppath, sizeof(ppath), "\\");
             strcat_s(ppath, sizeof(ppath), file->fileName);
         }
     }
@@ -16796,7 +16794,6 @@ public:
 extern volatile long BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_initBarrier;
 extern unsigned BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_local_static_guard;
 extern BSTextureDB::TextureIDs BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_instance;
-extern const char str_empty[];
 extern void atexit_BSTSingletonImplicit_instance_BSTextureDB();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" int atexit(void (*)());
@@ -16832,7 +16829,7 @@ BSTextureDB::TextureIDs& BSTSingletonImplicit<BSTextureDB::TextureIDs>::QInstanc
         new (&ids.dds) BSResource::ID(".dds");
         new (&ids.ddx) BSResource::ID(".ddx");
         new (&ids.btx) BSResource::ID(".btx");
-        new (&ids.empty) BSResource::ID(str_empty);
+        new (&ids.empty) BSResource::ID("");
         atexit(atexit_BSTSingletonImplicit_instance_BSTextureDB);
     }
 

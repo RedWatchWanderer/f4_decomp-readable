@@ -2695,18 +2695,15 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Mu
 // @f4 0x142404890  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouchinputmode.cpp:38
 extern "C" void Scaleform_GFx_AS3_Class_ctor(void* self);
 extern "C" void* Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_vftable;
-extern "C" const char str_gesture[];
-extern "C" const char str_none[];
-extern "C" const char str_touchPoint[];
 
 extern "C" void* Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_ctor(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     Scaleform_GFx_AS3_Class_ctor(self);
     *reinterpret_cast<void**>(p) = &Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_vftable;
-    *reinterpret_cast<const char**>(p + 0x50) = str_gesture;
-    *reinterpret_cast<const char**>(p + 0x58) = str_none;
-    *reinterpret_cast<const char**>(p + 0x60) = str_touchPoint;
+    *reinterpret_cast<const char**>(p + 0x50) = "gesture";
+    *reinterpret_cast<const char**>(p + 0x58) = "none";
+    *reinterpret_cast<const char**>(p + 0x60) = "touchPoint";
     return self;
 }
 
@@ -4279,7 +4276,6 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_MakeObject
 
 // @f4 0x142405980  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:110
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsGet_AS3_Obj_Ui_All {
-extern char str_The_method_instance_ContextMenu_builtInI[];
 
 struct Dummy
 {
@@ -4316,7 +4312,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(Holder* holder, Dummy* result, 
 void* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsGet_AS3_Obj_Ui_All(Menu* self, void* out)
 {
     *(void**)out = 0;
-    self->movie->holder->target->Output(2, str_The_method_instance_ContextMenu_builtInI);
+    self->movie->holder->target->Output(2, "The method instance::ContextMenu::builtInItemsGet() is not implemented\n");
     Dummy result;
     Scaleform_GFx_AS3_VM_constructBuiltinObject(self->movie->holder, &result, out, "flash.ui.ContextMenuBuiltInItems", 0, 0);
     return out;
@@ -4325,7 +4321,6 @@ void* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsGet_AS3_Obj_Ui_A
 
 // @f4 0x142405a00  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:64
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsGet_SPtr {
-extern char str_The_method_instance_ContextMenu_builtInI[];
 
 struct Dummy
 {
@@ -4362,7 +4357,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(Holder* holder, Dummy* result, 
 
 void ContextMenu::builtInItemsGet(void* out)
 {
-    pTraits->holder->target->Output(2, str_The_method_instance_ContextMenu_builtInI);
+    pTraits->holder->target->Output(2, "The method instance::ContextMenu::builtInItemsGet() is not implemented\n");
     Dummy result;
     Scaleform_GFx_AS3_VM_constructBuiltinObject(pTraits->holder, &result, out, "flash.ui.ContextMenuBuiltInItems", 0, 0);
 }
@@ -4380,11 +4375,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime;
     void builtInItemsSet() const;
 };
-extern const char str_The_method_instance_ContextMenu_builtInI_2[];
 
 void ContextMenu::builtInItemsSet() const
 {
-    runtime->services->log->Output(2, str_The_method_instance_ContextMenu_builtInI_2);
+    runtime->services->log->Output(2, "The method instance::ContextMenu::builtInItemsSet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsSet
 
@@ -4416,11 +4410,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime;
     void clone() const;
 };
-extern const char str_The_method_instance_ContextMenu_clone_is[];
 
 void ContextMenu::clone() const
 {
-    runtime->services->log->Output(2, str_The_method_instance_ContextMenu_clone_is);
+    runtime->services->log->Output(2, "The method instance::ContextMenu::clone() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_clone
 
@@ -4563,7 +4556,6 @@ struct FlashUI
 Object4* Scaleform_GFx_AS3_VM_MakeArray(void*, void*);
 void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-extern char str_The_method_instance_ContextMenu_customIt[];
 
 void ContextMenu::customItemsGet(Object3* apArg2)
 {
@@ -4605,7 +4597,7 @@ void ContextMenu::customItemsGet(Object3* apArg2)
         apArg2->m0 = (Array*)value9;
         value10 = value9;
     }
-    m28->m80->UI->Output(2, str_The_method_instance_ContextMenu_customIt);
+    m28->m80->UI->Output(2, "The method instance::ContextMenu::customItemsGet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr
 
@@ -4621,11 +4613,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime;
     void customItemsSet() const;
 };
-extern const char str_The_method_instance_ContextMenu_customIt_2[];
 
 void ContextMenu::customItemsSet() const
 {
-    runtime->services->log->Output(2, str_The_method_instance_ContextMenu_customIt_2);
+    runtime->services->log->Output(2, "The method instance::ContextMenu::customItemsSet() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsSet
 
@@ -4906,11 +4897,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime;
     void hideBuiltInItems() const;
 };
-extern const char str_The_method_instance_ContextMenu_hideBuil[];
 
 void ContextMenu::hideBuiltInItems() const
 {
-    runtime->services->log->Output(2, str_The_method_instance_ContextMenu_hideBuil);
+    runtime->services->log->Output(2, "The method instance::ContextMenu::hideBuiltInItems() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_hideBuiltInItems
 
@@ -5068,7 +5058,6 @@ struct Watched {
 extern "C" void** Scaleform_GFx_StateBag_GetLogState(void* self, void** result);
 extern "C" void Scaleform_RefCountImpl_Release(void* object);
 extern "C" void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptWarning(void* object, const char* name);
-extern "C" char str_No_user_event_handler_interface_is_insta[];
 
 // Reports an unavailable watched object, or records the failure when no handler
 // is installed.  src: reasoned name
@@ -5095,7 +5084,7 @@ void Mouse::show()
 
     if (found != NULL) {
         void** ref2 = Scaleform_GFx_StateBag_GetLogState(watched->registry, &slot);
-        Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptWarning((char*)*ref2 + 0x18, str_No_user_event_handler_interface_is_insta);
+        Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptWarning((char*)*ref2 + 0x18, "No user event handler interface is installed; Mouse.hide failed.");
         if (slot != NULL)
             Scaleform_RefCountImpl_Release(slot);
     }

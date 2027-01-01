@@ -556,7 +556,6 @@ void CombatTunnelPathController::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) c
 
 // @f4 0x1409ba210  game/ai/combat/CombatTunnelPath.cpp:331
 extern uint32_t CombatTunnelPathController_GetClassType_local_static_guard;
-extern const char str_CombatTunnelPathController[];
 extern uint32_t CombatTunnelPathController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -564,7 +563,7 @@ uint32_t CombatTunnelPathController_GetObjectType()
 {
     if ((CombatTunnelPathController_GetClassType_local_static_guard & 1) == 0) {
         CombatTunnelPathController_GetClassType_local_static_guard |= 1;
-        CombatTunnelPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTunnelPathController);
+        CombatTunnelPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatTunnelPathController");
     }
     return CombatTunnelPathController_GetClassType_uiclassType;
 }
@@ -2057,7 +2056,6 @@ uint32_t CombatPathTeleportEvent_GetClassType()
 // @f4 0x1409bbb30  game/ai/combat/CombatTunnelPath.h:78
 namespace ns_CombatTunnelPathController_GetClassType {
 extern uint32_t CombatTunnelPathController_GetClassType_local_static_guard;
-extern const char str_CombatTunnelPathController[];
 extern uint32_t CombatTunnelPathController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -2065,7 +2063,7 @@ uint32_t CombatTunnelPathController_GetClassType()
 {
     if ((CombatTunnelPathController_GetClassType_local_static_guard & 1) == 0) {
         CombatTunnelPathController_GetClassType_local_static_guard |= 1;
-        CombatTunnelPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTunnelPathController);
+        CombatTunnelPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatTunnelPathController");
     }
     return CombatTunnelPathController_GetClassType_uiclassType;
 }
@@ -2355,7 +2353,6 @@ void init_CombatEventT_CombatPathTeleportEvent_uiEventID_CombatTunnelPath()
 
 // @f4 0x142a735e0  game/ai/combat/CombatTunnelPath.cpp:45
 namespace ns_init_CombatTunnelPathRestrictTimerKey {
-extern char str_CombatTunnelPathRestrictTimer;
 
 extern KeyObject CombatTunnelPathRestrictTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -2369,7 +2366,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatTunnelPathRestrictTimerKey() {
-    CombatBlackboardMemberBase_ctor(&CombatTunnelPathRestrictTimerKey, &str_CombatTunnelPathRestrictTimer);
+    CombatBlackboardMemberBase_ctor(&CombatTunnelPathRestrictTimerKey, "CombatTunnelPathRestrictTimer");
     CombatTunnelPathRestrictTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;

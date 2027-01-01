@@ -250,10 +250,6 @@ struct hknpHybridBroadPhaseTaskContext
 
 extern int hkMonitorStream_m_instance;
 extern int hkThreadNumber;
-extern unsigned char str_Et[];
-extern unsigned char str_TtPhysics[];
-extern unsigned char str_TtCollide[];
-extern unsigned char str_TtBroadPhase[];
 extern void* imp_TlsGetValue[];
 void* hknpBodyManager_prefetchActiveBodies(void*);
 void* hknpHybridBroadPhase_updateDirtyBodies(void*, void*);
@@ -267,14 +263,14 @@ void hknpHBPUpdateDirtyBodiesTask_process(hknpHBPUpdateDirtyBodiesTask* apArg1)
         if (result2->m8 < result2->m18)
         {
             Object2* value3 = result2->m8;
-            result2->m8->m0 = (const char*)str_TtPhysics;
+            result2->m8->m0 = "TtPhysics";
             value3->m8 = (int)__rdtsc();
             result2->m8 = (Object2*)&value3->m10;
         }
         if (result2->m8 < result2->m18)
         {
             Object2* value4 = result2->m8;
-            result2->m8->m0 = (const char*)str_TtCollide;
+            result2->m8->m0 = "TtCollide";
             value4->m8 = (int)__rdtsc();
             result2->m8 = (Object2*)&value4->m10;
         }
@@ -282,7 +278,7 @@ void hknpHBPUpdateDirtyBodiesTask_process(hknpHBPUpdateDirtyBodiesTask* apArg1)
     if (result2->m8 < result2->m18)
     {
         Object2* value5 = result2->m8;
-        result2->m8->m0 = (const char*)str_TtBroadPhase;
+        result2->m8->m0 = "TtBroadPhase";
         value5->m8 = (int)__rdtsc();
         result2->m8 = (Object2*)&value5->m10;
     }
@@ -293,7 +289,7 @@ void hknpHBPUpdateDirtyBodiesTask_process(hknpHBPUpdateDirtyBodiesTask* apArg1)
     if (cur < end)
     {
         Object2* value8 = cur;
-        result2->m8->m0 = (const char*)str_Et;
+        result2->m8->m0 = "Et";
         value8->m8 = (int)__rdtsc();
         result2->m8 = (Object2*)&value8->m10;
     }
@@ -302,14 +298,14 @@ void hknpHBPUpdateDirtyBodiesTask_process(hknpHBPUpdateDirtyBodiesTask* apArg1)
         if (result2->m8 < end)
         {
             Object2* value11 = result2->m8;
-            result2->m8->m0 = (const char*)str_Et;
+            result2->m8->m0 = "Et";
             value11->m8 = (int)__rdtsc();
             result2->m8 = (Object2*)&value11->m10;
         }
         if (result2->m8 < result2->m18)
         {
             Object2* value12 = result2->m8;
-            result2->m8->m0 = (const char*)str_Et;
+            result2->m8->m0 = "Et";
             value12->m8 = (int)__rdtsc();
             result2->m8 = (Object2*)&value12->m10;
         }
@@ -341,10 +337,6 @@ struct Object2
 
 extern int hkMonitorStream_m_instance;
 extern int hkThreadNumber;
-extern unsigned char str_Et[];
-extern unsigned char str_TtPhysics[];
-extern unsigned char str_TtCollide[];
-extern unsigned char str_TtBroadPhase[];
 extern void* (*imp_TlsGetValue)(int);
 void hknpHybridBroadPhase_updateVolatileTree(void*, void*, int64_t);
 void hknpHybridBroadPhase_updateNonVolatileTree(void*, void*, int64_t, int);
@@ -360,14 +352,14 @@ void hknpHBPUpdateTreeTask::process()
         cur = result2->m8;
         if (cur < result2->m18)
         {
-            cur->m0 = str_TtPhysics;
+            cur->m0 = "TtPhysics";
             cur->m8 = (int)__rdtsc();
             result2->m8 = (Object2*)((uint8_t*)cur + 0x10);
         }
         cur = result2->m8;
         if (cur < result2->m18)
         {
-            cur->m0 = str_TtCollide;
+            cur->m0 = "TtCollide";
             cur->m8 = (int)__rdtsc();
             result2->m8 = (Object2*)((uint8_t*)cur + 0x10);
         }
@@ -375,7 +367,7 @@ void hknpHBPUpdateTreeTask::process()
     cur = result2->m8;
     if (cur < result2->m18)
     {
-        cur->m0 = str_TtBroadPhase;
+        cur->m0 = "TtBroadPhase";
         cur->m8 = (int)__rdtsc();
         result2->m8 = (Object2*)((uint8_t*)cur + 0x10);
     }
@@ -401,7 +393,7 @@ void hknpHBPUpdateTreeTask::process()
     void* limit = result2->m18;
     if (cur < limit)
     {
-        cur->m0 = str_Et;
+        cur->m0 = "Et";
         cur->m8 = (int)__rdtsc();
         result2->m8 = (Object2*)((uint8_t*)cur + 0x10);
     }
@@ -410,14 +402,14 @@ void hknpHBPUpdateTreeTask::process()
         cur = result2->m8;
         if (cur < limit)
         {
-            cur->m0 = str_Et;
+            cur->m0 = "Et";
             cur->m8 = (int)__rdtsc();
             result2->m8 = (Object2*)((uint8_t*)cur + 0x10);
         }
         cur = result2->m8;
         if (cur < result2->m18)
         {
-            cur->m0 = str_Et;
+            cur->m0 = "Et";
             cur->m8 = (int)__rdtsc();
             result2->m8 = (Object2*)((uint8_t*)cur + 0x10);
         }
@@ -427,7 +419,6 @@ void hknpHBPUpdateTreeTask::process()
 
 // @f4 0x14191b820  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:133
 namespace ns_hknpHBPTreeVsTreeTask_process {
-extern const char str_Et[];  // src: STRING "Et"
 
 struct hkMonitorStream  // src: PDB 1.10.155
 {
@@ -640,7 +631,7 @@ void hknpHBPTreeVsTreeTask::process()  // src: PC_PDB_2019 0x14191b820
         {
             hkMonitorStream::TimerCommand* h =
                 reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = str_Et;
+            h->m_commandAndMonitor = "Et";
             h->setTime();
             mStream.setEnd(reinterpret_cast<char*>(h + 1));
         }
@@ -651,7 +642,7 @@ void hknpHBPTreeVsTreeTask::process()  // src: PC_PDB_2019 0x14191b820
     {
         hkMonitorStream::TimerCommand* h =
             reinterpret_cast<hkMonitorStream::TimerCommand*>(end);
-        h->m_commandAndMonitor = str_Et;
+        h->m_commandAndMonitor = "Et";
         h->setTime();
         mStream.setEnd(reinterpret_cast<char*>(h + 1));
     }
@@ -661,7 +652,7 @@ void hknpHBPTreeVsTreeTask::process()  // src: PC_PDB_2019 0x14191b820
         {
             hkMonitorStream::TimerCommand* h =
                 reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = str_Et;
+            h->m_commandAndMonitor = "Et";
             h->setTime();
             mStream.setEnd(reinterpret_cast<char*>(h + 1));
         }
@@ -669,7 +660,7 @@ void hknpHBPTreeVsTreeTask::process()  // src: PC_PDB_2019 0x14191b820
         {
             hkMonitorStream::TimerCommand* h =
                 reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = str_Et;
+            h->m_commandAndMonitor = "Et";
             h->setTime();
             mStream.setEnd(reinterpret_cast<char*>(h + 1));
         }
@@ -681,7 +672,6 @@ void hknpHBPTreeVsTreeTask::process()  // src: PC_PDB_2019 0x14191b820
 namespace ns_hknpHBPFinishUpdateTask_process {
 extern unsigned long hkThreadNumber;
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 struct TimerRecord {
   const char *name;
@@ -762,11 +752,11 @@ void hknpHBPFinishUpdateTask_process(hknpHBPFinishUpdateTask *task) {
   hknpBodyManager_updatePreviousAabbsOfActiveBodies(task->m_context->m_bodyManager);
   char *h = monitor->end;
   char *cap = monitor->limit;
-  monitor->timerAt(str_Et, h, cap);
-  monitor->timerAt(str_Et, monitor->end, cap);
+  monitor->timerAt("Et", h, cap);
+  monitor->timerAt("Et", monitor->end, cap);
   if (id > 0) {
-    monitor->timerAt(str_Et, monitor->end, cap);
-    monitor->timer(str_Et);
+    monitor->timerAt("Et", monitor->end, cap);
+    monitor->timer("Et");
   }
 }
 }   // namespace ns_hknpHBPFinishUpdateTask_process

@@ -651,7 +651,6 @@ void* InterfaceStrings_QGraphWidget()
 
 // @f4 0x14204b430  bsmenu/InterfaceStrings.cpp:58
 namespace ns_InterfaceStrings_QHUDCamData {
-extern const char str_HUDCamData[];     // "HUDCamData"
 extern unsigned char HUDCamDataStr[]; // the lazily constructed HUDCamData string
 extern unsigned S33_InterfaceStrings;        // one-bit initialization guard
 
@@ -668,7 +667,7 @@ extern "C" unsigned char* InterfaceStrings_QHUDCamData()
     if ((guard & 1) == 0)
     {
         S33_InterfaceStrings = guard | 1;
-        BSFixedString_ctor_char(HUDCamDataStr, str_HUDCamData);
+        BSFixedString_ctor_char(HUDCamDataStr, "HUDCamData");
         atexit_atonexit(atexit_InterfaceStrings_QHUDCamData_HUDCamDataStr);
     }
     return HUDCamDataStr;

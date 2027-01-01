@@ -88,8 +88,6 @@ extern void (*hkbAnimatedSkeletonGeneratorTypeInfo_m_finishLoadedObjectFunction)
 extern void (*hkbAnimatedSkeletonGeneratorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbAnimatedSkeletonGeneratorTypeInfo_m_vtable;
 extern unsigned __int64 hkbAnimatedSkeletonGeneratorTypeInfo_m_size;
-extern char str_hkbAnimatedSkeletonGenerator[];
-extern char str_hkbAnimatedSkeletonGenerator_2[];
 void* getVtablehkbAnimatedSkeletonGenerator();
 void finishLoadedObjecthkbAnimatedSkeletonGenerator();
 void cleanupLoadedObjecthkbAnimatedSkeletonGenerator();
@@ -97,8 +95,8 @@ void cleanupLoadedObjecthkbAnimatedSkeletonGenerator();
 void init_hkbAnimatedSkeletonGeneratorTypeInfo()
 {
 	void* pResult = getVtablehkbAnimatedSkeletonGenerator();
-	hkbAnimatedSkeletonGeneratorTypeInfo = str_hkbAnimatedSkeletonGenerator;
-	hkbAnimatedSkeletonGeneratorTypeInfo_m_scopedName = str_hkbAnimatedSkeletonGenerator_2;
+	hkbAnimatedSkeletonGeneratorTypeInfo = "hkbAnimatedSkeletonGenerator";
+	hkbAnimatedSkeletonGeneratorTypeInfo_m_scopedName = "!hkbAnimatedSkeletonGenerator";
 	hkbAnimatedSkeletonGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbAnimatedSkeletonGenerator;
 	hkbAnimatedSkeletonGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbAnimatedSkeletonGenerator;
 	hkbAnimatedSkeletonGeneratorTypeInfo_m_vtable = pResult;

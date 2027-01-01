@@ -41,7 +41,6 @@ class hkaDefaultAnimatedReferenceFrame : public hkaAnimatedReferenceFrame
 };
 
 extern int hkError_messageWarning(int, const char *, const char *, int);
-extern const char str_Extracting_turning_motion_on_an_animatio[], str_Motion_Default_hkaDefaultAnimatedReferen[], str_For_best_results_try_moving_the_animatio[];
 extern const hkQsTransformf hkQsTransformf_identityStorage_2;
 extern hkQsTransformf sampleReferenceFrame(float, const hkQsTransformf *, int, float);
 
@@ -114,21 +113,21 @@ hkaDefaultAnimatedReferenceFrame::hkaDefaultAnimatedReferenceFrame(const MotionE
             {
                 char assertBuf[512];
                 hkErrStream ostr(assertBuf, sizeof(assertBuf));
-                ostr << str_Extracting_turning_motion_on_an_animatio;
-                hkError_messageWarning(0xabba9245, assertBuf, str_Motion_Default_hkaDefaultAnimatedReferen, 89);
+                ostr << "Extracting turning motion on an animation works best when the start frame is vertically aligned with the origin.";
+                hkError_messageWarning(0xabba9245, assertBuf, "Motion\\Default\\hkaDefaultAnimatedReferenceFrame.cpp", 89);
             }
             {
                 char assertBuf[512];
                 hkErrStream ostr(assertBuf, sizeof(assertBuf));
                 ostr << "Some misalignment (" << forwardError.getReal() << ", " << rightError.getReal()
                      << ") found.";
-                hkError_messageWarning(0xabba9245, assertBuf, str_Motion_Default_hkaDefaultAnimatedReferen, 90);
+                hkError_messageWarning(0xabba9245, assertBuf, "Motion\\Default\\hkaDefaultAnimatedReferenceFrame.cpp", 90);
             }
             {
                 char assertBuf[512];
                 hkErrStream ostr(assertBuf, sizeof(assertBuf));
-                ostr << str_For_best_results_try_moving_the_animatio;
-                hkError_messageWarning(0xabba9245, assertBuf, str_Motion_Default_hkaDefaultAnimatedReferen, 91);
+                ostr << "For best results, try moving the animation to the origin in the Create Animations filter.";
+                hkError_messageWarning(0xabba9245, assertBuf, "Motion\\Default\\hkaDefaultAnimatedReferenceFrame.cpp", 91);
             }
         }
     }

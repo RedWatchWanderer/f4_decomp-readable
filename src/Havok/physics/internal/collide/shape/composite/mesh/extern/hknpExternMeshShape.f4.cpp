@@ -20,8 +20,6 @@
 namespace ns_hknpExternMeshShape_rebuild {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-extern const char str_Not_enough_bits_reserved_for_shape_keys[];
-extern const char str_Collide_Shape_Composite_Mesh_Extern_hknp[];
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
@@ -187,8 +185,8 @@ hkResult hknpExternMeshShape::rebuild(hkFlags<RebuildFlagsEnum, hkUint32> flags,
     {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << str_Not_enough_bits_reserved_for_shape_keys;
-        if (hkError::messageError(0xcccbf76d, assertBuf, str_Collide_Shape_Composite_Mesh_Extern_hknp, 94))
+        ostr << "Not enough bits reserved for shape keys. Make sure the mesh was created with enough triangles.";
+        if (hkError::messageError(0xcccbf76d, assertBuf, "Collide\\Shape\\Composite\\Mesh\\Extern\\hknpExternMeshShape.cpp", 94))
         {
             __debugbreak();
         }

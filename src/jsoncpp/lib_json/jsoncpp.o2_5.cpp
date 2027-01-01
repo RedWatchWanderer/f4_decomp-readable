@@ -80,9 +80,6 @@ uint64_t Json_Value_removeMember_basic_string(uint64_t arg1, uint64_t arg2, uint
 namespace ns_Json_Value_removeMember_jsoncpp {
 // 0x14149e550
 
-extern const char str_in_Json_Value_removeMember_requires_obje[];
-extern const wchar_t str_false_oss_str_c_str[];
-extern const wchar_t str_src_lib_json_jsoncpp_cpp[];
 
 namespace Json {
 class Value {
@@ -113,8 +110,8 @@ extern Json::Value* Json_Value_nullRef;
 Json::Value Json::Value::Json_Value_removeMember_jsoncpp(const char* key) {
     if (!(type == nullValue || type == objectValue)) {
         std::ostringstream oss;
-        oss << str_in_Json_Value_removeMember_requires_obje;
-        _wassert(str_false_oss_str_c_str, str_src_lib_json_jsoncpp_cpp, 0xda6);
+        oss << "in Json::Value::removeMember(): requires objectValue";
+        _wassert(L"false && oss.str().c_str()", L"src\\lib_json\\jsoncpp.cpp", 0xda6);
         std::abort();
     }
     if (type == nullValue) {

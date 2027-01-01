@@ -3595,12 +3595,11 @@ void BGSDefaultObject_ctor(void* object, const char* name, uint8_t count, void* 
 int atexit_atonexit(void* destructor);
 
 extern unsigned char EpicLootEpicKeyword[];
-extern unsigned char str_This_keyword_is_tagged_on_epic_mods_so_t[];
 extern unsigned char atexit_EpicLootEpicKeyword[];
 
 void init_EpicLootEpicKeyword()
 {
-    BGSDefaultObject_ctor(EpicLootEpicKeyword, "EpicLootEpicKeyword", 4, str_This_keyword_is_tagged_on_epic_mods_so_t);
+    BGSDefaultObject_ctor(EpicLootEpicKeyword, "EpicLootEpicKeyword", 4, "This keyword is tagged on epic mods so that they only show up on calced Epic Loot with a fEpicLootEpicKeywordChance % chance.");
     atexit_atonexit(atexit_EpicLootEpicKeyword);
 }
 }   // namespace ns_init_EpicLootEpicKeyword

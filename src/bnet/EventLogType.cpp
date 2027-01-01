@@ -4,18 +4,16 @@
 #include <algorithm>
 
 // @f4 0x142607960
-extern const char str_empty[];
-extern const char str_dev[];
 
 const char* bnet_EventLogType_EnvironmentEnumToString(uint32_t index)
 {
     switch (index)
     {
     case 0:
-        return str_dev;
+        return "dev";
     case 1:
         return "live";
     default:
-        return str_empty;
+        return "";
     }
 }

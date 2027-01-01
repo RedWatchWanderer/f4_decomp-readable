@@ -359,8 +359,6 @@ extern void (*hknpVehicleLinearCastWheelCollideTypeInfo_m_finishLoadedObjectFunc
 extern void (*hknpVehicleLinearCastWheelCollideTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpVehicleLinearCastWheelCollideTypeInfo_m_vtable;
 extern unsigned __int64 hknpVehicleLinearCastWheelCollideTypeInfo_m_size;
-extern char str_hknpVehicleLinearCastWheelCollide[];
-extern char str_hknpVehicleLinearCastWheelCollide_2[];
 void* getVtablehknpVehicleLinearCastWheelCollide();
 void finishLoadedObjecthknpVehicleLinearCastWheelCollide();
 void cleanupLoadedObjecthknpVehicleLinearCastWheelCollide();
@@ -368,8 +366,8 @@ void cleanupLoadedObjecthknpVehicleLinearCastWheelCollide();
 void init_hknpVehicleLinearCastWheelCollideTypeInfo()
 {
 	void* pResult = getVtablehknpVehicleLinearCastWheelCollide();
-	hknpVehicleLinearCastWheelCollideTypeInfo = str_hknpVehicleLinearCastWheelCollide;
-	hknpVehicleLinearCastWheelCollideTypeInfo_m_scopedName = str_hknpVehicleLinearCastWheelCollide_2;
+	hknpVehicleLinearCastWheelCollideTypeInfo = "hknpVehicleLinearCastWheelCollide";
+	hknpVehicleLinearCastWheelCollideTypeInfo_m_scopedName = "!hknpVehicleLinearCastWheelCollide";
 	hknpVehicleLinearCastWheelCollideTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpVehicleLinearCastWheelCollide;
 	hknpVehicleLinearCastWheelCollideTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpVehicleLinearCastWheelCollide;
 	hknpVehicleLinearCastWheelCollideTypeInfo_m_vtable = pResult;

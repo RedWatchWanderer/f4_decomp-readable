@@ -8,7 +8,6 @@
 // @f4 0x141d6ea00  bshavok/bhkWorld.cpp:1122
 namespace ns_bhkWorld_SetDeltaTime {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 extern bool bhkWorld_bWorldUpdatedLastFrame;
 extern float bhkWorld_fDeltaTimeS;
@@ -50,7 +49,7 @@ struct hkMonitorStream {
 
 struct hkTimeFunctionHelper {
     __forceinline hkTimeFunctionHelper(hkMonitorStream *ptr) : m_streamPtr(ptr) {}
-    __forceinline ~hkTimeFunctionHelper() { m_streamPtr->timer(str_Et); }
+    __forceinline ~hkTimeFunctionHelper() { m_streamPtr->timer("Et"); }
     hkMonitorStream *m_streamPtr;
 };
 

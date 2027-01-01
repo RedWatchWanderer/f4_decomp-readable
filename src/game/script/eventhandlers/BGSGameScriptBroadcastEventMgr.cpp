@@ -594,7 +594,6 @@ struct Text
     int length;
 };
 
-extern const char str_empty[];
 
 void BSScript_Object_CastToString(void* a, char* buf, uint32_t size, uint32_t flags);
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(Text* out, const char* fmt, const char* a, const char* b, const char* c);
@@ -607,7 +606,7 @@ void BGSGameScriptBroadcastEventMgr_lambda_c45d90f3_operator_call(Event* ev, BSF
     buffer.result = 0;
     buffer.length = 0;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%s%s is registered for %s events", ev->name, pobjName, ev->type);
-    *arMessage = buffer.result ? buffer.result : str_empty;
+    *arMessage = buffer.result ? buffer.result : "";
 }
 }   // namespace ns_BGSGameScriptBroadcastEventMgr_lambda_c45d90f3_operator_call
 
@@ -1468,8 +1467,6 @@ struct BSFixedString {
 extern "C" {
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
     extern BSFixedString BSFixedString_QEmptyString_empty;
-    extern const char str_empty[];
-    extern const char str_Object_with_save_ID_0x_016I64X_is_missin_2[];
     void atexit_BSFixedString_QEmptyString_empty();
     int atexit(void (*fn)());
     BSFixedString* BSFixedString_ctor_char(BSFixedString* self, const char* s);
@@ -1483,7 +1480,7 @@ struct BSStringT {
     const char* pData;
     uint32_t size;
     BSStringT() : pData(0), size(0) {}
-    const char* CStr() const { return pData ? pData : str_empty; }
+    const char* CStr() const { return pData ? pData : ""; }
 };
 
 struct Pair {
@@ -1503,14 +1500,14 @@ struct CachedErrorMessageImpl {
 void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cachedMsg == BSFixedString_QEmptyString_empty) {
         Pair* s = pPair;
         {
             BSStringT b;
-            BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_Object_with_save_ID_0x_016I64X_is_missin_2, *s->a, *s->b);
+            BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, "Object with save ID 0x%016I64X is missing, discarding %s event registration", *s->a, *s->b);
             const char* c = b.CStr();
             BSFixedString_operator_shl(const_cast<BSFixedString*>(&cachedMsg), c);
         }
@@ -1522,7 +1519,6 @@ void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
 // @f4 0x1412ea180  bsscript/BSScriptErrorLogger.h:164
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -1535,7 +1531,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -1594,7 +1590,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBroadcastEventMgr()
 
 // @f4 0x142ad29e0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptBroadcastEventMgr[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1602,7 +1597,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr()
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptBroadcastEventMgr, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptBroadcastEventMgr, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr
@@ -1641,7 +1636,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptBroadcastEventMgr()
 
 // @f4 0x142ad2a70  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1649,7 +1643,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBroadca
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr

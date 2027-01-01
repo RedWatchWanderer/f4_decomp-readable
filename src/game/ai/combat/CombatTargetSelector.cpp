@@ -339,14 +339,13 @@ void CombatTargetSelector_FinishLoadGame()
 // @f4 0x1410a2d00  game/ai/combat/CombatTargetSelector.cpp:106
 namespace ns_CombatTargetSelector_GetObjectType {
 extern uint32_t CombatTargetSelector_GetClassType_local_static_guard, CombatTargetSelector_GetClassType_uiclassType;
-extern const char str_CombatTargetSelector[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelector; caches the registered type ID.
 uint32_t CombatTargetSelector_GetObjectType() {
     if (!(CombatTargetSelector_GetClassType_local_static_guard & 1)) {
         CombatTargetSelector_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelector_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelector);
+        return CombatTargetSelector_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatTargetSelector");
     }
     return CombatTargetSelector_GetClassType_uiclassType;
 }
@@ -584,14 +583,13 @@ void CombatTargetSelectorStandard_FinishLoadGame(CombatTargetSelectorStandard* a
 // @f4 0x1410a3120  game/ai/combat/CombatTargetSelector.cpp:107
 namespace ns_CombatTargetSelectorStandard_GetObjectType {
 extern uint32_t CombatTargetSelectorStandard_GetClassType_local_static_guard, CombatTargetSelectorStandard_GetClassType_uiclassType;
-extern const char str_CombatTargetSelectorStandard[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorStandard; caches the registered type ID.
 uint32_t CombatTargetSelectorStandard_GetObjectType() {
     if (!(CombatTargetSelectorStandard_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorStandard_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorStandard);
+        return CombatTargetSelectorStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatTargetSelectorStandard");
     }
     return CombatTargetSelectorStandard_GetClassType_uiclassType;
 }
@@ -889,14 +887,13 @@ void CombatTargetSelectorPreferred_LoadGame(CombatTargetSelectorPreferred* selec
 // @f4 0x1410a3f10  game/ai/combat/CombatTargetSelector.cpp:108
 namespace ns_CombatTargetSelectorPreferred_GetObjectType {
 extern uint32_t CombatTargetSelectorPreferred_GetClassType_local_static_guard, CombatTargetSelectorPreferred_GetClassType_uiclassType;
-extern const char str_CombatTargetSelectorPreferred[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorPreferred; caches the registered type ID.
 uint32_t CombatTargetSelectorPreferred_GetObjectType() {
     if (!(CombatTargetSelectorPreferred_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorPreferred_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorPreferred_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorPreferred);
+        return CombatTargetSelectorPreferred_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatTargetSelectorPreferred");
     }
     return CombatTargetSelectorPreferred_GetClassType_uiclassType;
 }
@@ -1028,14 +1025,13 @@ Out* CombatTargetSelectorFixed_SelectTarget(void* self, Out* out)
 
 // @f4 0x1410a40a0  game/ai/combat/CombatTargetSelector.cpp:110
 extern uint32_t CombatTargetSelectorFixed_GetClassType_local_static_guard, CombatTargetSelectorFixed_GetClassType_uiclassType;
-extern const char str_CombatTargetSelectorFixed[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorFixed; caches the registered type ID.
 uint32_t CombatTargetSelectorFixed_GetObjectType() {
     if (!(CombatTargetSelectorFixed_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorFixed_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorFixed_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorFixed);
+        return CombatTargetSelectorFixed_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatTargetSelectorFixed");
     }
     return CombatTargetSelectorFixed_GetClassType_uiclassType;
 }
@@ -1122,14 +1118,13 @@ void CombatTargetSelectorRandom_LoadGame(CombatTargetSelectorRandom* selector, S
 // @f4 0x1410a4450  game/ai/combat/CombatTargetSelector.cpp:111
 namespace ns_CombatTargetSelectorRandom_GetObjectType {
 extern uint32_t CombatTargetSelectorRandom_GetClassType_local_static_guard, CombatTargetSelectorRandom_GetClassType_uiclassType;
-extern const char str_CombatTargetSelectorRandom[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorRandom; caches the registered type ID.
 uint32_t CombatTargetSelectorRandom_GetObjectType() {
     if (!(CombatTargetSelectorRandom_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorRandom_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorRandom_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorRandom);
+        return CombatTargetSelectorRandom_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatTargetSelectorRandom");
     }
     return CombatTargetSelectorRandom_GetClassType_uiclassType;
 }
@@ -3431,14 +3426,13 @@ void CombatTargetSelector_Disable(Unk* obj) {
 // @f4 0x1410a5ff0  game/ai/combat/CombatTargetSelector.h:79
 namespace ns_CombatTargetSelector_GetClassType {
 extern uint32_t CombatTargetSelector_GetClassType_local_static_guard, CombatTargetSelector_GetClassType_uiclassType;
-extern const char str_CombatTargetSelector[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelector; caches the registered type ID.
 uint32_t CombatTargetSelector_GetClassType() {
     if (!(CombatTargetSelector_GetClassType_local_static_guard & 1)) {
         CombatTargetSelector_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelector_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelector);
+        return CombatTargetSelector_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatTargetSelector");
     }
     return CombatTargetSelector_GetClassType_uiclassType;
 }
@@ -3447,14 +3441,13 @@ uint32_t CombatTargetSelector_GetClassType() {
 // @f4 0x1410a6030  game/ai/combat/CombatTargetSelector.h:159
 namespace ns_CombatTargetSelectorFixed_GetClassType {
 extern uint32_t CombatTargetSelectorFixed_GetClassType_local_static_guard, CombatTargetSelectorFixed_GetClassType_uiclassType;
-extern const char str_CombatTargetSelectorFixed[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorFixed; caches the registered type ID.
 uint32_t CombatTargetSelectorFixed_GetClassType() {
     if (!(CombatTargetSelectorFixed_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorFixed_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorFixed_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorFixed);
+        return CombatTargetSelectorFixed_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatTargetSelectorFixed");
     }
     return CombatTargetSelectorFixed_GetClassType_uiclassType;
 }
@@ -3463,14 +3456,13 @@ uint32_t CombatTargetSelectorFixed_GetClassType() {
 // @f4 0x1410a6070  game/ai/combat/CombatTargetSelector.h:137
 namespace ns_CombatTargetSelectorPreferred_GetClassType {
 extern uint32_t CombatTargetSelectorPreferred_GetClassType_local_static_guard, CombatTargetSelectorPreferred_GetClassType_uiclassType;
-extern const char str_CombatTargetSelectorPreferred[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorPreferred; caches the registered type ID.
 uint32_t CombatTargetSelectorPreferred_GetClassType() {
     if (!(CombatTargetSelectorPreferred_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorPreferred_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorPreferred_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorPreferred);
+        return CombatTargetSelectorPreferred_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatTargetSelectorPreferred");
     }
     return CombatTargetSelectorPreferred_GetClassType_uiclassType;
 }
@@ -3479,14 +3471,13 @@ uint32_t CombatTargetSelectorPreferred_GetClassType() {
 // @f4 0x1410a60b0  game/ai/combat/CombatTargetSelector.h:181
 namespace ns_CombatTargetSelectorRandom_GetClassType {
 extern uint32_t CombatTargetSelectorRandom_GetClassType_local_static_guard, CombatTargetSelectorRandom_GetClassType_uiclassType;
-extern const char str_CombatTargetSelectorRandom[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorRandom; caches the registered type ID.
 uint32_t CombatTargetSelectorRandom_GetClassType() {
     if (!(CombatTargetSelectorRandom_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorRandom_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorRandom_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorRandom);
+        return CombatTargetSelectorRandom_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatTargetSelectorRandom");
     }
     return CombatTargetSelectorRandom_GetClassType_uiclassType;
 }
@@ -3495,14 +3486,13 @@ uint32_t CombatTargetSelectorRandom_GetClassType() {
 // @f4 0x1410a60f0  game/ai/combat/CombatTargetSelector.h:111
 namespace ns_CombatTargetSelectorStandard_GetClassType {
 extern uint32_t CombatTargetSelectorStandard_GetClassType_local_static_guard, CombatTargetSelectorStandard_GetClassType_uiclassType;
-extern const char str_CombatTargetSelectorStandard[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorStandard; caches the registered type ID.
 uint32_t CombatTargetSelectorStandard_GetClassType() {
     if (!(CombatTargetSelectorStandard_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorStandard_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorStandard);
+        return CombatTargetSelectorStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatTargetSelectorStandard");
     }
     return CombatTargetSelectorStandard_GetClassType_uiclassType;
 }

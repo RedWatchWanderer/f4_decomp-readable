@@ -4,7 +4,6 @@
 
 // @f4 0x14260b5f0
 namespace ns_bnet_EventLog_CollectLogRequest_ctor_uint64 {
-extern const char str_empty;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct CbBase;
@@ -163,7 +162,7 @@ CollectLogRequest::CollectLogRequest(const void* client, const char* productId,
                                      const void* encodingContext, const char* eventType,
                                      int environment, const char* header, const char* payload,
                                      const CbBase& callback)
-    : CollectLogHttpRequest(14, client, &str_empty, 1, callback, false)
+    : CollectLogHttpRequest(14, client, "", 1, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");

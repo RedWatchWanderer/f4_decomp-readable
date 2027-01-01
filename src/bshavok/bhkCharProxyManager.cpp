@@ -445,7 +445,6 @@ DeferredHkObjectInteractionsCmd* bhkCharProxyManager_DeferredHkObjectInteraction
 namespace ns_bhkCharProxyManager_BeforeWholePhysicsUpdate_FinishImpl {
 // hkMonitorStream thread-local slot and the shared timer-end marker string (as in the verified 0x142010e50).
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 class hkMonitorStream
 {
@@ -563,7 +562,7 @@ void bhkCharProxyManager::BeforeWholePhysicsUpdate_FinishImpl()
         DeferredCommandsA[i].kCmdC.Clear(false);
         DeferredCommandsA[i].kInteractionCmds.Clear(false);
     }
-    monitor->timerCommand(str_Et);
+    monitor->timerCommand("Et");
 }
 }   // namespace ns_bhkCharProxyManager_BeforeWholePhysicsUpdate_FinishImpl
 
@@ -572,7 +571,6 @@ namespace ns_bhkCharProxyManager_AfterWholePhysicsUpdate_GenerateGraphImpl {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 struct ProfileEntry {
     const char* label;
@@ -626,7 +624,7 @@ void bhkCharProxyManager::AfterWholePhysicsUpdate()
     for (uint32_t i = 0; i < proxies.size; ++i)
         bhkCharProxyController_AfterWholePhysicsUpdate(static_cast<CharProxy**>(allocator.data)[i]);
 
-    stack->Push(str_Et);
+    stack->Push("Et");
 }
 }   // namespace ns_bhkCharProxyManager_AfterWholePhysicsUpdate_GenerateGraphImpl
 
@@ -1725,8 +1723,6 @@ void CharProxyBeforeWholePhysicsUpdateTriggerSeenTask_getName(void* apArg1, void
 namespace ns_CharProxyBeforeWholePhysicsUpdateTask_process {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
-extern "C" char str_TtbhkCharProxyManager_CharProxyBeforeWho[];
-extern "C" char str_Et[];
 extern "C" unsigned long hknpSimulationContext_getCurrentThreadNumber();
 extern "C" void bhkCharProxyController_BeforeWholePhysicsUpdate(void* owner, void* element);
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks[];
@@ -1769,7 +1765,7 @@ void CharProxyBeforeWholePhysicsUpdateTask::process()
     ProfileLog* log = (ProfileLog*)TlsGetValue(hkMonitorStream_m_instance);
     if (log->current < log->end) {
         ProfileEvent* event = log->current;
-        event->vftable = str_TtbhkCharProxyManager_CharProxyBeforeWho;
+        event->vftable = "TtbhkCharProxyManager-CharProxyBeforeWholePhysicsUpdateTask";
         event->ticks = (unsigned int)__rdtsc();
         log->current = event + 1;
     }
@@ -1785,7 +1781,7 @@ void CharProxyBeforeWholePhysicsUpdateTask::process()
 
     if (log->current < log->end) {
         ProfileEvent* event = log->current;
-        event->vftable = str_Et;
+        event->vftable = "Et";
         event->ticks = (unsigned int)__rdtsc();
         log->current = event + 1;
     }
@@ -1798,8 +1794,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 extern unsigned int hkMonitorStream_m_instance;              // TLS index of the monitor stream
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;   // thread flag at TLS offset 0x1539
-extern const char str_TtbhkCharProxyManager_CharProxyBeforeWho_2[];              // timer begin tag
-extern const char str_Et[];              // timer end tag
 
 
 struct hkMonitorStream {
@@ -1850,13 +1844,13 @@ public:
 void CharProxyBeforeWholePhysicsUpdateTriggerSeenTask::process()
 {
     hkMonitorStream* pStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
-    pStream->addTimer(str_TtbhkCharProxyManager_CharProxyBeforeWho_2);
+    pStream->addTimer("TtbhkCharProxyManager-CharProxyBeforeWholePhysicsUpdateTriggerSeenTask");
     bhkAutoWorldMark_UseEmptyMarks = true;
     pController->pThreadData = pThreadDatas->pFirst + (unsigned int)hknpSimulationContext::getCurrentThreadNumber();
     pController->BeforeWholePhysicsUpdate_UpdateTriggersSeen();
     pController->pThreadData = 0;
     bhkAutoWorldMark_UseEmptyMarks = false;
-    pStream->addTimer(str_Et);
+    pStream->addTimer("Et");
 }
 }
 }   // namespace ns_CharProxyBeforeWholePhysicsUpdateTriggerSeenTask_process

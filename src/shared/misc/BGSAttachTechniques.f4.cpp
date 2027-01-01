@@ -468,7 +468,6 @@ struct Unknown_Functor {
 };
 
 // The separators between the names of the list.
-extern const char str_empty_14[];
 
 // The game setting sParticleArrayAttachExcludeList.  src: f4decomp_symbols.json
 extern SettingT<GameSettingCollection> BGSParticleArrayAttach_sParticleArrayAttachExcludeList;
@@ -537,7 +536,7 @@ void BGSParticleArrayAttach::Init()
     strcpy_s(text, length, setting);
     BGSParticleArrayAttach_ExcludeListA.Clear();
     char* ptokContext = nullptr;
-    for (char* token = strtok_s(text, str_empty_14, &ptokContext); token; token = strtok_s(nullptr, str_empty_14, &ptokContext)) {
+    for (char* token = strtok_s(text, ",", &ptokContext); token; token = strtok_s(nullptr, ",", &ptokContext)) {
         BGSParticleArrayAttach_ExcludeListA.Add(BSFixedString(token));
     }
 }
@@ -747,7 +746,6 @@ struct Unknown_Functor {
 };
 
 // The empty string.
-extern const char str_empty[];
 
 
 
@@ -798,7 +796,7 @@ void BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator(const char* apS
     strcpy_s(text, length, apString);
     arSplitStrings.Clear();
     if (abAllowEmptyFields && length > 1 && apSplitOn && *apString == *apSplitOn) {
-        arSplitStrings.BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSAttachTechniques(BSFixedString(str_empty));
+        arSplitStrings.BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSAttachTechniques(BSFixedString(""));
     }
     char* ptokContext = nullptr;
     for (char* token = strtok_s(text, apSplitOn, &ptokContext); token; token = strtok_s(nullptr, apSplitOn, &ptokContext)) {
@@ -812,7 +810,7 @@ void BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator(const char* apS
         }
     }
     if (abAllowEmptyFields && length > 1 && strchr(apSplitOn, apString[length - 2])) {
-        arSplitStrings.BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSAttachTechniques(BSFixedString(str_empty));
+        arSplitStrings.BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSAttachTechniques(BSFixedString(""));
     }
 }
 }   // namespace ns_BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator

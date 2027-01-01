@@ -13,9 +13,6 @@
 
 // @f4 0x1409e5c90  game/interface/BackgroundScreenModel.cpp:84
 namespace ns_BackgroundScreenModel_InitModels {
-extern "C" const char str_Materials_Interface_HUDGlass_BGEM[];  // "Materials\\Interface\\HUDGlass.BGEM"
-extern "C" const char str_Materials_Interface_LoadScreenShadow_BGE[];  // "Materials\\Interface\\LoadScreenShadow.BGEM"
-extern "C" const char str_LoadScreenShadow[];  // "LoadScreenShadow"
 extern "C" float fUIBackgroundModel_TranslateX_uValue_str;
 extern "C" float fUIBackgroundModel_TranslateY_uValue_str;
 extern "C" float fUIBackgroundModel_TranslateZ_uValue_str;
@@ -182,8 +179,8 @@ void BackgroundScreenModel::InitModels()
     Interface3D::Renderer* pRenderer =
         Interface3D::Renderer::GetByName(InterfaceStrings::QBackgroundScreenModel());
 
-    pRenderer->Offscreen_SetDisplayMode(Interface3D::SM_SCREEN_ATTACHED, nullptr, str_Materials_Interface_HUDGlass_BGEM);
-    pRenderer->MainScreen_EnableScreenAttached3DMasking(str_LoadScreenShadow, str_Materials_Interface_LoadScreenShadow_BGE);
+    pRenderer->Offscreen_SetDisplayMode(Interface3D::SM_SCREEN_ATTACHED, nullptr, "Materials\\Interface\\HUDGlass.BGEM");
+    pRenderer->MainScreen_EnableScreenAttached3DMasking("LoadScreenShadow", "Materials\\Interface\\LoadScreenShadow.BGEM");
     pRenderer->Offscreen_SetPostEffect(Interface3D::PE_HUD_GLASS);
     pRenderer->bUseFullPremultAlpha = true;
 
@@ -199,8 +196,8 @@ void BackgroundScreenModel::InitModels()
 
     pTranslucent->Update(data);
 
-    pRenderer->Offscreen_SetDisplayMode(Interface3D::SM_SCREEN_ATTACHED, nullptr, str_Materials_Interface_HUDGlass_BGEM);
-    pRenderer->MainScreen_EnableScreenAttached3DMasking(str_LoadScreenShadow, str_Materials_Interface_LoadScreenShadow_BGE);
+    pRenderer->Offscreen_SetDisplayMode(Interface3D::SM_SCREEN_ATTACHED, nullptr, "Materials\\Interface\\HUDGlass.BGEM");
+    pRenderer->MainScreen_EnableScreenAttached3DMasking("LoadScreenShadow", "Materials\\Interface\\LoadScreenShadow.BGEM");
     pRenderer->Offscreen_SetPostEffect(Interface3D::PE_HUD_GLASS);
 
     spNode = new NiNode(0);

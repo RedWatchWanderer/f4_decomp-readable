@@ -947,27 +947,6 @@ class TESKey;
 struct DoorTeleportData;
 struct REFR_LOCK;
 
-extern const char str_NONE[];
-extern const char str_Locked[];
-extern const char str_current_Furniture_s_08x[];
-extern const char str_Owner_name_s_08x[];
-extern const char str_Player_is_friend_of_owner_faction_s_08x[];
-extern const char str_Count_d[];
-extern const char str_Time_Left_0_2f[];
-extern const char str_Furniture_UNKNOWN_UNKNOWN_index_u[];
-extern const char str_Furniture_s_08x_index_u[];
-extern const char str_Orentation_d_deg[];
-extern const char str_Unlocked[];
-extern const char str_Lock_s_s[];
-extern const char str_Key_s[];
-extern const char str_Persistent[];
-extern const char str_Teleport_Cell_s_Door_s[];
-extern const char str_Action_Flags[];
-extern const char str_USE_DEFAULT[];
-extern const char str_ACTIVATE[];
-extern const char str_OPEN[];
-extern const char str_OPEN_BY_DEFAULT[];
-extern const char str_Promoted_By[];
 extern const float RAD_TO_DEG_Console;
 extern SettingT<INISettingCollection> iDebugTextTopBottomOffset;
 extern BSSpinLock ExtraPromotedRef_Lock;
@@ -1172,7 +1151,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                 ResolvedReference furniture(AIProcess_GetCurrentFurniture(actor->pCurrentProcess, &handle), spfurn);
                 if (furniture.object) {
                     const unsigned int formID = furniture.object->iFormID;
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_current_Furniture_s_08x, furniture.object->GetFormEditorID(), formID);
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, "current Furniture '%s' (%08x)", furniture.object->GetFormEditorID(), formID);
                 }
                 DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
@@ -1181,7 +1160,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
             if (TESObjectREFR_GetOwner(aspREFR.m_pObject)) {
                 TESForm* owner = TESObjectREFR_GetOwner(aspREFR.m_pObject);
                 const unsigned int formID = owner->iFormID;
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Owner_name_s_08x, owner->GetFormEditorID(), formID);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, "Owner name '%s' (%08x)", owner->GetFormEditorID(), formID);
                 DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
                 if (owner->cFormType == FactionForm) {
@@ -1189,7 +1168,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                     const int value = TESObjectREFR_GetValue(aspREFR.m_pObject);
                     if (PlayerCharacter_IsFriendAnOwner(player, owner, value)) {
                         const unsigned int factionID = owner->iFormID;
-                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Player_is_friend_of_owner_faction_s_08x, owner->GetFormEditorID(), factionID);
+                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, "Player is friend of owner faction '%s' (%08x)", owner->GetFormEditorID(), factionID);
                         DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                         y += lineHeight;
                     }
@@ -1197,7 +1176,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
             }
 
             if (aspREFR.m_pObject->GetExtraList()->GetCount() != 1) {
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Count_d, aspREFR.m_pObject->GetExtraList()->GetCount());
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, "Count %d", aspREFR.m_pObject->GetExtraList()->GetCount());
                 DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
@@ -1209,7 +1188,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                 timer = static_cast<const ExtraTimeLeft*>(BaseExtraList_GetExtraData(&extras->ExtraData, TimeLeft));
             }
             if (timer) {
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Time_Left_0_2f, timer->fTime);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, "Time Left %0.2f", timer->fTime);
                 DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
@@ -1218,14 +1197,14 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
             if (Actor::FromReference(aspREFR.m_pObject) && seated->movementState.GetSitSleepState()) {
                 RefHandle current;
                 if (AIProcess_GetCurrentFurniture(seated->pCurrentProcess, &current)->value == 0) {
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Furniture_UNKNOWN_UNKNOWN_index_u, AIProcess_GetFurnitureIndex(seated->pCurrentProcess));
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, "Furniture 'UNKNOWN' (UNKNOWN) index %u", AIProcess_GetFurnitureIndex(seated->pCurrentProcess));
                 } else {
                     RefHandle handle;
                     ResolvedReference furniture(AIProcess_GetCurrentFurniture(seated->pCurrentProcess, &handle), spfur);
                     if (furniture.object) {
                         const unsigned int formID = furniture.object->iFormID;
                         const unsigned int index = AIProcess_GetFurnitureIndex(seated->pCurrentProcess);
-                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Furniture_s_08x_index_u, furniture.object->GetFormEditorID(), formID, index);
+                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, "Furniture '%s' (%08x) index %u", furniture.object->GetFormEditorID(), formID, index);
                         DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                         y += lineHeight;
                     }
@@ -1233,7 +1212,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
             }
 
             if (TESObjectREFR_IsFurniture(aspREFR.m_pObject)) {
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Orentation_d_deg, static_cast<int>(RAD_TO_DEG_Console * aspREFR.m_pObject->angles.z));
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, "Orentation %d deg", static_cast<int>(RAD_TO_DEG_Console * aspREFR.m_pObject->angles.z));
                 DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
@@ -1242,12 +1221,12 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                 REFR_LOCK* lock = TESObjectREFR_GetLock(aspREFR.m_pObject);
                 const bool locked = (lock->cFlags & 1) != 0;
                 const Setting& level = *pLockLevelNames[REFR_LOCK_GetLockLevel(lock, aspREFR.m_pObject)];
-                const char* status = locked ? str_Locked : str_Unlocked;
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Lock_s_s, level.uValue.str, status);
+                const char* status = locked ? "Locked" : "Unlocked";
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, "Lock '%s' %s.", level.uValue.str, status);
                 DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
                 if (lock->pKey) {
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Key_s, lock->pKey->name.GetFullName());
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, "Key '%s'.", lock->pKey->name.GetFullName());
                     DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                     y += lineHeight;
                 }
@@ -1263,10 +1242,10 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                 if (cell && cell->GetFullName())
                     cellName = cell->GetFullName();
                 else if (door.object && ExtraDataList_GetPersistentCell(door.object->spExtraList.get()))
-                    cellName = str_Persistent;
+                    cellName = "Persistent";
                 if (door.object && TESObjectREFR_GetBaseFullName(door.object))
                     doorName = TESObjectREFR_GetBaseFullName(door.object);
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, str_Teleport_Cell_s_Door_s, cellName, doorName);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, "Teleport Cell '%s' Door '%s'.", cellName, doorName);
                 DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
@@ -1274,22 +1253,22 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
             const int action = TESObjectREFR_GetActionFlag(aspREFR.m_pObject);
             if (action) {
                 char message[256];
-                strcpy_s(message, sizeof(message), str_Action_Flags);
+                strcpy_s(message, sizeof(message), "Action Flags: ");
                 if (action & UseDefault)
-                    strcat_s(message, sizeof(message), str_USE_DEFAULT);
+                    strcat_s(message, sizeof(message), "USE_DEFAULT");
                 if (action & Activate)
-                    strcat_s(message, sizeof(message), str_ACTIVATE);
+                    strcat_s(message, sizeof(message), ", ACTIVATE");
                 if (action & Open)
-                    strcat_s(message, sizeof(message), str_OPEN);
+                    strcat_s(message, sizeof(message), ", OPEN");
                 if (action & OpenByDefault)
-                    strcat_s(message, sizeof(message), str_OPEN_BY_DEFAULT);
+                    strcat_s(message, sizeof(message), ", OPEN_BY_DEFAULT");
                 BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, message);
                 DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
 
             if (TESObjectREFR_GetRefPersists(aspREFR.m_pObject) && !TESObjectREFR_GetPermanentlyPersistent(aspREFR.m_pObject)) {
-                BSStringT_char_1_DynamicMemoryManagementPol_Set(&xMessage, str_Promoted_By, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_Set(&xMessage, "Promoted By: ", 0);
                 ExtraPromotedRef* promoted = static_cast<ExtraPromotedRef*>(TESObjectREFR_GetExtraData(aspREFR.m_pObject, PromotedRef));
                 if (promoted && promoted->owners.size > 0) {
                     bool bfirst = true;
@@ -1298,7 +1277,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                     BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea(&promoted->owners, display);
                     ExtraPromotedRef_Lock.Unlock();
                 } else {
-                    BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&xMessage, str_NONE);
+                    BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&xMessage, "NONE");
                 }
                 DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
@@ -1556,9 +1535,6 @@ extern unsigned int iConsoleSelectedRefColor_uValue_str;
 extern unsigned char iConsoleSelectedRefColor_at_9;
 extern unsigned short iConsoleSelectedRefColor_at_a;
 extern unsigned char iConsoleSelectedRefColor_at_b;                     // the pick tint color, 0xAABBGGRR
-extern const char str_empty[];                     // ""
-extern const char str_T_2[];
-extern const char str_D[];
 
 void ConsolePrint(const char* apFormat, ...);
 
@@ -1613,9 +1589,9 @@ void Console::SetCurrentPickREFR(BSPointerHandle<TESObjectREFR, BSUntypedPointer
         char pepic[8];
         memset(pepic, 0, sizeof(pepic));
         FormatTextBuffer(crefName, sizeof(crefName), "'%s' (%08x)%s%s%s%s", pSelected->GetFormEditorID(), pSelected->GetFormID(),
-            pepic, pSelected->IsDeleted() ? str_D : str_empty,
-            TESObjectREFR_GetRefPersists(pSelected) ? (pSelected->GetPermanentlyPersistent() ? "[EP]" : "[PP]") : str_empty,
-            pSelected->HasGameFlag() ? str_T_2 : str_empty);
+            pepic, pSelected->IsDeleted() ? "[D]" : "",
+            TESObjectREFR_GetRefPersists(pSelected) ? (pSelected->GetPermanentlyPersistent() ? "[EP]" : "[PP]") : "",
+            pSelected->HasGameFlag() ? "[T]" : "");
     }
     else
     {

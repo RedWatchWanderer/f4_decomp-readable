@@ -885,7 +885,6 @@ struct BGSAnimSoundEvent
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 extern uint8_t atexit_BSFixedString_QEmptyString_empty;
 
 void BSFixedString_ctor_char(BSFixedString* str, const char* text);
@@ -902,7 +901,7 @@ void TESObjectREFR::ReleaseAllAnimSounds()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 
@@ -2540,7 +2539,6 @@ Cls* Cls::BSScrapArray_BSStaticStringT_260_ctor_TESObjectREFR_Animation()
 // @f4 0x140432e80  bscore/bsstring.h:961
 namespace ns_BSStaticStringT_260_ctor_TESObjectREFR_Animation {
 extern "C" void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* self, const char* name, uint32_t flags);
-extern "C" const char str_empty;
 
 extern "C" void* BSStaticStringT_260_ctor_TESObjectREFR_Animation(void* self, void* arRhs)
 {
@@ -2549,7 +2547,7 @@ extern "C" void* BSStaticStringT_260_ctor_TESObjectREFR_Animation(void* self, vo
     *reinterpret_cast<uint32_t*>(p + 0x110) = 0;
     const char* name = *reinterpret_cast<const char**>(reinterpret_cast<uint8_t*>(arRhs) + 0x108);
     if (name == nullptr) {
-        name = &str_empty;
+        name = "";
     }
     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(self, name, 0);
     return self;
@@ -2559,7 +2557,6 @@ extern "C" void* BSStaticStringT_260_ctor_TESObjectREFR_Animation(void* self, vo
 // @f4 0x140432ec0  bscore/bsstring.h:660
 namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_TESObjectREFR_Animation {
 extern "C" void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* self, const char* name, uint32_t flags);
-extern "C" const char str_empty;
 
 extern "C" void* BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_TESObjectREFR_Animation(void* self, void* arString)
 {
@@ -2568,7 +2565,7 @@ extern "C" void* BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_TESObjec
     *reinterpret_cast<uint32_t*>(p + 0x110) = 0;
     const char* name = *reinterpret_cast<const char**>(reinterpret_cast<uint8_t*>(arString) + 0x108);
     if (name == nullptr) {
-        name = &str_empty;
+        name = "";
     }
     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(self, name, 0);
     return self;
@@ -2907,7 +2904,6 @@ BShkbVisitor* InactiveGraphCheckVisitor_scalar_deleting_dtor(BShkbVisitor* visit
 namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add {
 extern void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
-extern const char str_empty;
 
 extern uint32_t BSTArrayBase_AddUninitialized(void* pBase, void* pFunctor, uint32_t uiAlloc, uint32_t uiElemSize);
 extern void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* pDst, const char* pStr, uint32_t uArg3);
@@ -2946,7 +2942,7 @@ uint32_t BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add(Array* pThis, co
         if (pElem != nullptr) {
             pElem->m_o108 = nullptr;
             pElem->m_o110 = 0;
-            const char* pStr = aValue->m_o108 != nullptr ? aValue->m_o108 : &str_empty;
+            const char* pStr = aValue->m_o108 != nullptr ? aValue->m_o108 : "";
             BSStringT_char_260_FixedLengthMemoryManagementPol_Set(pElem, pStr, 0);
         }
     }

@@ -5094,7 +5094,6 @@ struct TESObjectREFR {
 };
 
 extern unsigned char atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_251b328c[];
-extern unsigned char str_WorkshopConnectPoints[];
 extern unsigned char anonymous_namespace_ForEachConnectPoint_lambda_251b328c_parentNameStr[];
 extern unsigned char anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_251b328c[];
 extern unsigned char BSConnectPoint_Parents_TagS[];
@@ -5191,7 +5190,7 @@ int Workshop_lambda_9dace970_operator_call(__int64 self, __int64 arspItemSnapPoi
                     t9 = (unsigned char)((unsigned char)(v1062) & (unsigned char)1);
                     if (t9 == (unsigned char)0) {
                         v1063 = (unsigned int)(v1062 | (unsigned int)1);
-                        v1064 = (__int64)((__int64)str_WorkshopConnectPoints);
+                        v1064 = (__int64)((__int64)"WorkshopConnectPoints");
                         *(int*)anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_251b328c = (int)(v1063);
                         v1065 = (__int64)((__int64)anonymous_namespace_ForEachConnectPoint_lambda_251b328c_parentNameStr);
                         BSFixedString_ctor_char((__int64)(v1065), (__int64)(v1064));
@@ -12983,7 +12982,6 @@ extern "C" __declspec(dllimport) int strcat_s(char* dst, size_t size, const char
 int BSsprintf_char_uint64(char* apBuffer, size_t aSize, const char* apFormat, ...);   // BSsprintf
 const char* TESFullName_GetFullName_TESForm(const TESForm* apForm);                              // TESFullName::GetFullName
 
-extern const char str_s_u[];
 extern float Workshop_fWorkshopRepairComponentMult_uValue_str;
 
 struct WorkshopLambda
@@ -13011,7 +13009,7 @@ int WorkshopLambda::Workshop_lambda_c8d4f21b_operator_call(TESForm* apForm, unsi
             uiuseCount = (uint32_t)value;
         }
         char cbuffer[0x100];
-        BSsprintf_char_uint64(cbuffer, 0x100, str_s_u, TESFullName_GetFullName_TESForm(apForm), uiuseCount);
+        BSsprintf_char_uint64(cbuffer, 0x100, "\n%s (%u)", TESFullName_GetFullName_TESForm(apForm), uiuseCount);
         strcat_s(pText, 0x400, cbuffer);
     }
     return BSContainer::Continue;
@@ -13121,7 +13119,6 @@ public:
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
 extern const float Workshop_fWorkshopRepairComponentMult_uValue_str;   // required-count scale
-extern const char str_s_u_u[];  // "name: have/need" line format
 
 // src: PC_PDB_2019 (the Workshop.cpp lambda that appends one "have/need" line per required item)
 struct WorkshopRequirementLineFunctor
@@ -13149,7 +13146,7 @@ BSContainer::ForEachResult WorkshopRequirementLineFunctor::Workshop_lambda_6ce5c
         if (apForm->formType == 8)
             uihasCount += (*ppContainer)->GetComponentItemCount(static_cast<BGSComponent*>(apForm), true);
         char cbuffer[256];
-        FormatTextBuffer(cbuffer, 256, str_s_u_u, TESFullName::GetFullName(apForm), uihasCount, uiRequired);
+        FormatTextBuffer(cbuffer, 256, "\n%s (%u/%u)", TESFullName::GetFullName(apForm), uihasCount, uiRequired);
         strcat_s(pText, 1024, cbuffer);
     }
     return BSContainer::kContinue;
@@ -15439,7 +15436,6 @@ public:
     uiResult = WriteRaw(&value, sizeof(value));
   }
 };
-extern const char str_Exported_Connection_08x_to_08x_with_conn[], str_Exported_Wireless_Connection_08x_to_08x[];
 class ConsoleLog {
 public:
   void PrintLine(const char *, ...);
@@ -15476,11 +15472,11 @@ int lambda_94b787967fe2d7d204d47a634238ce1f::operator()(
       output.Write(edge.kConnection.uiConnection);
       output.Write(edge.kConnection.uiConnector);
       if (edge.kConnection.uiConnector)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Exported_Connection_08x_to_08x_with_conn, edge.uiNode,
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Exported Connection: %08x to %08x with connector %08x", edge.uiNode,
                                  edge.kConnection.uiConnection,
                                  edge.kConnection.uiConnector);
       else
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Exported_Wireless_Connection_08x_to_08x, edge.uiNode,
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Exported Wireless Connection: %08x to %08x", edge.uiNode,
                                  edge.kConnection.uiConnection);
     }
   }

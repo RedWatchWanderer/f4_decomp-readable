@@ -10161,14 +10161,13 @@ struct zlibStreamDetail
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
-extern char str_1_2_7[];
 unsigned int inflateInit_2(void*, void*, unsigned int);
 
 unsigned char BSTextureStreamer_zlibStreamDetail_InitStream(zlibStreamDetail* apThis)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x2a;
-	unsigned int inflateInit = inflateInit_2(&apThis->k10, str_1_2_7, 0x58);
+	unsigned int inflateInit = inflateInit_2(&apThis->k10, "1.2.7", 0x58);
 	etMemContextS = v0;
 	return !(unsigned int)inflateInit;
 }

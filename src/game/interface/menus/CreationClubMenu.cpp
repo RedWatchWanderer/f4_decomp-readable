@@ -3321,11 +3321,6 @@ void CreationClub_ShowSpinnerText(const char* astrText)
 
 // @f4 0x140b4c8e0  game/interface/menus/CreationClubMenu.cpp:1184
 namespace ns_CreationClub_ReturnToLoginAfterFailure {
-extern char str_empty[];        // the empty string a null string falls back to
-extern const char str_STEAM[];  // "_STEAM"
-extern const char str_CClubMenu_AsyncRequestHandler_Did_not_ha[];  // "CClubMenu.AsyncRequestHandler: Did not handle: %s [ART: %u]"
-extern const char str_BackToLogin[];  // "BackToLogin"
-extern const char str_ShowLoginScreen_AfterFailure[];  // "ShowLoginScreen_AfterFailure"
 
 extern const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(int aResult) throw();
 extern void BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet(unsigned int auLevel, unsigned __int64 auType, __int64 aResult, const char* apFormat,
@@ -3429,7 +3424,7 @@ template <class T, class Pol>
 class BSStringT<T, -1, Pol>
 {
 public:
-    const T* c_str() const throw() { return pString ? pString : reinterpret_cast<const T*>(str_empty); }
+    const T* c_str() const throw() { return pString ? pString : reinterpret_cast<const T*>(""); }
 
     void Set(const T* apSource, unsigned int auiLength) throw() { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, apSource, auiLength); }
     BSStringT& operator+=(const T* apSource) throw()
@@ -3495,15 +3490,15 @@ void ReturnToLoginAfterFailure(BSPlatform::BNetResult aResult, ASYNC_REQUEST_TYP
     pBnetResultString.sMaxLen = 0;
     pBnetResultString.Set(pBnetResult, 0);
     if (aResult == ::BSPlatform::BNET_BEAM_OBJECT_ALREADY_EXISTS && aType == ::CreationClub::ART_LINK_1ST_PARTY_TO_BNET)
-        pBnetResultString += str_STEAM;
+        pBnetResultString += "_STEAM";
 
     char* pString = pBnetResultString.pString;
-    BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet(2, aType, aResult, str_CClubMenu_AsyncRequestHandler_Did_not_ha, pString ? pString : str_empty, aType);
+    BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet(2, aType, aResult, "CClubMenu.AsyncRequestHandler: Did not handle: %s [ART: %u]", pString ? pString : "", aType);
 
     Scaleform::GFx::Value errorString;
-    CreationClub_ManagerObj.Invoke(str_BackToLogin, 0, 0);
-    errorString.SetString(pString ? pString : str_empty);
-    CreationClub_LoginObj.Invoke(str_ShowLoginScreen_AfterFailure, &errorString, 1);
+    CreationClub_ManagerObj.Invoke("BackToLogin", 0, 0);
+    errorString.SetString(pString ? pString : "");
+    CreationClub_LoginObj.Invoke("ShowLoginScreen_AfterFailure", &errorString, 1);
 
     CreationClub_ModDataInitState = 0;
     CreationClub_bDeletingMod = 0;
@@ -3845,10 +3840,6 @@ enum BSContainer_ForEachResult
 };
 
 extern const unsigned char str_empty[];
-extern const char str_s_s[];
-extern const char str_loaded[];
-extern const char str_ckm[];
-extern const char str_s_s_7[];
 extern unsigned __int64 sCreationsDownloadDirectory_uValue_str;
 extern Scaleform::GFx::Value CreationClub_CreationCategoryArray;
 extern const char* CreationClub_strCKMDownloadFolder;
@@ -3872,7 +3863,7 @@ struct StaleModFileRemover
     BSContainer_ForEachResult operator()(const char* apPath)
     {
         const char* pext = strrchr(apPath, '.');
-        if (pext && !_stricmp(pext, str_ckm))
+        if (pext && !_stricmp(pext, ".ckm"))
             BSSystemFile::DeleteFileA(apPath);
         return kContinue;
     }
@@ -3894,7 +3885,7 @@ __forceinline void ForEachFileInDir(const char* apPath, F&& arFunctor)
                 (kdir.FindData_.dwFileAttributes & 0x2A0))
             {
                 char acFullPath[260];
-                BSsprintf(acFullPath, 0x104, str_s_s_7, apPath, kdir.FindData_.cFileName);
+                BSsprintf(acFullPath, 0x104, "%s/%s", apPath, kdir.FindData_.cFileName);
                 eresult = arFunctor(acFullPath);
             }
         }
@@ -3914,7 +3905,7 @@ void RefreshDownloadedCreationsInfo()
 
     BSStringT<char, 260, FixedLengthMemoryManagementPol> strPath;
     const char* pcreationsFolder = reinterpret_cast<const char*>(sCreationsDownloadDirectory_uValue_str);
-    strPath.SPrintF(str_s_s, BSGameDataSystemUtility::QInstance().cModsStagingDirectory, pcreationsFolder);
+    strPath.SPrintF("%s%s", BSGameDataSystemUtility::QInstance().cModsStagingDirectory, pcreationsFolder);
 
     ForEachFileInDir(strPath.c_str(), CreationInfoCollector(strTemp, &waitingOnInfo));
 
@@ -3931,7 +3922,7 @@ void RefreshDownloadedCreationsInfo()
         Scaleform::GFx::Value entryArray;
         Scaleform::GFx::Value categoryObj;
         CreationClub_CreationCategoryArray.GetElement(1, &categoryObj);
-        categoryObj.SetMember(str_loaded, Scaleform::GFx::Value(true));
+        categoryObj.SetMember("loaded", Scaleform::GFx::Value(true));
         categoryObj.SetUndefined();
     }
 }
@@ -4730,7 +4721,6 @@ struct GFxValue
 extern CCManager* volatile CreationClub_ManagerObj;
 extern int CreationClub_ManagerObj_Type;
 extern void* CreationClub_ManagerObj_mValue_IValue;
-extern unsigned char str_empty[];
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 
@@ -4753,7 +4743,7 @@ void CreationClub_ShowDetailsPageError(const char* astrErrorText, int aErrorType
 
     const char* text = (const char*)errorText.m0;
     UIUtils_CreateManagedString(CreationClub_ManagerObj->movie, &errorTextVal,
-                  text ? text : (const char*)str_empty);
+                  text ? text : "");
 
     uint8_t flag = (uint8_t)((CreationClub_ManagerObj_Type & 0x8f) == 0xa);
     Scaleform_GFx_Value_ObjectInterface_Invoke(CreationClub_ManagerObj, CreationClub_ManagerObj_mValue_IValue, 0, "ShowDetailsPageError", &errorTextVal, 1, flag);
@@ -5103,8 +5093,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern int stbi_vertically_flip_on_load_CreationClubMenu;
 extern const char* stbi_g_failure_reason_CreationClubMenu;
-extern const char str_empty[];
-extern const char str_unknown_image_type[];
 extern TextureRenderer BSGraphics_gRenderer;
 
 int stbi_check_png_header_CreationClubMenu(ImageDecodeContext* context);
@@ -5176,7 +5164,7 @@ void LoadDownloadedPngForImageReceiver(ImageDownloadRequest* request, ImageRecei
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, png.compressed, false);
     } else {
-        stbi_g_failure_reason_CreationClubMenu = str_unknown_image_type;
+        stbi_g_failure_reason_CreationClubMenu = "unknown image type";
     }
 
     const int height = info.height;
@@ -5211,7 +5199,7 @@ void LoadDownloadedPngForImageReceiver(ImageDownloadRequest* request, ImageRecei
     NiTexture* pthumbNiTexture;
     {
         FixedStringStorage name;
-        const char* textureName = request->name ? request->name : str_empty;
+        const char* textureName = request->name ? request->name : "";
         pthumbNiTexture = NiTexture_CreateEmpty(BSFixedString_ctor_char(&name, textureName), nullptr, false);
         BSFixedString_dtor(&name);
     }
@@ -5464,10 +5452,6 @@ struct BSStaticStringT_260 : FixedLengthMemoryManagementPol_260 {
     BSStaticStringT_260() : pString(nullptr), sLen(0), sMaxLen(0) {}
 };
 
-extern const char str_empty[];
-extern const char str_s_s[];  // "%s%s"
-extern const char str_sdata[];  // "%sdata"
-extern const char str_s_s_6[];  // "%s%s/"
 extern const char* sCreationsDownloadDirectory_uValue_str;
 extern unsigned char CreationClub_strCKMDownloadFolder[];
 
@@ -5481,17 +5465,17 @@ void CreationClub_InitCreationStagingFolders(void* this_ptr) {
     const char* str = sCreationsDownloadDirectory_uValue_str;
     BSStaticStringT_260 strPath;
     BSGameDataSystemUtility* utility = BSGameDataSystemUtility_QInstance();
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strPath, str_s_s, utility->cModsStagingDirectory, str);
-    const char* fallback = str_empty;
+    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", utility->cModsStagingDirectory, str);
+    const char* fallback = "";
     const char* pString = strPath.pString != nullptr ? strPath.pString : fallback;
     BSSystemDir_MakeDir(pString);
     utility = BSGameDataSystemUtility_QInstance();
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strPath, str_sdata, utility->cModsStagingDirectory);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata", utility->cModsStagingDirectory);
     pString = strPath.pString != nullptr ? strPath.pString : fallback;
     BSSystemDir_MakeDir(pString);
     const char* downloadDir = sCreationsDownloadDirectory_uValue_str;
     utility = BSGameDataSystemUtility_QInstance();
-    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(CreationClub_strCKMDownloadFolder, str_s_s_6, utility->cModsStagingDirectory, downloadDir);
+    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(CreationClub_strCKMDownloadFolder, "%s%s/", utility->cModsStagingDirectory, downloadDir);
 }
 }   // namespace ns_CreationClub_InitCreationStagingFolders
 
@@ -7515,7 +7499,6 @@ Registration* TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_ctor(Regist
 // @f4 0x140b5a240
 namespace ns_BSPlatform_BNetImage_ctor_CreationClubMenu {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, uint32_t flags);
-extern "C" const char str_empty;
 
 struct BNetImage {
     uint64_t unk00;
@@ -7530,7 +7513,7 @@ extern "C" BNetImage* BSPlatform_BNetImage_ctor_CreationClubMenu(BNetImage* self
     self->unk08 = 0;
     const char* str = reinterpret_cast<const char*>(src->unk00);
     if (str == nullptr) {
-        str = &str_empty;
+        str = "";
     }
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self, str, 0);
     self->unk10 = src->unk10;
@@ -10349,7 +10332,6 @@ uint32_t BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Add(Po
 namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_CreationClubMenu {
 extern const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const unsigned char str_empty[];
 
 extern void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* destination, const char* source, int count);
 
@@ -10395,7 +10377,7 @@ uint32_t BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_CreationClubMen
         {
             slot->sImageURL = nullptr;
             slot->sImageURLLength = 0;
-            const char* url = reinterpret_cast<const char*>(str_empty);
+            const char* url = "";
             if (aValue->sImageURL != nullptr)
                 url = aValue->sImageURL;
             BSStringT_char_1_DynamicMemoryManagementPol_Set(slot, url, 0);

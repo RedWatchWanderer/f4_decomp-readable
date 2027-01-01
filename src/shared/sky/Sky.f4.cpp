@@ -774,7 +774,6 @@ void Sky::UpdateWindowReflections(float afSecondsPassed)
 // @f4 0x140651570  shared/sky/Sky.cpp:2265
 namespace ns_Sky_HandleClimateChange {
 
-extern const char str_empty[];   // the engine's shared empty string (a literal "" does not bind to it here)
 
 // src: PC_PDB_2019 (DynamicMemoryManagementPol<T,N>: the heap policy of the engine's strings; Allocate is protected)
 template <class T, int N>
@@ -814,7 +813,7 @@ public:
     unsigned int QLength() const { return sLen == 0xFFFF ? static_cast<unsigned int>(strlen(pString)) : sLen; }
 
     // src: reasoned name (the empty text when no buffer is allocated)
-    operator const T*() const { return pString ? pString : str_empty; }
+    operator const T*() const { return pString ? pString : ""; }
 
     T* pString;                // 0x0
     unsigned short sLen;       // 0x8
@@ -1172,7 +1171,6 @@ struct MemoryContextScope
 };
 
 
-extern const char str_empty[];   // the engine's shared empty string (a literal "" does not bind to it here)
 
 // src: PC_PDB_2019 (DynamicMemoryManagementPol<T,N>: the heap policy of the engine's strings; Allocate is protected)
 template <class T, int N>
@@ -1212,7 +1210,7 @@ public:
     unsigned int QLength() const { return sLen == 0xFFFF ? static_cast<unsigned int>(strlen(pString)) : sLen; }
 
     // src: reasoned name (the empty text when no buffer is allocated)
-    operator const T*() const { return pString ? pString : str_empty; }
+    operator const T*() const { return pString ? pString : ""; }
 
     T* pString;                // 0x0
     unsigned short sLen;       // 0x8
@@ -1492,7 +1490,6 @@ public:
     static void GetTexture(const char* apName, bool abDemand, NiPointer<NiTexture>& arspTexture, bool abForceSRGB, bool abSearch, bool abLoad);
 };
 
-extern const char str_Textures_Sky_MoonShadow_dds[];   // the moons' shadow texture name
 
 // src: PC_PDB_2019 0x140654220
 void Sky::ReloadAllTextures()
@@ -1511,7 +1508,7 @@ void Sky::ReloadAllTextures()
     {
         BSSkyShaderProperty* pProperty = pMasser->spShadowMesh->GetShaderProperty();
         NiPointer<NiTexture> spTex;
-        BSShaderManager::GetTexture(str_Textures_Sky_MoonShadow_dds, true, spTex, false, true, false);
+        BSShaderManager::GetTexture("Textures\\Sky\\MoonShadow.dds", true, spTex, false, true, false);
         NiTexture* pTexture = spTex;   // Q14: read once; the game tests the same value for the property and the flag
         if (pTexture)
             pProperty->spBaseTexture = pTexture;
@@ -1523,7 +1520,7 @@ void Sky::ReloadAllTextures()
     {
         BSSkyShaderProperty* pProperty = pSecunda->spShadowMesh->GetShaderProperty();
         NiPointer<NiTexture> spTex;
-        BSShaderManager::GetTexture(str_Textures_Sky_MoonShadow_dds, true, spTex, false, true, false);
+        BSShaderManager::GetTexture("Textures\\Sky\\MoonShadow.dds", true, spTex, false, true, false);
         NiTexture* pTexture = spTex;   // Q14: as for Masser
         if (pTexture)
             pProperty->spBaseTexture = pTexture;

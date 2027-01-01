@@ -102,9 +102,6 @@ public:
 extern void* bnet_Logger_s_logFct;
 extern int32_t bnet_Logger_s_minSeverity;
 extern int32_t bnet_Logger_s_maxDetail;
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
-extern const wchar_t str_SELECT[];
-extern const wchar_t str_FROM[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* pMemory);
 
 uint64_t bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* pText);
@@ -139,7 +136,7 @@ FixedStringW<N>::FixedStringW(const wchar_t* pText) : uiSize(0)
     kVector.pLast = kVector.pFirst;
     if (!pText) {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-            bnet::Logger::Log<bnet::BdkMemoryLogT>((bnet::LoggerSeverity)4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+            bnet::Logger::Log<bnet::BdkMemoryLogT>((bnet::LoggerSeverity)4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     } else {
         bnet_impl_detail_FixedString_Append_wchar_t_256_uint64(this, pText, bnet_impl_StringUtil_CodePointLength_wchar_t(pText));
     }
@@ -157,17 +154,17 @@ public:
 // src: reasoned: runs a WMI query for one property of a class and feeds the value into the fingerprint
 bool Fingerprint::AddWmiProperty(const wchar_t* pClass, const wchar_t* pProperty)
 {
-    FixedStringW<256> kQuery(str_SELECT);
+    FixedStringW<256> kQuery(L"SELECT ");
     if (!pProperty) {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-            bnet::Logger::Log<bnet::BdkMemoryLogT>((bnet::LoggerSeverity)4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+            bnet::Logger::Log<bnet::BdkMemoryLogT>((bnet::LoggerSeverity)4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     } else {
         bnet_impl_detail_FixedString_Append_wchar_t_256_uint64(&kQuery, pProperty, bnet_impl_StringUtil_CodePointLength_wchar_t(pProperty));
     }
-    bnet_impl_detail_FixedString_Append_wchar_t_256_uint64(&kQuery, str_FROM, bnet_impl_StringUtil_CodePointLength_wchar_t(str_FROM));
+    bnet_impl_detail_FixedString_Append_wchar_t_256_uint64(&kQuery, L" FROM ", bnet_impl_StringUtil_CodePointLength_wchar_t(L" FROM "));
     if (!pClass) {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-            bnet::Logger::Log<bnet::BdkMemoryLogT>((bnet::LoggerSeverity)4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+            bnet::Logger::Log<bnet::BdkMemoryLogT>((bnet::LoggerSeverity)4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     } else {
         bnet_impl_detail_FixedString_Append_wchar_t_256_uint64(&kQuery, pClass, bnet_impl_StringUtil_CodePointLength_wchar_t(pClass));
     }

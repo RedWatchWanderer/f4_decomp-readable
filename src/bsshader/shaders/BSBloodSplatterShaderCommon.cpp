@@ -9,7 +9,6 @@
 #include <string.h>
 
 // @f4 0x1428dc000  bsshader/shaders/BSBloodSplatterShaderCommon.cpp:29
-extern const char str_Add_your_constant_to_BSLightingShaderTec[];
 
 // The name of texture slot index (0 "Splatter", 1 "Flare").
 const char* BSBloodSplatterShaderTechniques_GetString(uint32_t auiIndex)
@@ -20,11 +19,10 @@ const char* BSBloodSplatterShaderTechniques_GetString(uint32_t auiIndex)
     case 1:
         return "Flare";
     }
-    return str_Add_your_constant_to_BSLightingShaderTec;
+    return "Add-your-constant-to-BSLightingShaderTechniques::GetString()";
 }
 
 // @f4 0x1428dc030  bsshader/shaders/BSBloodSplatterShaderCommon.cpp:43
-extern const char str_Add_your_constant_to_BSLightingShaderVer[];
 
 // The name of constant index (0 "WorldViewProj", 1 "LightLoc", 2 "Ctrl").
 const char* BSBloodSplatterShaderVertexConstants_GetString(uint32_t auiIndex)
@@ -37,7 +35,7 @@ const char* BSBloodSplatterShaderVertexConstants_GetString(uint32_t auiIndex)
     case 2:
         return "Ctrl";
     }
-    return str_Add_your_constant_to_BSLightingShaderVer;
+    return "Add-your-constant-to-BSLightingShaderVertexConstants::GetString()";
 }
 
 // @f4 0x1428dc070  bsshader/shaders/BSBloodSplatterShaderCommon.cpp:58
@@ -79,7 +77,6 @@ int BSBloodSplatterShaderPixelConstants_GetSize(int auiIndex)
 }
 
 // @f4 0x1428dc0d0  bsshader/shaders/BSBloodSplatterShaderCommon.cpp:99
-extern const char str_Add_your_constant_to_BSLightingShaderSam[];
 
 // The name of texture index (0 "BloodColor", 1 "BloodAlpha", 2 "FlareColor", 3 "FlareHDR").
 const char* BSBloodSplatterShaderSamplers_GetString(uint32_t auiIndex)
@@ -94,11 +91,10 @@ const char* BSBloodSplatterShaderSamplers_GetString(uint32_t auiIndex)
     case 3:
         return "FlareHDR";
     }
-    return str_Add_your_constant_to_BSLightingShaderSam;
+    return "Add-your-constant-to-BSLightingShaderSamplers::GetString()";
 }
 
 // @f4 0x1428dc110  bsshader/shaders/BSBloodSplatterShaderCommon.cpp:121
-extern char str_empty[];
 struct Names {
     const char* name;
     const char* detail;
@@ -118,14 +114,14 @@ Names* BSBloodSplatterShaderMacros_Get(uint32_t auiTechniqueID, Names* apMacros)
         name = "FLARE";
         break;
     default:
-        apMacros->name = str_empty;
-        apMacros->detail = str_empty;
+        apMacros->name = "";
+        apMacros->detail = "";
         apMacros->a = 0;
         apMacros->b = 0;
         return apMacros;
     }
     apMacros->name = name;
-    apMacros->detail = str_empty;
+    apMacros->detail = "";
     apMacros->a = 0;
     apMacros->b = 0;
     return apMacros;

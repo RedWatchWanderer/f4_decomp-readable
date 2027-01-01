@@ -13,7 +13,6 @@ namespace ns_BSDFDecals_Compute_InitSDM {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSDFDecals_Compute_pDFDecalCS;
-extern char str_DFDecalsCS[];
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSComputeShader_ctor(unsigned __int64, void*);
 void BSComputeShader_LoadTechniquesFromStream(unsigned __int64, unsigned __int64);
@@ -29,7 +28,7 @@ void BSDFDecals_Compute_InitSDM(unsigned __int64 apStream)
 	v0 = r1;
 	if (r1)
 	{
-	unsigned __int64 r2 = BSComputeShader_ctor(r1, str_DFDecalsCS);
+	unsigned __int64 r2 = BSComputeShader_ctor(r1, "DFDecalsCS");
 	v0 = r2;
 	}
 	BSDFDecals_Compute_pDFDecalCS = v0;

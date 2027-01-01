@@ -9230,7 +9230,6 @@ void Scaleform_GFx_AS3_Instances_fl_XMLElement_ToString(XMLElement* object, void
 
 // @f4 0x1421a25c0  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1862
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Array_ToStringInternal {
-extern char str_empty;
 
 struct CheckResult
 {
@@ -9383,7 +9382,7 @@ ASString* Array::ToStringInternal(ASString* result,
         }
     }
 
-    const char* text = buff.data ? buff.data : &str_empty;
+    const char* text = buff.data ? buff.data : "";
     StringManager* holder = vm->global->stringManager;
     void* mgr = holder->manager;
     ASStringNode* node = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(mgr, text, buff.length);
@@ -14763,12 +14762,6 @@ void RegExp::multilineGet(unsigned char* result) const
 
 // @f4 0x1421a6b40  Scaleform/gfx/as3/obj/as3_obj_regexp.cpp:340
 namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_optionFlagsGet {
-extern "C" char str_empty[];
-extern "C" char str_g[];
-extern "C" char str_i_2[];
-extern "C" char str_m[];
-extern "C" char str_s_6[];
-extern "C" char str_x[];
 
 namespace Scaleform {
 namespace GFx {
@@ -14803,22 +14796,22 @@ ASString* Scaleform_GFx_AS3_Instances_fl_RegExp_optionFlagsGet(RegExp* self, ASS
     result->m_data = data;
     ++*(int*)(data + 0x18);
 
-    const char* text = self->IsGlobal ? str_g : str_empty;
+    const char* text = self->IsGlobal ? "g" : "";
     result->Append(text, strlen(text));
 
-    text = (self->OptionFlags & 1) ? str_i_2 : str_empty;
+    text = (self->OptionFlags & 1) ? "i" : "";
     result->Append(text, strlen(text));
 
     unsigned char low = (unsigned char)(self->OptionFlags >> 1);
-    text = (low & 1) ? str_m : str_empty;
+    text = (low & 1) ? "m" : "";
     result->Append(text, strlen(text));
 
     low = (unsigned char)(self->OptionFlags >> 2);
-    text = (low & 1) ? str_s_6 : str_empty;
+    text = (low & 1) ? "s" : "";
     result->Append(text, strlen(text));
 
     low = (unsigned char)(self->OptionFlags >> 3);
-    text = (low & 1) ? str_x : str_empty;
+    text = (low & 1) ? "x" : "";
     result->Append(text, strlen(text));
 
     return result;

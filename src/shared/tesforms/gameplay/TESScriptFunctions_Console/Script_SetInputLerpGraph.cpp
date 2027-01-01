@@ -68,7 +68,6 @@ public:
 
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;  // src: player controls singleton
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // src: console log singleton
-extern const char str_Invalid_value_in_pair_u_Values_must_be_b[];  // src: pair range error format
 
 // src: PC_PDB_2019 0x140520e40
 bool Script::SetInputLerpGraph(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
@@ -120,7 +119,7 @@ bool Script::SetInputLerpGraph(const SCRIPT_PARAMETER* apParameters, const char*
             }
             else if (!(finputVal >= 0.0f && finputVal <= upperBound && fgraphVal >= 0.0f && fgraphVal <= upperBound))
             {
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Invalid_value_in_pair_u_Values_must_be_b, pair);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Invalid value in pair %u.  Values must be between 0 and 1.", pair);
                 success = false;
             }
             else

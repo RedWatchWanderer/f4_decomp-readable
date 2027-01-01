@@ -82,8 +82,6 @@ extern void (*hkbScriptGeneratorTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbScriptGeneratorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbScriptGeneratorTypeInfo_m_vtable;
 extern unsigned __int64 hkbScriptGeneratorTypeInfo_m_size;
-extern char str_hkbScriptGenerator[];
-extern char str_hkbScriptGenerator_2[];
 void* getVtablehkbScriptGenerator();
 void finishLoadedObjecthkbScriptGenerator();
 void cleanupLoadedObjecthkbScriptGenerator();
@@ -91,8 +89,8 @@ void cleanupLoadedObjecthkbScriptGenerator();
 void init_hkbScriptGeneratorTypeInfo()
 {
 	void* pResult = getVtablehkbScriptGenerator();
-	hkbScriptGeneratorTypeInfo = str_hkbScriptGenerator;
-	hkbScriptGeneratorTypeInfo_m_scopedName = str_hkbScriptGenerator_2;
+	hkbScriptGeneratorTypeInfo = "hkbScriptGenerator";
+	hkbScriptGeneratorTypeInfo_m_scopedName = "!hkbScriptGenerator";
 	hkbScriptGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbScriptGenerator;
 	hkbScriptGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbScriptGenerator;
 	hkbScriptGeneratorTypeInfo_m_vtable = pResult;

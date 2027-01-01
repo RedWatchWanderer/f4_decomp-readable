@@ -198,7 +198,6 @@ void _convertTransformToDualQuaternion(
 // @f4 0x141e4eaf0  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:111
 namespace ns_hclSkinOperator_executeCpu_DualQuaternionSkinning {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
-extern char str_Et[];          // timer end command string
 
 class hkMonitorStream
 {
@@ -442,7 +441,7 @@ void hclSkinOperator::executeCpu<DualQuaternionSkinning>(hclSkinningParameters& 
     if (stream.m_end < stream.m_capacityMinus16)
     {
         hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);
-        h->m_commandAndMonitor = str_Et;
+        h->m_commandAndMonitor = "Et";
         h->m_time0 = hkUint32(__rdtsc());
         stream.m_end = reinterpret_cast<char*>(h + 1);
     }
@@ -452,7 +451,6 @@ void hclSkinOperator::executeCpu<DualQuaternionSkinning>(hclSkinningParameters& 
 // @f4 0x141e4ee90  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:111
 namespace ns_hclSkinOperator_executeCpu_LinearBlendSkinning {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
-extern char str_Et[];          // timer end command string
 
 class hkMonitorStream
 {
@@ -696,7 +694,7 @@ void hclSkinOperator::executeCpu<LinearBlendSkinning>(hclSkinningParameters& par
     if (stream.m_end < stream.m_capacityMinus16)
     {
         hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);
-        h->m_commandAndMonitor = str_Et;
+        h->m_commandAndMonitor = "Et";
         h->m_time0 = hkUint32(__rdtsc());
         stream.m_end = reinterpret_cast<char*>(h + 1);
     }
@@ -1244,7 +1242,6 @@ namespace ns_hclSkinOperator_buildCompositeMatrices {
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 
 extern unsigned int hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 // src: PC_PDB_2019 hkMonitorStream, TimerCommand
 class hkMonitorStream
@@ -1370,7 +1367,7 @@ void hclSkinOperator::buildCompositeMatrices(hkArray<hkMatrix4f>& compositeMatri
             compose(*out, *bind, *pose, bufferOut.m_meshFromWorld);
         }
     }
-    hkMonitorStream::timer(str_Et);
+    hkMonitorStream::timer("Et");
 }
 }   // namespace ns_hclSkinOperator_buildCompositeMatrices
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")

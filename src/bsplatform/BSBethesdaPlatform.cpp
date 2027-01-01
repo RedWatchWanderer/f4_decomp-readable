@@ -1621,8 +1621,6 @@ bnet_impl_detail_FixedString_ctor_char_33_BSBethesdaPlatform::bnet_impl_detail_F
 // @f4 0x142578790  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_CallbackWrapper {
 extern "C" {
-    extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
-    extern const char str_Expected_no_deleter_with_null_pointer[];
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2[];
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
@@ -1635,7 +1633,7 @@ struct Pair {
 Pair* bnet_UniquePtr_ctor_CallbackWrapper(Pair* self, void* ptr, void* deleter) {
     self->a = ptr;
     self->b = deleter;
-    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+    if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -1645,8 +1643,6 @@ Pair* bnet_UniquePtr_ctor_CallbackWrapper(Pair* self, void* ptr, void* deleter) 
 // @f4 0x1425787e0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_BSPlatform_BSTerminatedCallback_ctor {
 extern "C" {
-    extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
-    extern const char str_Expected_no_deleter_with_null_pointer[];
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2[];
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
@@ -1659,7 +1655,7 @@ struct Pair {
 Pair* bnet_UniquePtr_BSPlatform_BSTerminatedCallback_ctor(Pair* self, void* ptr, void* deleter) {
     self->a = ptr;
     self->b = deleter;
-    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+    if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -3156,7 +3152,6 @@ extern "C" void std_unique_ptr_BSStorage_std_default_delete_BSStorage_dtor(void*
 
 // @f4 0x142579710
 namespace ns_bnet_BNetOption_dtor {
-extern const char str_Optional_did_not_have_valid_data_fix_the[];
 extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s[];
 
 bool bnet_impl_OnAssertFail(const char* apExpression, const char* apFile, const char* apFunction, int aiLine);
@@ -3188,21 +3183,21 @@ namespace bnet {
         }
 
         T& Get() {
-            if (!HasData() && bnet_impl_OnAssertFail("HasData()", str_Optional_did_not_have_valid_data_fix_the, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
+            if (!HasData() && bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
                 __debugbreak();
             }
             return *reinterpret_cast<T*>(m_storage);
         }
 
         void Destroy() {
-            if (!HasData() && bnet_impl_OnAssertFail("HasData()", str_Optional_did_not_have_valid_data_fix_the, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x142)) {
+            if (!HasData() && bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x142)) {
                 __debugbreak();
             }
             Get().~T();
         }
 
         void Clear() {
-            if (!HasData() && bnet_impl_OnAssertFail("HasData()", str_Optional_did_not_have_valid_data_fix_the, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x13D)) {
+            if (!HasData() && bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x13D)) {
                 __debugbreak();
             }
             Destroy();
@@ -4008,7 +4003,6 @@ struct FixedString;
 extern FixedString* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern unsigned char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const FixedString* source);
 void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(FixedString* object, const FixedString* source, size_t length);
@@ -4024,7 +4018,7 @@ void bnet_impl_detail_FixedString_Append_char_256_0_1(FixedString* object, const
             return;
         if (bnet_Logger_s_maxDetail < 0)
             return;
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         return;
     }
 
@@ -4038,7 +4032,6 @@ namespace ns_bnet_impl_detail_FixedString_Append_char_256_0_uint64 {
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern char str_FixedString_Warning_s_Add_BNET_FIXED_STR;
 
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const void* channel, const char* message);
 
@@ -4074,7 +4067,7 @@ void LocalFixedString::bnet_impl_detail_FixedString_Append_char_256_0_uint64(con
     }
     else if (count && bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
     {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, &str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     }
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_256_0_uint64
@@ -4088,14 +4081,12 @@ extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(uint32_t level, const char* f
 extern "C" uint64_t bnet_Logger_s_logFct;
 extern "C" int32_t bnet_Logger_s_minSeverity;
 extern "C" int32_t bnet_Logger_s_maxDetail;
-extern "C" const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
-extern "C" const char str_Appending_FixedString_with_nullptr[];
 
 extern "C" void bnet_impl_detail_FixedString_Append_char_33_0(void* self, const char* pSrc)
 {
     if (pSrc == nullptr) {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, str_Appending_FixedString_with_nullptr);
+            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -4113,14 +4104,12 @@ extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(uint32_t level, const char* f
 extern "C" uint64_t bnet_Logger_s_logFct;
 extern "C" int32_t bnet_Logger_s_minSeverity;
 extern "C" int32_t bnet_Logger_s_maxDetail;
-extern "C" const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
-extern "C" const char str_Appending_FixedString_with_nullptr[];
 
 extern "C" void bnet_impl_detail_FixedString_Append_char_129_0(void* self, const char* pSrc)
 {
     if (pSrc == nullptr) {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, str_Appending_FixedString_with_nullptr);
+            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -4525,7 +4514,6 @@ void bnet_impl_Memory_Deallocate(void)
 namespace ns_bnet_detail_Optional_DestroyData_chrono {
 extern "C" bool bnet_impl_OnAssertFail(const char* a, const char* b, void* c, uint32_t d);
 extern "C" char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
-extern "C" char str_Optional_did_not_have_valid_data_fix_the;
 
 struct Cls {
     uint8_t unk00[8];
@@ -4535,17 +4523,17 @@ struct Cls {
 extern "C" void bnet_detail_Optional_DestroyData_chrono(Cls* self)
 {
     if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", &str_Optional_did_not_have_valid_data_fix_the, &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x156)) {
+        if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x156)) {
             __debugbreak();
         }
     }
     if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", &str_Optional_did_not_have_valid_data_fix_the, &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x142)) {
+        if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x142)) {
             __debugbreak();
         }
     }
     if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", &str_Optional_did_not_have_valid_data_fix_the, &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
+        if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
             __debugbreak();
         }
     }
@@ -4557,7 +4545,6 @@ extern "C" void bnet_detail_Optional_DestroyData_chrono(Cls* self)
 namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_DestroyData {
 extern "C" bool bnet_impl_OnAssertFail(const char* a, const char* b, void* c, uint32_t d);
 extern "C" void* str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
-extern "C" const char str_Optional_did_not_have_valid_data_fix_the[];
 
 struct Cls {
     uint8_t unk00[4];
@@ -4567,16 +4554,16 @@ struct Cls {
 extern "C" void bnet_detail_Optional_bnet_ServerInfo_Protocol_DestroyData(Cls* self)
 {
     if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", str_Optional_did_not_have_valid_data_fix_the, &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x156)) {
+        if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x156)) {
             __debugbreak();
         }
     }
     if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", str_Optional_did_not_have_valid_data_fix_the, &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x142)) {
+        if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x142)) {
             __debugbreak();
         }
         if (self->hasData == 0) {
-            if (bnet_impl_OnAssertFail("HasData()", str_Optional_did_not_have_valid_data_fix_the, &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
+            if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
                 __debugbreak();
             }
         }
@@ -4651,11 +4638,10 @@ extern "C" void* BSPlatform_BSBethesdaPlatform_GetLanguageCode(BSBethesdaPlatfor
 // @f4 0x14257acf0  sdk/bethesdanet/bnet-sdk-cpp/include/logger/Logger.h:58
 // src: reasoned name
 
-extern unsigned char str_BDK_Memory[];
 
 void* bnet_BdkMemoryLogT_GetName()
 {
-    return str_BDK_Memory;
+    return "BDK Memory";
 }
 
 // @f4 0x14257ad00  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:187
@@ -4675,7 +4661,6 @@ void* bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_GetOperationId(Payload
 namespace ns_bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform {
 extern "C" bool bnet_impl_OnAssertFail(const char* expr, const char* msg, void* file, uint32_t line);
 extern "C" const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s[];
-extern "C" const char str_Optional_did_not_have_valid_data_fix_the[];
 
 struct bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform_Struct
 {
@@ -4686,12 +4671,12 @@ struct bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform_
 extern "C" bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform_Struct* bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform(bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform_Struct* self)
 {
     if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", str_Optional_did_not_have_valid_data_fix_the, (void*)str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x142)) {
+        if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", (void*)str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x142)) {
             __debugbreak();
         }
     }
     if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", str_Optional_did_not_have_valid_data_fix_the, (void*)str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
+        if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", (void*)str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
             __debugbreak();
         }
     }
@@ -4703,7 +4688,6 @@ extern "C" bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatf
 namespace ns_bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform_2 {
 extern "C" uint8_t bnet_impl_OnAssertFail(const char* expr, const char* msg, const char* file, uint32_t line);
 extern "C" char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
-extern "C" char str_Optional_did_not_have_valid_data_fix_the;
 
 struct bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform_2_Struct {
     uint64_t unk00;
@@ -4713,7 +4697,7 @@ struct bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform_
 extern "C" bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform_2_Struct* bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform_2(bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform_2_Struct* self)
 {
     if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", &str_Optional_did_not_have_valid_data_fix_the, &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
+        if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
             __debugbreak();
         }
     }
@@ -4725,7 +4709,6 @@ extern "C" bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatf
 namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_GetRefData_BSBethesdaPlatform {
 extern "C" bool bnet_impl_OnAssertFail(const char* expr, const char* msg, void* file, uint32_t line);
 extern "C" char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
-extern "C" char str_Optional_did_not_have_valid_data_fix_the;
 
 struct Cls {
     uint32_t unk00;
@@ -4735,12 +4718,12 @@ struct Cls {
 extern "C" Cls* bnet_detail_Optional_bnet_ServerInfo_Protocol_GetRefData_BSBethesdaPlatform(Cls* self)
 {
     if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", &str_Optional_did_not_have_valid_data_fix_the, &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x142)) {
+        if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x142)) {
             __debugbreak();
         }
     }
     if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", &str_Optional_did_not_have_valid_data_fix_the, &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
+        if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
             __debugbreak();
         }
     }
@@ -4752,7 +4735,6 @@ extern "C" Cls* bnet_detail_Optional_bnet_ServerInfo_Protocol_GetRefData_BSBethe
 namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_GetRefData_BSBethesdaPlatform_2 {
 extern "C" bool bnet_impl_OnAssertFail(const char* expr, const char* msg, void* file, uint32_t line);
 extern "C" char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
-extern "C" char str_Optional_did_not_have_valid_data_fix_the;
 
 struct Cls {
     uint8_t unk00[4];
@@ -4762,7 +4744,7 @@ struct Cls {
 extern "C" Cls* bnet_detail_Optional_bnet_ServerInfo_Protocol_GetRefData_BSBethesdaPlatform_2(Cls* self)
 {
     if (self->hasData == 0) {
-        if (bnet_impl_OnAssertFail("HasData()", &str_Optional_did_not_have_valid_data_fix_the, &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
+        if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
             __debugbreak();
         }
     }
@@ -6505,7 +6487,6 @@ TreeIterator Tree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatfo
 // @f4 0x14257c4b0  VC/xtree:1323
 namespace ns_std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
-extern const char str_invalid_map_set_T_iterator[];
 extern int MemoryManager_Instance_uiinitFence;
 struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
 extern Allocator MemoryManager_Instance_cbuffer;
@@ -6576,7 +6557,7 @@ EraseTree::iterator EraseTree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBe
 {  // erase element at _Where
 
     if (_Isnil(_Where._Mynode()))
-        std::_Xout_of_range(str_invalid_map_set_T_iterator);
+        std::_Xout_of_range("invalid map/set<T> iterator");
     _Nodeptr _Erasednode = _Where._Mynode();  // node to erase
     _Where.Increment();                       // save successor iterator for return
 

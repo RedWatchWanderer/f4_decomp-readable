@@ -69,8 +69,6 @@ extern void (*BSIsActiveModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSIsActiveModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSIsActiveModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSIsActiveModifierTypeInfo_m_size;
-extern char str_BSIsActiveModifier[];
-extern char str_BSIsActiveModifier_2[];
 void* getVtableBSIsActiveModifier();
 void finishLoadedObjectBSIsActiveModifier();
 void cleanupLoadedObjectBSIsActiveModifier();
@@ -78,8 +76,8 @@ void cleanupLoadedObjectBSIsActiveModifier();
 void init_BSIsActiveModifierTypeInfo()
 {
 	void* pResult = getVtableBSIsActiveModifier();
-	BSIsActiveModifierTypeInfo = str_BSIsActiveModifier;
-	BSIsActiveModifierTypeInfo_m_scopedName = str_BSIsActiveModifier_2;
+	BSIsActiveModifierTypeInfo = "BSIsActiveModifier";
+	BSIsActiveModifierTypeInfo_m_scopedName = "!BSIsActiveModifier";
 	BSIsActiveModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSIsActiveModifier;
 	BSIsActiveModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSIsActiveModifier;
 	BSIsActiveModifierTypeInfo_m_vtable = pResult;

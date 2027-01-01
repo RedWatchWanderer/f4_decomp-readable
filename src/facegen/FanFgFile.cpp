@@ -23,7 +23,6 @@
 // @f4 0x14292f2a0  facegen/FanFgFile.cpp:187
 namespace ns_fanReadFgFile_uint_FR2MatrixVTC {
 extern "C" {
-extern const char str_FRFG0001[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
@@ -73,7 +72,7 @@ bool fanReadFgFile(std::string const& fname, unsigned int& egmKey, unsigned int&
     unsigned int dum1;
     unsigned int dum2;
 
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&fileId, str_FRFG0001, 8);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&fileId, "FRFG0001", 8);
     __nop();
     FutBinaryFileC bfile(reinterpret_cast<const std::string&>(fileId));
 

@@ -547,7 +547,6 @@ public:
 
 extern BSFixedString UserEvents_QLook_LookStr;
 extern unsigned int UserEvents_QLook_local_static_guard;
-extern const char str_Look[];
 void atexit_UserEvents_QLook_LookStr();
 
 enum INPUT_DEVICE { };
@@ -702,7 +701,7 @@ bool ControlMap::DoRemapButton(const BSFixedString& aEventID, INPUT_DEVICE aeDev
             // 0x142bc3aa0, literal 0x142ca2d0c) is not in the shared map yet, so its lazy initialisation is written out here.
             if (!(UserEvents_QLook_local_static_guard & 1)) {
                 UserEvents_QLook_local_static_guard |= 1;
-                new (&UserEvents_QLook_LookStr) BSFixedString(str_Look);
+                new (&UserEvents_QLook_LookStr) BSFixedString("Look");
                 atexit(atexit_UserEvents_QLook_LookStr);
             }
             if (ArrayAt(*pMappings, iMatch).strEventID == UserEvents_QLook_LookStr)
@@ -861,8 +860,6 @@ public:
 };
 
 // The strtok_s delimiter set and the sscanf_s format the file text is tokenized with.
-extern const char str_empty_68[]; // delimiter set
-extern const char str_x_2[]; // numeric format
 
 // Loads the control-mapping text: each input context owns the device mappings parsed from its lines.
 // The static-buffer singleton base: the instance flag ahead of the derived members.
@@ -980,7 +977,7 @@ void ControlMap::DoLoadControlMapFile(const char* strMappings)
         if (pControlMapA[iContextIndex] == 0)
             pControlMapA[iContextIndex] = new InputContext();
 
-        char* token = strtok_s(pbufferA, str_empty_68, &pcontext);
+        char* token = strtok_s(pbufferA, "\t\r", &pcontext);
         BSFixedString tokenName(token);
         for (UserEventMapping* pEntry = newEntries; pEntry != newEntries + 3; ++pEntry)
         {
@@ -992,7 +989,7 @@ void ControlMap::DoLoadControlMapFile(const char* strMappings)
         for (int device = 0; device < 3; ++device)
         {
             newInputKeys[device].Clear(false);
-            char* keyToken = strtok_s(0, str_empty_68, &pcontext);
+            char* keyToken = strtok_s(0, "\t\r", &pcontext);
             if (keyToken != 0)
             {
                 if (keyToken[0] == '!')
@@ -1004,15 +1001,15 @@ void ControlMap::DoLoadControlMapFile(const char* strMappings)
 
         for (UserEventMapping* pEntry = newEntries; pEntry != newEntries + 3; ++pEntry)
         {
-            char* flagToken = strtok_s(0, str_empty_68, &pcontext);
+            char* flagToken = strtok_s(0, "\t\r", &pcontext);
             pEntry->bRemappable = flagToken[0] != '0';
         }
 
-        char* valueToken = strtok_s(0, str_empty_68, &pcontext);
+        char* valueToken = strtok_s(0, "\t\r", &pcontext);
         for (UserEventMapping* pEntry = newEntries; pEntry != newEntries + 3; ++pEntry)
         {
             if (valueToken != 0)
-                sscanf_s(valueToken, str_x_2, &pEntry->eUserEventGroupFlag);
+                sscanf_s(valueToken, "%x", &pEntry->eUserEventGroupFlag);
             else
                 pEntry->eUserEventGroupFlag = static_cast<UserEvents::USER_EVENT_FLAG>(-1);
         }

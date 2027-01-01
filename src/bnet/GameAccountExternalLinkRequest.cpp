@@ -18,7 +18,6 @@ void bnet_impl_JsonBuilder_AddKeyValue_char(void*,const char*,const char*);
 void bnet_impl_JsonBuilder_ObjectEnd(void*);
 int bnet_GetUnlocalizedLanguage(int);
 const char* bnet_LanguageEnumToString(int);
-extern const char str_xb1[], str_ps4[], str_empty[];
 struct ExternalCredentials { void* provider; unsigned scheme; const char* token; size_t length; const char* inlineMarker; size_t capacity; char inlineToken[16]; };
 struct OptionalLanguage { int code; bool present; OptionalLanguage(const OptionalLanguage& other):code(other.code),present(other.present) {} ~OptionalLanguage() { if (present) present=false; } };
 namespace bnet {
@@ -37,7 +36,6 @@ protected:
 struct SessionConfig { char pad[0x1f8]; char clientId[1]; };
 SessionConfig* bnet_GlobalInfo_GetProduct(const void* session);
 void bnet_BaseHttpRequest_AddUserToken_User(void* request, const void* extra);
-extern const char str_Missing_OAuth_client_id[];          // "Missing OAuth client id"
 extern const char str_game_account_external_link[];          // "/game-account/external-link"
 extern unsigned char bnet_GameAccountExternalLinkRequest_vftable[];       // GameAccountExternalLinkRequest's vtable
 
@@ -62,11 +60,11 @@ LocalGameAccountExternalLinkRequest::LocalGameAccountExternalLinkRequest(const v
         bnet_impl_JsonBuilder_ObjectBegin(writer.p);
         const char* scheme;
         switch(credentials.scheme) {
-        case 0: scheme=str_xb1; break;
-        case 1: scheme=str_ps4; break;
+        case 0: scheme="xb1"; break;
+        case 1: scheme="ps4"; break;
         case 2: scheme="steam"; break;
         case 3: scheme="google"; break;
-        default: scheme=str_empty; break;
+        default: scheme=""; break;
         }
         bnet_impl_JsonBuilder_AddKeyValue_char(writer.p,"scheme",scheme);
         bnet_impl_JsonBuilder_AddKeyValue_char(writer.p,"token",credentials.inlineMarker==credentials.token ? credentials.inlineToken : credentials.token);
@@ -79,7 +77,7 @@ LocalGameAccountExternalLinkRequest::LocalGameAccountExternalLinkRequest(const v
         if (!message.length) {
             message.length=0;
             message.local[0]=0;
-            bnet_impl_detail_FixedString_Append_char_512_0_uint64(&message,str_Missing_OAuth_client_id,bnet_impl_StringUtil_CodePointLength_char(str_Missing_OAuth_client_id));
+            bnet_impl_detail_FixedString_Append_char_512_0_uint64(&message,"Missing OAuth client id",bnet_impl_StringUtil_CodePointLength_char("Missing OAuth client id"));
         }
     }
 }

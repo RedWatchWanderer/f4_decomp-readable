@@ -464,7 +464,6 @@ extern "C" StringToken* Json_Value_ctor_char_jsoncpp_2(StringToken* pToken, cons
 // The two global key strings and the literal.  src: reasoned name
 extern "C" const char* DEPRECATED_JSON_NAME;
 extern "C" const char* DESCRIPTION_JSON_NAME;
-extern "C" char str_Deprecated[];  // "Deprecated."
 
 // Registers the deprecation token in two string tables.  src: reasoned name
 void* BGSJSONUtil_Deprecate(void* arParent)
@@ -475,7 +474,7 @@ void* BGSJSONUtil_Deprecate(void* arParent)
     StringToken* pFirst = Json_Value_operator_index_char_jsoncpp(arParent, DEPRECATED_JSON_NAME);
     Json_Value_operator_assign(pFirst, pToken);
 
-    pToken = Json_Value_ctor_char_jsoncpp_2(&kToken, str_Deprecated);
+    pToken = Json_Value_ctor_char_jsoncpp_2(&kToken, "Deprecated.");
 
     StringToken* pSecond = Json_Value_operator_index_char_jsoncpp(arParent, DESCRIPTION_JSON_NAME);
     Json_Value_operator_assign(pSecond, pToken);

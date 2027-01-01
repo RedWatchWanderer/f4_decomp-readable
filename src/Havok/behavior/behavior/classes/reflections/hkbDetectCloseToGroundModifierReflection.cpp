@@ -76,8 +76,6 @@ extern void (*hkbDetectCloseToGroundModifierTypeInfo_m_finishLoadedObjectFunctio
 extern void (*hkbDetectCloseToGroundModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbDetectCloseToGroundModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbDetectCloseToGroundModifierTypeInfo_m_size;
-extern char str_hkbDetectCloseToGroundModifier[];
-extern char str_hkbDetectCloseToGroundModifier_2[];
 void* getVtablehkbDetectCloseToGroundModifier();
 void finishLoadedObjecthkbDetectCloseToGroundModifier();
 void cleanupLoadedObjecthkbDetectCloseToGroundModifier();
@@ -85,8 +83,8 @@ void cleanupLoadedObjecthkbDetectCloseToGroundModifier();
 void init_hkbDetectCloseToGroundModifierTypeInfo()
 {
 	void* pResult = getVtablehkbDetectCloseToGroundModifier();
-	hkbDetectCloseToGroundModifierTypeInfo = str_hkbDetectCloseToGroundModifier;
-	hkbDetectCloseToGroundModifierTypeInfo_m_scopedName = str_hkbDetectCloseToGroundModifier_2;
+	hkbDetectCloseToGroundModifierTypeInfo = "hkbDetectCloseToGroundModifier";
+	hkbDetectCloseToGroundModifierTypeInfo_m_scopedName = "!hkbDetectCloseToGroundModifier";
 	hkbDetectCloseToGroundModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbDetectCloseToGroundModifier;
 	hkbDetectCloseToGroundModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbDetectCloseToGroundModifier;
 	hkbDetectCloseToGroundModifierTypeInfo_m_vtable = pResult;

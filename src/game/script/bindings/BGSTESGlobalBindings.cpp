@@ -46,7 +46,6 @@ extern "C" void BSFixedString_ctor(void* pString);
 
 // The CachedErrorMessageImpl<const char*> vtable and its message text.  src: reasoned name
 extern "C" void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern "C" uint8_t str_Cannot_set_the_value_of_a_constant_Globa[];
 
 // Reports one error through the object's error virtual.  src: reasoned name
 
@@ -66,7 +65,7 @@ void GameScript_mem_GlobalVariable_SetValue(void* apVM, uint32_t auiStackID, Val
     uint8_t kError[0x18];
     BSScript_ICachedErrorMessage_ctor(kError);
     *(void**)kError = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    *(void**)(kError + 8) = str_Cannot_set_the_value_of_a_constant_Globa;
+    *(void**)(kError + 8) = "Cannot set the value of a constant GlobalVariable";
     BSFixedString* pString = (BSFixedString*)(kError + 0x10);
     BSFixedString_ctor(pString);
 
@@ -637,7 +636,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESGlobalBindings()
 
 // @f4 0x142adaa50  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESGlobalBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -645,7 +643,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESGlobalBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESGlobalBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings
@@ -683,7 +681,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESGlobalBindings()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESGlobalBindings
 
 // @f4 0x142adaae0  bsscript/bsscriptconstants.h:43
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESGlobalBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -691,7 +688,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESGlobalBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESGlobalBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings);
 }
 

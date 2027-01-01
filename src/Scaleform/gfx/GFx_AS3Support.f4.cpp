@@ -406,7 +406,6 @@ MemoryContext* AS3Support::CreateMemoryContext(const char* heapName, const Memor
 // @f4 0x1422eec10  Scaleform/gfx/GFx_AS3Support.cpp:56
 namespace ns_Scaleform_GFx_AS3_DoAbc_Execute {
 void Scaleform_RefCountImpl_Release(void* object) throw();
-extern const char str_Can_t_execute_ABC_from_s[];
 
 namespace Scaleform {
 
@@ -524,7 +523,7 @@ void DoAbc::Execute(DisplayObjContainer* m)
         if (log)
         {
             NamedObject* obj = m->GetResourceMovieDef();
-            ((StateBag*)(avm->pDispObj->pHolder->pMovie + 0x10))->GetLog()->LogError(str_Can_t_execute_ABC_from_s, obj->GetFileURL());
+            ((StateBag*)(avm->pDispObj->pHolder->pMovie + 0x10))->GetLog()->LogError("Can't execute ABC from %s", obj->GetFileURL());
         }
     }
 }

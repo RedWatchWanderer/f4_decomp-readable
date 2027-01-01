@@ -59,7 +59,6 @@ public:
 // The function-static empty string, its guard word, the "" literal and the atexit destructor thunk.
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 void atexit_BSFixedString_QEmptyString_empty();
 
 namespace BSScript {
@@ -83,7 +82,7 @@ bool ObjectBindPolicy::ReadString(const BSStorage& akStorage, BSFixedString& ars
     } else {
         if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+            new (&BSFixedString_QEmptyString_empty) BSFixedString("");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         arsStr = BSFixedString_QEmptyString_empty;

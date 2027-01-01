@@ -147,10 +147,6 @@ extern "C" int bnet_ElementNode_GetNode(bnet::JsonValue* json, const char* name,
 extern "C" int bnet_ElementNode_GetUnsignedLongLong(bnet::JsonValue* json, const char* name, uint64_t* out);
 extern "C" void bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_uint64(bnet::ResultCode* result, bnet::UploadState** slot);
 
-extern const char str_platform_response[];
-extern const char str_platform_response_not_found_in_Json[];
-extern const char str_upload_id[];
-extern const char str_upload_id_not_found_in_Json[];
 
 // src: PDB 1.10.155
 bnet::ResultCode* bnet::UgcChunkedUploadInitiationRequest::ApplyResponse(ResultCode* result, HttpResponse* response, uint64_t extra)
@@ -164,14 +160,14 @@ bnet::ResultCode* bnet::UgcChunkedUploadInitiationRequest::ApplyResponse(ResultC
         return result;
     }
     JsonValue* platform;
-    if (bnet_ElementNode_GetNode(bnet_HttpResponse_GetData(response), str_platform_response, &platform)) {
-        SetError(str_platform_response_not_found_in_Json);
+    if (bnet_ElementNode_GetNode(bnet_HttpResponse_GetData(response), "platform.response", &platform)) {
+        SetError("\"platform.response\" not found in Json");
         SetResult(result, 0x2000000000005ULL);
         return result;
     }
     uint64_t outValue;
-    if (bnet_ElementNode_GetUnsignedLongLong(platform, str_upload_id, &outValue)) {
-        SetError(str_upload_id_not_found_in_Json);
+    if (bnet_ElementNode_GetUnsignedLongLong(platform, "upload_id", &outValue)) {
+        SetError("\"upload_id\" not found in Json");
         SetResult(result, 0x2000000000005ULL);
         return result;
     }

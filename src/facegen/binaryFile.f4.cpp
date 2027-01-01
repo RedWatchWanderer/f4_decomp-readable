@@ -7,7 +7,6 @@
 // src: PC_PDB_2019 0x14292e470
 // FutBinaryFileC::openForOverwrite -- reopen the file, discarding its previous contents.
 
-extern char str_wb[];
 
 enum FutErrorCodeE {
     FutErrorNone = 0,
@@ -48,7 +47,7 @@ bool FutBinaryFileC::openForOverwrite(const std::string& a_fname)
 {
     close();
 
-    fptr = fopen(a_fname.c_str(), str_wb);
+    fptr = fopen(a_fname.c_str(), "wb");
     if (!fptr) {
         futSetLastError(FutErrorOpenFailed, duplicateName(a_fname));
         return false;

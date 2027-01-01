@@ -2420,8 +2420,6 @@ public:
 };
 
 // str_Quest_s_Alias_s_Package_List and str_Pack_s.
-extern const char str_Quest_s_Alias_s_Package_List[];
-extern const char str_Pack_s[];
 
 // src: PC_PDB_2019 0x1400bfb40 (Shared/ExtraData/ExtraDataObjects.cpp)
 // Prints each alias of the reference with the packages it adds.
@@ -2431,14 +2429,14 @@ void ExtraAliasInstanceArray::PrinttoDebugtxtPackageList(IDebugText* apDebugText
     for (BGSRefAliasInstanceData* pData = pAliasArrayA.begin(), *pEnd = pAliasArrayA.end(); pData != pEnd; ++pData)
     {
         const char* pAliasName = pData->pAlias->aliasName.QString();
-        apDebugText->Print(0, 1, str_Quest_s_Alias_s_Package_List, pData->pQuest->GetFormEditorID(), pAliasName);
+        apDebugText->Print(0, 1, "Quest: %s(Alias: %s) Package List ", pData->pQuest->GetFormEditorID(), pAliasName);
         if (pData->pInstancedPackages)
         {
             for (uint32_t i = 0; i < pData->pInstancedPackages->size; ++i)
             {
                 TESPackage* pPackage = (*pData->pInstancedPackages)[i];
                 if (pPackage)
-                    apDebugText->Print(0, 1, str_Pack_s, pPackage->GetFormEditorID());
+                    apDebugText->Print(0, 1, "Pack %s", pPackage->GetFormEditorID());
             }
         }
     }

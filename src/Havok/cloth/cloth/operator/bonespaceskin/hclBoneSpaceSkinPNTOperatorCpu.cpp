@@ -92,7 +92,6 @@ void hclBoneSpaceSkinPNTOperator_getBufferUsage(Object* apThis, unsigned __int64
 // @f4 0x141e69e30  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPNTOperatorCpu.cpp:42
 namespace ns_hclBoneSpaceSkinPNTOperator_executeCpu {
 extern unsigned long hkMonitorStream_m_instance; // Monitor stream TLS slot.
-extern const char str_Et[]; // Monitor stream timer-end command.
 
 class hkMonitorStream
 {
@@ -234,7 +233,7 @@ void hclBoneSpaceSkinPNTOperator::executeCpu(const hclTransformSet& transformSet
         }
     }
 
-    monitor->addTimer(str_Et);
+    monitor->addTimer("Et");
 }
 }   // namespace ns_hclBoneSpaceSkinPNTOperator_executeCpu
 
@@ -9496,7 +9495,6 @@ struct hclBoneSpaceSkinOperator {
 
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;   // hkLifoAllocator TLS slot
 extern "C" uint32_t hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
-extern "C" const char str_Et[];
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container heap allocator
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
@@ -9563,7 +9561,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
         }
     }
 
-    TimerCommand(stream, str_Et);
+    TimerCommand(stream, "Et");
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
@@ -9710,7 +9708,6 @@ struct hclBoneSpaceSkinOperator {
 
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;   // hkLifoAllocator TLS slot
 extern "C" uint32_t hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
-extern "C" const char str_Et[];
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container heap allocator
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
@@ -9777,7 +9774,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
         }
     }
 
-    TimerCommand(stream, str_Et);
+    TimerCommand(stream, "Et");
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
@@ -9924,7 +9921,6 @@ struct hclBoneSpaceSkinOperator {
 
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;   // hkLifoAllocator TLS slot
 extern "C" uint32_t hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
-extern "C" const char str_Et[];
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container heap allocator
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
@@ -9991,7 +9987,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
         }
     }
 
-    TimerCommand(stream, str_Et);
+    TimerCommand(stream, "Et");
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
@@ -10138,7 +10134,6 @@ struct hclBoneSpaceSkinOperator {
 
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;   // hkLifoAllocator TLS slot
 extern "C" uint32_t hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
-extern "C" const char str_Et[];
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container heap allocator
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
@@ -10205,7 +10200,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
         }
     }
 
-    TimerCommand(stream, str_Et);
+    TimerCommand(stream, "Et");
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato_2(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
@@ -10352,7 +10347,6 @@ struct hclBoneSpaceSkinOperator {
 
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;   // hkLifoAllocator TLS slot
 extern "C" uint32_t hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
-extern "C" const char str_Et[];
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container heap allocator
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
@@ -10419,7 +10413,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
         }
     }
 
-    TimerCommand(stream, str_Et);
+    TimerCommand(stream, "Et");
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
@@ -10566,7 +10560,6 @@ struct hclBoneSpaceSkinOperator {
 
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;   // hkLifoAllocator TLS slot
 extern "C" uint32_t hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
-extern "C" const char str_Et[];
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container heap allocator
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
@@ -10633,7 +10626,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
         }
     }
 
-    TimerCommand(stream, str_Et);
+    TimerCommand(stream, "Et");
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
@@ -10780,7 +10773,6 @@ struct hclBoneSpaceSkinOperator {
 
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;   // hkLifoAllocator TLS slot
 extern "C" uint32_t hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
-extern "C" const char str_Et[];
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container heap allocator
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
@@ -10847,7 +10839,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
         }
     }
 
-    TimerCommand(stream, str_Et);
+    TimerCommand(stream, "Et");
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
@@ -10994,7 +10986,6 @@ struct hclBoneSpaceSkinOperator {
 
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;   // hkLifoAllocator TLS slot
 extern "C" uint32_t hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
-extern "C" const char str_Et[];
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container heap allocator
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
@@ -11061,7 +11052,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
         }
     }
 
-    TimerCommand(stream, str_Et);
+    TimerCommand(stream, "Et");
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu_2(self->m_consumer, currentBlendValues, matrices, bufferOut);
 

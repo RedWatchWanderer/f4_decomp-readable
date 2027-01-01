@@ -1980,7 +1980,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatMagicCaster()
 
 // @f4 0x142ab9e10  game/ai/combat/CombatMagicCaster.cpp:1471
 namespace ns_init_MagicDisarmRestrictionTimerKey {
-extern char str_MagicDisarmRestrictionTimer;
 
 extern KeyObject MagicDisarmRestrictionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1994,7 +1993,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_MagicDisarmRestrictionTimerKey() {
-    CombatBlackboardMemberBase_ctor(&MagicDisarmRestrictionTimerKey, &str_MagicDisarmRestrictionTimer);
+    CombatBlackboardMemberBase_ctor(&MagicDisarmRestrictionTimerKey, "MagicDisarmRestrictionTimer");
     MagicDisarmRestrictionTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -2008,7 +2007,6 @@ int init_MagicDisarmRestrictionTimerKey() {
 
 // @f4 0x142ab9e90  game/ai/combat/CombatMagicCaster.cpp:2180
 namespace ns_init_MagicParalyzeRestrictionTimerKey {
-extern char str_MagicParalyzeRestrictionTimer;
 
 extern KeyObject MagicParalyzeRestrictionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -2022,7 +2020,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_MagicParalyzeRestrictionTimerKey() {
-    CombatBlackboardMemberBase_ctor(&MagicParalyzeRestrictionTimerKey, &str_MagicParalyzeRestrictionTimer);
+    CombatBlackboardMemberBase_ctor(&MagicParalyzeRestrictionTimerKey, "MagicParalyzeRestrictionTimer");
     MagicParalyzeRestrictionTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -2036,7 +2034,6 @@ int init_MagicParalyzeRestrictionTimerKey() {
 
 // @f4 0x142ab9f10  game/ai/combat/CombatMagicCaster.cpp:1979
 namespace ns_init_MagicReanimateRestrictionTimerKey {
-extern char str_MagicReanimateRestrictionTimer;
 
 extern KeyObject MagicReanimateRestrictionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -2050,7 +2047,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_MagicReanimateRestrictionTimerKey() {
-    CombatBlackboardMemberBase_ctor(&MagicReanimateRestrictionTimerKey, &str_MagicReanimateRestrictionTimer);
+    CombatBlackboardMemberBase_ctor(&MagicReanimateRestrictionTimerKey, "MagicReanimateRestrictionTimer");
     MagicReanimateRestrictionTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -2064,7 +2061,6 @@ int init_MagicReanimateRestrictionTimerKey() {
 
 // @f4 0x142ab9f90  game/ai/combat/CombatMagicCaster.cpp:1137
 namespace ns_init_MagicRestoreRestrictionTimerKey {
-extern char str_MagicRestoreRestrictionTimer;
 
 extern KeyObject MagicRestoreRestrictionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -2078,7 +2074,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_MagicRestoreRestrictionTimerKey() {
-    CombatBlackboardMemberBase_ctor(&MagicRestoreRestrictionTimerKey, &str_MagicRestoreRestrictionTimer);
+    CombatBlackboardMemberBase_ctor(&MagicRestoreRestrictionTimerKey, "MagicRestoreRestrictionTimer");
     MagicRestoreRestrictionTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -2092,7 +2088,6 @@ int init_MagicRestoreRestrictionTimerKey() {
 
 // @f4 0x142aba010  game/ai/combat/CombatMagicCaster.cpp:2247
 namespace ns_init_MagicScriptRestrictionTimerKey {
-extern char str_MagicScriptRestrictionTimer;
 
 extern KeyObject MagicScriptRestrictionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -2106,7 +2101,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_MagicScriptRestrictionTimerKey() {
-    CombatBlackboardMemberBase_ctor(&MagicScriptRestrictionTimerKey, &str_MagicScriptRestrictionTimer);
+    CombatBlackboardMemberBase_ctor(&MagicScriptRestrictionTimerKey, "MagicScriptRestrictionTimer");
     MagicScriptRestrictionTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -2119,7 +2114,6 @@ int init_MagicScriptRestrictionTimerKey() {
 
 // @f4 0x142aba090  game/ai/combat/CombatMagicCaster.cpp:1403
 namespace ns_init_MagicStaggerRestrictionTimerKey {
-extern char str_MagicStaggerRestrictionTimer;
 
 extern KeyObject MagicStaggerRestrictionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -2133,7 +2127,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_MagicStaggerRestrictionTimerKey() {
-    CombatBlackboardMemberBase_ctor(&MagicStaggerRestrictionTimerKey, &str_MagicStaggerRestrictionTimer);
+    CombatBlackboardMemberBase_ctor(&MagicStaggerRestrictionTimerKey, "MagicStaggerRestrictionTimer");
     MagicStaggerRestrictionTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;
@@ -2146,7 +2140,6 @@ int init_MagicStaggerRestrictionTimerKey() {
 
 // @f4 0x142aba110  game/ai/combat/CombatMagicCaster.cpp:1330
 namespace ns_init_MagicSummonRestrictionTimerKey {
-extern char str_MagicSummonRestrictionTimer;
 
 extern KeyObject MagicSummonRestrictionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -2160,7 +2153,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_MagicSummonRestrictionTimerKey() {
-    CombatBlackboardMemberBase_ctor(&MagicSummonRestrictionTimerKey, &str_MagicSummonRestrictionTimer);
+    CombatBlackboardMemberBase_ctor(&MagicSummonRestrictionTimerKey, "MagicSummonRestrictionTimer");
     MagicSummonRestrictionTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;

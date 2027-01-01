@@ -33,7 +33,6 @@ HttpRequest::~HttpRequest() {
 // @f4 0x14265ce30
 // The text returned for the special message kind.
 // src: string in the executable ("Possible causes:")
-extern "C" char str_Possible_causes_Invalid_or_missing_X_Cli_3[];
 
 // Looks up the message text of a child object.
 // src: reasoned name
@@ -58,7 +57,7 @@ struct MessageOwner {
 char* MessageOwner_GetText(MessageOwner* self, int32_t kind)
 {
     if (kind == 0x191)
-        return str_Possible_causes_Invalid_or_missing_X_Cli_3;
+        return "Possible causes:\n    - Invalid or missing X-Client-API-key header\n";
 
     ChildText* child = self->child;
     if (child != NULL) {

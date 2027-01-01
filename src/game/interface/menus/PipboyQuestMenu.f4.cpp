@@ -384,10 +384,9 @@ BSString &BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(BSStri
     return *self;
 }
 
-extern const char str_empty[];
 extern const char *sHUDFailed_UpperCase_uValue_str, *sOr_uValue_str;
 
-static inline const char *text(const BSString &s) { return s.pString ? s.pString : str_empty; }
+static inline const char *text(const BSString &s) { return s.pString ? s.pString : ""; }
 
 static __forceinline void clearText(BSString &s) {
   char *old = s.pString;

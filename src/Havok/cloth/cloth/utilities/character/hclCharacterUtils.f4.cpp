@@ -40,8 +40,6 @@ public:
     static hkBool getTransformSetTransformUsage(const hclClothState*, unsigned, hkBitField&, hkBitField&, hkBitField&);
 };
 
-extern const char str_Did_not_get_the_cloth_instance_s_transfo[];
-extern const char str_Utilities_Character_hclCharacterUtils_cp[];
 extern int hkError_messageWarning(int id, const char* description, const char* file, int line);
 
 // src: PC_PDB_2019 0x141dde680
@@ -63,8 +61,8 @@ hkBool hclCharacterUtils::getTransformSetTransformUsage(const hclClothState* clo
                     {
                         char assertBuf[512];
                         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-                        ostr << str_Did_not_get_the_cloth_instance_s_transfo;
-                        hkError_messageWarning(0xabbadcae, assertBuf, str_Utilities_Character_hclCharacterUtils_cp, 349);
+                        ostr << "Did not get the cloth instance's transform usage as number of transforms in hclTransformSet is different to the size of the supplied hkBitfields.";
+                        hkError_messageWarning(0xabbadcae, assertBuf, "Utilities\\Character\\hclCharacterUtils.cpp", 349);
                     }
                     return false;
                 }

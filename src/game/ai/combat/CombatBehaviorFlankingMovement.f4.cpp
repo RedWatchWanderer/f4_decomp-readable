@@ -976,7 +976,6 @@ public:
 
 extern unsigned int CombatApproachTargetPathController_GetClassType_uiclassType;
 extern unsigned int CombatApproachTargetPathController_GetClassType_local_static_guard;
-extern const char str_CombatApproachTargetPathController[35];
 
 class CombatApproachTargetPathController
 {
@@ -987,7 +986,7 @@ public:
         if (!(CombatApproachTargetPathController_GetClassType_local_static_guard & 1))
         {
             CombatApproachTargetPathController_GetClassType_local_static_guard |= 1;
-            CombatApproachTargetPathController_GetClassType_uiclassType = CombatObjectBase::GenerateClassType(str_CombatApproachTargetPathController);
+            CombatApproachTargetPathController_GetClassType_uiclassType = CombatObjectBase::GenerateClassType("CombatApproachTargetPathController");
         }
         return CombatApproachTargetPathController_GetClassType_uiclassType;
     }

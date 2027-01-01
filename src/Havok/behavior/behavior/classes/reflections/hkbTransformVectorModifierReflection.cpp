@@ -82,8 +82,6 @@ extern void (*hkbTransformVectorModifierTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hkbTransformVectorModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbTransformVectorModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbTransformVectorModifierTypeInfo_m_size;
-extern char str_hkbTransformVectorModifier[];
-extern char str_hkbTransformVectorModifier_2[];
 void* getVtablehkbTransformVectorModifier();
 void finishLoadedObjecthkbTransformVectorModifier();
 void cleanupLoadedObjecthkbTransformVectorModifier();
@@ -91,8 +89,8 @@ void cleanupLoadedObjecthkbTransformVectorModifier();
 void init_hkbTransformVectorModifierTypeInfo()
 {
 	void* pResult = getVtablehkbTransformVectorModifier();
-	hkbTransformVectorModifierTypeInfo = str_hkbTransformVectorModifier;
-	hkbTransformVectorModifierTypeInfo_m_scopedName = str_hkbTransformVectorModifier_2;
+	hkbTransformVectorModifierTypeInfo = "hkbTransformVectorModifier";
+	hkbTransformVectorModifierTypeInfo_m_scopedName = "!hkbTransformVectorModifier";
 	hkbTransformVectorModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbTransformVectorModifier;
 	hkbTransformVectorModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbTransformVectorModifier;
 	hkbTransformVectorModifierTypeInfo_m_vtable = pResult;

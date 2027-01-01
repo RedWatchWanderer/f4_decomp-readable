@@ -207,7 +207,6 @@ public:
 extern void ProcessLists_SuspendReferenceTempEffects_BSPointerHandle(ProcessLists *, const Handle &);
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern NiPointer<PlayerCharacter> pPlayer_2;
-extern const char str_Quiver_s_08X[];
 extern int BSsprintf(char *, size_t, const char *, ...);
 // SetName takes the clone first and a temporary interned string second.
 extern void NiObjectNET_SetName_2(NiObjectNET *, BSFixedString &&);
@@ -242,7 +241,7 @@ void BipedAnim::AttachBipedAmmo(TESAmmo *apAmmo) {
     if (part.spPartClone) {
       char newName[260];
       unsigned formID = part.Parent.pObject->iFormID;
-      BSsprintf(newName, sizeof(newName), str_Quiver_s_08X,
+      BSsprintf(newName, sizeof(newName), "Quiver %s (%08X)",
                 part.Parent.pObject->GetFormEditorID(), formID);
       NiAVObject *clone = part.spPartClone;
       NiObjectNET_SetName_2(clone, BSFixedString(newName));

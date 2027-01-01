@@ -287,8 +287,6 @@ template FixedString<char, 64, 1, 1, StdAllocator<char>>::FixedString(const Fixe
 // @f4 0x1425dc530  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_CMS {
 extern "C" {
-    extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
-    extern const char str_Expected_no_deleter_with_null_pointer[];
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2[];
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
@@ -301,7 +299,7 @@ struct Pair {
 Pair* bnet_UniquePtr_ctor_CMS(Pair* self, void* ptr, void* deleter) {
     self->a = ptr;
     self->b = deleter;
-    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+    if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -311,8 +309,6 @@ Pair* bnet_UniquePtr_ctor_CMS(Pair* self, void* ptr, void* deleter) {
 // @f4 0x1425dc580  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_Status {
 extern "C" {
-    extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
-    extern const char str_Expected_no_deleter_with_null_pointer[];
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2[];
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
@@ -325,7 +321,7 @@ struct Pair {
 Pair* bnet_UniquePtr_ctor_Status(Pair* self, void* ptr, void* deleter) {
     self->a = ptr;
     self->b = deleter;
-    if (ptr && !deleter && bnet_impl_OnAssertFail(str_m_ptr_nullptr_m_deleter_nullptr, str_Expected_no_deleter_with_null_pointer, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
+    if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
     return self;
@@ -1196,8 +1192,6 @@ bnet::UniquePtr<bnet::BaseCallback> Callback::BaseClone() const
 namespace ns_bnet_CallbackBind_Call_CMS {
 extern "C" {
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3[];
-    extern const char str_OperationId_not_set[];
-    extern const char str_this_GetOperationId_INVALID_OPERATION_ID[];
     bool bnet_impl_OnAssertFail(const char* cond, const char* file, const char* func, int line);
 }
 
@@ -1220,7 +1214,7 @@ struct CallbackBind {
 // src: PC_PDB_2019 0x1425dd240
 void CallbackBind::Call() {
     bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
-    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("this->GetOperationId() != INVALID_OPERATION_ID", "OperationId not set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;
@@ -1239,8 +1233,6 @@ void CallbackBind::Call() {
 namespace ns_bnet_CallbackBind_Call_Status {
 extern "C" {
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3[];
-    extern const char str_OperationId_not_set[];
-    extern const char str_this_GetOperationId_INVALID_OPERATION_ID[];
     bool bnet_impl_OnAssertFail(const char* cond, const char* file, const char* func, int line);
 }
 
@@ -1282,7 +1274,7 @@ struct CallbackBind {
 // src: PC_PDB_2019 0x1425dd300
 void CallbackBind::Call() {
     bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
-    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail(str_this_GetOperationId_INVALID_OPERATION_ID, str_OperationId_not_set, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
+    if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("this->GetOperationId() != INVALID_OPERATION_ID", "OperationId not set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
     void* a28 = m_arg28;

@@ -169,7 +169,6 @@ struct Dispatch
     VTable* vtable;
 };
 
-extern uint8_t str_empty_39;
 extern Dispatch hkContainerTempAllocator_s_alloc;
 
 void hkStringBuf_operator_add_assign(void* target, void* value);
@@ -188,7 +187,7 @@ void hkResourceContainer::getPath(void* pathOut)
 
     void* result = getName(&request);
 
-    hkStringBuf_operator_add_assign(pathOut, &str_empty_39);
+    hkStringBuf_operator_add_assign(pathOut, "/");
     hkStringBuf_operator_add_assign(pathOut, result);
 
     uint32_t flags = request.flags;

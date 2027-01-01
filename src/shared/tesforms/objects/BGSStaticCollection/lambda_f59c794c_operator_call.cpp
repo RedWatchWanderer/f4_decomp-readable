@@ -53,7 +53,6 @@ extern void NiObjectNET_SetName(NiAVObject *self, struct BSFixedString &&amName)
 
 // Strings
 
-extern const char str_empty[];
 
 struct BSFixedString {
   BSFixedString(const char *s);
@@ -104,7 +103,7 @@ struct BSStringT260 {
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(this, s);
     return *this;
   }
-  const char *c_str() const { return m_data ? m_data : str_empty; }
+  const char *c_str() const { return m_data ? m_data : ""; }
 };
 
 // Model database

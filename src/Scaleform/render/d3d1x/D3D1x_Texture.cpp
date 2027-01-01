@@ -338,7 +338,6 @@ struct Object5
 };
 
 extern "C" unsigned char Scaleform_Render_D3D1x_Texture_vftable[];
-extern "C" char str_Texture_CTOR_user_alloc[];
 extern "C" void Scaleform_Render_Texture_BGS_OnTextureConstructed(void*, const char*);
 extern "C" void Scaleform_Render_Texture_ctor(void*, void*, void*, uint32_t, unsigned short, void*, __int64);
 
@@ -346,7 +345,7 @@ void* Scaleform_Render_D3D1x_Texture_ctor(Texture* apArg1, void* __restrict pman
 {
     Scaleform_Render_Texture_ctor(apArg1, pmanagerLocks, size, 0, 0, image, 0);
     apArg1->m0 = Scaleform_Render_D3D1x_Texture_vftable;
-    Scaleform_Render_Texture_BGS_OnTextureConstructed(apArg1, str_Texture_CTOR_user_alloc);
+    Scaleform_Render_Texture_BGS_OnTextureConstructed(apArg1, "Texture CTOR (user alloc)");
     apArg1->m40 |= 4;
     ptexture->AddRef();
     unsigned char* hoist0;

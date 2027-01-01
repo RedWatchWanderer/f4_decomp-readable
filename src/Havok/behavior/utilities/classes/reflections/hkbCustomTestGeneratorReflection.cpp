@@ -741,8 +741,6 @@ extern void (*hkbCustomTestGeneratorComplexTypesTypeInfo_m_finishLoadedObjectFun
 extern void (*hkbCustomTestGeneratorComplexTypesTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbCustomTestGeneratorComplexTypesTypeInfo_m_vtable;
 extern unsigned __int64 hkbCustomTestGeneratorComplexTypesTypeInfo_m_size;
-extern char str_hkbCustomTestGeneratorComplexTypes[];
-extern char str_hkbCustomTestGeneratorComplexTypes_2[];
 void* getVtablehkbCustomTestGeneratorComplexTypes();
 void finishLoadedObjecthkbCustomTestGeneratorComplexTypes();
 void cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes();
@@ -750,8 +748,8 @@ void cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes();
 void init_hkbCustomTestGeneratorComplexTypesTypeInfo()
 {
 	void* pResult = getVtablehkbCustomTestGeneratorComplexTypes();
-	hkbCustomTestGeneratorComplexTypesTypeInfo = str_hkbCustomTestGeneratorComplexTypes;
-	hkbCustomTestGeneratorComplexTypesTypeInfo_m_scopedName = str_hkbCustomTestGeneratorComplexTypes_2;
+	hkbCustomTestGeneratorComplexTypesTypeInfo = "hkbCustomTestGeneratorComplexTypes";
+	hkbCustomTestGeneratorComplexTypesTypeInfo_m_scopedName = "!hkbCustomTestGeneratorComplexTypes";
 	hkbCustomTestGeneratorComplexTypesTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCustomTestGeneratorComplexTypes;
 	hkbCustomTestGeneratorComplexTypesTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes;
 	hkbCustomTestGeneratorComplexTypesTypeInfo_m_vtable = pResult;
@@ -781,8 +779,6 @@ extern void (*hkbCustomTestGeneratorHiddenTypesTypeInfo_m_finishLoadedObjectFunc
 extern void (*hkbCustomTestGeneratorHiddenTypesTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbCustomTestGeneratorHiddenTypesTypeInfo_m_vtable;
 extern unsigned __int64 hkbCustomTestGeneratorHiddenTypesTypeInfo_m_size;
-extern char str_hkbCustomTestGeneratorHiddenTypes[];
-extern char str_hkbCustomTestGeneratorHiddenTypes_2[];
 void* getVtablehkbCustomTestGeneratorHiddenTypes();
 void finishLoadedObjecthkbCustomTestGeneratorHiddenTypes();
 void cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes();
@@ -790,8 +786,8 @@ void cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes();
 void init_hkbCustomTestGeneratorHiddenTypesTypeInfo()
 {
 	void* pResult = getVtablehkbCustomTestGeneratorHiddenTypes();
-	hkbCustomTestGeneratorHiddenTypesTypeInfo = str_hkbCustomTestGeneratorHiddenTypes;
-	hkbCustomTestGeneratorHiddenTypesTypeInfo_m_scopedName = str_hkbCustomTestGeneratorHiddenTypes_2;
+	hkbCustomTestGeneratorHiddenTypesTypeInfo = "hkbCustomTestGeneratorHiddenTypes";
+	hkbCustomTestGeneratorHiddenTypesTypeInfo_m_scopedName = "!hkbCustomTestGeneratorHiddenTypes";
 	hkbCustomTestGeneratorHiddenTypesTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCustomTestGeneratorHiddenTypes;
 	hkbCustomTestGeneratorHiddenTypesTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes;
 	hkbCustomTestGeneratorHiddenTypesTypeInfo_m_vtable = pResult;
@@ -894,8 +890,6 @@ extern void (*hkbCustomTestGeneratorSimpleTypesTypeInfo_m_finishLoadedObjectFunc
 extern void (*hkbCustomTestGeneratorSimpleTypesTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbCustomTestGeneratorSimpleTypesTypeInfo_m_vtable;
 extern unsigned __int64 hkbCustomTestGeneratorSimpleTypesTypeInfo_m_size;
-extern char str_hkbCustomTestGeneratorSimpleTypes[];
-extern char str_hkbCustomTestGeneratorSimpleTypes_2[];
 void* getVtablehkbCustomTestGeneratorSimpleTypes();
 void finishLoadedObjecthkbCustomTestGeneratorSimpleTypes();
 void cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes();
@@ -903,8 +897,8 @@ void cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes();
 void init_hkbCustomTestGeneratorSimpleTypesTypeInfo()
 {
 	void* pResult = getVtablehkbCustomTestGeneratorSimpleTypes();
-	hkbCustomTestGeneratorSimpleTypesTypeInfo = str_hkbCustomTestGeneratorSimpleTypes;
-	hkbCustomTestGeneratorSimpleTypesTypeInfo_m_scopedName = str_hkbCustomTestGeneratorSimpleTypes_2;
+	hkbCustomTestGeneratorSimpleTypesTypeInfo = "hkbCustomTestGeneratorSimpleTypes";
+	hkbCustomTestGeneratorSimpleTypesTypeInfo_m_scopedName = "!hkbCustomTestGeneratorSimpleTypes";
 	hkbCustomTestGeneratorSimpleTypesTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCustomTestGeneratorSimpleTypes;
 	hkbCustomTestGeneratorSimpleTypesTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes;
 	hkbCustomTestGeneratorSimpleTypesTypeInfo_m_vtable = pResult;

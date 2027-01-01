@@ -138,7 +138,6 @@ extern "C" {
     extern void* bnet_Logger_s_logFct;
     extern int32_t bnet_Logger_s_minSeverity;
     extern int32_t bnet_Logger_s_maxDetail;
-    extern const char str_Call_to_OnCompletion_with_m_callback_nul[];
     void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int32_t level, const char* msg);
 }
 
@@ -189,7 +188,7 @@ struct StreamProcessor {
 void StreamProcessor::DispatchOrClose() {
     if (!target) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, str_Call_to_OnCompletion_with_m_callback_nul);
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "Call to OnCompletion with m_callback null, likely caused by concurrent callback from multiple threads\n");
         }
         return;
     }

@@ -12,8 +12,6 @@ namespace ns_hclSimClothInstance_updateAabbs {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_TtUpdate_AABBs[];
-extern const char str_Et[];
 extern const __m128 xmm_3f0000003f0000003f0000003f000000;
 extern const __m128 xmm_3fc000003fc000003fc000003fc00000;
 
@@ -113,7 +111,7 @@ void hclSimClothInstance::updateAabbs()
     if (stream->memoryAvailable())
     {
         LocalHkMonitorStream::TimerCommand* command = stream->getEnd();
-        command->m_commandAndMonitor = str_TtUpdate_AABBs;
+        command->m_commandAndMonitor = "TtUpdate AABBs";
         command->setTime();
         stream->setEnd(command + 1);
     }
@@ -186,7 +184,7 @@ void hclSimClothInstance::updateAabbs()
     if (stream->memoryAvailable())
     {
         LocalHkMonitorStream::TimerCommand* command = stream->getEnd();
-        command->m_commandAndMonitor = str_Et;
+        command->m_commandAndMonitor = "Et";
         command->setTime();
         stream->setEnd(command + 1);
     }

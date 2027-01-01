@@ -24,7 +24,6 @@ struct hclBufferDefinition
 	Member28_Object k28;
 };
 
-extern char str_Unnamed[];
 extern void* hclBufferDefinition_vftable[];
 void hkStringPtr_ctor_char(void*, void*);
 void hclBufferLayout_ctor(void*);
@@ -33,7 +32,7 @@ hclBufferDefinition* hclBufferDefinition_ctor(hclBufferDefinition* apThis)
 {
 	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = hclBufferDefinition_vftable;
-	hkStringPtr_ctor_char(&apThis->k10, str_Unnamed);
+	hkStringPtr_ctor_char(&apThis->k10, "Unnamed");
 	apThis->m_type = 0;
 	apThis->m_subType = 0xffffffff;
 	apThis->u20 = 0;

@@ -42,7 +42,6 @@ public:
   float x, y, z;
 };
 extern NiPoint3 WorldUpS;
-extern const char str_Unable_to_find_the_reference_or_the_refe[];
 extern BGSImpactManager *BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
 extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -88,7 +87,7 @@ bool Script::PlayImpactEffectFunction(
     } else {
       bresult = false;
       if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Unable_to_find_the_reference_or_the_refe);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Unable to find the reference or the reference parent cell.");
     }
   } else {
     bresult = false;

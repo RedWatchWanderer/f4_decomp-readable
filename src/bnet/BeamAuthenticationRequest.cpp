@@ -69,8 +69,6 @@ BeamAuthenticationRequest::BeamAuthenticationRequest(void* a, void* b, void* ext
 }
 
 // @f4 0x1426de4c0
-extern uint8_t str_Possible_causes_Invalid_or_missing_X_Cli_4;
-extern uint8_t str_Possible_causes_Empty_or_malformed_JSON_3;
 
 struct GameData
 {
@@ -86,10 +84,10 @@ void* bnet_BeamAuthenticationRequest_GetAdditionalInfo(GameData* gameData, int i
     switch (index)
     {
     case 0x190:
-        return &str_Possible_causes_Empty_or_malformed_JSON_3;
+        return "Possible causes:\n    - Empty or malformed JSON request body\n";
     case 0x191:
         if (index == index)
-            return &str_Possible_causes_Invalid_or_missing_X_Cli_4;
+            return "Possible causes:\n    - Invalid or missing X-Client-API-key header\n    - Account is disabled\n    - Password is incorrect\n    - No account found matching username\n    - Multiple accounts found matching username\n";
         break;
     }
     void* result = gameData->unk22648;

@@ -48,7 +48,6 @@ extern "C" bool BSPathing_AdjustPathStartTangent(void* pathing, BSPathingRequest
 extern "C" bool BSPathing_AdjustPathEndTangent(void* pathing, BSPathingRequest* request, BSPathingSolution& solution);
 extern "C" bool BSPathing_ComputePathTangents(void* pathing, BSPathingSolution& solution, bool start, bool end);
 extern "C" void BSPathBuilder_ApplyMeanderSettings(void* builder);
-extern "C" const char str_Could_not_build_detailed_path_for_loaded[];
 extern char bUseTangentSmoothingSC_uValue_str;
 extern void* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
@@ -88,7 +87,7 @@ bool BSPathBuilder::BuildDetailedPath(uint32_t aiFirstHighLevelNode)
     {
         BSPathingSolution* solution = m_solution;
         IPathBuilderTracker* tracker = m_request ? &m_request->GetPathBuilderTracker() : BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
-        IPathBuilderTracker_Error(tracker, str_Could_not_build_detailed_path_for_loaded, solution->m_startIndex, solution->m_endIndex);
+        IPathBuilderTracker_Error(tracker, "Could not build detailed path for loaded virtual nodes %d through %d", solution->m_startIndex, solution->m_endIndex);
         if (m_solution->m_nodeCount < 2)
             return false;
     }

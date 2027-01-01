@@ -1784,7 +1784,6 @@ bool Scaleform_GFx_AS3_AvmTextField_OnUnloading()
 
 // @f4 0x1420bcd60  Scaleform/gfx/as3/as3_movieroot.cpp:401
 namespace ns_Scaleform_GFx_AS3_MovieRoot_Output {
-extern const char str_s[];
 
 namespace Scaleform {
 
@@ -1848,7 +1847,7 @@ void MovieRoot::Output(FlashUI::OutputMessageType type, const char* msg)
         flags = 0x1000;
         break;
     }
-    log->LogMessageById(LogMessageId(flags), str_s, msg);
+    log->LogMessageById(LogMessageId(flags), "%s", msg);
 }
 
 } // namespace AS3
@@ -8856,7 +8855,6 @@ struct ValueHeap
 };
 
 extern ValueHeap* Scaleform_Memory_pGlobalHeap;
-extern const char str_flash_utils_ByteArray[]; // src: STRING "flash.utils.ByteArray"
 void Scaleform_GFx_AS3_Multiname_ctor_StringDataPtr(Multiname* name, VM* vm, const StringView* text);
 ByteArrayClass* Scaleform_GFx_AS3_VM_Resolve2ClassTraits_Multiname_VMAppDomain(VM* vm, const Multiname* name, ApplicationDomain* domain);
 bool Scaleform_GFx_AS3_ClassTraits_Traits_IsOfType(ByteArrayClass* actual, ByteArrayClass* expected);
@@ -8870,7 +8868,7 @@ bool Scaleform::GFx::Value::ObjectInterface::ReadFromByteArray(void* pdata, unsi
     void* buffer = destBuff;
     size_t length = destBuffSz;
     VM* vm = movie->runtime->vm;
-    StringView className = {str_flash_utils_ByteArray, sizeof("flash.utils.ByteArray") - 1};
+    StringView className = {"flash.utils.ByteArray", sizeof("flash.utils.ByteArray") - 1};
     Multiname mn;
     Scaleform_GFx_AS3_Multiname_ctor_StringDataPtr(&mn, vm, &className);
 
@@ -9852,7 +9850,6 @@ struct ThunkInfo {
 extern const ClassInfo Scaleform_GFx_AS3_fl_ObjectCI;
 extern const ThunkInfo ti_AS3_All[3];
 extern const ThunkInfo f_AS3_All[3];
-extern const char str_empty[];
 
 class Traits {
 protected:
@@ -9868,7 +9865,7 @@ void Traits::RegisterSlots() {
     for (unsigned int i = 0; i < 3; ++i) {
         Add2VT(Scaleform_GFx_AS3_fl_ObjectCI, ti_AS3_All[i]);
     }
-    TypeInfo TNone = { 0, 0, 0, str_empty, str_empty, 0 };
+    TypeInfo TNone = { 0, 0, 0, "", "", 0 };
     ClassInfo CNone = { &TNone, 0 };
     for (unsigned int i = 0; i < 3; ++i) {
         Add2VT(CNone, f_AS3_All[i]);

@@ -216,7 +216,6 @@ private:
 };
 
 extern char MemoryManager_Instance_cbuffer[];
-extern char const str_ddx[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) bool NiTextureThreadData_AllowDegrade;
 void MemoryManager_UpdateInitState(char* buffer, unsigned int* initFence);
@@ -328,7 +327,7 @@ NiTexture* NiTexture::Create(ResourceStreamPtr const& arspStream, char const* ap
                 extension = apFileName;
             character = *apFileName;
         }
-        texture->m_bIsDDX = extension && _stricmp(extension, str_ddx) == 0;
+        texture->m_bIsDDX = extension && _stricmp(extension, "ddx") == 0;
         texture->m_kName = kFileName;
     } else if (abIsDDXHint) {
         texture->m_bIsDDX = abIsDDXHint;

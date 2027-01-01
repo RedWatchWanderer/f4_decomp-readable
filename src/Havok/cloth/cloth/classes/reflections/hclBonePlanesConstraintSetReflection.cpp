@@ -241,8 +241,6 @@ extern void (*hclBonePlanesConstraintSetTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hclBonePlanesConstraintSetTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclBonePlanesConstraintSetTypeInfo_m_vtable;
 extern unsigned __int64 hclBonePlanesConstraintSetTypeInfo_m_size;
-extern char str_hclBonePlanesConstraintSet[];
-extern char str_hclBonePlanesConstraintSet_2[];
 void* getVtablehclBonePlanesConstraintSet();
 void finishLoadedObjecthclBonePlanesConstraintSet();
 void cleanupLoadedObjecthclBonePlanesConstraintSet();
@@ -250,8 +248,8 @@ void cleanupLoadedObjecthclBonePlanesConstraintSet();
 void init_hclBonePlanesConstraintSetTypeInfo()
 {
 	void* pResult = getVtablehclBonePlanesConstraintSet();
-	hclBonePlanesConstraintSetTypeInfo = str_hclBonePlanesConstraintSet;
-	hclBonePlanesConstraintSetTypeInfo_m_scopedName = str_hclBonePlanesConstraintSet_2;
+	hclBonePlanesConstraintSetTypeInfo = "hclBonePlanesConstraintSet";
+	hclBonePlanesConstraintSetTypeInfo_m_scopedName = "!hclBonePlanesConstraintSet";
 	hclBonePlanesConstraintSetTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclBonePlanesConstraintSet;
 	hclBonePlanesConstraintSetTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclBonePlanesConstraintSet;
 	hclBonePlanesConstraintSetTypeInfo_m_vtable = pResult;

@@ -162,7 +162,6 @@ inline NiRefObject* GetLoaded3D(const TESObjectREFR* object)
 }
 }
 
-extern const char str_Failed_to_setup_moving_reference_because[];
 extern const float DEG_TO_RAD_BGSTESObjectREFRBindings;
 
 namespace GameScript
@@ -214,7 +213,7 @@ void mem_ObjectReference_TranslateTo(BSScript::IVirtualMachine* apVM, unsigned i
     else
     {
         {
-            BSScript::Internal::CachedErrorMessageImpl<const char*> message(str_Failed_to_setup_moving_reference_because);
+            BSScript::Internal::CachedErrorMessageImpl<const char*> message("Failed to setup moving reference because it has no parent cell or no 3D");
             apVM->PostErrorToLogger(message, auiStackID, 2);
         }
         TESObjectREFR_Events::SendTranslationEvent(spself, TESObjectREFRTranslationEvent::kFailed);

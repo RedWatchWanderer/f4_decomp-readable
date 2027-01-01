@@ -289,7 +289,6 @@ namespace ns_GameScript_InventoryEventHandler_DumpEventInformationToLog {
 
 typedef BSStringT<char, 64, FixedLengthMemoryManagementPol> IndentedPrefix;
 
-extern "C" const char str_s_7[];
 
 // src: PC_PDB_2019, string lifetime operations
 extern "C" void BSFixedString_ctor(BSFixedString* string);
@@ -397,7 +396,7 @@ void GameScript::InventoryEventHandler::DumpEventInformationToLog(
     const char* apLinePrefix, unsigned __int64 aObject, const BSFixedString& aScriptName,
     BSScript::ErrorLogger& arLogger) const {
     IndentedPrefix indentedPrefix;
-    indentedPrefix.SPrintF(str_s_7, apLinePrefix);
+    indentedPrefix.SPrintF("%s\t", apLinePrefix);
 
     const char* const linePrefix = apLinePrefix;
     BSScript::Internal::CachedPrefixMessage message;
@@ -1512,8 +1511,6 @@ BSContainer::ForEachResult lambda_131d4fd078bb4d82eb8320ba562fe43d::operator()(v
 
 // @f4 0x141329bb0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:414
 extern "C" {
-    extern const char str_Object_with_save_ID_0x_016I64X_is_missin_7[];
-    extern const char str_empty[];
     void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(void* buf, const char* fmt, void* arg);
     void BSFixedString_operator_shl(void* dst, const char* s);
 }
@@ -1523,14 +1520,14 @@ struct FmtBuf {
     const char* ptr;
     uint32_t f408;
     FmtBuf() : ptr(0), f408(0) {}
-    const char* CStr() const { return ptr ? ptr : str_empty; }
+    const char* CStr() const { return ptr ? ptr : ""; }
 };
 
 // Formats the object tag string into a stack buffer and assigns the destination string.
 // src: reasoned name
 void FormatLabel(void*** a, void* dst) {
     FmtBuf b;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_Object_with_save_ID_0x_016I64X_is_missin_7, **a);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, "Object with save ID 0x%016I64X is missing, discarding inventory event filter", **a);
     BSFixedString_operator_shl(dst, b.CStr());
 }
 
@@ -1914,8 +1911,6 @@ struct MessageData {
 
 extern "C" {
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_vftable;
-extern uint8_t str_empty;
-extern uint8_t str_s_7;
 
 void* BSScript_Object_GetHandle(void* function);
 int BSFixedString_QLength(uint64_t* guard);
@@ -1951,7 +1946,7 @@ int BGSGameScriptInventoryEventHandler_lambda_cfa19c96_operator_call(Context* co
     BSFixedString_dtor(&formatted);
     BSScript_ICachedErrorMessage_dtor(&error);
 
-    void* fallback = &str_empty;
+    void* fallback = "";
     MessageData filterPrefix;
     filterPrefix.name.data = 0;
     filterPrefix.name.length = 0;
@@ -1959,7 +1954,7 @@ int BGSGameScriptInventoryEventHandler_lambda_cfa19c96_operator_call(Context* co
     void* name = fallback;
     if (context->unk18->unk40 != 0)
         name = context->unk18->unk40;
-    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&filterPrefix, &str_s_7, name);
+    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&filterPrefix, "%s\t", name);
 
     if (filterPrefix.name.data != 0)
         fallback = filterPrefix.name.data;
@@ -1984,7 +1979,6 @@ public:
     BSFixedString& operator=(const char* rhs);
 };
 
-extern const char str_empty; // empty fallback string
 
 extern void BSScript_Object_CastToString(void* source, char* buffer, uint32_t length, int flags);
 extern void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(void* self, const char* format, ...);
@@ -2016,7 +2010,7 @@ struct TextBuffer
 
     TextBuffer() : data(0), length(0) {}
 
-    const char* c_str() const { return data ? data : &str_empty; }
+    const char* c_str() const { return data ? data : ""; }
 };
 
 BSFixedString& BGSGameScriptInventoryEventHandler_lambda_93e4c1ed_operator_call(InventoryRef* self, BSFixedString& arMessage)
@@ -2027,7 +2021,7 @@ BSFixedString& BGSGameScriptInventoryEventHandler_lambda_93e4c1ed_operator_call(
 
     TextBuffer buffer;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%s%s contains inventory filters:",
-                  self->nameHolder->name ? self->nameHolder->name : &str_empty,
+                  self->nameHolder->name ? self->nameHolder->name : "",
                   objectString);
 
     return arMessage = buffer.c_str();
@@ -5295,7 +5289,6 @@ void CachedInventoryFiltersMessage::GetErrorMsg(BSFixedString& arMessage) const
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -5308,7 +5301,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -5322,7 +5315,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -5335,7 +5327,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -5366,8 +5358,6 @@ struct FormattedMessageBuffer {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char str_empty[];
-extern char str_Object_with_save_ID_0x_016I64X_is_missin_7[];
 
 void BSFixedString_ctor_char(BSFixedString* message, const char* text);
 void BSFixedString_operator_shl(BSFixedString* message, const char* text);
@@ -5378,7 +5368,7 @@ void* BSFixedString_operator_assign(void* name, BSFixedString* message);
 
 // Virtual slot 1: formats the message once and binds it when the name is still the default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
-    const char* text = str_empty;
+    const char* text = "";
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
         guard |= 1;
@@ -5390,7 +5380,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg(Cache
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_Object_with_save_ID_0x_016I64X_is_missin_7, **self->field_08);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Object with save ID 0x%016I64X is missing, discarding inventory event filter", **self->field_08);
         if (buffer.formatted != 0) {
             text = buffer.formatted;
         }
@@ -7183,7 +7173,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryEventHandler
 
 // @f4 0x142ad3650  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptInventoryEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -7191,7 +7180,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryEventHandl
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryEventHandler()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptInventoryEventHandler, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptInventoryEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryEventHandler
@@ -7374,7 +7363,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryEventHandler()
 
 // @f4 0x142ad3890  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptInventoryEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -7382,7 +7370,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInvento
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryEventHandler()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptInventoryEventHandler, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptInventoryEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryEventHandler

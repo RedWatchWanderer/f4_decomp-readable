@@ -98,8 +98,6 @@ extern void (*hkbBehaviorGraphStringDataTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hkbBehaviorGraphStringDataTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbBehaviorGraphStringDataTypeInfo_m_vtable;
 extern unsigned __int64 hkbBehaviorGraphStringDataTypeInfo_m_size;
-extern char str_hkbBehaviorGraphStringData[];
-extern char str_hkbBehaviorGraphStringData_2[];
 void* getVtablehkbBehaviorGraphStringData();
 void finishLoadedObjecthkbBehaviorGraphStringData();
 void cleanupLoadedObjecthkbBehaviorGraphStringData();
@@ -107,8 +105,8 @@ void cleanupLoadedObjecthkbBehaviorGraphStringData();
 void init_hkbBehaviorGraphStringDataTypeInfo()
 {
 	void* pResult = getVtablehkbBehaviorGraphStringData();
-	hkbBehaviorGraphStringDataTypeInfo = str_hkbBehaviorGraphStringData;
-	hkbBehaviorGraphStringDataTypeInfo_m_scopedName = str_hkbBehaviorGraphStringData_2;
+	hkbBehaviorGraphStringDataTypeInfo = "hkbBehaviorGraphStringData";
+	hkbBehaviorGraphStringDataTypeInfo_m_scopedName = "!hkbBehaviorGraphStringData";
 	hkbBehaviorGraphStringDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbBehaviorGraphStringData;
 	hkbBehaviorGraphStringDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbBehaviorGraphStringData;
 	hkbBehaviorGraphStringDataTypeInfo_m_vtable = pResult;

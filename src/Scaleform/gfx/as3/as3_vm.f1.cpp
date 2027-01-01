@@ -3292,7 +3292,6 @@ struct MemoryHeap
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-extern char str_Can_t_open_s[];
 void Scaleform_SFsprintf(void*, int, const char*, void*);
 void Scaleform_String_ctor_SF_String_2(void*);
 void Scaleform_GFx_ASUtils_Unescape(void*, unsigned __int64, void*);
@@ -3315,7 +3314,7 @@ void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* pentry,
     if (succeeded == 0)
     {
         Object2* url = Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(pentry->m38);
-        Scaleform_SFsprintf(buf, 0x400, str_Can_t_open_s, url->m0->m0);
+        Scaleform_SFsprintf(buf, 0x400, "Can't open %s", url->m0->m0);
         Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteErrorEvent(pentry->m30, buf);
         goto end;
     }

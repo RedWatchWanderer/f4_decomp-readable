@@ -5410,7 +5410,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptObjectTypeInfo()
 
 // @f4 0x142b478d0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -5418,7 +5417,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectTypeIn
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo

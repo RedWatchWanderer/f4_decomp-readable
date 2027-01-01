@@ -8333,7 +8333,6 @@ bool ExtraKeywords::QEmpty() { return Overrides_iSize == 0; }
 // @f4 0x1400b39c0  shared/misc/BGSLocalizedString.h:83
 namespace ns_BGSLocalizedString_QEmptyString {
 extern int BGSLocalizedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BGSLocalizedString_QEmptyString_empty[];
 void BGSLocalizedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -8344,7 +8343,7 @@ void* BGSLocalizedString_QEmptyString()
     if ((BGSLocalizedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BGSLocalizedString_QEmptyString_local_static_guard = BGSLocalizedString_QEmptyString_local_static_guard | 1;
-        BGSLocalizedString_ctor_char(BGSLocalizedString_QEmptyString_empty, str_empty);
+        BGSLocalizedString_ctor_char(BGSLocalizedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BGSLocalizedString_QEmptyString_empty);
     }
     return BGSLocalizedString_QEmptyString_empty;
@@ -8354,7 +8353,6 @@ void* BGSLocalizedString_QEmptyString()
 // @f4 0x1400b3a20  bssystem/BSFixedString.h:259
 namespace ns_BSFixedStringCS_QEmptyString {
 extern int BSFixedStringCS_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedStringCS_QEmptyString_empty[];
 void BSFixedStringCS_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -8365,7 +8363,7 @@ void* BSFixedStringCS_QEmptyString()
     if ((BSFixedStringCS_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedStringCS_QEmptyString_local_static_guard = BSFixedStringCS_QEmptyString_local_static_guard | 1;
-        BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, str_empty);
+        BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }
     return BSFixedStringCS_QEmptyString_empty;

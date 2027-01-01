@@ -439,7 +439,6 @@ class PipboyObject;
 class PipboyArray;
 class TESQuest;
 class BGSQuestObjective;
-extern const char str_empty; // empty string literal
 
 // src: PC_PDB_2019 0x140c35950 (member layout)
 class PipboyValue
@@ -501,7 +500,7 @@ public:
 // function of this name.
 inline const BSFixedString& BSShaderDataEmptyPath()
 {
-    static BSFixedString empty(&str_empty);
+    static BSFixedString empty("");
     return empty;
 }
 
@@ -671,7 +670,7 @@ inline const BSFixedStringCS& BSFixedStringCS::QEmptyString()
     if ((BSFixedStringCS_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(&str_empty);
+        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS("");
         atexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }
     return BSFixedStringCS_QEmptyString_empty;
@@ -1752,7 +1751,6 @@ struct GetQuestTargetInfoFunctor {
 using nsQuestMenuUtils::GetQuestTargetInfoFunctor;
 extern PlayerCharacter *pPlayer_2;
 extern BSFixedString PipboyQuestData_TextKeySC, PipboyQuestData_EnableKeySC, PipboyQuestData_FailedKeySC, PipboyQuestData_CompleteKeySC, PipboyQuestData_ActiveKeySC, PipboyQuestData_TargetIDKeySC;
-extern const char str_empty[];
 struct ObjectiveText {
     char *data;
     unsigned short size, capacity;
@@ -1802,7 +1800,7 @@ void PipboyQuestData::UpdateObjective(const BGSInstancedQuestObjective &arQuestO
     ObjectiveText objectivetext;
     BGSInstancedQuestObjective_GetDisplayText(&arQuestObjective, objectivetext);
     {
-        const char *text = objectivetext.data ? objectivetext.data : str_empty;
+        const char *text = objectivetext.data ? objectivetext.data : "";
         PipboyPrimitiveValue<BSFixedStringCS> *member =
             arObjectiveStructure.get<PipboyPrimitiveValue<BSFixedStringCS>>(PipboyQuestData_TextKeySC);
         BSFixedStringCS temp;
@@ -2072,7 +2070,6 @@ inline void Free(void* memory)
 }
 
 // The empty string.
-extern const char str_empty[];
 
 
 template <class CharT, int MAX_LENGTH, class Policy>
@@ -2085,7 +2082,7 @@ public:
             data = 0;
         }
     }
-    const CharT* c_str() const { return data ? data : str_empty; }
+    const CharT* c_str() const { return data ? data : ""; }
 
     CharT* data;
     uint16_t size;

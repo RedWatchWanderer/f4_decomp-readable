@@ -259,10 +259,6 @@ namespace SendHUDMessage {
 void ShowHUD();
 }
 
-extern "C" const char str_BackOutFromLoadGame[];
-extern "C" const char str_shouldIgnoreInput[];
-extern "C" const char str_ReturnToMainState[];
-extern "C" const char str_InitMenu[];
 extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
 extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 extern BGSSaveLoadManager* pSaveLoadManager;
@@ -390,7 +386,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
         }
         if (arMessage.QData() && arMessage.QData()->bData) {
             if (arMessage.QData()->fsData == InterfaceStrings::QRefreshMenu()) {
-                uiMovie.Invoke(str_BackOutFromLoadGame);
+                uiMovie.Invoke("BackOutFromLoadGame");
                 eMainMenuExitCondition = 0;
                 nsMainMenu_MenuReadyForInput = true;
                 if (bChoseContinue) {
@@ -407,7 +403,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
     case kScaleformEvent:
         if (BSSystemUtility::QInstance().bUserSignedIn && !NativeConsolePanelIsOpen) {
             Scaleform::GFx::Value ignoreInput;
-            uiMovie.GetMember(str_shouldIgnoreInput, &ignoreInput);
+            uiMovie.GetMember("shouldIgnoreInput", &ignoreInput);
             if (ignoreInput.IsBool() && ignoreInput.GetBool())
                 result = kHandled;
             else
@@ -449,11 +445,11 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
                         LoginFunctions::OnLoginFinished();
                     }
                 } else {
-                    uiMovie.Invoke(str_ReturnToMainState);
+                    uiMovie.Invoke("ReturnToMainState");
                     ShowEngagementPrompt();
                 }
             } else if (data->fsData == MainMenu_LoadSaveListFinishedFS) {
-                uiMovie.Invoke(str_InitMenu);
+                uiMovie.Invoke("InitMenu");
                 OnMenuInit();
                 nsMainMenu_MenuReadyForInput = true;
                 if (!bAutoSkipMainMenuLogin_uValue_str && !LoginFunctions_bHasOpenedLogin) {
@@ -604,7 +600,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern bool MainMenu_AddonsMenuOpen;
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
-extern "C" const char str_empty[];
 extern uint16_t uMainMenuMusicFadeTimeMS_uValue_str;
 extern void* nsMainMenu_hMainMenuMusicHandle;
 extern void* sMainMenuMusic_uValue_str;
@@ -759,7 +754,7 @@ void MainMenu_Call(MainMenu* menu, Params* params) {
             if (BSSystemUtility_GetAdditionalContentIsInstalled(BSSystemUtility_QInstance(), i))
                 changed = !known ? true : changed;
         }        if (changed) {
-            MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$ChangedDLC_ConfirmReset",
+            MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", "$ChangedDLC_ConfirmReset",
                           new nsMainMenu::DLCChanged_ConfirmResetCallback(menu), WARN_MENUS, false, false);
         }
         break;
@@ -968,7 +963,6 @@ struct ScopedMemoryContext {
 extern bool nsMainMenu_MenuReadyForInput;
 
 // The name of the movie function ("SetToLoading").  src: reasoned
-extern const char str_SetToLoading[];
 
 // The main menu.  src: RTTI
 class MainMenu {
@@ -986,7 +980,7 @@ void MainMenu::ShowLoading(bool aShowBlack)
     nsMainMenu_MenuReadyForInput = false;
     ScopedMemoryContext context(0x44);
     Scaleform::GFx::Value showBlack(aShowBlack);
-    menuObj.Invoke(str_SetToLoading, 0, &showBlack, 1);
+    menuObj.Invoke("SetToLoading", 0, &showBlack, 1);
 }
 }   // namespace ns_MainMenu_ShowLoading
 
@@ -2363,7 +2357,6 @@ extern SimpleArray<bool> LoginFunctions_DocsAcceptedA;
 extern bool LoginFunctions_bDoUnamePassLoginAfterEula;
 extern const char* LoginFunctions_strLastUsername;
 extern const char* LoginFunctions_strLastPassword;
-extern const char str_empty[];
 extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern Scaleform::GFx::Value LoginFunctions_LoginObj;
 extern Scaleform::GFx::Value LoginFunctions_ManagerObj;
@@ -2405,8 +2398,8 @@ void LoginCallbackLambda::operator()(BSPlatform::BNetResult aeResult, void* apFo
         }
 
         if (LoginFunctions_bDoUnamePassLoginAfterEula) {
-            const char* user = LoginFunctions_strLastUsername ? LoginFunctions_strLastUsername : str_empty;
-            const char* pass = LoginFunctions_strLastPassword ? LoginFunctions_strLastPassword : str_empty;
+            const char* user = LoginFunctions_strLastUsername ? LoginFunctions_strLastUsername : "";
+            const char* pass = LoginFunctions_strLastPassword ? LoginFunctions_strLastPassword : "";
             LoginFunctions::AttemptLogin(user, pass);
             return;
         }
@@ -2747,7 +2740,6 @@ bool BSStringT<T, N, Pol>::Set(const T* apString, uint64_t auiLength)
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;   // src: reasoned (short name for the PDB string type)
 
-extern "C" const char str_empty[];
 
 namespace BSStringUtilities {
 template <class String, class Allocator>
@@ -2764,7 +2756,7 @@ void Split<BSString, BSTArrayHeapAllocator>(const char* apString, const char* ap
     arSplitStrings.Clear(true);
 
     if (abAllowEmptyFields && uiLen > 1 && apSplitOn && *apString == *apSplitOn)
-        arSplitStrings.Add(BSString(str_empty));
+        arSplitStrings.Add(BSString(""));
 
     char* ptokContext = 0;
     for (char* pToken = strtok_s(pBuffer, apSplitOn, &ptokContext); pToken; pToken = strtok_s(0, apSplitOn, &ptokContext)) {
@@ -2778,7 +2770,7 @@ void Split<BSString, BSTArrayHeapAllocator>(const char* apString, const char* ap
     }
 
     if (abAllowEmptyFields && uiLen > 1 && strchr(apSplitOn, apString[uiLen - 2]))
-        arSplitStrings.Add(BSString(str_empty));
+        arSplitStrings.Add(BSString(""));
 }
 }
 }   // namespace ns_BSStringUtilities_Split_MainMenu

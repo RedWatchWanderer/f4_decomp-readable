@@ -70,7 +70,6 @@ HttpRequest::~HttpRequest() {
 
 // @f4 0x14265d730
 // The singleton returned for the alternate object type.  src: reasoned name
-extern "C" char str_Possible_causes_Invalid_or_missing_X_Cli_3[];
 
 extern "C" char* bnet_BaseHttpRequest_GetAdditionalInfo(void* self, uint32_t type);
 
@@ -84,7 +83,7 @@ struct Host {
 char* bnet_VerifyLinkRequest_GetAdditionalInfo(Host* self, uint32_t type)
 {
     if (type == 0x191)
-        return str_Possible_causes_Invalid_or_missing_X_Cli_3;
+        return "Possible causes:\n    - Invalid or missing X-Client-API-key header\n";
 
     char* data = self->data;
     if (data != NULL)

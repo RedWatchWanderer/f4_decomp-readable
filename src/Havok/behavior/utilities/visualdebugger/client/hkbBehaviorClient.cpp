@@ -526,7 +526,6 @@ namespace ns_hkbBehaviorClient_setNodeProperty {
 // src: PC_PDB_2019 0x141f449f0 (hkbBehaviorClient::setNodeProperty, 2019 development symbols).
 // src: executable data/rtti: 0x142e66958 (command vftable), 0x142ea27c0 ("m_"), 0x14382a4c8 (temp allocator).
 extern "C" char hkbSetNodePropertyCommand_vftable[];
-extern "C" const char str_m_2[];
 extern "C" void hkStringPtr_ctor(void* self);
 extern "C" void hkStringPtr_dtor(void* self);
 extern "C" void hkStringPtr_operator_assign_char(void* self, char const* text);
@@ -586,7 +585,7 @@ void hkbBehaviorClient::setNodeProperty(unsigned __int64 characterId, char const
     hkStringPtr_ctor(&cmd.m_nodeName);
     hkStringPtr_ctor(&cmd.m_propertyName);
     hkStringBuf_ctor_char(&trimmedPropertyName, propertyName);
-    if (hkStringBuf_startsWith(&trimmedPropertyName, str_m_2))
+    if (hkStringBuf_startsWith(&trimmedPropertyName, "m_"))
         hkStringBuf_chompStart(&trimmedPropertyName, 2);
 
     cmd.m_characterId = characterId;

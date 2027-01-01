@@ -638,8 +638,6 @@ namespace InventoryUserUIUtils {
 }
 
 // The movie's names ("InfoObj", "RefreshItemCard").  src: reasoned
-extern const char str_InfoObj[];
-extern const char str_RefreshItemCard[];
 
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {
@@ -680,16 +678,16 @@ void CookingMenu::UpdateItemCard(bool abCompare)
     BSScrapArray<BSTTuple<const BGSInventoryItem*, unsigned int> > compareItems;
     if (bSelectedValidRecipe && GetModdedInventoryItem()) {
         Scaleform::GFx::Value infoObj;
-        ItemInfoList.GetMember(str_InfoObj, &infoObj);
+        ItemInfoList.GetMember("InfoObj", &infoObj);
         BGSInventoryItem emptyItem;
         InventoryUserUIUtils::PopulateItemCardInfo_Helper(infoObj, *GetModdedInventoryItem(), 0, compareItems, false);
-        menuObj.Invoke(str_RefreshItemCard);
+        menuObj.Invoke("RefreshItemCard");
     } else {
         Scaleform::GFx::Value infoObj;
-        ItemInfoList.GetMember(str_InfoObj, &infoObj);
+        ItemInfoList.GetMember("InfoObj", &infoObj);
         BGSInventoryItem emptyItem;
         InventoryUserUIUtils::PopulateItemCardInfo_Helper(infoObj, emptyItem, 0, compareItems, false);
-        menuObj.Invoke(str_RefreshItemCard);
+        menuObj.Invoke("RefreshItemCard");
     }
 }
 }   // namespace ns_CookingMenu_UpdateItemCard
@@ -1684,9 +1682,6 @@ public:
 };
 
 // src: PC_PDB_2019 (the member-name strings "text", "slotName" and "enabled" in .rdata)
-extern const char str_text[];
-extern const char str_slotName[];
-extern const char str_enabled[];
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
@@ -1717,9 +1712,9 @@ BSContainer::ForEachResult AddKeywordLambda::CookingMenu_lambda_a56343be_operato
     BGSKeyword* pkeyword = arTuple.pKeyword;
     Scaleform::GFx::Value tmpObj;
     pMenu->uiMovie->Scaleform_GFx_Movie_CreateObject(&tmpObj);
-    tmpObj.SetMember(str_text, Scaleform::GFx::Value(pkeyword->GetDisplayName()));
-    tmpObj.SetMember(str_slotName, Scaleform::GFx::Value(pkeyword->GetDisplayName()));
-    tmpObj.SetMember(str_enabled, Scaleform::GFx::Value(true));
+    tmpObj.SetMember("text", Scaleform::GFx::Value(pkeyword->GetDisplayName()));
+    tmpObj.SetMember("slotName", Scaleform::GFx::Value(pkeyword->GetDisplayName()));
+    tmpObj.SetMember("enabled", Scaleform::GFx::Value(true));
     pArray->PushBack(tmpObj);
     return BSContainer::kContinue;
 }

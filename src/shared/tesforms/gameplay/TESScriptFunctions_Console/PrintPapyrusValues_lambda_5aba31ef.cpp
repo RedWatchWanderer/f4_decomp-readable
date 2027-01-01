@@ -28,7 +28,6 @@ public:
     void PrintLine(const char* format, ...) throw();
 };
 
-extern const char str_empty[];  // src: empty string literal
 extern BSFixedString BSFixedString_QEmptyString_empty;  // src: empty filter string
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;  // src: empty string initialization flags
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // src: console log singleton
@@ -171,7 +170,7 @@ void PrintPapyrusValues_lambda_5aba31ef(uint64_t ahObj, const ScriptMachinePtr& 
         if ((initFlags & 1) == 0)
         {
             // Q14: Keep the guard update in the placement expression.
-            new ((BSFixedString_QEmptyString_local_static_guard = initFlags | 1, &BSFixedString_QEmptyString_empty)) BSFixedString(str_empty);
+            new ((BSFixedString_QEmptyString_local_static_guard = initFlags | 1, &BSFixedString_QEmptyString_empty)) BSFixedString("");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         sscriptMatch = BSFixedString_QEmptyString_empty;

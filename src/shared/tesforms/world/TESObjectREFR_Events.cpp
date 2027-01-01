@@ -453,7 +453,6 @@ struct BGSMaterialType
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern void* BSFixedString_QEmptyString_empty;
 BGSMaterialType* BGSMaterialType_GetMaterialFromID(int);
 void* BSFixedString_ctor_char(void*, void*);
@@ -468,7 +467,7 @@ void* TESHitEvent::GetMaterial()
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
         if (Material == BSFixedString_QEmptyString_empty)

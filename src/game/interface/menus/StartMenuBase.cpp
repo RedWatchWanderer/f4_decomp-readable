@@ -379,7 +379,6 @@ struct MessageQueue;
 extern SaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 extern MessageQueue* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern void* sSaveGameCorruptMenuMessage_uValue_str;
-extern char str_empty[];
 
 bool UISaveLoadManager_IsSaveValid(SaveLoadManager* manager, uint32_t saveId);
 void MessageMenuManager_CreateOKMessage(MessageQueue* queue, const char* menu, void* data, void* extra, uint32_t message, bool flag);
@@ -388,7 +387,7 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(void* objectInterface, void* dat
 // Asks the menu to confirm loading the save, or shows the default message when it cannot be loaded.
 void StartMenuBase_CheckForValidSavedGame(StartMenuBase* unused, Value* arSavePanel, int aiSaveIndex) {
     if (!UISaveLoadManager_IsSaveValid(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, aiSaveIndex)) {
-        MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, sSaveGameCorruptMenuMessage_uValue_str, 0, WARN_SAVELOAD, false);
+        MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", sSaveGameCorruptMenuMessage_uValue_str, 0, WARN_SAVELOAD, false);
         return;
     }
     Scaleform_GFx_Value_ObjectInterface_Invoke(arSavePanel->objectInterface, arSavePanel->data, 0, "onOKToLoadConfirm", 0, 0, arSavePanel->IsObject());
@@ -567,7 +566,6 @@ static void WriteSettingsToFile(INIPrefSettingCollection* apCollection, const ch
     }
 }
 
-extern const char str_onSettingsSaved[];   // "onSettingsSaved"
 
 // src: PC_PDB_2019 0x140bbd100
 void StartMenuBase::SaveSettings()
@@ -577,7 +575,7 @@ void StartMenuBase::SaveSettings()
     WriteSettingsToFile(INIPrefAccess::Get(), INIPrefAccess::Get()->pSettingFile);
     if (bControlsChanged)
         SaveControls();
-    menuObj.Invoke(str_onSettingsSaved);
+    menuObj.Invoke("onSettingsSaved");
 }
 }   // namespace ns_StartMenuBase_SaveSettings
 

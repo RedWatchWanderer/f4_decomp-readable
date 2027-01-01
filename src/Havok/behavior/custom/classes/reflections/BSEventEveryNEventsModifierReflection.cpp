@@ -69,8 +69,6 @@ extern void (*BSEventEveryNEventsModifierTypeInfo_m_finishLoadedObjectFunction)(
 extern void (*BSEventEveryNEventsModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSEventEveryNEventsModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSEventEveryNEventsModifierTypeInfo_m_size;
-extern char str_BSEventEveryNEventsModifier[];
-extern char str_BSEventEveryNEventsModifier_2[];
 void* getVtableBSEventEveryNEventsModifier();
 void finishLoadedObjectBSEventEveryNEventsModifier();
 void cleanupLoadedObjectBSEventEveryNEventsModifier();
@@ -78,8 +76,8 @@ void cleanupLoadedObjectBSEventEveryNEventsModifier();
 void init_BSEventEveryNEventsModifierTypeInfo()
 {
 	void* pResult = getVtableBSEventEveryNEventsModifier();
-	BSEventEveryNEventsModifierTypeInfo = str_BSEventEveryNEventsModifier;
-	BSEventEveryNEventsModifierTypeInfo_m_scopedName = str_BSEventEveryNEventsModifier_2;
+	BSEventEveryNEventsModifierTypeInfo = "BSEventEveryNEventsModifier";
+	BSEventEveryNEventsModifierTypeInfo_m_scopedName = "!BSEventEveryNEventsModifier";
 	BSEventEveryNEventsModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSEventEveryNEventsModifier;
 	BSEventEveryNEventsModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSEventEveryNEventsModifier;
 	BSEventEveryNEventsModifierTypeInfo_m_vtable = pResult;

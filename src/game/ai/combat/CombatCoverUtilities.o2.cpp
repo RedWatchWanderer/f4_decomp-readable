@@ -96,14 +96,13 @@ void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathing
 // @f4 0x14101f520  game/ai/combat/CombatCoverUtilities.h:762
 namespace ns_CombatCoverSearchDebugData_GetObjectType {
 extern uint32_t CombatCoverSearchDebugData_GetClassType_local_static_guard, CombatCoverSearchDebugData_GetClassType_uiclassType;
-extern const char str_CombatCoverSearchDebugData[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatCoverSearchDebugData; caches the registered type ID.
 uint32_t CombatCoverSearchDebugData_GetObjectType() {
     if (!(CombatCoverSearchDebugData_GetClassType_local_static_guard & 1)) {
         CombatCoverSearchDebugData_GetClassType_local_static_guard |= 1;
-        return CombatCoverSearchDebugData_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatCoverSearchDebugData);
+        return CombatCoverSearchDebugData_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatCoverSearchDebugData");
     }
     return CombatCoverSearchDebugData_GetClassType_uiclassType;
 }
@@ -335,14 +334,13 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGener
 // @f4 0x14101f850  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
-extern const char str_CombatCoveredPath[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatCoveredPath; caches the registered type ID.
 uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover() {
     if (!(CombatCoveredPath_GetClassType_local_static_guard & 1)) {
         CombatCoveredPath_GetClassType_local_static_guard |= 1;
-        return CombatCoveredPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatCoveredPath);
+        return CombatCoveredPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatCoveredPath");
     }
     return CombatCoveredPath_GetClassType_uiclassType;
 }
@@ -351,14 +349,13 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_Comb
 // @f4 0x14101f890  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
-extern const char str_CombatPath[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatPath; caches the registered type ID.
 uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover() {
     if (!(CombatPath_GetClassType_local_static_guard & 1)) {
         CombatPath_GetClassType_local_static_guard |= 1;
-        return CombatPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPath);
+        return CombatPath_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPath");
     }
     return CombatPath_GetClassType_uiclassType;
 }
@@ -4175,7 +4172,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities()
 
 // @f4 0x142ab7e30  game/ai/combat/CombatCoverUtilities.cpp:147
 namespace ns_init_CombatCurrentCoverLocationKey {
-extern char str_CombatCurrentCoverLocation;
 
 extern KeyObject CombatCurrentCoverLocationKey;
 extern char CombatBlackboardKey_NiPointer_CombatCoverLocation_vftable;
@@ -4189,7 +4185,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatCurrentCoverLocationKey() {
-    CombatBlackboardMemberBase_ctor(&CombatCurrentCoverLocationKey, &str_CombatCurrentCoverLocation);
+    CombatBlackboardMemberBase_ctor(&CombatCurrentCoverLocationKey, "CombatCurrentCoverLocation");
     CombatCurrentCoverLocationKey.vtable = &CombatBlackboardKey_NiPointer_CombatCoverLocation_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;

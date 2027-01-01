@@ -42,10 +42,8 @@ public:
 static_assert(sizeof(hkpRagdollConstraintData)==416 && sizeof(hkpLimitedHingeConstraintData)==304, "constraints");
 extern "C" void hkInternalConstraintUtils_calcRelativeAngle(const hkVector4f&, const hkVector4f&, const hkVector4f&,
     const hkVector4f&, hkVector4f&, hkReal&);
-extern const char str_This_type_of_constraint_is_not_supported[];
 // hkError::messageAssert, pending a shared binding
 int hkError_messageWarning(int, const char*, const char*, int);
-extern const char str_Data_hkpConstraintDataUtils_cpp[]; // Data\\hkpConstraintDataUtils.cpp
 
 static const hkReal angleTolerance = 0.01f;
 namespace hkpConstraintDataUtils {
@@ -118,8 +116,8 @@ hkResult loosenConstraintLimits(hkpConstraintData* data, const hkTransformf& bod
         {
             char assertBuf[512];
             hkErrStream ostr(assertBuf,sizeof(assertBuf));
-            ostr << str_This_type_of_constraint_is_not_supported;
-            hkError_messageWarning(0x7a501290,assertBuf,str_Data_hkpConstraintDataUtils_cpp,350);
+            ostr << "This type of constraint is not supported for loosening.";
+            hkError_messageWarning(0x7a501290,assertBuf,"Data\\hkpConstraintDataUtils.cpp",350);
         }
         return HK_FAILURE;
     }

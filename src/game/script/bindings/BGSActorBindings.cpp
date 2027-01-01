@@ -1017,7 +1017,6 @@ struct Arg2
 	unsigned __int64 u300;
 };
 
-extern char str_Does_not_have_face_animation_data_and_th[];
 unsigned __int64 AIProcess_GetFaceAnimationData(unsigned __int64, Arg2*);
 void Actor_SetFaceToArchetypeExpression(Arg2*);
 void GameScript_LogFormError_TESForm(Arg2*, void*, unsigned __int64, unsigned int, unsigned int);
@@ -1034,7 +1033,7 @@ void GameScript_mem_Actor_ClearExpressionOverride(unsigned __int64 apVM, unsigne
 	return;
 	}
 	}
-	GameScript_LogFormError_TESForm(apSelf, str_Does_not_have_face_animation_data_and_th, apVM, (unsigned int)auiStackID, 2);
+	GameScript_LogFormError_TESForm(apSelf, "Does not have face animation data, and therefore cannot have their expression override cleared", apVM, (unsigned int)auiStackID, 2);
 }
 }   // namespace ns_GameScript_mem_Actor_ClearExpressionOverride
 
@@ -1539,7 +1538,6 @@ struct ItemHandle {
     TBO_InstanceData* block;
 };
 
-extern char str_has_no_AI_and_so_their_equipped_item_typ;
 
 void* TESObjectREFR_GetEquipSlot(Actor* self, int32_t index);
 ItemHandle* AIProcess_GetEquippedItem(void* container, ItemHandle* result, void* item);
@@ -1566,7 +1564,7 @@ int32_t GameScript_mem_Actor_GetEquippedItemType(VirtualMachine* apVM, uint32_t 
         BSScript_IVirtualMachine_PostErrorToLogger_char_29(apVM, "Invalid slot index specified", auiStackID, 2);
         return 0;
     }
-    GameScript_LogFormError_TESForm(apSelf, &str_has_no_AI_and_so_their_equipped_item_typ, apVM, auiStackID, 2);
+    GameScript_LogFormError_TESForm(apSelf, "has no AI and so their equipped item type cannot be obtained", apVM, auiStackID, 2);
     return 0;
 }
 }   // namespace ns_GameScript_mem_Actor_GetEquippedItemType
@@ -1671,7 +1669,6 @@ extern "C" void BSScript_ICachedErrorMessage_ctor(void*) throw();
 extern "C" void BSFixedString_ctor(void*);
 extern "C" void BSFixedString_dtor(void*);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void*);
-extern char str_Cannot_get_faction_reaction_against_a_No[];
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
 unsigned int GameScript_mem_Actor_GetFactionReaction(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void* apSelf, void* arg1)
@@ -1684,7 +1681,7 @@ unsigned int GameScript_mem_Actor_GetFactionReaction(BSScript::IVirtualMachine* 
         ICachedErrorMessage error;
         BSScript_ICachedErrorMessage_ctor(&error);
         error.vftable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        error.message = str_Cannot_get_faction_reaction_against_a_No;
+        error.message = "Cannot get faction reaction against a None actor";
         BSFixedString_ctor(&error.cached);
         apVM->PostCachedErrorToLogger(error, auiStackID, BSScript::ErrorLogger::kError);
         BSFixedString_dtor(&error.cached);
@@ -2280,7 +2277,6 @@ class Actor;
 class BSFixedString;
 
 extern const char* pLimbEnumNames[];
-extern const char str_Cannot_find_limb_s_in_IsDismembered_func[];
 
 extern bool operator_eq_char_BSFixedString(const char* a, const BSFixedString& b);
 extern uint32_t BSFixedString_QLength(const BSFixedString* s);
@@ -2305,7 +2301,7 @@ bool mem_Actor_IsDismembered(BSScript::IVirtualMachine* apVM, unsigned int auiSt
     }
     if (BSFixedString_QLength(&arg1) != 0 && elimb == 26) {
         char smessageBuffer[256];
-        BSsprintf_char_uint64(smessageBuffer, sizeof(smessageBuffer), str_Cannot_find_limb_s_in_IsDismembered_func, BSFixedString_QString(&arg1));
+        BSsprintf_char_uint64(smessageBuffer, sizeof(smessageBuffer), "Cannot find limb '%s' in IsDismembered function.", BSFixedString_QString(&arg1));
         GameScript_LogFormError_TESForm(apSelf, smessageBuffer, apVM, auiStackID, 2);
     }
     return bretVal;
@@ -2609,7 +2605,6 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* object);
 void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern char str_Cannot_determine_relationship_rank_with;
 extern int BGSRelationship_iNumericValueForRelationShip[];
 
 // Papyrus native: returns the relationship rank between the actor and akOther.
@@ -2626,7 +2621,7 @@ int GameScript_mem_Actor_GetRelationshipRank(IVirtualMachine* apVM, unsigned int
         CachedErrorMessageImpl errorMessage;
         BSScript_ICachedErrorMessage_ctor(&errorMessage);
         errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        errorMessage.message = (const char*)&str_Cannot_determine_relationship_rank_with;
+        errorMessage.message = "Cannot determine relationship rank with a None actor";
         BSFixedString_ctor(&errorMessage.name);
         apVM->PostCachedErrorToLogger(&errorMessage, auiStackID, 2);
         BSFixedString_dtor(&errorMessage.name);
@@ -3089,7 +3084,6 @@ extern const char* BSFixedString_QString(const void* eventName);
 extern int FormatTextBuffer(char* buffer, size_t capacity, const char* format, ...);
 extern void GameScript_LogFormError_TESForm(EventContext* context, const char* message, void* source,
                          unsigned int stackId, unsigned int severity);
-extern "C" const char str_Actor_did_not_have_a_valid_Animation_Gra[];
 
 // src: reasoned name; resolves a target, sends an event, and reports failures.
 void SendEventWithDiagnostics(void* apVM, unsigned int auiStackID, EventContext* context,
@@ -3105,7 +3099,7 @@ void SendEventWithDiagnostics(void* apVM, unsigned int auiStackID, EventContext*
             GameScript_LogFormError_TESForm(context, smessageBuffer, apVM, auiStackID, 2);
         }
     } else {
-        GameScript_LogFormError_TESForm(context, str_Actor_did_not_have_a_valid_Animation_Gra, apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(context, "Actor did not have a valid Animation Graph Manager", apVM, auiStackID, 2);
     }
     BSAnimationGraphManager* releasedTarget = target;
     if (releasedTarget && _InterlockedDecrement(&releasedTarget->uiRefCount) == 0)
@@ -3721,8 +3715,6 @@ struct StackObj78
 };
 
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern unsigned char str_has_no_AI_process_and_cannot_have_its_lo[];
-extern unsigned char str_Cannot_look_at_a_None_target[];
 void ExtraDataList_SetHeadTrackTargetExtra(void*, void*);
 void TESObjectREFR_SetTargeted(void*, unsigned char);
 void* TESObjectREFR_GetHandle(void*, void*);
@@ -3761,12 +3753,12 @@ void GameScript_mem_Actor_SetLookAt(IVirtualMachine* apVM, int auiStackID, Objec
             apSelf->AddChange(0x80000000);
             return;
         }
-        GameScript_LogFormError_TESForm(apSelf, (const char*)str_has_no_AI_process_and_cannot_have_its_lo, apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "has no AI process and cannot have its look at target set", apVM, auiStackID, 2);
         return;
     }
     BSScript_ICachedErrorMessage_ctor(&tmp2);
     tmp2.m0 = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    tmp2.m8 = (const char*)str_Cannot_look_at_a_None_target;
+    tmp2.m8 = "Cannot look at a None target";
     BSFixedString_ctor(tmp3);
     apVM->vf60(&tmp2, auiStackID, 2);
     BSFixedString_dtor(tmp3);
@@ -3961,7 +3953,6 @@ namespace ns_GameScript_mem_Actor_SetAvoidPlayer {
 uint64_t GameScript_LogFormError_TESForm(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t AIProcess_SetAvoidPlayer(uint64_t, uint8_t);
 
-extern unsigned char str_has_no_AI_process_so_cannot_SetAvoidPlay[];
 
 uint64_t GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
@@ -3969,7 +3960,7 @@ uint64_t GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID,
     if (!(value101 == 0)) {
         return AIProcess_SetAvoidPlayer(value101, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))));
     } else {
-        const uint64_t callResult561 = GameScript_LogFormError_TESForm(apSelf, reinterpret_cast<uintptr_t>(str_has_no_AI_process_so_cannot_SetAvoidPlay), apVM, static_cast<uint32_t>(auiStackID), 2);
+        const uint64_t callResult561 = GameScript_LogFormError_TESForm(apSelf, reinterpret_cast<uintptr_t>("has no AI process, so cannot SetAvoidPlayer on it."), apVM, static_cast<uint32_t>(auiStackID), 2);
         return callResult561;
     }
 }
@@ -4031,7 +4022,6 @@ struct Actor {
     AnimationGraph graph;
 };
 
-extern char str_Actor_did_not_have_a_valid_Animation_Gra;
 
 void GameScript_LogFormError_TESForm(Actor* self, const char* message, VirtualMachine* vm, unsigned int stackId, int severity);
 void BSAnimationGraphManager_ForEachSubGraphManager_GameScript(BSAnimationGraphManager* block, SubGraphFloatRequest* request);
@@ -4049,7 +4039,7 @@ void GameScript_mem_Actor_SetSubGraphFloatVariable(VirtualMachine* apVM, unsigne
         BSAnimationGraphManager_ForEachSubGraphManager_GameScript(block, &setVariableFunctor);
         BSFixedString_dtor(&setVariableFunctor.name);
     } else {
-        GameScript_LogFormError_TESForm(self, &str_Actor_did_not_have_a_valid_Animation_Gra, apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(self, "Actor did not have a valid Animation Graph Manager", apVM, auiStackID, 2);
     }
     BSAnimationGraphManager* found = block;
     if (found != 0 && _InterlockedDecrement(&found->uiRefCount) == 0) {
@@ -17840,7 +17830,6 @@ void atexit_atonexit(char*);
 char* BSScript_Stack_GetStackFrameVariable(char*, char*, uint32_t, uint32_t);
 char* BSScript_Variable_AsStringReference(char*);
 extern char atexit_BSFixedString_QEmptyString_empty[];
-extern char str_empty[];
 extern char BSFixedString_QEmptyString_empty[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
@@ -17857,7 +17846,7 @@ char* BSScript_TypeTraits_BSFixedString_GetFromStackFrame(char* akFrame, uint32_
     if ((value2 & 1) == 0) {
         uint32_t value3 = value2 | 1;
         BSFixedString_QEmptyString_local_static_guard = value3;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;

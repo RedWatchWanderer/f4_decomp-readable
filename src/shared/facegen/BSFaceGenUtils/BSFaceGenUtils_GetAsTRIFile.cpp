@@ -7,8 +7,6 @@
 int BSsprintf(char *, unsigned __int64, char const *, ...);
 namespace BSFaceGenUtils { char const * GetAsTRIFile(char * apDest, char const * apModel); }
 
-extern uint8_t str_empty;
-extern uint8_t str_tri;
 
 // src: PC_PDB_2019 0x14068adb0
 char const * BSFaceGenUtils::GetAsTRIFile(char * apDest, char const * apModel)
@@ -22,7 +20,7 @@ char const * BSFaceGenUtils::GetAsTRIFile(char * apDest, char const * apModel)
         v1 = strrchr(s118,0x2e);
         if (v1 != (char *)0x0) {
             *v1 = '\0';
-            ::BSsprintf(apDest, 0x104, (char const *)("%s%s%s"), s118, &str_empty, &str_tri);
+            ::BSsprintf(apDest, 0x104, (char const *)("%s%s%s"), s118, "", ".tri");
             return (char const *)(apDest);
         }
     }

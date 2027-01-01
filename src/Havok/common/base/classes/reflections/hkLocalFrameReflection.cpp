@@ -412,10 +412,8 @@ void init_hkSimpleLocalFrameClass()
 namespace ns_init_hkSimpleLocalFrameTypeInfo {
 uint64_t getVtablehkSimpleLocalFrame(uint64_t, uint64_t, uint64_t, uint64_t);
 
-extern unsigned char str_hkSimpleLocalFrame[];
 extern uint64_t hkSimpleLocalFrameTypeInfo_m_size;
 extern uint64_t hkSimpleLocalFrameTypeInfo;
-extern unsigned char str_hkSimpleLocalFrame_2[];
 extern uint64_t hkSimpleLocalFrameTypeInfo_m_vtable;
 extern uint64_t hkSimpleLocalFrameTypeInfo_m_scopedName;
 extern unsigned char finishLoadedObjecthkSimpleLocalFrame[];
@@ -427,9 +425,9 @@ uint64_t init_hkSimpleLocalFrameTypeInfo(uint64_t arg1, uint64_t arg2, uint64_t 
 {
     const uint64_t value1 = getVtablehkSimpleLocalFrame(arg1, arg2, arg3, arg4);
     hkSimpleLocalFrameTypeInfo_m_size = 0x80;
-    hkSimpleLocalFrameTypeInfo = reinterpret_cast<uintptr_t>(str_hkSimpleLocalFrame);
+    hkSimpleLocalFrameTypeInfo = reinterpret_cast<uintptr_t>("hkSimpleLocalFrame");
     hkSimpleLocalFrameTypeInfo_m_vtable = value1;
-    hkSimpleLocalFrameTypeInfo_m_scopedName = reinterpret_cast<uintptr_t>(str_hkSimpleLocalFrame_2);
+    hkSimpleLocalFrameTypeInfo_m_scopedName = reinterpret_cast<uintptr_t>("!hkSimpleLocalFrame");
     hkSimpleLocalFrameTypeInfo_m_finishLoadedObjectFunction = reinterpret_cast<uintptr_t>(finishLoadedObjecthkSimpleLocalFrame);
     hkSimpleLocalFrameTypeInfo_m_cleanupLoadedObjectFunction = reinterpret_cast<uintptr_t>(cleanupLoadedObjecthkSimpleLocalFrame);
     return value1;

@@ -1477,7 +1477,6 @@ extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
-extern const char str_Appending_FixedString_with_nullptr[], str_FixedString_Warning_s_Add_BNET_FIXED_STR[], str_empty_39[], str_d[];
 extern void bnet_Logger_Log_bnet_BdkMemoryLogT(int, const char *, ...);
 extern void bnet_impl_detail_FixedString_Append_128_uint64(void *, const char *, size_t);
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char *);
@@ -1553,7 +1552,7 @@ template <unsigned N> struct FixedString {
     void append(const char *text) {
         if (!text) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, str_Appending_FixedString_with_nullptr);
+                bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
             return;
         }
         bnet_impl_detail_FixedString_Append_128_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
@@ -1645,11 +1644,11 @@ void DownloadFlow::bnet_DownloadFlow_DownloadCdpChunk() {
     const char *basePath = metadata->basePath.data();
     FixedString<128> path(basePath);
     bnet_impl_detail_FixedString_Append_128_uint64(&path, prefix.data(), prefix.length);
-    path.append(str_empty_39);
+    path.append("/");
     FixedString<32> id;
-    bnet_impl_detail_FixedString_format_32_1(&id, str_d, manifest->fileId);
+    bnet_impl_detail_FixedString_format_32_1(&id, "%d", manifest->fileId);
     path.append(id.data());
-    path.append(str_empty_39);
+    path.append("/");
     path.append(chunk.name.data());
     ChunkCallback::Method method = &DownloadFlow::OnCdpChunkDownloaded;
     size_t count = chunk.length;

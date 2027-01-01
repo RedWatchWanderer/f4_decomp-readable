@@ -485,9 +485,7 @@ template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 extern unsigned BSFixedStringCS_QEmptyString_local_static_guard;
 extern void atexit_BSFixedStringCS_QEmptyString_empty();
-extern const char str_empty[];
 
-extern const char str_esm_2[];  // Master file extension in the shared suffix pool.
 template<class T>
 inline int ReadValue(const BSSystemFileStorage& manifest, T& result)
 {
@@ -523,7 +521,7 @@ void GetPluginFilesFromManifest(const BSSystemFileStorage& arManifestFile, BSScr
                 } else {
                     if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {
                         BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-                        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
+                        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS("");
                         atexit(atexit_BSFixedStringCS_QEmptyString_empty);
                     }
                     record = BSFixedStringCS_QEmptyString_empty;
@@ -538,7 +536,7 @@ void GetPluginFilesFromManifest(const BSSystemFileStorage& arManifestFile, BSScr
         if (!slash)
             slash = strrchr(stringHolder.QString(), '\\');
         if (pext && *pext && slash && *slash &&
-            (!_stricmp(pext, str_esm_2) ||
+            (!_stricmp(pext, ".esm") ||
              !_stricmp(pext, ".esp") || !_stricmp(pext, ".esl")))
             aPluginFiles.Add(BSFixedString(slash + 1));
     }
@@ -1511,7 +1509,6 @@ inline Value::~Value()
 extern BSStringT CreationClub_strDefaultEmail;
 extern Scaleform::GFx::Value CreationClub_LoginObj;
 void CreationClub_PopulateEULA(void* a_arg);
-extern char str_empty[];
 
 void CreationClub_PopulateEmail(const char* apString)
 {
@@ -1533,7 +1530,7 @@ void CreationClub_PopulateEmail(const char* apString)
     }
 
     Scaleform::GFx::Value tempVal;
-    UIUtils_CreateManagedString(CreationClub_LoginObj.objectInterface->movieRoot, &tempVal, CreationClub_strDefaultEmail.data ? CreationClub_strDefaultEmail.data : str_empty);
+    UIUtils_CreateManagedString(CreationClub_LoginObj.objectInterface->movieRoot, &tempVal, CreationClub_strDefaultEmail.data ? CreationClub_strDefaultEmail.data : "");
     CreationClub_LoginObj.objectInterface->SetMember(CreationClub_LoginObj.value.data, "DefaultEmail", tempVal, CreationClub_LoginObj.IsDisplayObject());
     CreationClub_PopulateEULA(0);
 }
@@ -4254,7 +4251,6 @@ public:
 };
 } }
 
-extern const char str_OnExitCreditScreen[]; // "OnExitCreditScreen"
 extern int CreationClub_Credits;                    // credits balance
 extern Scaleform::GFx::Value CreationClub_ManagerObj;  // credit screen movie object
 
@@ -4269,7 +4265,7 @@ void OpenStoreDialog()
     else
     {
         Scaleform::GFx::Value credits(CreationClub_Credits);
-        CreationClub_ManagerObj.Invoke(str_OnExitCreditScreen, &credits, 1);
+        CreationClub_ManagerObj.Invoke("OnExitCreditScreen", &credits, 1);
     }
 }
 
@@ -6061,7 +6057,6 @@ struct CreationInfo {
 
 extern const void* CreationClub_GetCreationRequest_vftable[];
 // The ".manifest" extension text.
-extern const char str_manifest[];
 
 struct RequestState {
     void Clear()
@@ -6114,7 +6109,7 @@ int ManifestVisitor::CreationClubMenu_lambda_102b55c0_operator_call(const char* 
     const char* dash = strchr(name, '-');
     const char* extension = strrchr(apFilePath, '.');
     buffer[0] = '\0';
-    if (dash && extension && _stricmp(extension, str_manifest) == 0) {
+    if (dash && extension && _stricmp(extension, ".manifest") == 0) {
         CopyString(buffer, name, dash - name);
         if (!CreationClub_CreationDataMap.FindMember(buffer, &modDataObj)) {
             CreationCallback callback;
@@ -8239,7 +8234,6 @@ extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The empty string.
-extern const char str_empty[];
 
 // A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -8255,7 +8249,7 @@ public:
         BSStringT_char_1_DynamicMemoryManagementPol_Set(other.c_str(), 0);
     }
 
-    const char* c_str() const { return text ? text : str_empty; }
+    const char* c_str() const { return text ? text : ""; }
 
     bool BSStringT_char_1_DynamicMemoryManagementPol_Set(const char* string, uint64_t maxLength);
 

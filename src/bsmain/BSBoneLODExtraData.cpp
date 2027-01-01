@@ -642,12 +642,11 @@ Obj_BSBoneLODTuple_ctor_uint* BSBoneLODTuple_ctor_uint(Obj_BSBoneLODTuple_ctor_u
 namespace ns_BSBoneLODTuple_ctor_BSBoneLODExtraData_2 {
 uint64_t BSFixedString_ctor_char(uint64_t, uint64_t);
 
-extern unsigned char str_empty[];
 
 uint64_t BSBoneLODTuple_ctor_BSBoneLODExtraData_2(uint64_t self)
 {
     *reinterpret_cast<uint32_t*>(self) = 0;
-    BSFixedString_ctor_char((self + 8), reinterpret_cast<uintptr_t>(str_empty));
+    BSFixedString_ctor_char((self + 8), reinterpret_cast<uintptr_t>(""));
     return self;
 }
 }   // namespace ns_BSBoneLODTuple_ctor_BSBoneLODExtraData_2
@@ -807,7 +806,6 @@ void _ElementArray_141cf9760::ClearElements_141cf9760(bool abFreeMemory) {
 // @f4 0x141cf97d0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructDefaultItems {
 class BSFixedString;
-extern const char str_empty[];
 extern void BSFixedString_ctor_char(BSFixedString* destination, const char* text) throw();
 
 class BSFixedString {
@@ -819,7 +817,7 @@ private:
 
 class BSBoneLODTuple {
 public:
-    BSBoneLODTuple() : distance(0), boneName(str_empty) {}
+    BSBoneLODTuple() : distance(0), boneName("") {}
 private:
     unsigned distance;
     BSFixedString boneName;

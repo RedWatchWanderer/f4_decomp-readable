@@ -3,7 +3,6 @@
 #include <string.h>
 
 // @f4 0x1428bd460  bsshader/shaders/BSLightingShaderCommon.cpp:35
-extern "C" const char str_Add_your_constant_to_BSLightingShaderVer[];
 
 extern "C" const char* BSLightingShaderVertexConstants_GetString(uint32_t index)
 {
@@ -21,7 +20,7 @@ extern "C" const char* BSLightingShaderVertexConstants_GetString(uint32_t index)
     case 10: return "LeftEyeCenter";
     case 11: return "RightEyeCenter";
     case 12: return "WorldMapOverlayParameters";
-    default: return str_Add_your_constant_to_BSLightingShaderVer;
+    default: return "Add-your-constant-to-BSLightingShaderVertexConstants::GetString()";
     }
 }
 
@@ -64,36 +63,6 @@ int32_t BSLightingShaderVertexConstants_GetPerGeometryRegisterCount(uint32_t kin
 
 // @f4 0x1428bd5a0  bsshader/shaders/BSLightingShaderCommon.cpp:86
 namespace ns_BSLightingShaderPixelConstants_GetString {
-extern const char str_PointLightPosition[];  // "PointLightPosition"
-extern const char str_PointLightColor[];  // "PointLightColor"
-extern const char str_DirLightDirection[];  // "DirLightDirection"
-extern const char str_DirLightColor[];  // "DirLightColor"
-extern const char str_DirectionalAmbient[];  // "DirectionalAmbient"
-extern const char str_AmbientSpecularTintAndFresnelPower[];  // "AmbientSpecularTintAndFresnelPower"
-extern const char str_MaterialData[];  // "MaterialData"
-extern const char str_SpecularParam[];  // "SpecularParam"
-extern const char str_ShadowSampleParam[];  // "ShadowSampleParam"
-extern const char str_ShadowLightCounts[];  // "ShadowLightCounts"
-extern const char str_DirShadowMapProj[];  // "DirShadowMapProj"
-extern const char str_SplitDistances[];  // "SplitDistances"
-extern const char str_AmbientColor[];  // "AmbientColor"
-extern const char str_EmitColor[];  // "EmitColor"
-extern const char str_SpecularColor[];  // "SpecularColor"
-extern const char str_EnvmapData[];  // "EnvmapData"
-extern const char str_ParallaxOccData[];  // "ParallaxOccData"
-extern const char str_LODTexParams[];  // "LODTexParams"
-extern const char str_MultiLayerParallaxData[];  // "MultiLayerParallaxData"
-extern const char str_LightingEffectParams[];  // "LightingEffectParams"
-extern const char str_MenuScreenParams[];  // "MenuScreenParams"
-extern const char str_AlphaTestRef[];  // "AlphaTestRef"
-extern const char str_VPOSOffset[];  // "VPOSOffset"
-extern const char str_ProjectedUVParams[];  // "ProjectedUVParams"
-extern const char str_ProjectedUVParams2[];  // "ProjectedUVParams2"
-extern const char str_TintColor[];  // "TintColor"
-extern const char str_WorldWetnessLevel[];  // "WorldWetnessLevel"
-extern const char str_WorldRainLevel[];  // "WorldRainLevel"
-extern const char str_SplitDistance[];  // "SplitDistance"
-extern const char str_Add_your_constant_to_BSLightingShaderPix[];  // "Add-your-constant-to-BSLightingShaderPixelConstants::GetString"
 
 namespace BSLightingShaderPixelConstants {
 
@@ -101,36 +70,36 @@ const char* GetString(unsigned int auiIndex)  // src: PC_PDB_2019 0x1428bd5a0
 {
     switch (auiIndex)
     {
-    case 0:  return str_PointLightPosition;   // PointLightPosition
-    case 1:  return str_PointLightColor;   // PointLightColor
-    case 2:  return str_DirLightDirection;   // DirLightDirection
-    case 3:  return str_DirLightColor;   // DirLightColor
-    case 4:  return str_DirectionalAmbient;   // DirectionalAmbient
-    case 5:  return str_AmbientSpecularTintAndFresnelPower;   // AmbientSpecularTintAndFresnelPower
-    case 6:  return str_MaterialData;   // MaterialData
-    case 14: return str_SpecularParam;   // SpecularParam
-    case 15: return str_ShadowSampleParam;   // ShadowSampleParam
-    case 13: return str_ShadowLightCounts;   // ShadowLightCounts
-    case 16: return str_DirShadowMapProj;   // DirShadowMapProj
-    case 17: return str_SplitDistances;   // SplitDistances
-    case 18: return str_AmbientColor;   // AmbientColor
-    case 7:  return str_EmitColor;   // EmitColor
-    case 25: return str_SpecularColor;   // SpecularColor
-    case 19: return str_EnvmapData;   // EnvmapData
-    case 20: return str_ParallaxOccData;   // ParallaxOccData
-    case 24: return str_LODTexParams;   // LODTexParams
-    case 26: return str_MultiLayerParallaxData;   // MultiLayerParallaxData
-    case 27: return str_LightingEffectParams;   // LightingEffectParams
-    case 28: return str_MenuScreenParams;   // MenuScreenParams
-    case 8:  return str_AlphaTestRef;   // AlphaTestRef
-    case 9:  return str_VPOSOffset;   // VPOSOffset
-    case 10: return str_ProjectedUVParams;   // ProjectedUVParams
-    case 11: return str_ProjectedUVParams2;   // ProjectedUVParams2
-    case 21: return str_TintColor;   // TintColor
-    case 22: return str_WorldWetnessLevel;   // WorldWetnessLevel
-    case 23: return str_WorldRainLevel;   // WorldRainLevel
-    case 12: return str_SplitDistance;   // SplitDistance
-    default: return str_Add_your_constant_to_BSLightingShaderPix;   // Add-your-constant...
+    case 0:  return "PointLightPosition";   // PointLightPosition
+    case 1:  return "PointLightColor";   // PointLightColor
+    case 2:  return "DirLightDirection";   // DirLightDirection
+    case 3:  return "DirLightColor";   // DirLightColor
+    case 4:  return "DirectionalAmbient";   // DirectionalAmbient
+    case 5:  return "AmbientSpecularTintAndFresnelPower";   // AmbientSpecularTintAndFresnelPower
+    case 6:  return "MaterialData";   // MaterialData
+    case 14: return "SpecularParam";   // SpecularParam
+    case 15: return "ShadowSampleParam";   // ShadowSampleParam
+    case 13: return "ShadowLightCounts";   // ShadowLightCounts
+    case 16: return "DirShadowMapProj";   // DirShadowMapProj
+    case 17: return "SplitDistances";   // SplitDistances
+    case 18: return "AmbientColor";   // AmbientColor
+    case 7:  return "EmitColor";   // EmitColor
+    case 25: return "SpecularColor";   // SpecularColor
+    case 19: return "EnvmapData";   // EnvmapData
+    case 20: return "ParallaxOccData";   // ParallaxOccData
+    case 24: return "LODTexParams";   // LODTexParams
+    case 26: return "MultiLayerParallaxData";   // MultiLayerParallaxData
+    case 27: return "LightingEffectParams";   // LightingEffectParams
+    case 28: return "MenuScreenParams";   // MenuScreenParams
+    case 8:  return "AlphaTestRef";   // AlphaTestRef
+    case 9:  return "VPOSOffset";   // VPOSOffset
+    case 10: return "ProjectedUVParams";   // ProjectedUVParams
+    case 11: return "ProjectedUVParams2";   // ProjectedUVParams2
+    case 21: return "TintColor";   // TintColor
+    case 22: return "WorldWetnessLevel";   // WorldWetnessLevel
+    case 23: return "WorldRainLevel";   // WorldRainLevel
+    case 12: return "SplitDistance";   // SplitDistance
+    default: return "Add-your-constant-to-BSLightingShaderPixelConstants::GetString()";   // Add-your-constant...
     }
 }
 

@@ -2681,7 +2681,6 @@ public:
 };
 
 // the empty string literal "" the static below is built from (the terminator of another literal in the image)
-extern const char str_empty[];
 extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 void atexit_BSFixedStringCS_QEmptyString_empty();
@@ -2692,7 +2691,7 @@ inline const BSFixedStringCS& EmptyStringCS()
 {
     if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {
         BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
+        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS("");
         atexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }
     return BSFixedStringCS_QEmptyString_empty;

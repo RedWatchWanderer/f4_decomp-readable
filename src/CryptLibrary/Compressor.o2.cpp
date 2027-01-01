@@ -11,7 +11,6 @@
 extern "C" int CryptLibrary_CompressorStream_SetInflateMode();
 extern "C" int inflate(void* self, int mode);
 extern "C" void CryptLibrary_CryptLogger_Log(const char* fmt, unsigned int code);
-extern "C" const char str_Error_Decompress_Error_u[];
 
 struct Cls {
     uint8_t unk00[0x10];
@@ -44,7 +43,7 @@ extern "C" int CryptLibrary_Compressor_Decompress(Cls* self, char flag, void* bu
     inner->unk10 = rbp;
     int e = inflate(inner, 2);
     if (static_cast<unsigned int>(e) > 1U && e != -5) {
-        CryptLibrary_CryptLogger_Log(str_Error_Decompress_Error_u, static_cast<unsigned int>(e));
+        CryptLibrary_CryptLogger_Log("\n Error: Decompress Error : %u \n", static_cast<unsigned int>(e));
         return 4;
     }
     esi -= inner->unk18;

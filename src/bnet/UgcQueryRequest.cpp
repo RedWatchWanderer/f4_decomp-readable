@@ -5,7 +5,6 @@
 #include "shared/Input.h"
 
 // @f4 0x14263de70
-extern unsigned char str_application_json[];
 extern unsigned char bnet_UgcQueryRequest_vftable[];
 void bnet_HttpRequest_ctor_bnet_std(__int64, int, __int64, __int64, int, __int64, unsigned char);
 void bnet_BaseHttpRequest_AddBNETKey(__int64);
@@ -26,7 +25,7 @@ LocalC::LocalC(__int64 value, __int64 arg2, __int64 arg3, int arg4, __int64 arg5
     bnet_BaseHttpRequest_AddBNETKey(self);
     bnet_BaseHttpRequest_AddFingerprint(self);
     bnet_BaseHttpRequest_AddUserToken_User_bool(self, value, 1);
-    bnet_BaseHttpRequest_AddContentType(self, (__int64)str_application_json);
+    bnet_BaseHttpRequest_AddContentType(self, (__int64)"application/json");
 }
 
 // @f4 0x14263df00

@@ -896,8 +896,6 @@ __forceinline BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>
 
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiBufferSize, const char* apFormat, ...);
 
-extern const char str_warning_stack_id_u_already_used_checking[];
-extern const char str_Unable_to_load_basic_stack_information_f[];
 
 // src: PC_PDB_2019 0x142747490
 namespace BSScript { namespace Internal {
@@ -922,7 +920,7 @@ bool VirtualMachine::LoadStackTable(const BSStorage& akStorage, unsigned int& ar
         else
         {
             bResult = false;
-            PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<const char*>(str_Unable_to_load_basic_stack_information_f), ErrorLogger::ERR_ERROR);
+            PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<const char*>("Unable to load basic stack information from save game"), ErrorLogger::ERR_ERROR);
         }
 
         unsigned int uistackID = 0;
@@ -974,7 +972,7 @@ bool VirtualMachine::LoadStackTable(const BSStorage& akStorage, unsigned int& ar
                 for (++uiNextStackID; kAllRunningStacks.GetAt(uiNextStackID, spExisting) && spExisting; ++uiNextStackID)
                 {
                     char swarningString[1024];
-                    FormatTextBuffer(swarningString, sizeof(swarningString), str_warning_stack_id_u_already_used_checking, uiNextStackID);
+                    FormatTextBuffer(swarningString, sizeof(swarningString), "warning: stack id %u already used - checking next one", uiNextStackID);
                     PostWarningToLogger(swarningString);
                 }
             }

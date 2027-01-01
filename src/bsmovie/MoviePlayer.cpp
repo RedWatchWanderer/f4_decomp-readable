@@ -23,7 +23,6 @@ void __fastcall png_do_shift(void* row_info, unsigned char* row_buf, void* shift
 void __fastcall png_do_write_swap_alpha(void* row_info, unsigned char* row_buf);
 void __fastcall png_do_write_invert_alpha(void* row_info, char* row_buf);
 
-extern const char str_incorrect_png_set_filler_call_ignored[];
 
 // libpng png_struct (minimal fields we access)
 struct png_struct_def {
@@ -58,7 +57,7 @@ void __fastcall png_do_write_transformations(png_struct_def* png_ptr, png_row_in
         }
         if ((png_ptr->flags_0x15c & 0x8000) != 0) {
             if ((png_ptr->filler_value & 5) != 0) {
-                png_warning(png_ptr, str_incorrect_png_set_filler_call_ignored);
+                png_warning(png_ptr, "incorrect png_set_filler call ignored");
                 png_ptr->flags_0x15c &= ~0x8000u;
             }
             else {

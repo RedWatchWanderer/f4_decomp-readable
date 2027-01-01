@@ -988,8 +988,6 @@ struct Stream
     volatile long refCountAndFlags;  // 0C
 };
 
-extern char str_OnValid_s;
-extern char str_empty;
 extern char atexit_BSFixedString_QEmptyString_empty;
 extern char BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
@@ -1055,10 +1053,10 @@ void BSResource_CacheDrive_Task_OnValid(Holder* holder, CacheDrive* arCacheDrive
         BSResource_RegisterStreamAt(BSFixedString_QString(&holder->owner->state), holder->owner->found);
     }
 
-    BSResource_CacheDrive_VMessage(&str_OnValid_s, BSFixedString_QString(&holder->owner->state));
+    BSResource_CacheDrive_VMessage(">>>>>>>- OnValid: '%s'\r\n", BSFixedString_QString(&holder->owner->state));
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
     CacheEvent args;
@@ -1078,12 +1076,6 @@ namespace ns_BSResource_CacheDrive_Task_CopyStreamASync {
 
 // src: PC_PDB_2019 0x141b89de0 (BSResource::CacheDrive::Task::CopyStreamASync, BSResource/BSResourceCacheDrive.cpp)
 
-extern char str_Copy_error_StartRead_failed_s[];   // read failed
-extern char str_waiting_on_read_failed_while_still_data[];   // wait failed
-extern char str_Copy_error_StartWrite_failed_s[];   // write failed
-extern char str_Copy_error_s[];   // copy failed
-extern char str_Truncation_of_file_s_failed[];   // truncate failed
-extern char str_OnComplete_s[];   // copy done
 
 // src: reasoned (BSResource::AsyncStream: refcount at 8, state flags at 0xc)
 class AsyncStream {
@@ -1258,7 +1250,7 @@ int Task::CopyStreamASync(CacheContext& arCtx, const AsyncStreamPtr& arspDest,
                 if (remaining) {
                     result = arFunctor.spStream->StartRead(pbuffers[1 - current], uihalfSize, arFunctor.uiOffset);
                     if (result != 0)
-                        BSResource_CacheDrive_VMessage(str_Copy_error_StartRead_failed_s, BSFixedString_QString(&arspOp->kName));
+                        BSResource_CacheDrive_VMessage(">>>>>>>- Copy error: StartRead failed! '%s'\r\n", BSFixedString_QString(&arspOp->kName));
                 }
                 if (result == 0 && uireadSize[current] > 0) {
                     arCtx.BSResource_CacheDrive_CacheContext_TestProgress();
@@ -1267,16 +1259,16 @@ int Task::CopyStreamASync(CacheContext& arCtx, const AsyncStreamPtr& arspDest,
                     if (result == 0)
                         current = 1 - current;
                     else
-                        BSResource_CacheDrive_VMessage(str_Copy_error_StartWrite_failed_s, BSFixedString_QString(&arspOp->kName));
+                        BSResource_CacheDrive_VMessage(">>>>>>>- Copy error: StartWrite failed '%s'\r\n", BSFixedString_QString(&arspOp->kName));
                 }
                 if (result != 0) {
-                    BSResource_CacheDrive_VMessage(str_Copy_error_s, BSFixedString_QString(&arspOp->kName));
+                    BSResource_CacheDrive_VMessage(">>>>>>>- Copy error: '%s'\r\n", BSFixedString_QString(&arspOp->kName));
                     result = 3;
                 }
             } else {
                 if (remaining)
-                    BSResource_CacheDrive_VMessage(str_waiting_on_read_failed_while_still_data, BSFixedString_QString(&arspOp->kName));
-                BSResource_CacheDrive_VMessage(str_Copy_error_s, BSFixedString_QString(&arspOp->kName));
+                    BSResource_CacheDrive_VMessage(">>>>>>>- waiting on read failed while still data to read: '%s'\r\n", BSFixedString_QString(&arspOp->kName));
+                BSResource_CacheDrive_VMessage(">>>>>>>- Copy error: '%s'\r\n", BSFixedString_QString(&arspOp->kName));
                 result = 3;
             }
         }
@@ -1288,10 +1280,10 @@ int Task::CopyStreamASync(CacheContext& arCtx, const AsyncStreamPtr& arspDest,
             if (uiextra)
                 result = arspDest->DoTruncate(uiextra);
             if (result != 0)
-                BSResource_CacheDrive_VMessage(str_Truncation_of_file_s_failed, BSFixedString_QString(&arspOp->kName));
+                BSResource_CacheDrive_VMessage(">>>>>>>- Truncation of file %s failed! \r\n", BSFixedString_QString(&arspOp->kName));
         }
         if (result == 0 && !bCancel) {
-            BSResource_CacheDrive_VMessage(str_OnComplete_s, BSFixedString_QString(&arspOp->kName));
+            BSResource_CacheDrive_VMessage(">>>>>>>- OnComplete: '%s'\r\n", BSFixedString_QString(&arspOp->kName));
             BSResource_CacheDrive_FlushCache(arCtx.pDrive);
             arspOp->Finish(arCtx.pDrive);
         }
@@ -1867,9 +1859,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(void* apHandle);
 
 // a .rdata format string with no name in the shared map: the copy-error message of CopyStream
-extern const char str_Copy_error_s[];
 // a .rdata format string with no name in the shared map: the completion message of CopyStream
-extern const char str_OnComplete_s[];
 
 // src: PDB 1.10.155 (enumeration, the enumerators)
 namespace BSResource
@@ -2398,7 +2388,7 @@ BSResource::ErrorCode BSResource::CacheDrive::Task::CopyStream<BSResource::Async
             }
             else
             {
-                BSResource::CacheDrive::VMessage(str_Copy_error_s, arspOp->Path.QString());
+                BSResource::CacheDrive::VMessage(">>>>>>>- Copy error: '%s'\r\n", arspOp->Path.QString());
                 arspOp->OnError(arCtx.rCacheDrive);
                 errorcode = BSResource::EC_FILE_ERROR;
                 if (!bInitialCachingCompleted) OnUpdateTotalProcessed(uiRemaining);
@@ -2407,7 +2397,7 @@ BSResource::ErrorCode BSResource::CacheDrive::Task::CopyStream<BSResource::Async
         }
         if (errorcode == BSResource::EC_NONE && !bCancel)
         {
-            BSResource::CacheDrive::VMessage(str_OnComplete_s, arspOp->Path.QString());
+            BSResource::CacheDrive::VMessage(">>>>>>>- OnComplete: '%s'\r\n", arspOp->Path.QString());
             arCtx.rCacheDrive.FlushCache();
             arspOp->OnComplete(arCtx.rCacheDrive);
         }
@@ -2430,7 +2420,6 @@ public:
   T *operator->() const { return p; }
 };
 
-extern const char str_Copy_error_s[], str_OnComplete_s[];
 extern const char *BSFixedString_QString(const BSFixedString *);
 extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(void *);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *, unsigned long);
@@ -2554,7 +2543,7 @@ template<> ErrorCode CacheDrive::Task::CopyStream<StandardFunctor>(CacheContext 
         remaining -= uiread;
         if (!bInitialCachingCompleted) ReportProgress(uiread);
       } else {
-        VMessage(str_Copy_error_s, BSFixedString_QString(&arspOp->Path));
+        VMessage(">>>>>>>- Copy error: '%s'\r\n", BSFixedString_QString(&arspOp->Path));
         arspOp->OnError(arCtx.rCacheDrive);
         errorcode = CopyFailed;
         if (!bInitialCachingCompleted) ReportProgress(remaining);
@@ -2562,7 +2551,7 @@ template<> ErrorCode CacheDrive::Task::CopyStream<StandardFunctor>(CacheContext 
       arCtx.TestProgress();
     }
     if (errorcode == Success && !bCancel) {
-      VMessage(str_OnComplete_s, BSFixedString_QString(&arspOp->Path));
+      VMessage(">>>>>>>- OnComplete: '%s'\r\n", BSFixedString_QString(&arspOp->Path));
       arCtx.rCacheDrive.FlushCache();
       arspOp->OnComplete(arCtx.rCacheDrive);
     }

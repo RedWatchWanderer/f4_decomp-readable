@@ -48,7 +48,6 @@ public:
 // hkMonitorStream::m_instance: the thread's monitor stream
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream_m_instance;
 
-extern const char str_Et[];   // "Et": the timer-end command
 
 enum hkJobType
 {
@@ -197,7 +196,7 @@ hkJobQueue::JobStatus hkJobQueue::finishJobAndGetNextJob(const JobQueueEntry* ol
             if (mStream->m_end < mStream->m_capacityMinus16)
             {
                 hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream->m_end);
-                h->m_commandAndMonitor = str_Et;
+                h->m_commandAndMonitor = "Et";
                 h->setTime();
                 mStream->m_end = reinterpret_cast<char*>(h + 1);
             }
@@ -234,7 +233,6 @@ public:
 // hkMonitorStream::m_instance: the thread's monitor stream
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream_m_instance;
 
-extern const char str_Et[];   // "Et": the timer-end command
 
 enum hkJobType
 {
@@ -334,7 +332,7 @@ hkJobQueue::JobStatus hkJobQueue::finishAddAndGetNextJob(hkJobType oldJobType, J
             if (mStream->m_end < mStream->m_capacityMinus16)
             {
                 hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream->m_end);
-                h->m_commandAndMonitor = str_Et;
+                h->m_commandAndMonitor = "Et";
                 h->setTime();
                 mStream->m_end = reinterpret_cast<char*>(h + 1);
             }
@@ -1917,9 +1915,7 @@ namespace ns_hkJobQueue_addJobBatch {
 // Job queue types are modelled privately.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
-extern const char str_TtAddJobBatch[];
 template <class T> struct hkQueue { uint8_t raw[24]; };
 
 struct hkMonitorStream {
@@ -1980,7 +1976,7 @@ void hkString_memCpy(void* apDest, const void* apSrc, int aiSize) throw();
 void hkJobQueue::addJobBatch(const hkJobArray& jobs, JobPriority priority) throw()
 {
     hkMonitorStream* pStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
-    MonitorTimer(pStream, str_TtAddJobBatch);
+    MonitorTimer(pStream, "TtAddJobBatch");
     char dynamicDataStorage[544];
     hkJobQueue::DynamicData* pData = lockQueue(dynamicDataStorage);
     for (int i = 0; i < jobs.m_size; i++) {
@@ -1995,7 +1991,7 @@ void hkJobQueue::addJobBatch(const hkJobArray& jobs, JobPriority priority) throw
         checkQueueAndReleaseOneWaitingThread(iQueue, pData);
     }
     unlockQueue(pData);
-    MonitorTimer(pStream, str_Et);
+    MonitorTimer(pStream, "Et");
 }
 }   // namespace ns_hkJobQueue_addJobBatch
 

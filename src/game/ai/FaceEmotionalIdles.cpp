@@ -405,7 +405,6 @@ extern BSFixedString* state_pStateNamesA;
 // The shared empty name, and the flag that records that it has been built.
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty();
 
 void BSFixedString_ctor_char(BSFixedString* self, const char* name);
@@ -426,7 +425,7 @@ BSFixedString* FaceEmotionalIdles_GetCurrentExpression(uint32_t* arData)
     uint32_t init = BSFixedString_QEmptyString_local_static_guard;
     if ((init & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = init | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
     return &BSFixedString_QEmptyString_empty;

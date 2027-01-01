@@ -81,8 +81,6 @@ class hknpMotionManager {public:
  unsigned m_numAllocatedMotions,m_numMarkedMotions,m_peakMotionIndex;
  hknpMotionId allocateMotion();
 };
-extern const char str_Motion_buffer_is_full[];
-extern const char str_Dynamics_Motion_hknpMotionManager_cpp[];
 // src: PC_PDB_2019 0x14175f1b0
 hknpMotionId hknpMotionManager::allocateMotion(){
  if(m_firstFreeMotionId.isValid()) {
@@ -95,8 +93,8 @@ hknpMotionId hknpMotionManager::allocateMotion(){
  }
  char assertBuf[512];
  { hkErrStream ostr(assertBuf,sizeof(assertBuf));
- ostr<<str_Motion_buffer_is_full;
- if(hkError::messageError(0x606609a5,assertBuf,str_Dynamics_Motion_hknpMotionManager_cpp,0x11b)) __debugbreak();
+ ostr<<"Motion buffer is full.";
+ if(hkError::messageError(0x606609a5,assertBuf,"Dynamics\\Motion\\hknpMotionManager.cpp",0x11b)) __debugbreak();
  }
  hknpMotionId invalid; invalid.m_value=0x7fffffff; return invalid;
 }

@@ -254,7 +254,6 @@ bool NavMesh_ProcessBeforeSave(const NavMesh*)
 namespace ns_NavMesh_GetFormDetailedString {
 extern "C" void* NavMesh_GetParentCell(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
-extern "C" const char str_NavMesh_08X_with_u_Triangles_in_Cell_s[];
 
 struct NavMesh {
     uint8_t unk00[0x14];
@@ -272,7 +271,7 @@ extern "C" int NavMesh_GetFormDetailedString(NavMesh* self, char* apDest, uint32
     } else {
         cellString[0] = 0;
     }
-    return BSsprintf_char_uint64(apDest, auiSize, str_NavMesh_08X_with_u_Triangles_in_Cell_s,
+    return BSsprintf_char_uint64(apDest, auiSize, "NavMesh (%08X) with %u Triangles in Cell %s",
                          self->iFormID, self->Triangles_iSize, cellString);
 }
 }   // namespace ns_NavMesh_GetFormDetailedString

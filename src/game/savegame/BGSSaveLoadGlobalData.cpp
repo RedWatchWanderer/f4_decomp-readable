@@ -312,7 +312,6 @@ void SaveGameWarning_char(const char* format, ...);
 
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
-extern "C" const char str_Unknown_global_data_type_u_in_SaveGlobal[];
 
 bool BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveLoadFile(uint32_t auiGlobalDataType, SaveFile* apFile)
 {
@@ -328,7 +327,7 @@ bool BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveLoadFile(uint32_t auiGlobalData
         saved = true;
         break;
     default:
-        SaveGameWarning_char(str_Unknown_global_data_type_u_in_SaveGlobal, auiGlobalDataType);
+        SaveGameWarning_char("Unknown global data type %u in SaveGlobalData()", auiGlobalDataType);
         saved = false;
         break;
     }
@@ -367,7 +366,6 @@ void BSInputEnableManager_LoadGame(void* system, LoadStream* stream);
 
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
-extern "C" const char str_Unknown_global_data_type_u_in_LoadGlobal[];
 
 static inline void LoadSizedData(uint32_t type, SaveFile* file)
 {
@@ -381,7 +379,7 @@ static inline void LoadSizedData(uint32_t type, SaveFile* file)
         GameVM_LoadGame(BSTSingletonSDMBase_pinstanceS_GameVM, &stream);
         break;
     default:
-        SaveGameWarning_char(str_Unknown_global_data_type_u_in_LoadGlobal, type);
+        SaveGameWarning_char("Unknown global data type %u in LoadGlobalData()", type);
         break;
     }
     BSStorage_dtor(&stream);
@@ -612,7 +610,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern "C" const char str_Unknown_global_data_type_u_in_InitGlobal[];
 
 // Steps 1001 and 1003-1007 do no work in this build.
 static inline void SkipStep(StepContext*, int) {}
@@ -644,7 +641,7 @@ void BGSSaveLoadGlobalData_InitGlobalDataRange(uint32_t auiStart, uint32_t auiEn
         case 1006: SkipStep(&loadGameBuffer, 6); break;
         case 1007: SkipStep(&loadGameBuffer, 7); break;
         default:
-            SaveGameWarning_char(str_Unknown_global_data_type_u_in_InitGlobal, id);
+            SaveGameWarning_char("Unknown global data type %u in InitGlobalData()", id);
             break;
         }
     }
@@ -678,7 +675,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern "C" const char str_Unknown_global_data_type_u_in_InitGlobal[];
 
 // Steps 1001 and 1003-1007 do no work in this build.
 static inline void SkipStep(BGSLoadGameBuffer*, int) {}
@@ -707,7 +703,7 @@ bool BGSSaveLoadGlobalData_InitGlobalData(uint32_t auiGlobalDataType, BGSLoadGam
     case 1006: SkipStep(apLoadGameBuffer, 6); break;
     case 1007: SkipStep(apLoadGameBuffer, 7); break;
     default:
-        SaveGameWarning_char(str_Unknown_global_data_type_u_in_InitGlobal, auiGlobalDataType);
+        SaveGameWarning_char("Unknown global data type %u in InitGlobalData()", auiGlobalDataType);
         break;
     }
     return false;
@@ -743,7 +739,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern "C" const char str_Unknown_global_data_type_u_in_FinishLoad[];
 
 // Steps 1001-1007 do no work in this build.
 static inline void SkipStep(StepContext*, int) {}
@@ -793,7 +788,7 @@ void BGSSaveLoadGlobalData_FinishLoadGlobalDataRange(uint32_t auiStart, uint32_t
         case 1006: SkipStep(&loadGameBuffer, 6); break;
         case 1007: SkipStep(&loadGameBuffer, 7); break;
         default:
-            SaveGameWarning_char(str_Unknown_global_data_type_u_in_FinishLoad, id);
+            SaveGameWarning_char("Unknown global data type %u in FinishLoadGlobalData()", id);
             break;
         }
     }
@@ -827,7 +822,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern "C" const char str_Unknown_global_data_type_u_in_FinishLoad[];
 
 // Steps 1001-1007 do no work in this build.
 static inline void SkipStep(BGSLoadGameBuffer*, int) {}
@@ -874,7 +868,7 @@ bool BGSSaveLoadGlobalData_FinishLoadGlobalData(uint32_t auiGlobalDataType, BGSL
     case 1006: SkipStep(apLoadGameBuffer, 6); break;
     case 1007: SkipStep(apLoadGameBuffer, 7); break;
     default:
-        SaveGameWarning_char(str_Unknown_global_data_type_u_in_FinishLoad, auiGlobalDataType);
+        SaveGameWarning_char("Unknown global data type %u in FinishLoadGlobalData()", auiGlobalDataType);
         break;
     }
     return false;
@@ -3457,7 +3451,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadGlobalData()
 
 // @f4 0x142a9c890  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadGlobalData {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSSaveLoadGlobalData[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3465,7 +3458,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadGlobalData();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadGlobalData()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSSaveLoadGlobalData, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSSaveLoadGlobalData, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadGlobalData);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadGlobalData
@@ -3504,7 +3497,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSSaveLoadGlobalData()
 
 // @f4 0x142a9c920  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSaveLoadGlobalData {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSSaveLoadGlobalData[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3512,7 +3504,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSaveLoadGlobalDat
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSaveLoadGlobalData()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSSaveLoadGlobalData, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSSaveLoadGlobalData, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSaveLoadGlobalData);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSaveLoadGlobalData

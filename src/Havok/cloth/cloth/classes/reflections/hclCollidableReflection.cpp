@@ -92,8 +92,6 @@ extern void (*hclCollidableTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hclCollidableTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclCollidableTypeInfo_m_vtable;
 extern unsigned __int64 hclCollidableTypeInfo_m_size;
-extern char str_hclCollidable[];
-extern char str_hclCollidable_2[];
 void* getVtablehclCollidable();
 void finishLoadedObjecthclCollidable();
 void cleanupLoadedObjecthclCollidable();
@@ -101,8 +99,8 @@ void cleanupLoadedObjecthclCollidable();
 void init_hclCollidableTypeInfo()
 {
 	void* pResult = getVtablehclCollidable();
-	hclCollidableTypeInfo = str_hclCollidable;
-	hclCollidableTypeInfo_m_scopedName = str_hclCollidable_2;
+	hclCollidableTypeInfo = "hclCollidable";
+	hclCollidableTypeInfo_m_scopedName = "!hclCollidable";
 	hclCollidableTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclCollidable;
 	hclCollidableTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclCollidable;
 	hclCollidableTypeInfo_m_vtable = pResult;

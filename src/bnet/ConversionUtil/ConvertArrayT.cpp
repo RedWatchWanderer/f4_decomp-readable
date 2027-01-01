@@ -250,7 +250,6 @@ struct Unknown_Context {
 };
 
 // "%s: \"%s\" not found in JSON".
-extern const char str_s_s_not_found_in_JSON[];
 
 // Formats into the error text.
 void bnet_impl_detail_FixedString_format_512_0(Unknown_ErrorText* apText, const char* apFormat, ...);
@@ -275,7 +274,7 @@ bool bnet_ConversionUtil_ConvertArrayT_operator_call_CMS_Message_5_2(const Unkno
             }
         }
     } else if (!abOptional) {
-        bnet_impl_detail_FixedString_format_512_0(arContext.pErrorText, str_s_s_not_found_in_JSON, arContext.pName, apName);
+        bnet_impl_detail_FixedString_format_512_0(arContext.pErrorText, "%s: \"%s\" not found in JSON", arContext.pName, apName);
         *arContext.pError = static_cast<bnet::BNetError>(0x0002000000000005ull);
         return false;
     }

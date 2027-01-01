@@ -2041,7 +2041,6 @@ extern "C" void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_double(VectorBase_
 
 // @f4 0x1422aee80  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:39
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_String_6 {
-extern "C" char str_empty_14;
 
 extern "C" void* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
 
@@ -2066,7 +2065,7 @@ struct ResultHolder
 ResultHolder* Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_String(ResultHolder* self, SourceHolder* sm)
 {
     void* provider = sm->provider;
-    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, &str_empty_14, 1, 0);
+    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
     self->result = result;
     ++*(uint32_t*)((uint8_t*)result + 0x18);
     return self;
@@ -3013,7 +3012,6 @@ Value Impl::GetMethodDefArg<Instances::fl_vec::Vector_String, 14, 0, const Value
 
 // @f4 0x1422af360  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:39
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_double_6 {
-extern "C" char str_empty_14;
 
 extern "C" void* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
 
@@ -3038,7 +3036,7 @@ struct ResultHolder
 ResultHolder* Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_double(ResultHolder* self, SourceHolder* sm)
 {
     void* provider = sm->provider;
-    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, &str_empty_14, 1, 0);
+    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
     self->result = result;
     ++*(uint32_t*)((uint8_t*)result + 0x18);
     return self;
@@ -3965,7 +3963,6 @@ Value Impl::GetMethodDefArg<Instances::fl_vec::Vector_double, 14, 0, const Value
 
 // @f4 0x1422af820  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:39
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_int_6 {
-extern "C" char str_empty_14;
 
 extern "C" void* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
 
@@ -3990,7 +3987,7 @@ struct ResultHolder
 ResultHolder* Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_int(ResultHolder* self, SourceHolder* sm)
 {
     void* provider = sm->provider;
-    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, &str_empty_14, 1, 0);
+    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
     self->result = result;
     ++*(uint32_t*)((uint8_t*)result + 0x18);
     return self;
@@ -4811,7 +4808,6 @@ Value Impl::GetMethodDefArg<Instances::fl_vec::Vector_int, 14, 0, const Value&>(
 
 // @f4 0x1422afce0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:40
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_6_ASString {
-extern "C" char str_empty_14;
 
 extern "C" void* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
 
@@ -4836,7 +4832,7 @@ struct ResultHolder
 ResultHolder* Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_object(ResultHolder* self, SourceHolder* sm)
 {
     void* provider = sm->provider;
-    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, &str_empty_14, 1, 0);
+    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
     self->result = result;
     ++*(uint32_t*)((uint8_t*)result + 0x18);
     return self;
@@ -5863,7 +5859,6 @@ Value GetMethodDefArg<Instances::fl_vec::Vector_object, 14, 0, const Value&>(Str
 
 // @f4 0x1422b0240  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:39
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_uint_6 {
-extern "C" char str_empty_14;
 
 extern "C" void* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
 
@@ -5888,7 +5883,7 @@ struct ResultHolder
 ResultHolder* Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_uint(ResultHolder* self, SourceHolder* sm)
 {
     void* provider = sm->provider;
-    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, &str_empty_14, 1, 0);
+    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
     self->result = result;
     ++*(uint32_t*)((uint8_t*)result + 0x18);
     return self;

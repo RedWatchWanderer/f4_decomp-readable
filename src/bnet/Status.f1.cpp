@@ -8,7 +8,6 @@ typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
 void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
-extern const char str_lu[];
 
 class bnet_Url_dtor
 {
@@ -68,7 +67,7 @@ namespace ServerStatusFile
 Url BuildUrl(ProductId productId)
 {
     Url url("/status/ext-server-status");
-    bnet_Url_AppendQuery(&url, "product_id", NumberText().bnet_impl_detail_FixedString_format_16_1(str_lu, productId).Data());
+    bnet_Url_AppendQuery(&url, "product_id", NumberText().bnet_impl_detail_FixedString_format_16_1("%lu", productId).Data());
     return url;
 }
 }

@@ -973,7 +973,6 @@ protected:
 };
 
 // The empty string.  src: reasoned
-extern const char str_empty[];
 
 // The heap policy of BSStringT.  src: PC_PDB_2019 (class name)
 
@@ -991,7 +990,7 @@ public:
     }
     // src: PC_PDB_2019 (bound name)
     bool Set(const C* string, uint64_t maxLength);
-    const C* c_str() const { return pString ? pString : str_empty; }
+    const C* c_str() const { return pString ? pString : ""; }
     __forceinline unsigned int GetLength() const { return sLen == 0xffff ? static_cast<unsigned int>(strlen(pString)) : sLen; }
 
     C* pString;

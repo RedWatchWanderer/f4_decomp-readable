@@ -624,10 +624,6 @@ uint64_t bnet_StatusCodeToVCCSError(int aiStatus, int aiError);
 bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_ListItemsResult(Unknown_Callback** appCallback);
 
 // "platform.response" and its "not found" message, "item" and its "not found" message.
-extern const char str_platform_response[];
-extern const char str_platform_response_not_found_in_Json[];
-extern const char str_empty[];
-extern const char str_item_not_found_in_response_array_node[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -662,8 +658,8 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_VCCS_Catalog_ListItemsReque
         return MakeResult(uiResult);
     }
     Unknown_Nodes kNodes;
-    if (bnet_ElementNode_GetElementNodeArray_bnet_impl_Vector_bnet_ElementNode(apResp->bnet_HttpResponse_GetData(), str_platform_response, &kNodes) != bnet::ElementNode::kOK) {
-        SetError(str_platform_response_not_found_in_Json);
+    if (bnet_ElementNode_GetElementNodeArray_bnet_impl_Vector_bnet_ElementNode(apResp->bnet_HttpResponse_GetData(), "platform.response", &kNodes) != bnet::ElementNode::kOK) {
+        SetError("\"platform.response\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_Vector_Catalog<Vec> spItems(new (bnet_impl_Memory_s_allocator(sizeof(Vec))) Vec);
@@ -671,8 +667,8 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_VCCS_Catalog_ListItemsReque
     pItems->std_vector_reserve_Catalog_Item(kNodes.m_pLast - kNodes.m_pFirst);
     for (bnet::ElementNode** pNode = kNodes.m_pFirst; pNode != kNodes.m_pLast; ++pNode) {
         bnet::ElementNode* pItem;
-        if ((*pNode)->GetNode(str_empty, &pItem) != bnet::ElementNode::kOK) {
-            SetError(str_item_not_found_in_response_array_node);
+        if ((*pNode)->GetNode("", &pItem) != bnet::ElementNode::kOK) {
+            SetError("\"item\" not found in response array node");
             return MakeResult(0x0002000000000005ull);
         }
         pItems->push_back(Context());

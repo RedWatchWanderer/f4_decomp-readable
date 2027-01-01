@@ -74,8 +74,6 @@ struct Locals
     Value scratch;
 };
 
-extern char str_defaultTextFormat[];
-extern char str_size[];
 
 extern "C" Value* BSGFxObject_GetMember(Value* parent, Value& out, const char* name);
 extern "C" void BSGFxObject_ctor_Scaleform_Value(Value* dest, Value* src);
@@ -87,13 +85,13 @@ int GetDefaultFontSize(Host* arTextField)
 {
     Locals locals;
 
-    BSGFxObject_ctor_Scaleform_Value(&locals.copy, BSGFxObject_GetMember(&arTextField->element, locals.format, str_defaultTextFormat));
+    BSGFxObject_ctor_Scaleform_Value(&locals.copy, BSGFxObject_GetMember(&arTextField->element, locals.format, "defaultTextFormat"));
 
     bool formatEnabled = (locals.format.flags >> 6) & 1;
     if (formatEnabled)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(locals.format.value, &locals.format, locals.format.object);
 
-    int result = BSGFxObject_GetMemberUInt(&locals.copy, str_size);
+    int result = BSGFxObject_GetMemberUInt(&locals.copy, "size");
 
     BSTArray_dtor_BSGFxFunctionBase(&locals.scratch);
 

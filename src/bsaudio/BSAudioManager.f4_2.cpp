@@ -89,7 +89,6 @@ struct BSISoundDescriptor::Resolution
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern __declspec(thread) unsigned int etMemContextS;
 struct AutoCtx { unsigned int prev; AutoCtx() : prev(etMemContextS) { etMemContextS = 0x2f; } ~AutoCtx() { etMemContextS = prev; } };
 void atexit_BSFixedString_QEmptyString_empty();
@@ -117,7 +116,7 @@ bool BSAudioManager::GetSoundHandle(BSSoundHandle& arHandle, const BSISoundDescr
     if ((initFlags & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = initFlags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
 

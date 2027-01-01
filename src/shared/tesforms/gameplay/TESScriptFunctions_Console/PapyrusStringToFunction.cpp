@@ -253,11 +253,6 @@ public:
 };
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_Global_function_call_must_have_a_script[];
-extern const char str_Script_s_does_not_contain_a_global_funct[];
-extern const char str_Found_multiple_scripts_containing_functi[];
-extern const char str_No_script_attached_to_object_contains_a[];
-extern const char str_Function_s_not_found_on_script_s_attache[];
 
 bool GetFunctionFromPapyrusObject(const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>& apObjType,
                    const BSFixedString& asFunction,
@@ -306,7 +301,7 @@ bool PapyrusStringToFunction(const unsigned __int64 aTargetCObj, const char* con
 
     if (aTargetCObj == arVM.GetObjectHandlePolicy().EmptyHandle()) {
         if (scriptName.QLength() == 0) {
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Global_function_call_must_have_a_script);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Global function call must have a script name in front of it using \"script.function\" syntax");
         } else {
             BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> sptype;
             if (arVM.GetScriptObjectType(scriptName, sptype) && sptype.GetPtr() != 0) {
@@ -314,7 +309,7 @@ bool PapyrusStringToFunction(const unsigned __int64 aTargetCObj, const char* con
                     bResult = true;
                 } else {
                     bResult = false;
-                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Script_s_does_not_contain_a_global_funct, scriptName.QString(), functionName.QString());
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Script %s does not contain a global function %s ", scriptName.QString(), functionName.QString());
                 }
             } else {
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Unknown script %s", scriptName.QString());
@@ -324,9 +319,9 @@ bool PapyrusStringToFunction(const unsigned __int64 aTargetCObj, const char* con
         bool foundMultiple = false;
         arVM.ForEachBoundObject(aTargetCObj, BSTThreadScrapFunctionStub(ForEachBoundLambda(functionName, arspFunction, foundMultiple, arspObject)));
         if (foundMultiple) {
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Found_multiple_scripts_containing_functi, functionName.QString());
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Found multiple scripts containing function %s, please disambiguate using \"script.function\" syntax", functionName.QString());
         } else if (arspObject.GetPtr() == 0) {
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_No_script_attached_to_object_contains_a, functionName.QString());
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("No script attached to object contains a function %s", functionName.QString());
         } else {
             bResult = true;
         }
@@ -338,7 +333,7 @@ bool PapyrusStringToFunction(const unsigned __int64 aTargetCObj, const char* con
                 bResult = true;
             } else {
                 bResult = false;
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Function_s_not_found_on_script_s_attache, functionName.QString(), scriptName.QString());
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Function %s not found on script %s attached to object", functionName.QString(), scriptName.QString());
             }
         } else {
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("No script named %s is attached to the object", scriptName.QString());

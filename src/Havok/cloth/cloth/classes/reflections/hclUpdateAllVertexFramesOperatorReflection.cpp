@@ -125,7 +125,6 @@ hclUpdateAllVertexFramesOperator* hclUpdateAllVertexFramesOperator_scalar_deleti
 
 // @f4 0x142b0fbe0  Havok/cloth/cloth/classes/reflections/hclUpdateAllVertexFramesOperatorReflection.cpp:67
 namespace ns_init_hclUpdateAllVertexFramesOperatorClass {
-extern const char str_hclUpdateAllVertexFramesOperator[];  // "hclUpdateAllVertexFramesOperator"
 extern const unsigned char hclUpdateAllVertexFramesOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclUpdateAllVertexFramesOperatorClass[];
@@ -136,7 +135,7 @@ extern "C" void hkClass_ctor(void*, const char*, void*, int,
 // src: PDB 1.10.155 - dynamic initializer for hclUpdateAllVertexFramesOperatorClass
 void init_hclUpdateAllVertexFramesOperatorClass()
 {
-    hkClass_ctor(hclUpdateAllVertexFramesOperatorClass, str_hclUpdateAllVertexFramesOperator, hclOperatorClass, 0x90,
+    hkClass_ctor(hclUpdateAllVertexFramesOperatorClass, "hclUpdateAllVertexFramesOperator", hclOperatorClass, 0x90,
         nullptr, 0, nullptr, 0, hclUpdateAllVertexFramesOperatorClass_Members, 0xb,
         nullptr, nullptr, 0, 3);
 }
@@ -149,8 +148,6 @@ extern void (*hclUpdateAllVertexFramesOperatorTypeInfo_m_finishLoadedObjectFunct
 extern void (*hclUpdateAllVertexFramesOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclUpdateAllVertexFramesOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclUpdateAllVertexFramesOperatorTypeInfo_m_size;
-extern char str_hclUpdateAllVertexFramesOperator[];
-extern char str_hclUpdateAllVertexFramesOperator_2[];
 void* getVtablehclUpdateAllVertexFramesOperator();
 void finishLoadedObjecthclUpdateAllVertexFramesOperator();
 void cleanupLoadedObjecthclUpdateAllVertexFramesOperator();
@@ -158,8 +155,8 @@ void cleanupLoadedObjecthclUpdateAllVertexFramesOperator();
 void init_hclUpdateAllVertexFramesOperatorTypeInfo()
 {
 	void* pResult = getVtablehclUpdateAllVertexFramesOperator();
-	hclUpdateAllVertexFramesOperatorTypeInfo = str_hclUpdateAllVertexFramesOperator;
-	hclUpdateAllVertexFramesOperatorTypeInfo_m_scopedName = str_hclUpdateAllVertexFramesOperator_2;
+	hclUpdateAllVertexFramesOperatorTypeInfo = "hclUpdateAllVertexFramesOperator";
+	hclUpdateAllVertexFramesOperatorTypeInfo_m_scopedName = "!hclUpdateAllVertexFramesOperator";
 	hclUpdateAllVertexFramesOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclUpdateAllVertexFramesOperator;
 	hclUpdateAllVertexFramesOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclUpdateAllVertexFramesOperator;
 	hclUpdateAllVertexFramesOperatorTypeInfo_m_vtable = pResult;

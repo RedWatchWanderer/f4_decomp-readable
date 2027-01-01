@@ -944,7 +944,6 @@ float HUDMarkerData_QQuestMarkerDisplayDistance(const FieldHolder_f32_20* holder
 }
 
 // @f4 0x140a22610  bscore/bsstring.h:698
-extern const char str_empty[];  // the empty text
 
 // src: reasoned name. An object with an optional name at +0x20.
 struct NamedAt20 {
@@ -956,7 +955,7 @@ struct NamedAt20 {
 const char* BSStringT_char_32_FixedLengthMemoryManagementPol_QString(const NamedAt20* object)
 {
     const char* name = object->name;
-    const char* result = str_empty;
+    const char* result = "";
     if (name) {
         result = name;
     }

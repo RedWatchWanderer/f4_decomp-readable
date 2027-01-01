@@ -23,7 +23,6 @@ struct TESObjectANIO
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char TESObjectANIO_vftable_TESForm[];
 extern unsigned char TESObjectANIO_vftable_BGSModelMaterialSwap[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
@@ -47,7 +46,7 @@ void* TESObjectANIO_ctor(TESObjectANIO* apArg1)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&apArg1->m68, BSFixedString_QEmptyString_empty);
@@ -344,7 +343,6 @@ TESObjectANIO* ConcreteFormFactory<TESObjectANIO, static_cast<ENUM_FORM_ID>(86)>
 
 // @f4 0x14032dc70  shared/tesforms/objects/TESObjectANIO.h:63
 namespace ns_TESObjectANIO_GetFormEditorID {
-extern const char str_empty[]; // the shared empty string ""
 
 // src: modding community (BSFixedString-style string holder)
 const char* BSFixedString_QString(void* str);
@@ -366,7 +364,7 @@ const char* TESObjectANIO::GetFormEditorID()
     {
         return BSFixedString_QString(animFile);
     }
-    return str_empty;
+    return "";
 }
 }   // namespace ns_TESObjectANIO_GetFormEditorID
 

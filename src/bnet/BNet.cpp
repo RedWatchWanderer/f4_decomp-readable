@@ -74,8 +74,6 @@ extern int bnet_Logger_s_minSeverity;
 extern bool bnet_impl_Memory_s_initialized;
 extern AllocatorCallbacks bnet_impl_Memory_s_allocator;
 extern CallbackOwner atexit_caller_helper_data;
-extern const wchar_t str_isEqual[];
-extern const wchar_t str_src_BNet_cpp[];
 extern char bnet_impl_Memory_Allocate[];
 extern char bnet_impl_Memory_Deallocate[];
 extern char bnet_BNet_Log_address[];
@@ -139,7 +137,7 @@ int bnet_BNet_DoInitialize(void* title, int environment, void* platform,
     {
         const bool installed = InstallAllocator(options->allocator) == 0;
         if (!installed)
-            _wassert(str_isEqual, str_src_BNet_cpp, 110);
+            _wassert(L"isEqual", L"src\\BNet.cpp", 110);
     }
 
     bnet_Configuration_Initialize();

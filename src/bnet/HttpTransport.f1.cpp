@@ -11,10 +11,6 @@ namespace ns_bnet_HttpTransport_LogRequest {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
-extern const char str_Appending_FixedString_with_nullptr[], str_FixedString_Warning_s_Add_BNET_FIXED_STR[], str_s_8[];
-extern const char str_Sending_request_I64u_ls_ls_ls[], str_Header_ls_ls[], str_Body_s[],
-    str_Body_binary_I64u_bytes[];
-extern const wchar_t str_Content_Type[], str_application_json_2[], str_application_octet_stream[];
 extern const wchar_t *bnet_BaseHttpRequest_METHOD_STR[];
 extern void bnet_Logger_Log_bnet_BdkMemoryLogT(int logLevel, const char *format, ...);
 extern void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int logLevel, const char *format, ...);
@@ -82,7 +78,7 @@ static __forceinline void append(RequestLog &log, const char *data,
     }
   } else if (chars && bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 &&
              bnet_Logger_s_maxDetail >= 0) {
-    bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, str_Appending_FixedString_with_nullptr);
+    bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
   }
 }
 
@@ -135,7 +131,7 @@ static __forceinline void appendRequest(RequestLog &log,
   const wchar_t *server = url.data();
   const wchar_t *method = bnet_BaseHttpRequest_METHOD_STR[request.methodIndex];
   const RequestLine &formatted =
-      bnet_impl_detail_FixedString_format_2000_1(&line, str_Sending_request_I64u_ls_ls_ls, request.methods->requestId(&request),
+      bnet_impl_detail_FixedString_format_2000_1(&line, "Sending request (%I64u): %ls %ls%ls", request.methods->requestId(&request),
                     method, server, request.methods->path(&request));
   const size_t count = formatted.length;
   bnet_impl_detail_FixedString_Append_4096_0(&log, formatted.data(), count);
@@ -153,29 +149,29 @@ void HttpTransport::LogRequest(const BaseHttpRequest &request) {
 
   bool json = false, binary = false;
   for (const HttpHeader &header : request.headers) {
-    if (header.name == str_Content_Type) { // Content-Type
-      json = header.value == str_application_json_2;
-      binary = header.value == str_application_octet_stream;
+    if (header.name == L"Content-Type") { // Content-Type
+      json = header.value == L"application/json";
+      binary = header.value == L"application/octet-stream";
     }
     const wchar_t *value = header.value.data();
     const wchar_t *name = header.name.data();
     HeaderLine line;
     const HeaderLine &formatted =
-        bnet_impl_detail_FixedString_format_2000_0(&line, str_Header_ls_ls, name, value);
+        bnet_impl_detail_FixedString_format_2000_0(&line, "\n\tHeader: %ls: %ls", name, value);
     appendFormatted(log, formatted);
   }
 
   if (json) {
     HeaderLine line;
     const HeaderLine &formatted =
-        bnet_impl_detail_FixedString_format_2000_0(&line, str_Body_s,
+        bnet_impl_detail_FixedString_format_2000_0(&line, "\n\tBody: %.*s",
                       static_cast<int>(request.methods->bodyLength(&request)),
                       request.methods->body(&request));
     appendFormatted(log, formatted);
   } else if (binary) {
     BodyLine line;
     const BodyLine &formatted = bnet_impl_detail_FixedString_format_2048_1(
-        &line, str_Body_binary_I64u_bytes, request.methods->bodyLength(&request));
+        &line, "\n\tBody: <binary: %I64u bytes>", request.methods->bodyLength(&request));
     appendFormatted(log, formatted);
   } else {
     const int limit = 1024;
@@ -183,13 +179,13 @@ void HttpTransport::LogRequest(const BaseHttpRequest &request) {
         static_cast<int>(request.methods->bodyLength(&request));
     BodyLine line;
     const int &length = std::min(bodySize, limit);
-    const BodyLine &formatted = bnet_impl_detail_FixedString_format_2048_1(&line, str_Body_s, length,
+    const BodyLine &formatted = bnet_impl_detail_FixedString_format_2048_1(&line, "\n\tBody: %.*s", length,
                                               request.methods->body(&request));
     appendFormatted(log, formatted);
   }
 
   if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 2 && bnet_Logger_s_maxDetail >= 1)
-    bnet_Logger_Log_bnet_BdkNetworkLogT_char(2, str_s_8, log.data());
+    bnet_Logger_Log_bnet_BdkNetworkLogT_char(2, "\n%s", log.data());
 }
 } // namespace bnet
 }   // namespace ns_bnet_HttpTransport_LogRequest
@@ -255,8 +251,6 @@ extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char str_Header_s[];
-extern const char str_Body_I64u_s[];
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
 int bnet_impl_StringUtil_Compare_char_uint64(const char* left, const char* right, size_t length);
@@ -288,7 +282,7 @@ void bnet::ResponseLogger::bnet_HttpTransport_LogResponse(const ResponseInfo& re
             logLevel = bnet_Logger_s_minSeverity;
         }
         if (bnet_Logger_s_logFct && logLevel <= 1 && bnet_Logger_s_maxDetail >= 1) {
-            bnet_Logger_Log_bnet_BdkNetworkLogT_char(1, str_Header_s, headers);
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(1, "\tHeader: %s", headers);
         }
     }
 
@@ -319,7 +313,7 @@ void bnet::ResponseLogger::bnet_HttpTransport_LogResponse(const ResponseInfo& re
         }
         if (compareLength == jsonLength && bnet_impl_StringUtil_Compare_char_uint64(data, jsonType, compareLength) == 0) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 2 && bnet_Logger_s_maxDetail >= 1) {
-                bnet_Logger_Log_bnet_BdkNetworkLogT_char(2, str_Body_I64u_s, requestId, static_cast<int>(body.length), body.text);
+                bnet_Logger_Log_bnet_BdkNetworkLogT_char(2, "\tBody (%I64u): %.*s", requestId, static_cast<int>(body.length), body.text);
             }
             return;
         }
@@ -328,7 +322,7 @@ void bnet::ResponseLogger::bnet_HttpTransport_LogResponse(const ResponseInfo& re
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 2 && bnet_Logger_s_maxDetail >= 1) {
         const int maxLength = 1024;
         const int bodyLength = static_cast<int>(body.length);
-        bnet_Logger_Log_bnet_BdkNetworkLogT_char(2, str_Body_I64u_s, requestId, std::min(bodyLength, maxLength), body.text);
+        bnet_Logger_Log_bnet_BdkNetworkLogT_char(2, "\tBody (%I64u): %.*s", requestId, std::min(bodyLength, maxLength), body.text);
     }
 }
 }   // namespace ns_bnet_HttpTransport_LogResponse

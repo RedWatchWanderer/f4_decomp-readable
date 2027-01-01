@@ -2812,7 +2812,6 @@ namespace
         bool mbConstOnly;
     };
 
-    extern const char str_Property_s_on_script_s_attached_to_s_can[];
 
     class AutoMemContextScope
     {
@@ -2870,7 +2869,7 @@ namespace
                     const char* pObjStr = sobjAttachedToString.QString();
                     const char* pTypeName = mpTypeInfo->name.QString();
                     const char* pPropName = asPropName.QString();
-                    FormatTextBuffer(buf, 0x200, str_Property_s_on_script_s_attached_to_s_can, pPropName, pTypeName, pObjStr);
+                    FormatTextBuffer(buf, 0x200, "Property %s on script %s attached to %s cannot be initialized because the script no longer contains that property", pPropName, pTypeName, pObjStr);
                     {
                         BSScript::IVirtualMachine* pVM = mpVM;
                         BSScript::Internal::CachedErrorMessageImpl<char*> smsg(buf);
@@ -3137,7 +3136,6 @@ private:
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // The localised message format of the bind policy.
-extern const char str_warning_s_s_on_script_s_attached_to_s_ha;
 
 // An object with a BSFixedString name at +0x10.
 struct NamedObject {
@@ -3248,7 +3246,7 @@ void BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call(BindState* stat
     IObjectHandlePolicy* form = (*state->script)->owner->GetObjectHandlePolicy();
     form->ConvertHandleToString((*state->script)->attachedTo, &sobjAttachedToString);
 
-    FormatTextBuffer(smsg, sizeof(smsg), &str_warning_s_s_on_script_s_attached_to_s_ha,
+    FormatTextBuffer(smsg, sizeof(smsg), "warning: %s %s on script %s attached to %s has a value for variable %s on struct %s, but the struct no longer contains that variable. Skipping.",
                      *state->messageArg,
                      state->subjectName->QString(),
                      (*state->script)->name->name.QString(),
@@ -3276,8 +3274,6 @@ public:
     void* data;
 };
 
-extern const char str_empty[];      // ""
-extern const char str_Unable_to_bind_script_s_to_s_because_the[];      // error format string
 
 struct FixedLengthMemoryManagementPol_512
 {
@@ -3288,7 +3284,7 @@ struct BSStringT_512 : FixedLengthMemoryManagementPol_512
 {
     BSStringT_512() : pString(0), sLen(0), sMaxLen(0) {}
     ~BSStringT_512() { pString = 0; }
-    const char* c_str() const { return pString ? pString : str_empty; }
+    const char* c_str() const { return pString ? pString : ""; }
 
     char* pString;
     uint16_t sLen;
@@ -3333,7 +3329,7 @@ void BindErrorLambda::BGSGameScriptObjectBindPolicy_lambda_ed07b502_operator_cal
     BSFixedString sobjName;
     rPolicy.ConvertHandleToString(rHandle, sobjName);
     BSStringT_512 smsg;
-    BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(&smsg, str_Unable_to_bind_script_s_to_s_because_the, rScriptName.QString(), sobjName.QString());
+    BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(&smsg, "Unable to bind script %s to %s because their base types do not match", rScriptName.QString(), sobjName.QString());
     arsError = smsg.c_str();
 }
 }   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_ed07b502_operator_call

@@ -1116,7 +1116,6 @@ extern int BSModelDB_Demand_BSResource(const char *, void *, void *) throw();
 
 
 extern BSSpinLock sPartsCriticalSection;
-extern const char str_empty[];
 struct HandleListHead { HandleList* head; };
 class BGSTextureSet;
 struct BIPOBJECT {
@@ -1198,7 +1197,7 @@ void BipedAnim::LoadFaceBonesModel(BIPED_OBJECT aBipedObject, NiPointer<NiNode>&
                     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&fullFaceBonesPath, model->GetModel());
                     HandleList hres;
                     ModelArgs args;
-                    if (!BSModelDB_Demand_BSResource(fullFaceBonesPath.text ? fullFaceBonesPath.text : str_empty, &hres, &args)) {
+                    if (!BSModelDB_Demand_BSResource(fullFaceBonesPath.text ? fullFaceBonesPath.text : "", &hres, &args)) {
                         NiPointer_NiNode_operator_assign_BipedAnim(&aspModel, &hres.entry->model);
                         BSModelDB_HandleListHead_Add(&part.modelHandles, &hres);
                     }
@@ -6558,7 +6557,6 @@ namespace ns_init_SkipSegmentChecksKeyword {
 // installs its teardown callback.  src: string in the executable
 
 extern char SkipSegmentChecksKeyword;              // storage of the global default object
-extern const char str_This_keyword_is_added_to_a_race_to_suppr[];      // description text of that object
 extern void atexit_SkipSegmentChecksKeyword();            // teardown callback for the global
 
 void* BGSDefaultObject_ctor(void* storage, const char* name, unsigned char formType, const char* description);
@@ -6566,7 +6564,7 @@ int atexit_atonexit(void (*function)());
 
 void init_SkipSegmentChecksKeyword()
 {
-    BGSDefaultObject_ctor(&SkipSegmentChecksKeyword, "SkipSegmentChecksKeyword_DO", 4, str_This_keyword_is_added_to_a_race_to_suppr);
+    BGSDefaultObject_ctor(&SkipSegmentChecksKeyword, "SkipSegmentChecksKeyword_DO", 4, "This keyword is added to a race to suppress the missing segment data warnings.");
     atexit_atonexit(atexit_SkipSegmentChecksKeyword);
 }
 }   // namespace ns_init_SkipSegmentChecksKeyword

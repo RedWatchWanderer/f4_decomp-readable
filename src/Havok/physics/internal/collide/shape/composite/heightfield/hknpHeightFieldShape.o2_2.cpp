@@ -104,7 +104,6 @@ public:
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
 public:
   struct Command {
@@ -273,7 +272,7 @@ void hknpHeightFieldShape::getSignedDistances(const SdfQuery &query,
     cp.m_position = pos;
     distance.store<1>(&cp.m_distance);
   }
-  _timerStreamPtr494.timer(str_Et);
+  _timerStreamPtr494.timer("Et");
 }
 }   // namespace ns_hknpHeightFieldShape_getSignedDistances
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

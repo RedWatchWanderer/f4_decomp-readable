@@ -79,11 +79,6 @@ struct MemoryContext {
     ~MemoryContext() { etMemContextS = previous; }
 };
 
-extern const char str_Failed_to_read_basic_script_data_for_s_a[];
-extern const char str_Could_not_find_type_s_in_the_type_table[];
-extern const char str_Variable_index_u_from_variable_index_tab[];
-extern const char str_Failed_to_read_variable_data_for_variabl[];
-extern const char str_Failed_to_read_variable_count_for_script[];
 extern const unsigned int BSScript_Internal_ReadableTypeTable_uiInvalidVariableIndexC;
 
 namespace BSScript {
@@ -254,7 +249,7 @@ bool Object::LoadObject(Object* apObjectToLoad, const BSStorage& arkStorage,
         BSFixedString kobjAttachedTo;
         BSScript_Object_pHandlePolicy->methods->GetHandleString(BSScript_Object_pHandlePolicy, apObjectToLoad->hHandle, kobjAttachedTo);
         char serrorText[0x400];
-        BSsprintf_char_uint64(serrorText, sizeof(serrorText), str_Failed_to_read_basic_script_data_for_s_a, apObjectToLoad->pType->name.QString(),
+        BSsprintf_char_uint64(serrorText, sizeof(serrorText), "Failed to read basic script data for %s attached to %s", apObjectToLoad->pType->name.QString(),
                       kobjAttachedTo.QString());
         BSScript::Internal::CachedErrorMessageImpl<char*> msg(serrorText);
         arkVM.PostCachedErrorToLogger(msg, ErrorLogger::ERR_ERROR);
@@ -276,7 +271,7 @@ bool Object::LoadObject(Object* apObjectToLoad, const BSStorage& arkStorage,
                 BSFixedString kobjAttachedTo;
                 BSScript_Object_pHandlePolicy->methods->GetHandleString(BSScript_Object_pHandlePolicy, apObjectToLoad->hHandle, kobjAttachedTo);
                 char serrorText[0x400];
-                BSsprintf_char_uint64(serrorText, sizeof(serrorText), str_Could_not_find_type_s_in_the_type_table, apObjectToLoad->pType->name.QString());
+                BSsprintf_char_uint64(serrorText, sizeof(serrorText), "Could not find type %s in the type table in save", apObjectToLoad->pType->name.QString());
                 BSScript::Internal::CachedErrorMessageImpl<char*> msg(serrorText);
                 arkVM.PostCachedErrorToLogger(msg, ErrorLogger::ERR_WARNING);
             }
@@ -298,7 +293,7 @@ bool Object::LoadObject(Object* apObjectToLoad, const BSStorage& arkStorage,
                                 BSScript_Variable_Assign(&apObjectToLoad->Variables()[uiIndex], kvariableRead);
                             } else {
                                 char serrorText[0x400];
-                                BSsprintf_char_uint64(serrorText, sizeof(serrorText), str_Variable_index_u_from_variable_index_tab, uiIndex,
+                                BSsprintf_char_uint64(serrorText, sizeof(serrorText), "Variable index %u from variable index table on script %s loaded from save is out of range. Variable NOT loaded.", uiIndex,
                                               apObjectToLoad->pType->name.QString());
                                 BSScript::Internal::CachedErrorMessageImpl<char*> msg(serrorText);
                                 arkVM.PostCachedErrorToLogger(msg, ErrorLogger::ERR_WARNING);
@@ -309,7 +304,7 @@ bool Object::LoadObject(Object* apObjectToLoad, const BSStorage& arkStorage,
                     BSFixedString kobjAttachedTo;
                     BSScript_Object_pHandlePolicy->methods->GetHandleString(BSScript_Object_pHandlePolicy, apObjectToLoad->hHandle, kobjAttachedTo);
                     char serrorText[0x400];
-                    BSsprintf_char_uint64(serrorText, sizeof(serrorText), str_Failed_to_read_variable_data_for_variabl, i,
+                    BSsprintf_char_uint64(serrorText, sizeof(serrorText), "Failed to read variable data for variable %u on script %s attached to %s from save", i,
                                   apObjectToLoad->pType->name.QString(), kobjAttachedTo.QString());
                     BSScript::Internal::CachedErrorMessageImpl<char*> msg(serrorText);
                     arkVM.PostCachedErrorToLogger(msg, ErrorLogger::ERR_ERROR);
@@ -325,7 +320,7 @@ bool Object::LoadObject(Object* apObjectToLoad, const BSStorage& arkStorage,
             BSFixedString kobjAttachedTo;
             BSScript_Object_pHandlePolicy->methods->GetHandleString(BSScript_Object_pHandlePolicy, apObjectToLoad->hHandle, kobjAttachedTo);
             char serrorText[0x400];
-            BSsprintf_char_uint64(serrorText, sizeof(serrorText), str_Failed_to_read_variable_count_for_script, apObjectToLoad->pType->name.QString(),
+            BSsprintf_char_uint64(serrorText, sizeof(serrorText), "Failed to read variable count for script %s attached to %s from save", apObjectToLoad->pType->name.QString(),
                           kobjAttachedTo.QString());
             BSScript::Internal::CachedErrorMessageImpl<char*> msg(serrorText);
             arkVM.PostCachedErrorToLogger(msg, ErrorLogger::ERR_ERROR);

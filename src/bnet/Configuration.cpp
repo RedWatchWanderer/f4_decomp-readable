@@ -188,15 +188,13 @@ bnet::ConfigurationEntry* bnet::Configuration::FindEntry(const char* name)
 
 // @f4 0x1425ea490
 extern "C" void* bnet_Configuration_m_instance;
-extern "C" const wchar_t str_src_configuration_Configuration[];
-extern "C" const wchar_t str_m_instance_nullptr_Config[];
 extern "C" __declspec(dllimport) void __stdcall _wassert(const wchar_t*, const wchar_t*, unsigned int);
 
 extern "C" void* bnet_Configuration_GetInstance()
 {
     void* result = bnet_Configuration_m_instance;
     if (result == nullptr) {
-        _wassert(str_m_instance_nullptr_Config, str_src_configuration_Configuration, 0x24);
+        _wassert(L"m_instance != nullptr && \"Configuration::Initialize() has to be called before calling Configuration::GetInstance()\"", L"src\\configuration\\Configuration.cpp", 0x24);
         result = bnet_Configuration_m_instance;
     }
     return result;
@@ -357,8 +355,6 @@ void Configuration::SetVariable(const char* apName, const char* apValue)
 
 // @f4 0x1425ead40
 namespace ns_bnet_Configuration_SetVariable_int {
-extern const wchar_t str_success_type_conversion_not[];
-extern const wchar_t str_src_configuration_Configuration[];
 
 class ValueSlot {
 public:
@@ -390,7 +386,7 @@ void SlotRegistry::bnet_Configuration_SetVariable_int(const SlotKey* key, uint32
     ValueSlot* slot = bnet_Configuration_Find(key);
     if (slot) {
         if (!slot->SetValue(value)) {
-            _wassert(str_success_type_conversion_not, str_src_configuration_Configuration, 0x2c);
+            _wassert(L"success && \"type conversion not supported!\"", L"src\\configuration\\Configuration.cpp", 0x2c);
         }
     } else {
         bnet_Configuration_Insert(factory.bnet_ConfigurationEntryPool_bnet_ConfigurationEntryInteger_int_New(key, value));
@@ -465,8 +461,6 @@ extern "C" void* bnet_Configuration_Find(void* self);
 extern "C" void* bnet_ConfigurationEntryPool_bnet_ConfigurationEntryLong_int64_New(void* self, void* a, void* b);
 extern "C" void bnet_Configuration_Insert(void* self, void* a);
 extern "C" __declspec(dllimport) void __cdecl _wassert(const wchar_t* expr, const wchar_t* file, unsigned line);
-extern "C" const wchar_t str_success_type_conversion_not;
-extern "C" const wchar_t str_src_configuration_Configuration;
 
 struct Cls {
     uint8_t unk00[0x20d0];
@@ -479,7 +473,7 @@ extern "C" void bnet_Configuration_SetVariable_int64(Cls* self, void* a, void* b
         void** vtbl = *reinterpret_cast<void***>(obj);
         bool r = reinterpret_cast<bool(*)(void*, void*)>(vtbl[3])(obj, b);
         if (!r) {
-            _wassert(&str_success_type_conversion_not, &str_src_configuration_Configuration, 0x36);
+            _wassert(L"success && \"type conversion not supported!\"", L"src\\configuration\\Configuration.cpp", 0x36);
         }
         return;
     }
@@ -494,8 +488,6 @@ extern "C" void* bnet_Configuration_Find(void* self);
 extern "C" void* bnet_ConfigurationEntryPool_bnet_ConfigurationEntryBoolean_bool_New(void* self, void* a, uint8_t b);
 extern "C" void bnet_Configuration_Insert(void* self, void* a);
 extern "C" __declspec(dllimport) void __cdecl _wassert(const wchar_t* msg, const wchar_t* file, unsigned line);
-extern "C" const wchar_t str_success_type_conversion_not;
-extern "C" const wchar_t str_src_configuration_Configuration;
 
 struct Cls {
     uint8_t unk00[0x5fa0];
@@ -509,7 +501,7 @@ extern "C" void bnet_Configuration_SetVariable_bool(Cls* self, void* a, uint8_t 
         void** vtbl = *reinterpret_cast<void***>(obj);
         bool r = reinterpret_cast<bool(*)(void*, uint8_t)>(vtbl[5])(obj, b);
         if (!r) {
-            _wassert(&str_success_type_conversion_not, &str_src_configuration_Configuration, 0x4b);
+            _wassert(L"success && \"type conversion not supported!\"", L"src\\configuration\\Configuration.cpp", 0x4b);
         }
         return;
     }

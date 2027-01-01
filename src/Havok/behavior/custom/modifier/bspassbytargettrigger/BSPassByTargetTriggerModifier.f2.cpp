@@ -6,7 +6,6 @@
 
 // @f4 0x141f71770  Havok/behavior/custom/modifier/bspassbytargettrigger/BSPassByTargetTriggerModifier.cpp:80
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 struct hkMonitorStream {
   struct TimerCommand {
@@ -120,5 +119,5 @@ void BSPassByTargetTriggerModifier::modify(const hkbContext &context, hkbGenerat
     } else {
         m_targetPassed = false;
     }
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 }

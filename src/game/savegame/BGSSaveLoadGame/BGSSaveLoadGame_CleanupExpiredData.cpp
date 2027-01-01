@@ -446,8 +446,6 @@ public:
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
-extern const char str_During_cleanup_form_08X_with_changeflags[];
-extern const char str_CleanupExpiredData_removed_havok_from_u[];
 
 TESForm* TESForm_GetFormByNumericID(unsigned int aiFormID);                         // TESForm::GetFormByNumericID
 bool TESObjectREFR_IsReferenceFormType(ENUM_FORM_ID aeFormType);                           // TESObjectREFR::IsReferenceFormType
@@ -751,7 +749,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
                     eformType = (ENUM_FORM_ID)pform->cFormType;
                     pref = pform->IsReference();
                 } else {
-                    SaveGameWarning(str_During_cleanup_form_08X_with_changeflags, iformID, changes.changeFlags.iFlags);
+                    SaveGameWarning("During cleanup, form %08X with changeflags %08X and no unloaded form buffer could not be found", iformID, changes.changeFlags.iFlags);
                 }
             }
             if (!TESObjectREFR_IsReferenceFormType(eformType))
@@ -863,7 +861,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
             }
         }
         if (uiProcessed)
-            History.AddNote(str_CleanupExpiredData_removed_havok_from_u, uiProcessed, uiRemoved, uiHavokRemoved);
+            History.AddNote("CleanupExpiredData removed havok from %u refs: %u removed all changes and %u unloaded refs removed partial changes", uiProcessed, uiRemoved, uiHavokRemoved);
     }
 
     if (!wasClear)

@@ -19,7 +19,6 @@ public:
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
 extern char MemoryManager_Instance_cbuffer[];
 extern BSFixedString BSFurnitureMarkerNode_TagS, BSFixedString_QEmptyString_empty;
-extern const char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 class MemoryManager {
 public:
@@ -58,7 +57,7 @@ NiObject* BSFurnitureMarkerNode::CreateObject() {
     BSFurnitureMarkerNode* node = storage ? new(storage) BSFurnitureMarkerNode : 0;
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new(&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new(&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     NiExtraData_SetName(node, BSFixedString_QEmptyString_empty);

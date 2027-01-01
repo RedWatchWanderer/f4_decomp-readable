@@ -2047,8 +2047,6 @@ namespace ns_BSScript_Internal_VirtualMachine_SaveGame {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
-extern "C" const char str_Failed_to_write_string_table_for_interna[];
-extern "C" const char str_Failed_to_write_type_table_for_internal[];
 
 class BSFixedString {
 public:
@@ -2290,10 +2288,10 @@ bool VirtualMachine::SaveGame(BSStorage& stream, void* akHandleReaderWriter, boo
     ok = objects.BSScript_Internal_WritableStringTable_Write(&stream);
     if (!ok) {
         ErrorLogger* log = logger;
-        log->PostCachedError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_write_string_table_for_interna), 2);
+        log->PostCachedError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Failed to write string table for internal VM save data"), 2);
     } else if (!reloader.BSScript_Internal_WritableTypeTable_Write(&stream, this)) {
         ok = false;
-        logger->PostError(str_Failed_to_write_type_table_for_internal, 2);
+        logger->PostError("Failed to write type table for internal VM save data", 2);
     }
 
     {
@@ -2924,7 +2922,6 @@ extern void BSFixedString_ctor_char(BSFixedString *, const char *) throw();
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern void atexit_BSFixedString_QEmptyString_empty();
-extern const char str_s_7[], str_empty[];
 extern const char BSScript_Internal_CachedErrorMessageImpl_lambda_199e09d3_vftable[], BSScript_Internal_CachedErrorMessageImpl_lambda_60beb8b8_vftable[];
 struct LinePrefix {
   char buffer[64];
@@ -2932,7 +2929,7 @@ struct LinePrefix {
   unsigned short sLen, sMaxLen;
   LinePrefix() : pString(0), sLen(0), sMaxLen(0) {}
   int BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(const char *, ...);
-  const char *c_str() const { return pString ? pString : str_empty; }
+  const char *c_str() const { return pString ? pString : ""; }
 };
 namespace BSScript {
 class ICachedErrorMessage;
@@ -3050,7 +3047,7 @@ inline void ObjectVisitor::operator()(Object *obj) const {
 void VirtualMachine::DumpPersistenceInformationToLog(
     const char *apLinePrefix, unsigned __int64 aObject) const throw() {
   LinePrefix indentedPrefix;
-  indentedPrefix.BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(str_s_7, apLinePrefix);
+  indentedPrefix.BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF("%s\t", apLinePrefix);
   {
     const char *caption = apLinePrefix;
     ErrorLogger &logger = rkErrorLogger;
@@ -3077,7 +3074,7 @@ void VirtualMachine::DumpPersistenceInformationToLog(
   }
   if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
     BSFixedString_QEmptyString_local_static_guard |= 1;
-    BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+    BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
     atexit(atexit_BSFixedString_QEmptyString_empty);
   }
   DumpEventRelayInformationToLog(apLinePrefix, aObject, BSFixedString_QEmptyString_empty);
@@ -3133,7 +3130,6 @@ struct CallArgs {
     ErrorData* data;
 };
 
-extern uint8_t str_s_7[];
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_lambda_727d175a_vftable[];
 
 void BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(ErrorData* data, void* source, void* arg);
@@ -3151,7 +3147,7 @@ void BSScript_Internal_VirtualMachine_DumpEventRelayInformationToLog(VirtualMach
     ErrorData indentedPrefix;
     indentedPrefix.unk40 = 0;
     indentedPrefix.unk48 = 0;
-    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&indentedPrefix, str_s_7, apLinePrefix);
+    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&indentedPrefix, "%s\t", apLinePrefix);
 
     void* captured = apLinePrefix;
     Handler* handler = self->handler;
@@ -4619,7 +4615,6 @@ struct WriteFunctor
 };
 
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern unsigned char str_Failed_to_write_function_call_return_mes[];
 
 int BSStorage_PrepareStreamBuffer(BSStorage*, uint64_t) throw();
 void* BSFixedString_ctor(void*);
@@ -4665,7 +4660,7 @@ bool VirtualMachine::SaveFuncMsgQueue(BSStorage& akStorage)
         {
             BSScript_ICachedErrorMessage_ctor(&kwriteFunctor);
             kwriteFunctor.pStorage = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-            kwriteFunctor.pInterface = str_Failed_to_write_function_call_return_mes;
+            kwriteFunctor.pInterface = "Failed to write function call/return message to save game";
             BSFixedString_ctor(&kwriteFunctor.kText);
             vf61(&kwriteFunctor, 2);
             BSFixedString_dtor(&kwriteFunctor.kText);
@@ -5033,7 +5028,6 @@ bool BSScript::Internal::VirtualMachine::SavePendingLatentReturns(BSStorage& arS
 
 // @f4 0x14274b420  bsscript/BSScriptInternalVirtualMachine.cpp:660
 namespace ns_BSScriptInternalVirtualMachine_lambda_94a0b9b0_operator_call {
-extern char str_Failed_to_write_array_table_entry_for_ar[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
@@ -5042,7 +5036,7 @@ void BSScriptInternalVirtualMachine_lambda_94a0b9b0_operator_call(void* apArg1, 
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
     char serrorText[1024];
-    FormatTextBuffer(serrorText, sizeof(serrorText), str_Failed_to_write_array_table_entry_for_ar, v2);
+    FormatTextBuffer(serrorText, sizeof(serrorText), "Failed to write array table entry for array 0x%016I64X to save game", v2);
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_94a0b9b0_operator_call
@@ -5196,8 +5190,6 @@ struct FormatBuffer
     void Unlink() { text = 0; }
 };
 
-extern const char str_Object_0x_016I64X_missing_from_save_game[];
-extern const char str_empty[];
 
 void BSFixedString_ctor(FixedString* string);
 void BSFixedString_dtor(FixedString* string);
@@ -5216,11 +5208,11 @@ void BSScriptInternalVirtualMachine_lambda_9605dbb6_operator_call(const Substitu
     FormatBuffer sbuffer;
     const char* description = BSFixedString_QString(&replacementDescription);
     const char* scriptName = BSFixedString_QString(substitution->scriptName);
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, str_Object_0x_016I64X_missing_from_save_game,
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, "Object 0x%016I64X missing from save game - substituting %s, a script attached to %s",
                   *substitution->originalHandle, scriptName, description);
 
     const char* text = sbuffer.text;
-    BSFixedString_operator_shl(arsError, text ? text : str_empty);
+    BSFixedString_operator_shl(arsError, text ? text : "");
     sbuffer.Unlink();
     BSFixedString_dtor(&replacementDescription);
 }
@@ -5324,7 +5316,6 @@ uint32_t DumpVarsVisitor::BSScriptInternalVirtualMachine_lambda_53908e77_operato
 
 // @f4 0x14274c060  bsscript/BSScriptInternalVirtualMachine.cpp:3147
 namespace ns_BSScriptInternalVirtualMachine_lambda_a26ac5fa_operator_call {
-extern const char str_empty[];
 
 struct Info {
 	char pad[0x40];
@@ -5355,7 +5346,7 @@ int Target::BSScriptInternalVirtualMachine_lambda_a26ac5fa_operator_call(void** 
 	if (p) {
 		const char* name = self->info->name;
 		if (!name)
-			name = str_empty;
+			name = "";
 		BSScript_Object_DumpVarsPointingAtObjToLog(p, name, self->first, self->owner->value);
 	}
 	return BSContainer::Continue;
@@ -5456,7 +5447,6 @@ uint32_t ScriptObjectVisitor::BSScriptInternalVirtualMachine_lambda_2fa2c789_ope
 namespace ns_BSScriptInternalVirtualMachine_lambda_b22c91e9_operator_call {
 struct Inner { char pad[0x80]; void* v80; };
 struct Mid { char pad[0x40]; const char* name; };
-extern const char str_empty[];
 void BSScript_Object_DumpVarsPointingAtObjToLog(void* a, const char* name, void* b, void* c);
 
 struct Ctx {
@@ -5470,7 +5460,7 @@ int BSScriptInternalVirtualMachine_lambda_b22c91e9_operator_call(Ctx* self, uint
     void* obj = (void*)(*aspScript & ~1ULL);
     if (obj) {
         const char* name = self->mid->name;
-        BSScript_Object_DumpVarsPointingAtObjToLog(obj, name ? name : str_empty, self->first, self->inner->v80);
+        BSScript_Object_DumpVarsPointingAtObjToLog(obj, name ? name : "", self->first, self->inner->v80);
     }
     return BSContainer::Continue;
 }
@@ -5507,7 +5497,6 @@ void BSScriptInternalVirtualMachine_lambda_727d175a_operator_call(const char** a
 
 // @f4 0x14274c2a0  bsscript/BSScriptInternalVirtualMachine.cpp:3202
 namespace ns_BSScriptInternalVirtualMachine_lambda_ec1c822c_operator_call {
-extern char str_empty[];
 struct Info {
     char pad00[0x40];
     const char* name;  // 40
@@ -5525,7 +5514,7 @@ uint32_t BSScriptInternalVirtualMachine_lambda_ec1c822c_operator_call(Context* c
 {
     if (*aspRelay) {
         const char* name = context->info->name;
-        BSScript_Internal_EventRelay_DumpEventsSentToObj(*aspRelay, name ? name : str_empty, aSource, context->a, context->b, context->c);
+        BSScript_Internal_EventRelay_DumpEventsSentToObj(*aspRelay, name ? name : "", aSource, context->a, context->b, context->c);
     }
     return BSContainer::Continue;
 }
@@ -5577,8 +5566,6 @@ struct FormatBuffer
 	uint32_t length;
 };
 
-extern "C" const char str_Property_s_on_object_s_is_an_auto_proper[];
-extern "C" const char str_empty[];
 
 const char* BSFixedString_QString(void* name);
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* out, const char* format, ...);
@@ -5598,8 +5585,8 @@ struct NamePair
 void BSScriptInternalVirtualMachine_lambda_5b5da570_operator_call(NamePair* pair, BSFixedString* arError)
 {
 	FormatBuffer buffer;
-	BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_Property_s_on_object_s_is_an_auto_proper, pair->prefix, BSFixedString_QString((*pair->owner)->name));
-	*arError = buffer.text ? buffer.text : str_empty;
+	BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Property %s on object %s is an auto-property for a const variable, cannot set a value.", pair->prefix, BSFixedString_QString((*pair->owner)->name));
+	*arError = buffer.text ? buffer.text : "";
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_5b5da570_operator_call
 
@@ -5669,8 +5656,6 @@ struct FormatBuffer
     FormatBuffer() : result(0), length(0) {}
 };
 
-extern char str_error_Unable_to_call_static_function_s_o;
-extern char str_empty;
 
 void* BSFixedString_QString(void* object);
 
@@ -5683,8 +5668,8 @@ void BSScriptInternalVirtualMachine_lambda_3a565003_operator_call(Owner* owner, 
     FormatBuffer errorText;
     void* first = BSFixedString_QString(owner->second);
     void* second = BSFixedString_QString(owner->first);
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&errorText, &str_error_Unable_to_call_static_function_s_o, second, first);
-    const char* text = errorText.result ? errorText.result : &str_empty;
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&errorText, "error: Unable to call static function %s on object %s due to stack creation failure or queue full, call ignored.", second, first);
+    const char* text = errorText.result ? errorText.result : "";
     BSFixedString_operator_shl(arError, text);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_3a565003_operator_call
@@ -5757,14 +5742,13 @@ bool BSScriptInternalVirtualMachine_lambda_5e7f647e_helper_func_cdecl(Handle* ap
 namespace ns_BSScriptInternalVirtualMachine_lambda_0333d019_operator_call {
 extern "C" void BSScript_FormatError_Stack(void* self, const char* fmt, int arg, void* out, uint32_t size);
 extern "C" void* BSFixedString_operator_shl(void* self, const char* str);
-extern "C" char str_Stack_too_deep_infinite_recursion_likely;
 
 extern "C" void* BSScriptInternalVirtualMachine_lambda_0333d019_operator_call(void** self, void* arsErrorMsgOut)
 {
     char serrorString[0x400];
     void* inner = *self;
     void* obj = *reinterpret_cast<void**>(inner);
-    BSScript_FormatError_Stack(obj, &str_Stack_too_deep_infinite_recursion_likely, 2, serrorString, 0x400);
+    BSScript_FormatError_Stack(obj, "Stack too deep (infinite recursion likely) - aborting call and returning None", 2, serrorString, 0x400);
     return BSFixedString_operator_shl(arsErrorMsgOut, serrorString);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_0333d019_operator_call
@@ -5775,7 +5759,6 @@ extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" void BSScript_FormatError_Stack(void* self, char* src, int mode, void* out, int size);
 extern "C" void BSFixedString_operator_shl(void* self, void* src);
-extern "C" char str_s_s_being_called_on_an_invalid_object_ab;
 
 struct Cls {
     void* unk00;
@@ -5788,7 +5771,7 @@ extern "C" void BSScriptInternalVirtualMachine_lambda_1bea699f_operator_call(Cls
     void* a = BSFixedString_QString(self->unk08);
     void* b = BSFixedString_QString(static_cast<uint8_t*>(*static_cast<void**>(self->unk00)) + 0x10);
     char serror[0x400];
-    BSsprintf_char_uint64(serror, 0x400, &str_s_s_being_called_on_an_invalid_object_ab, b, a);
+    BSsprintf_char_uint64(serror, 0x400, "%s.%s() being called on an invalid object, aborting function call", b, a);
     char serrorString[0x400];
     BSScript_FormatError_Stack(*static_cast<void**>(self->unk10), serror, 2, serrorString, 0x400);
     BSFixedString_operator_shl(arsErrorMsgOut, serrorString);
@@ -5801,7 +5784,6 @@ extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" void BSScript_FormatError_Stack(void* self, const char* text, int a, char* out, int size);
 extern "C" void* BSFixedString_operator_shl(void* self, const char* text);
-extern "C" const char str_Cannot_call_s_on_a_None_object_aborting[];
 
 struct Cls {
     void* unk00;
@@ -5812,7 +5794,7 @@ extern "C" void BSScriptInternalVirtualMachine_lambda_8e322d14_operator_call(Cls
 {
     void* name = BSFixedString_QString(self->unk00);
     char serror[0x400];
-    BSsprintf_char_uint64(serror, 0x400, str_Cannot_call_s_on_a_None_object_aborting, name);
+    BSsprintf_char_uint64(serror, 0x400, "Cannot call %s() on a None object, aborting function call", name);
     char serrorString[0x400];
     BSScript_FormatError_Stack(*static_cast<void**>(self->unk08), serror, 2, serrorString, 0x400);
     BSFixedString_operator_shl(arsErrorMsgOut, serrorString);
@@ -5825,7 +5807,6 @@ extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" void BSScript_FormatError_Stack(void* self, void* a, int b, void* c, int d);
 extern "C" void BSFixedString_operator_shl(void* self, void* a);
-extern "C" char str_Method_s_not_found_on_s_Aborting_call_an;
 
 struct Cls {
     void* unk00;
@@ -5839,7 +5820,7 @@ extern "C" void BSScriptInternalVirtualMachine_lambda_42ad8da0_operator_call(Cls
     void* rbx = BSFixedString_QString(static_cast<uint8_t*>(*static_cast<void**>(rax)) + 0x10);
     void* rax2 = BSFixedString_QString(self->unk00);
     char serror[0x400];
-    BSsprintf_char_uint64(serror, 0x400, &str_Method_s_not_found_on_s_Aborting_call_an, rax2, rbx);
+    BSsprintf_char_uint64(serror, 0x400, "Method %s not found on %s. Aborting call and returning None", rax2, rbx);
     void* rcx = self->unk10;
     char serrorText[0x400];
     BSScript_FormatError_Stack(*static_cast<void**>(rcx), serror, 2, serrorText, 0x400);
@@ -5853,7 +5834,6 @@ extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" void BSScript_FormatError_Stack(void* self, void* a, int b, void* c, int d);
 extern "C" void BSFixedString_operator_shl(void* self, void* a);
-extern "C" char str_Static_function_s_not_found_on_object_s;
 
 struct Cls {
     void* unk00;
@@ -5867,7 +5847,7 @@ extern "C" void BSScriptInternalVirtualMachine_lambda_be3baeb0_operator_call(Cls
     void* rbx = BSFixedString_QString(static_cast<uint8_t*>(*static_cast<void**>(rax)) + 0x10);
     void* rax2 = BSFixedString_QString(self->unk00);
     char serror[0x400];
-    BSsprintf_char_uint64(serror, 0x400, &str_Static_function_s_not_found_on_object_s, rax2, rbx);
+    BSsprintf_char_uint64(serror, 0x400, "Static function %s not found on object %s. Aborting call and returning None", rax2, rbx);
     void* rcx = self->unk10;
     char serrorText[0x400];
     BSScript_FormatError_Stack(*static_cast<void**>(rcx), serror, 2, serrorText, 0x400);
@@ -5906,7 +5886,6 @@ void BSScriptInternalVirtualMachine_lambda_3176f3e9_operator_call(uint64_t *self
 namespace ns_BSScriptInternalVirtualMachine_lambda_37f8c676_operator_call {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
-extern const char str_Property_s_not_found_on_s_Aborting_call[]; // the "%s %s"-style format
 
 const char* BSFixedString_QString(const void* str);                 // the text of a fixed string
 void        BSFixedString_operator_shl(void* str, const char* text);     // sets a fixed string
@@ -5935,7 +5914,7 @@ void Message::BSScriptInternalVirtualMachine_lambda_37f8c676_operator_call(void*
     const char* ownerName = BSFixedString_QString((*owner)->name);
     const char* text = BSFixedString_QString(name);
     char serror[0x400];
-    FormatTextBuffer(serror, sizeof(serror), str_Property_s_not_found_on_s_Aborting_call, text, ownerName);
+    FormatTextBuffer(serror, sizeof(serror), "Property %s not found on %s. Aborting call and returning None", text, ownerName);
     char serrorText[0x400];
     BSScript_FormatError_Stack(*log, serror, 2, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsErrorMsgOut, serrorText);
@@ -5976,7 +5955,6 @@ extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" void BSScript_FormatError_Stack(void* self, const char* format, int a, char* out, int size);
 extern "C" void* BSFixedString_operator_shl(void* self, const char* str);
-extern "C" const char str_Unable_to_push_new_stack_frame_to_call_s[];
 
 struct Cls {
     void* unk00;
@@ -5991,7 +5969,7 @@ extern "C" void* BSScriptInternalVirtualMachine_lambda_f8b52b4d_operator_call(Cl
     void* rcx = *reinterpret_cast<void**>(r8);
     void* rax = BSFixedString_QString(reinterpret_cast<uint8_t*>(rcx) + 0x10);
     char stext[0x400];
-    BSsprintf_char_uint64(stext, 0x400, str_Unable_to_push_new_stack_frame_to_call_s, rax, rbx);
+    BSsprintf_char_uint64(stext, 0x400, "Unable to push new stack frame to call %s.%s()", rax, rbx);
     void* rcx2 = self->unk10;
     void* rcx3 = *reinterpret_cast<void**>(rcx2);
     char serrorText[0x400];
@@ -6028,7 +6006,6 @@ extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" void BSScript_FormatError_Stack(void* self, char* src, int mode, void* out, int size);
 extern "C" void BSFixedString_operator_shl(void* self, void* src);
-extern "C" char str_Unable_to_call_s_s_and_suspend_failed_re;
 
 struct Cls {
     void* unk00;
@@ -6041,7 +6018,7 @@ extern "C" void BSScriptInternalVirtualMachine_lambda_48fecc7c_operator_call(Cls
     void* a = BSFixedString_QString(self->unk08);
     void* b = BSFixedString_QString(static_cast<uint8_t*>(*static_cast<void**>(self->unk00)) + 0x10);
     char stext[0x400];
-    BSsprintf_char_uint64(stext, 0x400, &str_Unable_to_call_s_s_and_suspend_failed_re, b, a);
+    BSsprintf_char_uint64(stext, 0x400, "Unable to call %s.%s() and suspend failed - returning None", b, a);
     char serrorString[0x400];
     BSScript_FormatError_Stack(*static_cast<void**>(self->unk10), stext, 2, serrorString, 0x400);
     BSFixedString_operator_shl(arsErrorMsgOut, serrorString);
@@ -6095,8 +6072,6 @@ public:
     uint32_t m_uiLength;  // 0x408
 };
 
-extern "C" char str_error_Unable_to_call_member_function_s_o[];   // the format string
-extern "C" char str_empty[];   // the empty string
 
 struct Model
 {
@@ -6120,11 +6095,11 @@ struct Capture
 extern "C" void BSScriptInternalVirtualMachine_lambda_19622272_operator_call(Capture const* self, BSFixedString& arError)
 {
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> errorText;
-    errorText.SPrintF(str_error_Unable_to_call_member_function_s_o, self->m_pName->QString(),
+    errorText.SPrintF("error: Unable to call member function %s on object %s due to stack creation failure or queue full, call ignored.", self->m_pName->QString(),
                       self->m_pInner->m_pModel->m_kName.QString());
 
     const char* pcText = errorText.m_pData;
-    arError = pcText ? pcText : str_empty;
+    arError = pcText ? pcText : "";
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_19622272_operator_call
 
@@ -6152,10 +6127,6 @@ public:
     BSFixedString& operator=(const char* text);
 };
 
-extern char str_getter[];
-extern char str_setter[];
-extern char str_error_Unable_to_call_s_on_property_s_on[];
-extern char str_empty[];
 
 extern const char* BSFixedString_QString(void* obj);
 extern void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BuildBuffer* buffer, const char* format,
@@ -6169,12 +6140,12 @@ void BSScriptInternalVirtualMachine_lambda_7aa398cd_operator_call(Source* source
 
     const char* first = BSFixedString_QString(source->field10->data + 0x10);
     const char* second = BSFixedString_QString(source->field08);
-    const char* accessor = *source->flag ? str_getter : str_setter;
+    const char* accessor = *source->flag ? "getter" : "setter";
 
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&errorText, str_error_Unable_to_call_s_on_property_s_on, accessor, second, first);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&errorText, "error: Unable to call %s on property %s on object %s due to stack creation failure or queue full, call ignored.", accessor, second, first);
 
     const char* chosen = errorText.result;
-    *arError = chosen ? chosen : str_empty;
+    *arError = chosen ? chosen : "";
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_7aa398cd_operator_call
 
@@ -6213,8 +6184,6 @@ int BSScriptInternalVirtualMachine_lambda_bc0ddda2_operator_call(Holder* self, S
 
 // @f4 0x14274d540  bsscript/BSScriptInternalVirtualMachine.cpp:6717
 namespace ns_BSScriptInternalVirtualMachine_lambda_7d3df9f8_operator_call {
-extern char str_empty[];
-extern char str_Duplicate_object_handle_0x_016I64X_loade[];
 struct Buffer {
     char data[0x400];
     char* text;       // 400
@@ -6229,8 +6198,8 @@ void BSScriptInternalVirtualMachine_lambda_7d3df9f8_operator_call(void*** value,
     Buffer sbuffer;
     sbuffer.text = 0;
     sbuffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, str_Duplicate_object_handle_0x_016I64X_loade, **value);
-    BSFixedString_operator_shl(arsError, sbuffer.text ? sbuffer.text : str_empty);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, "Duplicate object handle 0x%016I64X loaded from object handle table - second object ignored", **value);
+    BSFixedString_operator_shl(arsError, sbuffer.text ? sbuffer.text : "");
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_7d3df9f8_operator_call
 
@@ -6255,8 +6224,6 @@ struct BSScriptInternalVirtualMachine_lambda_897dc3f8_operator_call_Buffer
 
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSScriptInternalVirtualMachine_lambda_897dc3f8_operator_call_Buffer* out, const char* format, ...); // printf into the buffer
 
-extern const char str_Duplicate_object_handle_0x_016I64X_loade[]; // "Duplicate object handle 0x%016I64X loaded from object handle"
-extern const char str_empty[]; // ""
 
 // Reasoned: writes the duplicate-handle message for the handle this points at into a BSFixedString.
 struct BSScriptInternalVirtualMachine_lambda_897dc3f8_operator_call_Handle
@@ -6268,8 +6235,8 @@ struct BSScriptInternalVirtualMachine_lambda_897dc3f8_operator_call_Handle
 void BSScriptInternalVirtualMachine_lambda_897dc3f8_operator_call_Handle::BSScriptInternalVirtualMachine_lambda_897dc3f8_operator_call(BSFixedString& arsError) const
 {
     BSScriptInternalVirtualMachine_lambda_897dc3f8_operator_call_Buffer sbuffer;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, str_Duplicate_object_handle_0x_016I64X_loade, *handle);
-    arsError = sbuffer.text ? sbuffer.text : str_empty;
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, "Duplicate object handle 0x%016I64X loaded from object handle table - second object ignored", *handle);
+    arsError = sbuffer.text ? sbuffer.text : "";
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_897dc3f8_operator_call
 
@@ -6346,8 +6313,6 @@ extern "C" void BSFixedString_dtor(BSFixedString* a_string);                 // 
 extern "C" void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT<1024>* a_string, const char* a_format,
                               unsigned __int64 uiArg1, const char* pArg2, const char* pArg3);
 
-extern "C" const char str_empty[];   // ""
-extern "C" const char str_Unable_to_re_create_object_0x_016I64X_a[];   // "Unable to re-create object 0x%016I64X - a %s object attached to %s"
 
 // Builds the message for an object that could not be re-created while loading the object table.
 // <lambda_523ce1a6935cc369bb2a3e6e41db82ae>::operator()  (src: PDB 1.10.155)
@@ -6366,9 +6331,9 @@ void BSScriptInternalVirtualMachine_lambda_523ce1a6_operator_call(LoadObjectTabl
     BSStaticStringT<1024> sbuffer;
     const char* pAttachedToName = BSFixedString_QString(&sobjAttachedTo);
     const char* pTypeName = BSFixedString_QString(a_functor->pObjTypeName);
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, str_Unable_to_re_create_object_0x_016I64X_a, *a_functor->pScriptHandle, pTypeName, pAttachedToName);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, "Unable to re-create object 0x%016I64X - a %s object attached to %s", *a_functor->pScriptHandle, pTypeName, pAttachedToName);
 
-    const char* pMessage = sbuffer.pString != nullptr ? sbuffer.pString : str_empty;
+    const char* pMessage = sbuffer.pString != nullptr ? sbuffer.pString : "";
     BSFixedString_operator_shl(arsError, pMessage);
     sbuffer.pString = nullptr;
     BSFixedString_dtor(&sobjAttachedTo);
@@ -6377,8 +6342,6 @@ void BSScriptInternalVirtualMachine_lambda_523ce1a6_operator_call(LoadObjectTabl
 
 // @f4 0x14274d7a0  bsscript/BSScriptInternalVirtualMachine.cpp:6853
 namespace ns_BSScriptInternalVirtualMachine_lambda_d3213256_operator_call {
-extern char str_empty[];
-extern char str_Object_handle_0x_016I64X_is_in_the_detac[];
 struct Buffer {
     char data[0x400];
     char* text;       // 400
@@ -6393,15 +6356,13 @@ void BSScriptInternalVirtualMachine_lambda_d3213256_operator_call(void*** value,
     Buffer sbuffer;
     sbuffer.text = 0;
     sbuffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, str_Object_handle_0x_016I64X_is_in_the_detac, **value);
-    BSFixedString_operator_shl(arsError, sbuffer.text ? sbuffer.text : str_empty);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, "Object handle 0x%016I64X is in the detached array but is already attached to a C object. Object has been forcibly detached.", **value);
+    BSFixedString_operator_shl(arsError, sbuffer.text ? sbuffer.text : "");
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_d3213256_operator_call
 
 // @f4 0x14274d810  bsscript/BSScriptInternalVirtualMachine.cpp:6862
 namespace ns_BSScriptInternalVirtualMachine_lambda_7ae6587c_operator_call {
-extern char str_empty[];
-extern char str_Duplicate_object_handle_0x_016I64X_loade_2[];
 struct Buffer {
     char data[0x400];
     char* text;       // 400
@@ -6416,15 +6377,13 @@ void BSScriptInternalVirtualMachine_lambda_7ae6587c_operator_call(void*** value,
     Buffer sbuffer;
     sbuffer.text = 0;
     sbuffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, str_Duplicate_object_handle_0x_016I64X_loade_2, **value);
-    BSFixedString_operator_shl(arsError, sbuffer.text ? sbuffer.text : str_empty);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, "Duplicate object handle 0x%016I64X loaded from object handle table (detached section) - second object ignored", **value);
+    BSFixedString_operator_shl(arsError, sbuffer.text ? sbuffer.text : "");
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_7ae6587c_operator_call
 
 // @f4 0x14274d880  bsscript/BSScriptInternalVirtualMachine.cpp:6874
 namespace ns_BSScriptInternalVirtualMachine_lambda_65ce5eb2_operator_call {
-extern char str_empty[];
-extern char str_Unable_to_re_create_a_s_object_which_is[];
 struct Buffer {
     char data[0x400];
     char* text;       // 400
@@ -6440,8 +6399,8 @@ void BSScriptInternalVirtualMachine_lambda_65ce5eb2_operator_call(void** name, v
     Buffer sbuffer;
     sbuffer.text = 0;
     sbuffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, str_Unable_to_re_create_a_s_object_which_is, BSFixedString_QString(*name));
-    BSFixedString_operator_shl(arsError, sbuffer.text ? sbuffer.text : str_empty);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, "Unable to re-create a %s object which is detached", BSFixedString_QString(*name));
+    BSFixedString_operator_shl(arsError, sbuffer.text ? sbuffer.text : "");
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_65ce5eb2_operator_call
 
@@ -6468,7 +6427,6 @@ void BSScriptInternalVirtualMachine_lambda_d269bb3c_operator_call(const StructTa
 
 // @f4 0x14274db70  bsscript/BSScriptInternalVirtualMachine.cpp:7019
 namespace ns_BSScriptInternalVirtualMachine_lambda_313bb608_operator_call {
-extern char str_Duplicate_struct_handle_0x_016I64X_loade[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
@@ -6477,14 +6435,13 @@ void BSScriptInternalVirtualMachine_lambda_313bb608_operator_call(void* apArg1, 
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
     char serrorString[1024];
-    FormatTextBuffer(serrorString, sizeof(serrorString), str_Duplicate_struct_handle_0x_016I64X_loade, v2);
+    FormatTextBuffer(serrorString, sizeof(serrorString), "Duplicate struct handle 0x%016I64X loaded from struct handle table - second struct ignored", v2);
     BSFixedString_operator_shl(arsError, serrorString);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_313bb608_operator_call
 
 // @f4 0x14274dbd0  bsscript/BSScriptInternalVirtualMachine.cpp:7031
 namespace ns_BSScriptInternalVirtualMachine_lambda_305d2cc5_operator_call {
-extern char str_Unable_to_re_create_struct_0x_016I64X[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
@@ -6493,14 +6450,13 @@ void BSScriptInternalVirtualMachine_lambda_305d2cc5_operator_call(void* apArg1, 
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
     char serrorString[1024];
-    FormatTextBuffer(serrorString, sizeof(serrorString), str_Unable_to_re_create_struct_0x_016I64X, v2);
+    FormatTextBuffer(serrorString, sizeof(serrorString), "Unable to re-create struct 0x%016I64X", v2);
     BSFixedString_operator_shl(arsError, serrorString);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_305d2cc5_operator_call
 
 // @f4 0x14274dc30  bsscript/BSScriptInternalVirtualMachine.cpp:7142
 namespace ns_BSScriptInternalVirtualMachine_lambda_03937cd3_operator_call {
-extern char str_Duplicate_array_handle_0x_016I64X_loaded[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
@@ -6509,14 +6465,13 @@ void BSScriptInternalVirtualMachine_lambda_03937cd3_operator_call(void* apArg1, 
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
     char serrorString[1024];
-    FormatTextBuffer(serrorString, sizeof(serrorString), str_Duplicate_array_handle_0x_016I64X_loaded, v2);
+    FormatTextBuffer(serrorString, sizeof(serrorString), "Duplicate array handle 0x%016I64X loaded from array handle table - second array ignored", v2);
     BSFixedString_operator_shl(arsError, serrorString);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_03937cd3_operator_call
 
 // @f4 0x14274dc90  bsscript/BSScriptInternalVirtualMachine.cpp:7157
 namespace ns_BSScriptInternalVirtualMachine_lambda_9c72b51f_operator_call {
-extern char str_Unable_to_re_create_array_0x_016I64X[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
@@ -6525,14 +6480,13 @@ void BSScriptInternalVirtualMachine_lambda_9c72b51f_operator_call(void* apArg1, 
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
     char serrorString[1024];
-    FormatTextBuffer(serrorString, sizeof(serrorString), str_Unable_to_re_create_array_0x_016I64X, v2);
+    FormatTextBuffer(serrorString, sizeof(serrorString), "Unable to re-create array 0x%016I64X", v2);
     BSFixedString_operator_shl(arsError, serrorString);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_9c72b51f_operator_call
 
 // @f4 0x14274dfa0  bsscript/BSScriptInternalVirtualMachine.cpp:7396
 namespace ns_BSScriptInternalVirtualMachine_lambda_ece9c0d9_operator_call {
-extern char str_Failed_to_write_array_0x_016I64X_to_save[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
@@ -6541,14 +6495,13 @@ void BSScriptInternalVirtualMachine_lambda_ece9c0d9_operator_call(void* apArg1, 
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
     char serrorText[1024];
-    FormatTextBuffer(serrorText, sizeof(serrorText), str_Failed_to_write_array_0x_016I64X_to_save, v2);
+    FormatTextBuffer(serrorText, sizeof(serrorText), "Failed to write array 0x%016I64X to save game", v2);
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_ece9c0d9_operator_call
 
 // @f4 0x14274e000  bsscript/BSScriptInternalVirtualMachine.cpp:7450
 namespace ns_BSScriptInternalVirtualMachine_lambda_9455d53f_operator_call {
-extern char str_Unable_to_load_struct_0x_016I64X_from_sa[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
@@ -6557,14 +6510,13 @@ void BSScriptInternalVirtualMachine_lambda_9455d53f_operator_call(void* apArg1, 
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
     char serrorText[1024];
-    FormatTextBuffer(serrorText, sizeof(serrorText), str_Unable_to_load_struct_0x_016I64X_from_sa, v2);
+    FormatTextBuffer(serrorText, sizeof(serrorText), "Unable to load struct 0x%016I64X from save game", v2);
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_9455d53f_operator_call
 
 // @f4 0x14274e060  bsscript/BSScriptInternalVirtualMachine.cpp:7462
 namespace ns_BSScriptInternalVirtualMachine_lambda_fb99de77_operator_call {
-extern char str_Struct_0x_016I64X_not_found_on_load[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
@@ -6573,7 +6525,7 @@ void BSScriptInternalVirtualMachine_lambda_fb99de77_operator_call(void* apArg1, 
     void* v1 = *(void**)apArg1;
     void* v2 = *(void**)v1;
     char serrorText[1024];
-    FormatTextBuffer(serrorText, sizeof(serrorText), str_Struct_0x_016I64X_not_found_on_load, v2);
+    FormatTextBuffer(serrorText, sizeof(serrorText), "Struct 0x%016I64X not found on load", v2);
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_fb99de77_operator_call
@@ -6679,8 +6631,6 @@ BSContainer::ForEachResult lambda_7749ac3992c77a9bda53d67a638dc77c::operator()(
 
 // @f4 0x14274e200  bsscript/BSScriptInternalVirtualMachine.cpp:7792
 namespace ns_BSScriptInternalVirtualMachine_lambda_86ddea8a_operator_call {
-extern char str_empty[];
-extern char str_Failed_to_load_return_value_for_pending[];
 struct Buffer {
     char data[0x400];
     char* text;       // 400
@@ -6695,8 +6645,8 @@ void BSScriptInternalVirtualMachine_lambda_86ddea8a_operator_call(int32_t* value
     Buffer errorBuffer;
     errorBuffer.text = 0;
     errorBuffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&errorBuffer, str_Failed_to_load_return_value_for_pending, *value);
-    BSFixedString_operator_shl(arError, errorBuffer.text ? errorBuffer.text : str_empty);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&errorBuffer, "Failed to load return value for pending latent return to stack %u, replacing with None", *value);
+    BSFixedString_operator_shl(arError, errorBuffer.text ? errorBuffer.text : "");
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_86ddea8a_operator_call
 

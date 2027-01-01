@@ -903,7 +903,6 @@ private:
     void MorphFaceBone(NiAVObject* apBone, bool abScale) const;
 };
 
-extern "C" const char str_skin_bone[];
 
 // src: PC_PDB_2019 0x1405b1850
 void TESNPC::ScaleFaceBones(BSSkin::Instance* apSkin) const
@@ -913,7 +912,7 @@ void TESNPC::ScaleFaceBones(BSSkin::Instance* apSkin) const
         if (pBone)
         {
             const char* pName = pBone->m_kName.QString();
-            if (pName && BSstristr(pName, str_skin_bone) == pName)
+            if (pName && BSstristr(pName, "skin_bone") == pName)
                 MorphFaceBone(const_cast<NiAVObject*>(pBone), true);
         }
     }
@@ -1465,7 +1464,6 @@ void Host_Dispatch(Host* self, void* argument)
 namespace ns_TESNPC_GetModel {
 
 struct FaceData;
-extern const char str_empty[];
 const char* TESRace_GetModel(FaceData* data, SEX sex, bool full);
 
 class TESNPC {
@@ -1483,7 +1481,7 @@ const char* TESNPC::GetModel(bool abChargen) {
     if (data) {
         return TESRace_GetModel(data, GetSex(), abChargen);
     }
-    return str_empty;
+    return "";
 }
 }   // namespace ns_TESNPC_GetModel
 
@@ -5603,7 +5601,6 @@ struct TESFile;
 struct TESForm;
 struct TESNPC;
 
-extern char str_Meshes_Actors_Character_FaceGenData_Face[];
 
 TESFile* TESForm_GetFile(TESForm* form, int mode);
 bool TESFile_GetSmallFile(TESFile* file);
@@ -5639,7 +5636,7 @@ bool TESNPC::GetFaceGenGeomFileName(char* apFileName) const
     uint32_t flags = npc->flags;
     bool ok = TESFile_GetSmallFile(pownerFile);
     uint32_t mask = (ok ? 0xFFFu : 0xFFFFFFu) & flags;
-    BSsprintf_char_uint64(apFileName, 0x104, str_Meshes_Actors_Character_FaceGenData_Face, (char*)pownerFile + 0x70, mask);
+    BSsprintf_char_uint64(apFileName, 0x104, "Meshes\\Actors\\Character\\FaceGenData\\FaceGeom\\%s\\%08X.NIF", (char*)pownerFile + 0x70, mask);
     return true;
 }
 }   // namespace ns_TESNPC_GetFaceGenGeomFileName
@@ -11100,7 +11097,6 @@ uint64_t BSFixedString_QString(uint64_t);
 uint64_t BSstristr_BGSModelMaterialSwap(uint64_t, uint64_t);
 uint64_t NiObjectNET_RemoveExtraData(uint64_t, uint64_t);
 
-extern unsigned char str_skin_bone[];
 extern unsigned char BSTransformExtra_TagS[];
 
 uint32_t TESNPC_lambda_989850a1_helper_func_cdecl(uint64_t apObj)
@@ -11108,7 +11104,7 @@ uint32_t TESNPC_lambda_989850a1_helper_func_cdecl(uint64_t apObj)
     if (!(apObj == 0)) {
         const uint64_t callResult231 = BSFixedString_QString((apObj + 16));
         if (!(callResult231 == 0)) {
-            const uint64_t callResult461 = BSstristr_BGSModelMaterialSwap(callResult231, reinterpret_cast<uintptr_t>(str_skin_bone));
+            const uint64_t callResult461 = BSstristr_BGSModelMaterialSwap(callResult231, reinterpret_cast<uintptr_t>("skin_bone"));
             if (!(callResult461 != callResult231)) {
                 NiObjectNET_RemoveExtraData(apObj, reinterpret_cast<uintptr_t>(BSTransformExtra_TagS));
             }
@@ -11124,14 +11120,13 @@ uint64_t BSFixedString_QString(uint64_t);
 uint64_t BSstristr_BGSModelMaterialSwap(uint64_t, uint64_t);
 uint64_t TESNPC_MorphFaceBone(uint64_t, uint64_t, uint32_t);
 
-extern unsigned char str_skin_bone[];
 
 uint32_t TESNPC_lambda_e90c382f_operator_call(uint64_t self, uint64_t apObj)
 {
     if (!(apObj == 0)) {
         const uint64_t callResult301 = BSFixedString_QString(apObj + 0x10);
         if (!(callResult301 == 0)) {
-            const uint64_t callResult531 = BSstristr_BGSModelMaterialSwap(callResult301, reinterpret_cast<uintptr_t>(str_skin_bone));
+            const uint64_t callResult531 = BSstristr_BGSModelMaterialSwap(callResult301, reinterpret_cast<uintptr_t>("skin_bone"));
             if (!(callResult531 != callResult301)) {
                 const uint64_t value631 = *reinterpret_cast<const uint64_t*>(self + 0x8);
                 const uint64_t value671 = *reinterpret_cast<const uint64_t*>(self);

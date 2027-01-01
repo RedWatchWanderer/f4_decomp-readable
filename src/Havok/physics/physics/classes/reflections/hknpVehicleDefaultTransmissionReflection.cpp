@@ -225,8 +225,6 @@ extern void (*hknpVehicleDefaultTransmissionTypeInfo_m_finishLoadedObjectFunctio
 extern void (*hknpVehicleDefaultTransmissionTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpVehicleDefaultTransmissionTypeInfo_m_vtable;
 extern unsigned __int64 hknpVehicleDefaultTransmissionTypeInfo_m_size;
-extern char str_hknpVehicleDefaultTransmission[];
-extern char str_hknpVehicleDefaultTransmission_2[];
 void* getVtablehknpVehicleDefaultTransmission();
 void finishLoadedObjecthknpVehicleDefaultTransmission();
 void cleanupLoadedObjecthknpVehicleDefaultTransmission();
@@ -234,8 +232,8 @@ void cleanupLoadedObjecthknpVehicleDefaultTransmission();
 void init_hknpVehicleDefaultTransmissionTypeInfo()
 {
 	void* pResult = getVtablehknpVehicleDefaultTransmission();
-	hknpVehicleDefaultTransmissionTypeInfo = str_hknpVehicleDefaultTransmission;
-	hknpVehicleDefaultTransmissionTypeInfo_m_scopedName = str_hknpVehicleDefaultTransmission_2;
+	hknpVehicleDefaultTransmissionTypeInfo = "hknpVehicleDefaultTransmission";
+	hknpVehicleDefaultTransmissionTypeInfo_m_scopedName = "!hknpVehicleDefaultTransmission";
 	hknpVehicleDefaultTransmissionTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpVehicleDefaultTransmission;
 	hknpVehicleDefaultTransmissionTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpVehicleDefaultTransmission;
 	hknpVehicleDefaultTransmissionTypeInfo_m_vtable = pResult;

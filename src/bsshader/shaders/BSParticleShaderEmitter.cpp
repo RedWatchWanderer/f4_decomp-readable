@@ -249,7 +249,6 @@ public:
 
 extern const NiRTTI BSLightingShaderProperty_ms_RTTI;
 extern const NiRTTI BSEffectShaderProperty_ms_RTTI;
-extern const char str_Bip[];
 const char* BSFixedString_QString(const BSFixedString* name);
 
 // src: PC_PDB_2019, emitter classes and geometry source array
@@ -369,7 +368,7 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiAVObject* apObject, unsig
             return;
 
         const char* pname = BSFixedString_QString(&node->m_kName);
-        if (pname && strncmp(pname, str_Bip, 3) == 0)
+        if (pname && strncmp(pname, "Bip", 3) == 0)
             return;
         if (apFilterFn && apFilterFn(node->m_kName))
             return;

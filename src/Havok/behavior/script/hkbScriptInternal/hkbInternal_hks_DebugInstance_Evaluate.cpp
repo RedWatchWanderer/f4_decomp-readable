@@ -1,8 +1,6 @@
 #include "f4_common.h"
 #include <string.h>
 
-extern const char str_KDB[];
-extern const char str_fu[];
 
 // The side-effect runner is declared with the script state types at global scope, as the symbol map names it.
 struct lua_State;
@@ -220,11 +218,11 @@ int hkbInternal::hks::DebugInstance::Evaluate(char const* expression, int& numRe
     int iResult = 0;
 
     lua_State* s = m_activeState;
-    hksi_luaL_checkstack(s, 10, str_KDB);
+    hksi_luaL_checkstack(s, 10, "KDB");
     int top = lua_gettop(s);
     lua_Debug stackEntry;
     int ret;
-    if (hksi_lua_getstack(s, stackLevel, &stackEntry) == 1 && hksi_lua_getinfo(s, str_fu, &stackEntry) == 1 &&
+    if (hksi_lua_getstack(s, stackLevel, &stackEntry) == 1 && hksi_lua_getinfo(s, "fu", &stackEntry) == 1 &&
         lua_isfunction(s, -1))
     {
         hksi_lua_pushlstring(s, "return ", 7);

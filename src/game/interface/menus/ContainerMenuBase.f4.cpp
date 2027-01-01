@@ -917,8 +917,6 @@ extern const char* sHUDGlassMesh_Shadow_uValue_str;
 extern const float fUIHUDGlass_TranslateX_uValue_str;
 extern const float fUIHUDGlass_TranslateY_uValue_str;
 extern const float fUIHUDGlass_TranslateZ_uValue_str;
-extern const char str_Menu_mc_PlayerInventory_mc_PlayerBracket[54];
-extern const char str_Menu_mc_ContainerInventory_mc_ContainerB[60];
 
 class ContainerMenuBase : public GameMenuBase, public BSTEventSink<InvInterfaceStateChangeEvent>, public BSTEventSink<MenuOpenCloseEvent> {
 public:
@@ -981,8 +979,8 @@ ContainerMenuBase::ContainerMenuBase(const char* apMovieName) : eMode(CMM_LOOT),
     BSGFxObject::make_unique_ptr(pPlayerInventory_mc, filterHolder, "Menu_mc.PlayerInventory_mc");
     BSGFxObject::make_unique_ptr(pContainerInventory_mc, filterHolder, "Menu_mc.ContainerInventory_mc");
     BSGFxObject::make_unique_ptr(pItemCard_mc, filterHolder, "Menu_mc.ItemCard_mc");
-    BSGFxObject::make_unique_ptr(pPlayerBracketBackground_mc, filterHolder, str_Menu_mc_PlayerInventory_mc_PlayerBracket);
-    BSGFxObject::make_unique_ptr(pContainerBracketBackground_mc, filterHolder, str_Menu_mc_ContainerInventory_mc_ContainerB);
+    BSGFxObject::make_unique_ptr(pPlayerBracketBackground_mc, filterHolder, "Menu_mc.PlayerInventory_mc.PlayerBracketBackground_mc");
+    BSGFxObject::make_unique_ptr(pContainerBracketBackground_mc, filterHolder, "Menu_mc.ContainerInventory_mc.ContainerBracketBackground_mc");
     BSGFxObject::make_unique_ptr(pContainerList_mc, filterHolder, "Menu_mc.ContainerList_mc");
 
     pContainerList_mc->CreateAndSetFiltersToHUD(HUDCT_PLAYER_SET, 1.0f);
@@ -2584,7 +2582,6 @@ class PlayerCharacter : public TESObjectREFR
 };
 
 extern PlayerCharacter* pPlayer_2;   // the player
-extern const char str_playerHasJunk[];
 
 TESContainer* TESObjectREFR_HasContainer(const TESObjectREFR* apRef);   // TESObjectREFR::HasContainer
 
@@ -2718,7 +2715,7 @@ void ContainerMenuBase::UpdatePlayerHasJunk()
             TESContainer_ForEachContainerObject_lambda_3e64961e(pContainer, kVisitor);
         }
     }
-    menuObj.SetMember(str_playerHasJunk, Scaleform::GFx::Value(hasJunk));
+    menuObj.SetMember("playerHasJunk", Scaleform::GFx::Value(hasJunk));
 }
 }   // namespace ns_ContainerMenuBase_UpdatePlayerHasJunk
 

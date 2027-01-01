@@ -306,7 +306,6 @@ public:
 }}
 
 // The empty string a string without a buffer stands for.
-extern const char str_empty;
 
 
 template <class CharType, int aiBufferSize, class Allocator>
@@ -320,9 +319,9 @@ public:
 
     __forceinline unsigned int size() const { return length == 0xFFFF ? (unsigned int)strlen(data) : length; }
 
-    __forceinline const CharType& operator[](unsigned __int64 auiIndex) const { return (data ? data : &str_empty)[auiIndex]; }
+    __forceinline const CharType& operator[](unsigned __int64 auiIndex) const { return (data ? data : "")[auiIndex]; }
 
-    __forceinline const CharType* c_str() const { return data ? data : &str_empty; }
+    __forceinline const CharType* c_str() const { return data ? data : ""; }
 
     CharType* data;            // 0x00
     unsigned short length;     // 0x08

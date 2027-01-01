@@ -491,8 +491,6 @@ extern void (*hkbStateMachineStateInfoTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbStateMachineStateInfoTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbStateMachineStateInfoTypeInfo_m_vtable;
 extern unsigned __int64 hkbStateMachineStateInfoTypeInfo_m_size;
-extern char str_hkbStateMachineStateInfo[];
-extern char str_hkbStateMachine_StateInfo[];
 void* getVtablehkbStateMachineStateInfo();
 void finishLoadedObjecthkbStateMachineStateInfo();
 void cleanupLoadedObjecthkbStateMachineStateInfo();
@@ -500,8 +498,8 @@ void cleanupLoadedObjecthkbStateMachineStateInfo();
 void init_hkbStateMachineStateInfoTypeInfo()
 {
 	void* pResult = getVtablehkbStateMachineStateInfo();
-	hkbStateMachineStateInfoTypeInfo = str_hkbStateMachineStateInfo;
-	hkbStateMachineStateInfoTypeInfo_m_scopedName = str_hkbStateMachine_StateInfo;
+	hkbStateMachineStateInfoTypeInfo = "hkbStateMachineStateInfo";
+	hkbStateMachineStateInfoTypeInfo_m_scopedName = "!hkbStateMachine::StateInfo";
 	hkbStateMachineStateInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbStateMachineStateInfo;
 	hkbStateMachineStateInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbStateMachineStateInfo;
 	hkbStateMachineStateInfoTypeInfo_m_vtable = pResult;

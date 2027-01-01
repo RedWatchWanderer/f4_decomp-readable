@@ -14,7 +14,6 @@
 namespace ns_hknpShapeQueryInterface_queryPoint_hknpQueryFilterData {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 struct hkMonitorStream {
     struct TimerCommand {
@@ -137,7 +136,7 @@ void hknpShapeQueryInterface::queryPoint(hknpCollisionQueryContext* queryContext
     targetShapeInfoWithConvexRadius.m_convexRadius = targetShape.getConvexRadius();
     collector->limitEarlyOutThreshold(query.m_maxDistance);
     targetShape.queryPointImpl(queryContext, query, targetShapeFilterData, targetShapeInfoWithConvexRadius, collector);
-    _timerStreamPtr195->recordTimer(str_Et);
+    _timerStreamPtr195->recordTimer("Et");
 }
 }   // namespace ns_hknpShapeQueryInterface_queryPoint_hknpQueryFilterData
 

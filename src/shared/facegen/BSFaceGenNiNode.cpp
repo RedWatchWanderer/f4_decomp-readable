@@ -984,7 +984,6 @@ void __cdecl atexit_BSFixedString_QEmptyString_empty();
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 
 class NiAVObject {
 public:
@@ -1055,7 +1054,7 @@ public:
 			return BoneNames[auiIndex];
 		if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
 			BSFixedString_QEmptyString_local_static_guard |= 1;
-			BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+			BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
 			atexit(atexit_BSFixedString_QEmptyString_empty);
 		}
 		return BSFixedString_QEmptyString_empty;
@@ -2105,7 +2104,6 @@ bool BSTScatterTableBase_GetAtImpl_NiAVObject_BSTScatterTableScrapAllocator(Hash
 
 // @f4 0x1406871d0  shared/facegen/BSFaceGenModel.h:177
 // Shared data and callees of this function (the unit supplies the same declarations).
-extern const unsigned char str_empty[];   // the "" literal BSFixedString::QEmptyString seeds from
 extern unsigned char BSFixedString_QEmptyString_empty[];         // the shared empty BSFixedString
 extern unsigned BSFixedString_QEmptyString_local_static_guard;                // its one-time-initialization guard
 
@@ -2135,7 +2133,7 @@ const BSFixedString* BSFaceGenModelExtraData::GetBoneName(unsigned int auiBone)
 	if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
 	{
 		BSFixedString_QEmptyString_local_static_guard |= 1;
-		BSFixedString_ctor_char((__int64)(BSFixedString*)BSFixedString_QEmptyString_empty, (__int64)str_empty);
+		BSFixedString_ctor_char((__int64)(BSFixedString*)BSFixedString_QEmptyString_empty, (__int64)"");
 		atexit_atonexit((__int64)&atexit_BSFixedString_QEmptyString_empty);
 	}
 	return (const BSFixedString*)BSFixedString_QEmptyString_empty;

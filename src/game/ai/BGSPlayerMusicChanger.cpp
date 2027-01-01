@@ -81,7 +81,6 @@ struct Request
     const char* name;           // 0x10
 };
 
-extern const char str_empty[];
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* handle, Ref** out);
 Info* BGSAudio_QDeathMusic();
@@ -108,7 +107,7 @@ int BGSPlayerMusicChanger::BGSPlayerMusicChanger_ProcessEvent(void* aEvt)
             Request req;
             req.kind = 0;
             req.target = info->data20;
-            req.name = str_empty;
+            req.name = "";
             BSMusicEvent_ProcessEvent(&req);
         }
     }
@@ -140,7 +139,6 @@ extern "C" void BGSPlayerMusicChanger_SetPlayer(BGSPlayerMusicChanger* self, Pla
 // @f4 0x140e90120  game/ai/BGSPlayerMusicChanger.cpp:105
 namespace ns_BGSPlayerMusicChanger_Revert {
 // Description passed with the release request.
-extern char str_empty[];
 
 // Arguments of the release callback.
 struct ReleaseArgs
@@ -167,7 +165,7 @@ void BGSPlayerMusicChanger::Revert()
         ReleaseArgs args;
         args.object = (char*)target + 0x20;
         args.reason = 2;
-        args.info = str_empty;
+        args.info = "";
         BSMusicEvent_ProcessEvent(&args);
         pLastCellMusic = 0;
     }

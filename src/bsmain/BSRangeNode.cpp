@@ -458,7 +458,6 @@ bool BSRangeNode::SetCurrent(unsigned char acVal) {
 namespace ns_BSRangeNode_ParseNameForRanges {
 extern const char* (*imp_strstr)(const char*, const char*);   // strstr
 extern int (*imp_atoi)(const char*);                         // atoi
-extern const char str_empty_19[];
 
 const char* BSFixedString_QString(void* fixedString) throw();
 
@@ -492,7 +491,7 @@ void BSRangeNode::ParseNameForRanges()
     text += length - icurrPos + 1;
     int iminValue = 0;
     int imaxValue = 255;
-    const char* pRangeDash = imp_strstr(text, str_empty_19);
+    const char* pRangeDash = imp_strstr(text, "-");
     if (pRangeDash)
     {
         if (pRangeDash != text)

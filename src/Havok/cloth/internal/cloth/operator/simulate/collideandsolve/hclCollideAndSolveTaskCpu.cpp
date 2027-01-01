@@ -9,7 +9,6 @@
 // @f4 0x1420212e0  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclCollideAndSolveTaskCpu.cpp:75
 namespace ns_hclSimulateOperator_collideAndSolveTaskCpu {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
   struct TimerCommand {
     const char *name;
@@ -103,13 +102,13 @@ void hclSimulateOperator::_collideAndSolveTaskCpu(
   if (simClothInstance->usePinch()) {
     hkMonitorStream::getInstance().timer("TtzeroCachedContacts");
     zeroCachedContacts(simClothInstance);
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
     hkMonitorStream::getInstance().timer("TtiterateCollidables pinch-enabled");
     iterateCollidables(simClothInstance, true, false, true, timestep);
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
     hkMonitorStream::getInstance().timer("Ttsolve contacts");
     solveEnabledCachedContactsCPU(simClothInstance, timestep);
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
     iterateCollidables(simClothInstance, false, true, false, timestep);
     for (int i = 0; i < simClothInstance->m_simClothData->m_numAntiPinchSets;
          ++i)
@@ -118,7 +117,7 @@ void hclSimulateOperator::_collideAndSolveTaskCpu(
   } else {
     iterateCollidables(simClothInstance, true, true, false, timestep);
   }
-  hkMonitorStream::getInstance().timer(str_Et);
+  hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hclSimulateOperator_collideAndSolveTaskCpu
 

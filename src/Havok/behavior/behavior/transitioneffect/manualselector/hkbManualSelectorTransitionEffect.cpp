@@ -405,9 +405,6 @@ void hkbManualSelectorTransitionEffect::getChildren(int flags, hkbNode::Children
 // src: PC_PDB_2019 0x141eeea70
 
 extern "C" void hkStringPtr_operator_assign_char(void* self, const char* str);
-extern "C" const char str_The_selection_Id_is_outside_the_availabl[];
-extern "C" const char str_You_must_have_at_least_one_Transition_Ef[];
-extern "C" const char str_All_Transition_Effects_must_be_assigned[];
 
 // src: modding community
 struct Validator {
@@ -424,12 +421,12 @@ bool Validate(Validator* self, void* dummy, void* out) {
     if (n > 0) {
         void** p = self->effects;
         while (i < n) {
-            if (!*p) { hkStringPtr_operator_assign_char(out, str_All_Transition_Effects_must_be_assigned); return false; }
+            if (!*p) { hkStringPtr_operator_assign_char(out, "All Transition Effects must be assigned."); return false; }
             ++p; ++i;
         }
     }
-    if (n == 0) { hkStringPtr_operator_assign_char(out, str_You_must_have_at_least_one_Transition_Ef); return false; }
-    if ((int)self->max >= n) { hkStringPtr_operator_assign_char(out, str_The_selection_Id_is_outside_the_availabl); return false; }
+    if (n == 0) { hkStringPtr_operator_assign_char(out, "You must have at least one Transition Effect."); return false; }
+    if ((int)self->max >= n) { hkStringPtr_operator_assign_char(out, "The selection Id is outside the available Transition Effects."); return false; }
     return true;
 }
 

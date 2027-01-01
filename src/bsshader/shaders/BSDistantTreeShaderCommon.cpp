@@ -4,7 +4,6 @@
 #include "shared/ShaderMacro.h"
 
 // @f4 0x1428df9d0  bsshader/shaders/BSDistantTreeShaderCommon.cpp:23
-extern const char str_Add_your_constant_to_BSDistantTreeShader[];
 
 // The name of slot index (0 "DistantTreeBlock", 1 "Depth").
 const char* BSDistantTreeShaderTechniques_GetString(uint32_t auiIndex)
@@ -15,11 +14,10 @@ const char* BSDistantTreeShaderTechniques_GetString(uint32_t auiIndex)
     case 1:
         return "Depth";
     }
-    return str_Add_your_constant_to_BSDistantTreeShader;
+    return "Add-your-constant-to-BSDistantTreeShaderTechniques::GetString()";
 }
 
 // @f4 0x1428dfa00  bsshader/shaders/BSDistantTreeShaderCommon.cpp:36
-extern const char str_Add_your_constant_to_BSDistantTreeShader_2[];
 
 const char* BSDistantTreeShaderVertexConstants_GetString(uint32_t auiIndex)
 {
@@ -33,7 +31,7 @@ const char* BSDistantTreeShaderVertexConstants_GetString(uint32_t auiIndex)
     case 5: return "DiffuseDir";
     case 6: return "IndexScale";
     }
-    return str_Add_your_constant_to_BSDistantTreeShader_2;
+    return "Add-your-constant-to-BSDistantTreeShaderVertexConstants::GetString()";
 }
 
 // @f4 0x1428dfa80  bsshader/shaders/BSDistantTreeShaderCommon.cpp:54
@@ -58,7 +56,6 @@ int BSDistantTreeShaderVertexConstants_GetSize(uint32_t auiIndex)
 }
 
 // @f4 0x1428dfad0  bsshader/shaders/BSDistantTreeShaderCommon.cpp:71
-extern const char str_Add_your_constant_to_BSDistantTreeShader_3[];
 
 // The name of constant index (0 "DiffuseColor", 1 "AmbientColor").
 const char* BSDistantTreeShaderPixelConstants_GetString(uint32_t auiIndex)
@@ -69,7 +66,7 @@ const char* BSDistantTreeShaderPixelConstants_GetString(uint32_t auiIndex)
     case 1:
         return "AmbientColor";
     }
-    return str_Add_your_constant_to_BSDistantTreeShader_3;
+    return "Add-your-constant-to-BSDistantTreeShaderPixelConstants::GetString()";
 }
 
 // @f4 0x1428dfb00  bsshader/shaders/BSDistantTreeShaderCommon.cpp:84

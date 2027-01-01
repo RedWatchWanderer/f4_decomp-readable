@@ -765,20 +765,6 @@ namespace ns_Script_ShowQuestVarsFunction {
 class ConsoleLog { public: void PrintLine(const char* apFormat, ...); };
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;   // ConsoleLog::pinstanceS
 
-extern const char str_Stopped[];  // "Stopped"
-extern const char str_Waiting_For_Stage[];  // "Waiting For Stage"
-extern const char str_Waiting_For_Promotion[];  // "Waiting For Promotion"
-extern const char str_Running[];  // "Running"
-extern const char str_Enabled_but_not_running_or_waiting[];  // "Enabled (but not running or waiting)"
-extern const char str_Quest_state[];  // "--- Quest state ----..."
-extern const char str_Dormant[];  // " (Dormant)"
-extern const char str_Yes[];  // "Yes"
-extern const char str_No[];  // "No"
-extern const char str_Enabled_s_s[];  // "Enabled?\t\t\t%s%s"
-extern const char str_State_s[];  // "State:\t\t\t%s"
-extern const char str_Current_stage_u[];  // "Current stage:\t%u"
-extern const char str_Priority_u[];  // "Priority:\t\t%u"
-extern const char str_empty[];  // ""
 
 class QueuedPromoteQuestTask;
 class TESQuest : public TESForm
@@ -932,21 +918,21 @@ bool Script::ShowQuestVarsFunction(const SCRIPT_PARAMETER* apParameters, const c
         if (!printHeader)
         {
             pQuest->OutputAliases();
-            const char* pState = str_Stopped;
+            const char* pState = "Stopped";
             if (pQuest->QStopping())
-                pState = str_Waiting_For_Stage;
+                pState = "Waiting For Stage";
             else if (pQuest->pPromoteTask)
-                pState = str_Waiting_For_Promotion;
+                pState = "Waiting For Promotion";
             else if (pQuest->QRunning())
-                pState = str_Running;
+                pState = "Running";
             else if (pQuest->QEnabled())
-                pState = str_Enabled_but_not_running_or_waiting;
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Quest_state);
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Enabled_s_s, pQuest->QEnabled() ? str_Yes : str_No, pQuest->QDormant() ? str_Dormant : str_empty);
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_State_s, pState);
+                pState = "Enabled (but not running or waiting)";
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("--- Quest state -----------------------------");
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Enabled?\t\t\t%s%s", pQuest->QEnabled() ? "Yes" : "No", pQuest->QDormant() ? " (Dormant)" : "");
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("State:\t\t\t%s", pState);
             ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            pLog->PrintLine(str_Current_stage_u, pQuest->GetCurrentStage());
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Priority_u, pQuest->ucPriority);
+            pLog->PrintLine("Current stage:\t%u", pQuest->GetCurrentStage());
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Priority:\t\t%u", pQuest->ucPriority);
         }
     }
     return true;
@@ -1300,11 +1286,6 @@ __forceinline ConsoleLog *GetLog() { return BSTSingletonSDMBase_pinstanceS_Conso
 
 extern TESObjectREFR *pPlayer_2;
 extern ObjectHandle Console_hPickRef;
-extern const char str_PlaceFurnitureTest_the_default_Furniture[];
-extern const char str_Furniture_Tester_cannot_use_s_08x_becaus[];
-extern const char str_The_NPC_s_08x_was_created_as_a_ref_s_08x[];
-extern const char str_Please_select_or_PRID_the_furniture_ref[];
-extern const char str_PlaceFurnitureTest_the_parameter_s_08x_s[];
 
 extern bool Script_ParseParameters(const SCRIPT_PARAMETER *arg0, const char *arg1,
                           unsigned &arg2, TESObjectREFR *arg3,
@@ -1341,7 +1322,7 @@ bool Script::PlaceFurnTestFunction(const SCRIPT_PARAMETER *apParameters,
   if (!pitem) {
     pitem = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().object;
     if (!pitem) {
-      GetLog()->PrintLine(str_PlaceFurnitureTest_the_default_Furniture);
+      GetLog()->PrintLine("PlaceFurnitureTest: the default 'Furniture Test NPC' is unset.  Please specify an NPC.");
       return true;
     }
   }
@@ -1366,7 +1347,7 @@ bool Script::PlaceFurnTestFunction(const SCRIPT_PARAMETER *apParameters,
               else {
                 unsigned formID = sptarget.ptr->GetFormID();
                 ConsoleLog *log = GetLog();
-                log->PrintLine(str_Furniture_Tester_cannot_use_s_08x_becaus, sptarget.ptr->Name(), formID);
+                log->PrintLine("Furniture Tester cannot use %s (%08x) because they cannot own it. Use ClearOwnership on it first", sptarget.ptr->Name(), formID);
               }
             }
             afReturnValue = 1.0f;
@@ -1375,7 +1356,7 @@ bool Script::PlaceFurnTestFunction(const SCRIPT_PARAMETER *apParameters,
               unsigned itemID = pitem->GetFormID();
               unsigned placedID = spplacedref.ptr->GetFormID();
               ConsoleLog *log = GetLog();
-              log->PrintLine(str_The_NPC_s_08x_was_created_as_a_ref_s_08x, pitem->Name(), itemID,
+              log->PrintLine("The NPC %s (%08x) was created as a ref %s (%08x) that was not an actor.", pitem->Name(), itemID,
                              spplacedref.ptr->Name(), placedID);
             }
           }
@@ -1396,14 +1377,14 @@ bool Script::PlaceFurnTestFunction(const SCRIPT_PARAMETER *apParameters,
         }
       }
     } else {
-      GetLog()->PrintLine(str_Please_select_or_PRID_the_furniture_ref);
+      GetLog()->PrintLine("Please select or 'PRID' the furniture ref that you wish to test.");
     }
     return true;
   }
   {
     unsigned formID = pitem->GetFormID();
     ConsoleLog *log = GetLog();
-    log->PrintLine(str_PlaceFurnitureTest_the_parameter_s_08x_s, pitem->Name(), formID);
+    log->PrintLine("PlaceFurnitureTest: the parameter %s (%08x) should either have been an NPC, or left blank (to use the default NPC).", pitem->Name(), formID);
   }
   return true;
 }
@@ -2229,7 +2210,6 @@ bool Script_ShowMenu(void* apParameters,void* apCompiledParams,void* apRefObject
 
 // @f4 0x14052a300  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:18827
 namespace ns_Script_DumpInputEnableLayers {
-extern const char str_Force_enabled_controls[], str_NONE[], str_Layer_disabled_controls[];
 
 struct DiagnosticRecord {
     uint32_t id;
@@ -2286,7 +2266,6 @@ const char* BSFixedString_QString(const BSFixedString*) throw();
 extern int (*imp_strcat_s)(char*, size_t, const char*);
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
-extern const char str_empty_24[], str_empty_25[];
 
 bool Script_DumpInputEnableLayers(const void*, const char*, void*, void*, void*, void*, double*, uint32_t*) {
     uint32_t uiforceEnabledInputUserFlags;
@@ -2294,7 +2273,7 @@ bool Script_DumpInputEnableLayers(const void*, const char*, void*, void*, void*,
     ChunkQueue kactiveLayers;
     BSInputEnableManager_GetAllActiveDisables(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &kactiveLayers, &uiforceEnabledInputUserFlags, &uiforceEnabledOtherFlags);
 
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Force_enabled_controls);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Force-enabled controls:");
     DiagnosticNames kconvertedFlags;
     BSInputEnableManager_UserEventFlagsToStrings(uiforceEnabledInputUserFlags, true, &kconvertedFlags);
     BSInputEnableManager_OtherEventFlagsToStrings(uiforceEnabledOtherFlags, true, &kconvertedFlags);
@@ -2302,7 +2281,7 @@ bool Script_DumpInputEnableLayers(const void*, const char*, void*, void*, void*,
     char output[256];
     output[0] = 0;
     memset(output + 1, 0, sizeof(output) - 1);
-    FormatTextBuffer(output, sizeof(output), str_empty_25);
+    FormatTextBuffer(output, sizeof(output), "\t");
 
     uint32_t remaining = kconvertedFlags.count;
     if (remaining) {
@@ -2313,7 +2292,7 @@ bool Script_DumpInputEnableLayers(const void*, const char*, void*, void*, void*,
         do {
             --remaining;
             if (!first)
-                imp_strcat_s(output, sizeof(output), str_empty_24);
+                imp_strcat_s(output, sizeof(output), ", ");
             imp_strcat_s(output, sizeof(output), BSFixedString_QString(name));
             ++name;
             first = false;
@@ -2326,10 +2305,10 @@ bool Script_DumpInputEnableLayers(const void*, const char*, void*, void*, void*,
             }
         } while (remaining);
     } else {
-        imp_strcat_s(output, sizeof(output), str_NONE);
+        imp_strcat_s(output, sizeof(output), "NONE");
     }
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, output);
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Layer_disabled_controls);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Layer-disabled controls:");
     if (kactiveLayers.count > 0) {
         DiagnosticNames* scratchNames = &kconvertedFlags;
         BSTObjectArena_ForEach_BSInputEnableManager(&kactiveLayers, &scratchNames);
@@ -2408,7 +2387,6 @@ public:
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;      // guard of the shared empty string
 extern BSFixedString BSFixedString_QEmptyString_empty;     // the shared empty string
-extern const char str_empty[];      // ""
 void atexit_BSFixedString_QEmptyString_empty();                   // destroys the shared empty string at exit
 
 // The shared empty string, made on first use.
@@ -2417,7 +2395,7 @@ inline const BSFixedString& QEmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -3344,7 +3322,6 @@ extern bool PrintPapyrusVariableToConsole(void* arg1, ObjectTypeInfo** arg2, uin
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void* atexit_BSFixedString_QEmptyString_empty;
 
 extern void BSFixedString_ctor_char(BSFixedString* str, const char* text);
@@ -3466,7 +3443,7 @@ ForEachResult TESScriptFunctions_Console_lambda_821bd9e7_operator_call(Context* 
 
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
         BSFixedString_ctor_2(&kpropTypeInfo.unk38, &BSFixedString_QEmptyString_empty);
@@ -3538,7 +3515,6 @@ extern bool PrintPapyrusVariableToConsole(void* arg1, ObjectTypeInfo** arg2, uin
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void* atexit_BSFixedString_QEmptyString_empty;
 
 extern void BSFixedString_ctor_char(BSFixedString* str, const char* text);
@@ -3660,7 +3636,7 @@ ForEachResult TESScriptFunctions_Console_lambda_bb6ebe36_operator_call(Context* 
 
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
         BSFixedString_ctor_2(&kpropTypeInfo.unk38, &BSFixedString_QEmptyString_empty);
@@ -3732,7 +3708,6 @@ extern bool PrintPapyrusVariableToConsole(void* arg1, ObjectTypeInfo** arg2, uin
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void* atexit_BSFixedString_QEmptyString_empty;
 
 extern void BSFixedString_ctor_char(BSFixedString* str, const char* text);
@@ -3854,7 +3829,7 @@ ForEachResult TESScriptFunctions_Console_lambda_e531ef80_operator_call(Context* 
 
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
         BSFixedString_ctor_2(&kpropTypeInfo.unk38, &BSFixedString_QEmptyString_empty);
@@ -3926,7 +3901,6 @@ extern bool PrintPapyrusVariableToConsole(void* arg1, ObjectTypeInfo** arg2, uin
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void* atexit_BSFixedString_QEmptyString_empty;
 
 extern void BSFixedString_ctor_char(BSFixedString* str, const char* text);
@@ -4048,7 +4022,7 @@ ForEachResult TESScriptFunctions_Console_lambda_1b052bf3_operator_call(Context* 
 
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
         BSFixedString_ctor_2(&kpropTypeInfo.unk38, &BSFixedString_QEmptyString_empty);
@@ -4120,7 +4094,6 @@ extern bool PrintPapyrusVariableToConsole(void* arg1, ObjectTypeInfo** arg2, uin
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void* atexit_BSFixedString_QEmptyString_empty;
 
 extern void BSFixedString_ctor_char(BSFixedString* str, const char* text);
@@ -4242,7 +4215,7 @@ ForEachResult TESScriptFunctions_Console_lambda_796055a1_operator_call(Context* 
 
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
         BSFixedString_ctor_2(&kpropTypeInfo.unk38, &BSFixedString_QEmptyString_empty);

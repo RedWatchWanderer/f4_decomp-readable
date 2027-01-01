@@ -162,7 +162,6 @@ namespace ns_BSPlatform_BSBNetAccountInfo_Clear {
 // src: PC_PDB_2019 0x14256bea0
 // void BSPlatform::BSBNetAccountInfo::Clear() (BSPlatform/BSBNetAccountInfo.cpp): empties the account details.
 
-extern const char str_empty[];   // ""
 
 // src: PC_PDB_2019 (DynamicMemoryManagementPol<T,N>)
 template <class T, int N>
@@ -212,8 +211,8 @@ public:
 
 void BSBNetAccountInfo::Clear()
 {
-    sEmailAddress.Set(str_empty);
-    sUsername.Set(str_empty);
+    sEmailAddress.Set("");
+    sUsername.Set("");
     bNewsOptIn = false;
     bCoppaCompliant = false;
     AcceptedLegalDocuments.Clear(true);

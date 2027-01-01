@@ -307,7 +307,6 @@ void TESImageSpace::MakeDefaultExterior()
 namespace ns_TESImageSpace_GetImagespaceLUTTexture {
 // src: PC_PDB_2019 0x140399c70 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t str_empty[];
 extern uint8_t str_Textures[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
@@ -338,7 +337,7 @@ uint8_t* TESImageSpace_GetImagespaceLUTTexture(uint8_t* self, uint8_t* a1)
         string = BSFixedString_QString((self + 0x80));
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(((uint8_t*)strfilename), string);
         t2 = *(uint64_t*)(strfilename);
-        BSFixedString_ctor_char(a1, (uint8_t*)((t2 != (uint64_t)0) ? t2 : (uint64_t)str_empty));
+        BSFixedString_ctor_char(a1, (uint8_t*)((t2 != (uint64_t)0) ? t2 : (uint64_t)""));
         if ((t2 != (uint64_t)0)) {
             if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);

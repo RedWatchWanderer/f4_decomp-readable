@@ -4943,7 +4943,6 @@ namespace ns_ScaleformFile_FileData_QEmptyFileData {
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern int ScaleformFile_FileData_QEmptyFileData_instance;
 extern int ScaleformFile_FileData_QEmptyFileData_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned char instance_TextName_pData[];
 void BSFixedString_ctor_char(void*, void*);
@@ -4960,7 +4959,7 @@ void* ScaleformFile_FileData_QEmptyFileData()
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
         ScaleformFile_FileData_QEmptyFileData_instance = 0;

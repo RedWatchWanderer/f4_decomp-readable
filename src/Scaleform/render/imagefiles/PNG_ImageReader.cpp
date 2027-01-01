@@ -915,7 +915,6 @@ void Scaleform_Render_PNG_png_read_data(StreamReader* png_ptr, void* data, size_
 namespace ns_Scaleform_Render_PNG_png_write_data {
 // src: PC_PDB_2019 0x142422770
 
-extern const char str_Write_Error[];
 void* png_get_io_ptr(void* self);
 __declspec(noreturn) void png_error(void* self, const char* message);
 
@@ -926,7 +925,7 @@ void Scaleform_Render_PNG_png_write_data(void* png_ptr, const void* data, size_t
     void** vtbl = *(void***)stream;
     int written = ((int (*)(void*, const void*, int))vtbl[9])(stream, data, (int)length);
     if (written < 0 || (size_t)(long long)written != length) {
-        png_error(png_ptr, str_Write_Error);
+        png_error(png_ptr, "Write Error.");
     }
 }
 }   // namespace ns_Scaleform_Render_PNG_png_write_data

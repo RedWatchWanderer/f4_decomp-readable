@@ -428,8 +428,6 @@ class hkDebugDisplayHandler
 };
 
 // Report strings of hkServerDebugDisplayHandler.cpp, not in the shared map: the message text and the file name (HK_CURRENT_FILE).
-extern "C" const char str_Unable_to_build_some_display_geometry_da[];
-extern "C" const char str_hkServerDebugDisplayHandler_cpp[];
 
 // Havok 2014.1 hkServerDebugDisplayHandler.h
 class hkServerDebugDisplayHandler : public hkReferencedObject, public hkProcess, public hkDebugDisplayHandler
@@ -508,8 +506,8 @@ void hkServerDebugDisplayHandler::buildAndSendGeometries()
 				{
 					char reportBuf[512];
 					hkErrStream ostr( reportBuf, sizeof(reportBuf) );
-					ostr << str_Unable_to_build_some_display_geometry_da;
-					hkError::messageReport( -1, reportBuf, str_hkServerDebugDisplayHandler_cpp, 925 );
+					ostr << "Unable to build some display geometry data";
+					hkError::messageReport( -1, reportBuf, "hkServerDebugDisplayHandler.cpp", 925 );
 				}
 				displayGeometries.removeAt( j );
 			}

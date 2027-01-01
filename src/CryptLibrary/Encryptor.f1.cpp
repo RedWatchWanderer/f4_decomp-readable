@@ -4,7 +4,6 @@
 
 // @f4 0x142699360
 extern uint8_t aes_desc;
-extern uint8_t str_aes;
 
 extern "C" void register_cipher(void* data);
 extern "C" int find_cipher(void* data);
@@ -20,7 +19,7 @@ int CryptLibrary_Encryptor_Decrypt(void* arg1, uint64_t arg2, void* arg3, uint64
 
     register_cipher(&aes_desc);
 
-    if (ctr_start_2(find_cipher(&str_aes), arg5, arg3, (int)arg4, 0, 0x1000, buffer) != 0)
+    if (ctr_start_2(find_cipher("aes"), arg5, arg3, (int)arg4, 0, 0x1000, buffer) != 0)
         return 2;
 
     if (ctr_decrypt(arg1, arg1, (uint32_t)arg2, buffer) != 0)

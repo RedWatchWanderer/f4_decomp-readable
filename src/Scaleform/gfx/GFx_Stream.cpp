@@ -687,7 +687,6 @@ bool Stream::IsVerboseParseShape() const
 
 // @f4 0x1422fa340  Scaleform/gfx/GFx_Stream.cpp:473
 namespace ns_Scaleform_GFx_Stream_OpenTag_TagInfo {
-extern const char str_Tag_type_d_Tag_length_d_offset_d[];
 namespace Scaleform {
 namespace GFx {
 
@@ -776,7 +775,7 @@ TagType Stream::OpenTag(TagInfo* pTagInfo)
     pTagInfo->TagLength = tagLength;
     pTagInfo->TagDataOffset = Tell();
     if (ParseFlags & 1) {
-        LogParse(str_Tag_type_d_Tag_length_d_offset_d, tagType, tagLength, tagOffset);
+        LogParse("---------------Tag type = %d, Tag length = %d, offset = %d\n", tagType, tagLength, tagOffset);
     }
     TagStack[TagStackEntryCount++] = Tell() + tagLength;
     return tagType;
@@ -797,7 +796,6 @@ public:
     void LogParse(const char* pfmt, ...) const throw();
 };
 
-extern const char str_Tag_type_d_Tag_length_d[];
 
 class Stream : public LogBase<Stream> {
     bool PopulateBuffer(int size) throw();
@@ -851,7 +849,7 @@ int Stream::OpenTag() {
     }
 
     if (LogFlags & 1) {
-        LogParse(str_Tag_type_d_Tag_length_d, tagType, tagLength);
+        LogParse("---------------Tag type = %d, Tag length = %d\n", tagType, tagLength);
     }
 
     int endPos = static_cast<int>(FilePos - DataSize + Pos) + tagLength;

@@ -35,8 +35,6 @@ public:
 
 // src: Havok (class name)
 
-extern const char str_C[];  // "{"
-extern const char str_empty_32[];  // "}"
 
 // src: Havok (class name)
 class hkDataWorld {
@@ -73,9 +71,9 @@ void hkDataWorld::addClassMemberTypeExpression(hkDataClass& klass, const char* n
     if (className) {
         hkStringBuf work;
         work.append(expr);
-        work.append(str_C);
+        work.append("C");
         work.append(className);
-        work.append(str_empty_32);
+        work.append(";");
         type = typeManager.parseTypeExpression(work.cString());
     } else {
         type = typeManager.parseTypeExpression(expr);

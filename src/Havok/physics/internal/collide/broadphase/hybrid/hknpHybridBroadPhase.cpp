@@ -1170,7 +1170,6 @@ namespace ns_hknpShapeQueryInterface_castRay_hknpCollisionQueryContext {
 // src: PC_PDB_2019 0x14179afd0
 
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern "C" const char str_Et[];
 
 struct hkMonitorStreamCommand
 {
@@ -1287,7 +1286,7 @@ void hknpShapeQueryInterface::castRay(
 	timer_begin(_timerStreamPtr56, "TtCastRay");
 	hknpShapeQueryInterface_setEOT(query.m_ray.getFraction(), &c->m_earlyOutThreshold);
 	targetShape.castRayImpl(queryContext, query, targetShapeFilterData, targetShapeInfo, c);
-	timer_begin(_timerStreamPtr56, str_Et);
+	timer_begin(_timerStreamPtr56, "Et");
 }
 }   // namespace ns_hknpShapeQueryInterface_castRay_hknpCollisionQueryContext
 
@@ -1295,7 +1294,6 @@ void hknpShapeQueryInterface::castRay(
 namespace ns_hknpShapeQueryInterface_castShape_hknpShapeQueryInfo {
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct TimerRecord
 {
     const char *name;
@@ -1398,7 +1396,7 @@ void hknpShapeQueryInterface::castShape(hknpCollisionQueryContext *queryContext,
     queryToTarget._setMulInverseMul(*targetShapeInfo.m_shapeToWorld, *queryShapeInfo.m_shapeToWorld);
     hknpCollisionQueryDispatcherBase_castShape(queryContext->m_dispatcher, queryContext, query, queryShapeInfoWithFullTransform, &targetShape,
                   targetShapeFilterData, targetShapeInfo, queryToTarget, false, collector, startCollector);
-    _timerStreamPtr129->timer(str_Et);
+    _timerStreamPtr129->timer("Et");
 }
 }   // namespace ns_hknpShapeQueryInterface_castShape_hknpShapeQueryInfo
 

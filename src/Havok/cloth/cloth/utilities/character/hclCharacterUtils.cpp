@@ -330,7 +330,6 @@ struct ErrorContext {
     char message[0x200];
 };
 
-extern char str_Did_not_set_the_previous_transfer_motion[];
 
 FlagResult* hclSimClothInstance_getSimulationInfo(hclSimClothInstance* target);
 void hkErrStream_ctor(ErrorContext* context, char* message, uint32_t capacity);
@@ -347,7 +346,7 @@ void hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf(hclSimC
 
     ErrorContext ostr;
     hkErrStream_ctor(&ostr, ostr.message, 0x200);
-    hkOstream_operator_shl_char_2(&ostr, str_Did_not_set_the_previous_transfer_motion);
+    hkOstream_operator_shl_char_2(&ostr, "Did not set the previous transfer motion transform as it is not enabled.");
     hkError_messageWarning(0x763ab3b, ostr.message, "Utilities\\Character\\hclCharacterUtils.cpp", 0x122);
     hkErrStream_dtor(&ostr);
 }
@@ -365,7 +364,6 @@ hkOstream* hkOstream_operator_shl_char_2(hkOstream* stream, const char* text) th
 void hkError_messageWarning(uint32_t id, const char* message, const char* file, int line) throw();
 void hkErrStream_dtor(hkOstream* stream) throw();
 
-extern const char str_Did_not_set_the_previous_transfer_motion[];
 
 struct Info
 {
@@ -417,7 +415,7 @@ void hclClothInstance::hclCharacterUtils_resetPreviousTransferMotionTransform_hc
         char assertBuf[0x200];
         hkOstream ostr;
         hkErrStream_ctor(&ostr, assertBuf, 0x200);
-        hkOstream_operator_shl_char_2(&ostr, str_Did_not_set_the_previous_transfer_motion);
+        hkOstream_operator_shl_char_2(&ostr, "Did not set the previous transfer motion transform as it is not enabled.");
         hkError_messageWarning(0x763ab3b, assertBuf, "Utilities\\Character\\hclCharacterUtils.cpp", 0x134);
         hkErrStream_dtor(&ostr);
     }

@@ -4233,7 +4233,6 @@ struct EditorKit
     virtual void* GetCompositionString();
 };
 
-extern unsigned char str_empty_69[];
 void Scaleform_RefCountImpl_AddRef(void*);
 void Scaleform_RefCountImpl_Release(void*);
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(TextField*);
@@ -4248,7 +4247,7 @@ void TextField::ClearCompositionString()
         if (result != 0)
         {
             Scaleform_RefCountImpl_AddRef(result);
-            Scaleform_GFx_Text_CompositionString_SetText(result, str_empty_69, -1);
+            Scaleform_GFx_Text_CompositionString_SetText(result, L"", -1);
         }
         void* result4 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(this);
         Scaleform_Render_TreeText_NotifyLayoutChanged(result4);
@@ -4375,7 +4374,6 @@ void* TextField::ClearRestrict()
 namespace ns_Scaleform_GFx_TextField_CommitCompositionString {
 namespace Scaleform {
 size_t SFwcslen(const wchar_t* text);
-extern "C" const wchar_t str_empty_69[];
 
 class RefCountVImpl {
 public:
@@ -4523,7 +4521,7 @@ void TextField::CommitCompositionString(const wchar_t* pstr, size_t len)
                 if (pDocument->pEditorKit->OnChar(pstr[i]))
                     ++documentLength;
             }
-            composition->SetText(str_empty_69);
+            composition->SetText(L"");
             composition->SetPosition(pDocument->pEditorKit->GetCursorPos());
             if (HasAvmObj())
                 GetAvmObj()->ToAvmTextFieldBase()->NotifyCompositionChanged();
@@ -4556,7 +4554,6 @@ struct DocView
     void* pEditorKit; // +0xd8
 };
 
-extern unsigned char str_empty_69[];
 void Scaleform_RefCountImpl_AddRef(void*);
 void Scaleform_RefCountImpl_Release(void*);
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(TextField*);
@@ -4575,7 +4572,7 @@ void TextField::CreateCompositionString()
         {
             Scaleform_RefCountImpl_AddRef(result);
         }
-        Scaleform_GFx_Text_CompositionString_SetText(result, str_empty_69, -1);
+        Scaleform_GFx_Text_CompositionString_SetText(result, L"", -1);
         void* result4 = Scaleform_GFx_Text_EditorKit_GetCursorPos(me0->pEditorKit);
         Scaleform_GFx_Text_CompositionString_SetPosition(result, result4);
         void* result6 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(this);

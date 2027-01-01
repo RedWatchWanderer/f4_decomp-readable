@@ -2221,8 +2221,6 @@ void hkgpMesh::appendFromConvexHull(const hkgpConvexHull* hull)
 
 // @f4 0x14194d4c0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:2373
 namespace ns_hkgpMesh_removeButterflies {
-extern const char str_Butterflies_found[];  // "Butterflies found: "
-extern const char str_GeometryProcessing_Mesh_hkgpMesh_cpp[];  // source file name for the report
 
 namespace hkgpTopology
 {
@@ -2394,8 +2392,8 @@ int hkgpMesh::removeButterflies(int tag)
     {
         char reportBuf[512];
         hkErrStream ostr(reportBuf, sizeof(reportBuf));
-        ostr << str_Butterflies_found << numButterflies;
-        hkError::messageReport(-1, reportBuf, str_GeometryProcessing_Mesh_hkgpMesh_cpp, 2411);
+        ostr << "Butterflies found: " << numButterflies;
+        hkError::messageReport(-1, reportBuf, "GeometryProcessing\\Mesh\\hkgpMesh.cpp", 2411);
     }
     return numButterflies;
 }

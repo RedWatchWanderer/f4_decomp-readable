@@ -226,7 +226,6 @@ void BSClothExtraData::Teleport(const hkQsTransformf& transform)
 // @f4 0x141da6eb0  bshavok/BSClothExtraData.cpp:254
 namespace ns_BSClothExtraData_TeleportToMatchBoneTransform {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
 public:
     struct Command {
@@ -441,7 +440,7 @@ void BSClothExtraData::TeleportToMatchBoneTransform(const BSFixedString &arBoneN
     }
     {
         hkMonitorStream &mStream = hkMonitorStream::getInstance();
-        hkTimerIntern(mStream, str_Et);
+        hkTimerIntern(mStream, "Et");
     }
 }
 }   // namespace ns_BSClothExtraData_TeleportToMatchBoneTransform

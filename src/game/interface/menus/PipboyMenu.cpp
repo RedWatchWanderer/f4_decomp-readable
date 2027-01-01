@@ -1300,7 +1300,6 @@ struct PipboyMenuView {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_PipboyManager;               // PipboyManager* pinstanceS
 extern "C" BSFixedString strExamineMenuDisable;       // BSFixedString strExamineMenuDisable
 extern "C" unsigned int S20_PipboyMenu;        // init guard
-extern "C" char str_ExamineMenuDisable[];              // "ExamineMenuDisable"
 extern "C" void atexit_PipboyMenu_ProcessEvent_strExamineMenuDisable();              // exit-time destructor
 
 BSEventNotifyControl PipboyMenu::ProcessEvent(MenuOpenCloseEvent const& arEvent, BSTEventSource<MenuOpenCloseEvent>* /*formal*/) {
@@ -1335,7 +1334,7 @@ BSEventNotifyControl PipboyMenu::ProcessEvent(MenuOpenCloseEvent const& arEvent,
 
     if (!(S20_PipboyMenu & 1)) {
         S20_PipboyMenu |= 1;
-        BSFixedString_ctor_char(&strExamineMenuDisable, str_ExamineMenuDisable);
+        BSFixedString_ctor_char(&strExamineMenuDisable, "ExamineMenuDisable");
         atexit(&atexit_PipboyMenu_ProcessEvent_strExamineMenuDisable);
     }
 

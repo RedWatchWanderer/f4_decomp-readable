@@ -206,7 +206,6 @@ struct StringFileTable {
 extern StringFileTable DLInfoMap_at_8;
 extern const char* pDLStringsFileExtC;
 extern bool bKeepDLStringBlocksLoaded_uValue_str;
-extern const char str_empty[1];
 
 template<class T> __forceinline T Id(T v) { return v; }
 __forceinline StringFileInfo* CreateAt(void* pMemory, const BSFixedString& arName) {
@@ -226,7 +225,7 @@ BGSLocalizedStrings::ScrapStringBuffer BGSLocalizedStringDL::ResolveID(const TES
     BGSLocalizedStrings::ScrapStringBuffer kResult;
     if (!uiID) {
         BGSLocalizedStrings::ScrapStringBuffer kEmpty(1);
-        strcpy_s(kEmpty.GetString(), 1, str_empty);
+        strcpy_s(kEmpty.GetString(), 1, "");
         kResult = static_cast<BGSLocalizedStrings::ScrapStringBuffer&&>(kEmpty);
     } else {
         BSFixedString filename(arFile.m_Filename);
@@ -479,7 +478,6 @@ public:
 extern FileMgrMap ILInfoMap_at_8;
 extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;      // guard bits of the shared empty string below
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;   // the shared empty string
-extern const char str_empty[];      // ""
 void __cdecl atexit_BSFixedStringCS_QEmptyString_empty();           // destroys BSFixedStringCS_QEmptyString_empty at exit
 extern void* pILStringsFileExtC;
 extern bool bKeepILStringBlocksLoaded_uValue_str;
@@ -499,7 +497,7 @@ void BGSLocalizedStringIL::ResolveID(const TESFile& arFile, unsigned int auiID)
         if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1))
         {
             BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-            new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
+            new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS("");
             atexit(atexit_BSFixedStringCS_QEmptyString_empty);
         }
         BSFixedStringCS::operator=(BSFixedStringCS_QEmptyString_empty);
@@ -738,13 +736,11 @@ ErrorCode GetOrCreateStream(const char *, BSTSmartPointer<Stream, BSTSmartPointe
                             Location *);
 }
 
-extern const char str_s_s_s_s[];
 extern int BSsprintf(char *, size_t, const char *, ...);
 extern const char *sLanguage_uValue_str, *pStringsFileDirPathC;
 extern __declspec(thread) unsigned etMemContextS;
-extern const char str_empty[];
 inline const BSFixedString &BSShaderDataEmptyPath() {
-    static BSFixedString empty(str_empty);
+    static BSFixedString empty("");
     return empty;
 }
 class BSFixedStringCS {
@@ -871,7 +867,7 @@ PersistentStringInfo::PersistentStringInfo(const char *apFilename, const char *a
         stem[length] = 0;
         stemName = stem;
     }
-    BSsprintf(stringsFilePath, sizeof(stringsFilePath), str_s_s_s_s, pStringsFileDirPathC, stemName, language, apStringsFileExt);
+    BSsprintf(stringsFilePath, sizeof(stringsFilePath), "%s/%s_%s%s", pStringsFileDirPathC, stemName, language, apStringsFileExt);
     fileName << stringsFilePath;
     unsigned uinumEntries = 0, uistringBlockSize = 0;
     size_t ui64read = 0;
@@ -904,9 +900,7 @@ PersistentStringInfo::PersistentStringInfo(const char *apFilename, const char *a
 
 // @f4 0x1401b79d0  shared/misc/BGSLocalizedString.cpp:1555
 namespace ns_StringFileInfo_ResolveID_BGSLocalizedString {
-extern const char str_empty[];
 extern const char pTagPrefixC[];
-extern const char str_s_08X_c_s[];
 extern const char* pEmptyString;
 extern bool bReconstructIDTags_uValue_str;
 extern "C" __declspec(thread) int etMemContextS;
@@ -1023,7 +1017,7 @@ ScrapStringBuffer StringFileInfo::ResolveID(unsigned auiID)
     AllocationTagScope allocationTag(97);
     ScrapStringBuffer result;
     if (!auiID) {
-        result = ScrapStringBuffer(1, str_empty);
+        result = ScrapStringBuffer(1, "");
     } else {
         unsigned end = uiNumEntries;
         int index = -1;
@@ -1054,12 +1048,12 @@ ScrapStringBuffer StringFileInfo::ResolveID(unsigned auiID)
                 if (size > 1) {
                     if (reconstructTags) {
                         result = ScrapStringBuffer(size);
-                        BSsprintf(result.Buffer.pPtr, size, str_s_08X_c_s, pTagPrefixC, auiID, '>', text);
+                        BSsprintf(result.Buffer.pPtr, size, "%s%08X%c%s", pTagPrefixC, auiID, '>', text);
                     } else {
                         result = ScrapStringBuffer(size, text);
                     }
                 } else {
-                    result = ScrapStringBuffer(1, str_empty);
+                    result = ScrapStringBuffer(1, "");
                 }
             } else {
                 unsigned uistrSize = 0;
@@ -1083,7 +1077,7 @@ ScrapStringBuffer StringFileInfo::ResolveID(unsigned auiID)
                     result = ScrapStringBuffer(uistrSize);
                     char* text = result.Buffer.pPtr;
                     if (bReconstructIDTags_uValue_str) {
-                        BSsprintf(text, uistrSize, str_s_08X_c_s, pTagPrefixC, auiID, '>', str_empty);
+                        BSsprintf(text, uistrSize, "%s%08X%c%s", pTagPrefixC, auiID, '>', "");
                         text += 13;
                         uistrSize -= 13;
                     }
@@ -1095,7 +1089,7 @@ ScrapStringBuffer StringFileInfo::ResolveID(unsigned auiID)
                                   ui64read == size;
                     }
                 } else {
-                    result = ScrapStringBuffer(1, str_empty);
+                    result = ScrapStringBuffer(1, "");
                 }
                 if (!success)
                     result = ErrorScrapString();
@@ -1223,7 +1217,6 @@ struct MemoryContextScope
 // names), the missing-string text and the tagify switch (no map names).
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;
-extern const char str_empty[];
 void atexit_BSFixedStringCS_QEmptyString_empty();
 extern BSFixedStringCS ErrorStringC;
 extern const char* pEmptyString;
@@ -1239,7 +1232,7 @@ void StringFileInfo::ResolveID(unsigned int auiID, BSFixedStringCS& arString)
         if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1))
         {
             BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-            new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
+            new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS("");
             atexit(atexit_BSFixedStringCS_QEmptyString_empty);
         }
         arString = BSFixedStringCS_QEmptyString_empty;

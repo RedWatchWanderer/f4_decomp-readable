@@ -9,8 +9,6 @@
 #include <stdint.h>
 
 // @f4 0x1426b9ec0
-extern unsigned char str_token[];
-extern unsigned char str_client_id[];
 extern unsigned char str_login_token_login[];
 extern unsigned char bnet_SessionResumeRequest_vftable[];
 void bnet_impl_JsonBuilder_AddKeyValue_char(__int64, __int64, __int64);
@@ -37,13 +35,13 @@ C_1426b9ec0::C_1426b9ec0(__int64 value, __int64 value2)
     __int64 value3 = self + 136664;
     bnet_impl_JsonBuilder_ObjectBegin(value3);
     __int64 value4 = self + 136664;
-    bnet_impl_JsonBuilder_AddKeyValue_char(value4, (__int64)str_token, value);
+    bnet_impl_JsonBuilder_AddKeyValue_char(value4, (__int64)"token", value);
     __int64 ptr = bnet_GlobalInfo_GetProduct(value2);
     __int64 ptr2 = ptr + 504;
     if (ptr2 != 0) {
         if (*(unsigned char*)ptr2 != 0) {
             value5 = self + 136664;
-            bnet_impl_JsonBuilder_AddKeyValue_char(value5, (__int64)str_client_id, ptr2);
+            bnet_impl_JsonBuilder_AddKeyValue_char(value5, (__int64)"client_id", ptr2);
         }
     }
     __int64 value6 = self + 136664;

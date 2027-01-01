@@ -1248,7 +1248,6 @@ struct RefPtr {
 };
 extern int BSsprintf(char *apDest, unsigned __int64 auiSize, char const *apFormat, ...);
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const unsigned &aHandle, TESObjectREFR *&spSmartPointerOut);
-extern const char str_Current_Number_of_Actors_u_u_Needed_to_U[];
 template <class T> struct SceneArray : BSTArrayHeapAllocator, BSTArrayBase {
   T *entries() const { return static_cast<T *>(data); }
   T *begin() const {
@@ -1288,7 +1287,7 @@ public:
 void BGSSynchronizedAnimationInstance::PrintDebugText(IDebugText &arText) const {
   if (CurSceneCharactersA.size) {
     char pdebugTxtA[260];
-    BSsprintf(pdebugTxtA, 260, str_Current_Number_of_Actors_u_u_Needed_to_U, uiCurrentNumCharactersInScene,
+    BSsprintf(pdebugTxtA, 260, "Current Number of Actors %u ( %u Needed to Update )", uiCurrentNumCharactersInScene,
               uiNumCharactersInScene);
     arText.Print(0, 1, pdebugTxtA);
     arText.Print(0, 1, "Sync Actor Info:");

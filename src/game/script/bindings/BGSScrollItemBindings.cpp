@@ -1322,7 +1322,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSScrollItemBindings()
 
 // @f4 0x142ad9a40  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSScrollItemBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSScrollItemBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1330,7 +1329,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSScrollItemBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSScrollItemBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSScrollItemBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSScrollItemBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSScrollItemBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSScrollItemBindings
@@ -1383,7 +1382,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSScrollItemBindings()
 
 // @f4 0x142ad9b00  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScrollItemBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSScrollItemBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1391,7 +1389,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScrollItemBinding
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScrollItemBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSScrollItemBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSScrollItemBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScrollItemBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScrollItemBindings

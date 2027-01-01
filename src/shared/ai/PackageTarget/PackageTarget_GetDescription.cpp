@@ -10,9 +10,7 @@
 #include "types/BGSKeyword.h"
 
 // The shared empty string handed out instead of a null pointer.
-extern const char str_empty[];
 // ": " separator before a keyword's editor ID.
-extern const char str_empty_29[];
 // The null reference handle's bits (BSUntypedPointerHandle<21,5>::hNull).
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 // Display names of PACKAGE_OBJECT_TYPE and PACK_INTERRUPT_TARGET.
@@ -41,7 +39,7 @@ public:
     {
         if (pString) MemoryManager::Instance().Deallocate(pString, false);
     }
-    const T* QString() const { return pString ? pString : str_empty; }
+    const T* QString() const { return pString ? pString : ""; }
     bool Set(const T* apString, size_t auiLength)
     {
         size_t uiSourceLength = apString ? strlen(apString) : 0;
@@ -397,10 +395,10 @@ void PackageTarget::GetDescription(BSStringT<char, -1, DynamicMemoryManagementPo
 		aString.SPrintF("%s%s", PackageObjectTypeNames[GetTargObjectType()], svalueText.QString());
 		break;
 	case PTT_LINKEDREF:
-		aString.SPrintF("Linked Reference%s%s", GetTargLinkedRefKeyword() ? str_empty_29 : str_empty, GetTargLinkedRefKeyword() ? GetTargLinkedRefKeyword()->GetFormEditorID() : str_empty);
+		aString.SPrintF("Linked Reference%s%s", GetTargLinkedRefKeyword() ? ": " : "", GetTargLinkedRefKeyword() ? GetTargLinkedRefKeyword()->GetFormEditorID() : "");
 		break;
 	case PTT_KEYWORD:
-		{ bool bhasKeyword = GetTargKeyword() != 0; aString.SPrintF("Keyword%s%s", bhasKeyword ? str_empty_29 : str_empty, bhasKeyword ? GetTargKeyword()->GetFormEditorID() : str_empty); }
+		{ bool bhasKeyword = GetTargKeyword() != 0; aString.SPrintF("Keyword%s%s", bhasKeyword ? ": " : "", bhasKeyword ? GetTargKeyword()->GetFormEditorID() : ""); }
 		break;
 	case PTT_REF_ALIAS:
 		{

@@ -856,8 +856,6 @@ unsigned __int64 Scaleform_GFx_MoviePreloadTask_GetMoiveDefImpl(const Record* re
 
 // @f4 0x142273190  Scaleform/gfx/GFx_PlayerTasks.cpp:25
 namespace ns_Scaleform_GFx_GetUrlStrGfx {
-extern char str_swf[];
-extern char str_gfx[];
 
 struct String
 {
@@ -887,12 +885,12 @@ void* Scaleform_GFx_GetUrlStrGfx(void* context, Holder* url)
     String* first = (String*)((uintptr_t)url->string & ~3ULL);
     if (StringLength(first) > 4)
     {
-        if (Scaleform_String_CompareNoCase_SF_String((const char*)first + 8 + StringLength(first), str_swf) == 0)
+        if (Scaleform_String_CompareNoCase_SF_String((const char*)first + 8 + StringLength(first), ".swf") == 0)
         {
             Scaleform_String_Clear(context);
             String* second = (String*)((uintptr_t)url->string & ~3ULL);
             Scaleform_String_AppendString_char(context, second->data, StringLength(second) - 4);
-            Scaleform_String_AppendString_char(context, str_gfx, -1);
+            Scaleform_String_AppendString_char(context, ".gfx", -1);
         }
     }
     return context;

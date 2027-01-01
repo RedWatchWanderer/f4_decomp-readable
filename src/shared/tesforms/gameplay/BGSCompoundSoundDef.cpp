@@ -862,7 +862,6 @@ uint32_t BGSCompoundSoundDef_lambda_39952a63_operator_call(uint64_t self, uint64
 // @f4 0x1402ce950  shared/tesforms/gameplay/BGSCompoundSoundDef.cpp:319
 namespace ns_BGSCompoundSoundDef_lambda_517a2518_operator_call {
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
-extern const unsigned char str_empty[];
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -963,7 +962,7 @@ __int64 BGSCompoundSoundDef_lambda_517a2518_operator_call(Descriptor* descriptor
         if (iface->DoAudibilityTest(*descriptor->volume)) {
             if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
                 BSFixedString_QEmptyString_local_static_guard |= 1;
-                BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, (const char*)str_empty);
+                BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
                 atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
             }
 

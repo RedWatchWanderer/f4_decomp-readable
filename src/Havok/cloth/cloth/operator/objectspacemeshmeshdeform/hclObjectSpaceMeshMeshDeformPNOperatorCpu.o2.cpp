@@ -153,7 +153,6 @@ void hclObjectSpaceMeshMeshDeformPNOperator::getBufferUsage(void* tracker)
 // @f4 0x141eb8990  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNOperatorCpu.cpp:45
 namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_executeCpu {
 extern "C" DWORD hkMonitorStream_m_instance;
-extern "C" const char str_Et[];
 
 struct TimerEntry
 {
@@ -304,6 +303,6 @@ void hclObjectSpaceMeshMeshDeformPNOperator::executeCpu(hclBuffer const& inputMe
         }
     }
 
-    timer_begin(tls, str_Et);
+    timer_begin(tls, "Et");
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_executeCpu

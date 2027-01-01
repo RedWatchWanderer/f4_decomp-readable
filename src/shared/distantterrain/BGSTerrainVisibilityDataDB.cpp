@@ -159,7 +159,6 @@ int BGSTerrainVisibilityDataDB_Request(const char* apNameText, void** arResult, 
 // @f4 0x1407cbf50  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:149
 namespace ns_BGSTerrainVisibilityDataDB_Demand {
 extern unsigned char BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData_address[];
-extern unsigned char str_vis[];
 extern __int64 BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
 __int64 BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(__int64, __int64, __int64);
 void BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(__int64, int);
@@ -208,7 +207,7 @@ __int64 BGSTerrainVisibilityDataDB_Demand(__int64 apNameText, __int64 arResult, 
         __int64 item36;
     } locals;
     __int64 result;
-    __int64 prepareName = BSResource_PrepareName((__int64)&locals.third, 260, apNameText, (__int64)str_vis);
+    __int64 prepareName = BSResource_PrepareName((__int64)&locals.third, 260, apNameText, (__int64)"vis\\");
     __int64 value4 = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
     __int64 value5 = (__int64)&locals;
     __int64 value6 = prepareName;

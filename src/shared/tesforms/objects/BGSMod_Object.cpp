@@ -1301,8 +1301,6 @@ void FilePathUtilities_SplitExt(const char* a_path, BSStaticStringT<260>* a_path
 int BSsprintf_char_uint64(char* a_buffer, unsigned int a_size, const char* a_format, ...);  // BSsprintf
 
 extern BSFixedString BGSMod_Attachment_HighResLODSuffix;  // BGSMod::Attachment::FirstPersonSuffix
-extern const char str_empty[];   // ""
-extern const char str_s_s_s[];   // "%s%s%s"
 
 namespace BGSMod
 {
@@ -1329,7 +1327,7 @@ char BGSMod::Attachment::Mod::BGSMod_Attachment_Mod_GetHighResLODModel(char* asB
         BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&filenameWithExtension, this->GetModel(), 0);
         FilePathUtilities_SplitExt(this->GetModel(), &pathWithoutExtension, &extension);
 
-        const char* pathPart = str_empty;
+        const char* pathPart = "";
         const char* extensionPart = pathPart;
         if (extension.pString != nullptr)
             extensionPart = extension.pString;
@@ -1338,7 +1336,7 @@ char BGSMod::Attachment::Mod::BGSMod_Attachment_Mod_GetHighResLODModel(char* asB
         if (pathWithoutExtension.pString != nullptr)
             pathPart = pathWithoutExtension.pString;
 
-        BSsprintf_char_uint64(asBuffer, auiBufferSize, str_s_s_s, pathPart, suffix, extensionPart);
+        BSsprintf_char_uint64(asBuffer, auiBufferSize, "%s%s%s", pathPart, suffix, extensionPart);
         return 1;
     }
     return 0;
@@ -1402,8 +1400,6 @@ void FilePathUtilities_SplitExt(const char* a_path, BSStaticStringT<260>* a_path
 int BSsprintf_char_uint64(char* a_buffer, unsigned int a_size, const char* a_format, ...);  // BSsprintf
 
 extern BSFixedString BGSMod_Attachment_FirstPersonSuffix;  // BGSMod::Attachment::FirstPersonSuffix
-extern const char str_empty[];   // ""
-extern const char str_s_s_s[];   // "%s%s%s"
 
 namespace BGSMod
 {
@@ -1430,7 +1426,7 @@ char BGSMod::Attachment::Mod::GetFirstPersonModel(char* asBuffer, unsigned int a
         BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&filenameWithExtension, this->GetModel(), 0);
         FilePathUtilities_SplitExt(this->GetModel(), &pathWithoutExtension, &extension);
 
-        const char* pathPart = str_empty;
+        const char* pathPart = "";
         const char* extensionPart = pathPart;
         if (extension.pString != nullptr)
             extensionPart = extension.pString;
@@ -1439,7 +1435,7 @@ char BGSMod::Attachment::Mod::GetFirstPersonModel(char* asBuffer, unsigned int a
         if (pathWithoutExtension.pString != nullptr)
             pathPart = pathWithoutExtension.pString;
 
-        BSsprintf_char_uint64(asBuffer, auiBufferSize, str_s_s_s, pathPart, suffix, extensionPart);
+        BSsprintf_char_uint64(asBuffer, auiBufferSize, "%s%s%s", pathPart, suffix, extensionPart);
         return 1;
     }
     return 0;
@@ -7067,7 +7063,6 @@ void init_BGSMod_Attachment_HighResLODSuffix()
 // @f4 0x1429c1940  shared/tesforms/objects/BGSMod_Object.cpp:59
 namespace ns_init_InspectMenu_NullMod {
 extern char InspectMenu_NullMod;
-extern char str_Indicates_that_a_mod_is_standard_with_a;
 extern char atexit_InspectMenu_NullMod;
 
 void BGSDefaultObject_ctor(void* owner, const char* name, unsigned char flag, void* handler);
@@ -7075,7 +7070,7 @@ void atexit_atonexit(void* object);
 
 void init_InspectMenu_NullMod(void)
 {
-    BGSDefaultObject_ctor(&InspectMenu_NullMod, "InspectMenu_NullMod_DO", 4, &str_Indicates_that_a_mod_is_standard_with_a);
+    BGSDefaultObject_ctor(&InspectMenu_NullMod, "InspectMenu_NullMod_DO", 4, "Indicates that a mod is standard with a weapon and should not be listed in a list of mods in the inspect menu.");
     return atexit_atonexit(&atexit_InspectMenu_NullMod);
 }
 }   // namespace ns_init_InspectMenu_NullMod

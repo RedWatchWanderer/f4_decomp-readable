@@ -615,7 +615,6 @@ void Char_VoidArray::BSTArray()
 namespace ns_GetMagicItemDescriptionFunctor_operator_call {
 // src: PC_PDB_2019 0x14007c480 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t str_empty[];
 extern uint8_t str_empty_11[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
@@ -666,7 +665,7 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apI
         }
         t5 = *(uint64_t*)(cbuf);
         t6 = *(uint64_t*)(self + 0x10);
-        assign2 = BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((uint8_t*)t6, (uint8_t*)((t5 != (uint64_t)0) ? t5 : (uint64_t)str_empty));
+        assign2 = BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((uint8_t*)t6, (uint8_t*)((t5 != (uint64_t)0) ? t5 : (uint64_t)""));
         *(uint8_t*)(self + 0x28) = (uint8_t)0x1;
         v3 = assign2;
     } else {

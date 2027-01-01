@@ -9,10 +9,8 @@
 
 // @f4 0x142685f00
 namespace ns_bnet_VCCS_Wallet_PurchaseRequest_ctor {
-extern unsigned char str_application_json[];
 extern unsigned char str_mtx_purchase[];
 extern unsigned char bnet_VCCS_Wallet_PurchaseRequest_vftable[];
-extern unsigned char str_price_id[];
 void bnet_impl_JsonBuilder_ObjectBegin(__int64);
 void bnet_impl_JsonBuilder_ObjectEnd(__int64);
 void bnet_BaseHttpRequest_AddBNETKey(__int64);
@@ -34,21 +32,18 @@ LocalC::LocalC(__int64 value, __int64 arg2, int value2, __int64 arg4)
     *(__int64*)self = (__int64)bnet_VCCS_Wallet_PurchaseRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey(self);
     bnet_BaseHttpRequest_AddUserToken_User(self, value);
-    bnet_BaseHttpRequest_AddContentType(self, (__int64)str_application_json);
+    bnet_BaseHttpRequest_AddContentType(self, (__int64)"application/json");
     bnet_BaseHttpRequest_AddFingerprint(self);
     bnet_impl_JsonBuilder_ObjectBegin(self + 136664);
-    bnet_impl_JsonBuilder_AddKeyValue_bnet_VCCS_Price_Id(self + 136664, (__int64)str_price_id, (unsigned int)value2);
+    bnet_impl_JsonBuilder_AddKeyValue_bnet_VCCS_Price_Id(self + 136664, (__int64)"price_id", (unsigned int)value2);
     bnet_impl_JsonBuilder_ObjectEnd(self + 136664);
 }
 }   // namespace ns_bnet_VCCS_Wallet_PurchaseRequest_ctor
 
 // @f4 0x142685fd0
 namespace ns_bnet_VCCS_Wallet_PurchaseRequest_ctor_char {
-extern unsigned char str_application_json[];
 extern unsigned char str_mtx_purchase[];
 extern unsigned char bnet_VCCS_Wallet_PurchaseRequest_vftable[];
-extern unsigned char str_price_id[];
-extern unsigned char str_annotation[];
 void bnet_impl_JsonBuilder_AddKeyValue_char(__int64, __int64, __int64);
 void bnet_impl_JsonBuilder_ObjectBegin(__int64);
 void bnet_impl_JsonBuilder_ObjectEnd(__int64);
@@ -71,11 +66,11 @@ LocalC::LocalC(__int64 value, __int64 arg2, int value2, __int64 value3, __int64 
     *(__int64*)self = (__int64)bnet_VCCS_Wallet_PurchaseRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey(self);
     bnet_BaseHttpRequest_AddUserToken_User(self, value);
-    bnet_BaseHttpRequest_AddContentType(self, (__int64)str_application_json);
+    bnet_BaseHttpRequest_AddContentType(self, (__int64)"application/json");
     bnet_BaseHttpRequest_AddFingerprint(self);
     bnet_impl_JsonBuilder_ObjectBegin(self + 136664);
-    bnet_impl_JsonBuilder_AddKeyValue_bnet_VCCS_Price_Id(self + 136664, (__int64)str_price_id, (unsigned int)value2);
-    bnet_impl_JsonBuilder_AddKeyValue_char(self + 136664, (__int64)str_annotation, value3);
+    bnet_impl_JsonBuilder_AddKeyValue_bnet_VCCS_Price_Id(self + 136664, (__int64)"price_id", (unsigned int)value2);
+    bnet_impl_JsonBuilder_AddKeyValue_char(self + 136664, (__int64)"annotation", value3);
     bnet_impl_JsonBuilder_ObjectEnd(self + 136664);
 }
 }   // namespace ns_bnet_VCCS_Wallet_PurchaseRequest_ctor_char

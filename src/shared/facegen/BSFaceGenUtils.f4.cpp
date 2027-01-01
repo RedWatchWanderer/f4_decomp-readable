@@ -4631,7 +4631,6 @@ extern BSRenderData *BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(BS
 extern void BSGraphics_RenderTargetManager_CopyRenderTargetToTexture(BSRenderTargetManager *self, int aTarget, BSRenderData *apTexture, bool aMipMaps, bool acceptSrgbConversion);
 extern void BSGraphics_RenderTargetManager_ReleaseRenderTarget(BSRenderTargetManager *self, int aRenderTarget);
 int FormatTextBuffer(char *buffer, size_t size, const char *format, ...);
-extern const char str_Data_Textures_Actors_Character_FaceCusto[], str_Data_Textures_Actors_Character_FaceCusto_2[], str_Data_Textures_Actors_Character_FaceCusto_3[];
 
 
 namespace BSFaceGenUtils {
@@ -4673,11 +4672,11 @@ int UpdateFaceCustomizationTexturesFunctor::operator()(BSGeometry *apGeometry) {
       if (file) {
         char filenameDDS[260];
         unsigned mask = file->GetSmallFile() ? 0xfff : 0xffffff;
-        FormatTextBuffer(filenameDDS, 260, str_Data_Textures_Actors_Character_FaceCusto, file->fileName, pNPC->formID & mask);
+        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_d.dds", file->fileName, pNPC->formID & mask);
         mat->textureSet->SetTextureFilename(0, filenameDDS);
-        FormatTextBuffer(filenameDDS, 260, str_Data_Textures_Actors_Character_FaceCusto_2, file->fileName, pNPC->formID & mask);
+        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_msn.dds", file->fileName, pNPC->formID & mask);
         mat->textureSet->SetTextureFilename(1, filenameDDS);
-        FormatTextBuffer(filenameDDS, 260, str_Data_Textures_Actors_Character_FaceCusto_3, file->fileName, pNPC->formID & mask);
+        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_s.dds", file->fileName, pNPC->formID & mask);
         mat->textureSet->SetTextureFilename(7, filenameDDS);
       }
       BSGraphics_RenderTargetManager_ReleaseRenderTarget(&BSGraphics_gRenderTargetManager, 0x10);

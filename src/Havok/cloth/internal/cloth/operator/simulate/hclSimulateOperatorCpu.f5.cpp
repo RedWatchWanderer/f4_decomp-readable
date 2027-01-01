@@ -10,7 +10,6 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 class hkMonitorStream {
   struct TimerCommand {
@@ -231,7 +230,7 @@ hkResult hclSimulateOperator::executeCpu(hclClothInstance* clothInstance, float 
             collidable->implicitSet(reinterpret_cast<const hkTransformf&>(targetWorld),
                                     collidable->m_transform, timeStep, false);
         }
-        hkMonitorStream::getInstance().timer(str_Et);
+        hkMonitorStream::getInstance().timer("Et");
     }
     unsigned subSteps = sim->getSimulationInfo().m_subSteps;
     if (!subSteps)
@@ -275,7 +274,7 @@ hkResult hclSimulateOperator::executeCpu(hclClothInstance* clothInstance, float 
         hkMonitorStream::getInstance().timer("TtSubstep Collidables");
         for (int i = 0; i < count; ++i)
             sim->m_runtimeCollidables[i].advance(step);
-        hkMonitorStream::getInstance().timer(str_Et);
+        hkMonitorStream::getInstance().timer("Et");
         _computeContactPlanesCpu(sim, contactPlanes.begin());
         for (int i = 0; i < data->m_fixedParticles.getSize(); ++i) {
             hkSimdFloat32 t, remaining;
@@ -307,7 +306,7 @@ hkResult hclSimulateOperator::executeCpu(hclClothInstance* clothInstance, float 
         for (int i = 0; i < sim->m_instanceCollidables.getSize(); ++i)
             sim->m_instanceCollidables[i]->m_transform = sim->m_runtimeCollidables[i].m_transform;
     }
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
     if (sim->m_simClothData->m_doNormals)
         _updateNormalsCpu(sim);
     return HK_SUCCESS;

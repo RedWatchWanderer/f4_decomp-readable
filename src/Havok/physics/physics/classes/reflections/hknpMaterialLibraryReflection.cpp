@@ -111,8 +111,6 @@ void init_hknpMaterialLibraryClass()
 
 // @f4 0x142b11440  Havok/physics/physics/classes/reflections/hknpMaterialLibraryReflection.cpp:109
 namespace ns_init_hknpMaterialLibraryTypeInfo {
-extern const char str_hknpMaterialLibrary[];  // "hknpMaterialLibrary"
-extern const char str_hknpMaterialLibrary_2[];  // "!hknpMaterialLibrary"
 extern unsigned __int64 hknpMaterialLibraryTypeInfo;
 extern unsigned __int64 hknpMaterialLibraryTypeInfo_m_scopedName;
 extern unsigned __int64 hknpMaterialLibraryTypeInfo_m_finishLoadedObjectFunction;
@@ -129,9 +127,9 @@ void* init_hknpMaterialLibraryTypeInfo()
 {
     void* vtable = getVtablehknpMaterialLibrary();
     hknpMaterialLibraryTypeInfo_m_size = 0x40;
-    hknpMaterialLibraryTypeInfo = (unsigned __int64)str_hknpMaterialLibrary;
+    hknpMaterialLibraryTypeInfo = (unsigned __int64)"hknpMaterialLibrary";
     hknpMaterialLibraryTypeInfo_m_vtable = (unsigned __int64)vtable;
-    hknpMaterialLibraryTypeInfo_m_scopedName = (unsigned __int64)str_hknpMaterialLibrary_2;
+    hknpMaterialLibraryTypeInfo_m_scopedName = (unsigned __int64)"!hknpMaterialLibrary";
     hknpMaterialLibraryTypeInfo_m_finishLoadedObjectFunction = (unsigned __int64)finishLoadedObjecthknpMaterialLibrary;
     hknpMaterialLibraryTypeInfo_m_cleanupLoadedObjectFunction = (unsigned __int64)cleanupLoadedObjecthknpMaterialLibrary;
     return vtable;

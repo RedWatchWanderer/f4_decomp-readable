@@ -567,7 +567,6 @@ struct TreeObject
 
 extern const char* sHarvest_uValue_str;
 extern const char* sSteal_uValue_str;
-extern const char str_s_s_2[];
 
 bool TESObjectREFR_IsCrimeToActivate(ObjectReference* reference);
 const char* TESObjectREFR_GetDisplayFullName(ObjectReference* reference);
@@ -578,7 +577,7 @@ bool TreeObject::TESObjectTREE_GetActivateText(ObjectReference* reference, BSStr
     if (produce && !reference->IsHarvested())
     {
         const char* verb = TESObjectREFR_IsCrimeToActivate(reference) ? sSteal_uValue_str : sHarvest_uValue_str;
-        FormatBSString(&text, str_s_s_2, TESObjectREFR_GetDisplayFullName(reference), verb);
+        FormatBSString(&text, "%s\n%s", TESObjectREFR_GetDisplayFullName(reference), verb);
         return true;
     }
     return false;

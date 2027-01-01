@@ -145,8 +145,6 @@ namespace ns_hknpStaticCompoundShape_castRayImpl {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
-extern const char str_TtCompoundCastRay[];
 extern const unsigned char hkBaseObject_vftable[];
 extern const unsigned char hknpCompoundShapeInternals_ScaleAndTransformCollector_vftable_hknpStaticCompoundShapeInternals[];
 
@@ -257,7 +255,7 @@ void hknpStaticCompoundShape::castRayImpl(hknpCollisionQueryContext* queryContex
         unsigned char* cursor = stream->m_cursor;
         if (cursor < stream->m_end)
         {
-            *(const char**)cursor = str_TtCompoundCastRay;
+            *(const char**)cursor = "TtCompoundCastRay";
             *(unsigned int*)(cursor + 8) = (unsigned int)__rdtsc();
             stream->m_cursor = cursor + 0x10;
         }
@@ -284,7 +282,7 @@ void hknpStaticCompoundShape::castRayImpl(hknpCollisionQueryContext* queryContex
         cursor = stream->m_cursor;
         if (cursor < stream->m_end)
         {
-            *(const char**)cursor = str_Et;
+            *(const char**)cursor = "Et";
             *(unsigned int*)(cursor + 8) = (unsigned int)__rdtsc();
             stream->m_cursor = cursor + 0x10;
         }
@@ -295,7 +293,7 @@ void hknpStaticCompoundShape::castRayImpl(hknpCollisionQueryContext* queryContex
         unsigned char* cursor = stream->m_cursor;
         if (cursor < stream->m_end)
         {
-            *(const char**)cursor = str_TtCompoundCastRay;
+            *(const char**)cursor = "TtCompoundCastRay";
             *(unsigned int*)(cursor + 8) = (unsigned int)__rdtsc();
             stream->m_cursor = cursor + 0x10;
         }
@@ -322,7 +320,7 @@ void hknpStaticCompoundShape::castRayImpl(hknpCollisionQueryContext* queryContex
         cursor = stream->m_cursor;
         if (cursor < stream->m_end)
         {
-            *(const char**)cursor = str_Et;
+            *(const char**)cursor = "Et";
             *(unsigned int*)(cursor + 8) = (unsigned int)__rdtsc();
             stream->m_cursor = cursor + 0x10;
         }
@@ -4980,7 +4978,6 @@ struct hknpStaticCompoundShape {
     hknpStaticCompoundShapeData* m_boundingVolumeData;
 };
 
-extern char str_Et;
 extern char hknpCompoundShapeInternals_ScaleAndTransformCollector_vftable_hknpStaticCompoundShapeInternals;
 extern char hkBaseObject_vftable;
 extern __m128 g_vectorfConstants_34_m128_f32_0;
@@ -5048,7 +5045,7 @@ void hknpCompoundShapeInternals_castRayImpl_hknpStaticCompoundShapeInternals_1(h
         hkcdTreeQueries_rayCastExternal_hknpStaticCompoundShapeTree_1(targetShape->m_boundingVolumeData->field_10, query->field_20, &cmpQuery);
     cmpQuery.vtable = &hkBaseObject_vftable;
 
-    RecordTimer(_timerStreamPtr1167, &str_Et);
+    RecordTimer(_timerStreamPtr1167, "Et");
 }
 }   // namespace ns_hknpCompoundShapeInternals_castRayImpl_hknpStaticCompoundShapeInternals_1
 
@@ -5088,7 +5085,6 @@ struct hknpStaticCompoundShape {
     hknpStaticCompoundShapeData* m_boundingVolumeData;
 };
 
-extern char str_Et;
 extern char hknpCompoundShapeInternals_ScaleAndTransformCollector_vftable_hknpStaticCompoundShapeInternals;
 extern char hkBaseObject_vftable;
 extern __m128 g_vectorfConstants_34_m128_f32_0;
@@ -5156,7 +5152,7 @@ void hknpCompoundShapeInternals_castRayImpl_hknpStaticCompoundShapeInternals_0(h
         hkcdTreeQueries_rayCastExternal_hknpStaticCompoundShapeTree_hknpStaticCompoundShapeInternals(targetShape->m_boundingVolumeData->field_10, query->field_20, &cmpQuery);
     cmpQuery.vtable = &hkBaseObject_vftable;
 
-    RecordTimer(_timerStreamPtr1167, &str_Et);
+    RecordTimer(_timerStreamPtr1167, "Et");
 }
 
 }   // namespace ns_hknpCompoundShapeInternals_castRayImpl_hknpStaticCompoundShapeInternals_0
@@ -5673,7 +5669,6 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpStaticCompoundShape(Colli
 namespace ns_hknpCompoundShapeInternals_getClosestPointsImpl_hknpStaticCompoundShapeInternals_1 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" uint32_t hkMonitorStream_m_instance;
-extern "C" const char str_Et[];
 extern "C" const __m128 g_vectorfConstants_2_m128_f32_0;
 
 class hkMonitorStream {
@@ -5959,7 +5954,7 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::getClosestPoi
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::closest(
         compoundShape.m_boundingVolumeData->m_tree, localQueryAabb, cmpQuery, maxDistSq);
 
-    TimerCommand(stream, str_Et);
+    TimerCommand(stream, "Et");
 }
 }   // namespace ns_hknpCompoundShapeInternals_getClosestPointsImpl_hknpStaticCompoundShapeInternals_1
 
@@ -10653,7 +10648,6 @@ namespace ns_hkcdStaticTree_Tree_processLeaf_RayCastWrapperExternal_RayCast_1 {
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -11249,7 +11243,7 @@ void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::processLeaf<hkcdTree
     timerMark(ms, "TtprocessLeaf");
     processRayCastLeaf<true>(rc, leaf);
     rc->m_collector->hasHit();
-    timerMark(ms, str_Et);
+    timerMark(ms, "Et");
 }
 }   // namespace ns_hkcdStaticTree_Tree_processLeaf_RayCastWrapperExternal_RayCast_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -11261,7 +11255,6 @@ namespace ns_hkcdStaticTree_Tree_processLeaf_VisibilityWrapper_RayCast_1 {
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -11832,7 +11825,7 @@ void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::processLeaf<hkcdTree
         hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
         timerMark(ms, "TtprocessLeaf");
         const bool keepGoing = processRayCastLeafKeepGoing<true>(rc, leaf);
-        timerMark(ms, str_Et);
+        timerMark(ms, "Et");
         wrapper.m_keepGoing = selectKeepGoing(keepGoing, hkFalse32);
     }
 }
@@ -19652,7 +19645,6 @@ namespace ns_hknpCompoundShapeInternals_RayCast_processLeaf_hknpStaticCompoundSh
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -20245,7 +20237,7 @@ bool hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::RayCast<1>::p
     timerMark(ms, "TtprocessLeaf");
     processRayCastLeaf<true>(this, leaf);
     const bool keepGoing = !m_collector->hasHit();
-    timerMark(ms, str_Et);
+    timerMark(ms, "Et");
     return keepGoing;
 }
 }   // namespace ns_hknpCompoundShapeInternals_RayCast_processLeaf_hknpStaticCompoundShapeInternals_1
@@ -20258,7 +20250,6 @@ namespace ns_hknpCompoundShapeInternals_RayCast_processLeaf_hknpStaticCompoundSh
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -20821,7 +20812,7 @@ bool hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::RayCast<0>::p
     timerMark(ms, "TtprocessLeaf");
     processRayCastLeaf<false>(this, leaf);
     const bool keepGoing = !m_collector->hasHit();
-    timerMark(ms, str_Et);
+    timerMark(ms, "Et");
     return keepGoing;
 }
 }   // namespace ns_hknpCompoundShapeInternals_RayCast_processLeaf_hknpStaticCompoundShapeInternals_0
@@ -20834,7 +20825,6 @@ namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processLeaf_hknpStaticCompou
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -21320,7 +21310,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExter
     timerMark(ms, "TtprocessLeaf");
     processRayCastLeaf(rc, leaf);
     rc->m_collector->vslot4();
-    timerMark(ms, str_Et);
+    timerMark(ms, "Et");
 }
 }   // namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processLeaf_hknpStaticCompoundShapeInternals_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -21332,7 +21322,6 @@ namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processLeaf_hknpCompoundShap
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -21896,7 +21885,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExter
     timerMark(ms, "TtprocessLeaf");
     processRayCastLeaf<false>(rc, leaf);
     rc->m_collector->hasHit();
-    timerMark(ms, str_Et);
+    timerMark(ms, "Et");
 }
 }   // namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processLeaf_hknpCompoundShapeInternals
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -23140,7 +23129,6 @@ namespace ns_hkcdTreeQueries_VisibilityWrapper_processLeaf_hknpStaticCompoundSha
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -23709,7 +23697,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::VisibilityWrapper<S
         hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
         timerMark(ms, "TtprocessLeaf");
         const bool keepGoing = processRayCastLeafKeepGoing<true>(rc, leaf);
-        timerMark(ms, str_Et);
+        timerMark(ms, "Et");
         m_keepGoing = selectKeepGoing(keepGoing, hkFalse32);
     }
 }
@@ -23723,7 +23711,6 @@ namespace ns_hkcdTreeQueries_VisibilityWrapper_processLeaf_hknpStaticCompoundSha
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -24292,7 +24279,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::VisibilityWrapper<S
         hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
         timerMark(ms, "TtprocessLeaf");
         const bool keepGoing = processRayCastLeafKeepGoing<false>(rc, leaf);
-        timerMark(ms, str_Et);
+        timerMark(ms, "Et");
         m_keepGoing = selectKeepGoing(keepGoing, hkFalse32);
     }
 }
@@ -31380,7 +31367,6 @@ namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpStaticCompoundShape
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -31981,7 +31967,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkc
     timerMark(ms, "TtprocessLeaf");
     processRayCastLeaf<true>(rc, context);
     rc->m_collector->hasHit();
-    timerMark(ms, str_Et);
+    timerMark(ms, "Et");
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpStaticCompoundShape_13
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -31993,7 +31979,6 @@ namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpStaticCompoundShape
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -32569,7 +32554,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkc
         hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
         timerMark(ms, "TtprocessLeaf");
         const bool keepGoing = processRayCastLeafKeepGoing<true>(rc, context);
-        timerMark(ms, str_Et);
+        timerMark(ms, "Et");
         query.m_keepGoing = selectKeepGoing(keepGoing, hkFalse32);
     }
 }
@@ -32583,7 +32568,6 @@ namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpStaticCompoundShape
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -33159,7 +33143,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkc
         hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
         timerMark(ms, "TtprocessLeaf");
         const bool keepGoing = processRayCastLeafKeepGoing<false>(rc, context);
-        timerMark(ms, str_Et);
+        timerMark(ms, "Et");
         query.m_keepGoing = selectKeepGoing(keepGoing, hkFalse32);
     }
 }

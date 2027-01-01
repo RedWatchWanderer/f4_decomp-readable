@@ -91,9 +91,6 @@ HttpRequest::~HttpRequest() {
 
 // @f4 0x1426c71d0
 namespace ns_bnet_RetrieveExternalAccountRequest_DoBody {
-extern const char str_empty[];
-extern const char str_ps4[];
-extern const char str_xb1[];
 
 void bnet_impl_JsonBuilder_ObjectBegin(void* writer);
 void bnet_impl_JsonBuilder_AddKeyValue_char(void* writer, const char* key, const char* value);
@@ -120,11 +117,11 @@ void bnet_RetrieveExternalAccountRequest_DoBody(uint8_t* base, Payload* payload)
     const char* schemeName;
     switch (payload->scheme)
     {
-    case 0: schemeName = str_xb1; break;
-    case 1: schemeName = str_ps4; break;
+    case 0: schemeName = "xb1"; break;
+    case 1: schemeName = "ps4"; break;
     case 2: schemeName = "steam"; break;
     case 3: schemeName = "google"; break;
-    default: schemeName = str_empty; break;
+    default: schemeName = ""; break;
     }
     bnet_impl_JsonBuilder_AddKeyValue_char(writer, "scheme", schemeName);
 

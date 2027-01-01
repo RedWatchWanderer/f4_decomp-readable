@@ -1029,7 +1029,6 @@ int hkaSplineCompressedAnimation::getMaxSizeOfCombinedDataChunks() const
 // @f4 0x141ec4fb0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:1110
 namespace ns_hkaSplineCompressedAnimation_samplePartialWithDataChunks {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
   struct TimerCommand {
     const char *m_command;
@@ -1195,7 +1194,7 @@ void hkaSplineCompressedAnimation::samplePartialWithDataChunks(
   masks = dataChunks[1].m_data + anim->m_numberOfTransformTracks * 4;
   anim->sampleFloats(time, quantizedTime, maxNumFloatTracks, floatTracksOut,
                      masks, floatData);
-  stream.timer(str_Et);
+  stream.timer("Et");
 }
 }   // namespace ns_hkaSplineCompressedAnimation_samplePartialWithDataChunks
 

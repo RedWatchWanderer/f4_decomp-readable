@@ -35,7 +35,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundOutputBindings()
 
 // @f4 0x142ad8190  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundOutputBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSSoundOutputBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -43,7 +42,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundOutputBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundOutputBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSSoundOutputBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSSoundOutputBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundOutputBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundOutputBindings

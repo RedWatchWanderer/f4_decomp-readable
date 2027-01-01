@@ -67,7 +67,6 @@ uint64_t CombatSuppressiveFireBehavior_LoadGame(uint64_t self, uint64_t apLoadGa
 // @f4 0x1409b5510  game/ai/combat/CombatTacticalUtilities.cpp:69
 namespace ns_CombatSuppressiveFireBehavior_GetObjectType {
 extern uint32_t CombatSuppressiveFireBehavior_GetClassType_local_static_guard;
-extern const char str_CombatSuppressiveFireBehavior[];
 extern uint32_t CombatSuppressiveFireBehavior_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -75,7 +74,7 @@ uint32_t CombatSuppressiveFireBehavior_GetObjectType()
 {
     if ((CombatSuppressiveFireBehavior_GetClassType_local_static_guard & 1) == 0) {
         CombatSuppressiveFireBehavior_GetClassType_local_static_guard |= 1;
-        CombatSuppressiveFireBehavior_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatSuppressiveFireBehavior);
+        CombatSuppressiveFireBehavior_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatSuppressiveFireBehavior");
     }
     return CombatSuppressiveFireBehavior_GetClassType_uiclassType;
 }
@@ -3676,7 +3675,6 @@ void BSTArray_DestructItems_BSTTuple_BSPointerHandle_Actor()
 // @f4 0x1409b9060  game/ai/combat/CombatTacticalUtilities.h:66
 namespace ns_CombatSuppressiveFireBehavior_GetClassType {
 extern uint32_t CombatSuppressiveFireBehavior_GetClassType_local_static_guard;
-extern const char str_CombatSuppressiveFireBehavior[];
 extern uint32_t CombatSuppressiveFireBehavior_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -3684,7 +3682,7 @@ uint32_t CombatSuppressiveFireBehavior_GetClassType()
 {
     if ((CombatSuppressiveFireBehavior_GetClassType_local_static_guard & 1) == 0) {
         CombatSuppressiveFireBehavior_GetClassType_local_static_guard |= 1;
-        CombatSuppressiveFireBehavior_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatSuppressiveFireBehavior);
+        CombatSuppressiveFireBehavior_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatSuppressiveFireBehavior");
     }
     return CombatSuppressiveFireBehavior_GetClassType_uiclassType;
 }
@@ -4091,7 +4089,6 @@ void init_CombatEventT_CombatSuppressiveFireRequest_uiEventID_CombatTacticalUtil
 namespace ns_init_CombatSuppressiveFireBehaviorKey {
 extern KeyObject CombatSuppressiveFireBehaviorKey;
 extern char CombatBlackboardKey_CombatSuppressiveFireBehavior_vftable;
-extern char str_SuppressiveFireBehavior;
 extern __declspec(thread) int etMemContextS;
 
 void CombatBlackboardMemberBase_ctor(KeyObject* object, const char* name);
@@ -4102,7 +4099,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatSuppressiveFireBehaviorKey() {
-    CombatBlackboardMemberBase_ctor(&CombatSuppressiveFireBehaviorKey, &str_SuppressiveFireBehavior);
+    CombatBlackboardMemberBase_ctor(&CombatSuppressiveFireBehaviorKey, "SuppressiveFireBehavior");
     CombatSuppressiveFireBehaviorKey.vtable = &CombatBlackboardKey_CombatSuppressiveFireBehavior_vftable;
     int saved = etMemContextS;
     etMemContextS = 0x71;

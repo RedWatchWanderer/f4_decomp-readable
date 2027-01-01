@@ -33,7 +33,6 @@ enum EXTRA_DATA_TYPE {
     kExtraData_TextDisplayData = 0x99
 };
 
-extern const char str_empty[];  // ""
 
 // src: PC_PDB_2019 (class name)
 template <class T, int MAX, class Policy>
@@ -48,7 +47,7 @@ public:
         }
     }
 
-    const T* c_str() const { return pString ? pString : str_empty; }
+    const T* c_str() const { return pString ? pString : ""; }
 
     T* pString;            // 00
     unsigned short sLen;   // 08

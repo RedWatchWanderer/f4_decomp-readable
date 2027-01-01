@@ -36,7 +36,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationRefTypeBindings()
 
 // @f4 0x142ad7040  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationRefTypeBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSLocationRefTypeBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -44,7 +43,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationRefTypeBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationRefTypeBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSLocationRefTypeBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSLocationRefTypeBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationRefTypeBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationRefTypeBindings
@@ -81,7 +80,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSLocationRefTypeBindings()
 
 // @f4 0x142ad70d0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationRefTypeBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSLocationRefTypeBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -89,7 +87,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationRefTyp
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationRefTypeBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSLocationRefTypeBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSLocationRefTypeBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationRefTypeBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationRefTypeBindings

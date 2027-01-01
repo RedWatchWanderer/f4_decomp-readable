@@ -13263,7 +13263,6 @@ extern Actor*        TESObjectREFR_pPlayerRefr;
 extern ItemNotifier* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern Interface*    pPlayer_2;
 extern const char*   sEquipItemOnPlayer_uValue_str;
-extern char          str_empty[];
 
 void PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(ScopedInventoryChangeMessageContext* scope, bool permitLoading, bool permitMutation);
 void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(ScopedInventoryChangeMessageContext* scope);
@@ -13343,7 +13342,7 @@ void Actor::ProcessScriptedEquip(TESForm* apObj, bool abEquipLockState, bool abS
             pstring.capacity = 0;
             FormatBSString(&pstring, "%s %s", TESFullName_GetFullName_TESForm(apObj), sEquipItemOnPlayer_uValue_str);
             char* data = pstring.data;
-            SendHUDMessage_ShowHUDMessage(data ? data : str_empty, 0, true, true);
+            SendHUDMessage_ShowHUDMessage(data ? data : "", 0, true, true);
             PlayerCharacter_UpdatePlayer3d(pPlayer_2);
             if (data)
             {

@@ -72,7 +72,6 @@ struct ObjectInfo {
   hkDataObject_Handle handle;
   int classIndex, flags;
 };
-extern const char str_empty[];
 class Writer {
   hkOArchive m_archive;
   StringMap m_classes, m_strings;
@@ -96,8 +95,8 @@ Writer::Writer(hkStreamWriter *sw,
                const hkTagfileWriter::Options &options)
     : m_archive(sw, false), m_nextClass(1), m_listener(listener), m_world(0),
       m_options(options) {
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m_strings, reinterpret_cast<hkUlong>(str_empty), 0);
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m_classes, reinterpret_cast<hkUlong>(str_empty), 0);
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m_strings, reinterpret_cast<hkUlong>(""), 0);
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m_classes, reinterpret_cast<hkUlong>(""), 0);
   hkDataObject_Handle nullObject = {0, 0};
   hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(&m_objects, hkContainerHeapAllocator::s_alloc, nullObject, 0);
   m_buffer.reserve(512);

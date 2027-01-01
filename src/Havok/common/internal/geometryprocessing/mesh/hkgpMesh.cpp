@@ -2971,7 +2971,6 @@ struct StringBuilder
     char text[0x200];
 };
 
-extern const char str_empty_7[];
 
 int hkgpAbstractMesh_checkTopology(void* object, bool flag);
 void hkErrStream_ctor(StringBuilder* builder, char* buffer, uint32_t capacity);
@@ -2987,7 +2986,7 @@ bool hkgpMesh_hasValidTopology(void* object, bool raiseError)
     {
         StringBuilder ostr;
         hkErrStream_ctor(&ostr, ostr.text, 0x200);
-        hkOstream_operator_shl_char_2(hkOstream_operator_shl_int(hkOstream_operator_shl_char_2(&ostr, "Invalid mesh topology ("), result), str_empty_7);
+        hkOstream_operator_shl_char_2(hkOstream_operator_shl_int(hkOstream_operator_shl_char_2(&ostr, "Invalid mesh topology ("), result), ")");
         if (hkError_messageError(0x4c5c2afa, ostr.text, "GeometryProcessing\\Mesh\\hkgpMesh.cpp", 0x98a))
             __debugbreak();
         hkErrStream_dtor(&ostr);
@@ -17367,7 +17366,6 @@ unsigned int hkgpMeshInternals_VertexPointer_getHash(const hkgpMeshInternals::Ve
 
 // @f4 0x14196e960  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.h:268
 namespace ns_hkgpMesh_IConvexOverlap_IConvexShape_getMaxIndex {
-extern const char str_Not_implemented[];
 extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common_2[];
 
 void hkErrStream_ctor(void* buffer, void* source, uint32_t size);
@@ -17381,7 +17379,7 @@ int hkgpMesh_IConvexOverlap_IConvexShape_getMaxIndex()
     uint8_t assertBuf[0x200];
 
     hkErrStream_ctor(ostr, assertBuf, 0x200);
-    hkOstream_operator_shl_char_2(ostr, str_Not_implemented);
+    hkOstream_operator_shl_char_2(ostr, "Not implemented");
 
     if (hkError_messageError(0xcfa7dfcc, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common_2, 0x10c))
         __debugbreak();

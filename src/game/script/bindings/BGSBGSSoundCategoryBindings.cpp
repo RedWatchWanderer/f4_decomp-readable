@@ -731,7 +731,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategoryBindings()
 
 // @f4 0x142ad80a0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategoryBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSSoundCategoryBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -739,7 +738,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategoryBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategoryBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSSoundCategoryBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSSoundCategoryBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategoryBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategoryBindings
@@ -777,7 +776,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategoryBindings()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategoryBindings
 
 // @f4 0x142ad8130  bsscript/bsscriptconstants.h:43
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSSoundCategoryBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -785,7 +783,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategoryB
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategoryBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSSoundCategoryBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSSoundCategoryBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategoryBindings);
 }
 

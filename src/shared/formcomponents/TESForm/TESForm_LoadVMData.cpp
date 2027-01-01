@@ -21,7 +21,6 @@ public:
     uint32_t uiPrevious;
 };
 
-extern const char str_ShowNext[9];
 
 namespace BSCoreMessage
 {
@@ -341,7 +340,7 @@ void TESForm::LoadVMData(TESFile* apFile) const
         {
             if (uiSize > 0x100000)
             {
-                BSCoreMessage::Command(str_ShowNext, 0, 0, 0);
+                BSCoreMessage::Command("ShowNext", 0, 0, 0);
             }
             else
             {

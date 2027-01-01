@@ -3500,7 +3500,6 @@ bool Reader::Read(const ConstPool &cp, Multiname &obj) {
 
 // @f4 0x1421b3eb0  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:64
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_NamespaceInfo {
-extern const char str_empty[];
 
 namespace Scaleform
 {
@@ -3587,7 +3586,7 @@ namespace Scaleform
                 bool Reader::Read(const ConstPool& cp, NamespaceInfo& obj)
                 {
                     const UInt8 kind = ReadU8();
-                    const StringDataPtr empty(str_empty, 0);
+                    const StringDataPtr empty("", 0);
                     const UInt32 name_ind = ReadU30(CP);
                     if (name_ind == 0)
                         obj.NameURI = empty;

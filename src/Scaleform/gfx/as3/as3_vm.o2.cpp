@@ -17180,7 +17180,6 @@ bool Scaleform_GFx_AS3_PropRef_operator_cast_bool(Self* self)
 
 // @f4 0x142073aa0  Scaleform/kernel/SF_String.h:547
 namespace ns_Scaleform_StringBuffer_operator_cast_char {
-extern char str_empty;
 
 struct Holder {
     const char* text;  // 00
@@ -17190,7 +17189,7 @@ struct Holder {
 const char* Scaleform_StringBuffer_operator_cast_char(const Holder* holder)
 {
     const char* text = holder->text;
-    return text ? text : &str_empty;
+    return text ? text : "";
 }
 }   // namespace ns_Scaleform_StringBuffer_operator_cast_char
 

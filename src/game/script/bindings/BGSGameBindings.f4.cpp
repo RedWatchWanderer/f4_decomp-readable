@@ -340,7 +340,6 @@ public:
 } // namespace BSScript
 
 extern TES* tes_2;
-extern const char str_None_or_invalid_form_type_as_Base_object[];
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
 namespace GameScript
@@ -363,7 +362,7 @@ TESObjectREFR* st_Game_FindRandomReferenceOfType(BSScript::IVirtualMachine* apVM
     }
     else
     {
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_None_or_invalid_form_type_as_Base_object), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("None or invalid form type as Base object for FindClosestReferenceOfType"), auiStackID, BSScript::Severity_Error);
     }
     return result;
 }
@@ -571,7 +570,6 @@ public:
 } // namespace BSScript
 
 extern TES* tes_2;
-extern const char str_None_or_invalid_form_type_as_Base_object[];
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
 namespace GameScript
@@ -594,7 +592,7 @@ TESObjectREFR* st_Game_FindRandomReferenceOfType(BSScript::IVirtualMachine* apVM
     }
     else
     {
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_None_or_invalid_form_type_as_Base_object), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("None or invalid form type as Base object for FindClosestReferenceOfType"), auiStackID, BSScript::Severity_Error);
     }
     return result;
 }

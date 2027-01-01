@@ -83,7 +83,6 @@ TESQuest* mem_TopicInfo_GetOwningQuest(BSScript::IVirtualMachine*, unsigned int,
 
 // @f4 0x14144edc0  game/script/bindings/BGSTESTopicInfoBindings.cpp:41
 // The "TopicInfo" form type name, kept as a plain data blob in the game.  src: string in the executable
-extern "C" char str_TopicInfo[];
 
 // The registry that receives a form type and its name.  src: reasoned name
 class FormTypeRegistry
@@ -108,7 +107,7 @@ struct FormTypeOwner
 // Registers the TopicInfo form type (0x4F) with the registry.  src: reasoned name
 void RegisterTopicInfoType(FormTypeOwner* pOwner)
 {
-    pOwner->m_pRegistry->RegisterObjectType(0x4F, str_TopicInfo);
+    pOwner->m_pRegistry->RegisterObjectType(0x4F, "TopicInfo");
 }
 
 // @f4 0x14144eff0  game/script/bindings/BGSTESTopicInfoBindings.cpp:51
@@ -772,7 +771,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESTopicInfoBindings()
 
 // @f4 0x142add230  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicInfoBindings {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESTopicInfoBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -780,7 +778,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicInfoBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicInfoBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESTopicInfoBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESTopicInfoBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicInfoBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicInfoBindings
@@ -818,7 +816,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESTopicInfoBindings()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESTopicInfoBindings
 
 // @f4 0x142add2c0  bsscript/bsscriptconstants.h:43
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESTopicInfoBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -826,7 +823,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicInfoBindi
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicInfoBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESTopicInfoBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESTopicInfoBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicInfoBindings);
 }
 

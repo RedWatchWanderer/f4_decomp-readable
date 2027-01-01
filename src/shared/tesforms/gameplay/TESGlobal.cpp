@@ -305,9 +305,6 @@ class DynamicMemoryManagementPol {
 public:
   static void Deallocate(void *apMem) { MemoryManager::GetSingleton().Deallocate(apMem, false); }
 };
-extern const char str_empty[];
-extern const char str_2f[];
-extern const char str_i[];
 template <class CharT, int N, class Pol> class BSStringT {
 public:
   CharT *pString;
@@ -318,7 +315,7 @@ public:
     if (pString)
       Pol::Deallocate(pString);
   }
-  const CharT *c_str() const { return pString ? pString : str_empty; }
+  const CharT *c_str() const { return pString ? pString : ""; }
   unsigned int GetLength() const { return sLen == 0xffff ? (unsigned int)strlen(pString) : sLen; }
 };
 
@@ -357,10 +354,10 @@ public:
 const char *TESGlobal::GetTextForParsedSubTag(const BSFixedString &aSubTag) const {
   const char *pText;
   if (aSubTag == ValueSubTag) {
-    BSsprintf(pThreadString, sizeof(pThreadString), str_2f, fValue);
+    BSsprintf(pThreadString, sizeof(pThreadString), "%.2f", fValue);
     pText = pThreadString;
   } else if (aSubTag == ValueIntSubTag) {
-    BSsprintf(pThreadString, sizeof(pThreadString), str_i, (int)fValue);
+    BSsprintf(pThreadString, sizeof(pThreadString), "%i", (int)fValue);
     pText = pThreadString;
   } else {
     pText = TESForm::GetTextForParsedSubTag(aSubTag);
@@ -572,7 +569,6 @@ template TESForm* ConcreteFormFactory<TESGlobal, 11>::Create();
 
 // @f4 0x1404df640  shared/tesforms/gameplay/TESGlobal.h:35
 namespace ns_TESGlobal_GetFormEditorID {
-extern const char str_empty[];
 class TESGlobal {
 public:
     virtual void v0();
@@ -580,7 +576,7 @@ public:
     const char* cFormEditorID_pString;
     unsigned long long raw;
 };
-const char* TESGlobal_GetFormEditorID(const TESGlobal* self) { return (unsigned long long)self->cFormEditorID_pString >= 1 ? self->cFormEditorID_pString : str_empty; }
+const char* TESGlobal_GetFormEditorID(const TESGlobal* self) { return (unsigned long long)self->cFormEditorID_pString >= 1 ? self->cFormEditorID_pString : ""; }
 }   // namespace ns_TESGlobal_GetFormEditorID
 
 // @f4 0x1404df660  shared/formcomponents/TESForm.h:219

@@ -180,7 +180,6 @@ public:
     const char* m_pData;
 };
 
-extern const char str_empty;
 extern __declspec(thread) unsigned int etMemContextS;
 
 // Keeps the note-array state that the type change temporarily overwrites.
@@ -240,7 +239,7 @@ void BGSNote::SetNoteType(NOTE_TYPE aeVal)
         cType = (char)aeVal;
 
     if (cType != kNoteTypeProgram)
-        ProgramFile = &str_empty;
+        ProgramFile = "";
 
     etMemContextS = kState.m_uiSaved;
 }
@@ -284,7 +283,6 @@ struct BGSNote
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -299,7 +297,7 @@ void* BGSNote::GetNoteProgram()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;

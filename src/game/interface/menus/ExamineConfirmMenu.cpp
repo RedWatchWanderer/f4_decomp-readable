@@ -135,7 +135,6 @@ public:
 };
 
 extern const char* const sCannotRepairMessage_uValue_str;
-extern const char str_OK[];
 extern const char BSTScatterTableKernel_deadbeef_BSTScatterTableTraits_TESBoundObject_uint;         // the empty table's sentinel object
 
 // The map that records which components a repair needs, in its empty state.
@@ -189,7 +188,7 @@ public:
 
 // src: PC_PDB_2019 0x140b14d40
 ExamineConfirmMenu::InitDataRepairFailure::InitDataRepairFailure(RequiredItemArray const& arRequiredItemsA)
-    : InitData(sCannotRepairMessage_uValue_str, str_OK)
+    : InitData(sCannotRepairMessage_uValue_str, "$OK")
     , rRequiredItemsA(arRequiredItemsA)
     , AvailableComponents()
 {
@@ -293,7 +292,6 @@ struct Params {
 extern "C" uint8_t nsExamineConfirmMenu_LastResult;
 
 // The string the cancel menu is registered under.  src: a string in the executable
-extern "C" char str_UIMenuCancel[];
 
 // The menu manager global.  src: reasoned name
 extern "C" BSFixedString* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -314,7 +312,7 @@ void ExamineConfirmMenu_Call(ExamineConfirmMenu* unused, Params* params)
     switch (params->state)
     {
     case 1:
-        UIUtils_PlayMenuSound_char(str_UIMenuCancel);
+        UIUtils_PlayMenuSound_char("UIMenuCancel");
         nsExamineConfirmMenu_LastResult = 0;
         break;
 

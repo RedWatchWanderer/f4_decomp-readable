@@ -19,7 +19,6 @@ namespace ns_hkgpJobQueue_ctor {
 
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 extern void* hkContainerHeapAllocator_s_alloc;
-extern char str_empty;
 
 struct HardwareInfo
 {
@@ -169,7 +168,7 @@ hkgpJobQueue::hkgpJobQueue(int numThreads)
         {
             m_threads.m_data[i] = new hkThread();
             Result result;
-            hkThread_startThread(m_threads.m_data[i], &result, threadStart, this, &str_empty, 0);
+            hkThread_startThread(m_threads.m_data[i], &result, threadStart, this, "", 0);
         }
     }
 }

@@ -88,8 +88,6 @@ extern void (*hkbAlignBoneModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbAlignBoneModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbAlignBoneModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbAlignBoneModifierTypeInfo_m_size;
-extern char str_hkbAlignBoneModifier[];
-extern char str_hkbAlignBoneModifier_2[];
 void* getVtablehkbAlignBoneModifier();
 void finishLoadedObjecthkbAlignBoneModifier();
 void cleanupLoadedObjecthkbAlignBoneModifier();
@@ -97,8 +95,8 @@ void cleanupLoadedObjecthkbAlignBoneModifier();
 void init_hkbAlignBoneModifierTypeInfo()
 {
 	void* pResult = getVtablehkbAlignBoneModifier();
-	hkbAlignBoneModifierTypeInfo = str_hkbAlignBoneModifier;
-	hkbAlignBoneModifierTypeInfo_m_scopedName = str_hkbAlignBoneModifier_2;
+	hkbAlignBoneModifierTypeInfo = "hkbAlignBoneModifier";
+	hkbAlignBoneModifierTypeInfo_m_scopedName = "!hkbAlignBoneModifier";
 	hkbAlignBoneModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbAlignBoneModifier;
 	hkbAlignBoneModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbAlignBoneModifier;
 	hkbAlignBoneModifierTypeInfo_m_vtable = pResult;

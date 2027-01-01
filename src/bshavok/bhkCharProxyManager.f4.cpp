@@ -23,8 +23,6 @@
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMonitorStream_m_instance;    // hkMonitorStream's thread-local slot
-extern const char str_TtbhkCharProxyManager_BeforeWholePhysics[];     // timer begin command string
-extern const char str_Et[];     // timer end command string
 
 // Havok's per-thread timer stream (hk2014 layout: start, end, capacity, capacity minus 16)
 class hkMonitorStream
@@ -229,7 +227,7 @@ void bhkCharProxyManager::BeforeWholePhysicsUpdate_GenerateGraphImpl(int aiNumTh
     hkMonitorStream* pStream = hkMonitorStream::getInstancePtr();
     if (pStream->m_end < pStream->m_capacityMinus16) {
         hkMonitorStream::TimerCommand* pCommand = reinterpret_cast<hkMonitorStream::TimerCommand*>(pStream->m_end);
-        pCommand->m_commandAndMonitor = str_TtbhkCharProxyManager_BeforeWholePhysics;
+        pCommand->m_commandAndMonitor = "TtbhkCharProxyManager-BeforeWholePhysicsUpdate_GenerateGraph";
         pCommand->m_time0 = static_cast<hkUint32>(__rdtsc());
         pStream->m_end = reinterpret_cast<char*>(pCommand + 1);
     }
@@ -257,7 +255,7 @@ void bhkCharProxyManager::BeforeWholePhysicsUpdate_GenerateGraphImpl(int aiNumTh
 
     if (pStream->m_end < pStream->m_capacityMinus16) {
         hkMonitorStream::TimerCommand* pCommand = reinterpret_cast<hkMonitorStream::TimerCommand*>(pStream->m_end);
-        pCommand->m_commandAndMonitor = str_Et;
+        pCommand->m_commandAndMonitor = "Et";
         pCommand->m_time0 = static_cast<hkUint32>(__rdtsc());
         pStream->m_end = reinterpret_cast<char*>(pCommand + 1);
     }

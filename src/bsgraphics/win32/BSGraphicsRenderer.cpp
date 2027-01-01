@@ -18284,7 +18284,6 @@ void SaveD3D11TextureToFile(ID3D11Texture2D *apTexture, const char *apFilename,
 
 // @f4 0x141d192a0  bsgraphics/win32/BSGraphicsRenderer.cpp:5744
 namespace ns_BSGraphics_DebugPrintLastComError {
-extern const char str_Last_Win32_COM_error_s[];  // "Last Win32 COM error: '%s'"
 
 void BSCoreMessage_DebugString(const char* format, const char* text);
 
@@ -18296,7 +18295,7 @@ void BSGraphics_DebugPrintLastComError()  // src: PC_PDB_2019 0x141d192a0
         err = (HRESULT)((unsigned short)err | 0x80070000u);
 
     _com_error cerr(err);
-    BSCoreMessage_DebugString(str_Last_Win32_COM_error_s, cerr.ErrorMessage());
+    BSCoreMessage_DebugString("Last Win32 COM error: '%s'", cerr.ErrorMessage());
 }
 }   // namespace ns_BSGraphics_DebugPrintLastComError
 
@@ -18719,8 +18718,6 @@ struct VertexShader {
 VertexShader* BSGraphics_AllocateUCodeBuffer(uint32_t size);
 
 extern bool BSGraphics_bShaderCache_uValue_str;
-extern "C" const char str_Data_ShaderCache_s_X_vsc[];
-extern "C" const char str_Data_Shaders_s[];
 
 VertexShader* BSGraphics_CreateVertexShaderFromCache(const char* apFilename, const char* apShadername, uint32_t auiID)
 {
@@ -18728,8 +18725,8 @@ VertexShader* BSGraphics_CreateVertexShaderFromCache(const char* apFilename, con
     if (BSGraphics_bShaderCache_uValue_str) {
         char pcachefilename[0x104];
         char pshaderfilename[0x104];
-        FormatTextBuffer(pcachefilename, 0x104, str_Data_ShaderCache_s_X_vsc, apShadername, auiID);
-        FormatTextBuffer(pshaderfilename, 0x104, str_Data_Shaders_s, apFilename);
+        FormatTextBuffer(pcachefilename, 0x104, "Data/ShaderCache/%s%X.vsc", apShadername, auiID);
+        FormatTextBuffer(pshaderfilename, 0x104, "Data/Shaders/%s", apFilename);
         void* file = CreateFileA(pcachefilename, 0x80000000, 0, 0, 3, 0x80, 0);
         if (file != (void*)-1) {
             void* source = CreateFileA(pshaderfilename, 0x80000000, 0, 0, 3, 0x80, 0);
@@ -18981,8 +18978,6 @@ struct HullShader {
 HullShader* BSGraphics_AllocateUCodeBuffer(uint32_t size);
 
 extern bool BSGraphics_bShaderCache_uValue_str;
-extern "C" const char str_Data_ShaderCache_s_X_hsc[];
-extern "C" const char str_Data_Shaders_s[];
 
 HullShader* BSGraphics_CreateHullShaderFromCache(const char* apFilename, const char* apShadername, uint32_t auiID)
 {
@@ -18990,8 +18985,8 @@ HullShader* BSGraphics_CreateHullShaderFromCache(const char* apFilename, const c
     if (BSGraphics_bShaderCache_uValue_str) {
         char pcachefilename[0x104];
         char pshaderfilename[0x104];
-        FormatTextBuffer(pcachefilename, 0x104, str_Data_ShaderCache_s_X_hsc, apShadername, auiID);
-        FormatTextBuffer(pshaderfilename, 0x104, str_Data_Shaders_s, apFilename);
+        FormatTextBuffer(pcachefilename, 0x104, "Data/ShaderCache/%s%X.hsc", apShadername, auiID);
+        FormatTextBuffer(pshaderfilename, 0x104, "Data/Shaders/%s", apFilename);
         void* file = CreateFileA(pcachefilename, 0x80000000, 0, 0, 3, 0x80, 0);
         if (file != (void*)-1) {
             void* source = CreateFileA(pshaderfilename, 0x80000000, 0, 0, 3, 0x80, 0);
@@ -19251,8 +19246,6 @@ struct DomainShader {
 DomainShader* BSGraphics_AllocateUCodeBuffer(uint32_t size);
 
 extern bool BSGraphics_bShaderCache_uValue_str;
-extern "C" const char str_Data_ShaderCache_s_X_dsc[];
-extern "C" const char str_Data_Shaders_s[];
 
 DomainShader* BSGraphics_CreateDomainShaderFromCache(const char* apFilename, const char* apShadername, uint32_t auiID)
 {
@@ -19260,8 +19253,8 @@ DomainShader* BSGraphics_CreateDomainShaderFromCache(const char* apFilename, con
     if (BSGraphics_bShaderCache_uValue_str) {
         char pcachefilename[0x104];
         char pshaderfilename[0x104];
-        FormatTextBuffer(pcachefilename, 0x104, str_Data_ShaderCache_s_X_dsc, apShadername, auiID);
-        FormatTextBuffer(pshaderfilename, 0x104, str_Data_Shaders_s, apFilename);
+        FormatTextBuffer(pcachefilename, 0x104, "Data/ShaderCache/%s%X.dsc", apShadername, auiID);
+        FormatTextBuffer(pshaderfilename, 0x104, "Data/Shaders/%s", apFilename);
         void* file = CreateFileA(pcachefilename, 0x80000000, 0, 0, 3, 0x80, 0);
         if (file != (void*)-1) {
             void* source = CreateFileA(pshaderfilename, 0x80000000, 0, 0, 3, 0x80, 0);
@@ -19508,8 +19501,6 @@ struct ComputeShader {
 ComputeShader* BSGraphics_AllocateUCodeBuffer(uint32_t size);
 
 extern bool BSGraphics_bShaderCache_uValue_str;
-extern "C" const char str_Data_ShaderCache_s_X_csc[];
-extern "C" const char str_Data_Shaders_s[];
 
 ComputeShader* BSGraphics_CreateComputeShaderFromCache(const char* apFilename, const char* apShadername, uint32_t auiID)
 {
@@ -19517,8 +19508,8 @@ ComputeShader* BSGraphics_CreateComputeShaderFromCache(const char* apFilename, c
     if (BSGraphics_bShaderCache_uValue_str) {
         char pcachefilename[0x104];
         char pshaderfilename[0x104];
-        FormatTextBuffer(pcachefilename, 0x104, str_Data_ShaderCache_s_X_csc, apShadername, auiID);
-        FormatTextBuffer(pshaderfilename, 0x104, str_Data_Shaders_s, apFilename);
+        FormatTextBuffer(pcachefilename, 0x104, "Data/ShaderCache/%s%X.csc", apShadername, auiID);
+        FormatTextBuffer(pshaderfilename, 0x104, "Data/Shaders/%s", apFilename);
         void* file = CreateFileA(pcachefilename, 0x80000000, 0, 0, 3, 0x80, 0);
         if (file != (void*)-1) {
             void* source = CreateFileA(pshaderfilename, 0x80000000, 0, 0, 3, 0x80, 0);

@@ -33,7 +33,6 @@ HttpRequest::~HttpRequest() {
 }
 
 // @f4 0x1426bc340
-extern const char str_Possible_causes_Missing_request_paramete[];  // "Possible causes:\n    -  Missing request parameters"
 
 // bnet_BaseHttpRequest_GetAdditionalInfo: first slot returns a constant string for the null case
 __int64 bnet_BaseHttpRequest_GetAdditionalInfo();
@@ -49,7 +48,7 @@ struct HttpRequestLayout {
 // src: RTTI
 __int64 bnet_ListRequiredLegalDocumentsRequest_GetAdditionalInfo(__int64 this_, int a2) {
     if (a2 == 400) {
-        return (__int64)str_Possible_causes_Missing_request_paramete;
+        return (__int64)"Possible causes:\n    -  Missing request parameters\n";
     }
     HttpRequestLayout* self = (HttpRequestLayout*)this_;
     const char* pInfo = self->pDescription;

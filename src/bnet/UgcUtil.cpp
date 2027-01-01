@@ -173,8 +173,6 @@ void bnet_UgcUtil_AppendFilterParameters(ModRecord* record, const UTFString* use
 // @f4 0x1426b4f20
 namespace ns_bnet_UgcUtil_GenerateBrowseUrl {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char str_d[];
-extern const char str_asc[];
 
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
@@ -257,17 +255,17 @@ Url bnet::UgcUtil::GenerateBrowseUrl(const char* basePath, const _detail::UgcPag
     if (pageFilter)
     {
         NumberText number;
-        number.bnet_impl_detail_FixedString_format_128_1(str_d, pageFilter->page);
+        number.bnet_impl_detail_FixedString_format_128_1("%d", pageFilter->page);
         bnet_Url_AppendQuery(&url, "page", number.Data());
         const char* sort = bnet_UgcUtil_GetBrowseSortString(pageFilter->sort);
         if (*sort)
             bnet_Url_AppendQuery(&url, "sort", sort);
         switch (pageFilter->order)
         {
-        case 1: bnet_Url_AppendQuery(&url, "order", str_asc); break;
+        case 1: bnet_Url_AppendQuery(&url, "order", "asc"); break;
         case 2: bnet_Url_AppendQuery(&url, "order", "desc"); break;
         }
-        number.bnet_impl_detail_FixedString_format_128_1(str_d, pageFilter->numberResults);
+        number.bnet_impl_detail_FixedString_format_128_1("%d", pageFilter->numberResults);
         bnet_Url_AppendQuery(&url, "number_results", number.Data());
     }
     bnet_UgcUtil_AppendFilterParameters(filter, authorFilter, &url);
@@ -278,7 +276,6 @@ Url bnet::UgcUtil::GenerateBrowseUrl(const char* basePath, const _detail::UgcPag
 // @f4 0x1426b50a0
 namespace ns_bnet_UgcUtil_GenerateBrowseUrlByAuthor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char str_d[];
 
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
@@ -351,9 +348,9 @@ Url bnet::UgcUtil::GenerateBrowseUrlByAuthor(const char* basePath, const UgcBrow
     Url url(basePath);
     bnet_Url_AppendPath(&url, "author");
     NumberText number;
-    number.bnet_impl_detail_FixedString_format_128_1(str_d, info.page);
+    number.bnet_impl_detail_FixedString_format_128_1("%d", info.page);
     bnet_Url_AppendQuery(&url, "page", number.Data());
-    number.bnet_impl_detail_FixedString_format_128_1(str_d, info.numberResults);
+    number.bnet_impl_detail_FixedString_format_128_1("%d", info.numberResults);
     bnet_Url_AppendQuery(&url, "number_results", number.Data());
     bnet_Url_AppendQuery(&url, "author_id", authorId);
     bnet_UgcUtil_AppendFilterParameters(&info, &info.filterBlock, &url);

@@ -1148,7 +1148,6 @@ void TESNPC_lambda_ded00be0_operator_call(VertexBlend& blend, Shape* arBoneName,
 namespace ns_TESNPC_lambda_7ea81543_operator_call {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-extern const char str_skin[];
 struct VertexBlend;
 extern const NiPoint3 NiPoint3_UNIT_ALL;
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_NiPoint3;
@@ -1241,7 +1240,7 @@ unsigned lambda_7ea81543200614987cce10756ce56dcb::operator()(NiAVObject* apObj) 
         const char* cname = BSFixedString_QString(&apObj->m_kName);
         if (cname) {
             size_t length = strlen(cname);
-            if (length > 5 && !_stricmp(cname + length - 5, str_skin)) {
+            if (length > 5 && !_stricmp(cname + length - 5, "_skin")) {
                 BSFixedString name;
                 BSFixedString_ctor_char(&name, cname);
                 const NiPoint3* value;

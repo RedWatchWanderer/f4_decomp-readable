@@ -119,13 +119,6 @@ void BSLookAtModifier_deactivate(BSLookAtModifier* object)
 
 // @f4 0x141f6d070  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:377
 namespace ns_BSLookAtModifier_isValid {
-extern "C" const char str_The_BSLookAtModifier_requires_at_least_o[];
-extern "C" const char str_The_BSLookAtModifier_requires_that_all_b[];
-extern "C" const char str_The_BSLookAtModifier_requires_that_the_f[];
-extern "C" const char str_The_BSLookAtModifier_requires_that_the_u[];
-extern "C" const char str_The_BSLookAtModifier_requires_that_all_e[];
-extern "C" const char str_The_BSLookAtModifier_requires_that_the_f_2[];
-extern "C" const char str_The_BSLookAtModifier_requires_that_the_u_2[];
 
 class hkbCharacter;
 
@@ -157,7 +150,7 @@ bool BSLookAtModifier::isValid(const hkbCharacter*, hkStringPtr& errorString) co
     bool valid = true;
     if (m_bones.getSize() == 0)
     {
-        errorString.printf(str_The_BSLookAtModifier_requires_at_least_o);
+        errorString.printf("The BSLookAtModifier requires at least one bone in the m_bones array.");
         valid = false;
     }
     else
@@ -168,19 +161,19 @@ bool BSLookAtModifier::isValid(const hkbCharacter*, hkStringPtr& errorString) co
         {
             if (m_bones[index].m_index == -1)
             {
-                errorString.printf(str_The_BSLookAtModifier_requires_that_all_b);
+                errorString.printf("The BSLookAtModifier requires that all bones have a valid index.");
                 valid = false;
             }
             else
             {
                 if (!m_useIndividualLimitAngles && m_bones[index].m_fwdAxisLS.equals3(zero, AXIS_EPSILON))
                 {
-                    errorString.printf(str_The_BSLookAtModifier_requires_that_the_f);
+                    errorString.printf("The BSLookAtModifier requires that the forward axis for all bones is non-zero.");
                     valid = false;
                 }
                 if (!m_useIndividualLimitAngles && m_bones[index].m_upAxisLS.equals3(zero, AXIS_EPSILON))
                 {
-                    errorString.printf(str_The_BSLookAtModifier_requires_that_the_u);
+                    errorString.printf("The BSLookAtModifier requires that the up axis for all bones is non-zero.");
                     valid = false;
                 }
             }
@@ -190,19 +183,19 @@ bool BSLookAtModifier::isValid(const hkbCharacter*, hkStringPtr& errorString) co
         {
             if (m_eyeBones[index].m_index == -1)
             {
-                errorString.printf(str_The_BSLookAtModifier_requires_that_all_e);
+                errorString.printf("The BSLookAtModifier requires that all eye bones have a valid index.");
                 valid = false;
             }
             else
             {
                 if (!m_useIndividualLimitAngles && m_eyeBones[index].m_fwdAxisLS.equals3(zero, AXIS_EPSILON))
                 {
-                    errorString.printf(str_The_BSLookAtModifier_requires_that_the_f_2);
+                    errorString.printf("The BSLookAtModifier requires that the forward axis for all eye bones is non-zero.");
                     valid = false;
                 }
                 if (!m_useIndividualLimitAngles && m_eyeBones[index].m_upAxisLS.equals3(zero, AXIS_EPSILON))
                 {
-                    errorString.printf(str_The_BSLookAtModifier_requires_that_the_u_2);
+                    errorString.printf("The BSLookAtModifier requires that the up axis for all eye bones is non-zero.");
                     valid = false;
                 }
             }

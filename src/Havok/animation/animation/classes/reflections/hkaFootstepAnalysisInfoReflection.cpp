@@ -532,8 +532,6 @@ extern void (*hkaFootstepAnalysisInfoTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkaFootstepAnalysisInfoTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkaFootstepAnalysisInfoTypeInfo_m_vtable;
 extern unsigned __int64 hkaFootstepAnalysisInfoTypeInfo_m_size;
-extern char str_hkaFootstepAnalysisInfo[];
-extern char str_hkaFootstepAnalysisInfo_2[];
 void* getVtablehkaFootstepAnalysisInfo();
 void finishLoadedObjecthkaFootstepAnalysisInfo();
 void cleanupLoadedObjecthkaFootstepAnalysisInfo();
@@ -541,8 +539,8 @@ void cleanupLoadedObjecthkaFootstepAnalysisInfo();
 void init_hkaFootstepAnalysisInfoTypeInfo()
 {
 	void* pResult = getVtablehkaFootstepAnalysisInfo();
-	hkaFootstepAnalysisInfoTypeInfo = str_hkaFootstepAnalysisInfo;
-	hkaFootstepAnalysisInfoTypeInfo_m_scopedName = str_hkaFootstepAnalysisInfo_2;
+	hkaFootstepAnalysisInfoTypeInfo = "hkaFootstepAnalysisInfo";
+	hkaFootstepAnalysisInfoTypeInfo_m_scopedName = "!hkaFootstepAnalysisInfo";
 	hkaFootstepAnalysisInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkaFootstepAnalysisInfo;
 	hkaFootstepAnalysisInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkaFootstepAnalysisInfo;
 	hkaFootstepAnalysisInfoTypeInfo_m_vtable = pResult;

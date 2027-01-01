@@ -298,8 +298,6 @@ void hkOstream_operator_shl_char_2(void* message, const char* text);
 int hkError_messageError(uint32_t id, void* message, const char* file, int line);
 void hkErrStream_dtor(void* message);
 
-extern const char str_Unregistered_cache_creator_dispatch[];
-extern const char str_Collide_Dispatcher_hknpCollisionDispatch[];
 
 void unregisteredCacheCreator()
 {
@@ -307,9 +305,9 @@ void unregisteredCacheCreator()
     uint8_t buffer[0x200];
 
     hkErrStream_ctor(message, buffer, 0x200);
-    hkOstream_operator_shl_char_2(message, str_Unregistered_cache_creator_dispatch);
+    hkOstream_operator_shl_char_2(message, "Unregistered cache creator dispatch");
 
-    if (hkError_messageError(0x30ff763a, buffer, str_Collide_Dispatcher_hknpCollisionDispatch, 0x1b))
+    if (hkError_messageError(0x30ff763a, buffer, "Collide\\Dispatcher\\hknpCollisionDispatcher.cpp", 0x1b))
         __debugbreak();
 
     hkErrStream_dtor(message);

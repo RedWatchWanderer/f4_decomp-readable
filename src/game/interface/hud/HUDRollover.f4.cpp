@@ -234,12 +234,6 @@ public:
 };
 
 // Movie clip names.  src: reasoned (strings in the executable)
-extern const char str_RolloverName_tf[];  // "RolloverName_tf"
-extern const char str_ButtonHintBar_mc[];  // "ButtonHintBar_mc"
-extern const char str_LegendaryIcon_mc[];  // "LegendaryIcon_mc"
-extern const char str_TaggedForSearchIcon_mc[];  // "TaggedForSearchIcon_mc"
-extern const char str_ActivateButton[];  // "ActivateButton"
-extern const char str_PlayHolotapeButton[];  // "PlayHolotapeButton"
 
 // The HUD's name and buttons for what the crosshair is on.  src: PC_PDB_2019 (class name); layout src: reasoned
 // (the constructor)
@@ -269,12 +263,12 @@ public:
 // src: PC_PDB_2019 0x140ab1500
 HUDRollover::HUDRollover(const Scaleform::GFx::Value& arFlashObject, const char* apMemberName)
     : HUDComponentBase(arFlashObject, apMemberName, nsHUDModes_QActivatePromptModesA()),
-      RolloverName_tf(*GetChildElement(this, GFxValue(), str_RolloverName_tf)),
-      ButtonHintbar_mc(*GetChildElement(this, GFxValue(), str_ButtonHintBar_mc)),
-      LegendaryIcon_mc(*GetChildElement(this, GFxValue(), str_LegendaryIcon_mc)),
-      TaggedForSearchIcon_mc(*GetChildElement(this, GFxValue(), str_TaggedForSearchIcon_mc)),
-      ActivateButton(*GetChildElement(this, GFxValue(), str_ActivateButton)),
-      SecondaryButton(*GetChildElement(this, GFxValue(), str_PlayHolotapeButton))
+      RolloverName_tf(*GetChildElement(this, GFxValue(), "RolloverName_tf")),
+      ButtonHintbar_mc(*GetChildElement(this, GFxValue(), "ButtonHintBar_mc")),
+      LegendaryIcon_mc(*GetChildElement(this, GFxValue(), "LegendaryIcon_mc")),
+      TaggedForSearchIcon_mc(*GetChildElement(this, GFxValue(), "TaggedForSearchIcon_mc")),
+      ActivateButton(*GetChildElement(this, GFxValue(), "ActivateButton")),
+      SecondaryButton(*GetChildElement(this, GFxValue(), "PlayHolotapeButton"))
 {
     BSGFxShaderFXTarget& nameText = RolloverName_tf;
     shaderFXObjects.Add(&nameText);

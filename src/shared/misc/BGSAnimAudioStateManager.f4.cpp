@@ -454,7 +454,6 @@ extern "C" BSFixedString ReleaseAllTagC;
 extern "C" BSSpinLock AnimSoundLock;
 extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" RefAnimSoundsTable AnimSoundMap_at_8;
-extern "C" char str_empty_2[];
 
 class BSUtilities {
 public:
@@ -517,11 +516,11 @@ BSEventNotifyControl ProcessEvent(const BGSAnimSoundEvent& arEvtC)
                     strcpy_s(pBuf, textLength, soundText);
                     splitResults.Clear();
                     char* context = 0;
-                    char* token = strtok_s(pBuf, str_empty_2, &context);
+                    char* token = strtok_s(pBuf, ".", &context);
                     while (token)
                     {
                         splitResults.Add(BSFixedString(token));
-                        token = strtok_s(0, str_empty_2, &context);
+                        token = strtok_s(0, ".", &context);
                     }
                 }
                 if (splitResults.size >= 2)
@@ -975,7 +974,6 @@ struct Unknown_Functor {
 };
 
 // The empty string.
-extern const char str_empty[];
 
 
 
@@ -1026,7 +1024,7 @@ void BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(const char* apS
     strcpy_s(text, length, apString);
     arSplitStrings.Clear();
     if (abAllowEmptyFields && length > 1 && apSplitOn && *apString == *apSplitOn) {
-        arSplitStrings.BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(BSFixedString(str_empty));
+        arSplitStrings.BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(BSFixedString(""));
     }
     char* ptokContext = nullptr;
     for (char* token = strtok_s(text, apSplitOn, &ptokContext); token; token = strtok_s(nullptr, apSplitOn, &ptokContext)) {
@@ -1040,7 +1038,7 @@ void BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(const char* apS
         }
     }
     if (abAllowEmptyFields && length > 1 && strchr(apSplitOn, apString[length - 2])) {
-        arSplitStrings.BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(BSFixedString(str_empty));
+        arSplitStrings.BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(BSFixedString(""));
     }
 }
 

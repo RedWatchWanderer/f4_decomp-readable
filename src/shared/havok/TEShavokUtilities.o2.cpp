@@ -132,11 +132,10 @@ private:
     TimerCommand* m_capacityMinusPadding;
 };
 
-extern const char str_Et[]; // Monitor timer end command.
 
 inline void endQueryTimer(hkMonitorStream& monitor)
 {
-    monitor.addTimerCommand(str_Et);
+    monitor.addTimerCommand("Et");
 }
 
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream_m_instance;

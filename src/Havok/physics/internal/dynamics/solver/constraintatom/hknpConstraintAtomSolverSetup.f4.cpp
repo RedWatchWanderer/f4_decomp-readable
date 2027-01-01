@@ -1127,7 +1127,6 @@ typedef hkHandle<unsigned short,65535,hknpIslandIdDiscriminant> hknpIslandId;
 typedef hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> hknpConstraintId;
 
 extern "C" const unsigned char hknpSpaceSplitter_s_cellPairToLinkIdlookup[];   // hknpSpaceSplitter::s_cellPairToLinkIdlookup (17x17)
-extern const char str_Et[];                // "Et" (HK_TIMER_END)
 
 __forceinline int hknpSpaceSplitter::getLinkIdx(int cellA, int cellB)
 {
@@ -1236,7 +1235,7 @@ void hknpConstraintAtomSolverSetup::ConstraintStates::init(const hknpWorld* worl
         if (mStream.memoryAvailable())
         {
             hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = str_Et;
+            h->m_commandAndMonitor = "Et";
             h->setTime();
             mStream.setEnd(reinterpret_cast<char*>(h + 1));
         }

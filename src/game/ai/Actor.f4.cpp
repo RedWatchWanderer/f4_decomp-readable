@@ -20362,7 +20362,6 @@ public:
 };
 
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern const char str_s[];
 extern const char *sTrespassing_uValue_str;
 extern int iTrespassWarnings_uValue_str;
 extern unsigned int BGSTrespassEvent_uiIndex;
@@ -20379,7 +20378,7 @@ void Actor::SetTrespassing() {
     uiFlags |= 0x1000;
     if (!IsInCombat() && !bWasTrespassing) {
       char strTemp[260];
-      BSsprintf_char_uint64(strTemp, 260, str_s, sTrespassing_uValue_str);
+      BSsprintf_char_uint64(strTemp, 260, "%s", sTrespassing_uValue_str);
       SendHUDMessage_ShowHUDMessage(strTemp, 0, true, true);
     } else if (bWasTrespassing && ExtraDataList_GetTrespassPackage(extraList)) {
       return;
@@ -32915,16 +32914,6 @@ extern BSFixedString FixedStrings_strWeaponSpeed;
 extern BSFixedString FixedStrings_strLeftWeaponSpeed;
 extern BSFixedString FixedStrings_strDirectionDegrees;
 
-extern "C" const char str_Pitch[];  // "Pitch"
-extern "C" const char str_Roll[];  // "Roll"
-extern "C" const char str_PitchDelta[];  // "PitchDelta"
-extern "C" const char str_iWantBlock[];  // "iWantBlock"
-extern "C" const char str_TimeDelta[];  // "TimeDelta"
-extern "C" const char str_bCCSupport[];  // "bCCSupport"
-extern "C" const char str_fCCNormDotUp[];  // "fCCNormDotUp"
-extern "C" const char str_bCCOnStairs[];  // "bCCOnStairs"
-extern "C" const char str_TurnDeltaSmoothed[];  // "TurnDeltaSmoothed"
-extern "C" const char str_SpeedSmoothed[];  // "SpeedSmoothed"
 
 struct BSIntrusiveRefCounted {
     BSIntrusiveRefCounted() : refCount(0) {}
@@ -33053,19 +33042,19 @@ bool Actor::CreateAnimationChannels(ChannelArray& arChannelA) {
     arChannelA.Reserve(0x20);
     arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorDirectionChannel>(FixedStrings_strDirection, this, 0.0f));
     arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorSpeedChannel>(FixedStrings_strSpeed, this, 0.0f));
-    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorPitchChannel>(BSFixedString(str_Pitch), this, 0.0f));
-    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorRollChannel>(BSFixedString(str_Roll), this, 0.0f));
+    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorPitchChannel>(BSFixedString("Pitch"), this, 0.0f));
+    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorRollChannel>(BSFixedString("Roll"), this, 0.0f));
     arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorTurnDeltaChannel>(FixedStrings_strTurnDelta, this, 0.0f));
-    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorPitchDeltaChannel>(BSFixedString(str_PitchDelta), this, 0.0f));
+    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorPitchDeltaChannel>(BSFixedString("PitchDelta"), this, 0.0f));
     arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorWeaponSpeedChannel>(FixedStrings_strWeaponSpeed, this, 1.0f));
     arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorLeftWeaponSpeedChannel>(FixedStrings_strLeftWeaponSpeed, this, 1.0f));
-    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, int32_t, ActorWantBlockChannel>(BSFixedString(str_iWantBlock), this, 0));
-    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorTimeDeltaChannel>(BSFixedString(str_TimeDelta), this, 0.0f));
-    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, bool, ActorCCSuportChannel>(BSFixedString(str_bCCSupport), this, true));
-    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorCCNormDotUpChannel>(BSFixedString(str_fCCNormDotUp), this, 1.0f));
-    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, bool, ActorCCOnStairsChannel>(BSFixedString(str_bCCOnStairs), this, false));
-    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorTurnDeltaSmoothedChannel>(BSFixedString(str_TurnDeltaSmoothed), this, 0.0f));
-    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorSpeedSmoothedChannel>(BSFixedString(str_SpeedSmoothed), this, 0.0f));
+    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, int32_t, ActorWantBlockChannel>(BSFixedString("iWantBlock"), this, 0));
+    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorTimeDeltaChannel>(BSFixedString("TimeDelta"), this, 0.0f));
+    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, bool, ActorCCSuportChannel>(BSFixedString("bCCSupport"), this, true));
+    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorCCNormDotUpChannel>(BSFixedString("fCCNormDotUp"), this, 1.0f));
+    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, bool, ActorCCOnStairsChannel>(BSFixedString("bCCOnStairs"), this, false));
+    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorTurnDeltaSmoothedChannel>(BSFixedString("TurnDeltaSmoothed"), this, 0.0f));
+    arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorSpeedSmoothedChannel>(BSFixedString("SpeedSmoothed"), this, 0.0f));
     arChannelA.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorDirectionDegreesChannel>(FixedStrings_strDirectionDegrees, this, 0.0f));
     return true;
 }

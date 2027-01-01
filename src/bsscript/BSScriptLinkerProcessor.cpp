@@ -1070,9 +1070,6 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // The message fragments and the format string.
 // src: string literals in the executable
-extern "C" char str_struct[];  // "struct"
-extern "C" char str_object[];  // "object"
-extern "C" char str_Error_Cannot_link_s_s_without_a_loader[];  // the format
 
 // The engine's interned string; its text assignment lives in the shared map.
 // src: reasoned name (shared symbol map)
@@ -1094,8 +1091,8 @@ struct LinkTarget {
 void ReportLinkError(LinkTarget* self, BSFixedString* arsError)
 {
     char serror[0x400];
-    FormatTextBuffer(serror, 0x400, str_Error_Cannot_link_s_s_without_a_loader,
-                     *self->text != 0 ? str_struct : str_object,
+    FormatTextBuffer(serror, 0x400, "Error: Cannot link %s \"%s\" without a loader",
+                     *self->text != 0 ? "struct" : "object",
                      BSFixedString_QString(self->value));
     *arsError = serror;
 }
@@ -1126,7 +1123,6 @@ uint32_t BSScriptLinkerProcessor_lambda_5e79cd67_operator_call(Context* context,
 
 // @f4 0x14279c650  bsscript/BSScriptLinkerProcessor.cpp:299
 namespace ns_BSScriptLinkerProcessor_lambda_2d49c3f2_operator_call {
-extern char str_Error_Class_s_found_more_then_once_in_ob[];
 struct Context {
     void* name;   // 00
     void* other;  // 08
@@ -1139,14 +1135,13 @@ void BSFixedString_operator_shl(void* message, const char* text);
 void BSScriptLinkerProcessor_lambda_2d49c3f2_operator_call(Context* context, void* arsError)
 {
     char serrorText[0x400];
-    BSsprintf_char_uint64(serrorText, 0x400, str_Error_Class_s_found_more_then_once_in_ob, BSFixedString_QString(context->name), BSFixedString_QString(context->other));
+    BSsprintf_char_uint64(serrorText, 0x400, "Error: Class \"%s\" found more then once in objects derived from \"%s\" - circular inheritance isn't allowed.", BSFixedString_QString(context->name), BSFixedString_QString(context->other));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_2d49c3f2_operator_call
 
 // @f4 0x14279c6f0  bsscript/BSScriptLinkerProcessor.cpp:326
 namespace ns_BSScriptLinkerProcessor_lambda_681e88a3_operator_call {
-extern char str_Error_Unable_to_link_s_the_parent_of_s[];
 struct Context {
     void* name;   // 00
     void* other;  // 08
@@ -1159,7 +1154,7 @@ void BSFixedString_operator_shl(void* message, const char* text);
 void BSScriptLinkerProcessor_lambda_681e88a3_operator_call(Context* context, void* arsError)
 {
     char serrorText[0x400];
-    BSsprintf_char_uint64(serrorText, 0x400, str_Error_Unable_to_link_s_the_parent_of_s, BSFixedString_QString(context->name), BSFixedString_QString(context->other));
+    BSsprintf_char_uint64(serrorText, 0x400, "Error: Unable to link \"%s\" - the parent of \"%s\".", BSFixedString_QString(context->name), BSFixedString_QString(context->other));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_681e88a3_operator_call
@@ -1186,7 +1181,6 @@ int BSScriptLinkerProcessor_lambda_02c80cdd_helper_func_cdecl(void* arsFirst, vo
 
 // @f4 0x14279cbd0  bsscript/BSScriptLinkerProcessor.cpp:370
 namespace ns_BSScriptLinkerProcessor_lambda_193429bc_operator_call {
-extern uint8_t str_s_on_object_s[];
 uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_ctor_char(uint64_t, uint64_t);
@@ -1200,7 +1194,7 @@ uint64_t BSScriptLinkerProcessor_lambda_193429bc_operator_call(uint64_t *argumen
 
   string = BSFixedString_QString((uint64_t)(argument1[1] + 0xc0));
   string2 = BSFixedString_QString((uint64_t)(*argument1));
-  BSsprintf_char_uint64((uint64_t)(serrorString),(uint64_t)(0x400),(uint64_t)(str_s_on_object_s),(uint64_t)(string2),(uint64_t)(string));
+  BSsprintf_char_uint64((uint64_t)(serrorString),(uint64_t)(0x400),(uint64_t)("\"%s\" on object \"%s\""),(uint64_t)(string2),(uint64_t)(string));
   BSFixedString_ctor_char((uint64_t)(argument2),(uint64_t)(serrorString));
   return argument2;
 }
@@ -1208,7 +1202,6 @@ uint64_t BSScriptLinkerProcessor_lambda_193429bc_operator_call(uint64_t *argumen
 
 // @f4 0x14279cc70  bsscript/BSScriptLinkerProcessor.cpp:380
 namespace ns_BSScriptLinkerProcessor_lambda_ca49331d_operator_call {
-extern char str_Error_Variable_s_on_object_s_is_not_cons[];
 struct Owner {
     char pad00[0xc0];
     char name[8];  // C0
@@ -1225,7 +1218,7 @@ void BSFixedString_operator_shl(void* message, const char* text);
 void BSScriptLinkerProcessor_lambda_ca49331d_operator_call(Context* context, void* arsError)
 {
     char serrorString[0x400];
-    BSsprintf_char_uint64(serrorString, 0x400, str_Error_Variable_s_on_object_s_is_not_cons, BSFixedString_QString(context->name), BSFixedString_QString(context->owner->name));
+    BSsprintf_char_uint64(serrorString, 0x400, "Error: Variable \"%s\" on object \"%s\" is not const. Const objects may not have non-const variables.", BSFixedString_QString(context->name), BSFixedString_QString(context->owner->name));
     BSFixedString_operator_shl(arsError, serrorString);
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_ca49331d_operator_call
@@ -1249,7 +1242,6 @@ struct Inner
 };
 
 const char* BSFixedString_QString(const void* fixedString) throw();
-extern const char str_Error_Unable_to_link_type_of_property_s[];
 
 struct Ctx
 {
@@ -1262,14 +1254,13 @@ struct Ctx
 void Ctx::BSScriptLinkerProcessor_lambda_45e5f2e4_operator_call(BSFixedString* arsError)
 {
     char serrorString[0x400];
-    FormatTextBuffer(serrorString, sizeof(serrorString), str_Error_Unable_to_link_type_of_property_s, BSFixedString_QString(first), BSFixedString_QString(second->name));
+    FormatTextBuffer(serrorString, sizeof(serrorString), "Error: Unable to link type of property \"%s\" on object \"%s\"", BSFixedString_QString(first), BSFixedString_QString(second->name));
     *arsError = serrorString;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_45e5f2e4_operator_call
 
 // @f4 0x14279d3f0  bsscript/BSScriptLinkerProcessor.cpp:459
 namespace ns_BSScriptLinkerProcessor_lambda_aff48f6c_operator_call {
-extern uint8_t str_Error_Auto_Property_s_on_object_s_uses_v[];
 uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
@@ -1285,7 +1276,7 @@ void BSScriptLinkerProcessor_lambda_aff48f6c_operator_call(uint64_t *self,uint64
   string = BSFixedString_QString((uint64_t)(*(int64_t *)self[2] + 0x20));
   string2 = BSFixedString_QString((uint64_t)(self[1] + 0xc0));
   string3 = BSFixedString_QString((uint64_t)(*self));
-  BSsprintf_char_uint64((uint64_t)(serrorText),(uint64_t)(0x400),(uint64_t)(str_Error_Auto_Property_s_on_object_s_uses_v),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
+  BSsprintf_char_uint64((uint64_t)(serrorText),(uint64_t)(0x400),(uint64_t)("Error: Auto Property \"%s\" on object \"%s\" uses variable \"%s\" whose type does not match the property."),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
   BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(serrorText));
   return;
 }
@@ -1293,7 +1284,6 @@ void BSScriptLinkerProcessor_lambda_aff48f6c_operator_call(uint64_t *self,uint64
 
 // @f4 0x14279d4b0  bsscript/BSScriptLinkerProcessor.cpp:472
 namespace ns_BSScriptLinkerProcessor_lambda_22821478_operator_call {
-extern uint8_t str_Error_Auto_Property_s_on_object_s_uses_v_2[];
 uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
@@ -1309,7 +1299,7 @@ void BSScriptLinkerProcessor_lambda_22821478_operator_call(uint64_t *self,uint64
   string = BSFixedString_QString((uint64_t)(*(int64_t *)self[2] + 0x20));
   string2 = BSFixedString_QString((uint64_t)(self[1] + 0xc0));
   string3 = BSFixedString_QString((uint64_t)(*self));
-  BSsprintf_char_uint64((uint64_t)(serrorText),(uint64_t)(0x400),(uint64_t)(str_Error_Auto_Property_s_on_object_s_uses_v_2),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
+  BSsprintf_char_uint64((uint64_t)(serrorText),(uint64_t)(0x400),(uint64_t)("Error: Auto Property \"%s\" on object \"%s\" uses variable \"%s\" which does not exist."),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
   BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(serrorText));
   return;
 }
@@ -1349,7 +1339,6 @@ void BSScriptLinkerProcessor_lambda_d95749bd_operator_call(const UnlinkedPropert
 
 // @f4 0x14279d7d0  bsscript/BSScriptLinkerProcessor.cpp:526
 namespace ns_BSScriptLinkerProcessor_lambda_1b434c7e_operator_call {
-extern char str_Error_Unable_to_link_types_associated_wi[];
 struct Owner {
     char pad00[0xc0];
     char name[8];  // C0
@@ -1366,7 +1355,7 @@ void BSFixedString_operator_shl(void* message, const char* text);
 void BSScriptLinkerProcessor_lambda_1b434c7e_operator_call(Context* context, void* arsError)
 {
     char serrorText[0x400];
-    BSsprintf_char_uint64(serrorText, 0x400, str_Error_Unable_to_link_types_associated_wi, BSFixedString_QString(context->name), BSFixedString_QString(context->owner->name));
+    BSsprintf_char_uint64(serrorText, 0x400, "Error: Unable to link types associated with static function \"%s\" on object \"%s\".", BSFixedString_QString(context->name), BSFixedString_QString(context->owner->name));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_1b434c7e_operator_call
@@ -1412,7 +1401,6 @@ void StateDefinition::BSScriptLinkerProcessor_lambda_71dece70_operator_call(BSFi
 
 // @f4 0x14279d910  bsscript/BSScriptLinkerProcessor.cpp:574
 namespace ns_BSScriptLinkerProcessor_lambda_216c63ee_operator_call {
-extern char str_Error_State_s_missing_from_unlinked_clas[];
 struct Owner {
     char pad00[0xc0];
     char name[8];  // C0
@@ -1429,7 +1417,7 @@ void BSFixedString_operator_shl(void* message, const char* text);
 void BSScriptLinkerProcessor_lambda_216c63ee_operator_call(Context* context, void* arsError)
 {
     char serrorText[0x400];
-    BSsprintf_char_uint64(serrorText, 0x400, str_Error_State_s_missing_from_unlinked_clas, BSFixedString_QString(context->name), BSFixedString_QString(context->owner->name));
+    BSsprintf_char_uint64(serrorText, 0x400, "Error: State \"%s\" missing from unlinked class \"%s\".", BSFixedString_QString(context->name), BSFixedString_QString(context->owner->name));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_216c63ee_operator_call
@@ -1587,7 +1575,6 @@ __int64 BSScriptLinkerProcessor_lambda_0ab67797_operator_call(LambdaCapture* pCa
 
 // @f4 0x14279db20  bsscript/BSScriptLinkerProcessor.cpp:610
 namespace ns_BSScriptLinkerProcessor_lambda_86f5c463_operator_call {
-extern uint8_t str_Error_Unable_to_link_types_associated_wi_2[];
 uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
@@ -1603,7 +1590,7 @@ void BSScriptLinkerProcessor_lambda_86f5c463_operator_call(uint64_t *self,uint64
   string = BSFixedString_QString((uint64_t)(self[2] + 0xc0));
   string2 = BSFixedString_QString((uint64_t)(self[1]));
   string3 = BSFixedString_QString((uint64_t)(*self));
-  BSsprintf_char_uint64((uint64_t)(serrorText),(uint64_t)(0x400),(uint64_t)(str_Error_Unable_to_link_types_associated_wi_2),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
+  BSsprintf_char_uint64((uint64_t)(serrorText),(uint64_t)(0x400),(uint64_t)("Error: Unable to link types associated with function \"%s\" in state \"%s\" on object \"%s\"."),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
   BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(serrorText));
   return;
 }
@@ -1830,7 +1817,6 @@ BSContainer::ForEachResult BSScriptLinkerProcessor_lambda_ce12eb3e_operator_call
 
 // @f4 0x14279e110  bsscript/BSScriptLinkerProcessor.cpp:691
 namespace ns_BSScriptLinkerProcessor_lambda_4d412be8_operator_call {
-extern uint8_t str_Warning_Property_group_s_in_object_s_is[];
 uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
@@ -1844,7 +1830,7 @@ void BSScriptLinkerProcessor_lambda_4d412be8_operator_call(uint64_t *self,uint64
 
   string = BSFixedString_QString((uint64_t)(self[1] + 0xc0));
   string2 = BSFixedString_QString((uint64_t)(*(int64_t *)*self + 8));
-  BSsprintf_char_uint64((uint64_t)(swarningText),(uint64_t)(0x400),(uint64_t)(str_Warning_Property_group_s_in_object_s_is),(uint64_t)(string2),(uint64_t)(string));
+  BSsprintf_char_uint64((uint64_t)(swarningText),(uint64_t)(0x400),(uint64_t)("Warning: Property group \"%s\" in object \"%s\" is empty."),(uint64_t)(string2),(uint64_t)(string));
   BSFixedString_operator_shl((uint64_t)(arsWarning),(uint64_t)(swarningText));
   return;
 }
@@ -1852,7 +1838,6 @@ void BSScriptLinkerProcessor_lambda_4d412be8_operator_call(uint64_t *self,uint64
 
 // @f4 0x14279e1b0  bsscript/BSScriptLinkerProcessor.cpp:718
 namespace ns_BSScriptLinkerProcessor_lambda_f5d7b5b7_operator_call {
-extern char str_Warning_Property_s_in_object_s_is_missin[];
 struct Owner {
     char pad00[0xc0];
     char name[8];  // C0
@@ -1869,14 +1854,13 @@ void BSFixedString_operator_shl(void* message, const char* text);
 void BSScriptLinkerProcessor_lambda_f5d7b5b7_operator_call(Context* context, void* arsWarning)
 {
     char swarningText[0x400];
-    BSsprintf_char_uint64(swarningText, 0x400, str_Warning_Property_s_in_object_s_is_missin, BSFixedString_QString(context->name), BSFixedString_QString(context->owner->name));
+    BSsprintf_char_uint64(swarningText, 0x400, "Warning: Property \"%s\" in object \"%s\" is missing from the property group info.", BSFixedString_QString(context->name), BSFixedString_QString(context->owner->name));
     BSFixedString_operator_shl(arsWarning, swarningText);
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_f5d7b5b7_operator_call
 
 // @f4 0x14279e250  bsscript/BSScriptLinkerProcessor.cpp:674
 namespace ns_BSScriptLinkerProcessor_lambda_af63e1f7_operator_call {
-extern uint8_t str_Warning_Property_s_in_group_s_does_not_e[];
 uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
@@ -1892,7 +1876,7 @@ void BSScriptLinkerProcessor_lambda_af63e1f7_operator_call(uint64_t *self,uint64
   string = BSFixedString_QString((uint64_t)(self[2] + 0xc0));
   string2 = BSFixedString_QString((uint64_t)(*(int64_t *)self[1] + 8));
   string3 = BSFixedString_QString((uint64_t)(*self));
-  BSsprintf_char_uint64((uint64_t)(swarningText),(uint64_t)(0x400),(uint64_t)(str_Warning_Property_s_in_group_s_does_not_e),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
+  BSsprintf_char_uint64((uint64_t)(swarningText),(uint64_t)(0x400),(uint64_t)("Warning: Property \"%s\" in group \"%s\" does not exist in object \"%s\"."),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
   BSFixedString_operator_shl((uint64_t)(arsWarning),(uint64_t)(swarningText));
   return;
 }
@@ -2096,7 +2080,6 @@ FixedString* BSScriptLinkerProcessor_lambda_42508bb0_operator_call(const StructM
 
 // @f4 0x14279ee90  bsscript/BSScriptLinkerProcessor.cpp:942
 namespace ns_BSScriptLinkerProcessor_lambda_a2400bae_operator_call {
-extern char str_Order_information_contains_var_s_but_str[];
 struct Context {
     void* name;   // 00
     void* other;  // 08
@@ -2109,7 +2092,7 @@ void BSFixedString_operator_shl(void* message, const char* text);
 void BSScriptLinkerProcessor_lambda_a2400bae_operator_call(Context* context, void* arsError)
 {
     char serrorString[0x400];
-    BSsprintf_char_uint64(serrorString, 0x400, str_Order_information_contains_var_s_but_str, BSFixedString_QString(context->name), BSFixedString_QString(context->other));
+    BSsprintf_char_uint64(serrorString, 0x400, "Order information contains var \"%s\" but struct \"%s\" does not", BSFixedString_QString(context->name), BSFixedString_QString(context->other));
     BSFixedString_operator_shl(arsError, serrorString);
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_a2400bae_operator_call
@@ -2125,7 +2108,6 @@ public:
     void* data;
 };
 
-extern const char str_Error_Unable_to_link_type_of_variable_s[];
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 const char* BSFixedString_QString(BSFixedString* s);
 
@@ -2159,7 +2141,7 @@ void Formatter::BSScriptLinkerProcessor_lambda_cd1bdde0_operator_call(BSFixedStr
     if (!impl)
         std::_Xbad_function_call();
     impl->Call(name);
-    FormatTextBuffer(errorString, 0x400, str_Error_Unable_to_link_type_of_variable_s, BSFixedString_QString(name));
+    FormatTextBuffer(errorString, 0x400, "Error: Unable to link type of variable %s", BSFixedString_QString(name));
     name->~BSFixedString();
     *arError = errorString;
 }
@@ -2176,7 +2158,6 @@ public:
     void* data;
 };
 
-extern const char str_Error_Unable_to_convert_the_initial_valu[];
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 const char* BSFixedString_QString(BSFixedString* s);
 
@@ -2210,7 +2191,7 @@ void Formatter::BSScriptLinkerProcessor_lambda_a7eab265_operator_call(BSFixedStr
     if (!impl)
         std::_Xbad_function_call();
     impl->Call(name);
-    FormatTextBuffer(errorString, 0x400, str_Error_Unable_to_convert_the_initial_valu, BSFixedString_QString(name));
+    FormatTextBuffer(errorString, 0x400, "Error: Unable to convert the initial value for variable %s", BSFixedString_QString(name));
     name->~BSFixedString();
     *arError = errorString;
 }
@@ -2245,7 +2226,6 @@ struct Holder
     Impl* impl;
 };
 
-extern char str_Error_Initial_value_for_variable_s_does;
 extern void (*imp_Xbad_function_call_std_YAXXZ)();
 
 const char* BSFixedString_QString(const Object* str);
@@ -2267,7 +2247,7 @@ void BSScriptLinkerProcessor_lambda_4c8747d9_operator_call(Holder* holder, Objec
     Object temp;
     char errorString[0x400];
     callable->_Do_call(temp);
-    BSsprintf_char_uint64(errorString, 0x400, &str_Error_Initial_value_for_variable_s_does, BSFixedString_QString(&temp));
+    BSsprintf_char_uint64(errorString, 0x400, "Error: Initial value for variable %s does not match variable's type", BSFixedString_QString(&temp));
     BSFixedString_dtor((String*)&temp);
     BSFixedString_operator_shl(&arError, errorString);
 }
@@ -2275,7 +2255,6 @@ void BSScriptLinkerProcessor_lambda_4c8747d9_operator_call(Holder* holder, Objec
 
 // @f4 0x14279f820  bsscript/BSScriptLinkerProcessor.cpp:1121
 namespace ns_BSScriptLinkerProcessor_lambda_e0106635_operator_call {
-extern char str_Error_Property_get_function_for_property[];
 struct Owner {
     char pad00[0x10];
     char name[8];  // 10
@@ -2292,14 +2271,13 @@ void BSFixedString_operator_shl(void* message, const char* text);
 void BSScriptLinkerProcessor_lambda_e0106635_operator_call(Context* context, void* arsError)
 {
     char serrorText[0x400];
-    BSsprintf_char_uint64(serrorText, 0x400, str_Error_Property_get_function_for_property, BSFixedString_QString(context->name), BSFixedString_QString(context->owner->name));
+    BSsprintf_char_uint64(serrorText, 0x400, "Error: Property get function for property \"%s\" in object \"%s\" does not have the correct form.", BSFixedString_QString(context->name), BSFixedString_QString(context->owner->name));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_e0106635_operator_call
 
 // @f4 0x14279f8c0  bsscript/BSScriptLinkerProcessor.cpp:1150
 namespace ns_BSScriptLinkerProcessor_lambda_d33580e7_operator_call {
-extern char str_Error_Property_set_function_for_property[];
 struct Owner {
     char pad00[0x10];
     char name[8];  // 10
@@ -2316,7 +2294,7 @@ void BSFixedString_operator_shl(void* message, const char* text);
 void BSScriptLinkerProcessor_lambda_d33580e7_operator_call(Context* context, void* arsError)
 {
     char serrorText[0x400];
-    BSsprintf_char_uint64(serrorText, 0x400, str_Error_Property_set_function_for_property, BSFixedString_QString(context->name), BSFixedString_QString(context->owner->name));
+    BSsprintf_char_uint64(serrorText, 0x400, "Error: Property set function for property \"%s\" in object \"%s\" does not have the correct form.", BSFixedString_QString(context->name), BSFixedString_QString(context->owner->name));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_d33580e7_operator_call
@@ -2540,7 +2518,6 @@ void* BSFixedString_QString(void* object);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 BSFixedString& BSFixedString_operator_shl(BSFixedString* self, const char* text);
 
-extern const char str_Error_State_function_s_in_state_s_in_obj;
 
 void BSScriptLinkerProcessor_lambda_dbe18e55_operator_call(Outer* outer, BSFixedString* arsError)
 {
@@ -2553,7 +2530,7 @@ void BSScriptLinkerProcessor_lambda_dbe18e55_operator_call(Outer* outer, BSFixed
     void* c = BSFixedString_QString(inner2->GetA());
 
     char serrorText[0x400];
-    FormatTextBuffer(serrorText, 0x400, &str_Error_State_function_s_in_state_s_in_obj, c, b, a);
+    FormatTextBuffer(serrorText, 0x400, "Error: State function \"%s\" in state \"%s\" in object \"%s\" is either missing or mismatched from the empty state.", c, b, a);
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_dbe18e55_operator_call
@@ -2562,7 +2539,6 @@ void BSScriptLinkerProcessor_lambda_dbe18e55_operator_call(Outer* outer, BSFixed
 namespace ns_BSScriptLinkerProcessor_lambda_edce4f99_operator_call {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 const char* BSFixedString_QString(void* name);
-extern const char str_Warning_Function_s_has_no_state_s_in_obj[];
 
 class BSFixedString
 {
@@ -2587,14 +2563,13 @@ void Object::BSScriptLinkerProcessor_lambda_edce4f99_operator_call(BSFixedString
     const char* c = BSFixedString_QString(third);
     const char* b = BSFixedString_QString(second);
     const char* a = BSFixedString_QString(first);
-    FormatTextBuffer(swarningText, sizeof(swarningText), str_Warning_Function_s_has_no_state_s_in_obj, a, b, c);
+    FormatTextBuffer(swarningText, sizeof(swarningText), "Warning: Function \"%s\" has no state \"%s\" in object \"%s\".", a, b, c);
     *arsWarning = swarningText;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_edce4f99_operator_call
 
 // @f4 0x14279fd80  bsscript/BSScriptLinkerProcessor.cpp:1324
 namespace ns_BSScriptLinkerProcessor_lambda_ca150dd4_operator_call {
-extern char str_Warning_Function_s_in_state_s_in_object[];
 struct Context {
     void* a;  // 00
     void* b;  // 08
@@ -2608,14 +2583,13 @@ void BSFixedString_operator_shl(void* message, const char* text);
 void BSScriptLinkerProcessor_lambda_ca150dd4_operator_call(Context* context, void* arsWarning)
 {
     char swarningText[0x400];
-    BSsprintf_char_uint64(swarningText, 0x400, str_Warning_Function_s_in_state_s_in_object, BSFixedString_QString(context->a), BSFixedString_QString(context->b), BSFixedString_QString(context->c));
+    BSsprintf_char_uint64(swarningText, 0x400, "Warning: Function \"%s\" in state \"%s\" in object \"%s\" multiply defined - second definition ignored.", BSFixedString_QString(context->a), BSFixedString_QString(context->b), BSFixedString_QString(context->c));
     BSFixedString_operator_shl(arsWarning, swarningText);
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_ca150dd4_operator_call
 
 // @f4 0x14279fe30  bsscript/BSScriptLinkerProcessor.cpp:1337
 namespace ns_BSScriptLinkerProcessor_lambda_1ab21519_operator_call {
-extern char str_Warning_Function_s_in_state_s_in_object_2[];
 struct Context {
     void* a;  // 00
     void* b;  // 08
@@ -2629,14 +2603,13 @@ void BSFixedString_operator_shl(void* message, const char* text);
 void BSScriptLinkerProcessor_lambda_1ab21519_operator_call(Context* context, void* arsWarning)
 {
     char swarningText[0x400];
-    BSsprintf_char_uint64(swarningText, 0x400, str_Warning_Function_s_in_state_s_in_object_2, BSFixedString_QString(context->a), BSFixedString_QString(context->b), BSFixedString_QString(context->c));
+    BSsprintf_char_uint64(swarningText, 0x400, "Warning: Function \"%s\" in state \"%s\" in object \"%s\" already defined as native, replacing native definition.", BSFixedString_QString(context->a), BSFixedString_QString(context->b), BSFixedString_QString(context->c));
     BSFixedString_operator_shl(arsWarning, swarningText);
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_1ab21519_operator_call
 
 // @f4 0x14279fee0  bsscript/BSScriptLinkerProcessor.cpp:1353
 namespace ns_BSScriptLinkerProcessor_lambda_e8d4e30e_operator_call {
-extern char str_Error_Native_function_s_in_state_s_in_ob[];
 struct Context {
     void* a;  // 00
     void* b;  // 08
@@ -2650,7 +2623,7 @@ void BSFixedString_operator_shl(void* message, const char* text);
 void BSScriptLinkerProcessor_lambda_e8d4e30e_operator_call(Context* context, void* arsError)
 {
     char serrorText[0x400];
-    BSsprintf_char_uint64(serrorText, 0x400, str_Error_Native_function_s_in_state_s_in_ob, BSFixedString_QString(context->a), BSFixedString_QString(context->b), BSFixedString_QString(context->c));
+    BSsprintf_char_uint64(serrorText, 0x400, "Error: Native function \"%s\" in state \"%s\" in object \"%s\" doesn't match already bound native function. Unbinding function.", BSFixedString_QString(context->a), BSFixedString_QString(context->b), BSFixedString_QString(context->c));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_e8d4e30e_operator_call
@@ -8586,7 +8559,6 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 void atexit_BSFixedString_QEmptyString_empty(void);
 
 void* MemoryManager_GetThreadScrapHeap(void*);
@@ -8704,7 +8676,7 @@ Object* BSScript_UnlinkedTypes_Object_ctor(Object* apArg1)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_ctor_2(&apArg1->sDocString, BSFixedString_QEmptyString_empty);
@@ -12253,7 +12225,6 @@ bool BSTScatterTableBase_GetAtImpl_BSScript_TypeInfo(HashTable *table, const voi
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1ab21519_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12266,7 +12237,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_1ab21519_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12280,7 +12251,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_1ab21519_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1b434c7e_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12293,7 +12263,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_1b434c7e_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12307,7 +12277,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_1b434c7e_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_216c63ee_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12320,7 +12289,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_216c63ee_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12379,7 +12348,6 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2d49c3f2_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12392,7 +12360,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_2d49c3f2_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12406,7 +12374,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_2d49c3f2_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_45e5f2e4_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12419,7 +12386,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_45e5f2e4_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12433,7 +12400,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_45e5f2e4_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4c8747d9_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12446,7 +12412,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4c8747d9_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12460,7 +12426,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4c8747d9_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4d412be8_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12473,7 +12438,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4d412be8_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12487,7 +12452,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4d412be8_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5fc1c900_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12500,7 +12464,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_5fc1c900_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12514,7 +12478,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_5fc1c900_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_681e88a3_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12527,7 +12490,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_681e88a3_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12541,7 +12504,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_681e88a3_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_71dece70_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12554,7 +12516,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_71dece70_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12613,7 +12575,6 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_86f5c463_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12626,7 +12587,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_86f5c463_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12640,7 +12601,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_86f5c463_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a2400bae_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12653,7 +12613,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_a2400bae_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12667,7 +12627,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_a2400bae_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a7eab265_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12680,7 +12639,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_a7eab265_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12710,7 +12669,6 @@ struct CachedErrorMessageImpl {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;     // guard for the shared empty-string sentinel
 extern BSFixedString BSFixedString_QEmptyString_empty;  // the empty string every fresh cache starts from
-extern const char str_empty;   // ""
 extern "C" void atexit_BSFixedString_QEmptyString_empty_address();   // release of the sentinel at exit
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* self, const char* text);
@@ -12723,7 +12681,7 @@ BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_af63e1f7_GetError
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (self->m_message.pData == BSFixedString_QEmptyString_empty.pData)
@@ -12736,7 +12694,6 @@ BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_af63e1f7_GetError
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_aff48f6c_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12749,7 +12706,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_aff48f6c_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12763,7 +12720,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_aff48f6c_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ca150dd4_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12776,7 +12732,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ca150dd4_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12790,7 +12746,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ca150dd4_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ca49331d_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12803,7 +12758,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ca49331d_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12817,7 +12772,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ca49331d_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cd1bdde0_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12830,7 +12784,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_cd1bdde0_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12902,7 +12856,6 @@ BSFixedString& CachedErrorMessageImpl::GetErrorMessage(BSFixedString& arMessage)
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d95749bd_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12915,7 +12868,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_d95749bd_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12929,7 +12882,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_d95749bd_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_dbe18e55_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12942,7 +12894,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_dbe18e55_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12956,7 +12908,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_dbe18e55_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e0106635_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12969,7 +12920,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_e0106635_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -12983,7 +12934,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_e0106635_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e8d4e30e_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -12996,7 +12946,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_e8d4e30e_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -13010,7 +12960,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_e8d4e30e_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_edce4f99_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -13023,7 +12972,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_edce4f99_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -13037,7 +12986,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_edce4f99_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f5d7b5b7_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -13050,7 +12998,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_f5d7b5b7_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {

@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x14262d080
-extern char str_UGC;
 
 class BGSProcedureRangeExecState
 {
@@ -13,5 +12,5 @@ public:
 
 const void* BGSProcedureRangeExecState::bnet_UgcLogT_GetName() const
 {
-    return &str_UGC;
+    return "UGC";
 }

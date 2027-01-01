@@ -97,7 +97,6 @@ extern int FormatTextBuffer(char *, size_t, const char *, ...);
 extern int BSResource_GetOrCreateStream(const char *, void *, bool, void *);
 extern void GameScript_ConvertObjPathToName(const char *, BSFixedString &);
 extern const char *BSFixedString_QString(const BSFixedString *);
-extern const char str_Failed_to_load_script_order_file_initial[];
 class MemoryManager {
 public:
   struct AutoScrapBuffer {
@@ -181,7 +180,7 @@ void PreloadScriptArchive(BSScript::IVirtualMachine &arkVM) {
       }
     }
   } else {
-    BSScript::Internal::CachedErrorMessageImpl<const char *> error(str_Failed_to_load_script_order_file_initial);
+    BSScript::Internal::CachedErrorMessageImpl<const char *> error("Failed to load script order file - initial load time may be slow");
     arkVM.methods->PostError(&arkVM, error, 1);
   }
 }

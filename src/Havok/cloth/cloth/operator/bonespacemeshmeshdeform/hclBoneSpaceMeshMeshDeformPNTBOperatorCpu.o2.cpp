@@ -170,7 +170,6 @@ void hclBoneSpaceMeshMeshDeformPNTBOperator_getBufferUsage(Object* apThis, unsig
 // @f4 0x141eb6b80  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTBOperatorCpu.cpp:46
 namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_executeCpu {
 extern "C" DWORD hkMonitorStream_m_instance;
-extern "C" const char str_Et[];
 
 struct TimerEntry
 {
@@ -362,6 +361,6 @@ void hclBoneSpaceMeshMeshDeformPNTBOperator::executeCpu(hclBuffer const& inputMe
         }
     }
 
-    timer_begin(tls, str_Et);
+    timer_begin(tls, "Et");
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_executeCpu

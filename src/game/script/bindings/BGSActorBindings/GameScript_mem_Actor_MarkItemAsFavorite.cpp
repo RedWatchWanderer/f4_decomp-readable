@@ -23,7 +23,6 @@ extern Actor* pPlayer_2;
 // src: RTTI  vftable of BSScript::Internal::CachedErrorMessageImpl<char const *>
 extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 // the shared empty C string the engine substitutes for a null message
-extern const char str_empty[];
 
 class BGSInventoryItem;
 class BSStringT;
@@ -220,7 +219,7 @@ public:
             MemoryManager::Instance().Deallocate(apString, false);
     }
 
-    const char* c_str() const { return pString != nullptr ? pString : str_empty; }
+    const char* c_str() const { return pString != nullptr ? pString : ""; }
 
     char* pString;            // 0x0
     unsigned short sLen;      // 0x8

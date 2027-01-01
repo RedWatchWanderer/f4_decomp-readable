@@ -12,8 +12,6 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
-extern const char str_Missing_Session_Id_Supply_a_user_authent[];
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char*);
 
@@ -180,7 +178,7 @@ inline void AppendEscapedId(JsonWriter& json, const EscapedId& escaped)
     if (!text)
     {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= kWarning && bnet_Logger_s_maxDetail >= 0)
-            Logger::Log<BdkMemoryLogT>(kWarning, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+            Logger::Log<BdkMemoryLogT>(kWarning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     }
     else
     {
@@ -207,7 +205,7 @@ ExternalServiceRetrieveAccountRequest::ExternalServiceRetrieveAccountRequest(
         flags = 0x1000000000002ULL;
         ExternalIdProvider* provider = response;
         if (provider->scheme.length == 0)
-            provider->scheme.Assign(str_Missing_Session_Id_Supply_a_user_authent);
+            provider->scheme.Assign("Missing Session Id. Supply a user authenticated on Session");
     }
 
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);

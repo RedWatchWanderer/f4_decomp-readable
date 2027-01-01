@@ -229,7 +229,6 @@ extern void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_FlushImpl_DataWriter
 // identity hash.
 extern void Scaleform_HashSetBase_add_Object_IdentityHash(ObjectMap *, void *, const ObjectMap::NodeRef &,
                           size_t);
-extern const char str_empty[];
 
 // The writer is local to the flush routine and receives its object in the first
 // argument. src: PC_PDB_2019 0x1421c8dd0
@@ -262,7 +261,7 @@ void DataWriter::Visit(const String &name, const Value &val) {
     break;
   }
   case Value::Undefined: {
-    String sval(str_empty);
+    String sval("");
     pWriter->AddProperty(name, sval, 0);
     break;
   }
@@ -273,7 +272,7 @@ void DataWriter::Visit(const String &name, const Value &val) {
   }
   case Value::ObjectKind: {
     if (!val.value.VS._1.VObj) {
-      String sval(str_empty);
+      String sval("");
       pWriter->AddProperty(name, sval, 1);
     } else {
       Object *pobj = val.value.VS._1.VObj;

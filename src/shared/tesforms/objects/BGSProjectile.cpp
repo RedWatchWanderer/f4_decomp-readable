@@ -1454,8 +1454,6 @@ public:
 extern const char* sDisarm_uValue_str;
 extern const char* sTake_uValue_str;
 extern const char* sSteal_uValue_str;
-extern char str_s_s_i[];
-extern char str_s_s_2[];
 
 // src: PC_PDB_2019 0x1402fb090
 bool BGSProjectile::GetActivateText(TESObjectREFR* apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol>& arstrResultString)
@@ -1466,18 +1464,18 @@ bool BGSProjectile::GetActivateText(TESObjectREFR* apItemActivated, BSStringT<ch
     bool bResult = true;
     if (pactivatedProjectile && CanBeDisabled() && !pactivatedProjectile->IsDisabled())
     {
-        arstrResultString.SPrintF(str_s_s_2, apItemActivated->GetDisplayFullName(), sDisarm_uValue_str);
+        arstrResultString.SPrintF("%s\n%s", apItemActivated->GetDisplayFullName(), sDisarm_uValue_str);
     }
     else if (CanBePickedUp())
     {
         bool bCrime = apItemActivated->IsCrimeToActivate();
         if (iCount > 1)
         {
-            arstrResultString.SPrintF(str_s_s_i, apItemActivated->GetDisplayFullName(), bCrime ? sSteal_uValue_str : sTake_uValue_str, iCount);
+            arstrResultString.SPrintF("%s\n%s (%i)", apItemActivated->GetDisplayFullName(), bCrime ? sSteal_uValue_str : sTake_uValue_str, iCount);
         }
         else
         {
-            arstrResultString.SPrintF(str_s_s_2, apItemActivated->GetDisplayFullName(), bCrime ? sSteal_uValue_str : sTake_uValue_str);
+            arstrResultString.SPrintF("%s\n%s", apItemActivated->GetDisplayFullName(), bCrime ? sSteal_uValue_str : sTake_uValue_str);
         }
     }
     else

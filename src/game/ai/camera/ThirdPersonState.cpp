@@ -1071,7 +1071,6 @@ struct ThirdPersonState {
 
 extern Object BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern char atexit_BSFixedString_QEmptyString_empty;
 
 void BSFixedString_ctor_char(Object* name, const char* text);
@@ -1103,7 +1102,7 @@ void ThirdPersonState::SetAnimatedBone(NiAVObject* apBone, bool abBlendAnimation
         if ((initFlags & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = initFlags | 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
     }
@@ -1294,7 +1293,6 @@ extern int NiQuaternion_IDENTITY_m_fY;
 extern int NiQuaternion_IDENTITY_m_fZ;
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern unsigned char BSFixedString_QEmptyString_empty[];
-extern unsigned char str_empty[];
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
 extern unsigned char NiPoint2_ZERO[];
 
@@ -1355,7 +1353,7 @@ void ThirdPersonState_Revert(__int64 a0)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, (const char*)str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
     }
 

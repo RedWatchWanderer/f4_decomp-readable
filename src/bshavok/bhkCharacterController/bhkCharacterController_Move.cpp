@@ -178,7 +178,6 @@ inline void RecordTimer(const char* name)
     }
 }
 
-extern "C" const char str_Et[];
 
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -1083,7 +1082,7 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
         ConvertPosition(CachedLinearVelocity, OutVelocity);
         arData.bDeferMove = false;
         FinishMoveImpl(arData);
-        RecordTimer(str_Et);
+        RecordTimer("Et");
         return MOVE_RESULT_MOVED;
     }
 
@@ -1265,6 +1264,6 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
         fCalculatePitchTimer -= fTime;
     iFlags &= ~0x1000u;
     FinishMoveImpl(arData);
-    RecordTimer(str_Et);
+    RecordTimer("Et");
     return eResult;
 }

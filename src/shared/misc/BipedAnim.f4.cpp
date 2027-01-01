@@ -6521,7 +6521,6 @@ public:
     void AddFinalizeDismembermentObject(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahActor, NiAVObject* apObject, bool abA, bool abB);
 };
 extern BGSDismembermentManager* BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
-extern const char str_empty[];
 
 template <class HandleType> class BSPointerHandleManager;
 template <> class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
@@ -6707,7 +6706,7 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* apNode, NiNode* apParentNode,
     }
 
     NiNode* pSkeleton = pRoot;
-    const char* pName = (aeBipedObject != BO_NONE && object[aeBipedObject].pPartModel) ? object[aeBipedObject].pPartModel->GetModel() : str_empty;
+    const char* pName = (aeBipedObject != BO_NONE && object[aeBipedObject].pPartModel) ? object[aeBipedObject].pPartModel->GetModel() : "";
     NiTransform actorTransf;
     actorTransf.m_fScale = 1.0f;
     spactorRef->GetTransform(actorTransf);

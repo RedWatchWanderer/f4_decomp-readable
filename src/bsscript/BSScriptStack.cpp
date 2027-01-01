@@ -1152,7 +1152,6 @@ void Stack::BSScript_Stack_GetStackTraceFrame(uint32_t auiFrame, bool abWantFile
 uint64_t BSScript_Stack_DumpBaseDebugInfo();
 uint64_t BSScript_Stack_DumpFrameDebugInfo(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t);
 
-extern unsigned char str_empty_26[];
 
 uint64_t BSScript_Stack_DumpDebugInfo_BSScriptStack(uint64_t self, uint64_t arkErrorLogger)
 {
@@ -1163,7 +1162,7 @@ uint64_t BSScript_Stack_DumpDebugInfo_BSScriptStack(uint64_t self, uint64_t arkE
     } else {
         uint64_t loopValue1 = value261;
         for (;;) {
-            const uint64_t callResult691 = BSScript_Stack_DumpFrameDebugInfo(self, loopValue1, reinterpret_cast<uintptr_t>(str_empty_26), arkErrorLogger, 1);
+            const uint64_t callResult691 = BSScript_Stack_DumpFrameDebugInfo(self, loopValue1, reinterpret_cast<uintptr_t>("\t\t"), arkErrorLogger, 1);
             const uint64_t value741 = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x8);
             loopValue1 = value741;
             if (loopValue1 != 0) {
@@ -1303,18 +1302,6 @@ void BSScript::Stack::CalculateVariablePosition(
 
 // @f4 0x142706c40  bsscript/BSScriptStack.cpp:1436
 namespace ns_BSScript_Stack_TranslateStackFrame {
-extern const char str_empty_2[];  // "."
-extern const char str_u[];  // "%u"
-extern const char str_empty_23[];  // "?"
-extern const char str_empty_42[];  // "\""
-extern const char str_empty_72[];  // "\" "
-extern const char str_unknown_object[];  // "<unknown object>."
-extern const char str_s_12[];  // "[%s]."
-extern const char str_unknown_self[];  // "<unknown self>."
-extern const char str_empty_78[];  // "() - "
-extern const char str_Line[];  // "Line "
-extern const char str_unknown_function_unknown_source_Line[];  // "<unknown function>() - \"unknown source\" Line ?"
-extern const char str_unknown_function_Line[];  // "<unknown function>() - Line ?"
 
 extern BSFixedString sEmptyStateNameC_BSScriptStack;  // sEmptyStateNameC
 
@@ -1446,14 +1433,14 @@ void BSScript::Stack::TranslateStackFrame(const BSScript::StackFrame& akFrame,
         BSScript::HandlePolicyVtbl* pPolicyVtbl = BSScript_Object_pHandlePolicy->__vftable;
         unsigned __int64 handle = BSScript_Object_GetHandle(pSelf);
         pPolicyVtbl->ConvertHandleToString(BSScript_Object_pHandlePolicy, handle, &sselfObj);
-        BSsprintf_char_uint64(scurrentLine, 0x400, str_s_12, BSFixedString_QString(&sselfObj));
+        BSsprintf_char_uint64(scurrentLine, 0x400, "[%s].", BSFixedString_QString(&sselfObj));
         BSFixedString_dtor(&sselfObj);
         if (pSelf != nullptr && BSScript_Object_DecRef(pSelf) == 0) {
             BSScript_Object_dtor(pSelf);
             MemoryManager::Instance().Deallocate(pSelf, false);
         }
     } else {
-        strcpy_s(scurrentLine, 0x400, str_unknown_self);
+        strcpy_s(scurrentLine, 0x400, "<unknown self>.");
     }
 
     BSScript::ObjectTypeInfo* pOwningType = nullptr;
@@ -1462,9 +1449,9 @@ void BSScript::Stack::TranslateStackFrame(const BSScript::StackFrame& akFrame,
         pOwningType = (BSScript::ObjectTypeInfo*)akFrame.pOwningObjectType.pPtr;
         _InterlockedIncrement(&pOwningType->refCount);
         strcat_s(scurrentLine, 0x400, BSFixedString_QString(&pOwningType->sName));
-        pTypeSeparator = str_empty_2;
+        pTypeSeparator = ".";
     } else {
-        pTypeSeparator = str_unknown_object;
+        pTypeSeparator = "<unknown object>.";
     }
     strcat_s(scurrentLine, 0x400, pTypeSeparator);
 
@@ -1474,30 +1461,30 @@ void BSScript::Stack::TranslateStackFrame(const BSScript::StackFrame& akFrame,
         _InterlockedIncrement(&pFunction->refCount);
         if (pFunction->GetStateName()->pData != sEmptyStateNameC_BSScriptStack.pData) {
             strcat_s(scurrentLine, 0x400, BSFixedString_QString(pFunction->GetStateName()));
-            strcat_s(scurrentLine, 0x400, str_empty_2);
+            strcat_s(scurrentLine, 0x400, ".");
         }
         strcat_s(scurrentLine, 0x400, BSFixedString_QString(pFunction->GetName()));
-        strcat_s(scurrentLine, 0x400, str_empty_78);
+        strcat_s(scurrentLine, 0x400, "() - ");
         if (abIncludeFilename) {
-            strcat_s(scurrentLine, 0x400, str_empty_42);
+            strcat_s(scurrentLine, 0x400, "\"");
             strcat_s(scurrentLine, 0x400, BSFixedString_QString(pFunction->GetSourceFilename()));
-            strcat_s(scurrentLine, 0x400, str_empty_72);
+            strcat_s(scurrentLine, 0x400, "\" ");
         }
-        strcat_s(scurrentLine, 0x400, str_Line);
+        strcat_s(scurrentLine, 0x400, "Line ");
         {
             // Q14: the scope keeps the zero of uiLineNumber next to the call that fills it in.
             unsigned int uiLineNumber = 0;
             if (pFunction->TranslateIPToLineNumber(akFrame.uiIP, &uiLineNumber)) {
-                BSsprintf_char_uint64(slineNumber, 0x10, str_u, uiLineNumber);
+                BSsprintf_char_uint64(slineNumber, 0x10, "%u", uiLineNumber);
                 strcat_s(scurrentLine, 0x400, slineNumber);
             } else {
-                strcat_s(scurrentLine, 0x400, str_empty_23);
+                strcat_s(scurrentLine, 0x400, "?");
             }
         }
     } else if (abIncludeFilename) {
-        strcat_s(scurrentLine, 0x400, str_unknown_function_unknown_source_Line);
+        strcat_s(scurrentLine, 0x400, "<unknown function>() - \"unknown source\" Line ?");
     } else {
-        strcat_s(scurrentLine, 0x400, str_unknown_function_Line);
+        strcat_s(scurrentLine, 0x400, "<unknown function>() - Line ?");
     }
 
     BSFixedString_operator_shl(&arsTrace, scurrentLine);
@@ -2047,7 +2034,6 @@ struct Function
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSTArrayBase_ctor(void*);
 void* BSFixedString_ctor(void*);
@@ -2063,7 +2049,7 @@ void* BSScript_UnlinkedTypes_Function_ctor(Function* apArg1)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_ctor_2(&apArg1->m8, BSFixedString_QEmptyString_empty);
@@ -3903,7 +3889,6 @@ void init_BSScript_sEmptyStackTraceC_BSScriptStack()
 
 // @f4 0x142b47c30  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptStack {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptStack[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3911,7 +3896,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptStack();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptStack()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptStack, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptStack, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptStack);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptStack
@@ -3966,7 +3951,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptStack()
 
 // @f4 0x142b47cf0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStack {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptStack[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3974,7 +3958,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStack();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStack()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptStack, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptStack, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStack);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStack

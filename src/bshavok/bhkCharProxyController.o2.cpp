@@ -33,7 +33,6 @@ namespace ns_bhkCharProxyController_BeforeWholePhysicsUpdate {
 
 extern unsigned long hkMonitorStream_m_instance;
 extern hkVector4f g_vectorfConstants_33_m128_f32_0;
-extern char str_Et;
 
 
 
@@ -100,7 +99,7 @@ static __forceinline void ProfileMarkerEnd()
     if (stream->memoryAvailable())
     {
         hkMonitorStream::TimerCommand* entry = (hkMonitorStream::TimerCommand*)stream->getEnd();
-        entry->m_commandAndMonitor = &str_Et;
+        entry->m_commandAndMonitor = "Et";
         unsigned int time = (unsigned int)__rdtsc();
         stream->setEnd((char*)(entry + 1));
         entry->m_time0 = time;

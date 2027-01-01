@@ -933,9 +933,6 @@ public:
     const char* data;
 };
 
-extern const char str_empty[];
-extern const char str_null[];   // "<null>"
-extern const char str_scene_s_08X_action_u[];   // str_scene_s_08X_action_u
 
 struct FormatBuffer
 {
@@ -1023,8 +1020,8 @@ void BGSGameScriptFragmentEventHandler_lambda_c7271046_operator_call(SceneAction
     FormatBuffer buffer;
     buffer.pString = 0;
     buffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_scene_s_08X_action_u, !form ? str_null : form->GetFormEditorID(), (*data)->formID, (*data)->action);
-    *aSourceName = buffer.pString ? buffer.pString : str_empty;
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "scene %s (%08X) action %u", !form ? "<null>" : form->GetFormEditorID(), (*data)->formID, (*data)->action);
+    *aSourceName = buffer.pString ? buffer.pString : "";
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_c7271046_operator_call
 
@@ -1032,11 +1029,6 @@ void BGSGameScriptFragmentEventHandler_lambda_c7271046_operator_call(SceneAction
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_5b7ab3e5_operator_call {
 // <lambda_5b7ab3e59f7cb440b252086626e4a60d>::operator()
 // src: PC_PDB_2019 0x141309990
-extern const char str_empty[]; // ""
-extern const char str_null[]; // "<null>"
-extern const char str_begin[]; // "begin"
-extern const char str_end[]; // "end"
-extern const char str_scene_s_08X_s[]; // "scene %s (%08X) %s"
 
 class TESForm
 {
@@ -1061,7 +1053,7 @@ template <class T, int N, class P> class BSStringT
 public:
     BSStringT() : pString(0), uiLength(0) {}
     int SPrintF(const char* apFormat, ...);
-    operator const char*() const { return pString ? pString : str_empty; }
+    operator const char*() const { return pString ? pString : ""; }
     T cBuffer[N];
     T* pString;
     unsigned int uiLength;
@@ -1090,7 +1082,7 @@ void Lambda::operator()(BSFixedString& arOut) const
 {
     TESForm* pscene = TESForm::GetFormByNumericID(pInfo->uiFormID);
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> buffer;
-    buffer.SPrintF(str_scene_s_08X_s, !pscene ? str_null : pscene->GetFormEditorID(), pInfo->uiFormID, pInfo->iState == 0 ? str_begin : str_end);
+    buffer.SPrintF("scene %s (%08X) %s", !pscene ? "<null>" : pscene->GetFormEditorID(), pInfo->uiFormID, pInfo->iState == 0 ? "begin" : "end");
     arOut = buffer;
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_5b7ab3e5_operator_call
@@ -1106,7 +1098,6 @@ public:
 	void* data;
 };
 
-extern const char str_empty[];
 
 struct SceneForm_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call;
 
@@ -1158,7 +1149,7 @@ BSFixedString& SceneRef_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operat
 	TextBuffer_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call buffer;
 	const char* name = NameOf(pscene);
 	BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "scene %s (%08X) phase %u", name, state->formId, state->phase + 1);
-	return *aSourceName = buffer.overflow ? buffer.overflow : str_empty;
+	return *aSourceName = buffer.overflow ? buffer.overflow : "";
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call
 
@@ -1189,8 +1180,6 @@ struct BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Buffer {
 
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Buffer* buffer, const char* format, uint32_t id, const char* name);
 
-extern const char str_end[];
-extern const char str_empty[];
 
 // Formats a topic-info description with its id and begin marker into a buffer and stores it in the result string.
 void BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Owner::BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call(BSFixedString* aSourceName)
@@ -1198,8 +1187,8 @@ void BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Owner::BGSG
     BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Buffer buffer;
     buffer.text = 0;
     buffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "topic info %08X %s", info->id, info->hasText == 0 ? "begin" : str_end);
-    *aSourceName = buffer.text ? buffer.text : str_empty;
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "topic info %08X %s", info->id, info->hasText == 0 ? "begin" : "end");
+    *aSourceName = buffer.text ? buffer.text : "";
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call
 
@@ -9972,7 +9961,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentEventHandler(
 
 // @f4 0x142ad3140  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptFragmentEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -9980,7 +9968,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentEventHandle
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentEventHandler()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptFragmentEventHandler, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptFragmentEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentEventHandler
@@ -10019,7 +10007,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptFragmentEventHandler()
 
 // @f4 0x142ad31d0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmentEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptFragmentEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -10027,7 +10014,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmen
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmentEventHandler()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptFragmentEventHandler, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptFragmentEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmentEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmentEventHandler

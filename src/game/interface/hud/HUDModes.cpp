@@ -35,7 +35,6 @@ extern "C" void BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void atexit_atonexit(void* self);
 extern "C" uint32_t S3_HUDModes;
 extern "C" char AllMode;
-extern "C" char str_All;
 extern "C" char atexit_HUDMode_QAll_AllMode;
 
 struct Cls {
@@ -52,7 +51,7 @@ extern "C" void* GetTopMode(Cls* arModesA)
         uint32_t flags = S3_HUDModes;
         if ((flags & 1) == 0) {
             S3_HUDModes = flags | 1;
-            BSFixedString_ctor_char(&AllMode, &str_All);
+            BSFixedString_ctor_char(&AllMode, "All");
             atexit_atonexit(&atexit_HUDMode_QAll_AllMode);
         }
         return &AllMode;
@@ -1904,10 +1903,6 @@ void __fastcall BSFixedString_ctor_2(void* dst, const void* src);   // BSFixedSt
 void __fastcall atexit_atonexit(void* func);                   // atexit
 
 // Mode name literals
-extern const char str_All[];  // "All"
-extern const char str_ActivateTypeMode[];  // "ActivateTypeMode"
-extern const char str_IronSights[];  // "IronSights"
-extern const char str_CharGen_WalkingToVault[];  // "CharGen_WalkingToVault"
 
 // Mode string storage and its once-only guard
 extern unsigned char AllMode[];
@@ -1938,7 +1933,7 @@ void __fastcall init_pCompassModesA(void)
     // All
     if ((S3_HUDModes & 1) == 0) {
         S3_HUDModes |= 1;
-        BSFixedString_ctor_char(AllMode, str_All);
+        BSFixedString_ctor_char(AllMode, "All");
         atexit_atonexit(atexit_HUDMode_QAll_AllMode);
     }
     BSFixedString_ctor_2(pCompassModesA, AllMode);
@@ -1946,7 +1941,7 @@ void __fastcall init_pCompassModesA(void)
     // ActivateTypeMode
     if ((S2_HUDModes & 1) == 0) {
         S2_HUDModes |= 1;
-        BSFixedString_ctor_char(ActivateTypeModeMode, str_ActivateTypeMode);
+        BSFixedString_ctor_char(ActivateTypeModeMode, "ActivateTypeMode");
         atexit_atonexit(atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode);
     }
     BSFixedString_ctor_2(pCompassModesA_1_ModeString_pData, ActivateTypeModeMode);
@@ -1954,7 +1949,7 @@ void __fastcall init_pCompassModesA(void)
     // IronSights
     if ((S16_HUDModes & 1) == 0) {
         S16_HUDModes |= 1;
-        BSFixedString_ctor_char(IronSightsMode, str_IronSights);
+        BSFixedString_ctor_char(IronSightsMode, "IronSights");
         atexit_atonexit(atexit_HUDMode_QIronSights_IronSightsMode);
     }
     BSFixedString_ctor_2(pCompassModesA_2_ModeString_pData, IronSightsMode);
@@ -1962,7 +1957,7 @@ void __fastcall init_pCompassModesA(void)
     // CharGen_WalkingToVault
     if ((S7_HUDModes & 1) == 0) {
         S7_HUDModes |= 1;
-        BSFixedString_ctor_char(CharGen_WalkingToVaultMode, str_CharGen_WalkingToVault);
+        BSFixedString_ctor_char(CharGen_WalkingToVaultMode, "CharGen_WalkingToVault");
         atexit_atonexit(atexit_HUDMode_QCharGen_WalkingToVault_CharGen_WalkingToVaultMode);
     }
     BSFixedString_ctor_2(pCompassModesA_3_ModeString_pData, CharGen_WalkingToVaultMode);
@@ -2040,16 +2035,6 @@ void __fastcall BSFixedString_ctor_2(void* dst, const void* src);  // BSFixedStr
 void __fastcall atexit_atonexit(void* func);  // atexit wrapper
 
 // String literals
-extern const char str_ActivateTypeMode[];  // "ActivateTypeMode"
-extern const char str_All[];  // "All"
-extern const char str_CharGen_Init[];  // "CharGen_Init"
-extern const char str_CharGen_WalkingToVault[];  // "CharGen_WalkingToVault"
-extern const char str_InsideMemory[];  // "InsideMemory"
-extern const char str_IronSights[];  // "IronSights"
-extern const char str_PowerArmor[];  // "PowerArmor"
-extern const char str_SitWaitMode[];  // "SitWaitMode"
-extern const char str_VertibirdMode[];  // "VertibirdMode"
-extern const char str_WorkshopMode[];  // "WorkshopMode"
 
 // Guard flags
 extern unsigned S2_HUDModes;
@@ -2105,7 +2090,7 @@ void __fastcall init_pCrosshairModesA(void)
     // All
     if ((S3_HUDModes & 1) == 0) {
         S3_HUDModes |= 1;
-        BSFixedString_ctor_char(AllMode, str_All);
+        BSFixedString_ctor_char(AllMode, "All");
         atexit_atonexit(atexit_HUDMode_QAll_AllMode);
     }
     BSFixedString_ctor_2(pCrosshairModesA, AllMode);
@@ -2113,7 +2098,7 @@ void __fastcall init_pCrosshairModesA(void)
     // ActivateTypeMode
     if ((S2_HUDModes & 1) == 0) {
         S2_HUDModes |= 1;
-        BSFixedString_ctor_char(ActivateTypeModeMode, str_ActivateTypeMode);
+        BSFixedString_ctor_char(ActivateTypeModeMode, "ActivateTypeMode");
         atexit_atonexit(atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode);
     }
     BSFixedString_ctor_2(pCrosshairModesA_1_ModeString_pData, ActivateTypeModeMode);
@@ -2121,7 +2106,7 @@ void __fastcall init_pCrosshairModesA(void)
     // SitWaitMode
     if ((S27_HUDModes & 1) == 0) {
         S27_HUDModes |= 1;
-        BSFixedString_ctor_char(SitWaitModeMode, str_SitWaitMode);
+        BSFixedString_ctor_char(SitWaitModeMode, "SitWaitMode");
         atexit_atonexit(atexit_HUDMode_QSitWaitMode_SitWaitModeMode);
     }
     BSFixedString_ctor_2(pCrosshairModesA_2_ModeString_pData, SitWaitModeMode);
@@ -2129,7 +2114,7 @@ void __fastcall init_pCrosshairModesA(void)
     // VertibirdMode
     if ((S33_HUDModes & 1) == 0) {
         S33_HUDModes |= 1;
-        BSFixedString_ctor_char(VertibirdModeMode, str_VertibirdMode);
+        BSFixedString_ctor_char(VertibirdModeMode, "VertibirdMode");
         atexit_atonexit(atexit_HUDMode_QVertibirdMode_VertibirdModeMode);
     }
     BSFixedString_ctor_2(pCrosshairModesA_3_ModeString_pData, VertibirdModeMode);
@@ -2137,7 +2122,7 @@ void __fastcall init_pCrosshairModesA(void)
     // IronSights
     if ((S16_HUDModes & 1) == 0) {
         S16_HUDModes |= 1;
-        BSFixedString_ctor_char(IronSightsMode, str_IronSights);
+        BSFixedString_ctor_char(IronSightsMode, "IronSights");
         atexit_atonexit(atexit_HUDMode_QIronSights_IronSightsMode);
     }
     BSFixedString_ctor_2(pCrosshairModesA_4_ModeString_pData, IronSightsMode);
@@ -2145,7 +2130,7 @@ void __fastcall init_pCrosshairModesA(void)
     // PowerArmor
     if ((S25_HUDModes & 1) == 0) {
         S25_HUDModes |= 1;
-        BSFixedString_ctor_char(PowerArmorMode, str_PowerArmor);
+        BSFixedString_ctor_char(PowerArmorMode, "PowerArmor");
         atexit_atonexit(atexit_HUDMode_QPowerArmor_PowerArmorMode);
     }
     BSFixedString_ctor_2(pCrosshairModesA_5_ModeString_pData, PowerArmorMode);
@@ -2153,7 +2138,7 @@ void __fastcall init_pCrosshairModesA(void)
     // WorkshopMode
     if ((S34_HUDModes & 1) == 0) {
         S34_HUDModes |= 1;
-        BSFixedString_ctor_char(WorkshopModeMode, str_WorkshopMode);
+        BSFixedString_ctor_char(WorkshopModeMode, "WorkshopMode");
         atexit_atonexit(atexit_HUDMode_QWorkshopMode_WorkshopModeMode);
     }
     BSFixedString_ctor_2(pCrosshairModesA_6_ModeString_pData, WorkshopModeMode);
@@ -2161,7 +2146,7 @@ void __fastcall init_pCrosshairModesA(void)
     // CharGen_Init
     if ((S6_HUDModes & 1) == 0) {
         S6_HUDModes |= 1;
-        BSFixedString_ctor_char(CharGen_InitMode, str_CharGen_Init);
+        BSFixedString_ctor_char(CharGen_InitMode, "CharGen_Init");
         atexit_atonexit(atexit_HUDMode_QCharGen_Init_CharGen_InitMode);
     }
     BSFixedString_ctor_2(pCrosshairModesA_7_ModeString_pData, CharGen_InitMode);
@@ -2169,7 +2154,7 @@ void __fastcall init_pCrosshairModesA(void)
     // CharGen_WalkingToVault
     if ((S7_HUDModes & 1) == 0) {
         S7_HUDModes |= 1;
-        BSFixedString_ctor_char(CharGen_WalkingToVaultMode, str_CharGen_WalkingToVault);
+        BSFixedString_ctor_char(CharGen_WalkingToVaultMode, "CharGen_WalkingToVault");
         atexit_atonexit(atexit_HUDMode_QCharGen_WalkingToVault_CharGen_WalkingToVaultMode);
     }
     BSFixedString_ctor_2(pCrosshairModesA_8_ModeString_pData, CharGen_WalkingToVaultMode);
@@ -2177,7 +2162,7 @@ void __fastcall init_pCrosshairModesA(void)
     // InsideMemory
     if ((S15_HUDModes & 1) == 0) {
         S15_HUDModes |= 1;
-        BSFixedString_ctor_char(InsideMemoryMode, str_InsideMemory);
+        BSFixedString_ctor_char(InsideMemoryMode, "InsideMemory");
         atexit_atonexit(atexit_HUDMode_QInsideMemory_InsideMemoryMode);
     }
     BSFixedString_ctor_2(pCrosshairModesA_9_ModeString_pData, InsideMemoryMode);
@@ -3318,7 +3303,6 @@ namespace ns_init_pMessagesModesA {
 // A pooled, reference-counted string handle.
 struct BSFixedString;
 
-extern const char str_All[];
 extern BSFixedString AllMode;
 extern uint32_t S3_HUDModes;
 void atexit_HUDMode_QAll_AllMode();
@@ -3416,7 +3400,7 @@ static inline void InstallName(BSFixedString& destination, BSFixedString& name,
 
 int init_pMessagesModesA()
 {
-    InstallName(pMessagesModesA, AllMode, S3_HUDModes, str_All, atexit_HUDMode_QAll_AllMode);
+    InstallName(pMessagesModesA, AllMode, S3_HUDModes, "All", atexit_HUDMode_QAll_AllMode);
     InstallName(pMessagesModesA_1_ModeString_pData, VATSMode, S31_HUDModes, "VATS", atexit_HUDMode_QVATS_VATSMode);
     InstallName(pMessagesModesA_2_ModeString_pData, VATSPlaybackMode, S32_HUDModes, "VATSPlayback", atexit_HUDMode_QVATSPlayback_VATSPlaybackMode);
     InstallName(pMessagesModesA_3_ModeString_pData, ActivateTypeModeMode, S2_HUDModes, "ActivateTypeMode", atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode);
@@ -3488,7 +3472,6 @@ extern BSFixedString pPerkVaultBoyModesA_16_ModeString_pData;
 extern BSFixedString pPerkVaultBoyModesA_17_ModeString_pData;
 extern BSFixedString pPerkVaultBoyModesA_18_ModeString_pData;
 extern BSFixedString pPerkVaultBoyModesA_19_ModeString_pData;
-extern const char str_All[];
 extern uint32_t S2_HUDModes;
 extern uint32_t S3_HUDModes;
 extern uint32_t S8_HUDModes;
@@ -3544,7 +3527,7 @@ static inline void InstallName(BSFixedString& destination, BSFixedString& name,
 
 int init_pPerkVaultBoyModesA()
 {
-    InstallName(pPerkVaultBoyModesA, AllMode, S3_HUDModes, str_All, atexit_HUDMode_QAll_AllMode);
+    InstallName(pPerkVaultBoyModesA, AllMode, S3_HUDModes, "All", atexit_HUDMode_QAll_AllMode);
     InstallName(pPerkVaultBoyModesA_1_ModeString_pData, VATSMode, S31_HUDModes, "VATS", atexit_HUDMode_QVATS_VATSMode);
     InstallName(pPerkVaultBoyModesA_2_ModeString_pData, VATSPlaybackMode, S32_HUDModes, "VATSPlayback", atexit_HUDMode_QVATSPlayback_VATSPlaybackMode);
     InstallName(pPerkVaultBoyModesA_3_ModeString_pData, ContainerModeMode, S8_HUDModes, "ContainerMode", atexit_HUDMode_QContainerMode_ContainerModeMode);
@@ -3729,7 +3712,6 @@ extern BSFixedString pQuestUpdateModesA_16_ModeString_pData;
 extern BSFixedString pQuestUpdateModesA_17_ModeString_pData;
 extern BSFixedString pQuestUpdateModesA_18_ModeString_pData;
 extern BSFixedString pQuestUpdateModesA_19_ModeString_pData;
-extern const char str_All[];
 extern uint32_t S2_HUDModes;
 extern uint32_t S3_HUDModes;
 extern uint32_t S8_HUDModes;
@@ -3785,7 +3767,7 @@ static inline void InstallName(BSFixedString& destination, BSFixedString& name,
 
 int init_pQuestUpdateModesA()
 {
-    InstallName(pQuestUpdateModesA, AllMode, S3_HUDModes, str_All, atexit_HUDMode_QAll_AllMode);
+    InstallName(pQuestUpdateModesA, AllMode, S3_HUDModes, "All", atexit_HUDMode_QAll_AllMode);
     InstallName(pQuestUpdateModesA_1_ModeString_pData, VATSMode, S31_HUDModes, "VATS", atexit_HUDMode_QVATS_VATSMode);
     InstallName(pQuestUpdateModesA_2_ModeString_pData, VATSPlaybackMode, S32_HUDModes, "VATSPlayback", atexit_HUDMode_QVATSPlayback_VATSPlaybackMode);
     InstallName(pQuestUpdateModesA_3_ModeString_pData, ContainerModeMode, S8_HUDModes, "ContainerMode", atexit_HUDMode_QContainerMode_ContainerModeMode);
@@ -4008,7 +3990,6 @@ namespace ns_init_pSubtitlesModesA {
 // Builds the table of interface mode names (MovementDisabled, DialogueMode, VATS, ...): each name is a function-local static string
 // (constructed once, destroyed at exit) copied into its slot, and the table itself is destroyed at exit.
 
-extern const char str_All[];
 extern BSFixedString AllMode;
 extern uint32_t S3_HUDModes;
 void atexit_HUDMode_QAll_AllMode();
@@ -4066,7 +4047,7 @@ int init_pSubtitlesModesA()
     if (!(S3_HUDModes & 1))
     {
         S3_HUDModes |= 1;
-        BSFixedString_ctor_char(&AllMode, str_All);
+        BSFixedString_ctor_char(&AllMode, "All");
         atexit_atonexit(atexit_HUDMode_QAll_AllMode);
     }
     BSFixedString_ctor_2(&pSubtitlesModesA[0], &AllMode);
@@ -4221,7 +4202,6 @@ extern BSFixedString pTutorialTextModesA_17_ModeString_pData;
 extern BSFixedString pTutorialTextModesA_18_ModeString_pData;
 extern BSFixedString pTutorialTextModesA_19_ModeString_pData;
 extern BSFixedString pTutorialTextModesA_20_ModeString_pData;
-extern const char str_All[];
 extern uint32_t S2_HUDModes;
 extern uint32_t S3_HUDModes;
 extern uint32_t S8_HUDModes;
@@ -4279,7 +4259,7 @@ static inline void InstallName(BSFixedString& destination, BSFixedString& name,
 
 int init_pTutorialTextModesA()
 {
-    InstallName(pTutorialTextModesA, AllMode, S3_HUDModes, str_All, atexit_HUDMode_QAll_AllMode);
+    InstallName(pTutorialTextModesA, AllMode, S3_HUDModes, "All", atexit_HUDMode_QAll_AllMode);
     InstallName(pTutorialTextModesA_1_ModeString_pData, VATSMode, S31_HUDModes, "VATS", atexit_HUDMode_QVATS_VATSMode);
     InstallName(pTutorialTextModesA_2_ModeString_pData, VATSPlaybackMode, S32_HUDModes, "VATSPlayback", atexit_HUDMode_QVATSPlayback_VATSPlaybackMode);
     InstallName(pTutorialTextModesA_3_ModeString_pData, ActivateTypeModeMode, S2_HUDModes, "ActivateTypeMode", atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode);

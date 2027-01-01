@@ -19,8 +19,6 @@ extern hkBool hkaSplineCompressedAnimation_TrackCompressionParams_validQuantizat
 extern float hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_ScalarQuantization(int);
 extern float hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_RotationQuantization(int);
 extern int hkError_messageWarning(int, const char *, const char *, int);
-extern const char str_Quantization_may_be_limiting_translation[], str_Animation_SplineCompressed_hkaSplineComp[], str_Quantization_may_be_limiting_scale_quali[],
-    str_Quantization_may_be_limiting_float_quali[], str_Quantization_may_be_limiting_rotation_qu[];
 class hkaSplineCompressedAnimation {
 public:
   class TrackCompressionParams {
@@ -47,27 +45,27 @@ hkBool hkaSplineCompressedAnimation::TrackCompressionParams::isOk() const {
   if (!(translationTolerance >= hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_ScalarQuantization(translationQuantization))) {
     char assertBuf[512];
     hkErrStream ostr(assertBuf, sizeof(assertBuf));
-    ostr << str_Quantization_may_be_limiting_translation;
-    hkError_messageWarning(0xabba5a61, assertBuf, str_Animation_SplineCompressed_hkaSplineComp, 77);
+    ostr << "Quantization may be limiting translation quality.  If artifacts are visible, try increasing the number of translation quantization bits.";
+    hkError_messageWarning(0xabba5a61, assertBuf, "Animation\\SplineCompressed\\hkaSplineCompressedAnimation.cpp", 77);
   }
   if (m_scaleTolerance < hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_ScalarQuantization(m_scaleQuantizationType)) {
     char assertBuf[512];
     hkErrStream ostr(assertBuf, sizeof(assertBuf));
-    ostr << str_Quantization_may_be_limiting_scale_quali;
-    hkError_messageWarning(0xabba5a62, assertBuf, str_Animation_SplineCompressed_hkaSplineComp, 82);
+    ostr << "Quantization may be limiting scale quality.  If artifacts are visible, try increasing the number of scale quantization bits.";
+    hkError_messageWarning(0xabba5a62, assertBuf, "Animation\\SplineCompressed\\hkaSplineCompressedAnimation.cpp", 82);
   }
   if (m_floatingTolerance < hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_ScalarQuantization(m_floatQuantizationType)) {
     char assertBuf[512];
     hkErrStream ostr(assertBuf, sizeof(assertBuf));
-    ostr << str_Quantization_may_be_limiting_float_quali;
-    hkError_messageWarning(0xabba5a63, assertBuf, str_Animation_SplineCompressed_hkaSplineComp, 87);
+    ostr << "Quantization may be limiting float quality.  If artifacts are visible, try increasing the number of float quantization bits.";
+    hkError_messageWarning(0xabba5a63, assertBuf, "Animation\\SplineCompressed\\hkaSplineCompressedAnimation.cpp", 87);
   }
   if (m_rotationTolerance <
       hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_RotationQuantization(m_rotationQuantizationType) * 0.16260162f) {
     char assertBuf[512];
     hkErrStream ostr(assertBuf, sizeof(assertBuf));
-    ostr << str_Quantization_may_be_limiting_rotation_qu;
-    hkError_messageWarning(0xabba5a64, assertBuf, str_Animation_SplineCompressed_hkaSplineComp, 98);
+    ostr << "Quantization may be limiting rotation quality.  If artifacts are visible, try increasing the number of rotation quantization bits.";
+    hkError_messageWarning(0xabba5a64, assertBuf, "Animation\\SplineCompressed\\hkaSplineCompressedAnimation.cpp", 98);
   }
   return quantization && tolerances;
 }

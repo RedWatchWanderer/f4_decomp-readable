@@ -5184,13 +5184,12 @@ void std_List_buy_Freenode(void*, void* _Pnode)
 
 // @f4 0x14025d030  VC/list:1949
 namespace ns_std_list_Incsize {
-extern unsigned char str_list_T_too_long[];
 
 uint64_t std_list_Incsize(uint64_t self, uint64_t _Count)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!((0x7fffffffffffffeULL - value1) >= _Count)) {
-        std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(str_list_T_too_long)));
+        std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("list<T> too long")));
     }
     *reinterpret_cast<uint64_t*>(self + 0x8) = value1 + _Count;
     return value1 + _Count;

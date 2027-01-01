@@ -30,9 +30,7 @@ namespace ns_hknpWorld_queryAabb_hkArray {
 struct hknpBodyId
     : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 
-extern const char str_TtWorldQueryAabb[];
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
   struct TimerCommand {
     const char *name;
@@ -172,7 +170,7 @@ public:
 void hknpWorld::queryAabb(const hknpAabbQuery &query,
                           hkArray<hknpBodyId> &hitsOut) const {
   hkMonitorStream &stream = hkMonitorStream::getInstance();
-  stream.timer(str_TtWorldQueryAabb);
+  stream.timer("TtWorldQueryAabb");
   m_threadSafetyCheck.acquireReadAccess();
   hknpBroadPhase::AabbQuery bpQuery;
   bpQuery.m_collisionFilter = query.m_filter;
@@ -184,7 +182,7 @@ void hknpWorld::queryAabb(const hknpAabbQuery &query,
   bpQuery.m_bodies = m_bodies.begin();
   m_broadPhase->queryAabb(bpQuery, hitsOut);
   m_threadSafetyCheck.releaseReadAccess();
-  stream.timer(str_Et);
+  stream.timer("Et");
 }
 }   // namespace ns_hknpWorld_queryAabb_hkArray
 
@@ -1894,8 +1892,6 @@ void hkInplaceArray_hknpBodyId_256_hkContainerHeapAllocator_dtor(ValueBuffer* bu
 namespace ns_hknpShapeQueryInterface_queryAabb {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-extern const char str_Et[];  // "Et"
-extern const char str_TtQueryAabb[];  // "TtQueryAabb"
 extern unsigned hkMonitorStream_m_instance;
 
 struct hknpCollisionQueryContext;
@@ -2001,7 +1997,7 @@ void hknpShapeQueryInterface::queryAabb(hknpCollisionQueryContext* queryContext,
     // Mark the start of the query on the thread's monitor stream.
     if (cursor < pValue[3])
     {
-        *(unsigned __int64*)cursor = (unsigned __int64)str_TtQueryAabb;
+        *(unsigned __int64*)cursor = (unsigned __int64)"TtQueryAabb";
         uint32_t timeLow = (uint32_t)__rdtsc();
         *(uint32_t*)(cursor + 8) = timeLow;
         pValue[1] = cursor + 16;
@@ -2027,7 +2023,7 @@ void hknpShapeQueryInterface::queryAabb(hknpCollisionQueryContext* queryContext,
     unsigned __int64 cursorEnd = pValue[1];
     if (cursorEnd < pValue[3])
     {
-        *(unsigned __int64*)cursorEnd = (unsigned __int64)str_Et;
+        *(unsigned __int64*)cursorEnd = (unsigned __int64)"Et";
         *(unsigned int*)(cursorEnd + 8) = (unsigned int)__rdtsc();
         pValue[1] = cursorEnd + 16;
     }

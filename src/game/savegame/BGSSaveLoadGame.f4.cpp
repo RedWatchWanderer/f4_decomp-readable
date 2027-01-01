@@ -1071,7 +1071,6 @@ public:
 class TESFile { public: bool IsCompiledFile() const; };
 class TESDataHandler { public: TESFile *GetListFile(const char *); };
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern const char str_Cannot_find_file_s_referenced_in_the_sav[];
 extern void SaveGameWarning(const char *,...);
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[], *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 struct ArrayAllocation { const void **vtable; void *allocator; };
@@ -1128,7 +1127,7 @@ bool BGSSaveLoadGame::LoadPluginList(BGSSaveLoadFile *apFile,BSScrapArray<BSFixe
         else {
             success=false;
             SavedFiles.FileA.Add(0);
-            SaveGameWarning(str_Cannot_find_file_s_referenced_in_the_sav,pfileName);
+            SaveGameWarning("Cannot find file %s referenced in the save game.  Errors may result.",pfileName);
             arMissingFilesA.Add(BSFixedString(pfileName));
         }
     }
@@ -1142,7 +1141,7 @@ bool BGSSaveLoadGame::LoadPluginList(BGSSaveLoadFile *apFile,BSScrapArray<BSFixe
             else {
                 success=false;
                 SavedFiles.SmallFileA.Add(0);
-                SaveGameWarning(str_Cannot_find_file_s_referenced_in_the_sav,pfileName);
+                SaveGameWarning("Cannot find file %s referenced in the save game.  Errors may result.",pfileName);
                 arMissingFilesA.Add(BSFixedString(pfileName));
             }
         }

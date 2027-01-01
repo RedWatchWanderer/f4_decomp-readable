@@ -94,8 +94,6 @@ extern void (*hkbSequenceInternalStateTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbSequenceInternalStateTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbSequenceInternalStateTypeInfo_m_vtable;
 extern unsigned __int64 hkbSequenceInternalStateTypeInfo_m_size;
-extern char str_hkbSequenceInternalState[];
-extern char str_hkbSequenceInternalState_2[];
 void* getVtablehkbSequenceInternalState();
 void finishLoadedObjecthkbSequenceInternalState();
 void cleanupLoadedObjecthkbSequenceInternalState();
@@ -103,8 +101,8 @@ void cleanupLoadedObjecthkbSequenceInternalState();
 void init_hkbSequenceInternalStateTypeInfo()
 {
 	void* pResult = getVtablehkbSequenceInternalState();
-	hkbSequenceInternalStateTypeInfo = str_hkbSequenceInternalState;
-	hkbSequenceInternalStateTypeInfo_m_scopedName = str_hkbSequenceInternalState_2;
+	hkbSequenceInternalStateTypeInfo = "hkbSequenceInternalState";
+	hkbSequenceInternalStateTypeInfo_m_scopedName = "!hkbSequenceInternalState";
 	hkbSequenceInternalStateTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSequenceInternalState;
 	hkbSequenceInternalStateTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSequenceInternalState;
 	hkbSequenceInternalStateTypeInfo_m_vtable = pResult;

@@ -81,8 +81,6 @@ extern void (*hkMemoryMeshMaterialTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkMemoryMeshMaterialTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkMemoryMeshMaterialTypeInfo_m_vtable;
 extern unsigned __int64 hkMemoryMeshMaterialTypeInfo_m_size;
-extern char str_hkMemoryMeshMaterial[];
-extern char str_hkMemoryMeshMaterial_2[];
 void* getVtablehkMemoryMeshMaterial();
 void finishLoadedObjecthkMemoryMeshMaterial();
 void cleanupLoadedObjecthkMemoryMeshMaterial();
@@ -90,8 +88,8 @@ void cleanupLoadedObjecthkMemoryMeshMaterial();
 void init_hkMemoryMeshMaterialTypeInfo()
 {
 	void* pResult = getVtablehkMemoryMeshMaterial();
-	hkMemoryMeshMaterialTypeInfo = str_hkMemoryMeshMaterial;
-	hkMemoryMeshMaterialTypeInfo_m_scopedName = str_hkMemoryMeshMaterial_2;
+	hkMemoryMeshMaterialTypeInfo = "hkMemoryMeshMaterial";
+	hkMemoryMeshMaterialTypeInfo_m_scopedName = "!hkMemoryMeshMaterial";
 	hkMemoryMeshMaterialTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkMemoryMeshMaterial;
 	hkMemoryMeshMaterialTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkMemoryMeshMaterial;
 	hkMemoryMeshMaterialTypeInfo_m_vtable = pResult;

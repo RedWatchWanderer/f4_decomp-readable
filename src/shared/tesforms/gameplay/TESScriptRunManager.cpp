@@ -111,8 +111,6 @@ struct SCRIPT_FUNCTION
 };
 
 extern SCRIPT_FUNCTION scriptBlocks[];
-extern const char str_Unknown_reference_object_for_function_s[];
-extern const char str_Unknown_reference_object_Execution_of_sc[];
 
 // src: PC_PDB_2019 GetFunctionDef declaration.
 class ScriptCompiler
@@ -202,9 +200,9 @@ bool ScriptRunner::InitActionList(Script* apScript, TESObjectREFR* apOwnerObject
             {
                 SCRIPT_FUNCTION* function = ScriptCompiler::GetFunctionDef(opcode);
                 if (function)
-                    ScriptError(apScript, str_Unknown_reference_object_for_function_s, function->name, apScript->GetFormEditorID());
+                    ScriptError(apScript, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", function->name, apScript->GetFormEditorID());
                 else
-                    ScriptError(apScript, str_Unknown_reference_object_Execution_of_sc, apScript->GetFormEditorID());
+                    ScriptError(apScript, "Unknown reference object.  Execution of script '%s' stopped.", apScript->GetFormEditorID());
                 apScript->header.dataLength = 0;
                 break;
             }
@@ -330,8 +328,6 @@ public:
 	char* m_data;
 };
 
-extern const char str_Unknown_reference_object_for_function_s_global[];
-extern const char str_Unknown_reference_object_Execution_of_sc_global[];
 
 class ScriptRunner
 {
@@ -403,13 +399,13 @@ bool ScriptRunner::GetNextLine(
 			{
 				ScriptError(
 					apScript,
-					str_Unknown_reference_object_for_function_s_global,
+					"Unknown reference object for function '%s'.  Execution of script '%s' stopped.",
 					pFunctionDef->pFunctionName,
 					apScript->GetFormEditorID());
 			}
 			else
 			{
-				ScriptError(apScript, str_Unknown_reference_object_Execution_of_sc_global, apScript->GetFormEditorID());
+				ScriptError(apScript, "Unknown reference object.  Execution of script '%s' stopped.", apScript->GetFormEditorID());
 			}
 			return false;
 		}
@@ -521,8 +517,6 @@ protected:
     bool EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, unsigned int& auiDataOffset, int& aiLineSize, TESObjectREFR** appRefObject);
 };
 
-extern const char str_Unknown_reference_object_for_function_s[];
-extern const char str_Unknown_reference_object_Execution_of_sc[];
 
 SCRIPT_REFERENCED_OBJECT* Script_GetReferencedObject(Script*, int32_t, void*);
 SCRIPT_FUNCTION* ScriptCompiler_GetFunctionDef(int32_t);
@@ -549,9 +543,9 @@ bool ScriptRunner::EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, un
         if (*appRefObject == 0 && (pScriptRefObj == 0 || pScriptRefObj->uiVariableID == 0)) {
             SCRIPT_FUNCTION* pFunctionDef = ScriptCompiler_GetFunctionDef(aeNextExp);
             if (pFunctionDef != 0)
-                ScriptRunner_ScriptError_Script_char(this, apScript, str_Unknown_reference_object_for_function_s, pFunctionDef->pFunctionName, apScript->GetFormEditorID());
+                ScriptRunner_ScriptError_Script_char(this, apScript, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", pFunctionDef->pFunctionName, apScript->GetFormEditorID());
             else
-                ScriptRunner_ScriptError_Script_char(this, apScript, str_Unknown_reference_object_Execution_of_sc, apScript->GetFormEditorID());
+                ScriptRunner_ScriptError_Script_char(this, apScript, "Unknown reference object.  Execution of script '%s' stopped.", apScript->GetFormEditorID());
             return false;
         }
     } else {

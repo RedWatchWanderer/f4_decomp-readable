@@ -170,11 +170,10 @@ public:
     unsigned short sMaxLen;
 };
 
-extern const char str_empty[];
 
 template <class T, unsigned int N, class Policy> inline const T* BSStringT<T, N, Policy>::c_str() const
 {
-    return pString ? pString : str_empty;
+    return pString ? pString : "";
 }
 
 
@@ -208,8 +207,6 @@ private:
 } // namespace GameScript
 
 extern GameScript::QuestCallbackMgr* BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr;
-extern const char str_attempting_to_start_event_scoped_quest_o[];
-extern const char str_d_is_an_invalid_value_for_a_stage_ignori[];
 
 namespace GameScript
 {
@@ -223,7 +220,7 @@ bool latentMem_Quest_SetCurrentStageID(BSScript::IVirtualMachine* apVM, unsigned
     bool willBeStartingQuest = false;
     if (apSelf->IsStopping())
     {
-        LogFormError(apSelf, str_attempting_to_start_event_scoped_quest_o, apVM, auiStackID, BSScript::ErrorLogger::kError);
+        LogFormError(apSelf, "attempting to start event scoped quest outside of story manager", apVM, auiStackID, BSScript::ErrorLogger::kError);
     }
     else if ((unsigned int)arg1 <= 0xffff)
     {
@@ -247,14 +244,14 @@ bool latentMem_Quest_SetCurrentStageID(BSScript::IVirtualMachine* apVM, unsigned
     else
     {
         BSStringT<char, 1024, FixedLengthMemoryManagementPol> errorBuffer;
-        errorBuffer.SPrintF(str_d_is_an_invalid_value_for_a_stage_ignori, arg1);
+        errorBuffer.SPrintF("%d is an invalid value for a stage, ignoring stage set request", arg1);
         LogFormError(apSelf, errorBuffer.c_str(), apVM, auiStackID, BSScript::ErrorLogger::kError);
     }
 
     if (GetQuestFormIDToTrack(*apVM) == apSelf->GetFormID())
     {
         BSStringT<char, 1024, FixedLengthMemoryManagementPol> messageBuffer;
-        messageBuffer.SPrintF("Stage %d set%s", arg1, willBeStartingQuest ? " (quest will be started first)" : str_empty);
+        messageBuffer.SPrintF("Stage %d set%s", arg1, willBeStartingQuest ? " (quest will be started first)" : "");
         LogFormError(apSelf, messageBuffer.c_str(), apVM, auiStackID, BSScript::ErrorLogger::kInfo);
     }
 
@@ -418,11 +415,10 @@ public:
     unsigned short sMaxLen;
 };
 
-extern const char str_empty[];
 
 template <class T, unsigned int N, class Policy> inline const T* BSStringT<T, N, Policy>::c_str() const
 {
-    return pString ? pString : str_empty;
+    return pString ? pString : "";
 }
 
 
@@ -458,7 +454,6 @@ private:
 } // namespace GameScript
 
 extern GameScript::QuestCallbackMgr* BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr;
-extern const char str_attempting_to_start_event_scoped_quest_o[];
 
 namespace GameScript
 {
@@ -473,7 +468,7 @@ bool latentMem_Quest_Start(BSScript::IVirtualMachine* apVM, unsigned int auiStac
     bool bwillBeStartingQuest = false;
     if (apSelf->HasPendingStop())
     {
-        LogFormError(apSelf, str_attempting_to_start_event_scoped_quest_o, apVM, auiStackID, BSScript::ErrorLogger::kError);
+        LogFormError(apSelf, "attempting to start event scoped quest outside of story manager", apVM, auiStackID, BSScript::ErrorLogger::kError);
     }
     else if (apSelf->EnsureQuestStarted(bwillBeStartingQuest, false))
     {

@@ -339,8 +339,6 @@ extern void (*hclMoveParticlesOperatorTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hclMoveParticlesOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclMoveParticlesOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclMoveParticlesOperatorTypeInfo_m_size;
-extern char str_hclMoveParticlesOperator[];
-extern char str_hclMoveParticlesOperator_2[];
 void* getVtablehclMoveParticlesOperator();
 void finishLoadedObjecthclMoveParticlesOperator();
 void cleanupLoadedObjecthclMoveParticlesOperator();
@@ -348,8 +346,8 @@ void cleanupLoadedObjecthclMoveParticlesOperator();
 void init_hclMoveParticlesOperatorTypeInfo()
 {
 	void* pResult = getVtablehclMoveParticlesOperator();
-	hclMoveParticlesOperatorTypeInfo = str_hclMoveParticlesOperator;
-	hclMoveParticlesOperatorTypeInfo_m_scopedName = str_hclMoveParticlesOperator_2;
+	hclMoveParticlesOperatorTypeInfo = "hclMoveParticlesOperator";
+	hclMoveParticlesOperatorTypeInfo_m_scopedName = "!hclMoveParticlesOperator";
 	hclMoveParticlesOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclMoveParticlesOperator;
 	hclMoveParticlesOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclMoveParticlesOperator;
 	hclMoveParticlesOperatorTypeInfo_m_vtable = pResult;

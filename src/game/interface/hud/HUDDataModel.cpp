@@ -358,7 +358,6 @@ extern Mode* appMain;
 extern void* BSTSingletonSDMBase_pinstanceS_HUDDataModel;
 extern uint8_t TES_bLoadingMenuOpen;
 extern void* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
-extern const char str_empty[];
 
 void BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue(void* sub);
 void HUDDataModel_UpdateHUDModels(void* target);
@@ -375,7 +374,7 @@ void GameUIModel::UpdateDataModels()
 		if (counter > 0 && !TES_bLoadingMenuOpen) {
 			SurvivalBumpDownMessageDelayCount = --counter;
 			if (counter == 0)
-				MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$SurvivalBumpDownMessage", 0, WARN_MENUS, false);
+				MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", "$SurvivalBumpDownMessage", 0, WARN_MENUS, false);
 		}
 		HUDDataModel_UpdateHUDModels(BSTSingletonSDMBase_pinstanceS_HUDDataModel);
 	}

@@ -131,7 +131,6 @@ namespace ns_hclGatherAllVerticesOperator_executeCpu {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 struct hkMonitorStreamTimerEvent
 {
@@ -249,7 +248,7 @@ void hclGatherAllVerticesOperator::executeCpu(hclBuffer const& meshIn, hclBuffer
         }
     }
 
-    monitor->mark(str_Et);
+    monitor->mark("Et");
 }
 }   // namespace ns_hclGatherAllVerticesOperator_executeCpu
 

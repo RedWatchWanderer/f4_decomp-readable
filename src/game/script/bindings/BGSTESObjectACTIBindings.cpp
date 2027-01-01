@@ -27,8 +27,6 @@ extern unsigned tls_index;                     // _tls_index
 extern "C" __declspec(thread) int etMemContextS;   // current allocation tag
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern const char str_Activator[];                 // "Activator"
-extern const char str_IsRadio[];                 // "IsRadio"
 extern const unsigned char BSScript_NativeFunction0_TESObjectACTI_bool_vftable[];
 
 extern "C" void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign, bool aClear);
@@ -105,7 +103,7 @@ void BindTESObjectACTIToScript(BSTSmartPointer<BSScript::IVirtualMachine, BSTSma
     NativeFunction* method = (NativeFunction*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false);
     if (method != nullptr)
     {
-        BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(method, str_IsRadio, str_Activator, false, 0);
+        BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(method, "IsRadio", "Activator", false, 0);
         TypeInfo returnType;
         returnType.bits = 0;
         returnType.rawType = 5;
@@ -122,7 +120,7 @@ void BindTESObjectACTIToScript(BSTSmartPointer<BSScript::IVirtualMachine, BSTSma
     }
 
     apVM.pPtr->vftable->BindNativeMethod(apVM.pPtr, method);
-    apVM.pPtr->vftable->SetCallableFromTasklets(apVM.pPtr, str_Activator, str_IsRadio, true);
+    apVM.pPtr->vftable->SetCallableFromTasklets(apVM.pPtr, "Activator", "IsRadio", true);
     etMemContextS = scope.saved;
 }
 } // namespace GameScript
@@ -490,7 +488,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectACTIBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectACTIBindings
 
 // @f4 0x142adb430  bsscript/bsscriptconstants.h:42
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESObjectACTIBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -498,7 +495,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESObjectACTIBindings, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESObjectACTIBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings);
 }
 
@@ -536,7 +533,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectACTIBindings()
 
 // @f4 0x142adb4c0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -544,7 +540,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBind
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings

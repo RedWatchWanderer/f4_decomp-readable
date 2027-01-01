@@ -5,7 +5,6 @@
 #include "types/hkaAnimation.h"
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
 public:
   struct TimerCommand {
@@ -241,7 +240,7 @@ int hkbCpuUtils::computeSpuBytes(hkbGenerator *node, hkbNodeType gt, hkbBehavior
     hkbModifier* modifier = static_cast<hkbModifierGenerator*>(node)->m_modifier;
     flattenModifiers(static_cast<hkbModifier *>(data.m_behaviorGraph.getNodeClone(modifier)),
                      data.m_behaviorGraph, modifiers);
-    hkMonitorStream::getInstance()->timer(str_Et);
+    hkMonitorStream::getInstance()->timer("Et");
     int i = 0;
     bytes = ROUND_UP_FOR_SPU(modifiers.getSize() * 16);
     if (modifiers.getSize() > 0) {
@@ -281,6 +280,6 @@ int hkbCpuUtils::computeSpuBytes(hkbGenerator *node, hkbNodeType gt, hkbBehavior
     bytes = 256;
     break;
   }
-  hkMonitorStream::getInstance()->timer(str_Et);
+  hkMonitorStream::getInstance()->timer("Et");
   return bytes;
 }

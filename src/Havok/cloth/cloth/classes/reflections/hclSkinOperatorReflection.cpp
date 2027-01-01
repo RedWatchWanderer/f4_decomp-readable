@@ -211,8 +211,6 @@ extern void (*hclSkinOperatorTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hclSkinOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclSkinOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclSkinOperatorTypeInfo_m_size;
-extern char str_hclSkinOperator[];
-extern char str_hclSkinOperator_2[];
 void* getVtablehclSkinOperator();
 void finishLoadedObjecthclSkinOperator();
 void cleanupLoadedObjecthclSkinOperator();
@@ -220,8 +218,8 @@ void cleanupLoadedObjecthclSkinOperator();
 void init_hclSkinOperatorTypeInfo()
 {
 	void* pResult = getVtablehclSkinOperator();
-	hclSkinOperatorTypeInfo = str_hclSkinOperator;
-	hclSkinOperatorTypeInfo_m_scopedName = str_hclSkinOperator_2;
+	hclSkinOperatorTypeInfo = "hclSkinOperator";
+	hclSkinOperatorTypeInfo_m_scopedName = "!hclSkinOperator";
 	hclSkinOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclSkinOperator;
 	hclSkinOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclSkinOperator;
 	hclSkinOperatorTypeInfo_m_vtable = pResult;

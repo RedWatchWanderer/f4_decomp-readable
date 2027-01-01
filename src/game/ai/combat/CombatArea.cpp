@@ -707,7 +707,6 @@ extern "C" void CombatAreaShape_LoadGame(CombatAreaShape* self, BGSLoadGameBuffe
 // @f4 0x140ffba80  game/ai/combat/CombatArea.cpp:81
 namespace ns_CombatAreaShape_GetObjectType {
 extern uint32_t CombatAreaShape_GetClassType_local_static_guard;
-extern const char str_CombatAreaShape[];
 extern uint32_t CombatAreaShape_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -715,7 +714,7 @@ uint32_t CombatAreaShape_GetObjectType()
 {
     if ((CombatAreaShape_GetClassType_local_static_guard & 1) == 0) {
         CombatAreaShape_GetClassType_local_static_guard |= 1;
-        CombatAreaShape_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAreaShape);
+        CombatAreaShape_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAreaShape");
     }
     return CombatAreaShape_GetClassType_uiclassType;
 }
@@ -835,7 +834,6 @@ void CombatAreaReference_LoadGame(CombatAreaReference* area, AreaReferenceLoadBu
 // @f4 0x140ffc090  game/ai/combat/CombatArea.cpp:82
 namespace ns_CombatAreaReference_GetObjectType {
 extern uint32_t CombatAreaReference_GetClassType_local_static_guard;
-extern const char str_CombatAreaReference[];
 extern uint32_t CombatAreaReference_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -843,7 +841,7 @@ uint32_t CombatAreaReference_GetObjectType()
 {
     if ((CombatAreaReference_GetClassType_local_static_guard & 1) == 0) {
         CombatAreaReference_GetClassType_local_static_guard |= 1;
-        CombatAreaReference_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAreaReference);
+        CombatAreaReference_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAreaReference");
     }
     return CombatAreaReference_GetClassType_uiclassType;
 }
@@ -1002,7 +1000,6 @@ void CombatAreaStandard_LoadGame(CombatAreaStandard* area, AreaLoadBuffer* apLoa
 
 // @f4 0x140ffc6b0  game/ai/combat/CombatArea.cpp:83
 extern uint32_t CombatAreaStandard_GetClassType_local_static_guard;
-extern const char str_CombatAreaStandard[];
 extern uint32_t CombatAreaStandard_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -1010,7 +1007,7 @@ uint32_t CombatAreaStandard_GetObjectType()
 {
     if ((CombatAreaStandard_GetClassType_local_static_guard & 1) == 0) {
         CombatAreaStandard_GetClassType_local_static_guard |= 1;
-        CombatAreaStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAreaStandard);
+        CombatAreaStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAreaStandard");
     }
     return CombatAreaStandard_GetClassType_uiclassType;
 }
@@ -5776,7 +5773,6 @@ void BSTArray_DestructItems_CombatAreaHoldPosition()
 // @f4 0x141000f90  game/ai/combat/CombatArea.h:151
 namespace ns_CombatAreaReference_GetClassType {
 extern uint32_t CombatAreaReference_GetClassType_local_static_guard;
-extern const char str_CombatAreaReference[];
 extern uint32_t CombatAreaReference_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -5784,7 +5780,7 @@ uint32_t CombatAreaReference_GetClassType()
 {
     if ((CombatAreaReference_GetClassType_local_static_guard & 1) == 0) {
         CombatAreaReference_GetClassType_local_static_guard |= 1;
-        CombatAreaReference_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAreaReference);
+        CombatAreaReference_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAreaReference");
     }
     return CombatAreaReference_GetClassType_uiclassType;
 }
@@ -5793,7 +5789,6 @@ uint32_t CombatAreaReference_GetClassType()
 // @f4 0x141000fd0  game/ai/combat/CombatArea.h:124
 namespace ns_CombatAreaShape_GetClassType {
 extern uint32_t CombatAreaShape_GetClassType_local_static_guard;
-extern const char str_CombatAreaShape[];
 extern uint32_t CombatAreaShape_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -5801,7 +5796,7 @@ uint32_t CombatAreaShape_GetClassType()
 {
     if ((CombatAreaShape_GetClassType_local_static_guard & 1) == 0) {
         CombatAreaShape_GetClassType_local_static_guard |= 1;
-        CombatAreaShape_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAreaShape);
+        CombatAreaShape_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAreaShape");
     }
     return CombatAreaShape_GetClassType_uiclassType;
 }
@@ -5810,7 +5805,6 @@ uint32_t CombatAreaShape_GetClassType()
 // @f4 0x141001010  game/ai/combat/CombatArea.h:174
 namespace ns_CombatAreaStandard_GetClassType {
 extern uint32_t CombatAreaStandard_GetClassType_local_static_guard;
-extern const char str_CombatAreaStandard[];
 extern uint32_t CombatAreaStandard_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -5818,7 +5812,7 @@ uint32_t CombatAreaStandard_GetClassType()
 {
     if ((CombatAreaStandard_GetClassType_local_static_guard & 1) == 0) {
         CombatAreaStandard_GetClassType_local_static_guard |= 1;
-        CombatAreaStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAreaStandard);
+        CombatAreaStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAreaStandard");
     }
     return CombatAreaStandard_GetClassType_uiclassType;
 }
@@ -6137,7 +6131,6 @@ extern "C" uint32_t init_CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiE
 
 // @f4 0x142ab7920  game/ai/combat/CombatArea.cpp:59
 namespace ns_init_CombatAreaInvalidatedAreaSetKey {
-extern char str_CombatAreaInvalidatedAreaSet;
 
 extern KeyObject CombatAreaInvalidatedAreaSetKey;
 extern char CombatBlackboardKey_vftable_TESObjectREFR;
@@ -6151,7 +6144,7 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatAreaInvalidatedAreaSetKey() {
-    CombatBlackboardMemberBase_ctor(&CombatAreaInvalidatedAreaSetKey, &str_CombatAreaInvalidatedAreaSet);
+    CombatBlackboardMemberBase_ctor(&CombatAreaInvalidatedAreaSetKey, "CombatAreaInvalidatedAreaSet");
     CombatAreaInvalidatedAreaSetKey.vtable = &CombatBlackboardKey_vftable_TESObjectREFR;
     int saved = etMemContextS;
     etMemContextS = 0x71;

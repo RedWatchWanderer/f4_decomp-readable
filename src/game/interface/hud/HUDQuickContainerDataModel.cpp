@@ -718,7 +718,6 @@ struct AddEntryFunctor {
 };
 void InventoryUserUIInterface_ForEachEntry_lambda_9bc426d7(void* apInterface, AddEntryFunctor& arFunctor) throw();
 
-extern const char str_empty_30[];
 
 template <class T> inline void ClampIdx(T& arVal, T aMin, T aMax) {
 	if (arVal > aMax)
@@ -777,7 +776,7 @@ void HUDQuickContainerDataModel::PopulateItemList(BSTSmallArray<InventoryItemDis
 		}
 
 		if (TopItemIndex + 4 < TotalItemCount - 1)
-			arDataA.Add(InventoryItemDisplayData(str_empty_30));
+			arDataA.Add(InventoryItemDisplayData("..."));
 	}
 }
 }   // namespace ns_HUDQuickContainerDataModel_PopulateItemList
@@ -981,7 +980,6 @@ struct RemoveItemData {
 };
 
 enum REMOVE_TYPE {};
-extern const char str_PowerArmorQuickContainerMenu[];
 class ExtraDataList {
 public:
   mutable long uiRefCount;
@@ -1164,7 +1162,7 @@ void HUDQuickContainerDataModel::TransferBestPowerArmorBattery(TESObjectREFR& ar
     }
     collectBatteries.battery->methods->HandleRemoveItemFromContainer(collectBatteries.battery, pPlayer_2);
     PowerArmor::HandleItemTransfer(arContainer, *collectBatteries.battery, false, BSTSmartPointer<const ExtraDataList, BSTSmartPointerIntrusiveRefCount>());
-    pPlayer_2->DisableInputForPlayer(str_PowerArmorQuickContainerMenu, 0x924);
+    pPlayer_2->DisableInputForPlayer("PowerArmorQuickContainerMenu", 0x924);
     data.stackData.Clear();
   }
   PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(&scopedMessageContext);
@@ -2297,14 +2295,13 @@ namespace ns_HUDQuickContainerDataModel_lambda_02b2de47_operator_call {
 // top bit of the capacity word marks the inline buffer): its BSString text (set via BSStringT_char_1_DynamicMemoryManagementPol_Set, "" when empty),
 // counted object, value and flag. Real names unknown.
 
-extern const char str_empty[];   // ""
 
 // src: modding community (BSStringT<char>)
 struct LocalBSString
 {
     LocalBSString(const LocalBSString& other) : data(0), length(0), capacity(0)
     {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(other.data ? other.data : str_empty, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(other.data ? other.data : "", 0);
     }
     void BSStringT_char_1_DynamicMemoryManagementPol_Set(const char* text, uint32_t length) throw();
 
@@ -2380,13 +2377,12 @@ namespace ns_HUDQuickContainerDataModel_lambda_b11b1b1d_operator_call {
 class NameKeyFB0;
 const char** BSTCachedCalculation_lambda_02b2de47_operator_call(NameKeyFB0* key);  // the name slot for the key
 
-extern const char str_empty[];  // the empty text
 
 // src: reasoned name. Returns the held key's name, or the empty text.
 const char* HUDQuickContainerDataModel_lambda_b11b1b1d_operator_call(NameKeyFB0* const* holder)
 {
     const char* name = *BSTCachedCalculation_lambda_02b2de47_operator_call(*holder);
-    const char* result = str_empty;
+    const char* result = "";
     if (name) {
         result = name;
     }
@@ -9525,14 +9521,13 @@ struct InterlockedWord4At8 {
     volatile long value;
 };
 
-extern unsigned char str_empty[];
 
 uint64_t MultiActivateManager_ButtonInfo_ctor_HUDQuickContainerDataModel(uint64_t self, uint64_t arg2)
 {
     *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(str_empty), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
     *reinterpret_cast<uint64_t*>(self + 0x10) = value5;
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
@@ -11643,7 +11638,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_HUDQuickContainerDat
 // @f4 0x140a9dcd0
 namespace ns_MultiActivateManager_ButtonInfo_operator_assign {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, void* name, uint32_t flags);
-extern "C" char str_empty;
 
 struct Cls {
     void* unk00;
@@ -11657,7 +11651,7 @@ struct Cls {
 extern "C" Cls* MultiActivateManager_ButtonInfo_operator_assign(Cls* self, Cls* other)
 {
     void* rax = other->unk00;
-    void* rdx = &str_empty;
+    void* rdx = "";
     if (rax != nullptr) {
         rdx = rax;
     }

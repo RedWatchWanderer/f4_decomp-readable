@@ -120,7 +120,6 @@ public:
     template <class Type>
     static void construct(Type* elements, int count, hkTrait::TraitBool<0>);
 };
-extern const char str_empty[];
 
 
 class hkxVertexDescription
@@ -132,7 +131,7 @@ public:
     struct ElementDecl
     {
         ElementDecl() : m_byteOffset(0), m_type(TYPE_NONE), m_usage(USAGE_NONE),
-                        m_byteStride(0), m_channelID(str_empty) {}
+                        m_byteStride(0), m_channelID("") {}
 
         unsigned int m_byteOffset;
         hkEnum<DataType, unsigned short> m_type;
@@ -259,7 +258,6 @@ public:
 
 
 // The default channel name string (in the game's read-only data).
-extern const char str_empty[];
 
 class hkxVertexDescription
 {
@@ -277,7 +275,7 @@ public:
     struct ElementDecl
     {
         ElementDecl()
-            : m_byteOffset(0), m_type(HKX_DT_NONE), m_usage(HKX_DU_NONE), m_byteStride(0), m_channelID(str_empty)
+            : m_byteOffset(0), m_type(HKX_DT_NONE), m_usage(HKX_DU_NONE), m_byteStride(0), m_channelID("")
         {
         }
 
@@ -347,7 +345,6 @@ public:
 
 
 // The default channel name string (in the game's read-only data).
-extern const char str_empty[];
 
 class hkxVertexDescription
 {
@@ -365,7 +362,7 @@ public:
     struct ElementDecl
     {
         ElementDecl()
-            : m_byteOffset(0), m_type(HKX_DT_NONE), m_usage(HKX_DU_NONE), m_byteStride(0), m_channelID(str_empty)
+            : m_byteOffset(0), m_type(HKX_DT_NONE), m_usage(HKX_DU_NONE), m_byteStride(0), m_channelID("")
         {
         }
 

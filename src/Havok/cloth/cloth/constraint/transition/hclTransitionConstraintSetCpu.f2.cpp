@@ -11,7 +11,6 @@ namespace ns_hclTransitionConstraintSet_applyConstraintSetGeneric_hclSimdVectorA
 
 extern "C" {
     extern uint32_t hkMonitorStream_m_instance;
-    extern const char str_Et[];
 }
 
 class ClothMonitorStream {
@@ -47,7 +46,7 @@ public:
         char* end = m_stream->m_end;
         if (end < m_stream->m_capacityMinus16) {
             ClothMonitorTimerCmd* h = reinterpret_cast<ClothMonitorTimerCmd*>(end);
-            h->m_commandAndMonitor = str_Et;
+            h->m_commandAndMonitor = "Et";
             h->m_time0 = static_cast<uint32_t>(__rdtsc());
             m_stream->m_end = end + 16;
         }
@@ -273,7 +272,6 @@ namespace ns_hclTransitionConstraintSet_applyConstraintSetGeneric_hclSimdVectorA
 
 extern "C" {
     extern uint32_t hkMonitorStream_m_instance;
-    extern const char str_Et[];
 }
 
 class ClothMonitorStream {
@@ -309,7 +307,7 @@ public:
         char* end = m_stream->m_end;
         if (end < m_stream->m_capacityMinus16) {
             ClothMonitorTimerCmd* h = reinterpret_cast<ClothMonitorTimerCmd*>(end);
-            h->m_commandAndMonitor = str_Et;
+            h->m_commandAndMonitor = "Et";
             h->m_time0 = static_cast<uint32_t>(__rdtsc());
             m_stream->m_end = end + 16;
         }

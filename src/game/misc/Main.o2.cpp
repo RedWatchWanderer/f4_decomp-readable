@@ -786,7 +786,6 @@ void InitINISetting_sCellResourceIndexFileList_Archive()
 
 // @f4 0x142aa24d0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_Main {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_Main[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -794,7 +793,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_Main();
 
 void init_BSScript_Constants_sEmptyStateNameC_Main()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_Main, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_Main, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_Main);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_Main

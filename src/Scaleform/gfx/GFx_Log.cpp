@@ -285,7 +285,6 @@ namespace Render
 
 namespace GFx {
 
-extern const char str_0_4_4_1_4_4_2_4_4_3_4_4_4_4_4[];
 
 // src: PC_PDB_2019 0x142129f30
 char* Format(char* buf, uint64_t bufSize, const Render::Cxform& cxform)
@@ -294,7 +293,7 @@ char* Format(char* buf, uint64_t bufSize, const Render::Cxform& cxform)
     sink.Kind = 2;
     sink.pBuffer = buf;
     sink.BufferSize = bufSize;
-    Scaleform::Format(sink, str_0_4_4_1_4_4_2_4_4_3_4_4_4_4_4, cxform.M[0][0], cxform.M[1][0], cxform.M[0][1], cxform.M[1][1],
+    Scaleform::Format(sink, "    *         +\n| {0:4.4} {1:4.4}|\n| {2:4.4} {3:4.4}|\n| {4:4.4} {5:4.4}|\n| {6:4.4} {7:4.4}|\n", cxform.M[0][0], cxform.M[1][0], cxform.M[0][1], cxform.M[1][1],
                       cxform.M[0][2], cxform.M[1][2], cxform.M[0][3], cxform.M[1][3]);
     return buf;
 }

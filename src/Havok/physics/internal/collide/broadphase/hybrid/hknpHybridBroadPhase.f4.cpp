@@ -465,7 +465,6 @@ hknpHybridBroadPhase::~hknpHybridBroadPhase()
 // @f4 0x14178a6a0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:497
 namespace ns_hknpHybridBroadPhase_checkConsistency {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
     struct TimerCommand {
         const char *m_command;
@@ -545,7 +544,7 @@ void hknpHybridBroadPhase::checkConsistency() {
         for (unsigned char layerB = layerA + 1; layerB < m_numLayers; ++layerB) {
             // The pairwise consistency checks compile out in this build.
         }
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hknpHybridBroadPhase_checkConsistency
 
@@ -8885,7 +8884,6 @@ UpdateHelper::~UpdateHelper()
 // @f4 0x14179aa80  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:84
 namespace ns_hknpHybridBroadPhaseInternals_assignBodiesToTrees {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char* command;
@@ -8961,7 +8959,7 @@ void hknpHybridBroadPhaseInternals::assignBodiesToTrees(hknpBodyId* ids, hkUint8
                                                          int numIds, hknpBody* bodies) {
     hkMonitorStream::getInstance().timer("TtGetLayerIndices");
     m_broadPhaseConfig->getLayerIndices(ids, numIds, bodies, layerIndices);
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
     hkInplaceArray<hknpBodyId,64> bodiesToRemove[8];
     hkInplaceArray<hknpBodyId,64> bodiesToAdd[8];
     for (int i = 0; i < numIds; ++i) {
@@ -9009,7 +9007,6 @@ namespace ns_hknpHybridBroadPhaseUtils_castShape {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct Command {
         const char *m_commandAndMonitor;
@@ -9238,7 +9235,7 @@ class hknpShapeQueryInterface {
         hknpCollisionQueryDispatcherBase_castShape(queryContext->m_dispatcher, queryContext, query, queryShapeInfoWithFullTransform,
                       &targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, false, collector,
                       startCollector);
-        monitor.timer(str_Et);
+        monitor.timer("Et");
     }
 };
 
@@ -9512,8 +9509,6 @@ namespace ns_hknpHybridBroadPhaseUtils_getClosestPoints {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
-extern const char str_TtGetClosestPoints[];
 struct hkMonitorStream {
     struct Command {
         const char *m_commandAndMonitor;
@@ -9735,7 +9730,7 @@ public:
         const hknpShapeQueryInfo& queryShapeInfo, const hknpShape& targetShape, const hknpQueryFilterData& targetShapeFilterData,
         const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) {
         hkMonitorStream& monitor = hkMonitorStream::getInstance();
-        monitor.timer(str_TtGetClosestPoints);
+        monitor.timer("TtGetClosestPoints");
         hknpShapeQueryInfo queryInfo(queryShapeInfo);
         queryInfo.m_shapeConvexRadius = query.m_shape->m_convexRadius;
         hknpShapeQueryInfo targetInfo(targetShapeInfo);
@@ -9746,7 +9741,7 @@ public:
         collector->m_earlyOutThreshold.setMin(collector->m_earlyOutThreshold, maxDist);
         context->m_dispatcher->getClosestPoints(context, query, queryInfo, &targetShape,
             targetShapeFilterData, targetInfo, queryToTarget, false, collector);
-        monitor.timer(str_Et);
+        monitor.timer("Et");
     }
 };
 

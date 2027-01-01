@@ -72,8 +72,6 @@ extern void (*BSTweenerModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSTweenerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSTweenerModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSTweenerModifierTypeInfo_m_size;
-extern char str_BSTweenerModifier[];
-extern char str_BSTweenerModifier_2[];
 void* getVtableBSTweenerModifier();
 void finishLoadedObjectBSTweenerModifier();
 void cleanupLoadedObjectBSTweenerModifier();
@@ -81,8 +79,8 @@ void cleanupLoadedObjectBSTweenerModifier();
 void init_BSTweenerModifierTypeInfo()
 {
 	void* pResult = getVtableBSTweenerModifier();
-	BSTweenerModifierTypeInfo = str_BSTweenerModifier;
-	BSTweenerModifierTypeInfo_m_scopedName = str_BSTweenerModifier_2;
+	BSTweenerModifierTypeInfo = "BSTweenerModifier";
+	BSTweenerModifierTypeInfo_m_scopedName = "!BSTweenerModifier";
 	BSTweenerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSTweenerModifier;
 	BSTweenerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSTweenerModifier;
 	BSTweenerModifierTypeInfo_m_vtable = pResult;

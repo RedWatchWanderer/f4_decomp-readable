@@ -87,7 +87,6 @@ void BGSAnimationSequencer_dtor(BGSAnimationSequencer* registry)
 
 // @f4 0x14016ae90  shared/misc/BGSAnimationSequencer.cpp:59
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t n);
-extern const char str_NA[];
 
 class BGSActionData;
 
@@ -115,7 +114,7 @@ bool BGSAnimationSequencer::EvaluateSequence(BGSActionData& arData)
     std::atomic_signal_fence(std::memory_order_seq_cst);
     if (out->pSequence && out->iResult >= result)
     {
-        if (_strnicmp(out->AnimEvent.QString(), str_NA, 3) == 0)
+        if (_strnicmp(out->AnimEvent.QString(), "NA_", 3) == 0)
         {
             arData.Output.iResult = 2;
             std::atomic_signal_fence(std::memory_order_seq_cst);
@@ -745,7 +744,6 @@ struct ActionOutput
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
 void* BSFixedString_operator_assign(void*, void*);
@@ -757,14 +755,14 @@ void ActionOutput::ClearAnimEvent()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(this, BSFixedString_QEmptyString_empty);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&m8, BSFixedString_QEmptyString_empty);

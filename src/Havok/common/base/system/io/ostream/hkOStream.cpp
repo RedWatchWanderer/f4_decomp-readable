@@ -319,7 +319,6 @@ void* hkOstream_isOk(Object* apArg1, Object4* apArg2)
 
 // @f4 0x14174cf70  Havok/common/base/system/io/ostream/hkOstream.cpp:76
 namespace ns_hkOstream_operator_shl {
-extern const char str_p[];
 
 struct Context
 {
@@ -335,7 +334,7 @@ Context* hkOstream_operator_shl(Context* context, void* p)
 {
     char buf[0x2750 - 0x28];
 
-    hkString_snprintf(buf, sizeof(buf), str_p, p);
+    hkString_snprintf(buf, sizeof(buf), "%p", p);
     writeString_hkOStream(context->unk10, buf);
 
     return context;
@@ -439,7 +438,6 @@ struct Self {
     void* unk10;
 };
 
-extern uint8_t str_u;
 
 void hkString_snprintf(void* buffer, uint32_t size, const void* data, uint16_t value);
 void writeString_hkOStream(void* target, const void* buffer);
@@ -447,7 +445,7 @@ void writeString_hkOStream(void* target, const void* buffer);
 Self* hkOstream_operator_shl_ushort(Self* self, uint16_t s)
 {
     uint8_t buf[0x2728];
-    hkString_snprintf(buf, sizeof(buf), &str_u, s);
+    hkString_snprintf(buf, sizeof(buf), "%u", s);
     writeString_hkOStream(self->unk10, buf);
     return self;
 }
@@ -462,14 +460,13 @@ struct ParserContext
     void* destination;
 };
 
-extern char str_i[];
 void hkString_snprintf(void*,unsigned int,const char*,void*);
 void writeString_hkOStream(void*,void*);
 
 ParserContext* hkOstream_operator_shl_int(ParserContext* context, uint32_t i)
 {
     char buf[0x2728];
-    hkString_snprintf(buf, sizeof(buf), str_i, (void*)i);
+    hkString_snprintf(buf, sizeof(buf), "%i", (void*)i);
     writeString_hkOStream(context->destination, buf);
     return context;
 }
@@ -484,31 +481,28 @@ struct ParserContext
     void* destination;
 };
 
-extern char str_u[];
 void hkString_snprintf(void*,unsigned int,const char*,void*);
 void writeString_hkOStream(void*,void*);
 
 ParserContext* hkOstream_operator_shl_uint(ParserContext* context, uint32_t u)
 {
     char buf[0x2728];
-    hkString_snprintf(buf, sizeof(buf), str_u, (void*)u);
+    hkString_snprintf(buf, sizeof(buf), "%u", (void*)u);
     writeString_hkOStream(context->destination, buf);
     return context;
 }
 }   // namespace ns_hkOstream_operator_shl_uint
 
 // @f4 0x14174d1a0  Havok/common/base/system/io/ostream/hkOstream.cpp:151
-extern const char str_f[];
 int hkString_snprintf(char*,int,const char*,...); void writeString_hkOStream(void*,void*);
 void* FUN(void* self, float val);
 void* FUN(void* self, float val)
 {
-    char buf[0x2730]; double d=val; hkString_snprintf(buf,0x2728,str_f,d); writeString_hkOStream(*(void**)((char*)self+0x10),buf); return self;
+    char buf[0x2730]; double d=val; hkString_snprintf(buf,0x2728,"%f",d); writeString_hkOStream(*(void**)((char*)self+0x10),buf); return self;
 }
 
 // @f4 0x14174d200  Havok/common/base/system/io/ostream/hkOstream.cpp:134
 namespace ns_hkOstream_operator_shl_hkSimdFloat32 {
-extern char str_f[];
 extern int hkString_snprintf(char* buffer, int count, const char* format, ...);
 extern void writeString_hkOStream(void* writer, char* text);
 
@@ -529,7 +523,7 @@ public:
 hkOstream& hkOstream::operator<<(hkSimdFloat32 const& f)
 {
     char buf[0x2728];
-    hkString_snprintf(buf, 0x2728, str_f, (double)f.value);
+    hkString_snprintf(buf, 0x2728, "%f", (double)f.value);
     writeString_hkOStream(m_writer, buf);
     return *this;
 }
@@ -539,7 +533,6 @@ hkOstream& hkOstream::operator<<(hkSimdFloat32 const& f)
 namespace ns_hkOstream_operator_shl_hkVector4f {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-extern char str_g_g_g_g[];
 
 
 struct hkVector4f
@@ -552,7 +545,7 @@ struct hkVector4f
 
 hkOstream& hkOstream_operator_shl_hkVector4f(hkOstream* object, const hkVector4f& v)
 {
-    object->printf(str_g_g_g_g, (double)v.x, (double)v.y, (double)v.z, (double)v.w);
+    object->printf("[%g,%g,%g,%g]", (double)v.x, (double)v.y, (double)v.z, (double)v.w);
     return *object;
 }
 }   // namespace ns_hkOstream_operator_shl_hkVector4f
@@ -561,7 +554,6 @@ hkOstream& hkOstream_operator_shl_hkVector4f(hkOstream* object, const hkVector4f
 namespace ns_hkOstream_operator_shl_hkQuaternionf {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-extern char str_f_f_f_f[];
 
 
 struct hkVector4f
@@ -574,7 +566,7 @@ struct hkVector4f
 
 hkOstream& hkOstream_operator_shl_hkQuaternionf(hkOstream* object, const hkVector4f& q)
 {
-    object->printf(str_f_f_f_f, (double)q.x, (double)q.y, (double)q.z, (double)q.w);
+    object->printf("[%f,%f,%f,(%f)]", (double)q.x, (double)q.y, (double)q.z, (double)q.w);
     return *object;
 }
 }   // namespace ns_hkOstream_operator_shl_hkQuaternionf
@@ -583,7 +575,6 @@ hkOstream& hkOstream_operator_shl_hkQuaternionf(hkOstream* object, const hkVecto
 namespace ns_hkOstream_operator_shl_hkMatrix3f {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-extern char str_f_f_f[];
 
 class hkMatrix3f
 {
@@ -600,7 +591,7 @@ hkOstream& hkOstream_operator_shl_hkMatrix3f(hkOstream* object, const hkMatrix3f
         double a = element[0];
         double b = element[-4];
         double c = element[4];
-        object->printf(str_f_f_f, b, a, c);
+        object->printf("|%f,%f,%f|\n", b, a, c);
         element = &element[1];
     }
     return *object;
@@ -656,7 +647,6 @@ public:
     hkOstream& operator<<(hkSimdDouble64 const& f);
 };
 
-extern char str_f[];
 
 extern "C" int __cdecl hkString_snprintf(char* buffer, int size, const char* format, ...);
 extern void writeString_hkOStream(void* writer, const char* text);
@@ -666,7 +656,7 @@ hkOstream& hkOstream::operator<<(hkSimdDouble64 const& f)
 {
     char buf[0x2728];
     __m128d v = f.value;
-    hkString_snprintf(buf, 0x2728, str_f, _mm_cvtsd_f64(v));
+    hkString_snprintf(buf, 0x2728, "%f", _mm_cvtsd_f64(v));
     writeString_hkOStream(reinterpret_cast<void*>(m_writer.pad00[0]), buf);
     return *this;
 }
@@ -748,7 +738,6 @@ hkOstream& hkOstream::operator<<(hkTransformd const& t)
 
 // @f4 0x14174d580  Havok/common/base/system/io/ostream/hkOstream.cpp:159
 namespace ns_hkOstream_operator_shl_int64 {
-extern const char str_I64i[];
 
 struct Context
 {
@@ -764,7 +753,7 @@ Context* hkOstream_operator_shl_int64(Context* context, void* i)
 {
     char buf[0x2750 - 0x28];
 
-    hkString_snprintf(buf, sizeof(buf), str_I64i, i);
+    hkString_snprintf(buf, sizeof(buf), "%I64i", i);
     writeString_hkOStream(context->unk10, buf);
 
     return context;
@@ -773,7 +762,6 @@ Context* hkOstream_operator_shl_int64(Context* context, void* i)
 
 // @f4 0x14174d5d0  Havok/common/base/system/io/ostream/hkOstream.cpp:166
 namespace ns_hkOstream_operator_shl_uint64 {
-extern const char str_I64u[];
 
 struct Context
 {
@@ -789,7 +777,7 @@ Context* hkOstream_operator_shl_uint64(Context* context, void* i)
 {
     char buf[0x2750 - 0x28];
 
-    hkString_snprintf(buf, sizeof(buf), str_I64u, i);
+    hkString_snprintf(buf, sizeof(buf), "%I64u", i);
     writeString_hkOStream(context->unk10, buf);
 
     return context;

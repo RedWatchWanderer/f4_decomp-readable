@@ -10,14 +10,13 @@
 // @f4 0x1428bee80  bsshader/shaders/BSParticleShader.cpp:48
 uint64_t BSShader_ctor(uint64_t, uint64_t);
 
-extern unsigned char str_Particle[];
 extern unsigned char BSParticleShader_vftable_NiRefObject[];
 extern unsigned char BSParticleShader_vftable_BSReloadShaderI[];
 extern uint64_t BSParticleShader_pInstance;
 
 uint64_t BSParticleShader_ctor(uint64_t self)
 {
-    BSShader_ctor(self, reinterpret_cast<uintptr_t>(str_Particle));
+    BSShader_ctor(self, reinterpret_cast<uintptr_t>("Particle"));
     *reinterpret_cast<uint32_t*>(self + 0x18) = 3;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSParticleShader_vftable_NiRefObject);
     *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSParticleShader_vftable_BSReloadShaderI);

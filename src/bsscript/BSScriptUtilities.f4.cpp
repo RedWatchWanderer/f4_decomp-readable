@@ -24,7 +24,6 @@ namespace ns_BSScript_Internal_ReadableStringTable_StringTableScrapPage_ReadStri
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;   // the first-use flags of the empty string below
 extern BSFixedString BSFixedString_QEmptyString_empty;  // "empty"; src: PC_PDB_2019 data names
-extern const char str_empty[];   // ""
 void __cdecl atexit_BSFixedString_QEmptyString_empty();        // destroys it at exit
 
 // The shared empty string, made on first use.
@@ -33,7 +32,7 @@ inline const BSFixedString& QEmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -424,7 +423,6 @@ void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int au
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 void atexit_BSFixedString_QEmptyString_empty();
 
 
@@ -546,7 +544,7 @@ bool ReadableTypeTable::BuildTypeIndexArrayRecursive(const BSFixedString& asType
         return false;
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     const BSFixedString& sParent = spInfo->sParentType;
@@ -661,7 +659,6 @@ extern "C" BSScript::VDescEntry_ BSScript_Internal_VDescTable_QEmpty_instance;
 extern "C" void __cdecl atexit_BSScript_Internal_VDescTable_QEmpty_instance(void);
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
-extern "C" const char str_empty[];
 extern "C" void __cdecl atexit_BSFixedString_QEmptyString_empty(void);
 
 namespace BSScript {
@@ -720,7 +717,7 @@ bool NativeFunctionStub::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedS
         if (!(BSFixedString_QEmptyString_local_static_guard & 1))
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+            new (&BSFixedString_QEmptyString_empty) BSFixedString("");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         arsVariableName = BSFixedString_QEmptyString_empty;
@@ -2617,7 +2614,6 @@ public:
     const void* data;
 };
 
-extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -2629,7 +2625,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -2652,7 +2648,6 @@ struct ErrorValue
 class Destination;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char str_Unable_to_get_type_s_referenced_by_the_s_2[];   // the message format
 const char* BSFixedString_QString(Owner* owner);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
@@ -2662,7 +2657,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_03f6be17_GetErrorMsg(ErrorV
     {
         char buffer[0x400];
         Owner* owner = value->link->owner;
-        FormatTextBuffer(buffer, sizeof(buffer), str_Unable_to_get_type_s_referenced_by_the_s_2, BSFixedString_QString(owner));
+        FormatTextBuffer(buffer, sizeof(buffer), "Unable to get type %s referenced by the save game. Structs of this type will not be loaded.", BSFixedString_QString(owner));
         value->text = buffer;
     }
     BSFixedString_operator_assign(arMessage, &value->text);
@@ -2690,7 +2685,6 @@ public:
     const void* data;
 };
 
-extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -2702,7 +2696,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -2725,7 +2719,6 @@ struct ErrorValue
 class Destination;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char str_Unable_to_get_type_s_referenced_by_the_s[];   // the message format
 const char* BSFixedString_QString(Owner* owner);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
@@ -2735,7 +2728,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b9d7b298_GetErrorMsg(ErrorV
     {
         char buffer[0x400];
         Owner* owner = value->link->owner;
-        FormatTextBuffer(buffer, sizeof(buffer), str_Unable_to_get_type_s_referenced_by_the_s, BSFixedString_QString(owner));
+        FormatTextBuffer(buffer, sizeof(buffer), "Unable to get type %s referenced by the save game. Objects of this type will not be loaded.", BSFixedString_QString(owner));
         value->text = buffer;
     }
     BSFixedString_operator_assign(arMessage, &value->text);

@@ -149,8 +149,6 @@ namespace ns_BGSSaveLoadFormInfo_SetFormType {
 extern "C" {
 extern unsigned char lambda_1472f570_operator_call_helper[];
 extern uint32_t iSaveGameFormTypeCount;
-extern char str_empty[];
-extern unsigned char str_Unknown_form_type_i_s_in_BGSSaveLoadForm[];
 void SaveGameWarning_char(void* object, int32_t index, const char* text);
 }
 
@@ -166,9 +164,9 @@ void BGSSaveLoadFormInfo_SetFormType(uint8_t* object, int32_t aeFormType)
         }
         else
         {
-            text = str_empty;
+            text = "";
         }
-        SaveGameWarning_char(str_Unknown_form_type_i_s_in_BGSSaveLoadForm, aeFormType, text);
+        SaveGameWarning_char("Unknown form type %i %s in BGSSaveLoadFormInfo::SetFormType()", aeFormType, text);
     }
     *object &= 0xc0;
     *object |= value;
@@ -548,8 +546,6 @@ extern uint64_t MemoryManager_Instance_cbuffer;
 
 extern "C" void* NiTMapBase_vftable_ENUM_FORM_ID;
 extern "C" void* BGSSaveLoadStatsMap_vftable;
-extern "C" const char str_txt[];
-extern "C" const char str_open[];
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
@@ -605,7 +601,7 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* apSaveFileName, uint32_
     statsMap.arg2 = auiOutputStats;
 
     imp_strcpy_s(pfileName, 0x104, apSaveFileName);
-    imp_strcat_s(pfileName, 0x104, str_txt);
+    imp_strcat_s(pfileName, 0x104, ".txt");
 
     if (imp_access(pfileName, 0) != -1)
         imp_DeleteFileA(pfileName);
@@ -633,7 +629,7 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* apSaveFileName, uint32_
         delete released;
 
     statsMap.stats = 0;
-    imp_ShellExecuteA(0, str_open, pfileName, 0, 0, 5);
+    imp_ShellExecuteA(0, "open", pfileName, 0, 0, 5);
     BGSSaveLoadStatsMap_dtor(&statsMap);
 }
 }   // namespace ns_BGSSaveLoadStatsMap_OutputSaveLoadStats

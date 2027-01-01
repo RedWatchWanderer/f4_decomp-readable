@@ -334,14 +334,13 @@ void CombatMagicCasterReanimate::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x141059200  game/ai/combat/CombatMagicCaster.cpp:156
 namespace ns_CombatMagicCasterReanimate_GetObjectType {
 extern uint32_t CombatMagicCasterReanimate_GetClassType_local_static_guard, CombatMagicCasterReanimate_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterReanimate[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterReanimate; caches the registered type ID.
 uint32_t CombatMagicCasterReanimate_GetObjectType() {
     if (!(CombatMagicCasterReanimate_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterReanimate_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterReanimate_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterReanimate);
+        return CombatMagicCasterReanimate_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterReanimate");
     }
     return CombatMagicCasterReanimate_GetClassType_uiclassType;
 }
@@ -447,14 +446,13 @@ void CombatMagicCasterParalyze_NotifyStopCast(CombatMagicCasterParalyze* self, c
 // @f4 0x141059980  game/ai/combat/CombatMagicCaster.cpp:158
 namespace ns_CombatMagicCasterParalyze_GetObjectType {
 extern uint32_t CombatMagicCasterParalyze_GetClassType_local_static_guard, CombatMagicCasterParalyze_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterParalyze[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterParalyze; caches the registered type ID.
 uint32_t CombatMagicCasterParalyze_GetObjectType() {
     if (!(CombatMagicCasterParalyze_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterParalyze_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterParalyze_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterParalyze);
+        return CombatMagicCasterParalyze_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterParalyze");
     }
     return CombatMagicCasterParalyze_GetClassType_uiclassType;
 }
@@ -749,14 +747,13 @@ void CombatMagicCasterScript::NotifyStopCast(const CombatController* apCombatCon
 // @f4 0x141059c80  game/ai/combat/CombatMagicCaster.cpp:160
 namespace ns_CombatMagicCasterScript_GetObjectType {
 extern uint32_t CombatMagicCasterScript_GetClassType_local_static_guard, CombatMagicCasterScript_GetClassType_uiclassType;
-extern const char str_CombatMagicCasterScript[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterScript; caches the registered type ID.
 uint32_t CombatMagicCasterScript_GetObjectType() {
     if (!(CombatMagicCasterScript_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterScript_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterScript_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterScript);
+        return CombatMagicCasterScript_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterScript");
     }
     return CombatMagicCasterScript_GetClassType_uiclassType;
 }

@@ -1650,7 +1650,6 @@ namespace ns_IsBow {
 extern "C" {
 extern const char* bowName;
 extern uint32_t S87_Actor;
-extern char str_Bow;
 extern char atexit_anonymous_namespace_IsBow_bowName;
 }
 
@@ -1685,7 +1684,7 @@ extern "C" bool IsBow(Object* pbone)
                 if ((flags & mask) == 0) {
                     flags |= mask;
                     S87_Actor = flags;
-                    BSFixedString_ctor_char(&bowName, (const char*)&str_Bow);
+                    BSFixedString_ctor_char(&bowName, "Bow");
                     atexit_atonexit(&atexit_anonymous_namespace_IsBow_bowName);
                     flags = S87_Actor;
                 }

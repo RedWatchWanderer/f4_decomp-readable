@@ -791,7 +791,6 @@ struct hknpShape {
         void (*CastRay)(hknpShape*, QuerySpace*, Ray*, FilterData*, ShapeInfo*, hknpClosestHitCollector*);
     }* methods;
 };
-extern char str_Et[];
 struct TraceRecord {
     const char* text;
     unsigned ticks;
@@ -1232,7 +1231,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                             Monitor* stream = static_cast<Monitor*>(TlsGetValue(hkMonitorStream_m_instance));
                             stream->Mark("TtCastRay");
                             CastAgainstShape(m_shape, body, shapeRayQuery, collector);
-                            stream->Mark(str_Et);
+                            stream->Mark("Et");
                         }
                         bool replace = (previousLayer == 11 || (previousLayer >= 26 && previousLayer <= 28)) &&
                                        filterInfo.GetCollisionLayer() != 1 && filterInfo.GetCollisionLayer() != 17;

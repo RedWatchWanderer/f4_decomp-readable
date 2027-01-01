@@ -115,8 +115,6 @@ uint64_t * bnet_impl_JsonBuilder_ctor(uint64_t *argument1)
 }
 
 // @f4 0x142675300
-extern const char str_empty_42[];
-extern const char str_empty_76[];
 
 void* bnet_impl_StringUtil_CodePointLength_char(const char*);
 void bnet_impl_detail_FixedString_Append_char_4096(void*, void*);
@@ -124,14 +122,12 @@ void bnet_impl_detail_FixedString_Append_4096_uint64(void*, const char*, void*);
 
 void bnet_impl_JsonBuilder_AddKey(void* object, void* object2)
 {
-    bnet_impl_detail_FixedString_Append_4096_uint64(object, str_empty_42, bnet_impl_StringUtil_CodePointLength_char(str_empty_42));
+    bnet_impl_detail_FixedString_Append_4096_uint64(object, "\"", bnet_impl_StringUtil_CodePointLength_char("\""));
     bnet_impl_detail_FixedString_Append_char_4096(object, object2);
-    bnet_impl_detail_FixedString_Append_4096_uint64(object, str_empty_76, bnet_impl_StringUtil_CodePointLength_char(str_empty_76));
+    bnet_impl_detail_FixedString_Append_4096_uint64(object, "\": ", bnet_impl_StringUtil_CodePointLength_char("\": "));
 }
 
 // @f4 0x142675370
-extern const char str_empty_42[];
-extern const char str_empty_76[];
 
 void* bnet_impl_StringUtil_CodePointLength_char(const char*);
 void bnet_impl_detail_FixedString_Append_char_4096(void*, void*);
@@ -141,16 +137,14 @@ void bnet_impl_JsonBuilder_AddSeparator(void*);
 void bnet_impl_JsonBuilder_AddKeyObject(void* object, void* object2, void* object3)
 {
     bnet_impl_JsonBuilder_AddSeparator(object);
-    bnet_impl_detail_FixedString_Append_4096_uint64(object, str_empty_42, bnet_impl_StringUtil_CodePointLength_char(str_empty_42));
+    bnet_impl_detail_FixedString_Append_4096_uint64(object, "\"", bnet_impl_StringUtil_CodePointLength_char("\""));
     bnet_impl_detail_FixedString_Append_char_4096(object, object2);
-    bnet_impl_detail_FixedString_Append_4096_uint64(object, str_empty_76, bnet_impl_StringUtil_CodePointLength_char(str_empty_76));
+    bnet_impl_detail_FixedString_Append_4096_uint64(object, "\": ", bnet_impl_StringUtil_CodePointLength_char("\": "));
     bnet_impl_detail_FixedString_Append_char_4096(object, object3);
 }
 
 // @f4 0x1426753f0
 namespace ns_bnet_impl_JsonBuilder_AddKeyValue {
-extern const char str_empty_42[];
-extern const char str_empty_76[];
 
 void bnet_impl_JsonBuilder_AddSeparator(void* jsonBuilder);
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
@@ -169,11 +163,11 @@ struct StringView
 void bnet_impl_JsonBuilder_AddKeyValue(void* jsonBuilder, const char* value, StringView* strView)
 {
     bnet_impl_JsonBuilder_AddSeparator(jsonBuilder);
-    size_t len1 = bnet_impl_StringUtil_CodePointLength_char(str_empty_42);
-    bnet_impl_detail_FixedString_Append_4096_uint64(jsonBuilder, str_empty_42, len1);
+    size_t len1 = bnet_impl_StringUtil_CodePointLength_char("\"");
+    bnet_impl_detail_FixedString_Append_4096_uint64(jsonBuilder, "\"", len1);
     bnet_impl_detail_FixedString_Append_char_4096(jsonBuilder, value);
-    size_t len2 = bnet_impl_StringUtil_CodePointLength_char(str_empty_76);
-    bnet_impl_detail_FixedString_Append_4096_uint64(jsonBuilder, str_empty_76, len2);
+    size_t len2 = bnet_impl_StringUtil_CodePointLength_char("\": ");
+    bnet_impl_detail_FixedString_Append_4096_uint64(jsonBuilder, "\": ", len2);
     const char* data = strView->m_data;
     if (strView->m_end == strView->m_data)
     {
@@ -185,7 +179,6 @@ void bnet_impl_JsonBuilder_AddKeyValue(void* jsonBuilder, const char* value, Str
 
 // @f4 0x142675480
 namespace ns_bnet_impl_JsonBuilder_AddSeparator {
-extern const char str_empty_24[];
 size_t bnet_impl_StringUtil_CodePointLength_char(const char*);
 void bnet_impl_detail_FixedString_Append_4096_uint64(void*,const char*,size_t);
 namespace bnet { namespace _impl {
@@ -213,8 +206,8 @@ public:
 // src: PDB 1.10.155, Library linked identity 0x142675480
 void JsonBuilder::AddSeparator() {
     if(containers.Back().hasValue) {
-        size_t length=bnet_impl_StringUtil_CodePointLength_char(str_empty_24);
-        bnet_impl_detail_FixedString_Append_4096_uint64(this,str_empty_24,length);
+        size_t length=bnet_impl_StringUtil_CodePointLength_char(", ");
+        bnet_impl_detail_FixedString_Append_4096_uint64(this,", ",length);
     }
     containers.Back().hasValue=true;
 }
@@ -313,9 +306,6 @@ struct JsonBuilder {
 uint64_t bnet_impl_StringUtil_CodePointLength_char(const void* s);
 void* bnet_impl_detail_FixedString_Append_4096_uint64(bnet::_impl::JsonBuilder* b, const void* s, uint64_t len);
 void bnet_impl_detail_FixedString_Append_char_4096(bnet::_impl::JsonBuilder* b, const void* key);
-extern char str_empty_42[];
-extern char str_empty_76[];
-extern char str_empty_47[];
 
 // Opens a JSON object scope and writes its first members (no map name; the builder and frame-stack names are the
 // map names of the callees it calls).
@@ -328,10 +318,10 @@ void* bnet_impl_JsonBuilder_ArrayBegin_char(bnet::_impl::JsonBuilder* self, cons
         frame.hasItems = false;
         self->frames.PushBack(frame);
     }
-    bnet_impl_detail_FixedString_Append_4096_uint64(self, str_empty_42, bnet_impl_StringUtil_CodePointLength_char(str_empty_42));
+    bnet_impl_detail_FixedString_Append_4096_uint64(self, "\"", bnet_impl_StringUtil_CodePointLength_char("\""));
     bnet_impl_detail_FixedString_Append_char_4096(self, key);
-    bnet_impl_detail_FixedString_Append_4096_uint64(self, str_empty_76, bnet_impl_StringUtil_CodePointLength_char(str_empty_76));
-    return bnet_impl_detail_FixedString_Append_4096_uint64(self, str_empty_47, bnet_impl_StringUtil_CodePointLength_char(str_empty_47));
+    bnet_impl_detail_FixedString_Append_4096_uint64(self, "\": ", bnet_impl_StringUtil_CodePointLength_char("\": "));
+    return bnet_impl_detail_FixedString_Append_4096_uint64(self, "[ ", bnet_impl_StringUtil_CodePointLength_char("[ "));
 }
 }   // namespace ns_bnet_impl_JsonBuilder_ArrayBegin_char
 
@@ -594,9 +584,6 @@ struct JsonBuilder {
 uint64_t bnet_impl_StringUtil_CodePointLength_char(const void* s);
 void* bnet_impl_detail_FixedString_Append_4096_uint64(bnet::_impl::JsonBuilder* b, const void* s, uint64_t len);
 void bnet_impl_detail_FixedString_Append_char_4096(bnet::_impl::JsonBuilder* b, const void* key);
-extern char str_empty_42[];   // "\""
-extern char str_empty_76[];   // "\": "
-extern char str_empty_73[];   // "{ "
 
 // Writes a key and opens a JSON object as its value: pushes an object frame, then writes "key": { (no map name;
 // the builder and frame-stack names are the map names of the callees it calls). Sibling of 0x142675770 (array).
@@ -609,10 +596,10 @@ void* bnet_impl_JsonBuilder_ObjectBegin_char(bnet::_impl::JsonBuilder* self, con
         frame.hasItems = false;
         self->frames.PushBack(frame);
     }
-    bnet_impl_detail_FixedString_Append_4096_uint64(self, str_empty_42, bnet_impl_StringUtil_CodePointLength_char(str_empty_42));
+    bnet_impl_detail_FixedString_Append_4096_uint64(self, "\"", bnet_impl_StringUtil_CodePointLength_char("\""));
     bnet_impl_detail_FixedString_Append_char_4096(self, key);
-    bnet_impl_detail_FixedString_Append_4096_uint64(self, str_empty_76, bnet_impl_StringUtil_CodePointLength_char(str_empty_76));
-    return bnet_impl_detail_FixedString_Append_4096_uint64(self, str_empty_73, bnet_impl_StringUtil_CodePointLength_char(str_empty_73));
+    bnet_impl_detail_FixedString_Append_4096_uint64(self, "\": ", bnet_impl_StringUtil_CodePointLength_char("\": "));
+    return bnet_impl_detail_FixedString_Append_4096_uint64(self, "{ ", bnet_impl_StringUtil_CodePointLength_char("{ "));
 }
 }   // namespace ns_bnet_impl_JsonBuilder_ObjectBegin_char
 

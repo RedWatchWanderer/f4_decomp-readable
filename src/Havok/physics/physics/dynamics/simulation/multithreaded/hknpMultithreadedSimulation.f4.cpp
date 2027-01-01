@@ -15,7 +15,6 @@
 // @f4 0x1417790d0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpMultithreadedSimulation.cpp:422
 namespace ns_hknpMultithreadedSimulation_collideStage1 {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
-extern const char str_Et[];    // timer end command
 
 class hkMonitorStream
 {
@@ -386,7 +385,7 @@ hknpSolverData* hknpMultithreadedSimulation::collideStage1(const hknpSimulationT
         simulationContext.m_taskGraph->addDependency(prepare2ndRoundId, build2Id);
     }
 
-    timerStream.timerCommand(str_Et);
+    timerStream.timerCommand("Et");
     m_nextStage = STAGE_COLLIDE_2;
     return 0;
 }
@@ -395,7 +394,6 @@ hknpSolverData* hknpMultithreadedSimulation::collideStage1(const hknpSimulationT
 // @f4 0x14177a400  Havok/physics/physics/dynamics/simulation/multithreaded/hknpMultithreadedSimulation.cpp:96
 namespace ns_hknpMultithreadedSimulation_processNarrowPhaseResults {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
-extern const char str_lt[];    // end-of-list timer command
 
 class hkMonitorStream
 {
@@ -862,7 +860,7 @@ void hknpMultithreadedSimulation::processNarrowPhaseResults(hknpSimulationContex
     if (timerStream.memoryAvailable())
     {
         hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(timerStream.getEnd());
-        h->m_commandAndMonitor = str_lt;
+        h->m_commandAndMonitor = "lt";
         h->setTime();
         timerStream.setEnd(reinterpret_cast<char*>(h + 1));
     }
@@ -872,7 +870,6 @@ void hknpMultithreadedSimulation::processNarrowPhaseResults(hknpSimulationContex
 // @f4 0x14177a9d0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpMultithreadedSimulation.cpp:308
 namespace ns_hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
-extern const char str_lt[];    // end-of-list timer command
 
 class hkMonitorStream
 {
@@ -1373,7 +1370,7 @@ void hknpMultithreadedSimulation::process2ndRoundNarrowPhaseResults(hknpSimulati
     if (timerStream.memoryAvailable())
     {
         hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(timerStream.getEnd());
-        h->m_commandAndMonitor = str_lt;
+        h->m_commandAndMonitor = "lt";
         h->setTime();
         timerStream.setEnd(reinterpret_cast<char*>(h + 1));
     }
@@ -1387,8 +1384,6 @@ void hknpMultithreadedSimulation::process2ndRoundNarrowPhaseResults(hknpSimulati
 #pragma push_macro("HK_TIMER_STREAM_LIST")
 namespace ns_hknpMultithreadedSimulation_solveStage2 {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
-extern const char str_lt[];    // end-of-list timer command
-extern const char str_Et[];    // end-of-timer command
 
 class hkMonitorStream
 {
@@ -2010,7 +2005,7 @@ void hknpMultithreadedSimulation::solveStage2(hknpSimulationThreadContext* threa
         HK_MONITOR_ADD_VALUE("MiInactiveCdCacheBytesUsed", world->m_collisionCacheManager->m_inactiveCacheStream.m_blocks.getSize() * 0x1000);
         HK_MONITOR_ADD_VALUE("MiInactiveChildCdCacheBytesUsed", world->m_collisionCacheManager->m_inactiveChildCacheStream.m_blocks.getSize() * 0x1000);
     }
-    HK_TIMER_STREAM_CMD(timerStream, str_Et);
+    HK_TIMER_STREAM_CMD(timerStream, "Et");
 
     HK_TIMER_STREAM_CMD(timerStream, "TtPostSolve");
     if (world->isDeactivationEnabled())
@@ -2025,7 +2020,7 @@ void hknpMultithreadedSimulation::solveStage2(hknpSimulationThreadContext* threa
         deactivationStepInfo->combineActivityBitFields(solverVelOkToDeactivate);
         HK_TIMER_STREAM_CMD(timerStream, "StFindIsland");
         deactivationStepInfo->createDeactivatedIslands(*threadContext, *world, solverVelOkToDeactivate, solverIdRanges, true);
-        HK_TIMER_STREAM_CMD(timerStream, str_lt);
+        HK_TIMER_STREAM_CMD(timerStream, "lt");
 
         threadContext->endCacheRange();
         threadContext->beginCacheRange();
@@ -2037,11 +2032,11 @@ void hknpMultithreadedSimulation::solveStage2(hknpSimulationThreadContext* threa
         static_cast<hknpDynamicSpaceSplitter*>(world->m_spaceSplitter)->applyThreadDataImpl(m_solverTask->m_spaceSplitterData,
             simulationContext.getNumThreads(), reinterpret_cast<const hkIntSpaceUtil*>(world->m_intSpaceUtil));
     }
-    HK_TIMER_STREAM_CMD(timerStream, str_Et);
+    HK_TIMER_STREAM_CMD(timerStream, "Et");
 
     m_solverTask = 0;
     m_nextStage = 0;
-    HK_TIMER_STREAM_CMD(timerStream, str_Et);
+    HK_TIMER_STREAM_CMD(timerStream, "Et");
 }
 }   // namespace ns_hknpMultithreadedSimulation_solveStage2
 #pragma pop_macro("HK_MONITOR_ADD_VALUE")
@@ -2055,7 +2050,6 @@ namespace ns_hknpMultithreadedSimulation_printGridSizes {
 #define s_alloc hkContainerTempAllocator_s_alloc
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
   struct TimerCommand {
     const char *name;
@@ -2078,7 +2072,6 @@ struct hkMonitorStream {
   }
 };
 extern const unsigned char hknpSpaceSplitter_s_cellPairToLinkIdlookup[17][17];
-extern const char str_Dynamics_Simulation_Multithreaded_hknpMu[], str_empty_55[];
 extern int hkError_messageReport(int, const char *, const char *, int);
 class hkBlockStreamBase {
 public:
@@ -2130,16 +2123,16 @@ void hknpMultithreadedSimulation::printGridSizes(
       char reportBuf[512];
       hkErrStream ostr(reportBuf, sizeof(reportBuf));
       ostr << s.cString();
-      hkError_messageReport(-1, reportBuf, str_Dynamics_Simulation_Multithreaded_hknpMu, 52);
+      hkError_messageReport(-1, reportBuf, "Dynamics\\Simulation\\Multithreaded\\hknpMultithreadedSimulation.cpp", 52);
     }
   }
   {
     char reportBuf[512];
     hkErrStream ostr(reportBuf, sizeof(reportBuf));
-    ostr << str_empty_55;
-    hkError_messageReport(-1, reportBuf, str_Dynamics_Simulation_Multithreaded_hknpMu, 54);
+    ostr << "\n\n";
+    hkError_messageReport(-1, reportBuf, "Dynamics\\Simulation\\Multithreaded\\hknpMultithreadedSimulation.cpp", 54);
   }
-  hkMonitorStream::getInstance().timer(str_Et);
+  hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hknpMultithreadedSimulation_printGridSizes
 #pragma pop_macro("s_alloc")

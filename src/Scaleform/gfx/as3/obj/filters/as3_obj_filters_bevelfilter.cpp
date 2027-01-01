@@ -13218,11 +13218,10 @@ struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct BitmapFilter { unsigned char unknown[0x28]; Runtime* runtime;
     void clone() const;
 };
-extern const char str_The_method_instance_BitmapFilter_clone_i[];
 
 void BitmapFilter::clone() const
 {
-    runtime->services->log->Output(2, str_The_method_instance_BitmapFilter_clone_i);
+    runtime->services->log->Output(2, "The method instance::BitmapFilter::clone() is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BitmapFilter_clone
 
@@ -16700,23 +16699,20 @@ public:
 };
 uint64_t Scaleform_GFx_ASString_operator_assign_char(uint64_t, uint64_t);
 
-extern unsigned char str_inner[];
-extern unsigned char str_outer[];
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_typeGet(uint64_t self, uint64_t result)
 {
     const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->GetBevelFilterData();
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x18);
     if ((value3 & 0x20) != 0) {
-        return Scaleform_GFx_ASString_operator_assign_char(result, reinterpret_cast<uintptr_t>(str_inner));
+        return Scaleform_GFx_ASString_operator_assign_char(result, reinterpret_cast<uintptr_t>("inner"));
     }
-    return Scaleform_GFx_ASString_operator_assign_char(result, reinterpret_cast<uintptr_t>(str_outer));
+    return Scaleform_GFx_ASString_operator_assign_char(result, reinterpret_cast<uintptr_t>("outer"));
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_typeGet
 
 // @f4 0x1423e0c30  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bevelfilter.cpp:251
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_typeSet {
-extern const char str_The_method_instance_BevelFilter_typeSet[];
 
 namespace Scaleform
 {
@@ -16847,7 +16843,7 @@ void Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter::typeSet(const Scal
     else if (strcmp(pType, "outer") == 0)
         GetBevelFilterData()->Mode &= ~0x20;
     else if (strcmp(pType, "full") == 0)
-        pTraits->pVM->pUI->Output(2, str_The_method_instance_BevelFilter_typeSet);
+        pTraits->pVM->pUI->Output(2, "The method instance::BevelFilter::typeSet() - full is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_typeSet
 

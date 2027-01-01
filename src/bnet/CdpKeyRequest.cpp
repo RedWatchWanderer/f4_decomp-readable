@@ -76,7 +76,6 @@ StrNode bnet_CdpKeyRequest_GetEndpoint(const void* a, const void* b);
 void bnet_CdpUtil_AddCommonHeaders(void* self, const void* a, unsigned int b);
 void bnet_impl_detail_FixedString_Append_wchar_t_4048_uint64(FixedWString* s, const wchar_t* p, unsigned long long n);
 void AppendKV(Container* c, const void* k, const void* v);
-extern char str_Authorization[];
 
 inline void AppendValue(FixedWString& dst, const FixedWString& v)
 {
@@ -92,7 +91,7 @@ bnet::CdpKeyRequest::CdpKeyRequest(const void* url, SessionInfo* session, const 
     const char* token = session->tokenData;
     if (session->tokenMarker == token) token = session->tokenInline;
     AppendValue(header, WideTemp(token));
-    AppendKV((Container*)this, str_Authorization, &header);
+    AppendKV((Container*)this, L"Authorization", &header);
 }
 }   // namespace ns_bnet_CdpKeyRequest_ctor
 
@@ -357,11 +356,6 @@ uint64_t HttpStatusToResult(int aiStatus, int aiError, int aiKind);
 bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpKeyResult(Unknown_Callback** appCallback);
 
 // The "not one element" message, "ex_info_A" and "ex_info_B" with their "not found" messages.
-extern const char str_No_depot_or_more_than_one_depots_found_f[];
-extern const char str_ex_info_A[];
-extern const char str_ex_info_A_not_found_in_Json[];
-extern const char str_ex_info_B[];
-extern const char str_ex_info_B_not_found_in_Json[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -394,12 +388,12 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_CdpKeyRequest_ApplyResponse
         return MakeResult(uiResult);
     }
     if (apResp->bnet_HttpResponse_GetData()->m_uiChildCount != 1) {
-        SetError(str_No_depot_or_more_than_one_depots_found_f);
+        SetError("No depot or more than one depots found for the CDP branch");
         return MakeResult(0x0017000000000004ull);
     }
     bnet::ElementNode::UIntArray kInfoA;
-    if (apResp->bnet_HttpResponse_GetData()->m_pChildren->GetIntegerArray(str_ex_info_A, kInfoA) != bnet::ElementNode::kOK) {
-        SetError(str_ex_info_A_not_found_in_Json);
+    if (apResp->bnet_HttpResponse_GetData()->m_pChildren->GetIntegerArray("ex_info_A", kInfoA) != bnet::ElementNode::kOK) {
+        SetError("\"ex_info_A\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_bnet_CdpKeyResult<Unknown_ExInfo> spInfo(bnet_impl_Memory_New_bnet_CdpKeyResult());
@@ -408,8 +402,8 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_CdpKeyRequest_ApplyResponse
         spInfo.m_pObject->kInfoA.std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_push_back_(cValue);
     }
     bnet::ElementNode::UIntArray kInfoB;
-    if (apResp->bnet_HttpResponse_GetData()->m_pChildren->GetIntegerArray(str_ex_info_B, kInfoB) != bnet::ElementNode::kOK) {
-        SetError(str_ex_info_B_not_found_in_Json);
+    if (apResp->bnet_HttpResponse_GetData()->m_pChildren->GetIntegerArray("ex_info_B", kInfoB) != bnet::ElementNode::kOK) {
+        SetError("\"ex_info_B\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     for (const unsigned int* pValue = kInfoB.begin(), * pEnd = kInfoB.end(); pValue != pEnd; ++pValue) {

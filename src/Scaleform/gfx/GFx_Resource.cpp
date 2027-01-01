@@ -1254,7 +1254,6 @@ namespace ns_Scaleform_GFx_ResourceWeakLib_ctor {
 // Scaleform::GFx::ResourceWeakLib's virtual function table (no name in the shared map).
 extern const void* const Scaleform_GFx_ResourceWeakLib_vftable[];
 // The name of the image heap: "_ResourceLib_Images".
-extern const char str_ResourceLib_Images[];
 
 namespace Scaleform {
 
@@ -1405,7 +1404,7 @@ ResourceWeakLib::ResourceWeakLib(ResourceLib* pstrongLib) throw()
     unsigned flags = (pstrongLib && pstrongLib->IsDebugHeap()) ? MemoryHeap::Heap_UserDebug : 0;
     MemoryHeap::HeapDesc desc(flags | MemoryHeap::Heap_FixedGranularity, 64, 4096);
     desc.HeapId = HeapId_Images;
-    pImageHeap = *Scaleform_Memory_pGlobalHeap->CreateHeap(str_ResourceLib_Images, desc);
+    pImageHeap = *Scaleform_Memory_pGlobalHeap->CreateHeap("_ResourceLib_Images", desc);
 }
 
 } // namespace GFx

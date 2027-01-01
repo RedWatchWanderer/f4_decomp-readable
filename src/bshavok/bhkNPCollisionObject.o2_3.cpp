@@ -433,7 +433,6 @@ bhkNPCollisionObjectUnlinked::bhkNPCollisionObjectUnlinked(unsigned int auiSyste
 namespace ns_bhkNPCollisionObjectUnlinked_SetSceneGraphObject {
 extern void BSFixedString_ctor_char(BSFixedString*, const char*);
 extern void BSFixedString_dtor(BSFixedString*);
-extern const char str_ColObjLink[];
 class NiExtraData : public NiRefObject {
 public:
     BSFixedString name;
@@ -498,7 +497,7 @@ void bhkNPCollisionObjectUnlinked::SetSceneGraphObject(NiAVObject* pkSceneObject
     if (m_pkSceneObject == pkSceneObject)
         return;
     BSFixedString key;
-    BSFixedString_ctor_char(&key, str_ColObjLink);
+    BSFixedString_ctor_char(&key, "ColObjLink");
     if (m_pkSceneObject) {
         LinkExtraData* old = static_cast<LinkExtraData*>(m_pkSceneObject->GetExtraData(key));
         if (old) {

@@ -27,14 +27,13 @@ public:
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 void atexit_BSFixedString_QEmptyString_empty();
-extern const char str_empty[];
 inline void* operator new(size_t, BSFixedString* p) throw() { return p; }
 inline const BSFixedString& BSShaderDataEmptyPath() throw()
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -42,10 +41,6 @@ inline const BSFixedString& BSShaderDataEmptyPath() throw()
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
-extern const char str_s_does_not_have_a_property_named_s[];
-extern const char str_Property_s_on_object_s_is_read_only_cann[];
-extern const char str_Cannot_set_property_s_on_a_None_object[];
-extern const char str_The_type_of_property_s_on_object_s_does_2[];
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_5b5da570_vftable[];
 extern const void* const std_Func_impl_vftable_lambda_b16391e4[];
 
@@ -453,14 +448,14 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
         if (!GetProperty(pobjType, asPropName, *apObj[0], kpropInfo))
         {
             char serrorText[1024];
-            FormatTextBuffer(serrorText, sizeof(serrorText), str_s_does_not_have_a_property_named_s,
+            FormatTextBuffer(serrorText, sizeof(serrorText), "%s does not have a property named %s.",
                 pobjType.pPtr->name.QString(), asPropName);
             errorLogger.PostError(serrorText, ErrorLogger::kError);
         }
         else if (kpropInfo.mode == 1)
         {
             char serrorText[1024];
-            FormatTextBuffer(serrorText, sizeof(serrorText), str_Property_s_on_object_s_is_read_only_cann, asPropName,
+            FormatTextBuffer(serrorText, sizeof(serrorText), "Property %s on object %s is read-only, cannot set a value.", asPropName,
                 pobjType.pPtr->name.QString());
             errorLogger.PostError(serrorText, ErrorLogger::kError);
         }
@@ -493,7 +488,7 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
             else
             {
                 char serrorText[1024];
-                FormatTextBuffer(serrorText, sizeof(serrorText), str_The_type_of_property_s_on_object_s_does_2, asPropName,
+                FormatTextBuffer(serrorText, sizeof(serrorText), "The type of property %s on object %s does not match the passed-in type.", asPropName,
                     pobjType.pPtr->name.QString());
                 errorLogger.PostError(serrorText, ErrorLogger::kError);
             }
@@ -502,7 +497,7 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
     else
     {
         char serrorText[1024];
-        FormatTextBuffer(serrorText, sizeof(serrorText), str_Cannot_set_property_s_on_a_None_object,
+        FormatTextBuffer(serrorText, sizeof(serrorText), "Cannot set property \"%s\" on a None object.",
             asPropName);
         errorLogger.PostError(serrorText, ErrorLogger::kError);
     }

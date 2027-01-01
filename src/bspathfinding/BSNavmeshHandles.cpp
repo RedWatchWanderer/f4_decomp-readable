@@ -28,7 +28,6 @@ extern "C" Src* BSNavmeshVertHandle_ctor(Src* out, Src* aFastVertHandle)
 // @f4 0x142555330  bspathfinding/BSNavmeshHandles.cpp:28
 namespace ns_BSNavmeshVertHandle_Print {
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
-extern "C" const char str_Nav_0x_08x_Vert_u[];
 
 struct BSNavmeshVertHandle {
     uint32_t* pNavMeshInfo;
@@ -47,7 +46,7 @@ extern "C" int BSNavmeshVertHandle_Print(const BSNavmeshVertHandle* self, char* 
         nav = 0;
     }
     uint32_t vert = self->usVertex;
-    return BSsprintf_char_uint64(apBuffer, aiSize, str_Nav_0x_08x_Vert_u, nav, vert);
+    return BSsprintf_char_uint64(apBuffer, aiSize, "(Nav 0x%08x, Vert %u)", nav, vert);
 }
 }   // namespace ns_BSNavmeshVertHandle_Print
 
@@ -98,7 +97,6 @@ char* BSNavmeshEdgeHandle_ctor(char* target, const char* aFastEdgeHandle)
 }
 
 // @f4 0x142555430  bspathfinding/BSNavmeshHandles.cpp:40
-extern const char str_Nav_0x_08x_Tri_u_Edge_d[];  // "(Nav 0x%08x, Tri %u, Edge %d)"
 
 int BSsprintf_char_uint64(char* apBuffer, unsigned __int64 aiSize, char* apFormat, ...);  // BSsprintf(char*,unsigned __int64,char*,...)  // src: F4SE address library
 
@@ -115,7 +113,7 @@ void BSNavmeshEdgeHandle::Print(char* apBuffer, unsigned int aiSize)
     unsigned int navMeshID = pNavMeshInfo != nullptr ? pNavMeshInfo->NavMeshID : 0;
     char* buffer = apBuffer;
     unsigned int bufferSize = aiSize;
-    BSsprintf_char_uint64(buffer, bufferSize, (char*)str_Nav_0x_08x_Tri_u_Edge_d, navMeshID, usTriangle, iEdgeIndex);
+    BSsprintf_char_uint64(buffer, bufferSize, "(Nav 0x%08x, Tri %u, Edge %d)", navMeshID, usTriangle, iEdgeIndex);
 }
 
 // @f4 0x142555480  bspathfinding/BSNavmeshHandles.cpp:84

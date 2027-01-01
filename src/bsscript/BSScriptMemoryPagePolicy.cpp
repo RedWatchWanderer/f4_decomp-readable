@@ -386,7 +386,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptMemoryPagePolicy()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptMemoryPagePolicy
 
 // @f4 0x142b488e0  bsscript/bsscriptconstants.h:42
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptMemoryPagePolicy[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -394,7 +393,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptMemoryPagePolicy();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptMemoryPagePolicy()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptMemoryPagePolicy, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptMemoryPagePolicy, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptMemoryPagePolicy);
 }
 
@@ -432,7 +431,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptMemoryPagePolicy()
 
 // @f4 0x142b48970  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -440,7 +438,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptMemoryPagePo
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy

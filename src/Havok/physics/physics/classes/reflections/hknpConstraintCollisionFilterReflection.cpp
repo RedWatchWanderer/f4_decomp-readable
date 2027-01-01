@@ -75,8 +75,6 @@ extern void (*hknpConstraintCollisionFilterTypeInfo_m_finishLoadedObjectFunction
 extern void (*hknpConstraintCollisionFilterTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpConstraintCollisionFilterTypeInfo_m_vtable;
 extern unsigned __int64 hknpConstraintCollisionFilterTypeInfo_m_size;
-extern char str_hknpConstraintCollisionFilter[];
-extern char str_hknpConstraintCollisionFilter_2[];
 void* getVtablehknpConstraintCollisionFilter();
 void finishLoadedObjecthknpConstraintCollisionFilter();
 void cleanupLoadedObjecthknpConstraintCollisionFilter();
@@ -84,8 +82,8 @@ void cleanupLoadedObjecthknpConstraintCollisionFilter();
 void init_hknpConstraintCollisionFilterTypeInfo()
 {
 	void* pResult = getVtablehknpConstraintCollisionFilter();
-	hknpConstraintCollisionFilterTypeInfo = str_hknpConstraintCollisionFilter;
-	hknpConstraintCollisionFilterTypeInfo_m_scopedName = str_hknpConstraintCollisionFilter_2;
+	hknpConstraintCollisionFilterTypeInfo = "hknpConstraintCollisionFilter";
+	hknpConstraintCollisionFilterTypeInfo_m_scopedName = "!hknpConstraintCollisionFilter";
 	hknpConstraintCollisionFilterTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpConstraintCollisionFilter;
 	hknpConstraintCollisionFilterTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpConstraintCollisionFilter;
 	hknpConstraintCollisionFilterTypeInfo_m_vtable = pResult;

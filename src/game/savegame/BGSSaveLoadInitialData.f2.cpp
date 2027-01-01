@@ -422,10 +422,6 @@ public:
 extern bool GetLocationCellOrWorld(TESForm *apLocation, TESObjectCELL *&arpCell,
                                    TESWorldSpace *&arpWorld);
 extern void SaveGameWarning(const char *apFormat, ...);
-extern const char str_Created_reference_08X_with_bound_object[];
-extern const char str_Trying_to_load_non_persistent_reference[];
-extern const char str_Could_not_find_world_or_cell_08X_for_ref[];
-extern const char str_Ref_s_08X_in_cell_s_08X_has_been_moved_f[];
 
 inline float Floor(float afValue) {
   float fResult = (float)(int)afValue;
@@ -528,17 +524,17 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
               TESObjectREFR::MoveRefToNewSpace(pRef, 0, pworld);
             }
           } else {
-            SaveGameWarning(str_Trying_to_load_non_persistent_reference, pRef->GetFormEditorID(),
+            SaveGameWarning("Trying to load non-persistent reference '%s' (%08X) into unloaded cell in worldspace '%s' (%08X)", pRef->GetFormEditorID(),
                             pRef->GetFormID(), pworld->GetFormEditorID(),
                             pworld->GetFormID());
             apLoadGameBuffer->usLoadFlags |= 0x10;
           }
         } else {
-          SaveGameWarning(str_Could_not_find_world_or_cell_08X_for_ref, refData.uiLocationID,
+          SaveGameWarning("Could not find world or cell %08X for reference '%s' (%08X)", refData.uiLocationID,
                           pRef->GetFormEditorID(), pRef->GetFormID());
         }
       } else if (blocationInvalid) {
-        SaveGameWarning(str_Ref_s_08X_in_cell_s_08X_has_been_moved_f, pRef->GetFormEditorID(),
+        SaveGameWarning("Ref '%s' (%08X) in cell '%s' (%08X) has been moved from its saved cell '%s' (%08X).  Its saved location will be ignored", pRef->GetFormEditorID(),
                         pRef->GetFormID(),
                         pRef->pParentCell ? pRef->pParentCell->GetFormEditorID()
                                           : "Unknown",
@@ -597,7 +593,7 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
         }
       }
       if (!pcell && !pworld) {
-        SaveGameWarning(str_Created_reference_08X_with_bound_object, apForm->uiFormID,
+        SaveGameWarning("Created reference %08X with bound object %08X of type %s is loading into a non-existent cell/worldspace and will be deleted", apForm->uiFormID,
                         refData.uiBaseObjectID,
                         pObject ? formEnumString[pObject->cFormType].pName
                                 : "UNKNOWN");

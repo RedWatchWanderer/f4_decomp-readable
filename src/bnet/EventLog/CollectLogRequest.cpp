@@ -10,7 +10,6 @@
 
 // @f4 0x14260b570
 namespace ns_bnet_EventLog_CollectLogRequest_ctor {
-extern const char str_empty;
 extern const char bnet_EventLog_CollectLogRequest_vftable;
 
 struct CollectLogRequest
@@ -28,7 +27,7 @@ void bnet_HttpRequest_ctor_bnet_std(CollectLogRequest* self, int id, void* conte
 
 CollectLogRequest* bnet_EventLog_CollectLogRequest_ctor(CollectLogRequest* self, void* context, void* extra)
 {
-    bnet_HttpRequest_ctor_bnet_std(self, 14, context, &str_empty, 1, extra, false);
+    bnet_HttpRequest_ctor_bnet_std(self, 14, context, "", 1, extra, false);
 
     self->vtable = &bnet_EventLog_CollectLogRequest_vftable;
     memset(&self->unk22668, 0, 0x22);

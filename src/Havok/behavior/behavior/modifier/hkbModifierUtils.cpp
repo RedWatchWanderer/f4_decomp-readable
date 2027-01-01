@@ -102,7 +102,6 @@ void hkbModifierUtils::handleEvent(const hkbContext& context, hkbModifier& modif
 // @f4 0x1418e0d00  Havok/behavior/behavior/modifier/hkbModifierUtils.cpp:142
 namespace ns_hkbModifierUtils_update {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_lt[];
 class hkMonitorStream {
   struct TimerCommand {
     const char *m_command;
@@ -207,6 +206,6 @@ void hkbModifierUtils::update(const hkbContext &context, hkbModifier &modifier,
       modifier.copyVariablesToMembers(syncVariableSetup, *context.root(), true);
     }
   }
-  hkMonitorStream::getInstance().timer(str_lt);
+  hkMonitorStream::getInstance().timer("lt");
 }
 }   // namespace ns_hkbModifierUtils_update

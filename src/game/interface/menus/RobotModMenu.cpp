@@ -1989,8 +1989,6 @@ struct BindContext
     BindSource** source;
 };
 
-extern const char str_P[];
-extern const char str_u_2[];
 extern BindSource* BuildABot_pCurrentModNode;
 extern void* TaskQueueInterface_pInstance;
 
@@ -2040,7 +2038,7 @@ uint32_t RobotModMenu_lambda_fcd8abc5_operator_call(BindContext* context, BGSKey
     if (suffix && *suffix)
     {
         char nodeName[0x104] = "\0";
-        strcpy_s(nodeName, 0x104, str_P);
+        strcpy_s(nodeName, 0x104, "P-");
         strcat_s(nodeName, 0x104, suffix);
 
         uint8_t variant = 0;
@@ -2049,7 +2047,7 @@ uint32_t RobotModMenu_lambda_fcd8abc5_operator_call(BindContext* context, BGSKey
         {
             char indexSuffix[0x104];
             variant = source->variant;
-            BSsprintf_char_uint64(indexSuffix, 0x104, str_u_2, source->variant);
+            BSsprintf_char_uint64(indexSuffix, 0x104, "|%u", source->variant);
             strcat_s(nodeName, 0x104, indexSuffix);
         }
 
@@ -7841,7 +7839,6 @@ BGSKeywordUintEntry* BGSKeywordUintEntryKernel::BSTScatterTableKernel_GetNewEntr
 
 // @f4 0x140bb5c10  game/interface/menus/RobotModMenu.h:70
 namespace ns_RobotModMenu_GetRankSuffix {
-extern char str_empty;
 
 class BGSProcedureRangeExecState
 {
@@ -7851,7 +7848,7 @@ public:
 
 const void* BGSProcedureRangeExecState::RobotModMenu_GetRankSuffix() const
 {
-    return &str_empty;
+    return "";
 }
 }   // namespace ns_RobotModMenu_GetRankSuffix
 

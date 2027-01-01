@@ -1799,7 +1799,6 @@ void ForEachWithDebugName(void* a, void* arpNewLayer, void* arFunctor) { DebugNa
 // @f4 0x140ca5050  bsdevices/BSInputEnableManager.h:148
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" void* BSFixedString_operator_shl(void* self, const char* str);
-extern "C" char str_s_08X_now_dialogue_speaker;
 
 struct Cls {
     uint8_t unk00[8];
@@ -1823,7 +1822,7 @@ extern "C" void BSInputEnableManager_DebugNameFunctor_lambda_0183a108_operator_c
     uint32_t ebx = obj->unk14;
     const char* text = obj->vtable->getText(obj);
     char buffer[0x100];
-    BSsprintf_char_uint64(buffer, 0x100, &str_s_08X_now_dialogue_speaker, text, ebx);
+    BSsprintf_char_uint64(buffer, 0x100, "%s (%08X) now dialogue speaker", text, ebx);
     BSFixedString_operator_shl(out, buffer);
 }
 

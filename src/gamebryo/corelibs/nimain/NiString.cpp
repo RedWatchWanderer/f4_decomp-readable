@@ -1625,10 +1625,6 @@ void NiString::Concatenate(char ch)
 
 // @f4 0x1429737b0  gamebryo/corelibs/nimain/NiString.cpp:740
 namespace ns_NiString_ToBool {
-extern "C" {
-extern const char str_true[];
-extern const char str_false[];
-}
 
 struct NiString {
     const char* m_kHandle;
@@ -1656,11 +1652,11 @@ bool NiString::ToBool(bool& b) const {
     }
     const char* pcStr = m_kHandle + i - 1;
     if (strlen(pcStr) < 4) return false;
-    if (_strnicmp(pcStr, str_true, 4) == 0) {
+    if (_strnicmp(pcStr, "true", 4) == 0) {
         b = true;
         return true;
     }
-    if (_strnicmp(pcStr, str_false, 4) == 0) {
+    if (_strnicmp(pcStr, "false", 4) == 0) {
         b = false;
         return true;
     }

@@ -961,7 +961,6 @@ struct hkClassRecord
 };
 
 extern unsigned char hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6_typenameClass_Members[];
-extern const char str_hkcdStaticTreeDynamicStoragehkcdStaticTr[];
 extern hkClassRecord hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6Class;
 
 void hkClass_ctor(hkClassRecord* a_class, const char* a_name, const hkClassRecord* a_parent, int a_objectSize,
@@ -971,7 +970,7 @@ void hkClass_ctor(hkClassRecord* a_class, const char* a_name, const hkClassRecor
 
 void init_hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6Class()
 {
-    hkClass_ctor(&hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6Class, str_hkcdStaticTreeDynamicStoragehkcdStaticTr, 0, 0x10, 0, 0, 0, 0, hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6_typenameClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(&hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6Class, "hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6", 0, 0x10, 0, 0, 0, 0, hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6_typenameClass_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6Class
 

@@ -647,8 +647,6 @@ found:
 }   // namespace ns_updatePartitionMappingRangesAndGetIndex
 
 // @f4 0x1419a9980  Havok/animation/animation/mapper/hkaSkeletonMapperUtils.cpp:140
-extern uint8_t str_empty_7[];
-extern uint8_t str_empty_59[];
 extern void hkError_messageWarning(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkErrStream_ctor(uint64_t, uint64_t, uint64_t);
 extern void hkErrStream_dtor(uint64_t);
@@ -664,25 +662,25 @@ void invalidBoneMapWarning(int argument1,uint64_t *argument2)
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("Couldn\'t find bones for mapping ("));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(*argument2));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(str_empty_59));
+    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(" - "));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2[1]));
-    hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(str_empty_7));
+    hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(")"));
     value1 = 0x8f;
   }
   else if (argument1 == 2) {
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("Couldn\'t find partitions corresponding to the bones for mapping ("));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(*argument2));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(str_empty_59));
+    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(" - "));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2[1]));
-    hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(str_empty_7));
+    hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(")"));
     value1 = 0x93;
   }
   else {
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("The bone mapping ("));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(*argument2));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(str_empty_59));
+    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(" - "));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2[1]));
     hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(") is incorrect as the partitions to which they belong conflicts with the partition map"));
     value1 = 0x97;

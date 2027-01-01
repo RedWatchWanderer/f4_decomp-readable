@@ -363,7 +363,6 @@ static __forceinline void createTask(hkArray<hkTaskGraph::TaskId, hkContainerHea
 	lastTaskInCell[cellB] = taskId;
 }
 
-extern const char str_Dynamics_Solver_Scheduler_hknpSolverSche[]; // messageError file argument
 
 class hknpSolverScheduler
 {
@@ -384,7 +383,7 @@ void hknpSolverScheduler::addSolverTasks(hkArray<hkHandle<unsigned short, 65535,
 		char assertBuf[512];
 		hkErrStream ostr(assertBuf, sizeof(assertBuf));
 		ostr << "A maximum of 255 grid links is supported.";
-		if (hkError::messageError((int)0xee2ef142, assertBuf, str_Dynamics_Solver_Scheduler_hknpSolverSche, 0x13f) != 0)
+		if (hkError::messageError((int)0xee2ef142, assertBuf, "Dynamics\\Solver\\Scheduler\\hknpSolverScheduler.cpp", 0x13f) != 0)
 		{
 			__debugbreak();
 		}

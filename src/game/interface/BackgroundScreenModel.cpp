@@ -34,7 +34,6 @@ struct ArgsType
 };
 
 extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
-extern const char str_Interface_Objects_LoadScreen_LoadScreenT[];
 
 void* InterfaceStrings_QBackgroundScreenModel();
 Renderer* Interface3D_Renderer_Create(void* manager, int id, float scale, bool flag);
@@ -61,7 +60,7 @@ BackgroundScreenModel* BackgroundScreenModel_ctor(BackgroundScreenModel* self)
     argstype.f = 1;
     NiTexture_SetAllowDegrade(false);
     BSModelDB_Demand_BSResource("Interface/Objects/LoadScreen/LoadScreen02.nif", &self->hModel, &argstype);
-    BSModelDB_Demand_BSResource(str_Interface_Objects_LoadScreen_LoadScreenT, &self->hModelTranslucent, &argstype);
+    BSModelDB_Demand_BSResource("Interface/Objects/LoadScreen/LoadScreenTranslucent.nif", &self->hModelTranslucent, &argstype);
     BackgroundScreenModel_InitModels(self);
     NiTexture_SetAllowDegrade(true);
     return self;

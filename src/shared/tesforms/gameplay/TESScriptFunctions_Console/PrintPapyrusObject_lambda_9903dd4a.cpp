@@ -13,15 +13,8 @@
 #include "shared/BSTArrayIteratorBase.h"
 
 typedef BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> VMPtr;
-extern const char str_Papyrus[];
 namespace WildCard { bool Match(const char*, const char*, unsigned); }
 
-extern const char str_s_2[];
-extern const char str_No_variables[];
-extern const char str_Variables[];
-extern const char str_No_auto_properties[];
-extern const char str_No_matching_auto_properties[];
-extern const char str_Script_state_s[];
 class ConsoleLog {
 public:
     void PrintLine(const char*, ...);
@@ -217,7 +210,7 @@ struct ObjectHeader {
     __forceinline void Print() const {
         if (!printed) {
             printed = true;
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Papyrus);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("--- Papyrus ---------------------------------");
         }
     }
 };
@@ -229,7 +222,7 @@ struct ScriptHeader {
         if (!printed) {
             printed = true;
             object.Print();
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_s_2, type.pPtr->sName.QString());
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s:", type.pPtr->sName.QString());
         }
     }
 };
@@ -243,7 +236,7 @@ struct VariableHeader {
     __forceinline void Print() const {
         if (!printed) {
             printed = true;
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Variables);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("\tVariables:");
         }
     }
 };
@@ -354,7 +347,7 @@ bool PrintPapyrusObject(BSScript::Object* apObj, const VMPtr& apVM,
             printLocalHeader.Print();
             GameScript_TimerEventHandler_ForEachTimer(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, *apObj, TimerCallback(std_Func_impl_vftable_lambda_80b87164));
             GameScript_TimerEventHandler_ForEachGameTimeTimer(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, *apObj, TimerCallback(std_Func_impl_vftable_lambda_13e98d26));
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Script_state_s, apObj->sCurrentState.QString());
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("\tScript state = \"%s\"", apObj->sCurrentState.QString());
         }
         VariableNames svarNamesA;
         NameCollector collector = { svarNamesA };
@@ -411,9 +404,9 @@ bool PrintPapyrusObject(BSScript::Object* apObj, const VMPtr& apVM,
         }
         if (!bprintedProperties && blocalHeaderPrinted) {
             if (bfilteringForVariables)
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_No_matching_auto_properties);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("\tNo matching auto properties");
             else
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_No_auto_properties);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("\tNo auto properties");
         }
         bool bprintedVarHeader = false;
         VariableHeader printVarHeader = { bprintedVarHeader };
@@ -425,7 +418,7 @@ bool PrintPapyrusObject(BSScript::Object* apObj, const VMPtr& apVM,
         for (BSFixedString& name : svarNamesA)
             printer(name);
         if (!bprintedVars && bprintedVarHeader)
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_No_variables);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("\t\tNo variables");
         found = bprintedVars || bprintedProperties;
     }
     return found;

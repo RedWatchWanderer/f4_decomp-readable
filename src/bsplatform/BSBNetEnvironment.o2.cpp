@@ -230,7 +230,6 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToProduction(uint64_t self, uint64_t ab
 }
 
 // @f4 0x1425b2480  bsplatform/BSBNetEnvironment.cpp:466
-extern const char str_empty[];
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
@@ -314,7 +313,7 @@ public:
         Set(rhs.c_str());
         return *this;
     }
-    const T* c_str() const { return pString ? pString : str_empty; }
+    const T* c_str() const { return pString ? pString : ""; }
 };
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;

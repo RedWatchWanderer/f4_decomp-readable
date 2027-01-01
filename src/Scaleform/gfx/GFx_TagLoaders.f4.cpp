@@ -2991,9 +2991,7 @@ namespace ns_Scaleform_GFx_GFx_PlaceObject2Loader {
 extern const void* const Scaleform_GFx_PlaceObject2Tag_vftable[];
 extern const void* const Scaleform_GFx_PlaceObject2Taga_vftable[];
 // "  PlaceObject2Tag\n"
-extern const char str_PlaceObject2Tag[];
 // "GFx_PlaceObject2Loader - AS2 support is not installed. Tag is skipped."
-extern const char str_GFx_PlaceObject2Loader_AS2_support_is_no[];
 
 namespace Scaleform
 {
@@ -3333,7 +3331,7 @@ namespace Scaleform
         // src: PC_PDB_2019 0x1421307d0
         void GFx_PlaceObject2Loader(LoadProcess* p, const TagInfo& tagInfo)
         {
-            p->LogParse(str_PlaceObject2Tag);
+            p->LogParse("  PlaceObject2Tag\n");
 
             Stream* pin = p->GetStream();
             UPInt dataSz = Scaleform_GFx_PlaceObject2Tag_ComputeDataSize(pin, p->GetVersion());
@@ -3346,7 +3344,7 @@ namespace Scaleform
                 ASSupport* pas2 = p->GetLoadStates()->GetAS2Support();
                 if (!pas2)
                 {
-                    p->LogError(str_GFx_PlaceObject2Loader_AS2_support_is_no);
+                    p->LogError("GFx_PlaceObject2Loader - AS2 support is not installed. Tag is skipped.");
                     return;
                 }
                 ptag = pas2->AllocPlaceObject2Tag(p, dataSz, (unsigned char)p->GetVersion());
@@ -3561,8 +3559,6 @@ struct LoadStates
     ZlibSupportBase* pZlibSupport;
 };
 
-extern const char str_DefBitsLossless2_tagInfo_TagType_d_id_d[];
-extern const char str_Error_GFxZlibState_is_not_set_can_t_load[];
 
 class LoadProcessBase
 {
@@ -3599,13 +3595,13 @@ void GFx_DefineBitsLossless2Loader(LoadProcess* p, const TagInfo& tagInfo)
     UInt16 width = p->ReadU16();
     UInt16 height = p->ReadU16();
 
-    p->LogParse(str_DefBitsLossless2_tagInfo_TagType_d_id_d, tagInfo.TagType, characterId, bitmapFormat, width, height);
+    p->LogParse("  DefBitsLossless2: tagInfo.TagType = %d, id = %d, fmt = %d, w = %d, h = %d\n", tagInfo.TagType, characterId, bitmapFormat, width, height);
 
     Ptr<Render::ImageSource> imgSrc;
     ZlibSupportBase* zlib = p->GetZlibSupport();
     if (!zlib)
     {
-        p->LogError(str_Error_GFxZlibState_is_not_set_can_t_load);
+        p->LogError("Error: GFxZlibState is not set - can't load zipped image data\n");
     }
     else if (tagInfo.TagType == ::Scaleform::GFx::Tag_DefineBitsLossless)
     {
@@ -5831,7 +5827,6 @@ public:
 };
  }
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
-extern const char str_DefineExternalImage_tagInfo_TagType_d_id[];
 namespace Scaleform {
 class String {
     struct DataDesc { size_t Size; long RefCount; char Data[1]; };
@@ -5925,7 +5920,7 @@ void GFx_DefineExternalImageLoader(LoadProcess* p, const TagInfo& tagInfo) {
     String imageExportName, imageFileName;
     stream->ReadStringWithLength(&imageExportName);
     stream->ReadStringWithLength(&imageFileName);
-    stream->LogParse(str_DefineExternalImage_tagInfo_TagType_d_id, tagInfo.TagType, id, format, imageFileName.ToCStr(), imageExportName.ToCStr(), width, height);
+    stream->LogParse("  DefineExternalImage: tagInfo.TagType = %d, id = 0x%X, fmt = %d, name = '%s', exp = '%s', w = %d, h = %d\n", tagInfo.TagType, id, format, imageFileName.ToCStr(), imageExportName.ToCStr(), width, height);
     GFx_CreateImageFileResourceHandle(p, ResourceId(id & 0x9ffff), imageFileName.ToCStr(), imageExportName.ToCStr(), format, width, height);
 }
 } }
@@ -5933,8 +5928,6 @@ void GFx_DefineExternalImageLoader(LoadProcess* p, const TagInfo& tagInfo) {
 
 // @f4 0x142132ca0  Scaleform/gfx/GFx_TagLoaders.cpp:1659
 namespace ns_Scaleform_GFx_GFx_DefineExternalGradientImageLoader {
-extern const char str_DefineExternalGradientImage_tagInfo_TagT[];
-extern const char str_empty[];
 
 namespace Scaleform {
 
@@ -6094,9 +6087,9 @@ void GFx_DefineExternalGradientImageLoader(LoadProcess* p, const TagInfo& tagInf
     String imageFileName;
     in->ReadStringWithLength(&imageFileName);
 
-    in->LogParse(str_DefineExternalGradientImage_tagInfo_TagT, tagInfo.TagType, bitmapResourceId, bitmapFormat, imageFileName.ToCStr(), gradientSize);
+    in->LogParse("  DefineExternalGradientImage: tagInfo.TagType = %d, id = 0x%X, fmt = %d, name = '%s', size = %d\n", tagInfo.TagType, bitmapResourceId, bitmapFormat, imageFileName.ToCStr(), gradientSize);
 
-    GFx_CreateImageFileResourceHandle(p, ResourceId(bitmapResourceId), imageFileName.ToCStr(), str_empty, bitmapFormat, 0, 0);
+    GFx_CreateImageFileResourceHandle(p, ResourceId(bitmapResourceId), imageFileName.ToCStr(), "", bitmapFormat, 0, 0);
 }
 
 } // namespace GFx
@@ -6270,10 +6263,6 @@ namespace ns_Scaleform_GFx_GFx_DefineSceneAndFrameLabelData {
 namespace Scaleform { class MemoryHeap; }
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-extern const char str_Scene_and_Frame_Label_Data_numscenes_d[];  // "  Scene and Frame Label Data, numscenes = %d\n"
-extern const char str_Scene_d_d_s[];  // "   Scene[%d] = { %d, \"%s\" }\n"
-extern const char str_frameLabelCount_d[];  // "  frameLabelCount = %d\n"
-extern const char str_Label_d_d_s[];  // "   Label[%d] = { %d, \"%s\" }\n"
 
 namespace Scaleform
 {
@@ -6540,7 +6529,7 @@ void GFx_DefineSceneAndFrameLabelData(LoadProcess* p, const TagInfo& tagInfo)
     Stream* in = p->GetStream();
     unsigned int sceneCount = Scaleform_GFx_Stream_ReadVU32(in);
 
-    Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse((void*)&p->Log, str_Scene_and_Frame_Label_Data_numscenes_d, sceneCount);
+    Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse((void*)&p->Log, "  Scene and Frame Label Data, numscenes = %d\n", sceneCount);
 
     for (unsigned int i = 0; i < sceneCount; ++i)
     {
@@ -6548,11 +6537,11 @@ void GFx_DefineSceneAndFrameLabelData(LoadProcess* p, const TagInfo& tagInfo)
         StringDH name(p->GetLoadHeap());
         Scaleform_GFx_Stream_ReadString(in, &name);
 
-        Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse((void*)&p->Log, str_Scene_d_d_s, i, off, name.ToCStr());
+        Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse((void*)&p->Log, "   Scene[%d] = { %d, \"%s\" }\n", i, off, name.ToCStr());
         Scaleform_GFx_MovieDataDef_LoadTaskData_AddScene(p->pLoadData.pObject, &name, off);
     }
     unsigned int frameLabelCount = Scaleform_GFx_Stream_ReadVU32(in);
-    Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse((void*)&p->Log, str_frameLabelCount_d, frameLabelCount);
+    Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse((void*)&p->Log, "  frameLabelCount = %d\n", frameLabelCount);
 
     unsigned int sceneIdx = 0;
     MovieDataDef::SceneInfo* curScene = Scaleform_GFx_MovieDataDef_LoadTaskData_GetScene_GFx_MovieDef(p->pLoadData.pObject, sceneIdx);
@@ -6562,7 +6551,7 @@ void GFx_DefineSceneAndFrameLabelData(LoadProcess* p, const TagInfo& tagInfo)
         StringDH label(p->GetLoadHeap());
         Scaleform_GFx_Stream_ReadString(in, &label);
 
-        Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse((void*)&p->Log, str_Label_d_d_s, i, num, label.ToCStr());
+        Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse((void*)&p->Log, "   Label[%d] = { %d, \"%s\" }\n", i, num, label.ToCStr());
 
         // check if this frame within the current scene
         MovieDataDef::SceneInfo* nextScene;

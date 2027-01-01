@@ -490,25 +490,23 @@ uint32_t FindMacro_Console(const char* apMacro)
 // @f4 0x14125d8e0  game/interface/menus/Console.cpp:281
 namespace ns_Console_lambda_bdaf523c_operator_call {
 // Default comparison name when the record does not supply one.
-extern char str_empty[];
 
 bool Console_lambda_bdaf523c_operator_call(void* owner, const char** arMacro, const char* apMacro)
 {
-    const char* actual = *arMacro ? *arMacro : str_empty;
+    const char* actual = *arMacro ? *arMacro : "";
     return _stricmp(actual, apMacro) == 0;
 }
 }   // namespace ns_Console_lambda_bdaf523c_operator_call
 
 // @f4 0x14125d910  game/interface/menus/Console.cpp:281
 namespace ns_Console_lambda_bdaf523c_helper_func_cdecl {
-extern char str_empty[];
 extern void* imp_stricmp;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool Console_lambda_bdaf523c_helper_func_cdecl(char* arMacro)
 {
     char* value1 = *reinterpret_cast<char**>(arMacro);
-    char* value2 = value1 != 0 ? value1 : str_empty;
+    char* value2 = value1 != 0 ? value1 : "";
     uint32_t result3 = reinterpret_cast<uint32_t (*)(char*)>(imp_stricmp)(value2);
     bool value4 = result3 == 0;
     return value4;
@@ -588,7 +586,6 @@ unsigned int FindMacro(const char* apMacro, bool abFindCommands)
 // @f4 0x14125da20  game/interface/menus/Console.cpp:290
 namespace ns_Console_lambda_da4e898f_operator_call {
 // src: PC_PDB_2019 0x14125da20
-extern const char str_empty[];
 
 // One console command entry: the command name, then a flag at +0x28 that says the
 // stored name carries a one-character prefix.
@@ -602,8 +599,8 @@ bool Console_lambda_da4e898f_operator_call(const bool* const* usePrefixPtr, cons
     return (!**usePrefixPtr && arMacro->bPrefixed)
         ? false
         : (arMacro->bPrefixed
-            ? _stricmp((arMacro->pName ? arMacro->pName : str_empty) + 1, apMacro) == 0
-            : _stricmp(arMacro->pName ? arMacro->pName : str_empty, apMacro) == 0);
+            ? _stricmp((arMacro->pName ? arMacro->pName : "") + 1, apMacro) == 0
+            : _stricmp(arMacro->pName ? arMacro->pName : "", apMacro) == 0);
 }
 }   // namespace ns_Console_lambda_da4e898f_operator_call
 
@@ -690,14 +687,13 @@ bool Console_lambda_e1b042e3_operator_call(void* self, const Name* arHotkey, con
 }   // namespace ns_Console_lambda_e1b042e3_operator_call
 
 // @f4 0x14125db60  game/interface/menus/Console.cpp:298
-extern char str_empty[];
 extern void* imp_stricmp;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool Console_lambda_e1b042e3_helper_func_cdecl(char* arHotkey)
 {
     char* value1 = *reinterpret_cast<char**>(arHotkey);
-    char* value2 = value1 != 0 ? value1 : str_empty;
+    char* value2 = value1 != 0 ? value1 : "";
     uint32_t result3 = reinterpret_cast<uint32_t (*)(char*)>(imp_stricmp)(value2);
     bool value4 = result3 == 0;
     return value4;
@@ -708,7 +704,6 @@ namespace ns_ReadConsoleFile_2 {
 extern uint8_t bUseConsoleHotkeys_uValue_str;        // console INI files are read at startup
 extern const char* sConsoleNetworkPath_uValue_str;    // folder the user INI files live in
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;          // log the read result goes to
-extern char str_Read_u_macros_hotkeys_from_console_INI_f;           // message written when the file was read
 
 int BSResource_GetModulePath(char* path, uint32_t size);
 int BSsprintf_char_uint64(char* buffer, uint32_t size, const char* format, ...);
@@ -739,7 +734,7 @@ void ReadConsoleFile_2(const char* apFileName, const char* apUserName, bool abDe
     if (!BSTSingletonSDMBase_pinstanceS_ConsoleLog)
         return;
     if (count)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, &str_Read_u_macros_hotkeys_from_console_INI_f, count, pfileName);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Read %u macros/hotkeys from console INI file: %s", count, pfileName);
     else
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Failed to read console INI file: %s", pfileName);
 }
@@ -846,8 +841,6 @@ struct ConsoleHotkey {
 };
 extern ConsoleList<ConsoleMacro> ConsoleMacroArray;
 extern ConsoleList<ConsoleHotkey> ConsoleHotkeyArray_2;
-extern const char str_Macros[sizeof("[Macros]\r\n")];
-extern const char str_Hotkeys[sizeof("[Hotkeys]\r\n")];
 // src: console macro and hotkey INI section names
 void WriteConsoleFile(const char *apFileName) {
   char pfileName[260];
@@ -856,8 +849,8 @@ void WriteConsoleFile(const char *apFileName) {
   BSFile_ctor_char(&consoleFile, pfileName, 1, 10240, false);
   if (consoleFile.methods->good(&consoleFile) && BSFile_Open(&consoleFile, 0, 0)) {
     if (ConsoleMacroArray.size) {
-      char pheader[sizeof(str_Macros)];
-      memcpy(pheader, str_Macros, sizeof(pheader));
+      char pheader[sizeof("[Macros]\r\n")];
+      memcpy(pheader, "[Macros]\r\n", sizeof(pheader));
       consoleFile.print(pheader);
       for (unsigned i = 0; i < ConsoleMacroArray.size; ++i) {
 
@@ -872,8 +865,8 @@ void WriteConsoleFile(const char *apFileName) {
       consoleFile.write("\r\n", 2);
     }
     if (ConsoleHotkeyArray_2.size) {
-      char pheader[sizeof(str_Hotkeys)];
-      memcpy(pheader, str_Hotkeys, sizeof(pheader));
+      char pheader[sizeof("[Hotkeys]\r\n")];
+      memcpy(pheader, "[Hotkeys]\r\n", sizeof(pheader));
       consoleFile.print(pheader);
       for (unsigned i = 0; i < ConsoleHotkeyArray_2.size; ++i) {
 
@@ -1121,7 +1114,6 @@ namespace BSContainer
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;    // PlayerCharacter singleton reference
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;       // BSTSingletonSDM<ConsoleLog>::pinstanceS
 extern ScriptCompiler* Console_pCompiler;   // the console's script compiler
-extern const char str_s_08X_s[];      // "%s (%08X): %s"
 
 // <lambda_059ee31355b11eccdb860613ab8860e8>
 struct RunOnReferenceLambda
@@ -1149,7 +1141,7 @@ BSContainer::ForEachResult RunOnReferenceLambda::Console_lambda_059ee313_operato
         }
         unsigned int uiFormID = apRef->iFormID;
         ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        pLog->PrintLine(str_s_08X_s, apRef->GetFormEditorID(), uiFormID, pCommandText);
+        pLog->PrintLine("%s (%08X): %s", apRef->GetFormEditorID(), uiFormID, pCommandText);
         kScripts.kRunScript.CompileAndRun(Console_pCompiler, kSystemWindowCompiler, apRef);
     }
     return BSContainer::kContinue;
@@ -1160,8 +1152,6 @@ BSContainer::ForEachResult RunOnReferenceLambda::Console_lambda_059ee313_operato
 namespace ns_Console_lambda_02321fea_operator_call {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
-extern const char str_empty[];
-extern const char str_empty_24[];
 
 class TESForm {
 public:
@@ -1245,7 +1235,7 @@ uint32_t FormNameCollector::Console_lambda_02321fea_operator_call(TESForm* apFor
         uint32_t formID = apForm->formID;
         const char* name = apForm->GetFormEditorID();
         char ptemp[0x104];
-        FormatTextBuffer(ptemp, sizeof(ptemp), "%s%s (%08X)", *first ? str_empty : str_empty_24, name, formID);
+        FormatTextBuffer(ptemp, sizeof(ptemp), "%s%s (%08X)", *first ? "" : ", ", name, formID);
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(names, ptemp);
         *first = false;
     }
@@ -3122,7 +3112,6 @@ void ConsoleMacro_dtor(char* self)
 // @f4 0x1412619e0
 namespace ns_ConsoleHotkey_operator_assign {
 extern void BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, char*, int);
-extern char str_empty;          // default string target
 
 // Source layout: nullable ptrs at 0/+0x10, dwords at 0x20..0x28, byte at 0x2c.
 struct P2_142 {
@@ -3151,7 +3140,7 @@ public:
 
 Cls* Cls::ConsoleHotkey_operator_assign(P2_142* p2)
 {
-    char* def = &str_empty;
+    char* def = "";
     BSStringT_char_1_DynamicMemoryManagementPol_Set(this, p2->f00 ? p2->f00 : def, 0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(str2, p2->f10 ? p2->f10 : def, 0);
     f20 = p2->f20;
@@ -3185,16 +3174,15 @@ struct ConsoleMacro
     ConsoleMacro& operator=(const ConsoleMacro& that);
 };
 
-extern "C" const char str_empty[];
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT* dest, const char* source, bool aAppend);
 
 // ConsoleMacro::operator=  // src: PDB 1.10.155
 ConsoleMacro& ConsoleMacro::operator=(const ConsoleMacro& that)
 {
-    const char* macroText = that.Macro.pString != nullptr ? that.Macro.pString : str_empty;
+    const char* macroText = that.Macro.pString != nullptr ? that.Macro.pString : "";
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->Macro, macroText, 0);
 
-    const char* commandText = that.Text.pString != nullptr ? that.Text.pString : str_empty;
+    const char* commandText = that.Text.pString != nullptr ? that.Text.pString : "";
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->Text, commandText, 0);
 
     this->iArgumentCount = that.iArgumentCount;

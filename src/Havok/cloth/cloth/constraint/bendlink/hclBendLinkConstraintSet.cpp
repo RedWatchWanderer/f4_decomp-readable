@@ -70,8 +70,6 @@ unsigned int hclBendLinkConstraintSet_spuElfsSupported(const hclBendLinkConstrai
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t   hkMonitorStream_m_instance;   // TLS slot of the thread's monitor stream
-extern const char str_Et[]; // "Et" (end timer)
-extern const char str_TtSolve_Bend_Links[];         // "TtSolve Bend Links"
 
 // src: Havok (hkMonitorStream: current write position at 0x08, end at 0x18)
 struct LocalHkMonitorStream
@@ -138,9 +136,9 @@ void hclBendLinkConstraintSet_apply_BendLinks::hclBendLinkConstraintSet_apply(hc
         void* buffers = input->buffers;
         void* links = input->setup->links;
         LocalHkMonitorStream& stream = *static_cast<LocalHkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
-        stream.Marker(str_TtSolve_Bend_Links);
+        stream.Marker("TtSolve Bend Links");
         __m128 step = _mm_set1_ps(dt);
         solveBendLinkBatch(count, buffers, links, constraints, step);
-        stream.Marker(str_Et);
+        stream.Marker("Et");
     }
 }

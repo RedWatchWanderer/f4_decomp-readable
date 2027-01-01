@@ -5,7 +5,6 @@
 #include <setjmp.h>
 
 // @f4 0x142479890
-extern const char str_PNG_fixed_point_integer_out_of_range[];
 
 void png_warning(void* context, const char* message);
 
@@ -20,7 +19,7 @@ int32_t png_get_fixed_point(void* context, const uint8_t* bytes)
         return (int32_t)value;
 
     if (context != 0)
-        png_warning(context, str_PNG_fixed_point_integer_out_of_range);
+        png_warning(context, "PNG fixed point integer out of range");
     return -1;
 }
 
@@ -190,8 +189,6 @@ typedef struct png_struct png_struct;
 __declspec(noreturn) void png_error(png_struct *png_ptr, const char *message);  // png_error
 extern void png_warning(png_struct *png_ptr, const char *message);  // png_warning
 extern int png_crc_finish(png_struct *png_ptr, unsigned int length);
-extern const char str_No_image_in_file[];  // "No image in file"
-extern const char str_Incorrect_IEND_chunk_length[];  // "Incorrect IEND chunk length"
 
 int png_handle_IEND(png_struct *png_ptr, __int64 a2, unsigned int length)
 {
@@ -199,11 +196,11 @@ int png_handle_IEND(png_struct *png_ptr, __int64 a2, unsigned int length)
     if ((flag_field & 1) && (flag_field & 4)) {
         *(__int32 *)((__int64)png_ptr + 0x154) = flag_field | 0x18;
         if (length != 0) {
-            png_warning(png_ptr, str_Incorrect_IEND_chunk_length);
+            png_warning(png_ptr, "Incorrect IEND chunk length");
         }
         return png_crc_finish(png_ptr, length);
     }
-    png_error(png_ptr, str_No_image_in_file);
+    png_error(png_ptr, "No image in file");
 }
 }   // namespace ns_png_handle_IEND
 

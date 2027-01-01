@@ -126,12 +126,11 @@ void BGSDefaultObject_ctor(void* object, const char* name, uint8_t count, void* 
 int atexit_atonexit(void* destructor);
 
 extern unsigned char ActionJetpackDO_SC[];
-extern unsigned char str_The_action_to_get_called_when_an_actor_s[];
 extern unsigned char atexit_ActionJetpackDO_SC[];
 
 void init_ActionJetpackDO_SC()
 {
-    BGSDefaultObject_ctor(ActionJetpackDO_SC, "ActionJetpack_DO", 6, str_The_action_to_get_called_when_an_actor_s);
+    BGSDefaultObject_ctor(ActionJetpackDO_SC, "ActionJetpack_DO", 6, "The action to get called when an actor starts using a jetpack.");
     atexit_atonexit(atexit_ActionJetpackDO_SC);
 }
 

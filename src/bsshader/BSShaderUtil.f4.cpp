@@ -747,7 +747,6 @@ struct NiBinaryExtraData {
   unsigned m_uiSize;
   NiBinaryExtraData(BSShaderProperty *);
 };
-extern const char str_tex_p[];
 extern const char NiBinaryExtraData_vftable[], BSEffectShaderProperty_ms_RTTI[], BSLightingShaderProperty_ms_RTTI[];
 extern BSFixedString UndoTintExtraTag;
 extern NiPointer<RefObject> BSGraphics_gState_pDefaultTextureBlack_m_pObject, BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
@@ -803,7 +802,7 @@ void BSShaderUtil::TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
       mat.kBaseColor = arColor;
       mat.spBaseTexture = shader->methods->getTexture(shader);
       char buf[256];
-      BSsprintf_char_uint64(buf, sizeof(buf), str_tex_p, mat.spBaseTexture.ptr);
+      BSsprintf_char_uint64(buf, sizeof(buf), "tex%p", mat.spBaseTexture.ptr);
       mat.strTextureFilename = BSFixedString(buf);
       BSShaderProperty_SetMaterial(replacement, &mat, false);
     } else {
@@ -826,7 +825,7 @@ void BSShaderUtil::TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
       mat.kBaseColor = arColor;
       mat.spBaseTexture = source->methods->getTexture(source);
       char buf[256];
-      BSsprintf_char_uint64(buf, sizeof(buf), str_tex_p, mat.spBaseTexture.ptr);
+      BSsprintf_char_uint64(buf, sizeof(buf), "tex%p", mat.spBaseTexture.ptr);
       mat.strTextureFilename = BSFixedString(buf);
       BSShaderProperty_SetMaterial(shader, &mat, false);
     } else if (shader->methods->getRTTI(shader) == BSLightingShaderProperty_ms_RTTI)

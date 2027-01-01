@@ -14,7 +14,6 @@ namespace ns_BSPlatform_BSLegalDocument_ctor {
 // src: PC_PDB_2019 0x14256c220 (BSPlatform::BSLegalDocument::BSLegalDocument, BSPlatform/BSLegalDocument.cpp)
 // Default legal document: no id (-1), type 5 (unset), empty name/type/URL strings and no body.
 
-extern const char str_empty[];  // ""
 
 // src: PC_PDB_2019 (DynamicMemoryManagementPol: the characters live on the heap)
 template <class T, int N>
@@ -27,7 +26,7 @@ template <class T, int N, template <class, int> class Pol>
 class BSStringT : public Pol<T, N>
 {
 public:
-    BSStringT() : pString(0), sLen(0), sMaxLen(0) { Set(str_empty); }
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) { Set(""); }
     ~BSStringT();
 
     bool Set(const T* apString, size_t auiLength = 0);
@@ -118,14 +117,13 @@ namespace BSPlatform
     };
 }
 
-extern const char str_empty;
 
 template <typename T, int Size, typename Policy>
 BSStringT<T, Size, Policy>::BSStringT()
 {
     m_data = 0;
     *(uint32_t*)&m_dataLen = 0;
-    Set(&str_empty, 0);
+    Set("", 0);
 }
 
 // src: PC_PDB_2019 0x14256c2b0
@@ -144,7 +142,6 @@ BSPlatform::BSLegalDocument::BSLegalDocument(const bnet::LegalDocument& arLegalD
 // @f4 0x14256c360  bsplatform/BSLegalDocument.cpp:65
 namespace ns_BSPlatform_BSLegalDocument_ctor_2 {
 // src: PC_PDB_2019 0x14256c360
-extern const char str_empty[];
 
 struct BSStringT;
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT* apThis, const char* apText, size_t auiLen);
@@ -155,7 +152,7 @@ struct BSStringT {
     unsigned short sLen;
     unsigned short sMaxLen;
     BSStringT(const BSStringT& arOther) : pString(0), sLen(0), sMaxLen(0) {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(this, arOther.pString ? arOther.pString : str_empty, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(this, arOther.pString ? arOther.pString : "", 0);
     }
     ~BSStringT() { BSTObjectArena_dtor_part(this); }
 };
@@ -204,14 +201,13 @@ BSPlatform::BSLegalDocument::BSLegalDocument(const BSLegalDocument& rhs)
 namespace ns_BSPlatform_BSLegalDocument_operator_assign {
 // src: PC_PDB_2019 0x14256c470
 
-extern char str_empty;
 
 template <typename T, int N, typename Pol>
 class BSStringT
 {
 public:
     bool Set(const T* text, size_t length);
-    const T* Get() const { return m_pData ? m_pData : &str_empty; }
+    const T* Get() const { return m_pData ? m_pData : ""; }
 
 private:
     T* m_pData;
@@ -566,29 +562,24 @@ void ResetTarget_Reset(ResetTarget* target)
 // @f4 0x14256c8f0  bsplatform/BSLegalDocument.cpp:193
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
 
-extern "C" const char str_ToS[];
-extern "C" const char str_CoC[];
-extern "C" const char str_PP[];
-extern "C" const char str_EULA[];
-extern "C" const char str_BETA[];
 
 extern "C" int BSPlatform_BSLegalDocument_GetDocumentType(const char* self, const char* apTypeString)
 {
     int edocumentType = 5;
     if (apTypeString != nullptr && apTypeString[0] != '\0') {
-        if (_stricmp(apTypeString, str_ToS) == 0) {
+        if (_stricmp(apTypeString, "ToS") == 0) {
             return 0;
         }
-        if (_stricmp(apTypeString, str_CoC) == 0) {
+        if (_stricmp(apTypeString, "CoC") == 0) {
             return 1;
         }
-        if (_stricmp(apTypeString, str_PP) == 0) {
+        if (_stricmp(apTypeString, "PP") == 0) {
             return 2;
         }
-        if (_stricmp(apTypeString, str_EULA) == 0) {
+        if (_stricmp(apTypeString, "EULA") == 0) {
             return 3;
         }
-        if (_stricmp(apTypeString, str_BETA) == 0) {
+        if (_stricmp(apTypeString, "BETA") == 0) {
             edocumentType = 4;
         }
     }

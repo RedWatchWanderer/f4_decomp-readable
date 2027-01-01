@@ -7,7 +7,6 @@
 // @f4 0x142010e50  Havok/cloth/cloth/constraint/stretchlink/hclStretchLinkConstraintSetMx.cpp:19
 // hkMonitorStream thread-local slot and the shared timer-end marker string.
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 class hkMonitorStream
 {
@@ -93,5 +92,5 @@ void hclStretchLinkConstraintSetMx::_solveSingles(hkVector4f* positions, const h
         particleB.addMul(correction, direction);
     }
 
-    monitor->timerCommand(str_Et);
+    monitor->timerCommand("Et");
 }

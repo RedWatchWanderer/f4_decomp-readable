@@ -3077,8 +3077,6 @@ struct StaticString128 {
 };
 struct UncullFunctor {};
 
-extern const char str_empty[];
-extern const char str_Combined[];
 extern const unsigned char BSGraphics_Utility_UndoCombinations_data[];
 StaticString128* BSStringT_char_128_FixedLengthMemoryManagementPol_operator_add_assign(StaticString128* str, const char* suffix);
 unsigned int BSVisit_TraverseScenegraphGeometries_lambda_18debf14(NiAVObject* node, UncullFunctor* visitor);
@@ -3098,19 +3096,19 @@ void BSGraphics::Utility::UndoCombinations(NiNode* apNode)
         combined.sLen = 0;
         combined.sMaxLen = 10;
         combined.pString = combined.buffer;
-        if (BSGraphics_Utility_UndoCombinations_data <= (const unsigned char*)combined.buffer || (const unsigned char*)combined.buffer + 8 <= (const unsigned char*)str_Combined)
-            memcpy_s(combined.buffer, 8, str_Combined, 8);
+        if (BSGraphics_Utility_UndoCombinations_data <= (const unsigned char*)combined.buffer || (const unsigned char*)combined.buffer + 8 <= (const unsigned char*)"Combined")
+            memcpy_s(combined.buffer, 8, "Combined", 8);
         else
-            memmove_s(combined.buffer, 8, str_Combined, 8);
+            memmove_s(combined.buffer, 8, "Combined", 8);
         combined.pString[8] = 0;
         combined.sLen = 8;
 
-        const char* suffix = str_empty;
+        const char* suffix = "";
         if (combined.pString != 0)
             suffix = combined.pString;
         BSStringT_char_128_FixedLengthMemoryManagementPol_operator_add_assign(&scombinedName, suffix);
 
-        const char* combinedText = str_empty;
+        const char* combinedText = "";
         if (scombinedName.pString != 0)
             combinedText = scombinedName.pString;
 
@@ -3375,10 +3373,8 @@ template <class C, int N, class Policy> class BSStringT {
 // the N=128 string has an unwind entry while the N=10 suffix does not; dropping this empty specialization
 // adds an extra cleanup-table state for suffix.
 template <> inline BSStringT<char, 10, FixedLengthMemoryManagementPol>::~BSStringT() {}
-extern const char str_empty[];
-extern const char str_Combined[];
 template <class C, int N, class P> inline const C *BSStringT<C, N, P>::c_str() const {
-    return pString ? pString : str_empty;
+    return pString ? pString : "";
 }
 typedef BSStringT<char, 128, FixedLengthMemoryManagementPol> ShapeName;
 extern bool BSStringT_char_128_FixedLengthMemoryManagementPol_Set(ShapeName *, const char *, size_t);
@@ -3457,7 +3453,7 @@ void CombineIntoTriShapes(NiNode *apNode, bool abDetachGeometries) {
             suffix.size = 0;
             suffix.capacity = 10;
             suffix.pString = suffix.storage;
-            const char *text = str_Combined;
+            const char *text = "Combined";
             if (text + 8 > suffix.storage && suffix.storage + 8 > text)
                 memmove_s(suffix.storage, 8, text, 8);
             else

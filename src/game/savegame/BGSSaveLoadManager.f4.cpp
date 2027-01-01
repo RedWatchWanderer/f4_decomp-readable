@@ -306,7 +306,6 @@ extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char *, vo
 extern __declspec(thread) unsigned etMemContextS;
 extern char BSUtilities_pPersonalPath[];
 extern const char *sLocalSavePath_uValue_str;
-extern const char str_empty_4[], str_empty_36[];
 extern unsigned SurvivalSaveFlag, ModdedSaveFlag, iAutoSaveCount_uValue_str;
 
 struct MemoryContextScope {
@@ -341,7 +340,7 @@ public:
       return PlayerID;
     PlayerIDType id = 0;
     if (FileNameA[0]) {
-      const char *part = strpbrk(FileNameA, str_empty_36);
+      const char *part = strpbrk(FileNameA, "-_");
       if (part)
         id = ParsePlayerID(++part);
     }
@@ -564,7 +563,7 @@ void BGSSaveLoadManager::BuildSaveGameList(PlayerIDType aPlayerID) {
   strcpy_s(searchPath, BSUtilities_pPersonalPath);
   strcat_s(searchPath, sLocalSavePath_uValue_str);
   CreateDirectoryA(searchPath, 0);
-  strcat_s(searchPath, str_empty_4);
+  strcat_s(searchPath, "*");
   strcat_s(searchPath, ".fos");
   HANDLE files = FindFirstFileA(searchPath, &data);
   if (files != reinterpret_cast<HANDLE>(-1)) {
@@ -1137,8 +1136,6 @@ public:
 extern const char* sLevelAbbrev_uValue_str;
 extern const char* sDefaultPlayerName_uValue_str;
 extern const char* sPlayTime_uValue_str;
-extern const char str_s_s_u_s_s_s[];
-extern const char str_empty_19[];
 
 class BGSSaveLoadManager
 {
@@ -1204,11 +1201,11 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
                         strcpy_s(pFile->cSubTitle, 0x80,
                                  (entry.GetLocation() && strlen(entry.GetLocation())) ? entry.GetLocation() : "Location");
                         const char* pPlayTime = entry.GetPlayTime() ? entry.GetPlayTime() : sPlayTime_uValue_str;
-                        const char* pRaceName = entry.GetPlayerRaceName() ? entry.GetPlayerRaceName() : str_empty_19;
+                        const char* pRaceName = entry.GetPlayerRaceName() ? entry.GetPlayerRaceName() : "-";
                         const char* pPlayerName = entry.GetPlayerName() ? entry.GetPlayerName() : sDefaultPlayerName_uValue_str;
                         char cstring[0x100];
                         const char* pLevelText = sLevelAbbrev_uValue_str;
-                        FormatTextBuffer(cstring, 0x100, str_s_s_u_s_s_s, pPlayerName, pLevelText, entry.GetPlayerLevel(),
+                        FormatTextBuffer(cstring, 0x100, "%s\n%s %u: %s\n%s: %s", pPlayerName, pLevelText, entry.GetPlayerLevel(),
                                          pRaceName, sPlayTime_uValue_str, pPlayTime);
                         strcpy_s(pFile->cDetail, 0x400, cstring);
                         pFile->kIconImage = SaveDataIconEncodedImage;
@@ -1499,7 +1496,6 @@ extern bool BSTScatterTableKernel_SetAt_uint64_BSFixedString_NoOpPreviousValueFu
                           const BSFixedString &value, void *prev);
 extern void BSTScatterTableBase_Rehash_uint64_BSFixedString(void *self);
 extern const char *sDefaultPlayerName_uValue_str;
-extern char str_empty_36[];
 
 struct SavefileMetadata {
   char fileID[0x120];
@@ -1539,7 +1535,7 @@ static __forceinline unsigned __int64 Length(const char *s) { return strlen(s); 
 static __forceinline u64 FileIDFromName(const char *name) {
   u64 id = 0;
   if (name[0]) {
-    const char *p = strpbrk(name, str_empty_36);
+    const char *p = strpbrk(name, "-_");
     if (p)
       id = TranslateFileIDToPlayerID_char(p + 1);
   }
@@ -2029,7 +2025,6 @@ bool BSStringT<T, N, Pol>::Set(const T* apString, uint64_t auiLength)
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;   // src: reasoned (short name for the PDB string type)
 
-extern "C" const char str_empty[];
 
 namespace BSStringUtilities {
 template <class String, class Allocator>
@@ -2046,7 +2041,7 @@ void Split<BSString, BSScrapArrayAllocator>(const char* apString, const char* ap
     arSplitStrings.Clear(true);
 
     if (abAllowEmptyFields && uiLen > 1 && apSplitOn && *apString == *apSplitOn)
-        arSplitStrings.Add(BSString(str_empty));
+        arSplitStrings.Add(BSString(""));
 
     char* ptokContext = 0;
     for (char* pToken = strtok_s(pBuffer, apSplitOn, &ptokContext); pToken; pToken = strtok_s(0, apSplitOn, &ptokContext)) {   // src: reasoned (the current token)
@@ -2060,7 +2055,7 @@ void Split<BSString, BSScrapArrayAllocator>(const char* apString, const char* ap
     }
 
     if (abAllowEmptyFields && uiLen > 1 && strchr(apSplitOn, apString[uiLen - 2]))
-        arSplitStrings.Add(BSString(str_empty));
+        arSplitStrings.Add(BSString(""));
 }
 }
 }   // namespace ns_BSStringUtilities_Split_BSScrapArrayAllocator
@@ -2378,14 +2373,13 @@ struct BSStringT
     BSStringT(const BSStringT& src);
 };
 
-extern const char str_empty[];
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT* self, const char* str, uint64_t maxLen);
 
 inline BSStringT::BSStringT(const BSStringT& src)
     : pString(0), sLen(0), sMaxLen(0)
 {
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(this, src.pString ? src.pString : str_empty, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(this, src.pString ? src.pString : "", 0);
 }
 
 bool BSTArray_Insert_BSStringT(ScrapArray* array, uint32_t index, const BSStringT* value)

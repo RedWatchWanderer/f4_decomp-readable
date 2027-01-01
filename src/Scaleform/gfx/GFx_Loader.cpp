@@ -635,7 +635,6 @@ extern "C" bool Scaleform_GFx_URLBuilder_IsPathAbsolute(void* self);
 extern "C" void Scaleform_String_operator_assign_SF_String(void* self, void* other);
 extern "C" void Scaleform_String_AppendString_char(void* self, const char* str, int64_t len);
 extern "C" void Scaleform_String_operator_add_assign(void* self, void* other);
-extern "C" const char str_empty_39[];
 
 struct Cls {
     uint8_t unk00[8];
@@ -657,7 +656,7 @@ extern "C" void Scaleform_GFx_URLBuilder_DefaultBuildURL(Cls* ppath, Cls* loc)
         uint64_t b = loc->unk10 & 0xFFFFFFFFFFFFFFFCULL;
         int c = *reinterpret_cast<signed char*>(b + len + 0xB);
         if (c != 0x5C && c != 0x2F) {
-            Scaleform_String_AppendString_char(ppath, str_empty_39, -1);
+            Scaleform_String_AppendString_char(ppath, "/", -1);
         }
         Scaleform_String_operator_add_assign(ppath, &loc->unk08);
     } else {

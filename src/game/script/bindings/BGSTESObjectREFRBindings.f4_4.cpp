@@ -14,8 +14,6 @@
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-extern const char str_Failed_to_setup_moving_reference_because[];
-extern const char str_Failed_to_setup_moving_reference[33];
 // PostErrorToLogger receives the message by array reference and the VM in the first argument.
 extern void BSScript_IVirtualMachine_PostErrorToLogger_char_33_uint(const BSScript::IVirtualMachine *self, const char (&aMessage)[33],
                           unsigned aStackID, BSScript::ErrorLogger::Severity aSeverity);
@@ -97,13 +95,13 @@ void mem_ObjectReference_SplineTranslateToRefNode(BSScript::IVirtualMachine *apV
       TESObjectCELL_QueueMovingRefOperation(apSelf, true);
     }
     if (!found) {
-      BSScript_IVirtualMachine_PostErrorToLogger_char_33_uint(apVM, str_Failed_to_setup_moving_reference, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+      BSScript_IVirtualMachine_PostErrorToLogger_char_33_uint(apVM, "Failed to setup moving reference", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
       TESObjectREFR_Events_SendTranslationEvent(spself, 0);
       ExtraDataList_RemoveExtra_uchar(apSelf->spExtraList.pPtr, 0xa1);
     }
   } else {
     {
-      BSScript::Internal::CachedErrorMessageImpl<const char *> error(str_Failed_to_setup_moving_reference_because);
+      BSScript::Internal::CachedErrorMessageImpl<const char *> error("Failed to setup moving reference because it has no parent cell or no 3D");
       apVM->PostCachedErrorToLogger(error, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     TESObjectREFR_Events_SendTranslationEvent(spself, 0);

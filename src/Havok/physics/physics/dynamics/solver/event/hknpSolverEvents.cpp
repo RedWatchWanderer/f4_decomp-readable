@@ -306,7 +306,6 @@ struct hknpContactImpulseEvent : public hknpContactSolverEvent
     hkVector4f m_contactImpulses;    // 0x30
 };
 
-extern const char str_empty_14[];
 
 void hknpContactImpulseEvent::printCommand(hknpWorld* world, hkOstream& out) const
 {
@@ -315,7 +314,7 @@ void hknpContactImpulseEvent::printCommand(hknpWorld* world, hkOstream& out) con
     const char* status[4] = { "NONE", "STARTED", "FINISHED", "CONTINUED" };
 
     out << "hknpContactImpulseEvent " << status[m_status] << " bodyIds="
-        << bodyIdA << str_empty_14 << bodyIdB;
+        << bodyIdA << "," << bodyIdB;
 
     if (m_manifold)
     {

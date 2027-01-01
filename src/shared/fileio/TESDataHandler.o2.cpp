@@ -5146,12 +5146,11 @@ void BGSDefaultObject_ctor(void* object, const char* name, uint8_t flag, void* d
 int atexit_atonexit(void* destructor);
 
 extern unsigned char VendorKeywordLinkedRefFormList[];
-extern unsigned char str_Formlist_of_keywords_used_to_find_a_ref[];
 extern unsigned char atexit_VendorKeywordLinkedRefFormList[];
 
 void init_VendorKeywordLinkedRefFormList()
 {
-    BGSDefaultObject_ctor(VendorKeywordLinkedRefFormList, "VendorKeywordLinkedRefFormList", 0x5e, str_Formlist_of_keywords_used_to_find_a_ref);
+    BGSDefaultObject_ctor(VendorKeywordLinkedRefFormList, "VendorKeywordLinkedRefFormList", 0x5e, "Formlist of keywords used to find a ref's vendor chests.");
     atexit_atonexit(atexit_VendorKeywordLinkedRefFormList);
 }
 }   // namespace ns_init_VendorKeywordLinkedRefFormList
@@ -5252,7 +5251,6 @@ int init_BSScript_Constants_sBaseObjectNameC_TESDataHandler()
 
 // @f4 0x1429aa230  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESDataHandler {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_TESDataHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -5260,7 +5258,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_TESDataHandler();
 
 void init_BSScript_Constants_sEmptyStateNameC_TESDataHandler()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_TESDataHandler, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_TESDataHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_TESDataHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESDataHandler
@@ -5297,7 +5295,6 @@ int init_BSScript_Constants_sStateVarNameC_TESDataHandler()
 
 // @f4 0x1429aa4a0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESDataHandler {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_TESDataHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -5305,7 +5302,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESDataHandler();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESDataHandler()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESDataHandler, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESDataHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESDataHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESDataHandler

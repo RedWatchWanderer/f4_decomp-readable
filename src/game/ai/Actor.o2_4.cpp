@@ -228,7 +228,6 @@ uint32_t TESRace::TESRace_GetChildRace() const
 // @f4 0x140deae50  game/ai/combat/CombatPathUtilities.h:276
 namespace ns_CombatPathMovementMessage_GetClassType {
 extern uint32_t CombatPathMovementMessage_GetClassType_local_static_guard;
-extern const char str_CombatPathMovementMessage[];
 extern uint32_t CombatPathMovementMessage_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -236,7 +235,7 @@ uint32_t CombatPathMovementMessage_GetClassType()
 {
     if ((CombatPathMovementMessage_GetClassType_local_static_guard & 1) == 0) {
         CombatPathMovementMessage_GetClassType_local_static_guard |= 1;
-        CombatPathMovementMessage_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathMovementMessage);
+        CombatPathMovementMessage_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathMovementMessage");
     }
     return CombatPathMovementMessage_GetClassType_uiclassType;
 }

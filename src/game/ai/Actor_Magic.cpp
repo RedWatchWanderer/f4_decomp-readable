@@ -5779,7 +5779,6 @@ void Actor::PostReanimate()
 
 // @f4 0x140e15820  game/ai/Actor_Magic.cpp:3072
 namespace ns_Actor_SetWeaponMagicDrawn {
-extern const char str_iMagicEquipped[];
 extern void atexit_Actor_SetWeaponMagicDrawn_imagicEquipped();
 extern unsigned __int64 TESObjectREFR_pPlayerRefr;
 extern unsigned __int64 TaskQueueInterface_pInstance;
@@ -5849,7 +5848,7 @@ bool Actor_SetWeaponMagicDrawn(Actor* self, bool abDrawn)
     if ((guard & 1) == 0)
     {
         S10_Actor_Magic = guard | 1;
-        BSFixedString_ctor_char(imagicEquipped, str_iMagicEquipped);
+        BSFixedString_ctor_char(imagicEquipped, "iMagicEquipped");
         atexit_atonexit(atexit_Actor_SetWeaponMagicDrawn_imagicEquipped);
     }
     if (drawnA || drawnB)

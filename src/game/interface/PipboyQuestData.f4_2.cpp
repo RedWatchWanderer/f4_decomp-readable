@@ -157,7 +157,6 @@ extern void *PipboyObject_CreateMember_unsigned_int(PipboyObject *, const BSFixe
 extern void TESQuest_GetJournalTextForInstance(const TESQuest *, BSString &, unsigned);
 extern BSFixedString PipboyQuestData_TextKeySC, PipboyQuestData_SWFFileKeySC, PipboyQuestData_FormIDKeySC, PipboyQuestData_InstanceKeySC;
 extern BSFixedString PipboyQuestData_ActiveKeySC, PipboyQuestData_EnableKeySC, PipboyQuestData_TypeKeySC, PipboyQuestData_ObjectiveArrayKeySC, PipboyQuestData_SortValKeySC, PipboyQuestData_DescriptionKeySC;
-extern const char str_empty[];
 template<class T> static __forceinline void AddPrimitive(PipboyObject &owner, const BSFixedString &name, T value) {
     void *mem = AllocateValue(sizeof(PipboyPrimitiveValue<T>));
     PipboyPrimitiveValue<T> *member = mem ? new (mem) PipboyPrimitiveValue<T>(&owner, value) : 0;
@@ -181,7 +180,7 @@ PipboyObject *PipboyQuestData::GenerateStandardQuest(const BGSInstancedQuestObje
     PipboyObject &object = PipboyArray_CreateElement_PipboyObject(&rQuestArray);
     BSString strquestTitle(quest->fullName.GetFullName());
     BGSQuestInstanceText_ParseString(strquestTitle, quest, apQuestObjective->uiInstanceID);
-    PipboyObject_CreateMember_BSFixedStringCS(&object, PipboyQuestData_TextKeySC, BSFixedStringCS(strquestTitle.data ? strquestTitle.data : str_empty));
+    PipboyObject_CreateMember_BSFixedStringCS(&object, PipboyQuestData_TextKeySC, BSFixedStringCS(strquestTitle.data ? strquestTitle.data : ""));
     PipboyObject_CreateMember_BSFixedString(&object, PipboyQuestData_SWFFileKeySC, BSFixedString(quest->editorID));
     AddPrimitive(object, PipboyQuestData_FormIDKeySC, quest->formID);
     AddPrimitive(object, PipboyQuestData_InstanceKeySC, apQuestObjective->uiInstanceID);
@@ -192,7 +191,7 @@ PipboyObject *PipboyQuestData::GenerateStandardQuest(const BGSInstancedQuestObje
     --uiSortIndex;
     BSString strquestDesc;
     TESQuest_GetJournalTextForInstance(quest, strquestDesc, apQuestObjective->uiInstanceID);
-    PipboyObject_CreateMember_BSFixedStringCS(&object, PipboyQuestData_DescriptionKeySC, BSFixedStringCS(strquestDesc.data ? strquestDesc.data : str_empty));
+    PipboyObject_CreateMember_BSFixedStringCS(&object, PipboyQuestData_DescriptionKeySC, BSFixedStringCS(strquestDesc.data ? strquestDesc.data : ""));
     void *mem = AllocateValue(sizeof(PipboyArray));
     PipboyArray *objectives = mem ? new (mem) PipboyArray(&object) : 0;
     PipboyObject_AddMember(&object, PipboyQuestData_ObjectiveArrayKeySC, objectives);

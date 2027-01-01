@@ -1338,7 +1338,6 @@ void MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* self) throw();
 void MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* self, uint32_t size, uint32_t alignment) throw();
 
 void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(void* out, const char* text) throw();
-extern const char str_empty[];
 
 void NiBinaryStream::LoadStringHelper_BSStaticStringT_260(void* arString)
 {
@@ -1346,7 +1345,7 @@ void NiBinaryStream::LoadStringHelper_BSStaticStringT_260(void* arString)
     m_uiAbsoluteCurrentPos += Read(&length, 1);
     if (!length)
     {
-        BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, str_empty);
+        BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, "");
         return;
     }
     ScrapBuffer stringBuffer;

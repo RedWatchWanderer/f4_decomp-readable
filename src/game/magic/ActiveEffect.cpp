@@ -1418,7 +1418,6 @@ public:
     static ActiveEffect* LoadActiveEffect(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 extern ActiveEffect* ActiveEffectFactory_Activate(Actor* apCaster,int aeCastingSource,MagicItem* apSpell,EffectItem* apEffectItem,TESBoundObject* apSource,bool abWornEnchantment);
-extern const char str_Could_not_load_active_effect_with_effect[];
 extern void SaveGameWarning_char(const char* format,...);
 
 // src: PC_PDB_2019 0x140c4fb60
@@ -1441,7 +1440,7 @@ ActiveEffect* ActiveEffect::LoadActiveEffect(BGSLoadFormBuffer* apLoadGameBuffer
     if (apLoadGameBuffer->currentOffset < start + size)
         apLoadGameBuffer->currentOffset = start + size;
     if (!result)
-        SaveGameWarning_char(str_Could_not_load_active_effect_with_effect, ceffectIndex, effectArchetypeID);
+        SaveGameWarning_char("Could not load active effect with effect index %u, and archetype ID %u", ceffectIndex, effectArchetypeID);
     return result;
 }
 }   // namespace ns_ActiveEffect_LoadActiveEffect
@@ -2835,7 +2834,6 @@ namespace ns_ActiveEffectReplaceTagsFunc_operator_call {
 // as it is. The result is written between the prefix and suffix and returned.
 
 
-extern char str_empty[];
 
 template <class CharT, int Capacity, class Policy>
 class BSStringT
@@ -2843,7 +2841,7 @@ class BSStringT
 public:
     bool Set(const CharT* text, size_t length);
 
-    const CharT* c_str() const { return data ? data : str_empty; }
+    const CharT* c_str() const { return data ? data : ""; }
 
     CharT*   data;
     uint16_t size;
@@ -2930,8 +2928,6 @@ struct TESGlobal : TESForm
 };
 
 extern Actor* pPlayer_2;
-extern char str_MAG[];
-extern char str_DUR[];
 
 TESForm* TESForm_GetFormByEditorID_char(const char* editorID);
 
@@ -2953,10 +2949,10 @@ struct ActiveEffectReplaceTagsFunc
 
 const char* ActiveEffectReplaceTagsFunc::ActiveEffectReplaceTagsFunc_operator_call(const char* apTag, const char* unused, const char* apLabel)
 {
-    text.Set(str_empty, 0);
+    text.Set("", 0);
     if (activeEffect)
     {
-        if (!_stricmp(apTag, str_MAG))
+        if (!_stricmp(apTag, "MAG"))
         {
             if (!activeEffect->effect->setting->HidesMagnitude())
             {
@@ -2975,7 +2971,7 @@ const char* ActiveEffectReplaceTagsFunc::ActiveEffectReplaceTagsFunc_operator_ca
                 FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(fmagnitude), suffix);
             }
         }
-        else if (!_stricmp(apTag, str_DUR))
+        else if (!_stricmp(apTag, "DUR"))
         {
             if (!activeEffect->effect->setting->HidesDuration())
                 FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(RoundToNearest(activeEffect->duration)), suffix);

@@ -11688,7 +11688,6 @@ namespace GFx
 // MovieDef::ResourceVisitor and the fonts visitor: unnamed vftables.
 extern const void* const Scaleform_GFx_MovieDef_ResourceVisitor_vftable[];
 extern const void* const Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts_FontsVisitor_vftable[];
-extern const char str_flash_text_Font[16];   // "flash.text.Font"
 
 namespace Scaleform
 {
@@ -11994,7 +11993,7 @@ namespace GFx
                     if (fl)
                         fl->LoadFonts(fonts);
 
-                    Class* fontClass = asvm.GetClass(str_flash_text_Font, asvm.GetCurrentAppDomain());
+                    Class* fontClass = asvm.GetClass("flash.text.Font", asvm.GetCurrentAppDomain());
                     Pickable<Instances::fl::Array> retVal = asvm.MakeArray();
 
                     for (HashSet<Ptr<Render::Font> >::ConstIterator iter = fonts.Begin(); !iter.IsEnd(); ++iter)
@@ -12585,7 +12584,6 @@ ObjectPointer TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageR
 
 // @f4 0x1423b4c80  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1020
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineText {
-extern const char str_empty[];
 namespace Scaleform {
 class MemoryHeap {
     struct VirtualMethods {
@@ -12672,7 +12670,7 @@ public:
     {
         return ASString(CreateStringNode(text.ToCStr(), text.GetSize()));
     }
-    ASString CreateEmptyString() { return ASString(CreateConstStringNode(str_empty, 0, 0)); }
+    ASString CreateEmptyString() { return ASString(CreateConstStringNode("", 0, 0)); }
 };
 
 class TextField {
@@ -13934,9 +13932,6 @@ protected:
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
-extern const char str_empty_13[];
-extern const char str_empty[];
-extern const char str_empty_32[];
 
 // src: PC_PDB_2019 0x1423b6be0
 void Scaleform::GFx::AS3::CSSStringBuilder::processSub(String& dest, const ASString& name, const Value& val)
@@ -13968,7 +13963,7 @@ void Scaleform::GFx::AS3::CSSStringBuilder::processSub(String& dest, const ASStr
 
     else
         buff.AppendString(property);
-    buff.AppendString(str_empty_13);
+    buff.AppendString(":");
     val.Convert2String(sval);
 
     bool quote = false;
@@ -13983,17 +13978,17 @@ void Scaleform::GFx::AS3::CSSStringBuilder::processSub(String& dest, const ASStr
 
     if (!quote)
     {
-        buff.AppendString(sval.pData ? sval.pData : str_empty);
+        buff.AppendString(sval.pData ? sval.pData : "");
     }
     else
     {
         buff.AppendChar('"');
-        buff.AppendString(sval.pData ? sval.pData : str_empty, sval.Size);
+        buff.AppendString(sval.pData ? sval.pData : "", sval.Size);
         buff.AppendChar('"');
     }
 
-    buff.AppendString(str_empty_32);
-    dest.AppendString(buff.pData ? buff.pData : str_empty);
+    buff.AppendString(";");
+    dest.AppendString(buff.pData ? buff.pData : "");
 }
 }   // namespace ns_Scaleform_GFx_AS3_CSSStringBuilder_processSub
 

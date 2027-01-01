@@ -32,10 +32,6 @@ HttpRequest::~HttpRequest() {
 // @f4 0x142650e60
 const char* bnet_BaseHttpRequest_GetAdditionalInfo(void* a, int b, int c);
 
-extern const char str_Possible_causes_Empty_or_malformed_JSON[];
-extern const char str_Possible_causes_Invalid_or_missing_X_Cli[];
-extern const char str_Possible_causes_External_authentication[];
-extern const char str_Possible_causes_Error_verifying_external[];
 
 struct SubData
 {
@@ -54,17 +50,17 @@ const char* bnet_AccountLinkingRequest_GetAdditionalInfo(DataOwner* self, int a,
     switch (a)
     {
     case 0x190:
-        return str_Possible_causes_Empty_or_malformed_JSON;
+        return "Possible causes:\n    -  Empty or malformed JSON request body\n";
     case 0x191:
-        return str_Possible_causes_Invalid_or_missing_X_Cli;
+        return "Possible causes:\n    - Invalid or missing X-Client-API-key header\n    - Invalid X-Access-Token header\n";
     case 0x199:
-        return str_Possible_causes_External_authentication;
+        return "Possible causes:\n    - External authentication scheme already linked\n";
     case 0x19c:
         is19c = true;
         break;
     }
     if (is19c)
-        return str_Possible_causes_Error_verifying_external;
+        return "Possible causes:\n    - Error verifying external authentication\n";
     if (self->sub != 0)
         return (const char*)(self->sub->body + 0x258);
     return bnet_BaseHttpRequest_GetAdditionalInfo(self, a, b);

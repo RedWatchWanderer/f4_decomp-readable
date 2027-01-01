@@ -397,7 +397,6 @@ namespace ns_hkgpConvexHull_getLocalInertia {
 
 
 
-extern const char str_hkgpConvexHull_buildMassProperties_need[];
 extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 
 
@@ -431,7 +430,7 @@ void hkgpConvexHull::getLocalInertia(hkTransformf& inertiaSpace, hkVector4f& ine
     {
         char assertBuf[0x200];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << "No mass properties available (" << impl->m_numVertices << str_hkgpConvexHull_buildMassProperties_need;
+        ostr << "No mass properties available (" << impl->m_numVertices << ") hkgpConvexHull::buildMassProperties need to be called before this operation.";
         if (hkError::messageError(0x79f9d887, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16e))
             __debugbreak();
     }
@@ -511,7 +510,6 @@ public:
   unsigned m_uid;
   bool m_hasMassProperties, m_degeneratedMassProperties, m_hasIndexing;
 };
-extern const char str_hkgpConvexHull_buildMassProperties_need[];
 extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 class hkgpConvexHull : public hkReferencedObject {
   hkgpConvexHullImpl *m_data;
@@ -527,7 +525,7 @@ void hkgpConvexHull::getMajorPlanes(hkVector4f planes[]) const {
   if (!impl->m_hasMassProperties) {
     char text[512];
     hkErrStream stream(text, sizeof(text));
-    stream << "No mass properties available (" << impl->m_uid << str_hkgpConvexHull_buildMassProperties_need;
+    stream << "No mass properties available (" << impl->m_uid << ") hkgpConvexHull::buildMassProperties need to be called before this operation.";
     if (hkError::messageError(0x79f9d887, text, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 366))
       __debugbreak();
   }
@@ -1862,7 +1860,7 @@ public:
                         hkSimdFloat32 &maxBound) const;
 };
 
-extern const char str_hkgpConvexHull_buildIndices_need_to_be_c[], str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
+extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 // src: PC_PDB_2019 0x14182ab70
 void hkgpConvexHullImpl::getOrientedBoundingBox(
     hkVector4f &halfExtents, hkTransformf &worldTransform) const {
@@ -1873,7 +1871,7 @@ void hkgpConvexHullImpl::getOrientedBoundingBox(
   if (!m_hasIndexing) {
     char text[512];
     hkErrStream stream(text, sizeof(text));
-    stream << "No index available (" << m_uid << str_hkgpConvexHull_buildIndices_need_to_be_c;
+    stream << "No index available (" << m_uid << ") hkgpConvexHull::buildIndices need to be called before this operation.";
     if (hkError::messageError(0x79f9d886, text, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 358))
       __debugbreak();
   }
@@ -2125,7 +2123,7 @@ public:
 };
 
 extern const hkVector4f xmm_45fff80045fff80045fff80045fff800;
-extern const char str_hkgpConvexHull_buildIndices_need_to_be_c[], str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
+extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 
 // src: PC_PDB_2019 0x14182bb30
 bool hkgpConvexHullImpl::isPointInside(const hkVector4f &point, bool usePlanes,
@@ -2161,7 +2159,7 @@ bool hkgpConvexHullImpl::isPointInside(const hkVector4f &point, bool usePlanes,
     if (!m_hasIndexing) {
       char message[512];
       hkErrStream out(message, sizeof(message));
-      out << "No index available (" << m_uid << str_hkgpConvexHull_buildIndices_need_to_be_c;
+      out << "No index available (" << m_uid << ") hkgpConvexHull::buildIndices need to be called before this operation.";
       if (hkError::messageError(0x79f9d886, message, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 358))
         __debugbreak();
     }
@@ -2237,7 +2235,7 @@ public:
   void rebuildDomainParameters(const hkVector4f *points, int numPoints);
 };
 
-extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[], str_Input_domain_out_of_range[];
+extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 extern const hkVector4f xmm_37a7c5ac37a7c5ac37a7c5ac37a7c5ac;
 
 // src: PC_PDB_2019 0x14182c9e0
@@ -2255,7 +2253,7 @@ void hkgpConvexHullImpl::rebuildDomainParameters(const hkVector4f *points, int n
     if ((minimum.less(negativeLimit).getMask() | maximum.greater(limit).getMask()) & 7) {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << str_Input_domain_out_of_range;
+        ostr << "Input domain out of range";
         if (hkError::messageError(0x405a2174, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 572))
             __debugbreak();
     }

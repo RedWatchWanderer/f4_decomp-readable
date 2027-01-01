@@ -276,8 +276,6 @@ namespace ns_bnet_Url_AppendKey {
 uint64_t bnet_impl_detail_FixedString_Append_4000_0_uint64(uint64_t, uint64_t, uint32_t);
 uint64_t bnet_impl_detail_FixedString_Append_char_4000_0(uint64_t, uint64_t);
 
-extern unsigned char str_empty_8[];
-extern unsigned char str_empty_23[];
 
 uint8_t bnet_Url_AppendKey(uint64_t arg1, uint64_t arg2)
 {
@@ -290,13 +288,13 @@ uint8_t bnet_Url_AppendKey(uint64_t arg1, uint64_t arg2)
                 const uint64_t value351 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
                 *reinterpret_cast<uint8_t*>(arg1 + 0xfc0) = 1;
                 if (!(value351 <= 0)) {
-                    const uint64_t callResult711 = bnet_impl_detail_FixedString_Append_4000_0_uint64(arg1, reinterpret_cast<uintptr_t>(str_empty_23), 1);
+                    const uint64_t callResult711 = bnet_impl_detail_FixedString_Append_4000_0_uint64(arg1, reinterpret_cast<uintptr_t>("?"), 1);
                 }
             } else {
                 const uint64_t callResult711 = bnet_impl_detail_FixedString_Append_4000_0_uint64(arg1, arg1 + 0xfc1, 1);
             }
             bnet_impl_detail_FixedString_Append_char_4000_0(arg1, arg2);
-            bnet_impl_detail_FixedString_Append_4000_0_uint64(arg1, reinterpret_cast<uintptr_t>(str_empty_8), 1);
+            bnet_impl_detail_FixedString_Append_4000_0_uint64(arg1, reinterpret_cast<uintptr_t>("="), 1);
             result = 1;
         } else {
             result = 0;

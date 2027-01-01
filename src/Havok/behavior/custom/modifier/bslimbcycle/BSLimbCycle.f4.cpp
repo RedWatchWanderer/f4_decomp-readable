@@ -29,7 +29,6 @@ class BSLimbCycleModifier {
     char m_modifier[0x50]; hkbBoneIndexArray* m_limbBoneIndexA;
 public: virtual bool isValid(const hkbCharacter*, hkStringPtr&) const;
 };
-extern const char str_The_BSLimbCycleModifier_requires_that_th[], str_The_BSLimbCycleModifier_requires_that_th_2[], str_The_BSLimbCycleModifier_requires_a_valid[];
 class hkaSkeletonUtils { public: static void getDescendants(const hkaSkeleton&,short,hkArray<short>&,bool); };
 template <class T> class hkLocalArray : public hkArray<T> {
   T *m_localMemory;
@@ -61,12 +60,12 @@ bool BSLimbCycleModifier::isValid(const hkbCharacter* character,hkStringPtr& err
                     hkLocalArray<short> boneOutA(0);
                     hkaSkeletonUtils::getDescendants(*skeleton,bone,boneOutA,true);
                     if (count==-1) count=boneOutA.getSize();
-                    else if (!(valid=count==boneOutA.getSize())) errorString.printf(str_The_BSLimbCycleModifier_requires_that_th);
+                    else if (!(valid=count==boneOutA.getSize())) errorString.printf("The BSLimbCycleModifier requires that the length of the bone chains be identical.");
                 } else {
-                    valid=false; errorString.printf(str_The_BSLimbCycleModifier_requires_that_th_2);
+                    valid=false; errorString.printf("The BSLimbCycleModifier requires that the bone is a valid index.");
                 }
             }
-        } else errorString.printf(str_The_BSLimbCycleModifier_requires_a_valid);
+        } else errorString.printf("The BSLimbCycleModifier requires a valid animation skeleton and the bone array must be populated.");
     }
     return errorString.getLength()==0;
 }

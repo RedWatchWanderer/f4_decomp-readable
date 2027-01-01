@@ -1951,7 +1951,6 @@ struct Object5
 extern Object5* Interface3D_spOffscreenMenuDebugModeGeom;
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern int Interface3D_uiDebugModeTarget;
-extern unsigned char str_empty[];
 extern unsigned char BSGraphics_gRenderTargetManager[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned char Interface3D_bPreAAEnabled;
@@ -1989,7 +1988,7 @@ void Renderer::Reset()
     if ((guard1 & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = guard1 | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&thisPtr->m210, BSFixedString_QEmptyString_empty);
@@ -1998,7 +1997,7 @@ void Renderer::Reset()
     if ((guard2 & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = guard2 | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&thisPtr->m218, BSFixedString_QEmptyString_empty);
@@ -2007,7 +2006,7 @@ void Renderer::Reset()
     if ((guard3 & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = guard3 | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&thisPtr->m220, BSFixedString_QEmptyString_empty);
@@ -2016,7 +2015,7 @@ void Renderer::Reset()
     if ((guard4 & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = guard4 | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&thisPtr->m228, BSFixedString_QEmptyString_empty);

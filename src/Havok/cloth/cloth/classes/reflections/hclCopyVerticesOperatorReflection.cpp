@@ -232,8 +232,6 @@ extern void (*hclCopyVerticesOperatorTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hclCopyVerticesOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclCopyVerticesOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclCopyVerticesOperatorTypeInfo_m_size;
-extern char str_hclCopyVerticesOperator[];
-extern char str_hclCopyVerticesOperator_2[];
 void* getVtablehclCopyVerticesOperator();
 void finishLoadedObjecthclCopyVerticesOperator();
 void cleanupLoadedObjecthclCopyVerticesOperator();
@@ -241,8 +239,8 @@ void cleanupLoadedObjecthclCopyVerticesOperator();
 void init_hclCopyVerticesOperatorTypeInfo()
 {
 	void* pResult = getVtablehclCopyVerticesOperator();
-	hclCopyVerticesOperatorTypeInfo = str_hclCopyVerticesOperator;
-	hclCopyVerticesOperatorTypeInfo_m_scopedName = str_hclCopyVerticesOperator_2;
+	hclCopyVerticesOperatorTypeInfo = "hclCopyVerticesOperator";
+	hclCopyVerticesOperatorTypeInfo_m_scopedName = "!hclCopyVerticesOperator";
 	hclCopyVerticesOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclCopyVerticesOperator;
 	hclCopyVerticesOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclCopyVerticesOperator;
 	hclCopyVerticesOperatorTypeInfo_m_vtable = pResult;

@@ -724,9 +724,6 @@ extern const char* sClose_uValue_str;
 extern const char* sUnlock_uValue_str;
 extern Actor* pPlayer_2;
 extern LockLevelEntry* pLockLevelNames[];
-extern const char str_s_s_3;
-extern const char str_s_s_s_2;
-extern const char str_s_s_2;
 
 bool TESObjectREFR_GetInaccessible(const TESObjectREFR* refr);
 bool BGSLocalizedString_QEmpty(const BSFixedString* str);
@@ -782,7 +779,7 @@ bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemAct
                 if (blocked) {
                     if (REFR_LOCK_IsInaccessible(lockLevel)) {
                         const char* label = pLockLevelNames[lockLevel]->label;
-                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_3,
+                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n[%s]",
                             BGSLocalizedString_QString((const BSFixedString *)(&teleName)), label);
                     } else {
                         const char* lockText;
@@ -790,11 +787,11 @@ bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemAct
                             lockText = BGSLocalizedString_QString(&lock->pKey->localized);
                         else
                             lockText = pLockLevelNames[lockLevel]->label;
-                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_s_2,
+                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n%s\n[%s]",
                             BGSLocalizedString_QString((const BSFixedString *)(&teleName)), sUnlock_uValue_str, lockText);
                     }
                 } else {
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_2,
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n%s",
                         BGSLocalizedString_QString((const BSFixedString *)(&teleName)), popentext);
                 }
                 BSFixedStringCS_dtor(&teleName);
@@ -804,21 +801,21 @@ bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemAct
             if (blocked) {
                 if (REFR_LOCK_IsInaccessible(lockLevel)) {
                     const char* label = pLockLevelNames[lockLevel]->label;
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_3, TESObjectREFR_GetDisplayFullName(apItemActivated), label);
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n[%s]", TESObjectREFR_GetDisplayFullName(apItemActivated), label);
                 } else {
                     const char* lockText;
                     if (lock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, lock->pKey->iFormID, true))
                         lockText = BGSLocalizedString_QString(&lock->pKey->localized);
                     else
                         lockText = pLockLevelNames[lockLevel]->label;
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_s_2, TESObjectREFR_GetDisplayFullName(apItemActivated), sUnlock_uValue_str, lockText);
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n%s\n[%s]", TESObjectREFR_GetDisplayFullName(apItemActivated), sUnlock_uValue_str, lockText);
                 }
             } else {
                 uint32_t adjustedKind = kind - 1;
                 if (adjustedKind > 1) {
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_2, TESObjectREFR_GetDisplayFullName(apItemActivated), popentext);
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n%s", TESObjectREFR_GetDisplayFullName(apItemActivated), popentext);
                 } else {
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_2, TESObjectREFR_GetDisplayFullName(apItemActivated), name2);
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n%s", TESObjectREFR_GetDisplayFullName(apItemActivated), name2);
                 }
             }
         }
@@ -6874,7 +6871,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectDOOR()
 namespace ns_init_KeywordNoPackageLockUnlockDO_SC {
 struct Setting;
 extern Setting KeywordNoPackageLockUnlockDO_SC;
-extern const char str_Keyword_goes_on_the_door_base_object_tha[];
 
 void BGSDefaultObject_ctor(Setting* setting, const char* name, uint8_t kind, const char* description);
 void atexit_KeywordNoPackageLockUnlockDO_SC();
@@ -6882,7 +6878,7 @@ void atexit_atonexit(void (*cleanup)());
 
 void init_KeywordNoPackageLockUnlockDO_SC()
 {
-    BGSDefaultObject_ctor(&KeywordNoPackageLockUnlockDO_SC, "KeywordNoPackageLockUnlock_DO", 4, str_Keyword_goes_on_the_door_base_object_tha);
+    BGSDefaultObject_ctor(&KeywordNoPackageLockUnlockDO_SC, "KeywordNoPackageLockUnlock_DO", 4, "Keyword (goes on the door base object) that indicates that the AI Lock/Unlock procedures should not lock or unlock this door.");
     atexit_atonexit(atexit_KeywordNoPackageLockUnlockDO_SC);
 }
 }   // namespace ns_init_KeywordNoPackageLockUnlockDO_SC

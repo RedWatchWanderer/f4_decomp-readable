@@ -1517,7 +1517,6 @@ public:
 
 namespace AS3 {
 // The path of the movie variable ("_global.gfx_ime_candidate_list_state").  src: reasoned
-extern const char str_global_gfx_ime_candidate_list_state[];
 
 // The text input method support of the movies.  src: modding community (Buffout 4 PDB)
 class IMEManager {
@@ -1534,7 +1533,7 @@ bool IMEManager::IsCandidateListLoaded()
 {
     if (movie) {
         Value v;
-        if (!movie->GetVariable(&v, str_global_gfx_ime_candidate_list_state)) {
+        if (!movie->GetVariable(&v, "_global.gfx_ime_candidate_list_state")) {
             v.SetNumber(0.0);
         }
         return true;

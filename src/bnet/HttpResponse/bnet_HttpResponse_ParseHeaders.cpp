@@ -111,7 +111,7 @@ void bnet_HttpResponse_ParseHeaders(HttpResponse *response, const char *text) {
     }
     size_t nameLength = value - rawName.text;
     ++value;
-    cursor = bnet_impl_StringUtil_FindString_2(value, str_empty_20);
+    cursor = bnet_impl_StringUtil_FindString_2(value, "\r\n");
     if (!cursor) {
       response->fallback(text);
       return;

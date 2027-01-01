@@ -7,7 +7,6 @@
 #include "hkPlanarPrelude.h"
 
 // Partial types for the hull and its intrusive mesh.
-extern const char str_hkgpConvexHull_buildIndices_need_to_be_c[];
 extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 
 template<class E, class V, class T, class A>
@@ -153,7 +152,7 @@ hkSimdFloat32 hkgpConvexHullImpl::getOrientedRectangle(const hkVector4f& project
     {
         char buffer[512];
         hkErrStream stream(buffer, sizeof(buffer));
-        stream << "No index available (" << m_uid << str_hkgpConvexHull_buildIndices_need_to_be_c;
+        stream << "No index available (" << m_uid << ") hkgpConvexHull::buildIndices need to be called before this operation.";
         if (hkError::messageError(0x79f9d886, buffer, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 358)) __debugbreak();
     }
 

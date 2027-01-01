@@ -65,7 +65,6 @@ private:
 
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;
-extern const char str_empty[];
 extern void atexit_BSFixedStringCS_QEmptyString_empty();
 
 inline const BSFixedStringCS& BSFixedStringCS::QEmptyString()
@@ -73,7 +72,7 @@ inline const BSFixedStringCS& BSFixedStringCS::QEmptyString()
     // Q14: Use the shared empty string, its initialization guard, and its exit callback.
     if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {
         BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
+        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS("");
         atexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }
     return BSFixedStringCS_QEmptyString_empty;
@@ -764,7 +763,6 @@ inline Value::~Value()
 extern BSStringT ModManager_strDefaultEmail;
 extern Scaleform::GFx::Value ModManager_LoginObj;
 void ModManager_PopulateEULA(void* a_arg);
-extern char str_empty[];
 
 void ModManager_PopulateEmail(const char* apString)
 {
@@ -786,7 +784,7 @@ void ModManager_PopulateEmail(const char* apString)
     }
 
     Scaleform::GFx::Value tempVal;
-    UIUtils_CreateManagedString(ModManager_LoginObj.objectInterface->movieRoot, &tempVal, ModManager_strDefaultEmail.data ? ModManager_strDefaultEmail.data : str_empty);
+    UIUtils_CreateManagedString(ModManager_LoginObj.objectInterface->movieRoot, &tempVal, ModManager_strDefaultEmail.data ? ModManager_strDefaultEmail.data : "");
     ModManager_LoginObj.objectInterface->Scaleform_GFx_Value_ObjectInterface_SetMember(ModManager_LoginObj.value.data, "DefaultEmail", tempVal, ModManager_LoginObj.IsDisplayObject());
     ModManager_PopulateEULA(0);
 }
@@ -4843,7 +4841,6 @@ void ModManager::AcceptLegalDocument(int aiLegalDocIndex)
 namespace ns_ModManager_StartCategoryRefresh {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
-extern const char str_empty[];
 class DynamicMemoryManagementPol {
 public:
   static void Deallocate(void *block) {
@@ -4861,7 +4858,7 @@ public:
       pString = 0;
     }
   }
-  const T *c_str() const { return pString ? pString : str_empty; }
+  const T *c_str() const { return pString ? pString : ""; }
 
   T *pString;
   uint16_t sLen;
@@ -5089,14 +5086,13 @@ public:
 }
 }
 
-extern const char str_empty[1];
 
 template <class T, unsigned int N, class Pol>
 class BSStringT
 {
 public:
     BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
-    const T* c_str() const { return pString ? pString : str_empty; }
+    const T* c_str() const { return pString ? pString : ""; }
 
     T acBuffer[N];
     T* pString;
@@ -5201,7 +5197,6 @@ struct StaleModFileRemover
 };
 
 extern const char* sModsDownloadDirectory_uValue_str;
-extern const char str_s_s[5];
 extern const char* ModManager_strCKMDownloadFolder;
 extern Scaleform::GFx::Value ModManager_ModsCategoryArray;
 
@@ -5215,13 +5210,13 @@ void RefreshDownloadedModsInfo()
     memset(strTemp, 0, sizeof(strTemp));
     BSStringT<char, 260, FixedLengthMemoryManagementPol> strPath;
     const char* pmodsFolder = sModsDownloadDirectory_uValue_str;
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strPath, str_s_s, BSGameDataSystemUtility::QInstance().acDataPath, pmodsFolder);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", BSGameDataSystemUtility::QInstance().acDataPath, pmodsFolder);
 
     ForEachFileInDir(strPath.c_str(), ModInfoCollector(strTemp, &waitingOnInfo));
     StaleModFileRemover kRemover;
     StaleModFileRemover* apRemover[1] = { &kRemover };
     *apRemover[0] = StaleModFileRemover();
-    ForEachFileInDir(ModManager_strCKMDownloadFolder ? ModManager_strCKMDownloadFolder : str_empty, StaleModFileRemover());
+    ForEachFileInDir(ModManager_strCKMDownloadFolder ? ModManager_strCKMDownloadFolder : "", StaleModFileRemover());
 
     if (!waitingOnInfo)
     {
@@ -6804,12 +6799,11 @@ namespace ns_ModManager_GetBlacklistCallbackFn {
 namespace BSPlatform {
 enum BNetResult : int;
 }
-extern const char str_empty[];
 template <class Char, int Max, class Policy> class BSStringT {
 public:
   Char *pString;
   unsigned short usLen, usMaxLen;
-  const Char *c_str() const { return pString ? pString : str_empty; }
+  const Char *c_str() const { return pString ? pString : ""; }
   bool Set(const Char *, size_t);
   BSStringT(const BSStringT &rhs) : pString(0), usLen(0), usMaxLen(0) {
     Set(rhs.c_str(), 0);

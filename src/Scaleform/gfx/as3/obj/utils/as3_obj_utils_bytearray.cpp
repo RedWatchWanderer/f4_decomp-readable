@@ -10713,8 +10713,6 @@ struct LocalState {
     RefCounter* unk08;
 };
 
-extern char str_bigEndian[];
-extern char str_littleEndian[];
 
 extern "C" int strcmp_2(const char* left, const char* right);
 void* Scaleform_GFx_AS3_VM_Error_ctor(FindResult*, uint32_t, void*);
@@ -10725,13 +10723,13 @@ void ByteArray::endianSet(void* context, ASString* value)
 {
     const char* name = value->entry->name;
 
-    if (strcmp_2(name, str_bigEndian) == 0)
+    if (strcmp_2(name, "bigEndian") == 0)
     {
         flags &= ~0x18u;
         return;
     }
 
-    if (strcmp_2(name, str_littleEndian) == 0)
+    if (strcmp_2(name, "littleEndian") == 0)
     {
         flags &= ~0x10u;
         flags |= 8u;

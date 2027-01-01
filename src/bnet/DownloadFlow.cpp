@@ -840,14 +840,13 @@ void bnet_DownloadFlow_OnChunkDestruction(StateObject* object, void* handle)
 }
 
 // @f4 0x14261db70
-extern unsigned char str_Download_stat_increment_failed_Server_me[];
 extern unsigned char bnet_Logger_s_minSeverity[];
 extern unsigned char bnet_Logger_s_maxDetail[];
 extern bool bnet_Logger_s_logFct[];
 void bnet_Logger_Log_bnet_BdkTestLogT(int, __int64, __int64, __int64) throw();
 __forceinline void Help_1(__int64& v1002, unsigned int& v1003, __int64& v1004, __int64 v1001)
 {
-    v1002 = (__int64)((__int64)str_Download_stat_increment_failed_Server_me);
+    v1002 = (__int64)((__int64)"Download stat increment failed,\nServer message:\n%s\n\nAdditional information:\n%s");
     v1003 = (unsigned int)((int)1);
     v1004 = (__int64)(v1001 + (__int64)552);
 }

@@ -84,8 +84,6 @@ extern void (*hkbStateListenerTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbStateListenerTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbStateListenerTypeInfo_m_vtable;
 extern unsigned __int64 hkbStateListenerTypeInfo_m_size;
-extern char str_hkbStateListener[];
-extern char str_hkbStateListener_2[];
 void* getVtablehkbStateListener();
 void finishLoadedObjecthkbStateListener();
 void cleanupLoadedObjecthkbStateListener();
@@ -93,8 +91,8 @@ void cleanupLoadedObjecthkbStateListener();
 void init_hkbStateListenerTypeInfo()
 {
 	void* pResult = getVtablehkbStateListener();
-	hkbStateListenerTypeInfo = str_hkbStateListener;
-	hkbStateListenerTypeInfo_m_scopedName = str_hkbStateListener_2;
+	hkbStateListenerTypeInfo = "hkbStateListener";
+	hkbStateListenerTypeInfo_m_scopedName = "!hkbStateListener";
 	hkbStateListenerTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbStateListener;
 	hkbStateListenerTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbStateListener;
 	hkbStateListenerTypeInfo_m_vtable = pResult;

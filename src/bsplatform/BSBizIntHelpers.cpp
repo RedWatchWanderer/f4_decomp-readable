@@ -31,16 +31,14 @@ void* std_forward_bnet_ServerInfo_Protocol_2(void* object)
 }
 
 // @f4 0x1425ad520
-extern char str_bnet_run[];
-extern char str_api_bethesda_net[];
 unsigned __int64 bnet_impl_StringUtil_FindString_2(unsigned __int64, void*);
 
 unsigned char bnet_impl_StringUtil_FindString_caller(unsigned __int64 auiArg0)
 {
-	unsigned __int64 string = bnet_impl_StringUtil_FindString_2(auiArg0, str_bnet_run);
+	unsigned __int64 string = bnet_impl_StringUtil_FindString_2(auiArg0, "bnet.run");
 	if (!string)
 	{
-	unsigned __int64 string2 = bnet_impl_StringUtil_FindString_2(auiArg0, str_api_bethesda_net);
+	unsigned __int64 string2 = bnet_impl_StringUtil_FindString_2(auiArg0, "api.bethesda.net");
 	if (!string2)
 	{
 	return (unsigned char)string2;
@@ -393,9 +391,6 @@ void BSPlatform_BSBizIntEventManager_HandleBNetShutdown()
 
 // @f4 0x1425b0fa0  bsplatform/BSBizIntHelpers.cpp:362
 namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetLogin {
-extern const char str_empty[];
-extern const char str_BI_Event_Login_Initial[];
-extern const char str_BI_Event_Login_Refresh[];
 extern void* imp_stricmp;
 
 struct StaticString
@@ -438,7 +433,7 @@ void BSBizIntEventManager::HandleBNetLogin(const char* apAccountId)
         GetPersistentUuid(&persistent);
 
     char* raw = this->accountId.data;
-    const char* current = str_empty;
+    const char* current = "";
     if (raw)
         current = raw;
 
@@ -449,17 +444,17 @@ void BSBizIntEventManager::HandleBNetLogin(const char* apAccountId)
         goto skipReset;
     }
 
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->accountId, str_empty, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->accountId, "", 0);
 
 skipReset:
     uint32_t eventType;
     const char* label;
     if (this->accountId.length == 0) {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->accountId, apAccountId, 0);
-        label = str_BI_Event_Login_Initial;
+        label = "BI Event: Login (Initial)";
         eventType = 2;
     } else {
-        label = str_BI_Event_Login_Refresh;
+        label = "BI Event: Login (Refresh)";
         eventType = 3;
     }
     return LogClientEventToBNet_InternalEventType_BSPlatform(eventType, this, label);
@@ -498,22 +493,20 @@ uint64_t LogClientEventToBNet_InternalEventType_BSPlatform(uint32_t, uint64_t, u
 uint64_t BSStringT_char_40_FixedLengthMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
-extern unsigned char str_BI_Event_BSG_DAU_BNET_Initialize[];
-extern unsigned char str_empty[];
 
 uint64_t BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x84);
     if (!(value61 == 0)) {
         *reinterpret_cast<uint8_t*>(self + 0x84) = 0;
-        BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, reinterpret_cast<uintptr_t>(str_empty), 0);
-        BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self + 0x38, reinterpret_cast<uintptr_t>(str_empty), 0);
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x70, reinterpret_cast<uintptr_t>(str_empty), 0);
+        BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, reinterpret_cast<uintptr_t>(""), 0);
+        BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self + 0x38, reinterpret_cast<uintptr_t>(""), 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x70, reinterpret_cast<uintptr_t>(""), 0);
     }
     *reinterpret_cast<uint8_t*>(self + 0x84) = 1;
     GenerateUuid(self, 0);
     GetPersistentUuid(self + 0x38);
-    return LogClientEventToBNet_InternalEventType_BSPlatform(0, self, reinterpret_cast<uintptr_t>(str_BI_Event_BSG_DAU_BNET_Initialize));
+    return LogClientEventToBNet_InternalEventType_BSPlatform(0, self, reinterpret_cast<uintptr_t>("BI Event: BSG DAU (BNET Initialize)"));
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn
 
@@ -521,7 +514,6 @@ uint64_t BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t s
 namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut {
 extern "C" void BSStringT_char_40_FixedLengthMemoryManagementPol_Set(void* self, void* str, uint32_t flags);
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, void* str, uint32_t flags);
-extern "C" char str_empty;
 
 struct BSBizIntEventManager {
     uint8_t unk00[0x38];
@@ -533,9 +525,9 @@ struct BSBizIntEventManager {
 extern "C" void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut(BSBizIntEventManager* self)
 {
     self->unk84 = 0;
-    BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, &str_empty, 0);
-    BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self->unk38, &str_empty, 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self->unk70, &str_empty, 0);
+    BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, "", 0);
+    BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self->unk38, "", 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self->unk70, "", 0);
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut
 
@@ -544,7 +536,6 @@ namespace ns_BSPlatform_BSBizIntEventManager_HandleAppConstrained {
 extern "C" void GenerateUuid(void* self, uint32_t val);
 extern "C" void GetPersistentUuid(void* self);
 extern "C" void LogClientEventToBNet_InternalEventType_BSPlatform(uint32_t a, void* b, const char* c);
-extern "C" const char str_BI_Event_DAU_Resume[];
 
 struct BSBizIntEventManager {
     uint8_t unk00[0x30];
@@ -566,7 +557,7 @@ extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(BSBizIntEve
     if (self->f68 == 0) {
         GetPersistentUuid(&self->unk32[6]);
     }
-    LogClientEventToBNet_InternalEventType_BSPlatform(1, self, str_BI_Event_DAU_Resume);
+    LogClientEventToBNet_InternalEventType_BSPlatform(1, self, "BI Event: DAU Resume");
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleAppConstrained
 
@@ -578,16 +569,13 @@ const char* ToBiEventTypeString(uint32_t aeIndex)
 }
 
 // @f4 0x1425b1220  bsplatform/BSBizIntHelpers.cpp:114
-extern const char str_null_2[];
-extern const char str_creators_club[];
-extern const char str_mods_menu[];
 
 const char* ToBiEcosystemString(uint32_t aeIndex)
 {
     const char* array[3];
-    array[0] = str_null_2;
-    array[1] = str_creators_club;
-    array[2] = str_mods_menu;
+    array[0] = "null";
+    array[1] = "\"creators club\"";
+    array[2] = "\"mods menu\"";
     return array[aeIndex];
 }
 
@@ -631,7 +619,6 @@ typedef void (*Callback)(__int64);
 typedef __int64 (*Callback2)(__int64, unsigned char);
 typedef __int64 (*Callback3)(__int64);
 extern __int64 imp_CoCreateGuid;
-extern unsigned char str_08x_04hx_04hx_04hx_04hx_08x[];
 extern unsigned char uPersistentUuidData0[];
 extern int uPersistentUuidData0_uValue_str;
 extern unsigned char uPersistentUuidData1[];
@@ -693,7 +680,7 @@ __int64 GenerateUuid(__int64 asUuidStringOut, unsigned char abWriteToPrefs)
     unsigned int eleventh2 = uuid.eleventh;
     uuid.item14 = seventh2;
     unsigned int value26 = (value24 << 8) | eleventh2;
-    __int64 result = BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(asUuidStringOut, (__int64)str_08x_04hx_04hx_04hx_04hx_08x, value11, value16, (unsigned int)(unsigned short)value9, value22, value23, value26);
+    __int64 result = BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(asUuidStringOut, (__int64)"%08x-%04hx-%04hx-%04hx-%04hx%08x", value11, value16, (unsigned int)(unsigned short)value9, value22, value23, value26);
     if ((unsigned char)(unsigned int)abWriteToPrefs != 0) {
         uPersistentUuidData0_uValue_str = first2;
         SettingHandlerMap_SettingUpdated((__int64)uPersistentUuidData0);
@@ -744,7 +731,6 @@ void ClearPersistentUuid()
 }   // namespace ns_ClearPersistentUuid
 
 // @f4 0x1425b1510  bsplatform/BSBizIntHelpers.cpp:254
-extern char str_empty[];
 extern "C" {
 extern uint8_t uPersistentUuidData0;
 extern uint32_t uPersistentUuidData0_uValue_str;
@@ -756,7 +742,6 @@ extern uint32_t uPersistentUuidData2_uValue_str;
 extern uint16_t uPersistentUuidData2_at_a;
 extern uint8_t uPersistentUuidData3;
 extern uint32_t uPersistentUuidData3_uValue_str;
-extern const char str_08x_04hx_04hx_04hx_04hx_08x;
 
 void* BSSystemUtility_QInstance(void* obj);
 bool BSSystemUtility_GetUserSignedIn(void* value);
@@ -778,7 +763,7 @@ void GetPersistentUuid(void* obj)
         SettingHandlerMap_SettingUpdated(&uPersistentUuidData2);
         uPersistentUuidData3_uValue_str = 0;
         SettingHandlerMap_SettingUpdated(&uPersistentUuidData3);
-        return BSStringT_char_40_FixedLengthMemoryManagementPol_Set(obj, str_empty, 0);
+        return BSStringT_char_40_FixedLengthMemoryManagementPol_Set(obj, "", 0);
     }
 
     uint32_t formattedId = uPersistentUuidData0_uValue_str;
@@ -790,7 +775,7 @@ void GetPersistentUuid(void* obj)
     uint32_t part8 = uPersistentUuidData3_uValue_str;
     uint32_t part5 = (uint16_t)uPersistentUuidData1_uValue_str;
     uint32_t part4 = (uint16_t)uPersistentUuidData1_at_a;
-    return BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(obj, &str_08x_04hx_04hx_04hx_04hx_08x, formattedId, part4, part5, part6, part7, part8);
+    return BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(obj, "%08x-%04hx-%04hx-%04hx-%04hx%08x", formattedId, part4, part5, part6, part7, part8);
 }
 
 // @f4 0x1425b1600  bsplatform/BSBizIntHelpers.cpp:290

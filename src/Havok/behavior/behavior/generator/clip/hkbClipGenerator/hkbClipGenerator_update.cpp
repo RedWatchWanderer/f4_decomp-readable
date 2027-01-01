@@ -11,7 +11,6 @@
 #include "types/hkCriticalSection.h"
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 class hkMonitorStream {
 public:
   struct TimerCommand {
@@ -292,7 +291,7 @@ private:
 // src: PC_PDB_2019 0x1418aae20
 void hkbClipGenerator::update(const hkbContext &context, float timestep) {
   // Q14: L0632
-  if (str_Et && (!m_animationControl.val() || !m_animationControl.val()->m_binding.val()))
+  if ("Et" && (!m_animationControl.val() || !m_animationControl.val()->m_binding.val()))
     return;
   if (m_userData & 0x10) {
     if (IAnimationClipLoaderSingleton_pInstance && !IAnimationClipLoaderSingleton_pInstance->isActivationAllowed(context, this).m_allowed)
@@ -356,7 +355,7 @@ void hkbClipGenerator::update(const hkbContext &context, float timestep) {
     }
   }
   m_previousUserControlledTimeFraction = m_userControlledTimeFraction;
-  TIMER_INTERN(str_Et)
+  TIMER_INTERN("Et")
   // Q14: a block that never runs; it emits no code, but it moves the compiler's choice of base and index
   // registers in the trigger copy loop to the original's order (lab rule AM2)
   if (false) {

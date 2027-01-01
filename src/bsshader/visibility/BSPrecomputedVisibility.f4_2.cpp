@@ -372,8 +372,6 @@ public:
 void* Umbra_ShadowCullerExt_ctor_2(void* memory);
 void* Umbra_OcclusionBuffer_ctor_2(void* memory);
 extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
-extern "C" const char str_VisibilityQuery[];
-extern "C" const char str_VisibilityShadowQuery[];
 extern char BSTScatterTableKernel_deadbeef_NiAVObject_BSTSetKeyValuePolicy[];
 
 // Registers the one instance as soon as it is built.
@@ -461,9 +459,9 @@ BSPrecomputedVisibility::MultiCellVisibilityData::MultiCellVisibilityData()
     : unk60(0), unk68(0), unk94(0), unk98(0), unk9c(0), unka0(BSTScatterTableKernel_deadbeef_NiAVObject_BSTSetKeyValuePolicy), unkb0(0),
       unkd0(0), unkd8(0), unke0(0), unke8(0), unk100(0), unk104(false), unk105(false)
 {
-    query.thread = new BSThread_BSJobs_JobList_ctor(BSFixedString(str_VisibilityQuery), true, 4, 1, 0, false, &query.wake, false);
+    query.thread = new BSThread_BSJobs_JobList_ctor(BSFixedString("VisibilityQuery"), true, 4, 1, 0, false, &query.wake, false);
     {
-        shadow.thread = new BSThread_BSJobs_JobList_ctor(BSFixedString(str_VisibilityShadowQuery), false, 5, 5, 0, false, &shadow.wake, false);
+        shadow.thread = new BSThread_BSJobs_JobList_ctor(BSFixedString("VisibilityShadowQuery"), false, 5, 5, 0, false, &shadow.wake, false);
     }
 
     void* memory = HeapAllocate(0xd000);

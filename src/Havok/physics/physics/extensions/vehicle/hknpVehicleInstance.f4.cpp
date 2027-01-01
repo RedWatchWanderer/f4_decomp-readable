@@ -1173,8 +1173,6 @@ struct MonitorStreamCommand
 	unsigned m_padding;
 };
 
-extern const char str_Et[];
-extern const char str_TtDoVehicle[];
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 extern unsigned hkMonitorStream_m_instance;
 
@@ -1203,7 +1201,7 @@ void hknpVehicleInstance::stepVehicleUsingWheelCollideOutput(
 	if (streamEnd < monitor->m_capacityMinus16)
 	{
 		MonitorStreamCommand* command = reinterpret_cast<MonitorStreamCommand*>(streamEnd);
-		command->m_command = str_TtDoVehicle;
+		command->m_command = "TtDoVehicle";
 		unsigned __int64 timestamp = __rdtsc();
 		char* nextEnd = streamEnd + sizeof(MonitorStreamCommand);
 		*reinterpret_cast<unsigned*>(nextEnd - 8) = static_cast<unsigned>(timestamp);
@@ -1233,7 +1231,7 @@ void hknpVehicleInstance::stepVehicleUsingWheelCollideOutput(
 	if (streamEnd < monitor->m_capacityMinus16)
 	{
 		MonitorStreamCommand* command = reinterpret_cast<MonitorStreamCommand*>(streamEnd);
-		command->m_command = str_Et;
+		command->m_command = "Et";
 		unsigned __int64 timestamp = __rdtsc();
 		char* nextEnd = streamEnd + sizeof(MonitorStreamCommand);
 		*reinterpret_cast<unsigned*>(nextEnd - 8) = static_cast<unsigned>(timestamp);
@@ -1248,7 +1246,6 @@ namespace ns_hknpVehicleInstance_updateComponents {
 #define g_vectorfConstants g_vectorfConstants_2
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -1335,7 +1332,7 @@ void hknpVehicleInstance::updateComponents(float deltaTime, const Collision* cdI
     for (int i=0; i<m_data->m_numWheels; ++i)
         totalLinearForceAtWheel[i] = (transmissionInfo.m_wheelsTransmittedTorque[i] + wheelBreakingInfo.m_brakingTorque[i]) / wheels[i].m_radius;
     hkDeallocateStack(transmissionInfo.m_wheelsTransmittedTorque, m_data->m_numWheels);
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hknpVehicleInstance_updateComponents
 #pragma pop_macro("g_vectorfConstants")

@@ -806,7 +806,6 @@ struct StaticString260
 };
 
 extern "C" {
-extern const unsigned char str_empty[];
 
 bool BSStringT_char_260_FixedLengthMemoryManagementPol_Set(StaticString260* self, const char* text, unsigned __int64 length);
 bool FilePathUtilities_SplitPath(const char* path, StaticString260* directory, StaticString260* filename);
@@ -831,7 +830,7 @@ void GetAnimationFilenameFromPath(const char* apAnimationFilePath, StaticString2
 
     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(arFilenameWithExtension, apAnimationFilePath, 0);
 
-    const char* animationName = reinterpret_cast<const char*>(str_empty);
+    const char* animationName = "";
     const char* pathForSplit =
         arFilenameWithExtension->pString ? arFilenameWithExtension->pString : animationName;
     FilePathUtilities_SplitPath(pathForSplit, &tempString, arFilenameWithExtension);

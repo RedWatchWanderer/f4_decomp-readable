@@ -943,7 +943,6 @@ extern "C" {
 extern uint8_t Scaleform_GFx_AS3_fl_display_StageQualityCI;
 extern uint8_t Scaleform_GFx_AS3_ClassTraits_fl_display_StageQuality_vftable;
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_StageQuality_vftable;
-extern uint8_t str_low;
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ClassTraitsObj* self, LocalVM& vm, const void* ci);
 InstanceTraitsObj* Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(void* mem, LocalVM& vm, const void* ci);
 void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(ClassTraitsObj* ct, InstanceTraitsObj* it);
@@ -973,7 +972,7 @@ PickableClassTraits MakeClassTraits(LocalVM& vm) {
         cls->vtbl = &Scaleform_GFx_AS3_Classes_fl_display_StageQuality_vftable;
         cls->f0 = "best";
         cls->f1 = "high";
-        cls->f2 = (const char*)&str_low;
+        cls->f2 = "low";
         cls->f3 = "medium";
     }
     return result;
@@ -8114,7 +8113,6 @@ extern "C" {
 extern uint8_t Scaleform_GFx_AS3_fl_display_SpreadMethodCI;
 extern uint8_t Scaleform_GFx_AS3_ClassTraits_fl_display_SpreadMethod_vftable;
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_SpreadMethod_vftable;
-extern uint8_t str_pad;
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ClassTraitsObj* self, LocalVM& vm, const void* ci);
 InstanceTraitsObj* Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(void* mem, LocalVM& vm, const void* ci);
 void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(ClassTraitsObj* ct, InstanceTraitsObj* it);
@@ -8142,7 +8140,7 @@ PickableClassTraits MakeClassTraits(LocalVM& vm) {
     if (cls) {
         Scaleform_GFx_AS3_Class_ctor(cls, *result.pV);
         cls->vtbl = &Scaleform_GFx_AS3_Classes_fl_display_SpreadMethod_vftable;
-        cls->s0 = (const char*)&str_pad;
+        cls->s0 = "pad";
         cls->s1 = "reflect";
         cls->s2 = "repeat";
     }
@@ -21117,7 +21115,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_BlendMode_ctor(BlendMode* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_BlendMode_ctor
 
 // @f4 0x142246c10  Scaleform/gfx/as3/obj/display/as3_obj_display_blendmode.cpp:49
-extern uint8_t str_add[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_BlendMode_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -21125,7 +21122,7 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_display_BlendMode_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_BlendMode_vftable);
-  self[10] = reinterpret_cast<uint64_t>(str_add);
+  self[10] = reinterpret_cast<uint64_t>("add");
   self[0xb] = (uint64_t)"alpha";
   self[0xc] = (uint64_t)"darken";
   self[0xd] = (uint64_t)"difference";
@@ -21163,7 +21160,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_CapsStyle_ctor(CapsStyle* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_CapsStyle_ctor
 
 // @f4 0x142246d20  Scaleform/gfx/as3/obj/display/as3_obj_display_capsstyle.cpp:38
-extern uint8_t str_none[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_CapsStyle_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -21171,7 +21167,7 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_display_CapsStyle_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_CapsStyle_vftable);
-  self[10] = reinterpret_cast<uint64_t>(str_none);
+  self[10] = reinterpret_cast<uint64_t>("none");
   self[0xb] = (uint64_t)"round";
   self[0xc] = (uint64_t)"square";
   return self;
@@ -21837,7 +21833,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_GraphicsPath_ctor(GraphicsPath
 // @f4 0x142247230  Scaleform/gfx/as3/obj/display/as3_obj_display_graphicspath.cpp:57
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_ctor {
 extern "C" char Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_vftable;
-extern "C" char str_evenOdd;
 
 
 struct StringManager {
@@ -21876,7 +21871,7 @@ GraphicsPath* Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_ctor(GraphicsP
     object->data = 0;
 
     void* arg = object->pTraits->pVM->StringManagerRef->pStringManager;
-    ASStringNode* result = Scaleform_GFx_ASStringManager_CreateStringNode_char(arg, &str_evenOdd);
+    ASStringNode* result = Scaleform_GFx_ASStringManager_CreateStringNode_char(arg, "evenOdd");
     object->Winding = result;
     ++result->RefCount;
     return object;
@@ -22266,7 +22261,7 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_display_InterpolationMethod_ctor(uint64_
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_InterpolationMethod_vftable);
   self[10] = (uint64_t)"linearRGB";
-  self[0xb] = reinterpret_cast<uint64_t>(str_rgb);
+  self[0xb] = reinterpret_cast<uint64_t>("rgb");
   return self;
 }
 
@@ -22325,7 +22320,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_LineScaleMode_ctor(LineScaleMode*
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_LineScaleMode_ctor
 
 // @f4 0x1422476a0  Scaleform/gfx/as3/obj/display/as3_obj_display_linescalemode.cpp:39
-extern uint8_t str_none[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_LineScaleMode_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -22334,7 +22328,7 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_display_LineScaleMode_ctor(uint64_t *sel
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_LineScaleMode_vftable);
   self[10] = (uint64_t)"horizontal";
-  self[0xb] = reinterpret_cast<uint64_t>(str_none);
+  self[0xb] = reinterpret_cast<uint64_t>("none");
   self[0xc] = (uint64_t)"normal";
   self[0xd] = (uint64_t)"vertical";
   return self;
@@ -22690,8 +22684,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_PixelSnapping_ctor(PixelSnapping*
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_PixelSnapping_ctor
 
 // @f4 0x1422479d0  Scaleform/gfx/as3/obj/display/as3_obj_display_pixelsnapping.cpp:38
-extern uint8_t str_auto[];
-extern uint8_t str_always[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_PixelSnapping_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -22699,8 +22691,8 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_display_PixelSnapping_ctor(uint64_t *sel
 {
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_PixelSnapping_vftable);
-  self[10] = reinterpret_cast<uint64_t>(str_always);
-  self[0xb] = reinterpret_cast<uint64_t>(str_auto);
+  self[10] = reinterpret_cast<uint64_t>("always");
+  self[0xb] = reinterpret_cast<uint64_t>("auto");
   self[0xc] = (uint64_t)"never";
   return self;
 }
@@ -23025,7 +23017,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_SpreadMethod_ctor(SpreadMethod* a
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_SpreadMethod_ctor
 
 // @f4 0x142247d00  Scaleform/gfx/as3/obj/display/as3_obj_display_spreadmethod.cpp:38
-extern uint8_t str_pad[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_SpreadMethod_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -23033,7 +23024,7 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_display_SpreadMethod_ctor(uint64_t *self
 {
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_SpreadMethod_vftable);
-  self[10] = reinterpret_cast<uint64_t>(str_pad);
+  self[10] = reinterpret_cast<uint64_t>("pad");
   self[0xb] = (uint64_t)"reflect";
   self[0xc] = (uint64_t)"repeat";
   return self;

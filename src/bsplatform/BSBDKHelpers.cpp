@@ -147,18 +147,14 @@ int BSPlatform_GetBDKSortOrder(int aeSearchOrder)
 
 // @f4 0x14259bf90  bsplatform/BSBDKHelpers.cpp:150
 extern "C" __declspec(dllimport) int __stdcall _stricmp(const char*, const char*);
-extern "C" const char str_esmx;
-extern "C" const char str_es_419;
-extern "C" const char str_ptbr;
-extern "C" const char str_pt_BR;
 
 extern "C" const char* BSPlatform_GetBDKLanguageFromBGSLanguage(const char* apBgsLang)
 {
-    if (_stricmp(apBgsLang, &str_esmx) == 0) {
-        return &str_es_419;
+    if (_stricmp(apBgsLang, "esmx") == 0) {
+        return "es-419";
     }
-    if (_stricmp(apBgsLang, &str_ptbr) == 0) {
-        return &str_pt_BR;
+    if (_stricmp(apBgsLang, "ptbr") == 0) {
+        return "pt-BR";
     }
     return apBgsLang;
 }

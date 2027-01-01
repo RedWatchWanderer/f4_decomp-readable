@@ -239,7 +239,6 @@ class MemoryFile : public File {
 };
 } // namespace Scaleform
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
-extern const char str_Error_BSScaleformFileOpener_failed_to_op[];
 
 namespace ScaleformFile {
 class MemoryFile : public Scaleform::MemoryFile {
@@ -274,7 +273,7 @@ Scaleform::File* BSScaleformFileOpener::OpenFileEx(const char* purl, Scaleform::
         }
         if (BSResource::RescanFor(purl, 0, true) != BSResource::Success) {
             if (plog)
-                plog->LogError(str_Error_BSScaleformFileOpener_failed_to_op, purl);
+                plog->LogError("Error, BSScaleformFileOpener failed to open %s\n", purl);
             break;
         }
     } while (true);

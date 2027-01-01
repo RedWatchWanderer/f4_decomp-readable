@@ -167,7 +167,6 @@ namespace ns_hclBendStiffnessConstraintSetMx_solveBatches {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct Command {
         const char *m_commandAndMonitor;
@@ -299,7 +298,7 @@ void hclBendStiffnessConstraintSetMx::_solveBatches(
             d.scatter<16>(positions, batch.m_particlesD + i);
         }
     }
-    monitor.timer(str_Et);
+    monitor.timer("Et");
 }
 
 template void hclBendStiffnessConstraintSetMx::_solveBatches<hclMxBatchReaderCpu<hclBendStiffnessConstraintSetMx::Batch> >(

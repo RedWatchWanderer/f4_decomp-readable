@@ -1581,8 +1581,6 @@ struct ActivateTextTable {
 };
 
 extern const ActivateTextTable AltActivateTextMap;
-extern const char str_s_s_2[];
-extern const char str_s_s_s_3[];
 
 // src: strings sSearch, sEmpty and sActivate
 extern SettingT<GameSettingCollection> sSearch;
@@ -1628,15 +1626,15 @@ bool TESObjectACTI::GetActivateText(TESObjectREFR* apItemActivated, BSString& ar
         }
 
         if (!empty || hasDroppedEquipment) {
-            arstrResultString.SPrintF(str_s_s_2, apItemActivated->GetDisplayFullName(),
+            arstrResultString.SPrintF("%s\n%s", apItemActivated->GetDisplayFullName(),
                                      sSearch.uValue.str);
         } else {
-            arstrResultString.SPrintF(str_s_s_s_3, apItemActivated->GetDisplayFullName(),
+            arstrResultString.SPrintF("%s\n%s\n%s", apItemActivated->GetDisplayFullName(),
                                      sSearch.uValue.str, sEmpty.uValue.str);
         }
     } else {
         const char* verb = hasAltText ? altText.QString() : sActivate.uValue.str;
-        arstrResultString.SPrintF(str_s_s_2, apItemActivated->GetDisplayFullName(), verb);
+        arstrResultString.SPrintF("%s\n%s", apItemActivated->GetDisplayFullName(), verb);
     }
     return true;
 }

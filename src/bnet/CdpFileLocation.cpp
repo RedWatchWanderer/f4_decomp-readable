@@ -12,7 +12,6 @@
 
 // @f4 0x1425e28a0
 namespace ns_bnet_CdpFileLocation_ctor_char {
-extern const char str_d;
 
 namespace bnet
 {
@@ -103,8 +102,8 @@ public:
 BnetRecordEntry::BnetRecordEntry(const char* apText, uint32_t auiFirstValue, uint32_t auiSecondValue)
     : kFirst(apText)
 {
-    bnet_impl_detail_FixedString_format_32_1(&kSecond, &str_d, auiFirstValue);
-    bnet_impl_detail_FixedString_format_32_1(&kThird, &str_d, auiSecondValue);
+    bnet_impl_detail_FixedString_format_32_1(&kSecond, "%d", auiFirstValue);
+    bnet_impl_detail_FixedString_format_32_1(&kThird, "%d", auiSecondValue);
 }
 }   // namespace ns_bnet_CdpFileLocation_ctor_char
 

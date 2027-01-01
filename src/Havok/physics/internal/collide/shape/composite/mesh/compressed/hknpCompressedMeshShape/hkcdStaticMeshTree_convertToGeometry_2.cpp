@@ -21,7 +21,7 @@ class hkGeometryUtils {
   public:
     static void weldVertices(hkGeometry &meshGeometry, float threshold);
 };
-extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[], str_Triangle_material_type_not_supported[];
+extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[];
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskZ;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskY;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskX;
@@ -268,7 +268,7 @@ template <> void MeshTree::convertToGeometry(int sectionIndex, hkGeometry &geome
                     default: {
                         char assertBuf[512];
                         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-                        ostr << str_Triangle_material_type_not_supported;
+                        ostr << "Triangle material type not supported.";
                         if (hkError::messageError(0xde9101f6, assertBuf, str_P_P4_Other_DevRel_Clients_Bethesda_Insti, 1303))
                             __debugbreak();
                         break;

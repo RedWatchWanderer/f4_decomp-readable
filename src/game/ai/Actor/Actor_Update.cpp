@@ -915,8 +915,6 @@ extern float fShouldersUnderwaterThreshold_uValue_str;     // fShouldersUnderwat
 extern float fNecksUnderwaterThreshold_uValue_str;     // fNeckUnderwaterDepth: how deep counts as under water
 extern float fActorLeaveWaterBreathTimer_uValue_str;     // fLeaveWaterBreathTime: time under water before surfacing makes the actor gasp
 extern const char* sSplashParticles_uValue_str;   // sWaterSplashModel
-extern const char str_NPCHumanDrowning[];  // "NPCHumanDrowning"
-extern const char str_CWaterHumanoid[];  // "CWaterHumanoid"
 extern float fSplashScale1_uValue_str;     // fWaterSplashScale
 extern float fheight;     // fheight: the swim float height of land creatures
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;        // Pathing::pinstanceS
@@ -1294,7 +1292,7 @@ void Actor::Update(float afDelta)
                     if (!BSSoundHandle_IsValid(&actorHandle))
                     {
                         BSSoundHandle soundHand;
-                        BGSSoundDescriptorForm* pdescriptor = BGSAudio_GetSoundDescriptor_char(str_NPCHumanDrowning);
+                        BGSSoundDescriptorForm* pdescriptor = BGSAudio_GetSoundDescriptor_char("NPCHumanDrowning");
                         if (pdescriptor)
                         {
                             bool bhas3D;
@@ -1452,7 +1450,7 @@ void Actor::Update(float afDelta)
                             const NiPoint3& rlocation = this->data.Location;
                             float fdistance = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &rlocation);
                             BSSoundHandle soundHand;
-                            BSAudioManager_GetSoundHandleByName(BSAudioManager_QInstance(), &soundHand, str_CWaterHumanoid, fdistance, 0x11, 0);
+                            BSAudioManager_GetSoundHandleByName(BSAudioManager_QInstance(), &soundHand, "CWaterHumanoid", fdistance, 0x11, 0);
                             if (!BSSoundHandle_IsPlaying(&soundHand))
                             {
                                 BSSoundHandle_SetPosition(&soundHand, &rlocation);

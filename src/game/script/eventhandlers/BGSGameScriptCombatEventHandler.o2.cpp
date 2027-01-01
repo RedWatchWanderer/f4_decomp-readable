@@ -4570,7 +4570,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptCombatEventHandler()
 
 // @f4 0x142ad2c10  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptCombatEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptCombatEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4578,7 +4577,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptCombatEventHandler(
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptCombatEventHandler()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptCombatEventHandler, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptCombatEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptCombatEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptCombatEventHandler
@@ -4663,7 +4662,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptCombatEventHandler()
 
 // @f4 0x142ad2d30  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCombatEventHandler {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptCombatEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4671,7 +4669,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCombatE
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCombatEventHandler()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptCombatEventHandler, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptCombatEventHandler, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCombatEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCombatEventHandler

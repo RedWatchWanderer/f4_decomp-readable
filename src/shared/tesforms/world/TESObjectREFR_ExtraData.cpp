@@ -3201,7 +3201,6 @@ namespace ns_TESObjectREFR_GetMapMarkerName {
 uint64_t ExtraDataList_GetMapMarkerData(uint64_t);
 uint64_t MapMarkerData_GetLocationName(uint64_t);
 
-extern unsigned char str_empty[];
 
 uint64_t TESObjectREFR_GetMapMarkerName(TESObjectREFR* self)
 {
@@ -3210,7 +3209,7 @@ uint64_t TESObjectREFR_GetMapMarkerName(TESObjectREFR* self)
     if (!(callResult1 == 0)) {
         return MapMarkerData_GetLocationName(callResult1);
     }
-    return reinterpret_cast<uintptr_t>(str_empty);
+    return reinterpret_cast<uintptr_t>("");
 }
 }   // namespace ns_TESObjectREFR_GetMapMarkerName
 

@@ -6512,8 +6512,6 @@ extern const char* sPoisonAlreadyPoisonedMessage_uValue_str;
 extern const char* sPoisonNoWeaponMessage_uValue_str;
 extern const char* sPoisonConfirmMessage_uValue_str;
 extern void* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
-extern char str_empty[];
-extern char str_s_s_11[];
 extern void* DefaultMessageBoxCallback_vftable[];
 
 class BGSInventoryList;
@@ -6623,7 +6621,7 @@ void PlayerCharacter::CheckPoisonWeapon(AlchemyItem* apPoison)
         else
             detail = record->unk68.GetFullName();
 
-        FormatTextBuffer(locals.formatBuffer, 0x100, str_s_s_11, sPoisonConfirmMessage_uValue_str, detail);
+        FormatTextBuffer(locals.formatBuffer, 0x100, "%s%s?", sPoisonConfirmMessage_uValue_str, detail);
 
         Object_140ea0e40* callback = static_cast<Object_140ea0e40*>(AllocateDefaultAlignedBytes(0x18));
         if (callback != 0)
@@ -6634,11 +6632,11 @@ void PlayerCharacter::CheckPoisonWeapon(AlchemyItem* apPoison)
             callback->InitializeDataComponent = PlayerCharacter_PoisonWeapon;
         }
 
-        MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, locals.formatBuffer, callback, WARN_INGAME_MESSAGE, 0, 0);
+        MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", locals.formatBuffer, callback, WARN_INGAME_MESSAGE, 0, 0);
         return;
     }
 
-    MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, message, 0, WARN_INGAME_MESSAGE, 0);
+    MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", message, 0, WARN_INGAME_MESSAGE, 0);
 }
 }   // namespace ns_PlayerCharacter_CheckPoisonWeapon
 
@@ -23246,14 +23244,12 @@ uint64_t UIUtils_PlayMenuSound_char(uint64_t);
 uint64_t PlayerCharacter_ShowPipboyLight(uint64_t, bool, uint32_t);
 uint64_t BSInputDeviceManager_SetInputDeviceLightState(uint64_t, uint32_t, bool);
 
-extern unsigned char str_UIPipBoyLightOff[];
-extern unsigned char str_UIPipBoyLightOn[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 uint64_t PlayerCharacter_TogglePipboyLight(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xc38);
-    UIUtils_PlayMenuSound_char((value1 != 0) ? reinterpret_cast<uintptr_t>(str_UIPipBoyLightOff) : reinterpret_cast<uintptr_t>(str_UIPipBoyLightOn));
+    UIUtils_PlayMenuSound_char((value1 != 0) ? reinterpret_cast<uintptr_t>("UIPipBoyLightOff") : reinterpret_cast<uintptr_t>("UIPipBoyLightOn"));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0xc38);
     PlayerCharacter_ShowPipboyLight(self, value3 == 0, 0);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0xc38);
@@ -23475,7 +23471,6 @@ extern "C" {
 extern uint32_t S116;
 extern Object strRadLevelVar;
 extern uint8_t atexit_PlayerCharacter_UpdatePipboyRadNeedle_strRadLevelVar;
-extern char str_fRadLevel;
 int TESObjectREFR_GetPipboyObject(PlayerCharacter* object);
 void BSFixedString_ctor_char(Object* str, const char* text);
 void atexit_atonexit(void* registry);
@@ -23490,7 +23485,7 @@ void PlayerCharacter::UpdatePipboyRadNeedle()
     if ((flags & 1) == 0) {
         flags |= 1;
         S116 = flags;
-        BSFixedString_ctor_char(&strRadLevelVar, &str_fRadLevel);
+        BSFixedString_ctor_char(&strRadLevelVar, "fRadLevel");
         atexit_atonexit(&atexit_PlayerCharacter_UpdatePipboyRadNeedle_strRadLevelVar);
     }
     float frads = nsStatsMenuUtils_CalculateRadiationDamagePercentOfLethal();

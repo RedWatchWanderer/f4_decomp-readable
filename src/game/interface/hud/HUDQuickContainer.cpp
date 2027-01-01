@@ -636,9 +636,6 @@ extern uint32_t UserEvents_QReadyWeapon_local_static_guard;
 extern uint8_t atexit_UserEvents_QActivate_ActivateStr;
 extern uint8_t atexit_UserEvents_QJump_JumpStr;
 extern uint8_t atexit_UserEvents_QReadyWeapon_ReadyWeaponStr;
-extern char str_Activate;
-extern char str_ReadyWeapon;
-extern char str_Jump;
 
 void BSFixedString_ctor_char(BSFixedString* self, const char* text);
 void BSFixedStringCS_ctor(BSFixedStringCS* temp);
@@ -666,15 +663,15 @@ void HUDQuickContainer::RefreshRolloverIconsFromMappings()
     BSFixedStringCS_ctor(&CurrPCKey);
     BSFixedStringCS_ctor(&CurrGamepadButton);
 
-    InitActionName(&UserEvents_QActivate_local_static_guard, &UserEvents_QActivate_ActivateStr, &str_Activate, &atexit_UserEvents_QActivate_ActivateStr);
+    InitActionName(&UserEvents_QActivate_local_static_guard, &UserEvents_QActivate_ActivateStr, "Activate", &atexit_UserEvents_QActivate_ActivateStr);
     UIUtils_GetAllButtonsForUserEvent(&UserEvents_QActivate_ActivateStr, &CurrPCKey, &CurrGamepadButton);
     ButtonHintData_SetButtonIcons(&AButton_pObjectInterface, &CurrPCKey, &CurrGamepadButton, &CurrGamepadButton);
 
-    InitActionName(&UserEvents_QReadyWeapon_local_static_guard, &UserEvents_QReadyWeapon_ReadyWeaponStr, &str_ReadyWeapon, &atexit_UserEvents_QReadyWeapon_ReadyWeaponStr);
+    InitActionName(&UserEvents_QReadyWeapon_local_static_guard, &UserEvents_QReadyWeapon_ReadyWeaponStr, "ReadyWeapon", &atexit_UserEvents_QReadyWeapon_ReadyWeaponStr);
     UIUtils_GetAllButtonsForUserEvent(&UserEvents_QReadyWeapon_ReadyWeaponStr, &CurrPCKey, &CurrGamepadButton);
     ButtonHintData_SetButtonIcons(&XButton_pObjectInterface, &CurrPCKey, &CurrGamepadButton, &CurrGamepadButton);
 
-    InitActionName(&UserEvents_QJump_local_static_guard, &UserEvents_QJump_JumpStr, &str_Jump, &atexit_UserEvents_QJump_JumpStr);
+    InitActionName(&UserEvents_QJump_local_static_guard, &UserEvents_QJump_JumpStr, "Jump", &atexit_UserEvents_QJump_JumpStr);
     UIUtils_GetAllButtonsForUserEvent(&UserEvents_QJump_JumpStr, &CurrPCKey, &CurrGamepadButton);
     ButtonHintData_SetButtonIcons(&YButton_pObjectInterface, &CurrPCKey, &CurrGamepadButton, &CurrGamepadButton);
 

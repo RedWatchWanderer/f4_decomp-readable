@@ -51,7 +51,6 @@ void* getVtablehknpStaticCompoundShape()
 
 // @f4 0x142b07030  Havok/physics/physics/classes/reflections/hknpStaticCompoundShapeReflection.cpp:67
 extern char hknpStaticCompoundShapeClass[];
-extern char str_hknpStaticCompoundShape[];
 extern char hknpCompoundShapeClass[];
 extern char hknpStaticCompoundShape_Members[];
 extern char hknpStaticCompoundShape_Attributes[];
@@ -59,7 +58,7 @@ void hkClass_ctor(void*, void*, void*, unsigned int, unsigned __int64, unsigned 
 
 void init_hknpStaticCompoundShapeClass()
 {
-	hkClass_ctor(hknpStaticCompoundShapeClass, str_hknpStaticCompoundShape, hknpCompoundShapeClass, 0xd0, 0, 0, 0, 0, hknpStaticCompoundShape_Members, 1, 0, hknpStaticCompoundShape_Attributes, 0, 1);
+	hkClass_ctor(hknpStaticCompoundShapeClass, "hknpStaticCompoundShape", hknpCompoundShapeClass, 0xd0, 0, 0, 0, 0, hknpStaticCompoundShape_Members, 1, 0, hknpStaticCompoundShape_Attributes, 0, 1);
 }
 
 // @f4 0x142b070a0  Havok/physics/physics/classes/reflections/hknpStaticCompoundShapeReflection.cpp:109
@@ -69,8 +68,6 @@ extern void (*hknpStaticCompoundShapeTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hknpStaticCompoundShapeTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpStaticCompoundShapeTypeInfo_m_vtable;
 extern unsigned __int64 hknpStaticCompoundShapeTypeInfo_m_size;
-extern char str_hknpStaticCompoundShape[];
-extern char str_hknpStaticCompoundShape_2[];
 void* getVtablehknpStaticCompoundShape();
 void finishLoadedObjecthknpStaticCompoundShape();
 void cleanupLoadedObjecthknpStaticCompoundShape();
@@ -78,8 +75,8 @@ void cleanupLoadedObjecthknpStaticCompoundShape();
 void init_hknpStaticCompoundShapeTypeInfo()
 {
 	void* pResult = getVtablehknpStaticCompoundShape();
-	hknpStaticCompoundShapeTypeInfo = str_hknpStaticCompoundShape;
-	hknpStaticCompoundShapeTypeInfo_m_scopedName = str_hknpStaticCompoundShape_2;
+	hknpStaticCompoundShapeTypeInfo = "hknpStaticCompoundShape";
+	hknpStaticCompoundShapeTypeInfo_m_scopedName = "!hknpStaticCompoundShape";
 	hknpStaticCompoundShapeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpStaticCompoundShape;
 	hknpStaticCompoundShapeTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpStaticCompoundShape;
 	hknpStaticCompoundShapeTypeInfo_m_vtable = pResult;

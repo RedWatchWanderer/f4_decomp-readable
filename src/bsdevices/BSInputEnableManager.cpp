@@ -971,7 +971,6 @@ void BSInputEnableManager::BSInputEnableManager_ResetLayer(uint32_t auiLayer)
 // @f4 0x141b220b0  bsdevices/BSInputEnableManager.cpp:669
 namespace ns_BSInputEnableManager_GetLayerDebugName {
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern "C" char str_empty[];
 extern "C" uint8_t atexit_BSFixedString_QEmptyString_empty;
 
 
@@ -996,7 +995,7 @@ void BSInputEnableManager::GetLayerDebugName(uint32_t auiLayerID, BSFixedString&
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
         uint32_t newGuard = guard | 1;
-        const char* text = str_empty;
+        const char* text = "";
         BSFixedString* staticStr = &BSFixedString_QEmptyString_empty;
         BSFixedString_QEmptyString_local_static_guard = newGuard;
         BSFixedString_ctor_char(staticStr, text);
@@ -1343,7 +1342,6 @@ extern "C" {
 // Lazily initialised global fixed string and its initialisation guard.
 extern unsigned char BSFixedString_QEmptyString_empty[8];
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty;
 extern char atexit_BSFixedString_QEmptyString_empty;
 
 void BSFixedString_ctor_char(void* str, const char* text);   // BSFixedString::BSFixedString(const char*)
@@ -1368,7 +1366,7 @@ void BSInputEnableManager_lambda_51898d9d_operator_call(Holder* self, void* out)
     unsigned int flags = BSFixedString_QEmptyString_local_static_guard;
     if (!(flags & 1)) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(out, &BSFixedString_QEmptyString_empty);
@@ -2468,7 +2466,6 @@ struct FixedStringData {
 
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern FixedStringData BSFixedString_QEmptyString_empty;
-extern char str_empty[];
 extern uint8_t atexit_BSFixedString_QEmptyString_empty;
 
 extern void BSFixedString_ctor_char(FixedStringData* self, const char* str);
@@ -2485,7 +2482,7 @@ FixedStringData& BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_operator_
     int flags = BSFixedString_QEmptyString_local_static_guard;
     if ((flags & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_operator_assign(&arArg, BSFixedString_QEmptyString_empty);

@@ -21,14 +21,13 @@ class MemoryContext {
     ~MemoryContext() { etMemContextS = saved; }
 };
 // A null buffer returns the shared empty string.
-extern const char str_empty[];
 template <class CharT, int N, class Pol> class BSStringT {
   public:
     CharT Buffer[N];
     CharT *pString;
     uint16_t sLen;
     uint16_t sMaxLen;
-    const CharT *c_str() const { return pString ? pString : str_empty; }
+    const CharT *c_str() const { return pString ? pString : ""; }
     uint32_t GetLength() const { return sLen == 0xffff ? (uint32_t)strlen(pString) : sLen; }
 };
 template <unsigned N>

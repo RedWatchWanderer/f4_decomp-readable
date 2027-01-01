@@ -464,14 +464,13 @@ void VertexData::expandBy(int n)
 }   // namespace ns_hkxVertexBuffer_VertexData_expandBy
 
 // @f4 0x141ab5770  Havok/common/scenedata/mesh/hkxVertexDescription.h:67
-extern uint8_t str_empty[];
 extern void hkStringPtr_ctor_char(uint64_t, uint64_t);
 
 uint32_t * hkxVertexDescription_ElementDecl_ctor_hkxVertexBuffer(uint32_t *self)
 {
   *self = 0;
   *(uint64_t *)(self + 1) = 0;
-  hkStringPtr_ctor_char((uint64_t)(self + 4), (uint64_t)(str_empty));
+  hkStringPtr_ctor_char((uint64_t)(self + 4), (uint64_t)(""));
   return self;
 }
 

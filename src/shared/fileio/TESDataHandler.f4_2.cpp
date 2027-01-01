@@ -495,7 +495,6 @@ struct WeaponDefaults : TESForm {
     uint8_t weaponProperties[0x2af];
     uint8_t weaponType;
 };
-extern "C" const char str_Root[];
 // TESForm base as seen by the story manager node constructors.
 class TESForm_ctor_ {
   public:
@@ -1231,7 +1230,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         BGSStoryManagerBranchNode *node = memory ? new (memory) BGSStoryManagerBranchNode : 0;
         TESForm *form = reinterpret_cast<TESForm *>(node);
         form->SetID(0x5b);
-        form->SetEditorID(str_Root);
+        form->SetEditorID("Root");
         form->Initialize();
         TESDataHandler_AddFormToDataHandler(handler, form);
         BSTSingletonSDMBase_pinstanceS_BGSStoryManager->root = form;

@@ -1129,8 +1129,6 @@ void hkTrackerLayoutCalculator::_calcMemberNames(const hkTrackerTypeTreeNode* ty
 }   // namespace ns_hkTrackerLayoutCalculator_calcMemberNames_hkStringBuf
 
 // @f4 0x141abedd0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:728
-extern char str_empty_2;
-extern char str_unknown_i;
 
 void hkStringBuf_append(void* str, const char* text, int length);
 void hkStringBuf_appendPrintf(void* str, const char* format, int value);
@@ -1140,7 +1138,7 @@ void concatMemberName(void* str, int value, void* source)
 {
     int length = *reinterpret_cast<int*>(reinterpret_cast<char*>(source) + 8) - 1;
     if (length > 0)
-        hkStringBuf_append(source, &str_empty_2, -1);
+        hkStringBuf_append(source, ".", -1);
 
     const char* text = static_cast<const char*>(str);
     if (text != 0)
@@ -1153,7 +1151,7 @@ void concatMemberName(void* str, int value, void* source)
     }
     else
     {
-        hkStringBuf_appendPrintf(source, &str_unknown_i, value);
+        hkStringBuf_appendPrintf(source, "_unknown%i", value);
     }
 }
 

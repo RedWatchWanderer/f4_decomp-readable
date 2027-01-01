@@ -4,7 +4,6 @@
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" uint32_t hkMonitorStream_m_instance;
-extern "C" const char str_Et[];
 extern "C" const __m128 g_vectorfConstants_2_m128_f32_0;
 
 class hkMonitorStream {
@@ -297,5 +296,5 @@ void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::getClosestPo
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::closest(
         compoundShape.m_boundingVolumeData->m_tree, localQueryAabb, cmpQuery, maxDistSq);
 
-    TimerCommand(stream, str_Et);
+    TimerCommand(stream, "Et");
 }

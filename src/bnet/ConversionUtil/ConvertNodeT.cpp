@@ -108,7 +108,6 @@ extern "C" {
 // src: reasoned
 int bnet_ElementNode_GetNode(ElementNode* node, const char* name, ElementNode*& out);
 void bnet_impl_detail_FixedString_format_512_0(FixedStringBuffer* message, const char* format, const char* readerName, const char* fieldName);
-extern const char str_s_s_not_found_in_JSON[];
 }
 
 // src: reasoned
@@ -138,7 +137,7 @@ bool bnet_ConversionUtil_ConvertNodeT_operator_call_EntitlementsType_Entitlement
         return self->status->code != 0 ? false : true;
     }
 
-    bnet_impl_detail_FixedString_format_512_0(self->message, str_s_s_not_found_in_JSON, self->readerName, fieldName);
+    bnet_impl_detail_FixedString_format_512_0(self->message, "%s: \"%s\" not found in JSON", self->readerName, fieldName);
     self->status->code = 0x2000000000005ULL;
     return false;
 }
@@ -619,7 +618,6 @@ bool JsonReader::bnet_ConversionUtil_ConvertNodeT_operator_call_Currency_Info(co
 
 // @f4 0x1426e1400
 namespace ns_bnet_ConversionUtil_ConvertNodeT_operator_call_Fulfillment_NoNullT {
-extern "C" const char str_s_s_not_found_in_JSON[];
 extern int bnet_ElementNode_GetNode(void* object, const char* name, int** value);
 extern void bnet_impl_detail_FixedString_format_512_0(void* context, const char* format, const char* owner, const char* name);
 
@@ -634,7 +632,7 @@ bool bnet_ConversionUtil_ConvertNodeT_operator_call_Fulfillment_NoNullT(void** s
             return *(uint64_t*)self[2] ? false : true;
         }
     } else {
-        bnet_impl_detail_FixedString_format_512_0(self[3], str_s_s_not_found_in_JSON, (const char*)self[0], name);
+        bnet_impl_detail_FixedString_format_512_0(self[3], "%s: \"%s\" not found in JSON", (const char*)self[0], name);
         *(uint64_t*)self[2] = 0x2000000000005ULL;
     }
     return false;

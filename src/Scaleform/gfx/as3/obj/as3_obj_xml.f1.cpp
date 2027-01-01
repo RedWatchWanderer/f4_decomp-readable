@@ -1773,7 +1773,6 @@ namespace ns_Scaleform_GFx_AS3_InstanceTraits_MethodInd_GetMethodIndName {
 // vtables 0x142ec4110 / 0x142ec4190 / 0x142eaf310) and the layouts the development build's symbols give.
 
 extern uint8_t Scaleform_String_InitStruct_vftable[];        // Scaleform::String::InitStruct vftable: the text's buffer base in ~LongFormatter
-extern uint8_t str_Function[];        // "Function-" (9 characters)
 
 uint8_t* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* manager, const char* text, uint64_t length, uint32_t flags);   // ASStringManager::CreateConstStringNode
 void Scaleform_GFx_ASString_Append_char(void* result, const char* text, uint64_t length);                        // ASString::Append
@@ -1869,7 +1868,7 @@ ASString MethodInd::GetMethodIndName(const Value& _this) const
     methodInd[0] = _this.value.VUInt32;
     Scaleform_LongFormatter_ctor_ulong(&f, methodInd[0]);
 
-    ASStringNode* pNode = (ASStringNode*)Scaleform_GFx_ASStringManager_CreateConstStringNode(pHeap->pVM->pStringManager, (const char*)str_Function, 9, 0);
+    ASStringNode* pNode = (ASStringNode*)Scaleform_GFx_ASStringManager_CreateConstStringNode(pHeap->pVM->pStringManager, "Function-", 9, 0);
     result.pNode = pNode;
     pNode->RefCount++;
 

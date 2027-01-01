@@ -525,8 +525,6 @@ inline size_t Format(const MsgFormat::Sink& result, const char* fmt, const First
   parsed_format.FinishFormatD();
   return parsed_format.GetStrSize();
 }
-extern const char str_DAPI_AttachMovie_depth_requested_d_for_s[];
-extern const char str_attachMovie_failed_export_name_s_is_not[];
 namespace GFx
 {
 class ASStringManager;
@@ -1661,7 +1659,7 @@ bool Value::ObjectInterface::AttachMovie(void* pdata, Value* pmc, const char* sy
     // Q14: the log state is taken as a plain pointer; the returned reference is released at once.
     LogState* log = root->pMovieImpl->GetLogState();
     if (log)
-      log->Log.LogScriptWarning(str_attachMovie_failed_export_name_s_is_not, symbolName);
+      log->Log.LogScriptWarning("attachMovie() failed - export name \"%s\" is not found.", symbolName);
     vm->HandleException = false;
     return false;
   }
@@ -1687,7 +1685,7 @@ bool Value::ObjectInterface::AttachMovie(void* pdata, Value* pmc, const char* sy
   {
     LogState* log = root->pMovieImpl->GetLogState();
     if (log)
-      log->Log.LogScriptWarning(str_DAPI_AttachMovie_depth_requested_d_for_s, depth, symbolName, childContainer->GetNumChildren());
+      log->Log.LogScriptWarning("DAPI AttachMovie() depth requested (%d) for symbol \"%s\" is too large. Using next highest index (%d) instead.", depth, symbolName, childContainer->GetNumChildren());
   }
   unsigned int index = (depth < 0 || depth > static_cast<int>(childContainer->GetNumChildren())) ? childContainer->GetNumChildren() : static_cast<unsigned int>(depth);
   childContainer->AddChildAt(child->pDispObj.operator->(), index);

@@ -12,7 +12,6 @@ extern const char* pAppININame;
 extern const char* pAppCustomININame;
 extern const char* pAppPrefININame;
 extern char BSUtilities_pPersonalPath[];
-extern const char str_UNKNOWN[];
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 template <class Collection>
@@ -70,6 +69,6 @@ bool Script::RefreshINIFunction(const SCRIPT_PARAMETER* apParameters, const char
         strcat_s(piniPath, sizeof(piniPath), pAppPrefININame);
         INISettingAccess<INIPrefSettingCollection>::GetCollection()->ReadSettingsFromFile(piniPath);
     }
-    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("The in-game settings have been refreshed from the %s file.", pAppININame ? pAppININame : str_UNKNOWN);
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("The in-game settings have been refreshed from the %s file.", pAppININame ? pAppININame : "UNKNOWN");
     return true;
 }

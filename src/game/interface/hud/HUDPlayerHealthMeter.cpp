@@ -125,11 +125,8 @@ struct HUDPlayerHealthMeter
 
 extern "C" {
 extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[]; // allocator functor vftable
-extern const char str_Percent[];          // "Percent"
 extern const unsigned char HUDPlayerHealthMeter_vftable_BSGFxDisplayObject[]; // display object vftable
 extern const unsigned char HUDPlayerHealthMeter_vftable_BSTEventSink[]; // event sink vftable
-extern const char str_RadsBar_mc[];          // "RadsBar_mc"
-extern const char str_HP[];          // "$HP"
 
 ActorValueSingleton* BSTSingletonImplicit_ActorValue_QInstance();
 void BSTValueEventSink_ShowingWideSubtitleEvent_ctor(void*);
@@ -157,7 +154,7 @@ HUDPlayerHealthMeter::HUDPlayerHealthMeter(const GFxValue* arFlashObject, const 
 
     BSGFxShaderFXTarget* radsTarget = &radsBar;
     ScratchValue scratch;
-    GFxValue* radsMember = BSGFxObject_GetMember(&flashObject, &scratch.value, str_RadsBar_mc);
+    GFxValue* radsMember = BSGFxObject_GetMember(&flashObject, &scratch.value, "RadsBar_mc");
     BSGFxShaderFXTarget_ctor_Scaleform_Value(radsTarget, radsMember);
     uint32_t valueType = scratch.value.Type;
     if ((unsigned char)(valueType >> 6) & 1)
@@ -165,10 +162,10 @@ HUDPlayerHealthMeter::HUDPlayerHealthMeter(const GFxValue* arFlashObject, const 
 
     BSTValueEventSink_ShowingWideSubtitleEvent_ctor(showingWideSubtitle);
     BSTValueEventSink_CurrentRadsPercentOfLethal_ctor(radsPercentOfLethal);
-    HUDMeterBase_SetLabel(this, str_HP, false);
+    HUDMeterBase_SetLabel(this, "$HP", false);
 
     eHUDMeterType = 4;
-    BSGFxObject_SetMemberFloat(&this->radsBar.object, str_Percent, 0.0);
+    BSGFxObject_SetMemberFloat(&this->radsBar.object, "Percent", 0.0);
 
     ShaderFXArray* array = &shaderFXObjects;
     uint32_t allocSize = array->allocator.capacity;

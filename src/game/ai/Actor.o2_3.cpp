@@ -505,7 +505,6 @@ namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_CombatPathMovement
 extern "C" {
 extern uint32_t CombatPathMovementMessage_GetClassType_local_static_guard;
 extern uint32_t CombatPathMovementMessage_GetClassType_uiclassType;
-extern const char str_CombatPathMovementMessage[];
 unsigned int __fastcall CombatObjectBase_GenerateClassType(const char* str);
 void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t val, uint32_t seed);
 }
@@ -570,7 +569,7 @@ struct Table {
 bool Table::UnregisterMessageHandler() {
     if ((CombatPathMovementMessage_GetClassType_local_static_guard & 1) == 0) {
         CombatPathMovementMessage_GetClassType_local_static_guard |= 1;
-        CombatPathMovementMessage_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPathMovementMessage);
+        CombatPathMovementMessage_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathMovementMessage");
     }
     uint32_t key = CombatPathMovementMessage_GetClassType_uiclassType;
     uint32_t hash;
@@ -1261,7 +1260,6 @@ bool ActorMovementMessageMap<16>::UnregisterMessageHandler<MovementMessageJump>(
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageNewPath {
 extern "C" {
 extern uint32_t MovementMessageNewPath_GetClassType_icrc;
-extern const char string_2[];
 void __fastcall BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* outHash, const char* str, uint32_t len, uint32_t seed);
 void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t val, uint32_t seed);
 }
@@ -1325,7 +1323,7 @@ struct Table {
 // src: PC_PDB_2019 0x140ddf250
 bool Table::UnregisterMessageHandler() {
     if (MovementMessageNewPath_GetClassType_icrc == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageNewPath_GetClassType_icrc, string_2, BSCRC32::FORCE_CASE_NONE, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageNewPath_GetClassType_icrc, "MovementMessageNewPath", BSCRC32::FORCE_CASE_NONE, 0);
     }
     uint32_t key = MovementMessageNewPath_GetClassType_icrc;
     uint32_t hash;
@@ -1354,7 +1352,6 @@ bool Table::UnregisterMessageHandler() {
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePathComplete {
 extern "C" {
 extern uint32_t MovementMessagePathComplete_GetClassType_icrc;
-extern const char string_4[];
 void __fastcall BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* outHash, const char* str, uint32_t len, uint32_t seed);
 void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t val, uint32_t seed);
 }
@@ -1418,7 +1415,7 @@ struct Table {
 // src: PC_PDB_2019 0x140ddf390
 bool Table::UnregisterMessageHandler() {
     if (MovementMessagePathComplete_GetClassType_icrc == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathComplete_GetClassType_icrc, string_4, BSCRC32::FORCE_CASE_NONE, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathComplete_GetClassType_icrc, "MovementMessagePathComplete", BSCRC32::FORCE_CASE_NONE, 0);
     }
     uint32_t key = MovementMessagePathComplete_GetClassType_icrc;
     uint32_t hash;
@@ -1447,7 +1444,6 @@ bool Table::UnregisterMessageHandler() {
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePathFailed {
 extern "C" {
 extern uint32_t MovementMessagePathFailed_GetClassType_icrc;
-extern const char string_5[];
 void __fastcall BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* outHash, const char* str, uint32_t len, uint32_t seed);
 void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t val, uint32_t seed);
 }
@@ -1511,7 +1507,7 @@ struct Table {
 // src: PC_PDB_2019 0x140ddf4d0
 bool Table::UnregisterMessageHandler() {
     if (MovementMessagePathFailed_GetClassType_icrc == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, string_5, BSCRC32::FORCE_CASE_NONE, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", BSCRC32::FORCE_CASE_NONE, 0);
     }
     uint32_t key = MovementMessagePathFailed_GetClassType_icrc;
     uint32_t hash;
@@ -1760,7 +1756,6 @@ bool ActorMovementMessageMap<16>::UnregisterMessageHandler<MovementMessageSetSta
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageUpdateRequestImmediate {
 extern "C" {
 extern uint32_t MovementMessageUpdateRequestImmediate_GetClassType_icrc;
-extern const char string_3[];
 void __fastcall BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* outHash, const char* str, uint32_t len, uint32_t seed);
 void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t val, uint32_t seed);
 }
@@ -1824,7 +1819,7 @@ struct Table {
 // src: PC_PDB_2019 0x140ddf850
 bool Table::UnregisterMessageHandler() {
     if (MovementMessageUpdateRequestImmediate_GetClassType_icrc == 0) {
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageUpdateRequestImmediate_GetClassType_icrc, string_3, BSCRC32::FORCE_CASE_NONE, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageUpdateRequestImmediate_GetClassType_icrc, "MovementMessageNewPathImmediate", BSCRC32::FORCE_CASE_NONE, 0);
     }
     uint32_t key = MovementMessageUpdateRequestImmediate_GetClassType_icrc;
     uint32_t hash;

@@ -89,7 +89,6 @@ class TESForm;
 extern "C" void* RTDynamicCast(void* obj, void* typeInfo, void* srcTypeInfo, void* targetTypeInfo, int32_t isReference);
 extern "C" void* BGSSkinForm_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
-extern "C" uint8_t str_empty;
 
 extern "C" void* BGSSkinForm_GetFormSkinEditorID(TESForm* apForm)
 {
@@ -102,7 +101,7 @@ extern "C" void* BGSSkinForm_GetFormSkinEditorID(TESForm* apForm)
             return reinterpret_cast<Func>(vtable[0x1D0 / 8])(inner);
         }
     }
-    return &str_empty;
+    return "";
 }
 }   // namespace ns_BGSSkinForm_GetFormSkinEditorID
 

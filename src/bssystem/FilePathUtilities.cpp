@@ -164,7 +164,6 @@ bool FilePathUtilities::SplitExt(const char* apFilePath, BSStaticStringT<260>& a
 }   // namespace ns_FilePathUtilities_SplitExt
 
 // @f4 0x141b459d0  bssystem/FilePathUtilities.cpp:133
-extern char str_empty;
 
 void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* dest, const char* src, int flags);
 
@@ -242,7 +241,7 @@ bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
 
         if (!ok)
         {
-            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(dest, &str_empty, 0);
+            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(dest, "", 0);
             return ok;
         }
     }

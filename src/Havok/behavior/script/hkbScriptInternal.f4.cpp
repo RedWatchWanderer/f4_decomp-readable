@@ -1504,8 +1504,6 @@ HksAllocFn hksi_lua_getallocf(lua_State* L, void** ud);
 HksFile* hksf_fopen(const char* filename, const char* mode, HksAllocFn alloc, void* ud);
 int hksi_luaL_error(lua_State* L, const char* fmt, ...);
 
-extern const char str_w[];      // fopen mode
-extern const char str_havokscriptheap[];      // header text
 
 namespace hks {
 
@@ -1538,13 +1536,13 @@ HeapVisualizer::HeapVisualizer(lua_State* L, const char* filename)
 {
     void* allocatorUD;
     HksAllocFn allocator = hksi_lua_getallocf(L, &allocatorUD);
-    m_file = hksf_fopen(filename, str_w, allocator, allocatorUD);
+    m_file = hksf_fopen(filename, "w", allocator, allocatorUD);
     if (!m_file)
     {
         hksi_luaL_error(m_root, "Error opening %s in HeapVisualizer", filename);
         return;
     }
-    write(str_havokscriptheap);
+    write("<havokscriptheap>\n");
     visit(m_root);
 }
 

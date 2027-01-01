@@ -121,7 +121,6 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t BSPositionData_TagS;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char str_empty[];
 extern uint8_t atexit_BSFixedString_QEmptyString_empty;
 extern void* BSPositionData_vftable[];
 
@@ -177,7 +176,7 @@ void* BSPositionData_CreateObject()
     if ((flags & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 

@@ -190,7 +190,6 @@ extern const float real_40490fdb;          //  3.1415927f
 extern const float real_c0490fdb;          // -3.1415927f
 extern const float real_40c90fdb;          //  6.2831855f
 extern const float real_43340000;          // 180.0f
-extern const char str_reverseDirection[];         // "reverseDirection"
 extern float DEG_TO_RAD_PlayerControls;                // DEG_TO_RAD
 extern float fReverseDirThreshold_G_uValue_str;                // fReverseDirThreshold_G.uValue.f
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;     // BSInputDeviceManager instance
@@ -312,7 +311,7 @@ void PlayerControls::HandleMovementInput()
             if ((S13_PlayerControls & 1) == 0)
             {
                 S13_PlayerControls |= 1;
-                BSFixedString_ctor_char(&strReverseDirAnim, str_reverseDirection);
+                BSFixedString_ctor_char(&strReverseDirAnim, "reverseDirection");
                 atexit(atexit_PlayerControls_HandleMovementInput_strReverseDirAnim);
             }
             ((AnimationHolder*)((char*)(void*)pPlayer_2 + 0x48))->vtable->NotifyAnimationGraphImpl(
@@ -915,8 +914,6 @@ extern BSFixedString BSFixedString_QEmptyString_empty;      // BSFixedString::QE
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;       // init guard of that empty string
 extern BSFixedString UserEvents_QDualAttack_DualAttackStr;      // UserEvents::QDualAttack's "DualAttack" string
 extern unsigned int UserEvents_QDualAttack_local_static_guard;       // init guard of that string
-extern const char str_empty[];       // ""
-extern const char str_DualAttack[];       // "DualAttack"
 extern float fDualCastChordTime_uValue_str;              // fDualCastChordTime
 
 void BSFixedString_ctor_char(BSFixedString* apThis, const char* apString);
@@ -936,7 +933,7 @@ void AttackBlockHandler::CheckForDualAttackInput(const ButtonEvent* apInputEvent
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         BSFixedString_ctor_2(&AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent, &BSFixedString_QEmptyString_empty);
@@ -987,7 +984,7 @@ void AttackBlockHandler::CheckForDualAttackInput(const ButtonEvent* apInputEvent
         if ((UserEvents_QDualAttack_local_static_guard & 1) == 0)
         {
             UserEvents_QDualAttack_local_static_guard |= 1;
-            BSFixedString_ctor_char(&UserEvents_QDualAttack_DualAttackStr, str_DualAttack);
+            BSFixedString_ctor_char(&UserEvents_QDualAttack_DualAttackStr, "DualAttack");
             atexit(atexit_UserEvents_QDualAttack_DualAttackStr);
         }
         BSFixedString_operator_assign(&arOutInputEvent.strUserEvent, &UserEvents_QDualAttack_DualAttackStr);
@@ -1633,8 +1630,6 @@ extern void* UserEvents_QPrimaryAttack_PrimaryAttackStr;
 extern uint8_t atexit_UserEvents_QSprint_SprintStr;
 extern uint8_t atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr;
 extern void* pPlayer_2;
-extern char str_Sprint[];
-extern char str_PrimaryAttack[];
 void BSFixedString_ctor_char(void* str, const char* value);
 void atexit_atonexit(void* registry);
 void PlayerCharacter_ModGrabUserRotation(void* target, uint8_t index, float value);
@@ -1645,7 +1640,7 @@ void GrabRotationHandler_HandleEvent(GrabRotationHandler* source, ButtonEvent* a
     if ((UserEvents_QSprint_local_static_guard & 1) == 0)
     {
         UserEvents_QSprint_local_static_guard |= 1;
-        BSFixedString_ctor_char(&UserEvents_QSprint_SprintStr, str_Sprint);
+        BSFixedString_ctor_char(&UserEvents_QSprint_SprintStr, "Sprint");
         atexit_atonexit(&atexit_UserEvents_QSprint_SprintStr);
     }
 
@@ -1660,7 +1655,7 @@ void GrabRotationHandler_HandleEvent(GrabRotationHandler* source, ButtonEvent* a
         if ((UserEvents_QPrimaryAttack_local_static_guard & 1) == 0)
         {
             UserEvents_QPrimaryAttack_local_static_guard |= 1;
-            BSFixedString_ctor_char(&UserEvents_QPrimaryAttack_PrimaryAttackStr, str_PrimaryAttack);
+            BSFixedString_ctor_char(&UserEvents_QPrimaryAttack_PrimaryAttackStr, "PrimaryAttack");
             atexit_atonexit(&atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr);
         }
 
@@ -2055,7 +2050,6 @@ void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
 namespace ns_MovementHandler_HandleEvent_ButtonEvent {
 extern "C" unsigned int UserEvents_QForward_local_static_guard;
 extern "C" char UserEvents_QForward_ForwardStr;
-extern "C" const char str_Forward[];
 extern "C" void BSFixedString_ctor_char(void* str, const char* text);
 extern "C" void atexit_atonexit(void (*fn)());
 extern "C" void atexit_UserEvents_QForward_ForwardStr();
@@ -2106,7 +2100,7 @@ void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const Button
 	if ((guard & 1) == 0)
 	{
 		UserEvents_QForward_local_static_guard = guard | 1;
-		BSFixedString_ctor_char(&UserEvents_QForward_ForwardStr, str_Forward);
+		BSFixedString_ctor_char(&UserEvents_QForward_ForwardStr, "Forward");
 		atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
 	}
 
@@ -2953,7 +2947,6 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern Type* pPlayer_2;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
-extern char str_Activation_Handler_Disable[];
 void PlayerControls_DoAction(unsigned __int64, unsigned int, unsigned int);
 Result1* ViewCasterBase_QActivatePickRef(unsigned __int64, void*);
 void BSInputEnableManager_AllocateNewLayer(unsigned __int64, void*, void*);
@@ -2975,7 +2968,7 @@ void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 	apArg1->eHandled = InputEvent::HR_HANDLED_STOP;
 	if (!spInputLayer)
 	{
-	BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, str_Activation_Handler_Disable);
+	BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, "Activation Handler Disable");
 	BSInputEnableLayer* p282 = spInputLayer;
 	if (p282)
 	{

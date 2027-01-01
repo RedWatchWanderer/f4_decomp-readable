@@ -1633,8 +1633,6 @@ extern void (*hknpStaticCompoundShapeInternalsTypeInfo_m_finishLoadedObjectFunct
 extern void (*hknpStaticCompoundShapeInternalsTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpStaticCompoundShapeInternalsTypeInfo_m_vtable;
 extern unsigned __int64 hknpStaticCompoundShapeInternalsTypeInfo_m_size;
-extern char str_hknpStaticCompoundShapeInternals[];
-extern char str_hknpStaticCompoundShapeInternals_2[];
 void* getVtablehknpStaticCompoundShapeInternals();
 void finishLoadedObjecthknpStaticCompoundShapeInternals();
 void cleanupLoadedObjecthknpStaticCompoundShapeInternals();
@@ -1642,8 +1640,8 @@ void cleanupLoadedObjecthknpStaticCompoundShapeInternals();
 void init_hknpStaticCompoundShapeInternalsTypeInfo()
 {
 	void* pResult = getVtablehknpStaticCompoundShapeInternals();
-	hknpStaticCompoundShapeInternalsTypeInfo = str_hknpStaticCompoundShapeInternals;
-	hknpStaticCompoundShapeInternalsTypeInfo_m_scopedName = str_hknpStaticCompoundShapeInternals_2;
+	hknpStaticCompoundShapeInternalsTypeInfo = "hknpStaticCompoundShapeInternals";
+	hknpStaticCompoundShapeInternalsTypeInfo_m_scopedName = "!hknpStaticCompoundShapeInternals";
 	hknpStaticCompoundShapeInternalsTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpStaticCompoundShapeInternals;
 	hknpStaticCompoundShapeInternalsTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpStaticCompoundShapeInternals;
 	hknpStaticCompoundShapeInternalsTypeInfo_m_vtable = pResult;

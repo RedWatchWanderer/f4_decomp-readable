@@ -1540,7 +1540,6 @@ struct ObjectReference
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern ScriptLogger* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_Actor_Value_s_cannot_be_modified_in_scri[];
 void ConsoleLog_PrintLine(ScriptLogger* logger, const char* format, ...);
 bool Script_ParseParameters(const ScriptParameters* parameters, const uint8_t* bytecode, uint32_t* offset,
                    ObjectReference* subject, ObjectReference* caller, Script* script, ScriptState* state, ...);
@@ -1566,7 +1565,7 @@ bool Script_ModActorValueFunction(const ScriptParameters* apParameters, const ui
         if (Script_m_bSystemOutput)
         {
             ScriptLogger* logger = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            ConsoleLog_PrintLine(logger, str_Actor_Value_s_cannot_be_modified_in_scri, pinfo->GetName());
+            ConsoleLog_PrintLine(logger, "Actor Value '%s' cannot be modified in scripts or the console.", pinfo->GetName());
         }
     }
     return true;
@@ -6596,7 +6595,6 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 
-extern char str_empty[];
 extern void* pSaveLoadManager;
 
 bool Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, char*);
@@ -6606,7 +6604,7 @@ bool Script_CopySaveGames(void* apParameters, void* apCompiledParams, void* apRe
 {
     char parg[512];
     char* dst = parg;
-    const char* src = str_empty;
+    const char* src = "";
     char c;
     do
     {
@@ -8019,7 +8017,6 @@ public:
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // "SetStage ignored - please start the game or go into a cell first"
-extern const char str_SetStage_ignored_please_start_the_game_o[];
 
 // set once a game is running (a save loaded or a cell entered)
 extern bool Main_bGameSystemsShouldUpdate;
@@ -8181,7 +8178,7 @@ bool Script::SetStageFunction(const SCRIPT_PARAMETER* apParameters, const char* 
         {
             pquest = 0;
             if (Script_m_bSystemOutput)
-                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_SetStage_ignored_please_start_the_game_o);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("SetStage ignored - please start the game or go into a cell first");
         }
         if (pquest)
             BSTSingletonSDMBase_pinstanceS_GameVM->SetQuestStage(pquest, (uint16_t)stageIndex, BSTSmartPointer<REFREventCallbacks::IEventCallback>(), BSTThreadScrapFunction<void(BSFixedString&)>(SetStageLambda()));
@@ -13520,10 +13517,6 @@ extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;     
 extern PlayerCharacter* pPlayer_2;            // the player
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                 // the console log
 extern __declspec(thread) bool Script_m_bSystemOutput;     // the thread's script runs from the console
-extern const char str_NONE[];                // "NONE"
-extern const char str_Left[];                // "Left"
-extern const char str_Right[];                // "Right"
-extern const char str_s_s_Spell_set_to_s[];                // "%s %s Spell set to %s"
 
 // src: PC_PDB_2019 (Script)
 class Script
@@ -13560,12 +13553,12 @@ bool Script::EquipSpellFunction(const SCRIPT_PARAMETER* apParameters, const char
                 {
                     const char* pSpellName;
                     if (!pSpell)
-                        pSpellName = str_NONE;
+                        pSpellName = "NONE";
                     else
                         pSpellName = pSpell->GetFullName();
                     ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    const char* pHand = iwhichHand == MagicSystem::CASTING_SOURCE_LEFT_HAND ? str_Left : str_Right;
-                    pLog->PrintLine(str_s_s_Spell_set_to_s, pactor->GetBaseFullName(), pHand, pSpellName);
+                    const char* pHand = iwhichHand == MagicSystem::CASTING_SOURCE_LEFT_HAND ? "Left" : "Right";
+                    pLog->PrintLine("%s %s Spell set to %s", pactor->GetBaseFullName(), pHand, pSpellName);
                 }
             }
         }

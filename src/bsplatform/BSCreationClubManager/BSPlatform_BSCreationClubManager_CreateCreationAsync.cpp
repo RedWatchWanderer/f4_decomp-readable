@@ -9,7 +9,6 @@
 #include <functional>
 #include <new>
 
-extern const char str_bnet_Ugc_Create[];
 
 struct CreationString {
   char *text;
@@ -262,7 +261,7 @@ uint64_t BSCreationClubManager::CreateCreationAsync(const BSCreation &arCreation
       typedef BSAsyncRequest<Completion> Request;
       Request *request = new Request(asyncProxy, std::move(aCallback));
       BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uirequestId, request);
-      BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Ugc_Create);
+      BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, "bnet::Ugc::Create");
     }
   }
   return uirequestId;

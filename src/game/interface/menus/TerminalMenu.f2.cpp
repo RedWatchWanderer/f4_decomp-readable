@@ -120,7 +120,6 @@ namespace ns_TerminalMenuUtils_IsCloseMenuButtonEvent {
 extern int32_t UserEvents_QCancel_local_static_guard;
 extern void* UserEvents_QCancel_CancelStr;
 extern uint8_t atexit_UserEvents_QCancel_CancelStr;
-extern char str_Cancel;
 extern float fTerminalHoldButtonClose_uValue_str;
 
 void BSFixedString_ctor_char(void* target, const char* text);
@@ -145,7 +144,7 @@ bool TerminalMenuUtils_IsCloseMenuButtonEvent(const ButtonEvent& arEvent)
     if ((UserEvents_QCancel_local_static_guard & 1) == 0)
     {
         UserEvents_QCancel_local_static_guard |= 1;
-        BSFixedString_ctor_char(&UserEvents_QCancel_CancelStr, &str_Cancel);
+        BSFixedString_ctor_char(&UserEvents_QCancel_CancelStr, "Cancel");
         atexit_atonexit(&atexit_UserEvents_QCancel_CancelStr);
     }
 

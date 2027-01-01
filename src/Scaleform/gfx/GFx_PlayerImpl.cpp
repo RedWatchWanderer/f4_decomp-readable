@@ -1249,7 +1249,6 @@ extern "C" NodeData* Scaleform_Render_TreeRoot_NodeData_ctor_GFx_PlayerImpl_2(No
 namespace ns_Scaleform_GFx_MovieImpl_ReturnValueHolder_ctor {
 extern "C" void* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* self, const char* name, uint32_t a, uint32_t b);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void* self);
-extern "C" char str_empty;
 
 struct ReturnValueHolder {
     void* CharBuffer;
@@ -1271,7 +1270,7 @@ extern "C" ReturnValueHolder* Scaleform_GFx_MovieImpl_ReturnValueHolder_ctor(Ret
 {
     self->CharBuffer = nullptr;
     self->CharBufferSize = 0;
-    void* rax = Scaleform_GFx_ASStringManager_CreateConstStringNode(pmgr, &str_empty, 0, 0);
+    void* rax = Scaleform_GFx_ASStringManager_CreateConstStringNode(pmgr, "", 0, 0);
     RefCounted* rc = static_cast<RefCounted*>(rax);
     ++rc->refCount;
     self->StringArray_Data_Data = nullptr;
@@ -11218,7 +11217,6 @@ struct MovieImpl {
     void* unk50;
 };
 
-extern "C" const char str_MovieImpl_GotoLabeledFrame_s_unknown_lab[];
 
 extern "C" void Scaleform_GFx_StateBag_GetLogState(void* labelMap, ErrorContext** result);
 extern "C" void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptError(void* logger, const char* format, const char* label);
@@ -11242,7 +11240,7 @@ bool Scaleform_GFx_MovieImpl_GotoLabeledFrame(MovieImpl* movie, const char* labe
     ErrorContext* log;
     Scaleform_GFx_StateBag_GetLogState(movie->unk10, &log);
     if (log) {
-        Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptError(&log->unk18, str_MovieImpl_GotoLabeledFrame_s_unknown_lab, label);
+        Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptError(&log->unk18, "MovieImpl::GotoLabeledFrame('%s') unknown label", label);
         if (log)
             Scaleform_RefCountImpl_Release(log);
     }

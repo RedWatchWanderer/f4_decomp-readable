@@ -107,7 +107,6 @@ struct ProfilerEntry
 };
 
 extern DWORD hkMonitorStream_m_instance;
-extern const char str_Et[];
 
 // src: symbol map 0x141f7b310
 void solveBendStiffnessBatch(int, hkVector4f*, const hclSimClothData::ParticleData*, const void*, const hkSimdFloat32&);
@@ -158,7 +157,7 @@ void hclBendStiffnessConstraintSet::apply(hclSimClothInstance* simClothInstance,
 		if (context->current < context->end)
 		{
 			ProfilerEntry* entry = reinterpret_cast<ProfilerEntry*>(context->current);
-			entry->name = str_Et;
+			entry->name = "Et";
 			entry->time = static_cast<unsigned int>(__rdtsc());
 			context->current = reinterpret_cast<char*>(entry + 1);
 		}

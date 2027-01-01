@@ -75,8 +75,6 @@ extern void (*hknpCompressedHeightFieldShapeTypeInfo_m_finishLoadedObjectFunctio
 extern void (*hknpCompressedHeightFieldShapeTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpCompressedHeightFieldShapeTypeInfo_m_vtable;
 extern unsigned __int64 hknpCompressedHeightFieldShapeTypeInfo_m_size;
-extern char str_hknpCompressedHeightFieldShape[];
-extern char str_hknpCompressedHeightFieldShape_2[];
 void* getVtablehknpCompressedHeightFieldShape();
 void finishLoadedObjecthknpCompressedHeightFieldShape();
 void cleanupLoadedObjecthknpCompressedHeightFieldShape();
@@ -84,8 +82,8 @@ void cleanupLoadedObjecthknpCompressedHeightFieldShape();
 void init_hknpCompressedHeightFieldShapeTypeInfo()
 {
 	void* pResult = getVtablehknpCompressedHeightFieldShape();
-	hknpCompressedHeightFieldShapeTypeInfo = str_hknpCompressedHeightFieldShape;
-	hknpCompressedHeightFieldShapeTypeInfo_m_scopedName = str_hknpCompressedHeightFieldShape_2;
+	hknpCompressedHeightFieldShapeTypeInfo = "hknpCompressedHeightFieldShape";
+	hknpCompressedHeightFieldShapeTypeInfo_m_scopedName = "!hknpCompressedHeightFieldShape";
 	hknpCompressedHeightFieldShapeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpCompressedHeightFieldShape;
 	hknpCompressedHeightFieldShapeTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpCompressedHeightFieldShape;
 	hknpCompressedHeightFieldShapeTypeInfo_m_vtable = pResult;

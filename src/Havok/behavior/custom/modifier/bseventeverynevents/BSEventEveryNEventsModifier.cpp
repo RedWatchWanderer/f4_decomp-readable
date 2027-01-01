@@ -254,38 +254,33 @@ struct Object
 	unsigned char u79;
 };
 
-extern char str_m_numberOfEventsBeforeSend_has_to_be_gre[];
-extern char str_m_minimumNumberOfEventsBeforeSend_has_to[];
-extern char str_m_minimumNumberOfEventsBeforeSend_has_to_2[];
-extern char str_Event_to_check_for_has_to_be_valid[];
-extern char str_Event_to_send_has_to_be_valid[];
 void hkStringPtr_operator_assign_char(unsigned __int64, void*);
 
 unsigned char BSEventEveryNEventsModifier_isValid(Object* apThis, void*, unsigned __int64 auiArg2)
 {
 	if ((signed char)((unsigned char)apThis->u78) <= 0)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, str_m_numberOfEventsBeforeSend_has_to_be_gre);
+	hkStringPtr_operator_assign_char(auiArg2, "m_numberOfEventsBeforeSend has to be greater than zero.");
 	return 0;
 	}
 	if ((signed char)((unsigned char)apThis->u79) <= 0)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, str_m_minimumNumberOfEventsBeforeSend_has_to);
+	hkStringPtr_operator_assign_char(auiArg2, "m_minimumNumberOfEventsBeforeSend has to be greater than zero.");
 	return 0;
 	}
 	if ((signed char)((unsigned char)apThis->u79) > (signed char)((unsigned char)apThis->u78))
 	{
-	hkStringPtr_operator_assign_char(auiArg2, str_m_minimumNumberOfEventsBeforeSend_has_to_2);
+	hkStringPtr_operator_assign_char(auiArg2, "m_minimumNumberOfEventsBeforeSend has to be less than or equal to m_numberOfEventsBeforeSend.");
 	return 0;
 	}
 	if (apThis->u58 == 0xffffffff)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, str_Event_to_check_for_has_to_be_valid);
+	hkStringPtr_operator_assign_char(auiArg2, "Event to check for has to be valid.");
 	return 0;
 	}
 	if (apThis->u68 == 0xffffffff)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, str_Event_to_send_has_to_be_valid);
+	hkStringPtr_operator_assign_char(auiArg2, "Event to send has to be valid.");
 	return 0;
 	}
 	return 1;

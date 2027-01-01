@@ -778,7 +778,6 @@ protected:
 
 void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(BSGFxShaderFXTarget_ctor_Scaleform_Value_*, unsigned, float);
 
-extern const char str_BracketContainer_mc[], str_CaravanList_mc[], str_ConfirmMessage_tf[], str_Header_tf[];
 
 namespace Workshop_CaravanMenu {
 class FXWorkshopCaravanMenu : public BSGFxShaderFXTarget_ctor_Scaleform_Value_ { // src: named vtables
@@ -796,10 +795,10 @@ private:
 
 FXWorkshopCaravanMenu::FXWorkshopCaravanMenu(const GFxValue& arMenuObj)
     : BSGFxShaderFXTarget_ctor_Scaleform_Value_(arMenuObj),
-      firstDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_BracketContainer_mc)),
-      secondDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_CaravanList_mc)),
-      thirdDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_ConfirmMessage_tf)),
-      fourthDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_Header_tf)) {
+      firstDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "BracketContainer_mc")),
+      secondDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "CaravanList_mc")),
+      thirdDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "ConfirmMessage_tf")),
+      fourthDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Header_tf")) {
     BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(&firstDisplay, GAMEPLAY_HUD_COLOR, 1.0f);
     children.Add(&firstDisplay);
     children.Add(&secondDisplay);
@@ -822,7 +821,6 @@ class DynamicMemoryManagementPol
 {
 };
 
-extern const char str_empty[];   // the empty string
 
 template <class T, int N, template <class, int> class P>
 class BSStringT : public P<T, N>
@@ -831,7 +829,7 @@ public:
 	BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 
 	bool Set(const char* apString, uint64_t auiLength);
-	const char* c_str() const { return pString ? pString : str_empty; }
+	const char* c_str() const { return pString ? pString : ""; }
 	BSStringT& operator=(const BSStringT& arOther)
 	{
 		Set(arOther.c_str(), 0);
@@ -1069,7 +1067,6 @@ class BSPointerHandle : public H
 {
 };
 
-extern const char str_empty[];   // ""
 
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager buffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager init fence
@@ -1104,7 +1101,7 @@ public:
 		}
 	}
 	bool Set(const char* apString, unsigned __int64 auiLength);
-	const char* c_str() const { return pString ? pString : str_empty; }
+	const char* c_str() const { return pString ? pString : ""; }
 	BSStringT& operator=(const BSStringT& arOther) { Set(arOther.c_str(), 0); return *this; }
 	BSStringT& operator=(const char* apString) { Set(apString, 0); return *this; }
 
@@ -1187,7 +1184,7 @@ namespace nsWS_Caravan
 		}
 		void Clear()
 		{
-			strConfirmMessage = str_empty;
+			strConfirmMessage = "";
 			spVM.Release();
 			uiScriptStackID = 0;
 			pHighlightLoc = 0;

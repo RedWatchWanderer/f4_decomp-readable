@@ -682,7 +682,6 @@ struct GlobalRef
 };
 extern GlobalRef TerminalMenuUtils_spTerminalRef;
 extern DataHolder* pPlayer_2;
-extern const char str_empty[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -745,7 +744,7 @@ void TerminalMenu::SetWelcomeText() // src: PC_PDB_2019 0x140bc95b0
     AutoScrapBuffer buffer;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, (uint64_t)(uint32_t)v + 1, 8);
 
-    const char* fallbackString = str_empty;
+    const char* fallbackString = "";
     const char* string = fallbackString;
     if (strwelcomeText.pString != nullptr)
         string = strwelcomeText.pString;
@@ -834,8 +833,6 @@ struct TerminalReference {
 };
 extern TerminalReference TerminalMenuUtils_spTerminalRef;
 extern TESObjectREFR* pPlayer_2;
-extern const char str_empty[];
-extern const char str_disableInput[]; // disableInput
 extern ExtraTextDisplayData* ExtraDataList_GetTextData(const ExtraDataList*);
 template<class Char, int Limit, class Policy>
 class BSStringT {
@@ -843,7 +840,7 @@ public:
     Char* pString;
     unsigned short sLen, sMaxLen;
     bool Set(const Char*, size_t);
-    const Char* c_str() const { return pString ? pString : str_empty; }
+    const Char* c_str() const { return pString ? pString : ""; }
     unsigned int length() const { return sLen == 0xffff ? static_cast<unsigned int>(strlen(pString)) : sLen; }
 };
 typedef BSStringT<char,-1,DynamicMemoryManagementPol> DisplayString;
@@ -923,7 +920,7 @@ display:
     value.pObjectInterface = 0;
     value.Type = 2;
     value.mValue.boolean = true;
-    element.pObjectInterface->SetMember(element.mValue.object, str_disableInput, value, (element.Type & 0x8f) == 10);
+    element.pObjectInterface->SetMember(element.mValue.object, "disableInput", value, (element.Type & 0x8f) == 10);
     if (value.IsManagedValue())
         value.pObjectInterface->ObjectRelease(&value, value.mValue.object);
     SetDisplayText(strdisplayText.c_str());
@@ -957,8 +954,6 @@ struct TerminalMenu {
     void SetResponseText(const char* apText, uint32_t auiHowLongMS);
 };
 
-extern char str_empty;
-extern char str_responseText;
 extern uint64_t appTimer_uiLastTime;
 
 void UIUtils_CreateManagedString(void* apMovie, Value* apValue, const char* apText);
@@ -967,14 +962,14 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* apObjectInterface, 
 
 void TerminalMenu::SetResponseText(const char* apText, uint32_t auiHowLongMS)
 {
-    const char* text = (apText != 0) ? apText : &str_empty;
+    const char* text = (apText != 0) ? apText : "";
 
     Value value;
     value.pObjectInterface = 0;
     value.Type = 0;
     UIUtils_CreateManagedString(pUIMovie, &value, text);
 
-    Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj.pObjectInterface, MenuObj.mValue, &str_responseText, &value, (MenuObj.Type & 0x8F) == 0xA);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj.pObjectInterface, MenuObj.mValue, "responseText", &value, (MenuObj.Type & 0x8F) == 0xA);
     if ((uint8_t)(value.Type >> 6) & 1)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.mValue);
 
@@ -1288,7 +1283,6 @@ inline ButtonArray::~ButtonArray() throw() { BSTArray_dtor_BSStringT_char_1_Dyna
 
 class IMessageBoxCallback;
 extern void MessageMenuManager_Create_VariableButtons(MessageMenuManager* self, const char* apHeaderText, const char* apBodyText, IMessageBoxCallback* apCallback, int aWarningContext, const ButtonArray& arButtonNamesA, bool abModal, bool aEnsureUnique) throw();
-extern const char str_empty[];
 
 class __declspec(novtable) IMessageBoxCallback
 {
@@ -1411,7 +1405,7 @@ bool TerminalMenu::OnHolotapeActivate()
     if (!ButtonA.base.size)
         SendHUDMessage::ShowHUDMessage(sTerminalNoHolotapes_uValue_str, 0, true, true);
     else
-        MessageMenuManager_Create_VariableButtons(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, sTerminalChooseHolotape_uValue_str, pholotapeSelectionPostProcessor, WARN_INGAME_MESSAGE, ButtonA, false, false);
+        MessageMenuManager_Create_VariableButtons(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", sTerminalChooseHolotape_uValue_str, pholotapeSelectionPostProcessor, WARN_INGAME_MESSAGE, ButtonA, false, false);
     return true;
 }
 }   // namespace ns_TerminalMenu_OnHolotapeActivate
@@ -1646,7 +1640,6 @@ uint32_t TerminalMenuUtils_GetPasswordLength()
 // @f4 0x140bcb740  game/interface/menus/TerminalMenu.cpp:290
 namespace ns_TerminalMenuUtils_GetLoginScreenText {
 extern char TerminalMenuUtils_pcLoginScreenTextA[0x104];
-extern char str_s_s_8[];
 extern char* sTerminalPasswordRequired_uValue_str;
 extern char* sTerminalLogin_uValue_str;
 extern unsigned __int64 uipwdpos;
@@ -1695,7 +1688,7 @@ char const* TerminalMenuUtils::GetLoginScreenText()
 {
     char* text = TerminalMenuUtils_pcLoginScreenTextA;
     if (!TerminalMenuUtils_pcLoginScreenTextA[0]) {
-        BSsprintf(text, 0x104, str_s_s_8, sTerminalLogin_uValue_str, sTerminalPasswordRequired_uValue_str);
+        BSsprintf(text, 0x104, "> %s\n\n%s\n\n> *", sTerminalLogin_uValue_str, sTerminalPasswordRequired_uValue_str);
         _strupr_s(text, 0x104);
         uipwdpos = strlen(text) - 1;
     }
@@ -7203,13 +7196,12 @@ uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QSize(UnkObj
 
 // @f4 0x140bd2e90  bscore/bsstring.h:698
 namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QString {
-extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSStringT_char_21_FixedLengthMemoryManagementPol_QString(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    char* value2 = value1 != 0 ? value1 : str_empty;
+    char* value2 = value1 != 0 ? value1 : "";
     return value2;
 }
 }   // namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QString

@@ -242,8 +242,6 @@ struct Object9
 };
 
 extern int hkMonitorStream_m_instance;
-extern unsigned char str_TthkbRagdollSceneModifier_modify[];
-extern unsigned char str_Et[];
 extern void* imp_TlsGetValue[];
 void* hkbRagdollDriver_driveToPose(void*, float, void*, void*);
 void* hkbRagdollDriver_postPhysics(void*, void*, float, void*);
@@ -254,7 +252,7 @@ void hkbRagdollSceneModifier_modify(hkbRagdollSceneModifier* apArg1, hkbSceneCha
     if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
-        result->m8->m0 = str_TthkbRagdollSceneModifier_modify;
+        result->m8->m0 = "TthkbRagdollSceneModifier::modify";
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
@@ -303,7 +301,7 @@ void hkbRagdollSceneModifier_modify(hkbRagdollSceneModifier* apArg1, hkbSceneCha
     if (result->m8 < result->m18)
     {
         Object2* value15 = result->m8;
-        result->m8->m0 = str_Et;
+        result->m8->m0 = "Et";
         value15->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value15->m10;
     }
@@ -399,7 +397,6 @@ struct Object9
 };
 
 extern int hkMonitorStream_m_instance;
-extern unsigned char str_Et[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(int);
 
 void hkbCharacterControllerDriver_drive(void*, float, void*, void*);
@@ -470,7 +467,7 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
     if (tls->m8 < tls->m18)
     {
         entry = tls->m8;
-        (&entry->m0)[0] = str_Et;
+        (&entry->m0)[0] = "Et";
         (&entry->m8)[0] = (int)__rdtsc();
         tls->m8 = (Object2*)((uint8_t*)entry + 0x10);
     }
@@ -717,7 +714,6 @@ struct MonitorStream {
 };
 
 extern uint32_t hkMonitorStream_m_instance;
-extern const char str_Et[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 class hkbContext;
@@ -792,7 +788,7 @@ void hkbHandIkFixupSceneModifier::modify(hkbSceneCharacters& sceneCharacters, fl
         if (driver)
             driver->doHandIk(*info->m_context, *info->m_output, *(const hkbCharacterOutputMap*)&sceneCharacters, timestep, true);
     }
-    stream->Record(str_Et);
+    stream->Record("Et");
 }
 }   // namespace ns_hkbHandIkFixupSceneModifier_modify
 

@@ -464,7 +464,6 @@ uint64_t BSModifyOnceModifier_cloneNode(uint64_t self, uint64_t arRootBehavior)
 
 // @f4 0x141f6f7c0  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.cpp:141
 extern "C" void hkStringPtr_operator_assign_char(void* self, const char* message);
-extern "C" const char str_Need_to_provide_a_activate_or_deactivate[];
 
 struct BSModifyOnceModifier_isValid_Struct {
     uint8_t unk00[0x60];
@@ -476,7 +475,7 @@ struct BSModifyOnceModifier_isValid_Struct {
 extern "C" bool BSModifyOnceModifier_isValid(BSModifyOnceModifier_isValid_Struct* self, void* unused, void* logTarget)
 {
     if (self->activateModifier == nullptr && self->deactivateModifier == nullptr) {
-        hkStringPtr_operator_assign_char(logTarget, str_Need_to_provide_a_activate_or_deactivate);
+        hkStringPtr_operator_assign_char(logTarget, "Need to provide a activate or deactivate modifier");
     }
     if (self->activateModifier == nullptr && self->deactivateModifier == nullptr) {
         return false;

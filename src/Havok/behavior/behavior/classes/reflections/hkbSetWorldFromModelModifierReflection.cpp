@@ -78,8 +78,6 @@ extern void (*hkbSetWorldFromModelModifierTypeInfo_m_finishLoadedObjectFunction)
 extern void (*hkbSetWorldFromModelModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbSetWorldFromModelModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbSetWorldFromModelModifierTypeInfo_m_size;
-extern char str_hkbSetWorldFromModelModifier[];
-extern char str_hkbSetWorldFromModelModifier_2[];
 void* getVtablehkbSetWorldFromModelModifier();
 void finishLoadedObjecthkbSetWorldFromModelModifier();
 void cleanupLoadedObjecthkbSetWorldFromModelModifier();
@@ -87,8 +85,8 @@ void cleanupLoadedObjecthkbSetWorldFromModelModifier();
 void init_hkbSetWorldFromModelModifierTypeInfo()
 {
 	void* pResult = getVtablehkbSetWorldFromModelModifier();
-	hkbSetWorldFromModelModifierTypeInfo = str_hkbSetWorldFromModelModifier;
-	hkbSetWorldFromModelModifierTypeInfo_m_scopedName = str_hkbSetWorldFromModelModifier_2;
+	hkbSetWorldFromModelModifierTypeInfo = "hkbSetWorldFromModelModifier";
+	hkbSetWorldFromModelModifierTypeInfo_m_scopedName = "!hkbSetWorldFromModelModifier";
 	hkbSetWorldFromModelModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSetWorldFromModelModifier;
 	hkbSetWorldFromModelModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSetWorldFromModelModifier;
 	hkbSetWorldFromModelModifierTypeInfo_m_vtable = pResult;

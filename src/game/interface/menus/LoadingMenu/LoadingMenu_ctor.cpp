@@ -141,7 +141,6 @@ extern void DrawWorld_SetDoTiledLighting(bool);
 extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(Value::ObjectInterface*, void*, Value*, const char*, const Value*, size_t, bool);
 // Each button lookup passes the input device as a 32-bit value.
 extern bool ControlMap_GetButtonNameFromUserEvent(ControlMap*, const BSFixedString&, int, unsigned, BSFixedStringCS&);
-extern const char str_root1_FilterHolder_mc_Menu_mc[], str_LoadingMenu[];
 extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight;
 extern const NiMatrix3 NiMatrix3_IDENTITY;
@@ -283,7 +282,7 @@ LoadingMenu::LoadingMenu(const UIMessage&)
     menuFlags |= 0x8a81;
     inputContext = 3;
     depthPriority = 14;
-    if (BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, str_LoadingMenu, str_root1_FilterHolder_mc_Menu_mc, static_cast<Movie::ScaleModeType>(1), 0.0f)) {
+    if (BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, "LoadingMenu", "root1.FilterHolder_mc.Menu_mc", static_cast<Movie::ScaleModeType>(1), 0.0f)) {
         if (fabsf(1.6f - float(BSGraphics_gState_uiBackBufferWidth) / float(BSGraphics_gState_uiBackBufferHeight)) <= 0.0001f) {
             ScopedValue blackBackground;
             if (Scaleform_GFx_Value_ObjectInterface_GetMember(menuObj.pObjectInterface, menuObj.mValue.pData, "BlackRect_mc", &blackBackground, displayObject(menuObj))) {

@@ -519,8 +519,6 @@ void SendInventoryUpdateMessage(const BSPointerHandle<TESObjectREFR, BSUntypedPo
 }
 
 
-extern const char str_empty[];
-extern const char str_failed_to_find_in_believed_container_s_0[];
 // The null reference handle.  src: PC_PDB_2019 (static member)
 extern const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
@@ -565,7 +563,7 @@ void GameScript_AddRefItem(TESObjectREFR* apTarget, TESObjectREFR* apItem, bool 
                     if (spcurrContainer && apItem->IsDeleted())
                     {
                         BSStringT<char, 1024, FixedLengthMemoryManagementPol> serror;
-                        serror.SPrintF(str_failed_to_find_in_believed_container_s_0, spcurrContainer->GetFormEditorID(), spcurrContainer->GetFormID());
+                        serror.SPrintF("failed to find in believed container '%s' (%08X).", spcurrContainer->GetFormEditorID(), spcurrContainer->GetFormID());
                         GameScript::LogFormError(apItem, serror.c_str(), apVM, auiStackID, BSScript::ErrorLogger::kWarning);
                         apItem->spExtraList->SetContainerReferenceHandle(BSUntypedPointerHandle_21_5_hNull);
                         apItem->SetDelete(false);
@@ -5672,7 +5670,6 @@ namespace BSScript
     };
 }
 
-extern const char str_Cannot_add_a_None_keyword_to_a_reference[];   // "Cannot add a None keyword to a reference"
 extern const void* GameScript_UniqueIDCompareFunctor_vftable_2;   // vtable of GameScript::(anonymous)::UniqueIDCompareFunctor
 extern const void* GameScript_WriteStackWrapper_vftable;   // vtable of GameScript::(anonymous)::WriteStackWrapper
 extern const void* std_Func_impl_vftable_lambda_ad0c2d3e;   // _Func_impl vtable of the AddKeyword lambda
@@ -5816,7 +5813,7 @@ namespace GameScript
             }
             else
             {
-                apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_add_a_None_keyword_to_a_reference), auiStackID, BSScript::kError);
+                apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot add a None keyword to a reference"), auiStackID, BSScript::kError);
             }
         }
     }
@@ -7290,7 +7287,6 @@ void GameScript_RemoveFadeStatus(unsigned int auiFormID);
 extern BSScript::Variable BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
-extern const char str_cannot_enable_an_object_with_an_enable_s[];   // "cannot enable an object with an enable state parent" (literal not in the shared symbol map)
 
 namespace GameScript {
 namespace {
@@ -7308,7 +7304,7 @@ bool EnableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IVi
         }
         else if (apSelf->GetEnableStateParent())
         {
-            LogFormError(apSelf, str_cannot_enable_an_object_with_an_enable_s, apVM, auiStackID, BSScript::ErrorLogger::kError);
+            LogFormError(apSelf, "cannot enable an object with an enable state parent", apVM, auiStackID, BSScript::ErrorLogger::kError);
         }
         else if (apSelf->IsDeleted())
         {
@@ -7721,7 +7717,6 @@ struct BoundObjectListCollector
 void BGSListForm_ForEachInList_lambda_f0f57a00(BGSListForm* apList, BoundObjectListCollector& arVisitor);
 
 extern TES* tes_2;
-extern const char str_None_or_invalid_form_passed_in_to_FindAl[];
 
 namespace GameScript
 {
@@ -7756,7 +7751,7 @@ BSScript::ArrayWrapper<TESObjectREFR*> mem_ObjectReference_FindAllReferencesOfTy
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_None_or_invalid_form_passed_in_to_FindAl), auiStackID, BSScript::Severity_Error);
+        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("None or invalid form passed in to FindAllReferencesOfType"), auiStackID, BSScript::Severity_Error);
     }
     return kResult;
 }
@@ -8118,7 +8113,6 @@ struct KeywordListCollector
 void BGSListForm_ForEachInList_lambda_c7f7a956(BGSListForm* apList, KeywordListCollector& arVisitor);
 
 extern TES* tes_2;
-extern const char str_None_or_invalid_form_passed_in_to_FindAl_2[];
 
 namespace GameScript
 {
@@ -8153,7 +8147,7 @@ BSScript::ArrayWrapper<TESObjectREFR*> mem_ObjectReference_FindAllReferencesWith
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_None_or_invalid_form_passed_in_to_FindAl_2), auiStackID, BSScript::Severity_Error);
+        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("None or invalid form passed in to FindAllReferencesWithKeyword"), auiStackID, BSScript::Severity_Error);
     }
     return kResult;
 }
@@ -9727,7 +9721,6 @@ public:
     virtual NiAVObject* Get3D() const;
 };
 
-extern const char str_Cannot_check_if_the_reference_has_a_name[];
 
 // src: PC_PDB_2019 0x1414088c0 (GameScript::`anonymous namespace'::mem_ObjectReference_HasNode)
 bool GameScript_mem_ObjectReference_HasNode(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, const BSFixedString& arg1)
@@ -9737,7 +9730,7 @@ bool GameScript_mem_ObjectReference_HasNode(BSScript::IVirtualMachine* apVM, uns
     if (p3D)
         result = BSUtilities::GetObjectByName(p3D, arg1, true, true) != 0;
     else
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_check_if_the_reference_has_a_name), auiStackID, 2);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check if the reference has a named node because it has no 3D"), auiStackID, 2);
     return result;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_HasNode
@@ -9874,7 +9867,6 @@ public:
 }
 
 // src: reasoned name from the null location reference type check
-extern const char str_Cannot_check_if_the_reference_has_a_None[];
 
 namespace GameScript
 {
@@ -9890,7 +9882,7 @@ bool mem_ObjectReference_HasLocRefType(BSScript::IVirtualMachine* apVM, unsigned
 
     else
     {
-        BSScript::Internal::CachedErrorMessageImpl<const char*> error(str_Cannot_check_if_the_reference_has_a_None);
+        BSScript::Internal::CachedErrorMessageImpl<const char*> error("Cannot check if the reference has a None location ref type");
         apVM->PostCachedErrorToLogger(error, auiStackID, BSScript::ErrorLogger::kError);
     }
     return hasLocationRefType;
@@ -10000,7 +9992,6 @@ namespace GameScript {
                       unsigned int stackID, BSScript::ErrorLogger::Severity severity);
 }
 
-extern const char str_cannot_become_a_repeater_if_it_is_alread[];
 
 void mem_ObjectReference_MakeTransmitterRepeater(BSScript::IVirtualMachine* apVM, unsigned int auiStackID,
                                                  TESObjectREFR* apSelf, TESObjectREFR* arg1,
@@ -10027,7 +10018,7 @@ void mem_ObjectReference_MakeTransmitterRepeater(BSScript::IVirtualMachine* apVM
         hasSelf = extra->list.HasExtra(0x64);
     }
     if (hasSelf) {
-        GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf), str_cannot_become_a_repeater_if_it_is_alread,
+        GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf), "cannot become a repeater if it is already a transmitter",
                                  apVM, auiStackID, BSScript::ErrorLogger::SEVERITY_ERROR);
         return;
     }
@@ -11055,12 +11046,11 @@ public:
     unsigned short sMaxLen;
 };
 
-extern const char str_empty[];   // ""
 
 class BSString : public BSStringT<char, -1, DynamicMemoryManagementPol>
 {
 public:
-    BSString(const char* apString = str_empty) : BSStringT<char, -1, DynamicMemoryManagementPol>(apString) {}
+    BSString(const char* apString = "") : BSStringT<char, -1, DynamicMemoryManagementPol>(apString) {}
 };
 
 template <int IndexBits, int AgeBits>
@@ -12093,7 +12083,6 @@ class Actor : public TESObjectREFR
 };
 
 
-extern const char str_empty[];
 
 // src: PC_PDB_2019 (BSStringT)
 template <class T, unsigned int N, class Policy> class BSStringT
@@ -12101,7 +12090,7 @@ template <class T, unsigned int N, class Policy> class BSStringT
 public:
     BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
     ~BSStringT() { pString = 0; }
-    const T* c_str() const { return pString ? pString : str_empty; }
+    const T* c_str() const { return pString ? pString : ""; }
 
     T cBuffer[N];
     T* pString;
@@ -12111,11 +12100,6 @@ public:
 
 int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStringT<char, 260, FixedLengthMemoryManagementPol>* apString, const char* apFormat, ...);
 
-extern const char str_model_was_not_loaded_when_we_tried_to_pl[];
-extern const char str_model_was_not_loaded_when_we_tried_to_pl_2[];
-extern const char str_is_considered_loaded_but_does_not_have_a[];
-extern const char str_the_animation_graph_s_cannot_currently_p[];
-extern const char str_is_an_Actor_and_PlayAnimation_should_not[];
 
 namespace GameScript
 {
@@ -12133,27 +12117,27 @@ bool mem_ObjectReference_PlayAnimation(BSScript::IVirtualMachine* apVM, unsigned
             if (apSelf->eModelState != 2)
             {
                 if (apSelf->IsDeleted())
-                    LogFormError(apSelf, str_model_was_not_loaded_when_we_tried_to_pl, apVM, auiStackID, BSScript::ErrorLogger::kError);
+                    LogFormError(apSelf, "model was not loaded when we tried to play an animation on it (but it was disabled)", apVM, auiStackID, BSScript::ErrorLogger::kError);
                 else
-                    LogFormError(apSelf, str_model_was_not_loaded_when_we_tried_to_pl_2, apVM, auiStackID, BSScript::ErrorLogger::kError);
+                    LogFormError(apSelf, "model was not loaded when we tried to play an animation on it (most likely you're calling for animations in OnInit.)", apVM, auiStackID, BSScript::ErrorLogger::kError);
             }
             else if (!apSelf->kAnimGraphHolder.HasAnimationGraphManager())
             {
-                LogFormError(apSelf, str_is_considered_loaded_but_does_not_have_a, apVM, auiStackID, BSScript::ErrorLogger::kError);
+                LogFormError(apSelf, "is considered loaded, but does not have an animation graph manager", apVM, auiStackID, BSScript::ErrorLogger::kError);
             }
             else
             {
                 BSFixedString projectName;
                 apSelf->kAnimGraphHolder.GetAnimationGraphProjectName(projectName);
                 BSStringT<char, 260, FixedLengthMemoryManagementPol> warningString;
-                BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&warningString, str_the_animation_graph_s_cannot_currently_p, projectName.QString(), arg1.QString());
+                BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&warningString, "the animation graph (%s) cannot currently process event \"%s\"", projectName.QString(), arg1.QString());
                 LogFormError(apSelf, warningString.c_str(), apVM, auiStackID, BSScript::ErrorLogger::kError);
             }
         }
     }
     else
     {
-        LogFormError(apSelf, str_is_an_Actor_and_PlayAnimation_should_not, apVM, auiStackID, BSScript::ErrorLogger::kError);
+        LogFormError(apSelf, "is an Actor, and PlayAnimation should not be used.", apVM, auiStackID, BSScript::ErrorLogger::kError);
     }
     return bResult;
 }
@@ -12951,7 +12935,6 @@ namespace GameScript
 
     void LogFormError(const TESForm*, const char*, BSScript::IVirtualMachine*, unsigned int, BSScript::ErrorLogger::Severity);
 
-    extern "C" const char str_cannot_be_pushed_back_it_isn_t_in_high_p[];
 
     // src: PC_PDB_2019 0x14140cba0
     void mem_ObjectReference_PushActorAway(BSScript::IVirtualMachine* apVM, unsigned int auiStackID,
@@ -12977,7 +12960,7 @@ namespace GameScript
             }
             else
             {
-                LogFormError(arg1, str_cannot_be_pushed_back_it_isn_t_in_high_p,
+                LogFormError(arg1, "cannot be pushed back, it isn't in high process",
                              apVM, auiStackID, BSScript::ErrorLogger::kError);
             }
         }
@@ -13045,7 +13028,6 @@ public:
 
 }
 
-extern const char str_Only_Workshop_references_can_Recalculate[];
 
 namespace GameScript {
 namespace {
@@ -13058,7 +13040,7 @@ void mem_ObjectReference_RecalculateResources(BSScript::IVirtualMachine* apVM, u
     }
     else
     {
-        BSScript::Internal::CachedErrorMessageImpl<const char*> msg(str_Only_Workshop_references_can_Recalculate);
+        BSScript::Internal::CachedErrorMessageImpl<const char*> msg("Only Workshop references can RecalculateResources");
         apVM->PostCachedErrorToLogger(msg, auiStackID, 2);
     }
 }
@@ -13344,8 +13326,6 @@ struct BSAnimationGraphManager;
 struct SelfManagerPtr;
 struct DependentManagerPtr;
 
-extern const char str_Cannot_remove_unanimated_object_from_bei[];
-extern const char str_Cannot_remove_dependent_object_from_an_u[];
 
 struct BSAnimationGraphManager {
     virtual ~BSAnimationGraphManager() {}
@@ -13448,7 +13428,7 @@ bool GameScript_mem_ObjectReference_RemoveDependentAnimatedObjectReference(IVirt
             }
             else
             {
-                GameScript_LogFormError_TESForm(arg1, str_Cannot_remove_unanimated_object_from_bei, apVM, auiStackID, 2);
+                GameScript_LogFormError_TESForm(arg1, "Cannot remove unanimated object from being dependent.", apVM, auiStackID, 2);
             }
         }
         else
@@ -13458,7 +13438,7 @@ bool GameScript_mem_ObjectReference_RemoveDependentAnimatedObjectReference(IVirt
     }
     else
     {
-        GameScript_LogFormError_TESForm(self, str_Cannot_remove_dependent_object_from_an_u, apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(self, "Cannot remove dependent object from an unanimated self.", apVM, auiStackID, 2);
     }
 
     return result;
@@ -15797,7 +15777,6 @@ void SendTranslationEvent(const NiPointer<TESObjectREFR>& arspRef, TESObjectREFR
 extern const float DEG_TO_RAD_BGSTESObjectREFRBindings;
 
 // "Object reference has no 3D or no parent cell" style message.
-extern const char str_Failed_to_setup_moving_reference_because[];
 
 namespace BSScript
 {
@@ -15925,7 +15904,7 @@ void mem_ObjectReference_SplineTranslateTo(BSScript::IVirtualMachine* apVM, unsi
     }
     else
     {
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_setup_moving_reference_because), auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Failed to setup moving reference because it has no parent cell or no 3D"), auiStackID, BSScript::ErrorLogger::kError);
         TESObjectREFR_Events::SendTranslationEvent(spself, TESObjectREFRTranslationEvent::TRANSLATION_FAILED);
     }
 }
@@ -16021,7 +16000,6 @@ public:
     const char* data;
 };
 
-extern const char str_Failed_to_stop_moving_reference_because[];
 
 namespace BSScript {
 class ICachedErrorMessage {
@@ -16122,7 +16100,7 @@ void mem_ObjectReference_StopTranslation(BSScript::IVirtualMachine* apVM, unsign
             TESObjectREFR_Events::SendTranslationEvent(spself, TESObjectREFRTranslationEvent::EVENT_STOP);
         }
     } else {
-        BSScript::Internal::CachedErrorMessageImpl<const char*> msg(str_Failed_to_stop_moving_reference_because);
+        BSScript::Internal::CachedErrorMessageImpl<const char*> msg("Failed to stop moving reference because it has no parent cell");
         apVM->PostCachedErrorToLogger(&msg, auiStackID, 2);
     }
 }
@@ -16357,7 +16335,6 @@ namespace GameScript
 }
 
 // the error text "is not a workshop, so cannot wait on resource recalculation." (its literal is not bound in the shared symbol map)
-extern const char str_is_not_a_workshop_so_cannot_wait_on_reso[];
 
 // Stand-ins for the function-local `static BSScript::Variable noneVar;` (BSScript_Variable_QNoneValue_noneVar), its init guard (0x145a69260)
 // and its atexit destructor stub (0x142bd23c0): the guard and stub have no names in the shared symbol map.
@@ -16383,7 +16360,7 @@ namespace GameScript
             }
             else
             {
-                LogFormError(apSelf, str_is_not_a_workshop_so_cannot_wait_on_reso, apVM, auiStackID, BSScript::ErrorLogger::kError);
+                LogFormError(apSelf, "is not a workshop, so cannot wait on resource recalculation.", apVM, auiStackID, BSScript::ErrorLogger::kError);
             }
 
             if (bReturnNone)
@@ -62333,13 +62310,12 @@ inline void operator delete(void*, void*) {}
 // Function-local static of QEmptyString bound by hand (guard, object, literal, atexit thunk).
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[1];
 extern "C" void atexit_BSFixedString_QEmptyString_empty_address();
 inline const BSFixedString& BSFixedString::QEmptyString()
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        ::new(&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        ::new(&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     return BSFixedString_QEmptyString_empty;

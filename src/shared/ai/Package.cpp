@@ -4576,7 +4576,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* AllocateDefaultAlignedBytes(size_t size);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern "C" const char str_Package_s_is_not_a_valid_package_because[];
 
 class BSHandleRefObject
 {
@@ -4911,7 +4910,7 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* apLinkedRef)
     if (procedureType == -1)
     {
         char message[260];
-        FormatTextBuffer(message, sizeof(message), str_Package_s_is_not_a_valid_package_because, GetFormEditorID());
+        FormatTextBuffer(message, sizeof(message), "Package '%s' is not a valid package because it is missing necessary Target Or Location Info.", GetFormEditorID());
         procedureType = 0;
         if (type != 6)
         {

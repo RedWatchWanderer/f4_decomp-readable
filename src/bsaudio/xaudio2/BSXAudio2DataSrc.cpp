@@ -4367,7 +4367,6 @@ void init_BSXAudio2DataSrc_FuzExt()
 
 // @f4 0x142aebff0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:73
 namespace ns_init_BSXAudio2DataSrc_MusExt {
-extern const char str_xwm[];
 extern uint32_t BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA;
 extern uint64_t BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA_ExtendedBuffer_Core_Buffer_InternalA_0;
 extern uint8_t BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA_iSize[];
@@ -4388,7 +4387,7 @@ struct MusExtAllocatorFunctor
 // src: PC_PDB_2019 0x142aebff0
 void init_BSXAudio2DataSrc_MusExt()
 {
-    BSResource_ID_ctor_char_BSResourceID(&BSXAudio2DataSrc_MusExt, str_xwm);
+    BSResource_ID_ctor_char_BSResourceID(&BSXAudio2DataSrc_MusExt, ".xwm");
 
     uint32_t capacity = BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA;
     MusExtAllocatorFunctor allocator;
@@ -4432,7 +4431,6 @@ int init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA()
 
 // @f4 0x142aec0c0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:71
 extern "C" {
-extern const char str_wav[];           // ".wav"
 extern const unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable[];  // allocator functor vftable
 extern unsigned BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA;
 extern unsigned __int64 BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA_ExtendedBuffer_Core_Buffer_InternalA_0;
@@ -4462,7 +4460,7 @@ struct AllocatorFunctor {
 // dynamic initializer for 'BSXAudio2DataSrc::WavExt'  // src: PC_PDB_2019 0x142aec0c0
 void init_BSXAudio2DataSrc_WavExt()
 {
-    BSResource_ID_ctor_char_BSResourceID(&BSXAudio2DataSrc_WavExt, str_wav);
+    BSResource_ID_ctor_char_BSResourceID(&BSXAudio2DataSrc_WavExt, ".wav");
 
     const SmallArrayCore& core = *(const SmallArrayCore*)&BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA;
     AllocatorFunctor functor(&BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA);

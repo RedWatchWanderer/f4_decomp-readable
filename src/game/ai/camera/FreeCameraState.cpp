@@ -194,7 +194,6 @@ extern uint64_t strCameraZDown;
 extern uint64_t strWorldZUp;
 extern uint64_t strWorldZDown;
 extern uint64_t strLockToZPlane;
-extern const char str_Run[];
 extern uint8_t atexit_UserEvents_QRun_RunStr[];
 
 void BSFixedString_ctor_char(uint64_t* storage, const char* text);
@@ -232,7 +231,7 @@ bool FreeCameraState_ShouldHandleEvent(FreeCameraState* unused, InputEvent* apEv
     if ((flags & 1) == 0)
     {
         UserEvents_QRun_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&UserEvents_QRun_RunStr, str_Run);
+        BSFixedString_ctor_char(&UserEvents_QRun_RunStr, "Run");
         atexit_atonexit(atexit_UserEvents_QRun_RunStr);
     }
 

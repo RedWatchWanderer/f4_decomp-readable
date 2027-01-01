@@ -1130,7 +1130,6 @@ void Script::ReleaseReferences()
 namespace ns_Script_Init {
 // src: PC_PDB_2019 0x1404e1820 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t str_empty[];
 bool Script_NeedsUpdate(uint8_t*, uint8_t*);
 void Script_SetCompileData(uint8_t*, uint32_t, uint8_t*);
 void Script_CopyReferencedObjectList(uint8_t*, uint8_t*, uint8_t*);
@@ -1161,7 +1160,7 @@ void Script_Init(uint8_t* self, uint8_t* apCompileData)
     } else {
         needsUpdate = Script_NeedsUpdate(self, apCompileData);
         if (((uint8_t)needsUpdate != (uint8_t)0x0)) {
-            ((Script *)self)->SetFormEditorID((const char *)((*(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString != (uint64_t)0) ? *(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString : (uint64_t)str_empty));
+            ((Script *)self)->SetFormEditorID((const char *)((*(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString != (uint64_t)0) ? *(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString : (uint64_t)""));
             *(uint64_t*)(self + 0x20) = *(uint64_t*)(apCompileData + 0x3c);
             *(uint64_t*)(self + 0x28) = *(uint64_t*)(apCompileData + 0x44);
             *(uint32_t*)(self + 0x30) = *(uint32_t*)(apCompileData + 0x4c);
@@ -2404,7 +2403,6 @@ struct ScriptParamInfo
 static_assert(sizeof(ScriptParamInfo) == 8, "parameter type entry");
 extern ScriptParamInfo scriptParameterDefs[];
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_Param_type_d_referenced_object_unimpleme[];
 
 class ConsoleLog
 {
@@ -2994,7 +2992,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 default:
-                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Param_type_d_referenced_object_unimpleme, apParameters[n].eParamType);
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Param type '%d' (referenced object) unimplemented in Script::ParseParameters.", apParameters[n].eParamType);
                     return false;
                 }
             }
@@ -4712,12 +4710,11 @@ void ScriptVariable_dtor(ScriptVariable* object)
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_assign_TESScript {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
-extern unsigned char str_empty[];
 
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_operator_assign(uint64_t self, uint64_t arString)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arString);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(""), 0);
     return self;
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_assign_TESScript

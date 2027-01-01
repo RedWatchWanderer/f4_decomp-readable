@@ -1359,8 +1359,6 @@ void TESIdleManager_GetBehaviorGraphNameForForm(void* apForm, void* aOutName, vo
 
 // @f4 0x1405ab930  shared/tesforms/character/TESIdleManager.cpp:569
 namespace ns_TESIdleManager_GetBehaviorGraphNameFromModelAnd3D {
-extern unsigned char str_empty[];
-extern unsigned char str_hkx[];
 void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(__int64, __int64);
 unsigned char AnimationSystemUtils_GetRootBehaviorFilenameFromProject(__int64, __int64, __int64);
 void AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(__int64, __int64, __int64);
@@ -1553,18 +1551,18 @@ void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(__int64 obj, __int64 ap3d
             } else {
                 FilePathUtilities_SplitPath(obj, (__int64)&filename.item75, (__int64)&filename);
                 item342 = filename.item34;
-                FilePathUtilities_SplitExt(item342 != 0 ? item342 : (__int64)str_empty, (__int64)&filename, (__int64)&filename.item112);
-                BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign((__int64)&filename, (__int64)str_hkx);
+                FilePathUtilities_SplitExt(item342 != 0 ? item342 : (__int64)"", (__int64)&filename, (__int64)&filename.item112);
+                BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign((__int64)&filename, (__int64)".hkx");
             }
             item343 = filename.item34;
             item382 = (__int64)&filename.item38;
-            value7 = item343 != 0 ? item343 : (__int64)str_empty;
+            value7 = item343 != 0 ? item343 : (__int64)"";
             item1082 = filename.item108;
-            if (AnimationSystemUtils_GetRootBehaviorFilenameFromProject(item1082 != 0 ? item1082 : (__int64)str_empty, value7, item382) != 0) {
+            if (AnimationSystemUtils_GetRootBehaviorFilenameFromProject(item1082 != 0 ? item1082 : (__int64)"", value7, item382) != 0) {
                 item712 = filename.item71;
-                FilePathUtilities_NormPath(item712 != 0 ? item712 : (__int64)str_empty, (__int64)&filename.item38, 1);
+                FilePathUtilities_NormPath(item712 != 0 ? item712 : (__int64)"", (__int64)&filename.item38, 1);
                 item713 = filename.item71;
-                BSFixedString_operator_assign_2(arOutName, BSFixedString_ctor_char((__int64)&value3, item713 != 0 ? item713 : (__int64)str_empty));
+                BSFixedString_operator_assign_2(arOutName, BSFixedString_ctor_char((__int64)&value3, item713 != 0 ? item713 : (__int64)""));
                 BSFixedString_dtor((__int64)&value3);
             }
         }

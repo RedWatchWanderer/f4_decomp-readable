@@ -7,7 +7,6 @@
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* allocation);
 extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void* container);
-extern const char str_bnet_VCCS_Fulfillment_UpdateFirstPartyEn[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 // src: PC_PDB_2019 0x141b41ca0
@@ -372,7 +371,7 @@ uint64_t BSPlatform::BSCreationClubManager::RefreshSteamEntitlementsAsync(
             BSAsyncRequestBase* request = new BSAsyncRequest<EntitlementCallback>(
                 std::move(asyncProxy), std::move(aCallback));
             pParent->AddRequest(uirequestId, request);
-            BSBNetLogger::SubmitRequestForLogging(uirequestId, str_bnet_VCCS_Fulfillment_UpdateFirstPartyEn);
+            BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::VCCS::Fulfillment::UpdateFirstPartyEntitlements");
         }
     }
     return uirequestId;

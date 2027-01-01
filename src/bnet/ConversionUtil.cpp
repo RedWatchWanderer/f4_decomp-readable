@@ -84,22 +84,20 @@ int __cdecl WtoiThunk(const wchar_t* str)
 }
 
 // @f4 0x14267fed0
-extern const char str_Iu[];
 
 uint64_t bnet_ConversionUtil_ToSizeType_char(const char* source)
 {
     uint64_t value;
-    sscanf_s(source, str_Iu, &value);
+    sscanf_s(source, "%Iu", &value);
     return value;
 }
 
 // @f4 0x14267fef0
-extern const wchar_t str_Iu_2[];
 
 // Reasoned: parses a 64-bit value from the text.
 uint64_t bnet_ConversionUtil_ToSizeType_wchar_t(const wchar_t* text)
 {
     uint64_t value;
-    swscanf_s(text, str_Iu_2, &value);
+    swscanf_s(text, L"%Iu", &value);
     return value;
 }

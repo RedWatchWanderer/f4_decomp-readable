@@ -330,7 +330,6 @@ extern ControlMap *BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern Value ModManager_LoginObj;
 extern Value ModManager_ManagerObj;
-extern const char str_empty[];
 
 class IMenu {
 public:
@@ -379,11 +378,11 @@ void StartMenuBase::ModManager_Call(
     ModManager_DeleteModFromLibrary(params.args[0]);
     break;
   case 76:
-    MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$CantInstallMod_Dependency", 0,
+    MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", "$CantInstallMod_Dependency", 0,
                   WARN_MENUS, false);
     break;
   case 77:
-    MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$CantInstallMod_Invalid", 0,
+    MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", "$CantInstallMod_Invalid", 0,
                   WARN_MENUS, false);
     break;
   case 71:
@@ -3714,7 +3713,6 @@ extern int uiDefaultNumSearchResults_uValue_str;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char ModManager_AsyncLogLock[];
-extern unsigned char str_empty[];
 extern unsigned char std_Func_impl_vftable_Callable_fun_BSTArray_BSUserContent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern void* ModManager_ModsCategoryArray;
@@ -3789,7 +3787,7 @@ void ModManager_SearchForMods(const char* astrSearchText)
     MovieHolder* holder = (&ModManager_ManagerObj)[0];
     void* strPtr = (void*)strCategoryTitle.pString;
     void* movie = (void*)(&holder->movie)[0];
-    UIUtils_CreateManagedString(movie, &categoryTitle, strPtr != 0 ? (const char*)strPtr : (const char*)str_empty);
+    UIUtils_CreateManagedString(movie, &categoryTitle, strPtr != 0 ? (const char*)strPtr : "");
     Scaleform_GFx_Value_ObjectInterface_GetElement(ModManager_ModsCategoryArray, ModManager_ModsCategoryArray_mValue_IValue, 1, &categoryObj);
     Scaleform_GFx_Value_ObjectInterface_SetMember(categoryObj.pObject, categoryObj.mValue, "text", &categoryTitle, (categoryObj.type & 0x8f) == 10);
 
@@ -4554,8 +4552,6 @@ struct Result1
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
-extern char str_empty[];
-extern char str_DeleteAllMods_Confirm[];
 extern void* ModManager_DeleteAllMods_ConfirmCallback_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
 void MessageMenuManager_CreateYesNoMessage(unsigned __int64, void*, void*, Result1*, unsigned int, unsigned char, unsigned char);
@@ -4572,7 +4568,7 @@ void ModManager_DeleteAllMods()
 	r1->u8 = 0;
 	r1->pVtable = ModManager_DeleteAllMods_ConfirmCallback_vftable;
 	}
-	MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_DeleteAllMods_Confirm, r1, WARN_MENUS, 1, 0);
+	MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", "$DeleteAllMods_Confirm", r1, WARN_MENUS, 1, 0);
 }
 }   // namespace ns_ModManager_DeleteAllMods
 
@@ -4648,8 +4644,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern int stbi_vertically_flip_on_load_MainMenu_ModManager;
 extern const char* stbi_g_failure_reason_MainMenu_ModManager;
-extern const char str_empty[];
-extern const char str_unknown_image_type[];
 extern TextureRenderer BSGraphics_gRenderer;
 
 int stbi_check_png_header_MainMenu_ModManager(ImageDecodeContext* context);
@@ -4721,7 +4715,7 @@ void LoadDownloadedPngTexture(ImageDownloadRequest* request, ImageReceiver* apDe
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, png.compressed, false);
     } else {
-        stbi_g_failure_reason_MainMenu_ModManager = str_unknown_image_type;
+        stbi_g_failure_reason_MainMenu_ModManager = "unknown image type";
     }
 
     const int height = info.height;
@@ -4756,7 +4750,7 @@ void LoadDownloadedPngTexture(ImageDownloadRequest* request, ImageReceiver* apDe
     NiTexture* pthumbNiTexture;
     {
         FixedStringStorage name;
-        const char* textureName = request->name ? request->name : str_empty;
+        const char* textureName = request->name ? request->name : "";
         pthumbNiTexture = NiTexture_CreateEmpty(BSFixedString_ctor_char(&name, textureName), nullptr, false);
         BSFixedString_dtor(&name);
     }
@@ -5662,7 +5656,6 @@ struct GFxValue
 extern CCManager* volatile ModManager_ManagerObj;
 extern int ModManager_ManagerObj_Type;
 extern void* ModManager_ManagerObj_mValue_IValue;
-extern unsigned char str_empty[];
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 
@@ -5685,7 +5678,7 @@ void ModManager_ShowDetailsPageError(const char* astrErrorText, int aErrorType, 
 
     const char* text = (const char*)errorText.m0;
     UIUtils_CreateManagedString(ModManager_ManagerObj->movie, &errorTextVal,
-                  text ? text : (const char*)str_empty);
+                  text ? text : "");
 
     uint8_t flag = (uint8_t)((ModManager_ManagerObj_Type & 0x8f) == 0xa);
     Scaleform_GFx_Value_ObjectInterface_Invoke(ModManager_ManagerObj, ModManager_ManagerObj_mValue_IValue, 0, "ShowDetailsPageError", &errorTextVal, 1, flag);
@@ -5819,7 +5812,6 @@ void GetUGCCallbackFn(BSPlatform::BNetResult result, uint64_t requestID, const B
 extern "C" BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" Scaleform::GFx::Value ModManager_ModsDataMap;
 extern "C" Scaleform::GFx::Value ModManager_BlacklistedMods;
-extern "C" const char str_manifest[];
 
 inline void CopyManifestPart(char* destination, const char* source, const size_t& length)
 {
@@ -5841,7 +5833,7 @@ extern "C" int MainMenu_ModManager_lambda_a4f87ba9_operator_call(const ManifestV
     const char* pext = strrchr(apFilePath, '.');
     memset(captures->nameBuffer, 0, sizeof(captures->nameBuffer));
 
-    if (dash && pext && _stricmp(pext, str_manifest) == 0)
+    if (dash && pext && _stricmp(pext, ".manifest") == 0)
     {
         const size_t nameLength = dash - name;
         CopyManifestPart(captures->nameBuffer, name, nameLength);
@@ -6341,9 +6333,6 @@ int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
 
 // @f4 0x140b75d80  bssystem/BSSystemDir.h:94
 namespace ns_BSSystemDir_ForEachFile_lambda_9e1d48c8 {
-extern "C" char str_empty;
-extern "C" char str_empty_2;
-extern "C" char str_empty_31;
 
 struct Functor
 {
@@ -6397,13 +6386,13 @@ int BSSystemDir_ForEachFile_lambda_9e1d48c8(const char* apPath, Functor arFuncto
                 uint32_t attributes = systemDir.attributes;
                 if (((uint8_t)(attributes >> 4) & 1) != 0 && abRecurse)
                 {
-                    if (_stricmp(systemDir.fileName, &str_empty_2) != 0 &&
-                        _stricmp(systemDir.fileName, &str_empty_31) != 0)
+                    if (_stricmp(systemDir.fileName, ".") != 0 &&
+                        _stricmp(systemDir.fileName, "..") != 0)
                     {
                         fullPath.ptr = 0;
                         fullPath.length = 0;
                         FilePathUtilities_Join(apPath, systemDir.fileName, fullPath);
-                        const char* target = fullPath.ptr != 0 ? fullPath.ptr : &str_empty;
+                        const char* target = fullPath.ptr != 0 ? fullPath.ptr : "";
                         result = BSSystemDir_ForEachFile_lambda_9e1d48c8(target, arFunctor, true);
                     }
                 }
@@ -7383,7 +7372,6 @@ char* ModManager_GetDetailsRequest_ctor(char* self, uint32_t aType, char* aID, c
 // @f4 0x140b77270
 namespace ns_BSPlatform_BSUserContent_ReleaseNote_ctor_MainMenu_ModManager {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, uint32_t flags);
-extern "C" const char str_empty;
 
 struct Src {
     uint8_t unk00[0x50];
@@ -7397,7 +7385,7 @@ struct ReleaseNote {
 
 extern "C" ReleaseNote* BSPlatform_BSUserContent_ReleaseNote_ctor(ReleaseNote* self, Src* src)
 {
-    const char* empty = &str_empty;
+    const char* empty = "";
 
     *reinterpret_cast<void**>(self) = nullptr;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 8) = 0;
@@ -8451,12 +8439,11 @@ int BSContainer_ArrayElementDeleter_ModManager_AsyncModRequest_operator_call(voi
 
 // @f4 0x140b78360  bscore/bstarrayalg.h:184
 namespace ns_ArrayEqualFunctor_operator_call_BSStringT {
-extern const char str_empty[];
 template<class T,int Limit>class DynamicMemoryManagementPol {};
 template<class T,int Limit,template<class,int>class Policy>class BSStringT:public Policy<T,Limit> {
 public:
  T* pString;unsigned short sLen,sMaxLen;
- const T* c_str()const{return pString?pString:str_empty;}
+ const T* c_str()const{return pString?pString:"";}
   static int CompareValues(const T* safe,const T* text,const T* current) {
   int result=0;if(text)result=_stricmp(safe,text);else result=current!=0;return result;
  }

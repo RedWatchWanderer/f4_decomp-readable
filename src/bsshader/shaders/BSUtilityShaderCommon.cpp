@@ -793,7 +793,6 @@ uint32_t BSUtilityShaderVertexConstants_GetSize(uint32_t a_code)
 }
 
 // @f4 0x14291b400  bsshader/shaders/BSUtilityShaderCommon.cpp:93
-extern const char str_Add_your_constant_to_BSUtilityShaderPixe[];
 
 const char* BSUtilityShaderPixelConstants_GetString(uint32_t index)
 {
@@ -809,7 +808,7 @@ const char* BSUtilityShaderPixelConstants_GetString(uint32_t index)
     case 6: return "ShadowFadeParam";
     case 7: return "VPOSOffset";
     }
-    return str_Add_your_constant_to_BSUtilityShaderPixe;
+    return "Add-your-constant-to-BSUtilityShaderPixelConstants::GetString()";
 }
 
 // @f4 0x14291b4a0  bsshader/shaders/BSUtilityShaderCommon.cpp:112
@@ -840,7 +839,6 @@ int MapKind(unsigned int kind)
 }
 
 // @f4 0x14291b500  bsshader/shaders/BSUtilityShaderCommon.cpp:132
-extern "C" const char str_Add_your_constant_to_BSUtilityShaderSamp[];
 
 extern "C" const char* BSUtilityShaderSamplers_GetString(uint32_t auiIndex)
 {
@@ -856,7 +854,7 @@ extern "C" const char* BSUtilityShaderSamplers_GetString(uint32_t auiIndex)
     case 4:
         return "AdditionalAlphaMaskSampler";
     default:
-        return str_Add_your_constant_to_BSUtilityShaderSamp;
+        return "Add-your-constant-to-BSUtilityShaderSamplers::GetString()";
     }
 }
 

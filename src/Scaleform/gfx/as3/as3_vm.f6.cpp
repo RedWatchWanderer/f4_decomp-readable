@@ -8,7 +8,6 @@
 
 // @f4 0x1420516c0  Scaleform/kernel/SF_MsgFormat.h:1768
 namespace ns_Scaleform_AsString_long {
-extern const char str_0_3[];
 namespace Scaleform {
 class String {
     void* data;
@@ -39,7 +38,7 @@ public:
 template<class T> String AsString(const T& v) {
     String result;
     MsgFormat format(result);
-    format.Parse(str_0_3);
+    format.Parse("{0}");
     format.FormatD1(v);
     format.FinishFormatD();
     return result;
@@ -116,7 +115,6 @@ public:
 
 
 // "{0}"
-extern const char str_0_3[];
 
 template <typename T> String AsString(const T& v);
 
@@ -125,7 +123,7 @@ template <> String AsString<double>(const double& v)
 {
     String result;
     MsgFormat parsed(result);
-    parsed.Parse(str_0_3);
+    parsed.Parse("{0}");
     parsed.FormatD1(v);
     parsed.FinishFormatD();
     return result;

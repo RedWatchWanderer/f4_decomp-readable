@@ -9864,7 +9864,6 @@ bool BSTScatterTableBase_GetAtImpl_CombatController(ScatterTableU64* table, cons
 // @f4 0x1408a90b0  game/ai/combat/CombatArea.h:221
 namespace ns_CombatAreaHoldPosition_GetClassType {
 extern uint32_t CombatAreaHoldPosition_GetClassType_local_static_guard;
-extern const char str_CombatAreaHoldPosition[];
 extern uint32_t CombatAreaHoldPosition_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -9872,7 +9871,7 @@ uint32_t CombatAreaHoldPosition_GetClassType()
 {
     if ((CombatAreaHoldPosition_GetClassType_local_static_guard & 1) == 0) {
         CombatAreaHoldPosition_GetClassType_local_static_guard |= 1;
-        CombatAreaHoldPosition_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAreaHoldPosition);
+        CombatAreaHoldPosition_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatAreaHoldPosition");
     }
     return CombatAreaHoldPosition_GetClassType_uiclassType;
 }

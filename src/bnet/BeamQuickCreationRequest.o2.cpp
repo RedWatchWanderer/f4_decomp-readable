@@ -49,9 +49,6 @@ struct Object2
     unsigned char m248;
 };
 
-extern char str_Possible_causes_Username_or_e_mail_addre[];
-extern char str_Possible_causes_Invalid_or_missing_X_Cli_3[];
-extern char str_Possible_causes_Empty_or_malformed_JSON[];
 
 const char* bnet_BaseHttpRequest_GetAdditionalInfo(AddFingerprintRequest*, int, void*);
 
@@ -61,16 +58,16 @@ const char* bnet_BeamQuickCreationRequest_GetAdditionalInfo(AddFingerprintReques
     switch (apArg2)
     {
     case 0x190:
-        return str_Possible_causes_Empty_or_malformed_JSON;
+        return "Possible causes:\n    -  Empty or malformed JSON request body\n";
     case 0x191:
-        return str_Possible_causes_Invalid_or_missing_X_Cli_3;
+        return "Possible causes:\n    - Invalid or missing X-Client-API-key header\n";
     case 0x199:
         is199 = true;
         break;
     }
     if (is199)
     {
-        return str_Possible_causes_Username_or_e_mail_addre;
+        return "Possible causes:\n    - Username or e-mail address is already taken\n";
     }
     if (apArg1->m22648 != 0)
     {

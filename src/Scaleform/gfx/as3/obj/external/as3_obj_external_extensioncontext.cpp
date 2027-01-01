@@ -1997,7 +1997,6 @@ struct Type8_0
 	Member18_Type8_0 k18;
 };
 
-extern char str_ExternalInterface_marshallExceptions_is[];
 Result0* Scaleform_GFx_StateBag_GetLogState(void*, void*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(void*, void*);
@@ -2015,7 +2014,7 @@ void ExternalInterface::marshallExceptionsGet(Arg1* result)
 	}
 	if (v1)
 	{
-	Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(&v1->k18, str_ExternalInterface_marshallExceptions_is);
+	Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(&v1->k18, "ExternalInterface::marshallExceptions is not supported.");
 	}
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsGet
@@ -2088,7 +2087,6 @@ struct Type7_0
 	Member18_Type7_0 k18;
 };
 
-extern char str_ExternalInterface_marshallExceptions_is[];
 Result0* Scaleform_GFx_StateBag_GetLogState(void*, void*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(void*, void*);
@@ -2105,7 +2103,7 @@ void ExternalInterface::marshallExceptionsSet()
 	}
 	if (v1)
 	{
-	Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(&v1->k18, str_ExternalInterface_marshallExceptions_is);
+	Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(&v1->k18, "ExternalInterface::marshallExceptions is not supported.");
 	}
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsSet

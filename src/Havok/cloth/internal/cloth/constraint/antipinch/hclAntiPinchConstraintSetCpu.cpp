@@ -272,7 +272,6 @@ void hclAntiPinchConstraintSet::apply(hclSimClothInstance* simClothInstance, con
 namespace ns_hclAntiPinchConstraintSet_applyConstraintSetGeneric_hclFloatVectorAccessor {
 extern "C" {
     extern uint32_t hkMonitorStream_m_instance;
-    extern const char str_Et[];
     extern __declspec(align(16)) const hkInt32 g_vectorfConstants_35_m128_f32_0[4];
     extern __declspec(align(16)) const hkInt32 g_vectorfConstants_3_m128_f32_0[4];
 }
@@ -396,7 +395,7 @@ public:
         char* end = m_stream->m_end;
         if (end < m_stream->m_capacityMinus16) {
             ClothMonitorTimerCmd* h = reinterpret_cast<ClothMonitorTimerCmd*>(end);
-            h->m_commandAndMonitor = str_Et;
+            h->m_commandAndMonitor = "Et";
             h->m_time0 = static_cast<uint32_t>(__rdtsc());
             m_stream->m_end = end + 16;
         }
@@ -677,7 +676,6 @@ void hclAntiPinchConstraintSet::applyConstraintSetGeneric<hclFloatVectorAccessor
 namespace ns_hclAntiPinchConstraintSet_applyConstraintSetGeneric_hclSimdVectorAccessor {
 extern "C" {
     extern uint32_t hkMonitorStream_m_instance;
-    extern const char str_Et[];
     extern __declspec(align(16)) const hkInt32 g_vectorfConstants_35_m128_f32_0[4];
     extern __declspec(align(16)) const hkInt32 g_vectorfConstants_3_m128_f32_0[4];
 }
@@ -801,7 +799,7 @@ public:
         char* end = m_stream->m_end;
         if (end < m_stream->m_capacityMinus16) {
             ClothMonitorTimerCmd* h = reinterpret_cast<ClothMonitorTimerCmd*>(end);
-            h->m_commandAndMonitor = str_Et;
+            h->m_commandAndMonitor = "Et";
             h->m_time0 = static_cast<uint32_t>(__rdtsc());
             m_stream->m_end = end + 16;
         }

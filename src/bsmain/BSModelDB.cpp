@@ -2501,8 +2501,6 @@ inline long AtomicDecrement(volatile long* value)
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 const char* BSFixedString_QString(void* fixedString) throw();
 void NiBinaryStream_PutS(void* callback, char* text);
-extern const char str_4u_s_02f[];
-extern const char str_unnamed_node[];
 
 class NiRefObject
 {
@@ -2539,7 +2537,7 @@ int Reporter::BSModelDB_OutputModelInfoFunctor_operator_call(void* unused, Owner
         _InterlockedIncrement((long*)&node->refCount);
     if (node->refCount > threshold) {
         const char* name = BSFixedString_QString(node->name);
-        FormatTextBuffer(text, 0x184, str_4u_s_02f, node->refCount, name ? name : str_unnamed_node, (double)node->value);
+        FormatTextBuffer(text, 0x184, "\t%4u\t%s\t%.02f\r\n", node->refCount, name ? name : "unnamed node", (double)node->value);
         if (callback)
             NiBinaryStream_PutS(callback, text);
     }

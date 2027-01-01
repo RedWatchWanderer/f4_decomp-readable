@@ -860,7 +860,6 @@ void* hkgpConvexHull::getProjectionPlane()
 // @f4 0x1418192b0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:2057
 namespace ns_hkgpConvexHull_getNumPlanes {
 extern "C" {
-    extern const char str_hkgpConvexHull_buildIndices_need_to_be_c[];
     extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 }
 
@@ -901,7 +900,7 @@ int hkgpConvexHull::getNumPlanes()
         hkErrStream_ctor(streamStorage, buffer, 0x200);
         void* stream = hkOstream_operator_shl_char_2(streamStorage, "No index available (");
         stream = hkOstream_operator_shl_uint(stream, value->m_uid);
-        hkOstream_operator_shl_char_2(stream, str_hkgpConvexHull_buildIndices_need_to_be_c);
+        hkOstream_operator_shl_char_2(stream, ") hkgpConvexHull::buildIndices need to be called before this operation.");
         int result = hkError_messageError(0x79f9d886, buffer, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x166);
         if (result != 0)
             __debugbreak();
@@ -942,7 +941,6 @@ struct StringBuilder
     uint8_t unk000[0x20];
 };
 
-extern const char str_hkgpConvexHull_buildIndices_need_to_be_c[];
 extern char str_Y_NightlyJobs_06_23_Mon_05_Source_Common;
 void hkErrStream_ctor(void*, void*, uint32_t);
 void* hkOstream_operator_shl_char_2(void*, const char*);
@@ -960,7 +958,7 @@ hkVector4f*hkgpConvexHull::getPlane(int index) const
         hkErrStream_ctor(&builder, buffer, 0x200);
         StringBuilder* result = reinterpret_cast<StringBuilder*>(hkOstream_operator_shl_char_2(&builder, "No index available ("));
         result = reinterpret_cast<StringBuilder*>(hkOstream_operator_shl_uint(result, inner->m_uid));
-        result = reinterpret_cast<StringBuilder*>(hkOstream_operator_shl_char_2(result, str_hkgpConvexHull_buildIndices_need_to_be_c));
+        result = reinterpret_cast<StringBuilder*>(hkOstream_operator_shl_char_2(result, ") hkgpConvexHull::buildIndices need to be called before this operation."));
         if (hkError_messageError(0x79f9d886, buffer, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x166) != 0)
             __debugbreak();
         hkErrStream_dtor(&builder);
@@ -1021,8 +1019,6 @@ void* hkgpConvexHull::getFirstVertex()
 
 // @f4 0x141819460  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:2079
 namespace ns_hkgpConvexHull_getIndex_Vertex {
-extern char str_No_index_available[];
-extern char str_hkgpConvexHull_buildIndices_need_to_be_c[];
 extern char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 
 struct hkErrStream {
@@ -1077,9 +1073,9 @@ int hkgpConvexHull::getIndex(Vertex const* vertex) const
         hkErrStream stream;
         char buffer[0x200];
         hkErrStream_ctor(&stream, buffer, 0x200);
-        hkErrStream* out = hkOstream_operator_shl_char_2(&stream, str_No_index_available);
+        hkErrStream* out = hkOstream_operator_shl_char_2(&stream, "No index available (");
         out = hkOstream_operator_shl_uint(out, (uint32_t)data->index);
-        hkOstream_operator_shl_char_2(out, str_hkgpConvexHull_buildIndices_need_to_be_c);
+        hkOstream_operator_shl_char_2(out, ") hkgpConvexHull::buildIndices need to be called before this operation.");
         if (hkError_messageError(0x79f9d886, buffer, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x166))
             __debugbreak();
         hkErrStream_dtor(&stream);
@@ -1226,7 +1222,6 @@ struct hkErrStream {
     uint8_t data[0x20];
 };
 
-extern char str_hkgpConvexHull_buildIndices_need_to_be_c[];
 extern char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 
 void hkErrStream_ctor(hkErrStream* stream, void* buffer, int size);
@@ -1245,7 +1240,7 @@ int hkgpConvexHull::getIndex(const Triangle* triangle) const
         hkErrStream_ctor(&stream, buffer, 0x200);
         hkErrStream& out = hkOstream_operator_shl_char_2(stream, "No index available (");
         hkErrStream& out2 = hkOstream_operator_shl_uint(out, impl->index);
-        hkOstream_operator_shl_char_2(out2, str_hkgpConvexHull_buildIndices_need_to_be_c);
+        hkOstream_operator_shl_char_2(out2, ") hkgpConvexHull::buildIndices need to be called before this operation.");
         if (hkError_messageError(0x79f9d886, buffer, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x166) != 0)
             __debugbreak();
         hkErrStream_dtor(&stream);
@@ -1288,7 +1283,6 @@ struct Object3
     int m58;
 };
 
-extern "C" char str_hkgpConvexHull_buildIndices_need_to_be_c[];
 extern "C" char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 extern "C" int hkError_messageError(int, void*, const char*, int);
 extern "C" void hkErrStream_ctor(void*, void*, int);
@@ -1307,7 +1301,7 @@ int hkgpConvexHull::getPlaneIndex(Object3* triangle) const
         hkErrStream_ctor(tmp2, tmp, 0x200);
         void* result2 = hkOstream_operator_shl_char_2(tmp2, "No index available (");
         void* result3 = hkOstream_operator_shl_uint(result2, value->m_uid);
-        hkOstream_operator_shl_char_2(result3, str_hkgpConvexHull_buildIndices_need_to_be_c);
+        hkOstream_operator_shl_char_2(result3, ") hkgpConvexHull::buildIndices need to be called before this operation.");
         int result5 = hkError_messageError(0x79f9d886, tmp, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x166);
         if (result5 != 0)
             __debugbreak();
@@ -1998,8 +1992,6 @@ hkSimdFloat32 hkgpConvexHull::getSphericity() const
 
 // @f4 0x141819ff0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:2223
 namespace ns_hkgpConvexHull_getVolume {
-extern "C" const char str_No_mass_properties_available[];
-extern char str_hkgpConvexHull_buildMassProperties_need;
 extern char str_Y_NightlyJobs_06_23_Mon_05_Source_Common;
 void hkErrStream_ctor(void*, void*, uint32_t);
 void* hkOstream_operator_shl_char_2(void*, const char*);
@@ -2098,9 +2090,9 @@ Vector4* hkgpConvexHull_getVolume(SourceObject* object, Vector4* out)
     {
         LogLocals locals;
         hkErrStream_ctor(locals.builder, locals.message, 0x200);
-        char* text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(locals.builder, str_No_mass_properties_available));
+        char* text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(locals.builder, "No mass properties available ("));
         text = reinterpret_cast<char*>(hkOstream_operator_shl_uint(text, state->unk1e8));
-        (hkOstream_operator_shl_char_2(text, &str_hkgpConvexHull_buildMassProperties_need));
+        (hkOstream_operator_shl_char_2(text, ") hkgpConvexHull::buildMassProperties need to be called before this operation."));
         if (hkError_messageError(0x79f9d887, locals.message, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16e) != 0)
             __debugbreak();
         hkErrStream_dtor(locals.builder);
@@ -2112,8 +2104,6 @@ Vector4* hkgpConvexHull_getVolume(SourceObject* object, Vector4* out)
 
 // @f4 0x14181a0b0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:2229
 namespace ns_hkgpConvexHull_getSurfaceArea {
-extern "C" char str_No_mass_properties_available;
-extern "C" char str_hkgpConvexHull_buildMassProperties_need;
 extern "C" char str_Y_NightlyJobs_06_23_Mon_05_Source_Common;
 
 struct MessageBuilder
@@ -2216,9 +2206,9 @@ Vector* hkgpConvexHull_getSurfaceArea(Outer* object, Vector* out)
         char buffer[0x200];
         MessageBuilder builder;
         hkErrStream_ctor(&builder, buffer, 0x200);
-        MessageBuilder* part = hkOstream_operator_shl_char_2(&builder, &str_No_mass_properties_available);
+        MessageBuilder* part = hkOstream_operator_shl_char_2(&builder, "No mass properties available (");
         part = hkOstream_operator_shl_uint(part, inner->massValue);
-        hkOstream_operator_shl_char_2(part, &str_hkgpConvexHull_buildMassProperties_need);
+        hkOstream_operator_shl_char_2(part, ") hkgpConvexHull::buildMassProperties need to be called before this operation.");
         if (hkError_messageError(0x79f9d887, buffer, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16e) != 0)
             __debugbreak();
         hkErrStream_dtor(&builder);
@@ -2231,7 +2221,6 @@ Vector* hkgpConvexHull_getSurfaceArea(Outer* object, Vector* out)
 
 // @f4 0x14181a270  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:2257
 namespace ns_hkgpConvexHull_getWorldInertia {
-extern char str_hkgpConvexHull_buildMassProperties_need;
 extern char str_Y_NightlyJobs_06_23_Mon_05_Source_Common;
 
 void hkErrStream_ctor(void* builder, void* buffer, uint32_t size);
@@ -2338,7 +2327,7 @@ void* hkgpConvexHull::getWorldInertia()
         hkErrStream_ctor(&frame.builder, &frame.buffer, 0x200);
         void* result = hkOstream_operator_shl_char_2(&frame.builder, "No mass properties available (");
         result = hkOstream_operator_shl_uint(result, massData->m_uid);
-        hkOstream_operator_shl_char_2(result, &str_hkgpConvexHull_buildMassProperties_need);
+        hkOstream_operator_shl_char_2(result, ") hkgpConvexHull::buildMassProperties need to be called before this operation.");
         if (hkError_messageError(0x79f9d887, &frame.buffer, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16e))
             __debugbreak();
         hkErrStream_dtor(&frame.builder);
@@ -2438,7 +2427,6 @@ struct Locals
     char buffer[512];
 };
 
-extern char str_hkgpConvexHull_buildMassProperties_need;
 extern char str_Y_NightlyJobs_06_23_Mon_05_Source_Common;
 void hkErrStream_ctor(void*, void*, uint32_t);
 void* hkOstream_operator_shl_char_2(void*, const char*);
@@ -2455,7 +2443,7 @@ void* hkgpConvexHull::getCenterOfMass()
         hkErrStream_ctor(&locals.builder, locals.buffer, 0x200);
         MessageBuilder* builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(&locals.builder, "No mass properties available ("));
         builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_uint(builder, physics->m_uid));
-        (hkOstream_operator_shl_char_2(builder, &str_hkgpConvexHull_buildMassProperties_need));
+        (hkOstream_operator_shl_char_2(builder, ") hkgpConvexHull::buildMassProperties need to be called before this operation."));
         if (hkError_messageError(0x79f9d887, locals.buffer, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16E) != 0)
             __debugbreak();
         hkErrStream_dtor(&locals.builder);
@@ -2625,7 +2613,6 @@ void* hkOstream_operator_shl_uint(void* self, unsigned int value);
 int hkError_messageError(int id, char const* message, char const* file, int line);
 void hkErrStream_dtor(void* self);
 
-extern char str_hkgpConvexHull_buildMassProperties_need;
 extern char str_Y_NightlyJobs_06_23_Mon_05_Source_Common;
 
 // src: PC_PDB_2019 0x14181a990
@@ -2638,7 +2625,7 @@ void hkgpConvexHull::computeLocalTransform(hkTransformf& localTransform) const
         hkErrStream_ctor(stream, buffer, 0x200);
         void* os = hkOstream_operator_shl_char_2(stream, "No mass properties available (");
         os = hkOstream_operator_shl_uint(os, data->m_massPropertyCount);
-        os = hkOstream_operator_shl_char_2(os, &str_hkgpConvexHull_buildMassProperties_need);
+        os = hkOstream_operator_shl_char_2(os, ") hkgpConvexHull::buildMassProperties need to be called before this operation.");
         if (hkError_messageError(0x79f9d887, buffer, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16e))
             __debugbreak();
         hkErrStream_dtor(stream);
@@ -10654,8 +10641,6 @@ hkSimdFloat32 hkgpConvexHullImpl::maxDistance(const hkArray<hkVector4f> &points,
 
 // @f4 0x14182c260  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:355
 namespace ns_hkgpConvexHullImpl_mustHaveIndex {
-extern char str_No_index_available;
-extern char str_hkgpConvexHull_buildIndices_need_to_be_c;
 extern char str_Y_NightlyJobs_06_23_Mon_05_Source_Common;
 void hkErrStream_ctor(void*,char*,uint32_t);
 void* hkOstream_operator_shl_char_2(void* stream, const char* text);
@@ -10678,9 +10663,9 @@ void hkgpConvexHullImpl::mustHaveIndex()
         uint8_t assertBuf[0x200];
         uint8_t ostr[0x20];
         hkErrStream_ctor(ostr, (char*)assertBuf, 0x200);
-        void* s = hkOstream_operator_shl_char_2(ostr, &str_No_index_available);
+        void* s = hkOstream_operator_shl_char_2(ostr, "No index available (");
         s = hkOstream_operator_shl_uint(s, m_uid);
-        hkOstream_operator_shl_char_2(s, &str_hkgpConvexHull_buildIndices_need_to_be_c);
+        hkOstream_operator_shl_char_2(s, ") hkgpConvexHull::buildIndices need to be called before this operation.");
         if (hkError_messageError(0x79f9d886, (char*)assertBuf, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x166)) {
             __debugbreak();
         }
@@ -10704,7 +10689,6 @@ struct MessageBuilder {
 };
 
 extern char str_Y_NightlyJobs_06_23_Mon_05_Source_Common;
-extern char str_hkgpConvexHull_buildMassProperties_need;
 
 void hkErrStream_ctor(void* builder, char* buffer, uint32_t size);
 void* hkOstream_operator_shl_char_2(void* cursor, const char* text);
@@ -10719,7 +10703,7 @@ void hkgpConvexHullImpl::mustHaveMassProperties()
         hkErrStream_ctor(ostr.unk00, ostr.buffer, 0x200);
         void* cursor = hkOstream_operator_shl_char_2(ostr.unk00, "No mass properties available (");
         cursor = hkOstream_operator_shl_uint(cursor, m_uid);
-        hkOstream_operator_shl_char_2(cursor, &str_hkgpConvexHull_buildMassProperties_need);
+        hkOstream_operator_shl_char_2(cursor, ") hkgpConvexHull::buildMassProperties need to be called before this operation.");
         if (hkError_messageError(0x79f9d887, ostr.buffer, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16e)) {
             __debugbreak();
         }

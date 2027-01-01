@@ -17,7 +17,6 @@
 
 extern "C" unsigned long hkMonitorStream_m_instance;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" char str_Et[];
 
 class hkbNode;
 class hkbBehaviorGraph;
@@ -206,7 +205,7 @@ void BSDistTriggerModifier::modify(const hkbContext& context, hkbGeneratorOutput
         if (stream.memoryAvailable())
         {
             hkMonitorStreamLocal::TimerCommand* h = reinterpret_cast<hkMonitorStreamLocal::TimerCommand*>(stream.getEnd());
-            h->m_commandAndMonitor = str_Et;
+            h->m_commandAndMonitor = "Et";
             h->setTime();
             stream.setEnd(reinterpret_cast<char*>(h + 1));
         }

@@ -128,7 +128,6 @@ extern void bnet_impl_detail_FixedString_Append_128_uint64(void *, const char *,
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char *);
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern void bnet_Logger_Log_bnet_BdkMemoryLogT(int, const char *, ...);
 extern void bnet_impl_detail_FixedString_Append_char_256(void *, const char *);
 extern void bnet_impl_detail_FixedString_Append_char_64(void *, const char *);
@@ -143,7 +142,7 @@ static __forceinline void assignPlatform(bnet::EditString<10> &dest,
   dest.clear();
   if (!platform) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-      bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+      bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     return;
   }
   bnet_impl_detail_FixedString_Append_10_uint64(&dest, platform, bnet_impl_StringUtil_CodePointLength_char(platform));
@@ -153,7 +152,7 @@ static __forceinline void assignProduct(bnet::EditString<128> &dest,
   dest.clear();
   if (!currency) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-      bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+      bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     return;
   }
   bnet_impl_detail_FixedString_Append_128_uint64(&dest, currency, bnet_impl_StringUtil_CodePointLength_char(currency));

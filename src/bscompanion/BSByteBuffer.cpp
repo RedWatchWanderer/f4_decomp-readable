@@ -132,7 +132,6 @@ struct BSByteBuffer
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern char str_ByteBuffer_s_was_expanded_consider_incre[];
 void MemoryManager_UpdateInitState(void*, void*);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 unsigned __int64 BSFixedString_QString(void*);
@@ -156,7 +155,7 @@ void BSByteBuffer::ExpandBy(unsigned __int64 aAmount)
 	pData = r1;
 	Capacity = newCapacity;
 	unsigned __int64 r5 = BSFixedString_QString(&Name);
-	BSCoreMessage_Warning(str_ByteBuffer_s_was_expanded_consider_incre, r5);
+	BSCoreMessage_Warning("ByteBuffer '%s' was expanded, consider increasing it's initial capacity for better performance.", r5);
 }
 }   // namespace ns_BSByteBuffer_ExpandBy
 

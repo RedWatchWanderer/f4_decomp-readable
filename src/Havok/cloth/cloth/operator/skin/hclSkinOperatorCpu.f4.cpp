@@ -252,7 +252,6 @@ namespace ns_hclSkinOperator_executeCpu_dual {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -373,7 +372,7 @@ public:
             _mm_prefetch((const char*)(output + 1), _MM_HINT_NTA);
             output->set(*matrix, reference);
         }
-        hkMonitorStream::getInstance().timer(str_Et);
+        hkMonitorStream::getInstance().timer("Et");
     }
     int numBones(const hclTransformSet& transforms) const {
         int groups = m_usedBoneGroupIds.getSize();
@@ -422,7 +421,7 @@ inline void hclSkinOperator::buildCompositeMatrices(hkArray<hkMatrix4f>& composi
             output->setMulAffine(bufferOut.m_meshFromWorld, world);
         }
     }
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 }
 
 // src: PC_PDB_2019 0x141e374c0

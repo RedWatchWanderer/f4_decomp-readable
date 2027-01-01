@@ -79,8 +79,6 @@ extern void (*BSModifyOnceModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSModifyOnceModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSModifyOnceModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSModifyOnceModifierTypeInfo_m_size;
-extern char str_BSModifyOnceModifier[];
-extern char str_BSModifyOnceModifier_2[];
 void* getVtableBSModifyOnceModifier();
 void finishLoadedObjectBSModifyOnceModifier();
 void cleanupLoadedObjectBSModifyOnceModifier();
@@ -88,8 +86,8 @@ void cleanupLoadedObjectBSModifyOnceModifier();
 void init_BSModifyOnceModifierTypeInfo()
 {
 	void* pResult = getVtableBSModifyOnceModifier();
-	BSModifyOnceModifierTypeInfo = str_BSModifyOnceModifier;
-	BSModifyOnceModifierTypeInfo_m_scopedName = str_BSModifyOnceModifier_2;
+	BSModifyOnceModifierTypeInfo = "BSModifyOnceModifier";
+	BSModifyOnceModifierTypeInfo_m_scopedName = "!BSModifyOnceModifier";
 	BSModifyOnceModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSModifyOnceModifier;
 	BSModifyOnceModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSModifyOnceModifier;
 	BSModifyOnceModifierTypeInfo_m_vtable = pResult;

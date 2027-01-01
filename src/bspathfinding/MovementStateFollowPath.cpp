@@ -193,7 +193,6 @@ struct MovementStateFollowPath
 
 extern Object typeString_MovementStateFollowPath;
 extern uint32_t S4_MovementStateFollowPath;
-extern char str_Path_Following_Movement_State[];
 extern uint8_t atexit_MovementStateFollowPath_QClassAgentType_typeString_address;
 
 void BSFixedString_ctor_char(Object* self, const char* text);
@@ -207,7 +206,7 @@ void MovementStateFollowPath_RegisterWithController(MovementStateFollowPath* __r
     if ((flags & 1) == 0)
     {
         S4_MovementStateFollowPath = flags | 1;
-        BSFixedString_ctor_char(&typeString_MovementStateFollowPath, str_Path_Following_Movement_State);
+        BSFixedString_ctor_char(&typeString_MovementStateFollowPath, "Path Following Movement State");
         atexit_atonexit(&atexit_MovementStateFollowPath_QClassAgentType_typeString_address);
     }
     arRegisterInterface.RegisterInterface(&typeString_MovementStateFollowPath, outParam);

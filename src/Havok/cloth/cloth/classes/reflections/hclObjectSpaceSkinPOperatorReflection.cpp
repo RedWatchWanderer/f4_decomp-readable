@@ -130,8 +130,6 @@ extern void (*hclObjectSpaceSkinPOperatorTypeInfo_m_finishLoadedObjectFunction)(
 extern void (*hclObjectSpaceSkinPOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclObjectSpaceSkinPOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclObjectSpaceSkinPOperatorTypeInfo_m_size;
-extern char str_hclObjectSpaceSkinPOperator[];
-extern char str_hclObjectSpaceSkinPOperator_2[];
 void* getVtablehclObjectSpaceSkinPOperator();
 void finishLoadedObjecthclObjectSpaceSkinPOperator();
 void cleanupLoadedObjecthclObjectSpaceSkinPOperator();
@@ -139,8 +137,8 @@ void cleanupLoadedObjecthclObjectSpaceSkinPOperator();
 void init_hclObjectSpaceSkinPOperatorTypeInfo()
 {
 	void* pResult = getVtablehclObjectSpaceSkinPOperator();
-	hclObjectSpaceSkinPOperatorTypeInfo = str_hclObjectSpaceSkinPOperator;
-	hclObjectSpaceSkinPOperatorTypeInfo_m_scopedName = str_hclObjectSpaceSkinPOperator_2;
+	hclObjectSpaceSkinPOperatorTypeInfo = "hclObjectSpaceSkinPOperator";
+	hclObjectSpaceSkinPOperatorTypeInfo_m_scopedName = "!hclObjectSpaceSkinPOperator";
 	hclObjectSpaceSkinPOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclObjectSpaceSkinPOperator;
 	hclObjectSpaceSkinPOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclObjectSpaceSkinPOperator;
 	hclObjectSpaceSkinPOperatorTypeInfo_m_vtable = pResult;

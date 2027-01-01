@@ -242,7 +242,6 @@ struct NEW_REFR_DATA {
     {}
 };
 
-extern const char str_SwitchFromPowerArmor[];
 extern bool PowerArmor_bPreloadPAExit_uValue_str;
 extern ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -391,7 +390,7 @@ void SwitchFromPowerArmorStart(Actor& arWearer)
             TESObjectREFR_Enable(furniture, true);
         }
         if (&arWearer == TESObjectREFR_pPlayerRefr)
-            TESObjectREFR_DisableInputForPlayer(furniture, str_SwitchFromPowerArmor, 1509);
+            TESObjectREFR_DisableInputForPlayer(furniture, "SwitchFromPowerArmor", 1509);
         ExtraDataList_SetPowerArmorState(arWearer.spExtraList, 3);
         if (Actor_GetProcessLevel(&arWearer) > 1)
             PowerArmor_SwitchFromPowerArmorFurnitureLoaded(arWearer, PROCESS_TYPE_COUNT);

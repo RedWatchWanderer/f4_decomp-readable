@@ -15,7 +15,6 @@
 #include <algorithm>
 
 // @f4 0x14291ba80  bsshader/shaders/BSParticleShaderCommon.cpp:29
-extern const char str_Add_your_constant_to_BSLightingShaderTec[];
 
 const char* BSParticleShaderTechniques_GetString(uint32_t auiIndex)
 {
@@ -27,44 +26,30 @@ const char* BSParticleShaderTechniques_GetString(uint32_t auiIndex)
     case 3: return "ParticlesGryColorAlpha";
     case 4: return "EnvCubeSnow";
     case 5: return "EnvCubeRain";
-    default: return str_Add_your_constant_to_BSLightingShaderTec;
+    default: return "Add-your-constant-to-BSLightingShaderTechniques::GetString()";
     }
 }
 
 // @f4 0x14291bb00  bsshader/shaders/BSParticleShaderCommon.cpp:47
-extern const char str_Velocity[];  // "Velocity"
-extern const char str_WorldViewProj[];  // "WorldViewProj"
-extern const char str_Add_your_constant_to_BSLightingShaderVer[];  // "Add-your-constant-to-BSLightingShaderVertexConstants::GetString()"
-extern const char str_ScaleAdjust[];  // "ScaleAdjust"
-extern const char str_fVars0[];  // "fVars0"
-extern const char str_fVars1[];  // "fVars1"
-extern const char str_fVars2[];  // "fVars2"
-extern const char str_fVars3[];  // "fVars3"
-extern const char str_fVars4[];  // "fVars4"
-extern const char str_Color1[];  // "Color1"
-extern const char str_Color2[];  // "Color2"
-extern const char str_Color3[];  // "Color3"
-extern const char str_Acceleration[];  // "Acceleration"
-extern const char str_Wind[];  // "Wind"
 
 // BSLightingShaderVertexConstants::GetString  // src: STRING "Add-your-constant-to-BSLightingShaderVertexConstants::GetString()"
 const char* BSLightingShaderVertexConstants_GetString(uint32_t auiIndex)
 {
     switch (auiIndex) {
-    case 0: return str_WorldViewProj;
-    case 1: return str_fVars0;
-    case 2: return str_fVars1;
-    case 3: return str_fVars2;
-    case 4: return str_fVars3;
-    case 5: return str_fVars4;
-    case 6: return str_Color1;
-    case 7: return str_Color2;
-    case 8: return str_Color3;
-    case 9: return str_Velocity;
-    case 10: return str_Acceleration;
-    case 11: return str_ScaleAdjust;
-    case 12: return str_Wind;
-    default: return str_Add_your_constant_to_BSLightingShaderVer;
+    case 0: return "WorldViewProj";
+    case 1: return "fVars0";
+    case 2: return "fVars1";
+    case 3: return "fVars2";
+    case 4: return "fVars3";
+    case 5: return "fVars4";
+    case 6: return "Color1";
+    case 7: return "Color2";
+    case 8: return "Color3";
+    case 9: return "Velocity";
+    case 10: return "Acceleration";
+    case 11: return "ScaleAdjust";
+    case 12: return "Wind";
+    default: return "Add-your-constant-to-BSLightingShaderVertexConstants::GetString()";
     }
 }
 
@@ -130,7 +115,6 @@ int BSParticleShaderPixelConstants_GetSize(int auiIndex)
 }
 
 // @f4 0x14291bc70  bsshader/shaders/BSParticleShaderCommon.cpp:121
-extern const char str_Add_your_constant_to_BSLightingShaderSam[];
 
 // The name of texture slot index (0 "SourceTexture", 1 "GrayscaleTexture").
 const char* BSParticleShaderSamplers_GetString(uint32_t auiIndex)
@@ -141,7 +125,7 @@ const char* BSParticleShaderSamplers_GetString(uint32_t auiIndex)
     case 1:
         return "GrayscaleTexture";
     }
-    return str_Add_your_constant_to_BSLightingShaderSam;
+    return "Add-your-constant-to-BSLightingShaderSamplers::GetString()";
 }
 
 // @f4 0x14291bca0  bsshader/shaders/BSParticleShaderCommon.cpp:140

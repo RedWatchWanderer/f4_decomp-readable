@@ -138,13 +138,12 @@ namespace ns_TESRegionDataLandscape_GetCanopyShadowTexture {
 class TESRegionDataLandscape;
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, uint32_t flag);
-extern "C" const char str_empty;
 
 extern "C" void TESRegionDataLandscape_GetCanopyShadowTexture(void* self, void* aDest)
 {
     void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10);
     if (ptr == nullptr) {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(aDest, &str_empty, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(aDest, "", 0);
         return;
     }
     void* result = BSFixedString_QString(reinterpret_cast<uint8_t*>(ptr) + 8);

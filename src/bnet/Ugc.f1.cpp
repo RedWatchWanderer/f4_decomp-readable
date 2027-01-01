@@ -352,7 +352,6 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);     // bnet free hoo
 extern void* bnet_Logger_s_logFct;              // logger instance
 extern int32_t bnet_Logger_s_minSeverity;            // minimum logged severity
 extern int32_t bnet_Logger_s_maxDetail;            // meaning unknown, tested against 0 before logging
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 
 uint64_t bnet_impl_StringUtil_CodePointLength_char(const char* pText);   // string length
 
@@ -393,7 +392,7 @@ public:
     {
         if (!pText) {
             if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                Logger::Log<BdkMemoryLogT>((LoggerSeverity)4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+                Logger::Log<BdkMemoryLogT>((LoggerSeverity)4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         } else {
             Append(pText, bnet_impl_StringUtil_CodePointLength_char(pText));
         }
@@ -487,7 +486,6 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);     // bnet free hoo
 extern void* bnet_Logger_s_logFct;              // logger instance
 extern int32_t bnet_Logger_s_minSeverity;            // minimum logged severity
 extern int32_t bnet_Logger_s_maxDetail;            // meaning unknown, tested against 0 before logging
-extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 
 uint64_t bnet_impl_StringUtil_CodePointLength_char(const char* pText);   // string length
 
@@ -528,7 +526,7 @@ public:
     {
         if (!pText) {
             if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                Logger::Log<BdkMemoryLogT>((LoggerSeverity)4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+                Logger::Log<BdkMemoryLogT>((LoggerSeverity)4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         } else {
             Append(pText, bnet_impl_StringUtil_CodePointLength_char(pText));
         }

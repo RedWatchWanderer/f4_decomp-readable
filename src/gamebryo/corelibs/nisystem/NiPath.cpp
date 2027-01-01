@@ -10,7 +10,6 @@
 // @f4 0x141b3de10  gamebryo/corelibs/nisystem/NiPath.cpp:20
 extern "C" bool NiPath_IsRelative(void* self);
 extern "C" char* NiPath_StripAbsoluteBase_NiPath_Win32(void* self);
-extern "C" char str_empty_31;
 
 extern "C" bool NiPath_IsUniqueAbsolute(void* pcPath)
 {
@@ -18,7 +17,7 @@ extern "C" bool NiPath_IsUniqueAbsolute(void* pcPath)
         return false;
     }
     char* s = NiPath_StripAbsoluteBase_NiPath_Win32(pcPath);
-    if (strstr(s, &str_empty_31) != nullptr) {
+    if (strstr(s, "..") != nullptr) {
         return false;
     }
     char acTestStandardize[0x110];
@@ -81,7 +80,6 @@ size_t NiPath_ConvertToRelative(char *pcRelativePath, size_t stRelBytes, const c
 }
 
 // @f4 0x141b3e0e0  gamebryo/corelibs/nisystem/NiPath.cpp:154
-extern char str_empty_3[];
 void NiPath_RemoveDotDots(char *path);
 
 // src: reasoned name - builds a normalized path from a directory and a name.
@@ -100,7 +98,7 @@ size_t NiPath_ConvertToAbsolute(char *pcPath, size_t stPathBytes, const char *pc
     } else {
         strcpy_s(acAbsPath, 0x20a, pcRelativeToHere);
         if (addSep)
-            strcat_s(acAbsPath, 0x20a, str_empty_3);
+            strcat_s(acAbsPath, 0x20a, "\\");
         strcat_s(acAbsPath, 0x20a, pcPath);
         NiPath_RemoveDotDots(acAbsPath);
         uiAbsBytes = strlen(acAbsPath);

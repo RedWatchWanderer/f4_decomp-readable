@@ -10186,7 +10186,6 @@ uint64_t Actor_GetClassFullName(uint64_t self)
 }
 
 // @f4 0x140d75410  game/ai/Actor.cpp:2772
-extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* Actor_GetRaceFullName(char* self)
@@ -10199,9 +10198,9 @@ char* Actor_GetRaceFullName(char* self)
             char* value4 = *reinterpret_cast<char**>((value1 + 0x20));
             return (char *)((TESFullName *)(value1 + 0x20))->GetFullName();
         }
-        return str_empty;
+        return "";
     }
-    return str_empty;
+    return "";
 }
 
 // @f4 0x140d75460  game/ai/Actor.cpp:34380
@@ -23458,11 +23457,10 @@ extern bool BSSoundHandle_Play(BSSoundHandle *self);
 extern void AIProcess_SetSoundHandle(AIProcess *self, int aeType, class BSSoundHandle const & aSound);
 extern unsigned __int64 BSSoundHandle_GetDuration(BSSoundHandle const *self);
 extern void SubtitleManager_ShowSubtitle(SubtitleManager *self, class TESObjectREFR * apSpeaker, class BSFixedStringCS const & arSubtitleText, class TESTopicInfo * apTopicInfo, bool aSpokenToPlayer);
-extern const char str_sound[];
 struct SoundPath {
     char buffer[260];
     const char* name;
-    explicit SoundPath(const char* file) : name(BSResource_PrepareName(buffer, sizeof(buffer), file, str_sound)) {}
+    explicit SoundPath(const char* file) : name(BSResource_PrepareName(buffer, sizeof(buffer), file, "sound\\")) {}
 };
 
 // src: PC_PDB_2019 0x140d928f0

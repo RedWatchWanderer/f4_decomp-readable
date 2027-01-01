@@ -251,8 +251,6 @@ uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcListCategoriesResult(Unknown_Callback** appCallback);
 
 // str_platform_response_categories and its "not found" message.
-extern const char str_platform_response_categories[];
-extern const char str_platform_response_categories_not_found_i[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -285,8 +283,8 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_UgcListCategoriesRequest_Ap
         return MakeResult(uiResult);
     }
     bnet::StringRefArray kNames;
-    if (apResp->bnet_HttpResponse_GetData()->GetSubStringArray(str_platform_response_categories, kNames) != bnet::ElementNode::kOK) {
-        SetError(str_platform_response_categories_not_found_i);
+    if (apResp->bnet_HttpResponse_GetData()->GetSubStringArray("platform.response.categories", kNames) != bnet::ElementNode::kOK) {
+        SetError("\"platform.response.categories\" not found in Json");
         return MakeResult(0x0002000000000005ull);
     }
     bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_bnet_UgcListCategoriesResult<Unknown_Categories> spCategories(

@@ -93,7 +93,6 @@ struct ButtonEvent
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*, int, int);
 void* BSFixedString_operator_assign(void*, void*);
@@ -111,7 +110,7 @@ void ButtonEvent::Init(int aeDevice, int aDeviceID, int aiButtonID, float afValu
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty, aDeviceID, aiButtonID);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "", aDeviceID, aiButtonID);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&m28, BSFixedString_QEmptyString_empty);
@@ -124,7 +123,6 @@ namespace ns_MouseMoveEvent_Init {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 void atexit_BSFixedString_QEmptyString_empty_address();
 int atexit_atonexit(void (*cleanup)());
 void BSFixedString_ctor_char(FixedString* string, const char* text);
@@ -135,7 +133,7 @@ inline const FixedString* EmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     return &BSFixedString_QEmptyString_empty;
@@ -171,7 +169,6 @@ void MouseMoveEvent::MouseMoveEvent_Init(int aDeviceID, int aiInputX, int aiInpu
 
 // @f4 0x141b2d160  bsdevices/BSInputEvent.cpp:74
 namespace ns_CursorMoveEvent_Init {
-extern const unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 
@@ -208,7 +205,7 @@ void CursorMoveEvent::Init(int aDeviceID, int aiPosX, int aiPosY)
     CursorMoveEvent* self = this;
     if ((guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&self->strUserEvent, BSFixedString_QEmptyString_empty);
@@ -220,7 +217,6 @@ void CursorMoveEvent::Init(int aDeviceID, int aiPosX, int aiPosY)
 namespace ns_ThumbstickEvent_Init {
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty[];
 
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 void BSFixedString_operator_assign(FixedString* string, const FixedString* other);
@@ -233,7 +229,7 @@ inline const FixedString* EmptyName()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     return &BSFixedString_QEmptyString_empty;

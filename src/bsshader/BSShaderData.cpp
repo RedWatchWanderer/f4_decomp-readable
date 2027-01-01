@@ -3471,9 +3471,6 @@ struct BSShaderTextureSet {
     virtual const char* GetTextureFilename(int index);
 };
 
-extern "C" {
-    extern char str_empty;
-}
 
 void* Json_Value_operator_index_char_jsoncpp(void* manager, void* key);
 void Json_Value_operator_assign(void* holder, StringToken* token);
@@ -3483,7 +3480,7 @@ void BSShader_Util_SetJSONTextureName(void* arRoot, void* apMemberName, void* ap
 {
     StringToken token;
     const char* name = arSet->GetTextureFilename(aeType);
-    StringToken* first = token.InitFromString(name ? name : &str_empty);
+    StringToken* first = token.InitFromString(name ? name : "");
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, apMemberName), first);
     int empty = (name == 0) || (*name == 0);
     StringToken* second = Json_Value_ctor_bool(&token, !(uint8_t)empty);

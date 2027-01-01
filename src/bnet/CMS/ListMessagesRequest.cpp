@@ -5,13 +5,8 @@
 #include <vector>
 
 // @f4 0x142693240
-extern const char str_application_json[];
 extern const char str_cms_message[];
 extern const unsigned char bnet_CMS_ListMessagesRequest_vftable[];
-extern const char str_cms_product_id[];
-extern const char str_cms_type_id[];
-extern const char str_cms_platform_id[];
-extern const char str_cms_lang[];
 
 void bnet_BaseHttpRequest_AddBNETKey(void*);
 void bnet_BaseHttpRequest_AddFingerprint(void*);
@@ -46,16 +41,16 @@ CmsListMessagesRequest::CmsListMessagesRequest(void* info, int platform,
     vftable = bnet_CMS_ListMessagesRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddContentType(this, str_application_json);
+    bnet_BaseHttpRequest_AddContentType(this, "application/json");
     char* j = &json[0];
     bnet_impl_JsonBuilder_ObjectBegin(j);
-    bnet_impl_JsonBuilder_AddKeyValue_int(j, str_cms_product_id, productId);
-    bnet_impl_JsonBuilder_AddKeyValue_int(j, str_cms_type_id, typeId);
+    bnet_impl_JsonBuilder_AddKeyValue_int(j, "cms_product_id", productId);
+    bnet_impl_JsonBuilder_AddKeyValue_int(j, "cms_type_id", typeId);
     int cmsPlatform = 0;
     switch (platform) { case 3: cmsPlatform = 0; break; case 2: --platform; cmsPlatform = 0; break; case 1: --platform; cmsPlatform = 0; break; case 0: cmsPlatform = 0; break; default: cmsPlatform = 0; break; }
-    bnet_impl_JsonBuilder_AddKeyValue_int(j, str_cms_platform_id, cmsPlatform);
+    bnet_impl_JsonBuilder_AddKeyValue_int(j, "cms_platform_id", cmsPlatform);
     const char* lang = bnet_LanguageEnumToString(bnet_GlobalInfo_GetLanguage(info));
-    bnet_impl_JsonBuilder_AddKeyValue_char(j, str_cms_lang, lang);
+    bnet_impl_JsonBuilder_AddKeyValue_char(j, "cms_lang", lang);
     bnet_impl_JsonBuilder_ObjectEnd(j);
 }
 

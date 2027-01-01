@@ -118,7 +118,6 @@ struct hkClassEnum;
 struct hkClassMember;
 struct hkCustomAttributes;
 
-extern const char str_hkClass[];       // "hkClass"
 extern const unsigned char hkClassVersion2_Members[];
 extern unsigned char hkClassVersion2Class[];
 
@@ -144,7 +143,7 @@ void init_hkClassVersion2Class()
 {
     hkClass_ctor(
         (hkClass*)hkClassVersion2Class,
-        str_hkClass,
+        "hkClass",
         nullptr,
         64,
         nullptr,

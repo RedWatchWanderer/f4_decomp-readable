@@ -56,14 +56,13 @@ extern "C" TargetStruct* png_set_longjmp_fn(TargetStruct* self, void* val, uint6
 // @f4 0x14245f870
 extern "C" void* iob_func();
 extern "C" int fprintf_2(void* stream, const char* format, ...);
-extern "C" char str_empty_12;
 
 extern "C" int png_default_warning(const char* msg)
 {
     void* stream = iob_func();
     fprintf_2(static_cast<char*>(stream) + 0x60, "libpng warning: %s", msg);
     void* stream2 = iob_func();
-    return fprintf_2(static_cast<char*>(stream2) + 0x60, &str_empty_12);
+    return fprintf_2(static_cast<char*>(stream2) + 0x60, "\n");
 }
 
 // @f4 0x14245f8b0
@@ -96,7 +95,6 @@ namespace ns_png_warning {
 extern "C" void* __iob_func(void);
 extern "C" int fprintf(void* stream, const char* format, ...);
 
-extern const char str_empty_12[];
 
 struct WarningContext
 {
@@ -133,7 +131,7 @@ void png_warning(WarningContext* context, const char* message)
 
     const char* adjusted = original + offset;
     fprintf((uint8_t*)__iob_func() + 0x60, "libpng warning: %s", adjusted);
-    fprintf((uint8_t*)__iob_func() + 0x60, str_empty_12);
+    fprintf((uint8_t*)__iob_func() + 0x60, "\n");
 }
 }   // namespace ns_png_warning
 
@@ -153,10 +151,9 @@ struct png_struct
     void (*longjmp_fn)(png_struct*, int);   // 0x100
 };
 
-extern const char str_libpng_error_s[];   // libpng error format string (the literal does not bind by content)
 void png_default_error(png_struct* png_ptr, const char* error_message)
 {
-    fprintf(&__iob_func()[2], str_libpng_error_s, error_message ? error_message : "undefined");
+    fprintf(&__iob_func()[2], "libpng error: %s", error_message ? error_message : "undefined");
     fprintf(&__iob_func()[2], "\n");
     if (png_ptr && png_ptr->longjmp_fn)
         png_ptr->longjmp_fn(png_ptr, 1);

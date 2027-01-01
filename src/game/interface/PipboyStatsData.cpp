@@ -4100,7 +4100,6 @@ void InitializeBodyFlagsFixedString()
 }   // namespace ns_init_PipboyStatsData_BodyFlagKeySC
 
 // @f4 0x142a932c0  game/interface/PipboyStatsData.cpp:48
-extern unsigned char str_empty[];
 extern unsigned char PipboyStatsData_DefaultConditionKeySC[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4108,7 +4107,7 @@ void atexit_PipboyStatsData_DefaultConditionKeySC();
 
 void init_PipboyStatsData_DefaultConditionKeySC()
 {
-    BSFixedString_ctor_char(PipboyStatsData_DefaultConditionKeySC, str_empty);
+    BSFixedString_ctor_char(PipboyStatsData_DefaultConditionKeySC, "");
     atexit_atonexit(atexit_PipboyStatsData_DefaultConditionKeySC);
 }
 

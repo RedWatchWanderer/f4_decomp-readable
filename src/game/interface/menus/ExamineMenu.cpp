@@ -932,7 +932,6 @@ void ExamineMenu_RevertToInventoryItem(char* self)
 // @f4 0x140b1d890  game/interface/menus/ExamineMenu.cpp:4601
 namespace ns_ExamineMenu_GetCurrentName {
 char* BGSInventoryItem_GetDisplayFullName_uint(char*, uint32_t);
-extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* ExamineMenu_GetCurrentName(char* self)
@@ -945,14 +944,14 @@ char* ExamineMenu_GetCurrentName(char* self)
             if ((self + 0x548) != 0) {
                 return BGSInventoryItem_GetDisplayFullName_uint((self + 0x548), 0);
             }
-            return str_empty;
+            return "";
         }
-        return str_empty;
+        return "";
     }
     if ((self + 0x548) != 0) {
         return BGSInventoryItem_GetDisplayFullName_uint((self + 0x548), 0);
     }
-    return str_empty;
+    return "";
 }
 }   // namespace ns_ExamineMenu_GetCurrentName
 
@@ -1985,8 +1984,6 @@ extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager
 class IMenu;
 
 // The movie's root path and the input layer's name.  src: reasoned
-extern const char str_root1_BaseInstance[];
-extern const char str_ExamineMenu_Input_Layer[];
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -2174,8 +2171,8 @@ void ExamineMenu::SetUpExamineMenu()
     menuFlags |= 0xa500;
     depthPriority = 9;
     const char* name = InterfaceStrings::QExamineMenu().QString();
-    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, name, str_root1_BaseInstance, Scaleform::GFx::Movie::kExactFit, 0.0f);
-    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer, str_ExamineMenu_Input_Layer);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, name, "root1.BaseInstance", Scaleform::GFx::Movie::kExactFit, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer, "ExamineMenu Input Layer");
     BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer, 0x100, false, UserEvents::SENDER_ID(2));
     NiRect<float> renderArea = { 0.0f, 1.0f, 0.0f, 1.0f };
     SetViewportRect(renderArea);
@@ -3338,8 +3335,6 @@ extern "C" bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* iface, void*
                               const GFx::Scaleform::Value& value, bool flag);
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* iface, GFx::Scaleform::Value* value, void* object);
 
-extern const char str_hasLooseMod[];
-extern const char str_looseModRank[];
 
 // A mod record.  src: PC_PDB_2019 0x140b24e70
 struct Mod {};
@@ -3494,7 +3489,7 @@ uint32_t ExamineMenu_lambda_9bab4bf8_operator_call(Capture* capture, Item* arIte
     bool flag = (capture->container->type & 0x8f) == 0x0a;
     Scaleform_GFx_Value_ObjectInterface_SetMember(capture->container->obj,
                   reinterpret_cast<void*>(capture->container->data.q),
-                  str_hasLooseMod, value, flag);
+                  "hasLooseMod", value, flag);
     if (TestBit(value.type, 6))
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.obj, &value, reinterpret_cast<void*>(value.data.q));
 
@@ -3504,7 +3499,7 @@ uint32_t ExamineMenu_lambda_9bab4bf8_operator_call(Capture* capture, Item* arIte
     flag = (capture->container->type & 0x8f) == 0x0a;
     Scaleform_GFx_Value_ObjectInterface_SetMember(capture->container->obj,
                   reinterpret_cast<void*>(capture->container->data.q),
-                  str_looseModRank, value, flag);
+                  "looseModRank", value, flag);
     if (TestBit(value.type, 6))
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.obj, &value, reinterpret_cast<void*>(value.data.q));
 
@@ -4499,7 +4494,6 @@ namespace ns_ExamineMenu_lambda_f287a051_operator_call {
 // src: PC_PDB_2019 0x140b26c30
 
 extern int MemoryManager_Instance_uiinitFence;
-extern char str_s;
 extern char MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
@@ -4603,7 +4597,7 @@ int ExamineMenu_lambda_f287a051_operator_call(Menu* menu, ComparedObject* apMod,
         pstring.prefix = 0;
         memset(pstring.text, 0, sizeof(pstring.text));
         const char* text = BSFixedString_QString(arppropMod);
-        BSsprintf_char_uint64(&pstring, 0x104, &str_s, text);
+        BSsprintf_char_uint64(&pstring, 0x104, "%s", text);
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&modInfo.info.formatted, &pstring, 0);
     } else {
         goto finish;
@@ -12571,7 +12565,6 @@ Obj* BSTArray_BSTTuple_TESForm_unsigned_int_BSTArrayHeapAllocator_ctor(Obj* self
 namespace ns_BSTTuple_ctor_BSStringT_char_1_ExamineMenu {
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(char*, char*, uint32_t);
 void ExamineMenu_PropertyModInfo_ctor(char*, char*);
-extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSTTuple_ctor_BSStringT_char_1_ExamineMenu(char* self, char* arOtherPair)
@@ -12579,7 +12572,7 @@ char* BSTTuple_ctor_BSStringT_char_1_ExamineMenu(char* self, char* arOtherPair)
     *reinterpret_cast<char**>(self) = 0;
     *reinterpret_cast<uint32_t*>((self + 0x8)) = 0;
     char* value1 = *reinterpret_cast<char**>(arOtherPair);
-    char* value2 = value1 != 0 ? value1 : str_empty;
+    char* value2 = value1 != 0 ? value1 : "";
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self, value2, 0);
     ExamineMenu_PropertyModInfo_ctor((self + 0x10), (arOtherPair + 0x10));
     return self;
@@ -12588,7 +12581,6 @@ char* BSTTuple_ctor_BSStringT_char_1_ExamineMenu(char* self, char* arOtherPair)
 
 // @f4 0x140b2e990  bscore/bsttuple.h:29
 namespace ns_BSTTuple_ctor_BSStringT_char_1_ExamineMenu_2 {
-extern "C" char str_empty;
 
 template <class T, int N, class Policy>
 class BSStringT
@@ -12615,8 +12607,8 @@ struct PropertyModInfo
     bool m_flag;                            // +0x2c
 
     PropertyModInfo()
-        : m_name(&str_empty)
-        , m_value(&str_empty)
+        : m_name("")
+        , m_value("")
         , m_first(0x7fffffff)
         , m_second(FLT_MAX)
         , m_third(FLT_MAX)
@@ -12759,7 +12751,6 @@ MiscItemFinder* MiscItemFinder_ctor(MiscItemFinder* self, void* arExamineMenu, T
 // @f4 0x140b2ef10
 namespace ns_ExamineMenu_PropertyModInfo_ctor {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, uint32_t a);
-extern "C" char str_empty;
 
 struct PropertyModInfo {
     uint8_t unk00[0x10];
@@ -12773,7 +12764,7 @@ struct PropertyModInfo {
 extern "C" PropertyModInfo* ExamineMenu_PropertyModInfo_ctor(PropertyModInfo* self, PropertyModInfo* src)
 {
     PropertyModInfo* rsi = self;
-    char* rbx = &str_empty;
+    char* rbx = "";
     *reinterpret_cast<uint64_t*>(self->unk00) = 0;
     *reinterpret_cast<uint32_t*>(self->unk00 + 8) = 0;
     char* rax = *reinterpret_cast<char**>(src->unk00);
@@ -15042,7 +15033,6 @@ struct FindFormFunc
 };
 
 // Globals
-extern "C" const char str_formID[];  // "formID"
 
 // Callees
 void Scaleform_GFx_Value_ObjectInterface_GetMember(Scaleform_GFx_Value_ObjectInterface* pObjectInterface,
@@ -15071,7 +15061,7 @@ void FindFormFunc::Visit(
     formID.pObjectInterface = nullptr;
     formID.Type = 0;
 
-    const char* nameStr = str_formID;
+    const char* nameStr = "formID";
     bool isDObj = (val->Type & 0x8F) == 10;
 
     Scaleform_GFx_Value_ObjectInterface_GetMember(pObjectInterface,

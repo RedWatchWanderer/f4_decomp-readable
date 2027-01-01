@@ -159,8 +159,6 @@ extern void (*hknpMaskedShapeMaskWrapperTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hknpMaskedShapeMaskWrapperTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpMaskedShapeMaskWrapperTypeInfo_m_vtable;
 extern unsigned __int64 hknpMaskedShapeMaskWrapperTypeInfo_m_size;
-extern char str_hknpMaskedShapeMaskWrapper[];
-extern char str_hknpMaskedShape_MaskWrapper[];
 void* getVtablehknpMaskedShapeMaskWrapper();
 void finishLoadedObjecthknpMaskedShapeMaskWrapper();
 void cleanupLoadedObjecthknpMaskedShapeMaskWrapper();
@@ -168,8 +166,8 @@ void cleanupLoadedObjecthknpMaskedShapeMaskWrapper();
 void init_hknpMaskedShapeMaskWrapperTypeInfo()
 {
 	void* pResult = getVtablehknpMaskedShapeMaskWrapper();
-	hknpMaskedShapeMaskWrapperTypeInfo = str_hknpMaskedShapeMaskWrapper;
-	hknpMaskedShapeMaskWrapperTypeInfo_m_scopedName = str_hknpMaskedShape_MaskWrapper;
+	hknpMaskedShapeMaskWrapperTypeInfo = "hknpMaskedShapeMaskWrapper";
+	hknpMaskedShapeMaskWrapperTypeInfo_m_scopedName = "!hknpMaskedShape::MaskWrapper";
 	hknpMaskedShapeMaskWrapperTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpMaskedShapeMaskWrapper;
 	hknpMaskedShapeMaskWrapperTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpMaskedShapeMaskWrapper;
 	hknpMaskedShapeMaskWrapperTypeInfo_m_vtable = pResult;

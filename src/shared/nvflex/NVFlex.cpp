@@ -327,7 +327,6 @@ namespace ns_NVFlex_ProcessExplosionEvents {
 
 extern BSFixedString *BSFixedString_ctor_char(BSFixedString*, const char*);
 extern void BSFixedString_dtor(BSFixedString*);
-extern const char str_empty[];
 namespace BSRandom { int Int(int, int); }
 
 template <class T>
@@ -409,7 +408,7 @@ void ProcessExplosionEvents() throw() {
         int count = BSRandom::Int(explosion->debrisCountMin, explosion->debrisCountMax);
         for (int i = 0; i < count; ++i) {
             BSFixedString material;
-            DebrisTemplate *debris = GetDebris("Explosion", *BSFixedString_ctor_char(&material, str_empty), str_empty, 0.0f);
+            DebrisTemplate *debris = GetDebris("Explosion", *BSFixedString_ctor_char(&material, ""), "", 0.0f);
             BSFixedString_dtor(&material);
             if (debris)
                 (*NVFlex_sims)->addRigid(event.cell, event.position, NiPoint3(0,0,0), NiPoint3(0,0,0), debris);

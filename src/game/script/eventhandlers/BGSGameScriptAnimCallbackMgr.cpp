@@ -888,8 +888,6 @@ namespace ns_BGSGameScriptAnimCallbackMgr_lambda_3dbd811f_operator_call {
 // <lambda>::operator()(BSFixedString& arMessage) from Game/Script/EventHandlers/BGSGameScriptAnimCallbackMgr.cpp:
 // builds the "is registered for animation event" debug line for one script registration.
 
-extern const char str_empty[];   // ""
-extern const char str_s_s_is_registered_for_animation_event_s[];   // "%s%s is registered for animation event %s coming from %s (%08X)"
 
 class BSFixedString
 {
@@ -937,7 +935,7 @@ void AnimEventRegistrationPrinter::operator()(BSFixedString& arMessage) const
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> message;
     const char* pobjName = pForm ? pForm->GetFormEditorID() : "<null form>";
     const char* pEventName = pRegistration->strEventName.QString();
-    message.SPrintF(str_s_s_is_registered_for_animation_event_s, pPrefix, buffer, pEventName,
+    message.SPrintF("%s%s is registered for animation event %s coming from %s (%08X)", pPrefix, buffer, pEventName,
                     pobjName, pRegistration->uiFormID);
     arMessage = message.c_str();
 }
@@ -1100,7 +1098,6 @@ void BGSGameScriptAnimCallbackMgr_lambda_845510b3_operator_call(const char** a_p
 // @f4 0x1412cc5c0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:874
 namespace ns_BGSGameScriptAnimCallbackMgr_lambda_c20c7763_operator_call {
 void BSTScatterTableBase_ForEachImpl_lambda_29f1d852(char*, void*, char*, char*);
-extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSGameScriptAnimCallbackMgr_lambda_c20c7763_operator_call(char* self, char* arg1, char* aspCallbacks)
@@ -1116,7 +1113,7 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_c20c7763_operator_call(char* self, 
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(self);
         char* value3 = *reinterpret_cast<char**>((value2 + 0x40));
-        char* value4 = value3 != 0 ? value3 : str_empty;
+        char* value4 = value3 != 0 ? value3 : "";
         out1.f0 = value4;
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
         out1.f8 = value5;
@@ -7452,7 +7449,6 @@ void atexit_atonexit(char*);
 void BSFixedString_operator_shl(char*, char*);
 void BSFixedString_operator_assign(char*, char*);
 extern char atexit_BSFixedString_QEmptyString_empty_address[];
-extern char str_empty[];
 extern char* BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
@@ -7463,7 +7459,7 @@ void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSGameScriptAnim
     if ((value1 & 1) == 0) {
         uint32_t value2 = value1 | 1;
         BSFixedString_QEmptyString_local_static_guard = value2;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     char* value6 = BSFixedString_QEmptyString_empty;
@@ -7480,7 +7476,6 @@ void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSGameScriptAnim
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
@@ -7493,7 +7488,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_GetErrorMsg(Messa
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
@@ -7513,8 +7508,6 @@ struct BSFixedString {
 extern "C" {
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
     extern BSFixedString BSFixedString_QEmptyString_empty;
-    extern const char str_empty[];
-    extern const char str_sAnimation_Events[];
     void atexit_BSFixedString_QEmptyString_empty();
     int atexit(void (*fn)());
     BSFixedString* BSFixedString_ctor_char(BSFixedString* self, const char* s);
@@ -7528,7 +7521,7 @@ struct BSStringT {
     const char* pData;
     uint32_t size;
     BSStringT() : pData(0), size(0) {}
-    const char* CStr() const { return pData ? pData : str_empty; }
+    const char* CStr() const { return pData ? pData : ""; }
 };
 
 struct CachedErrorMessageImpl {
@@ -7544,14 +7537,14 @@ struct CachedErrorMessageImpl {
 void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cachedMsg == BSFixedString_QEmptyString_empty) {
         const char* s = *pStr;
         {
             BSStringT b;
-            BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_sAnimation_Events, s);
+            BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, "%sAnimation Events:", s);
             const char* c = b.CStr();
             BSFixedString_operator_shl(const_cast<BSFixedString*>(&cachedMsg), c);
         }
@@ -9482,7 +9475,6 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptAnimCallbackMgr()
 
 // @f4 0x142ad2390  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptAnimCallbackMgr {
-extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptAnimCallbackMgr[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -9490,7 +9482,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptAnimCallbackMgr();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptAnimCallbackMgr()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptAnimCallbackMgr, str_empty);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptAnimCallbackMgr, "");
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptAnimCallbackMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptAnimCallbackMgr
@@ -9561,7 +9553,6 @@ int init_BSScript_Constants_sStateVarNameC_BGSGameScriptAnimCallbackMgr()
 
 // @f4 0x142ad2480  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptAnimCallbackMgr {
-extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptAnimCallbackMgr[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -9569,7 +9560,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptAnimCal
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptAnimCallbackMgr()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptAnimCallbackMgr, str_empty);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptAnimCallbackMgr, "");
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptAnimCallbackMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptAnimCallbackMgr

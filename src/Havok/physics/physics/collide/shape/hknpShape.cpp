@@ -144,8 +144,6 @@ private:
     void* m_properties;
 };
 
-extern const char str_Not_implemented[];
-extern const char str_Collide_Shape_hknpShape_cpp[];
 
 void hkErrStream_ctor(hkErrStream* stream, void* buffer, int size);
 hkOstream& hkOstream_operator_shl_char_2(hkErrStream* stream, const char* text);
@@ -159,9 +157,9 @@ int hknpShape::calcSize() const
     char assertBuf[0x200];
 
     hkErrStream_ctor(&ostr, assertBuf, 0x200);
-    hkOstream_operator_shl_char_2(&ostr, str_Not_implemented);
+    hkOstream_operator_shl_char_2(&ostr, "Not implemented");
 
-    if (hkError_messageError(0x2667021d, assertBuf, str_Collide_Shape_hknpShape_cpp, 0x2b))
+    if (hkError_messageError(0x2667021d, assertBuf, "Collide\\Shape\\hknpShape.cpp", 0x2b))
         __debugbreak();
 
     hkErrStream_dtor(&ostr);
@@ -209,8 +207,6 @@ hknpShapeSignals* hknpShape::getMutationSignals()
 // @f4 0x1414d8750  Havok/physics/physics/collide/shape/hknpShape.cpp:48
 struct StringBuffer;
 
-extern const char str_Not_implemented[];
-extern const char str_Collide_Shape_hknpShape_cpp[];
 void hkErrStream_ctor(StringBuffer*,void*,uint32_t);
 void hkOstream_operator_shl_char_2(StringBuffer*,const char*);
 int hkError_messageError(uint32_t id, void* out, const char* file, int line);
@@ -222,8 +218,8 @@ int hknpShape_getNumberOfSupportVertices()
     uint8_t message[0x200];
 
     hkErrStream_ctor((StringBuffer*)buffer, message, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)buffer, str_Not_implemented);
-    if (hkError_messageError(0x2c82390a, message, str_Collide_Shape_hknpShape_cpp, 0x31) != 0)
+    hkOstream_operator_shl_char_2((StringBuffer*)buffer, "Not implemented");
+    if (hkError_messageError(0x2c82390a, message, "Collide\\Shape\\hknpShape.cpp", 0x31) != 0)
         __debugbreak();
     hkErrStream_dtor((StringBuffer*)buffer);
     return 0;
@@ -238,8 +234,6 @@ struct MessageBuffer
     uint8_t data[0x20];
 };
 
-extern const char str_Not_implemented[];
-extern const char str_Collide_Shape_hknpShape_cpp[];
 void hkErrStream_ctor(StringBuffer*,void*,uint32_t);
 void hkOstream_operator_shl_char_2(StringBuffer*,const char*);
 int hkError_messageError(uint32_t id, void* storage, const char* file, int line);
@@ -251,9 +245,9 @@ int hknpShape_getSupportVertices()
     uint8_t assertBuf[0x200];
 
     hkErrStream_ctor((StringBuffer*)&ostr, assertBuf, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, str_Not_implemented);
+    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, "Not implemented");
 
-    if (hkError_messageError(0x6c22654c, assertBuf, str_Collide_Shape_hknpShape_cpp, 0x37))
+    if (hkError_messageError(0x6c22654c, assertBuf, "Collide\\Shape\\hknpShape.cpp", 0x37))
         __debugbreak();
 
     hkErrStream_dtor((StringBuffer*)&ostr);
@@ -264,8 +258,6 @@ int hknpShape_getSupportVertices()
 // @f4 0x1414d8830  Havok/physics/physics/collide/shape/hknpShape.cpp:60
 struct StringBuffer;
 
-extern const char str_Not_implemented[];
-extern const char str_Collide_Shape_hknpShape_cpp[];
 void hkErrStream_ctor(StringBuffer*,void*,uint32_t);
 void hkOstream_operator_shl_char_2(StringBuffer*,const char*);
 int hkError_messageError(uint32_t id, void* message, const char* file, int line);
@@ -277,9 +269,9 @@ void hknpShape_getSupportingVertex()
     uint8_t buffer[0x200];
 
     hkErrStream_ctor((StringBuffer*)message, buffer, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)message, str_Not_implemented);
+    hkOstream_operator_shl_char_2((StringBuffer*)message, "Not implemented");
 
-    if (hkError_messageError(0x28d78a7d, buffer, str_Collide_Shape_hknpShape_cpp, 0x3d))
+    if (hkError_messageError(0x28d78a7d, buffer, "Collide\\Shape\\hknpShape.cpp", 0x3d))
         __debugbreak();
 
     hkErrStream_dtor((StringBuffer*)message);
@@ -302,8 +294,6 @@ struct Object2
     uint8_t data[0x200];
 };
 
-extern const char str_Not_implemented[];
-extern const char str_Collide_Shape_hknpShape_cpp[];
 void hkErrStream_ctor(StringBuffer*,void*,uint32_t);
 void hkOstream_operator_shl_char_2(StringBuffer*,const char*);
 int hkError_messageError(uint32_t,void*,const char*,int);
@@ -315,9 +305,9 @@ int hknpShape_getNumberOfFaces()
     Object2 assertBuf;
 
     hkErrStream_ctor((StringBuffer*)&ostr, (void*)&assertBuf, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, str_Not_implemented);
+    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, "Not implemented");
 
-    if (hkError_messageError(0x7205d788, (void*)&assertBuf, str_Collide_Shape_hknpShape_cpp, 0x47))
+    if (hkError_messageError(0x7205d788, (void*)&assertBuf, "Collide\\Shape\\hknpShape.cpp", 0x47))
         __debugbreak();
 
     hkErrStream_dtor((StringBuffer*)&ostr);
@@ -327,8 +317,6 @@ int hknpShape_getNumberOfFaces()
 
 // @f4 0x1414d8980  Havok/physics/physics/collide/shape/hknpShape.cpp:82
 
-extern const char str_Not_implemented[];
-extern const char str_Collide_Shape_hknpShape_cpp[];
 
 void hkErrStream_ctor(StringBuffer* buffer, void* dest, uint32_t size);
 void hkOstream_operator_shl_char_2(StringBuffer* buffer, const char* text);
@@ -341,9 +329,9 @@ void hknpShape_getFaceInfo()
     uint8_t dest[0x200];
 
     hkErrStream_ctor(&buffer, dest, 0x200);
-    hkOstream_operator_shl_char_2(&buffer, str_Not_implemented);
+    hkOstream_operator_shl_char_2(&buffer, "Not implemented");
 
-    if (hkError_messageError(0x7d77da16, dest, str_Collide_Shape_hknpShape_cpp, 0x53))
+    if (hkError_messageError(0x7d77da16, dest, "Collide\\Shape\\hknpShape.cpp", 0x53))
         __debugbreak();
 
     hkErrStream_dtor(&buffer);
@@ -358,8 +346,6 @@ struct MessageBuffer
     uint8_t data[0x20];
 };
 
-extern const char str_Not_implemented[];
-extern const char str_Collide_Shape_hknpShape_cpp[];
 void hkErrStream_ctor(StringBuffer*,void*,uint32_t);
 void hkOstream_operator_shl_char_2(StringBuffer*,const char*);
 int hkError_messageError(uint32_t id, void* scratch, const char* file, int line);
@@ -371,9 +357,9 @@ int hknpShape_getFaceVertices()
     uint8_t assertBuf[0x200];
 
     hkErrStream_ctor((StringBuffer*)&ostr, assertBuf, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, str_Not_implemented);
+    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, "Not implemented");
 
-    if (hkError_messageError(0x480c7f47, assertBuf, str_Collide_Shape_hknpShape_cpp, 0x4d))
+    if (hkError_messageError(0x480c7f47, assertBuf, "Collide\\Shape\\hknpShape.cpp", 0x4d))
         __debugbreak();
 
     hkErrStream_dtor((StringBuffer*)&ostr);
@@ -384,8 +370,6 @@ int hknpShape_getFaceVertices()
 // @f4 0x1414d8ad0  Havok/physics/physics/collide/shape/hknpShape.cpp:95
 struct StringBuffer;
 
-extern const char str_Not_implemented[];
-extern const char str_Collide_Shape_hknpShape_cpp[];
 void hkErrStream_ctor(StringBuffer*,void*,uint32_t);
 void hkOstream_operator_shl_char_2(StringBuffer*,const char*);
 int hkError_messageError(uint32_t id, void* buffer, const char* file, int line);
@@ -397,9 +381,9 @@ float hknpShape_calcMinAngleBetweenFaces()
     char buffer[0x200];
 
     hkErrStream_ctor((StringBuffer*)message, buffer, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)message, str_Not_implemented);
+    hkOstream_operator_shl_char_2((StringBuffer*)message, "Not implemented");
 
-    if (hkError_messageError(0x5d043200, buffer, str_Collide_Shape_hknpShape_cpp, 0x60) != 0)
+    if (hkError_messageError(0x5d043200, buffer, "Collide\\Shape\\hknpShape.cpp", 0x60) != 0)
         __debugbreak();
 
     hkErrStream_dtor((StringBuffer*)message);
@@ -438,8 +422,6 @@ void hknpShape_getSignedDistances()
 
 // @f4 0x1414d9380  Havok/physics/physics/collide/shape/hknpShape.cpp:202
 namespace ns_hknpShape_createShapeKeyMask {
-extern const char str_Not_implemented[];
-extern const char str_Collide_Shape_hknpShape_cpp[];
 
 struct hkErrStream
 {
@@ -465,9 +447,9 @@ hknpShapeKeyMask* hknpShape::createShapeKeyMask() const
     char assertBuf[0x200];
 
     hkErrStream_ctor(&ostr, assertBuf, 0x200);
-    hkOstream_operator_shl_char_2(&ostr, str_Not_implemented);
+    hkOstream_operator_shl_char_2(&ostr, "Not implemented");
 
-    if (hkError_messageError(0xc26a7711, assertBuf, str_Collide_Shape_hknpShape_cpp, 0xcb))
+    if (hkError_messageError(0xc26a7711, assertBuf, "Collide\\Shape\\hknpShape.cpp", 0xcb))
         __debugbreak();
 
     hkErrStream_dtor(&ostr);
@@ -483,8 +465,6 @@ struct LocalStringBuffer {
     uint8_t data[0x20];
 };
 
-extern const char str_Not_implemented[];
-extern const char str_Collide_Shape_hknpShape_cpp[];
 void hkErrStream_ctor(StringBuffer*,void*,uint32_t);
 void hkOstream_operator_shl_char_2(StringBuffer*,const char*);
 int hkError_messageError(uint32_t id, void* message, const char* file, int line);
@@ -496,9 +476,9 @@ void hknpShape_castRayImpl()
     uint8_t assertBuf[0x200];
 
     hkErrStream_ctor((StringBuffer*)&ostr, assertBuf, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, str_Not_implemented);
+    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, "Not implemented");
 
-    if (hkError_messageError(0x7ba2ada7, assertBuf, str_Collide_Shape_hknpShape_cpp, 0x9e))
+    if (hkError_messageError(0x7ba2ada7, assertBuf, "Collide\\Shape\\hknpShape.cpp", 0x9e))
         __debugbreak();
 
     hkErrStream_dtor((StringBuffer*)&ostr);
@@ -528,8 +508,6 @@ void hknpShape_queryPointImpl(const HknpShape* apShape, HknpCollisionQueryContex
 // @f4 0x1414d9560  Havok/physics/physics/collide/shape/hknpShape.cpp:141
 struct StringBuffer;
 
-extern const char str_Not_implemented[];
-extern const char str_Collide_Shape_hknpShape_cpp[];
 void hkErrStream_ctor(StringBuffer*,void*,uint32_t);
 void hkOstream_operator_shl_char_2(StringBuffer*,const char*);
 int hkError_messageError(uint32_t,void*,const char*,int);
@@ -541,9 +519,9 @@ void hknpShape_queryAabbImpl_hkArray()
     char context[0x20];
 
     hkErrStream_ctor((StringBuffer*)context, messageBuffer, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)context, str_Not_implemented);
+    hkOstream_operator_shl_char_2((StringBuffer*)context, "Not implemented");
 
-    if (hkError_messageError(0x698a584c, messageBuffer, str_Collide_Shape_hknpShape_cpp, 0x8e))
+    if (hkError_messageError(0x698a584c, messageBuffer, "Collide\\Shape\\hknpShape.cpp", 0x8e))
         __debugbreak();
 
     hkErrStream_dtor((StringBuffer*)context);
@@ -557,8 +535,6 @@ struct LocalStringBuffer {
     uint8_t data[0x20];
 };
 
-extern const char str_Not_implemented[];
-extern const char str_Collide_Shape_hknpShape_cpp[];
 void hkErrStream_ctor(StringBuffer*,void*,uint32_t);
 void hkOstream_operator_shl_char_2(StringBuffer*,const char*);
 int hkError_messageError(uint32_t,void*,const char*,int);
@@ -570,9 +546,9 @@ void hknpShape_queryAabbImpl_hknpCollisionQueryCollector()
     LocalStringBuffer ostr;
 
     hkErrStream_ctor((StringBuffer*)&ostr, assertBuf, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, str_Not_implemented);
+    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, "Not implemented");
 
-    if (hkError_messageError(0x249de87e, assertBuf, str_Collide_Shape_hknpShape_cpp, 0x96))
+    if (hkError_messageError(0x249de87e, assertBuf, "Collide\\Shape\\hknpShape.cpp", 0x96))
         __debugbreak();
 
     hkErrStream_dtor((StringBuffer*)&ostr);

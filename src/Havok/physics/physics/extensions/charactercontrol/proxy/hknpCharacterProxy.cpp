@@ -215,8 +215,6 @@ float cos(float r) {
 // @f4 0x141a6dfc0  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy.cpp:686
 namespace ns_hknpCharacterProxy_applyDeferredUpdates {
 extern uint32_t hkMonitorStream_m_instance;
-extern const char str_TtCharacterProxyDeferredUpdate[];
-extern const char str_Et[];
 extern void* imp_TlsGetValue;
 
 
@@ -301,7 +299,7 @@ static inline void PushScope(ProfileContext* context, const char* name)
 void hknpCharacterProxy::applyDeferredUpdates(const hkArrayObjectInteraction& objectInteractions)
 {
     ProfileContext* context = (ProfileContext*)TlsGetValue(hkMonitorStream_m_instance);
-    PushScope(context, str_TtCharacterProxyDeferredUpdate);
+    PushScope(context, "TtCharacterProxyDeferredUpdate");
 
     for (int32_t index = 0; index < objectInteractions.m_base.m_count; ++index)
     {
@@ -313,7 +311,7 @@ void hknpCharacterProxy::applyDeferredUpdates(const hkArrayObjectInteraction& ob
     hknpCharacterProxyInternals_updatePhantom(internals);
 
     context = (ProfileContext*)TlsGetValue(hkMonitorStream_m_instance);
-    PushScope(context, str_Et);
+    PushScope(context, "Et");
 }
 }   // namespace ns_hknpCharacterProxy_applyDeferredUpdates
 

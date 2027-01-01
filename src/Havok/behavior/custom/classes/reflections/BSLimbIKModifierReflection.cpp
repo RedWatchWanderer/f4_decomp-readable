@@ -69,8 +69,6 @@ extern void (*BSLimbIKModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSLimbIKModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSLimbIKModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSLimbIKModifierTypeInfo_m_size;
-extern char str_BSLimbIKModifier[];
-extern char str_BSLimbIKModifier_2[];
 void* getVtableBSLimbIKModifier();
 void finishLoadedObjectBSLimbIKModifier();
 void cleanupLoadedObjectBSLimbIKModifier();
@@ -78,8 +76,8 @@ void cleanupLoadedObjectBSLimbIKModifier();
 void init_BSLimbIKModifierTypeInfo()
 {
 	void* pResult = getVtableBSLimbIKModifier();
-	BSLimbIKModifierTypeInfo = str_BSLimbIKModifier;
-	BSLimbIKModifierTypeInfo_m_scopedName = str_BSLimbIKModifier_2;
+	BSLimbIKModifierTypeInfo = "BSLimbIKModifier";
+	BSLimbIKModifierTypeInfo_m_scopedName = "!BSLimbIKModifier";
 	BSLimbIKModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSLimbIKModifier;
 	BSLimbIKModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSLimbIKModifier;
 	BSLimbIKModifierTypeInfo_m_vtable = pResult;

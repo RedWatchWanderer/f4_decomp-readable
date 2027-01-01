@@ -379,11 +379,6 @@ public:
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern uint8_t IMovementMotionDrivenControl_TypeString;
-extern const char str_ToggleMotionDriven_actor_movement_is_now[];
-extern const char str_ToggleMotionDriven_actor_movement_is_now_2[];
-extern const char str_ToggleMotionDriven_invalid_parameters[];
-extern const char str_ToggleMotionDriven_Could_not_parse_param[];
-extern const char str_ToggleMotionDriven_Must_be_called_on_an[];
 
 extern "C" bool Script_ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
                               unsigned int& aruiOffset, TESObjectREFR* apRefObject,
@@ -425,20 +420,20 @@ bool Script::ToggleMotionDriven(SCRIPT_PARAMETER const* apParameters, char const
                 }
 
                 if (pMotion->GetMotionDriven())
-                    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_ToggleMotionDriven_actor_movement_is_now);
+                    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "ToggleMotionDriven - actor movement is now Motion-driven");
                 else
-                    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_ToggleMotionDriven_actor_movement_is_now_2);
+                    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "ToggleMotionDriven - actor movement is now Animation-driven");
             } else {
-                ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_ToggleMotionDriven_invalid_parameters);
+                ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "ToggleMotionDriven - invalid parameters");
             }
 
             if (pController && _InterlockedDecrement(&pController->refCount) == 0)
                 delete pController;
         } else {
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_ToggleMotionDriven_Could_not_parse_param);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "ToggleMotionDriven - Could not parse parameters");
         }
     } else {
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_ToggleMotionDriven_Must_be_called_on_an);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "ToggleMotionDriven - Must be called on an actor");
     }
     return true;
 }
@@ -639,7 +634,6 @@ public:
 
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_Papyrus_profiling_is_disabled_profile_re[];
 
 class Script
 {
@@ -670,7 +664,7 @@ bool Script::StopPapyrusScriptProfile(const SCRIPT_PARAMETER* apParameters, cons
     }
     else
     {
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Papyrus_profiling_is_disabled_profile_re);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Papyrus profiling is disabled - profile request ignored");
     }
     return true;
 }
@@ -949,7 +943,6 @@ struct ScriptRuntime
 
 extern ScriptRuntime* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_Papyrus_profiling_is_disabled_profile_re[];
 
 ScriptProfiler* GameVM_GetProfiler(ScriptRuntime* runtime);
 bool GameScript_Profiler_IsGlobalProfiling(ScriptProfiler* profiler) throw();
@@ -991,7 +984,7 @@ bool Script_TogglePapyrusGlobalProfiler()
     }
     else
     {
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Papyrus_profiling_is_disabled_profile_re);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Papyrus profiling is disabled - profile request ignored");
     }
     return true;
 }
@@ -1028,7 +1021,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned char BSTScatterTableKernel_deadbeef_BSFixedString_BSTSetKeyValuePolicy;
-extern const char str_u_scripts_successfully_reloaded_u_failed[];
 
 bool Script_ParseParameters(void* manager, const char* name, void* setting, void* listener, void* context, void* options,
                    void* output, char* path);
@@ -1082,7 +1074,7 @@ bool Script_ReloadPapyrusScript(void* apParameters, const char* apCompiledParams
 
     GameVM_ReloadScripts(BSTSingletonSDMBase_pinstanceS_GameVM, &kscriptList.result, true, &uisuccessCount, &uifailCount);
     if (uifailCount != 0)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_u_scripts_successfully_reloaded_u_failed, uisuccessCount, uifailCount);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "%u scripts successfully reloaded, %u failed. Check Papyrus log for more information", uisuccessCount, uifailCount);
     else
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "%u scripts successfully reloaded", uisuccessCount);
 
@@ -2127,10 +2119,6 @@ struct TESObjectREFR {
     uint32_t iFormID;
 };
 
-extern "C" const char str_The_nearest_Workshop_s_08x_is_currently[];
-extern "C" const char str_You_are_already_in_Workshop_mode[];
-extern "C" const char str_Started_Workshop_mode_on_Workshop_s_08x[];
-extern "C" const char str_The_player_is_currently_not_within_the_b[];
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 TESObjectREFR* Workshop_StartNearbyWorkshop(int8_t* state);
 void ConsoleLog_PrintLine(void* console, const char* format, ...);
@@ -2150,21 +2138,21 @@ bool Script_EnterWorkshopMode(void* apParameters, void* apCompiledParams, void* 
         uint32_t id = ref->iFormID;
         void* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         const char* name = GetName(ref);
-        ConsoleLog_PrintLine(console, str_Started_Workshop_mode_on_Workshop_s_08x, name, id);
+        ConsoleLog_PrintLine(console, "Started Workshop mode on Workshop %s(%08x).", name, id);
     }
         break;
     case Workshop::NO_NEARBY_WORKSHOP:
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_The_player_is_currently_not_within_the_b);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "The player is currently not within the buildable area of any Workshop.");
         break;
     case Workshop::ALREADY_IN_WORKSHOP_MODE:
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_You_are_already_in_Workshop_mode);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "You are already in Workshop mode.");
         break;
     case Workshop::ACTIVATION_BLOCKED:
         {
         uint32_t id = ref->iFormID;
         void* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         const char* name = GetName(ref);
-        ConsoleLog_PrintLine(console, str_The_nearest_Workshop_s_08x_is_currently, name, id);
+        ConsoleLog_PrintLine(console, "The nearest Workshop %s(%08x) is currently not available to the player.", name, id);
     }
         break;
     }
@@ -2308,12 +2296,11 @@ bool Cmd_SetAmbientParticlesEnabled_Execute(const SCRIPT_PARAMETER* apParameters
 // @f4 0x140532840  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:25061
 namespace ns_Script_SetESRAMSetup {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_This_command_is_only_available_when_ESRA[];
 void ConsoleLog_PrintLine(void*, const char*);
 
 bool Script_SetESRAMSetup()
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_This_command_is_only_available_when_ESRA);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "This command is only available when ESRAM is activated.");
     return true;
 }
 }   // namespace ns_Script_SetESRAMSetup
@@ -2321,12 +2308,11 @@ bool Script_SetESRAMSetup()
 // @f4 0x140532870  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:25108
 namespace ns_Script_ToggleESRAM {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_This_command_is_only_available_when_ESRA[];
 void ConsoleLog_PrintLine(void*, const char*);
 
 bool Script_ToggleESRAM()
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_This_command_is_only_available_when_ESRA);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "This command is only available when ESRAM is activated.");
     return true;
 }
 }   // namespace ns_Script_ToggleESRAM
@@ -2574,9 +2560,6 @@ void SplitString(const char* asStringToSplit, char asSplitChar, FixedString* ars
 namespace ns_MakeSubstringMatch {
 // src: PC_PDB_2019 0x140532d60
 
-extern const char str_s_4[];
-extern const char str_empty_4[];
-extern const char str_empty[];
 
 class BSFixedString
 {
@@ -2600,7 +2583,7 @@ public:
     bool Set(const char* apString, unsigned __int64 auiLength);
     BSStringT& operator+=(const char* apString);
 
-    const T* c_str() const { return m_pData ? m_pData : str_empty; }
+    const T* c_str() const { return m_pData ? m_pData : ""; }
 
 private:
     T m_data[Size];                         // 0x000
@@ -2624,10 +2607,10 @@ void MakeSubstringMatch(BSFixedString& arsMatchString)
     if (cfirstChar == '*' || cfirstChar == '?')
         sbuffer.Set(arsMatchString.QString(), 0);
     else
-        sbuffer.SPrintF(str_s_4, arsMatchString.QString());
+        sbuffer.SPrintF("*%s", arsMatchString.QString());
 
     if (clastChar != '*' && clastChar != '?')
-        sbuffer += str_empty_4;
+        sbuffer += "*";
 
     arsMatchString = sbuffer.c_str();
 }
@@ -2710,7 +2693,6 @@ struct Variable
     Variable() : uiValue(0) { *(uint32_t*)&VarType.uData = 0; }
 };
 
-extern unsigned char str_empty[];
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 bool BSScript_ObjectTypeInfo_GetVariableIsConst(void*, unsigned int, bool);
@@ -2738,7 +2720,7 @@ bool PrintPapyrusVariableToConsole(const ObjectSmartPtr& apObj, const ObjectType
                 bIsArray = 1;
             }
             void* pName = BSFixedString_QString(asName);
-            const char* pEmpty = (const char*)str_empty;
+            const char* pEmpty = "";
             const char* pConst = bIsConst ? " const" : pEmpty;
             const char* pArray = (uint8_t)bIsArray ? "[]" : pEmpty;
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\t\t%s%s%s = %s", pName, pArray, pConst, sbuffer);
@@ -2752,7 +2734,6 @@ bool PrintPapyrusVariableToConsole(const ObjectSmartPtr& apObj, const ObjectType
 
 // @f4 0x140532fa0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:992
 namespace ns_PrintPapyrusObjectsOnAliasToConsole_operator_call {
-extern const char str_Null_quest[];
 
 struct Object
 {
@@ -2933,7 +2914,7 @@ int PrintPapyrusObjectsOnAliasToConsole_operator_call(Context* context, Holder* 
 {
     TESQuest* pquest = holder->quest;
     Object questName;
-    BSFixedString_ctor_char(&questName, str_Null_quest);
+    BSFixedString_ctor_char(&questName, "<Null quest>");
     int value = 0;
 
     if (pquest != 0)
@@ -2988,7 +2969,6 @@ struct StageOwner
 };
 
 extern LogSink* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_empty[];
 
 const char* BSFixedString_QString(NameHandle* const* handle);
 void BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(FormattedText* text, const char* format, ...);
@@ -3022,7 +3002,7 @@ void AliasLogClosure::TESScriptFunctions_Console_lambda_e4ea931f_operator_call()
     const char* questText = BSFixedString_QString(questName);
     const char* aliasText = BSFixedString_QString(&alias->name);
     BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(&headerText, "--- Papyrus - Alias %s on Quest %s (%08X)", aliasText, questText, *formId);
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, headerText.heapBuffer ? headerText.heapBuffer : str_empty);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, headerText.heapBuffer ? headerText.heapBuffer : "");
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_e4ea931f_operator_call
 
@@ -3158,7 +3138,6 @@ struct TextBuffer
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_empty[];
 
 void BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(TextBuffer* out, const char* format, ...);
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
@@ -3169,7 +3148,7 @@ void TESScriptFunctions_Console_lambda_28a33824_operator_call(Holder** self)
     sheaderText.text = 0;
     sheaderText.length = 0;
     BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(&sheaderText, "--- Papyrus - Active magic effect %hu", (*self)->effect->id);
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, sheaderText.text ? sheaderText.text : str_empty);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, sheaderText.text ? sheaderText.text : "");
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_28a33824_operator_call
 
@@ -3520,7 +3499,6 @@ public:
 uint64_t BSFixedString_QString(uint64_t);
 uint64_t ConsoleLog_PrintLine(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
 
-extern unsigned char str_Function_s_parameter_u_failed_conversion[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 uint64_t TESScriptFunctions_Console_lambda_cd91c756_operator_call(uint64_t self, uint64_t aMessage)
@@ -3532,7 +3510,7 @@ uint64_t TESScriptFunctions_Console_lambda_cd91c756_operator_call(uint64_t self,
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value6);
     const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-    const uint64_t callResult3 = ConsoleLog_PrintLine(value8, reinterpret_cast<uintptr_t>(str_Function_s_parameter_u_failed_conversion), callResult2, (value7 + 1), aMessage);
+    const uint64_t callResult3 = ConsoleLog_PrintLine(value8, reinterpret_cast<uintptr_t>("Function %s parameter %u failed conversion - %s"), callResult2, (value7 + 1), aMessage);
     return callResult3;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_cd91c756_operator_call
@@ -3721,14 +3699,13 @@ struct Object
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Papyrus[];
 void TESScriptFunctions_Console_lambda_8698aa50_operator_call(unsigned __int64);
 void ConsoleLog_PrintLine(unsigned __int64, void*);
 
 void TESScriptFunctions_Console_lambda_81934d21_operator_call(Object* apThis)
 {
 	TESScriptFunctions_Console_lambda_8698aa50_operator_call(apThis->u0);
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Papyrus);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "--- Papyrus ---------------------------------");
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_81934d21_operator_call
 
@@ -3820,8 +3797,6 @@ int ShowGlobalVarsFunctor(Object* apForm)
 
 // @f4 0x1405346c0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:2148
 namespace ns_ShowQuestsFunctor {
-extern const char str_On[];
-extern const char str_Off[];
 
 class ConsoleLog { public: void PrintLine(const char* a_fmt, ...); };
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -3913,7 +3888,7 @@ BSContainer::ForEachResult ShowQuestsFunctor(TESForm* apForm)
 	{
 		uint32_t running = quest->IsRunning();
 		ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-		log->PrintLine("%s (%s) -- Stage %u", quest->GetFormEditorID(), running ? str_On : str_Off, quest->GetCurrentStage());
+		log->PrintLine("%s (%s) -- Stage %u", quest->GetFormEditorID(), running ? "On" : "Off", quest->GetCurrentStage());
 	}
 	return BSContainer::kContinue;
 }
@@ -3928,7 +3903,6 @@ struct NiObjectNET;
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern BSShaderMaterial BSEffectShaderProperty_ms_RTTI;
-extern const char str_Subobject_s[];
 
 bool operator_eq_BSFixedString_char(const BSFixedString& name, const char* text);
 const char* BSFixedString_QString(const BSFixedString& name);
@@ -4039,7 +4013,7 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
 
         const char* formName;
         formName = BSFixedString_QString(form->name);
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Subobject_s, formName);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Subobject: %s", formName);
         BSShaderProperty_SetMaterial(property, property->material, true);
         BSShaderProperty_SetFlag(property, 7, true);
 
@@ -6321,14 +6295,13 @@ uint32_t TESScriptFunctions_Console_lambda_81119e01_operator_call(const Behavior
 // @f4 0x140536a90  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:24929
 namespace ns_TESScriptFunctions_Console_lambda_1dc2a7e0_operator_call {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_08X_08X_s[];
 unsigned __int64 BSFixedString_QString(unsigned __int64);
 void ConsoleLog_PrintLine(unsigned __int64, void*, unsigned __int64, unsigned int, unsigned __int64);
 
 unsigned int TESScriptFunctions_Console_lambda_1dc2a7e0_operator_call(void*, unsigned __int64 aID, unsigned __int64 arName)
 {
 	unsigned __int64 string = BSFixedString_QString(arName);
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_08X_08X_s, aID >> 0x20, (unsigned int)aID, string);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "%08X%08X - '%s'", aID >> 0x20, (unsigned int)aID, string);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_1dc2a7e0_operator_call
@@ -6336,14 +6309,13 @@ unsigned int TESScriptFunctions_Console_lambda_1dc2a7e0_operator_call(void*, uns
 // @f4 0x140536ae0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:24932
 namespace ns_TESScriptFunctions_Console_lambda_1dc2a7e0_helper_func_cdecl {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_08X_08X_s[];
 unsigned __int64 BSFixedString_QString(unsigned __int64);
 void ConsoleLog_PrintLine(unsigned __int64, void*, unsigned __int64, unsigned int, unsigned __int64);
 
 unsigned int TESScriptFunctions_Console_lambda_1dc2a7e0_helper_func_cdecl(unsigned __int64 aID, unsigned __int64 arName)
 {
 	unsigned __int64 string = BSFixedString_QString(arName);
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_08X_08X_s, aID >> 0x20, (unsigned int)aID, string);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "%08X%08X - '%s'", aID >> 0x20, (unsigned int)aID, string);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_1dc2a7e0_helper_func_cdecl
@@ -7154,7 +7126,6 @@ extern "C" void TESScriptFunctions_Console_lambda_e4ea931f_operator_call(void* s
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" void ConsoleLog_PrintLine(void* a, const char* fmt, void* b);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern "C" const char str_s_2[];
 
 struct Cls {
     uint8_t* unk00;
@@ -7177,7 +7148,7 @@ extern "C" void TESScriptFunctions_Console_lambda_1813e35f_operator_call(Cls* se
     }
     void* s = *reinterpret_cast<void**>(self->unk10);
     void* t = BSFixedString_QString(static_cast<uint8_t*>(s) + 0x10);
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_s_2, t);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "%s:", t);
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_1813e35f_operator_call
 
@@ -7185,11 +7156,10 @@ extern "C" void TESScriptFunctions_Console_lambda_1813e35f_operator_call(Cls* se
 namespace ns_TESScriptFunctions_Console_lambda_b0b33eca_operator_call {
 void ConsoleLog_PrintLine(void*, void*, int, ...);
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern unsigned char str_Real_time_timer_u_expires_in_2f_seconds[];
 
 int TESScriptFunctions_Console_lambda_b0b33eca_operator_call(void* context, int auiTimerID, float afTimeLeft)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, auiTimerID, (double)afTimeLeft);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", auiTimerID, (double)afTimeLeft);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_b0b33eca_operator_call
@@ -7198,11 +7168,10 @@ int TESScriptFunctions_Console_lambda_b0b33eca_operator_call(void* context, int 
 namespace ns_TESScriptFunctions_Console_lambda_b0b33eca_helper_func_cdecl {
 void ConsoleLog_PrintLine(void*, void*, int, ...);
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern unsigned char str_Real_time_timer_u_expires_in_2f_seconds[];
 
 int TESScriptFunctions_Console_lambda_b0b33eca_helper_func_cdecl(int auiTimerID, float afTimeLeft)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, auiTimerID, (double)afTimeLeft);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", auiTimerID, (double)afTimeLeft);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_b0b33eca_helper_func_cdecl
@@ -7210,12 +7179,11 @@ int TESScriptFunctions_Console_lambda_b0b33eca_helper_func_cdecl(int auiTimerID,
 // @f4 0x140537e90  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:803
 namespace ns_TESScriptFunctions_Console_lambda_eea0087e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Game_time_timer_u_expires_in_2f_hours[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_eea0087e_operator_call(void* apThis, int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_eea0087e_operator_call
@@ -7223,12 +7191,11 @@ int TESScriptFunctions_Console_lambda_eea0087e_operator_call(void* apThis, int a
 // @f4 0x140537ed0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:803
 namespace ns_TESScriptFunctions_Console_lambda_eea0087e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Game_time_timer_u_expires_in_2f_hours[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_eea0087e_helper_func_cdecl(int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_eea0087e_helper_func_cdecl
@@ -7380,8 +7347,6 @@ struct Object12
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_s_2[];
-extern const char str_Variables[];
 uint8_t PrintPapyrusVariableToConsole(void*, void*, unsigned int, void*, void*);
 void* TESScriptFunctions_Console_lambda_e4ea931f_operator_call(void*);
 void ConsoleLog_PrintLine(void*, const char*, ...);
@@ -7414,13 +7379,13 @@ int TESScriptFunctions_Console_lambda_a979ecb3_operator_call(Object* apArg1, voi
             value4->m8->m0->m0 = 1;
             TESScriptFunctions_Console_lambda_e4ea931f_operator_call(value7->m8);
         }
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_s_2, (BSFixedString_QString(&value4->m10->m0->m10)));
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "%s:", (BSFixedString_QString(&value4->m10->m0->m10)));
         value11 = value4;
     }
     if (apArg1->m18->m0->m0 == 0)
     {
         apArg1->m18->m0->m0 = 1;
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Variables);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tVariables:");
     }
     auto t2 = apArg1->m30->m0;
     unsigned char result9 = PrintPapyrusVariableToConsole(apArg1->m28, apArg1->m30, (BSScript_ObjectTypeInfo_GetVariableIndex(t2, asVarName)), asVarName, (apArg1->m38));
@@ -7438,7 +7403,6 @@ extern "C" void TESScriptFunctions_Console_lambda_28a33824_operator_call(void* s
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" void ConsoleLog_PrintLine(void* a, const char* fmt, void* b);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern "C" const char str_s_2[];
 
 struct Cls {
     uint8_t* unk00;
@@ -7461,19 +7425,18 @@ extern "C" void TESScriptFunctions_Console_lambda_f87049fc_operator_call(Cls* se
     }
     void* s = *reinterpret_cast<void**>(self->unk10);
     void* t = BSFixedString_QString(static_cast<uint8_t*>(s) + 0x10);
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_s_2, t);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "%s:", t);
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_f87049fc_operator_call
 
 // @f4 0x140538280  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:795
 namespace ns_TESScriptFunctions_Console_lambda_8011a55e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Real_time_timer_u_expires_in_2f_seconds[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_8011a55e_operator_call(void* apThis, int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_8011a55e_operator_call
@@ -7481,12 +7444,11 @@ int TESScriptFunctions_Console_lambda_8011a55e_operator_call(void* apThis, int a
 // @f4 0x1405382c0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:795
 namespace ns_TESScriptFunctions_Console_lambda_8011a55e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Real_time_timer_u_expires_in_2f_seconds[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_8011a55e_helper_func_cdecl(int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_8011a55e_helper_func_cdecl
@@ -7494,12 +7456,11 @@ int TESScriptFunctions_Console_lambda_8011a55e_helper_func_cdecl(int auiTimerID,
 // @f4 0x140538310  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:803
 namespace ns_TESScriptFunctions_Console_lambda_37beb9fc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Game_time_timer_u_expires_in_2f_hours[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_37beb9fc_operator_call(void* apThis, int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_37beb9fc_operator_call
@@ -7507,12 +7468,11 @@ int TESScriptFunctions_Console_lambda_37beb9fc_operator_call(void* apThis, int a
 // @f4 0x140538350  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:803
 namespace ns_TESScriptFunctions_Console_lambda_37beb9fc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Game_time_timer_u_expires_in_2f_hours[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_37beb9fc_helper_func_cdecl(int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_37beb9fc_helper_func_cdecl
@@ -7662,8 +7622,6 @@ struct Object12
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern const char str_s_2[];
-extern const char str_Variables[];
 uint8_t PrintPapyrusVariableToConsole(void*, void*, unsigned int, void*, void*);
 void* TESScriptFunctions_Console_lambda_28a33824_operator_call(void*);
 void ConsoleLog_PrintLine(void*, const char*, ...);
@@ -7696,13 +7654,13 @@ int TESScriptFunctions_Console_lambda_b549ae88_operator_call(Object* apArg1, voi
             value4->m8->m0->m0 = 1;
             TESScriptFunctions_Console_lambda_28a33824_operator_call(value7->m8);
         }
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_s_2, (BSFixedString_QString(&value4->m10->m0->m10)));
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "%s:", (BSFixedString_QString(&value4->m10->m0->m10)));
         value11 = value4;
     }
     if (apArg1->m18->m0->m0 == 0)
     {
         apArg1->m18->m0->m0 = 1;
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Variables);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tVariables:");
     }
     auto t2 = apArg1->m30->m0;
     unsigned char result9 = PrintPapyrusVariableToConsole(apArg1->m28, apArg1->m30, (BSScript_ObjectTypeInfo_GetVariableIndex(t2, asVarName)), asVarName, (apArg1->m38));
@@ -7733,7 +7691,6 @@ void ConsoleLog_PrintLine(void* logger, const char* format, ...);
 void* BSFixedString_QString(uint8_t* field);
 
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_s_2[];
 
 void TESScriptFunctions_Console_lambda_c2ee69f3_operator_call(Object* object)
 {
@@ -7747,7 +7704,7 @@ void TESScriptFunctions_Console_lambda_c2ee69f3_operator_call(Object* object)
         }
         Record* record = *object->unknown010;
         void* result = BSFixedString_QString(&record->unknown010);
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_s_2, result);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "%s:", result);
     }
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_c2ee69f3_operator_call
@@ -7755,12 +7712,11 @@ void TESScriptFunctions_Console_lambda_c2ee69f3_operator_call(Object* object)
 // @f4 0x140538700  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:795
 namespace ns_TESScriptFunctions_Console_lambda_48efb91e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Real_time_timer_u_expires_in_2f_seconds[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_48efb91e_operator_call(void* apThis, int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_48efb91e_operator_call
@@ -7768,12 +7724,11 @@ int TESScriptFunctions_Console_lambda_48efb91e_operator_call(void* apThis, int a
 // @f4 0x140538740  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:795
 namespace ns_TESScriptFunctions_Console_lambda_48efb91e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Real_time_timer_u_expires_in_2f_seconds[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_48efb91e_helper_func_cdecl(int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_48efb91e_helper_func_cdecl
@@ -7781,12 +7736,11 @@ int TESScriptFunctions_Console_lambda_48efb91e_helper_func_cdecl(int auiTimerID,
 // @f4 0x140538790  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:803
 namespace ns_TESScriptFunctions_Console_lambda_80b87164_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Game_time_timer_u_expires_in_2f_hours[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_80b87164_operator_call(void* apThis, int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_80b87164_operator_call
@@ -7794,12 +7748,11 @@ int TESScriptFunctions_Console_lambda_80b87164_operator_call(void* apThis, int a
 // @f4 0x1405387d0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:803
 namespace ns_TESScriptFunctions_Console_lambda_80b87164_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Game_time_timer_u_expires_in_2f_hours[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_80b87164_helper_func_cdecl(int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_80b87164_helper_func_cdecl
@@ -7865,7 +7818,6 @@ int ItemVisitor::TESScriptFunctions_Console_lambda_b83a8356_operator_call(Item* 
 // @f4 0x1405389d0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:877
 namespace ns_TESScriptFunctions_Console_lambda_5274a95d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Variables;
 
 // Object with a flag pointer at +0x00 and several handle and pointer fields.
 struct Owner {
@@ -7902,7 +7854,7 @@ int TESScriptFunctions_Console_lambda_5274a95d_operator_call(Owner* owner, void*
         uint8_t* loggedFlag = *owner->flagPointer18;
         if (*loggedFlag == 0) {
             *loggedFlag = 1;
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, &str_Variables);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tVariables:");
         }
 
         void* head = *owner->value30;
@@ -7924,7 +7876,6 @@ extern "C" void TESScriptFunctions_Console_lambda_8698aa50_operator_call(void* s
 extern "C" void ConsoleLog_PrintLine(void* a, const char* fmt, ...);
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern "C" const char str_s_2[];
 
 struct Cls {
     uint8_t* unk00;
@@ -7951,19 +7902,18 @@ extern "C" void TESScriptFunctions_Console_lambda_f4080d76_operator_call(Cls* se
     uint8_t* rax3 = self->unk10;
     void* rcx4 = *reinterpret_cast<void**>(rax3);
     void* rax4 = BSFixedString_QString(reinterpret_cast<uint8_t*>(rcx4) + 0x10);
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_s_2, rax4);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "%s:", rax4);
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_f4080d76_operator_call
 
 // @f4 0x140538b40  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:795
 namespace ns_TESScriptFunctions_Console_lambda_beab7441_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Real_time_timer_u_expires_in_2f_seconds[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_beab7441_operator_call(void* apThis, int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_beab7441_operator_call
@@ -7971,12 +7921,11 @@ int TESScriptFunctions_Console_lambda_beab7441_operator_call(void* apThis, int a
 // @f4 0x140538b80  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:795
 namespace ns_TESScriptFunctions_Console_lambda_beab7441_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Real_time_timer_u_expires_in_2f_seconds[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_beab7441_helper_func_cdecl(int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_beab7441_helper_func_cdecl
@@ -7984,12 +7933,11 @@ int TESScriptFunctions_Console_lambda_beab7441_helper_func_cdecl(int auiTimerID,
 // @f4 0x140538bd0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:803
 namespace ns_TESScriptFunctions_Console_lambda_13e98d26_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Game_time_timer_u_expires_in_2f_hours[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_13e98d26_operator_call(void* apThis, int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_13e98d26_operator_call
@@ -7997,12 +7945,11 @@ int TESScriptFunctions_Console_lambda_13e98d26_operator_call(void* apThis, int a
 // @f4 0x140538c10  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:803
 namespace ns_TESScriptFunctions_Console_lambda_13e98d26_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Game_time_timer_u_expires_in_2f_hours[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_13e98d26_helper_func_cdecl(int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_13e98d26_helper_func_cdecl
@@ -8155,7 +8102,6 @@ void ConsoleLog_PrintLine(void* logger, const char* format, ...);
 void* BSFixedString_QString(uint8_t* field);
 
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_s_2[];
 
 void TESScriptFunctions_Console_lambda_1c07a106_operator_call(Object* object)
 {
@@ -8169,7 +8115,7 @@ void TESScriptFunctions_Console_lambda_1c07a106_operator_call(Object* object)
         }
         Record* record = *object->unknown010;
         void* result = BSFixedString_QString(&record->unknown010);
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_s_2, result);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "%s:", result);
     }
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_1c07a106_operator_call
@@ -8177,12 +8123,11 @@ void TESScriptFunctions_Console_lambda_1c07a106_operator_call(Object* object)
 // @f4 0x140538f70  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:795
 namespace ns_TESScriptFunctions_Console_lambda_a268fc89_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Real_time_timer_u_expires_in_2f_seconds[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_a268fc89_operator_call(void* apThis, int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_a268fc89_operator_call
@@ -8190,12 +8135,11 @@ int TESScriptFunctions_Console_lambda_a268fc89_operator_call(void* apThis, int a
 // @f4 0x140538fb0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:795
 namespace ns_TESScriptFunctions_Console_lambda_a268fc89_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Real_time_timer_u_expires_in_2f_seconds[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_a268fc89_helper_func_cdecl(int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_a268fc89_helper_func_cdecl
@@ -8203,12 +8147,11 @@ int TESScriptFunctions_Console_lambda_a268fc89_helper_func_cdecl(int auiTimerID,
 // @f4 0x140539000  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:803
 namespace ns_TESScriptFunctions_Console_lambda_9ef11ac1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Game_time_timer_u_expires_in_2f_hours[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_9ef11ac1_operator_call(void* apThis, int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_9ef11ac1_operator_call
@@ -8216,12 +8159,11 @@ int TESScriptFunctions_Console_lambda_9ef11ac1_operator_call(void* apThis, int a
 // @f4 0x140539040  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:803
 namespace ns_TESScriptFunctions_Console_lambda_9ef11ac1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Game_time_timer_u_expires_in_2f_hours[];
 void ConsoleLog_PrintLine(void* apThis, const char* apFormat, ...);
 
 int TESScriptFunctions_Console_lambda_9ef11ac1_helper_func_cdecl(int auiTimerID, float afTimeLeft)
 {
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, auiTimerID, afTimeLeft);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", auiTimerID, afTimeLeft);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_9ef11ac1_helper_func_cdecl
@@ -8287,7 +8229,6 @@ int ItemVisitor::TESScriptFunctions_Console_lambda_dcf1965f_operator_call(Item* 
 // @f4 0x140539240  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:877
 namespace ns_TESScriptFunctions_Console_lambda_636aa026_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern char str_Variables;
 
 // Object with a flag pointer at +0x00 and several handle and pointer fields.
 struct Owner {
@@ -8324,7 +8265,7 @@ int TESScriptFunctions_Console_lambda_636aa026_operator_call(Owner* owner, void*
         uint8_t* loggedFlag = *owner->flagPointer18;
         if (*loggedFlag == 0) {
             *loggedFlag = 1;
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, &str_Variables);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tVariables:");
         }
 
         void* head = *owner->value30;
@@ -8414,8 +8355,6 @@ struct MessageLog;
 struct StepTarget;
 
 extern MessageLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;   // the log
-extern const char str_Ungrouped_Auto_Properties[];  // the message for an unnamed entry
-extern const char str_s_5[];  // the message with the entry's name
 
 void ConsoleLog_PrintLine(MessageLog* log, const char* format, ...);
 void TESScriptFunctions_Console_lambda_f87049fc_operator_call(StepTarget* target);
@@ -8436,9 +8375,9 @@ void OneTimeStep::TESScriptFunctions_Console_lambda_f1c41846_operator_call()
         *done = true;
         TESScriptFunctions_Console_lambda_f87049fc_operator_call(target);
         if ((*entry)->name.BSFixedString_QLength() == 0)
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Ungrouped_Auto_Properties);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tUngrouped Auto Properties:");
         else
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_s_5, (*entry)->name.BSFixedString_QString());
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\t%s:", (*entry)->name.BSFixedString_QString());
     }
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_f1c41846_operator_call
@@ -8552,8 +8491,6 @@ struct MessageLog;
 struct StepTarget;
 
 extern MessageLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;   // the log
-extern const char str_Ungrouped_Auto_Properties[];  // the message for an unnamed entry
-extern const char str_s_5[];  // the message with the entry's name
 
 void ConsoleLog_PrintLine(MessageLog* log, const char* format, ...);
 void TESScriptFunctions_Console_lambda_1c07a106_operator_call(StepTarget* target);
@@ -8574,9 +8511,9 @@ void OneTimeStep::TESScriptFunctions_Console_lambda_1ff37b2e_operator_call()
         *done = true;
         TESScriptFunctions_Console_lambda_1c07a106_operator_call(target);
         if ((*entry)->name.BSFixedString_QLength() == 0)
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Ungrouped_Auto_Properties);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tUngrouped Auto Properties:");
         else
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_s_5, (*entry)->name.BSFixedString_QString());
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\t%s:", (*entry)->name.BSFixedString_QString());
     }
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_1ff37b2e_operator_call
@@ -10245,10 +10182,6 @@ public:
 };
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // src: PC_PDB_2019 pinstanceS
-extern const char str_Layer_u[];  // Format for a layer without a name.
-extern const char str_Layer_u_s[];  // Format for a named layer.
-extern const char str_empty_26[];  // Prefix for the disabled flags.
-extern const char str_empty_24[];  // Separator between flag names.
 
 // src: PC_PDB_2019 callee symbol
 int BSsprintf(char* buffer, size_t size, const char* format, ...);
@@ -10276,9 +10209,9 @@ BSContainer::ForEachResult LayerArena::ForEach<PrintDisableLayer>(const PrintDis
     {
         --remaining;
         if (layer->name.QLength() == 0)
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Layer_u, layer->index);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("\tLayer %u: ", layer->index);
         else
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Layer_u_s, layer->index, layer->name.QString());
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("\tLayer %u - %s: ", layer->index, layer->name.QString());
 
         StringArena& strings = aFunctor.strings;
         while (strings.Size != 0)
@@ -10339,7 +10272,7 @@ BSContainer::ForEachResult LayerArena::ForEach<PrintDisableLayer>(const PrintDis
 
         const StringArena& flagNames = aFunctor.strings;
         char line[256] = "";
-        BSsprintf(line, sizeof(line), str_empty_26);
+        BSsprintf(line, sizeof(line), "\t\t");
         unsigned int namesRemaining = flagNames.Size;
         if (0u < namesRemaining)
         {
@@ -10351,7 +10284,7 @@ BSContainer::ForEachResult LayerArena::ForEach<PrintDisableLayer>(const PrintDis
             {
                 --namesRemaining;
                 if (!first)
-                    strcat_s(line, sizeof(line), str_empty_24);
+                    strcat_s(line, sizeof(line), ", ");
                 strcat_s(line, sizeof(line), name->QString());
                 first = false;
 
@@ -12407,7 +12340,6 @@ public:
     };
 };
 
-extern const char str_3u_s[];   // the dump's line format (index, model name)
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -12524,7 +12456,7 @@ struct OutputFaceGenModelsToFile
             if (aspEntry)
             {
                 const char* pName = akName.QString();
-                FormatTextBuffer(cBuffer, sizeof(cBuffer), str_3u_s, aspEntry->pModelData->uiIndex - 1, pName);
+                FormatTextBuffer(cBuffer, sizeof(cBuffer), "\t%3u\t%s\r\n", aspEntry->pModelData->uiIndex - 1, pName);
                 pStream->PutS(cBuffer);
             }
             eResult = BSContainer::kContinue;
@@ -14576,10 +14508,6 @@ extern "C" int BSStringT_char_256_FixedLengthMemoryManagementPol_SPrintF(FixedSt
 extern "C" const char* BSFixedString_QString(const BSFixedString*);
 extern "C" void ConsoleLog_PrintLine(void*, const char*, ...);
 
-extern const char str_empty[];
-extern const char str_Function_s_parameter_u_failed_conversion[];
-extern const char str_s_is_not_the_right_type[];
-extern const char str_s_is_not_a_known_form[];
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 bool PapyrusFormStringToVar_lambda_cd91c756(const char* apString, const Script* apScript, const ScriptLocals* apScriptLocals,
@@ -14598,14 +14526,14 @@ bool PapyrusFormStringToVar_lambda_cd91c756(const char* apString, const Script* 
             errorBuffer.pString = nullptr;
             errorBuffer.sLen = 0;
             errorBuffer.sMaxLen = 0;
-            BSStringT_char_256_FixedLengthMemoryManagementPol_SPrintF(&errorBuffer, str_s_is_not_the_right_type, apString);
+            BSStringT_char_256_FixedLengthMemoryManagementPol_SPrintF(&errorBuffer, "%s is not the right type", apString);
 
-            const char* message = str_empty;
+            const char* message = "";
             if (errorBuffer.pString != nullptr)
                 message = errorBuffer.pString;
 
             const char* functionName = BSFixedString_QString((*aErrorFunctor.function)->GetName());
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Function_s_parameter_u_failed_conversion, functionName,
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Function %s parameter %u failed conversion - %s", functionName,
                           *aErrorFunctor.curParam + 1, message);
         }
         return converted;
@@ -14614,14 +14542,14 @@ bool PapyrusFormStringToVar_lambda_cd91c756(const char* apString, const Script* 
     errorBuffer.pString = nullptr;
     errorBuffer.sLen = 0;
     errorBuffer.sMaxLen = 0;
-    BSStringT_char_256_FixedLengthMemoryManagementPol_SPrintF(&errorBuffer, str_s_is_not_a_known_form, apString);
+    BSStringT_char_256_FixedLengthMemoryManagementPol_SPrintF(&errorBuffer, "%s is not a known form", apString);
 
-    const char* message = str_empty;
+    const char* message = "";
     if (errorBuffer.pString != nullptr)
         message = errorBuffer.pString;
 
     const char* functionName = BSFixedString_QString((*aErrorFunctor.function)->GetName());
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Function_s_parameter_u_failed_conversion, functionName,
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Function %s parameter %u failed conversion - %s", functionName,
                   *aErrorFunctor.curParam + 1, message);
     return false;
 }
@@ -16024,11 +15952,10 @@ namespace ns_std_Callable_obj_ApplyX_lambda_13e98d26 {
 void ConsoleLog_PrintLine(void*, void*, int, ...);
 
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern unsigned char str_Game_time_timer_u_expires_in_2f_hours[];
 
 int std_Callable_obj_ApplyX_uint(void* object, int* _V0, float* _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, *_V0, (double)*_V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", *_V0, (double)*_V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_13e98d26
@@ -16038,7 +15965,6 @@ namespace ns_std_Callable_obj_ApplyX_lambda_48efb91e {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tReal-time timer %u expires in %.2f seconds"
-extern const char str_Real_time_timer_u_expires_in_2f_seconds[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -16046,7 +15972,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_48efb91e
@@ -16056,7 +15982,6 @@ namespace ns_std_Callable_obj_ApplyX_lambda_37beb9fc {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tGame-time timer %u expires in %.2f hours"
-extern const char str_Game_time_timer_u_expires_in_2f_hours[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -16064,7 +15989,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_37beb9fc
@@ -16074,7 +15999,6 @@ namespace ns_std_Callable_obj_ApplyX_lambda_b0b33eca {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tReal-time timer %u expires in %.2f seconds"
-extern const char str_Real_time_timer_u_expires_in_2f_seconds[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -16082,7 +16006,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_b0b33eca
@@ -16092,7 +16016,6 @@ namespace ns_std_Callable_obj_ApplyX_lambda_8011a55e {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tReal-time timer %u expires in %.2f seconds"
-extern const char str_Real_time_timer_u_expires_in_2f_seconds[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -16100,7 +16023,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_8011a55e
@@ -16110,7 +16033,6 @@ namespace ns_std_Callable_obj_ApplyX_lambda_80b87164 {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tGame-time timer %u expires in %.2f hours"
-extern const char str_Game_time_timer_u_expires_in_2f_hours[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -16118,7 +16040,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_80b87164
@@ -16127,7 +16049,6 @@ uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const floa
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tReal-time timer %u expires in %.2f seconds"
-extern const char str_Real_time_timer_u_expires_in_2f_seconds[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -16135,7 +16056,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& timerID, const float& remaining)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, timerID, remaining);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", timerID, remaining);
     return 1;
 }
 
@@ -16144,7 +16065,6 @@ namespace ns_std_Callable_obj_ApplyX_lambda_beab7441 {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tReal-time timer %u expires in %.2f seconds"
-extern const char str_Real_time_timer_u_expires_in_2f_seconds[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -16152,7 +16072,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_beab7441
@@ -16162,7 +16082,6 @@ namespace ns_std_Callable_obj_ApplyX_lambda_9ef11ac1 {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tGame-time timer %u expires in %.2f hours"
-extern const char str_Game_time_timer_u_expires_in_2f_hours[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -16170,7 +16089,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_9ef11ac1
@@ -16180,7 +16099,6 @@ namespace ns_std_Callable_obj_ApplyX_lambda_eea0087e {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tGame-time timer %u expires in %.2f hours"
-extern const char str_Game_time_timer_u_expires_in_2f_hours[];
 // formatted print to the console log
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
@@ -16188,7 +16106,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 // keeps iterating)
 uint32_t PrintGameTimeTimer(const void* context, const uint32_t& _V0, const float& _V1)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Game_time_timer_u_expires_in_2f_hours, _V0, _V1);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tGame-time timer %u expires in %.2f hours", _V0, _V1);
     return BSContainer::Continue;
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_eea0087e
@@ -17463,13 +17381,12 @@ struct OutputFaceGenModelsToFile
 	unsigned __int64 pFile;
 };
 
-extern char str_BSFaceGenModelMap_contents[];
 void NiBinaryStream_PutS(unsigned __int64, void*);
 
 OutputFaceGenModelsToFile* OutputFaceGenModelsToFile_ctor(OutputFaceGenModelsToFile* apThis, unsigned __int64 apFile)
 {
 	apThis->pFile = apFile;
-	NiBinaryStream_PutS(apFile, str_BSFaceGenModelMap_contents);
+	NiBinaryStream_PutS(apFile, "BSFaceGenModelMap contents\n");
 	return apThis;
 }
 }   // namespace ns_OutputFaceGenModelsToFile_ctor
@@ -17526,7 +17443,6 @@ struct PropertyTypeInfo
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor(void*);
 void* BSFixedString_ctor_char(void*, void*);
@@ -17548,7 +17464,7 @@ void* BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(PropertyTypeInfo
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_ctor_2(&apArg1->m38, BSFixedString_QEmptyString_empty);

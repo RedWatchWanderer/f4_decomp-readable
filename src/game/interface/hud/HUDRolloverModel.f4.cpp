@@ -332,12 +332,11 @@ public:
     BSFixedString& operator=(const char* text);
     const char* data;
 };
-extern "C" const char str_empty[];
 struct BSString {
     char* data;
     uint16_t length;
     uint16_t capacity;
-    const char* c_str() const { return data ? data : str_empty; }
+    const char* c_str() const { return data ? data : ""; }
 };
 // A value that may be absent.
 template <class T>

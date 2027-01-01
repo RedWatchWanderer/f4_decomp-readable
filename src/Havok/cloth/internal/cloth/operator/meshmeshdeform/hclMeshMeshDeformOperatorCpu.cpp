@@ -311,8 +311,6 @@ namespace ns_hclMeshMeshDeformOperator_buildTriangleTransforms_MethodAPPLY {
 // src: PC_PDB_2019 0x141eb2cb0
 
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern const char str_TtBuild_Triangle_Transforms[];   // "TtBuild Triangle Transforms"
-extern const char str_Et[];   // "Et"
 
 class hkMonitorStream
 {
@@ -420,7 +418,7 @@ void hclMeshMeshDeformOperator::_buildTriangleTransforms(const hclBuffer& inputM
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_TtBuild_Triangle_Transforms;
+			h->m_commandAndMonitor = "TtBuild Triangle Transforms";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -463,7 +461,7 @@ void hclMeshMeshDeformOperator::_buildTriangleTransforms(const hclBuffer& inputM
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = str_Et;
+			h->m_commandAndMonitor = "Et";
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -479,7 +477,6 @@ namespace ns_hclMeshMeshDeformOperator_buildTriangleTransforms_MethodIGNORE {
 #define g_vectorfConstants g_vectorfConstants_2
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -559,7 +556,7 @@ void hclMeshMeshDeformOperator::_buildTriangleTransforms<MethodIGNORE>(
             buildTransform(triangleTransforms[i], a, b, c);
         }
     }
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hclMeshMeshDeformOperator_buildTriangleTransforms_MethodIGNORE
 #pragma pop_macro("g_vectorfConstants")
@@ -570,7 +567,6 @@ namespace ns_hclMeshMeshDeformOperator_buildTriangleTransforms_MethodINVERT {
 #define g_vectorfConstants g_vectorfConstants_2
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -653,7 +649,7 @@ void hclMeshMeshDeformOperator::_buildTriangleTransforms<MethodINVERT>(
             buildTransform(triangleTransforms[i], a, b, c);
         }
     }
-    hkMonitorStream::getInstance().timer(str_Et);
+    hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hclMeshMeshDeformOperator_buildTriangleTransforms_MethodINVERT
 #pragma pop_macro("g_vectorfConstants")

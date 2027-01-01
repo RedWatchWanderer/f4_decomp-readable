@@ -514,7 +514,6 @@ struct TraverseLambda
 };
 void BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(NiAVObject* apObj, TraverseLambda& arFunctor);
 void SaveGameWarning(const char* apFormat, ...);
-extern const char str_World_object_count_has_changed_on_object[];
 
 class Projectile
 {
@@ -562,7 +561,7 @@ void Projectile::ImpactData::FinishLoadGame(BGSLoadFormBuffer* __formal)
             {
             {
                 uint32_t uiFormID = spcollidee->formID;
-                SaveGameWarning(str_World_object_count_has_changed_on_object, spcollidee->GetFormEditorID(), uiFormID, sTargetWorldObjectCount, scurrentWorldObjectCount);
+                SaveGameWarning("World object count has changed on object %s %08X from %i to %i", spcollidee->GetFormEditorID(), uiFormID, sTargetWorldObjectCount, scurrentWorldObjectCount);
             }
             }
             else

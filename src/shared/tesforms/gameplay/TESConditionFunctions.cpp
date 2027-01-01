@@ -2804,9 +2804,7 @@ bool Cmd_GetComponentCount_Eval(ConditionCheckParams& params, void* apParam1, vo
 // @f4 0x1404c8e30  shared/tesforms/gameplay/TESConditionFunctions.cpp:1539
 namespace ns_Script_GetKeywordItemCountConditionFunction {
 // "Calling Reference is not a Container Object".  src: string in the executable
-extern "C" char str_Calling_Reference_is_not_a_Container_Obj[];
 // "GetKeywordItemCount >> %0.2f".  src: string in the executable
-extern "C" char str_GetKeywordItemCount_0_2f[];
 
 // The per-thread script log flag.  src: reasoned name
 extern "C" __declspec(thread) uint8_t Script_m_bSystemOutput;
@@ -2825,7 +2823,7 @@ bool Script_GetKeywordItemCountConditionFunction(void** arData, void* apParam1, 
 
     if (TESObjectREFR_HasContainer(*arData) == NULL) {
         if (Script_m_bSystemOutput != 0)
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Calling_Reference_is_not_a_Container_Obj);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Calling Reference is not a Container Object");
         return true;
     }
 
@@ -2833,7 +2831,7 @@ bool Script_GetKeywordItemCountConditionFunction(void** arData, void* apParam1, 
     float value = (float)count;
     *afReturnValue = value;
     if (Script_m_bSystemOutput != 0)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_GetKeywordItemCount_0_2f, (double)value);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetKeywordItemCount >> %0.2f", (double)value);
 
     return true;
 }
@@ -4628,7 +4626,6 @@ struct ConditionCheckParams
     TESForm* pActionRef;
 };
 
-extern "C" const char str_GetShouldHelp_i[];             // "GetShouldHelp >> %i"
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                    // ConsoleLog instance  // src: PDB 1.10.155
 extern __declspec(thread) char Script_m_bSystemOutput;      // console output enabled  // src: PDB 1.10.155
 
@@ -4659,7 +4656,7 @@ char Script_GetShouldHelpConditionFunction(ConditionCheckParams& arData, TESForm
     }
 
     if (Script_m_bSystemOutput != 0)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_GetShouldHelp_i, (int)*afReturnValue);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetShouldHelp >> %i", (int)*afReturnValue);
 
     return 1;
 }
@@ -6253,7 +6250,6 @@ extern "C" __declspec(thread) uint8_t Script_m_bSystemOutput;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // The debug-print format string.  src: a string in the executable
-extern "C" char str_IsWeaponInList_0_2f[];   // "IsWeaponInList >> %0.2f"
 
 // Writes a formatted debug line.  src: traced callee
 extern "C" void ConsoleLog_PrintLine(void* logger, const char* format, ...);
@@ -6295,7 +6291,7 @@ bool Script_IsWeaponInListConditionFunction(WeaponForm** self, void* apParam1, v
     }
 
     if (Script_m_bSystemOutput != 0)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_IsWeaponInList_0_2f, (double)*afReturnValue);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "IsWeaponInList >> %0.2f", (double)*afReturnValue);
 
     return true;
 }
@@ -7019,7 +7015,6 @@ bool Script_IsWaitingConditionFunction(TESForm** arData, void* apParam1, void* a
 namespace ns_Script_IsIdlePlayingConditionFunction {
 struct ConditionCheckParams;  // src: PDB 1.10.155
 
-extern const char str_Is_Idle_Playing_0_2f[];             // "Is Idle Playing >> %0.2f"
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                     // ConsoleLog instance  // src: PDB 1.10.155
 extern __declspec(thread) char Script_m_bSystemOutput;   // per-thread idle-playing flag  // src: PDB 1.10.155
 
@@ -7032,7 +7027,7 @@ char Script_IsIdlePlayingConditionFunction(ConditionCheckParams& arData, void* a
     *afReturnValue = 0.0f;
 
     if (Script_m_bSystemOutput != 0)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Is_Idle_Playing_0_2f, (double)*afReturnValue);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Is Idle Playing >> %0.2f", (double)*afReturnValue);
 
     return 1;
 }
@@ -7229,7 +7224,6 @@ extern "C" __declspec(thread) uint8_t Script_m_bSystemOutput;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // The debug-print format string.  src: a string in the executable
-extern "C" char str_GetHealthPercentage_0_2f[];
 
 // Returns the health value of the form.  src: traced callee
 extern "C" float Actor_GetHealthPercentage(void* form);
@@ -7255,7 +7249,7 @@ bool HealthForm_GetPercentage(void** arData, void* apParam1, void* apParam2, flo
             *afReturnValue = value;
 
             if (Script_m_bSystemOutput != 0)
-                ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_GetHealthPercentage_0_2f, (double)value);
+                ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetHealthPercentage >> %0.2f", (double)value);
         }
     }
     return true;
@@ -7713,7 +7707,6 @@ struct ConditionCheckParams
     TESObjectREFR* pActionRef;
 };
 
-extern "C" const char str_Is_in_owned_cell_value_0_2f[];             // "Is in owned cell value %0.2f"
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                    // ConsoleLog instance  // src: PDB 1.10.155
 extern "C" __declspec(thread) char Script_m_bSystemOutput;  // console output enabled  // src: PDB 1.10.155
 
@@ -7742,7 +7735,7 @@ char Script_IsInMyOwnedCellConditionFunction(ConditionCheckParams& arData, void*
     }
 
     if (Script_m_bSystemOutput != 0)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Is_in_owned_cell_value_0_2f, (double)*afReturnValue);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Is in owned cell value %0.2f", (double)*afReturnValue);
 
     return 1;
 }
@@ -10363,9 +10356,6 @@ extern "C" {
 extern char MiscStatManager_FindStatByCRC_vftable[];
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern const char str_empty;
-extern const char str_Player_misc_stat_value_02f[];
-extern const char str_Misc_stat_d_does_not_exist[];
 extern char atexit_BSFixedString_QEmptyString_empty;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
@@ -10394,7 +10384,7 @@ bool Script::GetPCMiscStatConditionFunction(ConditionCheckParams& arData, void* 
 
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 
@@ -10402,11 +10392,11 @@ bool Script::GetPCMiscStatConditionFunction(ConditionCheckParams& arData, void* 
         float result = (float)ival;
         afReturnValue = result;
         if (Script_m_bSystemOutput != 0) {
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Player_misc_stat_value_02f, result);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Player misc stat value %.02f", result);
         }
     } else {
         if (Script_m_bSystemOutput != 0)
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Misc_stat_d_does_not_exist, (uint32_t)(uintptr_t)apParam1);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Misc stat %d does not exist!", (uint32_t)(uintptr_t)apParam1);
     }
 
     BSFixedString_dtor(&crcfinder.key);
@@ -12772,7 +12762,6 @@ struct ConditionCheckParams
     TESObjectREFR* pActionRef;
 };
 
-extern "C" const char str_VATSLeftAreaFree_2f[];  // "VATSLeftAreaFree >> %.2f"
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;         // ConsoleLog instance  // src: PDB 1.10.155
 extern "C" __declspec(thread) char Script_m_bSystemOutput;  // console output enabled  // src: PDB 1.10.155
 
@@ -12797,7 +12786,7 @@ char Script_GetVATSLeftAreaFreeConditionFunction(ConditionCheckParams& arData, T
     }
 
     if (Script_m_bSystemOutput != 0)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_VATSLeftAreaFree_2f, (double)*afReturnValue);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "VATSLeftAreaFree >> %.2f", (double)*afReturnValue);
 
     return 1;
 }
@@ -13161,7 +13150,6 @@ extern "C" float DEG_180_TESConditionFunctions;
 // The log object.  src: data in the executable
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // The log format.  src: string in the executable
-extern "C" char str_VATSBackRightTargetVisible_2f[];  // "VATSBackRightTargetVisible >> %.2f"
 // The per-thread debug flag at .tls offset 0x830.  src: reasoned name
 extern "C" __declspec(thread) char Script_m_bSystemOutput;
 
@@ -13195,7 +13183,7 @@ bool Script_GetVATSBackRightTargetVisibleConditionFunction(ConditionCheckParams&
     }
 
     if (Script_m_bSystemOutput)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_VATSBackRightTargetVisible_2f, (double)*afReturnValue);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "VATSBackRightTargetVisible >> %.2f", (double)*afReturnValue);
     return true;
 }
 }   // namespace ns_Script_GetVATSBackRightTargetVisibleConditionFunction
@@ -14318,7 +14306,6 @@ struct vc2 {
     virtual unsigned char s1();
 };
 
-extern unsigned char str_HasSameEditorLocAsRefAlias_0_2f[];
 extern unsigned char BSUntypedPointerHandle_21_5_hNull[];
 extern unsigned char BSTSingletonSDMBase_pinstanceS_ConsoleLog[];
 extern __declspec(thread) unsigned char Script_m_bSystemOutput[];
@@ -14474,7 +14461,7 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 arData, __in
     if ((unsigned char)(*(unsigned char*)Script_m_bSystemOutput) != (unsigned char)0) {
         v1119 = (float)(*(float*)((char*)(v1012)));
         v1120 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_ConsoleLog));
-        v1121 = (__int64)((__int64)str_HasSameEditorLocAsRefAlias_0_2f);
+        v1121 = (__int64)((__int64)"HasSameEditorLocAsRefAlias >> %0.2f");
         v1122 = (double)(v1119);
         v1118 = (unsigned char)ConsoleLog_PrintLine((__int64)(v1120), (__int64)(v1121), (double)(v1122));
     }
@@ -14530,7 +14517,6 @@ struct vc2 {
     virtual unsigned char s1();
 };
 
-extern unsigned char str_IsInSameCurrentLocAsRefAlias_0_2f[];
 extern unsigned char BSUntypedPointerHandle_21_5_hNull[];
 extern unsigned char BSTSingletonSDMBase_pinstanceS_ConsoleLog[];
 extern __declspec(thread) unsigned char Script_m_bSystemOutput[];
@@ -14686,7 +14672,7 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 arData, 
     if ((unsigned char)(*(unsigned char*)Script_m_bSystemOutput) != (unsigned char)0) {
         v1119 = (float)(*(float*)((char*)(v1012)));
         v1120 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_ConsoleLog));
-        v1121 = (__int64)((__int64)str_IsInSameCurrentLocAsRefAlias_0_2f);
+        v1121 = (__int64)((__int64)"IsInSameCurrentLocAsRefAlias >> %0.2f");
         v1122 = (double)(v1119);
         v1118 = (unsigned char)ConsoleLog_PrintLine((__int64)(v1120), (__int64)(v1121), (double)(v1122));
     }
@@ -14719,7 +14705,6 @@ extern "C" __declspec(thread) TESQuest* Script_pScopeQuest;
 // The ConsoleLog singleton.  // src: PDB 1.10.155
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-extern const char str_LocAliasIsLocation_0_2f[];  // "LocAliasIsLocation >> %0.2f"
 
 // TESQuest::GetAliasedLoc  // src: PDB 1.10.155
 extern BGSLocation* TESQuest_GetAliasedLoc(TESQuest* quest, unsigned int alias);
@@ -14738,7 +14723,7 @@ bool LocAliasIsLocationConditionFunction(void* arData, void* apParam1, BGSLocati
     if (aliasedLoc == apParam2)
         *afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_LocAliasIsLocation_0_2f, static_cast<double>(*afReturnValue));
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "LocAliasIsLocation >> %0.2f", static_cast<double>(*afReturnValue));
     return true;
 }
 }   // namespace ns_Script_LocAliasIsLocationConditionFunction
@@ -17288,7 +17273,6 @@ namespace ns_Script_IsPlayerRadioOnConditionFunction {
 
 // The debug print context and its format text.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern "C" char str_IsPlayerRadioOn_0_2f[];
 
 // The per-thread debug-print switch, at TLS offset 0x830.  src: reasoned name
 extern "C" __declspec(thread) uint8_t Script_m_bSystemOutput;
@@ -17311,7 +17295,7 @@ bool Script_IsPlayerRadioOnConditionFunction(void* arData, void* apParam1, void*
     *afReturnValue = result;
 
     if (Script_m_bSystemOutput != 0)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_IsPlayerRadioOn_0_2f, result);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "IsPlayerRadioOn >> %0.2f", result);
 
     return true;
 }
@@ -17325,9 +17309,6 @@ extern "C" __declspec(thread) unsigned char Script_m_bSystemOutput;
 // The ConsoleLog singleton.  // src: PDB 1.10.155
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-extern const char str_GetMovementSpeed_0_2f[];  // "GetMovementSpeed >> %0.2f"
-extern const char str_GetMovementSpeed_Reference_is_not_an_act[];  // "GetMovementSpeed: Reference is not an actor"
-extern const char str_GetMovementSpeed_No_reference_passed_in[];  // "GetMovementSpeed: No reference passed in"
 
 // ConsoleLog::PrintLine  // src: PDB 1.10.155
 void ConsoleLog_PrintLine(void* console, const char* format, ...);
@@ -17378,15 +17359,15 @@ bool Script::GetMovementSpeedConditionFunction(ConditionCheckParams& arData, voi
             *afReturnValue = speed;
 
             if (Script_m_bSystemOutput)
-                ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_GetMovementSpeed_0_2f, static_cast<double>(speed));
+                ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetMovementSpeed >> %0.2f", static_cast<double>(speed));
 
             return true;
         }
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_GetMovementSpeed_Reference_is_not_an_act, apParam2);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetMovementSpeed: Reference is not an actor", apParam2);
     }
     else
     {
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_GetMovementSpeed_No_reference_passed_in, apParam2);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetMovementSpeed: No reference passed in", apParam2);
     }
     return true;
 }
@@ -20064,7 +20045,6 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern "C" __declspec(thread) uint8_t Script_m_bSystemOutput;
 
 // "IsUnlockedDoor >> %0.f".  src: STRING
-extern "C" char str_IsUnlockedDoor_0_f[];
 
 // Returns the lock state attached to a reference, or NULL.  src: reasoned name
 extern "C" void* TESObjectREFR_GetLock(void* reference);
@@ -20086,7 +20066,7 @@ bool IsUnlockedDoor(void* arData, void* apParam1, void* apParam2, float* afRetur
     }
 
     if (Script_m_bSystemOutput != 0)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_IsUnlockedDoor_0_f, *afReturnValue);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "IsUnlockedDoor >> %0.f", *afReturnValue);
 
     return true;
 }
@@ -20980,7 +20960,6 @@ extern void* PlayerCharacter_GetActorDoingPlayerCommand(void* manager);
 extern void* AIProcess_GetCommandPackage(void* object);
 extern int AIProcess_QCommandType(void* object);
 extern void ConsoleLog_PrintLine(void* console, const char* format, ...);
-extern const char str_TypeofCommand_0_f[];
 inline void* AsCommandFormType65(void* form)
 {
     if (form)
@@ -21000,7 +20979,7 @@ bool ExecuteTypeofCommand(void** arData, void* apParam1, void* apParam2, void* a
             *static_cast<float*>(afReturnValue) = static_cast<float>(AIProcess_QCommandType(pproc));
     }
     if (Script_m_bSystemOutput)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_TypeofCommand_0_f, static_cast<double>(*static_cast<float*>(afReturnValue)));
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "TypeofCommand: %0.f", static_cast<double>(*static_cast<float*>(afReturnValue)));
     return true;
 }
 }   // namespace ns_Script_GetTypeofCommandPerformConditionFunction
@@ -21690,7 +21669,6 @@ struct NiRefObject {
     virtual void DeleteThis();
 };
 
-extern unsigned char str_Is_Current_Target_actor_0_f[];
 extern unsigned char BSTSingletonSDMBase_pinstanceS_ConsoleLog[];
 extern __declspec(thread) unsigned char Script_m_bSystemOutput[];
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(__int64, __int64);
@@ -21751,7 +21729,7 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
     if ((unsigned char)(*(unsigned char*)Script_m_bSystemOutput) != (unsigned char)0) {
         v1075 = (float)(*(float*)((char*)(afReturnValue)));
         v1076 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_ConsoleLog));
-        v1077 = (__int64)((__int64)str_Is_Current_Target_actor_0_f);
+        v1077 = (__int64)((__int64)"Is Current Target actor: %0.f");
         v1078 = (double)(v1075);
         ConsoleLog_PrintLine((__int64)(v1076), (__int64)(v1077), (double)(v1078));
     }

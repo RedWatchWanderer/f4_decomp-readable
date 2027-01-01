@@ -400,7 +400,6 @@ namespace ns_BGSPackageDataFloat_GetDescription {
 
 class BSString;
 
-extern const char str_f[];
 
 int FormatBSString(BSString* str, const char* format, ...);
 
@@ -408,7 +407,7 @@ int FormatBSString(BSString* str, const char* format, ...);
 int BGSPackageDataFloat_GetDataAsString(void* obj, BSString* arBuf)
 {
     float value = *(float*)((char*)obj + 0x10);
-    return FormatBSString(arBuf, str_f, (double)value);
+    return FormatBSString(arBuf, "%f", (double)value);
 }
 }   // namespace ns_BGSPackageDataFloat_GetDescription
 
@@ -473,7 +472,6 @@ namespace ns_BGSPackageDataInt_GetDescription {
 class BSString;
 int FormatBSString(BSString* out, const char* format, ...); // src: the import's mangled name
 
-extern const char str_d[]; // the format
 
 // Reasoned: formats the value at 0x10 into a string.
 struct BGSPackageDataInt
@@ -486,7 +484,7 @@ struct BGSPackageDataInt
 
 int BGSPackageDataInt::BGSPackageDataInt_GetDescription(BSString* arBuf) const
 {
-    return FormatBSString(arBuf, str_d, Data);
+    return FormatBSString(arBuf, "%d", Data);
 }
 }   // namespace ns_BGSPackageDataInt_GetDescription
 
@@ -1473,7 +1471,6 @@ void BGSPackageDataLocationWrapper::InitLoadGame()
 namespace ns_BGSPackageDataLocationWrapper_GetDescription {
 extern "C" int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(void* bsString, const char* format, ...);
 extern "C" const char* BSFixedString_QString(void* self);
-extern "C" const char str_Wrapped_location_s[];
 
 struct BGSPackageDataLocationWrapper {
     uint64_t unk00;
@@ -1485,7 +1482,7 @@ extern "C" int BGSPackageDataLocationWrapper_GetDescription(BGSPackageDataLocati
     void* inner = self->inner;
     const char* name = reinterpret_cast<const char*>(&reinterpret_cast<IAIWorldLocation*>(inner)->QType());
     const char* resolved = BSFixedString_QString(const_cast<char*>(name));
-    return BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(akBuf, str_Wrapped_location_s, resolved);
+    return BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(akBuf, "Wrapped location: %s", resolved);
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_GetDescription
 

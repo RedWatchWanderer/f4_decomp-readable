@@ -2511,8 +2511,6 @@ private:
 };
 
 extern const BSFixedString sNoneObjNameC;
-extern const char str_empty[];
-extern const char str_s_s_12[];
 
 // src: PC_PDB_2019 0x14135d050
 void lambda_6a687ddff64d23766f697065ce3dd808::operator()(BSFixedString& arMessage) const
@@ -2543,8 +2541,8 @@ void lambda_6a687ddff64d23766f697065ce3dd808::operator()(BSFixedString& arMessag
     errorBuffer.data = 0;
     errorBuffer.length = 0;
     errorBuffer.capacity = 0;
-    errorBuffer.SPrintF(str_s_s_12, objectName.QString(), messageBuffer);
-    arMessage = errorBuffer.data ? errorBuffer.data : str_empty;
+    errorBuffer.SPrintF("%s: %s.", objectName.QString(), messageBuffer);
+    arMessage = errorBuffer.data ? errorBuffer.data : "";
     errorBuffer.data = 0;
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_4ae70dc3_operator_call
